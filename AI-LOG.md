@@ -17,3 +17,10 @@ Dates use Asia/Ho_Chi_Minh. Tool: OpenAI Codex in the existing local repository.
 - Changed: local stock photos from the PA#1 source list; cream/brown visual system; hero, package cards, sample conversation and relative link to `scheduling.html`. Added a deliberately long Vietnamese package title to test wrapping. Replaced runtime chat composition with a readable sample and explicit role transition.
 - Rejected: no student rejection received. Removed no existing PA#1 files.
 - Check at this point: image downloads completed, page markup and headings reviewed by the assistant. Browser evidence and W3C results will be recorded after all destination pages exist.
+
+## 03 — Screen 2: resource conflict and booking (04/11/2026)
+
+- Tool/request: Codex; implement PA#1 admin screen and the supplemental approved-time form.
+- Changed: `scheduling.html` uses the already-agreed 14:00 state, preserves the 09:00 conflict and Linh's actual agreement, and submits a native GET form to `appointment.html`. Read-only sample fields avoid suggesting edits are saved. A semantic resource table replaces the dense timeline; other sample conversations remain available in a native details disclosure.
+- Rejected: the JavaScript state machine, auto-redirect and fixed-height nested scroll areas were intentionally not carried over; these are assistant implementation choices, not claimed user corrections.
+- Check at this point: source review confirms visible labels, native form action and no scripts. The booking stays pending deposit. Full browser checks follow the third page.

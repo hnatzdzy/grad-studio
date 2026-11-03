@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Không gian studio: xem cuộc tư vấn của Linh, đối chiếu lịch tài nguyên và chuẩn bị booking chờ cọc.">
+  <title>Tư vấn &amp; xếp lịch · GradStudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="GradStudio — trang dịch vụ">Grad<em>Studio</em></a>
+      <div class="account"><span class="avatar" aria-hidden="true">T</span><span>Thảo · Studio</span></div>
+      <nav class="site-nav" aria-label="Điều hướng studio"><a href="scheduling.html" aria-current="page">Hội thoại</a><a href="appointment.html">Booking của Linh</a></nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <div class="page-intro">
+      <p class="eyebrow">Không gian quản lý studio</p>
+      <h1>Tư vấn &amp; xếp lịch</h1>
+      <p class="muted">Từ một lời hẹn đến một buổi chụp được chuẩn bị chu đáo.</p>
+    </div>
+    <div class="admin-grid">
+      <aside class="card queue stack-lg" aria-labelledby="queue-title">
+        <div class="stack"><p class="eyebrow">Hội thoại</p><h2 class="panel-heading" id="queue-title">Khách của studio</h2></div>
+        <div class="contact contact-current stack">
+          <span class="avatar" aria-hidden="true">L</span>
+          <p><strong>Nguyễn Thùy Linh</strong><br><span class="muted">Tốt nghiệp có makeup · 24/10</span></p>
+          <p class="badge badge-success">Đã thống nhất giờ</p>
+          <a class="text-link" href="#hoi-thoai">Xem hội thoại <span aria-hidden="true">↓</span></a>
+        </div>
+        <details>
+          <summary>4 hội thoại khác</summary>
+          <ul class="contact-list">
+            <li class="contact"><p><strong>Trần Minh Khoa</strong></p><p class="muted">Chụp chân dung CV mất bao lâu ạ?</p><span class="badge">Chưa trả lời</span></li>
+            <li class="contact"><p><strong>Hồ Gia Bảo · Lớp 12A3</strong></p><p class="muted">Lớp mình chốt 24/10 nha studio.</p><span class="badge badge-success">Đã xác nhận</span></li>
+            <li class="contact"><p><strong>Lê Ngọc Hân</strong></p><p class="muted">Gói gia đình 4 người giá sao ạ?</p><span class="badge">Chưa trả lời</span></li>
+            <li class="contact"><p><strong>Phạm Hoàng Anh</strong></p><p class="muted">Cảm ơn studio, ảnh đẹp lắm!</p><span class="badge">Hoàn thành</span></li>
+          </ul>
+        </details>
+        <p class="muted">Đang xem cuộc tư vấn mẫu của Linh.</p>
+      </aside>
+      <aside class="card resource-panel stack-lg" aria-labelledby="resource-title">
+        <div class="stack"><p class="eyebrow">Lịch tài nguyên</p><h2 class="panel-heading" id="resource-title">Thứ Bảy, 24/10</h2><p class="muted"><time datetime="2026-10-24">Ngày 24 tháng 10 năm 2026</time></p></div>
+        <div class="notice notice-warning stack"><p><strong>09:00 · Trùng lịch makeup</strong></p><p>Mai đã có lịch 08:00–12:00. Yêu cầu ban đầu không đủ nhân sự.</p></div>
+        <table class="resource-table">
+          <caption>Phương án đã thống nhất</caption>
+          <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Giờ dự kiến</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Makeup · Mai</th><td>13:00–14:00</td></tr>
+            <tr><th scope="row">Thợ chụp · Tuấn</th><td>14:00–16:00</td></tr>
+            <tr><th scope="row">Phòng B</th><td>14:00–16:00</td></tr>
+          </tbody>
+        </table>
+        <p class="notice notice-success">14:00 · Đủ thợ chụp, makeup và phòng trong dữ liệu mẫu.</p>
+        <details>
+          <summary>Các giờ đã cân nhắc</summary>
+          <ul class="slot-list"><li><strong>24/10 · 15:00</strong><br>Makeup 14:00–15:00; chụp 15:00–17:00.</li><li><strong>25/10 · 09:00</strong><br>Ngày khác, đủ nhân sự.</li></ul>
+          <p class="muted">Linh đã chọn chụp lúc 14:00 ngày 24/10.</p>
+        </details>
+        <p class="muted">Tài nguyên chỉ được giữ chính thức sau khi cọc thành công và kiểm tra lại lịch.</p>
+      </aside>
+      <section class="conversation stack-lg" id="hoi-thoai" aria-labelledby="conversation-title">
+        <div class="card stack-lg">
+          <header class="card-title stack"><p class="eyebrow">Tốt nghiệp cá nhân</p><h2 class="panel-heading" id="conversation-title">Nguyễn Thùy Linh</h2><p class="muted">linh.nguyen@example.com</p><p class="badge badge-success">Khách đã đồng ý 14:00</p></header>
+          <ol class="messages" aria-label="Cuộc trao đổi chốt giờ">
+            <li class="message"><small>Linh · 17:20</small><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p></li>
+            <li class="message message-self"><small>Thảo · 17:21</small><p>Để mình kiểm tra lịch cho bạn nhé.</p></li>
+            <li class="message message-self"><small>Thảo · 17:23</small><p>Mai đã kín lịch makeup buổi sáng. Studio đề xuất makeup 13:00–14:00, chụp với Tuấn tại Phòng B 14:00–16:00 ngày 24/10. Bạn chốt giờ này nhé?</p></li>
+            <li class="message"><small>Linh · 17:25</small><p>Dạ em chốt lịch 14:00 ạ.</p></li>
+          </ol>
+          <p class="notice notice-success">Đã có xác nhận của Linh. Có thể tạo booking chờ cọc 30%.</p>
+          <a class="text-link" href="#booking">Kiểm tra thông tin booking <span aria-hidden="true">↓</span></a>
+        </div>
+        <form class="card booking-form stack-lg" id="booking" action="appointment.html" method="get" aria-labelledby="booking-title">
+          <div class="stack"><p class="eyebrow">Booking mới · GS-1024</p><h3 id="booking-title">Chụp ảnh tốt nghiệp</h3><p>Thông tin mẫu đã được thống nhất với khách. Booking liên kết với cuộc tư vấn của Linh.</p></div>
+          <fieldset class="form-grid">
+            <legend>Thông tin buổi chụp</legend>
+            <div class="field field-wide"><label for="customer">Khách hàng</label><input id="customer" type="text" value="Nguyễn Thùy Linh" readonly></div>
+            <div class="field field-wide"><label for="session-type">Loại buổi chụp</label><input id="session-type" type="text" value="Tốt nghiệp cá nhân" readonly></div>
+            <div class="field field-wide"><label for="package">Gói dịch vụ</label><textarea id="package" rows="3" readonly>Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh</textarea></div>
+            <div class="field"><label for="shoot-date">Ngày chụp</label><input id="shoot-date" type="text" value="24/10/2026" readonly></div>
+            <div class="field"><label for="shoot-time">Giờ bắt đầu chụp</label><input id="shoot-time" type="text" value="14:00" readonly></div>
+          </fieldset>
+          <fieldset>
+            <legend>Dịch vụ đi kèm</legend>
+            <label class="check-label" for="makeup"><input id="makeup" type="checkbox" checked disabled>Makeup · 13:00–14:00 với Mai</label>
+            <p class="muted">Makeup bắt đầu trước giờ chụp một tiếng.</p>
+          </fieldset>
+          <div class="field"><label for="price">Giá đã chốt</label><input id="price" type="text" value="1.800.000đ" readonly></div>
+          <div class="form-footer"><p>Booking sẽ ở trạng thái <strong>Chờ cọc 30%</strong>. Khách xem lại lịch và khoản cọc <strong>540.000đ</strong> ở bước tiếp theo.</p><button class="button button-full" type="submit">Tạo booking · Xem lịch của Linh <span aria-hidden="true">→</span></button><p class="muted">Bản mẫu: mở booking có sẵn, chưa lưu dữ liệu.</p></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><p class="brand">Grad<em>Studio</em></p><p class="muted">Bản mẫu PA#2 · Dữ liệu minh họa</p></div>
+      <nav class="flow-nav" aria-label="Ba màn của luồng đặt lịch"><a href="index.html">1. Dịch vụ</a><a href="scheduling.html" aria-current="step">2. Studio</a><a href="appointment.html">3. Lịch chụp</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
