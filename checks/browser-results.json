@@ -1,0 +1,1453 @@
+{
+  "checkedAt": "2026-11-04T01:11:12.339691+07:00",
+  "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
+  "pages": [
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "level": 2,
+          "text": "GradStudio"
+        },
+        {
+          "level": 2,
+          "text": "Chọn buổi chụp của bạn"
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung / CV"
+        },
+        {
+          "level": 2,
+          "text": "Lịch rõ ràng, an tâm chuẩn bị"
+        },
+        {
+          "level": 3,
+          "text": "Chia sẻ mong muốn"
+        },
+        {
+          "level": 3,
+          "text": "Cùng chốt lịch phù hợp"
+        },
+        {
+          "level": 3,
+          "text": "Đặt cọc để giữ lịch"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Dịch vụ & tư vấn · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "index.html",
+        "appointment.html",
+        "#goi-chup",
+        "#tu-van",
+        "scheduling.html",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "element": "a.button",
+          "text": "Xem gói chụp ↓",
+          "height": 50
+        },
+        {
+          "element": "a.button button-secondary",
+          "text": "Chat với studio",
+          "height": 50
+        },
+        {
+          "element": "a.button button-full",
+          "text": "Xem studio xử lý yêu cầu →",
+          "height": 50
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem cuộc tư vấn mẫu ↗",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Tư vấn gói này ↗",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem cuộc tư vấn mẫu ↗",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "index",
+      "width": 360,
+      "invalidTargets": [],
+      "labelFocus": [],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "level": 2,
+          "text": "GradStudio"
+        },
+        {
+          "level": 2,
+          "text": "Chọn buổi chụp của bạn"
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung / CV"
+        },
+        {
+          "level": 2,
+          "text": "Lịch rõ ràng, an tâm chuẩn bị"
+        },
+        {
+          "level": 3,
+          "text": "Chia sẻ mong muốn"
+        },
+        {
+          "level": 3,
+          "text": "Cùng chốt lịch phù hợp"
+        },
+        {
+          "level": 3,
+          "text": "Đặt cọc để giữ lịch"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Dịch vụ & tư vấn · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "index.html",
+        "appointment.html",
+        "#goi-chup",
+        "#tu-van",
+        "scheduling.html",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "element": "a.button",
+          "text": "Xem gói chụp ↓",
+          "height": 50
+        },
+        {
+          "element": "a.button button-secondary",
+          "text": "Chat với studio",
+          "height": 50
+        },
+        {
+          "element": "a.button button-full",
+          "text": "Xem studio xử lý yêu cầu →",
+          "height": 50
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem cuộc tư vấn mẫu ↗",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Tư vấn gói này ↗",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem cuộc tư vấn mẫu ↗",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "index",
+      "width": 768,
+      "invalidTargets": [],
+      "labelFocus": [],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "level": 2,
+          "text": "GradStudio"
+        },
+        {
+          "level": 2,
+          "text": "Chọn buổi chụp của bạn"
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung / CV"
+        },
+        {
+          "level": 2,
+          "text": "Lịch rõ ràng, an tâm chuẩn bị"
+        },
+        {
+          "level": 3,
+          "text": "Chia sẻ mong muốn"
+        },
+        {
+          "level": 3,
+          "text": "Cùng chốt lịch phù hợp"
+        },
+        {
+          "level": 3,
+          "text": "Đặt cọc để giữ lịch"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Dịch vụ & tư vấn · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "index.html",
+        "appointment.html",
+        "#goi-chup",
+        "#tu-van",
+        "scheduling.html",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "element": "a.button",
+          "text": "Xem gói chụp ↓",
+          "height": 50
+        },
+        {
+          "element": "a.button button-secondary",
+          "text": "Chat với studio",
+          "height": 50
+        },
+        {
+          "element": "a.button button-full",
+          "text": "Xem studio xử lý yêu cầu →",
+          "height": 50
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem cuộc tư vấn mẫu ↗",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Tư vấn gói này ↗",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem cuộc tư vấn mẫu ↗",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "index",
+      "width": 1280,
+      "invalidTargets": [],
+      "labelFocus": [],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tư vấn & xếp lịch"
+        },
+        {
+          "level": 2,
+          "text": "Khách của studio"
+        },
+        {
+          "level": 2,
+          "text": "Thứ Bảy, 24/10"
+        },
+        {
+          "level": 2,
+          "text": "Nguyễn Thùy Linh"
+        },
+        {
+          "level": 3,
+          "text": "Chụp ảnh tốt nghiệp"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Tư vấn & xếp lịch · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "scheduling.html",
+        "appointment.html",
+        "#hoi-thoai",
+        "#booking",
+        "appointment.html",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Hội thoại",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Booking của Linh",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem hội thoại ↓",
+          "height": 44
+        },
+        {
+          "element": "summary.",
+          "text": "4 hội thoại khác",
+          "height": 50.390625
+        },
+        {
+          "element": "summary.",
+          "text": "Các giờ đã cân nhắc",
+          "height": 50.390625
+        },
+        {
+          "element": "a.text-link",
+          "text": "Kiểm tra thông tin booking ↓",
+          "height": 44
+        },
+        {
+          "element": "input#customer.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#session-type.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "textarea#package.",
+          "text": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
+          "height": 105.171875
+        },
+        {
+          "element": "input#shoot-date.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#shoot-time.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#price.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Tạo booking · Xem lịch của Linh →",
+          "height": 74
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "scheduling",
+      "width": 360,
+      "invalidTargets": [],
+      "labelFocus": [
+        {
+          "id": "customer",
+          "focused": true
+        },
+        {
+          "id": "session-type",
+          "focused": true
+        },
+        {
+          "id": "package",
+          "focused": true
+        },
+        {
+          "id": "shoot-date",
+          "focused": true
+        },
+        {
+          "id": "shoot-time",
+          "focused": true
+        },
+        {
+          "id": "price",
+          "focused": true
+        }
+      ],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tư vấn & xếp lịch"
+        },
+        {
+          "level": 2,
+          "text": "Khách của studio"
+        },
+        {
+          "level": 2,
+          "text": "Thứ Bảy, 24/10"
+        },
+        {
+          "level": 2,
+          "text": "Nguyễn Thùy Linh"
+        },
+        {
+          "level": 3,
+          "text": "Chụp ảnh tốt nghiệp"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Tư vấn & xếp lịch · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "scheduling.html",
+        "appointment.html",
+        "#hoi-thoai",
+        "#booking",
+        "appointment.html",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Hội thoại",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Booking của Linh",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem hội thoại ↓",
+          "height": 44
+        },
+        {
+          "element": "summary.",
+          "text": "4 hội thoại khác",
+          "height": 50.390625
+        },
+        {
+          "element": "summary.",
+          "text": "Các giờ đã cân nhắc",
+          "height": 50.390625
+        },
+        {
+          "element": "a.text-link",
+          "text": "Kiểm tra thông tin booking ↓",
+          "height": 44
+        },
+        {
+          "element": "input#customer.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#session-type.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "textarea#package.",
+          "text": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
+          "height": 105.171875
+        },
+        {
+          "element": "input#shoot-date.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#shoot-time.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#price.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Tạo booking · Xem lịch của Linh →",
+          "height": 50
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "scheduling",
+      "width": 768,
+      "invalidTargets": [],
+      "labelFocus": [
+        {
+          "id": "customer",
+          "focused": true
+        },
+        {
+          "id": "session-type",
+          "focused": true
+        },
+        {
+          "id": "package",
+          "focused": true
+        },
+        {
+          "id": "shoot-date",
+          "focused": true
+        },
+        {
+          "id": "shoot-time",
+          "focused": true
+        },
+        {
+          "id": "price",
+          "focused": true
+        }
+      ],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tư vấn & xếp lịch"
+        },
+        {
+          "level": 2,
+          "text": "Khách của studio"
+        },
+        {
+          "level": 2,
+          "text": "Thứ Bảy, 24/10"
+        },
+        {
+          "level": 2,
+          "text": "Nguyễn Thùy Linh"
+        },
+        {
+          "level": 3,
+          "text": "Chụp ảnh tốt nghiệp"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Tư vấn & xếp lịch · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "scheduling.html",
+        "appointment.html",
+        "#hoi-thoai",
+        "#booking",
+        "appointment.html",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Hội thoại",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Booking của Linh",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem hội thoại ↓",
+          "height": 44
+        },
+        {
+          "element": "summary.",
+          "text": "4 hội thoại khác",
+          "height": 50.390625
+        },
+        {
+          "element": "summary.",
+          "text": "Các giờ đã cân nhắc",
+          "height": 50.390625
+        },
+        {
+          "element": "a.text-link",
+          "text": "Kiểm tra thông tin booking ↓",
+          "height": 44
+        },
+        {
+          "element": "input#customer.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#session-type.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "textarea#package.",
+          "text": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
+          "height": 105.171875
+        },
+        {
+          "element": "input#shoot-date.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#shoot-time.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "input#price.",
+          "text": "",
+          "height": 52.390625
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Tạo booking · Xem lịch của Linh →",
+          "height": 50
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "scheduling",
+      "width": 1280,
+      "invalidTargets": [],
+      "labelFocus": [
+        {
+          "id": "customer",
+          "focused": true
+        },
+        {
+          "id": "session-type",
+          "focused": true
+        },
+        {
+          "id": "package",
+          "focused": true
+        },
+        {
+          "id": "shoot-date",
+          "focused": true
+        },
+        {
+          "id": "shoot-time",
+          "focused": true
+        },
+        {
+          "id": "price",
+          "focused": true
+        }
+      ],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Tháng 10, 2026"
+        },
+        {
+          "level": 3,
+          "text": "09:00 · Không còn trống"
+        },
+        {
+          "level": 3,
+          "text": "13:00–14:00"
+        },
+        {
+          "level": 3,
+          "text": "14:00–16:00"
+        },
+        {
+          "level": 2,
+          "text": "Chụp ảnh tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Thông tin khoản cọc"
+        },
+        {
+          "level": 2,
+          "text": "Hẹn bạn tại studio"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Lịch chụp của tôi · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "index.html",
+        "appointment.html",
+        "scheduling.html#hoi-thoai",
+        "index.html",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem lại cuộc trao đổi với studio ↗",
+          "height": 44
+        },
+        {
+          "element": "summary.",
+          "text": "Thanh toán cọc 30%",
+          "height": 52.390625
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Thanh toán trực tuyến · Chưa mở",
+          "height": 74
+        },
+        {
+          "element": "a.text-link",
+          "text": "← Quay lại dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "appointment",
+      "width": 360,
+      "invalidTargets": [],
+      "labelFocus": [],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Tháng 10, 2026"
+        },
+        {
+          "level": 3,
+          "text": "09:00 · Không còn trống"
+        },
+        {
+          "level": 3,
+          "text": "13:00–14:00"
+        },
+        {
+          "level": 3,
+          "text": "14:00–16:00"
+        },
+        {
+          "level": 2,
+          "text": "Chụp ảnh tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Thông tin khoản cọc"
+        },
+        {
+          "level": 2,
+          "text": "Hẹn bạn tại studio"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Lịch chụp của tôi · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "index.html",
+        "appointment.html",
+        "scheduling.html#hoi-thoai",
+        "index.html",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem lại cuộc trao đổi với studio ↗",
+          "height": 44
+        },
+        {
+          "element": "summary.",
+          "text": "Thanh toán cọc 30%",
+          "height": 52.390625
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Thanh toán trực tuyến · Chưa mở",
+          "height": 74
+        },
+        {
+          "element": "a.text-link",
+          "text": "← Quay lại dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "appointment",
+      "width": 768,
+      "invalidTargets": [],
+      "labelFocus": [],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "horizontalScroll": false,
+      "pastRightEdge": [],
+      "pastLeftEdge": [],
+      "undersizedTargets": [],
+      "smallText": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Tháng 10, 2026"
+        },
+        {
+          "level": 3,
+          "text": "09:00 · Không còn trống"
+        },
+        {
+          "level": 3,
+          "text": "13:00–14:00"
+        },
+        {
+          "level": 3,
+          "text": "14:00–16:00"
+        },
+        {
+          "level": 2,
+          "text": "Chụp ảnh tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Thông tin khoản cọc"
+        },
+        {
+          "level": 2,
+          "text": "Hẹn bạn tại studio"
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 2,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledInputs": [],
+      "brokenImages": [],
+      "imagesWithoutAlt": [],
+      "scripts": 0,
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Lịch chụp của tôi · GradStudio",
+      "targets": [
+        "#main",
+        "index.html",
+        "index.html",
+        "appointment.html",
+        "scheduling.html#hoi-thoai",
+        "index.html",
+        "index.html",
+        "scheduling.html",
+        "appointment.html"
+      ],
+      "controls": [
+        {
+          "element": "a.skip-link",
+          "text": "Đến nội dung chính",
+          "height": 44
+        },
+        {
+          "element": "a.brand",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "element": "a.text-link",
+          "text": "Xem lại cuộc trao đổi với studio ↗",
+          "height": 44
+        },
+        {
+          "element": "summary.",
+          "text": "Thanh toán cọc 30%",
+          "height": 52.390625
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Thanh toán trực tuyến · Chưa mở",
+          "height": 50
+        },
+        {
+          "element": "a.text-link",
+          "text": "← Quay lại dịch vụ",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "1. Dịch vụ",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "2. Studio",
+          "height": 44.390625
+        },
+        {
+          "element": "a.",
+          "text": "3. Lịch chụp",
+          "height": 44.390625
+        }
+      ],
+      "overflowMasking": [],
+      "page": "appointment",
+      "width": 1280,
+      "invalidTargets": [],
+      "labelFocus": [],
+      "expandedDetails": {
+        "horizontalScroll": false,
+        "pastRightEdge": [],
+        "undersizedTargets": [],
+        "smallText": []
+      }
+    }
+  ],
+  "flow": [
+    {
+      "width": 360,
+      "indexToScheduling": true,
+      "formToAppointment": true,
+      "nativePaymentDisclosure": true
+    },
+    {
+      "width": 768,
+      "indexToScheduling": true,
+      "formToAppointment": true,
+      "nativePaymentDisclosure": true
+    },
+    {
+      "width": 1280,
+      "indexToScheduling": true,
+      "formToAppointment": true,
+      "nativePaymentDisclosure": true
+    }
+  ],
+  "failures": [],
+  "browser": "156.0.8078.80",
+  "sha256": {
+    "index.html": "3d1fcdd5c9deb788b69b74647214414726b44fcd79275db7ecd9e42bd5ae19fe",
+    "scheduling.html": "085b848e2cb476d14ade9df2c6fa9565cbb225c441d50d6047d52f41b64d92a6",
+    "appointment.html": "32f71ff5d68374ca0b951d1ca74e6d1706a468a263294811765d0b9323cce322",
+    "styles.css": "78c526d0913029af174e77fd1adea0827dcd872f92291fac77e342ff69d54a04"
+  }
+}

@@ -1,0 +1,2274 @@
+[
+  {
+    "role": "RootWebArea",
+    "name": "Tư vấn & xếp lịch · GradStudio",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "focused",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "link",
+    "name": "Đến nội dung chính",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html#main"
+        }
+      }
+    ]
+  },
+  {
+    "role": "banner",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "main",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "contentinfo",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đến nội dung chính",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "GradStudio — trang dịch vụ",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Thảo · Studio",
+    "properties": []
+  },
+  {
+    "role": "navigation",
+    "name": "Điều hướng studio",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Tư vấn & xếp lịch",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "complementary",
+    "name": "Khách của studio",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 44,
+              "idref": "queue-title",
+              "text": "Khách của studio"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "complementary",
+    "name": "Thứ Bảy, 24/10",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 85,
+              "idref": "resource-title",
+              "text": "Thứ Bảy, 24/10"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "region",
+    "name": "Nguyễn Thùy Linh",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 128,
+              "idref": "conversation-title",
+              "text": "Nguyễn Thùy Linh"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "navigation",
+    "name": "Ba màn của luồng đặt lịch",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đến nội dung chính",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Grad",
+    "properties": []
+  },
+  {
+    "role": "emphasis",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thảo · Studio",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "Hội thoại",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "link",
+    "name": "Booking của Linh",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/appointment.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "KHÔNG GIAN QUẢN LÝ STUDIO",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tư vấn & xếp lịch",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Từ một lời hẹn đến một buổi chụp được chuẩn bị chu đáo.",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Khách của studio",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "Xem hội thoại",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html#hoi-thoai"
+        }
+      }
+    ]
+  },
+  {
+    "role": "group",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Thứ Bảy, 24/10",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "table",
+    "name": "Phương án đã thống nhất",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 93,
+              "text": "Phương án đã thống nhất"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "group",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "sectionheader",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "list",
+    "name": "Cuộc trao đổi chốt giờ",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "Kiểm tra thông tin booking",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html#booking"
+        }
+      }
+    ]
+  },
+  {
+    "role": "form",
+    "name": "Chụp ảnh tốt nghiệp",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 149,
+              "idref": "booking-title",
+              "text": "Chụp ảnh tốt nghiệp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Grad",
+    "properties": []
+  },
+  {
+    "role": "emphasis",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Bản mẫu PA#2 · Dữ liệu minh họa",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "1. Dịch vụ",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "link",
+    "name": "2. Studio",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "link",
+    "name": "3. Lịch chụp",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/appointment.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Grad",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Studio",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hội thoại",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Booking của Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "KHÔNG GIAN QUẢN LÝ STUDIO",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tư vấn & xếp lịch",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Từ một lời hẹn đến một buổi chụp được ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chuẩn bị chu đáo.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "HỘI THOẠI",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khách của studio",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "LineBreak",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tốt nghiệp có makeup · 24/10",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đã thống nhất giờ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Xem hội thoại",
+    "properties": []
+  },
+  {
+    "role": "DisclosureTriangle",
+    "name": "4 hội thoại khác",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "expanded",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Đang xem cuộc tư vấn mẫu của Linh.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "LỊCH TÀI NGUYÊN",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thứ Bảy, 24/10",
+    "properties": []
+  },
+  {
+    "role": "time",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mai đã có lịch 08:00–12:00. Yêu cầu ban đầu không đủ nhân sự.",
+    "properties": []
+  },
+  {
+    "role": "caption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "rowgroup",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "row",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "row",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "row",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "14:00 · Đủ thợ chụp, makeup và phòng trong dữ liệu mẫu.",
+    "properties": []
+  },
+  {
+    "role": "DisclosureTriangle",
+    "name": "Các giờ đã cân nhắc",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "expanded",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Tài nguyên chỉ được giữ chính thức sau khi cọc thành công và kiểm tra lại lịch.",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Nguyễn Thùy Linh",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Đã có xác nhận của Linh. Có thể tạo booking chờ cọc 30%.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Kiểm tra thông tin booking",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Chụp ảnh tốt nghiệp",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 3
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "group",
+    "name": "Thông tin buổi chụp",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 152,
+              "text": "Thông tin buổi chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "group",
+    "name": "Dịch vụ đi kèm",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 169,
+              "text": "Dịch vụ đi kèm"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Giá đã chốt",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 174,
+              "text": "Giá đã chốt"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "button",
+    "name": "Tạo booking · Xem lịch của Linh",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Grad",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Studio",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Bản mẫu PA#2 · Dữ liệu minh họa",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "1. Dịch vụ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "2. Studio",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "3. Lịch chụp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Studio",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hội thoại",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Booking của Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "HỘI THOẠI",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khách của studio",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt nghiệp có makeup · 24/10",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã thống nhất giờ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Xem hội thoại",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "4 hội thoại khác",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đang xem cuộc tư vấn mẫu của Linh.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "LỊCH TÀI NGUYÊN",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thứ Bảy, 24/10",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Ngày 24 tháng 10 năm 2026",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "09:00 · Trùng lịch makeup",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mai đã có lịch 08:00–12:00. Yêu ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "cầu ban đầu không đủ nhân sự.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Phương án đã thống nhất",
+    "properties": []
+  },
+  {
+    "role": "row",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "rowheader",
+    "name": "Makeup · Mai",
+    "properties": [
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "role": "cell",
+    "name": "13:00–14:00",
+    "properties": []
+  },
+  {
+    "role": "rowheader",
+    "name": "Thợ chụp · Tuấn",
+    "properties": [
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "role": "cell",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "rowheader",
+    "name": "Phòng B",
+    "properties": [
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "role": "cell",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00 · Đủ thợ chụp, makeup và ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "phòng trong dữ liệu mẫu.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Các giờ đã cân nhắc",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tài nguyên chỉ được giữ chính thức sau ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "khi cọc thành công và kiểm tra lại lịch.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "TỐT NGHIỆP CÁ NHÂN",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "linh.nguyen@example.com",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khách đã đồng ý 14:00",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã có xác nhận của Linh. Có thể ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "tạo booking chờ cọc 30%.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Kiểm tra thông tin booking",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "BOOKING MỚI · GS-1024",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chụp ảnh tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thông tin mẫu đã được thống nhất với khách. Booking liên kết với cuộc tư vấn của Linh.",
+    "properties": []
+  },
+  {
+    "role": "Legend",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Khách hàng",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 154,
+              "text": "Khách hàng"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Loại buổi chụp",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 157,
+              "text": "Loại buổi chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Gói dịch vụ",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 160,
+              "text": "Gói dịch vụ"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Ngày chụp",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 163,
+              "text": "Ngày chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Giờ bắt đầu chụp",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 166,
+              "text": "Giờ bắt đầu chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "Legend",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "checkbox",
+    "name": "Makeup · 13:00–14:00 với Mai",
+    "properties": [
+      {
+        "name": "disabled",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "checked",
+        "value": {
+          "type": "tristate",
+          "value": "true"
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 170,
+              "text": "Makeup · 13:00–14:00 với Mai"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Giá đã chốt",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Booking sẽ ở trạng thái ",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": ". Khách xem lại lịch và khoản cọc ",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " ở bước tiếp theo.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tạo booking · Xem lịch của Linh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Bản mẫu: mở booking có sẵn, chưa lưu dữ liệu.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Studio",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "1. Dịch vụ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "2. Studio",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "3. Lịch chụp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "4 hội thoại khác",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngày 24 tháng 10 năm 2026",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "09:00 · Trùng lịch makeup",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phương án đã thống nhất",
+    "properties": []
+  },
+  {
+    "role": "columnheader",
+    "name": "Tài nguyên",
+    "properties": [
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "role": "columnheader",
+    "name": "Giờ dự kiến",
+    "properties": [
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Makeup · Mai",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "13:00–14:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thợ chụp · Tuấn",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Phòng B",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Các giờ đã cân nhắc",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "TỐT NGHIỆP CÁ NHÂN",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "linh.nguyen@example.com",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khách đã đồng ý 14:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh · 17:20",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thảo · 17:21",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Để mình kiểm tra lịch cho bạn nhé.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thảo · 17:23",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mai đã kín lịch makeup buổi sáng. Studio đề xuất makeup 13:00–14:00, chụp với Tuấn tại Phòng B 14:00–16:00 ngày 24/10. Bạn chốt giờ này nhé?",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh · 17:25",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dạ em chốt lịch 14:00 ạ.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "BOOKING MỚI · GS-1024",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chụp ảnh tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thông tin mẫu đã được thống nhất với ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "khách. Booking liên kết với cuộc tư vấn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "của Linh.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thông tin buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khách hàng",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Loại buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói dịch vụ",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Ngày chụp",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Giờ bắt đầu chụp",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dịch vụ đi kèm",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Makeup bắt đầu trước giờ chụp một tiếng.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Giá đã chốt",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "1.800.000đ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Booking sẽ ở trạng thái ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": ". ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khách xem lại lịch và khoản cọc ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "540.000đ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " ở bước tiếp theo.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tạo booking · Xem lịch của ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Bản mẫu: mở booking có sẵn, chưa lưu ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "dữ liệu.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tài nguyên",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Giờ dự kiến",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Makeup · Mai",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:00–14:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thợ chụp · Tuấn",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phòng B",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh · 17:20",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói tốt nghiệp có makeup còn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "lịch 24/10 lúc 09:00 không?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thảo · 17:21",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Để mình kiểm tra lịch cho bạn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "nhé.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thảo · 17:23",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mai đã kín lịch makeup buổi ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "sáng. Studio đề xuất makeup ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:00–14:00, chụp với Tuấn tại ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phòng B 14:00–16:00 ngày ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "24/10. Bạn chốt giờ này nhé?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh · 17:25",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dạ em chốt lịch 14:00 ạ.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thông tin buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khách hàng",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Loại buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tốt nghiệp cá nhân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói dịch vụ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngày chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "24/10/2026",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Giờ bắt đầu chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "14:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dịch vụ đi kèm",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Makeup bắt đầu trước giờ chụp một ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "tiếng.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "1.800.000đ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "540.000đ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tài nguyên",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Giờ dự kiến",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt nghiệp cá nhân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói Tốt nghiệp Premium · 2 giờ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chụp · 30 ảnh chỉnh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "24/10/2026",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00",
+    "properties": []
+  }
+]

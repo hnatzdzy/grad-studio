@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-11-04T01:08:47.869011+07:00",
+  "file": "index.html",
+  "sha256": "2e41c89ee68154b47a8d686be433912e20463e42418977f047835b3fbf0bf4e1",
+  "attempts": [
+    {
+      "endpoint": "https://validator.w3.org/nu/?out=json",
+      "status": 403,
+      "responseSha256": "0135a1b20827a6427775212db2ae26c32a228ee47413d558bcad7384b637cd91",
+      "summary": "Cloudflare challenge: Just a moment; no validation result"
+    },
+    {
+      "endpoint": "https://validator.nu/?out=json",
+      "status": 200,
+      "responseSha256": "fc0962c8fe59c5832f0d6d379711cadccee818a45d67266f696b88890befdfa9",
+      "summary": "Nu mirror 22.3.8 returned HTML success; superseded by current official local Nu checks"
+    }
+  ]
+}

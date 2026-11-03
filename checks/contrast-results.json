@@ -1,0 +1,145 @@
+{
+  "method": "WCAG sRGB luminance contrast, threshold 4.5:1 for every text pair (including large headings). Hero bound blends the brightest possible photo pixel (white) with the minimum overlay opacity 0.76 and rgb(30,23,17), rounded upward to #544f4a. All other backgrounds are solid.",
+  "pairs": [
+    {
+      "foreground": "#30261e",
+      "background": "#faf7f2",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 13.82,
+      "pass": true
+    },
+    {
+      "foreground": "#6d6054",
+      "background": "#faf7f2",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 5.69,
+      "pass": true
+    },
+    {
+      "foreground": "#83551f",
+      "background": "#faf7f2",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 5.98,
+      "pass": true
+    },
+    {
+      "foreground": "#614016",
+      "background": "#faf7f2",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 8.72,
+      "pass": true
+    },
+    {
+      "foreground": "#30261e",
+      "background": "#fffdfa",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 14.55,
+      "pass": true
+    },
+    {
+      "foreground": "#6d6054",
+      "background": "#fffdfa",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 5.99,
+      "pass": true
+    },
+    {
+      "foreground": "#83551f",
+      "background": "#fffdfa",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 6.3,
+      "pass": true
+    },
+    {
+      "foreground": "#614016",
+      "background": "#fffdfa",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 9.18,
+      "pass": true
+    },
+    {
+      "foreground": "#30261e",
+      "background": "#f0e7db",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 12.07,
+      "pass": true
+    },
+    {
+      "foreground": "#6d6054",
+      "background": "#f0e7db",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 4.97,
+      "pass": true
+    },
+    {
+      "foreground": "#83551f",
+      "background": "#f0e7db",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 5.22,
+      "pass": true
+    },
+    {
+      "foreground": "#614016",
+      "background": "#f0e7db",
+      "use": "body, labels, links, or disabled controls",
+      "ratio": 7.62,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#83551f",
+      "use": "primary button and sent message",
+      "ratio": 6.39,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#614016",
+      "use": "hovered primary button",
+      "ratio": 9.32,
+      "pass": true
+    },
+    {
+      "foreground": "#365b3c",
+      "background": "#e9efdf",
+      "use": "success notice",
+      "ratio": 6.58,
+      "pass": true
+    },
+    {
+      "foreground": "#963c2c",
+      "background": "#faeee8",
+      "use": "conflict notice",
+      "ratio": 6.2,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#30261e",
+      "use": "selected day and flow step",
+      "ratio": 14.77,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#403121",
+      "use": "hero secondary button hover",
+      "ratio": 12.51,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#544f4a",
+      "use": "hero white text, conservative bound",
+      "ratio": 8.09,
+      "pass": true
+    },
+    {
+      "foreground": "#e6bc7c",
+      "background": "#544f4a",
+      "use": "hero gold text, conservative bound",
+      "ratio": 4.57,
+      "pass": true
+    }
+  ]
+}

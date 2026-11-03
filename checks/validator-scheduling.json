@@ -1,0 +1,17 @@
+{
+  "file": "scheduling.html",
+  "checkedAt": "2026-11-04T01:12:09.390564+07:00",
+  "method": "multipart/form-data file upload",
+  "sha256": "085b848e2cb476d14ade9df2c6fa9565cbb225c441d50d6047d52f41b64d92a6",
+  "attempts": [
+    {
+      "endpoint": "http://127.0.0.1:8888/?out=json",
+      "status": 200,
+      "body": "{\"url\":\"scheduling.html\",\"version\":\"26.11.3 (93ef029)\",\"messages\":[]}\n"
+    }
+  ],
+  "validatorEndpoint": "http://127.0.0.1:8888/?out=json",
+  "messages": [],
+  "errors": 0,
+  "warnings": 0
+}

@@ -1,0 +1,17 @@
+{
+  "file": "appointment.html",
+  "checkedAt": "2026-11-04T01:12:09.604794+07:00",
+  "method": "multipart/form-data file upload",
+  "sha256": "32f71ff5d68374ca0b951d1ca74e6d1706a468a263294811765d0b9323cce322",
+  "attempts": [
+    {
+      "endpoint": "http://127.0.0.1:8888/?out=json",
+      "status": 200,
+      "body": "{\"url\":\"appointment.html\",\"version\":\"26.11.3 (93ef029)\",\"messages\":[]}\n"
+    }
+  ],
+  "validatorEndpoint": "http://127.0.0.1:8888/?out=json",
+  "messages": [],
+  "errors": 0,
+  "warnings": 0
+}

@@ -1,0 +1,17 @@
+{
+  "file": "index.html",
+  "checkedAt": "2026-11-04T01:12:07.951470+07:00",
+  "method": "multipart/form-data file upload",
+  "sha256": "3d1fcdd5c9deb788b69b74647214414726b44fcd79275db7ecd9e42bd5ae19fe",
+  "attempts": [
+    {
+      "endpoint": "http://127.0.0.1:8888/?out=json",
+      "status": 200,
+      "body": "{\"url\":\"index.html\",\"version\":\"26.11.3 (93ef029)\",\"messages\":[]}\n"
+    }
+  ],
+  "validatorEndpoint": "http://127.0.0.1:8888/?out=json",
+  "messages": [],
+  "errors": 0,
+  "warnings": 0
+}
