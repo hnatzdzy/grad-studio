@@ -24,3 +24,10 @@ Dates use Asia/Ho_Chi_Minh. Tool: OpenAI Codex in the existing local repository.
 - Changed: `scheduling.html` uses the already-agreed 14:00 state, preserves the 09:00 conflict and Linh's actual agreement, and submits a native GET form to `appointment.html`. Read-only sample fields avoid suggesting edits are saved. A semantic resource table replaces the dense timeline; other sample conversations remain available in a native details disclosure.
 - Rejected: the JavaScript state machine, auto-redirect and fixed-height nested scroll areas were intentionally not carried over; these are assistant implementation choices, not claimed user corrections.
 - Check at this point: source review confirms visible labels, native form action and no scripts. The booking stays pending deposit. Full browser checks follow the third page.
+
+## 04 — Screen 3: appointment and deposit (04/11/2026)
+
+- Tool/request: Codex; implement PA#1 customer's appointment screen in static HTML.
+- Changed: `appointment.html` preserves the week, crossed-out initial hour, separate makeup/shoot times, booking ID and cost breakdown. A native details control reveals deposit information. Payment is explicitly unavailable in this static milestone, and the booking never falsely becomes confirmed. The status counts are readable text; the decorative map is replaced by studio information.
+- Rejected: no student correction received so far. The simulated successful charge and fake directions link are excluded and will be listed in PROTOTYPE.md.
+- Check at this point: source review of totals and state consistency; all three flow destinations now exist. Starting browser and W3C checks next.
