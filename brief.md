@@ -26,3 +26,13 @@ m đọc trong folder PA1-gradstudio nhen. Cái này t có sửa lại sau nhữ
 Use the current corrected PA#1, plain CSS, spacing 4/8/12/16/24/32/48/64 px, mobile first, breakpoints 768/1100 px, no fixed content widths or runtime dependencies. Preserve the cream/brown identity and booking example. Show the admin screen after Linh agrees to 14:00, with the earlier conflict visible as context. Use relative file navigation and native HTML disclosures where useful. Follow the semantic and verification rules in `AGENTS.md`.
 
 The assistant asked whether the team had already chosen a CSS framework, and whether additional lecturer feedback or special Classroom template fields existed. Follow-up answers, if any, belong below verbatim, rather than being rewritten as part of the original brief.
+
+## User follow-up received during implementation, 04/11/2026 (verbatim)
+
+Answer about the CSS choice:
+
+> mình chưa, bạn thấy nào phù hợp thì làm
+
+Lecturer feedback supplied by the user:
+
+> Feedback:  90/100 (problem 17/20, scope 15/15, screens 30/35, explanations 14/15, AI-LOG 14/15). One customer, one date and one conflict run through all three screens — 09:00 clashes with the make-up artist, the studio offers 14:00, Linh sees the agreed times and the 540,000 đ deposit — and each screen description starts with what that person wants. Your AI log gives real reasons for what you rejected. The Screen 2 image shows the state *before* the admin picks 14:00, and the "Booking mới" form is cut off at the bottom, so the step that leads to Screen 3 (Linh agrees, the admin creates the booking) is not visible. Submit the screenshot of that moment. The labels inside the resource calendar are truncated and small; widen the blocks or add a legend. The package is "Gói Tốt nghiệp Premium" on Screen 2 but "Tốt nghiệp cá nhân" on Screen 3, and Screen 3 says the remaining 70% is paid on the shoot day while the proposal says after the shoot; keep the details consistent. Your Not building list is concrete. The building list, though — four roles, chat, conflict-checked scheduling of people and rooms, a real payment gateway in two instalments, email reminders and a photo gallery — is a great deal for three people in ten weeks; decide now which parts are the core. Screen 1 uses photos of real people; unless you have their permission, replace them with illustrations or licensed stock photos and say where they came from. You claimed 100: a gap of +10 — no adjustment, but it is the edge of the band.  If you have a question about the mark, reply to this email within a week and name the criterion and the file.  Nguyễn Huy Khánh
