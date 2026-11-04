@@ -36,3 +36,12 @@ Answer about the CSS choice:
 Lecturer feedback supplied by the user:
 
 > Feedback:  90/100 (problem 17/20, scope 15/15, screens 30/35, explanations 14/15, AI-LOG 14/15). One customer, one date and one conflict run through all three screens — 09:00 clashes with the make-up artist, the studio offers 14:00, Linh sees the agreed times and the 540,000 đ deposit — and each screen description starts with what that person wants. Your AI log gives real reasons for what you rejected. The Screen 2 image shows the state *before* the admin picks 14:00, and the "Booking mới" form is cut off at the bottom, so the step that leads to Screen 3 (Linh agrees, the admin creates the booking) is not visible. Submit the screenshot of that moment. The labels inside the resource calendar are truncated and small; widen the blocks or add a legend. The package is "Gói Tốt nghiệp Premium" on Screen 2 but "Tốt nghiệp cá nhân" on Screen 3, and Screen 3 says the remaining 70% is paid on the shoot day while the proposal says after the shoot; keep the details consistent. Your Not building list is concrete. The building list, though — four roles, chat, conflict-checked scheduling of people and rooms, a real payment gateway in two instalments, email reminders and a photo gallery — is a great deal for three people in ten weeks; decide now which parts are the core. Screen 1 uses photos of real people; unless you have their permission, replace them with illustrations or licensed stock photos and say where they came from. You claimed 100: a gap of +10 — no adjustment, but it is the edge of the band.  If you have a question about the mark, reply to this email within a week and name the criterion and the file.  Nguyễn Huy Khánh
+
+## User follow-up: continue and audit carefully (verbatim)
+
+> thực hiện tiếp cho t
+
+> tiếp tục thực hiện giúp t
+> mà sao có 94/100 á m, sai gì, nhớ check thật kĩ nhen
+
+The user also supplied the full current `AGENTS.md` instructions in the conversation, including the chosen plain-CSS stack, spacing scale, breakpoints and verification rules. This occurred after the initial implementation; it is not retroactively represented as the first prompt.

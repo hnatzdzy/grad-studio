@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://validator.w3.org/nu/",
+  "purpose": "user-requested follow-up audit",
+  "checkedAt": "2026-11-04T15:34:58.948794+07:00",
+  "status": 403,
+  "bodyPreview": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA"
+}
