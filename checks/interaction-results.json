@@ -1,0 +1,3208 @@
+{
+  "checkedAt": "2026-11-04T15:39:39.866052+07:00",
+  "mode": "file://; offline=True; JavaScript disabled; no content/style mutation",
+  "completed": true,
+  "pages": [
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lưu lại ngàyra trườngtheo cách của bạn",
+        "GradStudio",
+        "Chọn buổi chụp của bạn",
+        "Kỷ yếu lớp",
+        "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn",
+        "Chân dung / CV",
+        "Lịch rõ ràng, an tâm chuẩn bị",
+        "Chia sẻ mong muốn",
+        "Cùng chốt lịch phù hợp",
+        "Đặt cọc để giữ lịch"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "index",
+      "width": 360,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#goi-chup",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Lịch chụp của tôi"
+        },
+        {
+          "fg": "rgb(230, 188, 124)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 4.57,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Studio ảnh tốt nghiệp & chân dung"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 8.09,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Xem gói chụp ↓"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Cuộc tư vấn của Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Linh · 17:20"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một cột mốc, nhiều cách lưu giữ"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Kỷ yếu lớp"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 9.18,
+          "method": "computed solid background",
+          "sample": "Báo giá theo lớp"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Từ lời chào đến buổi chụp"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "1. Dịch vụ"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Tư vấn & xếp lịch",
+        "Khách của studio",
+        "Thứ Bảy, 24/10",
+        "Nguyễn Thùy Linh",
+        "Chụp ảnh tốt nghiệp"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "scheduling",
+      "width": 360,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "#booking",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "T"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Booking của Linh"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Không gian quản lý studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Khách của studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Nguyễn Thùy Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Tốt nghiệp có makeup · 24/10"
+        },
+        {
+          "fg": "rgb(54, 91, 60)",
+          "bg": "rgb(233, 239, 223)",
+          "ratio": 6.58,
+          "method": "computed solid background",
+          "sample": "Đã thống nhất giờ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Xem hội thoại ↓"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Đang xem cuộc tư vấn mẫu của Linh."
+        },
+        {
+          "fg": "rgb(150, 60, 44)",
+          "bg": "rgb(250, 238, 232)",
+          "ratio": 6.2,
+          "method": "computed solid background",
+          "sample": "09:00 · Trùng lịch makeup"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Để mình kiểm tra lịch cho bạn nhé."
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "2. Studio"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lịch chụp của tôi",
+        "Tháng 10, 2026",
+        "09:00 · Không còn trống",
+        "13:00–14:00",
+        "14:00–16:00",
+        "Chụp ảnh tốt nghiệp",
+        "Thông tin khoản cọc",
+        "Hẹn bạn tại studio"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "appointment",
+      "width": 360,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Dịch vụ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một ngày dành riêng cho bạn"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 8.72,
+          "method": "computed solid background",
+          "sample": "Tất cả · 1"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Tháng 10, 2026"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Tuần 43"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "T7"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Giờ đã thống nhất, lịch đang chờ cọc"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Giá gói"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Thanh toán cọc 30%"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        }
+      ],
+      "overlappingRegions": [],
+      "disabledPaymentHover": {
+        "before": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "after": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "stableAppearance": true
+      }
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lưu lại ngàyra trườngtheo cách của bạn",
+        "GradStudio",
+        "Chọn buổi chụp của bạn",
+        "Kỷ yếu lớp",
+        "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn",
+        "Chân dung / CV",
+        "Lịch rõ ràng, an tâm chuẩn bị",
+        "Chia sẻ mong muốn",
+        "Cùng chốt lịch phù hợp",
+        "Đặt cọc để giữ lịch"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "index",
+      "width": 768,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#goi-chup",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Lịch chụp của tôi"
+        },
+        {
+          "fg": "rgb(230, 188, 124)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 4.57,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Studio ảnh tốt nghiệp & chân dung"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 8.09,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Xem gói chụp ↓"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Cuộc tư vấn của Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Linh · 17:20"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một cột mốc, nhiều cách lưu giữ"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Kỷ yếu lớp"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 9.18,
+          "method": "computed solid background",
+          "sample": "Báo giá theo lớp"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Từ lời chào đến buổi chụp"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "1. Dịch vụ"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Tư vấn & xếp lịch",
+        "Khách của studio",
+        "Thứ Bảy, 24/10",
+        "Nguyễn Thùy Linh",
+        "Chụp ảnh tốt nghiệp"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "scheduling",
+      "width": 768,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "#booking",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "T"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Booking của Linh"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Không gian quản lý studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Khách của studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Nguyễn Thùy Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Tốt nghiệp có makeup · 24/10"
+        },
+        {
+          "fg": "rgb(54, 91, 60)",
+          "bg": "rgb(233, 239, 223)",
+          "ratio": 6.58,
+          "method": "computed solid background",
+          "sample": "Đã thống nhất giờ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Xem hội thoại ↓"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Đang xem cuộc tư vấn mẫu của Linh."
+        },
+        {
+          "fg": "rgb(150, 60, 44)",
+          "bg": "rgb(250, 238, 232)",
+          "ratio": 6.2,
+          "method": "computed solid background",
+          "sample": "09:00 · Trùng lịch makeup"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Để mình kiểm tra lịch cho bạn nhé."
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "2. Studio"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lịch chụp của tôi",
+        "Tháng 10, 2026",
+        "09:00 · Không còn trống",
+        "13:00–14:00",
+        "14:00–16:00",
+        "Chụp ảnh tốt nghiệp",
+        "Thông tin khoản cọc",
+        "Hẹn bạn tại studio"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "appointment",
+      "width": 768,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Dịch vụ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một ngày dành riêng cho bạn"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 8.72,
+          "method": "computed solid background",
+          "sample": "Tất cả · 1"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Tháng 10, 2026"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Tuần 43"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "T7"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Giờ đã thống nhất, lịch đang chờ cọc"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Giá gói"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Thanh toán cọc 30%"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        }
+      ],
+      "overlappingRegions": [],
+      "disabledPaymentHover": {
+        "before": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "after": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "stableAppearance": true
+      }
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lưu lại ngàyra trườngtheo cách của bạn",
+        "GradStudio",
+        "Chọn buổi chụp của bạn",
+        "Kỷ yếu lớp",
+        "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn",
+        "Chân dung / CV",
+        "Lịch rõ ràng, an tâm chuẩn bị",
+        "Chia sẻ mong muốn",
+        "Cùng chốt lịch phù hợp",
+        "Đặt cọc để giữ lịch"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "index",
+      "width": 1280,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#goi-chup",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Lịch chụp của tôi"
+        },
+        {
+          "fg": "rgb(230, 188, 124)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 4.57,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Studio ảnh tốt nghiệp & chân dung"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 8.09,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Xem gói chụp ↓"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Cuộc tư vấn của Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Linh · 17:20"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một cột mốc, nhiều cách lưu giữ"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Kỷ yếu lớp"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 9.18,
+          "method": "computed solid background",
+          "sample": "Báo giá theo lớp"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Từ lời chào đến buổi chụp"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "1. Dịch vụ"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Tư vấn & xếp lịch",
+        "Khách của studio",
+        "Thứ Bảy, 24/10",
+        "Nguyễn Thùy Linh",
+        "Chụp ảnh tốt nghiệp"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "scheduling",
+      "width": 1280,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "#booking",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "T"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Booking của Linh"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Không gian quản lý studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Khách của studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Nguyễn Thùy Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Tốt nghiệp có makeup · 24/10"
+        },
+        {
+          "fg": "rgb(54, 91, 60)",
+          "bg": "rgb(233, 239, 223)",
+          "ratio": 6.58,
+          "method": "computed solid background",
+          "sample": "Đã thống nhất giờ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Xem hội thoại ↓"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Đang xem cuộc tư vấn mẫu của Linh."
+        },
+        {
+          "fg": "rgb(150, 60, 44)",
+          "bg": "rgb(250, 238, 232)",
+          "ratio": 6.2,
+          "method": "computed solid background",
+          "sample": "09:00 · Trùng lịch makeup"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Để mình kiểm tra lịch cho bạn nhé."
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "2. Studio"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lịch chụp của tôi",
+        "Tháng 10, 2026",
+        "09:00 · Không còn trống",
+        "13:00–14:00",
+        "14:00–16:00",
+        "Chụp ảnh tốt nghiệp",
+        "Thông tin khoản cọc",
+        "Hẹn bạn tại studio"
+      ],
+      "resources": [],
+      "browser": "chrome",
+      "version": "156.0.8078.80",
+      "page": "appointment",
+      "width": 1280,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Dịch vụ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một ngày dành riêng cho bạn"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 8.72,
+          "method": "computed solid background",
+          "sample": "Tất cả · 1"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Tháng 10, 2026"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Tuần 43"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "T7"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Giờ đã thống nhất, lịch đang chờ cọc"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Giá gói"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Thanh toán cọc 30%"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        }
+      ],
+      "overlappingRegions": [],
+      "disabledPaymentHover": {
+        "before": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "after": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "stableAppearance": true
+      }
+    },
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lưu lại ngàyra trườngtheo cách của bạn",
+        "GradStudio",
+        "Chọn buổi chụp của bạn",
+        "Kỷ yếu lớp",
+        "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn",
+        "Chân dung / CV",
+        "Lịch rõ ràng, an tâm chuẩn bị",
+        "Chia sẻ mong muốn",
+        "Cùng chốt lịch phù hợp",
+        "Đặt cọc để giữ lịch"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "index",
+      "width": 360,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#goi-chup",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Lịch chụp của tôi"
+        },
+        {
+          "fg": "rgb(230, 188, 124)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 4.57,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Studio ảnh tốt nghiệp & chân dung"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 8.09,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Xem gói chụp ↓"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Cuộc tư vấn của Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Linh · 17:20"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một cột mốc, nhiều cách lưu giữ"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Kỷ yếu lớp"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 9.18,
+          "method": "computed solid background",
+          "sample": "Báo giá theo lớp"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Từ lời chào đến buổi chụp"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "1. Dịch vụ"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Tư vấn & xếp lịch",
+        "Khách của studio",
+        "Thứ Bảy, 24/10",
+        "Nguyễn Thùy Linh",
+        "Chụp ảnh tốt nghiệp"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "scheduling",
+      "width": 360,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "#booking",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "T"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Booking của Linh"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Không gian quản lý studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Khách của studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Nguyễn Thùy Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Tốt nghiệp có makeup · 24/10"
+        },
+        {
+          "fg": "rgb(54, 91, 60)",
+          "bg": "rgb(233, 239, 223)",
+          "ratio": 6.58,
+          "method": "computed solid background",
+          "sample": "Đã thống nhất giờ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Xem hội thoại ↓"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Đang xem cuộc tư vấn mẫu của Linh."
+        },
+        {
+          "fg": "rgb(150, 60, 44)",
+          "bg": "rgb(250, 238, 232)",
+          "ratio": 6.2,
+          "method": "computed solid background",
+          "sample": "09:00 · Trùng lịch makeup"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Để mình kiểm tra lịch cho bạn nhé."
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "2. Studio"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lịch chụp của tôi",
+        "Tháng 10, 2026",
+        "09:00 · Không còn trống",
+        "13:00–14:00",
+        "14:00–16:00",
+        "Chụp ảnh tốt nghiệp",
+        "Thông tin khoản cọc",
+        "Hẹn bạn tại studio"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "appointment",
+      "width": 360,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Dịch vụ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một ngày dành riêng cho bạn"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 8.72,
+          "method": "computed solid background",
+          "sample": "Tất cả · 1"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Tháng 10, 2026"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Tuần 43"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "T7"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Giờ đã thống nhất, lịch đang chờ cọc"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Giá gói"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Thanh toán cọc 30%"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        }
+      ],
+      "overlappingRegions": [],
+      "disabledPaymentHover": {
+        "before": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "after": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "stableAppearance": true
+      }
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lưu lại ngàyra trườngtheo cách của bạn",
+        "GradStudio",
+        "Chọn buổi chụp của bạn",
+        "Kỷ yếu lớp",
+        "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn",
+        "Chân dung / CV",
+        "Lịch rõ ràng, an tâm chuẩn bị",
+        "Chia sẻ mong muốn",
+        "Cùng chốt lịch phù hợp",
+        "Đặt cọc để giữ lịch"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "index",
+      "width": 768,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#goi-chup",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Lịch chụp của tôi"
+        },
+        {
+          "fg": "rgb(230, 188, 124)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 4.57,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Studio ảnh tốt nghiệp & chân dung"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 8.09,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Xem gói chụp ↓"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Cuộc tư vấn của Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Linh · 17:20"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một cột mốc, nhiều cách lưu giữ"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Kỷ yếu lớp"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 9.18,
+          "method": "computed solid background",
+          "sample": "Báo giá theo lớp"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Từ lời chào đến buổi chụp"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "1. Dịch vụ"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Tư vấn & xếp lịch",
+        "Khách của studio",
+        "Thứ Bảy, 24/10",
+        "Nguyễn Thùy Linh",
+        "Chụp ảnh tốt nghiệp"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "scheduling",
+      "width": 768,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "#booking",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "T"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Booking của Linh"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Không gian quản lý studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Khách của studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Nguyễn Thùy Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Tốt nghiệp có makeup · 24/10"
+        },
+        {
+          "fg": "rgb(54, 91, 60)",
+          "bg": "rgb(233, 239, 223)",
+          "ratio": 6.58,
+          "method": "computed solid background",
+          "sample": "Đã thống nhất giờ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Xem hội thoại ↓"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Đang xem cuộc tư vấn mẫu của Linh."
+        },
+        {
+          "fg": "rgb(150, 60, 44)",
+          "bg": "rgb(250, 238, 232)",
+          "ratio": 6.2,
+          "method": "computed solid background",
+          "sample": "09:00 · Trùng lịch makeup"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Để mình kiểm tra lịch cho bạn nhé."
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "2. Studio"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lịch chụp của tôi",
+        "Tháng 10, 2026",
+        "09:00 · Không còn trống",
+        "13:00–14:00",
+        "14:00–16:00",
+        "Chụp ảnh tốt nghiệp",
+        "Thông tin khoản cọc",
+        "Hẹn bạn tại studio"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "appointment",
+      "width": 768,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Dịch vụ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một ngày dành riêng cho bạn"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 8.72,
+          "method": "computed solid background",
+          "sample": "Tất cả · 1"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Tháng 10, 2026"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Tuần 43"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "T7"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Giờ đã thống nhất, lịch đang chờ cọc"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Giá gói"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Thanh toán cọc 30%"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        }
+      ],
+      "overlappingRegions": [],
+      "disabledPaymentHover": {
+        "before": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "after": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "stableAppearance": true
+      }
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lưu lại ngàyra trườngtheo cách của bạn",
+        "GradStudio",
+        "Chọn buổi chụp của bạn",
+        "Kỷ yếu lớp",
+        "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn",
+        "Chân dung / CV",
+        "Lịch rõ ràng, an tâm chuẩn bị",
+        "Chia sẻ mong muốn",
+        "Cùng chốt lịch phù hợp",
+        "Đặt cọc để giữ lịch"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "index",
+      "width": 1280,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#goi-chup",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "#tu-van",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Lịch chụp của tôi"
+        },
+        {
+          "fg": "rgb(230, 188, 124)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 4.57,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Studio ảnh tốt nghiệp & chân dung"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(84,79,74)",
+          "ratio": 8.09,
+          "method": "worst-case hero photo + minimum overlay",
+          "sample": "Lưu lại ngàyra trườngtheo cách của bạn"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Xem gói chụp ↓"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Cuộc tư vấn của Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Linh · 17:20"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một cột mốc, nhiều cách lưu giữ"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Kỷ yếu lớp"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 9.18,
+          "method": "computed solid background",
+          "sample": "Báo giá theo lớp"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Từ lời chào đến buổi chụp"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "1. Dịch vụ"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Tư vấn & xếp lịch",
+        "Khách của studio",
+        "Thứ Bảy, 24/10",
+        "Nguyễn Thùy Linh",
+        "Chụp ảnh tốt nghiệp"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "scheduling",
+      "width": 1280,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "#booking",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "T"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Booking của Linh"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Không gian quản lý studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Khách của studio"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Nguyễn Thùy Linh"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Tốt nghiệp có makeup · 24/10"
+        },
+        {
+          "fg": "rgb(54, 91, 60)",
+          "bg": "rgb(233, 239, 223)",
+          "ratio": 6.58,
+          "method": "computed solid background",
+          "sample": "Đã thống nhất giờ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "Xem hội thoại ↓"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Đang xem cuộc tư vấn mẫu của Linh."
+        },
+        {
+          "fg": "rgb(150, 60, 44)",
+          "bg": "rgb(250, 238, 232)",
+          "ratio": 6.2,
+          "method": "computed solid background",
+          "sample": "09:00 · Trùng lịch makeup"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Để mình kiểm tra lịch cho bạn nhé."
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "2. Studio"
+        }
+      ],
+      "overlappingRegions": []
+    },
+    {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "pastRightEdge": [],
+      "clippedFieldValues": [],
+      "brokenImages": [],
+      "headings": [
+        "Lịch chụp của tôi",
+        "Tháng 10, 2026",
+        "09:00 · Không còn trống",
+        "13:00–14:00",
+        "14:00–16:00",
+        "Chụp ảnh tốt nghiệp",
+        "Thông tin khoản cọc",
+        "Hẹn bạn tại studio"
+      ],
+      "resources": [],
+      "browser": "msedge",
+      "version": "156.0.4314.58",
+      "page": "appointment",
+      "width": 1280,
+      "linksClicked": [
+        {
+          "href": "#main",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html#hoi-thoai",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "index.html",
+          "pass": true
+        },
+        {
+          "href": "scheduling.html",
+          "pass": true
+        },
+        {
+          "href": "appointment.html",
+          "pass": true
+        }
+      ],
+      "computedTextContrast": [
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 6.3,
+          "method": "computed solid background",
+          "sample": "Đến nội dung chính"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 13.82,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 7.62,
+          "method": "computed solid background",
+          "sample": "L"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.69,
+          "method": "computed solid background",
+          "sample": "Dịch vụ"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 5.98,
+          "method": "computed solid background",
+          "sample": "Một ngày dành riêng cho bạn"
+        },
+        {
+          "fg": "rgb(97, 64, 22)",
+          "bg": "rgb(250, 247, 242)",
+          "ratio": 8.72,
+          "method": "computed solid background",
+          "sample": "Tất cả · 1"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 14.55,
+          "method": "computed solid background",
+          "sample": "Tháng 10, 2026"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(255, 253, 250)",
+          "ratio": 5.99,
+          "method": "computed solid background",
+          "sample": "Tuần 43"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(48, 38, 30)",
+          "ratio": 14.77,
+          "method": "computed solid background",
+          "sample": "T7"
+        },
+        {
+          "fg": "rgb(48, 38, 30)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 12.07,
+          "method": "computed solid background",
+          "sample": "Giờ đã thống nhất, lịch đang chờ cọc"
+        },
+        {
+          "fg": "rgb(109, 96, 84)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 4.97,
+          "method": "computed solid background",
+          "sample": "Giá gói"
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(131, 85, 31)",
+          "ratio": 6.39,
+          "method": "computed solid background",
+          "sample": "Thanh toán cọc 30%"
+        },
+        {
+          "fg": "rgb(131, 85, 31)",
+          "bg": "rgb(240, 231, 219)",
+          "ratio": 5.22,
+          "method": "computed solid background",
+          "sample": "GradStudio"
+        }
+      ],
+      "overlappingRegions": [],
+      "disabledPaymentHover": {
+        "before": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "after": {
+          "bg": "rgb(240, 231, 219)",
+          "fg": "rgb(109, 96, 84)",
+          "disabled": true
+        },
+        "stableAppearance": true
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "browser": "chrome",
+      "width": 360,
+      "skipLink": true,
+      "heroFocus": {
+        "tag": "A",
+        "text": "Xem gói chụp ↓",
+        "id": "",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(230, 188, 124)",
+        "top": 431.953125,
+        "bottom": 481.953125
+      },
+      "heroFocusContrast": 4.57,
+      "indexToScheduling": true,
+      "submitToAppointment": true,
+      "spaceOpensDisclosure": true,
+      "spaceClosesDisclosure": true,
+      "disclosureFocusVisible": true
+    },
+    {
+      "browser": "chrome",
+      "width": 768,
+      "skipLink": true,
+      "heroFocus": {
+        "tag": "A",
+        "text": "Xem gói chụp ↓",
+        "id": "",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(230, 188, 124)",
+        "top": 403.84375,
+        "bottom": 453.84375
+      },
+      "heroFocusContrast": 4.57,
+      "indexToScheduling": true,
+      "submitToAppointment": true,
+      "spaceOpensDisclosure": true,
+      "spaceClosesDisclosure": true,
+      "disclosureFocusVisible": true
+    },
+    {
+      "browser": "chrome",
+      "width": 1280,
+      "skipLink": true,
+      "heroFocus": {
+        "tag": "A",
+        "text": "Xem gói chụp ↓",
+        "id": "",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(230, 188, 124)",
+        "top": 530.65625,
+        "bottom": 580.65625
+      },
+      "heroFocusContrast": 4.57,
+      "indexToScheduling": true,
+      "submitToAppointment": true,
+      "spaceOpensDisclosure": true,
+      "spaceClosesDisclosure": true,
+      "disclosureFocusVisible": true
+    },
+    {
+      "browser": "msedge",
+      "width": 360,
+      "skipLink": true,
+      "heroFocus": {
+        "tag": "A",
+        "text": "Xem gói chụp ↓",
+        "id": "",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(230, 188, 124)",
+        "top": 431.953125,
+        "bottom": 481.953125
+      },
+      "heroFocusContrast": 4.57,
+      "indexToScheduling": true,
+      "submitToAppointment": true,
+      "spaceOpensDisclosure": true,
+      "spaceClosesDisclosure": true,
+      "disclosureFocusVisible": true
+    },
+    {
+      "browser": "msedge",
+      "width": 768,
+      "skipLink": true,
+      "heroFocus": {
+        "tag": "A",
+        "text": "Xem gói chụp ↓",
+        "id": "",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(230, 188, 124)",
+        "top": 403.84375,
+        "bottom": 453.84375
+      },
+      "heroFocusContrast": 4.57,
+      "indexToScheduling": true,
+      "submitToAppointment": true,
+      "spaceOpensDisclosure": true,
+      "spaceClosesDisclosure": true,
+      "disclosureFocusVisible": true
+    },
+    {
+      "browser": "msedge",
+      "width": 1280,
+      "skipLink": true,
+      "heroFocus": {
+        "tag": "A",
+        "text": "Xem gói chụp ↓",
+        "id": "",
+        "outline": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(230, 188, 124)",
+        "top": 530.65625,
+        "bottom": 580.65625
+      },
+      "heroFocusContrast": 4.57,
+      "indexToScheduling": true,
+      "submitToAppointment": true,
+      "spaceOpensDisclosure": true,
+      "spaceClosesDisclosure": true,
+      "disclosureFocusVisible": true
+    }
+  ],
+  "failures": [],
+  "sha256": {
+    "index.html": "3d1fcdd5c9deb788b69b74647214414726b44fcd79275db7ecd9e42bd5ae19fe",
+    "scheduling.html": "085b848e2cb476d14ade9df2c6fa9565cbb225c441d50d6047d52f41b64d92a6",
+    "appointment.html": "32f71ff5d68374ca0b951d1ca74e6d1706a468a263294811765d0b9323cce322",
+    "styles.css": "d1088e79f76185287aac584488f51b36aefb6a23a4f15ea5b3b5a39f44bb0cf6"
+  }
+}

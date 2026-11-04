@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 44,
+              "backendDOMNodeId": 45,
               "idref": "queue-title",
               "text": "Khách của studio"
             }
@@ -148,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 85,
+              "backendDOMNodeId": 86,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -167,7 +167,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 128,
+              "backendDOMNodeId": 129,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -367,7 +367,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 93,
+              "backendDOMNodeId": 94,
               "text": "Phương án đã thống nhất"
             }
           ]
@@ -435,7 +435,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 149,
+              "backendDOMNodeId": 150,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -829,7 +829,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 152,
+              "backendDOMNodeId": 153,
               "text": "Thông tin buổi chụp"
             }
           ]
@@ -1339,7 +1339,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 154,
+              "backendDOMNodeId": 155,
               "text": "Khách hàng"
             }
           ]
@@ -1404,7 +1404,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 157,
+              "backendDOMNodeId": 158,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1469,7 +1469,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 160,
+              "backendDOMNodeId": 161,
               "text": "Gói dịch vụ"
             }
           ]
@@ -1534,7 +1534,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 163,
+              "backendDOMNodeId": 164,
               "text": "Ngày chụp"
             }
           ]
@@ -1599,7 +1599,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 166,
+              "backendDOMNodeId": 14,
               "text": "Giờ bắt đầu chụp"
             }
           ]

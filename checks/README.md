@@ -24,6 +24,18 @@ Chín ảnh ở [screenshots/](../screenshots/README.md). Thêm [khoản cọc �
 
 [first-browser-audit.json](first-browser-audit.json) là kết quả trước sửa: các edge/tap/flow checks đạt, nhưng heuristic overflow của test nhầm default của `img/input` thành wrapper masking. Đã sửa test loại các replaced elements; CSS không có overflow masking. [before-index-768.png](before-index-768.png) và [before-scheduling-1280.png](before-scheduling-1280.png) lưu giao diện trước sửa tablet/font, không phải ảnh cuối để nộp rubric.
 
+## Deeper interaction audit requested by the user
+
+[interaction-results.json](interaction-results.json) bổ sung **18 lượt** (3 trang × 3 widths × Chrome/Edge), **186 link click thực tế**, **6 luồng bàn phím**. Mở bằng `file://`, mạng offline, JavaScript tắt; chỉ đọc DOM qua DevTools, không đổi thuộc tính ảnh, nội dung hay CSS để làm test đạt.
+
+- Tab hiển thị skip link; Enter đến main; Tab/Enter đi màn 1 → 2 → 3; Space mở/đóng disclosure khoản cọc.
+- Tất cả href được click và đối chiếu URL/fragment, không chỉ kiểm tra file tồn tại.
+- Đọc computed text colors/backgrounds, đo contrast ≥4.5:1, không tràn hoặc vùng nội dung đè nhau; giá trị input/textarea không bị cắt; không phát sinh HTTP(S) asset request.
+- Hover không làm nút thanh toán disabled mang màu active; viền focus trên hero có contrast 4.57:1 trên cận nền sáng nhất.
+- [interaction-before.json](interaction-before.json) lưu đúng hai lỗi trước sửa, lặp lại ở hai trình duyệt/ba widths: focus chỉ 1.27:1; disabled button đổi màu hover. [Ảnh focus trước](focus-interaction-before.png) và [sau](focus-interaction-results.png) đối chiếu commit `b010cb7`.
+
+Đây là kiểm tra bổ sung của assistant theo yêu cầu người dùng, không biến thành lời khẳng định sinh viên đã tự đo. Báo cáo hoàn tất có `completed: true`; báo cáo đang chạy hoặc có failures không được dùng để đóng ZIP.
+
 ## Accessibility and contrast
 
 - [accessibility-index.json](accessibility-index.json), [accessibility-scheduling.json](accessibility-scheduling.json), [accessibility-appointment.json](accessibility-appointment.json): Chrome accessibility tree thật qua CDP. Assistant đã đọc landmarks, heading, textbox names, checkbox và disclosure/button roles. Không giả nhận đã thao tác thủ công DevTools Accessibility pane.
@@ -49,6 +61,7 @@ Trang HTML không cần cài gì. Các lệnh dưới chỉ dành cho tạo lạ
 ```powershell
 python -X utf8 scripts/check_browser.py
 python -X utf8 scripts/check_contrast.py
+python -X utf8 scripts/check_interactions.py
 ```
 
 Nếu có JAR Nu chính thức tại `.pa2-tools/vnu.jar` và Java ≥17, chạy server kiểm tra ở terminal riêng:
@@ -65,6 +78,10 @@ python -X utf8 scripts/capture_validator.py
 ```
 
 `check_html.py --endpoint https://validator.w3.org/nu/?out=json` có thể thử public API; kết quả lỗi không được tính là validation đạt. Chụp public bằng UI là bước nhóm cần làm nếu truy cập được. Dừng server local bằng Ctrl+C sau khi dùng.
+
+Ngày 04/11 đã thử lại public trong lượt rà soát, vẫn 403: [w3c-followup-attempt.json](w3c-followup-attempt.json). Hai sửa CSS focus/hover không đổi byte HTML, nên receipts Nu trước đó vẫn khớp hash file cuối; không cần tạo lại kết quả giả mang thời gian mới.
+
+Sau đóng gói, có thể kiểm tra bản giải nén (giữ nguyên ZIP) bằng `python -X utf8 scripts/audit_zip.py ../23120192-23120193-23120201_98.zip`. Script giải nén vào thư mục cache mới, kiểm tra `.git` với `git fsck`, đối chiếu HEAD/working tree và đi lại luồng offline/JS off ở cả ba widths. Không xóa file hay sửa repository gốc.
 
 ## Nhóm cần tự kiểm tra trước khi nộp (chưa đánh dấu đã làm)
 

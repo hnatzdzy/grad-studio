@@ -12,9 +12,9 @@ Nhóm: **23120192 — Nguyễn Nhật Vy; 23120193 — Trần Kim Yến; 2312020
 - [AGENTS.md](AGENTS.md), [brief.md](brief.md), [AI-LOG.md](AI-LOG.md): quy tắc, yêu cầu thật, feedback và quá trình sửa.
 - [screenshots/](screenshots/README.md): chín ảnh 360/768/1280 px, JS off.
 - [checks/](checks/README.md): kết quả/cách tự kiểm tra.
-- [SELF_ASSESSMENT_REPORT.md](SELF_ASSESSMENT_REPORT.md): bảy tiêu chí và minh chứng, đề xuất 94/100.
+- [SELF_ASSESSMENT_REPORT.md](SELF_ASSESSMENT_REPORT.md): bảy tiêu chí và minh chứng, đề xuất **98/100** sau rà soát lại rubric; có giải thích bản dự kiến 94 trước đó.
 
-Chrome `file://`, JS off: **9/9** đạt. Official Nu local: **0 errors / 0 warnings** cả ba trang. W3C public bị 403, cần nhóm upload lại trước khi nộp. Dữ liệu mẫu, chưa gửi chat/lưu booking/thanh toán thật.
+Chrome `file://`, JS off: **9/9** đạt. Lượt kiểm tra sâu Chrome và Edge, offline/JS off: **18/18**, bấm **186 link**, đi luồng bằng bàn phím ở **6/6** trường hợp; xem [interaction-results.json](checks/interaction-results.json). Official Nu local: **0 errors / 0 warnings** cả ba trang. W3C public bị 403, cần nhóm upload lại trước khi nộp. Dữ liệu mẫu, chưa gửi chat/lưu booking/thanh toán thật.
 
 Đóng gói lại sau khi duyệt điểm: `python -X utf8 scripts/package_submission.py`. Script lấy tổng trong self-assessment, tạo ZIP ở thư mục cha có `.git`; không ghi đè ZIP đã tồn tại. Không dùng GitHub Download ZIP.
 

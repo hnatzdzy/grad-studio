@@ -37,6 +37,10 @@ def main():
     require(not evidence['failures'] and len(evidence['pages'])==9,'Browser evidence is incomplete or failed.')
     for name,sha in evidence['sha256'].items():
         require(digest(ROOT/name)==sha,f'Stale browser evidence: {name}; regenerate checks.')
+    interactions = json.loads((ROOT/'checks/interaction-results.json').read_text(encoding='utf-8'))
+    require(interactions.get('completed') and not interactions['failures'] and len(interactions['pages'])==18 and len(interactions['keyboard'])==6,'Chrome/Edge interaction evidence is incomplete or failed.')
+    for name,sha in interactions['sha256'].items():
+        require(digest(ROOT/name)==sha,f'Stale interaction evidence: {name}; regenerate checks.')
     for page in PAGES:
         validation = json.loads((ROOT/f'checks/validator-{page}.json').read_text(encoding='utf-8'))
         require(validation.get('errors')==0 and validation['sha256']==digest(ROOT/f'{page}.html'),f'Stale/failed HTML validation: {page}')

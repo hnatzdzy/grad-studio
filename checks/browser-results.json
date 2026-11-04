@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-04T01:11:12.339691+07:00",
+  "checkedAt": "2026-11-04T15:39:39.866889+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -1448,6 +1448,6 @@
     "index.html": "3d1fcdd5c9deb788b69b74647214414726b44fcd79275db7ecd9e42bd5ae19fe",
     "scheduling.html": "085b848e2cb476d14ade9df2c6fa9565cbb225c441d50d6047d52f41b64d92a6",
     "appointment.html": "32f71ff5d68374ca0b951d1ca74e6d1706a468a263294811765d0b9323cce322",
-    "styles.css": "78c526d0913029af174e77fd1adea0827dcd872f92291fac77e342ff69d54a04"
+    "styles.css": "d1088e79f76185287aac584488f51b36aefb6a23a4f15ea5b3b5a39f44bb0cf6"
   }
 }

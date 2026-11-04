@@ -52,6 +52,7 @@ Baseline là bản PA#1 đã sửa do nhóm cung cấp, giữ nguyên file và b
 | Hoàn thiện gói/ba bước dưới hero, thêm tên gói tiếng Việt dài; không thêm review/portfolio giả. | PA#1 mô tả vùng dưới nhưng ảnh chỉ chụp đầu trang; nội dung dùng để kiểm tra wrap. |
 | Mobile một cột; tablet dịch vụ hai cột/thẻ cuối ngang; desktop ba cột. Admin một/hai/ba cột, lịch chụp một/hai cột. | Xem ảnh đầu ở 768 px thấy tên gói bị bó hẹp khi chia ba cột; sửa trong `b2a6e46`. |
 | Font tiêu đề Playfair Display local, thân chữ hệ thống; chữ/nút lớn hơn, màu phụ đậm hơn, thêm focus/skip link. | Sửa fallback tiếng Việt trong ảnh kiểm tra; body ≥16 px, tap ≥44 px, contrast ≥4.5:1. |
+| Focus của CTA trên hero dùng viền sáng; nút thanh toán disabled giữ nguyên màu khi hover. | Lượt kiểm tra bàn phím/state sâu phát hiện viền cũ thiếu tương phản và hover khiến nút chưa hoạt động trông như đang hoạt động; sửa ở `b010cb7`. |
 
 ## 5. Not wired yet
 
@@ -78,5 +79,7 @@ Baseline là bản PA#1 đã sửa do nhóm cung cấp, giữ nguyên file và b
 ## Verification and limits
 
 Chrome `file://`, JS off: **9/9** lần kiểm tra đạt. Có [screenshots](screenshots/README.md), [browser report](checks/browser-results.json), accessibility tree và Nu File upload thật trong [checks](checks/README.md).
+
+Lượt kiểm tra sâu [interaction-results.json](checks/interaction-results.json): **18** lượt trang trên Chrome/Edge ở ba độ rộng, offline, JS off, không chèn/sửa DOM của trang; **186** link được click thật và **6** luồng Tab/Enter/Space. Đo thêm text contrast từ CSS thực tế, focus, overlap các vùng nội dung và giá trị form có bị cắt không.
 
 Public `validator.w3.org/nu` trả Cloudflare HTTP 403. Official Nu **26.11.3 (93ef029)** chạy local báo **0 lỗi, 0 cảnh báo** cả ba trang; có ảnh UI File upload. Không ghi đây là upload W3C public thành công. Nhóm cần kiểm tra lại public W3C và DevTools Accessibility trước khi nộp; chưa có xác nhận sinh viên đã làm các bước thủ công đó.
