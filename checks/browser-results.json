@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-05T18:50:36.181323+07:00",
+  "checkedAt": "2026-11-05T22:49:22.626339+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -137,9 +137,9 @@
           "height": 44
         },
         {
-          "element": "a.button button-secondary button-full",
-          "text": "Mở cuộc trò chuyện của Linh →",
-          "height": 74
+          "element": "a.",
+          "text": "Nhân viên studio: mở chat này →",
+          "height": 44
         },
         {
           "element": "a.service-link",
@@ -334,9 +334,9 @@
           "height": 44
         },
         {
-          "element": "a.button button-secondary button-full",
-          "text": "Mở cuộc trò chuyện của Linh →",
-          "height": 50
+          "element": "a.",
+          "text": "Nhân viên studio: mở chat này →",
+          "height": 44
         },
         {
           "element": "a.service-link",
@@ -531,9 +531,9 @@
           "height": 44
         },
         {
-          "element": "a.button button-secondary button-full",
-          "text": "Mở cuộc trò chuyện của Linh →",
-          "height": 50
+          "element": "a.",
+          "text": "Nhân viên studio: mở chat này →",
+          "height": 44
         },
         {
           "element": "a.scroll-cue",
@@ -1570,9 +1570,9 @@
   "failures": [],
   "browser": "156.0.8078.80",
   "sha256": {
-    "index.html": "953dee1fcb44d7dabb99f6e36fca832180224b4b72c72ca9ab8f07192c00ce10",
+    "index.html": "2a60df95ff3c0234a40ceee5fb07c342a991c952581581f3c759edd3da4ce408",
     "studio.html": "483d6f9f16ef882afe1197b7cc1ba7238454dc8c4ee9bbab140ea7f5d016c2a0",
     "booking.html": "96d4626a53b6715d930deba4429e811682a88af18157b224c422ca0eac309558",
-    "styles.css": "3e3e65570ea7403d1cab68b9bc5637e2a793ca777c131e368c6f7c2286e62037"
+    "styles.css": "bac809d6b4ed15767005571f7fa977c3f998ce8845729f36727b14f31db05d9b"
   }
 }

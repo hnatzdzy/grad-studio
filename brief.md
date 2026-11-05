@@ -115,3 +115,15 @@ Answers Vy chose to the assistant's three questions:
 > mình chưa thấy giao diện oke, có mấy mục hiển thị bị dư thừa, k thể làm như prototype được ac
 
 Answer Vy chose: "Làm phần dưới hero giống prototype".
+
+
+> bạn tự đối chiếu lại đi
+> cái hình 1 là bạn làm, cái hình 2 là prototype tụi mình
+> từ kiểu chữ, cỡ chữ đều khác hết, cái form hiện lên cũng khác luôn
+> form mình là góc phải như vậy mà giỡn hả
+> (three screenshots: prototype hero, our hero, prototype chat)
+
+Answer Vy chose: "Giữ tối thiểu 16 px (Recommended)".
+
+> ủa từ bạn cho mình tiêu chí chấm đi được k
+> và nói rõ những mục nào prototype làm z nma vì nội dung mục chấm nên bạn cần đổi

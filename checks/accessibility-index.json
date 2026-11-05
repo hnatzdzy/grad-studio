@@ -106,7 +106,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 11,
+              "backendDOMNodeId": 30,
               "idref": "hero-title",
               "text": "Lưu lại ngày\nra trường\ntheo cách của bạn"
             }
@@ -125,7 +125,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 86,
+              "backendDOMNodeId": 82,
               "idref": "services-title",
               "text": "Chọn buổi chụp của bạn"
             }
@@ -144,7 +144,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 129,
+              "backendDOMNodeId": 125,
               "idref": "process-title",
               "text": "Từ một tin nhắn\nđến bộ ảnh hoàn chỉnh"
             }
@@ -163,7 +163,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 166,
+              "backendDOMNodeId": 162,
               "idref": "yearbook-title",
               "text": "Cả lớp,\nmột khung hình"
             }
@@ -182,7 +182,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 177,
+              "backendDOMNodeId": 173,
               "idref": "cta-title",
               "text": "Ngày ra trường chỉ có một lần"
             }
@@ -349,36 +349,11 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 54,
+              "backendDOMNodeId": 51,
               "idref": "chat-title",
               "text": "GradStudio"
             }
           ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "link",
-    "name": "Mở cuộc trò chuyện của Linh",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -720,13 +695,8 @@
     "properties": []
   },
   {
-    "role": "strong",
+    "role": "paragraph",
     "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Mở cuộc trò chuyện của Linh",
     "properties": []
   },
   {
@@ -1256,19 +1226,24 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Nhân viên studio (Admin Thảo) tiếp tục:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Mở cuộc trò chuyện của ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Linh",
-    "properties": []
+    "role": "link",
+    "name": "Nhân viên studio: mở chat này",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
+        }
+      }
+    ]
   },
   {
     "role": "InlineTextBox",
@@ -1754,7 +1729,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 72,
+              "backendDOMNodeId": 70,
               "text": "Nhập tin nhắn…"
             }
           ]
@@ -1773,13 +1748,8 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Nhân viên studio (Admin Thảo) ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "tiếp tục:",
+    "role": "StaticText",
+    "name": "Nhân viên studio: mở chat này",
     "properties": []
   },
   {
@@ -1989,6 +1959,11 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "Nhân viên studio: mở chat này",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "PHỔ BIẾN",
     "properties": []
   },
@@ -2079,7 +2054,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Linh · 17:20",
+    "name": "17:20",
     "properties": []
   },
   {
@@ -2089,7 +2064,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Studio · 17:21",
+    "name": "17:21",
     "properties": []
   },
   {
@@ -2114,7 +2089,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Linh · 17:20",
+    "name": "17:20",
     "properties": []
   },
   {
@@ -2129,7 +2104,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Studio · 17:21",
+    "name": "17:21",
     "properties": []
   }
 ]

@@ -122,3 +122,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: read the prototype bundle's section components (services card, process, yearbook, CTA) and rebuilt them in static HTML/CSS in `index.html`/`styles.css`. Not carried over: gallery and faces grid (identifiable people, JavaScript physics/hover effects). Reworded the prototype's step "Chốt lịch … giữ lịch cho bạn", which is exactly the brief's "promises too early" defect.
 - Mistake caught: `check_browser.py` flagged `overflowMasking` on the four process icons — browsers give inline `svg` `overflow: hidden` by default. Set `overflow: visible` on `.process-icon`; 9/9 pass.
 - Checks (assistant): browser 9/9, palette contrast, hero pixel contrast (34/34, lowest 5.06:1), local Nu 0/0 on all three pages. The items Vy did not select (handoff box, timestamps, footer role links, credit line) are unchanged.
+
+
+## 13 — Hero and chat matched to the prototype frame (05/11/2026)
+
+- Tool: Claude Code (Claude Opus 5.5). Vy put a prototype screenshot next to ours: type, sizes and the chat position differ; "form mình là góc phải như vậy". (Vy labelled the two images the other way round; the one with Màn 1/2/3 and photos of people is the prototype.)
+- Asked Vy one question: small labels at prototype sizes (12–14 px) or ≥16 px. Vy chose "Giữ tối thiểu 16 px".
+- Changed: index header and hero use the prototype frame (1440 px, 64 px gutter); chat sits 32 px from the right and bottom of the first screen like the prototype's widget, but scrolls with the page; chat body min-height so the input sits at the bottom (no fixed height, no inner scroll); timestamps show only the time; the separate handoff box became one link line inside the chat card ("Nhân viên studio: mở chat này"); heading letter-spacing -0.025em as in the prototype so "theo cách của bạn" stays on one line.
+- Mistakes caught: Vy saw "Cuộn xuống" overlapping the trust line in our page — fixed with bottom space under the hero text. Assistant screenshots at 1536×790 and 1100×800 showed the heading wrapping "bạn" alone and the handoff link wrapping — fixed. `check_hero_contrast.py` then failed the gold eyebrow at 1280 px (3.4:1, over the bright softbox); overlay kept at 92% to 55% of the width; now lowest 4.99:1.
+- Checks (assistant): browser 9/9, hero pixel contrast 34/34, palette contrast, local Nu 0/0. `check_browser.py` now clicks the new handoff link name.

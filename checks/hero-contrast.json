@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-05T18:51:03.723618+07:00",
+  "checkedAt": "2026-11-05T22:49:02.014073+07:00",
   "method": [
     "For each text element in the header and the hero copy, the script renders the page",
     "(JavaScript off) with all text made transparent, takes the lightest background pixel",
@@ -30,7 +30,7 @@
       "text": "Linh",
       "fontSize": 16,
       "lightestBackground": [
-        46,
+        45,
         37,
         31
       ],
@@ -39,7 +39,7 @@
         255,
         255
       ],
-      "ratio": 14.99,
+      "ratio": 15.04,
       "required": 4.5,
       "pass": true
     },
@@ -48,8 +48,8 @@
       "text": "Dịch vụ",
       "fontSize": 16,
       "lightestBackground": [
-        50,
-        42,
+        51,
+        41,
         35
       ],
       "textColour": [
@@ -57,7 +57,7 @@
         255,
         255
       ],
-      "ratio": 14.08,
+      "ratio": 14.17,
       "required": 4.5,
       "pass": true
     },
@@ -66,8 +66,8 @@
       "text": "Lịch chụp của tôi",
       "fontSize": 16,
       "lightestBackground": [
-        51,
-        42,
+        50,
+        41,
         35
       ],
       "textColour": [
@@ -75,7 +75,7 @@
         212,
         211
       ],
-      "ratio": 9.5,
+      "ratio": 9.63,
       "required": 4.5,
       "pass": true
     },
@@ -86,14 +86,14 @@
       "lightestBackground": [
         63,
         54,
-        47
+        48
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 5.06,
+      "ratio": 5.05,
       "required": 4.5,
       "pass": true
     },
@@ -104,14 +104,14 @@
       "lightestBackground": [
         69,
         60,
-        54
+        53
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 10.75,
+      "ratio": 10.76,
       "required": 3.0,
       "pass": true
     },
@@ -120,16 +120,16 @@
       "text": "ra trường",
       "fontSize": 44,
       "lightestBackground": [
-        69,
-        60,
-        52
+        70,
+        61,
+        53
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 4.62,
+      "ratio": 4.55,
       "required": 3.0,
       "pass": true
     },
@@ -140,14 +140,14 @@
       "lightestBackground": [
         73,
         64,
-        58
+        57
       ],
       "textColour": [
         228,
         226,
         225
       ],
-      "ratio": 7.83,
+      "ratio": 7.84,
       "required": 4.5,
       "pass": true
     },
@@ -156,16 +156,16 @@
       "text": "Tư vấn trực tiếp trên web",
       "fontSize": 16,
       "lightestBackground": [
-        75,
-        67,
-        60
+        76,
+        68,
+        61
       ],
       "textColour": [
         219,
-        217,
+        218,
         216
       ],
-      "ratio": 6.89,
+      "ratio": 6.83,
       "required": 4.5,
       "pass": true
     },
@@ -174,25 +174,7 @@
       "text": "Không lo trùng lịch",
       "fontSize": 16,
       "lightestBackground": [
-        75,
-        67,
-        60
-      ],
-      "textColour": [
-        219,
-        217,
-        216
-      ],
-      "ratio": 6.89,
-      "required": 4.5,
-      "pass": true
-    },
-    {
-      "width": 360,
-      "text": "Chọn ảnh ngay trong tài khoản",
-      "fontSize": 16,
-      "lightestBackground": [
-        76,
+        77,
         68,
         62
       ],
@@ -201,7 +183,25 @@
         218,
         216
       ],
-      "ratio": 6.82,
+      "ratio": 6.8,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Chọn ảnh ngay trong tài khoản",
+      "fontSize": 16,
+      "lightestBackground": [
+        77,
+        69,
+        62
+      ],
+      "textColour": [
+        219,
+        218,
+        216
+      ],
+      "ratio": 6.72,
       "required": 4.5,
       "pass": true
     },
@@ -228,16 +228,16 @@
       "text": "Linh",
       "fontSize": 16,
       "lightestBackground": [
-        55,
-        46,
-        40
+        42,
+        33,
+        26
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 13.26,
+      "ratio": 15.78,
       "required": 4.5,
       "pass": true
     },
@@ -248,14 +248,14 @@
       "lightestBackground": [
         55,
         46,
-        40
+        39
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 13.26,
+      "ratio": 13.27,
       "required": 4.5,
       "pass": true
     },
@@ -265,15 +265,15 @@
       "fontSize": 16,
       "lightestBackground": [
         52,
-        43,
+        42,
         36
       ],
       "textColour": [
         214,
-        213,
+        212,
         211
       ],
-      "ratio": 9.44,
+      "ratio": 9.46,
       "required": 4.5,
       "pass": true
     },
@@ -284,7 +284,7 @@
       "lightestBackground": [
         62,
         53,
-        46
+        47
       ],
       "textColour": [
         201,
@@ -300,16 +300,16 @@
       "text": "Lưu lại ngàyra trườngtheo cách của bạn",
       "fontSize": 46.08,
       "lightestBackground": [
-        68,
+        67,
         58,
-        52
+        51
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 11.05,
+      "ratio": 11.1,
       "required": 3.0,
       "pass": true
     },
@@ -318,16 +318,16 @@
       "text": "ra trường",
       "fontSize": 46.08,
       "lightestBackground": [
-        60,
-        52,
-        46
+        62,
+        53,
+        47
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 5.23,
+      "ratio": 5.13,
       "required": 3.0,
       "pass": true
     },
@@ -354,16 +354,16 @@
       "text": "Tư vấn trực tiếp trên web",
       "fontSize": 16,
       "lightestBackground": [
-        75,
-        66,
-        60
+        76,
+        67,
+        61
       ],
       "textColour": [
         219,
         217,
         216
       ],
-      "ratio": 6.96,
+      "ratio": 6.86,
       "required": 4.5,
       "pass": true
     },
@@ -372,16 +372,16 @@
       "text": "Không lo trùng lịch",
       "fontSize": 16,
       "lightestBackground": [
-        75,
-        66,
-        60
+        76,
+        67,
+        61
       ],
       "textColour": [
         219,
         217,
         216
       ],
-      "ratio": 6.96,
+      "ratio": 6.86,
       "required": 4.5,
       "pass": true
     },
@@ -390,8 +390,8 @@
       "text": "Chọn ảnh ngay trong tài khoản",
       "fontSize": 16,
       "lightestBackground": [
-        68,
-        59,
+        69,
+        60,
         53
       ],
       "textColour": [
@@ -399,7 +399,7 @@
         216,
         215
       ],
-      "ratio": 7.69,
+      "ratio": 7.58,
       "required": 4.5,
       "pass": true
     },
@@ -426,7 +426,7 @@
       "text": "Linh",
       "fontSize": 16,
       "lightestBackground": [
-        31,
+        32,
         30,
         28
       ],
@@ -435,7 +435,7 @@
         255,
         255
       ],
-      "ratio": 16.66,
+      "ratio": 16.62,
       "required": 4.5,
       "pass": true
     },
@@ -444,16 +444,16 @@
       "text": "Dịch vụ",
       "fontSize": 16,
       "lightestBackground": [
-        55,
-        46,
-        41
+        50,
+        41,
+        34
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 13.25,
+      "ratio": 14.23,
       "required": 4.5,
       "pass": true
     },
@@ -462,16 +462,16 @@
       "text": "Lịch chụp của tôi",
       "fontSize": 16,
       "lightestBackground": [
-        62,
-        54,
-        51
+        51,
+        42,
+        37
       ],
       "textColour": [
-        216,
-        215,
-        214
+        214,
+        212,
+        211
       ],
-      "ratio": 8.21,
+      "ratio": 9.49,
       "required": 4.5,
       "pass": true
     },
@@ -480,16 +480,16 @@
       "text": "Studio ảnh tốt nghiệp & chân dung",
       "fontSize": 16,
       "lightestBackground": [
-        57,
-        47,
-        40
+        63,
+        55,
+        49
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 5.59,
+      "ratio": 4.99,
       "required": 4.5,
       "pass": true
     },
@@ -498,16 +498,16 @@
       "text": "Lưu lại ngàyra trườngtheo cách của bạn",
       "fontSize": 76.8,
       "lightestBackground": [
-        94,
-        87,
-        82
+        61,
+        52,
+        45
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 7.09,
+      "ratio": 12.16,
       "required": 3.0,
       "pass": true
     },
@@ -516,16 +516,16 @@
       "text": "ra trường",
       "fontSize": 76.8,
       "lightestBackground": [
-        51,
-        41,
-        33
+        48,
+        38,
+        30
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 6.08,
+      "ratio": 6.33,
       "required": 3.0,
       "pass": true
     },
@@ -534,16 +534,16 @@
       "text": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — t",
       "fontSize": 17,
       "lightestBackground": [
-        63,
-        54,
-        46
+        56,
+        48,
+        40
       ],
       "textColour": [
-        226,
         225,
-        224
+        224,
+        223
       ],
-      "ratio": 9.04,
+      "ratio": 9.82,
       "required": 4.5,
       "pass": true
     },
@@ -552,16 +552,16 @@
       "text": "Tư vấn trực tiếp trên web",
       "fontSize": 16,
       "lightestBackground": [
-        50,
-        40,
-        32
+        48,
+        38,
+        30
       ],
       "textColour": [
         214,
         212,
         210
       ],
-      "ratio": 9.73,
+      "ratio": 9.99,
       "required": 4.5,
       "pass": true
     },
@@ -570,16 +570,16 @@
       "text": "Không lo trùng lịch",
       "fontSize": 16,
       "lightestBackground": [
-        59,
-        50,
-        42
+        54,
+        45,
+        37
       ],
       "textColour": [
-        216,
-        214,
-        212
+        215,
+        213,
+        211
       ],
-      "ratio": 8.65,
+      "ratio": 9.2,
       "required": 4.5,
       "pass": true
     },
@@ -588,16 +588,16 @@
       "text": "Chọn ảnh ngay trong tài khoản",
       "fontSize": 16,
       "lightestBackground": [
-        93,
-        86,
-        80
+        72,
+        63,
+        56
       ],
       "textColour": [
-        223,
-        221,
-        220
+        218,
+        217,
+        215
       ],
-      "ratio": 5.33,
+      "ratio": 7.28,
       "required": 4.5,
       "pass": true
     },
@@ -606,16 +606,16 @@
       "text": "Cuộn xuống",
       "fontSize": 16,
       "lightestBackground": [
-        73,
-        64,
-        57
+        54,
+        45,
+        36
       ],
       "textColour": [
-        200,
-        198,
-        196
+        195,
+        192,
+        189
       ],
-      "ratio": 5.94,
+      "ratio": 7.44,
       "required": 4.5,
       "pass": true
     }
