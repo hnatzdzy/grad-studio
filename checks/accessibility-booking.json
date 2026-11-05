@@ -569,7 +569,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "MỘT NGÀY DÀNH RIÊNG CHO BẠN",
+    "name": "MỘT NGÀY DÀNH RIÊNG ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "CHO BẠN",
     "properties": []
   },
   {
@@ -1074,12 +1079,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "THỨ BẢY, 24/10 · NGÀY CỦA ",
+    "name": "THỨ BẢY, 24/10 · NGÀY ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "LINH",
+    "name": "CỦA LINH",
     "properties": []
   },
   {

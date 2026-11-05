@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-05T18:16:36.736721+07:00",
+  "checkedAt": "2026-11-05T18:51:03.723618+07:00",
   "method": [
     "For each text element in the header and the hero copy, the script renders the page",
     "(JavaScript off) with all text made transparent, takes the lightest background pixel",
@@ -230,14 +230,14 @@
       "lightestBackground": [
         55,
         46,
-        39
+        40
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 13.27,
+      "ratio": 13.26,
       "required": 4.5,
       "pass": true
     },
@@ -300,16 +300,16 @@
       "text": "Lưu lại ngàyra trườngtheo cách của bạn",
       "fontSize": 46.08,
       "lightestBackground": [
-        67,
+        68,
         58,
-        53
+        52
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 11.08,
+      "ratio": 11.05,
       "required": 3.0,
       "pass": true
     },
@@ -606,16 +606,16 @@
       "text": "Cuộn xuống",
       "fontSize": 16,
       "lightestBackground": [
-        72,
+        73,
         64,
-        58
+        57
       ],
       "textColour": [
         200,
         198,
         196
       ],
-      "ratio": 5.96,
+      "ratio": 5.94,
       "required": 4.5,
       "pass": true
     }

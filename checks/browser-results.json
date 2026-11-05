@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-05T18:17:04.846896+07:00",
+  "checkedAt": "2026-11-05T18:50:36.181323+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -33,19 +33,31 @@
         },
         {
           "level": 2,
-          "text": "Lịch rõ ràng, an tâm chuẩn bị"
+          "text": "Từ một tin nhắnđến bộ ảnh hoàn chỉnh"
         },
         {
           "level": 3,
-          "text": "Chia sẻ mong muốn"
+          "text": "Chat tư vấn"
         },
         {
           "level": 3,
-          "text": "Cùng chốt giờ phù hợp"
+          "text": "Chốt giờ & đặt cọc"
         },
         {
           "level": 3,
-          "text": "Đặt cọc 30% để giữ lịch"
+          "text": "Buổi chụp"
+        },
+        {
+          "level": 3,
+          "text": "Chọn ảnh & nhận file"
+        },
+        {
+          "level": 2,
+          "text": "Cả lớp,một khung hình"
+        },
+        {
+          "level": 2,
+          "text": "Ngày ra trường chỉ có một lần"
         }
       ],
       "landmarks": {
@@ -69,6 +81,10 @@
         "#tu-van",
         "studio.html",
         "#goi-chup",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
         "#tu-van",
         "index.html",
         "studio.html",
@@ -126,9 +142,29 @@
           "height": 74
         },
         {
-          "element": "a.text-link",
-          "text": "Xem cuộc tư vấn của Linh ↗",
+          "element": "a.service-link",
+          "text": "Tư vấn gói này →",
           "height": 44
+        },
+        {
+          "element": "a.service-link",
+          "text": "Xem cuộc tư vấn của Linh →",
+          "height": 44
+        },
+        {
+          "element": "a.service-link",
+          "text": "Tư vấn gói này →",
+          "height": 44
+        },
+        {
+          "element": "a.button",
+          "text": "Tư vấn kỷ yếu",
+          "height": 50
+        },
+        {
+          "element": "a.button",
+          "text": "Chat với studio",
+          "height": 50
         },
         {
           "element": "a.",
@@ -194,19 +230,31 @@
         },
         {
           "level": 2,
-          "text": "Lịch rõ ràng, an tâm chuẩn bị"
+          "text": "Từ một tin nhắnđến bộ ảnh hoàn chỉnh"
         },
         {
           "level": 3,
-          "text": "Chia sẻ mong muốn"
+          "text": "Chat tư vấn"
         },
         {
           "level": 3,
-          "text": "Cùng chốt giờ phù hợp"
+          "text": "Chốt giờ & đặt cọc"
         },
         {
           "level": 3,
-          "text": "Đặt cọc 30% để giữ lịch"
+          "text": "Buổi chụp"
+        },
+        {
+          "level": 3,
+          "text": "Chọn ảnh & nhận file"
+        },
+        {
+          "level": 2,
+          "text": "Cả lớp,một khung hình"
+        },
+        {
+          "level": 2,
+          "text": "Ngày ra trường chỉ có một lần"
         }
       ],
       "landmarks": {
@@ -230,6 +278,10 @@
         "#tu-van",
         "studio.html",
         "#goi-chup",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
         "#tu-van",
         "index.html",
         "studio.html",
@@ -287,9 +339,29 @@
           "height": 50
         },
         {
-          "element": "a.text-link",
-          "text": "Xem cuộc tư vấn của Linh ↗",
+          "element": "a.service-link",
+          "text": "Tư vấn gói này →",
           "height": 44
+        },
+        {
+          "element": "a.service-link",
+          "text": "Xem cuộc tư vấn của Linh →",
+          "height": 44
+        },
+        {
+          "element": "a.service-link",
+          "text": "Tư vấn gói này →",
+          "height": 44
+        },
+        {
+          "element": "a.button",
+          "text": "Tư vấn kỷ yếu",
+          "height": 50
+        },
+        {
+          "element": "a.button",
+          "text": "Chat với studio",
+          "height": 50
         },
         {
           "element": "a.",
@@ -355,19 +427,31 @@
         },
         {
           "level": 2,
-          "text": "Lịch rõ ràng, an tâm chuẩn bị"
+          "text": "Từ một tin nhắnđến bộ ảnh hoàn chỉnh"
         },
         {
           "level": 3,
-          "text": "Chia sẻ mong muốn"
+          "text": "Chat tư vấn"
         },
         {
           "level": 3,
-          "text": "Cùng chốt giờ phù hợp"
+          "text": "Chốt giờ & đặt cọc"
         },
         {
           "level": 3,
-          "text": "Đặt cọc 30% để giữ lịch"
+          "text": "Buổi chụp"
+        },
+        {
+          "level": 3,
+          "text": "Chọn ảnh & nhận file"
+        },
+        {
+          "level": 2,
+          "text": "Cả lớp,một khung hình"
+        },
+        {
+          "level": 2,
+          "text": "Ngày ra trường chỉ có một lần"
         }
       ],
       "landmarks": {
@@ -391,6 +475,10 @@
         "#tu-van",
         "studio.html",
         "#goi-chup",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
+        "#tu-van",
         "#tu-van",
         "index.html",
         "studio.html",
@@ -453,9 +541,29 @@
           "height": 78.390625
         },
         {
-          "element": "a.text-link",
-          "text": "Xem cuộc tư vấn của Linh ↗",
+          "element": "a.service-link",
+          "text": "Tư vấn gói này →",
           "height": 44
+        },
+        {
+          "element": "a.service-link",
+          "text": "Xem cuộc tư vấn của Linh →",
+          "height": 44
+        },
+        {
+          "element": "a.service-link",
+          "text": "Tư vấn gói này →",
+          "height": 44
+        },
+        {
+          "element": "a.button",
+          "text": "Tư vấn kỷ yếu",
+          "height": 50
+        },
+        {
+          "element": "a.button",
+          "text": "Chat với studio",
+          "height": 50
         },
         {
           "element": "a.",
@@ -1462,9 +1570,9 @@
   "failures": [],
   "browser": "156.0.8078.80",
   "sha256": {
-    "index.html": "b578a29d03e90a657fd6a12df6bc1671f53b1328ef7740388e13b1a52430a04c",
+    "index.html": "953dee1fcb44d7dabb99f6e36fca832180224b4b72c72ca9ab8f07192c00ce10",
     "studio.html": "483d6f9f16ef882afe1197b7cc1ba7238454dc8c4ee9bbab140ea7f5d016c2a0",
     "booking.html": "96d4626a53b6715d930deba4429e811682a88af18157b224c422ca0eac309558",
-    "styles.css": "532fc9789887889f03a2115e5dfbd5d33b54569fbd560ead79993ad6f9697773"
+    "styles.css": "3e3e65570ea7403d1cab68b9bc5637e2a793ca777c131e368c6f7c2286e62037"
   }
 }

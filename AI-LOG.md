@@ -114,3 +114,11 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   2. `check_contrast.py`: the prototype's caramel `#8e6126` on beige `#f1e8dc` is 4.45:1. Kept `#83551f`.
   3. New `check_hero_contrast.py` (real pixels behind each text): 2 failures at 1280 px (4.0:1, 4.37:1). Darkened the overlay behind the text column; all 34 pass, lowest 5.06:1. First version of this script hung because `add_style_tag` needs JavaScript; it now appends the test rule when `styles.css` is loaded.
 - Checks (assistant): browser 9/9, palette contrast pass, hero pixel contrast pass, local Nu 0/0 on all pages. `index.html` needs a new public W3C upload by Vy.
+
+
+## 12 — Sections below the hero follow the PA#1 prototype (05/11/2026)
+
+- Tool: Claude Code (Claude Opus 5.5). Vy: "mình chưa thấy giao diện oke, có mấy mục hiển thị bị dư thừa, k thể làm như prototype được ạ". The assistant listed which extra items are required by the brief (role handoff, disabled-action note) and which are optional, and asked; Vy chose only "Làm phần dưới hero giống prototype".
+- Changed: read the prototype bundle's section components (services card, process, yearbook, CTA) and rebuilt them in static HTML/CSS in `index.html`/`styles.css`. Not carried over: gallery and faces grid (identifiable people, JavaScript physics/hover effects). Reworded the prototype's step "Chốt lịch … giữ lịch cho bạn", which is exactly the brief's "promises too early" defect.
+- Mistake caught: `check_browser.py` flagged `overflowMasking` on the four process icons — browsers give inline `svg` `overflow: hidden` by default. Set `overflow: visible` on `.process-icon`; 9/9 pass.
+- Checks (assistant): browser 9/9, palette contrast, hero pixel contrast (34/34, lowest 5.06:1), local Nu 0/0 on all three pages. The items Vy did not select (handoff box, timestamps, footer role links, credit line) are unchanged.

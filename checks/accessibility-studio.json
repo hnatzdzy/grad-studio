@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 45,
+              "backendDOMNodeId": 4,
               "idref": "queue-title",
               "text": "Khách của studio"
             }
@@ -148,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 86,
+              "backendDOMNodeId": 88,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -167,7 +167,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 137,
+              "backendDOMNodeId": 139,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -347,7 +347,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 94,
+              "backendDOMNodeId": 96,
               "text": "Đối chiếu lịch ngày 24/10"
             }
           ]
@@ -437,7 +437,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 154,
+              "backendDOMNodeId": 156,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -505,7 +505,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 164,
+              "backendDOMNodeId": 166,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -606,7 +606,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "KHÔNG GIAN QUẢN LÝ STUDIO",
+    "name": "KHÔNG GIAN QUẢN LÝ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "STUDIO",
     "properties": []
   },
   {
@@ -914,7 +919,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 167,
+              "backendDOMNodeId": 169,
               "text": "Thông tin buổi chụp"
             }
           ]
@@ -939,7 +944,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 184,
+              "backendDOMNodeId": 186,
               "text": "Dịch vụ đi kèm"
             }
           ]
@@ -1004,7 +1009,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 189,
+              "backendDOMNodeId": 191,
               "text": "Giá đã chốt"
             }
           ]
@@ -1499,7 +1504,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 169,
+              "backendDOMNodeId": 171,
               "text": "Khách hàng"
             }
           ]
@@ -1564,7 +1569,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 172,
+              "backendDOMNodeId": 174,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1629,7 +1634,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 175,
+              "backendDOMNodeId": 177,
               "text": "Gói dịch vụ"
             }
           ]
@@ -1694,7 +1699,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 178,
+              "backendDOMNodeId": 180,
               "text": "Ngày chụp"
             }
           ]
@@ -1759,7 +1764,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 181,
+              "backendDOMNodeId": 183,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -2069,7 +2074,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "BOOKING MỚI · GS-1024",
+    "name": "BOOKING MỚI · GS-",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "1024",
     "properties": []
   },
   {

@@ -110,3 +110,8 @@ Answers Vy chose to the assistant's three questions:
 > (screenshot of the team's Figma prototype, Screen 1)
 
 > tiep tuc
+
+
+> mình chưa thấy giao diện oke, có mấy mục hiển thị bị dư thừa, k thể làm như prototype được ac
+
+Answer Vy chose: "Làm phần dưới hero giống prototype".

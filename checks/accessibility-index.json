@@ -106,7 +106,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 30,
+              "backendDOMNodeId": 11,
               "idref": "hero-title",
               "text": "Lưu lại ngày\nra trường\ntheo cách của bạn"
             }
@@ -125,7 +125,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 84,
+              "backendDOMNodeId": 86,
               "idref": "services-title",
               "text": "Chọn buổi chụp của bạn"
             }
@@ -136,7 +136,7 @@
   },
   {
     "role": "region",
-    "name": "Lịch rõ ràng, an tâm chuẩn bị",
+    "name": "Từ một tin nhắn đến bộ ảnh hoàn chỉnh",
     "properties": [
       {
         "name": "labelledby",
@@ -144,9 +144,47 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 114,
+              "backendDOMNodeId": 129,
               "idref": "process-title",
-              "text": "Lịch rõ ràng, an tâm chuẩn bị"
+              "text": "Từ một tin nhắn\nđến bộ ảnh hoàn chỉnh"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "region",
+    "name": "Cả lớp, một khung hình",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 166,
+              "idref": "yearbook-title",
+              "text": "Cả lớp,\nmột khung hình"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "region",
+    "name": "Ngày ra trường chỉ có một lần",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 177,
+              "idref": "cta-title",
+              "text": "Ngày ra trường chỉ có một lần"
             }
           ]
         }
@@ -311,7 +349,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 51,
+              "backendDOMNodeId": 54,
               "idref": "chat-title",
               "text": "GradStudio"
             }
@@ -389,8 +427,13 @@
     "properties": []
   },
   {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
     "role": "heading",
-    "name": "Lịch rõ ràng, an tâm chuẩn bị",
+    "name": "Từ một tin nhắn đến bộ ảnh hoàn chỉnh",
     "properties": [
       {
         "name": "level",
@@ -405,6 +448,87 @@
     "role": "list",
     "name": "",
     "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Cả lớp, một khung hình",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "Tư vấn kỷ yếu",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#tu-van"
+        }
+      }
+    ]
+  },
+  {
+    "role": "heading",
+    "name": "Ngày ra trường chỉ có một lần",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "Chat với studio",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#tu-van"
+        }
+      }
+    ]
   },
   {
     "role": "StaticText",
@@ -607,35 +731,32 @@
   },
   {
     "role": "StaticText",
-    "name": "MỘT CỘT MỐC, NHIỀU CÁCH LƯU GIỮ",
+    "name": "DỊCH VỤ",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Chọn buổi chụp của bạn",
+    "name": "Chọn buổi chụp ",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Giá tham khảo; studio tư vấn gói phù hợp trước khi đặt lịch.",
-    "properties": []
-  },
-  {
-    "role": "image",
-    "name": "Các tân cử nhân tung mũ lên trời trong lễ tốt nghiệp, chụp từ xa",
-    "properties": [
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-class.jpg"
-        }
-      }
-    ]
-  },
-  {
-    "role": "paragraph",
+    "role": "emphasis",
     "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mỗi buổi chụp bắt đầu bằng một cuộc trò chuyện — để mình hiểu bạn muốn kể câu chuyện nào.",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "01",
     "properties": []
   },
   {
@@ -662,21 +783,33 @@
     "properties": []
   },
   {
-    "role": "image",
-    "name": "Mũ cử nhân màu đen có tua rua, đặt trên nền trắng",
+    "role": "link",
+    "name": "Tư vấn gói này",
     "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
       {
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-graduation.jpg"
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#tu-van"
         }
       }
     ]
   },
   {
-    "role": "paragraph",
+    "role": "generic",
     "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "02",
     "properties": []
   },
   {
@@ -723,21 +856,13 @@
     ]
   },
   {
-    "role": "image",
-    "name": "Máy ảnh compact màu đen trên nền tối",
-    "properties": [
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-portrait.jpg"
-        }
-      }
-    ]
+    "role": "generic",
+    "name": "",
+    "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": "03",
     "properties": []
   },
   {
@@ -764,13 +889,58 @@
     "properties": []
   },
   {
+    "role": "link",
+    "name": "Tư vấn gói này",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#tu-van"
+        }
+      }
+    ]
+  },
+  {
     "role": "StaticText",
-    "name": "TỪ LỜI CHÀO ĐẾN BUỔI CHỤP",
+    "name": "Giá tham khảo — giá chốt được ghi trên booking sau khi tư vấn.",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Lịch rõ ràng, an tâm chuẩn bị",
+    "name": "QUY TRÌNH",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Từ một tin nhắn",
+    "properties": []
+  },
+  {
+    "role": "LineBreak",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "đến ",
+    "properties": []
+  },
+  {
+    "role": "emphasis",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " hoàn chỉnh",
     "properties": []
   },
   {
@@ -811,6 +981,69 @@
         }
       }
     ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "KỶ YẾU LỚP",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Cả lớp,",
+    "properties": []
+  },
+  {
+    "role": "LineBreak",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "emphasis",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Một người đại diện đặt lịch cho cả lớp. Studio lo trang phục, makeup và lịch chụp cho cả nhóm.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tư vấn kỷ yếu",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Ngày ra trường chỉ có ",
+    "properties": []
+  },
+  {
+    "role": "emphasis",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nhắn GradStudio để chọn lịch đẹp cho mùa tốt nghiệp này.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chat với studio",
+    "properties": []
   },
   {
     "role": "InlineTextBox",
@@ -1039,32 +1272,55 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "MỘT CỘT MỐC, NHIỀU CÁCH LƯU ",
+    "name": "DỊCH VỤ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "GIỮ",
+    "name": "Chọn buổi ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Chọn buổi chụp của bạn",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Giá tham khảo; studio tư vấn gói phù hợp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trước khi đặt lịch.",
+    "name": "chụp ",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "01 / CÙNG NHAU",
+    "name": "của bạn",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mỗi buổi chụp bắt đầu bằng một cuộc ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "trò chuyện — để mình hiểu bạn muốn kể ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "câu chuyện nào.",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Các tân cử nhân tung mũ lên trời trong lễ tốt nghiệp, chụp từ xa",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-class.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "01",
     "properties": []
   },
   {
@@ -1074,7 +1330,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Một bộ ảnh chung, thật nhiều câu chuyện riêng. Tư vấn concept và lịch chụp theo sĩ số lớp.",
+    "name": "Một người đại diện đặt lịch cho cả lớp.",
     "properties": []
   },
   {
@@ -1084,7 +1340,30 @@
   },
   {
     "role": "StaticText",
-    "name": "02 / NGÀY CỦA BẠN",
+    "name": "Tư vấn gói này",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Mũ cử nhân màu đen có tua rua, đặt trên nền trắng",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-graduation.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "02",
     "properties": []
   },
   {
@@ -1094,7 +1373,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Ví dụ trong cuộc tư vấn: Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn, gồm makeup, 2 giờ chụp và 30 ảnh chỉnh.",
+    "name": "Chụp cá nhân hoặc nhóm nhỏ, tùy chọn makeup và thuê áo. Linh đang hỏi Gói Tốt nghiệp Premium: makeup, 2 giờ chụp, 30 ảnh chỉnh.",
     "properties": []
   },
   {
@@ -1108,8 +1387,21 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "03 / KHỞI ĐẦU MỚI",
+    "role": "image",
+    "name": "Máy ảnh compact màu đen trên nền tối",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-portrait.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "03",
     "properties": []
   },
   {
@@ -1119,7 +1411,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Hình ảnh chỉn chu cho hành trình tiếp theo. Studio tư vấn trang phục và phong cách phù hợp.",
+    "name": "Buổi chụp ngắn, chọn ảnh cần chỉnh và nhận file.",
     "properties": []
   },
   {
@@ -1128,23 +1420,58 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "TỪ LỜI CHÀO ĐẾN BUỔI CHỤP",
+    "role": "StaticText",
+    "name": "Tư vấn gói này",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Lịch rõ ràng, an ",
+    "name": "Giá tham khảo — giá chốt được ghi trên ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tâm chuẩn bị",
+    "name": "booking sau khi tư vấn.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "QUY TRÌNH",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Từ một tin nhắn",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "đến ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "bộ ảnh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " hoàn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chỉnh",
     "properties": []
   },
   {
     "role": "heading",
-    "name": "Chia sẻ mong muốn",
+    "name": "Chat tư vấn",
     "properties": [
       {
         "name": "level",
@@ -1162,7 +1489,7 @@
   },
   {
     "role": "heading",
-    "name": "Cùng chốt giờ phù hợp",
+    "name": "Chốt giờ & đặt cọc",
     "properties": [
       {
         "name": "level",
@@ -1180,7 +1507,7 @@
   },
   {
     "role": "heading",
-    "name": "Đặt cọc 30% để giữ lịch",
+    "name": "Buổi chụp",
     "properties": [
       {
         "name": "level",
@@ -1194,6 +1521,94 @@
   {
     "role": "paragraph",
     "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Chọn ảnh & nhận file",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 3
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "KỶ YẾU LỚP",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cả lớp,",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "một khung hình",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Một người đại diện đặt lịch cho cả lớp. ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Studio lo trang phục, makeup và lịch chụp ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "cho cả nhóm.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tư vấn kỷ yếu",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngày ra trường ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chỉ có ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "một lần",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nhắn GradStudio để chọn lịch đẹp cho ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "mùa tốt nghiệp này.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chat với studio",
     "properties": []
   },
   {
@@ -1339,7 +1754,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 70,
+              "backendDOMNodeId": 72,
               "text": "Nhập tin nhắn…"
             }
           ]
@@ -1369,7 +1784,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "01 / CÙNG NHAU",
+    "name": "của bạn",
     "properties": []
   },
   {
@@ -1379,17 +1794,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Một bộ ảnh chung, thật nhiều câu ",
+    "name": "Một người đại diện đặt lịch cho cả ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "chuyện riêng. Tư vấn concept và ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "lịch chụp theo sĩ số lớp.",
+    "name": "lớp.",
     "properties": []
   },
   {
@@ -1399,7 +1809,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "02 / NGÀY CỦA BẠN",
+    "name": "Tư vấn gói này",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "PHỔ BIẾN",
     "properties": []
   },
   {
@@ -1409,27 +1824,22 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Ví dụ trong cuộc tư vấn: Gói Tốt ",
+    "name": "Chụp cá nhân hoặc nhóm nhỏ, tùy ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "nghiệp Premium — lưu giữ dấu ấn ",
+    "name": "chọn makeup và thuê áo. Linh đang ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "thanh xuân cùng phong cách riêng ",
+    "name": "hỏi Gói Tốt nghiệp Premium: ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "của bạn, gồm makeup, 2 giờ chụp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "và 30 ảnh chỉnh.",
+    "name": "makeup, 2 giờ chụp, 30 ảnh chỉnh.",
     "properties": []
   },
   {
@@ -1444,27 +1854,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "03 / KHỞI ĐẦU MỚI",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Chân dung/CV",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Hình ảnh chỉn chu cho hành trình ",
+    "name": "Buổi chụp ngắn, chọn ảnh cần ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tiếp theo. Studio tư vấn trang phục ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "và phong cách phù hợp.",
+    "name": "chỉnh và nhận file.",
     "properties": []
   },
   {
@@ -1473,33 +1873,63 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Chia sẻ mong muốn",
+    "role": "InlineTextBox",
+    "name": "Tư vấn gói này",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "bộ ảnh",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Chọn gói và trao đổi ngày, giờ mong muốn với studio.",
+    "name": "Chat tư vấn",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Cùng chốt giờ phù hợp",
+    "name": "Nhắn studio ngay trên web để hỏi gói, concept và giá.",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Studio kiểm tra thợ chụp, makeup và phòng; đề xuất giờ khác nếu giờ bạn chọn đã kín. Chốt giờ chưa phải là giữ lịch.",
+    "name": "Chốt giờ & đặt cọc",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Đặt cọc 30% để giữ lịch",
+    "name": "Studio kiểm tra thợ chụp, makeup, phòng và đề xuất giờ khác nếu kín. Lịch chỉ được giữ khi cọc 30% thành công.",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Bạn xem lại lịch đã thống nhất và trả cọc 30%. Studio chỉ giữ lịch, phân công nhân sự sau khi cọc thành công và tài nguyên được kiểm tra lại.",
+    "name": "Buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Ekip chuẩn bị theo checklist của từng loại buổi chụp.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chọn ảnh & nhận file",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chọn ảnh cần chỉnh trong tài khoản, nhận file khi hoàn tất.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "một khung hình",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "một lần",
     "properties": []
   },
   {
@@ -1559,62 +1989,77 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chia sẻ mong muốn",
+    "name": "PHỔ BIẾN",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Chọn gói và trao đổi ngày, giờ mong ",
+    "name": "Chat tư vấn",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "muốn với studio.",
+    "name": "Nhắn studio ngay trên web để ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Cùng chốt giờ phù hợp",
+    "name": "hỏi gói, concept và giá.",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Studio kiểm tra thợ chụp, makeup và ",
+    "name": "Chốt giờ & đặt cọc",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "phòng; đề xuất giờ khác nếu giờ bạn chọn ",
+    "name": "Studio kiểm tra thợ chụp, ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "đã kín. Chốt giờ chưa phải là giữ lịch.",
+    "name": "makeup, phòng và đề xuất giờ ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Đặt cọc 30% để giữ lịch",
+    "name": "khác nếu kín. Lịch chỉ được giữ ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Bạn xem lại lịch đã thống nhất và trả cọc ",
+    "name": "khi cọc 30% thành công.",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "30%. Studio chỉ giữ lịch, phân công nhân ",
+    "name": "Buổi chụp",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "sự sau khi cọc thành công và tài nguyên ",
+    "name": "Ekip chuẩn bị theo checklist ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "được kiểm tra lại.",
+    "name": "của từng loại buổi chụp.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chọn ảnh & nhận file",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chọn ảnh cần chỉnh trong tài ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "khoản, nhận file khi hoàn tất.",
     "properties": []
   },
   {
