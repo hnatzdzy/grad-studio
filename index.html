@@ -21,47 +21,52 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-art" src="assets/hero-graduation.jpg" alt="" width="1600" height="1067">
+      <img class="hero-art" src="assets/hero-studio.jpg" alt="" width="1920" height="1080">
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Studio ảnh tốt nghiệp &amp; chân dung</p>
           <h1 id="hero-title">Lưu lại ngày<br><em>ra trường</em><br>theo cách của bạn</h1>
-          <p>Kỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, lưu giữ một thời đáng nhớ.</p>
+          <p class="hero-lead">Kỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.</p>
           <div class="actions">
-            <a class="button" href="#goi-chup">Xem gói chụp <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#goi-chup">Xem gói chụp</a>
             <a class="button button-secondary" href="#tu-van">Chat với studio</a>
           </div>
-          <ul class="hero-trust"><li>Tư vấn trực tiếp trên web</li><li>Kiểm tra lịch trước khi đặt</li><li>Makeup &amp; chụp ảnh</li></ul>
+          <ul class="hero-trust"><li>Tư vấn trực tiếp trên web</li><li>Không lo trùng lịch</li><li>Chọn ảnh ngay trong tài khoản</li></ul>
         </div>
-        <div class="chat" id="tu-van" role="region" aria-labelledby="chat-title">
-          <details class="chat-box" open>
-          <summary class="chat-header">
-            <span class="avatar" aria-hidden="true">G</span>
-            <span class="chat-title-group"><span class="chat-name" id="chat-title">GradStudio</span><span class="chat-online">Đang hoạt động</span></span>
-            <span class="chat-toggle"><span class="when-open">Thu nhỏ</span><span class="when-closed">Mở chat</span></span>
-          </summary>
-          <div class="chat-body">
-            <p class="chat-topic">Đang hỏi về: Gói Tốt nghiệp</p>
-            <ol class="messages" aria-label="Tin nhắn tư vấn của Linh">
-              <li class="message message-self"><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p><small>Linh · 17:20</small></li>
-              <li class="message"><p>Để mình kiểm tra lịch cho bạn nhé.</p><small>Studio · 17:21</small></li>
-            </ol>
+        <div class="chat-column">
+          <div class="chat" id="tu-van" role="region" aria-labelledby="chat-title">
+            <details class="chat-box" open>
+              <summary class="chat-header" aria-label="Khung chat GradStudio">
+                <span class="avatar" aria-hidden="true">G</span>
+                <span class="chat-title-group"><span class="chat-name" id="chat-title">GradStudio</span><span class="chat-online">Đang hoạt động</span></span>
+                <span class="chat-toggle"><span class="when-open" aria-hidden="true">–</span><span class="when-closed">Mở chat</span></span>
+              </summary>
+              <div class="chat-body">
+                <p class="chat-topic">Đang hỏi về: <strong>Gói Tốt nghiệp</strong></p>
+                <ol class="messages" aria-label="Tin nhắn tư vấn của Linh">
+                  <li class="message message-self"><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p><small>Linh · 17:20</small></li>
+                  <li class="message"><p>Để mình kiểm tra lịch cho bạn nhé</p><small>Studio · 17:21</small></li>
+                </ol>
+              </div>
+              <div class="chat-footer">
+                <div class="composer">
+                  <div class="composer-field">
+                    <input id="chat-message" type="text" readonly>
+                    <label class="composer-label" for="chat-message">Nhập tin nhắn…</label>
+                  </div>
+                  <button class="send-button" type="button" disabled aria-label="Gửi tin nhắn"><span aria-hidden="true">→</span></button>
+                </div>
+                <p class="chat-note">Bản mẫu: chưa gửi được tin nhắn.</p>
+              </div>
+            </details>
           </div>
-          <div class="chat-footer">
-            <label class="chat-label" for="chat-message">Nhập tin nhắn</label>
-            <div class="composer">
-              <input id="chat-message" type="text" readonly>
-              <button class="send-button" type="button" disabled aria-label="Gửi tin nhắn"><span aria-hidden="true">→</span></button>
-            </div>
-            <p class="chat-note">Bản mẫu: chưa gửi được tin nhắn, nội dung không được lưu.</p>
-          </div>
-          </details>
           <div class="chat-handoff">
             <p><strong>Nhân viên studio (Admin Thảo) tiếp tục:</strong></p>
             <a class="button button-secondary button-full" href="studio.html">Mở cuộc trò chuyện của Linh <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
+      <a class="scroll-cue" href="#goi-chup">Cuộn xuống</a>
     </section>
     <section class="container section" id="goi-chup" aria-labelledby="services-title">
       <div class="section-heading">
@@ -96,7 +101,7 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><p class="brand">Grad<em>Studio</em></p><p class="muted">Bản mẫu PA#2 · Dữ liệu minh họa</p><p class="muted credits">Ảnh qua Wikimedia Commons: Faustin Tuyambaze (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein (CC0). Nguồn chi tiết trong PROTOTYPE.md.</p></div>
+      <div><p class="brand">Grad<em>Studio</em></p><p class="muted">Bản mẫu PA#2 · Dữ liệu minh họa</p><p class="muted credits">Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein (CC0). Nguồn chi tiết trong PROTOTYPE.md.</p></div>
       <nav class="flow-nav" aria-label="Ví dụ GS-1024 theo từng vai trò"><a href="index.html" aria-current="page">Khách: Dịch vụ &amp; chat</a><a href="studio.html">Admin: Tư vấn &amp; xếp lịch</a><a href="booking.html">Khách: Lịch chụp của tôi</a></nav>
     </div>
   </footer>
