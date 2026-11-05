@@ -1,6 +1,6 @@
 # GradStudio — team rules for PA#2
 
-GradStudio is now the class final project; PA#2 is checked against `GradStudio-final-project-brief.pdf` (the brief wins over our own PA#1 text and prototype). Read that brief, `brief.md`, `PROPOSAL.md`, `docs/pa1/` and `PA2-rubric-responsive-prototype.pdf` before editing. Work through the brief's "Fix these" list and explain every difference from the authors' PA#1 prototype in `PROTOTYPE.md`. Scope decisions the product owners post in the Facebook group (#WAD2431) apply only if cited in the repo.
+GradStudio is now the class final project; PA#2 is checked against `GradStudio-final-project-brief.pdf` and the updated PA#2 rubric (05/11/2026). The team chooses layout, content and colours; the pages must deliver the features of the brief's three screens and none of its "Fix these" problems. We stay with static HTML + plain CSS (React is allowed by the rubric but not used). Read that brief, `brief.md`, `PROPOSAL.md`, `docs/pa1/` and `PA2-rubric-responsive-prototype.pdf` before editing. Work through the brief's "Fix these" list and explain every difference from the authors' PA#1 prototype in `PROTOTYPE.md`. Scope decisions the product owners post in the Facebook group (#WAD2431) apply only if cited in the repo.
 
 ## Stack and layout
 
