@@ -131,3 +131,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: index header and hero use the prototype frame (1440 px, 64 px gutter); chat sits 32 px from the right and bottom of the first screen like the prototype's widget, but scrolls with the page; chat body min-height so the input sits at the bottom (no fixed height, no inner scroll); timestamps show only the time; the separate handoff box became one link line inside the chat card ("Nhân viên studio: mở chat này"); heading letter-spacing -0.025em as in the prototype so "theo cách của bạn" stays on one line.
 - Mistakes caught: Vy saw "Cuộn xuống" overlapping the trust line in our page — fixed with bottom space under the hero text. Assistant screenshots at 1536×790 and 1100×800 showed the heading wrapping "bạn" alone and the handoff link wrapping — fixed. `check_hero_contrast.py` then failed the gold eyebrow at 1280 px (3.4:1, over the bright softbox); overlay kept at 92% to 55% of the width; now lowest 4.99:1.
 - Checks (assistant): browser 9/9, hero pixel contrast 34/34, palette contrast, local Nu 0/0. `check_browser.py` now clicks the new handoff link name.
+
+
+## 14 — Updated rubric and assignment (05/11/2026)
+
+- Tool: Claude Code (Claude Opus 5.5). Vy pasted the lecturer's announcement and the updated assignment, and attached the updated rubric PDF.
+- Read: the rubric now lets the team choose design and file names, allows React (with `dist/`), renames PROTOTYPE.md §4 to "Your design choices", and makes criterion 1 a feature check against the brief plus "no Fix these problem". Static pages are marked as before; deadline unchanged (11/11/2026 22:00); `docs/pa1/` is no longer in the hand-in list (kept anyway).
+- Decided (assistant recommendation, Vy had already said to keep going static): stay with static HTML + plain CSS; no React.
+- Changed: PROTOTYPE.md intro and §4 heading with a feature check per screen; SELF_ASSESSMENT criterion names and two rows re-read against the new bands (criterion 1: 19 → 20 because a difference from the brief no longer costs marks; criterion 7: 4 → 5, the history matches the 5-point band); AGENTS.md first paragraph; brief.md holds both lecturer texts verbatim.
+- Not done: the updated rubric PDF is only in the chat, not in the repository; Vy should save it next to the old one. Criterion 3/4/6 rows still wait for Vy's public W3C re-upload, Accessibility pane and colour-picker checks.

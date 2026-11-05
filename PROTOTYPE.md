@@ -1,6 +1,6 @@
 # GradStudio — PA#2 responsive prototype
 
-GradStudio is the class final project. This milestone is built against the **GradStudio final project brief** (`GradStudio-final-project-brief.pdf`): three screens named `index.html`, `studio.html`, `booking.html`, plus the brief's "Fix these" list. Where the authors' PA#1 prototype and the brief differ, the brief wins.
+GradStudio is the class final project. This milestone follows the **GradStudio final project brief** (`GradStudio-final-project-brief.pdf`) and the updated PA#2 rubric (05/11/2026): the team chooses layout, content, colours and file names; together the three pages deliver the features the brief gives its three screens, and none of the problems on its "Fix these" list appears. Our files are `index.html`, `studio.html`, `booking.html`; static HTML and plain CSS (no React).
 
 ## 1. Team
 
@@ -28,9 +28,9 @@ The date 24/10/2026 is fixed sample data from the brief, not live availability.
 
 Every page: skip link → `#main`. All links are relative files or fragments that exist; none is `#`.
 
-## 4. Changed since PA#1
+## 4. Your design choices
 
-"PA#1" here is the authors' prototype in `docs/pa1/` and `prototype/`. The brief's "Fix these" list is the reason for most rows; the second table lists what changed relative to the earlier PA#2 draft of this repository (pages were named `scheduling.html` and `appointment.html` there).
+The main ways our pages differ from the brief's screens (and from our own PA#1 prototype in `docs/pa1/` and `prototype/`), and why. The first table also shows where each "Fix these" problem was removed; the second lists our own design decisions. Feature check against the brief: Screen 1 has the studio intro, the three services with the brief's prices and Linh's question with the studio's reply; Screen 2 has the conversation list, the chat with the *Booking mới* form below it and the resource calendar with suggested times, in the state after Linh agrees; Screen 3 has the week view with 24/10, the timeline with 09:00 struck out, make-up and shoot, and the booking card *Đã thống nhất lịch · Chờ cọc 30%* with package, price, deposit, remainder and *Thanh toán cọc 30%*.
 
 | # | Brief "Fix these" item | What we did |
 | --- | --- | --- |

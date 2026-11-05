@@ -127,3 +127,30 @@ Answer Vy chose: "Giữ tối thiểu 16 px (Recommended)".
 
 > ủa từ bạn cho mình tiêu chí chấm đi được k
 > và nói rõ những mục nào prototype làm z nma vì nội dung mục chấm nên bạn cần đổi
+
+
+## Update 05/11/2026 — lecturer: team decides the design, React allowed (verbatim, pasted by Vy)
+
+> PA#2: your team decides the design, and may use React
+>
+> In PA#2 your team decides the layout, the content and the colours of your three pages. The screens in the brief are a starting point, not a picture to copy. Together your pages must deliver the features the brief gives its three screens, and none of the problems on the Fix these list may appear in them. A difference from the brief's screens does not cost marks.
+>
+> You may build the pages as static HTML and CSS, or with React. If you use React, also hand in the built dist/ folder and list the path of each screen in PROTOTYPE.md; we open it through a local server with JavaScript on. Static pages are marked as before. The brief and the rubric attached to the PA#2 assignment are updated. The deadline does not change. This replaces the line "You do not design your own three screens" in the earlier announcement.
+
+> thầy nhắn z là sao á m, có ảnh hưởng gì đến bài mình k
+
+## Update 05/11/2026 — updated assignment text (verbatim, pasted by Vy) and updated rubric PDF attached in chat
+
+> Project milestone, teams of up to 3 (your PA#1 team), 3% of the course, 100 points. Rubric attached — read it before you start.
+>
+> GradStudio is the final project for the whole class. Build three pages that cover the GradStudio main flow (services and chat, advice and clash handling, review the appointment and pay the deposit) in your team repository. Your team decides the layout, the content, the colours and the file names; index.html is the first page. Together the pages must deliver the features the GradStudio final project brief gives its three screens, and none of the problems on its Fix these list may appear in them: https://drive.google.com/open?id=1KUI7f7WPM93fZeL6Fi9ltvVL8xCOC-BZ. A difference from the brief's screens does not cost marks. The pages link to each other and work at 360, 768 and 1280 px with no sideways scrolling. Semantic, valid HTML (0 errors in the W3C checker). A CSS framework is allowed.
+>
+> Static pages or React, your choice. Static: relative links, a CSS framework that loads as a CSS file, and all content visible with JavaScript turned off, which is how we mark them. React: also hand in the built dist/ folder and list the path of each screen in PROTOTYPE.md; we serve dist/ from a local server with JavaScript on and the outside network blocked.
+>
+> Use your assistant. You are scored on what the pages do in a browser, what you told the assistant, and how you checked what it wrote — the criteria and points are in the rubric.
+>
+> Hand in by Wednesday, November 11, 2026, 22:00: ONE zip per team named <ID1>-<ID2>-<ID3>_<total>.zip, IDs ascending (e.g. 24120001-24120002_85.zip) — the total is the score you give yourselves. Zip the folder itself (GitHub's Download ZIP drops .git). Inside: the repository WITH its .git folder, your rules file, PROTOTYPE.md, screenshots/, checks/, brief.md, AI-LOG.md and SELF_ASSESSMENT_REPORT.md (one row per rubric criterion, each with evidence; template in Course documents). Missing SELF_ASSESSMENT_REPORT.md: −10. Honesty adjustment as in the rubric.
+>
+> Turn in from your <StudentID>@student.hcmus.edu.vn account.
+
+> rồi bạn xem thử, mình up file mà thầy sửa ròi á
