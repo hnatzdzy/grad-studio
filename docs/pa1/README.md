@@ -1,9 +1,6 @@
-# PA#1 comparison baseline
+# Comparison images
 
-The three PNGs in this folder are byte-for-byte copies of the current `prototype/` images at commit `7a0ec9a`, supplied by the team as its revised PA#1 baseline. The assistant has not independently checked the version originally uploaded to Classroom.
+- `01-customer-services-chat.png`, `02-admin-scheduling.png`, `03-customer-appointment.png`: the team's PA#1 screens, byte-for-byte copies of `prototype/` at commit `7a0ec9a`. Screen 2 is cut off at the form; see `../../reference/` for the two supplementary images.
+- `brief-screen-1-services-chat.png`, `brief-screen-2-admin-before-agree.png`, `brief-screen-2-admin-form.png`, `brief-screen-3-booking.png`: the four screen images embedded in `GradStudio-final-project-brief.pdf` (pages 4–6), extracted without editing. They are low resolution because the PDF stores them that way. These are the images the assignment asks for as "the brief's screen images".
 
-- `01-customer-services-chat.png`: customer services and chat.
-- `02-admin-scheduling.png`: admin conversations and scheduling. The source screenshot cuts off the form.
-- `03-customer-appointment.png`: customer appointment and deposit.
-
-See the unchanged `../../reference/02b-admin-linh-agrees.png` and `../../reference/02c-admin-booking-ready.png` for the full approved-time/form state of screen 2. See `../../prototype/LINK.md` for the original flow and `../../PROPOSAL.md` for the corrected business rules.
+The brief says the screens are "a design to improve, not a picture to copy"; `PROTOTYPE.md` §4 lists every difference.

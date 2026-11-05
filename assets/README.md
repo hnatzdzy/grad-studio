@@ -1,18 +1,18 @@
-# Local image assets
+# Local assets
 
-Reused the source URLs recorded in PA#1 `prototype/IMAGE_SOURCES.md`; downloaded copies for offline rendering. These are illustrative stock images, not photos produced by the team or actual GradStudio customers.
+## Illustrations (our own)
 
-| File | Original URL | Download transformation |
-| --- | --- | --- |
-| graduation-hero.jpg | https://images.unsplash.com/photo-1743327584769-d5d13093b624 | auto=format, fit=crop, w=1600, q=85 |
-| graduation.jpg | https://images.unsplash.com/photo-1743327595893-f9eb22e04c01 | auto=format, fit=crop, w=700, q=85 |
-| class-photo.jpg | https://images.unsplash.com/photo-1743329557386-d761e3134d91 | auto=format, fit=crop, w=700, q=85 |
-| portrait.jpg | https://images.unsplash.com/photo-1543132220-4bf3de6e10ae | auto=format, fit=crop, w=700, q=85 |
+| File | Used for |
+| --- | --- |
+| hero-illustration.svg | Decorative hero background on `index.html` (`alt=""`): graduation cap and camera outline. |
+| service-class.svg | Card *Kỷ yếu lớp*: abstract figures in graduation caps. |
+| service-graduation.svg | Card *Tốt nghiệp*: cap and diploma. |
+| service-portrait.svg | Card *Chân dung/CV*: framed portrait silhouette and camera. |
 
-Source/license references are preserved in the PA#1 image-sources file. No external request is needed to open the HTML pages. Hero is decorative (`alt=""`) because the service imagery is described by the page and the separate cards. Card photos have descriptive Vietnamese alt text. Avatars use initials instead of extra stock portraits.
+These four SVGs were drawn for this project by the assistant (Claude Code) from simple geometric shapes and the site palette. They show no real person, so no model release or third-party licence is needed, and no external image is loaded. Avatars on the pages are initials in a circle.
 
-The [Unsplash license](https://unsplash.com/license) was read on 04/11/2026. It permits downloading and reusing the stock images for this educational prototype. We do not claim personal consent or a model release from the depicted people, and do not present them as actual studio customers. The image URLs above are the licensed-stock sources already identified in PA#1, not screenshots of unidentified social-media photos.
+The earlier draft used four Unsplash photos of identifiable people. The brief lists that as a defect (rights of the people pictured were never checked), so the JPG files were deleted from the working tree; they remain only in Git history. The PA#1 source list is still in `prototype/IMAGE_SOURCES.md` and is unchanged.
 
 ## Local font
 
-Playfair Display normal and italic variable fonts come from [Google Fonts' official repository](https://github.com/google/fonts/tree/main/ofl/playfairdisplay). Files are saved under `fonts/`; the full SIL Open Font License is included as `fonts/OFL.txt`. Local font files give Vietnamese headings consistent glyph coverage without Google Fonts network requests. Body text uses the system Segoe UI/Arial stack.
+Playfair Display (normal and italic variable fonts) from [Google Fonts' official repository](https://github.com/google/fonts/tree/main/ofl/playfairdisplay), saved in `fonts/` with the SIL Open Font License (`fonts/OFL.txt`). Body text uses the system Segoe UI/Arial stack. No request to Google Fonts is made.
