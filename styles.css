@@ -92,7 +92,7 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8); }
 .grid { display: grid; gap: var(--space-6); }
 .hero { position: relative; isolation: isolate; background: #2b231b; color: #fff; }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; z-index: -2; }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; z-index: -2; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(30 23 17 / 94%), rgb(30 23 17 / 80%)); z-index: -1; }
 .hero-inner { display: grid; gap: var(--space-8); padding-block: var(--space-12); }
 .hero h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
@@ -102,6 +102,8 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .hero-copy > p { max-width: 38rem; }
 .hero .button-secondary { border-color: #dfcdb5; color: #fff; }
 .hero .button-secondary:not(:disabled):hover { background: #403121; }
+.hero .chat .button-secondary { border-color: var(--brand); color: var(--brand); }
+.hero .chat .button-secondary:not(:disabled):hover { background: var(--sand); color: var(--brand-dark); }
 .hero-copy :focus-visible { outline-color: #e6bc7c; }
 .hero-trust { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); padding: 0; list-style: none; }
 .hero-trust li::before { content: "✓ "; color: #e6bc7c; }
@@ -120,6 +122,8 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .service-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
 .service-copy { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); flex: 1; }
 .service-copy .text-link { margin-top: auto; }
+.handoff { color: var(--ink); }
+.payment { margin-top: var(--space-4); }
 .price { font-size: 1.25rem; color: var(--brand-dark); font-weight: 600; }
 .highlight { border-color: var(--brand); }
 .how-section { background: var(--sand); }
@@ -182,8 +186,6 @@ details > summary + * { margin-top: var(--space-3); }
 .info-list dd { margin: 0; font-weight: 600; }
 .costs { padding: var(--space-4); background: var(--sand); border-radius: var(--radius); }
 .costs > div:last-child { border-top: 1px solid var(--line); }
-.payment summary { display: list-item; border: 1px solid var(--brand); border-radius: 2rem; background: var(--brand); color: #fff; padding: var(--space-3) var(--space-6); text-align: center; }
-.payment[open] summary { margin-bottom: var(--space-4); }
 .studio-card { background: var(--sand); }
 .studio-mark { font: italic 2rem var(--serif); color: var(--brand); }
 @media (min-width: 48rem) {
@@ -213,7 +215,7 @@ details > summary + * { margin-top: var(--space-3); }
   .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .service-grid .service-card:last-child { grid-column: auto; display: flex; }
   .service-grid .service-card:last-child img { height: auto; border-radius: var(--radius) var(--radius) 0 0; }
-  .admin-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.8fr) minmax(0, 1.1fr); grid-template-areas: "queue conversation resources"; gap: var(--space-4); }
+  .admin-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1.3fr); grid-template-areas: "queue conversation resources"; gap: var(--space-4); }
   .admin-grid .card { padding: var(--space-4); }
   .admin-grid .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .appointment-grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--space-8); }
