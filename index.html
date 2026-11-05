@@ -33,11 +33,13 @@
           </div>
           <ul class="hero-trust"><li>Tư vấn trực tiếp trên web</li><li>Kiểm tra lịch trước khi đặt</li><li>Makeup &amp; chụp ảnh</li></ul>
         </div>
-        <section class="chat" id="tu-van" aria-labelledby="chat-title">
-          <header class="chat-header">
+        <div class="chat" id="tu-van" role="region" aria-labelledby="chat-title">
+          <details class="chat-box" open>
+          <summary class="chat-header">
             <span class="avatar" aria-hidden="true">G</span>
-            <div><h2 id="chat-title">GradStudio</h2><p class="chat-online">Đang hoạt động</p></div>
-          </header>
+            <span class="chat-title-group"><span class="chat-name" id="chat-title">GradStudio</span><span class="chat-online">Đang hoạt động</span></span>
+            <span class="chat-toggle"><span class="when-open">Thu nhỏ</span><span class="when-closed">Mở chat</span></span>
+          </summary>
           <div class="chat-body">
             <p class="chat-topic">Đang hỏi về: Gói Tốt nghiệp</p>
             <ol class="messages" aria-label="Tin nhắn tư vấn của Linh">
@@ -53,11 +55,12 @@
             </div>
             <p class="chat-note">Bản mẫu: chưa gửi được tin nhắn, nội dung không được lưu.</p>
           </div>
+          </details>
           <div class="chat-handoff">
             <p><strong>Nhân viên studio (Admin Thảo) tiếp tục:</strong></p>
             <a class="button button-secondary button-full" href="studio.html">Mở cuộc trò chuyện của Linh <span aria-hidden="true">→</span></a>
           </div>
-        </section>
+        </div>
       </div>
     </section>
     <section class="container section" id="goi-chup" aria-labelledby="services-title">

@@ -114,7 +114,16 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .hero-trust li::before { content: "✓ "; color: #e6bc7c; }
 .chat { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 35%); }
 .chat-header { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--line); border-radius: 1rem 1rem 0 0; }
-.chat-header h2 { font-size: 1.25rem; }
+.chat-header { min-height: 48px; color: var(--ink); font-weight: 400; cursor: pointer; list-style: none; }
+.chat-header::-webkit-details-marker { display: none; }
+.chat-box:not([open]) .chat-header { border-bottom: 0; }
+.chat-title-group { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.chat-name { font: 1.25rem/1.3 var(--serif); }
+.chat-toggle { padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: 1rem; color: var(--brand-dark); font-weight: 600; }
+.chat-box[open] .when-closed, .chat-box:not([open]) .when-open { display: none; }
+.chat { animation: chat-pop .6s ease-out both; }
+@keyframes chat-pop { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chat { animation: none; } }
 .chat-online { color: var(--green); }
 .chat-online::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: var(--space-2); border-radius: 50%; background: var(--green); vertical-align: middle; }
 .chat-body { padding: var(--space-4) var(--space-6); }
