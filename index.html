@@ -9,7 +9,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Đến nội dung chính</a>
-  <header class="site-header">
+  <header class="site-header site-header-dark">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="GradStudio — trang dịch vụ">Grad<em>Studio</em></a>
       <div class="account"><span class="avatar" aria-hidden="true">L</span><span>Linh</span></div>
@@ -21,7 +21,7 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-art" src="assets/hero-illustration.svg" alt="" width="1600" height="900">
+      <img class="hero-art" src="assets/hero-graduation.jpg" alt="" width="1600" height="1067">
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Studio ảnh tốt nghiệp &amp; chân dung</p>
@@ -31,25 +31,30 @@
             <a class="button" href="#goi-chup">Xem gói chụp <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="#tu-van">Chat với studio</a>
           </div>
-          <ul class="hero-trust"><li>Tư vấn cùng studio</li><li>Kiểm tra lịch trước khi đặt</li><li>Makeup &amp; chụp ảnh</li></ul>
+          <ul class="hero-trust"><li>Tư vấn trực tiếp trên web</li><li>Kiểm tra lịch trước khi đặt</li><li>Makeup &amp; chụp ảnh</li></ul>
         </div>
         <section class="chat" id="tu-van" aria-labelledby="chat-title">
           <header class="chat-header">
             <span class="avatar" aria-hidden="true">G</span>
-            <div><h2 id="chat-title">GradStudio</h2><p class="muted">Cuộc tư vấn của Linh</p></div>
+            <div><h2 id="chat-title">GradStudio</h2><p class="chat-online">Đang hoạt động</p></div>
           </header>
-          <div class="chat-body stack">
-            <p class="badge">Đang tư vấn · hỏi về gói Tốt nghiệp</p>
-            <ol class="messages" aria-label="Tin nhắn tư vấn">
-              <li class="message message-self"><small>Linh · 17:20</small><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p></li>
-              <li class="message"><small>Studio · 17:21</small><p>Để mình kiểm tra lịch cho bạn nhé.</p></li>
+          <div class="chat-body">
+            <p class="chat-topic">Đang hỏi về: Gói Tốt nghiệp</p>
+            <ol class="messages" aria-label="Tin nhắn tư vấn của Linh">
+              <li class="message message-self"><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p><small>Linh · 17:20</small></li>
+              <li class="message"><p>Để mình kiểm tra lịch cho bạn nhé.</p><small>Studio · 17:21</small></li>
             </ol>
           </div>
-          <div class="chat-footer stack">
-            <div class="field"><label for="chat-message">Tin nhắn của bạn</label><textarea id="chat-message" rows="2" disabled></textarea></div>
-            <button class="button button-full" type="button" disabled>Gửi tin nhắn</button>
-            <p class="muted">Chưa gửi được trong bản mẫu: tin nhắn không được gửi đi và không được lưu.</p>
-            <p class="handoff"><strong>Nhân viên studio (Admin Thảo) tiếp tục:</strong></p>
+          <div class="chat-footer">
+            <label class="chat-label" for="chat-message">Nhập tin nhắn</label>
+            <div class="composer">
+              <input id="chat-message" type="text" readonly>
+              <button class="send-button" type="button" disabled aria-label="Gửi tin nhắn"><span aria-hidden="true">→</span></button>
+            </div>
+            <p class="chat-note">Bản mẫu: chưa gửi được tin nhắn, nội dung không được lưu.</p>
+          </div>
+          <div class="chat-handoff">
+            <p><strong>Nhân viên studio (Admin Thảo) tiếp tục:</strong></p>
             <a class="button button-secondary button-full" href="studio.html">Mở cuộc trò chuyện của Linh <span aria-hidden="true">→</span></a>
           </div>
         </section>
@@ -62,15 +67,15 @@
       </div>
       <div class="grid grid-three service-grid">
         <article class="card service-card">
-          <img src="assets/service-class.svg" alt="Minh họa nhóm bạn đội mũ cử nhân đứng cạnh nhau" width="700" height="467" loading="lazy">
+          <img src="assets/service-class.jpg" alt="Các tân cử nhân tung mũ lên trời trong lễ tốt nghiệp, chụp từ xa" width="900" height="461" loading="lazy">
           <div class="service-copy"><p class="eyebrow">01 / Cùng nhau</p><h3>Kỷ yếu lớp</h3><p>Một bộ ảnh chung, thật nhiều câu chuyện riêng. Tư vấn concept và lịch chụp theo sĩ số lớp.</p><p class="price">Từ 350.000đ/người</p></div>
         </article>
         <article class="card service-card highlight">
-          <img src="assets/service-graduation.svg" alt="Minh họa mũ cử nhân và cuộn bằng tốt nghiệp" width="700" height="467" loading="lazy">
+          <img src="assets/service-graduation.jpg" alt="Mũ cử nhân màu đen có tua rua, đặt trên nền trắng" width="900" height="600" loading="lazy">
           <div class="service-copy"><p class="eyebrow">02 / Ngày của bạn</p><h3>Tốt nghiệp</h3><p>Ví dụ trong cuộc tư vấn: Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn, gồm makeup, 2 giờ chụp và 30 ảnh chỉnh.</p><p class="price">Từ 1.800.000đ</p><a class="text-link" href="#tu-van">Xem cuộc tư vấn của Linh <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="card service-card">
-          <img src="assets/service-portrait.svg" alt="Minh họa khung ảnh chân dung và máy ảnh" width="700" height="467" loading="lazy">
+          <img src="assets/service-portrait.jpg" alt="Máy ảnh compact màu đen trên nền tối" width="900" height="736" loading="lazy">
           <div class="service-copy"><p class="eyebrow">03 / Khởi đầu mới</p><h3>Chân dung/CV</h3><p>Hình ảnh chỉn chu cho hành trình tiếp theo. Studio tư vấn trang phục và phong cách phù hợp.</p><p class="price">Từ 690.000đ</p></div>
         </article>
       </div>
@@ -88,7 +93,7 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><p class="brand">Grad<em>Studio</em></p><p class="muted">Bản mẫu PA#2 · Dữ liệu minh họa</p></div>
+      <div><p class="brand">Grad<em>Studio</em></p><p class="muted">Bản mẫu PA#2 · Dữ liệu minh họa</p><p class="muted credits">Ảnh qua Wikimedia Commons: Faustin Tuyambaze (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein (CC0). Nguồn chi tiết trong PROTOTYPE.md.</p></div>
       <nav class="flow-nav" aria-label="Ví dụ GS-1024 theo từng vai trò"><a href="index.html" aria-current="page">Khách: Dịch vụ &amp; chat</a><a href="studio.html">Admin: Tư vấn &amp; xếp lịch</a><a href="booking.html">Khách: Lịch chụp của tôi</a></nav>
     </div>
   </footer>

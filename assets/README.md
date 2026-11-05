@@ -1,17 +1,19 @@
 # Local assets
 
-## Illustrations (our own)
+## Photos (licensed, no identifiable faces)
 
-| File | Used for |
-| --- | --- |
-| hero-illustration.svg | Decorative hero background on `index.html` (`alt=""`): graduation cap and camera outline. |
-| service-class.svg | Card *Kỷ yếu lớp*: abstract figures in graduation caps. |
-| service-graduation.svg | Card *Tốt nghiệp*: cap and diploma. |
-| service-portrait.svg | Card *Chân dung/CV*: framed portrait silhouette and camera. |
+Chosen by Vy on 05/11/2026 ("ảnh có giấy phép, không thấy mặt") after reviewing the earlier SVG illustrations. All four come from Wikimedia Commons, were downloaded once, resized and re-compressed (JPEG), and are served locally; the pages make no external request. A short credit line is also printed in the footer of `index.html`.
 
-These four SVGs were drawn for this project by the assistant (Claude Code) from simple geometric shapes and the site palette. They show no real person, so no model release or third-party licence is needed, and no external image is loaded. Avatars on the pages are initials in a circle.
+| File | Used for | Source | Author | Licence |
+| --- | --- | --- | --- | --- |
+| hero-graduation.jpg | `index.html` hero background, decorative (`alt=""`) | [University graduation (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:University_graduation_(Unsplash).jpg), originally [unsplash.com/photos/32jpXPNlmqY](https://unsplash.com/photos/32jpXPNlmqY) | Faustin Tuyambaze | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| service-class.jpg | Card *Kỷ yếu lớp* | [Square academic cap (graduation hats).JPG](https://commons.wikimedia.org/wiki/File:Square_academic_cap_(graduation_hats).JPG) | AKS.9955 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — resized; the resized copy is under the same licence |
+| service-graduation.jpg | Card *Tốt nghiệp* | [Academic Cap Worn by Charles Lindbergh … (page 7).jpg](https://commons.wikimedia.org/wiki/File:Academic_Cap_Worn_by_Charles_Lindbergh_When_Receiving_Honorary_Masters_Degree_from_Princeton_University_-_DPLA_-_aa7449aaa72af3f26d0d2963dd7423b8_(page_7).jpg) (Missouri Historical Society via DPLA) | Cotrell and Leonard (Albany, N.Y.) | Public domain |
+| service-portrait.jpg | Card *Chân dung/CV* | [Black Sony camera (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Black_Sony_camera_(Unsplash).jpg), originally [unsplash.com/photos/vTQMGidHrTE](https://unsplash.com/photos/vTQMGidHrTE) | Dennis Klein | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-The earlier draft used four Unsplash photos of identifiable people. The brief lists that as a defect (rights of the people pictured were never checked), so the JPG files were deleted from the working tree; they remain only in Git history. The PA#1 source list is still in `prototype/IMAGE_SOURCES.md` and is unchanged.
+Why these: the brief forbids photos of identifiable people whose rights are unchecked. The hero shows graduates from above (backs of heads, under a dark overlay); the *Kỷ yếu lớp* photo shows a crowd far away throwing caps; the other two show only objects. No photo shows a recognisable face.
+
+History: the PA#1 Unsplash photos of people were removed on 05/11 (commit `74a667e`) and temporarily replaced by four SVG illustrations, which Vy found unsuitable; the SVGs were then deleted. Both remain in Git history. The PA#1 source list `prototype/IMAGE_SOURCES.md` is unchanged.
 
 ## Local font
 
