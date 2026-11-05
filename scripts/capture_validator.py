@@ -10,7 +10,7 @@ ENDPOINT = 'http://127.0.0.1:8888/'
 with sync_playwright() as p:
     browser = p.chromium.launch(channel='chrome',headless=True)
     page = browser.new_page(viewport={'width':1280,'height':900})
-    for name in ['index','scheduling','appointment']:
+    for name in ['index','studio','booking']:
         path = ROOT / f'{name}.html'
         page.goto(ENDPOINT)
         page.locator('#docselect').select_option('file')

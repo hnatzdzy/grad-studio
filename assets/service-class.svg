@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 467" width="700" height="467">
+  <rect width="700" height="467" fill="#f0e7db"/>
+  <rect y="360" width="700" height="107" fill="#d8cbbc"/>
+  <g>
+    <g transform="translate(95 150)"><circle cx="55" cy="55" r="42" fill="#83551f"/><path d="M0 250 Q55 120 110 250Z" fill="#30261e"/><polygon points="55,0 120,24 55,48 -10,24" fill="#30261e"/></g>
+    <g transform="translate(215 120)"><circle cx="55" cy="55" r="42" fill="#614016"/><path d="M0 280 Q55 140 110 280Z" fill="#365b3c"/><polygon points="55,0 120,24 55,48 -10,24" fill="#30261e"/></g>
+    <g transform="translate(335 100)"><circle cx="55" cy="55" r="42" fill="#83551f"/><path d="M0 300 Q55 150 110 300Z" fill="#963c2c"/><polygon points="55,0 120,24 55,48 -10,24" fill="#30261e"/></g>
+    <g transform="translate(455 120)"><circle cx="55" cy="55" r="42" fill="#614016"/><path d="M0 280 Q55 140 110 280Z" fill="#30261e"/><polygon points="55,0 120,24 55,48 -10,24" fill="#30261e"/></g>
+    <g transform="translate(555 150)"><circle cx="55" cy="55" r="42" fill="#83551f"/><path d="M0 250 Q55 120 110 250Z" fill="#365b3c"/><polygon points="55,0 120,24 55,48 -10,24" fill="#30261e"/></g>
+  </g>
+</svg>
