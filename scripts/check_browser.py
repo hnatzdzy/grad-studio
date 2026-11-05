@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ['index', 'scheduling', 'appointment']
+PAGES = ['index', 'studio', 'booking']
 WIDTHS = [360, 768, 1280]
 MEASURE = r"""() => {
   const visible = e => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().height > 0;
@@ -67,7 +67,7 @@ def main():
                     elif fragment and f'id="{fragment}"' not in dest.read_text(encoding='utf-8'):
                         measured['invalidTargets'].append(target)
                 measured['labelFocus'] = []
-                for field in page.locator('input:not(:disabled),textarea,select').all():
+                for field in page.locator('input:not(:disabled),textarea:not(:disabled),select:not(:disabled)').all():
                     field_id = field.get_attribute('id')
                     page.locator(f'label[for="{field_id}"]').click()
                     measured['labelFocus'].append({'id':field_id,'focused':field.evaluate('(e)=>document.activeElement===e')})
@@ -82,8 +82,6 @@ def main():
                     summary.click()
                 expanded = page.evaluate(MEASURE)
                 measured['expandedDetails'] = {k:expanded[k] for k in ['horizontalScroll','pastRightEdge','undersizedTargets','smallText']}
-                if name == 'appointment' and width == 360:
-                    page.screenshot(path=str(ROOT / 'checks' / 'appointment-payment-360.png'),full_page=True)
                 for key in ['horizontalScroll','pastRightEdge','pastLeftEdge','undersizedTargets','smallText','unlabeledInputs','brokenImages','imagesWithoutAlt','scripts','invalidTargets','overflowMasking']:
                     if measured[key]: result['failures'].append(f'{name}@{width}: {key}: {measured[key]}')
                 for key, value in measured['expandedDetails'].items():
@@ -98,17 +96,17 @@ def main():
             context = browser.new_context(java_script_enabled=False,viewport={'width':width,'height':900})
             page = context.new_page()
             page.goto((ROOT / 'index.html').as_uri())
-            page.get_by_role('link',name='Xem studio xử lý yêu cầu').click()
-            admin_ok = page.url.split('?')[0].endswith('/scheduling.html')
+            page.get_by_role('link',name='Mở cuộc trò chuyện của Linh').click()
+            studio_ok = page.url.split('?')[0].endswith('/studio.html')
             page.get_by_role('button',name='Tạo booking').click()
-            appointment_ok = page.url.split('?')[0].endswith('/appointment.html')
-            page.locator('.payment > summary').click()
-            payment_ok = page.locator('.payment').get_attribute('open') is not None and page.get_by_role('button',name='Thanh toán trực tuyến').is_disabled()
-            result['flow'].append({'width':width,'indexToScheduling':admin_ok,'formToAppointment':appointment_ok,'nativePaymentDisclosure':payment_ok})
-            if not all([admin_ok,appointment_ok,payment_ok]): result['failures'].append(f'Flow failed at {width}')
+            booking_ok = page.url.split('?')[0].endswith('/booking.html')
+            pay = page.get_by_role('button',name='Thanh toán cọc 30%')
+            payment_ok = pay.is_disabled() and 'Chưa thanh toán được' in page.locator('#thanh-toan').inner_text()
+            result['flow'].append({'width':width,'indexToStudio':studio_ok,'studioFormToBooking':booking_ok,'disabledPaymentWithNote':payment_ok})
+            if not all([studio_ok,booking_ok,payment_ok]): result['failures'].append(f'Flow failed at {width}')
             context.close()
         browser.close()
-    result['sha256'] = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['index.html','scheduling.html','appointment.html','styles.css']}
+    result['sha256'] = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['index.html','studio.html','booking.html','styles.css']}
     (ROOT / 'checks' / 'browser-results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'runs':len(result['pages']),'flow':result['flow'],'failures':result['failures']},ensure_ascii=False,indent=2))
     raise SystemExit(bool(result['failures']))

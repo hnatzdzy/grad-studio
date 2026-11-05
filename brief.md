@@ -45,3 +45,34 @@ Lecturer feedback supplied by the user:
 > mà sao có 94/100 á m, sai gì, nhớ check thật kĩ nhen
 
 The user also supplied the full current `AGENTS.md` instructions in the conversation, including the chosen plain-CSS stack, spacing scale, breakpoints and verification rules. This occurred after the initial implementation; it is not retroactively represented as the first prompt.
+
+
+## Update 05/11/2026 — GradStudio becomes the final project (lecturer message, verbatim)
+
+> Final project: the whole class builds GradStudio
+>
+> GradStudio won the Final project poll. Congratulations to Nguyễn Nhật Vy, Trần Kim Yến and Nguyễn Thị Trúc Hằng, who each earn 0.5 bonus points on the final project.
+>
+> GradStudio, a system that takes a photo studio's booking from the first chat to delivering the photos, is now the final project for the whole class. Every team keeps its members and builds GradStudio in its own repository. PA#2 to PA#6 are checked against the attached project brief, not against your own PA#1 proposal.
+>
+> What this means for you:
+> • PA#1: your mark stands. Nobody redoes PA#1.
+> • PA#2: build the three GradStudio screens in the brief, as index.html, studio.html and booking.html. You do not design your own three screens. The brief lists the problems in those screens that you need to fix. The assignment and its rubric are updated. The deadline moves to Wednesday, November 11, 2026, 22:00.
+> • If you have already started PA#2 on your own idea: keep your repository, your rules file and your CSS choices, and replace the pages.
+> • PA#3 to PA#6: their rubrics will use the same brief.
+> • The three authors are the product owners. They decide how GradStudio behaves and what is in scope, and they build and are marked like every other team. They open a post "GradStudio — questions for the product owners" in the Facebook group, starting with #WAD2431, and answer within two working days. Questions about marks and deadlines go to the lecturer.
+
+## Update 05/11/2026 — user messages in this session (verbatim)
+
+> đọc yêu cầu này cùng cái file GradStudio-final-project-brief.pdf
+> t là Nhật Vy, nóm trưởng của nhóm được chọn á, thì t cần làm gì, nói rõ giúp t. Ngoài ra thì hình như trong brief có nhận xét về bài t, dịch và cho t biết đó là gì
+
+> 1, cho t nội dung để t post trên fb group
+> 2. dưới đây là nội dung bài PA#2 (đc gửi từ tuần trước) và đoạn tin nhắn mình gửi bạn lúc nãy là tin nhắn mới của thầy gần đây. nếu có chỉnh sửa thay đổi gì thì báo lại t.
+> (pasted: the original PA#2 assignment text, identical in substance to the first message above, but it names `docs/pa1/ (the brief's screen images)`, the deadline Wednesday 11/11/2026 22:00 and the three required files `index.html`, `studio.html`, `booking.html`)
+> đây là file PA2-rubric-responsive-prototype.pdf được đính kèm cùng nội dung kiểm tra
+> thực hiện toàn bộ yêu cầu để t hoàn thành việc PA#2 nhen
+
+## Constraints given to the assistant for this round
+
+Source of truth: `GradStudio-final-project-brief.pdf` (its "Fix these" list, section 3 example, section 5 screens) plus the unchanged rules in `AGENTS.md` (plain CSS, 4/8/12/16/24/32/48/64 px spacing, mobile first with 48rem and 68.75rem breakpoints, no fixed widths, no JavaScript or new dependency, semantic landmarks and one h1, relative links, 360/768/1280 checks, W3C checker, accessibility tree). Done is checked at three widths with JavaScript off, with the Nu checker and with the accessibility tree.

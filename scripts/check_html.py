@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--endpoint',default='http://127.0.0.1:8888/?out=json')
     args = parser.parse_args()
     failed = False
-    for name in ['index','scheduling','appointment']:
+    for name in ['index','studio','booking']:
         path = ROOT / f'{name}.html'
         receipt = {'file':path.name,'checkedAt':datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(),'method':'multipart/form-data file upload','sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'attempts':[]}
         for endpoint in [args.endpoint]:

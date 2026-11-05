@@ -1,6 +1,6 @@
 # AI log — GradStudio PA#2
 
-Dates use Asia/Ho_Chi_Minh. Tool: OpenAI Codex in the existing local repository. Entries are written during work. Assistant checks below are not represented as checks personally performed by the students.
+Entries 01–07 were written for the earlier draft; see entry 08 for the re-base on the GradStudio brief. Dates use Asia/Ho_Chi_Minh. Tool: OpenAI Codex in the existing local repository. Entries are written during work. Assistant checks below are not represented as checks personally performed by the students.
 
 ## 01 — Read brief, preserve PA#1, establish rules (04/11/2026)
 
@@ -60,3 +60,21 @@ Dates use Asia/Ho_Chi_Minh. Tool: OpenAI Codex in the existing local repository.
 - Changed in commit `b010cb7`: scope a gold focus outline to the hero-copy controls and exclude disabled buttons from hover rules. Actual completed after-check: `checks/interaction-results.json`, 18 page runs, 186 actual link clicks, six keyboard flows, zero failures in Chrome/Edge at all three widths. Focus contrast rises to 4.57:1; disabled payment styling is stable. The original nine-width screenshot/geometry runs also pass again. HTML bytes are unchanged, so earlier Nu receipts remain valid against their hashes.
 - Reassessed total: 98/100, with the old 94 preserved in history. Criterion 1: 19→20 (no extra Classroom-access requirement); criterion 3: 18→19 (no observed semantic defect, retain a point for missing public W3C result); criterion 5: 9→10 (full real brief/rules and delegated CSS choice); criterion 6: 8→9 (specific before/fix/after evidence following the real user audit request). Remaining limits and the fact that this is an assistant estimate are explicit. No student-performed test or lecturer mark is fabricated.
 - Packaging follow-up: the packager now refuses incomplete/stale Chrome/Edge interaction evidence. Added a separate ZIP extraction audit that checks Git integrity/HEAD and the main flow from the extracted files at all three widths.
+
+
+## 08 — Re-base on the GradStudio brief (05/11/2026)
+
+Entries 01–07 above were written for the earlier draft (files `scheduling.html`, `appointment.html`; tool OpenAI Codex). From here the tool is **Claude Code** (Claude Sonnet 5.5) in the same repository.
+
+- Request: user pasted the lecturer's message (GradStudio is the final project; pages are `index.html`, `studio.html`, `booking.html`; brief lists fixes; deadline 11/11/2026 22:00) and asked to do everything needed for PA#2. Exact text in `brief.md`.
+- Inputs: `GradStudio-final-project-brief.pdf` (text extracted with pypdf; the four screen images from pages 4–6 extracted and viewed), the old rubric PDF, all pages, CSS, scripts and docs.
+- Changed: renamed the two pages with `git mv`; replaced the stock photos of real people with four own SVG illustrations and deleted the JPGs; added a disabled chat composer with a note on Screens 1 and 2; replaced the deposit `details` by a disabled *Thanh toán cọc 30%* button with a visible note; standard status names; role handoff in words; resource calendar now a table with the words Trùng lịch / Không trùng; service names and prices from the brief; reworded the process step that promised to hold the slot. Copied the brief's four screen images into `docs/pa1/` without touching the existing PA#1 files.
+- Rejected: keeping the earlier deposit disclosure (the brief asks for a disabled button); keeping the stock photos with a source note (the brief lists them as a defect and rights of the people pictured are unchecked); keeping a footer labelled "Ba màn của luồng đặt lịch" (reads as demo navigation) — replaced by role-labelled links. No rejection by a student is claimed.
+- Mistakes the assistant made and how they were caught:
+  1. A heredoc Python edit failed with a shell quoting error; the edits were redone from a script file. Check: the command's error output.
+  2. First 1280 px screenshot of `index.html`: the second button inside the chat card (*Mở cuộc trò chuyện của Linh*) was white text on a white background because `.hero .button-secondary` styles apply inside the chat card. Caught by looking at `screenshots/index-1280.png`; fixed with `.hero .chat .button-secondary` in `styles.css`.
+  3. Same screenshot of `studio.html`: the new three-column clash table was squeezed into a narrow column. Changed the 1100 px grid to .8fr / 1.5fr / 1.3fr. Caught by looking at the screenshot, not by the numeric checks, which passed.
+  4. `scripts/check_browser.py` timed out clicking the label of a disabled textarea; the test now only clicks labels of enabled fields (disabled fields cannot take focus by design).
+- Checks run after the changes (assistant, not students): `scripts/check_browser.py` — 9/9 page runs pass, flow index → studio → booking and the disabled payment note pass; `scripts/check_contrast.py` — all pairs ≥ 4.5:1; official Nu 26.11.3 local File upload — 0 errors, 0 warnings on all three pages.
+- Removed because they no longer describe the pages: the Chrome/Edge interaction audit, the old public-W3C attempt records, and the old per-page validator and accessibility files for the previous file names. They remain in Git history. Their claims (186 link clicks, keyboard flows, disabled-hover fix) are **not** repeated for the new pages.
+- Not done: no student testing, no public W3C upload, no keyboard-flow re-run, no submission. The updated rubric for PA#2 was not provided to the assistant; the criteria in the self-assessment are those of the rubric PDF in the repository.

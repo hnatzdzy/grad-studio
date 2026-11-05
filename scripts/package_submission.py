@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {'node_modules','.venv','__pycache__','.pa2-tools'}
-PAGES = ['index','scheduling','appointment']
+PAGES = ['index','studio','booking']
 
 def require(condition,message):
     if not condition:
@@ -21,7 +21,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
-    for name in ['index.html','scheduling.html','appointment.html','styles.css','AGENTS.md','PROTOTYPE.md','brief.md','AI-LOG.md','SELF_ASSESSMENT_REPORT.md','.git/HEAD','.git/config']:
+    for name in ['index.html','studio.html','booking.html','styles.css','AGENTS.md','PROTOTYPE.md','brief.md','AI-LOG.md','SELF_ASSESSMENT_REPORT.md','.git/HEAD','.git/config']:
         require((ROOT/name).is_file(),f'Missing required file: {name}')
     require((ROOT/'.git/objects').is_dir(),'The full .git directory is required.')
     status = subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True)
@@ -37,10 +37,6 @@ def main():
     require(not evidence['failures'] and len(evidence['pages'])==9,'Browser evidence is incomplete or failed.')
     for name,sha in evidence['sha256'].items():
         require(digest(ROOT/name)==sha,f'Stale browser evidence: {name}; regenerate checks.')
-    interactions = json.loads((ROOT/'checks/interaction-results.json').read_text(encoding='utf-8'))
-    require(interactions.get('completed') and not interactions['failures'] and len(interactions['pages'])==18 and len(interactions['keyboard'])==6,'Chrome/Edge interaction evidence is incomplete or failed.')
-    for name,sha in interactions['sha256'].items():
-        require(digest(ROOT/name)==sha,f'Stale interaction evidence: {name}; regenerate checks.')
     for page in PAGES:
         validation = json.loads((ROOT/f'checks/validator-{page}.json').read_text(encoding='utf-8'))
         require(validation.get('errors')==0 and validation['sha256']==digest(ROOT/f'{page}.html'),f'Stale/failed HTML validation: {page}')

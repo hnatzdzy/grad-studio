@@ -1,6 +1,6 @@
-File: appointment.html
-Checked: 2026-11-04T01:12:13.421578+07:00
-SHA-256: 32f71ff5d68374ca0b951d1ca74e6d1706a468a263294811765d0b9323cce322
+File: booking.html
+Checked: 2026-11-05T13:59:21.127196+07:00
+SHA-256: 96d4626a53b6715d930deba4429e811682a88af18157b224c422ca0eac309558
 Endpoint: http://127.0.0.1:8888/
 Method: browser UI, File upload, actual local HTML file
 Engine: official validator/validator release 26.11.3 (93ef029)
@@ -11,7 +11,7 @@ Nu Html Checker
 
 This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
 
-Showing results for appointment.html (checked with vnu 26.11.3 (93ef029))
+Showing results for booking.html (checked with vnu 26.11.3 (93ef029))
 Checker Input
 
 Show
@@ -30,6 +30,6 @@ Document checking completed. No errors or warnings to show.
 
 Used the HTML parser.
 
-Total execution time 58 milliseconds.
+Total execution time 26 milliseconds.
 
 About this checker • Report an issue

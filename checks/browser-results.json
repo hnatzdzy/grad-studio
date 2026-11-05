@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-04T15:39:39.866889+07:00",
+  "checkedAt": "2026-11-05T13:58:45.769280+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -29,11 +29,11 @@
         },
         {
           "level": 3,
-          "text": "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn"
+          "text": "Tốt nghiệp"
         },
         {
           "level": 3,
-          "text": "Chân dung / CV"
+          "text": "Chân dung/CV"
         },
         {
           "level": 2,
@@ -45,11 +45,11 @@
         },
         {
           "level": 3,
-          "text": "Cùng chốt lịch phù hợp"
+          "text": "Cùng chốt giờ phù hợp"
         },
         {
           "level": 3,
-          "text": "Đặt cọc để giữ lịch"
+          "text": "Đặt cọc 30% để giữ lịch"
         }
       ],
       "landmarks": {
@@ -68,16 +68,14 @@
         "#main",
         "index.html",
         "index.html",
-        "appointment.html",
+        "booking.html",
         "#goi-chup",
         "#tu-van",
-        "scheduling.html",
-        "#tu-van",
-        "#tu-van",
+        "studio.html",
         "#tu-van",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -111,38 +109,38 @@
           "height": 50
         },
         {
-          "element": "a.button button-full",
-          "text": "Xem studio xử lý yêu cầu →",
+          "element": "textarea#chat-message.",
+          "text": "",
+          "height": 78.78125
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Gửi tin nhắn",
           "height": 50
         },
         {
-          "element": "a.text-link",
-          "text": "Xem cuộc tư vấn mẫu ↗",
-          "height": 44
+          "element": "a.button button-secondary button-full",
+          "text": "Mở cuộc trò chuyện của Linh →",
+          "height": 74
         },
         {
           "element": "a.text-link",
-          "text": "Tư vấn gói này ↗",
-          "height": 44
-        },
-        {
-          "element": "a.text-link",
-          "text": "Xem cuộc tư vấn mẫu ↗",
+          "text": "Xem cuộc tư vấn của Linh ↗",
           "height": 44
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
@@ -185,11 +183,11 @@
         },
         {
           "level": 3,
-          "text": "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn"
+          "text": "Tốt nghiệp"
         },
         {
           "level": 3,
-          "text": "Chân dung / CV"
+          "text": "Chân dung/CV"
         },
         {
           "level": 2,
@@ -201,11 +199,11 @@
         },
         {
           "level": 3,
-          "text": "Cùng chốt lịch phù hợp"
+          "text": "Cùng chốt giờ phù hợp"
         },
         {
           "level": 3,
-          "text": "Đặt cọc để giữ lịch"
+          "text": "Đặt cọc 30% để giữ lịch"
         }
       ],
       "landmarks": {
@@ -224,16 +222,14 @@
         "#main",
         "index.html",
         "index.html",
-        "appointment.html",
+        "booking.html",
         "#goi-chup",
         "#tu-van",
-        "scheduling.html",
-        "#tu-van",
-        "#tu-van",
+        "studio.html",
         "#tu-van",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -267,38 +263,38 @@
           "height": 50
         },
         {
-          "element": "a.button button-full",
-          "text": "Xem studio xử lý yêu cầu →",
+          "element": "textarea#chat-message.",
+          "text": "",
+          "height": 78.78125
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Gửi tin nhắn",
+          "height": 50
+        },
+        {
+          "element": "a.button button-secondary button-full",
+          "text": "Mở cuộc trò chuyện của Linh →",
           "height": 50
         },
         {
           "element": "a.text-link",
-          "text": "Xem cuộc tư vấn mẫu ↗",
-          "height": 44
-        },
-        {
-          "element": "a.text-link",
-          "text": "Tư vấn gói này ↗",
-          "height": 44
-        },
-        {
-          "element": "a.text-link",
-          "text": "Xem cuộc tư vấn mẫu ↗",
+          "text": "Xem cuộc tư vấn của Linh ↗",
           "height": 44
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
@@ -341,11 +337,11 @@
         },
         {
           "level": 3,
-          "text": "Gói Tốt nghiệp Premium — lưu giữ dấu ấn thanh xuân cùng phong cách riêng của bạn"
+          "text": "Tốt nghiệp"
         },
         {
           "level": 3,
-          "text": "Chân dung / CV"
+          "text": "Chân dung/CV"
         },
         {
           "level": 2,
@@ -357,11 +353,11 @@
         },
         {
           "level": 3,
-          "text": "Cùng chốt lịch phù hợp"
+          "text": "Cùng chốt giờ phù hợp"
         },
         {
           "level": 3,
-          "text": "Đặt cọc để giữ lịch"
+          "text": "Đặt cọc 30% để giữ lịch"
         }
       ],
       "landmarks": {
@@ -380,16 +376,14 @@
         "#main",
         "index.html",
         "index.html",
-        "appointment.html",
+        "booking.html",
         "#goi-chup",
         "#tu-van",
-        "scheduling.html",
-        "#tu-van",
-        "#tu-van",
+        "studio.html",
         "#tu-van",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -423,38 +417,38 @@
           "height": 50
         },
         {
-          "element": "a.button button-full",
-          "text": "Xem studio xử lý yêu cầu →",
+          "element": "textarea#chat-message.",
+          "text": "",
+          "height": 78.78125
+        },
+        {
+          "element": "button.button button-full",
+          "text": "Gửi tin nhắn",
+          "height": 50
+        },
+        {
+          "element": "a.button button-secondary button-full",
+          "text": "Mở cuộc trò chuyện của Linh →",
           "height": 50
         },
         {
           "element": "a.text-link",
-          "text": "Xem cuộc tư vấn mẫu ↗",
-          "height": 44
-        },
-        {
-          "element": "a.text-link",
-          "text": "Tư vấn gói này ↗",
-          "height": 44
-        },
-        {
-          "element": "a.text-link",
-          "text": "Xem cuộc tư vấn mẫu ↗",
+          "text": "Xem cuộc tư vấn của Linh ↗",
           "height": 44
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
@@ -515,14 +509,13 @@
       "targets": [
         "#main",
         "index.html",
-        "scheduling.html",
-        "appointment.html",
+        "studio.html",
         "#hoi-thoai",
         "#booking",
-        "appointment.html",
+        "booking.html",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -541,11 +534,6 @@
           "height": 44
         },
         {
-          "element": "a.",
-          "text": "Booking của Linh",
-          "height": 44
-        },
-        {
           "element": "a.text-link",
           "text": "Xem hội thoại ↓",
           "height": 44
@@ -561,8 +549,18 @@
           "height": 50.390625
         },
         {
+          "element": "textarea#admin-message.",
+          "text": "",
+          "height": 78.78125
+        },
+        {
+          "element": "button.button",
+          "text": "Gửi tin nhắn",
+          "height": 50
+        },
+        {
           "element": "a.text-link",
-          "text": "Kiểm tra thông tin booking ↓",
+          "text": "Xem form Booking mới ↓",
           "height": 44
         },
         {
@@ -597,27 +595,27 @@
         },
         {
           "element": "button.button button-full",
-          "text": "Tạo booking · Xem lịch của Linh →",
-          "height": 74
+          "text": "Tạo booking →",
+          "height": 50
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
       "overflowMasking": [],
-      "page": "scheduling",
+      "page": "studio",
       "width": 360,
       "invalidTargets": [],
       "labelFocus": [
@@ -698,14 +696,13 @@
       "targets": [
         "#main",
         "index.html",
-        "scheduling.html",
-        "appointment.html",
+        "studio.html",
         "#hoi-thoai",
         "#booking",
-        "appointment.html",
+        "booking.html",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -724,11 +721,6 @@
           "height": 44
         },
         {
-          "element": "a.",
-          "text": "Booking của Linh",
-          "height": 44
-        },
-        {
           "element": "a.text-link",
           "text": "Xem hội thoại ↓",
           "height": 44
@@ -744,8 +736,18 @@
           "height": 50.390625
         },
         {
+          "element": "textarea#admin-message.",
+          "text": "",
+          "height": 78.78125
+        },
+        {
+          "element": "button.button",
+          "text": "Gửi tin nhắn",
+          "height": 50
+        },
+        {
           "element": "a.text-link",
-          "text": "Kiểm tra thông tin booking ↓",
+          "text": "Xem form Booking mới ↓",
           "height": 44
         },
         {
@@ -780,27 +782,27 @@
         },
         {
           "element": "button.button button-full",
-          "text": "Tạo booking · Xem lịch của Linh →",
+          "text": "Tạo booking →",
           "height": 50
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
       "overflowMasking": [],
-      "page": "scheduling",
+      "page": "studio",
       "width": 768,
       "invalidTargets": [],
       "labelFocus": [
@@ -881,14 +883,13 @@
       "targets": [
         "#main",
         "index.html",
-        "scheduling.html",
-        "appointment.html",
+        "studio.html",
         "#hoi-thoai",
         "#booking",
-        "appointment.html",
+        "booking.html",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -907,11 +908,6 @@
           "height": 44
         },
         {
-          "element": "a.",
-          "text": "Booking của Linh",
-          "height": 44
-        },
-        {
           "element": "a.text-link",
           "text": "Xem hội thoại ↓",
           "height": 44
@@ -927,8 +923,18 @@
           "height": 50.390625
         },
         {
+          "element": "textarea#admin-message.",
+          "text": "",
+          "height": 78.78125
+        },
+        {
+          "element": "button.button",
+          "text": "Gửi tin nhắn",
+          "height": 50
+        },
+        {
           "element": "a.text-link",
-          "text": "Kiểm tra thông tin booking ↓",
+          "text": "Xem form Booking mới ↓",
           "height": 44
         },
         {
@@ -963,27 +969,27 @@
         },
         {
           "element": "button.button button-full",
-          "text": "Tạo booking · Xem lịch của Linh →",
+          "text": "Tạo booking →",
           "height": 50
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
       "overflowMasking": [],
-      "page": "scheduling",
+      "page": "studio",
       "width": 1280,
       "invalidTargets": [],
       "labelFocus": [
@@ -1053,10 +1059,6 @@
           "text": "Chụp ảnh tốt nghiệp"
         },
         {
-          "level": 3,
-          "text": "Thông tin khoản cọc"
-        },
-        {
           "level": 2,
           "text": "Hẹn bạn tại studio"
         }
@@ -1077,12 +1079,12 @@
         "#main",
         "index.html",
         "index.html",
-        "appointment.html",
-        "scheduling.html#hoi-thoai",
+        "booking.html",
+        "studio.html#hoi-thoai",
         "index.html",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -1107,18 +1109,13 @@
         },
         {
           "element": "a.text-link",
-          "text": "Xem lại cuộc trao đổi với studio ↗",
-          "height": 44
-        },
-        {
-          "element": "summary.",
-          "text": "Thanh toán cọc 30%",
-          "height": 52.390625
+          "text": "Xem lại cuộc trao đổi với studio (góc nhìn Admin) ↗",
+          "height": 68.78125
         },
         {
           "element": "button.button button-full",
-          "text": "Thanh toán trực tuyến · Chưa mở",
-          "height": 74
+          "text": "Thanh toán cọc 30%",
+          "height": 50
         },
         {
           "element": "a.text-link",
@@ -1127,22 +1124,22 @@
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
       "overflowMasking": [],
-      "page": "appointment",
+      "page": "booking",
       "width": 360,
       "invalidTargets": [],
       "labelFocus": [],
@@ -1187,10 +1184,6 @@
           "text": "Chụp ảnh tốt nghiệp"
         },
         {
-          "level": 3,
-          "text": "Thông tin khoản cọc"
-        },
-        {
           "level": 2,
           "text": "Hẹn bạn tại studio"
         }
@@ -1211,12 +1204,12 @@
         "#main",
         "index.html",
         "index.html",
-        "appointment.html",
-        "scheduling.html#hoi-thoai",
+        "booking.html",
+        "studio.html#hoi-thoai",
         "index.html",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -1241,18 +1234,13 @@
         },
         {
           "element": "a.text-link",
-          "text": "Xem lại cuộc trao đổi với studio ↗",
-          "height": 44
-        },
-        {
-          "element": "summary.",
-          "text": "Thanh toán cọc 30%",
-          "height": 52.390625
+          "text": "Xem lại cuộc trao đổi với studio (góc nhìn Admin) ↗",
+          "height": 68.78125
         },
         {
           "element": "button.button button-full",
-          "text": "Thanh toán trực tuyến · Chưa mở",
-          "height": 74
+          "text": "Thanh toán cọc 30%",
+          "height": 50
         },
         {
           "element": "a.text-link",
@@ -1261,22 +1249,22 @@
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
       "overflowMasking": [],
-      "page": "appointment",
+      "page": "booking",
       "width": 768,
       "invalidTargets": [],
       "labelFocus": [],
@@ -1321,10 +1309,6 @@
           "text": "Chụp ảnh tốt nghiệp"
         },
         {
-          "level": 3,
-          "text": "Thông tin khoản cọc"
-        },
-        {
           "level": 2,
           "text": "Hẹn bạn tại studio"
         }
@@ -1345,12 +1329,12 @@
         "#main",
         "index.html",
         "index.html",
-        "appointment.html",
-        "scheduling.html#hoi-thoai",
+        "booking.html",
+        "studio.html#hoi-thoai",
         "index.html",
         "index.html",
-        "scheduling.html",
-        "appointment.html"
+        "studio.html",
+        "booking.html"
       ],
       "controls": [
         {
@@ -1375,17 +1359,12 @@
         },
         {
           "element": "a.text-link",
-          "text": "Xem lại cuộc trao đổi với studio ↗",
+          "text": "Xem lại cuộc trao đổi với studio (góc nhìn Admin) ↗",
           "height": 44
         },
         {
-          "element": "summary.",
-          "text": "Thanh toán cọc 30%",
-          "height": 52.390625
-        },
-        {
           "element": "button.button button-full",
-          "text": "Thanh toán trực tuyến · Chưa mở",
+          "text": "Thanh toán cọc 30%",
           "height": 50
         },
         {
@@ -1395,22 +1374,22 @@
         },
         {
           "element": "a.",
-          "text": "1. Dịch vụ",
+          "text": "Khách: Dịch vụ & chat",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "2. Studio",
+          "text": "Admin: Tư vấn & xếp lịch",
           "height": 44.390625
         },
         {
           "element": "a.",
-          "text": "3. Lịch chụp",
+          "text": "Khách: Lịch chụp của tôi",
           "height": 44.390625
         }
       ],
       "overflowMasking": [],
-      "page": "appointment",
+      "page": "booking",
       "width": 1280,
       "invalidTargets": [],
       "labelFocus": [],
@@ -1425,29 +1404,29 @@
   "flow": [
     {
       "width": 360,
-      "indexToScheduling": true,
-      "formToAppointment": true,
-      "nativePaymentDisclosure": true
+      "indexToStudio": true,
+      "studioFormToBooking": true,
+      "disabledPaymentWithNote": true
     },
     {
       "width": 768,
-      "indexToScheduling": true,
-      "formToAppointment": true,
-      "nativePaymentDisclosure": true
+      "indexToStudio": true,
+      "studioFormToBooking": true,
+      "disabledPaymentWithNote": true
     },
     {
       "width": 1280,
-      "indexToScheduling": true,
-      "formToAppointment": true,
-      "nativePaymentDisclosure": true
+      "indexToStudio": true,
+      "studioFormToBooking": true,
+      "disabledPaymentWithNote": true
     }
   ],
   "failures": [],
   "browser": "156.0.8078.80",
   "sha256": {
-    "index.html": "3d1fcdd5c9deb788b69b74647214414726b44fcd79275db7ecd9e42bd5ae19fe",
-    "scheduling.html": "085b848e2cb476d14ade9df2c6fa9565cbb225c441d50d6047d52f41b64d92a6",
-    "appointment.html": "32f71ff5d68374ca0b951d1ca74e6d1706a468a263294811765d0b9323cce322",
-    "styles.css": "d1088e79f76185287aac584488f51b36aefb6a23a4f15ea5b3b5a39f44bb0cf6"
+    "index.html": "52665770faee4483664dd3622439f7cb63bdbe32e9d50b97ff3a1784936fd90b",
+    "studio.html": "e68ac70bb491fd5ed93af7009e98b45798e3ce0e19f247c49f775aa3ce78d3f6",
+    "booking.html": "96d4626a53b6715d930deba4429e811682a88af18157b224c422ca0eac309558",
+    "styles.css": "e7795f7553b8cb39c40d5fd658657f520bc73e6aa5c401cc0bfd299c23cd587f"
   }
 }

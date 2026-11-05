@@ -21,7 +21,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/appointment.html"
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/booking.html"
         }
       }
     ]
@@ -41,7 +41,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/appointment.html#main"
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/booking.html#main"
         }
       }
     ]
@@ -172,7 +172,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 139,
+              "backendDOMNodeId": 134,
               "idref": "studio-title",
               "text": "Hẹn bạn tại studio"
             }
@@ -213,7 +213,7 @@
   },
   {
     "role": "navigation",
-    "name": "Ba màn của luồng đặt lịch",
+    "name": "Ví dụ GS-1024 theo từng vai trò",
     "properties": []
   },
   {
@@ -271,7 +271,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/appointment.html"
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/booking.html"
         }
       }
     ]
@@ -388,7 +388,7 @@
   },
   {
     "role": "link",
-    "name": "Xem lại cuộc trao đổi với studio",
+    "name": "Xem lại cuộc trao đổi với studio (góc nhìn Admin)",
     "properties": [
       {
         "name": "focusable",
@@ -401,7 +401,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html#hoi-thoai"
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html#hoi-thoai"
         }
       }
     ]
@@ -440,7 +440,7 @@
     "properties": []
   },
   {
-    "role": "group",
+    "role": "generic",
     "name": "",
     "properties": []
   },
@@ -489,7 +489,7 @@
   },
   {
     "role": "link",
-    "name": "1. Dịch vụ",
+    "name": "Khách: Dịch vụ & chat",
     "properties": [
       {
         "name": "focusable",
@@ -509,7 +509,7 @@
   },
   {
     "role": "link",
-    "name": "2. Studio",
+    "name": "Admin: Tư vấn & xếp lịch",
     "properties": [
       {
         "name": "focusable",
@@ -522,14 +522,14 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/scheduling.html"
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
         }
       }
     ]
   },
   {
     "role": "link",
-    "name": "3. Lịch chụp",
+    "name": "Khách: Lịch chụp của tôi",
     "properties": [
       {
         "name": "focusable",
@@ -542,7 +542,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/appointment.html"
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/booking.html"
         }
       }
     ]
@@ -594,7 +594,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Chờ cọc · 1",
+    "name": "Chờ cọc 30% · 1",
     "properties": []
   },
   {
@@ -764,7 +764,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Xem lại cuộc trao đổi với studio",
+    "name": "Xem lại cuộc trao đổi với studio (góc nhìn Admin)",
     "properties": []
   },
   {
@@ -785,6 +785,26 @@
   {
     "role": "term",
     "name": "Khách hàng",
+    "properties": []
+  },
+  {
+    "role": "definition",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "term",
+    "name": "Mã booking",
+    "properties": []
+  },
+  {
+    "role": "definition",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "term",
+    "name": "Loại buổi chụp",
     "properties": []
   },
   {
@@ -854,7 +874,7 @@
   },
   {
     "role": "term",
-    "name": "Còn lại 70% Thanh toán sau buổi chụp",
+    "name": "Còn lại 70% Thanh toán sau buổi chụp và sau khi chọn ảnh",
     "properties": []
   },
   {
@@ -863,24 +883,29 @@
     "properties": []
   },
   {
-    "role": "DisclosureTriangle",
+    "role": "button",
     "name": "Thanh toán cọc 30%",
     "properties": [
       {
-        "name": "focusable",
+        "name": "disabled",
         "value": {
-          "type": "booleanOrUndefined",
+          "type": "boolean",
           "value": true
         }
       },
       {
-        "name": "expanded",
+        "name": "invalid",
         "value": {
-          "type": "booleanOrUndefined",
-          "value": false
+          "type": "token",
+          "value": "false"
         }
       }
     ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
   },
   {
     "role": "StaticText",
@@ -919,17 +944,17 @@
   },
   {
     "role": "StaticText",
-    "name": "1. Dịch vụ",
+    "name": "Khách: Dịch vụ & chat",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "2. Studio",
+    "name": "Admin: Tư vấn & xếp lịch",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "3. Lịch chụp",
+    "name": "Khách: Lịch chụp của tôi",
     "properties": []
   },
   {
@@ -954,7 +979,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chờ cọc · 1",
+    "name": "Chờ cọc 30% · 1",
     "properties": []
   },
   {
@@ -1153,7 +1178,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Xem lại cuộc trao đổi với studio",
+    "name": "Xem lại cuộc trao đổi với studio (góc ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "nhìn Admin)",
     "properties": []
   },
   {
@@ -1183,12 +1213,32 @@
   },
   {
     "role": "StaticText",
+    "name": "Mã booking",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "GS-1024",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Loại buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tốt nghiệp cá nhân",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
     "name": "Gói",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Tốt nghiệp Premium",
+    "name": "Gói Tốt nghiệp Premium (2 giờ · 30 ảnh chỉnh)",
     "properties": []
   },
   {
@@ -1253,7 +1303,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Thanh toán sau buổi chụp",
+    "name": "Thanh toán sau buổi chụp và sau khi chọn ảnh",
     "properties": []
   },
   {
@@ -1264,6 +1314,21 @@
   {
     "role": "StaticText",
     "name": "Thanh toán cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chưa thanh toán được trong bản mẫu: chưa có cổng thanh toán, không có giao dịch. Booking vẫn ở trạng thái ",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " và chưa giữ lịch.",
     "properties": []
   },
   {
@@ -1303,17 +1368,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "1. Dịch vụ",
+    "name": "Khách: Dịch vụ & chat",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "2. Studio",
+    "name": "Admin: Tư vấn & xếp lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "3. Lịch chụp",
+    "name": "Khách: Lịch chụp của tôi",
     "properties": []
   },
   {
@@ -1458,12 +1523,37 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "Mã booking",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "GS-1024",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Loại buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt nghiệp cá nhân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "Gói",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Tốt nghiệp Premium",
+    "name": "Gói Tốt nghiệp Premium (2 giờ · 30 ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ảnh chỉnh)",
     "properties": []
   },
   {
@@ -1528,7 +1618,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thanh toán sau buổi chụp",
+    "name": "Thanh toán sau buổi chụp và sau ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "khi chọn ảnh",
     "properties": []
   },
   {
@@ -1539,6 +1634,31 @@
   {
     "role": "InlineTextBox",
     "name": "Thanh toán cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa thanh toán được trong bản mẫu: ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chưa có cổng thanh toán, không có ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "giao dịch. Booking vẫn ở trạng thái ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " và chưa giữ lịch.",
     "properties": []
   },
   {
@@ -1654,6 +1774,11 @@
   {
     "role": "InlineTextBox",
     "name": "Thứ Bảy, 24/10/2026",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chờ cọc 30%",
     "properties": []
   },
   {
