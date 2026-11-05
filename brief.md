@@ -96,3 +96,9 @@ Answers Vy chose to the assistant's three questions:
 > Ảnh ở hero và 3 thẻ dịch vụ: "Ảnh có giấy phép, không thấy mặt (Recommended)"
 > Khung chat ở index.html: "Giống widget của bạn (Recommended)"
 > Sửa ô tin nhắn và ô Makeup để bấm label thì con trỏ vào ô: "Có, sửa luôn (Recommended)"
+
+
+> ủa k lấy ảnh như trên prototype của t được hả m, lấy ảnh y chang luôn
+> nma m để nguồn kĩ lưỡng vào trong prototype.md là được rồi. thầy cho k
+> với cái hình 1 là kiểu box chat hiện lên mà, k làm cho nó đóng lại à
+> với hình như figma có xuất file html được, m có cần t gửi để làm k

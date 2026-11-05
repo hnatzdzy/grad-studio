@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 30,
+              "backendDOMNodeId": 29,
               "idref": "queue-title",
               "text": "Khách của studio"
             }

@@ -93,3 +93,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   1. `screenshots/index-768.png`: the *Chat với studio* button showed dark brown text on a dark background. Cause: `.hero .button-secondary:not(:disabled):hover` set only the background, so the generic hover colour applied; the screenshot caught it because the test's mouse was resting on the button. This defect already existed in the earlier draft. Fixed by adding `color: #fff`.
   2. `screenshots/studio-360.png`: the new *Makeup: đã chọn* line kept the old flex class and split into two columns. Fixed by using a plain paragraph.
 - Checks re-run (assistant): `check_browser.py` 9/9 pass; local Nu 0 errors on all three pages; contrast script pass. The public W3C screenshots for `index.html` and `studio.html` are now out of date until Vy uploads them again.
+
+
+## 10 — Collapsible chat, questions about PA#1 photos and Figma export (05/11/2026)
+
+- Tool: Claude Code (Claude Opus 5.5). Request from Vy, verbatim in `brief.md`: reuse the exact PA#1 photos with sources in PROTOTYPE.md, make the chat box open/close like the PA#1 popup, and whether a Figma HTML export would help.
+- Not changed (advice given, Vy to decide): reusing the PA#1 Unsplash photos of people. The brief says the lecturer read our own source list and still listed the photos as a defect, so a source line alone would probably not count as fixed; suggested asking the lecturer if Vy wants them. Figma HTML export not needed: such exports usually depend on JavaScript, which this milestone forbids, and the brief says the screens are a design to improve, not to copy.
+- Changed: chat on `index.html` wrapped in `<details open>` with a summary header showing *Thu nhỏ* / *Mở chat*; handoff link kept outside so it never disappears; CSS fade-in with a reduced-motion guard.
+- Mistake caught: the local Nu checker gave a warning "Section lacks heading" because the chat title moved from an `h2` into the summary (a heading inside a summary would lose its heading role). Changed the chat `section` to `div role="region" aria-labelledby="chat-title"`; Nu then 0 errors, 0 warnings.
+- Checks (assistant): `check_browser.py` 9/9 pass (it also clicks the summary, i.e. measures the closed state); extra screenshots of the open and closed chat at 1280 and 360 px with JavaScript off; local Nu 0/0 on all pages. `index.html` needs a fresh public W3C upload by Vy.

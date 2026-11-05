@@ -106,7 +106,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 30,
+              "backendDOMNodeId": 33,
               "idref": "hero-title",
               "text": "Lưu lại ngày\nra trường\ntheo cách của bạn"
             }
@@ -125,7 +125,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 73,
+              "backendDOMNodeId": 82,
               "idref": "services-title",
               "text": "Chọn buổi chụp của bạn"
             }
@@ -144,7 +144,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 103,
+              "backendDOMNodeId": 112,
               "idref": "process-title",
               "text": "Lịch rõ ràng, an tâm chuẩn bị"
             }
@@ -311,7 +311,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 46,
+              "backendDOMNodeId": 53,
               "idref": "chat-title",
               "text": "GradStudio"
             }
@@ -566,107 +566,7 @@
     ]
   },
   {
-    "role": "sectionheader",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "list",
-    "name": "Tin nhắn tư vấn của Linh",
-    "properties": []
-  },
-  {
-    "role": "LabelText",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "textbox",
-    "name": "Nhập tin nhắn",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "editable",
-        "value": {
-          "type": "token",
-          "value": "plaintext"
-        }
-      },
-      {
-        "name": "multiline",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 58,
-              "text": "Nhập tin nhắn"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "button",
-    "name": "Gửi tin nhắn",
-    "properties": [
-      {
-        "name": "disabled",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      }
-    ]
-  },
-  {
-    "role": "paragraph",
+    "role": "group",
     "name": "",
     "properties": []
   },
@@ -1078,14 +978,21 @@
     "properties": []
   },
   {
-    "role": "heading",
-    "name": "GradStudio",
+    "role": "DisclosureTriangle",
+    "name": "GradStudio Đang hoạt động Thu nhỏ",
     "properties": [
       {
-        "name": "level",
+        "name": "focusable",
         "value": {
-          "type": "integer",
-          "value": 2
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "expanded",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
         }
       }
     ]
@@ -1096,49 +1003,98 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Đang hỏi về: Gói Tốt nghiệp",
+    "role": "list",
+    "name": "Tin nhắn tư vấn của Linh",
     "properties": []
   },
   {
-    "role": "listitem",
+    "role": "LabelText",
     "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
+    "properties": []
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
-  },
-  {
-    "role": "StaticText",
+    "role": "textbox",
     "name": "Nhập tin nhắn",
-    "properties": []
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 67,
+              "text": "Nhập tin nhắn"
+            }
+          ]
+        }
+      }
+    ]
   },
   {
-    "role": "generic",
+    "role": "button",
+    "name": "Gửi tin nhắn",
+    "properties": [
+      {
+        "name": "disabled",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
     "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Bản mẫu: chưa gửi được tin nhắn, nội dung không được lưu.",
     "properties": []
   },
   {
@@ -1366,8 +1322,8 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "GradStudio",
+    "role": "generic",
+    "name": "",
     "properties": []
   },
   {
@@ -1381,43 +1337,54 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
+    "name": "Thu nhỏ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
     "name": "Đang hỏi về: Gói Tốt nghiệp",
     "properties": []
   },
   {
-    "role": "paragraph",
+    "role": "listitem",
     "name": "",
-    "properties": []
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
   },
   {
-    "role": "generic",
+    "role": "listitem",
     "name": "",
-    "properties": []
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Nhập tin nhắn",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Bản mẫu: chưa gửi được tin nhắn, nội ",
+    "role": "generic",
+    "name": "",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "dung không được lưu.",
+    "role": "StaticText",
+    "name": "Bản mẫu: chưa gửi được tin nhắn, nội dung không được lưu.",
     "properties": []
   },
   {
@@ -1571,33 +1538,63 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "GradStudio",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Đang hoạt động",
+    "name": "Đang hoạt ",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
+    "role": "InlineTextBox",
+    "name": "động",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Linh · 17:20",
+    "role": "InlineTextBox",
+    "name": "Thu nhỏ",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Để mình kiểm tra lịch cho bạn nhé.",
+    "role": "InlineTextBox",
+    "name": "Đang hỏi về: Gói Tốt nghiệp",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Studio · 17:21",
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nhập tin nhắn",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Bản mẫu: chưa gửi được tin nhắn, nội ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "dung không được lưu.",
     "properties": []
   },
   {
@@ -1668,6 +1665,31 @@
   {
     "role": "InlineTextBox",
     "name": "lại.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "GradStudio",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh · 17:20",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Để mình kiểm tra lịch cho bạn nhé.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Studio · 17:21",
     "properties": []
   },
   {
