@@ -154,3 +154,9 @@ Answer Vy chose: "Giữ tối thiểu 16 px (Recommended)".
 > Turn in from your <StudentID>@student.hcmus.edu.vn account.
 
 > rồi bạn xem thử, mình up file mà thầy sửa ròi á
+
+
+> ý là mình code theo 3 hình được cap thoi hả m
+> vì nó còn cuộn xuống dưới được nữa, thì mình code luôn cái đó luôn chớ đúng k
+
+> làm luôn đi m, làm sao mà nó giống với prototype nhất có thể, nma k được vi phạm các mức bên rubic. Và nói rõ t những thứ mà m k thể làm giống prototype chỉ do k thỏa rubic nhen

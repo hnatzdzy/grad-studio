@@ -136,6 +136,25 @@
   },
   {
     "role": "region",
+    "name": "Khoảnh khắc cảm hứng cho buổi chụp",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 126,
+              "idref": "gallery-title",
+              "text": "Khoảnh khắc\ncảm hứng cho buổi chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "region",
     "name": "Từ một tin nhắn đến bộ ảnh hoàn chỉnh",
     "properties": [
       {
@@ -144,7 +163,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 125,
+              "backendDOMNodeId": 178,
               "idref": "process-title",
               "text": "Từ một tin nhắn\nđến bộ ảnh hoàn chỉnh"
             }
@@ -163,9 +182,28 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 162,
+              "backendDOMNodeId": 215,
               "idref": "yearbook-title",
               "text": "Cả lớp,\nmột khung hình"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "region",
+    "name": "Những khách hàng đã ghé GradStudio",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 228,
+              "idref": "reviews-title",
+              "text": "Những khách hàng\nđã ghé GradStudio"
             }
           ]
         }
@@ -182,7 +220,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 173,
+              "backendDOMNodeId": 262,
               "idref": "cta-title",
               "text": "Ngày ra trường chỉ có một lần"
             }
@@ -408,6 +446,39 @@
   },
   {
     "role": "heading",
+    "name": "Khoảnh khắc cảm hứng cho buổi chụp",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
     "name": "Từ một tin nhắn đến bộ ảnh hoàn chỉnh",
     "properties": [
       {
@@ -468,6 +539,34 @@
     ]
   },
   {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Những khách hàng đã ghé GradStudio",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
     "role": "heading",
     "name": "Ngày ra trường chỉ có một lần",
     "properties": [
@@ -522,7 +621,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein (CC0). Nguồn chi tiết trong PROTOTYPE.md.",
+    "name": "Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein, Tamara Menzi, delfi de la Rua (CC0). Nguồn chi tiết trong PROTOTYPE.md.",
     "properties": []
   },
   {
@@ -885,6 +984,119 @@
   },
   {
     "role": "StaticText",
+    "name": "THƯ VIỆN ẢNH",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khoảnh khắc",
+    "properties": []
+  },
+  {
+    "role": "LineBreak",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "emphasis",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " cho buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Kỷ yếu · Tốt nghiệp · Chân dung",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Ảnh minh họa có giấy phép (nguồn trong PROTOTYPE.md), không phải ảnh khách của studio.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
     "name": "QUY TRÌNH",
     "properties": []
   },
@@ -997,6 +1209,75 @@
   },
   {
     "role": "StaticText",
+    "name": "KHÁCH HÀNG",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Những khách hàng",
+    "properties": []
+  },
+  {
+    "role": "LineBreak",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "emphasis",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " GradStudio",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Đánh giá minh họa trong bản mẫu.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
     "name": "Ngày ra trường chỉ có ",
     "properties": []
   },
@@ -1047,12 +1328,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "domain), Dennis Klein (CC0). Nguồn chi ",
+    "name": "domain), Dennis Klein, Tamara Menzi, delfi ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tiết trong PROTOTYPE.md.",
+    "name": "de la Rua (CC0). Nguồn chi tiết trong ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "PROTOTYPE.md.",
     "properties": []
   },
   {
@@ -1411,6 +1697,86 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "THƯ VIỆN ẢNH",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khoảnh khắc",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "cảm hứng",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " cho buổi ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chụp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Kỷ yếu · Tốt nghiệp · Chân dung",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ảnh minh họa có giấy phép (nguồn trong ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "PROTOTYPE.md), không phải ảnh khách ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "của studio.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "QUY TRÌNH",
     "properties": []
   },
@@ -1554,6 +1920,51 @@
   {
     "role": "InlineTextBox",
     "name": "Tư vấn kỷ yếu",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "KHÁCH HÀNG",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Những khách hàng",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "\n",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "đã ghé",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " GradStudio",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "figure",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đánh giá minh họa trong bản mẫu.",
     "properties": []
   },
   {
@@ -1849,6 +2260,119 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "cảm hứng",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Các tân cử nhân tung mũ lên trời trong hội trường, chụp từ xa",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-class.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Bó hoa hồng và cẩm tú cầu được cầm trên tay",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/gallery-bouquet.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Mũ cử nhân màu đen có tua rua, đặt trên nền trắng",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-graduation.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Sân cỏ và tòa nhà cổ của một trường đại học dưới trời xanh",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/gallery-campus.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Phòng chụp ảnh với phông trắng và đèn softbox",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/hero-studio.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "image",
+    "name": "Máy ảnh compact màu đen trên nền tối",
+    "properties": [
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/assets/service-portrait.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "bộ ảnh",
     "properties": []
   },
@@ -1895,6 +2419,41 @@
   {
     "role": "InlineTextBox",
     "name": "một khung hình",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "đã ghé",
+    "properties": []
+  },
+  {
+    "role": "blockquote",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "blockquote",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "blockquote",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "Figcaption",
+    "name": "",
     "properties": []
   },
   {
@@ -1968,6 +2527,96 @@
     "properties": []
   },
   {
+    "role": "StaticText",
+    "name": "01 / 06",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " KỶ YẾU",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Cả khóa tung mũ ngày ra trường",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "02 / 06",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " TỐT NGHIỆP",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Bó hoa mừng ngày ra trường",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "03 / 06",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " TỐT NGHIỆP",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mũ cử nhân và tua rua",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "04 / 06",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " KỶ YẾU",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Sân trường một ngày nắng",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "05 / 06",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " CHÂN DUNG",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Phòng chụp với đèn softbox",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "06 / 06",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " CHÂN DUNG",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Máy ảnh cho buổi chụp CV",
+    "properties": []
+  },
+  {
     "role": "InlineTextBox",
     "name": "Chat tư vấn",
     "properties": []
@@ -2038,6 +2687,51 @@
     "properties": []
   },
   {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chân dung/CV · 2026",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Kỷ yếu · 2025",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tốt nghiệp · 2025",
+    "properties": []
+  },
+  {
     "role": "InlineTextBox",
     "name": "GradStudio",
     "properties": []
@@ -2074,6 +2768,191 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "01 / 06",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " KỶ YẾU",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cả khóa tung mũ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ngày ra trường",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "02 / 06",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " TỐT ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "NGHIỆP",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Bó hoa mừng ngày ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ra trường",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "03 / 06",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " TỐT ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "NGHIỆP",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mũ cử nhân và tua ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "rua",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "04 / 06",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " KỶ YẾU",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Sân trường một ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ngày nắng",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "05 / 06",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " CHÂN ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "DUNG",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phòng chụp với ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "đèn softbox",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "06 / 06",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " CHÂN ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "DUNG",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Máy ảnh cho buổi ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chụp CV",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "“Buổi chụp CV chỉ hơn một tiếng mà mình có đủ ảnh để nộp hồ sơ. Studio tư vấn áo sơ mi trước nên đi chụp rất nhẹ đầu.”",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Phạm Hoàng Anh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chân dung/CV · 2026",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "“Lớp 42 bạn, mình chỉ cần một người nhắn với studio là chốt được lịch, trang phục và makeup cho cả lớp.”",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Võ Thị Ngọc Trâm · Lớp 12A1 Trường THPT Nguyễn Thị Minh Khai",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Kỷ yếu · 2025",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "“Giờ mình muốn bị kín nên studio đề xuất giờ khác ngay trong chat, có ghi rõ giờ makeup và giờ chụp. Không phải hỏi lại lần nào.”",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đặng Quốc Huy",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt nghiệp · 2025",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "Gói tốt nghiệp có makeup ",
     "properties": []
   },
@@ -2105,6 +2984,101 @@
   {
     "role": "InlineTextBox",
     "name": "17:21",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "“Buổi chụp CV chỉ hơn một ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "tiếng mà mình có đủ ảnh để ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "nộp hồ sơ. Studio tư vấn áo sơ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "mi trước nên đi chụp rất nhẹ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "đầu.”",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phạm Hoàng Anh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "“Lớp 42 bạn, mình chỉ cần một ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "người nhắn với studio là chốt ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "được lịch, trang phục và ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "makeup cho cả lớp.”",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Võ Thị Ngọc Trâm · Lớp 12A1 ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Trường THPT Nguyễn Thị ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Minh Khai",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "“Giờ mình muốn bị kín nên ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "studio đề xuất giờ khác ngay ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "trong chat, có ghi rõ giờ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "makeup và giờ chụp. Không ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "phải hỏi lại lần nào.”",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đặng Quốc Huy",
     "properties": []
   }
 ]

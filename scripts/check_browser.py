@@ -73,6 +73,7 @@ def main():
                     page.locator(f'label[for="{field_id}"]').click()
                     measured['labelFocus'].append({'id':field_id,'focused':field.evaluate('(e)=>document.activeElement===e')})
                 page.evaluate('document.activeElement.blur(); window.scrollTo(0,0)')
+                page.mouse.move(0, 0); page.wait_for_timeout(800)  # no hover state (gallery strip) in screenshots
                 page.screenshot(path=str(ROOT / 'screenshots' / f'{name}-{width}.png'), full_page=True)
                 session = context.new_cdp_session(page)
                 ax = session.send('Accessibility.getFullAXTree')

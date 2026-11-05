@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-05T22:49:02.014073+07:00",
+  "checkedAt": "2026-11-05T23:18:45.064187+07:00",
   "method": [
     "For each text element in the header and the hero copy, the script renders the page",
     "(JavaScript off) with all text made transparent, takes the lightest background pixel",
@@ -300,16 +300,16 @@
       "text": "Lưu lại ngàyra trườngtheo cách của bạn",
       "fontSize": 46.08,
       "lightestBackground": [
-        67,
+        66,
         58,
-        51
+        52
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 11.1,
+      "ratio": 11.13,
       "required": 3.0,
       "pass": true
     },
@@ -390,16 +390,16 @@
       "text": "Chọn ảnh ngay trong tài khoản",
       "fontSize": 16,
       "lightestBackground": [
-        69,
+        70,
         60,
-        53
+        52
       ],
       "textColour": [
         218,
         216,
-        215
+        214
       ],
-      "ratio": 7.58,
+      "ratio": 7.55,
       "required": 4.5,
       "pass": true
     },
