@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 27,
+              "backendDOMNodeId": 30,
               "idref": "queue-title",
               "text": "Khách của studio"
             }
@@ -148,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 86,
+              "backendDOMNodeId": 88,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -167,7 +167,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 137,
+              "backendDOMNodeId": 139,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -347,7 +347,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 94,
+              "backendDOMNodeId": 96,
               "text": "Đối chiếu lịch ngày 24/10"
             }
           ]
@@ -390,17 +390,17 @@
     "name": "Tin nhắn cho Linh",
     "properties": [
       {
-        "name": "disabled",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
         "name": "invalid",
         "value": {
           "type": "token",
           "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
         }
       },
       {
@@ -421,7 +421,7 @@
         "name": "readonly",
         "value": {
           "type": "boolean",
-          "value": false
+          "value": true
         }
       },
       {
@@ -437,7 +437,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 154,
+              "backendDOMNodeId": 156,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -505,7 +505,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 165,
+              "backendDOMNodeId": 166,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -914,7 +914,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 168,
+              "backendDOMNodeId": 169,
               "text": "Thông tin buổi chụp"
             }
           ]
@@ -939,7 +939,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 185,
+              "backendDOMNodeId": 186,
               "text": "Dịch vụ đi kèm"
             }
           ]
@@ -1004,7 +1004,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 190,
+              "backendDOMNodeId": 191,
               "text": "Giá đã chốt"
             }
           ]
@@ -1484,7 +1484,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 170,
+              "backendDOMNodeId": 171,
               "text": "Khách hàng"
             }
           ]
@@ -1549,7 +1549,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 173,
+              "backendDOMNodeId": 174,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1614,7 +1614,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 176,
+              "backendDOMNodeId": 177,
               "text": "Gói dịch vụ"
             }
           ]
@@ -1679,7 +1679,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 179,
+              "backendDOMNodeId": 180,
               "text": "Ngày chụp"
             }
           ]
@@ -1744,7 +1744,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 182,
+              "backendDOMNodeId": 183,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -1758,43 +1758,9 @@
     "properties": []
   },
   {
-    "role": "checkbox",
-    "name": "Makeup · 13:00–14:00 với Mai",
-    "properties": [
-      {
-        "name": "disabled",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "checked",
-        "value": {
-          "type": "tristate",
-          "value": "true"
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 186,
-              "text": "Makeup · 13:00–14:00 với Mai"
-            }
-          ]
-        }
-      }
-    ]
+    "role": "paragraph",
+    "name": "",
+    "properties": []
   },
   {
     "role": "paragraph",
@@ -2172,6 +2138,16 @@
     "properties": []
   },
   {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " · 13:00–14:00 với Mai",
+    "properties": []
+  },
+  {
     "role": "StaticText",
     "name": "Makeup bắt đầu trước giờ chụp một tiếng.",
     "properties": []
@@ -2527,6 +2503,21 @@
     "properties": []
   },
   {
+    "role": "StaticText",
+    "name": "Makeup: đã chọn",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " · 13:00–14:00 với ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mai",
+    "properties": []
+  },
+  {
     "role": "InlineTextBox",
     "name": "Makeup bắt đầu trước giờ chụp một ",
     "properties": []
@@ -2659,6 +2650,11 @@
   {
     "role": "InlineTextBox",
     "name": "14:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Makeup: đã chọn",
     "properties": []
   }
 ]

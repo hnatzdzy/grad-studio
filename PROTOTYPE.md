@@ -34,13 +34,13 @@ Every page: skip link → `#main`. All links are relative files or fragments tha
 
 | # | Brief "Fix these" item | What we did |
 | --- | --- | --- |
-| 1 | Photos of real people | Removed every stock photo of people. Hero and the three service cards use our own SVG illustrations ([assets/](assets/README.md)); avatars are initials. No licensed photo is used, so no third-party source is needed. |
+| 1 | Photos of real people | Removed every photo of identifiable people. Hero and the three service cards use licensed photos with no recognisable face (graduates seen from above, caps thrown far away, a mortarboard, a camera), all from Wikimedia Commons: Faustin Tuyambaze (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein (CC0). Full source table in [assets/README.md](assets/README.md); a credit line is in the footer of `index.html`. Avatars are initials. |
 | 2 | Demo controls | None exist: no Màn 1/2/3, Đặt lại demo, Mô phỏng phản hồi or Mô phỏng thanh toán. Role changes are real links with role labels. |
-| 3 | Actions with no next page | *Gửi tin nhắn* (Screens 1 and 2) and *Thanh toán cọc 30%* are disabled buttons with a visible note saying they do nothing in this prototype. The deposit disclosure from the earlier draft was replaced by this disabled button. |
+| 3 | Actions with no next page | *Gửi tin nhắn* (Screens 1 and 2, the round arrow button on Screen 1) and *Thanh toán cọc 30%* are disabled buttons with a visible note saying they do nothing in this prototype. The message boxes are `readonly`, so clicking their label still puts the cursor in the box but nothing can be typed. The deposit disclosure from the earlier draft was replaced by the disabled button. |
 | 4 | One state per page | Screen 1 = Linh's question; Screen 2 = after she agrees; Screen 3 = GS-1024 waiting for the deposit. |
 | 5 | Form on Screen 2 cut off | No fixed height and no inner scroll on chat or form; the whole chat and *Booking mới* form read by scrolling the page at 360, 768 and 1280 px. |
 | 6 | Resource calendar truncates labels | The time-grid was replaced by a table with full names, times and the words **Trùng lịch** / **Không trùng**, so a clash is not shown by colour alone. Text wraps; nothing is cut. |
-| 7 | Chat floats over the page | Chat is an ordinary section in the page flow (beside the hero text at 1280 px, below it on phones). It covers nothing. |
+| 7 | Chat floats over the page | The chat keeps the look of our PA#1 widget (avatar header, "Đang hoạt động", "Đang hỏi về: Gói Tốt nghiệp", bubbles with times, one-line input and round send button) but sits in its own grid column at the right of the hero at 1100 px and above, and below the hero text on phones and tablets. It is never positioned over other content. |
 | 8 | Screen 1 promises too early | Process step 3 now reads "Đặt cọc 30% để giữ lịch … Studio chỉ giữ lịch, phân công nhân sự sau khi cọc thành công"; step 2 says "Chốt giờ chưa phải là giữ lịch". |
 | 9 | Status names | Conversations: Chưa trả lời, Đang tư vấn, Đã chốt lịch, Hoàn thành. Bookings: Chờ cọc 30% / Đã thống nhất lịch · Chờ cọc 30%, Đã đặt lịch, Hoàn thành. "Đã xác nhận" and "Đã thống nhất giờ" are gone. |
 | 10 | Links that lead nowhere | Booking, Lịch studio, Tài nguyên, Nhân sự, Xem đường đi, Ảnh đã chọn and the old footer links are removed; the map is replaced by a text card. |
@@ -54,13 +54,15 @@ Other changes relative to the earlier draft and the lecturer's PA#1 feedback:
 | Admin header no longer links to the customer's booking page | Admin and customer are different roles; the handoff is spelled out in words. |
 | Linh's conversation and the long conversation name ("Hồ Gia Bảo · Lớp 12A3 Trường THPT Chuyên Lê Hồng Phong") use the new status names | Consistency and a long Vietnamese item to test wrapping. |
 | Screen 3 shows Mã booking, Loại buổi chụp (*Tốt nghiệp cá nhân*) and Gói (*Gói Tốt nghiệp Premium*) separately; the 70% is "sau buổi chụp và sau khi chọn ảnh" | Lecturer feedback on PA#1: keep package/type and the 70% timing consistent with the proposal and the brief. |
+| Screen 1 restyled to look like our PA#1 design: dark header, photo hero with a dark overlay, chat card in the PA#1 widget style | Vy reviewed `index.html` on 05/11 and said it did not look like the team's design (chat, image frames). |
+| Booking form on Screen 2 shows *Makeup: đã chọn · 13:00–14:00 với Mai* as text instead of a disabled checkbox | A disabled checkbox cannot take focus from its label; the value is fixed sample data anyway. |
 | Carried over from the earlier draft: one-column phone layout, 2/3-column tablet and desktop grids, local Playfair Display for headings, ≥16 px text, ≥44 px targets | Phone layout, contrast and tap-target rules in [AGENTS.md](AGENTS.md). |
 
 ## 5. Not wired yet
 
 | Feature / control | State in PA#2 |
 | --- | --- |
-| Sending chat messages (Screens 1 and 2) | Disabled textarea and button with a note; nothing is sent or stored. |
+| Sending chat messages (Screens 1 and 2) | Read-only message box and disabled send button with a note; nothing is sent or stored. |
 | Paying the 30% deposit | Disabled button with a note; no gateway, no charge, the booking stays *Chờ cọc 30%* and does not hold the slot. |
 | Creating a booking | The form submit only opens `booking.html`; nothing is saved. Fields are read-only sample values. |
 | Sign-in, roles (Superadmin, staff), reminders by email, paying the remaining 70%, photo gallery and photo choice, receiving files | Not part of the three screens. |
@@ -71,7 +73,7 @@ No product-owner scope decision from the Facebook group has been used yet; if on
 
 ## 6. CSS
 
-- Plain CSS in [styles.css](styles.css); no framework, no CDN. Local font files under `assets/fonts/` (Playfair Display, SIL OFL).
+- Plain CSS in [styles.css](styles.css); no framework, no CDN. Local font files under `assets/fonts/` (Playfair Display, SIL OFL) and local JPEG photos under `assets/`.
 - Spacing tokens `--space-1/2/3/4/6/8/12/16` = **4/8/12/16/24/32/48/64 px**. Borders, outlines, radii and control heights are functional values, not spacing.
 - Mobile first. Breakpoints **48rem (768 px)** and **68.75rem (1100 px)**. Fluid container with `max-width: 75rem`; grid tracks `minmax(0, …)` with `min-width: 0`; text wraps (`overflow-wrap`); images `max-width: 100%`. No fixed widths, `overflow-x: hidden/clip` or `!important`.
 - Body 16 px; stand-alone links, buttons and summaries ≥ 44 px (buttons 48 px); visible `:focus-visible` outline.
@@ -81,5 +83,5 @@ No product-owner scope decision from the Facebook group has been used yet; if on
 ## Verification and limits
 
 - Chrome `file://`, JavaScript off, three widths × three pages: [browser-results.json](checks/browser-results.json) — viewport width matches, `scrollWidth > clientWidth` is false, nothing past the right edge, no overflow masking, targets ≥ 44 px, text ≥ 16 px, one h1, no skipped heading level, labels and alt present, every link/fragment target exists, the flow index → studio → booking is clicked for real, the disabled payment button has its note. Nine screenshots in [screenshots/](screenshots/README.md) were looked at by the assistant.
-- HTML: official Nu Html Checker 26.11.3 run **locally** with File upload through its web UI: 0 errors, 0 warnings on all three pages ([checks/](checks/README.md)). The public validator.w3.org/nu was **not** used in this round.
+- HTML: official Nu Html Checker 26.11.3 run **locally** with File upload through its web UI: 0 errors, 0 warnings on the final three pages ([checks/](checks/README.md)). Vy uploaded the three pages to the **public** validator.w3.org/nu on 05/11 (File upload): 0 errors, 0 warnings (`checks/validator-*-public.png`); `index.html` and `studio.html` changed after that upload and must be uploaded again.
 - Accessibility tree: captured automatically through Chrome (`checks/accessibility-*.json`) and read by the assistant. No student has yet opened the DevTools Accessibility pane or tested on a phone; do not read this document as saying they did.

@@ -76,3 +76,23 @@ The user also supplied the full current `AGENTS.md` instructions in the conversa
 ## Constraints given to the assistant for this round
 
 Source of truth: `GradStudio-final-project-brief.pdf` (its "Fix these" list, section 3 example, section 5 screens) plus the unchanged rules in `AGENTS.md` (plain CSS, 4/8/12/16/24/32/48/64 px spacing, mobile first with 48rem and 68.75rem breakpoints, no fixed widths, no JavaScript or new dependency, semantic landmarks and one h1, relative links, 360/768/1280 checks, W3C checker, accessibility tree). Done is checked at three widths with JavaScript off, with the Nu checker and with the accessibility tree.
+
+
+## Update 05/11/2026 — later user messages in this session (verbatim)
+
+> h mình có thể làm gì để cải thiện điểm khong, nếu có thì bảo mình
+
+> đâu thấy chỗ upload file đâu m
+> bước B: nói rõ mở file nào, làm gì
+> c ác bước vui lòng bạn nói rõ mình là mở file nào, thực hiện ra sao nhen
+
+> nè 3 hình ở bước A nè, bạn đổi tên, mình xếp theo thứ tự rùi á nh
+> xem thử cap
+> ê sao cái index.html xấu z, đâu giống cái t làm đâu m
+> cái t làm cái đoạn chat đó hiện lên mà, rồi khung ảnh này kia cũng k hợp lí nữa
+
+Answers Vy chose to the assistant's three questions:
+
+> Ảnh ở hero và 3 thẻ dịch vụ: "Ảnh có giấy phép, không thấy mặt (Recommended)"
+> Khung chat ở index.html: "Giống widget của bạn (Recommended)"
+> Sửa ô tin nhắn và ô Makeup để bấm label thì con trỏ vào ô: "Có, sửa luôn (Recommended)"

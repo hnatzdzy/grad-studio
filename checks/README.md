@@ -38,7 +38,9 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 | studio.html | [txt](validator-studio.txt) | [png](validator-studio.png) | [json](validator-studio.json) |
 | booking.html | [txt](validator-booking.txt) | [png](validator-booking.png) | [json](validator-booking.json) |
 
-**0 errors, 0 warnings** on all three pages, from the official Nu Html Checker 26.11.3 (`vnu.jar`, run locally, File upload through its web UI). The receipts carry the SHA-256 of each page. The public https://validator.w3.org/nu/ was **not** used in this round; the earlier attempt returned Cloudflare 403 and its record was removed with the old file names. The team should upload the three final files to the public checker and save the result here.
+**0 errors, 0 warnings** on all three pages, from the official Nu Html Checker 26.11.3 (`vnu.jar`, run locally by the assistant, File upload through its web UI). The receipts carry the SHA-256 of each page.
+
+**Public W3C, done by Vy (a person) on 05/11/2026:** File upload at https://validator.w3.org/nu/, "Document checking completed. No errors or warnings to show." on all three pages — [index](validator-index-public.png), [studio](validator-studio-public.png), [booking](validator-booking-public.png). They were taken before the Screen 1 restyle; `index.html` and `studio.html` have changed since, so those two must be uploaded again. `booking.html` has not changed.
 
 ## Earlier images
 
@@ -59,5 +61,5 @@ python -X utf8 scripts/capture_validator.py
 1. Open `index.html` with DevTools → Disable JavaScript; click through the three pages and Tab through them to see the focus outline.
 2. At 360, 768 and 1280 px paste in the Console `document.documentElement.clientWidth`, `document.documentElement.scrollWidth > document.documentElement.clientWidth` and `[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth)`; expect the width, `false` and `[]`.
 3. Look at Elements → Accessibility on each page.
-4. Upload each HTML file to https://validator.w3.org/nu/ (File upload) and save the result in this folder.
+4. Upload `index.html` and `studio.html` again to https://validator.w3.org/nu/ (File upload) and replace `validator-index-public.png` / `validator-studio-public.png`.
 5. Add to AI-LOG any real mistake found by a team member.

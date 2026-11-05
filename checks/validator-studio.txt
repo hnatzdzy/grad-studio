@@ -1,6 +1,6 @@
 File: studio.html
-Checked: 2026-11-05T13:59:20.799740+07:00
-SHA-256: e68ac70bb491fd5ed93af7009e98b45798e3ce0e19f247c49f775aa3ce78d3f6
+Checked: 2026-11-05T16:09:17.799830+07:00
+SHA-256: 483d6f9f16ef882afe1197b7cc1ba7238454dc8c4ee9bbab140ea7f5d016c2a0
 Endpoint: http://127.0.0.1:8888/
 Method: browser UI, File upload, actual local HTML file
 Engine: official validator/validator release 26.11.3 (93ef029)
@@ -30,6 +30,6 @@ Document checking completed. No errors or warnings to show.
 
 Used the HTML parser.
 
-Total execution time 29 milliseconds.
+Total execution time 82 milliseconds.
 
 About this checker • Report an issue
