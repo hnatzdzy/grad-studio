@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 29,
+              "backendDOMNodeId": 45,
               "idref": "queue-title",
               "text": "Khách của studio"
             }
@@ -148,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 88,
+              "backendDOMNodeId": 86,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -167,7 +167,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 139,
+              "backendDOMNodeId": 137,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -347,7 +347,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 96,
+              "backendDOMNodeId": 94,
               "text": "Đối chiếu lịch ngày 24/10"
             }
           ]
@@ -437,7 +437,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 156,
+              "backendDOMNodeId": 154,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -505,7 +505,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 166,
+              "backendDOMNodeId": 164,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -914,7 +914,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 169,
+              "backendDOMNodeId": 167,
               "text": "Thông tin buổi chụp"
             }
           ]
@@ -939,7 +939,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 186,
+              "backendDOMNodeId": 184,
               "text": "Dịch vụ đi kèm"
             }
           ]
@@ -1004,7 +1004,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 191,
+              "backendDOMNodeId": 189,
               "text": "Giá đã chốt"
             }
           ]
@@ -1124,7 +1124,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Đang xem cuộc tư vấn mẫu của Linh.",
+    "name": "Đang xem cuộc tư vấn mẫu của ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh.",
     "properties": []
   },
   {
@@ -1149,22 +1154,22 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Mai (makeup) bận 08:00–12:00 ",
+    "name": "Mai (makeup) bận 08:00–",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "nên yêu cầu ban đầu lúc 09:00 bị ",
+    "name": "12:00 nên yêu cầu ban đầu lúc ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "trùng. Studio đề xuất 14:00 và ",
+    "name": "09:00 bị trùng. Studio đề xuất ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Linh đã đồng ý.",
+    "name": "14:00 và Linh đã đồng ý.",
     "properties": []
   },
   {
@@ -1299,12 +1304,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Tài nguyên chỉ được giữ chính thức sau ",
+    "name": "Tài nguyên chỉ được giữ chính thức ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "khi cọc thành công và kiểm tra lại lịch.",
+    "name": "sau khi cọc thành công và kiểm tra ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "lại lịch.",
     "properties": []
   },
   {
@@ -1389,17 +1399,22 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Linh đã đồng ý 14:00 trong chat. ",
+    "name": "Linh đã đồng ý 14:00 trong ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Admin có thể tạo booking ở trạng ",
+    "name": "chat. Admin có thể tạo ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "thái Chờ cọc 30%.",
+    "name": "booking ở trạng thái Chờ cọc ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "30%.",
     "properties": []
   },
   {
@@ -1484,7 +1499,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 171,
+              "backendDOMNodeId": 169,
               "text": "Khách hàng"
             }
           ]
@@ -1549,7 +1564,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 174,
+              "backendDOMNodeId": 172,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1614,7 +1629,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 177,
+              "backendDOMNodeId": 175,
               "text": "Gói dịch vụ"
             }
           ]
@@ -1679,7 +1694,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 180,
+              "backendDOMNodeId": 178,
               "text": "Ngày chụp"
             }
           ]
@@ -1744,7 +1759,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 183,
+              "backendDOMNodeId": 181,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -2064,17 +2079,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thông tin mẫu đã được thống nhất với ",
+    "name": "Thông tin mẫu đã được thống nhất ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "khách. Booking liên kết với cuộc tư vấn ",
+    "name": "với khách. Booking liên kết với cuộc ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "của Linh.",
+    "name": "tư vấn của Linh.",
     "properties": []
   },
   {
@@ -2174,17 +2189,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": ": ",
+    "name": ": chưa giữ lịch. Khách xem lại ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "chưa giữ lịch. Khách xem lại lịch và trả ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "cọc ",
+    "name": "lịch và trả cọc ",
     "properties": []
   },
   {
@@ -2194,7 +2204,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": " ở bước tiếp theo.",
+    "name": " ở bước ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "tiếp theo.",
     "properties": []
   },
   {
@@ -2209,12 +2224,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "trang booking có sẵn. Khách Linh tiếp ",
+    "name": "trang booking có sẵn. Khách Linh ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tục ở trang Lịch chụp của tôi.",
+    "name": "tiếp tục ở trang Lịch chụp của tôi.",
     "properties": []
   },
   {
@@ -2284,22 +2299,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thợ chụp · ",
+    "name": "Thợ chụp ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Tuấn",
+    "name": "· Tuấn",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Chưa kiểm ",
+    "name": "Chưa ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tra vì ",
+    "name": "kiểm tra ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "vì ",
     "properties": []
   },
   {
@@ -2339,12 +2359,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chưa kiểm ",
+    "name": "Chưa ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tra vì ",
+    "name": "kiểm tra ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "vì ",
     "properties": []
   },
   {
@@ -2379,12 +2404,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Gói tốt nghiệp có makeup còn ",
+    "name": "Gói tốt nghiệp có makeup ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "lịch 24/10 lúc 09:00 không?",
+    "name": "còn lịch 24/10 lúc 09:00 ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "không?",
     "properties": []
   },
   {
@@ -2394,12 +2424,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Để mình kiểm tra lịch cho bạn ",
+    "name": "Để mình kiểm tra lịch cho ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "nhé.",
+    "name": "bạn nhé.",
     "properties": []
   },
   {
@@ -2409,27 +2439,32 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Mai đã kín lịch makeup buổi ",
+    "name": "Mai đã kín lịch makeup ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "sáng. Studio đề xuất makeup ",
+    "name": "buổi sáng. Studio đề xuất ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "13:00–14:00, chụp với Tuấn tại ",
+    "name": "makeup 13:00–14:00, chụp ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Phòng B 14:00–16:00 ngày ",
+    "name": "với Tuấn tại Phòng B ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "24/10. Bạn chốt giờ này nhé?",
+    "name": "14:00–16:00 ngày 24/10. ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Bạn chốt giờ này nhé?",
     "properties": []
   },
   {
@@ -2519,12 +2554,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Makeup bắt đầu trước giờ chụp một ",
+    "name": "Makeup bắt đầu trước giờ chụp ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tiếng.",
+    "name": "một tiếng.",
     "properties": []
   },
   {
@@ -2534,7 +2569,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chờ cọc 30%",
+    "name": "Chờ cọc ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "30%",
     "properties": []
   },
   {

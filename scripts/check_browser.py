@@ -56,6 +56,7 @@ def main():
                 page.evaluate('document.fonts.ready')
                 page.locator('img').evaluate_all('(images) => images.forEach(i => i.loading="eager")')
                 page.wait_for_function('Array.from(document.images).every(i=>i.complete)')
+                page.wait_for_timeout(1000)  # let CSS entrance animations finish: overflow can appear only after they end
                 measured = page.evaluate(MEASURE)
                 measured.update({'page':name,'width':width})
                 measured['invalidTargets'] = []

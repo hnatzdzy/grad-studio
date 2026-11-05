@@ -579,12 +579,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Xem lại lịch đã thống nhất với studio và khoản ",
+    "name": "Xem lại lịch đã thống nhất với studio và ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "cọc để giữ lịch.",
+    "name": "khoản cọc để giữ lịch.",
     "properties": []
   },
   {
@@ -1158,32 +1158,37 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Bạn đã đồng ý giờ này trong cuộc ",
+    "name": "Bạn đã đồng ý giờ này trong ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tư vấn. Lịch chỉ được giữ chính ",
+    "name": "cuộc tư vấn. Lịch chỉ được giữ ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "thức sau khi cọc thành công và ",
+    "name": "chính thức sau khi cọc thành ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "studio kiểm tra lại tài nguyên.",
+    "name": "công và studio kiểm tra lại tài ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Xem lại cuộc trao đổi với studio (góc ",
+    "name": "nguyên.",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "nhìn Admin)",
+    "name": "Xem lại cuộc trao đổi với studio ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "(góc nhìn Admin)",
     "properties": []
   },
   {
@@ -1193,7 +1198,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Đã thống nhất lịch · Chờ cọc 30%",
+    "name": "Đã thống nhất lịch · Chờ cọc ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "30%",
     "properties": []
   },
   {
@@ -1348,17 +1358,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Đừng quên mang trang phục đã trao ",
+    "name": "Đừng quên mang trang phục đã ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "đổi. Studio hỗ trợ bạn chuẩn bị trước ",
+    "name": "trao đổi. Studio hỗ trợ bạn chuẩn bị ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "buổi chụp.",
+    "name": "trước buổi chụp.",
     "properties": []
   },
   {
@@ -1618,12 +1628,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thanh toán sau buổi chụp và sau ",
+    "name": "Thanh toán sau buổi chụp và ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "khi chọn ảnh",
+    "name": "sau khi chọn ảnh",
     "properties": []
   },
   {
@@ -1638,17 +1648,22 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chưa thanh toán được trong bản mẫu: ",
+    "name": "Chưa thanh toán được trong bản ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "chưa có cổng thanh toán, không có ",
+    "name": "mẫu: chưa có cổng thanh toán, ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "giao dịch. Booking vẫn ở trạng thái ",
+    "name": "không có giao dịch. Booking vẫn ở ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "trạng thái ",
     "properties": []
   },
   {
@@ -1658,7 +1673,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": " và chưa giữ lịch.",
+    "name": " và chưa ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "giữ lịch.",
     "properties": []
   },
   {
@@ -1718,12 +1738,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thợ makeup đã có lịch 08:00–",
+    "name": "Thợ makeup đã có lịch ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "12:00.",
+    "name": "08:00–12:00.",
     "properties": []
   },
   {
@@ -1738,12 +1758,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Có mặt lúc 12:50 để chuẩn bị, ",
+    "name": "Có mặt lúc 12:50 để chuẩn ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "sớm 10 phút trước giờ ",
+    "name": "bị, sớm 10 phút trước giờ ",
     "properties": []
   },
   {
@@ -1763,12 +1783,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Phòng B · Concept tốt nghiệp ",
+    "name": "Phòng B · Concept tốt ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "cá nhân",
+    "name": "nghiệp cá nhân",
     "properties": []
   },
   {

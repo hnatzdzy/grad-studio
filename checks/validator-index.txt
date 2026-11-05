@@ -1,6 +1,6 @@
 File: index.html
-Checked: 2026-11-05T17:10:31.375110+07:00
-SHA-256: f03aaa7519eb64daaf7ac9ad12bc239e91b9cdeebb2c665d14f5e95ac6d35d0e
+Checked: 2026-11-05T18:17:53.454305+07:00
+SHA-256: b578a29d03e90a657fd6a12df6bc1671f53b1328ef7740388e13b1a52430a04c
 Endpoint: http://127.0.0.1:8888/
 Method: browser UI, File upload, actual local HTML file
 Engine: official validator/validator release 26.11.3 (93ef029)
@@ -30,6 +30,6 @@ Document checking completed. No errors or warnings to show.
 
 Used the HTML parser.
 
-Total execution time 91 milliseconds.
+Total execution time 48 milliseconds.
 
 About this checker • Report an issue

@@ -106,7 +106,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 33,
+              "backendDOMNodeId": 30,
               "idref": "hero-title",
               "text": "Lưu lại ngày\nra trường\ntheo cách của bạn"
             }
@@ -125,7 +125,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 82,
+              "backendDOMNodeId": 84,
               "idref": "services-title",
               "text": "Chọn buổi chụp của bạn"
             }
@@ -144,7 +144,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 112,
+              "backendDOMNodeId": 114,
               "idref": "process-title",
               "text": "Lịch rõ ràng, an tâm chuẩn bị"
             }
@@ -311,11 +311,36 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 53,
+              "backendDOMNodeId": 51,
               "idref": "chat-title",
               "text": "GradStudio"
             }
           ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "Mở cuộc trò chuyện của Linh",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -398,7 +423,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Ảnh qua Wikimedia Commons: Faustin Tuyambaze (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein (CC0). Nguồn chi tiết trong PROTOTYPE.md.",
+    "name": "Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein (CC0). Nguồn chi tiết trong PROTOTYPE.md.",
     "properties": []
   },
   {
@@ -513,7 +538,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, lưu giữ một thời đáng nhớ.",
+    "name": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.",
     "properties": []
   },
   {
@@ -571,29 +596,14 @@
     "properties": []
   },
   {
-    "role": "paragraph",
+    "role": "strong",
     "name": "",
     "properties": []
   },
   {
-    "role": "link",
+    "role": "StaticText",
     "name": "Mở cuộc trò chuyện của Linh",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
-        }
-      }
-    ]
+    "properties": []
   },
   {
     "role": "StaticText",
@@ -819,27 +829,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Ảnh qua Wikimedia Commons: Faustin ",
+    "name": "Ảnh qua Wikimedia Commons: Alexander ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Tuyambaze (CC0), AKS.9955 (CC BY-SA 4.0), ",
+    "name": "Dummer (CC0), AKS.9955 (CC BY-SA ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Cotrell and Leonard (public domain), Dennis ",
+    "name": "4.0), Cotrell and Leonard (public ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Klein (CC0). Nguồn chi tiết trong ",
+    "name": "domain), Dennis Klein (CC0). Nguồn chi ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "PROTOTYPE.md.",
+    "name": "tiết trong PROTOTYPE.md.",
     "properties": []
   },
   {
@@ -874,12 +884,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "STUDIO ẢNH TỐT NGHIỆP & CHÂN ",
+    "name": "STUDIO ẢNH TỐT NGHIỆP & ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "DUNG",
+    "name": "CHÂN DUNG",
     "properties": []
   },
   {
@@ -904,22 +914,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "theo cách của bạn",
+    "name": "theo cách của ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — tư ",
+    "name": "bạn",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "vấn ngay trên web, chốt lịch rõ ràng, lưu giữ ",
+    "name": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "một thời đáng nhớ.",
+    "name": "tư vấn ngay trên web, chốt lịch rõ ràng, ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chọn ảnh trong tài khoản của bạn.",
     "properties": []
   },
   {
@@ -934,52 +949,22 @@
   },
   {
     "role": "StaticText",
-    "name": "✓ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "✓ ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Tư vấn trực tiếp trên web",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "✓ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "✓ ",
+    "name": "Không lo trùng lịch",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Kiểm tra lịch trước khi đặt",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "✓ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "✓ ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Makeup & chụp ảnh",
+    "name": "Chọn ảnh ngay trong tài khoản",
     "properties": []
   },
   {
     "role": "DisclosureTriangle",
-    "name": "GradStudio Đang hoạt động Thu nhỏ",
+    "name": "Khung chat GradStudio",
     "properties": [
       {
         "name": "focusable",
@@ -1008,69 +993,9 @@
     "properties": []
   },
   {
-    "role": "LabelText",
+    "role": "generic",
     "name": "",
     "properties": []
-  },
-  {
-    "role": "textbox",
-    "name": "Nhập tin nhắn",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "editable",
-        "value": {
-          "type": "token",
-          "value": "plaintext"
-        }
-      },
-      {
-        "name": "multiline",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 67,
-              "text": "Nhập tin nhắn"
-            }
-          ]
-        }
-      }
-    ]
   },
   {
     "role": "button",
@@ -1098,13 +1023,18 @@
     "properties": []
   },
   {
-    "role": "strong",
-    "name": "",
+    "role": "StaticText",
+    "name": "Nhân viên studio (Admin Thảo) tiếp tục:",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Mở cuộc trò chuyện của Linh",
+    "role": "InlineTextBox",
+    "name": "Mở cuộc trò chuyện của ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh",
     "properties": []
   },
   {
@@ -1293,32 +1223,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "✓ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Tư vấn trực tiếp trên web",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "✓ ",
+    "name": "Không lo trùng lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Kiểm tra lịch trước khi đặt",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "✓ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Makeup & chụp ảnh",
+    "name": "Chọn ảnh ngay trong tài khoản",
     "properties": []
   },
   {
@@ -1338,12 +1253,12 @@
   },
   {
     "role": "StaticText",
-    "name": "Thu nhỏ",
+    "name": "Đang hỏi về: ",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Đang hỏi về: Gói Tốt nghiệp",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -1373,33 +1288,83 @@
     ]
   },
   {
-    "role": "StaticText",
-    "name": "Nhập tin nhắn",
-    "properties": []
+    "role": "textbox",
+    "name": "Nhập tin nhắn…",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 70,
+              "text": "Nhập tin nhắn…"
+            }
+          ]
+        }
+      }
+    ]
   },
   {
-    "role": "generic",
+    "role": "LabelText",
     "name": "",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Bản mẫu: chưa gửi được tin nhắn, nội dung không được lưu.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Nhân viên studio (Admin Thảo) tiếp tục:",
+    "name": "Bản mẫu: chưa gửi được tin nhắn.",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Mở cuộc trò chuyện của ",
+    "name": "Nhân viên studio (Admin Thảo) ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Linh",
+    "name": "tiếp tục:",
     "properties": []
   },
   {
@@ -1419,12 +1384,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "chuyện riêng. Tư vấn concept và lịch ",
+    "name": "chuyện riêng. Tư vấn concept và ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "chụp theo sĩ số lớp.",
+    "name": "lịch chụp theo sĩ số lớp.",
     "properties": []
   },
   {
@@ -1454,17 +1419,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "thanh xuân cùng phong cách riêng của ",
+    "name": "thanh xuân cùng phong cách riêng ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "bạn, gồm makeup, 2 giờ chụp và 30 ",
+    "name": "của bạn, gồm makeup, 2 giờ chụp ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "ảnh chỉnh.",
+    "name": "và 30 ảnh chỉnh.",
     "properties": []
   },
   {
@@ -1489,17 +1454,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Hình ảnh chỉn chu cho hành trình tiếp ",
+    "name": "Hình ảnh chỉn chu cho hành trình ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "theo. Studio tư vấn trang phục và ",
+    "name": "tiếp theo. Studio tư vấn trang phục ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "phong cách phù hợp.",
+    "name": "và phong cách phù hợp.",
     "properties": []
   },
   {
@@ -1544,22 +1509,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Đang hoạt ",
+    "name": "Đang hoạt động",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "động",
+    "name": "Đang hỏi về: ",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Thu nhỏ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đang hỏi về: Gói Tốt nghiệp",
+    "role": "StaticText",
+    "name": "Gói Tốt nghiệp",
     "properties": []
   },
   {
@@ -1583,28 +1543,18 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Nhập tin nhắn",
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nhập tin nhắn…",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Bản mẫu: chưa gửi được tin nhắn, nội ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "dung không được lưu.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Nhân viên studio (Admin Thảo) tiếp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "tục:",
+    "name": "Bản mẫu: chưa gửi được tin nhắn.",
     "properties": []
   },
   {
@@ -1614,12 +1564,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chọn gói và trao đổi ngày, giờ mong muốn ",
+    "name": "Chọn gói và trao đổi ngày, giờ mong ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "với studio.",
+    "name": "muốn với studio.",
     "properties": []
   },
   {
@@ -1629,17 +1579,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Studio kiểm tra thợ chụp, makeup và phòng; ",
+    "name": "Studio kiểm tra thợ chụp, makeup và ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "đề xuất giờ khác nếu giờ bạn chọn đã kín. ",
+    "name": "phòng; đề xuất giờ khác nếu giờ bạn chọn ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Chốt giờ chưa phải là giữ lịch.",
+    "name": "đã kín. Chốt giờ chưa phải là giữ lịch.",
     "properties": []
   },
   {
@@ -1649,27 +1599,32 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Bạn xem lại lịch đã thống nhất và trả cọc 30%. ",
+    "name": "Bạn xem lại lịch đã thống nhất và trả cọc ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Studio chỉ giữ lịch, phân công nhân sự sau khi ",
+    "name": "30%. Studio chỉ giữ lịch, phân công nhân ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "cọc thành công và tài nguyên được kiểm tra ",
+    "name": "sự sau khi cọc thành công và tài nguyên ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "lại.",
+    "name": "được kiểm tra lại.",
     "properties": []
   },
   {
     "role": "InlineTextBox",
     "name": "GradStudio",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói Tốt nghiệp",
     "properties": []
   },
   {
@@ -1684,7 +1639,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Để mình kiểm tra lịch cho bạn nhé.",
+    "name": "Để mình kiểm tra lịch cho bạn nhé",
     "properties": []
   },
   {
@@ -1694,12 +1649,22 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Gói tốt nghiệp có makeup còn ",
+    "name": "Nhập tin nhắn…",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "lịch 24/10 lúc 09:00 không?",
+    "name": "Gói tốt nghiệp có makeup ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "còn lịch 24/10 lúc 09:00 ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "không?",
     "properties": []
   },
   {
@@ -1709,12 +1674,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Để mình kiểm tra lịch cho bạn ",
+    "name": "Để mình kiểm tra lịch cho ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "nhé.",
+    "name": "bạn nhé",
     "properties": []
   },
   {

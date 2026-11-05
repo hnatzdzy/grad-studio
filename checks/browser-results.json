@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-05T17:10:33.866454+07:00",
+  "checkedAt": "2026-11-05T18:17:04.846896+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -68,6 +68,7 @@
         "#goi-chup",
         "#tu-van",
         "studio.html",
+        "#goi-chup",
         "#tu-van",
         "index.html",
         "studio.html",
@@ -96,7 +97,7 @@
         },
         {
           "element": "a.button",
-          "text": "Xem gói chụp ↓",
+          "text": "Xem gói chụp",
           "height": 50
         },
         {
@@ -106,18 +107,18 @@
         },
         {
           "element": "summary.chat-header",
-          "text": "G\n            GradStudioĐang hoạt động\n            Thu nhỏMở chat",
-          "height": 111.78125
+          "text": "G\n                GradStudioĐang hoạt động\n                –Mở chat",
+          "height": 82.78125
         },
         {
           "element": "input#chat-message.",
           "text": "",
-          "height": 52.390625
+          "height": 44.390625
         },
         {
           "element": "button.send-button",
           "text": "→",
-          "height": 48
+          "height": 44
         },
         {
           "element": "a.button button-secondary button-full",
@@ -228,6 +229,7 @@
         "#goi-chup",
         "#tu-van",
         "studio.html",
+        "#goi-chup",
         "#tu-van",
         "index.html",
         "studio.html",
@@ -256,7 +258,7 @@
         },
         {
           "element": "a.button",
-          "text": "Xem gói chụp ↓",
+          "text": "Xem gói chụp",
           "height": 50
         },
         {
@@ -266,18 +268,18 @@
         },
         {
           "element": "summary.chat-header",
-          "text": "G\n            GradStudioĐang hoạt động\n            Thu nhỏMở chat",
-          "height": 85.390625
+          "text": "G\n                GradStudioĐang hoạt động\n                –Mở chat",
+          "height": 82.78125
         },
         {
           "element": "input#chat-message.",
           "text": "",
-          "height": 52.390625
+          "height": 44.390625
         },
         {
           "element": "button.send-button",
           "text": "→",
-          "height": 48
+          "height": 44
         },
         {
           "element": "a.button button-secondary button-full",
@@ -388,6 +390,7 @@
         "#goi-chup",
         "#tu-van",
         "studio.html",
+        "#goi-chup",
         "#tu-van",
         "index.html",
         "studio.html",
@@ -416,7 +419,7 @@
         },
         {
           "element": "a.button",
-          "text": "Xem gói chụp ↓",
+          "text": "Xem gói chụp",
           "height": 50
         },
         {
@@ -426,23 +429,28 @@
         },
         {
           "element": "summary.chat-header",
-          "text": "G\n            GradStudioĐang hoạt động\n            Thu nhỏMở chat",
-          "height": 85.390625
+          "text": "G\n                GradStudioĐang hoạt động\n                –Mở chat",
+          "height": 82.78125
         },
         {
           "element": "input#chat-message.",
           "text": "",
-          "height": 52.390625
+          "height": 44.390625
         },
         {
           "element": "button.send-button",
           "text": "→",
-          "height": 48
+          "height": 44
         },
         {
           "element": "a.button button-secondary button-full",
           "text": "Mở cuộc trò chuyện của Linh →",
           "height": 50
+        },
+        {
+          "element": "a.scroll-cue",
+          "text": "Cuộn xuống",
+          "height": 78.390625
         },
         {
           "element": "a.text-link",
@@ -1454,9 +1462,9 @@
   "failures": [],
   "browser": "156.0.8078.80",
   "sha256": {
-    "index.html": "f03aaa7519eb64daaf7ac9ad12bc239e91b9cdeebb2c665d14f5e95ac6d35d0e",
+    "index.html": "b578a29d03e90a657fd6a12df6bc1671f53b1328ef7740388e13b1a52430a04c",
     "studio.html": "483d6f9f16ef882afe1197b7cc1ba7238454dc8c4ee9bbab140ea7f5d016c2a0",
     "booking.html": "96d4626a53b6715d930deba4429e811682a88af18157b224c422ca0eac309558",
-    "styles.css": "2dac2c704dc2ec6b217c608239b5163a1cbf82034d9ae2676e68f26a6716f30b"
+    "styles.css": "532fc9789887889f03a2115e5dfbd5d33b54569fbd560ead79993ad6f9697773"
   }
 }

@@ -1,0 +1,624 @@
+{
+  "checkedAt": "2026-11-05T18:16:36.736721+07:00",
+  "method": [
+    "For each text element in the header and the hero copy, the script renders the page",
+    "(JavaScript off) with all text made transparent, takes the lightest background pixel",
+    "inside the element's box (99th percentile of luminance) and compares it with the",
+    "element's computed text colour. The transparent-text style is test instrumentation"
+  ],
+  "runs": [
+    {
+      "width": 360,
+      "text": "GradStudio",
+      "fontSize": 28,
+      "lightestBackground": [
+        55,
+        46,
+        40
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 13.26,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Linh",
+      "fontSize": 16,
+      "lightestBackground": [
+        46,
+        37,
+        31
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.99,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Dịch vụ",
+      "fontSize": 16,
+      "lightestBackground": [
+        50,
+        42,
+        35
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 14.08,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Lịch chụp của tôi",
+      "fontSize": 16,
+      "lightestBackground": [
+        51,
+        42,
+        35
+      ],
+      "textColour": [
+        214,
+        212,
+        211
+      ],
+      "ratio": 9.5,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Studio ảnh tốt nghiệp & chân dung",
+      "fontSize": 16,
+      "lightestBackground": [
+        63,
+        54,
+        47
+      ],
+      "textColour": [
+        201,
+        164,
+        106
+      ],
+      "ratio": 5.06,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Lưu lại ngàyra trườngtheo cách của bạn",
+      "fontSize": 44,
+      "lightestBackground": [
+        69,
+        60,
+        54
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 10.75,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "ra trường",
+      "fontSize": 44,
+      "lightestBackground": [
+        69,
+        60,
+        52
+      ],
+      "textColour": [
+        201,
+        164,
+        106
+      ],
+      "ratio": 4.62,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — t",
+      "fontSize": 17,
+      "lightestBackground": [
+        73,
+        64,
+        58
+      ],
+      "textColour": [
+        228,
+        226,
+        225
+      ],
+      "ratio": 7.83,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Tư vấn trực tiếp trên web",
+      "fontSize": 16,
+      "lightestBackground": [
+        75,
+        67,
+        60
+      ],
+      "textColour": [
+        219,
+        217,
+        216
+      ],
+      "ratio": 6.89,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Không lo trùng lịch",
+      "fontSize": 16,
+      "lightestBackground": [
+        75,
+        67,
+        60
+      ],
+      "textColour": [
+        219,
+        217,
+        216
+      ],
+      "ratio": 6.89,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "text": "Chọn ảnh ngay trong tài khoản",
+      "fontSize": 16,
+      "lightestBackground": [
+        76,
+        68,
+        62
+      ],
+      "textColour": [
+        219,
+        218,
+        216
+      ],
+      "ratio": 6.82,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "GradStudio",
+      "fontSize": 28,
+      "lightestBackground": [
+        56,
+        47,
+        41
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 13.07,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Linh",
+      "fontSize": 16,
+      "lightestBackground": [
+        55,
+        46,
+        39
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 13.27,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Dịch vụ",
+      "fontSize": 16,
+      "lightestBackground": [
+        55,
+        46,
+        40
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 13.26,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Lịch chụp của tôi",
+      "fontSize": 16,
+      "lightestBackground": [
+        52,
+        43,
+        36
+      ],
+      "textColour": [
+        214,
+        213,
+        211
+      ],
+      "ratio": 9.44,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Studio ảnh tốt nghiệp & chân dung",
+      "fontSize": 16,
+      "lightestBackground": [
+        62,
+        53,
+        46
+      ],
+      "textColour": [
+        201,
+        164,
+        106
+      ],
+      "ratio": 5.13,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Lưu lại ngàyra trườngtheo cách của bạn",
+      "fontSize": 46.08,
+      "lightestBackground": [
+        67,
+        58,
+        53
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 11.08,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "ra trường",
+      "fontSize": 46.08,
+      "lightestBackground": [
+        60,
+        52,
+        46
+      ],
+      "textColour": [
+        201,
+        164,
+        106
+      ],
+      "ratio": 5.23,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — t",
+      "fontSize": 17,
+      "lightestBackground": [
+        73,
+        65,
+        58
+      ],
+      "textColour": [
+        228,
+        226,
+        225
+      ],
+      "ratio": 7.74,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Tư vấn trực tiếp trên web",
+      "fontSize": 16,
+      "lightestBackground": [
+        75,
+        66,
+        60
+      ],
+      "textColour": [
+        219,
+        217,
+        216
+      ],
+      "ratio": 6.96,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Không lo trùng lịch",
+      "fontSize": 16,
+      "lightestBackground": [
+        75,
+        66,
+        60
+      ],
+      "textColour": [
+        219,
+        217,
+        216
+      ],
+      "ratio": 6.96,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "Chọn ảnh ngay trong tài khoản",
+      "fontSize": 16,
+      "lightestBackground": [
+        68,
+        59,
+        53
+      ],
+      "textColour": [
+        218,
+        216,
+        215
+      ],
+      "ratio": 7.69,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "GradStudio",
+      "fontSize": 28,
+      "lightestBackground": [
+        44,
+        34,
+        25
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 15.56,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Linh",
+      "fontSize": 16,
+      "lightestBackground": [
+        31,
+        30,
+        28
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 16.66,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Dịch vụ",
+      "fontSize": 16,
+      "lightestBackground": [
+        55,
+        46,
+        41
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 13.25,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Lịch chụp của tôi",
+      "fontSize": 16,
+      "lightestBackground": [
+        62,
+        54,
+        51
+      ],
+      "textColour": [
+        216,
+        215,
+        214
+      ],
+      "ratio": 8.21,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Studio ảnh tốt nghiệp & chân dung",
+      "fontSize": 16,
+      "lightestBackground": [
+        57,
+        47,
+        40
+      ],
+      "textColour": [
+        201,
+        164,
+        106
+      ],
+      "ratio": 5.59,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Lưu lại ngàyra trườngtheo cách của bạn",
+      "fontSize": 76.8,
+      "lightestBackground": [
+        94,
+        87,
+        82
+      ],
+      "textColour": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 7.09,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "ra trường",
+      "fontSize": 76.8,
+      "lightestBackground": [
+        51,
+        41,
+        33
+      ],
+      "textColour": [
+        201,
+        164,
+        106
+      ],
+      "ratio": 6.08,
+      "required": 3.0,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — t",
+      "fontSize": 17,
+      "lightestBackground": [
+        63,
+        54,
+        46
+      ],
+      "textColour": [
+        226,
+        225,
+        224
+      ],
+      "ratio": 9.04,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Tư vấn trực tiếp trên web",
+      "fontSize": 16,
+      "lightestBackground": [
+        50,
+        40,
+        32
+      ],
+      "textColour": [
+        214,
+        212,
+        210
+      ],
+      "ratio": 9.73,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Không lo trùng lịch",
+      "fontSize": 16,
+      "lightestBackground": [
+        59,
+        50,
+        42
+      ],
+      "textColour": [
+        216,
+        214,
+        212
+      ],
+      "ratio": 8.65,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Chọn ảnh ngay trong tài khoản",
+      "fontSize": 16,
+      "lightestBackground": [
+        93,
+        86,
+        80
+      ],
+      "textColour": [
+        223,
+        221,
+        220
+      ],
+      "ratio": 5.33,
+      "required": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "text": "Cuộn xuống",
+      "fontSize": 16,
+      "lightestBackground": [
+        72,
+        64,
+        58
+      ],
+      "textColour": [
+        200,
+        198,
+        196
+      ],
+      "ratio": 5.96,
+      "required": 4.5,
+      "pass": true
+    }
+  ],
+  "failures": []
+}

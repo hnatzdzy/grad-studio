@@ -26,6 +26,10 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 
 [contrast-results.json](contrast-results.json): WCAG luminance formula on the palette pairs actually used; every text pair ≥ 4.5:1. The hero is now a dark flat illustration under a dark overlay; the conservative bound used for the old photo is still lower than the real contrast.
 
+## Text over the hero photo — `scripts/check_hero_contrast.py`
+
+[hero-contrast.json](hero-contrast.json): for 34 text elements in the header and hero of `index.html` at 360/768/1280 px, the script renders the background without text, takes the lightest pixel behind each element (99th percentile) and compares it with the computed text colour. All pass; lowest 5.06:1. The first run failed two items at 1280 px (4.0:1 and 4.37:1); the overlay was made darker behind the text column.
+
 ## Accessibility tree
 
 [accessibility-index.json](accessibility-index.json), [accessibility-studio.json](accessibility-studio.json), [accessibility-booking.json](accessibility-booking.json): Chrome's accessibility tree at 360 px, captured by script and read by the assistant (landmarks, headings, names of textboxes and buttons). This was **automated**; nobody has yet opened the DevTools Accessibility pane.
