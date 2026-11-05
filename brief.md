@@ -102,3 +102,11 @@ Answers Vy chose to the assistant's three questions:
 > nma m để nguồn kĩ lưỡng vào trong prototype.md là được rồi. thầy cho k
 > với cái hình 1 là kiểu box chat hiện lên mà, k làm cho nó đóng lại à
 > với hình như figma có xuất file html được, m có cần t gửi để làm k
+
+
+> chuyển lựa ảnh nền nào sáng hơn được k
+> cái ảnh bạn lựa cho index.html nó đen quá
+> bạn nhìn hình đi, kiểu chữ, vị trí, kích thước box chat khác hẳn với cái bạn đang làm luôn á
+> (screenshot of the team's Figma prototype, Screen 1)
+
+> tiep tuc

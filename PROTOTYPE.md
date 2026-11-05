@@ -55,6 +55,7 @@ Other changes relative to the earlier draft and the lecturer's PA#1 feedback:
 | Linh's conversation and the long conversation name ("Hồ Gia Bảo · Lớp 12A3 Trường THPT Chuyên Lê Hồng Phong") use the new status names | Consistency and a long Vietnamese item to test wrapping. |
 | Screen 3 shows Mã booking, Loại buổi chụp (*Tốt nghiệp cá nhân*) and Gói (*Gói Tốt nghiệp Premium*) separately; the 70% is "sau buổi chụp và sau khi chọn ảnh" | Lecturer feedback on PA#1: keep package/type and the 70% timing consistent with the proposal and the brief. |
 | Screen 1 restyled to look like our PA#1 design: dark header, photo hero with a dark overlay, chat card in the PA#1 widget style | Vy reviewed `index.html` on 05/11 and said it did not look like the team's design (chat, image frames). |
+| Screen 1 rebuilt from the measurements of our PA#1 Figma prototype: Be Vietnam Pro body font, header over the photo, 84 px heading, trust line with dividers, "Cuộn xuống" cue, chat card 380 px wide with beige header and minimise sign, brighter studio photo (no people) | Vy compared the page with the prototype on 05/11 and found the photo too dark and the type, position and size of the chat different. Values were read from the prototype's own CSS/JS bundle. Kept different on purpose: chat in its own column instead of fixed over the page, no fixed 520 px height with inner scroll, text ≥ 16 px (the prototype uses 12–14 px), brand brown `#83551f` instead of `#8e6126` (which is 4.45:1 on beige). |
 | Booking form on Screen 2 shows *Makeup: đã chọn · 13:00–14:00 với Mai* as text instead of a disabled checkbox | A disabled checkbox cannot take focus from its label; the value is fixed sample data anyway. |
 | Carried over from the earlier draft: one-column phone layout, 2/3-column tablet and desktop grids, local Playfair Display for headings, ≥16 px text, ≥44 px targets | Phone layout, contrast and tap-target rules in [AGENTS.md](AGENTS.md). |
 
@@ -73,11 +74,11 @@ No product-owner scope decision from the Facebook group has been used yet; if on
 
 ## 6. CSS
 
-- Plain CSS in [styles.css](styles.css); no framework, no CDN. Local font files under `assets/fonts/` (Playfair Display, SIL OFL) and local JPEG photos under `assets/`.
+- Plain CSS in [styles.css](styles.css); no framework, no CDN. Local font files under `assets/fonts/` (Playfair Display for headings, Be Vietnam Pro for text, both SIL OFL) and local JPEG photos under `assets/`.
 - Spacing tokens `--space-1/2/3/4/6/8/12/16` = **4/8/12/16/24/32/48/64 px**. Borders, outlines, radii and control heights are functional values, not spacing.
 - Mobile first. Breakpoints **48rem (768 px)** and **68.75rem (1100 px)**. Fluid container with `max-width: 75rem`; grid tracks `minmax(0, …)` with `min-width: 0`; text wraps (`overflow-wrap`); images `max-width: 100%`. No fixed widths, `overflow-x: hidden/clip` or `!important`.
 - Body 16 px; stand-alone links, buttons and summaries ≥ 44 px (buttons 48 px); visible `:focus-visible` outline.
-- Contrast: [contrast-results.json](checks/contrast-results.json) (WCAG formula on the palette), every text pair ≥ 4.5:1.
+- Contrast: [contrast-results.json](checks/contrast-results.json) (WCAG formula on the palette), every text pair ≥ 4.5:1; text over the hero photo measured from rendered pixels in [hero-contrast.json](checks/hero-contrast.json), lowest 5.06:1.
 - The most important thing per page: Screen 1 the link to the studio conversation, Screen 2 *Tạo booking*, Screen 3 the price/deposit card.
 
 ## Verification and limits

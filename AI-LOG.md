@@ -102,3 +102,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: chat on `index.html` wrapped in `<details open>` with a summary header showing *Thu nhỏ* / *Mở chat*; handoff link kept outside so it never disappears; CSS fade-in with a reduced-motion guard.
 - Mistake caught: the local Nu checker gave a warning "Section lacks heading" because the chat title moved from an `h2` into the summary (a heading inside a summary would lose its heading role). Changed the chat `section` to `div role="region" aria-labelledby="chat-title"`; Nu then 0 errors, 0 warnings.
 - Checks (assistant): `check_browser.py` 9/9 pass (it also clicks the summary, i.e. measures the closed state); extra screenshots of the open and closed chat at 1280 and 360 px with JavaScript off; local Nu 0/0 on all pages. `index.html` needs a fresh public W3C upload by Vy.
+
+
+## 11 — Screen 1 rebuilt to match the PA#1 prototype (05/11/2026)
+
+- Tool: Claude Code (Claude Opus 5.5). Student review by Vy, verbatim in `brief.md`: the hero photo is too dark; the type, position and size of the chat box are completely different from the team's prototype (screenshot of the Figma prototype attached).
+- What the assistant did: downloaded the prototype's public CSS/JS bundle and read the real values (Be Vietnam Pro + Playfair Display, colours `#2b2118/#faf6f0/#f1e8dc/#c9a46a/#8e6126`, h1 84 px, chat 380×520 px fixed at right/bottom 32 px, beige header, 18 px name, topic pill, overlay `from #2b2118 via 75% to 5%`). Rebuilt the header (transparent over the photo), hero, trust line, scroll cue and chat card with those values. Chose a brighter CC0 studio photo without people after another contact sheet (77 Commons photos looked at).
+- Kept different on purpose (rules, not taste): chat in its own grid column instead of `position: fixed` over the page; natural height instead of fixed 520 px with inner scroll; text ≥ 16 px instead of 12–14 px; visible label inside the message box instead of a placeholder.
+- Mistakes caught and fixed:
+  1. Screenshot `index-1280.png` was 1394 px wide: real horizontal overflow from a visually hidden span ("Thu nhỏ khung chat") whose text overflowed its 1 px box. `check_browser.py` had passed because it measured before the 0.6 s chat animation ended. Removed the hidden spans (summary got an `aria-label`) and made the test wait 1 s.
+  2. `check_contrast.py`: the prototype's caramel `#8e6126` on beige `#f1e8dc` is 4.45:1. Kept `#83551f`.
+  3. New `check_hero_contrast.py` (real pixels behind each text): 2 failures at 1280 px (4.0:1, 4.37:1). Darkened the overlay behind the text column; all 34 pass, lowest 5.06:1. First version of this script hung because `add_style_tag` needs JavaScript; it now appends the test rule when `styles.css` is loaded.
+- Checks (assistant): browser 9/9, palette contrast pass, hero pixel contrast pass, local Nu 0/0 on all pages. `index.html` needs a new public W3C upload by Vy.
