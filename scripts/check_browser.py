@@ -98,7 +98,7 @@ def main():
             context = browser.new_context(java_script_enabled=False,viewport={'width':width,'height':900})
             page = context.new_page()
             page.goto((ROOT / 'index.html').as_uri())
-            page.get_by_role('link',name='Nhân viên studio: mở chat này').click()
+            page.get_by_role('link',name='Admin: Tư vấn & xếp lịch').click()
             studio_ok = page.url.split('?')[0].endswith('/studio.html')
             page.get_by_role('button',name='Tạo booking').click()
             booking_ok = page.url.split('?')[0].endswith('/booking.html')

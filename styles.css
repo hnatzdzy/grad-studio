@@ -174,8 +174,6 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .send-button { display: grid; place-items: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--brand); color: #fff; font-size: 1.125rem; }
 .send-button:disabled { background: var(--brand); color: #fff; opacity: .45; }
 .chat-note { margin-top: var(--space-2); padding-inline: var(--space-2); color: var(--muted); }
-.chat-handoff { padding: 0 var(--space-6) var(--space-2); border-radius: 0 0 1rem 1rem; }
-.chat-handoff a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 500; }
 .chat-body { min-height: 16rem; }
 .scroll-cue { display: none; }
 .credits { margin-top: var(--space-2); }
@@ -213,9 +211,24 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .yearbook-copy .button { margin-top: var(--space-8); }
 .polaroids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: center; }
 .polaroids img { width: 100%; aspect-ratio: 1; object-fit: cover; padding: var(--space-2) var(--space-2) var(--space-8); border-radius: 3px; background: var(--paper); box-shadow: 0 10px 24px -6px rgb(43 33 24 / 35%); }
-.polaroids img:nth-child(1) { transform: rotate(-4deg); }
-.polaroids img:nth-child(2) { transform: rotate(3deg) translateY(var(--space-4)); }
-.polaroids img:nth-child(3) { transform: rotate(-2deg); }
+.polaroids img:nth-child(1) { --tilt: -5deg; --drop: 0rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(2) { --tilt: 3deg; --drop: 1.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(3) { --tilt: -2deg; --drop: 0.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(4) { --tilt: 4deg; --drop: 2rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(5) { --tilt: 2deg; --drop: 1rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(6) { --tilt: -4deg; --drop: -0.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(7) { --tilt: 5deg; --drop: 2rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(8) { --tilt: -3deg; --drop: 0rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(9) { --tilt: -1deg; --drop: 1.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(10) { --tilt: 4deg; --drop: 0rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(11) { --tilt: -5deg; --drop: 1rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(12) { --tilt: 2deg; --drop: 0.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img:nth-child(7) { object-view-box: inset(5% 50% 50% 5%); }
+.polaroids img:nth-child(8) { object-view-box: inset(10% 5% 45% 50%); }
+.polaroids img:nth-child(9) { object-view-box: inset(50% 45% 5% 10%); }
+.polaroids img:nth-child(10) { object-view-box: inset(45% 10% 10% 45%); }
+.polaroids img:nth-child(11) { object-view-box: inset(25% 30% 30% 25%); }
+.polaroids img:nth-child(12) { object-view-box: inset(0% 15% 55% 40%); }
 .gallery-section, .faces-section { background: #1e1712; color: var(--paper); }
 .gallery-section .eyebrow, .faces-section .eyebrow { color: var(--gold); }
 .gallery-section .display-title em, .faces-section .display-title em { color: var(--gold); }
@@ -254,7 +267,9 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .flow-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--line); border-radius: 2rem; color: var(--muted); text-decoration: none; }
 .flow-nav a[aria-current="step"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .site-footer { margin-top: var(--space-12); border-top: 1px solid var(--line); padding-block: var(--space-8); }
+body:has(.cta-section) .site-footer { margin-top: 0; }
 .footer-inner { display: grid; gap: var(--space-6); }
+.footer-inner .credits { padding-top: var(--space-6); border-top: 1px solid var(--line); max-width: none; }
 .admin-grid { display: grid; gap: var(--space-6); align-items: start; }
 .queue { grid-area: queue; }
 .resource-panel { grid-area: resources; }
@@ -327,12 +342,14 @@ details > summary + * { margin-top: var(--space-3); }
   .gallery-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .faces-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .yearbook-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .polaroids { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field-wide { grid-column: 1 / -1; }
   .appointment-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
 @media (min-width: 68.75rem) {
   .footer-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .footer-inner .credits { grid-column: 1 / -1; }
   .site-header-dark .header-inner { padding-inline: max(var(--space-16), calc((100% - 90rem) / 2 + var(--space-16))); }
   .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 23.75rem); align-items: center; gap: var(--space-12); min-height: max(45rem, 100vh); padding: calc(var(--space-16) + var(--space-12)) var(--space-8) var(--space-8) max(var(--space-16), calc((100% - 90rem) / 2 + var(--space-16))); }
   .hero-copy { max-width: 46rem; padding-bottom: var(--space-16); }
@@ -386,4 +403,14 @@ details > summary + * { margin-top: var(--space-3); }
   .faces-grid:hover img { opacity: .6; }
   .faces-grid img:hover { z-index: 2; opacity: 1; filter: none; transform: scale(2.6); }
   .faces-grid img:hover + img, .faces-grid img:has(+ img:hover) { z-index: 1; opacity: .85; filter: grayscale(.4) sepia(.1); transform: scale(1.6); }
+}
+
+/* Polaroids drop onto the table as the section scrolls into view (Chrome and other browsers with scroll-driven animations; elsewhere they just sit there). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes polaroid-drop { from { transform: translateY(-14rem) rotate(calc(var(--tilt) * -4)); } to { transform: translateY(var(--drop)) rotate(var(--tilt)); } }
+    .polaroids img { animation: polaroid-drop linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .polaroids img:nth-child(3n+2) { animation-range: entry 10% entry 100%; }
+    .polaroids img:nth-child(3n) { animation-range: entry 20% entry 110%; }
+  }
 }

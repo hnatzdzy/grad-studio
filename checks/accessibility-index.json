@@ -125,7 +125,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 82,
+              "backendDOMNodeId": 79,
               "idref": "services-title",
               "text": "Chọn buổi chụp của bạn"
             }
@@ -144,7 +144,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 126,
+              "backendDOMNodeId": 123,
               "idref": "gallery-title",
               "text": "Khoảnh khắc\ncảm hứng cho buổi chụp"
             }
@@ -163,7 +163,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 178,
+              "backendDOMNodeId": 175,
               "idref": "process-title",
               "text": "Từ một tin nhắn\nđến bộ ảnh hoàn chỉnh"
             }
@@ -182,7 +182,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 215,
+              "backendDOMNodeId": 212,
               "idref": "yearbook-title",
               "text": "Cả lớp,\nmột khung hình"
             }
@@ -201,7 +201,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 228,
+              "backendDOMNodeId": 234,
               "idref": "faces-title",
               "text": "Những khoảnh khắc\nngày ra trường"
             }
@@ -220,7 +220,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 275,
+              "backendDOMNodeId": 281,
               "idref": "cta-title",
               "text": "Ngày ra trường chỉ có một lần"
             }
@@ -240,13 +240,13 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "navigation",
+    "name": "Ví dụ GS-1024 theo từng vai trò",
     "properties": []
   },
   {
-    "role": "navigation",
-    "name": "Ví dụ GS-1024 theo từng vai trò",
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
@@ -615,11 +615,6 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein, Tamara Menzi, delfi de la Rua (CC0). Nguồn chi tiết trong PROTOTYPE.md.",
-    "properties": []
-  },
-  {
     "role": "link",
     "name": "Khách: Dịch vụ & chat",
     "properties": [
@@ -678,6 +673,11 @@
         }
       }
     ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein, Tamara Menzi, delfi de la Rua (CC0). Nguồn chi tiết trong PROTOTYPE.md.",
+    "properties": []
   },
   {
     "role": "InlineTextBox",
@@ -785,11 +785,6 @@
   },
   {
     "role": "group",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
     "name": "",
     "properties": []
   },
@@ -1263,6 +1258,21 @@
     "properties": []
   },
   {
+    "role": "StaticText",
+    "name": "Khách: Dịch vụ & chat",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Admin: Tư vấn & xếp lịch",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khách: Lịch chụp của tôi",
+    "properties": []
+  },
+  {
     "role": "InlineTextBox",
     "name": "Ảnh qua Wikimedia Commons: Alexander ",
     "properties": []
@@ -1290,21 +1300,6 @@
   {
     "role": "InlineTextBox",
     "name": "PROTOTYPE.md.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Khách: Dịch vụ & chat",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Admin: Tư vấn & xếp lịch",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Khách: Lịch chụp của tôi",
     "properties": []
   },
   {
@@ -1461,26 +1456,6 @@
     "role": "paragraph",
     "name": "",
     "properties": []
-  },
-  {
-    "role": "link",
-    "name": "Nhân viên studio: mở chat này",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
-        }
-      }
-    ]
   },
   {
     "role": "InlineTextBox",
@@ -2100,11 +2075,6 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Nhân viên studio: mở chat này",
-    "properties": []
-  },
-  {
     "role": "InlineTextBox",
     "name": "của bạn",
     "properties": []
@@ -2425,11 +2395,6 @@
   {
     "role": "InlineTextBox",
     "name": "Bản mẫu: chưa gửi được tin nhắn.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Nhân viên studio: mở chat này",
     "properties": []
   },
   {

@@ -158,3 +158,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: removed the three invented reviews. Added the card hover effects and a 40-tile grid in CSS only (hovered tile 2.6×, its neighbours 1.6×, per-tile crops with object-view-box, edge tiles grow inward). Effects apply only to hover-capable pointers and not under prefers-reduced-motion. Rejected: push-away physics and the click viewer (JavaScript); the section heading (no faces, and the photos are stock).
 - Mistakes caught by the checks: (1) overflow:hidden on the zoomed card image was flagged as overflow masking, replaced by clip-path; (2) first version cropped tiles by scaling the images, which pushed them past the left edge at 360 px; replaced by object-view-box, no scaling at rest.
 - Checks (assistant): browser 9/9 with no failures, hovered tile measured at scale 2.6 (neighbours 1.6), palette and hero pixel contrast pass, local Nu 0/0 on all three pages.
+
+
+## 17 — Polaroid pile, footer, chat link (08/11/2026)
+
+- Tool: Claude Code (Claude Sonnet 5.5). Vy asked: why the yearbook photos do not fall like the prototype, choose photos that satisfy the lecturer, fix the odd footer, drop the "Nhân viên studio: mở chat này" link under the chat.
+- Changed: the three polaroids became a pile of 12 tilted polaroids (6 licensed photos whole, 6 crops of them) in a 3-column grid (4 from 768 px) that drop into place as the section scrolls into view (CSS scroll-driven animation, only where supported and motion is allowed; otherwise they simply sit there). The prototype's drag-and-drop needs JavaScript and is not carried over. The students' photos in the prototype are identifiable people, so they stay out (brief "Fix these"). Footer: brand and the three role links on one row, the photo credits in a full-width row under a rule, no gap between the dark call-to-action and the footer. Removed the chat link; the studio page is reached from the footer link "Admin: Tư vấn & xếp lịch", and check_browser.py follows that link.
+- Checks (assistant): browser 9/9 with no failures, local Nu 0/0, palette and hero contrast pass.
