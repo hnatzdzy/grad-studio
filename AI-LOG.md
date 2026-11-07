@@ -149,3 +149,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: the category filter pills (would be buttons that do nothing without JavaScript), auto-play and the faces grid (identifiable people, JavaScript). Rejected the heading "đã chụp tại GradStudio" for stock photos — misleading.
 - Mistakes caught: (1) `screenshots/index-1280.png` showed every gallery caption half visible: the screenshot was taken during the CSS opacity/filter transition. Removed those two transitions (kept the width transition) and made `check_browser.py` move the mouse away and wait before screenshots. (2) `screenshots/index-768.png`: captions of the first row were drawn over the second row because images were forced to 100% height outside the desktop strip; the 100% height now applies only at 1100 px and up. (3) A big empty band between the reviews and the CTA; removed the reviews section's bottom padding.
 - Checks (assistant): browser 9/9, hover measured (hovered slice 580 px, others 116 px), palette and hero pixel contrast pass, local Nu 0/0 on all three pages.
+
+
+## 16 — Hover effects and faces grid like the prototype (08/11/2026)
+
+- Tool: Claude Code (Claude Sonnet 5.5). Vy: the hover effects differ from the prototype, and the customer section in the prototype is a photo grid, not reviews; asked whether effects affect the score and to fix them if not.
+- Read: the prototype bundle (ServiceCard and faces components). Service card: hover lifts 6 px with a shadow, image zooms 1.05, arrow shifts. Faces: 8×5 tiles of 56 px, dimmed (opacity .6, grayscale, sepia), tile under the cursor scales 3× with a push-away effect computed in JavaScript, click opens a viewer.
+- Changed: removed the three invented reviews. Added the card hover effects and a 40-tile grid in CSS only (hovered tile 2.6×, its neighbours 1.6×, per-tile crops with object-view-box, edge tiles grow inward). Effects apply only to hover-capable pointers and not under prefers-reduced-motion. Rejected: push-away physics and the click viewer (JavaScript); the section heading (no faces, and the photos are stock).
+- Mistakes caught by the checks: (1) overflow:hidden on the zoomed card image was flagged as overflow masking, replaced by clip-path; (2) first version cropped tiles by scaling the images, which pushed them past the left edge at 360 px; replaced by object-view-box, no scaling at rest.
+- Checks (assistant): browser 9/9 with no failures, hovered tile measured at scale 2.6 (neighbours 1.6), palette and hero pixel contrast pass, local Nu 0/0 on all three pages.

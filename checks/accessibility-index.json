@@ -193,7 +193,7 @@
   },
   {
     "role": "region",
-    "name": "Những khách hàng đã ghé GradStudio",
+    "name": "Những khoảnh khắc ngày ra trường",
     "properties": [
       {
         "name": "labelledby",
@@ -202,8 +202,8 @@
           "relatedNodes": [
             {
               "backendDOMNodeId": 228,
-              "idref": "reviews-title",
-              "text": "Những khách hàng\nđã ghé GradStudio"
+              "idref": "faces-title",
+              "text": "Những khoảnh khắc\nngày ra trường"
             }
           ]
         }
@@ -220,7 +220,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 262,
+              "backendDOMNodeId": 275,
               "idref": "cta-title",
               "text": "Ngày ra trường chỉ có một lần"
             }
@@ -545,7 +545,7 @@
   },
   {
     "role": "heading",
-    "name": "Những khách hàng đã ghé GradStudio",
+    "name": "Những khoảnh khắc ngày ra trường",
     "properties": [
       {
         "name": "level",
@@ -555,11 +555,6 @@
         }
       }
     ]
-  },
-  {
-    "role": "list",
-    "name": "",
-    "properties": []
   },
   {
     "role": "paragraph",
@@ -1209,12 +1204,12 @@
   },
   {
     "role": "StaticText",
-    "name": "KHÁCH HÀNG",
+    "name": "KHOẢNH KHẮC",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Những khách hàng",
+    "name": "Những khoảnh khắc",
     "properties": []
   },
   {
@@ -1229,51 +1224,7 @@
   },
   {
     "role": "StaticText",
-    "name": " GradStudio",
-    "properties": []
-  },
-  {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
-  },
-  {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
-  },
-  {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
-  },
-  {
-    "role": "StaticText",
-    "name": "Đánh giá minh họa trong bản mẫu.",
+    "name": "Ảnh minh họa có giấy phép, cắt từ các ảnh ở trên (nguồn trong PROTOTYPE.md); không phải ảnh khách của studio.",
     "properties": []
   },
   {
@@ -1924,12 +1875,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "KHÁCH HÀNG",
+    "name": "KHOẢNH KHẮC",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Những khách hàng",
+    "name": "Những khoảnh khắc",
     "properties": []
   },
   {
@@ -1939,32 +1890,22 @@
   },
   {
     "role": "StaticText",
-    "name": "đã ghé",
+    "name": "ngày ra trường",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": " GradStudio",
-    "properties": []
-  },
-  {
-    "role": "figure",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "figure",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "figure",
-    "name": "",
+    "name": "Ảnh minh họa có giấy phép, cắt từ các ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Đánh giá minh họa trong bản mẫu.",
+    "name": "ảnh ở trên (nguồn trong PROTOTYPE.md); ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "không phải ảnh khách của studio.",
     "properties": []
   },
   {
@@ -2423,37 +2364,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "đã ghé",
-    "properties": []
-  },
-  {
-    "role": "blockquote",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "Figcaption",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "blockquote",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "Figcaption",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "blockquote",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "Figcaption",
-    "name": "",
+    "name": "ngày ra trường",
     "properties": []
   },
   {
@@ -2687,51 +2598,6 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Chân dung/CV · 2026",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Kỷ yếu · 2025",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Tốt nghiệp · 2025",
-    "properties": []
-  },
-  {
     "role": "InlineTextBox",
     "name": "GradStudio",
     "properties": []
@@ -2907,51 +2773,6 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "“Buổi chụp CV chỉ hơn một tiếng mà mình có đủ ảnh để nộp hồ sơ. Studio tư vấn áo sơ mi trước nên đi chụp rất nhẹ đầu.”",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Phạm Hoàng Anh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chân dung/CV · 2026",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "“Lớp 42 bạn, mình chỉ cần một người nhắn với studio là chốt được lịch, trang phục và makeup cho cả lớp.”",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Võ Thị Ngọc Trâm · Lớp 12A1 Trường THPT Nguyễn Thị Minh Khai",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Kỷ yếu · 2025",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "“Giờ mình muốn bị kín nên studio đề xuất giờ khác ngay trong chat, có ghi rõ giờ makeup và giờ chụp. Không phải hỏi lại lần nào.”",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Đặng Quốc Huy",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Tốt nghiệp · 2025",
-    "properties": []
-  },
-  {
     "role": "InlineTextBox",
     "name": "Gói tốt nghiệp có makeup ",
     "properties": []
@@ -2984,101 +2805,6 @@
   {
     "role": "InlineTextBox",
     "name": "17:21",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "“Buổi chụp CV chỉ hơn một ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "tiếng mà mình có đủ ảnh để ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "nộp hồ sơ. Studio tư vấn áo sơ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "mi trước nên đi chụp rất nhẹ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "đầu.”",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Phạm Hoàng Anh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "“Lớp 42 bạn, mình chỉ cần một ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "người nhắn với studio là chốt ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "được lịch, trang phục và ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup cho cả lớp.”",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Võ Thị Ngọc Trâm · Lớp 12A1 ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Trường THPT Nguyễn Thị ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Minh Khai",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "“Giờ mình muốn bị kín nên ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "studio đề xuất giờ khác ngay ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trong chat, có ghi rõ giờ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup và giờ chụp. Không ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "phải hỏi lại lần nào.”",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đặng Quốc Huy",
     "properties": []
   }
 ]
