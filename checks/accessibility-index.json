@@ -106,7 +106,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 30,
+              "backendDOMNodeId": 31,
               "idref": "hero-title",
               "text": "Lưu lại ngày\nra trường\ntheo cách của bạn"
             }
@@ -125,7 +125,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 79,
+              "backendDOMNodeId": 83,
               "idref": "services-title",
               "text": "Chọn buổi chụp của bạn"
             }
@@ -144,7 +144,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 123,
+              "backendDOMNodeId": 127,
               "idref": "gallery-title",
               "text": "Khoảnh khắc\ncảm hứng cho buổi chụp"
             }
@@ -163,7 +163,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 175,
+              "backendDOMNodeId": 179,
               "idref": "process-title",
               "text": "Từ một tin nhắn\nđến bộ ảnh hoàn chỉnh"
             }
@@ -182,7 +182,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 212,
+              "backendDOMNodeId": 216,
               "idref": "yearbook-title",
               "text": "Cả lớp,\nmột khung hình"
             }
@@ -201,7 +201,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 234,
+              "backendDOMNodeId": 240,
               "idref": "faces-title",
               "text": "Những khoảnh khắc\nngày ra trường"
             }
@@ -220,7 +220,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 281,
+              "backendDOMNodeId": 286,
               "idref": "cta-title",
               "text": "Ngày ra trường chỉ có một lần"
             }
@@ -241,7 +241,63 @@
   },
   {
     "role": "navigation",
-    "name": "Ví dụ GS-1024 theo từng vai trò",
+    "name": "DỊCH VỤ",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 298,
+              "idref": "footer-services",
+              "text": "DỊCH VỤ"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "navigation",
+    "name": "VÍ DỤ GS-1024",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 307,
+              "idref": "footer-roles",
+              "text": "VÍ DỤ GS-1024"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "heading",
+    "name": "LIÊN HỆ",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
@@ -387,7 +443,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 51,
+              "backendDOMNodeId": 52,
               "idref": "chat-title",
               "text": "GradStudio"
             }
@@ -557,11 +613,6 @@
     ]
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
     "role": "heading",
     "name": "Ngày ra trường chỉ có một lần",
     "properties": [
@@ -611,68 +662,80 @@
   },
   {
     "role": "StaticText",
-    "name": "Bản mẫu PA#2 · Dữ liệu minh họa",
+    "name": "Studio ảnh kỷ yếu, tốt nghiệp và chân dung — kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.",
     "properties": []
   },
   {
-    "role": "link",
-    "name": "Khách: Dịch vụ & chat",
+    "role": "heading",
+    "name": "DỊCH VỤ",
     "properties": [
       {
-        "name": "focusable",
+        "name": "level",
         "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html"
+          "type": "integer",
+          "value": 2
         }
       }
     ]
   },
   {
-    "role": "link",
-    "name": "Admin: Tư vấn & xếp lịch",
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "VÍ DỤ GS-1024",
     "properties": [
       {
-        "name": "focusable",
+        "name": "level",
         "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
+          "type": "integer",
+          "value": 2
         }
       }
     ]
   },
   {
-    "role": "link",
-    "name": "Khách: Lịch chụp của tôi",
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "LIÊN HỆ",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
     "properties": [
       {
-        "name": "focusable",
+        "name": "level",
         "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/booking.html"
+          "type": "integer",
+          "value": 1
         }
       }
     ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "© 2026 GradStudio · Bản mẫu PA#2, dữ liệu minh họa",
+    "properties": []
   },
   {
     "role": "StaticText",
@@ -1219,11 +1282,6 @@
   },
   {
     "role": "StaticText",
-    "name": "Ảnh minh họa có giấy phép, cắt từ các ảnh ở trên (nguồn trong PROTOTYPE.md); không phải ảnh khách của studio.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Ngày ra trường chỉ có ",
     "properties": []
   },
@@ -1254,22 +1312,145 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Bản mẫu PA#2 · Dữ liệu minh họa",
+    "name": "Studio ảnh kỷ yếu, tốt nghiệp và chân ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "dung — kể lại ngày của bạn bằng ánh sáng ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "dịu và sự tận tâm.",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Khách: Dịch vụ & chat",
+    "name": "DỊCH VỤ",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "VÍ DỤ GS-1024",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "LIÊN HỆ",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Admin: Tư vấn & xếp lịch",
+    "name": "Studio GradStudio, TP. Hồ Chí Minh",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Khách: Lịch chụp của tôi",
+    "role": "link",
+    "name": "Chat với studio",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#tu-van"
+        }
+      }
+    ]
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "© 2026 GradStudio · Bản mẫu PA#2, dữ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "liệu minh họa",
     "properties": []
   },
   {
@@ -1870,21 +2051,6 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Ảnh minh họa có giấy phép, cắt từ các ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ảnh ở trên (nguồn trong PROTOTYPE.md); ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "không phải ảnh khách của studio.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Ngày ra trường ",
     "properties": []
   },
@@ -1920,17 +2086,142 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "DỊCH VỤ",
+    "properties": []
+  },
+  {
+    "role": "link",
+    "name": "Kỷ yếu lớp",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#goi-chup"
+        }
+      }
+    ]
+  },
+  {
+    "role": "link",
+    "name": "Tốt nghiệp",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#goi-chup"
+        }
+      }
+    ]
+  },
+  {
+    "role": "link",
+    "name": "Chân dung/CV",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html#goi-chup"
+        }
+      }
+    ]
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "VÍ DỤ GS-1024",
+    "properties": []
+  },
+  {
+    "role": "link",
     "name": "Khách: Dịch vụ & chat",
-    "properties": []
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html"
+        }
+      }
+    ]
   },
   {
-    "role": "InlineTextBox",
+    "role": "link",
     "name": "Admin: Tư vấn & xếp lịch",
-    "properties": []
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
+        }
+      }
+    ]
+  },
+  {
+    "role": "link",
+    "name": "Khách: Lịch chụp của tôi",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/booking.html"
+        }
+      }
+    ]
   },
   {
     "role": "InlineTextBox",
-    "name": "Khách: Lịch chụp của tôi",
+    "name": "Studio GradStudio, TP. Hồ Chí Minh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chat với studio",
     "properties": []
   },
   {
@@ -2056,7 +2347,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 70,
+              "backendDOMNodeId": 74,
               "text": "Nhập tin nhắn…"
             }
           ]
@@ -2344,6 +2635,41 @@
   },
   {
     "role": "StaticText",
+    "name": "Kỷ yếu lớp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chân dung/CV",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khách: Dịch vụ & chat",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Admin: Tư vấn & xếp lịch",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khách: Lịch chụp của tôi",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chat với studio",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
     "name": "GradStudio",
     "properties": []
   },
@@ -2560,6 +2886,36 @@
   {
     "role": "InlineTextBox",
     "name": "khoản, nhận file khi hoàn tất.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Kỷ yếu lớp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chân dung/CV",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khách: Dịch vụ & chat",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Admin: Tư vấn & xếp lịch",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khách: Lịch chụp của tôi",
     "properties": []
   },
   {

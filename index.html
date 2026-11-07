@@ -6,6 +6,7 @@
   <meta name="description" content="GradStudio — dịch vụ chụp tốt nghiệp, kỷ yếu và chân dung. Xem gói chụp và cuộc tư vấn cùng studio.">
   <title>Dịch vụ &amp; tư vấn · GradStudio</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -39,6 +40,7 @@
               <summary class="chat-header" aria-label="Khung chat GradStudio">
                 <span class="avatar" aria-hidden="true">G</span>
                 <span class="chat-title-group"><span class="chat-name" id="chat-title">GradStudio</span><span class="chat-online">Đang hoạt động</span></span>
+                <svg class="chat-bubble-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c-4.7 0-8.5 3.2-8.5 7.2 0 2.2 1.1 4.100 2.900 5.400L5.800 20l3.700-1.800c.8.200 1.600.3 2.500.3 4.700 0 8.500-3.200 8.500-7.200S16.700 3.500 12 3.500z" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg><span class="chat-bubble-dot" aria-hidden="true"></span>
                 <span class="chat-toggle"><span class="when-open" aria-hidden="true">–</span><span class="when-closed">Mở chat</span></span>
               </summary>
               <div class="chat-body">
@@ -158,6 +160,7 @@
           <h2 id="yearbook-title" class="display-title">Cả lớp,<br><em>một khung hình</em></h2>
           <p>Một người đại diện đặt lịch cho cả lớp. Studio lo trang phục, makeup và lịch chụp cho cả nhóm.</p>
           <a class="button" href="#tu-van">Tư vấn kỷ yếu</a>
+          <p class="drag-hint" hidden>Kéo thả ảnh thử xem <span aria-hidden="true">↘</span></p>
         </div>
         <div class="polaroids" aria-hidden="true">
           <img src="assets/service-class.jpg" alt="" width="900" height="461" loading="lazy">
@@ -220,7 +223,6 @@
           <img src="assets/service-graduation.jpg" alt="" width="900" height="600" loading="lazy">
           <img src="assets/gallery-campus.jpg" alt="" width="1280" height="853" loading="lazy">
         </div>
-        <p class="gallery-note">Ảnh minh họa có giấy phép, cắt từ các ảnh ở trên (nguồn trong PROTOTYPE.md); không phải ảnh khách của studio.</p>
       </div>
     </section>
     <section class="cta-section" aria-labelledby="cta-title">
@@ -231,11 +233,18 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><p class="brand">Grad<em>Studio</em></p><p class="muted">Bản mẫu PA#2 · Dữ liệu minh họa</p></div>
-      <nav class="flow-nav" aria-label="Ví dụ GS-1024 theo từng vai trò"><a href="index.html" aria-current="page">Khách: Dịch vụ &amp; chat</a><a href="studio.html">Admin: Tư vấn &amp; xếp lịch</a><a href="booking.html">Khách: Lịch chụp của tôi</a></nav>
-      <p class="muted credits">Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein, Tamara Menzi, delfi de la Rua (CC0). Nguồn chi tiết trong PROTOTYPE.md.</p>
+  <footer class="site-footer site-footer-wide">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-brand"><p class="brand">Grad<em>Studio</em></p><p>Studio ảnh kỷ yếu, tốt nghiệp và chân dung — kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.</p></div>
+        <nav aria-labelledby="footer-services"><h2 id="footer-services" class="footer-title">Dịch vụ</h2><ul><li><a href="#goi-chup">Kỷ yếu lớp</a></li><li><a href="#goi-chup">Tốt nghiệp</a></li><li><a href="#goi-chup">Chân dung/CV</a></li></ul></nav>
+        <nav aria-labelledby="footer-roles"><h2 id="footer-roles" class="footer-title">Ví dụ GS-1024</h2><ul><li><a href="index.html" aria-current="page">Khách: Dịch vụ &amp; chat</a></li><li><a href="studio.html">Admin: Tư vấn &amp; xếp lịch</a></li><li><a href="booking.html">Khách: Lịch chụp của tôi</a></li></ul></nav>
+        <div><h2 class="footer-title">Liên hệ</h2><ul><li>Studio GradStudio, TP. Hồ Chí Minh</li><li><a href="#tu-van">Chat với studio</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 GradStudio · Bản mẫu PA#2, dữ liệu minh họa</p>
+        <p class="credits">Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein, Tamara Menzi, delfi de la Rua (CC0). Nguồn chi tiết trong PROTOTYPE.md.</p>
+      </div>
     </div>
   </footer>
 </body>

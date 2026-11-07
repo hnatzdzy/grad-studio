@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-08T03:32:19+07:00",
+  "method": "Chrome, JavaScript on, mouse drag of the first polaroid",
+  "runs": [
+    {
+      "width": 360,
+      "dropped": true,
+      "opacities": true,
+      "noSidewaysScroll": true
+    },
+    {
+      "width": 768,
+      "dropped": true,
+      "opacities": true,
+      "noSidewaysScroll": true
+    },
+    {
+      "width": 1280,
+      "dropped": true,
+      "opacities": true,
+      "moved": true,
+      "insideWindow": true,
+      "hintShown": true,
+      "noSidewaysScroll": true
+    }
+  ],
+  "failures": []
+}

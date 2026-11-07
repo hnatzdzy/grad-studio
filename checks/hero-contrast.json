@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-08T03:00:09.821832+07:00",
+  "checkedAt": "2026-11-08T03:32:02.716528+07:00",
   "method": [
     "For each text element in the header and the hero copy, the script renders the page",
     "(JavaScript off) with all text made transparent, takes the lightest background pixel",
@@ -12,16 +12,16 @@
       "text": "GradStudio",
       "fontSize": 28,
       "lightestBackground": [
-        55,
+        56,
         46,
-        39
+        40
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 13.27,
+      "ratio": 13.21,
       "required": 3.0,
       "pass": true
     },
@@ -31,15 +31,15 @@
       "fontSize": 16,
       "lightestBackground": [
         46,
-        36,
-        31
+        37,
+        30
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 15.13,
+      "ratio": 15.0,
       "required": 4.5,
       "pass": true
     },
@@ -48,16 +48,16 @@
       "text": "Dịch vụ",
       "fontSize": 16,
       "lightestBackground": [
-        50,
-        42,
-        36
+        51,
+        41,
+        35
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 14.07,
+      "ratio": 14.17,
       "required": 4.5,
       "pass": true
     },
@@ -68,14 +68,14 @@
       "lightestBackground": [
         51,
         42,
-        36
+        35
       ],
       "textColour": [
         214,
         212,
         211
       ],
-      "ratio": 9.49,
+      "ratio": 9.5,
       "required": 4.5,
       "pass": true
     },
@@ -86,14 +86,14 @@
       "lightestBackground": [
         63,
         54,
-        48
+        47
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 5.05,
+      "ratio": 5.06,
       "required": 4.5,
       "pass": true
     },
@@ -121,15 +121,15 @@
       "fontSize": 44,
       "lightestBackground": [
         71,
-        63,
-        55
+        62,
+        56
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 4.43,
+      "ratio": 4.47,
       "required": 3.0,
       "pass": true
     },
@@ -138,16 +138,16 @@
       "text": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — t",
       "fontSize": 17,
       "lightestBackground": [
-        73,
+        72,
         65,
-        57
+        58
       ],
       "textColour": [
         228,
         226,
         225
       ],
-      "ratio": 7.75,
+      "ratio": 7.77,
       "required": 4.5,
       "pass": true
     },
@@ -212,14 +212,14 @@
       "lightestBackground": [
         56,
         47,
-        41
+        40
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 13.07,
+      "ratio": 13.08,
       "required": 3.0,
       "pass": true
     },
@@ -247,15 +247,15 @@
       "fontSize": 16,
       "lightestBackground": [
         55,
-        46,
-        39
+        47,
+        41
       ],
       "textColour": [
         255,
         255,
         255
       ],
-      "ratio": 13.27,
+      "ratio": 13.12,
       "required": 4.5,
       "pass": true
     },
@@ -266,14 +266,14 @@
       "lightestBackground": [
         52,
         43,
-        36
+        37
       ],
       "textColour": [
         214,
         213,
         211
       ],
-      "ratio": 9.44,
+      "ratio": 9.43,
       "required": 4.5,
       "pass": true
     },
@@ -284,14 +284,14 @@
       "lightestBackground": [
         62,
         54,
-        48
+        47
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 5.07,
+      "ratio": 5.08,
       "required": 4.5,
       "pass": true
     },
@@ -318,16 +318,16 @@
       "text": "ra trường",
       "fontSize": 46.08,
       "lightestBackground": [
-        61,
-        52,
-        47
+        64,
+        54,
+        48
       ],
       "textColour": [
         201,
         164,
         106
       ],
-      "ratio": 5.2,
+      "ratio": 5.03,
       "required": 3.0,
       "pass": true
     },
@@ -336,7 +336,7 @@
       "text": "Kỷ yếu lớp, tốt nghiệp, chân dung CV — t",
       "fontSize": 17,
       "lightestBackground": [
-        74,
+        73,
         65,
         58
       ],
@@ -345,7 +345,7 @@
         226,
         225
       ],
-      "ratio": 7.71,
+      "ratio": 7.74,
       "required": 4.5,
       "pass": true
     },
@@ -390,16 +390,16 @@
       "text": "Chọn ảnh ngay trong tài khoản",
       "fontSize": 16,
       "lightestBackground": [
-        72,
-        63,
-        56
+        69,
+        60,
+        52
       ],
       "textColour": [
         218,
-        217,
-        215
+        216,
+        214
       ],
-      "ratio": 7.28,
+      "ratio": 7.58,
       "required": 4.5,
       "pass": true
     },

@@ -164,7 +164,7 @@
   },
   {
     "role": "region",
-    "name": "Hẹn bạn tại studio",
+    "name": "Hẹn bạn tại GradStudio",
     "properties": [
       {
         "name": "labelledby",
@@ -172,9 +172,9 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 134,
+              "backendDOMNodeId": 132,
               "idref": "studio-title",
-              "text": "Hẹn bạn tại studio"
+              "text": "Hẹn bạn tại GradStudio"
             }
           ]
         }
@@ -445,8 +445,13 @@
     "properties": []
   },
   {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
     "role": "heading",
-    "name": "Hẹn bạn tại studio",
+    "name": "Hẹn bạn tại GradStudio",
     "properties": [
       {
         "name": "level",
@@ -456,11 +461,6 @@
         }
       }
     ]
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
   },
   {
     "role": "paragraph",
@@ -789,36 +789,6 @@
   },
   {
     "role": "term",
-    "name": "Khách hàng",
-    "properties": []
-  },
-  {
-    "role": "definition",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "term",
-    "name": "Mã booking",
-    "properties": []
-  },
-  {
-    "role": "definition",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "term",
-    "name": "Loại buổi chụp",
-    "properties": []
-  },
-  {
-    "role": "definition",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "term",
     "name": "Gói",
     "properties": []
   },
@@ -914,17 +884,17 @@
   },
   {
     "role": "StaticText",
-    "name": "Hẹn bạn tại studio",
+    "name": "Bản đồ minh họa",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hẹn bạn tại GradStudio",
     "properties": []
   },
   {
     "role": "StaticText",
     "name": "TP. Hồ Chí Minh · Địa chỉ chi tiết sẽ được gửi khi đặt cọc.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Đừng quên mang trang phục đã trao đổi. Studio hỗ trợ bạn chuẩn bị trước buổi chụp.",
     "properties": []
   },
   {
@@ -1218,42 +1188,12 @@
   },
   {
     "role": "StaticText",
-    "name": "Khách hàng",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Nguyễn Thùy Linh",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Mã booking",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "GS-1024",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Loại buổi chụp",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Tốt nghiệp cá nhân",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Gói",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Gói Tốt nghiệp Premium (2 giờ · 30 ảnh chỉnh)",
+    "name": "Tốt nghiệp Premium",
     "properties": []
   },
   {
@@ -1333,22 +1273,22 @@
   },
   {
     "role": "StaticText",
-    "name": "Chưa thanh toán được trong bản mẫu: chưa có cổng thanh toán, không có giao dịch. Booking vẫn ở trạng thái ",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": " và chưa giữ lịch.",
+    "name": "Chưa thanh toán được trong bản mẫu (chưa có cổng thanh toán). Lịch chưa được giữ cho đến khi cọc thành công.",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Hẹn bạn tại studio",
+    "name": "Bản đồ minh họa",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hẹn bạn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "tại GradStudio",
     "properties": []
   },
   {
@@ -1359,21 +1299,6 @@
   {
     "role": "InlineTextBox",
     "name": "được gửi khi đặt cọc.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đừng quên mang trang phục đã ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trao đổi. Studio hỗ trợ bạn chuẩn bị ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trước buổi chụp.",
     "properties": []
   },
   {
@@ -1528,47 +1453,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Khách hàng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Nguyễn Thùy Linh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Mã booking",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "GS-1024",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Loại buổi chụp",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Tốt nghiệp cá nhân",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Gói",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Gói Tốt nghiệp Premium (2 giờ · 30 ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ảnh chỉnh)",
+    "name": "Tốt nghiệp Premium",
     "properties": []
   },
   {
@@ -1658,32 +1548,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "mẫu: chưa có cổng thanh toán, ",
+    "name": "mẫu (chưa có cổng thanh toán). ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "không có giao dịch. Booking vẫn ở ",
+    "name": "Lịch chưa được giữ cho đến khi cọc ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "trạng thái ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Chờ cọc 30%",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": " và chưa ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "giữ lịch.",
+    "name": "thành công.",
     "properties": []
   },
   {
@@ -1799,11 +1674,6 @@
   {
     "role": "InlineTextBox",
     "name": "Thứ Bảy, 24/10/2026",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chờ cọc 30%",
     "properties": []
   },
   {

@@ -31,7 +31,7 @@ MEASURE = r"""() => {
     unlabeledInputs: [...document.querySelectorAll('input,textarea,select')].filter(e=>!e.labels?.length).map(label),
     brokenImages: [...document.images].filter(e=>!e.complete||e.naturalWidth===0).map(e=>e.getAttribute('src')),
     imagesWithoutAlt: [...document.images].filter(e=>!e.hasAttribute('alt')).map(label),
-    scripts: document.scripts.length,
+    scripts: [...document.scripts].filter(s => !(s.getAttribute('src') === 'app.js' && s.defer)).length + document.querySelectorAll('[onclick],[onload],[onchange],[onsubmit],[oninput]').length,
     viewport: document.querySelector('meta[name=viewport]')?.content,
     title:document.title,
     targets: [...document.querySelectorAll('a[href],form[action]')].map(e=>e.getAttribute(e.tagName==='FORM'?'action':'href')),

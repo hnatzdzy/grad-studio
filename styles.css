@@ -166,7 +166,7 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .message-self { justify-self: end; text-align: right; }
 .message-self p { background: var(--brand); color: #fff; text-align: left; border-radius: 1rem 1rem .25rem 1rem; }
 .message small { display: block; margin-top: var(--space-1); color: var(--muted); }
-.chat-footer { padding: var(--space-3) var(--space-4); border-top: 1px solid rgb(43 33 24 / 10%); }
+.chat-footer { padding: var(--space-3) var(--space-4) var(--space-6); border-top: 1px solid rgb(43 33 24 / 10%); }
 .composer { display: flex; align-items: center; gap: var(--space-3); }
 .composer-field { position: relative; flex: 1; min-width: 0; }
 .composer-field input { display: block; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-6); border: 1px solid rgb(43 33 24 / 15%); border-radius: 2rem; background: rgb(255 255 255 / 60%); color: var(--ink); }
@@ -210,19 +210,19 @@ section, aside, article, nav, form, .grid > *, .admin-grid > *, .appointment-gri
 .yearbook-copy > p:not(.eyebrow) { max-width: 25rem; margin-top: var(--space-6); color: var(--muted); line-height: 1.75; }
 .yearbook-copy .button { margin-top: var(--space-8); }
 .polaroids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: center; }
-.polaroids img { width: 100%; aspect-ratio: 1; object-fit: cover; padding: var(--space-2) var(--space-2) var(--space-8); border-radius: 3px; background: var(--paper); box-shadow: 0 10px 24px -6px rgb(43 33 24 / 35%); }
-.polaroids img:nth-child(1) { --tilt: -5deg; --drop: 0rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(2) { --tilt: 3deg; --drop: 1.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(3) { --tilt: -2deg; --drop: 0.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(4) { --tilt: 4deg; --drop: 2rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(5) { --tilt: 2deg; --drop: 1rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(6) { --tilt: -4deg; --drop: -0.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(7) { --tilt: 5deg; --drop: 2rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(8) { --tilt: -3deg; --drop: 0rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(9) { --tilt: -1deg; --drop: 1.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(10) { --tilt: 4deg; --drop: 0rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(11) { --tilt: -5deg; --drop: 1rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
-.polaroids img:nth-child(12) { --tilt: 2deg; --drop: 0.5rem; transform: translateY(var(--drop)) rotate(var(--tilt)); }
+.polaroids img { position: relative; transform: translate(var(--x, 0px), calc(var(--y, 0px) + var(--drop, 0px))) rotate(var(--tilt, 0deg)); width: 100%; aspect-ratio: 1; object-fit: cover; padding: var(--space-2) var(--space-2) var(--space-8); border-radius: 3px; background: var(--paper); box-shadow: 0 10px 24px -6px rgb(43 33 24 / 35%); }
+.polaroids img:nth-child(1) { --tilt: -5deg; --drop: 0rem; }
+.polaroids img:nth-child(2) { --tilt: 3deg; --drop: 1.5rem; }
+.polaroids img:nth-child(3) { --tilt: -2deg; --drop: 0.5rem; }
+.polaroids img:nth-child(4) { --tilt: 4deg; --drop: 2rem; }
+.polaroids img:nth-child(5) { --tilt: 2deg; --drop: 1rem; }
+.polaroids img:nth-child(6) { --tilt: -4deg; --drop: -0.5rem; }
+.polaroids img:nth-child(7) { --tilt: 5deg; --drop: 2rem; }
+.polaroids img:nth-child(8) { --tilt: -3deg; --drop: 0rem; }
+.polaroids img:nth-child(9) { --tilt: -1deg; --drop: 1.5rem; }
+.polaroids img:nth-child(10) { --tilt: 4deg; --drop: 0rem; }
+.polaroids img:nth-child(11) { --tilt: -5deg; --drop: 1rem; }
+.polaroids img:nth-child(12) { --tilt: 2deg; --drop: 0.5rem; }
 .polaroids img:nth-child(7) { object-view-box: inset(5% 50% 50% 5%); }
 .polaroids img:nth-child(8) { object-view-box: inset(10% 5% 45% 50%); }
 .polaroids img:nth-child(9) { object-view-box: inset(50% 45% 5% 10%); }
@@ -320,8 +320,8 @@ details > summary + * { margin-top: var(--space-3); }
 .info-list dd { margin: 0; font-weight: 600; }
 .costs { padding: var(--space-4); background: var(--sand); border-radius: var(--radius); }
 .costs > div:last-child { border-top: 1px solid var(--line); }
-.studio-card { background: var(--sand); }
-.studio-mark { font: italic 2rem var(--serif); color: var(--brand); }
+.studio-card { background: var(--paper); }
+.map { display: block; width: 100%; height: auto; border-radius: .5rem; overflow: visible; }
 @media (min-width: 48rem) {
   .container { width: calc(100% - 2 * var(--space-8)); }
   .header-inner { flex-wrap: nowrap; }
@@ -405,12 +405,32 @@ details > summary + * { margin-top: var(--space-3); }
   .faces-grid img:hover + img, .faces-grid img:has(+ img:hover) { z-index: 1; opacity: .85; filter: grayscale(.4) sepia(.1); transform: scale(1.6); }
 }
 
-/* Polaroids drop onto the table as the section scrolls into view (Chrome and other browsers with scroll-driven animations; elsewhere they just sit there). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes polaroid-drop { from { transform: translateY(-14rem) rotate(calc(var(--tilt) * -4)); } to { transform: translateY(var(--drop)) rotate(var(--tilt)); } }
-    .polaroids img { animation: polaroid-drop linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    .polaroids img:nth-child(3n+2) { animation-range: entry 10% entry 100%; }
-    .polaroids img:nth-child(3n) { animation-range: entry 20% entry 110%; }
-  }
-}
+/* Collapsed chat: a round bubble like the prototype's. It stays in the page flow, so it never covers content. */
+.chat-bubble-icon, .chat-bubble-dot { display: none; }
+.chat-bubble-icon { overflow: visible; }
+.chat:has(.chat-box:not([open])) { width: 4rem; height: 4rem; justify-self: end; border: 0; border-radius: 50%; background: var(--brand); box-shadow: 0 12px 28px -6px rgb(0 0 0 / 45%); }
+.chat-box:not([open]) .chat-header { position: relative; display: grid; place-items: center; width: 4rem; height: 4rem; padding: 0; border-radius: 50%; background: var(--brand); color: #fff; }
+.chat-box:not([open]) .avatar, .chat-box:not([open]) .chat-title-group, .chat-box:not([open]) .chat-toggle { display: none; }
+.chat-box:not([open]) .chat-bubble-icon { display: block; width: 1.75rem; height: 1.75rem; }
+.chat-box:not([open]) .chat-bubble-dot { display: block; position: absolute; top: 0; right: 0; width: 1rem; height: 1rem; border: 2px solid var(--paper); border-radius: 50%; background: #6f9a62; }
+
+/* Yearbook polaroids: dropping in and dragging are added by app.js; without it they just sit there. */
+.drag-hint { margin-top: var(--space-6); color: var(--muted); font-style: italic; }
+.js .polaroids:not(.dropped) img { opacity: 0; transform: translate(var(--x, 0px), calc(var(--y, 0px) - 22rem)) rotate(calc(var(--tilt, 0deg) * -3)); }
+.js .polaroids.dropped img { transition: transform .9s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i, 0) * 70ms), opacity .25s calc(var(--i, 0) * 70ms); }
+.js .polaroids.dropped img.dragging { transition: none; box-shadow: 0 18px 36px -8px rgb(43 33 24 / 45%); }
+@media (pointer: fine) { .js .polaroids img { cursor: grab; touch-action: none; user-select: none; } .js .polaroids img.dragging { cursor: grabbing; } }
+@media (prefers-reduced-motion: reduce) { .js .polaroids.dropped img { transition: none; } }
+
+/* Footer of index.html, laid out like the prototype's: brand, three link columns, rule, copyright. */
+.site-footer-wide { padding-block: var(--space-12) var(--space-8); background: var(--sand); }
+.footer-cols { display: grid; gap: var(--space-8); }
+.footer-brand p:not(.brand) { max-width: 24rem; margin-top: var(--space-4); color: var(--muted); }
+.footer-title { margin-bottom: var(--space-3); color: var(--brand); font-size: 1rem; font-weight: 500; line-height: 1.4; letter-spacing: .2em; text-transform: uppercase; }
+.footer-cols ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; color: var(--ink); }
+.footer-cols li { display: flex; align-items: center; min-height: 44px; }
+.footer-cols a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+.footer-cols a:hover { color: var(--brand); text-decoration: underline; }
+.footer-bottom { display: grid; gap: var(--space-3); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line); color: var(--muted); }
+@media (min-width: 48rem) { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 68.75rem) { .footer-cols { grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: var(--space-12); } }
