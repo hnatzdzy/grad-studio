@@ -9,95 +9,103 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Đến nội dung chính</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="GradStudio — trang dịch vụ">Grad<em>Studio</em></a>
-      <div class="account"><span class="avatar" aria-hidden="true">T</span><span>Thảo · Studio</span></div>
+  <header class="site-header site-header-studio">
+    <div class="header-inner">
+      <p class="brand-group"><a class="brand" href="index.html" aria-label="GradStudio — trang dịch vụ">Grad<em>Studio</em></a><span class="studio-tag">Studio</span></p>
+      <div class="account"><span class="avatar" aria-hidden="true">T</span><span>Thảo · Quản lý studio</span></div>
       <nav class="site-nav" aria-label="Điều hướng studio"><a href="studio.html" aria-current="page">Hội thoại</a></nav>
     </div>
   </header>
-  <main id="main" class="container">
-    <div class="page-intro">
-      <p class="eyebrow">Không gian quản lý studio</p>
-      <h1>Tư vấn &amp; xếp lịch</h1>
-      <p class="muted">Từ một lời hẹn đến một buổi chụp được chuẩn bị chu đáo.</p>
-    </div>
-    <div class="admin-grid">
-      <aside class="card queue stack-lg" aria-labelledby="queue-title">
-        <div class="stack"><p class="eyebrow">Hội thoại</p><h2 class="panel-heading" id="queue-title">Khách đang chờ</h2></div>
-        <div class="queue-search">
-          <label for="queue-search">Tìm khách hàng</label>
-          <input id="queue-search" type="search" disabled>
-          <p class="muted">Chưa tìm được trong bản mẫu.</p>
+  <main id="main" class="studio-app">
+    <h1 class="sr-only">Tư vấn &amp; xếp lịch</h1>
+    <aside class="studio-queue" aria-labelledby="queue-title">
+      <div class="studio-head"><p class="eyebrow">Hội thoại</p><h2 class="studio-title" id="queue-title">Khách đang chờ</h2></div>
+      <div class="queue-search">
+        <label for="queue-search">Tìm khách hàng</label>
+        <input id="queue-search" type="search" disabled>
+        <p class="studio-note">Chưa tìm được trong bản mẫu.</p>
+      </div>
+      <ul class="queue-counts" aria-label="Số hội thoại theo trạng thái">
+        <li class="is-all">Tất cả <b>5</b></li>
+        <li>Chưa trả lời <b>2</b></li>
+        <li>Đang tư vấn <b>1</b></li>
+      </ul>
+      <ul class="queue-list">
+        <li class="queue-item is-current"><span class="queue-avatar" aria-hidden="true">L</span><div class="queue-body"><p class="queue-head"><a class="queue-name" href="#hoi-thoai" aria-current="true">Nguyễn Thùy Linh</a><time datetime="17:25">17:25</time></p><p class="queue-preview">Dạ em chốt lịch 14:00 ạ.</p><p class="queue-status is-agreed">Đã chốt lịch</p></div></li>
+        <li class="queue-item"><span class="queue-avatar" aria-hidden="true">K</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Trần Minh Khoa</strong><time datetime="16:58">16:58</time></p><p class="queue-preview">Chụp chân dung CV mất bao lâu ạ?</p><p class="queue-status is-waiting">Chưa trả lời</p></div></li>
+        <li class="queue-item"><span class="queue-avatar is-class" aria-hidden="true">12A3</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Hồ Gia Bảo · Lớp 12A3</strong><span class="queue-when">Hôm qua</span></p><p class="queue-preview">Lớp mình chốt 24/10 nha studio.</p><p class="queue-status is-advising">Đang tư vấn</p></div></li>
+        <li class="queue-item"><span class="queue-avatar" aria-hidden="true">H</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Lê Ngọc Hân</strong><span class="queue-when">2 ngày trước</span></p><p class="queue-preview">Gói gia đình 4 người giá sao ạ?</p><p class="queue-status is-waiting">Chưa trả lời</p></div></li>
+        <li class="queue-item"><span class="queue-avatar" aria-hidden="true">A</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Phạm Hoàng Anh</strong><span class="queue-when">3 ngày trước</span></p><p class="queue-preview">Cảm ơn studio, ảnh đẹp lắm!</p><p class="queue-status is-done">Hoàn thành</p></div></li>
+      </ul>
+    </aside>
+    <section class="studio-chat" id="hoi-thoai" aria-labelledby="conversation-title">
+      <header class="chat-head">
+        <span class="queue-avatar" aria-hidden="true">L</span>
+        <div class="chat-who"><h2 id="conversation-title">Nguyễn Thùy Linh</h2><p>linh.nguyen@example.com</p></div>
+        <p class="pill pill-topic">Đang hỏi về: Gói Tốt nghiệp</p>
+        <p class="pill pill-agreed">Đã chốt lịch · Linh đồng ý 14:00</p>
+      </header>
+      <p class="chat-day"><span>Hôm nay</span></p>
+      <ol class="chat-messages" aria-label="Cuộc trao đổi chốt giờ">
+        <li class="chat-message"><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p><small>Linh · 17:20</small></li>
+        <li class="chat-message is-self"><p>Để mình kiểm tra lịch cho bạn nhé.</p><small>Thảo · 17:21</small></li>
+        <li class="chat-message is-self"><p>Mai đã kín lịch makeup buổi sáng. Studio đề xuất makeup 13:00–14:00, chụp với Tuấn tại Phòng B 14:00–16:00 ngày 24/10. Bạn chốt giờ này nhé?</p><small>Thảo · 17:23</small></li>
+        <li class="chat-message"><p>Dạ em chốt lịch 14:00 ạ.</p><small>Linh · 17:25</small></li>
+      </ol>
+      <div class="chat-compose">
+        <label for="admin-message">Tin nhắn cho Linh</label>
+        <div class="chat-compose-row">
+          <input id="admin-message" type="text" readonly>
+          <button class="chat-send" type="button" disabled aria-label="Gửi tin nhắn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
         </div>
-        <ul class="queue-counts" aria-label="Số hội thoại theo trạng thái">
-          <li class="is-all">Tất cả <b>5</b></li>
-          <li>Chưa trả lời <b>2</b></li>
-          <li>Đang tư vấn <b>1</b></li>
-        </ul>
-        <ul class="queue-list">
-          <li class="queue-item is-current"><span class="queue-avatar" aria-hidden="true">L</span><div class="queue-body"><p class="queue-head"><a class="queue-name" href="#hoi-thoai" aria-current="true">Nguyễn Thùy Linh</a><time datetime="17:25">17:25</time></p><p class="queue-preview">Dạ em chốt lịch 14:00 ạ.</p><p class="queue-status is-agreed">Đã chốt lịch</p></div></li>
-          <li class="queue-item"><span class="queue-avatar" aria-hidden="true">K</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Trần Minh Khoa</strong><time datetime="16:58">16:58</time></p><p class="queue-preview">Chụp chân dung CV mất bao lâu ạ?</p><p class="queue-status is-waiting">Chưa trả lời</p></div></li>
-          <li class="queue-item"><span class="queue-avatar is-class" aria-hidden="true">12A3</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Hồ Gia Bảo · Lớp 12A3</strong><span class="queue-when">Hôm qua</span></p><p class="queue-preview">Lớp mình chốt 24/10 nha studio.</p><p class="queue-status is-advising">Đang tư vấn</p></div></li>
-          <li class="queue-item"><span class="queue-avatar" aria-hidden="true">H</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Lê Ngọc Hân</strong><span class="queue-when">2 ngày trước</span></p><p class="queue-preview">Gói gia đình 4 người giá sao ạ?</p><p class="queue-status is-waiting">Chưa trả lời</p></div></li>
-          <li class="queue-item"><span class="queue-avatar" aria-hidden="true">A</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Phạm Hoàng Anh</strong><span class="queue-when">3 ngày trước</span></p><p class="queue-preview">Cảm ơn studio, ảnh đẹp lắm!</p><p class="queue-status is-done">Hoàn thành</p></div></li>
-        </ul>
-      </aside>
-      <aside class="card resource-panel stack-lg" aria-labelledby="resource-title">
-        <div class="stack"><p class="eyebrow">Lịch tài nguyên</p><h2 class="panel-heading" id="resource-title">Thứ Bảy, 24/10</h2><p class="muted"><time datetime="2026-10-24">Ngày 24 tháng 10 năm 2026</time></p></div>
-        <div class="notice notice-warning stack"><p><strong>Cảnh báo trùng lịch: 09:00 không thực hiện được</strong></p><p>Mai (makeup) bận 08:00–12:00 nên yêu cầu ban đầu lúc 09:00 bị trùng. Studio đề xuất 14:00 và Linh đã đồng ý.</p></div>
-        <table class="resource-table">
-          <caption>Đối chiếu lịch ngày 24/10</caption>
-          <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Yêu cầu 09:00</th><th scope="col">Phương án đã chốt</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Makeup · Mai</th><td><strong>Trùng lịch:</strong> bận 08:00–12:00</td><td>Makeup 13:00–14:00 · <strong>Không trùng</strong></td></tr>
-            <tr><th scope="row">Thợ chụp · Tuấn</th><td>Chưa kiểm tra vì makeup trùng</td><td>Chụp 14:00–16:00 · <strong>Không trùng</strong></td></tr>
-            <tr><th scope="row">Phòng B</th><td>Chưa kiểm tra vì makeup trùng</td><td>14:00–16:00 · <strong>Không trùng</strong></td></tr>
-          </tbody>
-        </table>
-        <p class="notice notice-success">Đã chọn 14:00 · Đủ thợ chụp, makeup và phòng trong dữ liệu mẫu. Mỗi dòng ghi “Trùng lịch” hoặc “Không trùng” bằng chữ, không chỉ bằng màu.</p>
-        <details>
-          <summary>Các giờ đã cân nhắc</summary>
-          <ul class="slot-list"><li><strong>24/10 · 15:00</strong><br>Makeup 14:00–15:00; chụp 15:00–17:00.</li><li><strong>25/10 · 09:00</strong><br>Ngày khác, đủ nhân sự trong dữ liệu mẫu.</li></ul>
-          <p class="muted">Linh đã chọn chụp lúc 14:00 ngày 24/10.</p>
-        </details>
-        <p class="muted">Tài nguyên chỉ được giữ chính thức sau khi cọc thành công và kiểm tra lại lịch.</p>
-      </aside>
-      <section class="conversation stack-lg" id="hoi-thoai" aria-labelledby="conversation-title">
-        <div class="card stack-lg">
-          <header class="card-title stack"><p class="eyebrow">Tốt nghiệp cá nhân</p><h2 class="panel-heading" id="conversation-title">Nguyễn Thùy Linh</h2><p class="muted">linh.nguyen@example.com</p><p class="badge badge-success">Đã chốt lịch · Linh đồng ý 14:00</p></header>
-          <ol class="messages" aria-label="Cuộc trao đổi chốt giờ">
-            <li class="message"><small>Linh · 17:20</small><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p></li>
-            <li class="message message-self"><small>Thảo · 17:21</small><p>Để mình kiểm tra lịch cho bạn nhé.</p></li>
-            <li class="message message-self"><small>Thảo · 17:23</small><p>Mai đã kín lịch makeup buổi sáng. Studio đề xuất makeup 13:00–14:00, chụp với Tuấn tại Phòng B 14:00–16:00 ngày 24/10. Bạn chốt giờ này nhé?</p></li>
-            <li class="message"><small>Linh · 17:25</small><p>Dạ em chốt lịch 14:00 ạ.</p></li>
-          </ol>
-          <div class="field"><label for="admin-message">Tin nhắn cho Linh</label><textarea id="admin-message" rows="2" readonly></textarea></div>
-          <button class="button" type="button" disabled>Gửi tin nhắn</button>
-          <p class="muted">Chưa gửi được trong bản mẫu: tin nhắn không được gửi đi.</p>
-          <p class="notice notice-success">Linh đã đồng ý 14:00 trong chat. Admin có thể tạo booking ở trạng thái Chờ cọc 30%.</p>
-          <a class="text-link" href="#booking">Xem form Booking mới <span aria-hidden="true">↓</span></a>
+        <p class="studio-note">Chưa gửi được trong bản mẫu: tin nhắn không được gửi đi.</p>
+      </div>
+      <form class="studio-form" id="booking" action="booking.html" method="get" aria-labelledby="booking-title">
+        <p class="eyebrow">Booking mới · GS-1024</p>
+        <h3 id="booking-title">Chụp ảnh tốt nghiệp</h3>
+        <p class="studio-form-link"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8"/></svg>Liên kết cuộc chat với Nguyễn Thùy Linh — booking sẽ hiện trong Lịch chụp của tôi của khách</p>
+        <div class="form-grid">
+          <div class="field"><label for="customer">Khách hàng</label><input id="customer" type="text" value="Nguyễn Thùy Linh" readonly></div>
+          <div class="field"><label for="session-type">Loại buổi chụp</label><input id="session-type" type="text" value="Tốt nghiệp cá nhân" readonly></div>
+          <div class="field field-wide"><label for="package">Gói</label><textarea id="package" rows="2" readonly>Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh</textarea></div>
+          <div class="field"><label for="shoot-date">Ngày chụp</label><input id="shoot-date" type="text" value="24/10/2026 (Thứ Bảy)" readonly></div>
+          <div class="field"><label for="shoot-time">Giờ bắt đầu chụp</label><input id="shoot-time" type="text" value="14:00" readonly><p class="field-ok">Đủ thợ chụp, thợ makeup và phòng</p></div>
+          <div class="field field-wide"><label class="check-label" for="extra-makeup"><input id="extra-makeup" type="checkbox" checked disabled>Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai</label></div>
+          <div class="field"><label for="price">Giá chốt</label><input id="price" type="text" value="1.800.000đ" readonly></div>
+          <div class="field"><p class="field-label" id="assign-label">Phân công dự kiến</p><ul class="assign-chips" aria-labelledby="assign-label"><li>Makeup · Mai</li><li>Thợ chụp · Tuấn</li><li>Phòng B</li></ul></div>
         </div>
-        <form class="card booking-form stack-lg" id="booking" action="booking.html" method="get" aria-labelledby="booking-title">
-          <div class="stack"><p class="eyebrow">Booking mới · GS-1024</p><h3 id="booking-title">Chụp ảnh tốt nghiệp</h3><p>Thông tin mẫu đã được thống nhất với khách. Booking liên kết với cuộc tư vấn của Linh.</p></div>
-          <fieldset class="form-grid">
-            <legend>Thông tin buổi chụp</legend>
-            <div class="field field-wide"><label for="customer">Khách hàng</label><input id="customer" type="text" value="Nguyễn Thùy Linh" readonly></div>
-            <div class="field field-wide"><label for="session-type">Loại buổi chụp</label><input id="session-type" type="text" value="Tốt nghiệp cá nhân" readonly></div>
-            <div class="field field-wide"><label for="package">Gói dịch vụ</label><textarea id="package" rows="3" readonly>Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh</textarea></div>
-            <div class="field"><label for="shoot-date">Ngày chụp</label><input id="shoot-date" type="text" value="24/10/2026" readonly></div>
-            <div class="field"><label for="shoot-time">Giờ bắt đầu chụp</label><input id="shoot-time" type="text" value="14:00" readonly></div>
-          </fieldset>
-          <fieldset>
-            <legend>Dịch vụ đi kèm</legend>
-            <p><strong>Makeup: đã chọn</strong> · 13:00–14:00 với Mai</p>
-            <p class="muted">Makeup bắt đầu trước giờ chụp một tiếng.</p>
-          </fieldset>
-          <div class="field"><label for="price">Giá đã chốt</label><input id="price" type="text" value="1.800.000đ" readonly></div>
-          <div class="form-footer"><p>Booking sẽ ở trạng thái <strong>Chờ cọc 30%</strong>: chưa giữ lịch. Khách xem lại lịch và trả cọc <strong>540.000đ</strong> ở bước tiếp theo.</p><button class="button button-full" type="submit">Tạo booking <span aria-hidden="true">→</span></button><p class="muted">Bản mẫu: không lưu dữ liệu, chỉ mở trang booking có sẵn. Khách Linh tiếp tục ở trang Lịch chụp của tôi.</p></div>
-        </form>
-      </section>
-    </div>
+        <div class="studio-form-foot">
+          <p>Booking ở trạng thái <strong>Chờ cọc 30%</strong>: chưa giữ lịch. Khách trả cọc <strong>540.000đ</strong> ở bước tiếp theo. Bản mẫu không lưu dữ liệu.</p>
+          <button class="button" type="submit">Tạo booking <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+    <aside class="studio-resources" aria-labelledby="resource-title">
+      <div class="studio-head"><p class="eyebrow">Lịch tài nguyên</p><h2 class="studio-title" id="resource-title">Thứ Bảy, 24/10</h2></div>
+      <ul class="legend" aria-label="Chú thích lịch">
+        <li><span class="swatch swatch-done" aria-hidden="true"></span>Phương án đã chốt</li>
+        <li><span class="swatch swatch-open" aria-hidden="true"></span>Chưa kiểm tra</li>
+        <li><span class="swatch swatch-clash" aria-hidden="true"></span>Trùng lịch</li>
+      </ul>
+      <table class="resource-grid">
+        <caption>Đối chiếu lịch ngày 24/10</caption>
+        <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Yêu cầu 09:00</th><th scope="col">Phương án đã chốt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Makeup · Mai</th><td><span class="slot slot-clash">09:00 yêu cầu: trùng lịch, bận 08:00–12:00</span></td><td><span class="slot slot-done">Đã chốt 13:00–14:00 · Không trùng</span></td></tr>
+          <tr><th scope="row">Thợ chụp · Tuấn</th><td><span class="slot slot-open">09:00 yêu cầu: chưa kiểm tra vì makeup trùng</span></td><td><span class="slot slot-done">Đã chốt 14:00–16:00 · Không trùng</span></td></tr>
+          <tr><th scope="row">Phòng B</th><td><span class="slot slot-open">09:00 yêu cầu: chưa kiểm tra vì makeup trùng</span></td><td><span class="slot slot-done">Đã chốt 14:00–16:00 · Không trùng</span></td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-clash"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 3l8 14H2L10 3zM10 8v4M10 14.5v.01"/></svg><div><p><strong>Trùng lịch tài nguyên: 09:00 không thực hiện được</strong></p><p>Mai (makeup) bận 08:00–12:00 nên yêu cầu ban đầu lúc 09:00 bị trùng. Studio đề xuất 14:00 và Linh đã đồng ý.</p></div></div>
+      <p class="alert alert-ok"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.8 10.2l2.2 2.2 4.2-4.4"/></svg>24/10 · 14:00 — Đủ thợ chụp, thợ makeup và phòng</p>
+      <div class="studio-head"><p class="eyebrow">Gợi ý</p><h3 class="studio-title studio-title-sm">Gợi ý giờ trống</h3></div>
+      <ul class="suggest-list">
+        <li class="suggest is-chosen"><p class="suggest-time">14:00 <span class="pill pill-agreed">Linh đã chọn</span></p><p>Makeup 13:00–14:00 · Mai — Chụp 14:00–16:00 · Tuấn — Phòng B</p></li>
+        <li class="suggest"><p class="suggest-time">15:00</p><p>Makeup 14:00–15:00 · Mai — Chụp 15:00–17:00 · Tuấn — Phòng B</p></li>
+        <li class="suggest"><p class="suggest-time">25/10 · 09:00</p><p>Ngày khác, đủ nhân sự</p></li>
+      </ul>
+      <p class="studio-note">Tài nguyên chỉ được giữ chính thức sau khi cọc thành công và kiểm tra lại lịch.</p>
+    </aside>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
