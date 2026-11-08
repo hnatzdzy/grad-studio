@@ -1,6 +1,6 @@
 File: booking.html
-Checked: 2026-11-05T23:19:12.901273+07:00
-SHA-256: 96d4626a53b6715d930deba4429e811682a88af18157b224c422ca0eac309558
+Checked: 2026-11-08T13:05:02.009804+07:00
+SHA-256: b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858
 Endpoint: http://127.0.0.1:8888/
 Method: browser UI, File upload, actual local HTML file
 Engine: official validator/validator release 26.11.3 (93ef029)
@@ -30,6 +30,6 @@ Document checking completed. No errors or warnings to show.
 
 Used the HTML parser.
 
-Total execution time 18 milliseconds.
+Total execution time 96 milliseconds.
 
 About this checker • Report an issue
