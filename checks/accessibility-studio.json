@@ -124,7 +124,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 44,
+              "backendDOMNodeId": 43,
               "idref": "queue-title",
               "text": "Khách đang chờ"
             }
@@ -290,7 +290,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 46,
+              "backendDOMNodeId": 45,
               "text": "Tìm khách hàng"
             }
           ]
@@ -1791,17 +1791,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Liên kết cuộc chat với Nguyễn ",
+    "name": "Liên kết cuộc chat với Nguyễn Thùy ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Thùy Linh — booking sẽ hiện trong ",
+    "name": "Linh — booking sẽ hiện trong Lịch ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Lịch chụp của tôi của khách",
+    "name": "chụp của tôi của khách",
     "properties": []
   },
   {
@@ -2095,12 +2095,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "trùng. Studio đề xuất 14:00 và ",
+    "name": "trùng. Studio đề xuất 14:00 và Linh ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Linh đã đồng ý.",
+    "name": "đã đồng ý.",
     "properties": []
   },
   {
@@ -2780,17 +2780,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "chụp với Tuấn tại Phòng B 14:00–",
+    "name": "chụp với Tuấn tại Phòng B 14:00–16:00 ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "16:00 ngày 24/10. Bạn chốt giờ này ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "nhé?",
+    "name": "ngày 24/10. Bạn chốt giờ này nhé?",
     "properties": []
   },
   {

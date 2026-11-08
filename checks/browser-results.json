@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-08T13:47:21.095193+07:00",
+  "checkedAt": "2026-11-08T14:10:52.622365+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -137,22 +137,22 @@
         {
           "element": "a.button",
           "text": "Xem gói chụp",
-          "height": 50
+          "height": 48.390625
         },
         {
           "element": "a.button button-secondary",
           "text": "Chat với studio",
-          "height": 50
+          "height": 48.390625
         },
         {
           "element": "summary.chat-header",
           "text": "G\n                GradStudioĐang hoạt động\n                \n                –Mở chat",
-          "height": 82.78125
+          "height": 72.390625
         },
         {
           "element": "input#chat-message.",
           "text": "",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "button.send-button",
@@ -177,12 +177,12 @@
         {
           "element": "a.button",
           "text": "Tư vấn kỷ yếu",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.button",
           "text": "Chat với studio",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.",
@@ -372,22 +372,22 @@
         {
           "element": "a.button",
           "text": "Xem gói chụp",
-          "height": 50
+          "height": 48.390625
         },
         {
           "element": "a.button button-secondary",
           "text": "Chat với studio",
-          "height": 50
+          "height": 48.390625
         },
         {
           "element": "summary.chat-header",
           "text": "G\n                GradStudioĐang hoạt động\n                \n                –Mở chat",
-          "height": 82.78125
+          "height": 72.390625
         },
         {
           "element": "input#chat-message.",
           "text": "",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "button.send-button",
@@ -412,12 +412,12 @@
         {
           "element": "a.button",
           "text": "Tư vấn kỷ yếu",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.button",
           "text": "Chat với studio",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.",
@@ -607,22 +607,22 @@
         {
           "element": "a.button",
           "text": "Xem gói chụp",
-          "height": 50
+          "height": 48.390625
         },
         {
           "element": "a.button button-secondary",
           "text": "Chat với studio",
-          "height": 50
+          "height": 48.390625
         },
         {
           "element": "summary.chat-header",
           "text": "G\n                GradStudioĐang hoạt động\n                \n                –Mở chat",
-          "height": 82.78125
+          "height": 72.390625
         },
         {
           "element": "input#chat-message.",
           "text": "",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "button.send-button",
@@ -632,7 +632,7 @@
         {
           "element": "a.scroll-cue",
           "text": "Cuộn xuống",
-          "height": 78.390625
+          "height": 76
         },
         {
           "element": "a.service-link",
@@ -652,12 +652,12 @@
         {
           "element": "a.button",
           "text": "Tư vấn kỷ yếu",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.button",
           "text": "Chat với studio",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.",
@@ -807,52 +807,52 @@
         {
           "element": "input#customer.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#session-type.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "textarea#package.",
           "text": "Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh",
-          "height": 78.78125
+          "height": 66
         },
         {
           "element": "input#shoot-date.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#shoot-time.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#price.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "button.button",
           "text": "Tạo booking →",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.",
           "text": "Khách: Dịch vụ & chat",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Admin: Tư vấn & xếp lịch",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Khách: Lịch chụp của tôi",
-          "height": 44.390625
+          "height": 44
         }
       ],
       "overflowMasking": [],
@@ -991,52 +991,52 @@
         {
           "element": "input#customer.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#session-type.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "textarea#package.",
           "text": "Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh",
-          "height": 78.78125
+          "height": 66
         },
         {
           "element": "input#shoot-date.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#shoot-time.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#price.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "button.button",
           "text": "Tạo booking →",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.",
           "text": "Khách: Dịch vụ & chat",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Admin: Tư vấn & xếp lịch",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Khách: Lịch chụp của tôi",
-          "height": 44.390625
+          "height": 44
         }
       ],
       "overflowMasking": [],
@@ -1175,52 +1175,52 @@
         {
           "element": "input#customer.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#session-type.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "textarea#package.",
           "text": "Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh",
-          "height": 78.78125
+          "height": 66
         },
         {
           "element": "input#shoot-date.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#shoot-time.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "input#price.",
           "text": "",
-          "height": 52.390625
+          "height": 44
         },
         {
           "element": "button.button",
           "text": "Tạo booking →",
-          "height": 50
+          "height": 48
         },
         {
           "element": "a.",
           "text": "Khách: Dịch vụ & chat",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Admin: Tư vấn & xếp lịch",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Khách: Lịch chụp của tôi",
-          "height": 44.390625
+          "height": 44
         }
       ],
       "overflowMasking": [],
@@ -1335,7 +1335,7 @@
         {
           "element": "button.button button-full",
           "text": "Thanh toán cọc 30%",
-          "height": 50
+          "height": 48
         },
         {
           "element": "button.booking-route",
@@ -1345,17 +1345,17 @@
         {
           "element": "a.",
           "text": "Khách: Dịch vụ & chat",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Admin: Tư vấn & xếp lịch",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Khách: Lịch chụp của tôi",
-          "height": 44.390625
+          "height": 44
         }
       ],
       "overflowMasking": [],
@@ -1441,7 +1441,7 @@
         {
           "element": "button.button button-full",
           "text": "Thanh toán cọc 30%",
-          "height": 50
+          "height": 48
         },
         {
           "element": "button.booking-route",
@@ -1451,17 +1451,17 @@
         {
           "element": "a.",
           "text": "Khách: Dịch vụ & chat",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Admin: Tư vấn & xếp lịch",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Khách: Lịch chụp của tôi",
-          "height": 44.390625
+          "height": 44
         }
       ],
       "overflowMasking": [],
@@ -1547,7 +1547,7 @@
         {
           "element": "button.button button-full",
           "text": "Thanh toán cọc 30%",
-          "height": 50
+          "height": 48
         },
         {
           "element": "button.booking-route",
@@ -1557,17 +1557,17 @@
         {
           "element": "a.",
           "text": "Khách: Dịch vụ & chat",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Admin: Tư vấn & xếp lịch",
-          "height": 44.390625
+          "height": 44
         },
         {
           "element": "a.",
           "text": "Khách: Lịch chụp của tôi",
-          "height": 44.390625
+          "height": 44
         }
       ],
       "overflowMasking": [],
@@ -1609,6 +1609,6 @@
     "index.html": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
     "studio.html": "81f18a378872be2477d353f1ae53796fecf0f713d42bfaeabbf0914a3e96a383",
     "booking.html": "b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858",
-    "styles.css": "abbc42f8843851c4494ef1c4637f4b89c55e6e4fcce2c03a9d10445a955063f6"
+    "styles.css": "64773ed392d6c90cc84c4499878984dfa3ad8dc8bb44816d08c4fc3de3a252f6"
   }
 }

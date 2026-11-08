@@ -1500,12 +1500,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "STUDIO ẢNH TỐT NGHIỆP & ",
+    "name": "STUDIO ẢNH TỐT NGHIỆP & CHÂN ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "CHÂN DUNG",
+    "name": "DUNG",
     "properties": []
   },
   {
@@ -3095,17 +3095,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Gói tốt nghiệp có makeup ",
+    "name": "Gói tốt nghiệp có makeup còn ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "còn lịch 24/10 lúc 09:00 ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "không?",
+    "name": "lịch 24/10 lúc 09:00 không?",
     "properties": []
   },
   {
@@ -3115,12 +3110,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Để mình kiểm tra lịch cho ",
+    "name": "Để mình kiểm tra lịch cho bạn ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "bạn nhé",
+    "name": "nhé",
     "properties": []
   },
   {

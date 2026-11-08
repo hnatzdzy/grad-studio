@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 37,
+              "backendDOMNodeId": 38,
               "idref": "calendar-title",
               "text": "Tháng 10, 2026"
             }
@@ -1044,12 +1044,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "THỨ BẢY, 24/10 · NGÀY ",
+    "name": "THỨ BẢY, 24/10 · NGÀY CỦA ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "CỦA LINH",
+    "name": "LINH",
     "properties": []
   },
   {
@@ -1199,12 +1199,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "TP. Hồ Chí Minh · Địa chỉ sẽ gửi khi ",
+    "name": "TP. Hồ Chí Minh · Địa chỉ sẽ gửi khi đặt ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "đặt cọc",
+    "name": "cọc",
     "properties": []
   },
   {
@@ -1414,12 +1414,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Còn lại 70% · Thanh toán sau ",
+    "name": "Còn lại 70% · Thanh toán sau buổi ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "buổi chụp",
+    "name": "chụp",
     "properties": []
   },
   {
@@ -1439,12 +1439,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "mẫu. Lịch chưa được giữ cho đến ",
+    "name": "mẫu. Lịch chưa được giữ cho đến khi ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "khi cọc thành công.",
+    "name": "cọc thành công.",
     "properties": []
   },
   {
@@ -1509,12 +1509,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Có mặt sớm 10 phút để ",
+    "name": "Có mặt sớm 10 phút để chuẩn ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "chuẩn bị",
+    "name": "bị",
     "properties": []
   },
   {
