@@ -83,19 +83,19 @@
     <aside class="studio-resources" aria-labelledby="resource-title">
       <div class="studio-head"><p class="eyebrow">Lịch tài nguyên</p><h2 class="studio-title" id="resource-title">Thứ Bảy, 24/10</h2></div>
       <ul class="legend" aria-label="Chú thích lịch">
-        <li><span class="swatch swatch-done" aria-hidden="true"></span>Phương án đã chốt</li>
+        <li><span class="swatch swatch-busy" aria-hidden="true"></span>Lịch đã có</li>
+        <li><span class="swatch swatch-agreed" aria-hidden="true"></span>Đã thống nhất</li>
         <li><span class="swatch swatch-open" aria-hidden="true"></span>Chưa kiểm tra</li>
         <li><span class="swatch swatch-clash" aria-hidden="true"></span>Trùng lịch</li>
       </ul>
-      <table class="resource-grid">
-        <caption>Đối chiếu lịch ngày 24/10</caption>
-        <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Yêu cầu 09:00</th><th scope="col">Phương án đã chốt</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Makeup · Mai</th><td><span class="slot slot-clash">09:00 yêu cầu: trùng lịch, bận 08:00–12:00</span></td><td><span class="slot slot-done">Đã chốt 13:00–14:00 · Không trùng</span></td></tr>
-          <tr><th scope="row">Thợ chụp · Tuấn</th><td><span class="slot slot-open">09:00 yêu cầu: chưa kiểm tra vì makeup trùng</span></td><td><span class="slot slot-done">Đã chốt 14:00–16:00 · Không trùng</span></td></tr>
-          <tr><th scope="row">Phòng B</th><td><span class="slot slot-open">09:00 yêu cầu: chưa kiểm tra vì makeup trùng</span></td><td><span class="slot slot-done">Đã chốt 14:00–16:00 · Không trùng</span></td></tr>
-        </tbody>
-      </table>
+      <figure class="resource-chart" aria-label="Lịch tài nguyên ngày 24/10 từ 08:00 đến 18:00">
+        <div class="chart-axis" aria-hidden="true"><span>08h</span><span>10h</span><span>12h</span><span>14h</span><span>16h</span><span>18h</span></div>
+        <ol class="chart-rows">
+          <li class="chart-row"><p class="chart-label">Makeup · Mai</p><div class="chart-track" role="img" aria-label="Mai bận 08:00 đến 12:00; yêu cầu 09:00 trùng lịch; makeup với Linh đã thống nhất 13:00 đến 14:00"><span class="chart-bar chart-busy chart-mai-busy" aria-hidden="true"></span><span class="chart-bar chart-clash chart-request-hour" aria-hidden="true"></span><span class="chart-bar chart-agreed chart-mai-agreed" aria-hidden="true"></span></div></li>
+          <li class="chart-row"><p class="chart-label">Thợ chụp · Tuấn</p><div class="chart-track" role="img" aria-label="Yêu cầu 09:00 chưa kiểm tra vì makeup trùng; chụp với Linh đã thống nhất 14:00 đến 16:00"><span class="chart-bar chart-open chart-request-hour" aria-hidden="true"></span><span class="chart-bar chart-agreed chart-shoot-agreed" aria-hidden="true"></span></div></li>
+          <li class="chart-row"><p class="chart-label">Phòng B</p><div class="chart-track" role="img" aria-label="Yêu cầu 09:00 chưa kiểm tra vì makeup trùng; Phòng B đã thống nhất 14:00 đến 16:00"><span class="chart-bar chart-open chart-request-hour" aria-hidden="true"></span><span class="chart-bar chart-agreed chart-shoot-agreed" aria-hidden="true"></span></div></li>
+        </ol>
+      </figure>
       <div class="alert alert-clash"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 3l8 14H2L10 3zM10 8v4M10 14.5v.01"/></svg><div><p><strong>Trùng lịch tài nguyên: 09:00 không thực hiện được</strong></p><p>Mai (makeup) bận 08:00–12:00 nên yêu cầu ban đầu lúc 09:00 bị trùng. Studio đề xuất 14:00 và Linh đã đồng ý.</p></div></div>
       <p class="alert alert-ok"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.8 10.2l2.2 2.2 4.2-4.4"/></svg>24/10 · 14:00 — Đủ thợ chụp, thợ makeup và phòng</p>
       <div class="studio-head"><p class="eyebrow">Gợi ý</p><h3 class="studio-title studio-title-sm">Gợi ý giờ trống</h3></div>
