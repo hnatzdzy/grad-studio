@@ -217,6 +217,62 @@
       "use": "hero gold text, conservative bound",
       "ratio": 4.57,
       "pass": true
+    },
+    {
+      "foreground": "#6d6054",
+      "background": "#f4ece3",
+      "use": "studio form labels on the form panel",
+      "ratio": 5.2,
+      "pass": true
+    },
+    {
+      "foreground": "#83551f",
+      "background": "#f4ece3",
+      "use": "studio topic pill and eyebrow on the form panel",
+      "ratio": 5.47,
+      "pass": true
+    },
+    {
+      "foreground": "#963c2c",
+      "background": "#f0c9bd",
+      "use": "studio clash slot text on its darker stripe",
+      "ratio": 4.63,
+      "pass": true
+    },
+    {
+      "foreground": "#2b2118",
+      "background": "#e2d3bf",
+      "use": "studio agreed slot text",
+      "ratio": 10.73,
+      "pass": true
+    },
+    {
+      "foreground": "#83551f",
+      "background": "#efe6d8",
+      "use": "studio selected conversation text",
+      "ratio": 5.17,
+      "pass": true
+    },
+    {
+      "foreground": "#6d6054",
+      "background": "#efe6d8",
+      "use": "studio selected conversation preview",
+      "ratio": 4.92,
+      "pass": true
+    },
+    {
+      "foreground": "#365b3c",
+      "background": "#e9efdf",
+      "use": "studio agreed pill",
+      "ratio": 6.58,
+      "pass": true
+    },
+    {
+      "foreground": "#83551f",
+      "background": "#faf6f0",
+      "use": "studio advising pill",
+      "ratio": 5.94,
+      "pass": true
     }
   ]
 }

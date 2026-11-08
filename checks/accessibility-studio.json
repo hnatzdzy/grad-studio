@@ -88,17 +88,17 @@
   },
   {
     "role": "StaticText",
-    "name": "Thảo · Studio",
+    "name": "Studio",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thảo · Quản lý studio",
     "properties": []
   },
   {
     "role": "navigation",
     "name": "Điều hướng studio",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
     "properties": []
   },
   {
@@ -115,11 +115,6 @@
     ]
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
     "role": "complementary",
     "name": "Khách đang chờ",
     "properties": [
@@ -129,28 +124,9 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 4,
+              "backendDOMNodeId": 44,
               "idref": "queue-title",
               "text": "Khách đang chờ"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "complementary",
-    "name": "Thứ Bảy, 24/10",
-    "properties": [
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 105,
-              "idref": "resource-title",
-              "text": "Thứ Bảy, 24/10"
             }
           ]
         }
@@ -167,9 +143,28 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 156,
+              "backendDOMNodeId": 104,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "complementary",
+    "name": "Thứ Bảy, 24/10",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 174,
+              "idref": "resource-title",
+              "text": "Thứ Bảy, 24/10"
             }
           ]
         }
@@ -208,7 +203,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thảo · Studio",
+    "name": "Studio",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thảo · Quản lý studio",
     "properties": []
   },
   {
@@ -233,17 +233,7 @@
   },
   {
     "role": "StaticText",
-    "name": "KHÔNG GIAN QUẢN LÝ STUDIO",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Tư vấn & xếp lịch",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Từ một lời hẹn đến một buổi chụp được chuẩn bị chu đáo.",
     "properties": []
   },
   {
@@ -300,7 +290,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 47,
+              "backendDOMNodeId": 46,
               "text": "Tìm khách hàng"
             }
           ]
@@ -324,74 +314,13 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "heading",
-    "name": "Thứ Bảy, 24/10",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 2
-        }
-      }
-    ]
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "table",
-    "name": "Đối chiếu lịch ngày 24/10",
-    "properties": [
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 113,
-              "text": "Đối chiếu lịch ngày 24/10"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "group",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
     "role": "sectionheader",
     "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hôm nay",
     "properties": []
   },
   {
@@ -433,7 +362,7 @@
         "name": "multiline",
         "value": {
           "type": "boolean",
-          "value": true
+          "value": false
         }
       },
       {
@@ -456,7 +385,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 173,
+              "backendDOMNodeId": 124,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -490,31 +419,6 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "link",
-    "name": "Xem form Booking mới",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html#booking"
-        }
-      }
-    ]
-  },
-  {
     "role": "form",
     "name": "Chụp ảnh tốt nghiệp",
     "properties": [
@@ -524,7 +428,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 183,
+              "backendDOMNodeId": 132,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -532,6 +436,90 @@
         }
       }
     ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Thứ Bảy, 24/10",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "list",
+    "name": "Chú thích lịch",
+    "properties": []
+  },
+  {
+    "role": "table",
+    "name": "Đối chiếu lịch ngày 24/10",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 183,
+              "text": "Đối chiếu lịch ngày 24/10"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "24/10 · 14:00 — Đủ thợ chụp, thợ makeup và phòng",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "heading",
+    "name": "Gợi ý giờ trống",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 3
+        }
+      }
+    ]
+  },
+  {
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
   },
   {
     "role": "StaticText",
@@ -625,27 +613,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "KHÔNG GIAN QUẢN LÝ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "STUDIO",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Tư vấn & xếp lịch",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Từ một lời hẹn đến một buổi chụp được ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chuẩn bị chu đáo.",
     "properties": []
   },
   {
@@ -778,91 +746,6 @@
     ]
   },
   {
-    "role": "StaticText",
-    "name": "LỊCH TÀI NGUYÊN",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Thứ Bảy, 24/10",
-    "properties": []
-  },
-  {
-    "role": "time",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Mai (makeup) bận 08:00–12:00 nên yêu cầu ban đầu lúc 09:00 bị trùng. Studio đề xuất 14:00 và Linh đã đồng ý.",
-    "properties": []
-  },
-  {
-    "role": "caption",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "rowgroup",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "row",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "row",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "row",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Đã chọn 14:00 · Đủ thợ chụp, makeup và phòng trong dữ liệu mẫu. Mỗi dòng ghi “Trùng lịch” hoặc “Không trùng” bằng chữ, không chỉ bằng màu.",
-    "properties": []
-  },
-  {
-    "role": "DisclosureTriangle",
-    "name": "Các giờ đã cân nhắc",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "expanded",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": false
-        }
-      }
-    ]
-  },
-  {
-    "role": "StaticText",
-    "name": "Tài nguyên chỉ được giữ chính thức sau khi cọc thành công và kiểm tra lại lịch.",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
     "role": "heading",
     "name": "Nguyễn Thùy Linh",
     "properties": [
@@ -883,6 +766,16 @@
   {
     "role": "paragraph",
     "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hôm nay",
     "properties": []
   },
   {
@@ -949,22 +842,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Gửi tin nhắn",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Chưa gửi được trong bản mẫu: tin nhắn không được gửi đi.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Linh đã đồng ý 14:00 trong chat. Admin có thể tạo booking ở trạng thái Chờ cọc 30%.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Xem form Booking mới",
     "properties": []
   },
   {
@@ -986,59 +864,9 @@
     ]
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": "Liên kết cuộc chat với Nguyễn Thùy Linh — booking sẽ hiện trong Lịch chụp của tôi của khách",
     "properties": []
-  },
-  {
-    "role": "group",
-    "name": "Thông tin buổi chụp",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 186,
-              "text": "Thông tin buổi chụp"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "group",
-    "name": "Dịch vụ đi kèm",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 203,
-              "text": "Dịch vụ đi kèm"
-            }
-          ]
-        }
-      }
-    ]
   },
   {
     "role": "LabelText",
@@ -1047,7 +875,7 @@
   },
   {
     "role": "textbox",
-    "name": "Giá đã chốt",
+    "name": "Khách hàng",
     "properties": [
       {
         "name": "invalid",
@@ -1097,8 +925,401 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 208,
-              "text": "Giá đã chốt"
+              "backendDOMNodeId": 138,
+              "text": "Khách hàng"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Loại buổi chụp",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 141,
+              "text": "Loại buổi chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Gói",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 144,
+              "text": "Gói"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Ngày chụp",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 147,
+              "text": "Ngày chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Giờ bắt đầu chụp",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 150,
+              "text": "Giờ bắt đầu chụp"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "checkbox",
+    "name": "Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai",
+    "properties": [
+      {
+        "name": "disabled",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "checked",
+        "value": {
+          "type": "tristate",
+          "value": "true"
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 154,
+              "text": "Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "LabelText",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "textbox",
+    "name": "Giá chốt",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "multiline",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "readonly",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "required",
+        "value": {
+          "type": "boolean",
+          "value": false
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 157,
+              "text": "Giá chốt"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "list",
+    "name": "Phân công dự kiến",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 160,
+              "idref": "assign-label",
+              "text": "Phân công dự kiến"
             }
           ]
         }
@@ -1131,8 +1352,151 @@
     ]
   },
   {
-    "role": "paragraph",
+    "role": "StaticText",
+    "name": "LỊCH TÀI NGUYÊN",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thứ Bảy, 24/10",
+    "properties": []
+  },
+  {
+    "role": "listitem",
     "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "caption",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "rowgroup",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "row",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "row",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "row",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mai (makeup) bận 08:00–12:00 nên yêu cầu ban đầu lúc 09:00 bị trùng. Studio đề xuất 14:00 và Linh đã đồng ý.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "24/10 · 14:00 — Đủ thợ chụp, thợ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "makeup và phòng",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "GỢI Ý",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gợi ý giờ trống",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Tài nguyên chỉ được giữ chính thức sau khi cọc thành công và kiểm tra lại lịch.",
     "properties": []
   },
   {
@@ -1341,6 +1705,255 @@
     "properties": []
   },
   {
+    "role": "StaticText",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "linh.nguyen@example.com",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đang hỏi về: Gói Tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đã chốt lịch · Linh đồng ý 14:00",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tin nhắn cho Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa gửi được trong bản mẫu: tin nhắn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "không được gửi đi.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "BOOKING MỚI · GS-1024",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chụp ảnh tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Liên kết cuộc chat với Nguyễn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thùy Linh — booking sẽ hiện trong ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Lịch chụp của tôi của khách",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Khách hàng",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Loại buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Ngày chụp",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Giờ bắt đầu chụp",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "● ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "● ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đủ thợ chụp, thợ makeup và phòng",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Giá chốt",
+    "properties": []
+  },
+  {
+    "role": "generic",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Phân công dự kiến",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Booking ở trạng thái ",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": ": chưa giữ lịch. Khách trả cọc ",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " ở bước tiếp theo. Bản mẫu không lưu dữ liệu.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tạo booking",
+    "properties": []
+  },
+  {
     "role": "InlineTextBox",
     "name": "LỊCH TÀI NGUYÊN",
     "properties": []
@@ -1352,32 +1965,17 @@
   },
   {
     "role": "StaticText",
-    "name": "Ngày 24 tháng 10 năm 2026",
+    "name": "Phương án đã chốt",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Cảnh báo trùng lịch: 09:00 không thực hiện được",
+    "name": "Chưa kiểm tra",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Mai (makeup) bận 08:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "12:00 nên yêu cầu ban đầu lúc ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "09:00 bị trùng. Studio đề xuất ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00 và Linh đã đồng ý.",
+    "role": "StaticText",
+    "name": "Trùng lịch",
     "properties": []
   },
   {
@@ -1412,12 +2010,12 @@
   },
   {
     "role": "cell",
-    "name": "Trùng lịch: bận 08:00–12:00",
+    "name": "09:00 yêu cầu: trùng lịch, bận 08:00–12:00",
     "properties": []
   },
   {
     "role": "cell",
-    "name": "Makeup 13:00–14:00 · Không trùng",
+    "name": "Đã chốt 13:00–14:00 · Không trùng",
     "properties": []
   },
   {
@@ -1442,12 +2040,12 @@
   },
   {
     "role": "cell",
-    "name": "Chưa kiểm tra vì makeup trùng",
+    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
     "properties": []
   },
   {
     "role": "cell",
-    "name": "Chụp 14:00–16:00 · Không trùng",
+    "name": "Đã chốt 14:00–16:00 · Không trùng",
     "properties": []
   },
   {
@@ -1472,517 +2070,57 @@
   },
   {
     "role": "cell",
-    "name": "Chưa kiểm tra vì makeup trùng",
+    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
     "properties": []
   },
   {
     "role": "cell",
-    "name": "14:00–16:00 · Không trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đã chọn 14:00 · Đủ thợ chụp, ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup và phòng trong dữ liệu ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "mẫu. Mỗi dòng ghi “Trùng lịch” ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "hoặc “Không trùng” bằng chữ, ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "không chỉ bằng màu.",
+    "name": "Đã chốt 14:00–16:00 · Không trùng",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Các giờ đã cân nhắc",
+    "name": "Trùng lịch tài nguyên: 09:00 không thực hiện được",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Tài nguyên chỉ được giữ chính thức ",
+    "name": "Mai (makeup) bận 08:00–12:00 ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "sau khi cọc thành công và kiểm tra ",
+    "name": "nên yêu cầu ban đầu lúc 09:00 bị ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "lại lịch.",
+    "name": "trùng. Studio đề xuất 14:00 và ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh đã đồng ý.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "GỢI Ý",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gợi ý giờ trống",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "TỐT NGHIỆP CÁ NHÂN",
+    "name": "14:00",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Nguyễn Thùy Linh",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "linh.nguyen@example.com",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Đã chốt lịch · Linh đồng ý 14:00",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Tin nhắn cho Linh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Gửi tin nhắn",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chưa gửi được trong bản mẫu: tin ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "nhắn không được gửi đi.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Linh đã đồng ý 14:00 trong ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chat. Admin có thể tạo ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "booking ở trạng thái Chờ cọc ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "30%.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Xem form Booking mới",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "BOOKING MỚI · GS-1024",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Chụp ảnh tốt nghiệp",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Thông tin mẫu đã được thống nhất với khách. Booking liên kết với cuộc tư vấn của Linh.",
-    "properties": []
-  },
-  {
-    "role": "Legend",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "LabelText",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "textbox",
-    "name": "Khách hàng",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "editable",
-        "value": {
-          "type": "token",
-          "value": "plaintext"
-        }
-      },
-      {
-        "name": "multiline",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 188,
-              "text": "Khách hàng"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "LabelText",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "textbox",
-    "name": "Loại buổi chụp",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "editable",
-        "value": {
-          "type": "token",
-          "value": "plaintext"
-        }
-      },
-      {
-        "name": "multiline",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 191,
-              "text": "Loại buổi chụp"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "LabelText",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "textbox",
-    "name": "Gói dịch vụ",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "editable",
-        "value": {
-          "type": "token",
-          "value": "plaintext"
-        }
-      },
-      {
-        "name": "multiline",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 194,
-              "text": "Gói dịch vụ"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "LabelText",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "textbox",
-    "name": "Ngày chụp",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "editable",
-        "value": {
-          "type": "token",
-          "value": "plaintext"
-        }
-      },
-      {
-        "name": "multiline",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 197,
-              "text": "Ngày chụp"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "LabelText",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "textbox",
-    "name": "Giờ bắt đầu chụp",
-    "properties": [
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "editable",
-        "value": {
-          "type": "token",
-          "value": "plaintext"
-        }
-      },
-      {
-        "name": "multiline",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 200,
-              "text": "Giờ bắt đầu chụp"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "Legend",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
+    "name": "Linh đã chọn",
     "properties": []
   },
   {
@@ -1992,47 +2130,32 @@
   },
   {
     "role": "StaticText",
-    "name": "Giá đã chốt",
+    "name": "15:00",
     "properties": []
   },
   {
-    "role": "generic",
+    "role": "paragraph",
     "name": "",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Booking sẽ ở trạng thái ",
+    "name": "25/10 · 09:00",
     "properties": []
   },
   {
-    "role": "strong",
+    "role": "paragraph",
     "name": "",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": ": chưa giữ lịch. Khách xem lại lịch và trả cọc ",
+    "role": "InlineTextBox",
+    "name": "Tài nguyên chỉ được giữ chính thức sau khi ",
     "properties": []
   },
   {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": " ở bước tiếp theo.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Tạo booking",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Bản mẫu: không lưu dữ liệu, chỉ mở trang booking có sẵn. Khách Linh tiếp tục ở trang Lịch chụp của tôi.",
+    "role": "InlineTextBox",
+    "name": "cọc thành công và kiểm tra lại lịch.",
     "properties": []
   },
   {
@@ -2187,17 +2310,217 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Ngày 24 tháng 10 năm 2026",
+    "name": "Nguyễn Thùy Linh",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Cảnh báo trùng lịch: 09:00 ",
+    "name": "linh.nguyen@example.com",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "không thực hiện được",
+    "name": "Đang hỏi về: Gói Tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã chốt lịch · Linh đồng ý 14:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh · 17:20",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Để mình kiểm tra lịch cho bạn nhé.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thảo · 17:21",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Mai đã kín lịch makeup buổi sáng. Studio đề xuất makeup 13:00–14:00, chụp với Tuấn tại Phòng B 14:00–16:00 ngày 24/10. Bạn chốt giờ này nhé?",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thảo · 17:23",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dạ em chốt lịch 14:00 ạ.",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh · 17:25",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "BOOKING MỚI · GS-1024",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chụp ảnh tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Khách hàng",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Loại buổi chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tốt nghiệp cá nhân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngày chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "24/10/2026 (Thứ Bảy)",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Giờ bắt đầu chụp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "14:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "● ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đủ thợ chụp, thợ makeup và phòng",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Giá chốt",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "1.800.000đ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phân công dự kiến",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Makeup · Mai",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Thợ chụp · Tuấn",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Phòng B",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Booking ở trạng thái ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": ": ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chưa giữ lịch. Khách trả cọc ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "540.000đ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " ở bước tiếp theo. Bản mẫu ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "không lưu dữ liệu.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tạo booking",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phương án đã chốt",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa kiểm tra",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Trùng lịch",
     "properties": []
   },
   {
@@ -2271,23 +2594,13 @@
     "properties": []
   },
   {
-    "role": "strong",
-    "name": "",
+    "role": "StaticText",
+    "name": "09:00 yêu cầu: trùng lịch, bận 08:00–12:00",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": " bận 08:00–12:00",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Makeup 13:00–14:00 · ",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
+    "name": "Đã chốt 13:00–14:00 · Không trùng",
     "properties": []
   },
   {
@@ -2297,17 +2610,12 @@
   },
   {
     "role": "StaticText",
-    "name": "Chưa kiểm tra vì makeup trùng",
+    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Chụp 14:00–16:00 · ",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
+    "name": "Đã chốt 14:00–16:00 · Không trùng",
     "properties": []
   },
   {
@@ -2317,252 +2625,57 @@
   },
   {
     "role": "StaticText",
-    "name": "Chưa kiểm tra vì makeup trùng",
+    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "14:00–16:00 · ",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
+    "name": "Đã chốt 14:00–16:00 · Không trùng",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Các giờ đã cân nhắc",
+    "name": "Trùng lịch tài nguyên: 09:00 ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "TỐT NGHIỆP CÁ NHÂN",
+    "name": "không thực hiện được",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Nguyễn Thùy Linh",
+    "name": "14:00",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "linh.nguyen@example.com",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đã chốt lịch · Linh đồng ý 14:00",
+    "name": "Linh đã chọn",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Linh · 17:20",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Thảo · 17:21",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Để mình kiểm tra lịch cho bạn nhé.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Thảo · 17:23",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Mai đã kín lịch makeup buổi sáng. Studio đề xuất makeup 13:00–14:00, chụp với Tuấn tại Phòng B 14:00–16:00 ngày 24/10. Bạn chốt giờ này nhé?",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Linh · 17:25",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Dạ em chốt lịch 14:00 ạ.",
+    "name": "Makeup 13:00–14:00 · Mai — Chụp 14:00–16:00 · Tuấn — Phòng B",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "BOOKING MỚI · GS-",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "1024",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chụp ảnh tốt nghiệp",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Thông tin mẫu đã được thống nhất ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "với khách. Booking liên kết với cuộc ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "tư vấn của Linh.",
+    "name": "15:00",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Thông tin buổi chụp",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Khách hàng",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Loại buổi chụp",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Gói dịch vụ",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Ngày chụp",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Giờ bắt đầu chụp",
-    "properties": []
-  },
-  {
-    "role": "generic",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Dịch vụ đi kèm",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": " · 13:00–14:00 với Mai",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Makeup bắt đầu trước giờ chụp một tiếng.",
+    "name": "Makeup 14:00–15:00 · Mai — Chụp 15:00–17:00 · Tuấn — Phòng B",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Giá đã chốt",
+    "name": "25/10 · 09:00",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "1.800.000đ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Booking sẽ ở trạng thái ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Chờ cọc 30%",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": ": chưa giữ lịch. Khách xem lại ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "lịch và trả cọc ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "540.000đ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": " ở bước ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "tiếp theo.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Tạo booking",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Bản mẫu: không lưu dữ liệu, chỉ mở ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trang booking có sẵn. Khách Linh ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "tiếp tục ở trang Lịch chụp của tôi.",
+    "name": "Ngày khác, đủ nhân sự",
     "properties": []
   },
   {
@@ -2592,37 +2705,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chụp chân dung CV mất ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "bao lâu ạ?",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Hồ Gia Bảo · Lớp 12A3",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Lớp mình chốt 24/10 nha ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "studio.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Lê Ngọc Hân",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Gói gia đình 4 người giá sao ",
+    "name": "Chụp chân dung CV mất bao lâu ",
     "properties": []
   },
   {
@@ -2632,17 +2715,162 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "Hồ Gia Bảo · Lớp 12A3",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Lớp mình chốt 24/10 nha studio.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Lê Ngọc Hân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói gia đình 4 người giá sao ạ?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "Phạm Hoàng Anh",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Cảm ơn studio, ảnh đẹp ",
+    "name": "Cảm ơn studio, ảnh đẹp lắm!",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "lắm!",
+    "name": "Gói tốt nghiệp có makeup còn lịch ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "24/10 lúc 09:00 không?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh · 17:20",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Để mình kiểm tra lịch cho bạn nhé.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thảo · 17:21",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Mai đã kín lịch makeup buổi sáng. ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Studio đề xuất makeup 13:00–14:00, ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chụp với Tuấn tại Phòng B 14:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "16:00 ngày 24/10. Bạn chốt giờ này ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "nhé?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thảo · 17:23",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dạ em chốt lịch 14:00 ạ.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh · 17:25",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt nghiệp cá nhân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói Tốt nghiệp Premium · 2 giờ · 30",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": " ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ảnh chỉnh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "24/10/2026 (Thứ Bảy)",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "1.800.000đ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Makeup · Mai",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thợ chụp · Tuấn",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phòng B",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "540.000đ",
     "properties": []
   },
   {
@@ -2662,82 +2890,32 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Makeup · ",
+    "name": "Makeup · Mai",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Mai",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Trùng lịch:",
+    "name": "09:00 yêu cầu: ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": " bận ",
+    "name": "trùng lịch, bận ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "08:00–",
+    "name": "08:00–12:00",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "12:00",
+    "name": "Đã chốt 13:00–",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Makeup ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "13:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00 · ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Không trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Thợ chụp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "· Tuấn",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chưa ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "kiểm tra ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "vì ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup ",
+    "name": "14:00 · Không ",
     "properties": []
   },
   {
@@ -2747,22 +2925,37 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chụp ",
+    "name": "Thợ chụp · Tuấn",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "14:00–",
+    "name": "09:00 yêu cầu: ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "16:00 · ",
+    "name": "chưa kiểm tra vì ",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Không trùng",
+    "role": "InlineTextBox",
+    "name": "makeup trùng",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã chốt 14:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "16:00 · Không ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "trùng",
     "properties": []
   },
   {
@@ -2772,277 +2965,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Chưa ",
+    "name": "09:00 yêu cầu: ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "kiểm tra ",
+    "name": "chưa kiểm tra vì ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "vì ",
+    "name": "makeup trùng",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "makeup ",
+    "name": "Đã chốt 14:00–",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "16:00 · ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Không trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Linh · 17:20",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Gói tốt nghiệp có makeup ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "còn lịch 24/10 lúc 09:00 ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "không?",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Thảo · 17:21",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Để mình kiểm tra lịch cho ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "bạn nhé.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Thảo · 17:23",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Mai đã kín lịch makeup ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "buổi sáng. Studio đề xuất ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup 13:00–14:00, chụp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "với Tuấn tại Phòng B ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00–16:00 ngày 24/10. ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Bạn chốt giờ này nhé?",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Linh · 17:25",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Dạ em chốt lịch 14:00 ạ.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Thông tin buổi chụp",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Khách hàng",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Nguyễn Thùy Linh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Loại buổi chụp",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Tốt nghiệp cá nhân",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Gói dịch vụ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Ngày chụp",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "24/10/2026",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Giờ bắt đầu chụp",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "14:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Dịch vụ đi kèm",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Makeup: đã chọn",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": " · 13:00–14:00 với ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Mai",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Makeup bắt đầu trước giờ chụp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "một tiếng.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "1.800.000đ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chờ cọc ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "30%",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "540.000đ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Tài ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "nguyên",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Yêu cầu ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "09:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Phương ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "án đã ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chốt",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Trùng ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "lịch:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Không ",
+    "name": "16:00 · Không ",
     "properties": []
   },
   {
@@ -3052,62 +2995,42 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Không ",
+    "name": "Makeup 13:00–14:00 · Mai — Chụp ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "trùng",
+    "name": "14:00–16:00 · Tuấn — Phòng B",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Không ",
+    "name": "Makeup 14:00–15:00 · Mai — Chụp ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "trùng",
+    "name": "15:00–17:00 · Tuấn — Phòng B",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Nguyễn Thùy Linh",
+    "name": "Ngày khác, đủ nhân sự",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Tốt nghiệp cá nhân",
+    "name": "Tài nguyên",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Gói Tốt nghiệp Premium · 2 giờ",
+    "name": "Yêu cầu 09:00",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": " ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chụp · 30 ảnh chỉnh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "24/10/2026",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Makeup: đã chọn",
+    "name": "Phương án đã chốt",
     "properties": []
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-08T13:23:28.499763+07:00",
+  "checkedAt": "2026-11-08T13:47:21.095193+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -731,15 +731,19 @@
         },
         {
           "level": 2,
-          "text": "Thứ Bảy, 24/10"
-        },
-        {
-          "level": 2,
           "text": "Nguyễn Thùy Linh"
         },
         {
           "level": 3,
           "text": "Chụp ảnh tốt nghiệp"
+        },
+        {
+          "level": 2,
+          "text": "Thứ Bảy, 24/10"
+        },
+        {
+          "level": 3,
+          "text": "Gợi ý giờ trống"
         }
       ],
       "landmarks": {
@@ -759,7 +763,6 @@
         "index.html",
         "studio.html",
         "#hoi-thoai",
-        "#booking",
         "booking.html",
         "index.html",
         "studio.html",
@@ -792,24 +795,14 @@
           "height": 44
         },
         {
-          "element": "summary.",
-          "text": "Các giờ đã cân nhắc",
-          "height": 50.390625
-        },
-        {
-          "element": "textarea#admin-message.",
+          "element": "input#admin-message.",
           "text": "",
-          "height": 78.78125
+          "height": 48
         },
         {
-          "element": "button.button",
-          "text": "Gửi tin nhắn",
-          "height": 50
-        },
-        {
-          "element": "a.text-link",
-          "text": "Xem form Booking mới ↓",
-          "height": 44
+          "element": "button.chat-send",
+          "text": "",
+          "height": 48
         },
         {
           "element": "input#customer.",
@@ -823,8 +816,8 @@
         },
         {
           "element": "textarea#package.",
-          "text": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
-          "height": 105.171875
+          "text": "Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh",
+          "height": 78.78125
         },
         {
           "element": "input#shoot-date.",
@@ -842,7 +835,7 @@
           "height": 52.390625
         },
         {
-          "element": "button.button button-full",
+          "element": "button.button",
           "text": "Tạo booking →",
           "height": 50
         },
@@ -922,15 +915,19 @@
         },
         {
           "level": 2,
-          "text": "Thứ Bảy, 24/10"
-        },
-        {
-          "level": 2,
           "text": "Nguyễn Thùy Linh"
         },
         {
           "level": 3,
           "text": "Chụp ảnh tốt nghiệp"
+        },
+        {
+          "level": 2,
+          "text": "Thứ Bảy, 24/10"
+        },
+        {
+          "level": 3,
+          "text": "Gợi ý giờ trống"
         }
       ],
       "landmarks": {
@@ -950,7 +947,6 @@
         "index.html",
         "studio.html",
         "#hoi-thoai",
-        "#booking",
         "booking.html",
         "index.html",
         "studio.html",
@@ -983,24 +979,14 @@
           "height": 44
         },
         {
-          "element": "summary.",
-          "text": "Các giờ đã cân nhắc",
-          "height": 50.390625
-        },
-        {
-          "element": "textarea#admin-message.",
+          "element": "input#admin-message.",
           "text": "",
-          "height": 78.78125
+          "height": 48
         },
         {
-          "element": "button.button",
-          "text": "Gửi tin nhắn",
-          "height": 50
-        },
-        {
-          "element": "a.text-link",
-          "text": "Xem form Booking mới ↓",
-          "height": 44
+          "element": "button.chat-send",
+          "text": "",
+          "height": 48
         },
         {
           "element": "input#customer.",
@@ -1014,8 +1000,8 @@
         },
         {
           "element": "textarea#package.",
-          "text": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
-          "height": 105.171875
+          "text": "Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh",
+          "height": 78.78125
         },
         {
           "element": "input#shoot-date.",
@@ -1033,7 +1019,7 @@
           "height": 52.390625
         },
         {
-          "element": "button.button button-full",
+          "element": "button.button",
           "text": "Tạo booking →",
           "height": 50
         },
@@ -1113,15 +1099,19 @@
         },
         {
           "level": 2,
-          "text": "Thứ Bảy, 24/10"
-        },
-        {
-          "level": 2,
           "text": "Nguyễn Thùy Linh"
         },
         {
           "level": 3,
           "text": "Chụp ảnh tốt nghiệp"
+        },
+        {
+          "level": 2,
+          "text": "Thứ Bảy, 24/10"
+        },
+        {
+          "level": 3,
+          "text": "Gợi ý giờ trống"
         }
       ],
       "landmarks": {
@@ -1141,7 +1131,6 @@
         "index.html",
         "studio.html",
         "#hoi-thoai",
-        "#booking",
         "booking.html",
         "index.html",
         "studio.html",
@@ -1174,24 +1163,14 @@
           "height": 44
         },
         {
-          "element": "summary.",
-          "text": "Các giờ đã cân nhắc",
-          "height": 50.390625
-        },
-        {
-          "element": "textarea#admin-message.",
+          "element": "input#admin-message.",
           "text": "",
-          "height": 78.78125
+          "height": 48
         },
         {
-          "element": "button.button",
-          "text": "Gửi tin nhắn",
-          "height": 50
-        },
-        {
-          "element": "a.text-link",
-          "text": "Xem form Booking mới ↓",
-          "height": 44
+          "element": "button.chat-send",
+          "text": "",
+          "height": 48
         },
         {
           "element": "input#customer.",
@@ -1205,8 +1184,8 @@
         },
         {
           "element": "textarea#package.",
-          "text": "Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh",
-          "height": 105.171875
+          "text": "Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh",
+          "height": 78.78125
         },
         {
           "element": "input#shoot-date.",
@@ -1224,7 +1203,7 @@
           "height": 52.390625
         },
         {
-          "element": "button.button button-full",
+          "element": "button.button",
           "text": "Tạo booking →",
           "height": 50
         },
@@ -1628,8 +1607,8 @@
   "browser": "156.0.8078.81",
   "sha256": {
     "index.html": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
-    "studio.html": "2cef1fa8b3a16f76ff057fa20e8c352d79000eb6f668c0c58eebf4b2ff484731",
+    "studio.html": "81f18a378872be2477d353f1ae53796fecf0f713d42bfaeabbf0914a3e96a383",
     "booking.html": "b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858",
-    "styles.css": "518a22f9e71c667bf6a73ebc9834e352fd8a82099afe6581055e4ff5e9f62569"
+    "styles.css": "abbc42f8843851c4494ef1c4637f4b89c55e6e4fcce2c03a9d10445a955063f6"
   }
 }
