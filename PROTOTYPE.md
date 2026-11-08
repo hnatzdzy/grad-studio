@@ -73,6 +73,7 @@ Other changes relative to the earlier draft and the lecturer's PA#1 feedback:
 | Booking form on Screen 2 shows *Makeup: đã chọn · 13:00–14:00 với Mai* as text instead of a disabled checkbox | A disabled checkbox cannot take focus from its label; the value is fixed sample data anyway. |
 | Carried over from the earlier draft: one-column phone layout, 2/3-column tablet and desktop grids, local Playfair Display for headings, ≥16 px text, ≥44 px targets | Phone layout, contrast and tap-target rules in [AGENTS.md](AGENTS.md). |
 | Spacing across `index.html`, `studio.html` and `booking.html` was tightened: body line-height, chat bubbles, queue rows, form fields, resource slots, booking card, section gaps and eyebrow tracking now sit closer to the prototype | Vy chose compact spacing on 08/11 while keeping every body/control text at least 16 px (the prototype uses 11–15 px). Buttons, links and summaries retain their minimum target height. The highlighted "ra trường" in the hero uses `#e6bc7c` instead of the prototype-like gold `#c9a46a`: after its position shifted, the old colour measured 4.42:1 over the real photo at 360 px, below Vy's chosen 4.5:1 minimum. |
+| The "HỘI THOẠI" eyebrow above "Khách đang chờ" uses regular weight, no extra tracking and a tighter line box | Vy asked to make it smaller. It stays at 16 px because Vy chose that minimum for all text; the prototype's eyebrow is smaller than the rubric floor. |
 
 ## 5. Not wired yet
 

@@ -544,6 +544,7 @@ a.queue-name:hover { text-decoration: underline; text-underline-offset: .2em; }
 .studio-form .field input[type="text"], .studio-form .field textarea { border-color: var(--line); background: var(--surface); }
 .studio-form .field .check-label { display: flex; margin: 0; color: var(--ink); font-weight: 400; }
 .studio-app .eyebrow { letter-spacing: .1em; }
+.studio-queue .eyebrow { font-weight: 400; letter-spacing: 0; line-height: 1.2; }
 .studio-form-foot .button { justify-self: end; }
 .field-ok { margin: var(--space-1) 0 0; color: var(--green); }
 .field-ok::before { content: "● "; font-size: .75em; }
