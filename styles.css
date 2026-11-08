@@ -439,21 +439,21 @@ details > summary + * { margin-top: var(--space-3); }
 .booking-timeline li { position: relative; display: flex; gap: var(--space-6); padding-bottom: var(--space-6); }
 .booking-timeline li:last-child { padding-bottom: 0; }
 .booking-timeline li:not(:last-child)::before { content: ""; position: absolute; top: 2.25rem; bottom: .25rem; left: 1.0625rem; width: 1px; background: rgb(43 33 24 / 15%); }
-.booking-timeline li.is-off:not(:last-child)::before { background: none; border-left: 1px dashed rgb(43 33 24 / 20%); }
+.booking-timeline li.is-off:not(:last-child)::before { background: none; border-left: 1px dashed rgb(43 33 24 / 10%); }
 .booking-dot { display: flex; flex: 0 0 2.25rem; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: 1px solid; border-radius: 50%; }
 .tone-gold .booking-dot { border-color: var(--gold); background: rgb(201 164 106 / 10%); color: var(--gold); }
 .tone-caramel .booking-dot { border-color: var(--bk-caramel); background: rgb(142 97 38 / 10%); color: var(--bk-caramel); }
-.is-off .booking-dot { border-color: rgb(43 33 24 / 20%); color: rgb(43 33 24 / 25%); }
+.is-off .booking-dot { border-color: rgb(43 33 24 / 12%); color: rgb(43 33 24 / 15%); }
 .booking-timeline > li > div { padding-top: var(--space-1); }
 .booking-time { font: 1.5rem/1.2 var(--serif); font-variant-numeric: lining-nums proportional-nums; }
 .tone-gold .booking-time { color: var(--bk-gold-text); }
 .tone-caramel .booking-time { color: var(--bk-caramel); }
 .is-off .booking-time { color: var(--bk-muted-soft); }
-.is-off .booking-time s { text-decoration-color: rgb(43 33 24 / 25%); }
+.is-off .booking-time s { text-decoration-color: rgb(43 33 24 / 15%); }
 .booking-name { margin-top: var(--space-2); font-weight: 500; }
 .booking-note { margin-top: .125rem; color: var(--bk-muted); }
 .is-off .booking-name, .is-off .booking-note { color: var(--bk-muted-soft); }
-.is-off .booking-name { font-weight: 600; }
+.is-off .booking-name { font-weight: 500; }
 .booking-side { display: grid; gap: var(--space-6); min-width: 0; }
 .booking-card { padding: var(--space-6); border-top: 4px solid var(--gold); }
 .booking-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
