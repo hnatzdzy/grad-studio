@@ -97,11 +97,6 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
     "role": "heading",
     "name": "Lịch chụp của tôi",
     "properties": [
@@ -134,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 35,
+              "backendDOMNodeId": 34,
               "idref": "calendar-title",
               "text": "Tháng 10, 2026"
             }
@@ -153,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 93,
+              "backendDOMNodeId": 92,
               "idref": "appointment-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -172,7 +167,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 132,
+              "backendDOMNodeId": 131,
               "idref": "studio-title",
               "text": "Hẹn bạn tại GradStudio"
             }
@@ -278,17 +273,12 @@
   },
   {
     "role": "StaticText",
-    "name": "MỘT NGÀY DÀNH RIÊNG CHO BẠN",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Lịch chụp của tôi",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Xem lại lịch đã thống nhất với studio và khoản cọc để giữ lịch.",
+    "name": "Xem lại lịch đã thống nhất với studio. Lịch chỉ được giữ sau khi cọc thành công.",
     "properties": []
   },
   {
@@ -569,27 +559,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "MỘT NGÀY DÀNH RIÊNG ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "CHO BẠN",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Lịch chụp của tôi",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Xem lại lịch đã thống nhất với studio và ",
+    "name": "Xem lại lịch đã thống nhất với studio. Lịch ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "khoản cọc để giữ lịch.",
+    "name": "chỉ được giữ sau khi cọc thành công.",
     "properties": []
   },
   {
@@ -849,7 +829,7 @@
   },
   {
     "role": "term",
-    "name": "Còn lại 70% Thanh toán sau buổi chụp và sau khi chọn ảnh",
+    "name": "Còn lại 70% Thanh toán sau buổi chụp",
     "properties": []
   },
   {
@@ -1258,7 +1238,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Thanh toán sau buổi chụp và sau khi chọn ảnh",
+    "name": "Thanh toán sau buổi chụp",
     "properties": []
   },
   {
@@ -1423,7 +1403,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Có mặt lúc 12:50 để chuẩn bị, sớm 10 phút trước giờ makeup.",
+    "name": "Có mặt sớm 10 phút để chuẩn bị.",
     "properties": []
   },
   {
@@ -1438,7 +1418,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Phòng B · Concept tốt nghiệp cá nhân",
+    "name": "Phòng B",
     "properties": []
   },
   {
@@ -1523,12 +1503,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thanh toán sau buổi chụp và ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "sau khi chọn ảnh",
+    "name": "Thanh toán sau buổi chụp",
     "properties": []
   },
   {
@@ -1638,17 +1613,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Có mặt lúc 12:50 để chuẩn ",
+    "name": "Có mặt sớm 10 phút để ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "bị, sớm 10 phút trước giờ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup.",
+    "name": "chuẩn bị.",
     "properties": []
   },
   {
@@ -1663,12 +1633,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Phòng B · Concept tốt ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "nghiệp cá nhân",
+    "name": "Phòng B",
     "properties": []
   },
   {

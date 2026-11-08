@@ -174,3 +174,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: `index.html` (bubble icon in the chat summary, hint line, polaroids, footer, removed two lines), `app.js` (new), `styles.css`, `booking.html` (right-hand card rows as in the prototype, shorter payment note, map drawing), `scripts/check_browser.py` (allows only `app.js`, flow uses the footer link), `scripts/check_enhancement.py` (new, JavaScript on), PROTOTYPE.md §4 rows, AGENTS.md.
 - Mistakes caught by the checks: the bubble's SVG had default `overflow: hidden` (flagged as masking), the script counter in `check_browser.py` rejected the first allowed script, my edit script did not match CRLF text in `booking.html`, and the first payment-note rewrite dropped the words the flow test looks for.
 - Checks (assistant): browser 9/9 with JavaScript off, JavaScript-on run (drop, drag moved a photo and kept it inside the window, no sideways scroll at 360/768/1280), local Nu 0/0, palette and hero contrast pass.
+
+
+## 19 — Booking page closer to the prototype (08/11/2026)
+
+- Tool: Claude Code (Claude Haiku 5.5). Vy sent a screenshot of our booking page next to the prototype and asked: why the extra intro line, why the tab says "Chờ cọc 30%" when it should say "Chờ cọc", and why the text is bigger.
+- Changed: removed the eyebrow "Một ngày dành riêng cho bạn" and the words "và khoản cọc để giữ lịch" (the deposit does not hold the slot). Heading 34 px on phones and 44 px from 768 px, as the prototype (it was up to 56 px). Timeline and price wording set back to the prototype's, except where the brief needs ours.
+- Not changed, for Vy to decide: the tab label. The brief's status name is "Chờ cọc 30%", so "Chờ cọc" alone would break the status-name rule. Recorded as a decision in PROTOTYPE.md §4.
+- Not changed: body text is still 16 px (Vy's decision on 05/11); the prototype uses 13–15 px there, which is the reason the page looks bigger.
+- Checks (assistant): browser run with JavaScript off, local Nu, palette contrast (see checks/).
