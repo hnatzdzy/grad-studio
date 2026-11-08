@@ -461,22 +461,9 @@
     "properties": []
   },
   {
-    "role": "table",
-    "name": "Đối chiếu lịch ngày 24/10",
-    "properties": [
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 183,
-              "text": "Đối chiếu lịch ngày 24/10"
-            }
-          ]
-        }
-      }
-    ]
+    "role": "figure",
+    "name": "Lịch tài nguyên ngày 24/10 từ 08:00 đến 18:00",
+    "properties": []
   },
   {
     "role": "paragraph",
@@ -1401,27 +1388,20 @@
     ]
   },
   {
-    "role": "caption",
+    "role": "listitem",
     "name": "",
-    "properties": []
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
   },
   {
-    "role": "rowgroup",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "row",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "row",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "row",
+    "role": "list",
     "name": "",
     "properties": []
   },
@@ -1965,7 +1945,12 @@
   },
   {
     "role": "StaticText",
-    "name": "Phương án đã chốt",
+    "name": "Lịch đã có",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đã thống nhất",
     "properties": []
   },
   {
@@ -1979,104 +1964,43 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Đối chiếu lịch ngày 24/10",
-    "properties": []
-  },
-  {
-    "role": "row",
+    "role": "listitem",
     "name": "",
-    "properties": []
-  },
-  {
-    "role": "rowheader",
-    "name": "Makeup · Mai",
     "properties": [
       {
-        "name": "readonly",
+        "name": "level",
         "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
+          "type": "integer",
+          "value": 1
         }
       }
     ]
   },
   {
-    "role": "cell",
-    "name": "09:00 yêu cầu: trùng lịch, bận 08:00–12:00",
-    "properties": []
-  },
-  {
-    "role": "cell",
-    "name": "Đã chốt 13:00–14:00 · Không trùng",
-    "properties": []
-  },
-  {
-    "role": "rowheader",
-    "name": "Thợ chụp · Tuấn",
+    "role": "listitem",
+    "name": "",
     "properties": [
       {
-        "name": "readonly",
+        "name": "level",
         "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
+          "type": "integer",
+          "value": 1
         }
       }
     ]
   },
   {
-    "role": "cell",
-    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
-    "properties": []
-  },
-  {
-    "role": "cell",
-    "name": "Đã chốt 14:00–16:00 · Không trùng",
-    "properties": []
-  },
-  {
-    "role": "rowheader",
-    "name": "Phòng B",
+    "role": "listitem",
+    "name": "",
     "properties": [
       {
-        "name": "readonly",
+        "name": "level",
         "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
+          "type": "integer",
+          "value": 1
         }
       }
     ]
-  },
-  {
-    "role": "cell",
-    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
-    "properties": []
-  },
-  {
-    "role": "cell",
-    "name": "Đã chốt 14:00–16:00 · Không trùng",
-    "properties": []
   },
   {
     "role": "StaticText",
@@ -2510,7 +2434,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Phương án đã chốt",
+    "name": "Lịch đã có",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã thống nhất",
     "properties": []
   },
   {
@@ -2524,113 +2453,33 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Đối chiếu lịch ngày 24/10",
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
-    "role": "columnheader",
-    "name": "Tài nguyên",
-    "properties": [
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      }
-    ]
-  },
-  {
-    "role": "columnheader",
-    "name": "Yêu cầu 09:00",
-    "properties": [
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      }
-    ]
-  },
-  {
-    "role": "columnheader",
-    "name": "Phương án đã chốt",
-    "properties": [
-      {
-        "name": "readonly",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      },
-      {
-        "name": "required",
-        "value": {
-          "type": "boolean",
-          "value": false
-        }
-      }
-    ]
-  },
-  {
-    "role": "StaticText",
-    "name": "Makeup · Mai",
+    "role": "image",
+    "name": "Mai bận 08:00 đến 12:00; yêu cầu 09:00 trùng lịch; makeup với Linh đã thống nhất 13:00 đến 14:00",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "09:00 yêu cầu: trùng lịch, bận 08:00–12:00",
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Đã chốt 13:00–14:00 · Không trùng",
+    "role": "image",
+    "name": "Yêu cầu 09:00 chưa kiểm tra vì makeup trùng; chụp với Linh đã thống nhất 14:00 đến 16:00",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Thợ chụp · Tuấn",
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Đã chốt 14:00–16:00 · Không trùng",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Phòng B",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "09:00 yêu cầu: chưa kiểm tra vì makeup trùng",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Đã chốt 14:00–16:00 · Không trùng",
+    "role": "image",
+    "name": "Yêu cầu 09:00 chưa kiểm tra vì makeup trùng; Phòng B đã thống nhất 14:00 đến 16:00",
     "properties": []
   },
   {
@@ -2870,122 +2719,17 @@
   },
   {
     "role": "StaticText",
-    "name": "Tài nguyên",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Yêu cầu 09:00",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Phương án đã chốt",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Makeup · Mai",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "09:00 yêu cầu: ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trùng lịch, bận ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "08:00–12:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đã chốt 13:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00 · Không ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Thợ chụp · Tuấn",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "09:00 yêu cầu: ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chưa kiểm tra vì ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đã chốt 14:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "16:00 · Không ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Phòng B",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "09:00 yêu cầu: ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chưa kiểm tra vì ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "makeup trùng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đã chốt 14:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "16:00 · Không ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trùng",
     "properties": []
   },
   {
@@ -3015,17 +2759,17 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Tài nguyên",
+    "name": "Makeup · Mai",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Yêu cầu 09:00",
+    "name": "Thợ chụp · Tuấn",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Phương án đã chốt",
+    "name": "Phòng B",
     "properties": []
   }
 ]
