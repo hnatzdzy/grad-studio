@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-08T15:02:16.749722+07:00",
+  "checkedAt": "2026-11-08T15:16:31.440971+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -787,7 +787,7 @@
         {
           "element": "input#queue-search.",
           "text": "",
-          "height": 48
+          "height": 44
         },
         {
           "element": "a.queue-name",
@@ -971,7 +971,7 @@
         {
           "element": "input#queue-search.",
           "text": "",
-          "height": 48
+          "height": 44
         },
         {
           "element": "a.queue-name",
@@ -1155,7 +1155,7 @@
         {
           "element": "input#queue-search.",
           "text": "",
-          "height": 48
+          "height": 44
         },
         {
           "element": "a.queue-name",
@@ -1607,8 +1607,8 @@
   "browser": "156.0.8078.81",
   "sha256": {
     "index.html": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
-    "studio.html": "ef89203581bfab550aa99423bb486e7598d9608e171458b74450a67a3e6fae68",
+    "studio.html": "3f80278b69026e9c98fcd9d2ff246ae4d088f38bf38cef77b7354b8be48ff054",
     "booking.html": "b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858",
-    "styles.css": "c472747f0ccfc91062639c6893db2d6dfa08e17f27d97729dd54a11cd75e955f"
+    "styles.css": "b26190e07c8ae0f79237e70e9e8a0a3f1750a523ff26483c4b0c2e15e5d8f6b6"
   }
 }

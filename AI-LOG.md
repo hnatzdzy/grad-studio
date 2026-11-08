@@ -304,3 +304,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Request: Vy showed the "HỘI THOẠI" label above "Khách đang chờ" and asked for smaller text.
 - Changed (assistant): in `styles.css`, only the queue eyebrow changed to regular weight, zero extra letter spacing and 1.2 line-height. The computed font size stays 16 px, Vy's previously chosen minimum. `PROTOTYPE.md` §4 records why it remains larger than the prototype label. The heading "Khách đang chờ" and other page text were not changed.
 - Checks (assistant): inspected the rendered heading at 360 and 1280 px; Chrome computed 16 px, weight 400 and no added tracking at 360/768/1280. Re-ran `scripts/check_browser.py` with JavaScript off: nine page/width checks and all three flow checks passed with `failures: []`. No colour or HTML changed, so the earlier local Nu and contrast results still describe the same markup and palette. This is assistant self-check, not Vy's review.
+
+## 36 — Smaller search field; eyebrows kept at 16 px (08/11/2026)
+
+- Tool/request: Claude. Vy asked to make the "HỘI THOẠI" / "LỊCH TÀI NGUYÊN" labels smaller and the search box smaller like the prototype, and to check the rubric first.
+- Changed: `studio.html` search field is now one pill like the prototype, with a search icon and the visible label "Tìm khách hàng…" inside it (a real `<label for>`, not a placeholder); the input stays disabled and the note "Chưa tìm được trong bản mẫu." stays. `styles.css` `.queue-search-box` rules; all studio eyebrows share one rule (weight 500, letter-spacing .12em).
+- Tried and reverted (assistant): eyebrows at 14 px. `check_browser.py` reported `smallText` on the four eyebrows, and the input inside the pill measured 42 px (`undersizedTargets`). Eyebrows went back to 16 px (rubric criterion 4 "Body text 16 px or larger" and Vy's earlier 16 px decision); the input was given `min-height: 44px`.
+- Checks (assistant): `check_browser.py` `failures: []`; local Nu 0 errors, 0 warnings on all three pages; studio viewed at 1280 and 360 px.

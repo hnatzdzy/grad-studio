@@ -124,7 +124,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 43,
+              "backendDOMNodeId": 44,
               "idref": "queue-title",
               "text": "Khách đang chờ"
             }
@@ -143,7 +143,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 104,
+              "backendDOMNodeId": 108,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -162,7 +162,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 174,
+              "backendDOMNodeId": 178,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -261,7 +261,7 @@
   },
   {
     "role": "searchbox",
-    "name": "Tìm khách hàng",
+    "name": "Tìm khách hàng…",
     "properties": [
       {
         "name": "disabled",
@@ -290,8 +290,8 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 45,
-              "text": "Tìm khách hàng"
+              "backendDOMNodeId": 50,
+              "text": "Tìm khách hàng…"
             }
           ]
         }
@@ -385,7 +385,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 124,
+              "backendDOMNodeId": 128,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -428,7 +428,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 132,
+              "backendDOMNodeId": 136,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -615,7 +615,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Tìm khách hàng",
+    "name": "Tìm khách hàng…",
     "properties": []
   },
   {
@@ -912,7 +912,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 138,
+              "backendDOMNodeId": 142,
               "text": "Khách hàng"
             }
           ]
@@ -977,7 +977,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 141,
+              "backendDOMNodeId": 145,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1042,7 +1042,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 144,
+              "backendDOMNodeId": 148,
               "text": "Gói"
             }
           ]
@@ -1107,7 +1107,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 147,
+              "backendDOMNodeId": 151,
               "text": "Ngày chụp"
             }
           ]
@@ -1172,7 +1172,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 150,
+              "backendDOMNodeId": 154,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -1216,7 +1216,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 154,
+              "backendDOMNodeId": 158,
               "text": "Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai"
             }
           ]
@@ -1281,7 +1281,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 157,
+              "backendDOMNodeId": 161,
               "text": "Giá chốt"
             }
           ]
@@ -1304,7 +1304,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 160,
+              "backendDOMNodeId": 164,
               "idref": "assign-label",
               "text": "Phân công dự kiến"
             }
@@ -1531,7 +1531,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Tìm khách hàng",
+    "name": "Tìm khách hàng…",
     "properties": []
   },
   {
