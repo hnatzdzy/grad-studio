@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 37,
+              "backendDOMNodeId": 47,
               "idref": "calendar-title",
               "text": "Tháng 10, 2026"
             }
@@ -148,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 96,
+              "backendDOMNodeId": 105,
               "idref": "appointment-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -167,7 +167,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 141,
+              "backendDOMNodeId": 150,
               "idref": "studio-title",
               "text": "GradStudio"
             }
