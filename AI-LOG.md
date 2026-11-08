@@ -191,3 +191,13 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: unselected week days and weekday names and unselected tabs use a lighter brown (#7a6d60, 4.66:1 on the page, 4.94:1 on the card, still above 4.5:1); the selected day stays dark with a gold dot; numbers in the calendar heading, the week and the timeline times use lining figures like the prototype (they were old-style); "Tuần 43" is upper case with wide letter spacing.
 - Not changed: text stays 16 px or more (Vy's decision), so it is still larger than the prototype's 11–14 px.
 - Checks (assistant): browser run with JavaScript off, palette contrast, local Nu 0/0 on all three pages; looked at a 1280 px screenshot.
+
+
+## 21 — Booking page copied from the prototype (08/11/2026)
+
+- Tool: Claude Code (Claude Sonnet 5.5). Vy: copy the prototype exactly except where Fix these requires otherwise, make the struck-out time muted and the × bigger, and make the map card like the prototype.
+- Read: the prototype's component for *Lịch chụp của tôi* (structure, sizes, colours, icons, map drawing, texts) and the Fix these list again. The brief's section 3 fixes "Phòng B", the package "Gói Tốt nghiệp Premium (2 giờ, 30 ảnh chỉnh)" and the code GS-1024, so those stay.
+- Changed: `booking.html` main rebuilt (new class names `booking-*`), the old booking-only rules in `styles.css` removed and replaced; the timeline has a dotted connector after the struck-out time, a 16 px × icon, a make-up icon and a camera icon; the map card has the pin, the "Bản đồ minh họa" tag and the address line from the prototype; the dashed note is back. Restored the prototype's intro line (the deposit holds the slot is accurate; it does not promise a hold before the deposit). Removed what the prototype does not have: the "Không còn trống" text, the notice box and two extra links. Removed my earlier `.page-intro h1` size rule, which also changed the h1 of studio.html.
+- Rejected: the active payment button and the working "Xem đường đi" link (Fix these: no demo, nothing that leads nowhere), the prototype's very light greys (contrast 4.5:1).
+- Mistake caught: the first script run failed at the shell because of a heredoc, and the new SVG icons were flagged for default `overflow: hidden` by `check_browser.py`; fixed with `overflow: visible`.
+- Checks (assistant): browser run with JavaScript off at 360, 768 and 1280, local Nu 0/0, palette contrast; looked at 1280 and 360 px screenshots.

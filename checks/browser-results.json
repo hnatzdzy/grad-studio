@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-08T10:02:23.556290+07:00",
+  "checkedAt": "2026-11-08T10:12:03.782994+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -1303,24 +1303,12 @@
           "text": "Tháng 10, 2026"
         },
         {
-          "level": 3,
-          "text": "09:00 · Không còn trống"
-        },
-        {
-          "level": 3,
-          "text": "13:00–14:00"
-        },
-        {
-          "level": 3,
-          "text": "14:00–16:00"
-        },
-        {
           "level": 2,
           "text": "Chụp ảnh tốt nghiệp"
         },
         {
           "level": 2,
-          "text": "Hẹn bạn tại GradStudio"
+          "text": "GradStudio"
         }
       ],
       "landmarks": {
@@ -1340,8 +1328,6 @@
         "index.html",
         "index.html",
         "booking.html",
-        "studio.html#hoi-thoai",
-        "index.html",
         "index.html",
         "studio.html",
         "booking.html"
@@ -1368,18 +1354,13 @@
           "height": 44
         },
         {
-          "element": "a.text-link",
-          "text": "Xem lại cuộc trao đổi với studio (góc nhìn Admin) ↗",
-          "height": 68.78125
-        },
-        {
           "element": "button.button button-full",
           "text": "Thanh toán cọc 30%",
           "height": 50
         },
         {
-          "element": "a.text-link",
-          "text": "← Quay lại dịch vụ",
+          "element": "button.booking-route",
+          "text": "Xem đường đi →",
           "height": 44
         },
         {
@@ -1428,24 +1409,12 @@
           "text": "Tháng 10, 2026"
         },
         {
-          "level": 3,
-          "text": "09:00 · Không còn trống"
-        },
-        {
-          "level": 3,
-          "text": "13:00–14:00"
-        },
-        {
-          "level": 3,
-          "text": "14:00–16:00"
-        },
-        {
           "level": 2,
           "text": "Chụp ảnh tốt nghiệp"
         },
         {
           "level": 2,
-          "text": "Hẹn bạn tại GradStudio"
+          "text": "GradStudio"
         }
       ],
       "landmarks": {
@@ -1465,8 +1434,6 @@
         "index.html",
         "index.html",
         "booking.html",
-        "studio.html#hoi-thoai",
-        "index.html",
         "index.html",
         "studio.html",
         "booking.html"
@@ -1493,18 +1460,13 @@
           "height": 44
         },
         {
-          "element": "a.text-link",
-          "text": "Xem lại cuộc trao đổi với studio (góc nhìn Admin) ↗",
-          "height": 68.78125
-        },
-        {
           "element": "button.button button-full",
           "text": "Thanh toán cọc 30%",
           "height": 50
         },
         {
-          "element": "a.text-link",
-          "text": "← Quay lại dịch vụ",
+          "element": "button.booking-route",
+          "text": "Xem đường đi →",
           "height": 44
         },
         {
@@ -1553,24 +1515,12 @@
           "text": "Tháng 10, 2026"
         },
         {
-          "level": 3,
-          "text": "09:00 · Không còn trống"
-        },
-        {
-          "level": 3,
-          "text": "13:00–14:00"
-        },
-        {
-          "level": 3,
-          "text": "14:00–16:00"
-        },
-        {
           "level": 2,
           "text": "Chụp ảnh tốt nghiệp"
         },
         {
           "level": 2,
-          "text": "Hẹn bạn tại GradStudio"
+          "text": "GradStudio"
         }
       ],
       "landmarks": {
@@ -1590,8 +1540,6 @@
         "index.html",
         "index.html",
         "booking.html",
-        "studio.html#hoi-thoai",
-        "index.html",
         "index.html",
         "studio.html",
         "booking.html"
@@ -1618,18 +1566,13 @@
           "height": 44
         },
         {
-          "element": "a.text-link",
-          "text": "Xem lại cuộc trao đổi với studio (góc nhìn Admin) ↗",
-          "height": 44
-        },
-        {
           "element": "button.button button-full",
           "text": "Thanh toán cọc 30%",
           "height": 50
         },
         {
-          "element": "a.text-link",
-          "text": "← Quay lại dịch vụ",
+          "element": "button.booking-route",
+          "text": "Xem đường đi →",
           "height": 44
         },
         {
@@ -1686,7 +1629,7 @@
   "sha256": {
     "index.html": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
     "studio.html": "483d6f9f16ef882afe1197b7cc1ba7238454dc8c4ee9bbab140ea7f5d016c2a0",
-    "booking.html": "d16d8718e67756dc12bf3249cb1be2986e16ee5bc43627b9e6c47474bdc6041e",
-    "styles.css": "fdb9bd1231a3a0622ce771b48188697461c5cd877c8818a3a8c3b6cd4de3722d"
+    "booking.html": "b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858",
+    "styles.css": "afd4250d15f70164476bb7e70e93751aba3972d9914b50a3d8425e3f30fcae6a"
   }
 }

@@ -129,7 +129,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 34,
+              "backendDOMNodeId": 37,
               "idref": "calendar-title",
               "text": "Tháng 10, 2026"
             }
@@ -148,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 92,
+              "backendDOMNodeId": 96,
               "idref": "appointment-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -159,7 +159,7 @@
   },
   {
     "role": "region",
-    "name": "Hẹn bạn tại GradStudio",
+    "name": "GradStudio",
     "properties": [
       {
         "name": "labelledby",
@@ -167,9 +167,9 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 131,
+              "backendDOMNodeId": 141,
               "idref": "studio-title",
-              "text": "Hẹn bạn tại GradStudio"
+              "text": "GradStudio"
             }
           ]
         }
@@ -177,24 +177,9 @@
     ]
   },
   {
-    "role": "link",
-    "name": "← Quay lại dịch vụ",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html"
-        }
-      }
-    ]
+    "role": "StaticText",
+    "name": "Studio đề xuất 14:00 vì khung makeup lúc 09:00 đã kín lịch.",
+    "properties": []
   },
   {
     "role": "paragraph",
@@ -278,7 +263,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Xem lại lịch đã thống nhất với studio. Lịch chỉ được giữ sau khi cọc thành công.",
+    "name": "Xem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.",
     "properties": []
   },
   {
@@ -372,38 +357,8 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "link",
-    "name": "Xem lại cuộc trao đổi với studio (góc nhìn Admin)",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "url",
-        "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html#hoi-thoai"
-        }
-      }
-    ]
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": "Đã thống nhất lịch · Chờ cọc 30%",
     "properties": []
   },
   {
@@ -435,13 +390,13 @@
     "properties": []
   },
   {
-    "role": "paragraph",
+    "role": "generic",
     "name": "",
     "properties": []
   },
   {
     "role": "heading",
-    "name": "Hẹn bạn tại GradStudio",
+    "name": "GradStudio",
     "properties": [
       {
         "name": "level",
@@ -458,8 +413,38 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "← Quay lại dịch vụ",
+    "role": "button",
+    "name": "Xem đường đi →",
+    "properties": [
+      {
+        "name": "disabled",
+        "value": {
+          "type": "boolean",
+          "value": true
+        }
+      },
+      {
+        "name": "invalid",
+        "value": {
+          "type": "token",
+          "value": "false"
+        }
+      }
+    ]
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Studio đề xuất 14:00 vì khung ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "makeup lúc 09:00 đã kín lịch.",
     "properties": []
   },
   {
@@ -564,32 +549,52 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Xem lại lịch đã thống nhất với studio. Lịch ",
+    "name": "Xem lại lịch đã thống nhất với studio và ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "chỉ được giữ sau khi cọc thành công.",
+    "name": "thanh toán cọc để giữ lịch.",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Tất cả · 1",
+    "name": "Tất cả ",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Chờ cọc 30% · 1",
+    "name": "1",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Đã đặt lịch · 0",
+    "name": "Chờ cọc 30% ",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Hoàn thành · 0",
+    "name": "1",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đã đặt lịch ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "0",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hoàn thành ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "0",
     "properties": []
   },
   {
@@ -738,28 +743,18 @@
     ]
   },
   {
-    "role": "strong",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Bạn đã đồng ý giờ này trong cuộc tư vấn. Lịch chỉ được giữ chính thức sau khi cọc thành công và studio kiểm tra lại tài nguyên.",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Xem lại cuộc trao đổi với studio (góc nhìn Admin)",
-    "properties": []
-  },
-  {
     "role": "StaticText",
     "name": "GS-1024",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Đã thống nhất lịch · Chờ cọc 30%",
+    "role": "InlineTextBox",
+    "name": "Đã thống nhất lịch · Chờ cọc ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "30%",
     "properties": []
   },
   {
@@ -829,7 +824,7 @@
   },
   {
     "role": "term",
-    "name": "Còn lại 70% Thanh toán sau buổi chụp",
+    "name": "Còn lại 70% · Thanh toán sau buổi chụp",
     "properties": []
   },
   {
@@ -869,17 +864,22 @@
   },
   {
     "role": "StaticText",
-    "name": "Hẹn bạn tại GradStudio",
+    "name": "GradStudio",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "TP. Hồ Chí Minh · Địa chỉ chi tiết sẽ được gửi khi đặt cọc.",
+    "name": "TP. Hồ Chí Minh · Địa chỉ sẽ gửi khi đặt cọc",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "← Quay lại dịch vụ",
+    "role": "StaticText",
+    "name": "Xem đường đi →",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chưa có trong bản mẫu",
     "properties": []
   },
   {
@@ -929,22 +929,42 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Tất cả · 1",
+    "name": "Tất cả ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Chờ cọc 30% · 1",
+    "name": "1",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Đã đặt lịch · 0",
+    "name": "Chờ cọc 30% ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Hoàn thành · 0",
+    "name": "1",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã đặt lịch ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hoàn thành ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0",
     "properties": []
   },
   {
@@ -1038,17 +1058,14 @@
     "properties": []
   },
   {
-    "role": "heading",
-    "name": "09:00 · Không còn trống",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 3
-        }
-      }
-    ]
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
   },
   {
     "role": "paragraph",
@@ -1061,17 +1078,14 @@
     "properties": []
   },
   {
-    "role": "heading",
-    "name": "13:00–14:00",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 3
-        }
-      }
-    ]
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
   },
   {
     "role": "paragraph",
@@ -1084,81 +1098,13 @@
     "properties": []
   },
   {
-    "role": "heading",
-    "name": "14:00–16:00",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 3
-        }
-      }
-    ]
-  },
-  {
     "role": "paragraph",
     "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Giờ đã thống nhất, lịch đang chờ cọc",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Bạn đã đồng ý giờ này trong ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "cuộc tư vấn. Lịch chỉ được giữ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chính thức sau khi cọc thành ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "công và studio kiểm tra lại tài ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "nguyên.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Xem lại cuộc trao đổi với studio ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "(góc nhìn Admin)",
     "properties": []
   },
   {
     "role": "InlineTextBox",
     "name": "GS-1024",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đã thống nhất lịch · Chờ cọc ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "30%",
     "properties": []
   },
   {
@@ -1228,17 +1174,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Còn lại 70%",
-    "properties": []
-  },
-  {
-    "role": "LineBreak",
-    "name": "\n",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Thanh toán sau buổi chụp",
+    "name": "Còn lại 70% · Thanh toán sau buổi chụp",
     "properties": []
   },
   {
@@ -1253,7 +1189,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Chưa thanh toán được trong bản mẫu (chưa có cổng thanh toán). Lịch chưa được giữ cho đến khi cọc thành công.",
+    "name": "Chưa thanh toán được trong bản mẫu. Lịch chưa được giữ cho đến khi cọc thành công.",
     "properties": []
   },
   {
@@ -1263,22 +1199,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Hẹn bạn ",
+    "name": "GradStudio",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "tại GradStudio",
+    "name": "TP. Hồ Chí Minh · Địa chỉ sẽ gửi khi ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "TP. Hồ Chí Minh · Địa chỉ chi tiết sẽ ",
+    "name": "đặt cọc",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "được gửi khi đặt cọc.",
+    "name": "Xem đường đi →",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa có trong bản mẫu",
     "properties": []
   },
   {
@@ -1378,57 +1319,42 @@
   },
   {
     "role": "StaticText",
-    "name": " · Không còn trống",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Giờ bạn yêu cầu ban đầu",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Thợ makeup đã có lịch 08:00–12:00.",
+    "name": "Thợ makeup đã kín lịch",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "13:00–14:00",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
+    "name": "13:00 – 14:00",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Có mặt sớm 10 phút để chuẩn bị.",
+    "name": "Makeup với Mai",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "14:00–16:00",
-    "properties": []
-  },
-  {
-    "role": "strong",
-    "name": "",
+    "name": "Có mặt sớm 10 phút để chuẩn bị",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Phòng B",
+    "name": "14:00 – 16:00",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Giờ đã thống nhất, lịch đang ",
+    "role": "StaticText",
+    "name": "Chụp ảnh với Tuấn",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "chờ cọc",
+    "role": "StaticText",
+    "name": "Studio đề xuất · Phòng B",
     "properties": []
   },
   {
@@ -1493,17 +1419,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Còn lại 70%",
+    "name": "Còn lại 70% · Thanh toán sau ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "\n",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Thanh toán sau buổi chụp",
+    "name": "buổi chụp",
     "properties": []
   },
   {
@@ -1523,17 +1444,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "mẫu (chưa có cổng thanh toán). ",
+    "name": "mẫu. Lịch chưa được giữ cho đến ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Lịch chưa được giữ cho đến khi cọc ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "thành công.",
+    "name": "khi cọc thành công.",
     "properties": []
   },
   {
@@ -1578,36 +1494,21 @@
   },
   {
     "role": "InlineTextBox",
-    "name": " · Không ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "còn trống",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Giờ bạn yêu cầu ban đầu",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Thợ makeup đã có lịch ",
+    "name": "Thợ makeup đã kín lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "08:00–12:00.",
+    "name": "13:00 – 14:00",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "13:00–14:00",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
     "name": "Makeup với Mai",
     "properties": []
   },
@@ -1618,22 +1519,22 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "chuẩn bị.",
+    "name": "chuẩn bị",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "14:00–16:00",
+    "name": "14:00 – 16:00",
     "properties": []
   },
   {
-    "role": "StaticText",
+    "role": "InlineTextBox",
     "name": "Chụp ảnh với Tuấn",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Phòng B",
+    "name": "Studio đề xuất · Phòng B",
     "properties": []
   },
   {
@@ -1644,16 +1545,6 @@
   {
     "role": "InlineTextBox",
     "name": "09:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Makeup với Mai",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chụp ảnh với Tuấn",
     "properties": []
   }
 ]
