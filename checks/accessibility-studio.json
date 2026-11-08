@@ -121,7 +121,7 @@
   },
   {
     "role": "complementary",
-    "name": "Khách của studio",
+    "name": "Khách đang chờ",
     "properties": [
       {
         "name": "labelledby",
@@ -131,7 +131,7 @@
             {
               "backendDOMNodeId": 4,
               "idref": "queue-title",
-              "text": "Khách của studio"
+              "text": "Khách đang chờ"
             }
           ]
         }
@@ -148,7 +148,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 86,
+              "backendDOMNodeId": 105,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -167,7 +167,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 137,
+              "backendDOMNodeId": 156,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -253,7 +253,7 @@
   },
   {
     "role": "heading",
-    "name": "Khách của studio",
+    "name": "Khách đang chờ",
     "properties": [
       {
         "name": "level",
@@ -265,42 +265,61 @@
     ]
   },
   {
-    "role": "paragraph",
+    "role": "LabelText",
     "name": "",
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "link",
-    "name": "Xem hội thoại",
+    "role": "searchbox",
+    "name": "Tìm khách hàng",
     "properties": [
       {
-        "name": "focusable",
+        "name": "disabled",
         "value": {
-          "type": "booleanOrUndefined",
+          "type": "boolean",
           "value": true
         }
       },
       {
-        "name": "url",
+        "name": "invalid",
         "value": {
-          "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html#hoi-thoai"
+          "type": "token",
+          "value": "false"
+        }
+      },
+      {
+        "name": "editable",
+        "value": {
+          "type": "token",
+          "value": "plaintext"
+        }
+      },
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 47,
+              "text": "Tìm khách hàng"
+            }
+          ]
         }
       }
     ]
   },
   {
-    "role": "group",
+    "role": "paragraph",
     "name": "",
     "properties": []
   },
   {
-    "role": "paragraph",
+    "role": "list",
+    "name": "Số hội thoại theo trạng thái",
+    "properties": []
+  },
+  {
+    "role": "list",
     "name": "",
     "properties": []
   },
@@ -347,7 +366,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 94,
+              "backendDOMNodeId": 113,
               "text": "Đối chiếu lịch ngày 24/10"
             }
           ]
@@ -437,7 +456,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 154,
+              "backendDOMNodeId": 173,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -505,7 +524,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 164,
+              "backendDOMNodeId": 183,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -636,58 +655,127 @@
   },
   {
     "role": "StaticText",
-    "name": "Khách của studio",
+    "name": "Khách đang chờ",
     "properties": []
   },
   {
-    "role": "strong",
+    "role": "StaticText",
+    "name": "Tìm khách hàng",
+    "properties": []
+  },
+  {
+    "role": "generic",
     "name": "",
     "properties": []
   },
   {
-    "role": "LineBreak",
-    "name": "\n",
-    "properties": []
-  },
-  {
     "role": "StaticText",
-    "name": "Tốt nghiệp có makeup · 24/10",
+    "name": "Chưa tìm được trong bản mẫu.",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Đã chốt lịch",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Xem hội thoại",
-    "properties": []
-  },
-  {
-    "role": "DisclosureTriangle",
-    "name": "4 hội thoại khác",
+    "role": "listitem",
+    "name": "",
     "properties": [
       {
-        "name": "focusable",
+        "name": "level",
         "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "expanded",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": false
+          "type": "integer",
+          "value": 1
         }
       }
     ]
   },
   {
-    "role": "StaticText",
-    "name": "Đang xem cuộc tư vấn mẫu của Linh.",
-    "properties": []
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
   },
   {
     "role": "StaticText",
@@ -919,7 +1007,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 167,
+              "backendDOMNodeId": 186,
               "text": "Thông tin buổi chụp"
             }
           ]
@@ -944,7 +1032,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 184,
+              "backendDOMNodeId": 203,
               "text": "Dịch vụ đi kèm"
             }
           ]
@@ -1009,7 +1097,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 189,
+              "backendDOMNodeId": 208,
               "text": "Giá đã chốt"
             }
           ]
@@ -1094,47 +1182,162 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Khách của studio",
+    "name": "Khách đang chờ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tìm khách hàng",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa tìm được trong bản mẫu.",
     "properties": []
   },
   {
     "role": "StaticText",
+    "name": "Tất cả ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "5",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chưa trả lời ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "2",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đang tư vấn ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "1",
+    "properties": []
+  },
+  {
+    "role": "link",
     "name": "Nguyễn Thùy Linh",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
+        "name": "url",
+        "value": {
+          "type": "string",
+          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html#hoi-thoai"
+        }
+      }
+    ]
+  },
+  {
+    "role": "time",
+    "name": "",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "\n",
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Tốt nghiệp có makeup · 24/10",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Đã chốt lịch",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Xem hội thoại",
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "time",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "4 hội thoại khác",
+    "name": "Chưa trả lời",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Đang xem cuộc tư vấn mẫu của ",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Linh.",
+    "role": "StaticText",
+    "name": "Hôm qua",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đang tư vấn",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "2 ngày trước",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chưa trả lời",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "3 ngày trước",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hoàn thành",
     "properties": []
   },
   {
@@ -1504,7 +1707,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 169,
+              "backendDOMNodeId": 188,
               "text": "Khách hàng"
             }
           ]
@@ -1569,7 +1772,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 172,
+              "backendDOMNodeId": 191,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1634,7 +1837,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 175,
+              "backendDOMNodeId": 194,
               "text": "Gói dịch vụ"
             }
           ]
@@ -1699,7 +1902,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 178,
+              "backendDOMNodeId": 197,
               "text": "Ngày chụp"
             }
           ]
@@ -1764,7 +1967,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 181,
+              "backendDOMNodeId": 200,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -1854,12 +2057,132 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Nguyễn Thùy Linh",
+    "name": "Tất cả ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "4 hội thoại khác",
+    "name": "5",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa trả lời ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "2",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đang tư vấn ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "1",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "17:25",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dạ em chốt lịch 14:00 ạ.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã chốt lịch",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Trần Minh Khoa",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "16:58",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Chụp chân dung CV mất bao lâu ạ?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa trả lời",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Hồ Gia Bảo · Lớp 12A3",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hôm qua",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Lớp mình chốt 24/10 nha studio.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đang tư vấn",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Lê Ngọc Hân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "2 ngày trước",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gói gia đình 4 người giá sao ạ?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chưa trả lời",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Phạm Hoàng Anh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "3 ngày trước",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Cảm ơn studio, ảnh đẹp lắm!",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hoàn thành",
     "properties": []
   },
   {
@@ -2240,6 +2563,86 @@
   {
     "role": "InlineTextBox",
     "name": "tiếp tục ở trang Lịch chụp của tôi.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "17:25",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dạ em chốt lịch 14:00 ạ.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Trần Minh Khoa",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "16:58",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Chụp chân dung CV mất ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "bao lâu ạ?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hồ Gia Bảo · Lớp 12A3",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Lớp mình chốt 24/10 nha ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "studio.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Lê Ngọc Hân",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gói gia đình 4 người giá sao ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ạ?",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phạm Hoàng Anh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cảm ơn studio, ảnh đẹp ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "lắm!",
     "properties": []
   },
   {

@@ -260,3 +260,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Tool/request: Codex. Vy asked to widen a section a little; when asked which one, chose the GS-1024 card on the right.
 - Changed: `styles.css` desktop grid from 65/35 to 63/37. At 1280 px the card measures about 432 px instead of 409 px, while the calendar measures about 736 px instead of 759 px. This keeps the full status and 16 px type. Updated `PROTOTYPE.md` and `docs/HANDOFF-CODEX.md`.
 - Check note: first read-only layout measurement failed from quoting in an inline query; reran with direct DOM traversal and measured both ratios successfully. `check_browser.py` passed 9/9 page/width runs with JavaScript off and `failures: []`, regenerating screenshots. Visually inspected `screenshots/booking-1280.png`: the wider right card still reads as a separate column and the code/status share a row. At 1100 px, measured the header wrapping naturally and `scrollWidth > clientWidth` as false. No HTML or colours changed; no new Nu or contrast result is claimed. These are assistant checks, not student review.
+
+## 30 — Studio conversation list like the prototype (08/11/2026)
+
+- Tool/request: Claude. Vy sent a screenshot of the prototype's "Khách đang chờ" panel and asked for the same on `studio.html`.
+- Changed: `studio.html` queue replaced by search field (disabled, with note), count chips, five rows (initials avatar, name, time, last message, status pill; Linh's row marked as current); `styles.css` new `.queue-*` rules, old `.contact*` rules removed. Left out of the copy on purpose: photos, the prototype's demo controls (Màn 1/2/3, Đặt lại demo) and its "Đã xác nhận" status. Full reasons in `PROTOTYPE.md` §4.
+- Checks (assistant): `check_browser.py` `failures: []` with JavaScript off; local Nu 0 errors, 0 warnings on all three pages; panel viewed at 1280 and 360 px. Text/background pairs used are already in `check_contrast.py` (white on #544f4a, #83551f and #365b3c on their backgrounds, #6d6054 on #f1e8dc).
+- Not done: public W3C screenshots and the manual Steps B, C, D for `studio.html` are still Vy's.

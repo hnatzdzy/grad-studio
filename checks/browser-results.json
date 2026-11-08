@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-08T13:15:53.395697+07:00",
+  "checkedAt": "2026-11-08T13:23:28.499763+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -727,7 +727,7 @@
         },
         {
           "level": 2,
-          "text": "Khách của studio"
+          "text": "Khách đang chờ"
         },
         {
           "level": 2,
@@ -782,14 +782,14 @@
           "height": 44
         },
         {
-          "element": "a.text-link",
-          "text": "Xem hội thoại ↓",
-          "height": 44
+          "element": "input#queue-search.",
+          "text": "",
+          "height": 48
         },
         {
-          "element": "summary.",
-          "text": "4 hội thoại khác",
-          "height": 50.390625
+          "element": "a.queue-name",
+          "text": "Nguyễn Thùy Linh",
+          "height": 44
         },
         {
           "element": "summary.",
@@ -918,7 +918,7 @@
         },
         {
           "level": 2,
-          "text": "Khách của studio"
+          "text": "Khách đang chờ"
         },
         {
           "level": 2,
@@ -973,14 +973,14 @@
           "height": 44
         },
         {
-          "element": "a.text-link",
-          "text": "Xem hội thoại ↓",
-          "height": 44
+          "element": "input#queue-search.",
+          "text": "",
+          "height": 48
         },
         {
-          "element": "summary.",
-          "text": "4 hội thoại khác",
-          "height": 50.390625
+          "element": "a.queue-name",
+          "text": "Nguyễn Thùy Linh",
+          "height": 44
         },
         {
           "element": "summary.",
@@ -1109,7 +1109,7 @@
         },
         {
           "level": 2,
-          "text": "Khách của studio"
+          "text": "Khách đang chờ"
         },
         {
           "level": 2,
@@ -1164,14 +1164,14 @@
           "height": 44
         },
         {
-          "element": "a.text-link",
-          "text": "Xem hội thoại ↓",
-          "height": 44
+          "element": "input#queue-search.",
+          "text": "",
+          "height": 48
         },
         {
-          "element": "summary.",
-          "text": "4 hội thoại khác",
-          "height": 50.390625
+          "element": "a.queue-name",
+          "text": "Nguyễn Thùy Linh",
+          "height": 44
         },
         {
           "element": "summary.",
@@ -1628,8 +1628,8 @@
   "browser": "156.0.8078.81",
   "sha256": {
     "index.html": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
-    "studio.html": "483d6f9f16ef882afe1197b7cc1ba7238454dc8c4ee9bbab140ea7f5d016c2a0",
+    "studio.html": "2cef1fa8b3a16f76ff057fa20e8c352d79000eb6f668c0c58eebf4b2ff484731",
     "booking.html": "b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858",
-    "styles.css": "f8a91ceba1c8597a422add6289b01954104ccfb9638d24b71bffe5e8c8c88d13"
+    "styles.css": "518a22f9e71c667bf6a73ebc9834e352fd8a82099afe6581055e4ff5e9f62569"
   }
 }

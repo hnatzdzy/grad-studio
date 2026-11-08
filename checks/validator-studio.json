@@ -1,8 +1,8 @@
 {
   "file": "studio.html",
-  "checkedAt": "2026-11-08T13:04:21.768667+07:00",
+  "checkedAt": "2026-11-08T13:23:16.623129+07:00",
   "method": "multipart/form-data file upload",
-  "sha256": "483d6f9f16ef882afe1197b7cc1ba7238454dc8c4ee9bbab140ea7f5d016c2a0",
+  "sha256": "2cef1fa8b3a16f76ff057fa20e8c352d79000eb6f668c0c58eebf4b2ff484731",
   "attempts": [
     {
       "endpoint": "http://127.0.0.1:8888/?out=json",

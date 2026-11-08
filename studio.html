@@ -24,23 +24,24 @@
     </div>
     <div class="admin-grid">
       <aside class="card queue stack-lg" aria-labelledby="queue-title">
-        <div class="stack"><p class="eyebrow">Hội thoại</p><h2 class="panel-heading" id="queue-title">Khách của studio</h2></div>
-        <div class="contact contact-current stack">
-          <span class="avatar" aria-hidden="true">L</span>
-          <p><strong>Nguyễn Thùy Linh</strong><br><span class="muted">Tốt nghiệp có makeup · 24/10</span></p>
-          <p class="badge badge-success">Đã chốt lịch</p>
-          <a class="text-link" href="#hoi-thoai">Xem hội thoại <span aria-hidden="true">↓</span></a>
+        <div class="stack"><p class="eyebrow">Hội thoại</p><h2 class="panel-heading" id="queue-title">Khách đang chờ</h2></div>
+        <div class="queue-search">
+          <label for="queue-search">Tìm khách hàng</label>
+          <input id="queue-search" type="search" disabled>
+          <p class="muted">Chưa tìm được trong bản mẫu.</p>
         </div>
-        <details>
-          <summary>4 hội thoại khác</summary>
-          <ul class="contact-list">
-            <li class="contact"><p><strong>Trần Minh Khoa</strong></p><p class="muted">Chụp chân dung CV mất bao lâu ạ?</p><span class="badge">Chưa trả lời</span></li>
-            <li class="contact"><p><strong>Hồ Gia Bảo · Lớp 12A3 Trường THPT Chuyên Lê Hồng Phong</strong></p><p class="muted">Lớp mình chốt 24/10 nha studio.</p><span class="badge">Đang tư vấn</span></li>
-            <li class="contact"><p><strong>Lê Ngọc Hân</strong></p><p class="muted">Gói gia đình 4 người giá sao ạ?</p><span class="badge">Chưa trả lời</span></li>
-            <li class="contact"><p><strong>Phạm Hoàng Anh</strong></p><p class="muted">Cảm ơn studio, ảnh đẹp lắm!</p><span class="badge">Hoàn thành</span></li>
-          </ul>
-        </details>
-        <p class="muted">Đang xem cuộc tư vấn mẫu của Linh.</p>
+        <ul class="queue-counts" aria-label="Số hội thoại theo trạng thái">
+          <li class="is-all">Tất cả <b>5</b></li>
+          <li>Chưa trả lời <b>2</b></li>
+          <li>Đang tư vấn <b>1</b></li>
+        </ul>
+        <ul class="queue-list">
+          <li class="queue-item is-current"><span class="queue-avatar" aria-hidden="true">L</span><div class="queue-body"><p class="queue-head"><a class="queue-name" href="#hoi-thoai" aria-current="true">Nguyễn Thùy Linh</a><time datetime="17:25">17:25</time></p><p class="queue-preview">Dạ em chốt lịch 14:00 ạ.</p><p class="queue-status is-agreed">Đã chốt lịch</p></div></li>
+          <li class="queue-item"><span class="queue-avatar" aria-hidden="true">K</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Trần Minh Khoa</strong><time datetime="16:58">16:58</time></p><p class="queue-preview">Chụp chân dung CV mất bao lâu ạ?</p><p class="queue-status is-waiting">Chưa trả lời</p></div></li>
+          <li class="queue-item"><span class="queue-avatar is-class" aria-hidden="true">12A3</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Hồ Gia Bảo · Lớp 12A3</strong><span class="queue-when">Hôm qua</span></p><p class="queue-preview">Lớp mình chốt 24/10 nha studio.</p><p class="queue-status is-advising">Đang tư vấn</p></div></li>
+          <li class="queue-item"><span class="queue-avatar" aria-hidden="true">H</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Lê Ngọc Hân</strong><span class="queue-when">2 ngày trước</span></p><p class="queue-preview">Gói gia đình 4 người giá sao ạ?</p><p class="queue-status is-waiting">Chưa trả lời</p></div></li>
+          <li class="queue-item"><span class="queue-avatar" aria-hidden="true">A</span><div class="queue-body"><p class="queue-head"><strong class="queue-name">Phạm Hoàng Anh</strong><span class="queue-when">3 ngày trước</span></p><p class="queue-preview">Cảm ơn studio, ảnh đẹp lắm!</p><p class="queue-status is-done">Hoàn thành</p></div></li>
+        </ul>
       </aside>
       <aside class="card resource-panel stack-lg" aria-labelledby="resource-title">
         <div class="stack"><p class="eyebrow">Lịch tài nguyên</p><h2 class="panel-heading" id="resource-title">Thứ Bảy, 24/10</h2><p class="muted"><time datetime="2026-10-24">Ngày 24 tháng 10 năm 2026</time></p></div>
