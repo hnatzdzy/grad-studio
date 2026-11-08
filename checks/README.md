@@ -1,4 +1,4 @@
-# Verification evidence — 05/11/2026
+# Verification evidence — latest automated rerun 08/11/2026
 
 Everything below was run by the **assistant** (Claude Code) and read by it. None of it is a manual check by a student; the team still has to do the steps in the last section before submitting.
 
@@ -20,7 +20,7 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 | Labels / alt / images | every input has a label (clicking the label focuses enabled fields); every image has alt and loads |
 | Links and form actions | every file and fragment exists; none is `#`, root-relative or external |
 | Flow | index → *Mở cuộc trò chuyện của Linh* → studio → *Tạo booking* → booking clicked for real at all three widths; the *Thanh toán cọc 30%* button is disabled and its note is visible |
-| Scripts | `document.scripts.length` is 0 |
+| Scripts | Only local `app.js`; every page and the full flow still work with JavaScript disabled |
 
 ## Contrast — `scripts/check_contrast.py`
 
@@ -44,7 +44,7 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 
 **0 errors, 0 warnings** on all three pages, from the official Nu Html Checker 26.11.3 (`vnu.jar`, run locally by the assistant, File upload through its web UI). The receipts carry the SHA-256 of each page.
 
-**Public W3C, done by Vy (a person) on 05/11/2026:** File upload at https://validator.w3.org/nu/, "Document checking completed. No errors or warnings to show." on all three pages — [index](validator-index-public.png), [studio](validator-studio-public.png), [booking](validator-booking-public.png). They were taken before the Screen 1 restyle; `index.html` and `studio.html` have changed since, so those two must be uploaded again. `booking.html` has not changed.
+**Public W3C, done by Vy (a person) on 05/11/2026:** File upload at https://validator.w3.org/nu/, "Document checking completed. No errors or warnings to show." on all three pages — [index](validator-index-public.png), [studio](validator-studio-public.png), [booking](validator-booking-public.png). These public screenshots are stale after later page revisions; Vy must upload all three final HTML files again before submitting.
 
 ## Earlier images
 

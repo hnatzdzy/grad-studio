@@ -86,59 +86,66 @@
       "pass": true
     },
     {
-      "foreground": "#79726b",
+      "foreground": "#7b746d",
       "background": "#fffdf9",
       "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.53,
+      "pass": true
+    },
+    {
+      "foreground": "#8b7149",
+      "background": "#fffdf9",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.54,
+      "pass": true
+    },
+    {
+      "foreground": "#8e6126",
+      "background": "#fffdf9",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 5.32,
+      "pass": true
+    },
+    {
+      "foreground": "#756e67",
+      "background": "#fffdf9",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "foreground": "#7b746d",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.53,
+      "pass": true
+    },
+    {
+      "foreground": "#8b7149",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.54,
+      "pass": true
+    },
+    {
+      "foreground": "#8e6126",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 5.32,
+      "pass": true
+    },
+    {
+      "foreground": "#756e67",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "foreground": "#756e67",
+      "background": "#faf6f0",
+      "use": "booking page muted text on the cream page background",
       "ratio": 4.66,
-      "pass": true
-    },
-    {
-      "foreground": "#8b7149",
-      "background": "#fffdf9",
-      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
-      "ratio": 4.54,
-      "pass": true
-    },
-    {
-      "foreground": "#8e6126",
-      "background": "#fffdf9",
-      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
-      "ratio": 5.32,
-      "pass": true
-    },
-    {
-      "foreground": "#756e67",
-      "background": "#fffdf9",
-      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
-      "ratio": 4.94,
-      "pass": true
-    },
-    {
-      "foreground": "#79726b",
-      "background": "#fffdfa",
-      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
-      "ratio": 4.67,
-      "pass": true
-    },
-    {
-      "foreground": "#8b7149",
-      "background": "#fffdfa",
-      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
-      "ratio": 4.54,
-      "pass": true
-    },
-    {
-      "foreground": "#8e6126",
-      "background": "#fffdfa",
-      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
-      "ratio": 5.32,
-      "pass": true
-    },
-    {
-      "foreground": "#756e67",
-      "background": "#fffdfa",
-      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
-      "ratio": 4.94,
       "pass": true
     },
     {

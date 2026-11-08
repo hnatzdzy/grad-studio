@@ -48,7 +48,7 @@ Recent work (see `git log`): hover effects and faces grid like the PA#1 prototyp
 
 ### Booking colour decision (important)
 
-Prototype icons, borders, connectors, top bar and caramel `#8e6126` are copied exactly. The prototype's muted greys (espresso 35–55%: 2.12–3.64:1) and gold text `#c9a46a` (2.30:1) **fail 4.5:1**, so text uses `--bk-muted #79726b` (4.66:1) and `--bk-gold-text #8b7149` (4.54:1), the prototype colours darkened only as far as 4.5:1 allows. Vy asked several times for the exact prototype colours; the answer was given with the numbers. **Do not switch to the prototype greys unless Vy explicitly accepts the deduction risk**, and then log it in `AI-LOG.md`.
+Prototype icons, borders, connectors, top bar and caramel `#8e6126` are copied exactly. The prototype's muted greys (espresso 35–55%: 2.12–3.64:1) and gold text `#c9a46a` (2.30:1) **fail 4.5:1**. After Vy's 08/11 request to fade 09:00 and the unselected weekdays further, text inside the white calendar card uses `--bk-muted-soft #7b746d` (4.53:1, the lightest tested passing solid colour); muted text on the cream page background uses `--bk-muted #756e67` (4.66:1); gold text remains `--bk-gold-text #8b7149` (4.54:1). **Do not switch to the prototype greys unless Vy explicitly accepts the deduction risk**, and then log it in `AI-LOG.md`.
 
 ### Latest fix, 2026-11-08
 

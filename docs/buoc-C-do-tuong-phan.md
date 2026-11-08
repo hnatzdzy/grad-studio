@@ -25,7 +25,8 @@
 | #ffffff | #83551f | 6,39 | nút chính |
 | #ffffff | #744d1b | 7,45 | nút chính khi hover |
 | #ffffff | #2b2118 | 15,75 | ngày được chọn, bước đang ở |
-| #79726b | #fffdf9 | 4,66 | booking: chữ mờ |
+| #7b746d | #fffdf9 | 4,53 | booking: chữ mờ nhất trên thẻ (thứ/ngày chưa chọn, mốc 09:00) |
+| #756e67 | #faf6f0 | 4,68 | booking: chữ phụ trên nền trang kem |
 | #756e67 | #fffdf9 | 4,94 | booking: câu dẫn |
 | #8b7149 | #fffdf9 | 4,54 | booking: chữ vàng |
 | #8e6126 | #fffdf9 | 5,32 | booking: caramel (giờ, tiền cọc) |

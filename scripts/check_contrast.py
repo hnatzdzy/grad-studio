@@ -20,8 +20,9 @@ for bg in ['#faf6f0','#fffdfa','#f1e8dc']:
     for fg in ['#2b2118','#6d6054','#83551f','#744d1b']:
         pairs.append((fg,bg,'body, labels, links, or disabled controls'))
 for bg in ['#fffdf9','#fffdfa']:
-    for fg in ['#79726b','#8b7149','#8e6126','#756e67']:
+    for fg in ['#7b746d','#8b7149','#8e6126','#756e67']:
         pairs.append((fg,bg,'booking page text (prototype colour, lightened only as far as 4.5:1 allows)'))
+pairs.append(('#756e67','#faf6f0','booking page muted text on the cream page background'))
 pairs.append(('#8e6126','#f4ece3','booking page shoot icon on its tinted circle'))
 pairs += [('#ffffff','#83551f','primary button and sent message'),('#ffffff','#744d1b','hovered primary button'),('#c9a46a','#2b2118','hero gold on espresso'),('#365b3c','#e9efdf','success notice'),('#963c2c','#faeee8','conflict notice'),('#ffffff','#2b2118','selected day and flow step'),('#ffffff','#403121','hero secondary button hover'),('#ffffff','#544f4a','hero white text, conservative bound'),('#e6bc7c','#544f4a','hero gold text, conservative bound')]
 result = {'method':'WCAG sRGB luminance contrast, threshold 4.5:1 for every solid palette pair. Text over the photo hero is measured separately from real rendered pixels by scripts/check_hero_contrast.py (checks/hero-contrast.json); the two hero rows below are an older conservative bound kept for reference.', 'pairs':[{'foreground':f,'background':b,'use':u,'ratio':ratio(f,b),'pass':ratio(f,b)>=4.5} for f,b,u in pairs]}

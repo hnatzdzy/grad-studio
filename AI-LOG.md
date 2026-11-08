@@ -210,3 +210,13 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: every muted text is now espresso at the lowest alpha that passes (63%, #79726b), the caramel is the prototype's exact #8e6126 (it replaced our #83551f on this page), gold text is #8b7149 (the prototype's gold darkened until it passes); the make-up icon, the × icon, borders, connectors, the top bar and the dot use the prototype's exact colours because they are not text. `scripts/check_contrast.py` now also checks these text colours.
 - Not changed: text stays 16 px or more (rubric and Vy's earlier decision).
 - Checks (assistant): palette contrast (all pairs pass), browser run with JavaScript off, local Nu 0/0; looked at the 1280 px screenshot.
+
+
+## 23 — Fade the rejected 09:00 slot and unselected weekdays (08/11/2026)
+
+- Tool/request: Codex. Vy pointed at the Screen 3 calendar and asked to make the crossed-out 09:00 block and the unselected weekday/date labels more faded, while checking `docs/HANDOFF-CODEX.md` before every change.
+- Read before editing: `docs/HANDOFF-CODEX.md`, `AGENTS.md`, both assignment PDFs, `brief.md`, `PROTOTYPE.md`, `AI-LOG.md`, the PA#1/prototype references and the contrast guide. The handoff keeps text at least 16 px and contrast at least 4.5:1, so the prototype's 35–55% greys still cannot be copied.
+- Changed: `styles.css` now uses `#7b746d` for unselected weekdays/dates and all text in the rejected 09:00 event, the lightest tested solid colour that still passes on the white calendar card (4.53:1). The 09:00 event title drops from medium to regular weight so that the whole rejected event recedes. Muted text outside the card uses `#756e67`, because the former `#79726b` only measured 4.40:1 on the cream page background.
+- Changed evidence/docs: added both actual background pairs to `scripts/check_contrast.py`, updated `docs/buoc-C-do-tuong-phan.md` and the Screen 3 difference in `PROTOTYPE.md`.
+- Rejected: lowering opacity or copying the prototype's lighter greys; they would violate the rubric's 4.5:1 body-text contrast rule.
+- Checks (assistant): `check_browser.py` passed 9/9 runs with JavaScript off and `failures: []`; `check_contrast.py` passed every palette pair (new faint text 4.53:1); local Nu returned 0 errors and 0 warnings on all three HTML files. `check_hero_contrast.py` checked 34 rendered hero text elements with no failure; `check_enhancement.py` passed the polaroid drop/drag and sideways-scroll checks at all three widths. Regenerated and visually inspected `screenshots/booking-360.png`, `booking-768.png` and `booking-1280.png`; the rejected 09:00 event and unselected days recede while T7/24 remains prominent. These are assistant checks, not student review.
