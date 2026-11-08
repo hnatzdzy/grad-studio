@@ -201,3 +201,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: the active payment button and the working "Xem đường đi" link (Fix these: no demo, nothing that leads nowhere), the prototype's very light greys (contrast 4.5:1).
 - Mistake caught: the first script run failed at the shell because of a heredoc, and the new SVG icons were flagged for default `overflow: hidden` by `check_browser.py`; fixed with `overflow: visible`.
 - Checks (assistant): browser run with JavaScript off at 360, 768 and 1280, local Nu 0/0, palette contrast; looked at 1280 and 360 px screenshots.
+
+
+## 22 — Booking colours as close to the prototype as the rubric allows (08/11/2026)
+
+- Tool: Claude Code (Claude Sonnet 5.5). Vy: colours and type on the timeline are not the same as the prototype, "đâu vi phạm đâu mà không sửa được".
+- Measured (assistant, WCAG on the card #fffdf9): the prototype's muted greys are espresso at 35%, 40%, 45%, 55% = 2.12, 2.41, 2.74, 3.64:1 and its gold text #c9a46a is 2.30:1; its caramel #8e6126 is 5.32:1. The rubric (criterion 4) asks that body text and buttons pass 4.5:1 in the DevTools colour picker and names "a grey that fails contrast" as a deduction.
+- Changed: every muted text is now espresso at the lowest alpha that passes (63%, #79726b), the caramel is the prototype's exact #8e6126 (it replaced our #83551f on this page), gold text is #8b7149 (the prototype's gold darkened until it passes); the make-up icon, the × icon, borders, connectors, the top bar and the dot use the prototype's exact colours because they are not text. `scripts/check_contrast.py` now also checks these text colours.
+- Not changed: text stays 16 px or more (rubric and Vy's earlier decision).
+- Checks (assistant): palette contrast (all pairs pass), browser run with JavaScript off, local Nu 0/0; looked at the 1280 px screenshot.

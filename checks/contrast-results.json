@@ -86,6 +86,69 @@
       "pass": true
     },
     {
+      "foreground": "#79726b",
+      "background": "#fffdf9",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.66,
+      "pass": true
+    },
+    {
+      "foreground": "#8b7149",
+      "background": "#fffdf9",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.54,
+      "pass": true
+    },
+    {
+      "foreground": "#8e6126",
+      "background": "#fffdf9",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 5.32,
+      "pass": true
+    },
+    {
+      "foreground": "#756e67",
+      "background": "#fffdf9",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "foreground": "#79726b",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.67,
+      "pass": true
+    },
+    {
+      "foreground": "#8b7149",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.54,
+      "pass": true
+    },
+    {
+      "foreground": "#8e6126",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 5.32,
+      "pass": true
+    },
+    {
+      "foreground": "#756e67",
+      "background": "#fffdfa",
+      "use": "booking page text (prototype colour, lightened only as far as 4.5:1 allows)",
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "foreground": "#8e6126",
+      "background": "#f4ece3",
+      "use": "booking page shoot icon on its tinted circle",
+      "ratio": 4.62,
+      "pass": true
+    },
+    {
       "foreground": "#ffffff",
       "background": "#83551f",
       "use": "primary button and sent message",
