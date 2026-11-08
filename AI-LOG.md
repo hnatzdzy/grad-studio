@@ -183,3 +183,11 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Not changed, for Vy to decide: the tab label. The brief's status name is "Chờ cọc 30%", so "Chờ cọc" alone would break the status-name rule. Recorded as a decision in PROTOTYPE.md §4.
 - Not changed: body text is still 16 px (Vy's decision on 05/11); the prototype uses 13–15 px there, which is the reason the page looks bigger.
 - Checks (assistant): browser run with JavaScript off, local Nu, palette contrast (see checks/).
+
+
+## 20 — Booking calendar and tabs: muted until selected (08/11/2026)
+
+- Tool: Claude Code (Claude Sonnet 5.5). Vy sent our calendar and tabs beside the prototype's: in the prototype the days and tabs are faded and only the selected one is dark; the writing style also differed.
+- Changed: unselected week days and weekday names and unselected tabs use a lighter brown (#7a6d60, 4.66:1 on the page, 4.94:1 on the card, still above 4.5:1); the selected day stays dark with a gold dot; numbers in the calendar heading, the week and the timeline times use lining figures like the prototype (they were old-style); "Tuần 43" is upper case with wide letter spacing.
+- Not changed: text stays 16 px or more (Vy's decision), so it is still larger than the prototype's 11–14 px.
+- Checks (assistant): browser run with JavaScript off, palette contrast, local Nu 0/0 on all three pages; looked at a 1280 px screenshot.

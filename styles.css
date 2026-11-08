@@ -304,12 +304,19 @@ details > summary + * { margin-top: var(--space-3); }
 .appointment-grid { display: grid; gap: var(--space-6); align-items: start; }
 .booking-status { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0 0 var(--space-4); margin: 0 0 var(--space-6); list-style: none; border-bottom: 1px solid var(--line); }
 .booking-status li { padding: var(--space-2) var(--space-3); }
-.booking-status .selected { border-bottom: 2px solid var(--brand); color: var(--brand-dark); font-weight: 600; }
+.booking-status li { color: #7a6d60; }
+.booking-status .selected { border-bottom: 2px solid var(--brand); color: var(--ink); font-weight: 600; }
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); padding: 0; margin: var(--space-6) 0; list-style: none; text-align: center; }
 .week li { padding: var(--space-2) 0; border-radius: .5rem; }
-.week span { display: block; }
-.week strong { font: 1.5rem var(--serif); }
-.week .selected { background: var(--ink); color: #fff; }
+.week span { display: block; color: #7a6d60; letter-spacing: .08em; }
+.week strong { font: 1.5rem var(--serif); color: #7a6d60; font-variant-numeric: lining-nums; }
+.week .selected { background: var(--ink); color: #fff; position: relative; }
+.week .selected span, .week .selected strong { color: #fff; }
+.week .selected::after { content: ""; position: absolute; bottom: var(--space-1); left: 50%; width: .3125rem; height: .3125rem; margin-left: -.15625rem; border-radius: 50%; background: var(--gold); }
+.week li { font-weight: 400; }
+.week .selected strong { font-weight: 500; }
+#calendar-title, .timeline h3 { font-variant-numeric: lining-nums; }
+.calendar-meta { color: #7a6d60; letter-spacing: .15em; text-transform: uppercase; }
 .timeline { list-style: none; padding: 0; margin: var(--space-6) 0 0; }
 .timeline li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: var(--space-3); padding-bottom: var(--space-8); }
 .timeline-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--brand); color: var(--brand); background: var(--paper); }
