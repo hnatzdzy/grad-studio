@@ -54,7 +54,7 @@ Prototype icon shapes, borders, connectors, top bar and caramel `#8e6126` are co
 
 Times and day numbers on the booking calendar are 24 px lining figures (the `font:` shorthand resets `font-variant-numeric`, so it is set again after the shorthand in `.booking-week strong` and `.booking-time`). Vy was comparing numbers' font against the prototype; the last screenshot looked right, but Vy has not confirmed. Vy may still point at: weekday names and "TUẦN 43" (ours are 16 px, prototype 11–12 px; kept per Vy's 16 px rule), price card figures (Be Vietnam Pro, not compared yet).
 
-Vy corrected the previous card-width change: restore the desktop 65/35 fluid grid and keep the full status `Đã thống nhất lịch · Chờ cọc 30%`. Compact the code/status lettering and pill spacing while keeping both at 16 px. At 1280 px they share a row; at narrower widths they may wrap without clipping. Recheck at 360/768/1280 px.
+Vy corrected the previous large card-width change, then asked to widen the GS-1024 card slightly: desktop now uses a fluid 63/37 grid (about 23 px more for the card at 1280 px, measured in Chrome). Keep the full status `Đã thống nhất lịch · Chờ cọc 30%` and both texts at 16 px. At 1280 px they share a row; at narrower widths they may wrap without clipping. Recheck at 360/768/1280 px.
 
 ## 5. What Vy still has to do by hand (do not do these for Vy; do not fake them)
 

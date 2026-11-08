@@ -493,7 +493,7 @@ details > summary + * { margin-top: var(--space-3); }
   .booking-calendar { padding-inline: var(--space-8); }
 }
 @media (min-width: 68.75rem) {
-  .booking-grid { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); gap: var(--space-8); }
+  .booking-grid { grid-template-columns: minmax(0, 63fr) minmax(0, 37fr); gap: var(--space-8); }
 }
 .booking-main svg { overflow: visible; }
 .booking-map-text > div:first-child { flex: 1 1 12rem; }

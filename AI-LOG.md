@@ -254,3 +254,9 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: lowering text opacity below 4.5:1; this would conflict with the rubric and Vy's existing 16 px/contrast decision.
 - Checks (assistant): `check_browser.py` passed 9/9 page/width runs with JavaScript off and `failures: []`; `check_contrast.py` produced 31 palette pairs with 0 failures. Regenerated the three booking screenshots and visually inspected `booking-1280.png`: the rejected-event title and decorations recede, while text stays legible. No HTML changed, so no new Nu result is claimed. These are assistant checks, not student review.
 - Student decision: Vy chose “Giữ chuẩn 4.5:1 (khuyên dùng)” when asked whether to make the 09:00 text lighter than the required contrast. No below-threshold text colour was introduced.
+
+## 29 — Widen the GS-1024 card slightly (08/11/2026)
+
+- Tool/request: Codex. Vy asked to widen a section a little; when asked which one, chose the GS-1024 card on the right.
+- Changed: `styles.css` desktop grid from 65/35 to 63/37. At 1280 px the card measures about 432 px instead of 409 px, while the calendar measures about 736 px instead of 759 px. This keeps the full status and 16 px type. Updated `PROTOTYPE.md` and `docs/HANDOFF-CODEX.md`.
+- Check note: first read-only layout measurement failed from quoting in an inline query; reran with direct DOM traversal and measured both ratios successfully. `check_browser.py` passed 9/9 page/width runs with JavaScript off and `failures: []`, regenerating screenshots. Visually inspected `screenshots/booking-1280.png`: the wider right card still reads as a separate column and the code/status share a row. At 1100 px, measured the header wrapping naturally and `scrollWidth > clientWidth` as false. No HTML or colours changed; no new Nu or contrast result is claimed. These are assistant checks, not student review.
