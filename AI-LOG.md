@@ -232,3 +232,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Tool/request: Codex. Vy compared two images of the rejected 09:00 event and asked to make the text bold, then fade the event like the second image.
 - Changed: `styles.css` makes “Giờ bạn yêu cầu ban đầu” semibold and lightens the × icon and 09:00 strikethrough. The 09:00 text stays at `#7b746d` on the white card (4.53:1), since lowering its opacity would fail the rubric's 4.5:1 requirement. Updated `PROTOTYPE.md` and `docs/HANDOFF-CODEX.md` to record that difference.
 - Checks (assistant): `check_browser.py` passed all 9 runs with JavaScript off and `failures: []`; `check_contrast.py` passed all measured palette pairs, with the rejected event's text at 4.53:1. Regenerated the three `screenshots/booking-*.png` files and visually inspected the 1280 px image. Only CSS and docs changed, so no new HTML validator result is claimed. This is an assistant check, not student review.
+
+## 26 — Booking code and status on one desktop row (08/11/2026)
+
+- Tool/request: Codex. Vy compared the booking card with the prototype and asked whether GS-1024 and its status could share one row without breaking the handoff's text-size rule.
+- Measurement before: at 1280 px the card header had about 359 px of inner space, while the code (94 px), status (297 px) and gap (12 px) needed about 403 px. At 1100 px the header was narrower still.
+- Changed: `styles.css` gives the desktop booking card 45% of the fluid grid and reduces only the status pill's horizontal padding and header gap from 12 to 8 px. Text remains 16 px or larger; the full status name remains unchanged. At 360 px the header wraps naturally.
+- Check (assistant): in Chrome with JavaScript off, measured code/status on the same row at 768, 1100, 1280 and 1440 px; at 360 px they wrap without clipping. `check_browser.py` passed all 9 page/width runs with `failures: []` and regenerated screenshots. Visually inspected `screenshots/booking-1280.png` and `screenshots/booking-360.png`. No HTML changed; no new validator result is claimed. No student check is claimed.
