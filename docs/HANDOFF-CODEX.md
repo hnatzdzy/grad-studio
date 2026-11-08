@@ -42,13 +42,13 @@ Status names: conversations Chưa trả lời / Đang tư vấn / Đã chốt l�
 
 ## 4. Where the work stands
 
-All checks passed at the latest commits (`faa6341` is the latest): browser check with JS off (`scripts/check_browser.py`), local Nu validator 0 errors / 0 warnings on all 3 pages, palette contrast (`scripts/check_contrast.py`), JS-on enhancement check (`scripts/check_enhancement.py`).
+At the 08/11 calendar clarification, the browser check with JS off (`scripts/check_browser.py`) passed at 360/768/1280 and palette contrast (`scripts/check_contrast.py`) passed. The local Nu validator previously returned 0 errors / 0 warnings on all three unchanged HTML pages; the JS-on enhancement check passed before this CSS-only clarification.
 
 Recent work (see `git log`): hover effects and faces grid like the PA#1 prototype; round collapsed chat bubble; falling and draggable polaroids (`app.js`); prototype-style footer; booking page rebuilt to look like the PA#1 prototype, deviating only where "Fix these" or contrast requires. Vy's standing wish: **make pages look like the PA#1 prototype exactly, except where Fix these (or the 4.5:1 rule) requires otherwise, and tell Vy every deviation.** Every deviation goes into `PROTOTYPE.md` §4.
 
 ### Booking colour decision (important)
 
-Prototype icons, borders, connectors, top bar and caramel `#8e6126` are copied exactly. The prototype's muted greys (espresso 35–55%: 2.12–3.64:1) and gold text `#c9a46a` (2.30:1) **fail 4.5:1**. After Vy's 08/11 request to fade 09:00 and the unselected weekdays further, text inside the white calendar card uses `--bk-muted-soft #7b746d` (4.53:1, the lightest tested passing solid colour); muted text on the cream page background uses `--bk-muted #756e67` (4.66:1); gold text remains `--bk-gold-text #8b7149` (4.54:1). **Do not switch to the prototype greys unless Vy explicitly accepts the deduction risk**, and then log it in `AI-LOG.md`.
+Prototype icons, borders, connectors, top bar and caramel `#8e6126` are copied exactly. The prototype's muted greys (espresso 35–55%: 2.12–3.64:1) and gold text `#c9a46a` (2.30:1) **fail 4.5:1**. After Vy's 08/11 clarification, weekday labels inside the white calendar card and the rejected 09:00 event use `--bk-muted-soft #7b746d` (4.53:1); unselected date numbers use caramel `#8e6126` (5.32:1) so the numbers remain distinct. Muted text on the cream page background uses `--bk-muted #756e67` (4.66:1); gold text remains `--bk-gold-text #8b7149` (4.54:1). **Do not switch to the prototype greys unless Vy explicitly accepts the deduction risk**, and then log it in `AI-LOG.md`.
 
 ### Latest fix, 2026-11-08
 

@@ -428,7 +428,7 @@ details > summary + * { margin-top: var(--space-3); }
 .booking-week li { display: flex; flex-direction: column; align-items: center; padding-block: var(--space-2); border-radius: .5rem; }
 .booking-week li::after { content: ""; width: .25rem; height: .25rem; margin-top: var(--space-1); border-radius: 50%; background: transparent; }
 .booking-week span { color: var(--bk-muted-soft); letter-spacing: .025em; }
-.booking-week strong { margin-top: var(--space-1); color: var(--bk-muted-soft); font: 1.5rem/1.2 var(--serif); font-variant-numeric: lining-nums proportional-nums; }
+.booking-week strong { margin-top: var(--space-1); color: var(--bk-caramel); font: 1.5rem/1.2 var(--serif); font-variant-numeric: lining-nums proportional-nums; }
 .booking-week .is-selected { background: var(--ink); }
 .booking-week .is-selected::after { background: var(--gold); }
 .booking-week .is-selected span { color: rgb(250 246 240 / 70%); }
