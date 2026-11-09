@@ -70,7 +70,8 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; }
+/* Playfair Display draws old-style figures by default; every page uses lining figures (a `font:` shorthand resets this, so rules that set `font:` with digits repeat it). */
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; font-variant-numeric: lining-nums proportional-nums; }
 img { display: block; max-width: 100%; height: auto; }
 input, select, textarea, button { font: inherit; }
 button, input, select, textarea { max-width: 100%; }
@@ -189,7 +190,7 @@ section, aside, article, nav, form, .grid > *, .appointment-grid > * { min-width
 .service-media img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: .5rem; }
 .service-badge { position: absolute; top: var(--space-4); left: var(--space-4); padding: var(--space-1) var(--space-3); border-radius: 2rem; background: var(--brand); color: #fff; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .service-copy { display: flex; flex: 1; flex-direction: column; padding: var(--space-6) var(--space-3) var(--space-4); }
-.service-no { display: flex; align-items: center; gap: var(--space-4); color: var(--brand); font: italic 1rem var(--serif); }
+.service-no { display: flex; align-items: center; gap: var(--space-4); color: var(--brand); font: italic 1rem var(--serif); font-variant-numeric: lining-nums proportional-nums; }
 .service-no::after { content: ""; flex: 1; height: 1px; background: rgb(43 33 24 / 10%); }
 .service-copy h3 { margin-top: var(--space-3); font-size: 1.875rem; line-height: 1.2; }
 .service-copy .muted { margin-top: var(--space-2); }
@@ -204,7 +205,7 @@ section, aside, article, nav, form, .grid > *, .appointment-grid > * { min-width
 .process-list li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .process-icon { overflow: visible; fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .process-list { --step-size: 3.25rem; }
-.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: var(--step-size); height: var(--step-size); margin-top: var(--space-6); border: 1px solid var(--brand); border-radius: 50%; background: var(--brand); color: #fff; font: 1.125rem var(--serif); }
+.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: var(--step-size); height: var(--step-size); margin-top: var(--space-6); border: 1px solid var(--brand); border-radius: 50%; background: var(--brand); color: #fff; font: 1.125rem var(--serif); font-variant-numeric: lining-nums proportional-nums; }
 .process-list h3 { margin-top: var(--space-8); font-size: 1.5rem; }
 .process-list p { max-width: 15rem; margin-top: var(--space-3); }
 .yearbook-section { background: var(--sand); }
@@ -396,7 +397,7 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
 @media (min-width: 68.75rem) { .footer-cols { grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: var(--space-12); } }
 
 /* booking.html: laid out like the prototype's "Lịch chụp của tôi" (sizes at least 16 px, see PROTOTYPE.md) */
-.booking-main { --bk-muted: #756e67; --bk-muted-soft: #7b746d; --bk-gold-text: #8b7149; --bk-caramel: #8e6126; padding-block: var(--space-8) var(--space-12); font-variant-numeric: lining-nums proportional-nums; }
+.booking-main { --bk-muted: #756e67; --bk-muted-soft: #7b746d; --bk-gold-text: #8b7149; --bk-caramel: #8e6126; padding-block: var(--space-8) var(--space-12); }
 .booking-main h1 { font-size: 2.125rem; line-height: 1.1; letter-spacing: -.01em; }
 .booking-lead { max-width: 32.5rem; margin-top: var(--space-2); color: #756e67; }
 .booking-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-4) 0 0; padding: 0; list-style: none; border-bottom: 1px solid rgb(43 33 24 / 10%); }
