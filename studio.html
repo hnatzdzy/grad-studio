@@ -21,10 +21,10 @@
     <aside class="studio-queue" aria-labelledby="queue-title">
       <div class="studio-head"><p class="eyebrow">Hội thoại</p><h2 class="studio-title" id="queue-title">Khách đang chờ</h2></div>
       <div class="queue-search">
+        <label for="queue-search">Tìm khách hàng</label>
         <div class="queue-search-box">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" focusable="false" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-          <label for="queue-search">Tìm khách hàng…</label>
-          <input id="queue-search" type="search" disabled>
+          <input id="queue-search" type="search" readonly>
         </div>
         <p class="studio-note">Chưa tìm được trong bản mẫu.</p>
       </div>
@@ -71,9 +71,9 @@
           <div class="field"><label for="customer">Khách hàng</label><input id="customer" type="text" value="Nguyễn Thùy Linh" readonly></div>
           <div class="field"><label for="session-type">Loại buổi chụp</label><input id="session-type" type="text" value="Tốt nghiệp cá nhân" readonly></div>
           <div class="field field-wide"><label for="package">Gói</label><textarea id="package" rows="2" readonly>Gói Tốt nghiệp Premium · 2 giờ · 30 ảnh chỉnh</textarea></div>
-          <div class="field"><label for="shoot-date">Ngày chụp</label><input id="shoot-date" type="text" value="24/10/2026 (Thứ Bảy)" readonly></div>
+          <div class="field"><label for="shoot-date">Ngày chụp</label><input id="shoot-date" type="text" value="T7, 24/10/2026" readonly></div>
           <div class="field"><label for="shoot-time">Giờ bắt đầu chụp</label><input id="shoot-time" type="text" value="14:00" readonly><p class="field-ok">Đủ thợ chụp, thợ makeup và phòng</p></div>
-          <div class="field field-wide"><label class="check-label" for="extra-makeup"><input id="extra-makeup" type="checkbox" checked disabled>Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai</label></div>
+          <div class="field field-wide"><p class="field-label">Dịch vụ thêm</p><p class="field-value">Makeup: đã chọn · 13:00–14:00 với Mai (60 phút trước giờ chụp)</p></div>
           <div class="field"><label for="price">Giá chốt</label><input id="price" type="text" value="1.800.000đ" readonly></div>
           <div class="field"><p class="field-label" id="assign-label">Phân công dự kiến</p><ul class="assign-chips" aria-labelledby="assign-label"><li>Makeup · Mai</li><li>Thợ chụp · Tuấn</li><li>Phòng B</li></ul></div>
         </div>
@@ -94,11 +94,11 @@
       <figure class="resource-chart" aria-label="Lịch tài nguyên ngày 24/10 từ 08:00 đến 18:00">
         <div class="chart-axis" aria-hidden="true"><span>08h</span><span>10h</span><span>12h</span><span>14h</span><span>16h</span><span>18h</span></div>
         <ol class="chart-rows">
-          <li class="chart-row"><p class="chart-label">Makeup · Mai</p><ul class="chart-track"><li class="chart-bar chart-busy c-1-3">Kỷ yếu<span class="sr-only"> 08:00–09:00</span></li><li class="chart-bar chart-busy c-5-9">Tốt nghiệp<span class="sr-only"> 10:00–12:00</span></li><li class="chart-bar chart-clash c-3-5"><span class="sr-only">Yêu cầu 09:00–10:00 của Linh trùng lịch</span></li><li class="chart-bar chart-rest c-9-11"><span class="sr-only">Nghỉ 12:00–13:00</span></li><li class="chart-bar chart-pending c-11-13"><span class="sr-only">Linh, makeup 13:00–14:00</span></li></ul></li>
-          <li class="chart-row"><p class="chart-label">Thợ chụp · Tuấn</p><ul class="chart-track"><li class="chart-bar chart-rest c-9-11"><span class="sr-only">Nghỉ 12:00–13:00</span></li><li class="chart-bar chart-pending c-13-17">Linh<span class="sr-only"> chụp 14:00–16:00</span></li><li class="chart-bar chart-busy c-19-21"><span class="sr-only"> Đã đặt lịch 17:00–18:00</span></li></ul></li>
-          <li class="chart-row"><p class="chart-label">Thợ chụp · Hà</p><ul class="chart-track"><li class="chart-bar chart-busy c-3-8">Gia đình<span class="sr-only"> 09:00–11:30</span></li><li class="chart-bar chart-rest c-9-11"><span class="sr-only">Nghỉ 12:00–13:00</span></li><li class="chart-bar chart-busy c-13-17">Cặp đôi<span class="sr-only"> 14:00–16:00</span></li></ul></li>
-          <li class="chart-row"><p class="chart-label">Phòng A</p><ul class="chart-track"><li class="chart-bar chart-busy c-3-8">Gia đình<span class="sr-only"> 09:00–11:30</span></li><li class="chart-bar chart-rest c-9-11"><span class="sr-only">Nghỉ 12:00–13:00</span></li><li class="chart-bar chart-busy c-13-17">Cặp đôi<span class="sr-only"> 14:00–16:00</span></li></ul></li>
-          <li class="chart-row"><p class="chart-label">Phòng B</p><ul class="chart-track"><li class="chart-bar chart-rest c-9-11"><span class="sr-only">Nghỉ 12:00–13:00</span></li><li class="chart-bar chart-pending c-13-17">Linh<span class="sr-only"> chụp 14:00–16:00</span></li></ul></li>
+          <li class="chart-row"><p class="chart-label">Makeup · Mai</p><ul class="chart-track"><li class="chart-bar chart-busy c-1-3"><span class="bar-name">Kỷ yếu</span><span class="bar-time"> 08:00–09:00 · Đã đặt lịch</span></li><li class="chart-bar chart-clash c-3-5"><span class="bar-time">09:00–10:00 · Trùng lịch: yêu cầu ban đầu của Linh</span></li><li class="chart-bar chart-busy c-5-9"><span class="bar-name">Tốt nghiệp</span><span class="bar-time"> 10:00–12:00 · Đã đặt lịch</span></li><li class="chart-bar chart-rest c-9-11"><span class="bar-time">12:00–13:00 · Nghỉ</span></li><li class="chart-bar chart-pending c-11-13"><span class="bar-name">Linh</span><span class="bar-time"> 13:00–14:00 · makeup · Chờ cọc 30%</span></li></ul></li>
+          <li class="chart-row"><p class="chart-label">Thợ chụp · Tuấn</p><ul class="chart-track"><li class="chart-bar chart-rest c-9-11"><span class="bar-time">12:00–13:00 · Nghỉ</span></li><li class="chart-bar chart-pending c-13-17"><span class="bar-name">Linh</span><span class="bar-time"> 14:00–16:00 · chụp · Chờ cọc 30%</span></li><li class="chart-bar chart-busy c-19-21"><span class="bar-name">CV</span><span class="bar-time"> 17:00–18:00 · chân dung · Đã đặt lịch</span></li></ul></li>
+          <li class="chart-row"><p class="chart-label">Thợ chụp · Hà</p><ul class="chart-track"><li class="chart-bar chart-busy c-3-8"><span class="bar-name">Gia đình</span><span class="bar-time"> 09:00–11:30 · Đã đặt lịch</span></li><li class="chart-bar chart-rest c-9-11"><span class="bar-time">12:00–13:00 · Nghỉ</span></li><li class="chart-bar chart-busy c-13-17"><span class="bar-name">Cặp đôi</span><span class="bar-time"> 14:00–16:00 · Đã đặt lịch</span></li></ul></li>
+          <li class="chart-row"><p class="chart-label">Phòng A</p><ul class="chart-track"><li class="chart-bar chart-busy c-3-8"><span class="bar-name">Gia đình</span><span class="bar-time"> 09:00–11:30 · Đã đặt lịch</span></li><li class="chart-bar chart-rest c-9-11"><span class="bar-time">12:00–13:00 · Nghỉ</span></li><li class="chart-bar chart-busy c-13-17"><span class="bar-name">Cặp đôi</span><span class="bar-time"> 14:00–16:00 · Đã đặt lịch</span></li></ul></li>
+          <li class="chart-row"><p class="chart-label">Phòng B</p><ul class="chart-track"><li class="chart-bar chart-rest c-9-11"><span class="bar-time">12:00–13:00 · Nghỉ</span></li><li class="chart-bar chart-pending c-13-17"><span class="bar-name">Linh</span><span class="bar-time"> 14:00–16:00 · chụp · Chờ cọc 30%</span></li></ul></li>
         </ol>
       </figure>
       <div class="alert alert-clash"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M10 3l8 14H2L10 3zM10 8v4M10 14.5v.01"/></svg><div><p><strong>Trùng lịch tài nguyên: 09:00 không thực hiện được</strong></p><p>Mai (makeup) bận 08:00–12:00 nên yêu cầu ban đầu lúc 09:00 bị trùng. Studio đề xuất 14:00 và Linh đã đồng ý.</p></div></div>
