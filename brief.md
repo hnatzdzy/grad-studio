@@ -21,6 +21,10 @@ m đọc trong folder PA1-gradstudio nhen. Cái này t có sửa lại sau nhữ
 - `PA2-rubric-responsive-prototype.pdf`: read in full before implementation; contains all seven scoring criteria and the required checks.
 - Existing `PROPOSAL.md`, `prototype/` and `reference/`: read and visually inspected. Baseline Git commit: `7a0ec9a`. The user says these include revisions following lecturer feedback; the exact original submission is not independently verified.
 
+## AGENTS.md — given to Codex automatically at the start of every session
+
+Codex loads the repository's `AGENTS.md` into each new session as instructions. Its own session logs (`~/.codex/sessions`, project folder `D:\Nam4\Web\Homework\PA1-gradstudio`) show this: the sessions started on 04/11/2026 15:29 and 08/11/2026 12:29 (Asia/Ho_Chi_Minh) open with "# AGENTS.md instructions for D:\Nam4\Web\Homework\PA1-gradstudio" followed by the text of the file. The verbatim text the assistant received is therefore `AGENTS.md` as committed at that time (`e5ff5e9` on 04/11; `8c63184` and `62524c7` on 05/11; `08c5b7f` on 08/11): the stack (static HTML, one plain CSS file), the spacing scale, mobile first and the breakpoints, no fixed widths, no framework or new dependency, the semantic rules, relative links, the "Fix these" rules and how done is checked. Claude Code does not load `AGENTS.md` by itself; in Claude Code sessions the assistant read it when it opened the file.
+
 ## Assistant decisions stated before implementation (not user quotations)
 
 Use the current corrected PA#1, plain CSS, spacing 4/8/12/16/24/32/48/64 px, mobile first, breakpoints 768/1100 px, no fixed content widths or runtime dependencies. Preserve the cream/brown identity and booking example. Show the admin screen after Linh agrees to 14:00, with the earlier conflict visible as context. Use relative file navigation and native HTML disclosures where useful. Follow the semantic and verification rules in `AGENTS.md`.
@@ -67,24 +71,20 @@ The user also supplied the full current `AGENTS.md` instructions in the conversa
 > đọc yêu cầu này cùng cái file GradStudio-final-project-brief.pdf
 > t là Nhật Vy, nóm trưởng của nhóm được chọn á, thì t cần làm gì, nói rõ giúp t. Ngoài ra thì hình như trong brief có nhận xét về bài t, dịch và cho t biết đó là gì
 
-> 1, cho t nội dung để t post trên fb group
+> […] (item 1 of this message asked for the text of the product owners' Facebook group post; not part of PA#2, left out)
 > 2. dưới đây là nội dung bài PA#2 (đc gửi từ tuần trước) và đoạn tin nhắn mình gửi bạn lúc nãy là tin nhắn mới của thầy gần đây. nếu có chỉnh sửa thay đổi gì thì báo lại t.
 > (pasted: the original PA#2 assignment text, identical in substance to the first message above, but it names `docs/pa1/ (the brief's screen images)`, the deadline Wednesday 11/11/2026 22:00 and the three required files `index.html`, `studio.html`, `booking.html`)
 > đây là file PA2-rubric-responsive-prototype.pdf được đính kèm cùng nội dung kiểm tra
 > thực hiện toàn bộ yêu cầu để t hoàn thành việc PA#2 nhen
 
-## Constraints given to the assistant for this round
+## Assistant's summary of the rules in force for this round (written by the assistant, not a user message)
 
 Source of truth: `GradStudio-final-project-brief.pdf` (its "Fix these" list, section 3 example, section 5 screens) plus the unchanged rules in `AGENTS.md` (plain CSS, 4/8/12/16/24/32/48/64 px spacing, mobile first with 48rem and 68.75rem breakpoints, no fixed widths, no JavaScript or new dependency, semantic landmarks and one h1, relative links, 360/768/1280 checks, W3C checker, accessibility tree). Done is checked at three widths with JavaScript off, with the Nu checker and with the accessibility tree.
 
 
 ## Update 05/11/2026 — later user messages in this session (verbatim)
 
-> h mình có thể làm gì để cải thiện điểm khong, nếu có thì bảo mình
-
-> đâu thấy chỗ upload file đâu m
-> bước B: nói rõ mở file nào, làm gì
-> c ác bước vui lòng bạn nói rõ mình là mở file nào, thực hiện ra sao nhen
+(Left out: one question asking how to raise the score and three asking where and how to upload the files to the W3C checker; they are not instructions for the pages.)
 
 > nè 3 hình ở bước A nè, bạn đổi tên, mình xếp theo thứ tự rùi á nh
 > xem thử cap
@@ -163,9 +163,9 @@ Answer Vy chose: "Giữ tối thiểu 16 px (Recommended)".
 
 ## Update 08–09/11/2026 — Vy's messages to Claude Code (verbatim, in order)
 
-Most messages came with screenshots of our page next to the PA#1 prototype; the screenshots are not reproduced here. Messages Vy gave to Codex in the same days are not in this list (Codex's own entries are in `AI-LOG.md`).
+Most messages came with screenshots of our page next to the PA#1 prototype; the screenshots are not reproduced here. Messages Vy gave to Codex in the same days are in the next section.
 
-> ủa cái compact là gì á m
+(Left out: one question about what the `/compact` command does.)
 
 > ê sao hiệu ứng nó k giống vs bên prototype, bạn chuyển thành hiệu ứng tương tự được k, hay yêu cầu là vậy / hình 2 làm gì có mấy cái đánh giá đó, bên prototype là khung ảnh đồ mà / thêm hiệu ứng có ảnh hưởng điểm k, nếu k thì sửa lại giúp t cho giống nhen
 
@@ -191,7 +191,7 @@ Most messages came with screenshots of our page next to the PA#1 prototype; the 
 
 > màu sắc kiểu chữ k giống chỗ này z / t cần kiểu chữ màu sắc y chang cái prototype, đâu vi phạm đâu mà bạn sửa k được
 
-> bước C là gì z
+(Left out: one question asking what "bước C" of the manual checks meant.)
 
 > mấy cái đó bạn lưu lại nào mình thấy cái file giống vs bên prototype r mình bắt đầu check
 
@@ -263,6 +263,184 @@ Second pasted spec:
 > làm cái mà bạn nghĩ là đúng, thầy chấm bằng claude :(( / chốt lại r chấm lại gửi file zip cho t nhen / nếu còn bị trừ điểm đâu thì nhắn
 
 The assistant did not use React or Matter.js for the two pasted specs, because `AGENTS.md` forbids React and any new runtime dependency; see `AI-LOG.md` entries 42–43.
+
+## Update 08–09/11/2026 — Vy's messages to Codex (verbatim, in order)
+
+Copied from Codex's own session logs (`~/.codex/sessions`, project folder `D:\Nam4\Web\Homework\PA1-gradstudio`); times are Asia/Ho_Chi_Minh. Codex wraps each message with the list of open editor tabs (`docs/HANDOFF-CODEX.md`, `docs/buoc-C-do-tuong-phan.md`); only the request itself is quoted. "[ảnh]" marks an attached screenshot. Each of these sessions started with `AGENTS.md` loaded automatically (see "AGENTS.md — given to Codex automatically" above).
+
+08/11 12:29:
+
+> đọc kĩ  file docs/HANDOFF-CODEX.md này để biết mình cần làm gì nhen
+> ròi h t có thấy vài màn nó k bị đẹp, nó k giống vs prototype ở kiểu chữ, font chữ, sizre chữ, màu sắc, nma việc sửa nhớ tuân theo cái HANDOFF-CODEX á nha
+> cái đoạn 9h bị trống này làm mờ thêm đi
+> mấy cái thứ cũng làm mờ thêm. Nhớ mỗi khi sửa nhớ check lại cái handoff-codex
+>
+> [ảnh]
+> [ảnh]
+
+08/11 12:37:
+
+> nè mờ cái thứ còn cái ngày như vầy nè
+>
+> [ảnh]
+
+08/11 12:49:
+
+> in đậm đi
+> xong r làm mờ, giống y chang hình 2 á
+>
+> [ảnh]
+> [ảnh]
+
+08/11 12:55:
+
+> cái thanh trạng thái với chỗ **GS-1024** &#x20;
+> nhỏ lại cho giống prototype cho nó cùng nằm lên 1 hàng đc k, hay nên để cỡ z cho nó giống vs ràng buộc bên handoff-codex.md
+>
+> [ảnh]
+> [ảnh]
+> [ảnh]
+
+08/11 12:59:
+
+> ý là thu nhỏ cái đã thống nhất, chớ nếu phóng to nguyên khung nhìn hơi thô
+
+08/11 13:07:
+
+> làm mờ hơn nx đi
+>
+> [ảnh]
+
+08/11 13:09 — answer Vy chose to Codex's question "Mình đã làm nhẹ cụm 09:00 thêm trong giới hạn tương phản. Nếu bạn muốn chữ mờ hẳn như ảnh mẫu, bạn muốn giữ mức tối thiểu 4.5:1 của HANDOFF hay chấp nhận chữ dưới 4.5:1 và rủi ro bị trừ điểm rubric?":
+
+> Giữ chuẩn 4.5:1 (khuyên dùng)
+
+08/11 13:14:
+
+> z thoi mở rộng ra khu 1 xíu
+
+08/11 13:15 — answer Vy chose to "Bạn muốn mình nới khu nào thêm một chút?":
+
+> Thẻ GS-1024 bên phải
+
+08/11 13:45 — prompt Vy pasted into Codex; Vy had asked Claude Code to write it ("bạn đang làm đến đâu roi / viết prompt những gì bạn đã làm…" in the section above):
+
+> Đọc docs/HANDOFF-CODEX.md trước (nó dặn các file phải đọc và luật chấm điểm), rồi làm tiếp. Trả lời Vy bằng tiếng Việt, luôn nói rõ file đã sửa.
+>
+> ĐÃ LÀM (Claude, 08/11/2026, chưa commit — kiểm tra `git status` trước):
+> - studio.html dựng lại theo màn Admin của prototype (prototype/02-admin-scheduling.png, reference/02c-admin-booking-ready.png): header full-width (logo + tag "Studio", nav giữa, "Thảo · Quản lý studio"); 3 cột desktop: danh sách "Khách đang chờ" (ô tìm bị disabled kèm ghi chú, 3 chip đếm, 5 dòng hội thoại dùng chữ cái đầu thay ảnh), chat dạng bong bóng có "Hôm nay" + form Booking mới nền be, và cột "Lịch tài nguyên" (bảng 3 tài nguyên × 09:00 / phương án đã chốt, cảnh báo trùng lịch, thẻ gợi ý giờ).
+> - styles.css: xóa các luật cũ của trang studio (.admin-grid, .queue, .resource-*, .notice*, .booking-form), thêm khối studio mới ở cuối file. Lưu ý: index.html vẫn dùng summary/details và .messages, đừng xóa.
+> - scripts/check_contrast.py: thêm 8 cặp màu studio.
+> - Kết quả tự kiểm: check_browser.py failures [], Nu local 0/0 cả 3 trang, check_contrast.py 0 trượt, đã xem ảnh 1280/768/360.
+>
+> ĐANG LÀM DỞ (Claude bị ngắt):
+> - Chưa ghi PROTOTYPE.md §4 (thêm dòng mô tả các điểm khác prototype, thay dòng "The conversation list on studio.html" cũ) và AI-LOG.md mục 31 (ghi cả lỗi đã gặp: .sr-only và svg bị check_browser bắt pastLeftEdge/overflowMasking; input bị cắt chữ ở 768/360 nên đổi ô "Gói" thành textarea và form 1 cột dưới 1280 px). Bản nháp nội dung nằm trong scratchpad/docs.py của phiên Claude; nếu không có, tự viết theo sự thật.
+> - Chưa commit, chưa chụp lại screenshots/studio-360|768|1280.png (check_browser.py có tạo ảnh — kiểm tra ngày giờ file).
+>
+> VIỆC CÒN LẠI CHO CODEX:
+> 1. Chạy lại check_browser.py, check_html.py, check_contrast.py; xem ảnh chụp studio ở 360/768/1280; sửa nếu có chữ bị cắt hoặc tràn ngang.
+> 2. Hoàn tất PROTOTYPE.md + AI-LOG.md như trên, rồi commit từng bước nhỏ (có "Co-Authored-By" theo system-reminder hiện hành).
+> 3. Hỏi Vy xem bản studio mới đã giống prototype chưa; sửa theo ảnh so sánh của Vy. Các điểm có thể Vy còn chê: cột phải ở 1280 px hẹp (21rem), bảng tài nguyên không phải biểu đồ Gantt (vì chữ ≥16px không vừa), chữ tên thứ/nhãn to hơn prototype (giữ 16px theo quyết định của Vy), h1 bị ẩn bằng sr-only (prototype không có tiêu đề trang; luật cần đúng 1 h1).
+> 4. Quyết định còn mở của Vy: nhãn tab "Chờ cọc" hay "Chờ cọc 30%" ở booking; giữ hay bỏ nút "Xem đường đi" (disabled).
+> 5. Vy tự làm (đừng làm thay, đừng giả): upload lại 3 trang lên W3C public (ảnh checks/validator-*-public.png đang cũ), Bước B (Accessibility pane), Bước C (DevTools đo contrast, hướng dẫn ở docs/buoc-C-do-tuong-phan.md), Bước D (Console + bàn phím), xem hiệu ứng polaroid ở index.html.
+> 6. Sau khi có kết quả của Vy: chốt điểm tự chấm trong SELF_ASSESSMENT_REPORT.md (đang 94, chỉ đổi khi có bằng chứng), đóng gói lại bằng scripts/package_submission.py. ZIP cũ _92 đã lỗi thời, không nộp; hỏi Vy trước khi xóa/đổi tên ZIP.
+>
+> LUẬT QUAN TRỌNG: chữ ≥16px; tương phản chữ ≥4.5:1 (không dùng lại màu xám/vàng nhạt của prototype nếu trượt, trừ khi Vy đồng ý chịu trừ điểm và ghi vào AI-LOG); không ảnh người thật; không nút demo; nút chưa có trang là disabled kèm ghi chú; không overflow:hidden/clip, không !important; không JS cho nội dung; không bịa kết quả kiểm tra.
+
+08/11 14:02 — prompt Vy pasted into Codex as a text file; Vy had asked Claude Code to write it ("viết prompt cho codex làm theo hướng 2" in the section above):
+
+> Đọc docs/HANDOFF-CODEX.md và AGENTS.md trước. Trả lời Vy bằng tiếng Việt, cuối mỗi lần làm phải liệt kê file đã sửa và đã làm gì.
+>
+> BỐI CẢNH
+> - Claude vừa dựng lại studio.html theo bố cục màn Admin của prototype (prototype/02-admin-scheduling.png, reference/02c-admin-booking-ready.png). Thay đổi CHƯA COMMIT: studio.html, styles.css (khối "studio.html: laid out like the prototype's admin screen" ở cuối file), scripts/check_contrast.py (8 cặp màu studio). Chạy `git status` và `git diff` để xem trước khi làm.
+> - Kiểm tra đã đạt ở bản hiện tại: check_browser.py failures [], Nu local 0/0 cả 3 trang, check_contrast.py 0 trượt.
+> - Vy so ảnh và thấy trang studio quá to, phình, khác prototype. Vy đã CHỌN HƯỚNG 2: GIỮ MỌI CHỮ ≥ 16 px (rubric tiêu chí 4: "Body text 16 px or larger"), chỉ làm gọn bằng khoảng cách. KHÔNG được giảm cỡ chữ nào xuống dưới 16 px, kể cả giờ, nhãn trạng thái, nhãn form, chú thích.
+>
+> VIỆC 1: COMMIT PHẦN ĐANG DỞ
+> 1. Ghi PROTOTYPE.md §4: thêm một dòng sau dòng "The conversation list on studio.html…", mô tả studio làm theo prototype và các điểm khác có chủ đích:
+>    - chữ cái đầu thay ảnh người;
+>    - tên trạng thái theo brief (Linh "Đã chốt lịch", không dùng "Đã xác nhận");
+>    - bỏ nút demo Màn 1/2/3, Đặt lại demo, chuông, các mục nav không có trang, badge "3", mũi tên ngày, nút "Chọn" ở giờ gợi ý, nút "Gửi báo giá vào chat";
+>    - ô tìm kiếm và nút gửi bị disabled kèm ghi chú;
+>    - chip đếm chỉ là tóm tắt;
+>    - biểu đồ Gantt thay bằng bảng 3 tài nguyên với 3 kiểu ô (đã chốt / nét đứt = chưa kiểm tra / sọc = trùng lịch), vì nhãn 11 px không vừa khi chữ 16 px;
+>    - ô "Gói" là textarea để xuống dòng;
+>    - form 1 cột dưới 1280 px để không cắt chữ;
+>    - h1 "Tư vấn & xếp lịch" ẩn bằng .sr-only vì prototype không có tiêu đề trang;
+>    - eyebrow dùng màu nâu brand vì vàng #c9a46a chỉ đạt 2,3:1.
+>    Nếu PROTOTYPE.md đã có dòng nào nói khác thì sửa cho khớp.
+> 2. Ghi AI-LOG.md mục mới "Studio page laid out like the prototype". Phải có:
+>    - yêu cầu của Vy;
+>    - các file đã sửa;
+>    - lỗi Claude gặp: .sr-only và svg bị check_browser bắt pastLeftEdge/overflowMasking, sửa bằng left:0; margin:0 và svg overflow:visible; ô input bị cắt chữ ở 768/360 px mà script không bắt được, sửa bằng textarea và form 1 cột;
+>    - kết quả kiểm tra (đánh dấu là assistant tự kiểm);
+>    - việc chưa làm: W3C public, Bước B/C/D.
+> 3. Commit riêng phần này, ví dụ "feat: studio page rebuilt like the prototype admin screen".
+>
+> VIỆC 2: LÀM GỌN THEO HƯỚNG 2 (cả 3 trang cho đồng bộ, ưu tiên studio.html)
+> Mục tiêu: nhìn gần prototype hơn mà mọi chữ vẫn ≥ 16 px. Chỉ được giảm:
+> - line-height: body đang 1.65 → khoảng 1.5. Chữ trong nhãn, chip, badge, giờ, tên người → khoảng 1.3–1.4. Tiêu đề serif → 1.15–1.2.
+> - padding/gap: bong bóng chat, chip, badge, thẻ gợi ý, ô bảng tài nguyên, dòng hội thoại, khoảng giữa các khối trong cột (đang gap 16–24 px → 8–16 px khi hợp lý). Chỉ dùng token spacing 4/8/12/16/24/32/48/64 (var(--space-*)), không thêm số lẻ.
+> - letter-spacing của .eyebrow (đang .16–.28em) → khoảng .08–.12em.
+> - khoảng cách giữa nhãn và ô form, giữa tên/giờ/xem trước/badge trong dòng hội thoại.
+> - độ đậm: chữ phụ (giờ, email, nhãn) dùng weight 400, chỉ tên người và tiêu đề đậm hơn, để có thứ bậc như prototype.
+> - nhãn trạng thái và chip có thể bớt padding dọc (chiều cao chip không phải nút nên không cần 44 px; link và nút đứng riêng VẪN phải ≥ 44 px).
+>
+> Không được:
+> - chữ < 16 px;
+> - màu chữ dưới 4,5:1 (nếu thêm cặp màu mới thì thêm vào scripts/check_contrast.py);
+> - overflow:hidden/clip, !important, chiều cao cố định gây cắt chữ, cắt chữ bằng "…";
+> - đổi nội dung câu chuyện, tên trạng thái, số tiền, giờ;
+> - thêm nút demo hay link chết;
+> - động vào ảnh PA#1 trong docs/pa1/.
+>
+> VIỆC 3: KIỂM TRA (bắt buộc, không bịa)
+> - python scripts/check_browser.py → "failures": [] (JS tắt, 360/768/1280).
+> - python scripts/check_html.py → 0 lỗi 0 cảnh báo cả 3 trang (nếu kết quả rỗng thì khởi động lại Nu server).
+> - PYTHONIOENCODING=utf-8 python scripts/check_contrast.py → 0 trượt.
+> - Tự chụp và XEM ảnh studio, index, booking ở 1280/768/360. Đặc biệt soát chữ trong ô input bị cắt (script không bắt lỗi này), chữ đè nhau, nút < 44 px.
+> - So ảnh studio 1280 px với prototype/02-admin-scheduling.png và nói cho Vy biết chỗ nào còn khác và vì sao.
+>
+> VIỆC 4: GHI LẠI
+> - AI-LOG.md: mục mới "Compact spacing, text kept at 16 px". Ghi quyết định của Vy (chọn hướng 2 ngày 08/11/2026: giữ chữ ≥ 16 px, chỉ bớt khoảng cách), các thay đổi và kết quả kiểm tra.
+> - PROTOTYPE.md §4: nếu có dòng nói về cỡ chữ thì bổ sung "spacing tightened to approach the prototype; text stays ≥ 16 px (prototype 11–15 px)".
+> - Commit riêng: "style: tighter spacing like the prototype, text kept at 16 px".
+>
+> SAU ĐÓ
+> Gửi Vy ảnh hoặc mô tả kết quả, hỏi Vy đã ưng chưa. Nhắc Vy các việc Vy tự làm:
+> - upload lại 3 trang lên W3C public và lưu ảnh vào checks/validator-*-public.png;
+> - Bước B, C, D (hướng dẫn Bước C ở docs/buoc-C-do-tuong-phan.md);
+> - xem hiệu ứng polaroid ở index.html.
+> Chỉ chốt điểm trong SELF_ASSESSMENT_REPORT.md (đang 94) và đóng gói ZIP bằng scripts/package_submission.py khi Vy đồng ý. Không nộp _92.zip cũ. Hỏi Vy trước khi xóa hoặc đổi tên ZIP.
+
+08/11 14:14:
+
+> lịch sao xấu dữ z
+>
+> [ảnh]
+> [ảnh]
+
+08/11 15:01:
+
+> chữ hội thoại làm nhỏ lại đi
+>
+> [ảnh]
+
+09/11 08:22:
+
+> cái chỗ Hồ Gia Bảo sao k có mốc thời gian
+> với làm sao cho 3 tab tất cả, chưa trả lời, đang tư vấn trên 1 hàng có cách nào
+>
+>
+> [ảnh]
+> [ảnh]
+
+09/11 08:54:
+
+> sao chỗ này khoảng cách tin nhắn với người gửi xa nhau 
+>
+> [ảnh]
+
 
 ## Update 09/11/2026 — messages to Claude Code in the grading session (verbatim, in order)
 
