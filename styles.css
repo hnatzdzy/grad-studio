@@ -421,12 +421,12 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
 .booking-week .is-selected strong { color: var(--paper); }
 .booking-day { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid rgb(43 33 24 / 10%); }
 .booking-day-title { color: var(--bk-caramel); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
-.booking-timeline { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.booking-timeline { --dot-size: 2.25rem; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
 .booking-timeline li { position: relative; display: flex; gap: var(--space-4); padding-bottom: var(--space-4); }
 .booking-timeline li:last-child { padding-bottom: 0; }
-.booking-timeline li:not(:last-child)::before { content: ""; position: absolute; top: 2.25rem; bottom: .25rem; left: 1.0625rem; width: 1px; background: rgb(43 33 24 / 15%); }
+.booking-timeline li:not(:last-child)::before { content: ""; position: absolute; top: var(--dot-size); bottom: var(--space-1); left: calc(var(--dot-size) / 2); width: 1px; transform: translateX(-50%); background: rgb(43 33 24 / 15%); }
 .booking-timeline li.is-off:not(:last-child)::before { background: none; border-left: 1px dashed rgb(43 33 24 / 10%); }
-.booking-dot { display: flex; flex: 0 0 2.25rem; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: 1px solid; border-radius: 50%; }
+.booking-dot { display: flex; flex: 0 0 var(--dot-size); align-items: center; justify-content: center; width: var(--dot-size); height: var(--dot-size); border: 1px solid; border-radius: 50%; }
 .tone-gold .booking-dot { border-color: var(--gold); background: rgb(201 164 106 / 10%); color: var(--gold); }
 .tone-caramel .booking-dot { border-color: var(--bk-caramel); background: rgb(142 97 38 / 10%); color: var(--bk-caramel); }
 .is-off .booking-dot { border-color: rgb(43 33 24 / 12%); color: rgb(43 33 24 / 15%); }
@@ -462,7 +462,7 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
 .booking-map { position: relative; height: 9rem; border-radius: .75rem .75rem 0 0; background: #f1e8da; clip-path: inset(0 round .75rem .75rem 0 0); }
 .booking-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .booking-pin { position: absolute; top: 50%; left: 50%; display: flex; flex-direction: column; align-items: center; color: var(--bk-caramel); transform: translate(-50%, -100%); }
-.booking-pin svg { overflow: visible; margin-top: -2px; }
+.booking-pin svg { overflow: visible; }
 .booking-pin span { padding: var(--space-1) var(--space-3); border-radius: 2rem; background: var(--espresso); color: var(--paper); font-family: var(--serif); line-height: 1.3; }
 .booking-map-tag { position: absolute; right: var(--space-2); bottom: var(--space-2); padding: 0 var(--space-2); border-radius: .25rem; background: rgb(255 253 249 / 80%); color: var(--bk-muted); }
 .booking-map-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3); }
