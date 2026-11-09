@@ -52,13 +52,14 @@
               </div>
               <div class="chat-footer">
                 <div class="composer">
-                  <div class="composer-field">
+                  <label class="composer-label" for="chat-message">Tin nhắn của bạn</label>
+                  <div class="composer-row">
                     <input id="chat-message" type="text" readonly>
-                    <label class="composer-label" for="chat-message">Nhập tin nhắn…</label>
+                    <button class="send-button" type="button" disabled aria-label="Gửi tin nhắn"><span aria-hidden="true">→</span></button>
                   </div>
-                  <button class="send-button" type="button" disabled aria-label="Gửi tin nhắn"><span aria-hidden="true">→</span></button>
                 </div>
                 <p class="chat-note">Bản mẫu: chưa gửi được tin nhắn.</p>
+                <p class="chat-handoff"><a href="studio.html#hoi-thoai">Nhân viên studio: mở cuộc trò chuyện này <span aria-hidden="true">→</span></a></p>
               </div>
             </details>
           </div>

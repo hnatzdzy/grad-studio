@@ -166,10 +166,12 @@ section, aside, article, nav, form, .grid > *, .appointment-grid > * { min-width
 .message-self p { background: var(--brand); color: #fff; text-align: left; border-radius: 1rem 1rem .25rem 1rem; }
 .message small { display: block; margin-top: var(--space-1); color: var(--muted); }
 .chat-footer { padding: var(--space-3) var(--space-4) var(--space-4); border-top: 1px solid rgb(43 33 24 / 10%); }
-.composer { display: flex; align-items: center; gap: var(--space-3); }
-.composer-field { position: relative; flex: 1; min-width: 0; }
-.composer-field input { display: block; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-6); border: 1px solid rgb(43 33 24 / 15%); border-radius: 2rem; background: rgb(255 255 255 / 60%); color: var(--ink); }
-.composer-label { position: absolute; top: 50%; left: var(--space-6); transform: translateY(-50%); color: var(--muted); cursor: text; }
+.composer { display: grid; gap: var(--space-1); }
+.composer-label { padding-inline: var(--space-2); color: var(--muted); }
+.composer-row { display: flex; align-items: center; gap: var(--space-3); }
+.composer-row input { flex: 1 1 0; display: block; width: 100%; min-width: 0; min-height: 44px; padding: var(--space-2) var(--space-6); border: 1px solid rgb(43 33 24 / 15%); border-radius: 2rem; background: rgb(255 255 255 / 60%); color: var(--ink); }
+.chat-handoff { margin: var(--space-1) 0 0; }
+.chat-handoff a { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-inline: var(--space-2); color: var(--brand); font-weight: 600; }
 .send-button { display: grid; place-items: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--brand); color: #fff; font-size: 1.125rem; }
 .send-button:disabled { background: var(--brand); color: #fff; opacity: .45; }
 .chat-note { margin-top: var(--space-2); padding-inline: var(--space-2); color: var(--muted); }
@@ -201,7 +203,8 @@ section, aside, article, nav, form, .grid > *, .appointment-grid > * { min-width
 .process-list { position: relative; display: grid; gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
 .process-list li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .process-icon { overflow: visible; fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-top: var(--space-6); border: 1px solid var(--brand); border-radius: 50%; background: var(--brand); color: #fff; font: 1.125rem var(--serif); }
+.process-list { --step-size: 3.25rem; }
+.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: var(--step-size); height: var(--step-size); margin-top: var(--space-6); border: 1px solid var(--brand); border-radius: 50%; background: var(--brand); color: #fff; font: 1.125rem var(--serif); }
 .process-list h3 { margin-top: var(--space-8); font-size: 1.5rem; }
 .process-list p { max-width: 15rem; margin-top: var(--space-3); }
 .yearbook-section { background: var(--sand); }
@@ -328,7 +331,7 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
   .gallery-strip li:first-child figcaption, .gallery-strip:hover li:hover figcaption { opacity: 1; }
   .gallery-strip:hover li:first-child:not(:hover) figcaption { opacity: 0; }
   .faces-grid { gap: var(--space-3); }
-  .process-list::before { content: ""; position: absolute; top: 5.125rem; right: 12.5%; left: 12.5%; height: 1px; background: var(--brand); }
+  .process-list::before { content: ""; position: absolute; top: calc(var(--space-8) + var(--space-6) + var(--step-size) / 2); right: 12.5%; left: 12.5%; height: 1px; background: var(--brand); }
   .cta-section { padding-block: calc(2 * var(--space-16)); }
 }
 
@@ -354,6 +357,7 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
 
 /* Collapsed chat: a round bubble like the prototype's. It stays in the page flow, so it never covers content. */
 .chat-bubble-icon, .chat-bubble-dot { display: none; }
+.chat-box:not([open]) > :not(summary) { display: none; }
 .chat-bubble-icon { overflow: visible; }
 .chat:has(.chat-box:not([open])) { width: 4rem; height: 4rem; justify-self: end; border: 0; border-radius: 50%; background: var(--brand); box-shadow: 0 12px 28px -6px rgb(0 0 0 / 45%); }
 .chat-box:not([open]) .chat-header { position: relative; display: grid; place-items: center; width: 4rem; height: 4rem; padding: 0; border-radius: 50%; background: var(--brand); color: #fff; }
