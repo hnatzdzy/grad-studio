@@ -1612,13 +1612,18 @@
     "properties": []
   },
   {
+    "role": "StaticText",
+    "name": "12A3",
+    "properties": []
+  },
+  {
     "role": "strong",
     "name": "",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Hôm qua",
+    "role": "time",
+    "name": "",
     "properties": []
   },
   {
@@ -2181,12 +2186,17 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Hồ Gia Bảo · Lớp 12A3",
+    "role": "InlineTextBox",
+    "name": "12A3",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
+    "name": "Hồ Gia Bảo",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
     "name": "Hôm qua",
     "properties": []
   },
@@ -2587,7 +2597,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Hồ Gia Bảo · Lớp 12A3",
+    "name": "Hồ Gia Bảo",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Hôm qua",
     "properties": []
   },
   {
