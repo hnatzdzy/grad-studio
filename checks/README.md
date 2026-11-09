@@ -44,7 +44,7 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 
 **0 errors, 0 warnings** on all three pages, from the official Nu Html Checker 26.11.3 (`vnu.jar`, run locally by the assistant, File upload through its web UI). The receipts carry the SHA-256 of each page.
 
-**Public W3C, done by Vy (a person) on 05/11/2026:** File upload at https://validator.w3.org/nu/, "Document checking completed. No errors or warnings to show." on all three pages — [index](validator-index-public.png), [studio](validator-studio-public.png), [booking](validator-booking-public.png). These public screenshots are stale after later page revisions; Vy must upload all three final HTML files again before submitting.
+**Public W3C, done by Vy (a person) on 09/11/2026, after the final commit:** File upload at https://validator.w3.org/nu/ (checker vnu 26.11.4), "Document checking completed. No errors or warnings to show." on all three pages — [index](validator-index-public.png), [studio](validator-studio-public.png), [booking](validator-booking-public.png). Vy sent the three screenshots in chat; the assistant saved them here unchanged.
 
 ## JavaScript on — `scripts/check_enhancement.py`
 
