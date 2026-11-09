@@ -21,7 +21,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -41,7 +41,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html#main"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html#main"
         }
       }
     ]
@@ -81,7 +81,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/index.html"
         }
       }
     ]
@@ -124,7 +124,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 44,
+              "backendDOMNodeId": 46,
               "idref": "queue-title",
               "text": "Khách đang chờ"
             }
@@ -143,7 +143,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 109,
+              "backendDOMNodeId": 110,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -162,7 +162,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 179,
+              "backendDOMNodeId": 180,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -226,7 +226,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -261,20 +261,20 @@
   },
   {
     "role": "searchbox",
-    "name": "Tìm khách hàng…",
+    "name": "Tìm khách hàng",
     "properties": [
-      {
-        "name": "disabled",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
       {
         "name": "invalid",
         "value": {
           "type": "token",
           "value": "false"
+        }
+      },
+      {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
         }
       },
       {
@@ -290,8 +290,8 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 50,
-              "text": "Tìm khách hàng…"
+              "backendDOMNodeId": 48,
+              "text": "Tìm khách hàng"
             }
           ]
         }
@@ -385,7 +385,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 129,
+              "backendDOMNodeId": 130,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -428,7 +428,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 137,
+              "backendDOMNodeId": 138,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -538,7 +538,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/index.html"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/index.html"
         }
       }
     ]
@@ -558,7 +558,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -578,7 +578,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/booking.html"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/booking.html"
         }
       }
     ]
@@ -615,7 +615,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Tìm khách hàng…",
+    "name": "Tìm khách hàng",
     "properties": []
   },
   {
@@ -912,7 +912,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 143,
+              "backendDOMNodeId": 144,
               "text": "Khách hàng"
             }
           ]
@@ -977,7 +977,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 146,
+              "backendDOMNodeId": 147,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1042,7 +1042,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 149,
+              "backendDOMNodeId": 150,
               "text": "Gói"
             }
           ]
@@ -1107,7 +1107,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 152,
+              "backendDOMNodeId": 153,
               "text": "Ngày chụp"
             }
           ]
@@ -1172,7 +1172,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 155,
+              "backendDOMNodeId": 156,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -1186,43 +1186,14 @@
     "properties": []
   },
   {
-    "role": "checkbox",
-    "name": "Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai",
-    "properties": [
-      {
-        "name": "disabled",
-        "value": {
-          "type": "boolean",
-          "value": true
-        }
-      },
-      {
-        "name": "invalid",
-        "value": {
-          "type": "token",
-          "value": "false"
-        }
-      },
-      {
-        "name": "checked",
-        "value": {
-          "type": "tristate",
-          "value": "true"
-        }
-      },
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 159,
-              "text": "Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai"
-            }
-          ]
-        }
-      }
-    ]
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
   },
   {
     "role": "LabelText",
@@ -1281,7 +1252,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 162,
+              "backendDOMNodeId": 163,
               "text": "Giá chốt"
             }
           ]
@@ -1304,7 +1275,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 165,
+              "backendDOMNodeId": 166,
               "idref": "assign-label",
               "text": "Phân công dự kiến"
             }
@@ -1531,7 +1502,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Tìm khách hàng…",
+    "name": "Tìm khách hàng",
     "properties": []
   },
   {
@@ -1584,7 +1555,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/Nam4/Web/Homework/PA1-gradstudio/studio.html#hoi-thoai"
+          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html#hoi-thoai"
         }
       }
     ]
@@ -1837,6 +1808,16 @@
   {
     "role": "StaticText",
     "name": "Đủ thợ chụp, thợ makeup và phòng",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Dịch vụ thêm",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Makeup: đã chọn · 13:00–14:00 với Mai (60 phút trước giờ chụp)",
     "properties": []
   },
   {
@@ -2360,7 +2341,7 @@
   },
   {
     "role": "StaticText",
-    "name": "24/10/2026 (Thứ Bảy)",
+    "name": "T7, 24/10/2026",
     "properties": []
   },
   {
@@ -2381,6 +2362,21 @@
   {
     "role": "InlineTextBox",
     "name": "Đủ thợ chụp, thợ makeup và phòng",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dịch vụ thêm",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Makeup: đã chọn · 13:00–14:00 với Mai ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "(60 phút trước giờ chụp)",
     "properties": []
   },
   {
@@ -2730,7 +2726,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "24/10/2026 (Thứ Bảy)",
+    "name": "T7, 24/10/2026",
     "properties": []
   },
   {
@@ -3053,7 +3049,12 @@
   },
   {
     "role": "StaticText",
-    "name": "08:00–09:00",
+    "name": " 08:00–09:00 · Đã đặt lịch",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "09:00–10:00 · Trùng lịch: yêu cầu ban đầu của Linh",
     "properties": []
   },
   {
@@ -3063,32 +3064,12 @@
   },
   {
     "role": "StaticText",
-    "name": "10:00–12:00",
+    "name": " 10:00–12:00 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Yêu cầu 09:00–10:00 của Linh trùng lịch",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Nghỉ 12:00–13:00",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Linh, makeup 13:00–14:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Thợ chụp · Tuấn",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Nghỉ 12:00–13:00",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
@@ -3098,12 +3079,37 @@
   },
   {
     "role": "StaticText",
-    "name": "chụp 14:00–16:00",
+    "name": " 13:00–14:00 · makeup · Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thợ chụp · Tuấn",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Đã đặt lịch 17:00–18:00",
+    "name": "12:00–13:00 · Nghỉ",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " 14:00–16:00 · chụp · Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "CV",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": " 17:00–18:00 · chân dung · Đã đặt lịch",
     "properties": []
   },
   {
@@ -3118,12 +3124,12 @@
   },
   {
     "role": "StaticText",
-    "name": "09:00–11:30",
+    "name": " 09:00–11:30 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Nghỉ 12:00–13:00",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
@@ -3133,7 +3139,7 @@
   },
   {
     "role": "StaticText",
-    "name": "14:00–16:00",
+    "name": " 14:00–16:00 · Đã đặt lịch",
     "properties": []
   },
   {
@@ -3148,12 +3154,12 @@
   },
   {
     "role": "StaticText",
-    "name": "09:00–11:30",
+    "name": " 09:00–11:30 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Nghỉ 12:00–13:00",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
@@ -3163,7 +3169,7 @@
   },
   {
     "role": "StaticText",
-    "name": "14:00–16:00",
+    "name": " 14:00–16:00 · Đã đặt lịch",
     "properties": []
   },
   {
@@ -3173,7 +3179,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Nghỉ 12:00–13:00",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
@@ -3183,122 +3189,82 @@
   },
   {
     "role": "StaticText",
-    "name": "chụp 14:00–16:00",
+    "name": " 14:00–16:00 · chụp · Chờ cọc 30%",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Kỷ ",
+    "name": "Kỷ yếu",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "yếu",
+    "name": " 08:00–09:00 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "08:",
+    "name": "09:00–10:00 · Trùng lịch: yêu cầu ban ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "00",
+    "name": "đầu của Linh",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "–",
+    "name": "Tốt nghiệp",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "09:",
+    "name": " 10:00–12:00 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "00",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Tốt ",
+    "name": "Linh",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "nghiệp",
+    "name": " 13:00–14:00 · makeup · Chờ cọc ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "10:00–",
+    "name": "30%",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "12:00",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Yêu ",
+    "name": "Linh",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "cầu ",
+    "name": " 14:00–16:00 · chụp · Chờ cọc 30%",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "09:",
+    "name": "CV",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "10:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00 ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "của ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Lin",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "h ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "trù",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ng ",
+    "name": " 17:00–18:00 · chân dung · Đã đặt ",
     "properties": []
   },
   {
@@ -3308,167 +3274,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Ngh",
+    "name": "Gia đình",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "ỉ ",
+    "name": " 09:00–11:30 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "12:0",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "0–",
+    "name": "Cặp đôi",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "13:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Lin",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "h, ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ma",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "keu",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "p ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "13:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Ngh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ỉ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "12:0",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "0–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "13:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Linh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "chụp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "16:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Đã ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "đặt ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "lịch ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "17:0",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "0–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "18:0",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "0",
+    "name": " 14:00–16:00 · Đã đặt lịch",
     "properties": []
   },
   {
@@ -3478,157 +3304,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "09:00–",
+    "name": " 09:00–11:30 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "11:30",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Ngh",
+    "name": "Cặp đôi",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "ỉ ",
+    "name": " 14:00–16:00 · Đã đặt lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "12:0",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "0–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "13:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Cặp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "đôi",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "16:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Gia đình",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "09:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "11:30",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Ngh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ỉ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "12:0",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "0–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "13:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Cặp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "đôi",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "16:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Ngh",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ỉ ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "12:0",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "0–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "13:",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "00",
+    "name": "12:00–13:00 · Nghỉ",
     "properties": []
   },
   {
@@ -3638,17 +3334,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "chụp ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00–",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "16:00",
+    "name": " 14:00–16:00 · chụp · Chờ cọc 30%",
     "properties": []
   }
 ]

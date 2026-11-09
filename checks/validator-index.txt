@@ -1,17 +1,15 @@
 File: index.html
-Checked: 2026-11-09T09:42:19.101264+07:00
-SHA-256: 4290f6ddc5e7a113168824ac069b562c0e39ad1be3c877195807aaf4d98491d2
-Endpoint: http://127.0.0.1:8888/
-Method: browser UI, File upload, actual local HTML file
-Engine: official validator/validator release 26.11.3 (93ef029)
-IMPORTANT: local official Nu instance; public validator.w3.org/nu was blocked by Cloudflare HTTP 403. This is NOT a successful public W3C upload.
+Checked: 2026-11-09T12:17:13.227317+07:00
+SHA-256: 4284ac4a0ee22b10b0edb4706580c4874eaf47812e36a0cf22bb7846114fa571
+Endpoint: https://validator.w3.org/nu/ (public W3C Nu Html Checker)
+Method: browser UI, File upload of the actual local HTML file, run by the assistant (Claude Code) through Playwright
 
 --- Actual checker page text ---
 Nu Html Checker
 
 This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
 
-Showing results for index.html (checked with vnu 26.11.3 (93ef029))
+Showing results for index.html (checked with vnu 26.11.9)
 Checker Input
 
 Show
@@ -30,6 +28,6 @@ Document checking completed. No errors or warnings to show.
 
 Used the HTML parser.
 
-Total execution time 170 milliseconds.
+Total execution time 12 milliseconds.
 
 About this checker • Report an issue

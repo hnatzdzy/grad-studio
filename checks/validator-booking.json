@@ -1,17 +1,13 @@
 {
   "file": "booking.html",
-  "checkedAt": "2026-11-09T09:42:16.729392+07:00",
-  "method": "multipart/form-data file upload",
+  "checkedAt": "2026-11-09T12:17:19.135888+07:00",
+  "method": "POST of the file bytes to the public checker (out=json), run by the assistant (Claude Code)",
+  "endpoint": "https://validator.w3.org/nu/?out=json",
   "sha256": "bf45bc16b7cc110ad63b61a5f54d4a87ec63a28e1e75f5035cf4f22eb32e6883",
-  "attempts": [
-    {
-      "endpoint": "http://127.0.0.1:8888/?out=json",
-      "status": 200,
-      "body": "{\"url\":\"booking.html\",\"version\":\"26.11.3 (93ef029)\",\"messages\":[]}\n"
-    }
-  ],
-  "validatorEndpoint": "http://127.0.0.1:8888/?out=json",
-  "messages": [],
   "errors": 0,
-  "warnings": 0
+  "warnings": 0,
+  "response": {
+    "version": "26.11.9",
+    "messages": []
+  }
 }

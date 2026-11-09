@@ -1,17 +1,13 @@
 {
   "file": "studio.html",
-  "checkedAt": "2026-11-09T09:42:16.651910+07:00",
-  "method": "multipart/form-data file upload",
-  "sha256": "8eeb5de789ff8a8d6243ef5b93cf252787bd149386093dd1c6ac95511393318f",
-  "attempts": [
-    {
-      "endpoint": "http://127.0.0.1:8888/?out=json",
-      "status": 200,
-      "body": "{\"url\":\"studio.html\",\"version\":\"26.11.3 (93ef029)\",\"messages\":[]}\n"
-    }
-  ],
-  "validatorEndpoint": "http://127.0.0.1:8888/?out=json",
-  "messages": [],
+  "checkedAt": "2026-11-09T12:17:19.135395+07:00",
+  "method": "POST of the file bytes to the public checker (out=json), run by the assistant (Claude Code)",
+  "endpoint": "https://validator.w3.org/nu/?out=json",
+  "sha256": "f6934c1fdaa37448f63331cf7bdfd192ef15eee206bc052a54f9771c45200128",
   "errors": 0,
-  "warnings": 0
+  "warnings": 0,
+  "response": {
+    "version": "26.11.9",
+    "messages": []
+  }
 }

@@ -1,17 +1,15 @@
 File: booking.html
-Checked: 2026-11-09T09:42:19.848601+07:00
+Checked: 2026-11-09T12:17:15.364191+07:00
 SHA-256: bf45bc16b7cc110ad63b61a5f54d4a87ec63a28e1e75f5035cf4f22eb32e6883
-Endpoint: http://127.0.0.1:8888/
-Method: browser UI, File upload, actual local HTML file
-Engine: official validator/validator release 26.11.3 (93ef029)
-IMPORTANT: local official Nu instance; public validator.w3.org/nu was blocked by Cloudflare HTTP 403. This is NOT a successful public W3C upload.
+Endpoint: https://validator.w3.org/nu/ (public W3C Nu Html Checker)
+Method: browser UI, File upload of the actual local HTML file, run by the assistant (Claude Code) through Playwright
 
 --- Actual checker page text ---
 Nu Html Checker
 
 This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
 
-Showing results for booking.html (checked with vnu 26.11.3 (93ef029))
+Showing results for booking.html (checked with vnu 26.11.9)
 Checker Input
 
 Show
@@ -30,6 +28,6 @@ Document checking completed. No errors or warnings to show.
 
 Used the HTML parser.
 
-Total execution time 54 milliseconds.
+Total execution time 7 milliseconds.
 
 About this checker • Report an issue

@@ -1,17 +1,14 @@
 {
   "file": "index.html",
-  "checkedAt": "2026-11-09T09:42:15.309837+07:00",
-  "method": "multipart/form-data file upload",
-  "sha256": "4290f6ddc5e7a113168824ac069b562c0e39ad1be3c877195807aaf4d98491d2",
-  "attempts": [
-    {
-      "endpoint": "http://127.0.0.1:8888/?out=json",
-      "status": 200,
-      "body": "{\"url\":\"index.html\",\"version\":\"26.11.3 (93ef029)\",\"messages\":[],\"language\":\"vi\"}\n"
-    }
-  ],
-  "validatorEndpoint": "http://127.0.0.1:8888/?out=json",
-  "messages": [],
+  "checkedAt": "2026-11-09T12:17:19.134698+07:00",
+  "method": "POST of the file bytes to the public checker (out=json), run by the assistant (Claude Code)",
+  "endpoint": "https://validator.w3.org/nu/?out=json",
+  "sha256": "4284ac4a0ee22b10b0edb4706580c4874eaf47812e36a0cf22bb7846114fa571",
   "errors": 0,
-  "warnings": 0
+  "warnings": 0,
+  "response": {
+    "version": "26.11.9",
+    "messages": [],
+    "language": "vi"
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-09T10:38:20.681295+07:00",
+  "checkedAt": "2026-11-09T12:15:50.599848+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -99,6 +99,7 @@
         "booking.html",
         "#goi-chup",
         "#tu-van",
+        "studio.html#hoi-thoai",
         "#goi-chup",
         "#tu-van",
         "#tu-van",
@@ -158,6 +159,11 @@
           "element": "button.send-button",
           "text": "→",
           "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Nhân viên studio: mở cuộc trò chuyện này →",
+          "height": 48
         },
         {
           "element": "a.service-link",
@@ -334,6 +340,7 @@
         "booking.html",
         "#goi-chup",
         "#tu-van",
+        "studio.html#hoi-thoai",
         "#goi-chup",
         "#tu-van",
         "#tu-van",
@@ -392,6 +399,11 @@
         {
           "element": "button.send-button",
           "text": "→",
+          "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Nhân viên studio: mở cuộc trò chuyện này →",
           "height": 44
         },
         {
@@ -569,6 +581,7 @@
         "booking.html",
         "#goi-chup",
         "#tu-van",
+        "studio.html#hoi-thoai",
         "#goi-chup",
         "#tu-van",
         "#tu-van",
@@ -628,6 +641,11 @@
           "element": "button.send-button",
           "text": "→",
           "height": 44
+        },
+        {
+          "element": "a.",
+          "text": "Nhân viên studio: mở cuộc trò chuyện này →",
+          "height": 48
         },
         {
           "element": "a.scroll-cue",
@@ -861,6 +879,10 @@
       "invalidTargets": [],
       "labelFocus": [
         {
+          "id": "queue-search",
+          "focused": true
+        },
+        {
           "id": "admin-message",
           "focused": true
         },
@@ -1045,6 +1067,10 @@
       "invalidTargets": [],
       "labelFocus": [
         {
+          "id": "queue-search",
+          "focused": true
+        },
+        {
           "id": "admin-message",
           "focused": true
         },
@@ -1228,6 +1254,10 @@
       "width": 1280,
       "invalidTargets": [],
       "labelFocus": [
+        {
+          "id": "queue-search",
+          "focused": true
+        },
         {
           "id": "admin-message",
           "focused": true
@@ -1604,11 +1634,11 @@
     }
   ],
   "failures": [],
-  "browser": "156.0.8078.81",
+  "browser": "156.0.8078.80",
   "sha256": {
-    "index.html": "4290f6ddc5e7a113168824ac069b562c0e39ad1be3c877195807aaf4d98491d2",
-    "studio.html": "8eeb5de789ff8a8d6243ef5b93cf252787bd149386093dd1c6ac95511393318f",
+    "index.html": "4284ac4a0ee22b10b0edb4706580c4874eaf47812e36a0cf22bb7846114fa571",
+    "studio.html": "f6934c1fdaa37448f63331cf7bdfd192ef15eee206bc052a54f9771c45200128",
     "booking.html": "bf45bc16b7cc110ad63b61a5f54d4a87ec63a28e1e75f5035cf4f22eb32e6883",
-    "styles.css": "db73e12a71d5c10141cb234f0bb998dac80f3167d84c52d37f671350bac8f544"
+    "styles.css": "315ea0b7503d2fc9c961dc20097b5e4f33fa7dad2ec973ad717296c63c5372a4"
   }
 }

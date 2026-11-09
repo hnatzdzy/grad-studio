@@ -1,17 +1,15 @@
 File: studio.html
-Checked: 2026-11-09T09:42:19.503547+07:00
-SHA-256: 8eeb5de789ff8a8d6243ef5b93cf252787bd149386093dd1c6ac95511393318f
-Endpoint: http://127.0.0.1:8888/
-Method: browser UI, File upload, actual local HTML file
-Engine: official validator/validator release 26.11.3 (93ef029)
-IMPORTANT: local official Nu instance; public validator.w3.org/nu was blocked by Cloudflare HTTP 403. This is NOT a successful public W3C upload.
+Checked: 2026-11-09T12:17:14.222390+07:00
+SHA-256: f6934c1fdaa37448f63331cf7bdfd192ef15eee206bc052a54f9771c45200128
+Endpoint: https://validator.w3.org/nu/ (public W3C Nu Html Checker)
+Method: browser UI, File upload of the actual local HTML file, run by the assistant (Claude Code) through Playwright
 
 --- Actual checker page text ---
 Nu Html Checker
 
 This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
 
-Showing results for studio.html (checked with vnu 26.11.3 (93ef029))
+Showing results for studio.html (checked with vnu 26.11.9)
 Checker Input
 
 Show
@@ -30,6 +28,6 @@ Document checking completed. No errors or warnings to show.
 
 Used the HTML parser.
 
-Total execution time 74 milliseconds.
+Total execution time 8 milliseconds.
 
 About this checker • Report an issue
