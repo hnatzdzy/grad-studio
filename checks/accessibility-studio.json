@@ -143,7 +143,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 110,
+              "backendDOMNodeId": 109,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -162,7 +162,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 180,
+              "backendDOMNodeId": 179,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -299,11 +299,6 @@
     ]
   },
   {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
     "role": "list",
     "name": "Số hội thoại theo trạng thái",
     "properties": []
@@ -385,7 +380,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 130,
+              "backendDOMNodeId": 129,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -428,7 +423,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 138,
+              "backendDOMNodeId": 137,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -621,11 +616,6 @@
   {
     "role": "generic",
     "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Chưa tìm được trong bản mẫu.",
     "properties": []
   },
   {
@@ -912,7 +902,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 144,
+              "backendDOMNodeId": 143,
               "text": "Khách hàng"
             }
           ]
@@ -977,7 +967,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 147,
+              "backendDOMNodeId": 146,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1042,7 +1032,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 150,
+              "backendDOMNodeId": 149,
               "text": "Gói"
             }
           ]
@@ -1107,7 +1097,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 153,
+              "backendDOMNodeId": 152,
               "text": "Ngày chụp"
             }
           ]
@@ -1172,7 +1162,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 156,
+              "backendDOMNodeId": 155,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -1252,7 +1242,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 163,
+              "backendDOMNodeId": 162,
               "text": "Giá chốt"
             }
           ]
@@ -1275,7 +1265,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 166,
+              "backendDOMNodeId": 165,
               "idref": "assign-label",
               "text": "Phân công dự kiến"
             }
@@ -1513,11 +1503,6 @@
   {
     "role": "InlineTextBox",
     "name": "Tìm khách hàng",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Chưa tìm được trong bản mẫu.",
     "properties": []
   },
   {
