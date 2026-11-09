@@ -71,3 +71,24 @@ python -X utf8 scripts/capture_validator.py
 3. Look at Elements → Accessibility on each page.
 4. Upload `index.html` and `studio.html` again to https://validator.w3.org/nu/ (File upload) and replace `validator-index-public.png` / `validator-studio-public.png`.
 5. Add to AI-LOG any real mistake found by a team member.
+
+## Manual checks by Vy — DevTools (09/11/2026)
+
+Vy ran these herself in Chrome and sent the screenshots; the assistant saved them unchanged.
+
+**Accessibility tree** (Elements → Accessibility → Show accessibility tree):
+- [index: banner, navigation, main](manual-a11y-index-landmarks.png) and [index: contentinfo](manual-a11y-index-contentinfo.png): RootWebArea "Dịch vụ & tư vấn · GradStudio"; skip link; banner with the logo link; navigation "Điều hướng khách hàng"; main with its regions; contentinfo.
+- [studio: banner, navigation, main](manual-a11y-studio-landmarks.png): RootWebArea "Tư vấn & xếp lịch · GradStudio"; banner; navigation "Điều hướng studio"; main; contentinfo with navigation "Ví dụ GS-1024 theo từng vai trò".
+- [studio: heading](manual-a11y-studio-h1.png): heading "Tư vấn & xếp lịch", Role heading, **Level 1**. The heading is visually hidden on purpose (`sr-only`), see PROTOTYPE.md §4.
+- [booking: banner, navigation, main](manual-a11y-booking-landmarks.png): RootWebArea "Lịch chụp của tôi · GradStudio"; banner; navigation "Điều hướng khách hàng"; main.
+- [booking: heading](manual-a11y-booking-h1.png): heading "Lịch chụp của tôi", Role heading, **Level 1**.
+
+**Contrast with the colour picker** (Styles → colour swatch → Contrast ratio), checked by Vy:
+| Page | Text | Colour | Ratio |
+| --- | --- | --- | ---: |
+| index.html | description under "Cả lớp, một khung hình" | #6d6054 | 5.01 |
+| booking.html | "Giờ bạn yêu cầu ban đầu" (09:00 row, dimmed) | #7b746d | 4.53 |
+| booking.html | "13:00 – 14:00" (gold) | #8b7149 | 4.53 |
+| studio.html | "Linh · 17:25" (chat time label) | #6d6054 | 5.65 |
+
+The chat bubble text on studio.html has no own colour and inherits the ink colour (#2b2118), which is well above 4.5:1.

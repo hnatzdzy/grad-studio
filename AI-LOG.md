@@ -372,3 +372,11 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Tool/request: none for the check — Vy uploaded `index.html`, `studio.html` and `booking.html` to https://validator.w3.org/nu/ by File upload and sent the three result screenshots ("1. xong"). Claude saved them unchanged as `checks/validator-*-public.png` and updated `checks/README.md`.
 - Result (student check): vnu 26.11.4, "Document checking completed. No errors or warnings to show." on all three pages.
 - Changed: nothing in the pages.
+
+## 46 — Manual checks by Vy: W3C public upload, Accessibility pane, colour picker (09/11/2026)
+
+- Tool/request: none — Vy did the checks herself in Chrome and on validator.w3.org and sent screenshots. Claude only saved them (`checks/validator-*-public.png`, `checks/manual-a11y-*.png`), listed them in `checks/README.md`, and updated the self-assessment.
+- Manual result: public W3C File upload of the final three pages, 0 errors and 0 warnings (vnu 26.11.4). Accessibility tree: landmarks, one level-1 heading and the names of regions on all three pages (see `checks/README.md`). Colour picker: four body-text pairs measured between 4.53 and 5.65.
+- Checked by the assistant: the screenshots show what the script already reported (landmarks, heading level, contrast values). Where a value was slightly off, the screenshot was used as the figure.
+- Changed: `SELF_ASSESSMENT_REPORT.md` raised criterion 3 from 18 to 20 and criterion 4 from 9 to 10, total 98. Not changed: the pages.
+- Rejected: claiming the remaining points for "all DevTools checks done" — keyboard walk-through and the Console lines have not been run by anyone.
