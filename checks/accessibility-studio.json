@@ -466,13 +466,13 @@
     "properties": []
   },
   {
-    "role": "paragraph",
+    "role": "strong",
     "name": "",
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": " Mai (makeup) bận 08:00–12:00. Linh đã đồng ý 14:00.",
     "properties": []
   },
   {
@@ -1377,13 +1377,23 @@
     "properties": []
   },
   {
-    "role": "strong",
-    "name": "",
+    "role": "StaticText",
+    "name": "09:00 trùng lịch:",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Chụp lúc 09:00 cần makeup 08:00–09:00, nhưng Mai (makeup) bận 08:00–12:00. Studio đề xuất 14:00 và Linh đã đồng ý.",
+    "role": "InlineTextBox",
+    "name": " Mai (makeup) ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "bận 08:00–12:00. Linh đã đồng ý ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00.",
     "properties": []
   },
   {
@@ -2000,28 +2010,8 @@
     ]
   },
   {
-    "role": "StaticText",
-    "name": "Trùng lịch tài nguyên: 09:00 không thực hiện được",
-    "properties": []
-  },
-  {
     "role": "InlineTextBox",
-    "name": "Chụp lúc 09:00 cần makeup ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "08:00–09:00, nhưng Mai (makeup) ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "bận 08:00–12:00. Studio đề xuất ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "14:00 và Linh đã đồng ý.",
+    "name": "09:00 trùng lịch:",
     "properties": []
   },
   {
@@ -2517,16 +2507,6 @@
   {
     "role": "list",
     "name": "",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Trùng lịch tài nguyên: 09:00 ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "không thực hiện được",
     "properties": []
   },
   {
