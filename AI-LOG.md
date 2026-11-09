@@ -338,3 +338,9 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: `studio.html` striped block at 09:00–10:00 in Mai's row, legend entry "Trùng lịch", Mai's "Kỷ yếu" block shortened to 08:00–09:00; `styles.css` `.chart-clash`, `.c-3-5`, `.c-1-3`; `PROTOTYPE.md` §4 row updated.
 - Mistake found (assistant): the first version laid the stripe over "Kỷ yếu" and cut the label ("Kỷ yế"); fixed by moving the label block out from under the stripe. The stripe carries no visible text (its meaning is also stated in the warning below and in screen-reader text), so no new contrast pair was needed.
 - Checks (assistant): `check_browser.py` `failures: []`, local Nu 0 errors, 0 warnings on all three pages, calendar viewed at 1280 and 360 px.
+
+## 40 — Close the gap under Linh's name (09/11/2026)
+
+- Request: Vy showed that the sender name and last message in Linh's selected conversation were too far apart.
+- Cause and change (assistant): `a.queue-name` had a 44 px minimum height, with its 16 px text centred inside, creating visual space below the name. In `studio.html`, the link now wraps Linh's entire row; `styles.css` gives that row link the 44 px minimum target and keeps the name, preview and status in their natural text flow. No font size, colour, status or message changed.
+- Checks (assistant): Chrome measurements at 360/768/1280 px found about 6 px of visible space from the name text to the preview, a 105 px row-link target and no horizontal overflow. Viewed the selected row screenshot at 360 px. `scripts/check_browser.py` with JavaScript off passed all nine runs and flows (`failures: []`); local Nu returned 0 errors and 0 warnings for each page; `scripts/check_contrast.py` had 0 failed pairs out of 39. These are assistant checks, not student review.
