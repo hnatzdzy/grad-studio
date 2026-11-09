@@ -468,3 +468,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistake found, and the check that caught it: the fonts were the same (Playfair Display, Be Vietnam Pro), but Playfair's default old-style figures were used on `studio.html` ("Thứ Bảy, 24/10") and in 14 places on `index.html` (service numbers 01–03, gallery counts, process steps 01–04, "Ví dụ GS-1024"), while `booking.html` used lining figures. Seen by Vy; the assistant then listed every element with digits and its computed `font-variant-numeric`.
 - Changed: `styles.css` — `font-variant-numeric: lining-nums proportional-nums` on `body`, repeated on `.service-no` and `.step-number` because a `font:` shorthand resets it; the now redundant declaration on `.booking-main` removed; the calendar axis keeps tabular figures. `PROTOTYPE.md` §6. Commit `70649db`.
 - Checks (assistant): the same element scan on all three pages shows no Playfair digits without lining figures; crops of "Thứ Bảy, 24/10" and the process steps looked at; `check_browser.py` 9/9 `failures: []`. Checks by a person: Vy noticed the difference.
+
+## 56 — Final W3C uploads by Vy (09/11/2026)
+
+- Tool: none for the check (Vy, a person); Claude Code (Claude Opus 5.5) saved the files. Vy uploaded the final `index.html`, `studio.html` and `booking.html` to https://validator.w3.org/nu/ (vnu 26.11.9) by File upload after the last HTML change (commit `82eeed3`) and sent the three screenshots: "Document checking completed. No errors or warnings to show." on each.
+- Changed: `checks/validator-index.png`, `validator-studio.png`, `validator-booking.png` replaced by Vy's screenshots (unchanged); each `.txt` records who uploaded, the checker version and the SHA-256 of the file in the repository at that time; `checks/README.md`, `PROTOTYPE.md` and `SELF_ASSESSMENT_REPORT.md` no longer say the studio and booking receipts are stale.
+- Rejected: none.
+- Checks: W3C by a person (Vy), 0 errors and 0 warnings on all three pages. The screenshots do not show a file hash; they arrived at 18:22, after the last HTML commit at 17:12.
