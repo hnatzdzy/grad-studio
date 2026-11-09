@@ -38,8 +38,10 @@ def main():
     for name,sha in evidence['sha256'].items():
         require(digest(ROOT/name)==sha,f'Stale browser evidence: {name}; regenerate checks.')
     for page in PAGES:
-        validation = json.loads((ROOT/f'checks/validator-{page}.json').read_text(encoding='utf-8'))
-        require(validation.get('errors')==0 and validation['sha256']==digest(ROOT/f'{page}.html'),f'Stale/failed HTML validation: {page}')
+        # The receipt of the public W3C upload records the result and the SHA-256 of the uploaded page.
+        receipt = (ROOT/f'checks/validator-{page}.txt').read_text(encoding='utf-8')
+        require('No errors or warnings to show' in receipt and digest(ROOT/f'{page}.html') in receipt,f'Stale/failed HTML validation: {page}')
+        require((ROOT/f'checks/validator-{page}.png').is_file(),f'Missing W3C screenshot: validator-{page}.png')
         for width in [360,768,1280]:
             png = ROOT/f'screenshots/{page}-{width}.png'
             require(png.is_file(),f'Missing screenshot: {png.name}')
