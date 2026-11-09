@@ -372,7 +372,7 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
 .js .yearbook-copy .mask-line:nth-child(2) > span { transition-delay: 80ms; }
 .js .yearbook-copy:not(.revealed) > p, .js .yearbook-copy:not(.revealed) > a, .js .yearbook-copy:not(.revealed) > button { opacity: 0; transform: translateY(1rem); }
 .js .yearbook-copy > p, .js .yearbook-copy > a, .js .yearbook-copy > button { transition: opacity .8s cubic-bezier(.22, 1, .36, 1) .3s, transform .8s cubic-bezier(.22, 1, .36, 1) .3s; }
-.js .polaroids.physics { display: block; position: relative; height: clamp(26rem, 55vw, 34rem); clip-path: inset(0); }
+.js .polaroids.physics { display: block; position: relative; height: clamp(34rem, 62vw, 38rem); clip-path: inset(0); }
 .js .polaroids.physics img { position: absolute; left: 0; top: 0; width: var(--cw, 7.5rem); height: auto; aspect-ratio: 150 / 182; transform: none; will-change: transform; user-select: none; }
 .js .polaroids.physics img.dragging { box-shadow: 0 18px 36px -8px rgb(43 33 24 / 45%); }
 @media (pointer: fine) { .js .polaroids.draggable img { cursor: grab; touch-action: none; } .js .polaroids.draggable img.dragging { cursor: grabbing; } }
