@@ -1,4 +1,4 @@
-# Verification evidence — latest automated rerun 09/11/2026
+# Verification evidence — latest automated rerun 09/11/2026 (after AI-LOG 51)
 
 Everything below was run by the **assistant** (Claude Code) and read by it. None of it is a manual check by a student; the team still has to do the steps in the last section before submitting.
 
@@ -19,6 +19,7 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 | Landmarks | one header, main, footer; named navs |
 | Labels / alt / images | every input has a label (clicking the label focuses enabled fields); every image has alt and loads |
 | Links and form actions | every file and fragment exists; none is `#`, root-relative or external |
+| Page height | equals the footer's bottom on all 9 runs (checked by a separate assistant probe after AI-LOG 51; an invisible column of screen-reader text had made studio at 768 px 430 px taller) |
 | Flow | index → footer link *Admin: Tư vấn & xếp lịch* → studio → *Tạo booking* → booking clicked for real at all three widths; the *Thanh toán cọc 30%* button is disabled and its note is visible |
 | Scripts | Only local `app.js`; every page and the full flow still work with JavaScript disabled |
 
@@ -35,6 +36,8 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 [accessibility-index.json](accessibility-index.json), [accessibility-studio.json](accessibility-studio.json), [accessibility-booking.json](accessibility-booking.json): Chrome's accessibility tree at 360 px, captured by script and read by the assistant (landmarks, headings, names of textboxes and buttons). This was **automated**; nobody has yet opened the DevTools Accessibility pane.
 
 ## HTML validation — Nu checker, File upload
+
+**Stale after AI-LOG 51 (09/11/2026, about 15:40):** `studio.html` (commit `96f086a`, one legend item) and `booking.html` (commit `98a03d9`, one text change) changed after their receipts, so `validator-studio.*` and `validator-booking.*` show the **previous** versions; the SHA-256 in each receipt no longer matches `browser-results.json`. The assistant could not re-run the checker: validator.w3.org/nu answered scripted uploads with a Cloudflare challenge, and running a downloaded `vnu.jar` was not permitted in that session. A team member must upload the current `studio.html` and `booking.html` by File upload and replace these two receipts. `index.html` is unchanged since its receipt.
 
 | Page | Text | Screenshot | JSON |
 | --- | --- | --- | --- |
@@ -69,7 +72,7 @@ python -X utf8 scripts/capture_validator.py
 1. Open `index.html` with DevTools → Disable JavaScript; click through the three pages and Tab through them to see the focus outline.
 2. At 360, 768 and 1280 px paste in the Console `document.documentElement.clientWidth`, `document.documentElement.scrollWidth > document.documentElement.clientWidth` and `[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth)`; expect the width, `false` and `[]`.
 3. Look at Elements → Accessibility on each page.
-4. Upload `index.html` again to https://validator.w3.org/nu/ (File upload) yourself and replace `validator-index-public.png` (it changed after your last upload). `studio.html` was re-uploaded by Vy after the calendar fix (`validator-studio.png`).
+4. Upload the current `studio.html` and `booking.html` to https://validator.w3.org/nu/ (File upload) and replace `validator-studio.png/.txt` and `validator-booking.png/.txt` (both changed in AI-LOG 51). Also upload `index.html` yourself and replace `validator-index-public.png` (it changed after your last upload).
 5. Add to AI-LOG any real mistake found by a team member.
 
 ## Manual checks by Vy — DevTools (09/11/2026)

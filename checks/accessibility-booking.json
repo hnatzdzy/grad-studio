@@ -1319,7 +1319,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Thợ makeup đã kín lịch",
+    "name": "Thợ makeup Mai đã kín lịch 08:00–12:00",
     "properties": []
   },
   {
@@ -1494,7 +1494,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Thợ makeup đã kín lịch",
+    "name": "Thợ makeup Mai đã kín lịch ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "08:00–12:00",
     "properties": []
   },
   {
