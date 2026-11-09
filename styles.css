@@ -618,7 +618,10 @@ details > summary + * { margin-top: var(--space-3); }
   .studio-resources .suggest-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .chart-axis { display: block; }
   .chart-rows::after { content: ""; position: absolute; top: 0; bottom: 0; left: 60%; width: 2px; transform: translateX(-50%); background: var(--brand); pointer-events: none; }
-  .chart-track { grid-template-columns: repeat(20, minmax(0, 1fr)); grid-template-rows: minmax(3.5rem, auto); align-items: stretch; gap: 0; background: linear-gradient(90deg, rgb(43 33 24 / 8%) 1px, transparent 1px) 0 0 / 10% 100%; }
+  /* Compact rows: each block is as tall as its 16 px line plus 4 px padding, the label sits right above, so the suggested times come up into view. */
+  .chart-row { padding-block: var(--space-1); }
+  .chart-label { line-height: 1.3; }
+  .chart-track { grid-template-columns: repeat(20, minmax(0, 1fr)); grid-template-rows: auto; align-items: stretch; gap: 0; background: linear-gradient(90deg, rgb(43 33 24 / 8%) 1px, transparent 1px) 0 0 / 10% 100%; }
   .chart-bar { grid-row: 1; display: flex; align-items: center; padding: var(--space-1); line-height: 1.2; overflow-wrap: normal; }
   /* Clash, as in the prototype: Mai is busy 08:00–12:00, and the makeup slot a 09:00 shoot needs (08:00–09:00) is a hatched, dashed block drawn on top of her Kỷ yếu booking in the same row. Hovering or focusing the block shows what clashes (CSS only); the warning below states it in words at all times, so the clash is not shown by hatching alone. */
   /* Screen-reader text in the chart is hidden with clip-path but keeps a real width: a 1 px box made the words break one letter per line into an invisible column that stretched the page below the footer at 768 px. Times span their row's track; the clash text has the tooltip's width. */
