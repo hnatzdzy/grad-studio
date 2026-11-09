@@ -6,6 +6,7 @@ GradStudio is now the class final project; PA#2 is checked against `GradStudio-f
 
 - Three buildless HTML pages: `index.html` (Screen 1, customer) → `studio.html` (Screen 2, Admin) → `booking.html` (Screen 3, customer). All content is written in HTML. Use one local `styles.css`, plain CSS for this milestone and the continuing project unless the team explicitly changes it.
 - Start with the phone layout. Breakpoints: `48rem` (768 px) and `68.75rem` (1100 px). Check exact viewport widths 360, 768 and 1280 px.
+- One extra rule at `80rem` (1280 px) is allowed only to put the Screen 2 *Booking mới* form fields two per row where its column is wide enough; record the reason in `PROTOTYPE.md` §6. No other breakpoint without a written reason.
 - Spacing tokens: 4, 8, 12, 16, 24, 32, 48, 64 px. Use fluid grid tracks, `min-width: 0`, wrapping text and responsive images. Content containers may have a maximum width, never a fixed page/card width.
 - Body and control text at least 16 px. Stand-alone links, buttons and summaries at least 44 px tall. Body and button text contrast at least 4.5:1. Keep visible keyboard focus.
 
