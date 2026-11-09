@@ -184,7 +184,7 @@
             {
               "backendDOMNodeId": 216,
               "idref": "yearbook-title",
-              "text": "Cả lớp,\nmột khung hình"
+              "text": "Cả lớp, một khung hình"
             }
           ]
         }
@@ -201,7 +201,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 240,
+              "backendDOMNodeId": 244,
               "idref": "faces-title",
               "text": "Những khoảnh khắc\nngày ra trường"
             }
@@ -220,7 +220,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 286,
+              "backendDOMNodeId": 290,
               "idref": "cta-title",
               "text": "Ngày ra trường chỉ có một lần"
             }
@@ -249,7 +249,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 298,
+              "backendDOMNodeId": 302,
               "idref": "footer-services",
               "text": "DỊCH VỤ"
             }
@@ -268,7 +268,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 307,
+              "backendDOMNodeId": 311,
               "idref": "footer-roles",
               "text": "VÍ DỤ GS-1024"
             }
@@ -1241,11 +1241,6 @@
     "properties": []
   },
   {
-    "role": "LineBreak",
-    "name": "\n",
-    "properties": []
-  },
-  {
     "role": "emphasis",
     "name": "",
     "properties": []
@@ -1997,11 +1992,6 @@
   {
     "role": "InlineTextBox",
     "name": "Cả lớp,",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "\n",
     "properties": []
   },
   {

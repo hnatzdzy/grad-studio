@@ -23,7 +23,7 @@ GradStudio is now the class final project; PA#2 is checked against `GradStudio-f
 - No photos of identifiable people; use our own illustrations or initials, or licensed images with the source named in `PROTOTYPE.md`.
 - No demo controls (Màn 1/2/3, Đặt lại demo, Mô phỏng …). Name role handoffs in words ("Nhân viên studio: mở cuộc trò chuyện"). Actions without a page (send message, pay deposit) are disabled buttons with a short visible note.
 - No floating chat box; no nested scroll areas for chat or form; no links to nowhere (remove them or mark them as not available).
-- No React/Vue, no JavaScript that content or a flow depends on (the single `app.js` only adds the yearbook polaroid effect and every page must work and show all content without it), inline handlers, JS-only menu, new runtime dependency, CDN-dependent CSS/fonts/images, or build step.
+- No React/Vue, no JavaScript that content or a flow depends on (the single `app.js` only adds the yearbook reveal and polaroid physics and every page must work and show all content without it), inline handlers, JS-only menu, new runtime dependency, CDN-dependent CSS/fonts/images, or build step.
 - No root-relative page URLs, missing file targets, empty `href`, or bare `href="#"`.
 - No horizontal overflow masking (`overflow-x: hidden/clip`), clipped text, or fixed-height scrolling chat/form panels.
 - No `!important`, layout tables, skipped heading levels, placeholder-only labels, or clickable divs.

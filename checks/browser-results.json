@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-09T08:56:38.796419+07:00",
+  "checkedAt": "2026-11-09T09:05:47.287297+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -57,7 +57,7 @@
         },
         {
           "level": 2,
-          "text": "Cả lớp,một khung hình"
+          "text": "Cả lớp, một khung hình"
         },
         {
           "level": 2,
@@ -292,7 +292,7 @@
         },
         {
           "level": 2,
-          "text": "Cả lớp,một khung hình"
+          "text": "Cả lớp, một khung hình"
         },
         {
           "level": 2,
@@ -527,7 +527,7 @@
         },
         {
           "level": 2,
-          "text": "Cả lớp,một khung hình"
+          "text": "Cả lớp, một khung hình"
         },
         {
           "level": 2,
@@ -1606,9 +1606,9 @@
   "failures": [],
   "browser": "156.0.8078.81",
   "sha256": {
-    "index.html": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
+    "index.html": "87b039f92f589683bd363c111659eb4a8469f20f977e0b42742d0ed385eb5a8f",
     "studio.html": "1f4a542c562d13f6bd3f8c079653ae5c23d44a21f8ab2ed8a00544e611665b82",
     "booking.html": "b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858",
-    "styles.css": "5b4073a1b34d1aab6b8e842c1e8ac3f05ed91af5c3cbb787ec89e2a1c14800b9"
+    "styles.css": "5a1eeb6f2ab9c2373ef94fb104760d36e538c7c9cc2af20687449648856524b6"
   }
 }

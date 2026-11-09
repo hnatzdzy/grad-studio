@@ -361,13 +361,22 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
 .chat-box:not([open]) .chat-bubble-icon { display: block; width: 1.75rem; height: 1.75rem; }
 .chat-box:not([open]) .chat-bubble-dot { display: block; position: absolute; top: 0; right: 0; width: 1rem; height: 1rem; border: 2px solid var(--paper); border-radius: 50%; background: #6f9a62; }
 
-/* Yearbook polaroids: dropping in and dragging are added by app.js; without it they just sit there. */
+/* Yearbook section: the copy reveal, the falling polaroids and the dragging are added by app.js; without it (or with reduced motion) everything just sits there. */
+.mask-line { display: block; }
 .drag-hint { margin-top: var(--space-6); color: var(--muted); font-style: italic; }
-.js .polaroids:not(.dropped) img { opacity: 0; transform: translate(var(--x, 0px), calc(var(--y, 0px) - 22rem)) rotate(calc(var(--tilt, 0deg) * -3)); }
-.js .polaroids.dropped img { transition: transform .9s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i, 0) * 70ms), opacity .25s calc(var(--i, 0) * 70ms); }
-.js .polaroids.dropped img.dragging { transition: none; box-shadow: 0 18px 36px -8px rgb(43 33 24 / 45%); }
-@media (pointer: fine) { .js .polaroids img { cursor: grab; touch-action: none; user-select: none; } .js .polaroids img.dragging { cursor: grabbing; } }
-@media (prefers-reduced-motion: reduce) { .js .polaroids.dropped img { transition: none; } }
+.button[hidden] { display: none; }
+.replay { margin-top: var(--space-8); margin-left: var(--space-3); }
+.js .yearbook-copy:not(.revealed) .mask-line { clip-path: inset(-.3em -.3em 0 -.3em); }
+.js .yearbook-copy:not(.revealed) .mask-line > span { display: block; transform: translateY(110%); }
+.js .yearbook-copy .mask-line > span { display: block; transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+.js .yearbook-copy .mask-line:nth-child(2) > span { transition-delay: 80ms; }
+.js .yearbook-copy:not(.revealed) > p, .js .yearbook-copy:not(.revealed) > a, .js .yearbook-copy:not(.revealed) > button { opacity: 0; transform: translateY(1rem); }
+.js .yearbook-copy > p, .js .yearbook-copy > a, .js .yearbook-copy > button { transition: opacity .8s cubic-bezier(.22, 1, .36, 1) .3s, transform .8s cubic-bezier(.22, 1, .36, 1) .3s; }
+.js .polaroids.physics { display: block; position: relative; height: clamp(26rem, 55vw, 34rem); clip-path: inset(0); }
+.js .polaroids.physics img { position: absolute; left: 0; top: 0; width: var(--cw, 7.5rem); height: auto; aspect-ratio: 150 / 182; transform: none; will-change: transform; user-select: none; }
+.js .polaroids.physics img.dragging { box-shadow: 0 18px 36px -8px rgb(43 33 24 / 45%); }
+@media (pointer: fine) { .js .polaroids.draggable img { cursor: grab; touch-action: none; } .js .polaroids.draggable img.dragging { cursor: grabbing; } }
+@media (prefers-reduced-motion: reduce) { .js .yearbook-copy .mask-line > span, .js .yearbook-copy > p, .js .yearbook-copy > a, .js .yearbook-copy > button { transition: none; } }
 
 /* Footer of index.html, laid out like the prototype's: brand, three link columns, rule, copyright. */
 .site-footer-wide { padding-block: var(--space-12) var(--space-8); background: var(--sand); }

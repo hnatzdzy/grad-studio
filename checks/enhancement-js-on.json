@@ -1,27 +1,46 @@
 {
-  "checkedAt": "2026-11-08T14:08:15+07:00",
-  "method": "Chrome, JavaScript on, mouse drag of the first polaroid",
+  "checkedAt": "2026-11-09T09:04:46+07:00",
+  "method": "Chrome, JavaScript on: physics drop, mouse drag of one polaroid, replay button; JavaScript off: replay button hidden",
   "runs": [
     {
       "width": 360,
-      "dropped": true,
-      "opacities": true,
+      "noScriptErrors": true,
+      "copyRevealed": true,
+      "physicsOn": true,
+      "allInsideStage": true,
+      "replayShown": true,
+      "replayRestarted": true,
+      "settledAgain": true,
       "noSidewaysScroll": true
     },
     {
       "width": 768,
-      "dropped": true,
-      "opacities": true,
+      "noScriptErrors": true,
+      "copyRevealed": true,
+      "physicsOn": true,
+      "allInsideStage": true,
+      "replayShown": true,
+      "replayRestarted": true,
+      "settledAgain": true,
       "noSidewaysScroll": true
     },
     {
       "width": 1280,
-      "dropped": true,
-      "opacities": true,
-      "moved": true,
-      "insideWindow": true,
+      "noScriptErrors": true,
+      "copyRevealed": true,
+      "physicsOn": true,
+      "allInsideStage": true,
+      "replayShown": true,
+      "followedPointer": true,
+      "stillInsideAfterDrag": true,
       "hintShown": true,
+      "replayRestarted": true,
+      "settledAgain": true,
       "noSidewaysScroll": true
+    },
+    {
+      "width": "JS off",
+      "replayHiddenWithoutJs": true
     }
   ],
   "failures": []
