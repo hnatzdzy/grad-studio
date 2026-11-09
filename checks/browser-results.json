@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-09T15:43:59.935447+07:00",
+  "checkedAt": "2026-11-09T16:09:11.534257+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -1639,6 +1639,6 @@
     "index.html": "4284ac4a0ee22b10b0edb4706580c4874eaf47812e36a0cf22bb7846114fa571",
     "studio.html": "0a1617cae91d55aea77486b187bfe597ddd06c7ef526638e6e6fe4faed301a1f",
     "booking.html": "5f347010458e6d57cd595aff1f0429a50976a6d82d9aef5222002ec12b6fe7b3",
-    "styles.css": "b2ed526d3518ee44e6995adee51f5dc7fcba84657c14ca983c507f397df3348d"
+    "styles.css": "7c432f3f4943003cf840c6f8ab1aaf3f4967f5beeec3994c7a2dbf91558fb4f0"
   }
 }
