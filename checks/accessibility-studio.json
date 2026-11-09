@@ -21,7 +21,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -41,7 +41,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html#main"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/studio.html#main"
         }
       }
     ]
@@ -81,7 +81,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/index.html"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/index.html"
         }
       }
     ]
@@ -226,7 +226,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -538,7 +538,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/index.html"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/index.html"
         }
       }
     ]
@@ -558,7 +558,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/studio.html"
         }
       }
     ]
@@ -578,7 +578,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/booking.html"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/booking.html"
         }
       }
     ]
@@ -1383,7 +1383,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Mai (makeup) bận 08:00–12:00 nên yêu cầu ban đầu lúc 09:00 bị trùng. Studio đề xuất 14:00 và Linh đã đồng ý.",
+    "name": "Chụp lúc 09:00 cần makeup 08:00–09:00, nhưng Mai (makeup) bận 08:00–12:00. Studio đề xuất 14:00 và Linh đã đồng ý.",
     "properties": []
   },
   {
@@ -1555,7 +1555,7 @@
         "name": "url",
         "value": {
           "type": "string",
-          "value": "file:///D:/BaiTapKi1Nam4/Web/Project/PA%232/PA1-gradstudio/studio.html#hoi-thoai"
+          "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/studio.html#hoi-thoai"
         }
       }
     ]
@@ -2006,22 +2006,22 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Mai (makeup) bận 08:00–12:00 ",
+    "name": "Chụp lúc 09:00 cần makeup ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "nên yêu cầu ban đầu lúc 09:00 bị ",
+    "name": "08:00–09:00, nhưng Mai (makeup) ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "trùng. Studio đề xuất 14:00 và Linh ",
+    "name": "bận 08:00–12:00. Studio đề xuất ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "đã đồng ý.",
+    "name": "14:00 và Linh đã đồng ý.",
     "properties": []
   },
   {
@@ -2787,6 +2787,13 @@
     "name": "",
     "properties": [
       {
+        "name": "focusable",
+        "value": {
+          "type": "booleanOrUndefined",
+          "value": true
+        }
+      },
+      {
         "name": "level",
         "value": {
           "type": "integer",
@@ -3049,12 +3056,17 @@
   },
   {
     "role": "StaticText",
-    "name": " 08:00–09:00 · Đã đặt lịch",
+    "name": " 08:00–10:00 · Đã đặt lịch",
+    "properties": []
+  },
+  {
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "09:00–10:00 · Trùng lịch: yêu cầu ban đầu của Linh",
+    "name": " 08:00–09:00 · makeup cho giờ chụp 09:00 của Linh, nhưng Mai đã có lịch Kỷ yếu 08:00–10:00",
     "properties": []
   },
   {
@@ -3199,17 +3211,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": " 08:00–09:00 · Đã đặt lịch",
+    "name": " 08:00–10:00 · Đã đặt lịch",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Trùng lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "09:00–10:00 · Trùng lịch: yêu cầu ban ",
+    "name": " 08:00–09:00 · makeup cho ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "đầu của Linh",
+    "name": "giờ chụp 09:00 của Linh, nhưng Mai đã ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "có lịch Kỷ yếu 08:00–10:00",
     "properties": []
   },
   {
@@ -3335,6 +3357,11 @@
   {
     "role": "InlineTextBox",
     "name": " 14:00–16:00 · chụp · Chờ cọc 30%",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Trùng lịch",
     "properties": []
   }
 ]
