@@ -443,3 +443,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Result (assistant measurement): chart 530 → 353 px at 1100–1440 px and 530 → 336 px at 768 px; *Gợi ý giờ trống* starts 177 px higher at 1280 px (y 1022 → 845). Mai's row stays two lines at 1100 px and above (80 px) because "Kỷ yếu" has only about 40 px beside the clash block; no name sticks out of its block at 768/1100/1280/1440 px.
 - Rejected: text smaller than 16 px to keep "Kỷ yếu" on one line (Vy's 16 px minimum).
 - Checks (assistant): `check_browser.py` 9/9 `failures: []` (no sideways scroll, nothing past the edges, targets ≥ 44 px, text ≥ 16 px); page height equals the footer's bottom on all 9 runs; studio screenshots at 768 and 1280 regenerated and looked at. W3C: `studio.html` is unchanged by this entry (CSS only); its receipt is still the stale one noted in entry 51. Checks by a person: Vy's screenshot that started this entry.
+
+## 53 — Shorter clash warning on studio.html (09/11/2026)
+
+- Tool/request: Claude Code (Claude Opus 5.5). Vy asked whether the red warning under the calendar is required; the assistant answered that the brief requires a visible note that 09:00 clashed because Mai is busy 08:00–12:00 (the clash may not be shown by hatching alone), but not its length. Vy chose the one-line wording.
+- Changed: `studio.html` — the two-paragraph warning became one line: "**09:00 trùng lịch:** Mai (makeup) bận 08:00–12:00. Linh đã đồng ý 14:00." (warning icon kept, as a `p` like the green note below it).
+- Rejected: removing the warning (brief, Fix these).
+- Checks (assistant): `check_browser.py` 9/9 `failures: []`; *Gợi ý giờ trống* starts 48 px higher at 1100–1440 px (y 845 → 797); calendar column at 1280 px looked at. W3C: `studio.html` changed again, so its receipt is still stale (entry 51). Checks by a person: none.

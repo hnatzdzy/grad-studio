@@ -488,3 +488,5 @@ The assistant graded the pages by opening them with JavaScript off at 360/768/12
 > (screenshot of the studio resource calendar at desktop width)
 > ở mục này mình thấy các khung khá to, làm mất đi các gợi ý giờ trống bên dưới, muốn xem phải cuộn xuống, trong khi prototype để hẳn lên trên
 > bạn thử chỉnh các khung viền nhỏ lại, sao cho khớp với chữ (các chữ để ở mức thấp nhất là 16px, khoảng cách cái khung và chữ trong khung nhỏ thoi, như vậy sẽ khiến có thêm không gian hơn là cách vậy
+
+> Rút còn một dòng, ví dụ "⚠ 09:00 trùng lịch: Mai (makeup) bận 08:00–12:00. Linh đã đồng ý 14:00." để thể có đủ không gian cho khung gợi ý thời gian hơn, commit luôn nhé
