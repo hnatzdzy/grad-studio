@@ -143,7 +143,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 108,
+              "backendDOMNodeId": 109,
               "idref": "conversation-title",
               "text": "Nguyễn Thùy Linh"
             }
@@ -162,7 +162,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 178,
+              "backendDOMNodeId": 179,
               "idref": "resource-title",
               "text": "Thứ Bảy, 24/10"
             }
@@ -385,7 +385,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 128,
+              "backendDOMNodeId": 129,
               "text": "Tin nhắn cho Linh"
             }
           ]
@@ -428,7 +428,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 136,
+              "backendDOMNodeId": 137,
               "idref": "booking-title",
               "text": "Chụp ảnh tốt nghiệp"
             }
@@ -912,7 +912,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 142,
+              "backendDOMNodeId": 143,
               "text": "Khách hàng"
             }
           ]
@@ -977,7 +977,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 145,
+              "backendDOMNodeId": 146,
               "text": "Loại buổi chụp"
             }
           ]
@@ -1042,7 +1042,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 148,
+              "backendDOMNodeId": 149,
               "text": "Gói"
             }
           ]
@@ -1107,7 +1107,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 151,
+              "backendDOMNodeId": 152,
               "text": "Ngày chụp"
             }
           ]
@@ -1172,7 +1172,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 154,
+              "backendDOMNodeId": 155,
               "text": "Giờ bắt đầu chụp"
             }
           ]
@@ -1216,7 +1216,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 158,
+              "backendDOMNodeId": 159,
               "text": "Dịch vụ thêm: Makeup (60 phút trước giờ chụp) · 13:00–14:00 với Mai"
             }
           ]
@@ -1281,7 +1281,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 161,
+              "backendDOMNodeId": 162,
               "text": "Giá chốt"
             }
           ]
@@ -1304,7 +1304,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 164,
+              "backendDOMNodeId": 165,
               "idref": "assign-label",
               "text": "Phân công dự kiến"
             }
@@ -1571,7 +1571,7 @@
   },
   {
     "role": "link",
-    "name": "Nguyễn Thùy Linh",
+    "name": "Nguyễn Thùy Linh 17:25 Dạ em chốt lịch 14:00 ạ. Đã chốt lịch",
     "properties": [
       {
         "name": "focusable",
@@ -1588,21 +1588,6 @@
         }
       }
     ]
-  },
-  {
-    "role": "time",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Đã chốt lịch",
-    "properties": []
   },
   {
     "role": "strong",
@@ -2164,22 +2149,22 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Nguyễn Thùy Linh",
+    "role": "strong",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "time",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "17:25",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Dạ em chốt lịch 14:00 ạ.",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Đã chốt lịch",
     "properties": []
   },
@@ -2584,18 +2569,23 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Nguyễn Thùy Linh",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "17:25",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Dạ em chốt lịch 14:00 ạ.",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã chốt lịch",
     "properties": []
   },
   {
@@ -3034,6 +3024,21 @@
   {
     "role": "InlineTextBox",
     "name": "Ngày khác, đủ nhân sự",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nguyễn Thùy Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "17:25",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Dạ em chốt lịch 14:00 ạ.",
     "properties": []
   },
   {

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-09T08:54:17.447013+07:00",
+  "checkedAt": "2026-11-09T08:56:38.796419+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -790,9 +790,9 @@
           "height": 44
         },
         {
-          "element": "a.queue-name",
-          "text": "Nguyễn Thùy Linh",
-          "height": 44
+          "element": "a.queue-item-link",
+          "text": "LNguyễn Thùy Linh17:25Dạ em chốt lịch 14:00 ạ.Đã chốt lịch",
+          "height": 105.1875
         },
         {
           "element": "input#admin-message.",
@@ -974,9 +974,9 @@
           "height": 44
         },
         {
-          "element": "a.queue-name",
-          "text": "Nguyễn Thùy Linh",
-          "height": 44
+          "element": "a.queue-item-link",
+          "text": "LNguyễn Thùy Linh17:25Dạ em chốt lịch 14:00 ạ.Đã chốt lịch",
+          "height": 105.1875
         },
         {
           "element": "input#admin-message.",
@@ -1158,9 +1158,9 @@
           "height": 44
         },
         {
-          "element": "a.queue-name",
-          "text": "Nguyễn Thùy Linh",
-          "height": 44
+          "element": "a.queue-item-link",
+          "text": "LNguyễn Thùy Linh17:25Dạ em chốt lịch 14:00 ạ.Đã chốt lịch",
+          "height": 105.1875
         },
         {
           "element": "input#admin-message.",
@@ -1607,8 +1607,8 @@
   "browser": "156.0.8078.81",
   "sha256": {
     "index.html": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
-    "studio.html": "9d62c4f6bd734388c16e4e9094210ced040ad17a30b73c05464f07d58e6f9294",
+    "studio.html": "1f4a542c562d13f6bd3f8c079653ae5c23d44a21f8ab2ed8a00544e611665b82",
     "booking.html": "b8fda3e6f25e622f5ef0bc24464ba321254f2ef6b9f9edb796a60da7c680f858",
-    "styles.css": "8e1668d327668a3b1f24255f86d071e0e4f6b7bb9bb6a201a5fb61fb4a541055"
+    "styles.css": "5b4073a1b34d1aab6b8e842c1e8ac3f05ed91af5c3cbb787ec89e2a1c14800b9"
   }
 }
