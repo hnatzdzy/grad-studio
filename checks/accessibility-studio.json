@@ -1388,6 +1388,19 @@
     ]
   },
   {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
     "role": "list",
     "name": "",
     "properties": []
@@ -1947,6 +1960,11 @@
   },
   {
     "role": "StaticText",
+    "name": "Trùng lịch",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
     "name": "Nghỉ",
     "properties": []
   },
@@ -2462,6 +2480,11 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "Trùng lịch",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "Nghỉ",
     "properties": []
   },
@@ -2813,6 +2836,19 @@
     ]
   },
   {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
     "role": "StaticText",
     "name": "Thợ chụp · Tuấn",
     "properties": []
@@ -3012,7 +3048,7 @@
   },
   {
     "role": "StaticText",
-    "name": "08:00–10:00",
+    "name": "08:00–09:00",
     "properties": []
   },
   {
@@ -3023,6 +3059,11 @@
   {
     "role": "StaticText",
     "name": "10:00–12:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Yêu cầu 09:00–10:00 của Linh trùng lịch",
     "properties": []
   },
   {
@@ -3142,17 +3183,37 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Kỷ yếu",
+    "name": "Kỷ ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "08:00–",
+    "name": "yếu",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "10:00",
+    "name": "08:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "09:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
     "properties": []
   },
   {
@@ -3173,6 +3234,71 @@
   {
     "role": "InlineTextBox",
     "name": "12:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Yêu ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "cầu ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "09:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "10:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00 ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "của ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Lin",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "h ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "trù",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ng ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "lịch",
     "properties": []
   },
   {

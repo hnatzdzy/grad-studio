@@ -331,3 +331,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: `studio.html` legend "Đã đặt lịch / Chờ cọc 30% / Nghỉ" (was "Lịch đã có / Đã thống nhất · chờ cọc / Nghỉ"), screen-reader text of the 17:00 block; `PROTOTYPE.md` §4 row updated. The brief's "Status names do not match" item names conversation and booking statuses only; the prototype's legend labels were not on the Fix list, so this is a choice for consistency, not a requirement.
 - Kept as designed: the suggestions list shows 14:00 marked "Linh đã chọn" first, then 15:00 and 25/10 · 09:00 as the other options, because the page is one static state (the prototype's after-agreement list drops 14:00 and starts at 15:00, which hides what was chosen).
 - Checks (assistant): `check_browser.py` `failures: []`, local Nu 0 errors, 0 warnings on all three pages.
+
+## 39 — Clash block drawn on the calendar (09/11/2026)
+
+- Tool/request: Claude. Vy said "vẽ thử" for the striped Trùng lịch block.
+- Changed: `studio.html` striped block at 09:00–10:00 in Mai's row, legend entry "Trùng lịch", Mai's "Kỷ yếu" block shortened to 08:00–09:00; `styles.css` `.chart-clash`, `.c-3-5`, `.c-1-3`; `PROTOTYPE.md` §4 row updated.
+- Mistake found (assistant): the first version laid the stripe over "Kỷ yếu" and cut the label ("Kỷ yế"); fixed by moving the label block out from under the stripe. The stripe carries no visible text (its meaning is also stated in the warning below and in screen-reader text), so no new contrast pair was needed.
+- Checks (assistant): `check_browser.py` `failures: []`, local Nu 0 errors, 0 warnings on all three pages, calendar viewed at 1280 and 360 px.
