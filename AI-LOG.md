@@ -325,27 +325,27 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed (assistant): `studio.html` keeps the existing "Hôm qua" marker as a semantic `time` beside the shorter name "Hồ Gia Bảo". His "12A3" class remains visible in the avatar and available to assistive technology. No exact hour was invented. In `styles.css`, the three summary chips have 4 px padding/gaps and no extra count margin; the queue column expands fluidly at tablet/desktop widths. Every label stays at 16 px.
 - Checks (assistant): Chrome layout measurements at 360, 420, 768, 1100 and 1280 px found all three chips on the same row, Bảo's marker beside his name, and no horizontal page overflow. Viewed the refreshed 360, 768 and 1280 px studio screenshots. `scripts/check_browser.py` with JavaScript off passed all nine page/width runs and the three flows (`failures: []`). `scripts/check_contrast.py` passed all recorded colour pairs. The first local `scripts/check_html.py` attempt failed because the local Nu server was stopped; after starting the existing `.pa2-tools/vnu.jar`, the real file-upload check returned 0 errors and 0 warnings for each of the three HTML pages. These are assistant checks, not student review.
 
-## 38 — Calendar legend uses the brief's booking status names (09/11/2026)
+## 39 — Calendar legend uses the brief's booking status names (09/11/2026)
 
 - Tool/request: Claude. Vy asked why the legend names differed from the prototype; after the explanation Vy chose the brief's names.
 - Changed: `studio.html` legend "Đã đặt lịch / Chờ cọc 30% / Nghỉ" (was "Lịch đã có / Đã thống nhất · chờ cọc / Nghỉ"), screen-reader text of the 17:00 block; `PROTOTYPE.md` §4 row updated. The brief's "Status names do not match" item names conversation and booking statuses only; the prototype's legend labels were not on the Fix list, so this is a choice for consistency, not a requirement.
 - Kept as designed: the suggestions list shows 14:00 marked "Linh đã chọn" first, then 15:00 and 25/10 · 09:00 as the other options, because the page is one static state (the prototype's after-agreement list drops 14:00 and starts at 15:00, which hides what was chosen).
 - Checks (assistant): `check_browser.py` `failures: []`, local Nu 0 errors, 0 warnings on all three pages.
 
-## 39 — Clash block drawn on the calendar (09/11/2026)
+## 40 — Clash block drawn on the calendar (09/11/2026)
 
 - Tool/request: Claude. Vy said "vẽ thử" for the striped Trùng lịch block.
 - Changed: `studio.html` striped block at 09:00–10:00 in Mai's row, legend entry "Trùng lịch", Mai's "Kỷ yếu" block shortened to 08:00–09:00; `styles.css` `.chart-clash`, `.c-3-5`, `.c-1-3`; `PROTOTYPE.md` §4 row updated.
 - Mistake found (assistant): the first version laid the stripe over "Kỷ yếu" and cut the label ("Kỷ yế"); fixed by moving the label block out from under the stripe. The stripe carries no visible text (its meaning is also stated in the warning below and in screen-reader text), so no new contrast pair was needed.
 - Checks (assistant): `check_browser.py` `failures: []`, local Nu 0 errors, 0 warnings on all three pages, calendar viewed at 1280 and 360 px.
 
-## 40 — Close the gap under Linh's name (09/11/2026)
+## 41 — Close the gap under Linh's name (09/11/2026)
 
 - Request: Vy showed that the sender name and last message in Linh's selected conversation were too far apart.
 - Cause and change (assistant): `a.queue-name` had a 44 px minimum height, with its 16 px text centred inside, creating visual space below the name. In `studio.html`, the link now wraps Linh's entire row; `styles.css` gives that row link the 44 px minimum target and keeps the name, preview and status in their natural text flow. No font size, colour, status or message changed.
 - Checks (assistant): Chrome measurements at 360/768/1280 px found about 6 px of visible space from the name text to the preview, a 105 px row-link target and no horizontal overflow. Viewed the selected row screenshot at 360 px. `scripts/check_browser.py` with JavaScript off passed all nine runs and flows (`failures: []`); local Nu returned 0 errors and 0 warnings for each page; `scripts/check_contrast.py` had 0 failed pairs out of 39. These are assistant checks, not student review.
 
-## 40 — Physics drop for "Cả lớp, một khung hình" (09/11/2026)
+## 42 — Physics drop for "Cả lớp, một khung hình" (09/11/2026)
 
 - Tool/request: Claude. Vy pasted a spec for a "Physics-based Gravity Drop" section (React + Matter.js) and asked to try improving the polaroid drop in that section.
 - Decision (assistant): React and Matter.js are not used because `AGENTS.md` forbids React and any new runtime dependency; the behaviours in the spec were written by hand in `app.js` instead (see `PROTOTYPE.md` §4). Vy has not been asked whether the team wants to relax that rule.
@@ -353,9 +353,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistakes found (assistant): the first version showed the "Thả lại" button with JavaScript off because `.button { display: inline-flex }` beat the `hidden` attribute; fixed with `.button[hidden] { display: none }` and a JavaScript-off check in `check_enhancement.py`. The first version also ran 12 idle animation loops for drag; the spring now lives in the single simulation loop.
 - Checks (assistant): `check_enhancement.py` `failures: []` at 360, 768, 1280 px (copy revealed, cards inside the stage, dragged card follows the pointer, replay restarts, no script errors, no sideways scroll); `check_browser.py` `failures: []` and local Nu 0/0 with JavaScript off; reduced motion gives the static grid with all text visible. Not checked: how it feels to Vy's mouse, and touch screens.
 
-## 41 — Polaroids as rotating rigid rectangles (09/11/2026)
+## 43 — Polaroids as rotating rigid rectangles (09/11/2026)
 
 - Tool/request: Claude. Vy pasted a second spec, now about the Z-axis rotation: cards must not have a locked angle, collisions should turn them, the mouse should grab and throw them.
-- Changed: `app.js` physics replaced. The first version (entry 40) treated each card as a circle and only faked the tilt with a spring; it is now real rigid rectangles (box-box separating axis test, up to two contact points, impulses with friction 0.6 and restitution 0.35, 2 sub-steps and 8 iterations per frame), so a card turns when another card or a wall hits it off-centre. The mouse grabs a card by the point that was clicked and pulls it with stiffness 0.2, so it swings and turns about that point and can be thrown. Cards are slightly smaller and the stage slightly taller (`styles.css`) so the pile fits.
+- Changed: `app.js` physics replaced. The first version (entry 42) treated each card as a circle and only faked the tilt with a spring; it is now real rigid rectangles (box-box separating axis test, up to two contact points, impulses with friction 0.6 and restitution 0.35, 2 sub-steps and 8 iterations per frame), so a card turns when another card or a wall hits it off-centre. The mouse grabs a card by the point that was clicked and pulls it with stiffness 0.2, so it swings and turns about that point and can be thrown. Cards are slightly smaller and the stage slightly taller (`styles.css`) so the pile fits.
 - Mistakes found (assistant): dragging the pointer outside the stage pulled a card through the left wall and left it outside the stage (`stillInsideAfterDrag: false` in `check_enhancement.py`); the pointer target is now kept inside the stage. In the first run some cards at the top of the pile were clipped, so the cards were reduced and the stage made taller.
 - Checks (assistant): `check_enhancement.py` `failures: []` at 360, 768, 1280 px; `check_browser.py` `failures: []` and local Nu 0/0 with JavaScript off; stage viewed at 1280 and 360 px. Not checked: how the throw feels with a real mouse, and long idle runs (a hard limit of 720 frames stops the loop).
+
+## 44 — Final check, footer, score and ZIP (09/11/2026)
+
+- Tool/request: Claude. Vy asked whether the "bản mẫu" notes and the photo credits must stay, then: "làm cái mà bạn nghĩ là đúng … chốt lại r chấm lại gửi file zip cho t nhen / nếu còn bị trừ điểm đâu thì nhắn".
+- Changed: kept every note next to a disabled control (brief: disabled buttons with a short visible note). Footers now say "© 2026 GradStudio · Dữ liệu minh họa" / "Dữ liệu minh họa" instead of "Bản mẫu PA#2 …"; the credit line on `index.html` is shortened to Wikimedia Commons plus the one CC BY-SA 4.0 author (the licence asks for attribution where the photo is shown; full table stays in `PROTOTYPE.md` and `assets/README.md`). Four spacing values were moved onto the token scale. Old screenshots `scheduling-*` and `appointment-*` (file names from the first draft) were removed so `screenshots/` holds exactly the nine required files. `PROTOTYPE.md` §1–5 corrected where it no longer matched the pages (Screen 1 handoff is the footer role link, not a link under the chat; Screen 2/3 link lists; the resource chart; *Xem đường đi* is a disabled button, not removed). `AI-LOG.md` entries renumbered (two pairs had the same number because Claude and Codex wrote in parallel). `brief.md` gained Vy's 08–09/11 messages verbatim. `SELF_ASSESSMENT_REPORT.md` rewritten: 95/100.
+- Rejected: claiming 20/20 for criterion 3 while the public W3C screenshots are stale and no person has opened the Accessibility pane.
+- Checks (assistant): `check_browser.py` 9/9 `failures: []` (JavaScript off); local Nu 26.11.3 0 errors / 0 warnings on all three files, File upload screenshots refreshed by `capture_validator.py`; `check_contrast.py` 39 pairs, 0 failures; `check_hero_contrast.py` 0 failures; `check_enhancement.py` 0 failures; no `!important`, no `overflow-x` in `styles.css`; every link and form action listed with JavaScript off and compared with `PROTOTYPE.md` §3.

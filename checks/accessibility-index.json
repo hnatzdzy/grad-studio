@@ -734,12 +734,12 @@
   },
   {
     "role": "StaticText",
-    "name": "© 2026 GradStudio · Bản mẫu PA#2, dữ liệu minh họa",
+    "name": "© 2026 GradStudio · Dữ liệu minh họa",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Ảnh qua Wikimedia Commons: Alexander Dummer (CC0), AKS.9955 (CC BY-SA 4.0), Cotrell and Leonard (public domain), Dennis Klein, Tamara Menzi, delfi de la Rua (CC0). Nguồn chi tiết trong PROTOTYPE.md.",
+    "name": "Ảnh: Wikimedia Commons (CC0, public domain; ảnh mũ tốt nghiệp của AKS.9955, CC BY-SA 4.0). Tác giả và giấy phép từng ảnh trong PROTOTYPE.md.",
     "properties": []
   },
   {
@@ -1440,37 +1440,27 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "© 2026 GradStudio · Bản mẫu PA#2, dữ ",
+    "name": "© 2026 GradStudio · Dữ liệu minh họa",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "liệu minh họa",
+    "name": "Ảnh: Wikimedia Commons (CC0, public ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Ảnh qua Wikimedia Commons: Alexander ",
+    "name": "domain; ảnh mũ tốt nghiệp của ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Dummer (CC0), AKS.9955 (CC BY-SA ",
+    "name": "AKS.9955, CC BY-SA 4.0). Tác giả và ",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "4.0), Cotrell and Leonard (public ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "domain), Dennis Klein, Tamara Menzi, delfi ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "de la Rua (CC0). Nguồn chi tiết trong ",
+    "name": "giấy phép từng ảnh trong ",
     "properties": []
   },
   {

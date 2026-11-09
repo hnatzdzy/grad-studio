@@ -160,3 +160,106 @@ Answer Vy chose: "Giữ tối thiểu 16 px (Recommended)".
 > vì nó còn cuộn xuống dưới được nữa, thì mình code luôn cái đó luôn chớ đúng k
 
 > làm luôn đi m, làm sao mà nó giống với prototype nhất có thể, nma k được vi phạm các mức bên rubic. Và nói rõ t những thứ mà m k thể làm giống prototype chỉ do k thỏa rubic nhen
+
+## Update 08–09/11/2026 — Vy's messages to Claude Code (verbatim, in order)
+
+Most messages came with screenshots of our page next to the PA#1 prototype; the screenshots are not reproduced here. Messages Vy gave to Codex in the same days are not in this list (Codex's own entries are in `AI-LOG.md`).
+
+> ủa cái compact là gì á m
+
+> ê sao hiệu ứng nó k giống vs bên prototype, bạn chuyển thành hiệu ứng tương tự được k, hay yêu cầu là vậy / hình 2 làm gì có mấy cái đánh giá đó, bên prototype là khung ảnh đồ mà / thêm hiệu ứng có ảnh hưởng điểm k, nếu k thì sửa lại giúp t cho giống nhen
+
+> sao nó k đổ xuống như vầy nè m / lựa ảnh sao cho đúng với yêu cầu thayaf nhen / ở hình 2 á sao mà cái trang thông tin kì dữ z m / bỏ hình 3
+
+> thay hình 1 thành 2 giúp t, nma đừng để khiến cho bị trừ điểm che ndung nhen / sao bạn cứ để mấy cái như hình 3 z / hiêu ứng rớt xuống, kéo thả đồ nữa nè
+
+> chân trang cũng tùm lum nội dung gì đây, làm như mẫu chớ dk, hay làm theo mẫu sợ bị trừ / bỏ hình3
+
+> ở trang booking sao mà cái kiểu chữ, font chữ khác với prototype z / cái form bên phải cũng khác ndung bên prototype, là do làm theo nhận xét của thầy hay sao á Nếu có nêu lại để t tự check
+
+> gửi lại t nội dung mục fix these tiếng việt nhen
+
+> hình 2 là giống bên prototype nma sao hình 1 có mấy chỗ tự thêm vào như một ngày dành riêng cho bạn vậy, đề có yêu cầu k / r sao mấy tab phải để chờ cọc 30%, đẻ chờ cọc thoi / kiểu chữ cũng to hơn bên prototype
+
+> mà t k biết theo như rubic thì chấm theo cái những file mình làm này, hay sẽ đối chiếu lại với prototype, khi đó mình có cẩn lại prototype cho đồng bộ luôn k m
+
+> theo prototype chỗ này mờ, xong chọn vào mới đậm / kiểu chữ cách viết cũng khác luôn
+
+> cái thời gian bị gạch bỏ đi thì phải làm mờ chứ, cái dấu X cũng nhỏ hơn bên prototpe / bạn sửa y chang prototype giúp mình, còn ngoài những cái fix these thì bạn k sửa và nói lại mình
+
+> sửa sao cho hình 2 giống hình 1, ủa mà tại sao cái map k đc giống vs prototype á bạn, sao phải đổi là có cọc r ms xem được bản đồ
+
+> màu sắc kiểu chữ k giống chỗ này z / t cần kiểu chữ màu sắc y chang cái prototype, đâu vi phạm đâu mà bạn sửa k được
+
+> bước C là gì z
+
+> mấy cái đó bạn lưu lại nào mình thấy cái file giống vs bên prototype r mình bắt đầu check
+
+> bạn nhìn đi kiểu chữ, màu sắc có giống đâ, còn làm mờ hẳn mà sau này kì z
+
+> nhìn font của mấy con số có giống đâu
+
+> nói sơ codex để h chuyển sang cho codex làm / viết những gì mình đang làm nhen, kêu nó phải đọc cái gì để mà có thể hiểu và làm tiếp những việc t giao, k bị trừ điểm này kia, viết chi tiết vào nhen
+
+> cái trang studio này sao cái đoạn hội thoại bạn k làm như bên prototype đi
+
+> ý là nhìn tổng thể rất xấu lun á / chuyển thành font chữ, màu chữ, bố cục như bên prototype
+
+> bạn đang làm đến đâu roi / viết prompt những gì bạn đã làm, và đang làm dwor, còn gì cho codex làm
+
+> làm cỡ chữ nhỏ z có ảnh hưởng gì đến bài chấm k m, chớ to như hình 2 nhìn nó bị kì quá
+
+> viết prompt cho codex làm theo hướng 2
+
+> ủa mình k được để các tab khác mà chỉ được để hội thoại z thui à m
+
+> như tài nguyên, nhân sự thì đâu có link nào đâu m
+
+> cái mục chữ hội thoại và lịch tài nguyên làm nhỏ chữ lại được k m, / cái ô textbox làm nhỏ lại, làm giống bên prototype ấy, nma check thử có bị dính cái yêu cầu bên rubic thầy k nha
+
+> Body text 16 px or larger / là bắt buộc toàn bộ text luôn hả
+
+> ủa file index oke quá kìa, là do cỡ chữ bao nhiu v
+
+> ủa sao cái khung lịch khác nhau z, k làm giống vs prototype i
+
+> tại sao tên trạng thái cũng lfm khác luôn z,
+
+> các trạng thái bên lịch tài nguyên á
+
+> làm cái 1, với tiện là sau khi chọn 14 thì nó hiện lên cái 15h, hay nên thiết kế như bây h, nếu v thì k chọn 14 thì sao, hay nên làm z để thể hiện kquar, nào mà giống rubic
+
+> vẽ thử
+
+Pasted spec, followed by "đọc r sửa thử cái thả ảnh chỗ mục Cả lớp một khung hình nha":
+
+> Tạo section "Physics-based Gravity Drop" bằng React + Matter.js:
+>
+> - Bố cục: bên trái (35%) là tiêu đề serif với hiệu ứng Mask Reveal (từng dòng trượt lên từ dưới lớp overflow-hidden, cubic-bezier(0.22,1,0.36,1), 900ms, mỗi dòng trễ 80ms), đoạn mô tả và nút có hiệu ứng fade-up. Bên phải (65%) là vùng chứa vật lý, overflow-hidden.
+> - 18 thẻ ảnh kiểu Polaroid (150x182px, nền kem, padding 10px 10px 42px, bo góc 3px, đổ bóng nhiều lớp).
+> - Matter.js: Engine có gravity y = 1.1; tường tĩnh ở đáy, bên trái, bên phải. Mỗi thẻ là Bodies.rectangle với restitution 0.35, friction 0.6, frictionAir 0.012, density 0.002, chamfer radius 3.
+> - Rơi lần lượt: vị trí ban đầu y = -height - i*90, x ngẫu nhiên theo seed, góc nghiêng ban đầu ngẫu nhiên nhẹ.
+> - Render bằng DOM, không dùng canvas: mỗi frame requestAnimationFrame, cập nhật transform translate3d + rotate của từng thẻ theo position/angle của body.
+> - Kéo thả bằng MouseConstraint (stiffness 0.2). Gỡ listener wheel của Mouse để trang vẫn cuộn được. Thẻ đang kéo được tăng z-index lên trên cùng.
+> - Dùng IntersectionObserver để chỉ chạy mô phỏng khi section hiện trên màn hình.
+> - Nút "Thả lại" để chạy lại mô phỏng. Khi đổi kích thước cửa sổ (debounce 300ms) thì dựng lại.
+> - prefers-reduced-motion: không chạy vật lý, xếp các thẻ tĩnh thành hàng ở đáy với góc nghiêng nhẹ.
+> - Khi unmount: dọn dẹp Engine, Composite, Mouse và huỷ requestAnimationFrame.
+
+Second pasted spec:
+
+> Tạo hiệu ứng "Physics Gravity Drop" bằng React + Matter.js: các thẻ ảnh Polaroid rơi từ trên xuống, va vào nhau, xoay quanh trục Z và chất đống ở đáy khung.
+>
+> - 18 thẻ ảnh 150x182px, nền kem, padding 10px 10px 42px, bo góc 3px, đổ bóng.
+> - Engine gravity y = 1.1. Tường tĩnh ở đáy, bên trái và bên phải.
+> - Mỗi thẻ là Bodies.rectangle: restitution 0.35, friction 0.6, frictionAir 0.012, density 0.002, chamfer radius 3.
+> - Rơi lần lượt: vị trí ban đầu y = -height - i*90, x ngẫu nhiên, góc nghiêng ban đầu ngẫu nhiên khoảng ±0.5rad.
+> - Xoay trục Z: không khoá góc quay, để va chạm tự làm thẻ quay. Mỗi frame requestAnimationFrame, gán transform: translate3d(x, y, 0) rotate(body.angle rad) cho thẻ DOM.
+> - Kéo/ném thẻ bằng MouseConstraint (stiffness 0.2). Thẻ đang kéo nổi lên trên cùng.
+> - Chỉ chạy mô phỏng khi khung hiện trên màn hình (IntersectionObserver). Có nút "Thả lại" để cho ảnh rơi lại từ đầu.
+
+> ê trong file có mấy chỗ bản mẫu đồ đó thì có cần phải xóa đi k, hay bạn cố tình để, ròi phải bỏ link ảnh ở dưới chân trang z à
+
+> làm cái mà bạn nghĩ là đúng, thầy chấm bằng claude :(( / chốt lại r chấm lại gửi file zip cho t nhen / nếu còn bị trừ điểm đâu thì nhắn
+
+The assistant did not use React or Matter.js for the two pasted specs, because `AGENTS.md` forbids React and any new runtime dependency; see `AI-LOG.md` entries 42–43.

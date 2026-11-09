@@ -1,6 +1,6 @@
 # Full-page screenshots, JavaScript disabled
 
-Captured 05/11/2026 (Asia/Ho_Chi_Minh) by `scripts/check_browser.py` in installed Chrome, directly from `file://`, widths 360/768/1280 CSS px, viewport height 900, device scale factor 1. They are real browser screenshots, not design exports, and match the current HTML and CSS (the script stores their hashes in `checks/browser-results.json`).
+Captured 09/11/2026 (Asia/Ho_Chi_Minh) by `scripts/check_browser.py` in installed Chrome, directly from `file://`, widths 360/768/1280 CSS px, viewport height 900, device scale factor 1. They are real browser screenshots, not design exports, and match the current HTML and CSS (the script stores their hashes in `checks/browser-results.json`).
 
 | Page | Phone | Tablet | Desktop |
 | --- | --- | --- | --- |

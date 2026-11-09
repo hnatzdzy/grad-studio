@@ -1,4 +1,4 @@
-# Verification evidence — latest automated rerun 08/11/2026
+# Verification evidence — latest automated rerun 09/11/2026
 
 Everything below was run by the **assistant** (Claude Code) and read by it. None of it is a manual check by a student; the team still has to do the steps in the last section before submitting.
 
@@ -45,6 +45,10 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 **0 errors, 0 warnings** on all three pages, from the official Nu Html Checker 26.11.3 (`vnu.jar`, run locally by the assistant, File upload through its web UI). The receipts carry the SHA-256 of each page.
 
 **Public W3C, done by Vy (a person) on 05/11/2026:** File upload at https://validator.w3.org/nu/, "Document checking completed. No errors or warnings to show." on all three pages — [index](validator-index-public.png), [studio](validator-studio-public.png), [booking](validator-booking-public.png). These public screenshots are stale after later page revisions; Vy must upload all three final HTML files again before submitting.
+
+## JavaScript on — `scripts/check_enhancement.py`
+
+[enhancement-js-on.json](enhancement-js-on.json): the only script, `app.js`, run in Chrome at 360/768/1280 px: the yearbook copy is revealed, the polaroids fall and settle inside their stage, a dragged card follows the mouse, *Thả lại* drops them again, no script errors, no sideways scroll; with JavaScript off the *Thả lại* button is hidden. With `prefers-reduced-motion` the photos stay in the static grid (checked once by hand-run script, 09/11).
 
 ## Earlier images
 

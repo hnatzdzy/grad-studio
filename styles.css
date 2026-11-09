@@ -468,7 +468,7 @@ body:has(.cta-section) .site-footer { margin-top: 0; }
 .booking-route:disabled { background: none; color: var(--bk-muted); }
 .booking-route-note { color: var(--bk-muted); }
 .booking-tip { display: flex; gap: var(--space-3); padding: var(--space-3); border: 1px dashed rgb(201 164 106 / 60%); border-radius: .5rem; color: var(--bk-muted); }
-.booking-tip svg { flex: 0 0 auto; margin-top: .25rem; color: var(--gold); }
+.booking-tip svg { flex: 0 0 auto; margin-top: var(--space-1); color: var(--gold); }
 @media (min-width: 48rem) {
   .booking-main { padding-block: var(--space-12) var(--space-16); }
   .booking-main h1 { font-size: 2.75rem; }
@@ -548,7 +548,7 @@ details > summary + * { margin-top: var(--space-3); }
 .studio-form { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--sand); border-radius: 1rem; background: #f4ece3; }
 .studio-form h3 { font-size: 1.75rem; line-height: 1.2; }
 .studio-form-link { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; color: var(--muted); }
-.studio-form-link svg { flex: 0 0 auto; margin-top: .3rem; }
+.studio-form-link svg { flex: 0 0 auto; margin-top: var(--space-1); }
 .studio-form .form-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-1); }
 .studio-form .field label, .field-label { margin: 0 0 var(--space-1); color: var(--muted); font-weight: 400; }
 .studio-form .field textarea { resize: none; }
@@ -590,7 +590,7 @@ details > summary + * { margin-top: var(--space-3); }
 .chart-bar { position: relative; grid-row: 1; display: flex; align-items: center; min-width: 0; padding: var(--space-1); border-radius: .375rem; font-weight: 500; line-height: 1.2; overflow-wrap: normal; }
 .chart-rest { border-radius: 0; }
 .chart-bar .sr-only { width: 100%; white-space: normal; overflow-wrap: anywhere; }
-.c-1-3 { grid-column: 1 / 3; padding-inline: 2px; }
+.c-1-3 { grid-column: 1 / 3; }
 .c-3-5 { grid-column: 3 / 5; }
 .c-3-8 { grid-column: 3 / 8; }
 .c-5-9 { grid-column: 5 / 9; }
@@ -599,7 +599,7 @@ details > summary + * { margin-top: var(--space-3); }
 .c-13-17 { grid-column: 13 / 17; }
 .c-19-21 { grid-column: 19 / 21; }
 .alert { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; padding: var(--space-3); border-radius: .75rem; }
-.alert svg { flex: 0 0 auto; margin-top: .25rem; }
+.alert svg { flex: 0 0 auto; margin-top: var(--space-1); }
 .alert p { margin: 0; }
 .alert-clash { border: 1px solid #e0b3a5; background: var(--red-bg); color: var(--red); }
 .alert-ok { align-items: center; background: var(--green-bg); color: var(--green); }

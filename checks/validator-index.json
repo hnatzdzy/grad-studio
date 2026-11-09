@@ -1,8 +1,8 @@
 {
   "file": "index.html",
-  "checkedAt": "2026-11-09T08:57:12.129485+07:00",
+  "checkedAt": "2026-11-09T09:42:15.309837+07:00",
   "method": "multipart/form-data file upload",
-  "sha256": "55e822900b4019367011c95bad067c0bad3e8fea1ec7f5ea0fe53585aac2c3e3",
+  "sha256": "4290f6ddc5e7a113168824ac069b562c0e39ad1be3c877195807aaf4d98491d2",
   "attempts": [
     {
       "endpoint": "http://127.0.0.1:8888/?out=json",
