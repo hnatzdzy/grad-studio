@@ -484,3 +484,7 @@ The assistant graded the pages by opening them with JavaScript off at 360/768/12
 > Mình muốn giữ hiệu ứng chữ xuất hiện và 12 ảnh polaroid rơi, kéo thả ở trang index. Chỉ dùng một app.js để bổ sung hiệu ứng, không sinh nội dung hoặc điều khiển luồng chính. Tắt JavaScript thì ảnh hiện thành lưới và toàn bộ nội dung vẫn đầy đủ.
 >
 > Trước khi báo xong, kiểm tra cả ba trang ở 360/768/1280px với JavaScript tắt: không tràn ngang, cắt chữ hoặc chồng nội dung; link và form đi đúng trang. Kiểm tra W3C đạt 0 lỗi, kiểm tra landmark, heading và label trong Accessibility pane, rồi lưu minh chứng đúng phiên bản. Báo rõ lỗi bạn tìm thấy, đã sửa gì và phần nào chưa kiểm tra được; phân biệt kiểm tra của assistant với kiểm tra mình tự làm.
+
+> (screenshot of the studio resource calendar at desktop width)
+> ở mục này mình thấy các khung khá to, làm mất đi các gợi ý giờ trống bên dưới, muốn xem phải cuộn xuống, trong khi prototype để hẳn lên trên
+> bạn thử chỉnh các khung viền nhỏ lại, sao cho khớp với chữ (các chữ để ở mức thấp nhất là 16px, khoảng cách cái khung và chữ trong khung nhỏ thoi, như vậy sẽ khiến có thêm không gian hơn là cách vậy
