@@ -490,3 +490,27 @@ The assistant graded the pages by opening them with JavaScript off at 360/768/12
 > bạn thử chỉnh các khung viền nhỏ lại, sao cho khớp với chữ (các chữ để ở mức thấp nhất là 16px, khoảng cách cái khung và chữ trong khung nhỏ thoi, như vậy sẽ khiến có thêm không gian hơn là cách vậy
 
 > Rút còn một dòng, ví dụ "⚠ 09:00 trùng lịch: Mai (makeup) bận 08:00–12:00. Linh đã đồng ý 14:00." để thể có đủ không gian cho khung gợi ý thời gian hơn, commit luôn nhé
+
+(Vy asked how big the "Hội thoại" and "Lịch tài nguyên" text is and said not to log that question; the assistant measured it and pointed out that `PROTOTYPE.md` described the "HỘI THOẠI" eyebrow as regular weight without tracking while the page showed weight 500 and 0.12em. The next messages, in order:)
+
+> sửa code cho giống mô tả. Ê khoan commit hay brief, cái câu sửa code đó nó có bị ngắn hay sẽ vi phạm gì brief k
+
+> ở trang studio.html, thay vì để mục tìm kiếm khách hàng trên thì để tìm khách hàng trong textbox luôn nhé, viết mờ thoi, textbox thu nhỏ lại. Nhớ code và mô tả trong prototype.md phải khớp.
+> thui bạn chỉnh lại prototype.md và code sao cho theo dạng của Lịch tài nguyên giúp mình nhé.
+
+(The assistant said a placeholder-only label breaks rubric criterion 3 and `AGENTS.md` and asked two questions. Vy's answers: "Giữ label ở trên, chỉ thu nhỏ ô"; "Đúng vậy" — the eyebrow goes back to the "LỊCH TÀI NGUYÊN" style.)
+
+> bạn thu nhỏ độ rộng chớ k phải thu về bề ngang
+
+(The assistant asked for the height, since the team's check measures inputs at 44 px. Vy's answer: "Giữ 44px (Recommended)".)
+
+> Chưa tìm được trong bản mẫu.
+> bỏ câu này đi, sao phải có z
+
+> check lại toàn bộ ba trang thử là có đang đồng font chữ k
+> t thấy font số bên màn studio khác bên booking, chỗ font ngày á
+
+> oke commit, nma ê khúc mà t prompt ngắn ngắn z bạn gộp lại luôn ha sao dược k, chớ thấy ngắn quá k biết ảnh hưởng điểm k
+> commit x r báo thử mình cần làm những gì, điểm số sao nhen
+
+(The assistant did not merge the short prompts: the rubric asks for the prompts actually given, in order, not a summary.)

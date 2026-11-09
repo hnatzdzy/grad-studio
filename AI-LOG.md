@@ -450,3 +450,21 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: `studio.html` — the two-paragraph warning became one line: "**09:00 trùng lịch:** Mai (makeup) bận 08:00–12:00. Linh đã đồng ý 14:00." (warning icon kept, as a `p` like the green note below it).
 - Rejected: removing the warning (brief, Fix these).
 - Checks (assistant): `check_browser.py` 9/9 `failures: []`; *Gợi ý giờ trống* starts 48 px higher at 1100–1440 px (y 845 → 797); calendar column at 1280 px looked at. W3C: `studio.html` changed again, so its receipt is still stale (entry 51). Checks by a person: none.
+
+## 54 — Studio search field and eyebrows (09/11/2026)
+
+- Tool/request: Claude Code (Claude Opus 5.5). Vy asked to make the code match `PROTOTYPE.md` for the "HỘI THOẠI" eyebrow, then to put "Tìm khách hàng" inside the search box as faded text and make the box smaller, then chose to keep the eyebrow like "LỊCH TÀI NGUYÊN", then asked to remove the note under the search box (prompts in `brief.md`).
+- Mistakes found, and the check that caught them:
+  - `PROTOTYPE.md` said the "HỘI THOẠI" eyebrow had regular weight and no tracking; the page showed weight 500 and 0.12em because `.studio-app .eyebrow` overrides it. Caught by the assistant measuring computed styles. The assistant first changed the code to match the description; Vy then chose the other way, so the code is back and the description now says all four studio eyebrows share one style.
+  - The first "smaller box" was narrower (16 rem); Vy meant lower, not narrower ("thu nhỏ độ rộng chớ k phải thu về bề ngang"). Reverted to full width.
+  - Clicking the search label showed a rectangular focus ring around the bare input, offset from the rounded box. Caught in the assistant's 1280 px crop of the queue.
+- Changed: `styles.css` — `.queue-search-box` full width, border drawn as an inset shadow so the pill is exactly 44 px (input 44 px), focus ring on the pill (`:focus-within`) instead of the input; eyebrows unchanged in the end. `studio.html` — removed "Chưa tìm được trong bản mẫu." `PROTOTYPE.md` §3, §4 (rows 3, label row, conversation list, admin screen, eyebrow row) and §5; `SELF_ASSESSMENT_REPORT.md` criterion 1. Commit `82eeed3`.
+- Rejected: a placeholder-only label inside the box (rubric criterion 3, `AGENTS.md`), offered to Vy with the trade-off; a pill lower than 44 px (would need the team's check narrowed to buttons and links; Vy kept 44 px).
+- Checks (assistant): label click focuses the field and the pill is 44 px at 360/768/1280; `check_browser.py` 9/9 `failures: []`. W3C: `studio.html` changed again; its receipt is still stale (entry 51). Checks by a person: Vy's review of the box size and the note.
+
+## 55 — Lining figures on all pages (09/11/2026)
+
+- Tool/request: Claude Code (Claude Opus 5.5). Vy: the numbers in the dates on `studio.html` look different from `booking.html`; check that the three pages use the same fonts.
+- Mistake found, and the check that caught it: the fonts were the same (Playfair Display, Be Vietnam Pro), but Playfair's default old-style figures were used on `studio.html` ("Thứ Bảy, 24/10") and in 14 places on `index.html` (service numbers 01–03, gallery counts, process steps 01–04, "Ví dụ GS-1024"), while `booking.html` used lining figures. Seen by Vy; the assistant then listed every element with digits and its computed `font-variant-numeric`.
+- Changed: `styles.css` — `font-variant-numeric: lining-nums proportional-nums` on `body`, repeated on `.service-no` and `.step-number` because a `font:` shorthand resets it; the now redundant declaration on `.booking-main` removed; the calendar axis keeps tabular figures. `PROTOTYPE.md` §6. Commit `70649db`.
+- Checks (assistant): the same element scan on all three pages shows no Playfair digits without lining figures; crops of "Thứ Bảy, 24/10" and the process steps looked at; `check_browser.py` 9/9 `failures: []`. Checks by a person: Vy noticed the difference.
