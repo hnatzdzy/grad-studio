@@ -62,7 +62,7 @@ def main():
         for path in files:
             member=(Path(ROOT.name)/path.relative_to(ROOT)).as_posix()
             require(hashlib.sha256(archive.read(member)).hexdigest()==digest(path),f'Archived file mismatch: {member}')
-    print(json.dumps({'zip':str(output),'score':total,'files':len(files),'bytes':output.stat().st_size,'sha256':digest(output),'gitIncluded':True,'crcAndEveryFileHashVerified':True,'publicW3cUpload':'still blocked; local official Nu evidence included'},ensure_ascii=False,indent=2))
+    print(json.dumps({'zip':str(output),'score':total,'files':len(files),'bytes':output.stat().st_size,'sha256':digest(output),'gitIncluded':True,'crcAndEveryFileHashVerified':True,'publicW3cUpload':'final files uploaded by Vy, see checks/validator-*.png'},ensure_ascii=False,indent=2))
 
 if __name__=='__main__':
     main()

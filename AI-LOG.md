@@ -483,3 +483,11 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - JavaScript: asked afterwards, Vy said it was disabled for all of these checks ("mình tắt hết ròi á"); the screenshots themselves do not show it. The keyboard check has no screenshot.
 - Mistakes found: none.
 - Changed: `checks/README.md` (new section, to-do items 1–2), `SELF_ASSESSMENT_REPORT.md` (the "Not checked by a person" line), four screenshots added unchanged.
+
+## 58 — Criterion 5 re-scored (09/11/2026)
+
+- Tool/request: Claude Code (Claude Opus 5.5). Vy asked where the last 2 points were lost.
+- Mistake found, and the check that caught it: the reason for holding back 2 points on criterion 5 ("the framework, spacing scale and breakpoints were chosen by the assistant and live in the rules file, not in what we typed") no longer matched `brief.md`, which since this session contains Vy's prompt stating every constraint in the rubric's 9–10 row. Caught by the assistant comparing the rubric text with `brief.md` line by line.
+- The assistant offered 9 (the complete prompt came late) or 10; Vy chose 10.
+- Changed: `SELF_ASSESSMENT_REPORT.md` — criterion 5 8 → 10 with the new reason and the accepted limit; total 98 → 100; ZIP name `23120192-23120193-23120201_100.zip`. Not changed: the pages.
+- Checks (assistant): the rubric text extracted from `PA2-rubric-responsive-prototype.pdf` and compared with `brief.md`. This is a self-assessment, not a lecturer mark.

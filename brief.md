@@ -527,3 +527,7 @@ The assistant graded the pages by opening them with JavaScript off at 360/768/12
 
 > mình tắt hết ròi á
 > còn 2 điểm bị trừ nx ở đâu
+
+(The assistant compared criterion 5 of the rubric with `brief.md` and offered 99 or 100.)
+
+> 100
