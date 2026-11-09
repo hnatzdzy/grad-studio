@@ -1,33 +1,7 @@
 File: booking.html
-Checked: 2026-11-09T12:17:15.364191+07:00
-SHA-256: bf45bc16b7cc110ad63b61a5f54d4a87ec63a28e1e75f5035cf4f22eb32e6883
-Endpoint: https://validator.w3.org/nu/ (public W3C Nu Html Checker)
-Method: browser UI, File upload of the actual local HTML file, run by the assistant (Claude Code) through Playwright
-
---- Actual checker page text ---
-Nu Html Checker
-
-This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
-
-Showing results for booking.html (checked with vnu 26.11.9)
-Checker Input
-
-Show
-source
-outline
-image report
-errors & warnings only
-
-Check by
-address
-file upload
-text input
-Uploaded files with .xhtml or .xht extensions are parsed using the XML parser.
-
-Document checking completed. No errors or warnings to show.
-
-Used the HTML parser.
-
-Total execution time 7 milliseconds.
-
-About this checker • Report an issue
+Checked: 09/11/2026, screenshot received 18:22 (Asia/Ho_Chi_Minh)
+Checker: public Nu Html Checker https://validator.w3.org/nu/ (vnu 26.11.9), Check by: file upload
+Uploaded by: Nguyễn Nhật Vy (a person, not the assistant); the screenshot validator-booking.png is hers, saved unchanged by the assistant
+Result shown: "Showing results for booking.html" — "Document checking completed. No errors or warnings to show."
+SHA-256 of booking.html in the repository when the screenshot was saved: 5f347010458e6d57cd595aff1f0429a50976a6d82d9aef5222002ec12b6fe7b3
+(The screenshot itself does not show which version was uploaded; it was taken after the last HTML change, commit 82eeed3 at 17:12.)

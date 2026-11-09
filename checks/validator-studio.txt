@@ -1,11 +1,7 @@
 File: studio.html
-Checked: 2026-11-09 (after commit 4149f38, the studio calendar fix)
-SHA-256: bd838a39bdaccca0eaa8696a860c509febcd906c6dcb7e5ff3ebed1d6e19ce36
-Endpoint: https://validator.w3.org/nu/ (public W3C Nu Html Checker)
-Method: browser UI, File upload of the local studio.html, done by Vy (a person); screenshot saved as validator-studio.png
-
---- Checker page text (as shown in validator-studio.png) ---
-Showing results for studio.html (checked with vnu 26.11.9)
-Document checking completed. No errors or warnings to show.
-Used the HTML parser.
-Total execution time 9 milliseconds.
+Checked: 09/11/2026, screenshot received 18:22 (Asia/Ho_Chi_Minh)
+Checker: public Nu Html Checker https://validator.w3.org/nu/ (vnu 26.11.9), Check by: file upload
+Uploaded by: Nguyễn Nhật Vy (a person, not the assistant); the screenshot validator-studio.png is hers, saved unchanged by the assistant
+Result shown: "Showing results for studio.html" — "Document checking completed. No errors or warnings to show."
+SHA-256 of studio.html in the repository when the screenshot was saved: eafc0c929fbe923346cb9a882d80cfdc0eef68ac2f22bb2c83bc6ad5374db0ea
+(The screenshot itself does not show which version was uploaded; it was taken after the last HTML change, commit 82eeed3 at 17:12.)
