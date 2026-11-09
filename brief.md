@@ -514,3 +514,13 @@ The assistant graded the pages by opening them with JavaScript off at 360/768/12
 > commit x r báo thử mình cần làm những gì, điểm số sao nhen
 
 (The assistant did not merge the short prompts: the rubric asks for the prompts actually given, in order, not a summary.)
+
+> (three W3C screenshots: index, booking, studio — "Document checking completed. No errors or warnings to show.")
+> đặt tên 3 ảnh giúp t luôn nha
+> Tắt JavaScript.
+> tắt sao, Ở 360, 768 và 1280px, dán vào Console: (này làm sao)
+
+(The assistant saved the screenshots as `checks/validator-*.png` and explained how to disable JavaScript, set the width in the device toolbar and paste the three Console lines.)
+
+> (four screenshots: the Console results at 360, 768 and 1280 px for index, studio and booking, and the studio accessibility tree)
+> Ở mỗi trang nhấn Tab liên tục để xem viền focus nâu có hiện quanh từng link và nút không. ê này có
