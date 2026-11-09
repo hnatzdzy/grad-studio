@@ -1,33 +1,11 @@
 File: studio.html
-Checked: 2026-11-09T12:17:14.222390+07:00
-SHA-256: f6934c1fdaa37448f63331cf7bdfd192ef15eee206bc052a54f9771c45200128
+Checked: 2026-11-09 (after commit 4149f38, the studio calendar fix)
+SHA-256: bd838a39bdaccca0eaa8696a860c509febcd906c6dcb7e5ff3ebed1d6e19ce36
 Endpoint: https://validator.w3.org/nu/ (public W3C Nu Html Checker)
-Method: browser UI, File upload of the actual local HTML file, run by the assistant (Claude Code) through Playwright
+Method: browser UI, File upload of the local studio.html, done by Vy (a person); screenshot saved as validator-studio.png
 
---- Actual checker page text ---
-Nu Html Checker
-
-This tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change
-
+--- Checker page text (as shown in validator-studio.png) ---
 Showing results for studio.html (checked with vnu 26.11.9)
-Checker Input
-
-Show
-source
-outline
-image report
-errors & warnings only
-
-Check by
-address
-file upload
-text input
-Uploaded files with .xhtml or .xht extensions are parsed using the XML parser.
-
 Document checking completed. No errors or warnings to show.
-
 Used the HTML parser.
-
-Total execution time 8 milliseconds.
-
-About this checker • Report an issue
+Total execution time 9 milliseconds.

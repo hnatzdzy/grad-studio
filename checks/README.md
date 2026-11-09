@@ -39,10 +39,10 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 | Page | Text | Screenshot | JSON |
 | --- | --- | --- | --- |
 | index.html | [txt](validator-index.txt) | [png](validator-index.png) | [json](validator-index.json) |
-| studio.html | [txt](validator-studio.txt) | [png](validator-studio.png) | [json](validator-studio.json) |
+| studio.html | [txt](validator-studio.txt) | [png](validator-studio.png) | — |
 | booking.html | [txt](validator-booking.txt) | [png](validator-booking.png) | [json](validator-booking.json) |
 
-**0 errors, 0 warnings** on all three final pages, from the **public** checker https://validator.w3.org/nu/ (vnu 26.11.9), 09/11/2026 after the last page changes (AI-LOG 48–49). The `.png`/`.txt` files are the checker's page after a File upload through its web UI; the `.json` files are the same files sent to its `out=json` endpoint. Both were run by the assistant (Claude Code); each receipt carries the SHA-256 of the page, which matches `browser-results.json`. (Earlier receipts in these files came from a local `vnu.jar` 26.11.3, when the public site answered 403.)
+**0 errors, 0 warnings** on all three final pages, from the **public** checker https://validator.w3.org/nu/ (vnu 26.11.9), 09/11/2026 after the last page changes (AI-LOG 48–49). The `.png`/`.txt` files are the checker's page after a File upload through its web UI; the `.json` files are the same files sent to its `out=json` endpoint. Both were run by the assistant (Claude Code); each receipt carries the SHA-256 of the page, which matches `browser-results.json`. (Earlier receipts in these files came from a local `vnu.jar` 26.11.3, when the public site answered 403.) `studio.html` changed after that (the calendar fix in commit `4149f38`), so its receipt is newer: Vy uploaded the current file to the public checker by File upload, 0 errors, 0 warnings (vnu 26.11.9), screenshot in `validator-studio.png`, SHA-256 in `validator-studio.txt`; the old assistant JSON for the previous version was removed.
 
 **Public W3C, done by Vy (a person) on 09/11/2026, before AI-LOG 48–49:** `booking.html` is unchanged since; `index.html` and `studio.html` changed afterwards, so `validator-index-public.png` and `validator-studio-public.png` show the previous versions of those pages. File upload at https://validator.w3.org/nu/ (checker vnu 26.11.4), "Document checking completed. No errors or warnings to show." on all three pages — [index](validator-index-public.png), [studio](validator-studio-public.png), [booking](validator-booking-public.png). Vy sent the three screenshots in chat; the assistant saved them here unchanged.
 
@@ -69,7 +69,7 @@ python -X utf8 scripts/capture_validator.py
 1. Open `index.html` with DevTools → Disable JavaScript; click through the three pages and Tab through them to see the focus outline.
 2. At 360, 768 and 1280 px paste in the Console `document.documentElement.clientWidth`, `document.documentElement.scrollWidth > document.documentElement.clientWidth` and `[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth)`; expect the width, `false` and `[]`.
 3. Look at Elements → Accessibility on each page.
-4. Upload `index.html` and `studio.html` again to https://validator.w3.org/nu/ (File upload) yourself and replace `validator-index-public.png` / `validator-studio-public.png` (both changed after your last upload).
+4. Upload `index.html` again to https://validator.w3.org/nu/ (File upload) yourself and replace `validator-index-public.png` (it changed after your last upload). `studio.html` was re-uploaded by Vy after the calendar fix (`validator-studio.png`).
 5. Add to AI-LOG any real mistake found by a team member.
 
 ## Manual checks by Vy — DevTools (09/11/2026)
