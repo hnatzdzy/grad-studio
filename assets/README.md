@@ -15,7 +15,7 @@ Chosen by Vy on 05/11/2026 ("ảnh có giấy phép, không thấy mặt") after
 
 Why these: the brief forbids photos of identifiable people whose rights are unchecked. The hero shows an empty photo studio (softboxes, white backdrop, no people); the *Kỷ yếu lớp* photo shows a crowd far away throwing caps; the other two show only objects. No photo shows a recognisable face.
 
-History: the first hero photo (graduates seen from above, Faustin Tuyambaze, CC0) was replaced the same day because Vy found it too dark. The PA#1 Unsplash photos of people were removed on 05/11 (commit `74a667e`) and temporarily replaced by four SVG illustrations, which Vy found unsuitable; the SVGs were then deleted. Both remain in Git history. The PA#1 source list `prototype/IMAGE_SOURCES.md` is unchanged.
+History: the first hero photo (graduates seen from above, Faustin Tuyambaze, CC0) was replaced the same day because Vy found it too dark. The PA#1 Unsplash photos of people were removed on 05/11 (commit `1f461d1`) and temporarily replaced by four SVG illustrations, which Vy found unsuitable; the SVGs were then deleted. Both remain in Git history. The PA#1 source list `prototype/IMAGE_SOURCES.md` is unchanged.
 
 ## Local font
 

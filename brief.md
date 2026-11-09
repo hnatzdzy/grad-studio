@@ -263,3 +263,22 @@ Second pasted spec:
 > làm cái mà bạn nghĩ là đúng, thầy chấm bằng claude :(( / chốt lại r chấm lại gửi file zip cho t nhen / nếu còn bị trừ điểm đâu thì nhắn
 
 The assistant did not use React or Matter.js for the two pasted specs, because `AGENTS.md` forbids React and any new runtime dependency; see `AI-LOG.md` entries 42–43.
+
+## Update 09/11/2026 — messages to Claude Code in the grading session (verbatim, in order)
+
+> Đọc PA2-rubric-responsive-prototype.pdf chứa các quy định chấm điểm, và yêu cầu dưới đây, sau đó chấm coi bài nộp này nhóm tui được bao nhiêu điểm
+
+(followed by the assignment text pasted again, as in the 05/11 update above)
+
+The assistant graded the pages by opening them with JavaScript off at 360/768/1280 px and listed the faults it found. The next message quoted three of its suggestions back as instructions:
+
+> * Sửa lỗi 1 và 3: xoá dòng `margin-left` ở `styles.css:620`; cho ô ngày chụp xuống dòng (dùng `textarea` như ô "Gói") hoặc rút gọn thành "24/10/2026 · T7".
+> * Sửa lỗi 2: đặt chữ hiển thị ngắn cho hai block còn trống. Hai việc này có thể đưa tiêu chí 1 lên 18–20 và tiêu chí 2 lên 24–25.
+> * Sửa các chỗ PROTOTYPE.md và self-assessment không khớp code.
+> * Sau đó chấm điểm lại tui coi, cố gắng nâng điểm cao nhất có thể
+
+> cái tiêu chí 1 2 3 4 làm sao để max điểm
+
+(The assistant listed what could still cost points: the hand-off link only in the footer, the two labels drawn inside their boxes like placeholders, a few positioning values off the spacing scale. It asked whether to put back the link under the chat that Vy had removed on 08/11.)
+
+> làm sao cho tiêu chí 1,2,3,4 lên điểm tối đa dùm t
