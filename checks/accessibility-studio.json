@@ -1937,12 +1937,12 @@
   },
   {
     "role": "StaticText",
-    "name": "Lịch đã có",
+    "name": "Đã đặt lịch",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Đã thống nhất · chờ cọc",
+    "name": "Chờ cọc 30%",
     "properties": []
   },
   {
@@ -2452,12 +2452,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Lịch đã có",
+    "name": "Đã đặt lịch",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Đã thống nhất · chờ cọc",
+    "name": "Chờ cọc 30%",
     "properties": []
   },
   {
@@ -3057,7 +3057,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Đã có lịch 17:00–18:00",
+    "name": "Đã đặt lịch 17:00–18:00",
     "properties": []
   },
   {
@@ -3312,7 +3312,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "có ",
+    "name": "đặt ",
     "properties": []
   },
   {
