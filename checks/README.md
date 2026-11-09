@@ -69,8 +69,8 @@ python -X utf8 scripts/capture_validator.py
 
 ## Team still to do before submitting
 
-1. Open `index.html` with DevTools → Disable JavaScript; click through the three pages and Tab through them to see the focus outline.
-2. At 360, 768 and 1280 px paste in the Console `document.documentElement.clientWidth`, `document.documentElement.scrollWidth > document.documentElement.clientWidth` and `[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth)`; expect the width, `false` and `[]`.
+1. ~~Tab through the three pages to see the focus outline~~ — Vy, 09/11 (below). Still open: clicking through the whole flow with JavaScript disabled, recorded as such.
+2. ~~Console at 360/768/1280~~ — done by Vy on 09/11, 9 of 9 as expected (below). Paste in the Console `document.documentElement.clientWidth`, `document.documentElement.scrollWidth > document.documentElement.clientWidth` and `[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth)`; expect the width, `false` and `[]`.
 3. Look at Elements → Accessibility on each page.
 4. ~~Upload the three pages to the public W3C checker~~ — done by Vy on 09/11 after AI-LOG 55 (`validator-*.png/.txt`). The `validator-*-public.png` files are her earlier uploads of older versions.
 5. Add to AI-LOG any real mistake found by a team member.
@@ -95,3 +95,8 @@ Vy ran these herself in Chrome and sent the screenshots; the assistant saved the
 | studio.html | "Linh · 17:25" (chat time label) | #6d6054 | 5.65 |
 
 The chat bubble text on studio.html has no own colour and inherits the ink colour (#2b2118), which is well above 4.5:1.
+
+**Console and keyboard on the final pages** (09/11/2026, after AI-LOG 55), by Vy in Chrome with the device toolbar set to Responsive:
+- [index](manual-console-index.png), [studio](manual-console-studio.png), [booking](manual-console-booking.png): at widths 360, 768 and 1280 she typed `document.documentElement.clientWidth` → 360 / 768 / 1280, `document.documentElement.scrollWidth > document.documentElement.clientWidth` → `false`, and the right-edge filter → `[]`, on all three pages (9 of 9). The screenshots do not show whether JavaScript was disabled at the time.
+- [studio: full accessibility tree](manual-a11y-studio-tree.png): skip link "Đến nội dung chính"; banner (logo link, navigation "Điều hướng studio"); main with heading "Tư vấn & xếp lịch" (Role heading, Level 1), complementary "Khách đang chờ", region "Nguyễn Thùy Linh", complementary "Thứ Bảy, 24/10"; contentinfo with navigation "Ví dụ GS-1024 theo từng vai trò".
+- Keyboard: asked to press Tab through each page and look for the brown focus outline around every link and button, Vy answered "có" (yes). No screenshot of this check.
