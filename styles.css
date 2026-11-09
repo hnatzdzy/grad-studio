@@ -557,29 +557,35 @@ a.queue-name:hover { text-decoration: underline; text-underline-offset: .2em; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: var(--space-2); }
 .swatch { width: 1rem; height: .75rem; border-radius: 3px; }
-.swatch-busy, .chart-busy { background: #e2d3bf; }
-.swatch-agreed, .chart-agreed { border: 2px solid var(--brand); background: #f4ece3; }
-.swatch-open, .chart-open { border: 1px dashed var(--brand); background: var(--paper); }
-.swatch-clash, .chart-clash { background: repeating-linear-gradient(135deg, #f0c9bd 0 4px, #fff4ef 4px 8px); }
-.resource-chart { display: grid; gap: var(--space-2); margin: 0; }
-.chart-axis { position: relative; height: var(--space-6); color: var(--muted); font-variant-numeric: tabular-nums; }
+.swatch-busy, .chart-busy { background: #e2d3bf; color: var(--ink); }
+.swatch-pending, .chart-pending { border: 1px dashed var(--brand); background: var(--paper); color: var(--brand); }
+.swatch-rest, .chart-rest { background: repeating-linear-gradient(135deg, #ece3d6 0 4px, #f7f1e8 4px 8px); }
+.resource-chart { margin: 0; }
+.chart-axis { position: relative; height: var(--space-6); color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
 .chart-axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .chart-axis span:nth-child(1) { left: 0; transform: none; }
 .chart-axis span:nth-child(2) { left: 20%; }
 .chart-axis span:nth-child(3) { left: 40%; }
 .chart-axis span:nth-child(4) { left: 60%; color: var(--brand); font-weight: 500; }
+.chart-axis span:nth-child(4)::after { content: ""; position: absolute; left: 50%; top: 100%; width: .5rem; height: .5rem; margin-left: -.25rem; border-radius: 50%; background: var(--brand); }
 .chart-axis span:nth-child(5) { left: 80%; }
 .chart-axis span:nth-child(6) { left: 100%; transform: translateX(-100%); }
-.chart-rows { margin: 0; padding: 0; list-style: none; }
-.chart-row { display: grid; gap: var(--space-1); padding-block: var(--space-2); border-top: 1px solid var(--line); }
+.chart-rows { position: relative; margin: 0; padding: 0; list-style: none; }
+.chart-rows::after { content: ""; position: absolute; top: 0; bottom: 0; left: 60%; width: 2px; margin-left: -1px; background: var(--brand); pointer-events: none; }
+.chart-row { padding-block: var(--space-2); border-top: 1px solid var(--line); }
 .chart-row:last-child { border-bottom: 1px solid var(--line); }
-.chart-label { color: var(--ink); }
-.chart-track { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: center; min-width: 0; min-height: 44px; border-right: 1px solid var(--line); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 10% 100%; }
-.chart-bar { grid-row: 1; height: var(--space-8); border-radius: .25rem; }
-.chart-mai-busy { grid-column: 1 / 5; }
-.chart-request-hour { grid-column: 2 / 3; z-index: 1; }
-.chart-mai-agreed { grid-column: 6 / 7; }
-.chart-shoot-agreed { grid-column: 7 / 9; }
+.chart-label { margin: 0 0 var(--space-1); color: var(--muted); }
+.chart-track { position: relative; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); align-items: stretch; min-width: 0; min-height: 3rem; margin: 0; padding: 0; list-style: none; background: linear-gradient(90deg, rgb(43 33 24 / 8%) 1px, transparent 1px) 0 0 / 10% 100%; }
+.chart-bar { position: relative; grid-row: 1; display: flex; align-items: center; min-width: 0; padding: var(--space-1); border-radius: .375rem; font-weight: 500; line-height: 1.2; overflow-wrap: normal; }
+.chart-rest { border-radius: 0; }
+.chart-bar .sr-only { width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.c-1-5 { grid-column: 1 / 5; }
+.c-3-8 { grid-column: 3 / 8; }
+.c-5-9 { grid-column: 5 / 9; }
+.c-9-11 { grid-column: 9 / 11; }
+.c-11-13 { grid-column: 11 / 13; }
+.c-13-17 { grid-column: 13 / 17; }
+.c-19-21 { grid-column: 19 / 21; }
 .alert { display: flex; gap: var(--space-2); align-items: flex-start; margin: 0; padding: var(--space-3); border-radius: .75rem; }
 .alert svg { flex: 0 0 auto; margin-top: .25rem; }
 .alert p { margin: 0; }

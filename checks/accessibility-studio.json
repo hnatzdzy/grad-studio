@@ -1388,19 +1388,6 @@
     ]
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
-  },
-  {
     "role": "list",
     "name": "",
     "properties": []
@@ -1950,18 +1937,39 @@
   },
   {
     "role": "StaticText",
-    "name": "Đã thống nhất",
+    "name": "Đã thống nhất · chờ cọc",
     "properties": []
   },
   {
     "role": "StaticText",
-    "name": "Chưa kiểm tra",
+    "name": "Nghỉ",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Trùng lịch",
-    "properties": []
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 1
+        }
+      }
+    ]
   },
   {
     "role": "listitem",
@@ -2439,17 +2447,12 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Đã thống nhất",
+    "name": "Đã thống nhất · chờ cọc",
     "properties": []
   },
   {
     "role": "InlineTextBox",
-    "name": "Chưa kiểm tra",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Trùng lịch",
+    "name": "Nghỉ",
     "properties": []
   },
   {
@@ -2458,8 +2461,8 @@
     "properties": []
   },
   {
-    "role": "image",
-    "name": "Mai bận 08:00 đến 12:00; yêu cầu 09:00 trùng lịch; makeup với Linh đã thống nhất 13:00 đến 14:00",
+    "role": "list",
+    "name": "",
     "properties": []
   },
   {
@@ -2468,8 +2471,8 @@
     "properties": []
   },
   {
-    "role": "image",
-    "name": "Yêu cầu 09:00 chưa kiểm tra vì makeup trùng; chụp với Linh đã thống nhất 14:00 đến 16:00",
+    "role": "list",
+    "name": "",
     "properties": []
   },
   {
@@ -2478,8 +2481,28 @@
     "properties": []
   },
   {
-    "role": "image",
-    "name": "Yêu cầu 09:00 chưa kiểm tra vì makeup trùng; Phòng B đã thống nhất 14:00 đến 16:00",
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "list",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "list",
+    "name": "",
     "properties": []
   },
   {
@@ -2723,14 +2746,219 @@
     "properties": []
   },
   {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
     "role": "StaticText",
     "name": "Thợ chụp · Tuấn",
     "properties": []
   },
   {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Thợ chụp · Hà",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "StaticText",
+    "name": "Phòng A",
+    "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
     "role": "StaticText",
     "name": "Phòng B",
     "properties": []
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "role": "listitem",
+    "name": "",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 2
+        }
+      }
+    ]
   },
   {
     "role": "InlineTextBox",
@@ -2763,13 +2991,518 @@
     "properties": []
   },
   {
+    "role": "StaticText",
+    "name": "Kỷ yếu",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "08:00–10:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "10:00–12:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nghỉ 12:00–13:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh, makeup 13:00–14:00",
+    "properties": []
+  },
+  {
     "role": "InlineTextBox",
     "name": "Thợ chụp · Tuấn",
     "properties": []
   },
   {
+    "role": "StaticText",
+    "name": "Nghỉ 12:00–13:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "chụp 14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Đã có lịch 17:00–18:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Thợ chụp · Hà",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gia đình",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "09:00–11:30",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nghỉ 12:00–13:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Cặp đôi",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Phòng A",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Gia đình",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "09:00–11:30",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nghỉ 12:00–13:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Cặp đôi",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "14:00–16:00",
+    "properties": []
+  },
+  {
     "role": "InlineTextBox",
     "name": "Phòng B",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nghỉ 12:00–13:00",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "chụp 14:00–16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Kỷ yếu",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "08:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "10:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "nghiệp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "10:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "12:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ỉ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "12:0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Lin",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "h, ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ma",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "keu",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "p ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ỉ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "12:0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chụp ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Đã ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "có ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "lịch ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "17:0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "18:0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gia đình",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "09:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "11:30",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ỉ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "12:0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cặp ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "đôi",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gia đình",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "09:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "11:30",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ỉ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "12:0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cặp ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "đôi",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "16:00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Ngh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "ỉ ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "12:0",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "0–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "13:",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "00",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "chụp ",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "14:00–",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "16:00",
     "properties": []
   }
 ]

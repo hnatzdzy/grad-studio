@@ -311,3 +311,10 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: `studio.html` search field is now one pill like the prototype, with a search icon and the visible label "Tìm khách hàng…" inside it (a real `<label for>`, not a placeholder); the input stays disabled and the note "Chưa tìm được trong bản mẫu." stays. `styles.css` `.queue-search-box` rules; all studio eyebrows share one rule (weight 500, letter-spacing .12em).
 - Tried and reverted (assistant): eyebrows at 14 px. `check_browser.py` reported `smallText` on the four eyebrows, and the input inside the pill measured 42 px (`undersizedTargets`). Eyebrows went back to 16 px (rubric criterion 4 "Body text 16 px or larger" and Vy's earlier 16 px decision); the input was given `min-height: 44px`.
 - Checks (assistant): `check_browser.py` `failures: []`; local Nu 0 errors, 0 warnings on all three pages; studio viewed at 1280 and 360 px.
+
+## 37 — Resource calendar like the prototype chart (09/11/2026)
+
+- Tool/request: Claude. Vy showed the prototype calendar next to ours and asked why they differed.
+- Changed: `studio.html` chart rebuilt as five rows with the brief's other bookings, "Nghỉ" band, 14:00 marker and dashed blocks for Linh's agreed times, legend renamed; `styles.css` chart rules rewritten (20 half-hour columns, classes `c-1-5` … `c-19-21`). Differences and reasons in `PROTOTYPE.md` §4.
+- Mistakes found (assistant): first version made the page scroll sideways (`horizontalScroll: True`) because the screen-reader-only time text in the last block ran past the right edge; fixed by letting that text wrap inside its block. At 360 px a 1-hour block split "Linh" into "Li / nh", so that block keeps its text for screen readers only. Axis labels "08:00 10:00" overlapped, so the axis uses "08h".
+- Checks (assistant): `check_browser.py` `failures: []`; local Nu 0 errors, 0 warnings on all three pages; `check_contrast.py` 0 failures (block text is ink on #e2d3bf and brand brown on the page colour); chart viewed at 1280 and 360 px.
