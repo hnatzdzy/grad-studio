@@ -380,3 +380,9 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checked by the assistant: the screenshots show what the script already reported (landmarks, heading level, contrast values). Where a value was slightly off, the screenshot was used as the figure.
 - Changed: `SELF_ASSESSMENT_REPORT.md` raised criterion 3 from 18 to 20 and criterion 4 from 9 to 10, total 98. Not changed: the pages.
 - Rejected: claiming the remaining points for "all DevTools checks done" — keyboard walk-through and the Console lines have not been run by anyone.
+
+## 47 — Self-assessment 99 (09/11/2026)
+
+- Tool/request: Claude. Vy asked why the score was not 99 after the assistant had said criterion 6 could go to 10.
+- Changed: `SELF_ASSESSMENT_REPORT.md` criterion 6 from 9 to 10, total 99; ZIP renamed to `…_99.zip`. The reason for the missing point (duplicate entry numbers) was fixed in entry 44.
+- Rejected: raising criterion 5. Its missing point stays: most constraints live in `AGENTS.md`, not in each prompt, and the prompts cannot be rewritten.
