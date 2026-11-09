@@ -480,6 +480,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 
 - Tool: none for the checks (Vy, a person, in Chrome DevTools); Claude Code (Claude Opus 5.5) explained the steps and saved the files.
 - Checks by a person (Vy), on the final pages: at 360, 768 and 1280 px she typed the three Console lines on index, studio and booking — width 360/768/1280, `scrollWidth > clientWidth` `false`, right-edge filter `[]`, 9 of 9 (`checks/manual-console-*.png`). She opened the full accessibility tree of `studio.html` (skip link, banner, navigation "Điều hướng studio", main with the level-1 heading, two complementary landmarks and a region, contentinfo; `checks/manual-a11y-studio-tree.png`). She pressed Tab through the pages and answered "có" when asked whether the brown focus outline shows around every link and button.
-- Not shown: the screenshots do not show whether JavaScript was disabled while the Console lines ran; the keyboard check has no screenshot.
+- JavaScript: asked afterwards, Vy said it was disabled for all of these checks ("mình tắt hết ròi á"); the screenshots themselves do not show it. The keyboard check has no screenshot.
 - Mistakes found: none.
 - Changed: `checks/README.md` (new section, to-do items 1–2), `SELF_ASSESSMENT_REPORT.md` (the "Not checked by a person" line), four screenshots added unchanged.

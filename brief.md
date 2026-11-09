@@ -524,3 +524,6 @@ The assistant graded the pages by opening them with JavaScript off at 360/768/12
 
 > (four screenshots: the Console results at 360, 768 and 1280 px for index, studio and booking, and the studio accessibility tree)
 > Ở mỗi trang nhấn Tab liên tục để xem viền focus nâu có hiện quanh từng link và nút không. ê này có
+
+> mình tắt hết ròi á
+> còn 2 điểm bị trừ nx ở đâu

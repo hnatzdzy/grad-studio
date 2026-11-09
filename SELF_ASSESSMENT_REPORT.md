@@ -19,7 +19,7 @@ The criteria are those of the updated PA#2 rubric (05/11/2026). The Course-docum
 
 ## What we did not manage
 
-- Not checked by a person: the new studio calendar on a real phone, and a real mouse or touch test of the polaroid physics. Vy typed the Console lines herself at 360/768/1280 on all three final pages (9 of 9 as expected) and Tabbed through the pages and saw the focus outline (AI-LOG 57, `checks/manual-console-*.png`); her screenshots do not show whether JavaScript was disabled during the Console check.
+- Not checked by a person: the new studio calendar on a real phone, and a real mouse or touch test of the polaroid physics. Vy typed the Console lines herself at 360/768/1280 on all three final pages (9 of 9 as expected) and Tabbed through the pages and saw the focus outline (AI-LOG 57, `checks/manual-console-*.png`), with JavaScript disabled in DevTools (her statement; the screenshots do not show it).
 - The `checks/validator-*-public.png` files are Vy's earlier uploads of older versions; the current receipts are `checks/validator-*.png`, uploaded by Vy after the last HTML change (0 errors, 0 warnings).
 - Not wired (see [PROTOTYPE.md §5](PROTOTYPE.md)): sending chat, searching conversations, creating a booking for real, paying, directions, sign-in, reminders, the 70% payment, the photo gallery.
 - No product-owner decision from the Facebook group is used.
