@@ -460,3 +460,27 @@ The assistant graded the pages by opening them with JavaScript off at 360/768/12
 (The assistant listed what could still cost points: the hand-off link only in the footer, the two labels drawn inside their boxes like placeholders, a few positioning values off the spacing scale. It asked whether to put back the link under the chat that Vy had removed on 08/11.)
 
 > làm sao cho tiêu chí 1,2,3,4 lên điểm tối đa dùm t
+
+## Update 09/11/2026 — review pass, Vy's message to Claude Code (verbatim)
+
+> Bạn đọc giúp mình GradStudio-final-project-brief.pdf, rubric PA#2, AGENTS.md và các ảnh prototype trong repo trước khi làm.
+>
+> Mình muốn hoàn thiện ba trang index.html, studio.html, booking.html theo luồng GradStudio. Repo đã có bài làm, nên bạn kiểm tra phần nào dùng được thì giữ, phần nào chưa đúng thì sửa. Làm đủ các mục “Fix these” và giữ xuyên suốt câu chuyện GS-1024: Linh hỏi giờ chụp 09:00 nhưng bị trùng lịch makeup của Mai; sau khi thống nhất, makeup lúc 13:00–14:00, chụp 14:00–16:00. Tổng tiền 1.800.000đ, cọc 540.000đ, còn lại 1.260.000đ. Booking đang chờ cọc chưa phải lịch đã được giữ chính thức.
+>
+> Mình chọn HTML tĩnh và CSS thuần, dùng chung một file styles.css. Nội dung phải nằm sẵn trong HTML. Không React, Tailwind, Bootstrap, dependency mới, CDN hay bước build; mở trực tiếp index.html và không có mạng vẫn xem được bài.
+>
+> Giữ Playfair Display cho tiêu đề, Be Vietnam Pro cho chữ thường, nạp từ assets/fonts/. Ảnh dùng file local có giấy phép phù hợp, đáp ứng yêu cầu trong brief và ghi rõ nguồn. Mình muốn giữ phong cách kem–nâu và cảm giác của prototype; chỗ nào cần đổi để đáp ứng rubric thì giải thích giúp mình.
+>
+> Làm mobile-first, dùng breakpoint 768px và 1100px. Nếu cần thêm breakpoint 1280px để form dễ đọc thì dùng và ghi lại lý do. Spacing dùng thang 4/8/12/16/24/32/48/64px bằng biến CSS. Bố cục phải co giãn, tên tiếng Việt dài tự xuống dòng; không đặt chiều rộng cố định cho trang hoặc thẻ gây tràn, không che lỗi bằng overflow-x: hidden/clip, không dùng !important.
+>
+> Chữ tối thiểu 16px, nút và link đứng riêng cao tối thiểu 44px, tương phản chữ và nút ít nhất 4.5:1. Có viền focus rõ khi dùng bàn phím và hỗ trợ prefers-reduced-motion.
+>
+> Mỗi trang có header, nav được đặt tên, main, footer và đúng một h1; heading không nhảy cấp. Mọi ô nhập có label hiển thị và liên kết đúng với ô; ô dữ liệu mẫu dùng readonly khi phù hợp. Ảnh có alt đúng mục đích. Dùng button cho hành động, link cho điều hướng.
+>
+> Các trang nối với nhau bằng đường dẫn tương đối. Nút “Tạo booking” dùng form có action="booking.html" để tắt JavaScript vẫn chuyển được. Gửi tin, thanh toán cọc và xem đường đi chưa hoạt động thì dùng nút disabled kèm ghi chú. Không để link chết hoặc nút khiến người xem tưởng đã thực hiện giao dịch thật.
+>
+> Khung chat thu gọn bằng details/summary. Lịch tài nguyên phải đọc được ở mọi kích thước, thể hiện rõ lý do trùng lịch và giờ Linh đã đồng ý; trên điện thoại có thể chuyển thành danh sách.
+>
+> Mình muốn giữ hiệu ứng chữ xuất hiện và 12 ảnh polaroid rơi, kéo thả ở trang index. Chỉ dùng một app.js để bổ sung hiệu ứng, không sinh nội dung hoặc điều khiển luồng chính. Tắt JavaScript thì ảnh hiện thành lưới và toàn bộ nội dung vẫn đầy đủ.
+>
+> Trước khi báo xong, kiểm tra cả ba trang ở 360/768/1280px với JavaScript tắt: không tràn ngang, cắt chữ hoặc chồng nội dung; link và form đi đúng trang. Kiểm tra W3C đạt 0 lỗi, kiểm tra landmark, heading và label trong Accessibility pane, rồi lưu minh chứng đúng phiên bản. Báo rõ lỗi bạn tìm thấy, đã sửa gì và phần nào chưa kiểm tra được; phân biệt kiểm tra của assistant với kiểm tra mình tự làm.
