@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-10T22:31:00.053253+07:00",
+  "checkedAt": "2026-11-10T22:38:41.839860+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -761,10 +761,6 @@
         },
         {
           "level": 3,
-          "text": "Chi tiết từng tài nguyên"
-        },
-        {
-          "level": 3,
           "text": "Gợi ý giờ trống"
         }
       ],
@@ -953,10 +949,6 @@
         },
         {
           "level": 3,
-          "text": "Chi tiết từng tài nguyên"
-        },
-        {
-          "level": 3,
           "text": "Gợi ý giờ trống"
         }
       ],
@@ -1142,10 +1134,6 @@
         {
           "level": 2,
           "text": "Thứ Bảy, 24/10"
-        },
-        {
-          "level": 3,
-          "text": "Chi tiết từng tài nguyên"
         },
         {
           "level": 3,
@@ -1649,8 +1637,8 @@
   "browser": "157.0.8103.40",
   "sha256": {
     "index.html": "4284ac4a0ee22b10b0edb4706580c4874eaf47812e36a0cf22bb7846114fa571",
-    "studio.html": "f30a644e80b288520c8ec59a3eabc96e630e4a729c6682c2d6eec2cd705f668b",
+    "studio.html": "f93a601f83dc42bd55ca408bdf3aac6f779ddff4bc88aed05d5b2c053d294c31",
     "booking.html": "5f347010458e6d57cd595aff1f0429a50976a6d82d9aef5222002ec12b6fe7b3",
-    "styles.css": "defc3fcae6385a39f94dab7a1f48d14744bf6a7e7817739e397aaa11117d794b"
+    "styles.css": "38636cba03cea12a8e85adf6cb7eb6fc46ab0147a3190fcdbb5ed61262b24b53"
   }
 }
