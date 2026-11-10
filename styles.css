@@ -578,6 +578,7 @@ details > summary + * { margin-top: var(--space-3); }
 .swatch-pending, .chart-pending { border: 1px dashed var(--brand); background: var(--paper); color: var(--brand); }
 .swatch-clash { border: 1px solid var(--red); background: repeating-linear-gradient(135deg, rgb(150 60 44 / 30%) 0 4px, rgb(255 244 239 / 90%) 4px 8px); }
 .chart-clash { z-index: 1; border: 1px solid var(--red); background: var(--red-bg); color: var(--red); }
+.clash-icon { display: inline-block; margin-right: var(--space-1); vertical-align: text-bottom; }
 .swatch-rest { background: repeating-linear-gradient(135deg, #ece3d6 0 4px, #f7f1e8 4px 8px); }
 .chart-rest { background: var(--sand); color: var(--ink); }
 .swatch-marker { width: 2px; height: 1rem; border-radius: 0; background: var(--brand); }
@@ -629,7 +630,9 @@ details > summary + * { margin-top: var(--space-3); }
   .chart-bar { grid-row: 1; display: flex; align-items: center; padding: var(--space-1); line-height: 1.2; overflow-wrap: normal; }
   /* Clash, as in the prototype: Mai is busy 08:00–12:00, and the makeup slot a 09:00 shoot needs (08:00–09:00) is a hatched, dashed block drawn on top of her Kỷ yếu booking in the same row. Hovering or focusing the block shows what clashes (CSS only); the warning below states it in words at all times, so the clash is not shown by hatching alone. */
   /* Screen-reader text in the chart is hidden with clip-path but keeps a real width: a 1 px box made the words break one letter per line into an invisible column that stretched the page below the footer at 768 px. Times span their row's track; the clash text has the tooltip's width. */
-  .chart-clash { position: relative; z-index: 1; border: 2px dashed var(--red); background: repeating-linear-gradient(135deg, rgb(150 60 44 / 35%) 0 4px, rgb(255 244 239 / 90%) 4px 8px); }
+  .chart-clash { position: relative; z-index: 1; justify-content: center; border: 2px dashed var(--red); background: repeating-linear-gradient(135deg, rgb(150 60 44 / 35%) 0 4px, rgb(255 244 239 / 90%) 4px 8px); }
+  /* The warning icon of the clash note below sits in the hatched block, so the clash is marked by a symbol too, not by colour or hatching alone, without a line of text across the chart. */
+  .chart-clash .clash-icon { flex: 0 0 auto; margin: 0; border-radius: .25rem; background: var(--surface); }
   .chart-clash .clash-text { position: absolute; top: 0; left: 0; width: 16rem; clip-path: inset(50%); }
   .under-clash { padding-left: calc(50% + var(--space-1)); }
   .chart-clash:hover, .chart-clash:focus-visible { z-index: 3; }
