@@ -82,7 +82,7 @@ Vy ran these herself in Chrome and sent the screenshots; the assistant saved the
 **Accessibility tree** (Elements → Accessibility → Show accessibility tree):
 - [index: banner, navigation, main](manual-a11y-index-landmarks.png) and [index: contentinfo](manual-a11y-index-contentinfo.png): RootWebArea "Dịch vụ & tư vấn · GradStudio"; skip link; banner with the logo link; navigation "Điều hướng khách hàng"; main with its regions; contentinfo.
 - [studio: banner, navigation, main](manual-a11y-studio-landmarks.png): RootWebArea "Tư vấn & xếp lịch · GradStudio"; banner; navigation "Điều hướng studio"; main; contentinfo with navigation "Ví dụ GS-1024 theo từng vai trò".
-- [studio: heading](manual-a11y-studio-h1.png): heading "Tư vấn & xếp lịch", Role heading, **Level 1**. The heading is visually hidden on purpose (`sr-only`), see PROTOTYPE.md §4.
+- [studio: heading](manual-a11y-studio-h1.png): heading "Tư vấn & xếp lịch", Role heading, **Level 1**. The heading was visually hidden (`sr-only`) when this was checked; since 10/11 it is a visible title row above the three columns.
 - [booking: banner, navigation, main](manual-a11y-booking-landmarks.png): RootWebArea "Lịch chụp của tôi · GradStudio"; banner; navigation "Điều hướng khách hàng"; main.
 - [booking: heading](manual-a11y-booking-h1.png): heading "Lịch chụp của tôi", Role heading, **Level 1**.
 
