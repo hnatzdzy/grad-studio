@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-10T22:38:41.839860+07:00",
+  "checkedAt": "2026-11-10T22:42:03.985475+07:00",
   "mode": "file://; JavaScript disabled; headless installed Chrome; deviceScaleFactor 1",
   "pages": [
     {
@@ -58,10 +58,6 @@
         {
           "level": 2,
           "text": "Cả lớp, một khung hình"
-        },
-        {
-          "level": 2,
-          "text": "Những khoảnh khắcngày ra trường"
         },
         {
           "level": 2,
@@ -302,10 +298,6 @@
         },
         {
           "level": 2,
-          "text": "Những khoảnh khắcngày ra trường"
-        },
-        {
-          "level": 2,
           "text": "Ngày ra trường chỉ có một lần"
         },
         {
@@ -540,10 +532,6 @@
         {
           "level": 2,
           "text": "Cả lớp, một khung hình"
-        },
-        {
-          "level": 2,
-          "text": "Những khoảnh khắcngày ra trường"
         },
         {
           "level": 2,
@@ -1636,9 +1624,9 @@
   "failures": [],
   "browser": "157.0.8103.40",
   "sha256": {
-    "index.html": "4284ac4a0ee22b10b0edb4706580c4874eaf47812e36a0cf22bb7846114fa571",
-    "studio.html": "f93a601f83dc42bd55ca408bdf3aac6f779ddff4bc88aed05d5b2c053d294c31",
+    "index.html": "366a06f2be47f30771c147b52e44a24f7def35691bfd8a22a7f92b6cde580e28",
+    "studio.html": "971d1b4fd3ddaf92c791fac691f0d70001dce998aafef51188d1e8dfbe82beaa",
     "booking.html": "5f347010458e6d57cd595aff1f0429a50976a6d82d9aef5222002ec12b6fe7b3",
-    "styles.css": "38636cba03cea12a8e85adf6cb7eb6fc46ab0147a3190fcdbb5ed61262b24b53"
+    "styles.css": "3efbe339952a94b56037926102f7cf180f42000809857f8b7b9daee1b8127bfd"
   }
 }

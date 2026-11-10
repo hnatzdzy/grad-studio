@@ -193,25 +193,6 @@
   },
   {
     "role": "region",
-    "name": "Những khoảnh khắc ngày ra trường",
-    "properties": [
-      {
-        "name": "labelledby",
-        "value": {
-          "type": "nodeList",
-          "relatedNodes": [
-            {
-              "backendDOMNodeId": 247,
-              "idref": "faces-title",
-              "text": "Những khoảnh khắc\nngày ra trường"
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "role": "region",
     "name": "Ngày ra trường chỉ có một lần",
     "properties": [
       {
@@ -220,7 +201,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 293,
+              "backendDOMNodeId": 245,
               "idref": "cta-title",
               "text": "Ngày ra trường chỉ có một lần"
             }
@@ -249,7 +230,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 305,
+              "backendDOMNodeId": 257,
               "idref": "footer-services",
               "text": "DỊCH VỤ"
             }
@@ -268,7 +249,7 @@
           "type": "nodeList",
           "relatedNodes": [
             {
-              "backendDOMNodeId": 314,
+              "backendDOMNodeId": 266,
               "idref": "footer-roles",
               "text": "VÍ DỤ GS-1024"
             }
@@ -590,24 +571,6 @@
         "value": {
           "type": "string",
           "value": "file:///D:/Nam4/PA1-gradstudio/PA1-gradstudio/index.html#tu-van"
-        }
-      }
-    ]
-  },
-  {
-    "role": "paragraph",
-    "name": "",
-    "properties": []
-  },
-  {
-    "role": "heading",
-    "name": "Những khoảnh khắc ngày ra trường",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 2
         }
       }
     ]
@@ -1253,26 +1216,6 @@
   {
     "role": "StaticText",
     "name": "Tư vấn kỷ yếu",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "KHOẢNH KHẮC",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Những khoảnh khắc",
-    "properties": []
-  },
-  {
-    "role": "LineBreak",
-    "name": "\n",
-    "properties": []
-  },
-  {
-    "role": "emphasis",
-    "name": "",
     "properties": []
   },
   {
@@ -2091,26 +2034,6 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "KHOẢNH KHẮC",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "Những khoảnh khắc",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "\n",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "ngày ra trường",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
     "name": "Ngày ra trường ",
     "properties": []
   },
@@ -2631,11 +2554,6 @@
   {
     "role": "InlineTextBox",
     "name": "một khung hình",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
-    "name": "ngày ra trường",
     "properties": []
   },
   {
