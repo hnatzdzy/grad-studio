@@ -456,9 +456,23 @@
     "properties": []
   },
   {
-    "role": "figure",
-    "name": "Lịch tài nguyên ngày 24/10 từ 08:00 đến 18:00",
-    "properties": []
+    "role": "region",
+    "name": "Chi tiết từng tài nguyên",
+    "properties": [
+      {
+        "name": "labelledby",
+        "value": {
+          "type": "nodeList",
+          "relatedNodes": [
+            {
+              "backendDOMNodeId": 246,
+              "idref": "details-title",
+              "text": "Chi tiết từng tài nguyên"
+            }
+          ]
+        }
+      }
+    ]
   },
   {
     "role": "strong",
@@ -1362,7 +1376,25 @@
     ]
   },
   {
-    "role": "list",
+    "role": "heading",
+    "name": "Chi tiết từng tài nguyên",
+    "properties": [
+      {
+        "name": "level",
+        "value": {
+          "type": "integer",
+          "value": 3
+        }
+      }
+    ]
+  },
+  {
+    "role": "DescriptionList",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "paragraph",
     "name": "",
     "properties": []
   },
@@ -1930,69 +1962,64 @@
     "properties": []
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
+    "role": "StaticText",
+    "name": "Chi tiết từng tài nguyên",
+    "properties": []
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
+    "role": "term",
+    "name": "Makeup · Mai",
+    "properties": []
   },
   {
-    "role": "listitem",
+    "role": "definition",
     "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
+    "properties": []
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
+    "role": "term",
+    "name": "Thợ chụp · Tuấn",
+    "properties": []
   },
   {
-    "role": "listitem",
+    "role": "definition",
     "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 1
-        }
-      }
-    ]
+    "properties": []
+  },
+  {
+    "role": "term",
+    "name": "Thợ chụp · Hà",
+    "properties": []
+  },
+  {
+    "role": "definition",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "term",
+    "name": "Phòng A",
+    "properties": []
+  },
+  {
+    "role": "definition",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "term",
+    "name": "Phòng B",
+    "properties": []
+  },
+  {
+    "role": "definition",
+    "name": "",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Nghỉ 12:00–13:00: mọi người và phòng.",
+    "properties": []
   },
   {
     "role": "InlineTextBox",
@@ -2445,8 +2472,13 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "InlineTextBox",
+    "name": "Chi tiết từng tài nguyên",
+    "properties": []
+  },
+  {
+    "role": "StaticText",
+    "name": "Makeup · Mai",
     "properties": []
   },
   {
@@ -2455,8 +2487,8 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": "Thợ chụp · Tuấn",
     "properties": []
   },
   {
@@ -2465,8 +2497,8 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": "Thợ chụp · Hà",
     "properties": []
   },
   {
@@ -2475,8 +2507,8 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": "Phòng A",
     "properties": []
   },
   {
@@ -2485,13 +2517,18 @@
     "properties": []
   },
   {
-    "role": "paragraph",
-    "name": "",
+    "role": "StaticText",
+    "name": "Phòng B",
     "properties": []
   },
   {
     "role": "list",
     "name": "",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Nghỉ 12:00–13:00: mọi người và phòng.",
     "properties": []
   },
   {
@@ -2730,7 +2767,7 @@
     "properties": []
   },
   {
-    "role": "StaticText",
+    "role": "InlineTextBox",
     "name": "Makeup · Mai",
     "properties": []
   },
@@ -2742,27 +2779,7 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
-        }
-      }
-    ]
-  },
-  {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "focusable",
-        "value": {
-          "type": "booleanOrUndefined",
-          "value": true
-        }
-      },
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
@@ -2775,7 +2792,7 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
@@ -2788,7 +2805,7 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
@@ -2801,13 +2818,13 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
   },
   {
-    "role": "StaticText",
+    "role": "InlineTextBox",
     "name": "Thợ chụp · Tuấn",
     "properties": []
   },
@@ -2819,7 +2836,7 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
@@ -2832,26 +2849,13 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 2
-        }
-      }
-    ]
-  },
-  {
-    "role": "StaticText",
+    "role": "InlineTextBox",
     "name": "Thợ chụp · Hà",
     "properties": []
   },
@@ -2863,7 +2867,7 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
@@ -2876,26 +2880,13 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 2
-        }
-      }
-    ]
-  },
-  {
-    "role": "StaticText",
+    "role": "InlineTextBox",
     "name": "Phòng A",
     "properties": []
   },
@@ -2907,7 +2898,7 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
@@ -2920,26 +2911,13 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
   },
   {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 2
-        }
-      }
-    ]
-  },
-  {
-    "role": "StaticText",
+    "role": "InlineTextBox",
     "name": "Phòng B",
     "properties": []
   },
@@ -2951,20 +2929,7 @@
         "name": "level",
         "value": {
           "type": "integer",
-          "value": 2
-        }
-      }
-    ]
-  },
-  {
-    "role": "listitem",
-    "name": "",
-    "properties": [
-      {
-        "name": "level",
-        "value": {
-          "type": "integer",
-          "value": 2
+          "value": 1
         }
       }
     ]
@@ -3010,13 +2975,8 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Makeup · Mai",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Kỷ yếu",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3031,12 +2991,12 @@
   },
   {
     "role": "StaticText",
-    "name": " 08:00–09:00 · makeup cho giờ chụp 09:00 của Linh, nhưng Mai đã có lịch Kỷ yếu 08:00–10:00",
+    "name": " 08:00–09:00 · makeup cho giờ chụp 09:00 của Linh",
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "Tốt nghiệp",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3045,13 +3005,8 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Linh",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3060,18 +3015,8 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Thợ chụp · Tuấn",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Linh",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3080,8 +3025,8 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "CV",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3090,13 +3035,8 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Thợ chụp · Hà",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Gia đình",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3105,13 +3045,8 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Cặp đôi",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3120,13 +3055,8 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Phòng A",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Gia đình",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3135,13 +3065,8 @@
     "properties": []
   },
   {
-    "role": "StaticText",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Cặp đôi",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3150,18 +3075,8 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Phòng B",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "StaticText",
-    "name": "Linh",
+    "role": "strong",
+    "name": "",
     "properties": []
   },
   {
@@ -3170,7 +3085,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Kỷ yếu",
     "properties": []
   },
@@ -3191,16 +3106,11 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "cho giờ chụp 09:00 của Linh, nhưng ",
+    "name": "cho giờ chụp 09:00 của Linh",
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "Mai đã có lịch Kỷ yếu 08:00–10:00",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Tốt nghiệp",
     "properties": []
   },
@@ -3210,12 +3120,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Linh",
     "properties": []
   },
@@ -3230,12 +3135,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Linh",
     "properties": []
   },
@@ -3245,7 +3145,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "CV",
     "properties": []
   },
@@ -3260,7 +3160,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Gia đình",
     "properties": []
   },
@@ -3270,12 +3170,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Cặp đôi",
     "properties": []
   },
@@ -3285,7 +3180,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Gia đình",
     "properties": []
   },
@@ -3295,12 +3190,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Cặp đôi",
     "properties": []
   },
@@ -3310,12 +3200,7 @@
     "properties": []
   },
   {
-    "role": "InlineTextBox",
-    "name": "12:00–13:00 · Nghỉ",
-    "properties": []
-  },
-  {
-    "role": "InlineTextBox",
+    "role": "StaticText",
     "name": "Linh",
     "properties": []
   },
@@ -3326,7 +3211,57 @@
   },
   {
     "role": "InlineTextBox",
+    "name": "Kỷ yếu",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
     "name": "Trùng lịch",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Tốt nghiệp",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "CV",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gia đình",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cặp đôi",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Gia đình",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Cặp đôi",
+    "properties": []
+  },
+  {
+    "role": "InlineTextBox",
+    "name": "Linh",
     "properties": []
   }
 ]
