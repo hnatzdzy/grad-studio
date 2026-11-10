@@ -37,7 +37,7 @@ Everything below was run by the **assistant** (Claude Code) and read by it. None
 
 ## HTML validation — Nu checker, File upload
 
-**Current receipts (09/11/2026, after AI-LOG 55): uploaded by Vy, a person.** Vy uploaded the final `index.html`, `studio.html` and `booking.html` to the public checker https://validator.w3.org/nu/ (vnu 26.11.9) by File upload: "Document checking completed. No errors or warnings to show." on all three. Her screenshots are `validator-index.png`, `validator-studio.png`, `validator-booking.png` (saved unchanged); each `.txt` records the SHA-256 of the file in the repository at that time. The table below and the paragraphs after it describe earlier rounds; `validator-index.json` and `validator-booking.json` are assistant results for earlier versions.
+**Current receipts: uploaded by Vy, a person.** `studio.html` was uploaded again on 10/11/2026 after its last change (AI-LOG 59, vnu 26.11.10, 0 errors, 0 warnings). For `index.html` and `booking.html` (09/11/2026, after AI-LOG 55): Vy uploaded the final `index.html`, `studio.html` and `booking.html` to the public checker https://validator.w3.org/nu/ (vnu 26.11.9) by File upload: "Document checking completed. No errors or warnings to show." on all three. Her screenshots are `validator-index.png`, `validator-studio.png`, `validator-booking.png` (saved unchanged); each `.txt` records the SHA-256 of the file in the repository at that time. The table below and the paragraphs after it describe earlier rounds; `validator-index.json` and `validator-booking.json` are assistant results for earlier versions.
 
 | Page | Text | Screenshot | JSON |
 | --- | --- | --- | --- |

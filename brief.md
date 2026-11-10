@@ -1,5 +1,7 @@
 # PA#2 — actual brief
 
+Reading guide: the prompts are in the order they were given. The most complete one is Vy's prompt in the section "09/11/2026 — review pass" near the end of this file: it states the stack, the spacing scale, the breakpoints, the semantic rules, the links and how done is checked. From 04/11 Codex also loaded `AGENTS.md` at the start of every session (section "AGENTS.md — given to Codex automatically").
+
 ## User message, 04/11/2026 (verbatim)
 
 Project milestone, teams of up to 3 (your PA#1 team), 3% of the course, 100 points. Rubric attached — read it before you start.
