@@ -103,7 +103,7 @@
   },
   {
     "role": "heading",
-    "name": "Tư vấn & xếp lịch",
+    "name": "TƯ VẤN & XẾP LỊCH",
     "properties": [
       {
         "name": "level",
@@ -233,7 +233,7 @@
   },
   {
     "role": "StaticText",
-    "name": "Tư vấn & xếp lịch",
+    "name": "TƯ VẤN & XẾP LỊCH",
     "properties": []
   },
   {
@@ -595,7 +595,7 @@
   },
   {
     "role": "InlineTextBox",
-    "name": "Tư vấn & xếp lịch",
+    "name": "TƯ VẤN & XẾP LỊCH",
     "properties": []
   },
   {
