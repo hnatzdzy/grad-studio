@@ -1,0 +1,49 @@
+# HARNESS.md
+
+The harness is everything that checks our work besides our own eyes: the rules file the assistants read, the automatic gates, and the human gates. This file is written **as the project goes**; its history is part of the evidence for PA#5.
+
+## 1. The rules file and how it changed
+
+`AGENTS.md` (imported by `CLAUDE.md`). Full history: `git log --follow -p -- AGENTS.md`.
+
+| Date | Commit | Change | Why (what happened that made us change it) |
+| --- | --- | --- | --- |
+| 2026-11-04 | e5ff5e9 | PA#2 rules: static HTML + CSS, breakpoints, semantics, never list (history in `git log --follow -- AGENTS.md`) | Start of PA#2 |
+| 2026-11-21 | 909518a | Rewritten for PA#3: React + Vite stack, mock on port 3001, contract first, mock modes, "call only contract endpoints, stop and say so", screen tasks never edit `docs/api/` or `mock/`, forms and routing rules, commit before each assistant request | PA#3 rubric received (19/11); the 18/11 draft said port 4000 and missed the rubric's rules for the assistant |
+
+## 2. Gates
+
+| Gate | Command | Runs where | Since | Fails when |
+| --- | --- | --- | --- | --- |
+| Formatter | `npm run format:check` (Prettier) | locally, CI | 2026-11-21 | any file is not formatted |
+| Linter | `npm run lint` (ESLint) | locally, CI | 2026-11-21 | a lint error, e.g. unused variable, hooks rule |
+| CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | 2026-11-18 | any step above fails |
+| Contract check | `contract-check` (PA#3 assignment) | CI | <date added> | an example in `docs/api/` is malformed or the mock answers differently |
+| Server tests | `npm test` (`node:test`) | CI | <date added> | a contract example or a rule's failure case fails |
+| Client build | `npm run build` in `client/` | CI | <date added> | the build breaks |
+
+Final run on the `final` tag: `checks/gates-final.txt`. CI history: `checks/ci-runs.png`.
+
+## 3. What the harness caught
+
+Add a row **the day it happens**: every red CI run, every time an assistant broke a rule in `AGENTS.md` and a gate or a reviewer noticed.
+
+| Date | Gate / reviewer | What was wrong | How it was fixed (commit) | Link to run or PR |
+| --- | --- | --- | --- | --- |
+| 2026-11-21 | Prettier, local `npm run check` before the gates commit | 15 archived PA#2 files in `docs/pa2/` (HTML, CSS, `app.js`, check JSON) failed `prettier --check` after the move | Not reformatted (the PA#2 W3C receipts are tied to file hashes): `docs/pa1/`, `docs/pa2/`, `docs/requires/` added to `.prettierignore` and the ESLint ignores in efbda0f | local run, no CI yet |
+
+## 4. Human gates
+
+| Gate | Rule | Evidence |
+| --- | --- | --- |
+| Pull-request review | Every PR into `main` is approved by another member before merge (`docs/team/KE-HOACH.md` §2 lists who reviews what) | PR list on GitHub |
+| Branch protection | `main` requires a PR, one approval and the `gates` check — <enabled on date / or: not available on our plan, kept by agreement> | Settings screenshot |
+| Cross demo | End of each sprint, each member runs another member's part on their own machine (21/11, 29/11, 13/12) | Notes below |
+| Figma review | Vy approves each screen's frames before it is coded | Figma comments |
+
+### Cross-demo notes
+
+<!-- ### <date> — demo <n>
+- Ran: …
+- Found: …
+- Fixed in: … -->

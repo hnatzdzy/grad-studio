@@ -1,8 +1,26 @@
-# AI log — GradStudio PA#2
+# AI-LOG
+
+One file for the whole project. Each milestone has its own `## PA#n` heading. Add an entry **the same day** the work is done, in the same branch as the code (rules: `AGENTS.md` §8).
+
+## Entry template
+
+```markdown
+### <n>. <task> — <YYYY-MM-DD>
+
+- **Who / Tool:** <member> · <tool and model, e.g. Claude Code (Claude Opus 5.5)> — or `Tool: none`
+- **Request:** "<what was asked, verbatim>" — or see brief.md § <section>
+- **Changed:** <files> · commit <short id>
+- **Rejected:** <what the assistant proposed that we did not keep, and why> — or "nothing"
+- **Went wrong → caught by → told it:** <the mistake> → <the check: a width, W3C, Accessibility pane, test name, mock mode, curl> → <what we asked it to do instead> — or "nothing went wrong"
+- **Checks:** assistant ran <…>; <member> checked <…>
+- **Not checked yet:** <…>
+```
+
+## PA#2 — Responsive prototype
 
 Entries 01–07 were written for the earlier draft; see entry 08 for the re-base on the GradStudio brief. Dates use Asia/Ho_Chi_Minh. Tool: OpenAI Codex in the existing local repository. Entries are written during work. Assistant checks below are not represented as checks personally performed by the students.
 
-## 01 — Read brief, preserve PA#1, establish rules (04/11/2026)
+### 01 — Read brief, preserve PA#1, establish rules (04/11/2026)
 
 - Request: the original user request in `brief.md`; read the revised PA#1 folder and rubric, then implement PA#2.
 - Inputs: rubric PDF, all existing Markdown, three main screenshots and supplemental admin screenshots.
@@ -11,28 +29,28 @@ Entries 01–07 were written for the earlier draft; see entry 08 for the re-base
 - Check: read all seven rubric criteria. Initial PDF extraction failed because Windows used cp1252; reran Python with UTF-8 successfully. No website validation claimed at this stage.
 - Authorship: retain the repository's existing Git identity (`NhatVy177`, `vynhat2k5@gmail.com`). Code and documentation in this milestone are assistant-authored under the user's task; no work is attributed to the other two members without evidence.
 
-## 02 — Screen 1: services and customer chat (04/11/2026)
+### 02 — Screen 1: services and customer chat (04/11/2026)
 
 - Tool/request: Codex; implement the first PA#1 screen as `index.html` under the original brief and team rules.
 - Changed: local stock photos from the PA#1 source list; cream/brown visual system; hero, package cards, sample conversation and relative link to `scheduling.html`. Added a deliberately long Vietnamese package title to test wrapping. Replaced runtime chat composition with a readable sample and explicit role transition.
 - Rejected: no student rejection received. Removed no existing PA#1 files.
 - Check at this point: image downloads completed, page markup and headings reviewed by the assistant. Browser evidence and W3C results will be recorded after all destination pages exist.
 
-## 03 — Screen 2: resource conflict and booking (04/11/2026)
+### 03 — Screen 2: resource conflict and booking (04/11/2026)
 
 - Tool/request: Codex; implement PA#1 admin screen and the supplemental approved-time form.
 - Changed: `scheduling.html` uses the already-agreed 14:00 state, preserves the 09:00 conflict and Linh's actual agreement, and submits a native GET form to `appointment.html`. Read-only sample fields avoid suggesting edits are saved. A semantic resource table replaces the dense timeline; other sample conversations remain available in a native details disclosure.
 - Rejected: the JavaScript state machine, auto-redirect and fixed-height nested scroll areas were intentionally not carried over; these are assistant implementation choices, not claimed user corrections.
 - Check at this point: source review confirms visible labels, native form action and no scripts. The booking stays pending deposit. Full browser checks follow the third page.
 
-## 04 — Screen 3: appointment and deposit (04/11/2026)
+### 04 — Screen 3: appointment and deposit (04/11/2026)
 
 - Tool/request: Codex; implement PA#1 customer's appointment screen in static HTML.
 - Changed: `appointment.html` preserves the week, crossed-out initial hour, separate makeup/shoot times, booking ID and cost breakdown. A native details control reveals deposit information. Payment is explicitly unavailable in this static milestone, and the booking never falsely becomes confirmed. The status counts are readable text; the decorative map is replaced by studio information.
 - Rejected: no student correction received so far. The simulated successful charge and fake directions link are excluded and will be listed in PROTOTYPE.md.
 - Check at this point: source review of totals and state consistency; all three flow destinations now exist. Starting browser and W3C checks next.
 
-## 05 — Responsive and visual review, real corrections (04/11/2026)
+### 05 — Responsive and visual review, real corrections (04/11/2026)
 
 - Tool/request: Codex + Python Playwright + installed Chrome; run the rubric's checks with JavaScript disabled at all three widths. User follow-up authorizes the assistant's CSS choice and supplies the lecturer's exact feedback, now preserved in `brief.md`.
 - First measured result: nine runs had matching viewport widths, no horizontal scroll, no elements past the right edge and no targets below 44 px. Main-flow anchor/form/disclosure clicks worked at all widths. The initial audit's overall result was a failure because the test incorrectly counted Chrome's default overflow on replaced images/inputs as layout masking; see `checks/first-browser-audit.json`. The CSS itself contained no overflow masking.
@@ -41,7 +59,7 @@ Entries 01–07 were written for the earlier draft; see entry 08 for the re-base
 - Rejected: assistant's first tablet card layout and system-serif choice, on screenshot evidence. No claim that the user personally performed these checks or requested these exact fixes.
 - Validation in progress: public W3C Nu returned HTTP 403/Cloudflare. The official standalone Nu release `26.11.3 (93ef029)` reported an empty message list for all three pages before the responsive refinement. Save new results against the final files; do not call the public W3C upload successful.
 
-## 06 — Final validation and submission preparation (04/11/2026)
+### 06 — Final validation and submission preparation (04/11/2026)
 
 - Tool/request: Codex, Chrome/Playwright, official Nu 26.11.3, Python; complete the checks and hand-in contents requested in the original brief.
 - Changed: regenerated the nine screenshots after the CSS/font correction. All nine browser runs pass; relative main-flow clicks and native disclosures work without JavaScript. Read actual accessibility trees and checked visual screenshots. Saved genuine local Nu File upload UI screenshots/text plus JSON receipts tied to final file hashes: 0 errors and 0 warnings on all three pages. Contrast calculations pass all text pairs.
@@ -50,7 +68,7 @@ Entries 01–07 were written for the earlier draft; see entry 08 for the re-base
 - Check: `checks/browser-results.json`, `checks/accessibility-*.json`, `checks/contrast-results.json`, `checks/validator-*.txt/.png/.json`; source hash checks prevent packaging stale evidence. ZIP packaging checks the seven scores, all required files, screenshot widths, PA#1 byte equality, `.git` inclusion, archive CRC and every archived file's hash.
 - Human review: user supplied real lecturer feedback and delegated the CSS choice. No further student browser test, rejection or personal correction has been reported; do not infer one. Submission and remote push have not been performed.
 
-## 07 — User requests a closer audit and explanation of 94/100 (04/11/2026)
+### 07 — User requests a closer audit and explanation of 94/100 (04/11/2026)
 
 - Tool/request: Codex; user asks to continue, explain the proposed 94/100 and check carefully. Exact follow-up is in `brief.md`.
 - Reassessment question: the first proposed total included conservative deductions that may not correspond to an explicit rubric requirement (independent Classroom-baseline verification and the assistant selecting CSS after user delegation). Re-read the rubric and score only the stated criteria; do not raise marks merely because the user asks why.
@@ -62,7 +80,7 @@ Entries 01–07 were written for the earlier draft; see entry 08 for the re-base
 - Packaging follow-up: the packager now refuses incomplete/stale Chrome/Edge interaction evidence. Added a separate ZIP extraction audit that checks Git integrity/HEAD and the main flow from the extracted files at all three widths.
 
 
-## 08 — Re-base on the GradStudio brief (05/11/2026)
+### 08 — Re-base on the GradStudio brief (05/11/2026)
 
 Entries 01–07 above were written for the earlier draft (files `scheduling.html`, `appointment.html`; tool OpenAI Codex). From here the tool is **Claude Code** (Claude Sonnet 5.5) in the same repository.
 
@@ -81,7 +99,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Not done: no student testing, no public W3C upload, no keyboard-flow re-run, no submission. The updated rubric for PA#2 was not provided to the assistant; the criteria in the self-assessment are those of the rubric PDF in the repository.
 
 
-## 09 — Student review of Screen 1, public W3C upload, restyle (05/11/2026)
+### 09 — Student review of Screen 1, public W3C upload, restyle (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Requests from Vy, verbatim in `brief.md`.
 - Student checks (done by Vy, not the assistant): uploaded `index.html`, `studio.html` and `booking.html` to the public https://validator.w3.org/nu/ by File upload and sent the three screenshots: "Document checking completed. No errors or warnings to show." on all three (`checks/validator-*-public.png`, vnu 26.11.4/26.11.5).
@@ -95,7 +113,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks re-run (assistant): `check_browser.py` 9/9 pass; local Nu 0 errors on all three pages; contrast script pass. The public W3C screenshots for `index.html` and `studio.html` are now out of date until Vy uploads them again.
 
 
-## 10 — Collapsible chat, questions about PA#1 photos and Figma export (05/11/2026)
+### 10 — Collapsible chat, questions about PA#1 photos and Figma export (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Request from Vy, verbatim in `brief.md`: reuse the exact PA#1 photos with sources in PROTOTYPE.md, make the chat box open/close like the PA#1 popup, and whether a Figma HTML export would help.
 - Not changed (advice given, Vy to decide): reusing the PA#1 Unsplash photos of people. The brief says the lecturer read our own source list and still listed the photos as a defect, so a source line alone would probably not count as fixed; suggested asking the lecturer if Vy wants them. Figma HTML export not needed: such exports usually depend on JavaScript, which this milestone forbids, and the brief says the screens are a design to improve, not to copy.
@@ -104,7 +122,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): `check_browser.py` 9/9 pass (it also clicks the summary, i.e. measures the closed state); extra screenshots of the open and closed chat at 1280 and 360 px with JavaScript off; local Nu 0/0 on all pages. `index.html` needs a fresh public W3C upload by Vy.
 
 
-## 11 — Screen 1 rebuilt to match the PA#1 prototype (05/11/2026)
+### 11 — Screen 1 rebuilt to match the PA#1 prototype (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Student review by Vy, verbatim in `brief.md`: the hero photo is too dark; the type, position and size of the chat box are completely different from the team's prototype (screenshot of the Figma prototype attached).
 - What the assistant did: downloaded the prototype's public CSS/JS bundle and read the real values (Be Vietnam Pro + Playfair Display, colours `#2b2118/#faf6f0/#f1e8dc/#c9a46a/#8e6126`, h1 84 px, chat 380×520 px fixed at right/bottom 32 px, beige header, 18 px name, topic pill, overlay `from #2b2118 via 75% to 5%`). Rebuilt the header (transparent over the photo), hero, trust line, scroll cue and chat card with those values. Chose a brighter CC0 studio photo without people after another contact sheet (77 Commons photos looked at).
@@ -116,7 +134,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser 9/9, palette contrast pass, hero pixel contrast pass, local Nu 0/0 on all pages. `index.html` needs a new public W3C upload by Vy.
 
 
-## 12 — Sections below the hero follow the PA#1 prototype (05/11/2026)
+### 12 — Sections below the hero follow the PA#1 prototype (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Vy: "mình chưa thấy giao diện oke, có mấy mục hiển thị bị dư thừa, k thể làm như prototype được ạ". The assistant listed which extra items are required by the brief (role handoff, disabled-action note) and which are optional, and asked; Vy chose only "Làm phần dưới hero giống prototype".
 - Changed: read the prototype bundle's section components (services card, process, yearbook, CTA) and rebuilt them in static HTML/CSS in `index.html`/`styles.css`. Not carried over: gallery and faces grid (identifiable people, JavaScript physics/hover effects). Reworded the prototype's step "Chốt lịch … giữ lịch cho bạn", which is exactly the brief's "promises too early" defect.
@@ -124,7 +142,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser 9/9, palette contrast, hero pixel contrast (34/34, lowest 5.06:1), local Nu 0/0 on all three pages. The items Vy did not select (handoff box, timestamps, footer role links, credit line) are unchanged.
 
 
-## 13 — Hero and chat matched to the prototype frame (05/11/2026)
+### 13 — Hero and chat matched to the prototype frame (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Vy put a prototype screenshot next to ours: type, sizes and the chat position differ; "form mình là góc phải như vậy". (Vy labelled the two images the other way round; the one with Màn 1/2/3 and photos of people is the prototype.)
 - Asked Vy one question: small labels at prototype sizes (12–14 px) or ≥16 px. Vy chose "Giữ tối thiểu 16 px".
@@ -133,7 +151,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser 9/9, hero pixel contrast 34/34, palette contrast, local Nu 0/0. `check_browser.py` now clicks the new handoff link name.
 
 
-## 14 — Updated rubric and assignment (05/11/2026)
+### 14 — Updated rubric and assignment (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Vy pasted the lecturer's announcement and the updated assignment, and attached the updated rubric PDF.
 - Read: the rubric now lets the team choose design and file names, allows React (with `dist/`), renames PROTOTYPE.md §4 to "Your design choices", and makes criterion 1 a feature check against the brief plus "no Fix these problem". Static pages are marked as before; deadline unchanged (11/11/2026 22:00); `docs/pa1/` is no longer in the hand-in list (kept anyway).
@@ -142,7 +160,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Not done: the updated rubric PDF is only in the chat, not in the repository; Vy should save it next to the old one. Criterion 3/4/6 rows still wait for Vy's public W3C re-upload, Accessibility pane and colour-picker checks.
 
 
-## 15 — Gallery and customer sections from the prototype (05/11/2026)
+### 15 — Gallery and customer sections from the prototype (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Vy: "làm luôn đi m, làm sao mà nó giống với prototype nhất có thể, nma k được vi phạm các mức bên rubic. Và nói rõ t những thứ mà m k thể làm giống prototype chỉ do k thỏa rubic".
 - Changed: read the prototype's gallery data (12 photos, 6 categories, 380 px active slice, dark #1E1712) and customer section. Built *Thư viện ảnh* (six licensed photos, CSS-only hover expansion on desktop, grid with captions on phone/tablet) and *Khách hàng* (three sample reviews, initials, long Vietnamese class name as a wrap test) before the existing *Ngày ra trường chỉ có một lần* band. Added two CC0 photos (bouquet held in hands, campus with one distant person) after looking at them at full size.
@@ -151,7 +169,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser 9/9, hover measured (hovered slice 580 px, others 116 px), palette and hero pixel contrast pass, local Nu 0/0 on all three pages.
 
 
-## 16 — Hover effects and faces grid like the prototype (08/11/2026)
+### 16 — Hover effects and faces grid like the prototype (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy: the hover effects differ from the prototype, and the customer section in the prototype is a photo grid, not reviews; asked whether effects affect the score and to fix them if not.
 - Read: the prototype bundle (ServiceCard and faces components). Service card: hover lifts 6 px with a shadow, image zooms 1.05, arrow shifts. Faces: 8×5 tiles of 56 px, dimmed (opacity .6, grayscale, sepia), tile under the cursor scales 3× with a push-away effect computed in JavaScript, click opens a viewer.
@@ -160,14 +178,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser 9/9 with no failures, hovered tile measured at scale 2.6 (neighbours 1.6), palette and hero pixel contrast pass, local Nu 0/0 on all three pages.
 
 
-## 17 — Polaroid pile, footer, chat link (08/11/2026)
+### 17 — Polaroid pile, footer, chat link (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy asked: why the yearbook photos do not fall like the prototype, choose photos that satisfy the lecturer, fix the odd footer, drop the "Nhân viên studio: mở chat này" link under the chat.
 - Changed: the three polaroids became a pile of 12 tilted polaroids (6 licensed photos whole, 6 crops of them) in a 3-column grid (4 from 768 px) that drop into place as the section scrolls into view (CSS scroll-driven animation, only where supported and motion is allowed; otherwise they simply sit there). The prototype's drag-and-drop needs JavaScript and is not carried over. The students' photos in the prototype are identifiable people, so they stay out (brief "Fix these"). Footer: brand and the three role links on one row, the photo credits in a full-width row under a rule, no gap between the dark call-to-action and the footer. Removed the chat link; the studio page is reached from the footer link "Admin: Tư vấn & xếp lịch", and check_browser.py follows that link.
 - Checks (assistant): browser 9/9 with no failures, local Nu 0/0, palette and hero contrast pass.
 
 
-## 18 — Chat bubble, polaroid physics, footer, booking page (08/11/2026)
+### 18 — Chat bubble, polaroid physics, footer, booking page (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy asked: collapsed chat like the prototype's round bubble but without covering content; remove the extra chat link and the cramped note; polaroids should fall and be draggable; footer like the prototype; why the booking page differs (fonts, right-hand card) and what is due to the lecturer.
 - Read: the rubric says static pages may add "a little" JavaScript if every page still shows all content with it off. Decided (assistant): add one small `app.js` that only drops the polaroids in and lets a mouse drag them; AGENTS.md rule changed from "no JavaScript" to "nothing depends on JavaScript". Rejected: scroll-driven CSS only (Vy saw no falling), a floating bubble (brief), the prototype's student photos (identifiable), footer links with no page.
@@ -176,7 +194,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser 9/9 with JavaScript off, JavaScript-on run (drop, drag moved a photo and kept it inside the window, no sideways scroll at 360/768/1280), local Nu 0/0, palette and hero contrast pass.
 
 
-## 19 — Booking page closer to the prototype (08/11/2026)
+### 19 — Booking page closer to the prototype (08/11/2026)
 
 - Tool: Claude Code (Claude Haiku 5.5). Vy sent a screenshot of our booking page next to the prototype and asked: why the extra intro line, why the tab says "Chờ cọc 30%" when it should say "Chờ cọc", and why the text is bigger.
 - Changed: removed the eyebrow "Một ngày dành riêng cho bạn" and the words "và khoản cọc để giữ lịch" (the deposit does not hold the slot). Heading 34 px on phones and 44 px from 768 px, as the prototype (it was up to 56 px). Timeline and price wording set back to the prototype's, except where the brief needs ours.
@@ -185,7 +203,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser run with JavaScript off, local Nu, palette contrast (see checks/).
 
 
-## 20 — Booking calendar and tabs: muted until selected (08/11/2026)
+### 20 — Booking calendar and tabs: muted until selected (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy sent our calendar and tabs beside the prototype's: in the prototype the days and tabs are faded and only the selected one is dark; the writing style also differed.
 - Changed: unselected week days and weekday names and unselected tabs use a lighter brown (#7a6d60, 4.66:1 on the page, 4.94:1 on the card, still above 4.5:1); the selected day stays dark with a gold dot; numbers in the calendar heading, the week and the timeline times use lining figures like the prototype (they were old-style); "Tuần 43" is upper case with wide letter spacing.
@@ -193,7 +211,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser run with JavaScript off, palette contrast, local Nu 0/0 on all three pages; looked at a 1280 px screenshot.
 
 
-## 21 — Booking page copied from the prototype (08/11/2026)
+### 21 — Booking page copied from the prototype (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy: copy the prototype exactly except where Fix these requires otherwise, make the struck-out time muted and the × bigger, and make the map card like the prototype.
 - Read: the prototype's component for *Lịch chụp của tôi* (structure, sizes, colours, icons, map drawing, texts) and the Fix these list again. The brief's section 3 fixes "Phòng B", the package "Gói Tốt nghiệp Premium (2 giờ, 30 ảnh chỉnh)" and the code GS-1024, so those stay.
@@ -203,7 +221,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): browser run with JavaScript off at 360, 768 and 1280, local Nu 0/0, palette contrast; looked at 1280 and 360 px screenshots.
 
 
-## 22 — Booking colours as close to the prototype as the rubric allows (08/11/2026)
+### 22 — Booking colours as close to the prototype as the rubric allows (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy: colours and type on the timeline are not the same as the prototype, "đâu vi phạm đâu mà không sửa được".
 - Measured (assistant, WCAG on the card #fffdf9): the prototype's muted greys are espresso at 35%, 40%, 45%, 55% = 2.12, 2.41, 2.74, 3.64:1 and its gold text #c9a46a is 2.30:1; its caramel #8e6126 is 5.32:1. The rubric (criterion 4) asks that body text and buttons pass 4.5:1 in the DevTools colour picker and names "a grey that fails contrast" as a deduction.
@@ -212,7 +230,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): palette contrast (all pairs pass), browser run with JavaScript off, local Nu 0/0; looked at the 1280 px screenshot.
 
 
-## 23 — Fade the rejected 09:00 slot and unselected weekdays (08/11/2026)
+### 23 — Fade the rejected 09:00 slot and unselected weekdays (08/11/2026)
 
 - Tool/request: Codex. Vy pointed at the Screen 3 calendar and asked to make the crossed-out 09:00 block and the unselected weekday/date labels more faded, while checking `docs/HANDOFF-CODEX.md` before every change.
 - Read before editing: `docs/HANDOFF-CODEX.md`, `AGENTS.md`, both assignment PDFs, `brief.md`, `PROTOTYPE.md`, `AI-LOG.md`, the PA#1/prototype references and the contrast guide. The handoff keeps text at least 16 px and contrast at least 4.5:1, so the prototype's 35–55% greys still cannot be copied.
@@ -221,33 +239,33 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: lowering opacity or copying the prototype's lighter greys; they would violate the rubric's 4.5:1 body-text contrast rule.
 - Checks (assistant): `check_browser.py` passed 9/9 runs with JavaScript off and `failures: []`; `check_contrast.py` passed every palette pair (new faint text 4.53:1); local Nu returned 0 errors and 0 warnings on all three HTML files. `check_hero_contrast.py` checked 34 rendered hero text elements with no failure; `check_enhancement.py` passed the polaroid drop/drag and sideways-scroll checks at all three widths. Regenerated and visually inspected `screenshots/booking-360.png`, `booking-768.png` and `booking-1280.png`; the rejected 09:00 event and unselected days recede while T7/24 remains prominent. These are assistant checks, not student review.
 
-## 24 — Keep date numbers clear while weekday names recede (08/11/2026)
+### 24 — Keep date numbers clear while weekday names recede (08/11/2026)
 
 - Tool/request: Codex. Vy clarified with a screenshot that the weekday labels should be faded but the date numbers should stay visibly brown. This corrects my previous change, which had faded both.
 - Changed: in `styles.css`, unselected calendar dates now use the existing caramel `#8e6126`; weekday labels still use `#7b746d`. Selected date 24 remains white on a dark background. Updated `PROTOTYPE.md`, the contrast guide and `docs/HANDOFF-CODEX.md` to record the distinction.
 - Checks (assistant): `check_browser.py` passed all 9 page/width runs with JavaScript off and `failures: []`, regenerating the screenshots; `check_contrast.py` passed all palette pairs, including caramel `#8e6126` on the calendar card at 5.32:1. Visually inspected `screenshots/booking-1280.png`: the weekday labels recede, numbers 19–25 are brown and 24 remains selected. No HTML changed, so no new validator result is claimed for this correction. This is assistant review, not a student check.
 
-## 25 — Bold title inside the faded 09:00 event (08/11/2026)
+### 25 — Bold title inside the faded 09:00 event (08/11/2026)
 
 - Tool/request: Codex. Vy compared two images of the rejected 09:00 event and asked to make the text bold, then fade the event like the second image.
 - Changed: `styles.css` makes “Giờ bạn yêu cầu ban đầu” semibold and lightens the × icon and 09:00 strikethrough. The 09:00 text stays at `#7b746d` on the white card (4.53:1), since lowering its opacity would fail the rubric's 4.5:1 requirement. Updated `PROTOTYPE.md` and `docs/HANDOFF-CODEX.md` to record that difference.
 - Checks (assistant): `check_browser.py` passed all 9 runs with JavaScript off and `failures: []`; `check_contrast.py` passed all measured palette pairs, with the rejected event's text at 4.53:1. Regenerated the three `screenshots/booking-*.png` files and visually inspected the 1280 px image. Only CSS and docs changed, so no new HTML validator result is claimed. This is an assistant check, not student review.
 
-## 26 — Booking code and status on one desktop row (08/11/2026)
+### 26 — Booking code and status on one desktop row (08/11/2026)
 
 - Tool/request: Codex. Vy compared the booking card with the prototype and asked whether GS-1024 and its status could share one row without breaking the handoff's text-size rule.
 - Measurement before: at 1280 px the card header had about 359 px of inner space, while the code (94 px), status (297 px) and gap (12 px) needed about 403 px. At 1100 px the header was narrower still.
 - Changed: `styles.css` gives the desktop booking card 45% of the fluid grid and reduces only the status pill's horizontal padding and header gap from 12 to 8 px. Text remains 16 px or larger; the full status name remains unchanged. At 360 px the header wraps naturally.
 - Check (assistant): in Chrome with JavaScript off, measured code/status on the same row at 768, 1100, 1280 and 1440 px; at 360 px they wrap without clipping. `check_browser.py` passed all 9 page/width runs with `failures: []` and regenerated screenshots. Visually inspected `screenshots/booking-1280.png` and `screenshots/booking-360.png`. No HTML changed; no new validator result is claimed. No student check is claimed.
 
-## 27 — Compact the booking status instead of widening the card (08/11/2026)
+### 27 — Compact the booking status instead of widening the card (08/11/2026)
 
 - Tool/request: Codex. Vy corrected my previous interpretation: the full right-hand card looked too wide; the intent was to make the “Đã thống nhất…” status area compact like the prototype.
 - Changed: restored the 65/35 desktop grid in `styles.css`. I first shortened the visible badge to *Chờ cọc 30%*, but on visual review this removed “Đã thống nhất lịch”, which Vy had specifically wanted to retain. I restored the full phrase in `booking.html` and instead tightened code/status letter spacing, header gap and pill spacing; both texts remain 16 px. Updated `PROTOTYPE.md` and the handoff note.
 - Measurement (assistant): with JavaScript off, GS-1024 and the full badge share a row at 1280 px (82.7 + 266.8 + 8 px within a 358.8 px header). They wrap at 360/1100 px, where the narrower card cannot fit both at 16 px; 768 px is one row.
 - Checks (assistant): `check_browser.py` passed 9/9 page/width runs with JavaScript off and `failures: []` after the final CSS change; it regenerated screenshots. The local Nu checker returned 0 errors / 0 warnings for all three final HTML files, and `capture_validator.py` refreshed the genuine local File upload screenshots and text receipts. The 1280 px screenshot was visually inspected before widening the header gap from 4 to 8 px; the final 8 px spacing was measured in Chrome, not claimed as a second visual review. These are assistant checks, not student review or public W3C uploads.
 
-## 28 — Recede the rejected 09:00 event further (08/11/2026)
+### 28 — Recede the rejected 09:00 event further (08/11/2026)
 
 - Tool/request: Codex. Vy sent a close-up of the rejected 09:00 event and asked to fade it further.
 - Changed: in `styles.css`, lowered the title weight from 600 to 500 (still heavier than the regular note) and faded the decorative ×, circle, strike and dashed connector. The event text stays #7b746d at 4.53:1, the lightest tested colour that passes the handoff's 4.5:1 rule. Updated `PROTOTYPE.md` and `docs/HANDOFF-CODEX.md`.
@@ -255,20 +273,20 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): `check_browser.py` passed 9/9 page/width runs with JavaScript off and `failures: []`; `check_contrast.py` produced 31 palette pairs with 0 failures. Regenerated the three booking screenshots and visually inspected `booking-1280.png`: the rejected-event title and decorations recede, while text stays legible. No HTML changed, so no new Nu result is claimed. These are assistant checks, not student review.
 - Student decision: Vy chose “Giữ chuẩn 4.5:1 (khuyên dùng)” when asked whether to make the 09:00 text lighter than the required contrast. No below-threshold text colour was introduced.
 
-## 29 — Widen the GS-1024 card slightly (08/11/2026)
+### 29 — Widen the GS-1024 card slightly (08/11/2026)
 
 - Tool/request: Codex. Vy asked to widen a section a little; when asked which one, chose the GS-1024 card on the right.
 - Changed: `styles.css` desktop grid from 65/35 to 63/37. At 1280 px the card measures about 432 px instead of 409 px, while the calendar measures about 736 px instead of 759 px. This keeps the full status and 16 px type. Updated `PROTOTYPE.md` and `docs/HANDOFF-CODEX.md`.
 - Check note: first read-only layout measurement failed from quoting in an inline query; reran with direct DOM traversal and measured both ratios successfully. `check_browser.py` passed 9/9 page/width runs with JavaScript off and `failures: []`, regenerating screenshots. Visually inspected `screenshots/booking-1280.png`: the wider right card still reads as a separate column and the code/status share a row. At 1100 px, measured the header wrapping naturally and `scrollWidth > clientWidth` as false. No HTML or colours changed; no new Nu or contrast result is claimed. These are assistant checks, not student review.
 
-## 30 — Studio conversation list like the prototype (08/11/2026)
+### 30 — Studio conversation list like the prototype (08/11/2026)
 
 - Tool/request: Claude. Vy sent a screenshot of the prototype's "Khách đang chờ" panel and asked for the same on `studio.html`.
 - Changed: `studio.html` queue replaced by search field (disabled, with note), count chips, five rows (initials avatar, name, time, last message, status pill; Linh's row marked as current); `styles.css` new `.queue-*` rules, old `.contact*` rules removed. Left out of the copy on purpose: photos, the prototype's demo controls (Màn 1/2/3, Đặt lại demo) and its "Đã xác nhận" status. Full reasons in `PROTOTYPE.md` §4.
 - Checks (assistant): `check_browser.py` `failures: []` with JavaScript off; local Nu 0 errors, 0 warnings on all three pages; panel viewed at 1280 and 360 px. Text/background pairs used are already in `check_contrast.py` (white on #544f4a, #83551f and #365b3c on their backgrounds, #6d6054 on #f1e8dc).
 - Not done: public W3C screenshots and the manual Steps B, C, D for `studio.html` are still Vy's.
 
-## 31 — Studio page laid out like the prototype (08/11/2026)
+### 31 — Studio page laid out like the prototype (08/11/2026)
 
 - Tool/request: Claude. Vy sent a 1280 px screenshot of `studio.html` and said the whole page looked bad: "chuyển thành font chữ, màu chữ, bố cục như bên prototype".
 - Changed: `studio.html` main rebuilt as three columns (queue, chat with the Booking mới form, resource calendar) with a full-width header like the prototype; `styles.css` old `.admin-grid`, `.queue`, `.resource-*`, `.notice*`, `.booking-form` rules removed and a new `studio.html` block added (restored the `summary`/`details` rules that `index.html` still uses after a first over-broad clean-up); `scripts/check_contrast.py` has eight new studio pairs. Deviations and reasons are in `PROTOTYPE.md` §4.
@@ -276,14 +294,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): `check_browser.py` `failures: []` with JavaScript off; local Nu 0 errors, 0 warnings on all three pages; `check_contrast.py` 0 failures; 1280, 768 and 360 px screenshots viewed. The prototype's grey and gold text colours were not copied where they fail 4.5:1.
 - Not done: public W3C screenshot and manual Steps B, C, D for `studio.html` are still Vy's; Vy has not yet confirmed the new look.
 
-## 32 — Codex checks the unfinished studio work (08/11/2026)
+### 32 — Codex checks the unfinished studio work (08/11/2026)
 
 - Request: Vy asked Codex to read `docs/HANDOFF-CODEX.md`, finish the studio review, and state the changed files.
 - Checked (assistant, JavaScript off): re-ran `scripts/check_browser.py` at 360/768/1280 px (`failures: []`, all three role-handoff flows passed); re-ran `scripts/check_html.py` against the local Nu server (0 errors, 0 warnings for each of the three HTML files); re-ran `scripts/check_contrast.py` (all recorded solid-colour pairs at least 4.5:1). Viewed the new `screenshots/studio-360.png`, `studio-768.png`, and `studio-1280.png` against `prototype/02-admin-scheduling.png` and `reference/02c-admin-booking-ready.png`.
 - Checked the form separately because the earlier screenshot review caught clipped values: at 360, 768 and 1280 px, the customer, session type, package, date, time and price fields all had `scrollWidth == clientWidth` in Chrome. No further code change was needed in this pass. `PROTOTYPE.md` §4 and entry 31 were already present in the unfinished worktree and were kept.
 - Remaining human review: Vy has not compared the new studio page herself. Public W3C uploads, browser Accessibility pane, DevTools contrast picker, Console/keyboard check, and live polaroid review are still pending Vy's actual results; the proposed score in `SELF_ASSESSMENT_REPORT.md` was not changed.
 
-## 33 — Compact spacing, text kept at 16 px (08/11/2026)
+### 33 — Compact spacing, text kept at 16 px (08/11/2026)
 
 - Request/decision: Vy chose the compact-spacing approach on 08/11: make all three pages, especially `studio.html`, look less enlarged than the prototype comparison while keeping every body/control text at least 16 px and text contrast at least 4.5:1. The previously rebuilt studio code, `PROTOTYPE.md` §4 and entry 31 had already been committed before this pass; no duplicate entry was added for that work.
 - Changed (assistant): `styles.css` body line-height 1.65 → 1.5; reduced heading, chat, queue, badge, form, resource, service-section and booking-card spacing using existing spacing tokens; narrowed eyebrow tracking; kept controls at least 44 px tall. Restored the desktop booking grid from 63/37 to 65/35 and compacted the GS-1024 code/status lettering and card padding. `PROTOTYPE.md` §4 records the spacing choice and corrected grid ratio. No HTML, story facts, statuses or source photos changed.
@@ -291,7 +309,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): `scripts/check_browser.py` with JavaScript off passed all nine page/width combinations (360/768/1280), flow checks and `failures: []`; local `scripts/check_html.py` returned 0 errors and 0 warnings for each page; `scripts/check_contrast.py` had no failed recorded colour pairs; JavaScript-on enhancement check had `failures: []`. Full-page screenshots for all three pages at all three widths were regenerated and viewed, with closer crops of the mobile chat, form and calendar. No visible overlap or clipped text was found. Separate Chrome measurements found no horizontal or vertical overflow in the six studio form fields at 360/768/1280 px; booking code/status share a row at 768 and 1280 px and wrap on 360 px.
 - Still pending Vy's own review: public W3C upload screenshots, Accessibility pane (Step B), DevTools contrast picker (Step C), Console/keyboard (Step D), live polaroid observation and visual approval. No student check or new self-assessment score is claimed.
 
-## 34 — Resource calendar rebuilt on a time axis (08/11/2026)
+### 34 — Resource calendar rebuilt on a time axis (08/11/2026)
 
 - Request: Vy compared the prototype's time chart with the current studio resource panel and said the calendar looked ugly. The old panel placed a 09:00 text block beside an agreed-plan text block for each resource, losing the horizontal time relationship.
 - Changed (assistant): `studio.html` now has an 08:00–18:00 chart with three rows (Makeup · Mai, Thợ chụp · Tuấn, Phòng B). `styles.css` positions Mai's existing 08:00–12:00 booking, the striped 09:00 clash, the unverified 09:00 requests, makeup 13:00–14:00 and shoot/room 14:00–16:00 on the same hourly grid; the desktop right column is wider and the conversation list is fluid. Hour ticks show `08h`–`18h` at 16 px because full labels overlapped in the narrower desktop panel; full times remain in the visible alert and suggestion card and in each chart row's accessible name. `PROTOTYPE.md` §4 records these differences and replaces its now-outdated table description.
@@ -299,53 +317,53 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): `scripts/check_browser.py` with JavaScript off passed all nine page/width runs and flow checks with `failures: []`; local `scripts/check_html.py` returned 0 errors and 0 warnings for each HTML file; all 39 recorded palette pairs passed `scripts/check_contrast.py`. Viewed `screenshots/studio-360.png`, `studio-768.png`, `studio-1280.png` and close views of the resource panel. Chrome measurements at 360/768/1100/1280 px found no horizontal page overflow, no overlapping hour labels and no cut-off studio form values. The automated accessibility tree includes the figure name and all three resource-track descriptions. This is assistant self-check, not Vy's visual approval.
 - Still pending: Vy's visual comparison and her public W3C, B/C/D and live polaroid checks. No report score or submission ZIP was changed.
 
-## 35 — Studio conversation eyebrow made less prominent (08/11/2026)
+### 35 — Studio conversation eyebrow made less prominent (08/11/2026)
 
 - Request: Vy showed the "HỘI THOẠI" label above "Khách đang chờ" and asked for smaller text.
 - Changed (assistant): in `styles.css`, only the queue eyebrow changed to regular weight, zero extra letter spacing and 1.2 line-height. The computed font size stays 16 px, Vy's previously chosen minimum. `PROTOTYPE.md` §4 records why it remains larger than the prototype label. The heading "Khách đang chờ" and other page text were not changed.
 - Checks (assistant): inspected the rendered heading at 360 and 1280 px; Chrome computed 16 px, weight 400 and no added tracking at 360/768/1280. Re-ran `scripts/check_browser.py` with JavaScript off: nine page/width checks and all three flow checks passed with `failures: []`. No colour or HTML changed, so the earlier local Nu and contrast results still describe the same markup and palette. This is assistant self-check, not Vy's review.
 
-## 36 — Smaller search field; eyebrows kept at 16 px (08/11/2026)
+### 36 — Smaller search field; eyebrows kept at 16 px (08/11/2026)
 
 - Tool/request: Claude. Vy asked to make the "HỘI THOẠI" / "LỊCH TÀI NGUYÊN" labels smaller and the search box smaller like the prototype, and to check the rubric first.
 - Changed: `studio.html` search field is now one pill like the prototype, with a search icon and the visible label "Tìm khách hàng…" inside it (a real `<label for>`, not a placeholder); the input stays disabled and the note "Chưa tìm được trong bản mẫu." stays. `styles.css` `.queue-search-box` rules; all studio eyebrows share one rule (weight 500, letter-spacing .12em).
 - Tried and reverted (assistant): eyebrows at 14 px. `check_browser.py` reported `smallText` on the four eyebrows, and the input inside the pill measured 42 px (`undersizedTargets`). Eyebrows went back to 16 px (rubric criterion 4 "Body text 16 px or larger" and Vy's earlier 16 px decision); the input was given `min-height: 44px`.
 - Checks (assistant): `check_browser.py` `failures: []`; local Nu 0 errors, 0 warnings on all three pages; studio viewed at 1280 and 360 px.
 
-## 37 — Resource calendar like the prototype chart (09/11/2026)
+### 37 — Resource calendar like the prototype chart (09/11/2026)
 
 - Tool/request: Claude. Vy showed the prototype calendar next to ours and asked why they differed.
 - Changed: `studio.html` chart rebuilt as five rows with the brief's other bookings, "Nghỉ" band, 14:00 marker and dashed blocks for Linh's agreed times, legend renamed; `styles.css` chart rules rewritten (20 half-hour columns, classes `c-1-5` … `c-19-21`). Differences and reasons in `PROTOTYPE.md` §4.
 - Mistakes found (assistant): first version made the page scroll sideways (`horizontalScroll: True`) because the screen-reader-only time text in the last block ran past the right edge; fixed by letting that text wrap inside its block. At 360 px a 1-hour block split "Linh" into "Li / nh", so that block keeps its text for screen readers only. Axis labels "08:00 10:00" overlapped, so the axis uses "08h".
 - Checks (assistant): `check_browser.py` `failures: []`; local Nu 0 errors, 0 warnings on all three pages; `check_contrast.py` 0 failures (block text is ink on #e2d3bf and brand brown on the page colour); chart viewed at 1280 and 360 px.
 
-## 38 — Conversation time marker and one-row counts (09/11/2026)
+### 38 — Conversation time marker and one-row counts (09/11/2026)
 
 - Request: Vy asked why Hồ Gia Bảo had no visible time marker and whether the Tất cả / Chưa trả lời / Đang tư vấn count chips could stay on one row.
 - Changed (assistant): `studio.html` keeps the existing "Hôm qua" marker as a semantic `time` beside the shorter name "Hồ Gia Bảo". His "12A3" class remains visible in the avatar and available to assistive technology. No exact hour was invented. In `styles.css`, the three summary chips have 4 px padding/gaps and no extra count margin; the queue column expands fluidly at tablet/desktop widths. Every label stays at 16 px.
 - Checks (assistant): Chrome layout measurements at 360, 420, 768, 1100 and 1280 px found all three chips on the same row, Bảo's marker beside his name, and no horizontal page overflow. Viewed the refreshed 360, 768 and 1280 px studio screenshots. `scripts/check_browser.py` with JavaScript off passed all nine page/width runs and the three flows (`failures: []`). `scripts/check_contrast.py` passed all recorded colour pairs. The first local `scripts/check_html.py` attempt failed because the local Nu server was stopped; after starting the existing `.pa2-tools/vnu.jar`, the real file-upload check returned 0 errors and 0 warnings for each of the three HTML pages. These are assistant checks, not student review.
 
-## 39 — Calendar legend uses the brief's booking status names (09/11/2026)
+### 39 — Calendar legend uses the brief's booking status names (09/11/2026)
 
 - Tool/request: Claude. Vy asked why the legend names differed from the prototype; after the explanation Vy chose the brief's names.
 - Changed: `studio.html` legend "Đã đặt lịch / Chờ cọc 30% / Nghỉ" (was "Lịch đã có / Đã thống nhất · chờ cọc / Nghỉ"), screen-reader text of the 17:00 block; `PROTOTYPE.md` §4 row updated. The brief's "Status names do not match" item names conversation and booking statuses only; the prototype's legend labels were not on the Fix list, so this is a choice for consistency, not a requirement.
 - Kept as designed: the suggestions list shows 14:00 marked "Linh đã chọn" first, then 15:00 and 25/10 · 09:00 as the other options, because the page is one static state (the prototype's after-agreement list drops 14:00 and starts at 15:00, which hides what was chosen).
 - Checks (assistant): `check_browser.py` `failures: []`, local Nu 0 errors, 0 warnings on all three pages.
 
-## 40 — Clash block drawn on the calendar (09/11/2026)
+### 40 — Clash block drawn on the calendar (09/11/2026)
 
 - Tool/request: Claude. Vy said "vẽ thử" for the striped Trùng lịch block.
 - Changed: `studio.html` striped block at 09:00–10:00 in Mai's row, legend entry "Trùng lịch", Mai's "Kỷ yếu" block shortened to 08:00–09:00; `styles.css` `.chart-clash`, `.c-3-5`, `.c-1-3`; `PROTOTYPE.md` §4 row updated.
 - Mistake found (assistant): the first version laid the stripe over "Kỷ yếu" and cut the label ("Kỷ yế"); fixed by moving the label block out from under the stripe. The stripe carries no visible text (its meaning is also stated in the warning below and in screen-reader text), so no new contrast pair was needed.
 - Checks (assistant): `check_browser.py` `failures: []`, local Nu 0 errors, 0 warnings on all three pages, calendar viewed at 1280 and 360 px.
 
-## 41 — Close the gap under Linh's name (09/11/2026)
+### 41 — Close the gap under Linh's name (09/11/2026)
 
 - Request: Vy showed that the sender name and last message in Linh's selected conversation were too far apart.
 - Cause and change (assistant): `a.queue-name` had a 44 px minimum height, with its 16 px text centred inside, creating visual space below the name. In `studio.html`, the link now wraps Linh's entire row; `styles.css` gives that row link the 44 px minimum target and keeps the name, preview and status in their natural text flow. No font size, colour, status or message changed.
 - Checks (assistant): Chrome measurements at 360/768/1280 px found about 6 px of visible space from the name text to the preview, a 105 px row-link target and no horizontal overflow. Viewed the selected row screenshot at 360 px. `scripts/check_browser.py` with JavaScript off passed all nine runs and flows (`failures: []`); local Nu returned 0 errors and 0 warnings for each page; `scripts/check_contrast.py` had 0 failed pairs out of 39. These are assistant checks, not student review.
 
-## 42 — Physics drop for "Cả lớp, một khung hình" (09/11/2026)
+### 42 — Physics drop for "Cả lớp, một khung hình" (09/11/2026)
 
 - Tool/request: Claude. Vy pasted a spec for a "Physics-based Gravity Drop" section (React + Matter.js) and asked to try improving the polaroid drop in that section.
 - Decision (assistant): React and Matter.js are not used because `AGENTS.md` forbids React and any new runtime dependency; the behaviours in the spec were written by hand in `app.js` instead (see `PROTOTYPE.md` §4). Vy has not been asked whether the team wants to relax that rule.
@@ -353,27 +371,27 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistakes found (assistant): the first version showed the "Thả lại" button with JavaScript off because `.button { display: inline-flex }` beat the `hidden` attribute; fixed with `.button[hidden] { display: none }` and a JavaScript-off check in `check_enhancement.py`. The first version also ran 12 idle animation loops for drag; the spring now lives in the single simulation loop.
 - Checks (assistant): `check_enhancement.py` `failures: []` at 360, 768, 1280 px (copy revealed, cards inside the stage, dragged card follows the pointer, replay restarts, no script errors, no sideways scroll); `check_browser.py` `failures: []` and local Nu 0/0 with JavaScript off; reduced motion gives the static grid with all text visible. Not checked: how it feels to Vy's mouse, and touch screens.
 
-## 43 — Polaroids as rotating rigid rectangles (09/11/2026)
+### 43 — Polaroids as rotating rigid rectangles (09/11/2026)
 
 - Tool/request: Claude. Vy pasted a second spec, now about the Z-axis rotation: cards must not have a locked angle, collisions should turn them, the mouse should grab and throw them.
 - Changed: `app.js` physics replaced. The first version (entry 42) treated each card as a circle and only faked the tilt with a spring; it is now real rigid rectangles (box-box separating axis test, up to two contact points, impulses with friction 0.6 and restitution 0.35, 2 sub-steps and 8 iterations per frame), so a card turns when another card or a wall hits it off-centre. The mouse grabs a card by the point that was clicked and pulls it with stiffness 0.2, so it swings and turns about that point and can be thrown. Cards are slightly smaller and the stage slightly taller (`styles.css`) so the pile fits.
 - Mistakes found (assistant): dragging the pointer outside the stage pulled a card through the left wall and left it outside the stage (`stillInsideAfterDrag: false` in `check_enhancement.py`); the pointer target is now kept inside the stage. In the first run some cards at the top of the pile were clipped, so the cards were reduced and the stage made taller.
 - Checks (assistant): `check_enhancement.py` `failures: []` at 360, 768, 1280 px; `check_browser.py` `failures: []` and local Nu 0/0 with JavaScript off; stage viewed at 1280 and 360 px. Not checked: how the throw feels with a real mouse, and long idle runs (a hard limit of 720 frames stops the loop).
 
-## 44 — Final check, footer, score and ZIP (09/11/2026)
+### 44 — Final check, footer, score and ZIP (09/11/2026)
 
 - Tool/request: Claude. Vy asked whether the "bản mẫu" notes and the photo credits must stay, then: "làm cái mà bạn nghĩ là đúng … chốt lại r chấm lại gửi file zip cho t nhen / nếu còn bị trừ điểm đâu thì nhắn".
 - Changed: kept every note next to a disabled control (brief: disabled buttons with a short visible note). Footers now say "© 2026 GradStudio · Dữ liệu minh họa" / "Dữ liệu minh họa" instead of "Bản mẫu PA#2 …"; the credit line on `index.html` is shortened to Wikimedia Commons plus the one CC BY-SA 4.0 author (the licence asks for attribution where the photo is shown; full table stays in `PROTOTYPE.md` and `assets/README.md`). Four spacing values were moved onto the token scale. Old screenshots `scheduling-*` and `appointment-*` (file names from the first draft) were removed so `screenshots/` holds exactly the nine required files. `PROTOTYPE.md` §1–5 corrected where it no longer matched the pages (Screen 1 handoff is the footer role link, not a link under the chat; Screen 2/3 link lists; the resource chart; *Xem đường đi* is a disabled button, not removed). `AI-LOG.md` entries renumbered (two pairs had the same number because Claude and Codex wrote in parallel). `brief.md` gained Vy's 08–09/11 messages verbatim. `SELF_ASSESSMENT_REPORT.md` rewritten: 95/100.
 - Rejected: claiming 20/20 for criterion 3 while the public W3C screenshots are stale and no person has opened the Accessibility pane.
 - Checks (assistant): `check_browser.py` 9/9 `failures: []` (JavaScript off); local Nu 26.11.3 0 errors / 0 warnings on all three files, File upload screenshots refreshed by `capture_validator.py`; `check_contrast.py` 39 pairs, 0 failures; `check_hero_contrast.py` 0 failures; `check_enhancement.py` 0 failures; no `!important`, no `overflow-x` in `styles.css`; every link and form action listed with JavaScript off and compared with `PROTOTYPE.md` §3.
 
-## 45 — Public W3C upload of the final files (09/11/2026)
+### 45 — Public W3C upload of the final files (09/11/2026)
 
 - Tool/request: none for the check — Vy uploaded `index.html`, `studio.html` and `booking.html` to https://validator.w3.org/nu/ by File upload and sent the three result screenshots ("1. xong"). Claude saved them unchanged as `checks/validator-*-public.png` and updated `checks/README.md`.
 - Result (student check): vnu 26.11.4, "Document checking completed. No errors or warnings to show." on all three pages.
 - Changed: nothing in the pages.
 
-## 46 — Manual checks by Vy: W3C public upload, Accessibility pane, colour picker (09/11/2026)
+### 46 — Manual checks by Vy: W3C public upload, Accessibility pane, colour picker (09/11/2026)
 
 - Tool/request: none — Vy did the checks herself in Chrome and on validator.w3.org and sent screenshots. Claude only saved them (`checks/validator-*-public.png`, `checks/manual-a11y-*.png`), listed them in `checks/README.md`, and updated the self-assessment.
 - Manual result: public W3C File upload of the final three pages, 0 errors and 0 warnings (vnu 26.11.4). Accessibility tree: landmarks, one level-1 heading and the names of regions on all three pages (see `checks/README.md`). Colour picker: four body-text pairs measured between 4.53 and 5.65.
@@ -381,13 +399,13 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: `SELF_ASSESSMENT_REPORT.md` raised criterion 3 from 18 to 20 and criterion 4 from 9 to 10, total 98. Not changed: the pages.
 - Rejected: claiming the remaining points for "all DevTools checks done" — keyboard walk-through and the Console lines have not been run by anyone.
 
-## 47 — Self-assessment 99 (09/11/2026)
+### 47 — Self-assessment 99 (09/11/2026)
 
 - Tool/request: Claude. Vy asked why the score was not 99 after the assistant had said criterion 6 could go to 10.
 - Changed: `SELF_ASSESSMENT_REPORT.md` criterion 6 from 9 to 10, total 99; ZIP renamed to `…_99.zip`. The reason for the missing point (duplicate entry numbers) was fixed in entry 44.
 - Rejected: raising criterion 5. Its missing point stays: most constraints live in `AGENTS.md`, not in each prompt, and the prompts cannot be rewritten.
 
-## 48 — Independent grading, then studio calendar and form fixes (09/11/2026)
+### 48 — Independent grading, then studio calendar and form fixes (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). First request: grade the submission against the rubric (`brief.md`, 09/11). Second request: fix the faults found, align the docs with the code and grade again.
 - Mistakes found, and the check that caught them:
@@ -399,7 +417,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: a sideways-scrolling wrapper for the chart at 360 px (the rubric's marking script only exempts tables) and keeping the 1-hour blocks empty with screen-reader text (fails "readable at every width"). Turning the date field into a two-line textarea — the shorter value fits at every width.
 - Checks (assistant): `scripts/check_browser.py` 9/9 `failures: []` with JavaScript off, screenshots regenerated (only the three `studio-*.png` changed); the two Console lines of the rubric, run through Playwright at 360/768/1280 on all pages: `false` and `[]`; axis measured again (1280 px: 08h at 817, 14h centred on 1085 = the 14:00 line); no input clipped at any width; public W3C checker (validator.w3.org/nu, vnu 26.11.9), File upload through the web UI and `out=json`: 0 errors, 0 warnings on all three pages (`checks/validator-*`). Not checked by a person yet: the new studio calendar on a real phone; Vy's own public upload of the new `studio.html`.
 
-## 49 — Criteria 1–4 to full marks: hand-off link, visible labels, spacing tokens (09/11/2026)
+### 49 — Criteria 1–4 to full marks: hand-off link, visible labels, spacing tokens (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). "làm sao cho tiêu chí 1,2,3,4 lên điểm tối đa dùm t" (`brief.md`, 09/11).
 - Changed:
@@ -410,7 +428,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: making the visually hidden h1 on `studio.html` visible (the rubric asks for one h1, not a visible one, and the page follows the prototype, which has no page title).
 - Checks (assistant): `check_browser.py` 9/9 `failures: []` (screenshots regenerated); independent run of the rubric's Console lines at 360/768/1280: `false` and `[]`, no tap target under 44 px, no text under 16 px; public W3C (vnu 26.11.9) File upload and `out=json`: 0 errors, 0 warnings on all three pages; crops of the chat at 360/1280, studio queue at 360, process line at 1280 and booking timeline at 360 looked at — the lines still meet the circle and dot centres. Only off-scale offsets left in `styles.css`: 1 px hairline (`bottom: -1px`) and the 90 rem page width.
 
-## 50 — Resource calendar: Mai's clash drawn like the prototype (09/11/2026)
+### 50 — Resource calendar: Mai's clash drawn like the prototype (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy sent the prototype's resource calendar and asked: "điều chỉnh lại trang studio giúp mình, có lẻ lúc làm khác so với prototype rồi, trong prototype thể hiện rõ sự trùng lịch mà, thiết kế lại, ngoài ra chỉnh kích thước to vừa phải, nhưng cỡ chữ vẫn phải 16".
 - Mistakes found, and the check that caught them:
@@ -421,7 +439,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: text inside the clash block (one hour is 45–48 px wide at 1100–1280 px, too narrow for 16 px words); removing the warning under the chart (the clash would then be shown by hatching alone, which the brief's "Fix these" forbids).
 - Checks (assistant): browser script with JavaScript off at 360/768/1280 on all three pages: no horizontal scroll, nothing past the right edge, no target under 44 px, no text under 16 px, no clipped input, labels focus their fields; `check_browser.py` `failures: []`; with the tooltip open at 768 and 1280 px it stays inside the page and adds no horizontal scroll; Mai's row looked at in crops at 1280, 1100, 768 and 360 px ("Kỷ yếu" wraps to two lines at 1100–1280 px, not clipped). Checks by a person: Vy compared the calendar with the prototype twice (the two corrections above) and uploaded the new `studio.html` to the public W3C checker: 0 errors, 0 warnings (`checks/validator-studio.png`).
 
-## 51 — Review pass against the brief: calendar overflow, legend, image credits, 80rem rule (09/11/2026)
+### 51 — Review pass against the brief: calendar overflow, legend, image credits, 80rem rule (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy asked for a full pass over the three pages against the brief, the rubric and `AGENTS.md`: keep what works, fix what does not, check at 360/768/1280 with JavaScript off, W3C, Accessibility pane, and report what could not be checked (prompt in `brief.md`, last section).
 - Mistakes found, and the check that caught them:
@@ -435,7 +453,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: writing text inside the clash block or a "Trùng lịch" line across the calendar. Vy turned that down in entry 50, and the warning under the chart already states the reason at every width. Also rejected: hiding the screen-reader text with `overflow: hidden` (team rule and `check_browser.py` forbid overflow masking).
 - Checks (assistant, Playwright + installed Chrome, `file://`, JavaScript off): `check_browser.py` 9/9 runs `failures: []` (width matches, `scrollWidth > clientWidth` false, nothing past either edge, no target under 44 px, no text under 16 px, every input labelled, one h1, no skipped level, flow index → studio → *Tạo booking* → booking clicked at each width, disabled payment button with its note); page height equals the footer's bottom on all 9 runs; clash tooltip at 768/1280 opens inside the viewport with no sideways scroll; `check_contrast.py` 39 pairs, lowest 4.53:1; `check_hero_contrast.py` 34 items, lowest 5.06:1; `check_enhancement.py` (JS on) `failures: []`; the nine screenshots were regenerated and the assistant looked at studio-768. **Not done:** W3C for the changed `studio.html` and `booking.html`. The public checker answered every scripted request (headless browser upload and `out=json`) with a Cloudflare "Just a moment…" challenge, and running a downloaded `vnu.jar` was refused by the session's permission check. The receipts `checks/validator-studio.*` and `checks/validator-booking.*` therefore show the previous versions. `index.html` has not changed since its receipt. Checks by a person: none yet in this pass.
 
-## 52 — Compact resource calendar rows (09/11/2026)
+### 52 — Compact resource calendar rows (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy sent a screenshot of the studio calendar: the blocks were too tall and pushed *Gợi ý giờ trống* below the fold, while the prototype shows it higher; asked for blocks that fit their 16 px text with a small padding.
 - Mistake found, and the check that caught it: from 768 px every track had a minimum height of 3.5 rem (set in entry 50), so each block was 56 px tall around a 19 px line and each row 101 px. Caught by Vy looking at the page; the assistant then measured the rows with `getBoundingClientRect`.
@@ -444,14 +462,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: text smaller than 16 px to keep "Kỷ yếu" on one line (Vy's 16 px minimum).
 - Checks (assistant): `check_browser.py` 9/9 `failures: []` (no sideways scroll, nothing past the edges, targets ≥ 44 px, text ≥ 16 px); page height equals the footer's bottom on all 9 runs; studio screenshots at 768 and 1280 regenerated and looked at. W3C: `studio.html` is unchanged by this entry (CSS only); its receipt is still the stale one noted in entry 51. Checks by a person: Vy's screenshot that started this entry.
 
-## 53 — Shorter clash warning on studio.html (09/11/2026)
+### 53 — Shorter clash warning on studio.html (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy asked whether the red warning under the calendar is required; the assistant answered that the brief requires a visible note that 09:00 clashed because Mai is busy 08:00–12:00 (the clash may not be shown by hatching alone), but not its length. Vy chose the one-line wording.
 - Changed: `studio.html` — the two-paragraph warning became one line: "**09:00 trùng lịch:** Mai (makeup) bận 08:00–12:00. Linh đã đồng ý 14:00." (warning icon kept, as a `p` like the green note below it).
 - Rejected: removing the warning (brief, Fix these).
 - Checks (assistant): `check_browser.py` 9/9 `failures: []`; *Gợi ý giờ trống* starts 48 px higher at 1100–1440 px (y 845 → 797); calendar column at 1280 px looked at. W3C: `studio.html` changed again, so its receipt is still stale (entry 51). Checks by a person: none.
 
-## 54 — Studio search field and eyebrows (09/11/2026)
+### 54 — Studio search field and eyebrows (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy asked to make the code match `PROTOTYPE.md` for the "HỘI THOẠI" eyebrow, then to put "Tìm khách hàng" inside the search box as faded text and make the box smaller, then chose to keep the eyebrow like "LỊCH TÀI NGUYÊN", then asked to remove the note under the search box (prompts in `brief.md`).
 - Mistakes found, and the check that caught them:
@@ -462,21 +480,21 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: a placeholder-only label inside the box (rubric criterion 3, `AGENTS.md`), offered to Vy with the trade-off; a pill lower than 44 px (would need the team's check narrowed to buttons and links; Vy kept 44 px).
 - Checks (assistant): label click focuses the field and the pill is 44 px at 360/768/1280; `check_browser.py` 9/9 `failures: []`. W3C: `studio.html` changed again; its receipt is still stale (entry 51). Checks by a person: Vy's review of the box size and the note.
 
-## 55 — Lining figures on all pages (09/11/2026)
+### 55 — Lining figures on all pages (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy: the numbers in the dates on `studio.html` look different from `booking.html`; check that the three pages use the same fonts.
 - Mistake found, and the check that caught it: the fonts were the same (Playfair Display, Be Vietnam Pro), but Playfair's default old-style figures were used on `studio.html` ("Thứ Bảy, 24/10") and in 14 places on `index.html` (service numbers 01–03, gallery counts, process steps 01–04, "Ví dụ GS-1024"), while `booking.html` used lining figures. Seen by Vy; the assistant then listed every element with digits and its computed `font-variant-numeric`.
 - Changed: `styles.css` — `font-variant-numeric: lining-nums proportional-nums` on `body`, repeated on `.service-no` and `.step-number` because a `font:` shorthand resets it; the now redundant declaration on `.booking-main` removed; the calendar axis keeps tabular figures. `PROTOTYPE.md` §6. Commit `dfb905d`.
 - Checks (assistant): the same element scan on all three pages shows no Playfair digits without lining figures; crops of "Thứ Bảy, 24/10" and the process steps looked at; `check_browser.py` 9/9 `failures: []`. Checks by a person: Vy noticed the difference.
 
-## 56 — Final W3C uploads by Vy (09/11/2026)
+### 56 — Final W3C uploads by Vy (09/11/2026)
 
 - Tool: none for the check (Vy, a person); Claude Code (Claude Opus 5.5) saved the files. Vy uploaded the final `index.html`, `studio.html` and `booking.html` to https://validator.w3.org/nu/ (vnu 26.11.9) by File upload after the last HTML change (commit `34a5f1c`) and sent the three screenshots: "Document checking completed. No errors or warnings to show." on each.
 - Changed: `checks/validator-index.png`, `validator-studio.png`, `validator-booking.png` replaced by Vy's screenshots (unchanged); each `.txt` records who uploaded, the checker version and the SHA-256 of the file in the repository at that time; `checks/README.md`, `PROTOTYPE.md` and `SELF_ASSESSMENT_REPORT.md` no longer say the studio and booking receipts are stale.
 - Rejected: none.
 - Checks: W3C by a person (Vy), 0 errors and 0 warnings on all three pages. The screenshots do not show a file hash; they arrived at 18:22, after the last HTML commit at 17:12.
 
-## 57 — Console, keyboard and accessibility checks by Vy (09/11/2026)
+### 57 — Console, keyboard and accessibility checks by Vy (09/11/2026)
 
 - Tool: none for the checks (Vy, a person, in Chrome DevTools); Claude Code (Claude Opus 5.5) explained the steps and saved the files.
 - Checks by a person (Vy), on the final pages: at 360, 768 and 1280 px she typed the three Console lines on index, studio and booking — width 360/768/1280, `scrollWidth > clientWidth` `false`, right-edge filter `[]`, 9 of 9 (`checks/manual-console-*.png`). She opened the full accessibility tree of `studio.html` (skip link, banner, navigation "Điều hướng studio", main with the level-1 heading, two complementary landmarks and a region, contentinfo; `checks/manual-a11y-studio-tree.png`). She pressed Tab through the pages and answered "có" when asked whether the brown focus outline shows around every link and button.
@@ -484,7 +502,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistakes found: none.
 - Changed: `checks/README.md` (new section, to-do items 1–2), `SELF_ASSESSMENT_REPORT.md` (the "Not checked by a person" line), four screenshots added unchanged.
 
-## 58 — Criterion 5 re-scored (09/11/2026)
+### 58 — Criterion 5 re-scored (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy asked where the last 2 points were lost.
 - Mistake found, and the check that caught it: the reason for holding back 2 points on criterion 5 ("the framework, spacing scale and breakpoints were chosen by the assistant and live in the rules file, not in what we typed") no longer matched `brief.md`, which since this session contains Vy's prompt stating every constraint in the rubric's 9–10 row. Caught by the assistant comparing the rubric text with `brief.md` line by line.
@@ -493,7 +511,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Checks (assistant): the rubric text extracted from `PA2-rubric-responsive-prototype.pdf` and compared with `brief.md`. This is a self-assessment, not a lecturer mark.
 - Correction the same day (assistant's mistake, caught by the assistant re-reading `brief.md` before answering Vy): the new criterion 5 reason said the two prompts Vy pasted into Codex on 08/11 "state the same constraints", and the assistant had told Vy that `brief.md` lines 30 and 82 did too. Lines 30 and 82 are assistant text ("not user quotations", "written by the assistant"), and the two Codex prompts were written by Claude Code at Vy's request. The reason now says so and cites what Vy herself sent before 09/11: the lecturer's assignment on 04/11 and her answer leaving the CSS choice to the assistant (commit `91ffb9a` and the next one).
 
-## 59 — Clash icon on the calendar and one long sample name (10/11/2026)
+### 59 — Clash icon on the calendar and one long sample name (10/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy brought a second review of the submission (made in another assistant session) and asked to fix what it found, if the faults are real.
 - Mistakes found, and the check that caught them (the second review):
@@ -504,7 +522,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: a line of text across the calendar or inside the clash block (Vy turned it down in entry 50; one hour is 45–48 px wide at 1100–1280 px).
 - Checks (assistant): browser script with JavaScript off at 360/768/1280 on all three pages — no horizontal scroll, nothing past the right edge, no target under 44 px, no text under 16 px, no clipped input, labels focus their fields, flow index → studio → booking; `check_browser.py` `failures: []`, screenshots regenerated; Mai's row measured and looked at in crops at 1280/1100/768/360 px (icon inside the block, "Kỷ yếu" starts after it); the long name wraps at 360 and 1280 px. Check by a person: Vy uploaded the new `studio.html` to the public W3C checker, vnu 26.11.10: 0 errors, 0 warnings (`checks/validator-studio.png`).
 
-## 60 — Strict grading: clash warning, visible studio title, shorter index (10/11/2026)
+### 60 — Strict grading: clash warning, visible studio title, shorter index (10/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy asked for the strictest possible grading of the whole submission and then to fix what it found.
 - Mistakes found, and the check that caught them (the strict grading, reading the pages against the brief and the rubric):
@@ -516,9 +534,25 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Rejected: the detail list (Vy, above); changing the "Kỷ yếu" block, whose label wraps to two lines beside the clash block (the overlap is what shows the clash, and the label is not covered).
 - Checks (assistant): browser script with JavaScript off at 360/768/1280 on all three pages — no horizontal scroll, nothing past the right edge, no target under 44 px, no text under 16 px, no clipped input, labels focus their fields, one h1 and no skipped level; `check_browser.py` `failures: []`, screenshots regenerated; contrast scan of rendered text with no pair under 4.5:1; crops of the calendar and the studio title at 360/768/1280 and of the end of `index.html` looked at. Checks by a person: Vy uploaded the new `index.html` and `studio.html` to the public W3C checker, vnu 26.11.10: 0 errors, 0 warnings (`checks/validator-index.png`, `checks/validator-studio.png`).
 
-## 61 — Commit messages without Co-Authored-By; the team repository starts at PA#2 (09/11/2026)
+### 61 — Commit messages without Co-Authored-By; the team repository starts at PA#2 (09/11/2026)
 
 - Tool/request: Claude Code (Claude Opus 5.5). Vy asked (a) to remove the "Co-Authored-By: Claude" lines from the commit messages, and (b) to start the team repository at the first PA#2 commit before pushing it to the new private team repository github.com/NhatVy177/gradstudio-pa2.
 - Changed: the Git history, not the files. (a) `git filter-branch --msg-filter` removed the trailer from 53 commits, and later from 22 and then 3 more commits before they were pushed. (b) The first PA#2 commit (`e5ff5e9`: `AGENTS.md`, the brief and the PA#1 baseline) became the first commit of the repository; the eight PA#1 commits (30/10, up to `7a0ec9a`) stay in the class repository github.com/NhatVy177/gradstudio. Commit references in `SELF_ASSESSMENT_REPORT.md`, `AI-LOG.md`, `assets/README.md` and the W3C receipts were updated to the new hashes. Authors and dates are unchanged. `brief.md` still quotes the 08/11 prompt that asked Codex to add the trailer; the trailers were removed afterwards as described here.
 - Rule: `AGENTS.md` says "Never rewrite existing Git history". The team chose to rewrite these commits anyway and records it here. Only commits that had not been pushed to the team repository were rewritten.
 - Checks (assistant): the file tree of the last commit is identical before and after each rewrite (`git rev-parse HEAD^{tree}`); no Co-Authored-By line is left; every commit hash cited in the docs exists in the repository, except `7a0ec9a`, which is in the class repository; backup bundles were kept outside the repository.
+
+## PA#3 — Front end in React, on a written API contract and a mock
+
+### 1. Repository scaffold, rules file and team plan — 2026-11-18
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude (claude.ai, Claude Opus 5.5)
+- **Request:** "Restructure the repo so it is convenient to use; write a Vietnamese file listing what the lecturer requires; write AGENTS.md / CLAUDE.md constraining the AI-LOG, how code is written and how it is pushed; split the work into sprints and adjust the assignment" — inputs: the milestones-and-rubrics page, the GradStudio brief, the PA#2 rubric, and the team's earlier assignment doc of 16/11.
+- **Changed:** `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/team/{YEU-CAU,KE-HOACH,HUONG-DAN,PO-DECISIONS}.md`, `docs/api/README.md`, milestone templates at the root, `package.json`, `.prettierrc.json`, `eslint.config.js`, `.github/workflows/ci.yml`, `.github/pull_request_template.md` · commits <fill in after the first push>
+- **Rejected:** the assistant proposed moving the 21/11 milestone to "contract + mock first, lighter Figma, back end after 2/12"; Vy kept the team's plan (full Figma + back-end foundation by 21/11) and the contract sprint was added after it instead. Accepted its proposal of SQLite. Items dropped from the team's 16/11 plan at the same time, because no rubric scores them: public deployment (PA#6 runs on a laptop), Google sign-in / e-mail activation / password reset (F2 only needs demo accounts), Socket.IO in PA#3 (the mock may use Node built-ins only), Passport.js (plain `jsonwebtoken` is enough for PA#4).
+- **Went wrong → caught by → told it:** <fill in after review — e.g. anything in AGENTS.md that does not match the rubric>
+- **Checks:** assistant ran `npm run check` (Prettier + ESLint) on the scaffold; Vy <fill in: read AGENTS.md against the PA#3 rubric, first CI run on GitHub>
+- **Not checked yet:** `contract-check` (not received yet); definitions of R1–R9 and S1–S5 (in the PA#4 assignment).
+
+## PA#4 — Express back end
+
+## PA#5 — Harness and AI dossier
