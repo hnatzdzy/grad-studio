@@ -1,0 +1,23 @@
+{
+  "name": "grad-studio",
+  "private": true,
+  "type": "module",
+  "description": "GradStudio — booking and shoot management for one photo studio (CSC13008 final project)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "check": "npm run format:check && npm run lint",
+    "mock": "node mock/server.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  }
+}
