@@ -44,3 +44,10 @@ You are helping a three-person team build the front end of GradStudio for PA#3. 
 ### <date> · <member> · <task>
 <the prompt, verbatim>
 -->
+
+### 2026-11-21 · Vy · restructure the PA#2 repository for PA#3
+
+Tool: Claude Code (Claude Opus 5.5), with this folder and the 18/11 scaffold folder `grad-studio/` open. Recorded after the session, verbatim:
+
+> đọc PA#3 và xem thử mình nên cấu trúc lại như thế nào ở bên git của pa2 và tiếp tục thực hiện
+

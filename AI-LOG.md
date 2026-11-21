@@ -547,11 +547,22 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 
 - **Who / Tool:** Nguyễn Nhật Vy · Claude (claude.ai, Claude Opus 5.5)
 - **Request:** "Restructure the repo so it is convenient to use; write a Vietnamese file listing what the lecturer requires; write AGENTS.md / CLAUDE.md constraining the AI-LOG, how code is written and how it is pushed; split the work into sprints and adjust the assignment" — inputs: the milestones-and-rubrics page, the GradStudio brief, the PA#2 rubric, and the team's earlier assignment doc of 16/11.
-- **Changed:** `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/team/{YEU-CAU,KE-HOACH,HUONG-DAN,PO-DECISIONS}.md`, `docs/api/README.md`, milestone templates at the root, `package.json`, `.prettierrc.json`, `eslint.config.js`, `.github/workflows/ci.yml`, `.github/pull_request_template.md` · commits <fill in after the first push>
+- **Changed:** `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/team/{YEU-CAU,KE-HOACH,HUONG-DAN,PO-DECISIONS}.md`, `docs/api/README.md`, milestone templates at the root, `package.json`, `.prettierrc.json`, `eslint.config.js`, `.github/workflows/ci.yml`, `.github/pull_request_template.md` · committed on 2026-11-21 in this repository, see entry 2
 - **Rejected:** the assistant proposed moving the 21/11 milestone to "contract + mock first, lighter Figma, back end after 2/12"; Vy kept the team's plan (full Figma + back-end foundation by 21/11) and the contract sprint was added after it instead. Accepted its proposal of SQLite. Items dropped from the team's 16/11 plan at the same time, because no rubric scores them: public deployment (PA#6 runs on a laptop), Google sign-in / e-mail activation / password reset (F2 only needs demo accounts), Socket.IO in PA#3 (the mock may use Node built-ins only), Passport.js (plain `jsonwebtoken` is enough for PA#4).
 - **Went wrong → caught by → told it:** <fill in after review — e.g. anything in AGENTS.md that does not match the rubric>
 - **Checks:** assistant ran `npm run check` (Prettier + ESLint) on the scaffold; Vy <fill in: read AGENTS.md against the PA#3 rubric, first CI run on GitHub>
 - **Not checked yet:** `contract-check` (not received yet); definitions of R1–R9 and S1–S5 (in the PA#4 assignment).
+
+### 2. Move the PA#2 repository to the PA#3 layout — 2026-11-21
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "đọc PA#3 và xem thử mình nên cấu trúc lại như thế nào ở bên git của pa2 và tiếp tục thực hiện" (brief.md § PA#3 task prompts, 2026-11-21)
+- **Decision:** continue in the PA#2 repository instead of a new empty one (the plan in the 18/11 setup guide), because the PA#3 rubric wants the PA#2 `brief.md` "in the history" and the PA#2 log entries kept above `## PA#3`.
+- **Changed:** branch `vy/pa3-repo-layout`: dcb0e74 PA#1 material → `docs/pa1/`; bf337f2 PA#2 pages and evidence → `docs/pa2/` (`git mv` only); ef523cc links in `docs/pa2/PROTOTYPE.md`; 1b23feb `docs/requires/`; 909518a `AGENTS.md` rewritten for PA#3; 6ca190e layout READMEs, `.gitignore`, `.editorconfig`, `.gitattributes`; 877432f `docs/team/` (HUONG-DAN §1 rewritten for the PA#2 repository); efbda0f gates; 4e3fbad `brief.md`, `AI-LOG.md` (PA#2 entries under `## PA#2`, headings one level down, text unchanged), `SELF_ASSESSMENT_REPORT.md`, `HARNESS.md`, `FRONTEND.md`, `BACKEND.md`; 5945922 `docs/api/README.md`.
+- **Rejected:** <fill in after review>
+- **Went wrong → caught by → told it:** (1) the 18/11 scaffold (entry 1) put the mock and Express on port 4000; the PA#3 rubric says `PORT`, 3001 by default, proxied in both `server.proxy` and `preview.proxy` → caught by the assistant reading `docs/requires/PA3-rubric-react-front-end.md` → changed in `AGENTS.md`, READMEs, `brief.md`, `docs/api/README.md`, `docs/team/KE-HOACH.md`. (2) After the move, `npm run check` failed on 15 archived files in `docs/pa2/` → caught by Prettier locally → not reformatted, because the PA#2 W3C receipts are tied to the file hashes; the archives are ignored by Prettier and ESLint (HARNESS.md §3).
+- **Checks:** assistant ran `npm ci` and `npm run check` (passes); checked that the AI-LOG merge deletes only the 62 heading lines; checked that commit e5ff5e9 exists before quoting it in HARNESS.md. Vy <fill in: read the diffs, opened docs/pa2/index.html from its new place>
+- **Not checked yet:** CI on GitHub (branch not pushed); review by Hằng or Yến; `contract-check` (file from the assignment not in the repository yet).
 
 ## PA#4 — Express back end
 
