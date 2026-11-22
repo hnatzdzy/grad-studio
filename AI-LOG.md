@@ -613,6 +613,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** the first draft explicitly excluded overlap checks between items of the same request, so two overlapping jobs for the same person could get `available: true` when no stored booking clashed → caught by a review of the draft → told it to check items against each other and describe the response clearly.
 - **Checks:** assistant ran a script that checks the http blocks alternate request and response, that every response body is valid JSON and that every error code is in the README table (rerun after the fixes: 12 blocks); and `npm run check` (passes). The examples were not sent to a mock (none exists yet).
 
+### 8. README: how to run and how to find your tasks — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "cập nhật file readme, cách chạy dự án (nếu có), cách các thành viên đọc để biết phân công của mình" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session)
+- **Changed:** `README.md` · commit aa6463b; `brief.md` · commit c10c002
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `npm run check` (passes) and compared the owner table with KE-HOACH.md §2 row by row. The links to the headings in KE-HOACH.md and docs/api/README.md were not opened in a browser.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
