@@ -656,7 +656,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Changed:** `mock/server.mjs`, `mock/README.md` · commit f66f9b4; `mock/data/users.json`, `mock/server.mjs` · commit bb02167; `mock/data/busy.json`, `mock/data/suggestions.json`, `mock/server.mjs` · commit 66fbb22; `brief.md` · commit 3906786
 - **Rejected:** nothing
 - **Went wrong → caught by → told it:** nothing
-- **Checks:** assistant ran `npm run check` before each commit (passes). It sent the 15 examples of docs/api (README 2, auth 7, availability 6) in order to a freshly started mock with a temporary script outside the repo: all 15 matched. It tried the four modes (normal, slow, error, empty) on one path and some edge cases (broken JSON body, unknown path, unknown resource, two items clashing with each other). The code commits were made between 23:56 and 23:59 on 22/11; this entry and the brief.md entry were written right after, a few minutes past midnight.
+- **Checks:** assistant ran `npm run check` before each commit (passes). It sent the 15 examples of docs/api (README 2, auth 7, availability 6) in order to a freshly started mock with a temporary script outside the repo: all 15 matched. It tried the four modes (normal, slow, error, empty) on one path and some edge cases (broken JSON body, unknown path, unknown resource, two items clashing with each other). The code commits were made between 23:56 and 23:59 on 22/11; the brief.md entry was committed at 02:40 on 23/11 and this entry at 02:41, about 2 hours 40 minutes after the last code commit.
 - **Not checked yet:** the mock was not tried from a browser through the Vite proxy (no client yet); the script that sends the examples is not in the repo, so CI does not run it.
 
 ## PA#4 — Express back end
