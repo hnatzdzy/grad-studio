@@ -640,6 +640,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** the assistant told Vy that a stopped command "had not run", but the merge commit cadea05 existed → caught when Vy asked what had been committed and the assistant read `git reflog` → the assistant now checks git before reporting what a stopped command did
 - **Checks:** assistant ran `npm run check` after each commit (passes). The link column in PO-DECISIONS.md is "chưa đăng" until Vy posts the answers.
 
+### 11. Link the product owners' post in PO-DECISIONS.md — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: điền link bài đăng vào docs/team/PO-DECISIONS.md…" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session)
+- **Changed:** `docs/team/PO-DECISIONS.md` · commits fcf98f2 (post link in all ten rows), e439658 (each row linked to its question comment and answer comment); `brief.md` · commits afa6116, 044e73b
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `npm run check` (passes), checked the form of the URLs and that all ten rows were replaced. The links were not opened in a browser. Vy said the answers were posted unchanged from the text in the file.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
