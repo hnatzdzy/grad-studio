@@ -120,7 +120,7 @@ Cách chấm tiêu chí 1–4: **họ serve bản build và tự đi từng bư�
 
 - **Express server** trả lời **mọi ví dụ** trong `docs/api/`, **trên cổng mock đã dùng** → front end không đổi.
 - **R1–R9** do server ép (không chỉ giao diện chặn).
-- **Database có seed** (nhóm chọn **SQLite**).
+- **Database có seed**: đề yêu cầu **PostgreSQL** (mặc định) hoặc MongoDB; nhóm chọn **PostgreSQL**. Kết nối **chỉ qua `DATABASE_URL`**, không có file CSDL trong repo; `npm run seed` chạy lại được trên CSDL rỗng và CSDL đã seed.
 - **Đăng nhập JWT + vai trò**.
 - **Đóng 5 lỗ hổng S1–S5** ⚠️ (chi tiết trong đề).
 - **Test** cho server; **toàn bộ luồng chạy trên API thật**.

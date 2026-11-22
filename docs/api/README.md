@@ -111,21 +111,27 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 
 | Method | Path | Roles | File |
 | --- | --- | --- | --- |
+| POST | `/api/auth/login` | public | [auth.md](auth.md) |
+| GET | `/api/auth/me` | customer, staff, admin, superadmin | [auth.md](auth.md) |
 
 ## Resources
 
+One owner per file, so two people never edit the same file. The files are listed in the alphabetical order in which the examples are sent, after this README: the `-admin` file of a pair runs before its `-customer` file, so the admin examples must work on the data a freshly started mock already has.
+
 | File | Covers | Owner |
 | --- | --- | --- |
+| `admin.md` | admin accounts and system settings (superadmin) | Yến |
 | `auth.md` | sign-in, current user | Vy |
-| `catalogue.md` | services, packages, extras, sample photos, reviews (public) | Hằng |
-| `conversations.md` | conversation list and messages, booking requests, time proposals and the customer's answer | Hằng (customer side), Yến (admin side) |
 | `availability.md` | clash check and suggested free times | Vy |
-| `bookings.md` | create, list, detail, change, cancel, final file link | Yến (admin), Hằng (customer) |
+| `bookings-admin.md` | create, list, detail, change, cancel, final file link | Yến |
+| `bookings-customer.md` | a customer's own bookings: list and detail | Vy |
+| `catalogue.md` | services, packages, extras, sample photos, reviews (public) | Hằng |
+| `conversations-admin.md` | conversation list with status, reply, time proposals | Yến |
+| `conversations-customer.md` | a customer's own conversation: messages, booking requests, the answer to a proposed time | Hằng |
+| `gallery.md` | previews, photo choice, `Nhận ảnh` | Hằng |
 | `payments.md` | deposit 30%, remaining 70%, test gateway result | Vy |
 | `reminders.md` | reminders and their e-mail status | Vy |
 | `staff-jobs.md` | a staff member's assigned work and its status | Hằng |
-| `gallery.md` | previews, photo choice, `Nhận ảnh` | Hằng |
-| `admin.md` | admin accounts and system settings (superadmin) | Yến |
 
 ## Changes in each resource file
 
