@@ -134,3 +134,9 @@ Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim. Vy 
 > Commit 2, tên "Add the reminder list endpoint to the reminders contract": tạo docs/api/reminders.md với một endpoint GET /api/reminders, CHỈ customer gọi được, chỉ trả nhắc lịch của chính người đó. 200 trả { reminders: [...] }. Mỗi phần tử có: id, bookingCode (ví dụ "GS-1024"), milestone (chữ mô tả mốc nhắc, ví dụ "Trang điểm 13:00"), sendAt (ISO, bằng mốc sớm nhất của booking trừ số giờ nhắc trước, mặc định 24 giờ; với GS-1024 là 23/10/2026 13:00 vì mốc sớm nhất là trang điểm 13:00), channels (mảng gồm "email" và "account"), emailStatus (một trong "Chưa gửi", "Đã gửi", "Gửi lỗi"). Lỗi: 401, 403 khi vai trò khác customer, 500. Ví dụ: Linh gọi và nhận nhắc lịch của GS-1024. File này chạy sau payments.md trong thứ tự gửi ví dụ. Đối chiếu dữ liệu khởi tạo và ví dụ payments; nếu chưa có thì báo phần phụ thuộc chưa chốt, không tự giả định. Dùng "…" cho những giá trị không cố định như id. Thêm một ví dụ 403 dùng {{token:thao}}. Thêm dòng của endpoint vào bảng Endpoints trong docs/api/README.md ở commit này. Cuối file có mục "## Changes" để trống.
 >
 > Được định nghĩa trường trong phạm vi hai endpoint được giao; nếu cần sửa contract khác hoặc thêm endpoint ngoài phạm vi thì hỏi mình, đừng tự chọn. Nếu có chỗ mâu thuẫn với rubric hoặc file khác thì cũng dừng lại hỏi. Cuối cùng liệt kê file đã đổi, rồi gửi mình bản nháp entry cho brief.md và AI-LOG.md (đề xuất Changed và Rejected để mình quyết định). Chưa ghi hai file đó cho đến khi mình duyệt.
+
+### 2026-11-22 · Vy · update the README: how to run, how to find your tasks
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
+
+> cập nhật file readme, cách chạy dự án (nếu có), cách các thành viên đọc để biết phân công của mình
