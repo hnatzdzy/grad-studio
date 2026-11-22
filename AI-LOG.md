@@ -622,6 +622,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** nothing went wrong
 - **Checks:** assistant ran `npm run check` (passes) and compared the owner table with KE-HOACH.md §2 row by row. The links to the headings in KE-HOACH.md and docs/api/README.md were not opened in a browser.
 
+### 9. Align the unknown-field wording in the auth contract — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** follow-up to entry 7: the review note that `availability.md` said the message names the unknown field while its table gave a fixed message. The assistant checked `auth.md` for the same wording and proposed the fix; Vy answered "làm tiếp". No separate prompt, so nothing was added to `brief.md`.
+- **Changed:** `docs/api/auth.md` · commit a8256d4
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the same inconsistency was in `auth.md` since entry 6 (the description said the message names the field, the table gave a fixed message) → found when the assistant applied the review note to `availability.md` and searched `auth.md` for the same sentence → the sentence now says the field name is the key in `details.fields` and the message is fixed.
+- **Checks:** assistant ran `npm run check` (passes) and Prettier on the file; it did not send the examples to a mock (none exists yet).
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
