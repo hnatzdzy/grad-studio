@@ -94,3 +94,21 @@ Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the
 > Một commit duy nhất, tên: "Rebalance the feature owners and add the day-by-day plan for sprints 1 and 2". Nếu có chỗ nào mâu thuẫn với rubric hoặc file khác thì dừng lại hỏi mình, đừng tự chọn. Cuối cùng liệt kê file đã đổi và viết bản nháp AI-LOG gồm đề xuất Changed và Rejected để mình quyết định.
 
 The assistant stopped on two contradictions and asked. Vy answered in the same conversation (not part of the prompt above): the database is PostgreSQL; PA#3 is finished, built and submitted on 1/12 with 2/12 as the buffer; R9 (reminder e-mails) moves to Yến.
+
+### 2026-11-22 · Vy · write the sign-in contract
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
+
+> Việc cần làm: viết contract đăng nhập. CHỈ sửa docs/api/README.md và tạo docs/api/auth.md. Không đụng vào mock/, client/, server/ hay file nào khác. Theo AGENTS.md §4 và các quy ước trong docs/api/README.md.
+>
+> Hai commit, theo thứ tự:
+>
+> Commit 1, tên "Update the contract file owners in docs/api/README.md after the split of bookings and conversations": sửa bảng Resources và cột Owner theo KE-HOACH.md §2 và §7: auth.md, availability.md, payments.md, reminders.md, bookings-customer.md là của Vy; catalogue.md, conversations-customer.md, gallery.md, staff-jobs.md là của Hằng; conversations-admin.md, bookings-admin.md, admin.md là của Yến. Thêm một dòng nói thầy gửi ví dụ theo thứ tự chữ cái nên "-admin" chạy trước "-customer". Không làm gì khác trong file này.
+>
+> Commit 2, tên "Add sign-in and current-user endpoints to the auth contract": tạo docs/api/auth.md với hai endpoint:
+> - POST /api/auth/login, ai cũng gọi được. Body: email (chuỗi, bắt buộc, đúng dạng e-mail, tối đa 254 ký tự), password (chuỗi, bắt buộc, 1–100 ký tự). 200 trả { token, user: { id, name, role } }, role là một trong customer, staff, admin, superadmin. 400 VALIDATION_FAILED có thông báo cho từng trường. 401 UNAUTHENTICATED khi sai mật khẩu hoặc e-mail không tồn tại, và hai trường hợp này phải có CÙNG một câu trả lời.
+> - GET /api/auth/me, mọi vai trò đã đăng nhập. 200 trả { user: { id, name, role } }. 401 khi thiếu token hoặc token sai.
+> Đăng xuất làm ở client (quên token), không có endpoint.
+> Mỗi endpoint có: ai được gọi, trường và giới hạn, câu trả lời thành công, mọi câu trả lời lỗi, và ít nhất một cặp ví dụ request rồi response trong khối http. Dùng tài khoản trong FRONTEND.md §3, và Authorization: Bearer {{token:linh}}. Ví dụ phải chạy đúng thứ tự trên một mock mới khởi động. Cuối file có mục "## Changes" để trống. Thêm hai dòng của hai endpoint vào bảng Endpoints trong docs/api/README.md ở commit này.
+>
+> Nếu có chỗ mâu thuẫn với rubric hoặc file khác, hoặc cần một endpoint hay trường chưa có trong contract, thì dừng lại hỏi mình, đừng tự chọn. Cuối cùng liệt kê file đã đổi và viết bản nháp AI-LOG với đề xuất Changed và Rejected để mình quyết định.
