@@ -77,6 +77,13 @@ Content-Type: application/json
 Failure cases get their own examples:
 
 ```http
+POST /api/auth/login HTTP/1.1
+Content-Type: application/json
+
+{ "email": "linh@gradstudio.test", "password": "wrong-password" }
+```
+
+```http
 HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
@@ -127,3 +134,4 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 ## Changes
 
 - 2026-11-21: port 3001 instead of 4000, the `{{token:…}}` and `…` conventions, the example order, the endpoint table, the rubric's definitions of the four mock modes; demo accounts moved to `FRONTEND.md`. No front-end code calls the API yet.
+- 2026-11-22: added the request preceding the failed sign-in response so every example has a request/response pair in execution order. No endpoint implementation exists yet.

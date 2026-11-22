@@ -51,3 +51,15 @@ Tool: Claude Code (Claude Opus 5.5), with this folder and the 18/11 scaffold fol
 
 > đọc PA#3 và xem thử mình nên cấu trúc lại như thế nào ở bên git của pa2 và tiếp tục thực hiện
 
+### 2026-11-22 · Vy · review and publish the layout branch
+
+Tool: OpenAI Codex (GPT-6). Excerpts from the user's handoff in this conversation, recorded before the documentation corrections; initial read-only review and the local Git identity correction had already happened:
+
+> `git config user.name` đang là `NhatVy177`. Rubric đọc tên tác giả trong commit, nên nên đặt `git config user.name "Nguyễn Nhật Vy"` cho các commit sau.
+>
+> Theo `AGENTS.md`, các commit không có dòng `Co-Authored-By`.
+>
+> Xem lại các diff, rồi push nhánh, mở PR để Hằng hoặc Yến review, và xem CI lần đầu có xanh không.
+
+The handoff also says the standing brief needs a team member's approval before React work. This task reviews the layout and prepares its PR; it does not implement auth, the mock or React, and does not delete the old scaffold directory.
+

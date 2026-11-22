@@ -564,6 +564,18 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `npm ci` and `npm run check` (passes); checked that the AI-LOG merge deletes only the 62 heading lines; checked that commit e5ff5e9 exists before quoting it in HARNESS.md. Vy <fill in: read the diffs, opened docs/pa2/index.html from its new place>
 - **Not checked yet:** CI on GitHub (branch not pushed); review by Hằng or Yến; `contract-check` (file from the assignment not in the repository yet).
 
+### 3. Review and publish the PA#3 layout branch — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** excerpts of the user's handoff in `brief.md`, “2026-11-22 · Vy · review and publish the layout branch”.
+- **Changed:** local repository configuration `user.name` set to `Nguyễn Nhật Vy` for future commits; existing history kept. `docs/api/README.md`: added the missing request before the failed sign-in response and a Changes line. `brief.md`: recorded the handoff excerpts. This entry records this review separately from the prior assistant's work.
+- **Rejected:** no human rejection received in this session. Auth, mock and React implementation and deletion of the old scaffold were not part of this review.
+- **Checks (assistant):** `npm run check` passed before corrections. Verified 11 commits above `main`, a clean initial worktree and no `Co-Authored-By` trailers in those commits. `dcb0e74` contains 9 unchanged renames; `bf337f2` contains 72 unchanged renames. Compared all 61 PA#2 entries with `main:AI-LOG.md`: identical apart from heading levels. Opened `docs/pa2/index.html` in headless installed Chrome through Python Playwright, JavaScript disabled, 1280 px: title and h1 present, 22 images, none broken. This was an assistant check, not a check by Vy.
+- **Evidence limitation:** W3C receipt hashes match CRLF working-tree bytes for index/studio and LF Git blob bytes for booking. The corresponding Git blobs are unchanged from `main`; a fresh LF checkout will not match every historical receipt hash. No archive files or receipts were edited.
+- **Went wrong → caught by → correction:** review found an unpaired `401` example in `docs/api/README.md`; added its request. An initial one-off log comparison script assumed unpadded entry numbers and failed; reran it using the actual `01` heading and confirmed the content comparison.
+- **Human checks:** not supplied in this session; the placeholders in entries 1–2 remain for Vy to complete.
+- **Pending at this point:** post-correction gates, push, PR and first CI run; Hằng/Yến review; `contract-check` (assignment script absent); React standing brief still marked draft. The collaborators API currently lists only the repository owner; no reviewer username has been inferred.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
