@@ -112,3 +112,9 @@ Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
 > Mỗi endpoint có: ai được gọi, trường và giới hạn, câu trả lời thành công, mọi câu trả lời lỗi, và ít nhất một cặp ví dụ request rồi response trong khối http. Dùng tài khoản trong FRONTEND.md §3, và Authorization: Bearer {{token:linh}}. Ví dụ phải chạy đúng thứ tự trên một mock mới khởi động. Cuối file có mục "## Changes" để trống. Thêm hai dòng của hai endpoint vào bảng Endpoints trong docs/api/README.md ở commit này.
 >
 > Nếu có chỗ mâu thuẫn với rubric hoặc file khác, hoặc cần một endpoint hay trường chưa có trong contract, thì dừng lại hỏi mình, đừng tự chọn. Cuối cùng liệt kê file đã đổi và viết bản nháp AI-LOG với đề xuất Changed và Rejected để mình quyết định.
+
+### 2026-11-22 · Vy · replace SQLite with PostgreSQL in the docs
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the earlier question, "sao chỗ này còn schema sqlite z", was sent with a pasted excerpt of KE-HOACH.md Sprint 0 and is not part of this prompt):
+
+> sửa luôn cả 3 file để đồng nhất việc dùng PostgreSQL, xong r thì bắt đầu task của Vy nhen
