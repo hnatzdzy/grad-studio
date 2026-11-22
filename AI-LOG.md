@@ -649,6 +649,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** nothing went wrong
 - **Checks:** assistant ran `npm run check` (passes), checked the form of the URLs and that all ten rows were replaced. The links were not opened in a browser. Vy said the answers were posted unchanged from the text in the file.
 
+### 12. Mock server skeleton, demo accounts, sign-in and clash check — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: viết khung mock. CHỈ sửa trong mock/. …" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session)
+- **Changed:** `mock/server.mjs`, `mock/README.md` · commit f66f9b4; `mock/data/users.json`, `mock/server.mjs` · commit bb02167; `mock/data/busy.json`, `mock/data/suggestions.json`, `mock/server.mjs` · commit 66fbb22; `brief.md` · commit 3906786
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing
+- **Checks:** assistant ran `npm run check` before each commit (passes). It sent the 15 examples of docs/api (README 2, auth 7, availability 6) in order to a freshly started mock with a temporary script outside the repo: all 15 matched. It tried the four modes (normal, slow, error, empty) on one path and some edge cases (broken JSON body, unknown path, unknown resource, two items clashing with each other). The code commits were made between 23:56 and 23:59 on 22/11; this entry and the brief.md entry were written right after, a few minutes past midnight.
+- **Not checked yet:** the mock was not tried from a browser through the Vite proxy (no client yet); the script that sends the examples is not in the repo, so CI does not run it.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
