@@ -576,6 +576,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Human checks:** not supplied in this session; the placeholders in entries 1–2 remain for Vy to complete.
 - **Pending at this point:** post-correction gates, push, PR and first CI run; Hằng/Yến review; `contract-check` (assignment script absent); React standing brief still marked draft. The collaborators API currently lists only the repository owner; no reviewer username has been inferred.
 
+### 3. Rebalance the feature owners and plan the days up to PA#6 — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** see brief.md § PA#3 task prompts, 2026-11-22 (in Vietnamese; recorded after the session)
+- **Changed:** `docs/team/KE-HOACH.md` · commit c0c467a. F7 moved to Vy and R9 (reminder e-mails) to Yến; the contract files for bookings and conversations split into an admin file and a customer file; a day-by-day plan for sprints 1–2 with PA#3 finished and submitted on 1/12 and 2/12 as the buffer; owners for PA#4–PA#6 written from the three rubrics in `docs/requires/`; a section 7 listing the decisions of 22/11; SQLite replaced by PostgreSQL. As the prompt asked, the assistant stopped before editing and asked about two contradictions (the database; "submit on 1/12" against the 2/12 milestone), and Vy decided both.
+- **Rejected:** (1) the assistant leaned towards freezing on 1/12 and submitting before 20:00 on 2/12; Vy chose to submit on 1/12 and keep 2/12 as the buffer. (2) The assistant proposed to wait for the PA#4 assignment and re-split the owners after 2/12; Vy asked to divide everything up to PA#6 now, because the three rubrics are already in `docs/requires/`. (3) The assistant assumed Figma would end on 23/11; Vy set the deadline to 22/11.
+- **Went wrong → caught by → told it:** (1) The plan and `AGENTS.md` (entry 1) said SQLite → caught by reading `docs/requires/PA4-rubric-express-back-end.md` (PostgreSQL or MongoDB, `DATABASE_URL` only, `npm ci --ignore-scripts`) → Vy chose PostgreSQL; `AGENTS.md`, `README.md` and `docs/team/YEU-CAU.md` still say SQLite and will change in their own commit. (2) The assistant wrote "Thứ Hai 1/12" in a heading, but 1/12/2026 is a Tuesday → found when it re-read the file before the commit; fixed in the same commit.
+- **Checks:** assistant ran `npm run check` (passes) and compared the number of ticked boxes before and after (2 and 2). Vy read the PA#4 and PA#5 parts of the plan and agreed with them.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
