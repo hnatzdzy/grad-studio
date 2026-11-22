@@ -604,6 +604,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** nothing went wrong
 - **Checks:** assistant ran a script that checks the http blocks alternate request and response, that every response body is valid JSON and that every error code is in the README table; and `npm run check` (passes)
 
+### 7. Availability contract — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: viết contract kiểm tra trùng lịch và contract nhắc lịch…" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session). Only the availability part was done; the reminders part waits for `payments.md`.
+- **Changed:** `docs/api/availability.md` (new), `docs/api/README.md` (Endpoints table) · commit e9eadc2; `brief.md` · commit 04c0c0d; fixes to `docs/api/availability.md` after review · commits e890402 (items of one request are checked against each other, new `otherItemIndex` field and example), 2f3232a (wording on the data the examples need, suggestions and unknown fields).
+- **Rejected:** (1) the first draft's rule that the items of one request are not checked against each other; (2) the first draft's statement that the mock already has the data, and that Tuấn and Phòng B are free all day with no other booking (replaced by the exact free ranges the examples need); (3) the first draft's wording about unknown fields, where the description promised a message naming the field but the table gave a fixed message (now the field name is the key in `details.fields` and the message is fixed).
+- **Went wrong → caught by → told it:** the first draft explicitly excluded overlap checks between items of the same request, so two overlapping jobs for the same person could get `available: true` when no stored booking clashed → caught by a review of the draft → told it to check items against each other and describe the response clearly.
+- **Checks:** assistant ran a script that checks the http blocks alternate request and response, that every response body is valid JSON and that every error code is in the README table (rerun after the fixes: 12 blocks); and `npm run check` (passes). The examples were not sent to a mock (none exists yet).
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
