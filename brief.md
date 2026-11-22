@@ -168,3 +168,11 @@ Vy then sent two links to the comments under the post, verbatim. They were not i
 
 > https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28787637377601727
 > https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28787637377601727&reply_comment_id=28808596665505798
+
+Vy then said which row each link belongs to, verbatim:
+
+> bình luận là câu hỏi từ 1-10 và trả lời cũng trả lời theo thứ tự từ 1-10
+
+And, when asked whether the posted answers differ from the text in the file, verbatim:
+
+> tôi không đăng khác, ghi đi
