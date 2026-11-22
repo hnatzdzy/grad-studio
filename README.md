@@ -1,22 +1,50 @@
 # GradStudio
 
-Static HTML/CSS prototype of the GradStudio final-project screens (PA#2), built against the class brief `GradStudio-final-project-brief.pdf`.
+Booking and shoot management for one photo studio, from the first question to the delivered photos. Final project of CSC13008 (CQ2024/31), team 23120192 · 23120193 · 23120201.
 
-**Open [index.html](index.html).** No network, JavaScript, server or build is needed.
+- Product brief and the GS-1024 story: [AGENTS.md §1](AGENTS.md#1-what-we-are-building)
+- API contract: [docs/api/](docs/api/README.md)
+- Team plan (Vietnamese): [docs/team/KE-HOACH.md](docs/team/KE-HOACH.md) · requirements: [docs/team/YEU-CAU.md](docs/team/YEU-CAU.md) · setup and git: [docs/team/HUONG-DAN.md](docs/team/HUONG-DAN.md)
 
-Flow: **[Khách: Dịch vụ & chat](index.html) → [Admin: Tư vấn & xếp lịch](studio.html) → [Khách: Lịch chụp của tôi](booking.html)**.
+## Run it
 
-Team: **23120192 — Nguyễn Nhật Vy; 23120193 — Trần Kim Yến; 23120201 — Nguyễn Thị Trúc Hằng.**
+Requires Node.js 22 or later.
 
-- [PROTOTYPE.md](PROTOTYPE.md): how to open, screens, changes, what is not wired, CSS.
-- [AGENTS.md](AGENTS.md), [brief.md](brief.md), [AI-LOG.md](AI-LOG.md): rules, real prompts and lecturer messages, work log.
-- [screenshots/](screenshots/README.md): nine full-page images (360/768/1280, JavaScript off).
-- [checks/](checks/README.md): browser, contrast, accessibility-tree and Nu results, and what the team still has to check by hand.
-- [SELF_ASSESSMENT_REPORT.md](SELF_ASSESSMENT_REPORT.md): one row per rubric criterion with evidence.
-- [docs/pa1/](docs/pa1/README.md): PA#1 screens and the brief's screen images.
+```bash
+npm install              # gates (Prettier, ESLint) at the root
+npm run check            # format + lint
+```
 
-PA#1 material kept unchanged: [PROPOSAL.md](PROPOSAL.md), [prototype/](prototype/), [reference/](reference/README.md).
+From sprint 1 (PA#3):
 
-Packaging after the work is committed and the self-assessment total is final: `python -X utf8 scripts/package_submission.py` (creates the ZIP next to the folder, with `.git`, without caches). Do not use GitHub's Download ZIP.
+```bash
+npm run mock             # mock API on http://localhost:3001 (MOCK_MODE=normal|slow|error|empty)
+cd client && npm install && npm run dev      # http://localhost:5173, /api proxied to :3001
+```
 
-Deadline: Wednesday 11/11/2026, 22:00, from `<StudentID>@student.hcmus.edu.vn`. Not yet submitted.
+From sprint 3 (PA#4):
+
+```bash
+cd server && npm install && npm run seed && npm start   # Express on :3001, same contract
+```
+
+## Demo accounts
+
+Listed in [FRONTEND.md §3](FRONTEND.md#3-demo-accounts).
+
+## Repository layout
+
+| Path | What it holds |
+| --- | --- |
+| `client/` | React + Vite front end |
+| `mock/` | PA#3 mock API, Node built-in modules only |
+| `server/` | PA#4 Express back end, SQLite, tests |
+| `docs/api/` | API contract, written before the code that calls it |
+| `docs/design/` | Data model, screen specs, Figma links |
+| `docs/team/` | Internal team notes (Vietnamese) |
+| `checks/` | W3C results, gate output, CI screenshots |
+| `docs/pa1/`, `docs/pa2/` | Archived PA#1 proposal and PA#2 static prototype (read-only) |
+| `docs/requires/` | Course brief and milestone rubrics |
+| `screenshots/` | Each screen at 360, 768 and 1280 px |
+
+Milestone documents at the root: `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `HARNESS.md`, `FRONTEND.md`, `BACKEND.md`.

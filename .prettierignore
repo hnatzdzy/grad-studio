@@ -1,0 +1,10 @@
+node_modules/
+client/dist/
+package-lock.json
+coverage/
+server/uploads/
+*.md
+# Archived milestones and course documents: kept byte for byte (PA#2 W3C receipts are tied to file hashes)
+docs/pa1/
+docs/pa2/
+docs/requires/

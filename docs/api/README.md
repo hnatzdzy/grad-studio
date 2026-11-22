@@ -1,0 +1,137 @@
+# GradStudio API — conventions
+
+> Draft, 2026-11-18, revised 2026-11-21 for the PA#3 rubric. Sprint 1 (by 25/11) fills in one file per resource. Every endpoint is documented here **before** the code that calls it is committed (`AGENTS.md` §4).
+
+## Base
+
+- Base path: `/api`. The mock (`mock/server.mjs`) and later the Express server both listen on the port in `PORT`, `http://localhost:3001` by default. The front end calls relative paths only (`/api/bookings`).
+- Requests and responses are JSON (`Content-Type: application/json; charset=utf-8`), except photo uploads (`multipart/form-data`).
+- Times are ISO 8601 with the Vietnam offset: `2026-10-24T13:00:00+07:00`. Ranges are half-open `[start, end)`.
+- Money is an integer number of đồng: `1800000`.
+- IDs are strings. Booking codes look like `GS-1024`.
+
+## Authentication
+
+`POST /api/auth/login` returns a token. Every other protected call sends:
+
+```
+Authorization: Bearer <token>
+```
+
+A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong role, or a resource that belongs to someone else → `403 FORBIDDEN`.
+
+## Error shape — the only one
+
+```json
+{
+  "error": {
+    "code": "SLOT_CLASH",
+    "message": "Mai bận 08:00–12:00 ngày 24/10/2026.",
+    "details": { "resource": "staff:mai", "busyFrom": "2026-10-24T08:00:00+07:00", "busyTo": "2026-10-24T12:00:00+07:00" }
+  }
+}
+```
+
+- `code`: UPPER_SNAKE_CASE, from the table below.
+- `message`: Vietnamese, safe to show to the user as is.
+- `details`: optional, machine-readable. For validation errors: `{ "fields": { "<field>": "<message>" } }`.
+
+| HTTP | `code` | When |
+| --- | --- | --- |
+| 400 | `VALIDATION_FAILED` | Body or query does not match the contract |
+| 401 | `UNAUTHENTICATED` | No token, bad token, expired token, wrong password |
+| 403 | `FORBIDDEN` | Wrong role, or not the owner |
+| 404 | `NOT_FOUND` | No such resource (also used instead of 403 where existence must not leak — say so per endpoint) |
+| 409 | `SLOT_CLASH` | A person, room or costume is busy for part of the range |
+| 409 | `NOT_AGREED` | Booking created before the customer agreed the proposed time |
+| 409 | `INVALID_STATUS` | Action not allowed in the booking's or conversation's current status |
+| 422 | `PHOTO_LIMIT_EXCEEDED` | More photos chosen than the package allows |
+| 402 | `PAYMENT_FAILED` | The test gateway declined the payment |
+| 500 | `INTERNAL` | Unexpected server error (message is generic) |
+
+Add a code here in the same commit that first uses it.
+
+## Example format
+
+Every endpoint section ends with at least one request and one response, fenced as `http`. Rules the contract-check relies on:
+
+- A request that needs a token writes `Authorization: Bearer {{token:linh}}`, with a name from the *Demo accounts* table in [`FRONTEND.md`](../../FRONTEND.md#3-demo-accounts).
+- `…` stands for anything: a value (`"token": "…"`), an object (`{…}`), a list (`[…]`), or more items or fields at the end (`, …`).
+- The examples are sent to **one freshly started mock** in this order: this file, then the other files of `docs/api/` alphabetically, each top to bottom. Write them so they work in that order; number the files (`01-auth.md`) if the flow needs another order.
+- An upload may be written as a `curl` line in a ` ```sh ` block instead.
+
+```http
+POST /api/auth/login HTTP/1.1
+Content-Type: application/json
+
+{ "email": "linh@gradstudio.test", "password": "demo1234" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "token": "…", "user": { "id": "u-linh", "name": "Nguyễn Thùy Linh", "role": "customer" } }
+```
+
+Failure cases get their own examples:
+
+```http
+POST /api/auth/login HTTP/1.1
+Content-Type: application/json
+
+{ "email": "linh@gradstudio.test", "password": "wrong-password" }
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{ "error": { "code": "UNAUTHENTICATED", "message": "Email hoặc mật khẩu không đúng." } }
+```
+
+## Mock modes
+
+`MOCK_MODE` (environment) or `?mode=` (per request) on the mock only:
+
+| Mode | Behaviour |
+| --- | --- |
+| `normal` | Answers every example as written, with the GS-1024 data, after about 150 ms |
+| `slow` | Same answers after 2 s, so the loading state is visible |
+| `error` | Every request **except sign-in** answers `500 INTERNAL` with the error shape, so the error state and Retry are visible |
+| `empty` | Every list in an answer is `[]`, including lists inside objects; a single object (one booking, one package) still answers; sign-in still works |
+
+## Demo accounts
+
+In [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts): `linh`, `thao`, `mai`, `tuan`, `superadmin`, password `demo1234`. The mock's token is `token-<user id>`, so it still works after a restart.
+
+## Endpoints
+
+Every endpoint the app calls, filled in as each resource file is committed (sprint 1, by 25/11).
+
+| Method | Path | Roles | File |
+| --- | --- | --- | --- |
+
+## Resources
+
+| File | Covers | Owner |
+| --- | --- | --- |
+| `auth.md` | sign-in, current user | Vy |
+| `catalogue.md` | services, packages, extras, sample photos, reviews (public) | Hằng |
+| `conversations.md` | conversation list and messages, booking requests, time proposals and the customer's answer | Hằng (customer side), Yến (admin side) |
+| `availability.md` | clash check and suggested free times | Vy |
+| `bookings.md` | create, list, detail, change, cancel, final file link | Yến (admin), Hằng (customer) |
+| `payments.md` | deposit 30%, remaining 70%, test gateway result | Vy |
+| `reminders.md` | reminders and their e-mail status | Vy |
+| `staff-jobs.md` | a staff member's assigned work and its status | Hằng |
+| `gallery.md` | previews, photo choice, `Nhận ảnh` | Hằng |
+| `admin.md` | admin accounts and system settings (superadmin) | Yến |
+
+## Changes in each resource file
+
+Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
+
+## Changes
+
+- 2026-11-21: port 3001 instead of 4000, the `{{token:…}}` and `…` conventions, the example order, the endpoint table, the rubric's definitions of the four mock modes; demo accounts moved to `FRONTEND.md`. No front-end code calls the API yet.
+- 2026-11-22: added the request preceding the failed sign-in response so every example has a request/response pair in execution order. No endpoint implementation exists yet.

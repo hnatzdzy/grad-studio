@@ -1,5 +1,20 @@
-__pycache__/
 node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.sqlite
+server/uploads/
+coverage/
+.vite/
+.DS_Store
+Thumbs.db
+*.log
+# client/dist/ is NOT ignored: PA#3 hands it in
+
+# Local tooling left from PA#2
+__pycache__/
 .venv/
 .pa2-tools/
 *.zip
