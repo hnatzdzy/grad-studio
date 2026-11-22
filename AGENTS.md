@@ -37,7 +37,7 @@ Linh asks for a graduation shoot with make-up on Saturday 24/10/2026 at 09:00. M
 | --- | --- |
 | Front end | React 19 + Vite, `react-router`, plain CSS with custom properties (no CSS framework, no UI kit) |
 | Mock API | `mock/server.mjs` — **Node built-in modules only** (`node:http`, `node:fs`, `node:url`…). No npm packages |
-| Back end (PA#4) | Node 22+, Express, SQLite, `jsonwebtoken`, `bcryptjs` |
+| Back end (PA#4) | Node 22+, Express, PostgreSQL (reached only through `DATABASE_URL`), `jsonwebtoken`, `bcryptjs` |
 | Tests | `node:test` + `node:assert` (server); add a test runner for the client only if the team agrees |
 | Gates | Prettier, ESLint, GitHub Actions (`.github/workflows/ci.yml`), `contract-check` from the PA#3 assignment |
 

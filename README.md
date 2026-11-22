@@ -8,7 +8,7 @@ Booking and shoot management for one photo studio, from the first question to th
 
 ## Run it
 
-Requires Node.js 22 or later.
+Requires Node.js 22 or later; from sprint 3 (PA#4) also a PostgreSQL server running on your own machine.
 
 ```bash
 npm install              # gates (Prettier, ESLint) at the root
@@ -25,7 +25,9 @@ cd client && npm install && npm run dev      # http://localhost:5173, /api proxi
 From sprint 3 (PA#4):
 
 ```bash
-cd server && npm install && npm run seed && npm start   # Express on :3001, same contract
+cd server && npm install
+cp .env.example .env        # set DATABASE_URL (your own local PostgreSQL) and JWT_SECRET
+npm run seed && npm start   # Express on :3001, same contract
 ```
 
 ## Demo accounts
@@ -38,7 +40,7 @@ Listed in [FRONTEND.md §3](FRONTEND.md#3-demo-accounts).
 | --- | --- |
 | `client/` | React + Vite front end |
 | `mock/` | PA#3 mock API, Node built-in modules only |
-| `server/` | PA#4 Express back end, SQLite, tests |
+| `server/` | PA#4 Express back end, PostgreSQL, tests |
 | `docs/api/` | API contract, written before the code that calls it |
 | `docs/design/` | Data model, screen specs, Figma links |
 | `docs/team/` | Internal team notes (Vietnamese) |
