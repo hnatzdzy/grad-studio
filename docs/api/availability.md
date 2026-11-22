@@ -17,7 +17,7 @@ Request body (JSON):
 | `items[].start` | string | yes | ISO 8601 with the `+07:00` offset |
 | `items[].end` | string | yes | ISO 8601 with the `+07:00` offset, later than `start` |
 
-A field that is not in this table is refused with `400`, and the message names that field. Each item is checked against the existing bookings and busy blocks. The items of one request are also checked against each other: the same resource in two items whose ranges overlap is a clash, even when the stored schedule is free.
+A field that is not in this table is refused with `400`: `details.fields` has the name of that field as its key and the message `Trường này không được hỗ trợ.`. Each item is checked against the existing bookings and busy blocks. The items of one request are also checked against each other: the same resource in two items whose ranges overlap is a clash, even when the stored schedule is free.
 
 Success `200`:
 
@@ -31,7 +31,7 @@ Success `200`:
 | `clashes[].otherItemIndex` | integer or `null` | `null` when the item clashes with a stored booking or busy block. When it clashes with another item of the same request, the position of the earlier item; the clash is then reported once, on the later item (`itemIndex`) |
 | `clashes[].message` | string | Vietnamese, says in words who or what is busy and from when to when, for example `Mai bận 08:00–12:00 ngày 24/10/2026.` |
 | `suggestion` | object or `null` | A free alternative, see below |
-| `suggestion.items` | array | Same shape as the request's `items`, at times when every resource is free |
+| `suggestion.items` | array | Same shape as the request's `items`, at times when every resource is free. Item *n* keeps the `resources` and the length (`end` − `start`) of request item *n*, in the same order; only `start` and `end` move |
 | `suggestion.note` | string | Vietnamese, says the free times in words |
 
 `suggestion` is `null` when nothing clashes, and also `null` when something clashes but no free alternative was found. When every clash is between items of the request (`otherItemIndex` is not `null`), `suggestion` is `null` too: the request contradicts itself, and the admin chooses which item to move. A clash is still answered with `200` and `available: false`: this is a question, not a write. `409 SLOT_CLASH` belongs to the endpoints that write, such as creating a booking.
@@ -58,7 +58,7 @@ Field messages used in `details.fields`:
 | `items[n].end` | not later than `start` | `Giờ kết thúc phải sau giờ bắt đầu.` |
 | any other field | not in the contract | `Trường này không được hỗ trợ.` |
 
-Data the examples rely on, which a freshly started mock has from the start: on 24/10/2026 `staff:mai` is busy 08:00–12:00; `staff:tuan` and `room:phong-b` are free all day; nothing else is booked that day.
+Data the examples need, so the starting data of the mock (and of the PA#4 seed) has to provide it. On 24/10/2026: `staff:mai` is busy 08:00–12:00 and free 12:00–14:00; `staff:tuan` is free 09:00–11:00 and 14:00–17:00; `room:phong-b` is free 09:00–11:00 and 14:00–16:00.
 
 Examples. Linh asked for a graduation shoot at 09:00, with make-up before it. Make-up 08:00–09:00 with Mai clashes with her busy block, so the studio gets a free alternative:
 
