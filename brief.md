@@ -194,3 +194,10 @@ Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the
 > Commit 3, tên "Add the clash check endpoint to the mock": mock/data/busy.json và POST /api/availability/check theo docs/api/availability.md. Thứ tự kiểm tra: 401, rồi 403 (chỉ admin gọi được), rồi 400, rồi 404. Tài nguyên hợp lệ chỉ có staff:mai, staff:tuan, room:phong-b; tài nguyên khác trả 404. Dữ liệu chỉ cần đúng các khoảng rảnh/bận mà phần "Data the examples need" ghi (ngày 24/10/2026, Mai bận 08:00–12:00). Phát hiện trùng với khoảng bận và giữa các item trong cùng request (otherItemIndex). suggestion là đáp án cố định trong mock/data khi có trùng và danh sách items của request giống hệt ví dụ đầu của availability.md; mọi trường hợp khác suggestion là null. Trả lời đúng mọi ví dụ trong docs/api/availability.md.
 >
 > Sau commit 3, gửi từng ví dụ trong README (docs/api), auth.md và availability.md vào mock mới khởi động, theo đúng thứ tự: README, rồi các file theo chữ cái, từ trên xuống. Dùng một script tạm đặt NGOÀI repo (không commit): thay {{token:<tên>}} bằng token lấy từ đăng nhập thật của tài khoản đó, coi … là "bất kỳ giá trị nào". Báo từng ví dụ đúng hay sai. Thử cả bốn chế độ với một đường dẫn. Nếu ví dụ nào mock không trả lời được đúng mà không sửa contract, hoặc cần endpoint hay trường chưa có trong contract, thì dừng lại hỏi mình, đừng tự chọn. Cuối cùng liệt kê file đã đổi, rồi gửi mình bản nháp entry cho brief.md và AI-LOG.md (đề xuất Changed và Rejected để mình quyết định). Chưa ghi hai file đó cho đến khi mình duyệt.
+
+### 2026-11-23 · Vy · update the team plan and Figma screen list to the PA#3 functions
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim:
+
+> ê trc t giao việc fima là prototype nhwunxg chức năng trên link https://claude.ai/artifact/1fUteGwC1SNW2PY1xsVdZw
+> h bạn cập nhật lại sao cho mà thảo mãn với những chức năng ben PA#3 nhen
