@@ -176,3 +176,19 @@ Vy then said which row each link belongs to, verbatim:
 And, when asked whether the posted answers differ from the text in the file, verbatim:
 
 > tôi không đăng khác, ghi đi
+
+### 2026-11-22 · Vy · write the mock skeleton
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the doubled words in the branch sentence are Vy's own):
+
+> Việc cần làm: viết khung mock. CHỈ sửa trong mock/. Không đổi package.json (script "mock" đã có sẵn). Không đụng vào docs/api/, client/, server/, brief.md, AI-LOG.md. Theo AGENTS.md §2 (mock chỉ dùng module có sẵn của Node, không npm package) và §4 (mock trả lời đúng từng ví dụ trong docs/api/). Làm trên nhánh  dùng nhánh vy/mock-skeleton Chạy npm run check trước mỗi commit.
+>
+> Ba commit, theo thứ tự:
+>
+> Commit 1, tên "Add the mock server skeleton with the four modes and the request log": mock/server.mjs dùng node:http, nghe ở PORT (mặc định 3001); đọc mock/data/*.json theo đường dẫn của chính server.mjs (import.meta.url), không phụ thuộc thư mục đang đứng; một bảng route gồm method + path + vai trò được gọi; MOCK_MODE hoặc ?mode= chọn normal (chờ khoảng 150 ms), slow (chờ 2 giây), error (mọi request trừ POST /api/auth/login trả 500 INTERNAL đúng dạng lỗi trong docs/api/README.md), empty (mọi mảng trong câu trả lời thành [], kể cả mảng nằm trong đối tượng; đối tượng đơn vẫn trả; không sửa trường nào khác); đường dẫn không có trong bảng trả 404 NOT_FOUND; mỗi request in một dòng "METHOD /path status"; body hỏng trả 400 VALIDATION_FAILED. Cập nhật mock/README.md ngắn gọn cho đúng.
+>
+> Commit 2, tên "Add the demo accounts and the sign-in endpoints to the mock": mock/data/users.json với các tài khoản trong FRONTEND.md §3 (linh, thao, mai, tuan, superadmin; mật khẩu demo1234). Cho mỗi tài khoản một id ổn định, đặt theo mẫu u-<tên> (u-linh, u-thao, u-mai, u-tuan, u-superadmin). Token là token-<id người dùng>. POST /api/auth/login và GET /api/auth/me trả lời đúng mọi ví dụ trong docs/api/auth.md, gồm giới hạn trường, thông báo từng trường, trường lạ, và hai câu 401 giống hệt nhau.
+>
+> Commit 3, tên "Add the clash check endpoint to the mock": mock/data/busy.json và POST /api/availability/check theo docs/api/availability.md. Thứ tự kiểm tra: 401, rồi 403 (chỉ admin gọi được), rồi 400, rồi 404. Tài nguyên hợp lệ chỉ có staff:mai, staff:tuan, room:phong-b; tài nguyên khác trả 404. Dữ liệu chỉ cần đúng các khoảng rảnh/bận mà phần "Data the examples need" ghi (ngày 24/10/2026, Mai bận 08:00–12:00). Phát hiện trùng với khoảng bận và giữa các item trong cùng request (otherItemIndex). suggestion là đáp án cố định trong mock/data khi có trùng và danh sách items của request giống hệt ví dụ đầu của availability.md; mọi trường hợp khác suggestion là null. Trả lời đúng mọi ví dụ trong docs/api/availability.md.
+>
+> Sau commit 3, gửi từng ví dụ trong README (docs/api), auth.md và availability.md vào mock mới khởi động, theo đúng thứ tự: README, rồi các file theo chữ cái, từ trên xuống. Dùng một script tạm đặt NGOÀI repo (không commit): thay {{token:<tên>}} bằng token lấy từ đăng nhập thật của tài khoản đó, coi … là "bất kỳ giá trị nào". Báo từng ví dụ đúng hay sai. Thử cả bốn chế độ với một đường dẫn. Nếu ví dụ nào mock không trả lời được đúng mà không sửa contract, hoặc cần endpoint hay trường chưa có trong contract, thì dừng lại hỏi mình, đừng tự chọn. Cuối cùng liệt kê file đã đổi, rồi gửi mình bản nháp entry cho brief.md và AI-LOG.md (đề xuất Changed và Rejected để mình quyết định). Chưa ghi hai file đó cho đến khi mình duyệt.
