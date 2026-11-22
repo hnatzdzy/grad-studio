@@ -45,6 +45,8 @@ You are helping a three-person team build the front end of GradStudio for PA#3. 
 <the prompt, verbatim>
 -->
 
+How these prompts were recorded: each one was copied verbatim from the Claude Code conversation record (a `.jsonl` file on Vy's machine), and the team keeps that record so a prompt can be compared with it on request. Up to and including 22/11 the prompts were committed after the code of the same task, and each entry says so. From 23/11 each prompt is committed before the code.
+
 ### 2026-11-21 · Vy · restructure the PA#2 repository for PA#3
 
 Tool: Claude Code (Claude Opus 5.5), with this folder and the 18/11 scaffold folder `grad-studio/` open. Recorded after the session, verbatim:
