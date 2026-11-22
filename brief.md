@@ -140,3 +140,16 @@ Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim. Vy 
 Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
 
 > cập nhật file readme, cách chạy dự án (nếu có), cách các thành viên đọc để biết phân công của mình
+
+### 2026-11-22 · Vy · apply the confirmed follow-ups
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim. The four items are the assistant's list from the message before it, not Vy's words:
+
+> 1. sửa dòng 409 SLOT_CLASH (chữ "costume") trong docs/api/README.md
+> 2. điền docs/team/PO-DECISIONS.md (cần link bài đăng)
+> 3. sửa KE-HOACH.md §5 (hạn viết contract B5)
+> 4. ghi entry AI-LOG cho việc sửa auth.md (a8256d4)
+
+Vy's answer, verbatim:
+
+> 1,2,3,4 làm đi
