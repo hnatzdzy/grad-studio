@@ -153,3 +153,18 @@ Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim. The
 Vy's answer, verbatim:
 
 > 1,2,3,4 làm đi
+
+### 2026-11-22 · Vy · add the product owners' post link to PO-DECISIONS.md
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
+
+> https://www.facebook.com/share/p/1JgprcHUeE/
+> đây là link bài t đã đăng vào ngày 5/11, và hôm nay 22/11 t có trả lời một số câu hỏi về đồ án ở dưới comment.
+> Việc cần làm: điền link bài đăng vào docs/team/PO-DECISIONS.md. CHỈ sửa file đó. Không đụng vào file nào khác.
+>
+> Một commit, tiêu đề là một câu tiếng Anh. Nếu thiếu link cho một dòng, hoặc link không đúng dạng URL, thì dừng lại hỏi mình, đừng tự điền.
+
+Vy then sent two links to the comments under the post, verbatim. They were not in the prompt above, and which of the ten rows each one answers was not said:
+
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28787637377601727
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28787637377601727&reply_comment_id=28808596665505798
