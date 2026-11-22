@@ -63,3 +63,34 @@ Tool: OpenAI Codex (GPT-6). Excerpts from the user's handoff in this conversatio
 
 The handoff also says the standing brief needs a team member's approval before React work. This task reviews the layout and prepares its PR; it does not implement auth, the mock or React, and does not delete the old scaffold directory.
 
+
+### 2026-11-22 · Vy · rebalance the feature owners and plan the days up to PA#6
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the prompt Vy sent; the assistant had already discussed the split with Vy in the same conversation):
+
+> Việc cần làm: cập nhật CHỈ file docs/team/KE-HOACH.md (tiếng Việt như phần còn lại của file). Không đụng vào docs/api/, mock/, client/ hay bất kỳ file nào khác.
+>
+> Ghi lại các quyết định dưới đây của Vy,  có hiệu lực từ 22/11/2026.
+>
+> 1. Cách chia việc: chia theo tính năng F1–F11, mỗi người làm trọn một tính năng (contract, mock, màn, endpoint, test), không chia theo vai trò người dùng. Giữ câu này ở §2.
+> 2. Chuyển toàn bộ F7 sang Vy: "Lịch của tôi", chi tiết booking, trả cọc, kết quả thanh toán, trang thanh toán test và danh sách nhắc lịch. Hằng giữ F1, F3, F6 (khách), F8, F9 (F8 và F9 dùng chung dữ liệu thư viện ảnh nên ở cùng một người). Cập nhật bảng chủ và dòng "Tạm tính khối lượng" kèm số màn ước lượng: Hằng khoảng 10, Yến khoảng 10–11, Vy khoảng 9 cộng phần nền.
+> 3. Vy viết contract phía khách của bookings. Tách thành bookings-admin.md (Yến) và bookings-customer.md (Vy) để hai người không sửa chung một file. Sửa checklist Sprint 1 cho khớp. KHÔNG sửa docs/api/README.md, mình sẽ sửa trong commit riêng.
+> 4. Sau khi làm xong figma, Hằng và Yến viết contract
+> 5. Thay phần thời gian của checklist Sprint 1 và Sprint 2 bằng bảng lịch từng ngày bên dưới. Giữ nguyên mọi hạn của thầy và các mốc nội bộ (25/11, 29/11, 1/12, 2/12).
+> 6. tách file như bookings, vì cùng lý do: hai người sửa chung một file thì dễ conflict.
+> đã có đề PA4 PA5 và PA6 trong thư mục docs/requires á, có gì đọc ròi chia luôn tới PA6
+> 7. Không tick ô checklist nào. Chỉ đổi ngày ở dòng "Cập nhật lần cuối".
+>
+> Bảng lịch từng ngày:
+> - 22/11: hạn Figma của Hằng và Yến. Vy mời cả nhóm vào repo, chốt các quyết định nhỏ, viết auth.md.
+> - 23–24/11: Hằng viết contract catalogue.md, conversations.md (phía khách). Yến viết contract conversations.md (phía Admin), admin.md. Vy viết availability.md, payments.md, reminders.md và dựng khung mock.
+> - 24–25/11: Hằng viết gallery.md, staff-jobs.md rồi mock route của mình. Yến viết bookings-admin.md rồi mock route của mình. Vy viết bookings-customer.md, dựng khung client, đưa contract-check vào CI.
+> - 25/11: Vy review toàn bộ docs/api/, dán standing brief, chốt B5.
+> - 26–28/11: làm màn. Hằng: F1, F3, F6 khách, F8, F9. Yến: F4, F5, F6 Admin, F10, F11. Vy: F2, F7.
+> - 29/11: demo chéo 2, đi trọn GS-1024 bằng 4 tài khoản.
+> - 30/11: responsive 360/768/1280, W3C, chụp ảnh.
+> - 1/12: đóng băng tính năng, điền FRONTEND.md, brief.md, AI-LOG, SELF_ASSESSMENT_REPORT.md. Build và nộp
+>
+> Một commit duy nhất, tên: "Rebalance the feature owners and add the day-by-day plan for sprints 1 and 2". Nếu có chỗ nào mâu thuẫn với rubric hoặc file khác thì dừng lại hỏi mình, đừng tự chọn. Cuối cùng liệt kê file đã đổi và viết bản nháp AI-LOG gồm đề xuất Changed và Rejected để mình quyết định.
+
+The assistant stopped on two contradictions and asked. Vy answered in the same conversation (not part of the prompt above): the database is PostgreSQL; PA#3 is finished, built and submitted on 1/12 with 2/12 as the buffer; R9 (reminder e-mails) moves to Yến.

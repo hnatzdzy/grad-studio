@@ -1,7 +1,7 @@
 # Kế hoạch sprint và phân công
 
 > Tài liệu nội bộ. Ai làm xong việc thì **tick `[x]` trong cùng commit/PR với việc đó** (không tick dồn), để lịch sử khớp với thực tế.
-> Cập nhật lần cuối: 18/11/2026 — viết lại sau khi có rubric PA#3–PA#6.
+> Cập nhật lần cuối: 22/11/2026 — chia lại chủ tính năng, lịch từng ngày đến hết PA#3 và phân công PA#4–PA#6 (xem mục 7).
 
 ## 1. Thay đổi so với bản phân công cũ (16/11)
 
@@ -20,11 +20,11 @@ Bản cũ dồn **cả front end lẫn back end** vào hạn **6/12**. Rubric m�
 | Báo cáo doanh thu (A9) | Không nằm trong F1–F11 | Ứng viên **B5** (xem mục 5) |
 | Staff (F8) do Yến làm | Yến đang gánh 6/11 tính năng, Hằng 4 | **F8 chuyển sang Hằng**: ảnh xem trước của nhân viên (F8) và chọn ảnh của khách (F9) là cùng một thư viện, một người làm trọn thì dễ giải thích hơn |
 
-Giữ nguyên theo ý nhóm: **Figma toàn bộ + nền tảng backend đến 21/11**, mỗi người làm **trọn luồng của mình cả giao diện lẫn API**, Vy lead.
+Giữ nguyên theo ý nhóm: **Figma toàn bộ (hạn 22/11)**, mỗi người làm **trọn luồng của mình cả giao diện lẫn API**, Vy lead. Từ 22/11 chủ tính năng và lịch được chia lại: xem mục 2 và mục 7.
 
 ## 2. Ai sở hữu tính năng nào
 
-Người sở hữu viết **contract → mock → màn React → endpoint Express → test** cho tính năng đó, và là người trả lời chính khi giám khảo hỏi về nó. Người review PR là người thứ hai phải hiểu nó.
+Chia **theo tính năng F1–F11**, không theo vai trò người dùng: người sở hữu viết **contract → mock → màn React → endpoint Express → test** cho tính năng đó, và là người trả lời chính khi giám khảo hỏi về nó. Một luồng nhiều vai trò (F5, F6) có hai người ở hai phía; chỗ giao nhau là contract trong `docs/api/`. Người review PR là người thứ hai phải hiểu nó.
 
 | Tính năng | Chủ | Review | Luật server |
 | --- | --- | --- | --- |
@@ -36,22 +36,39 @@ Người sở hữu viết **contract → mock → màn React → endpoint Expre
 | F5 Kiểm tra trùng — **màn Admin** (chọn giờ/người/phòng, hiện lý do, đề xuất vào chat) | **Yến** | Vy | R1 |
 | F6 Đồng ý/từ chối giờ (phía khách) | **Hằng** | Yến | R2 |
 | F6 Tạo booking (phía Admin, nút khóa + lý do) | **Yến** | Hằng | R2 |
-| F7 Lịch của tôi (màn khách) | **Hằng** | Vy | — |
-| F7 Cổng thanh toán test, cọc 30%, kiểm tra lại tài nguyên, nhắc lịch + email | **Vy** | Hằng | R3, R4, R8, R9 |
+| F7 Lịch của tôi + đặt cọc: màn khách, chi tiết booking, cổng thanh toán test, trang kết quả thanh toán, cọc 30%, kiểm tra lại tài nguyên, danh sách nhắc lịch trong tài khoản | **Vy** | Hằng | R3, R4, R8 |
+| F7 Nhắc lịch bằng e-mail: gửi qua SMTP, `npm run reminders` (PA#4) | **Yến** | Vy | R9 |
 | F8 Việc của nhân viên + đăng ảnh xem trước | **Hằng** | Yến | S4, S5 |
 | F9 Chọn ảnh (≤ 30), trả 70%, Nhận ảnh → Hoàn thành | **Hằng** | Vy | R5, R6 |
 | F10 Quản lý booking: danh sách, đổi/hủy (gọi hàm trùng của Vy), link file cuối | **Yến** | Vy | R7 |
 | F11 Superadmin: tài khoản Admin, cài đặt | **Yến** | Vy | S4 |
+| Nền back end (PA#4): Express, PostgreSQL + seed, JWT + vai trò, S1–S3 | **Vy** | cả nhóm | S1, S2, S3 |
 | Harness: CI, format, lint, contract-check, HARNESS.md | **Vy** | cả nhóm | — |
 | B5 (phần làm thêm) | chọn ở sprint 1 | | |
 
-Tạm tính khối lượng: Vy = nền tảng + F2 + F5 lõi + F7 thanh toán + harness; Hằng = F1, F3, F6a, F7 màn, F8, F9; Yến = F4, F5 màn, F6b, F10, F11.
+Tạm tính khối lượng (số màn ước lượng, chỉ để so sánh):
+
+- **Hằng ≈ 10 màn**: F1, F3, F6a, F8, F9.
+- **Yến ≈ 10–11 màn**: F4, F5 màn, F6b, F10, F11; sang PA#4 thêm R9.
+- **Vy ≈ 9 màn + phần nền**: F2, F7, hàm trùng F5; phần nền gồm khung mock, khung client, CI, sang PA#4 là khung server và PostgreSQL.
+
+Frame Figma K7–K10 do Hằng vẽ; Vy code F7 theo các frame đó.
+
+**Chủ file contract** (mỗi file một chủ, để hai người không sửa chung một file):
+
+| Chủ | File trong `docs/api/` |
+| --- | --- |
+| Vy | `auth.md`, `availability.md`, `payments.md`, `reminders.md`, `bookings-customer.md` |
+| Hằng | `catalogue.md`, `conversations-customer.md`, `gallery.md`, `staff-jobs.md` |
+| Yến | `conversations-admin.md`, `bookings-admin.md`, `admin.md` |
+
+Thầy gửi ví dụ theo thứ tự chữ cái, nên `…-admin.md` chạy **trước** `…-customer.md`: ví dụ phía Admin phải chạy được trên dữ liệu có sẵn của mock.
 
 ## 3. Các sprint
 
 Mỗi sprint kết thúc bằng **demo chéo**: mỗi người chạy phần của **người khác** trên máy mình. Đây là "human gate" cho PA#5 → ghi kết quả vào `HARNESS.md`.
 
-### Sprint 0 — Figma + nền tảng (16/11 → Thứ Bảy 21/11)
+### Sprint 0 — Figma + nền tảng (16/11 → Chủ nhật 22/11, hạn Figma)
 
 Mục tiêu: có thiết kế để code, có repo + gate để mọi commit sau đều đi qua CI.
 
@@ -59,9 +76,9 @@ Mục tiêu: có thiết kế để code, có repo + gate để mọi commit sau
 - [x] Repo theo cấu trúc này, tiếp tục repo PA#2 (HUONG-DAN.md §1); rules file `AGENTS.md` mới được commit trước mọi code PA#3
 - [ ] `npm install` ở gốc, đẩy `package-lock.json`; CI xanh lần đầu; bật branch protection cho `main` (xem HUONG-DAN.md)
 - [ ] Bắt đầu `HARNESS.md` (đã có khung) — ghi ngày bật CI
-- [ ] Schema SQLite + dữ liệu seed GS-1024 (`server/db/`) + `docs/design/data-model.md`
+- [ ] Schema PostgreSQL + dữ liệu seed GS-1024 (`server/db/`) + `docs/design/data-model.md`
 - [ ] Danh sách tài khoản demo 4 vai trò (đặt trong `docs/api/README.md`)
-- [ ] Duyệt toàn bộ Figma (21/11)
+- [ ] Duyệt toàn bộ Figma (22/11)
 
 **Hằng** — Figma phía khách
 - [ ] Tokens chung (cùng Yến): màu kem–nâu, Playfair Display + Be Vietnam Pro, thang spacing, các nhãn trạng thái
@@ -77,87 +94,112 @@ Mục tiêu: có thiết kế để code, có repo + gate để mọi commit sau
 
 Bỏ khỏi Figma (không chấm): K2 danh sách gói có lọc/phân trang, K13 Hồ sơ, K14 mẫu email, A5 lịch tổng, A7 quản lý gói, A8 (gộp vào A2), A9 doanh thu, N4.
 
-**21/11 — Demo chéo 1 (30 phút):** xem Figma theo câu chuyện GS-1024; Vy chạy thử đăng nhập/seed. Ghi biên bản ngắn vào HARNESS.md.
+**22/11 — Demo chéo 1 (30 phút):** xem Figma theo câu chuyện GS-1024; Vy chạy thử đăng nhập/seed. Ghi biên bản ngắn vào HARNESS.md.
 
 ### Sprint 1 — Contract + mock + khung React (Chủ nhật 22/11 → Thứ Tư 25/11)
 
-Mục tiêu: **contract của mọi endpoint đã commit**, mock chạy được 4 chế độ, khung React có đăng nhập. Chưa ai code màn tính năng trước khi contract của nó được merge.
+Mục tiêu: **contract của mọi endpoint đã commit**, mock chạy được 4 chế độ, khung React có đăng nhập. Chưa ai code màn tính năng trước khi contract của nó được merge. Hằng và Yến bắt đầu viết contract sau khi xong Figma (22/11).
 
 **Vy**
-- [ ] `docs/api/README.md`: base URL, xác thực, **một kiểu lỗi**, mã lỗi, quy ước ngày giờ, danh sách tài khoản demo
-- [ ] `docs/api/auth.md`, `docs/api/availability.md` (kiểm tra trùng), `docs/api/payments.md`, `docs/api/reminders.md`
-- [ ] `mock/server.mjs`: router, đọc `mock/data/*.json`, chế độ `normal | slow | error | empty`, token giả theo vai trò
-- [ ] Chạy `contract-check` (lấy từ đề PA#3) → thêm vào CI
-- [ ] `client/`: Vite + React + react-router; `AuthContext`; `RequireRole` (chuyển sang đăng nhập rồi quay lại); `api.js` (gắn token, chuẩn hóa lỗi); component `<AsyncView>` (loading / lỗi + Retry / trống); layout theo vai trò
-- [ ] `brief.md` mục PA#3 — dán **trước** khi nhờ AI viết dòng code React đầu tiên
+- [ ] 22/11: mời Hằng và Yến vào repo, chốt các quyết định nhỏ, viết `docs/api/auth.md`
+- [ ] `docs/api/README.md`: base URL, xác thực, **một kiểu lỗi**, mã lỗi, quy ước ngày giờ, danh sách tài khoản demo, bảng chủ file contract theo mục 2
+- [ ] 23–24/11: `docs/api/availability.md` (kiểm tra trùng), `docs/api/payments.md`, `docs/api/reminders.md`
+- [ ] 23–24/11: khung `mock/server.mjs`: router, đọc `mock/data/*.json`, chế độ `normal | slow | error | empty`, token giả theo vai trò
+- [ ] 24–25/11: `docs/api/bookings-customer.md`
+- [ ] 24–25/11: chạy `contract-check` (lấy từ đề PA#3) → thêm vào CI
+- [ ] 24–25/11: `client/`: Vite + React + react-router; `AuthContext`; `RequireRole` (chuyển sang đăng nhập rồi quay lại); `api.js` (gắn token, chuẩn hóa lỗi); component `<AsyncView>` (loading / lỗi + Retry / trống); layout theo vai trò
+- [ ] 25/11: `brief.md` mục PA#3 — dán **trước** khi nhờ AI viết dòng code React đầu tiên
 
 **Hằng**
-- [ ] Contract: `catalogue.md`, `conversations.md` (phía khách: gửi tin, gửi yêu cầu, trả lời đề xuất), `bookings.md` (phía khách), `gallery.md`, `staff-jobs.md`
-- [ ] Mock cho các endpoint trên
+- [ ] 23–24/11: contract `catalogue.md`, `conversations-customer.md` (gửi tin, gửi yêu cầu, trả lời đề xuất)
+- [ ] 24–25/11: contract `gallery.md`, `staff-jobs.md`; rồi mock cho các endpoint của mình
 
 **Yến**
-- [ ] Contract: `conversations.md` (phía Admin: danh sách, trả lời, đề xuất giờ), `bookings.md` (phía Admin: tạo, đổi, hủy, link file), `admin.md` (Superadmin)
-- [ ] Mock cho các endpoint trên
+- [ ] 23–24/11: contract `conversations-admin.md` (danh sách, trả lời, đề xuất giờ), `admin.md` (Superadmin)
+- [ ] 24–25/11: contract `bookings-admin.md` (tạo, đổi, hủy, link file); rồi mock cho các endpoint của mình
 
 **Cả nhóm**
 - [ ] Chốt **B5** (mục 5) và viết contract cho nó
 - [ ] 25/11: Vy review toàn bộ `docs/api/` — một kiểu lỗi, mọi ví dụ trong khối ` ```http `, tên trạng thái đúng brief
 
-### Sprint 2 — Màn React G1–G11 (Thứ Năm 26/11 → **Thứ Tư 2/12, 22:00: nộp PA#3**)
+### Sprint 2 — Màn React G1–G11 (Thứ Năm 26/11 → **Thứ Ba 1/12: nộp PA#3**; hạn của thầy là Thứ Tư 2/12, 22:00)
 
 - Mỗi người làm màn của tính năng mình (bảng mục 2). Mỗi màn: **một nhánh, một PR, một entry AI-LOG**.
 - Mỗi màn có tải dữ liệu phải thử đủ 4 chế độ mock và **ghi vào AI-LOG** chế độ nào đã thử.
 - Mỗi form: `<label>` thật, kiểm tra input ở client, hiện lỗi từ API ở đúng ô.
+- Để ngày 1/12 không dồn: viết AI-LOG **ngay trong ngày** mỗi task, và điền phần của mình trong `FRONTEND.md` khi xong màn.
 
 | Ngày | Mốc |
 | --- | --- |
+| 26–28/11 | Làm màn. **Hằng**: F1, F3, F6 khách, F8, F9. **Yến**: F4, F5, F6 Admin, F10, F11. **Vy**: F2, F7 |
 | 29/11 (CN) | **Demo chéo 2**: đi trọn GS-1024 trên `npx vite preview` với mock `normal`, bằng 4 tài khoản. Sửa lỗi theo danh sách |
 | 30/11 | Đợt responsive + W3C: mỗi người kiểm màn của mình ở 360/768/1280, chụp vào `screenshots/`, kết quả W3C vào `checks/` |
-| 1/12 | **Đóng băng tính năng.** `FRONTEND.md`, `brief.md`, AI-LOG `## PA#3`, `SELF_ASSESSMENT_REPORT.md` (mỗi người viết dòng bằng chứng của phần mình) |
-| 2/12 | Vy: `npm run build`, kiểm tra `client/dist/`, zip thư mục (có `.git`, không `node_modules`), nộp **trước 20:00** để có 2 tiếng dự phòng |
+| 1/12 | **Đóng băng tính năng, hoàn thành và nộp PA#3.** `FRONTEND.md`, `brief.md`, AI-LOG `## PA#3`, `SELF_ASSESSMENT_REPORT.md` (mỗi người viết dòng bằng chứng của phần mình). Vy: `npm run build`, kiểm tra `client/dist/`, zip thư mục (có `.git`, không `node_modules`; tên file có tổng điểm tự chấm), nộp **trước 20:00** |
+| 2/12 | **Dự phòng.** Hạn của thầy là 22:00. Chỉ dùng khi bản nộp 1/12 có lỗi; nộp lại trước 20:00 |
 
 ### Sprint 3 — Express thay mock (Thứ Năm 3/12 → **Thứ Tư 16/12, 22:00: nộp PA#4**)
 
-Đọc đề PA#4 ngay khi có: chép định nghĩa R1–R9, S1–S5 vào `docs/team/YEU-CAU.md`.
+Đề PA#4 ở `docs/requires/PA4-rubric-express-back-end.md`. Điểm chính cần nhớ:
+
+- **PostgreSQL** (quyết định ở mục 7), kết nối **chỉ qua `DATABASE_URL`**; không có file CSDL trong repo; `server/db/` có schema; `npm run seed` chạy lại được trên CSDL rỗng và CSDL đã seed.
+- Máy chấm cài bằng `npm ci --ignore-scripts`: **không dùng gói cần script cài đặt hay mã native** (dùng `bcryptjs`, không dùng `bcrypt`, `better-sqlite3`, `sharp`).
+- Server nghe cổng `PORT` (`3001`); `.env.example` liệt kê mọi biến, không có giá trị thật; thiếu `JWT_SECRET` thì server **dừng** (S2).
+- **Test viết trước**: commit thêm test của mỗi luật R1–R9 và S1–S5 phải đứng **trước** commit làm nó qua; test đặt tên bắt đầu bằng mã luật (ví dụ `R3 deposit amount comes from the package`); không `.skip`, không sửa test cho qua.
+- Mọi dependency mới (`pg`, `multer`, thư viện gửi mail, …) cần một thành viên khác duyệt trước, thêm trong commit riêng, ghi vào AI-LOG.
+- Đổi contract: sửa `docs/api/` và dòng trong `## Changes` **trước** code.
+- Cổng thanh toán **sandbox thật** (R8): thông tin truy cập đưa vào `marking.env`, đính kèm Classroom **ngoài zip và không bao giờ vào git**.
 
 **Vy**
-- [ ] `server/`: Express **cùng cổng mock** (`3001`, biến `PORT`), cấu trúc routes → controllers → services → repositories, middleware xác thực JWT + phân quyền
-- [ ] Bộ test chạy **mọi ví dụ trong `docs/api/`** vào server (đây cũng là tiêu chí 1 PA#4)
-- [ ] R1 (hàm trùng), R3/R4/R8/R9 (thanh toán + kiểm tra lại tài nguyên + nhắc lịch/email test), rà S1–S5 cho cả nhóm
+- [ ] Chép định nghĩa R1–R9, S1–S5 từ đề PA#4 vào `docs/team/YEU-CAU.md`
+- [ ] `server/`: Express cùng cổng mock, cấu trúc routes → controllers → services → repositories, **một module đọc biến môi trường**, một chỗ xử lý lỗi theo một kiểu lỗi, không trả stack trace
+- [ ] PostgreSQL: `server/db/schema.sql`, `npm run seed` (tài khoản `linh`, `customer2`, `thao`, `mai`, `tuan`, `staff3`, `superadmin`; biến `APP_NOW`)
+- [ ] JWT (hết hạn ≤ 24 giờ) + `bcryptjs` + middleware vai trò; **S2**, **S3** (không mở CORS)
+- [ ] Bộ test chạy **mọi ví dụ trong `docs/api/`** vào server (cũng là tiêu chí 1 PA#4)
+- [ ] R1 (hàm trùng); F7: R3, R4, R8 (chọn cổng sandbox, ghi vào `BACKEND.md`)
+- [ ] CI có PostgreSQL và chạy `npm test`
+- [ ] Rà **S1** (truy vấn tham số hóa) và **S4** (kiểm tra chủ sở hữu) cho cả nhóm
 
-**Hằng**: endpoint + test cho F1, F3, F6 (khách), F8 (S5: upload an toàn), F9 (R5, R6)
+**Hằng**
+- [ ] Endpoint + test cho F1, F3, F6 (khách), F8, F9
+- [ ] F8: **S5** (upload bằng Multer: kiểm tra byte đầu file, giới hạn kích thước, tên file tự sinh, lưu trong `UPLOAD_DIR`, trả với content-type ảnh); F9: R5, R6
 
-**Yến**: endpoint + test cho F4, F5 (màn), F6 (R2), F10 (R7), F11 (S4)
+**Yến**
+- [ ] Endpoint + test cho F4, F5 (màn, gọi hàm trùng của Vy), F6 (R2), F10 (R7), F11 (S4)
+- [ ] **R9**: e-mail nhắc lịch qua SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`), `npm run reminders`; chạy lại không gửi thêm, booking đã hủy không nhận; cùng nhắc lịch hiện trong tài khoản khách. Số giờ nhắc trước đọc từ cài đặt của F11
 
 | Ngày | Mốc |
 | --- | --- |
 | 9/12 | Mỗi người: endpoint của mình chạy, có test cho ca sai của từng luật |
 | 13/12 (CN) | **Demo chéo 3**: GS-1024 trên API thật, reload giữa chừng vẫn còn dữ liệu, thử 2 luật + 1 truy cập trái vai trò (tập trước B2–B4 của PA#6) |
-| 15/12 | `BACKEND.md`, AI-LOG `## PA#4`, tự đánh giá |
-| 16/12 | Nộp trước 20:00 |
+| 15/12 | `BACKEND.md`, AI-LOG `## PA#4`, tự đánh giá; kiểm tra bản sao sạch (`rm -rf node_modules && npm ci --ignore-scripts`, `npm test`, `npm run seed && npm start`) |
+| 16/12 | Nộp trước 20:00, kèm `marking.env` bên cạnh zip |
 
 ### Sprint 4 — Bản cuối + hồ sơ (Thứ Năm 17/12 → **Thứ Tư 23/12, 22:00: PA#5 + slide/video PA#6**)
 
 - [ ] B5 hoàn chỉnh qua API và có trong `docs/api/` (Chủ B5)
-- [ ] Sửa lỗi từ demo chéo 3; **tag `final`** trên commit sẽ demo (Vy) — sau đó chỉ sửa nếu bắt buộc, và gắn lại tag + ghi lý do
-- [ ] `checks/gates-final.txt` (chạy toàn bộ gate trên tag `final`), `checks/ci-runs.png` (Vy)
-- [ ] `HARNESS.md` hoàn chỉnh: dòng thời gian rules file (lấy từ `git log -- AGENTS.md`), lỗi harness đã bắt, human gate (cả nhóm)
-- [ ] Slide ≤ 3 (slide 1 ghi B5) — Yến; video ≤ 4 phút luồng chính — Hằng quay, Vy duyệt
-- [ ] 23/12: nộp PA#5 (zip) và PA#6 (slide + video) trước 20:00
+- [ ] Sửa lỗi từ demo chéo 3; **tag `final`** trên commit sẽ demo (Vy) — sau đó chỉ sửa nếu bắt buộc, và gắn lại tag + ghi lý do. Bản demo PA#6 chính là commit nộp ở PA#5
+- [ ] `checks/gates-final.txt`: chạy toàn bộ gate trên tag `final` **trong một bản sao sạch** (clone mới, `git checkout final`) và dán kết quả (Vy)
+- [ ] `checks/ci-runs.png`: trang Actions đủ dài để thấy chạy của nhiều mốc, **có ít nhất một lần đỏ rồi xanh** (Vy)
+- [ ] `HARNESS.md` hoàn chỉnh đủ 7 mục của PA#5: nhóm, gate (mỗi gate có một lần đỏ), cách chạy, dòng thời gian rules file (lấy từ `git log --follow -p -- AGENTS.md`), ít nhất 3 sự cố từ ít nhất 2 mốc (có ít nhất 1 sự cố do gate tự động bắt), human gate, điều sẽ làm khác (cả nhóm; Vy tổng hợp)
+- [ ] AI-LOG toàn dự án: mỗi người có entry cho phần mình; không sửa entry cũ, chỉ thêm dòng đính chính có ngày
+- [ ] Slide ≤ 3 — **Yến**: (1) phạm vi đã làm gồm quyết định của PO và B5, (2) một sơ đồ kiến trúc: front end, API, CSDL, đăng nhập và vai trò, (3) điều chưa chạy
+- [ ] Video ≤ 4 phút luồng chính — **Hằng** quay, Vy duyệt
+- [ ] 23/12: nộp PA#5 (zip, kèm `SELF_ASSESSMENT_REPORT.md`) và PA#6 (slide + video) trước 20:00
 
-### Sprint 5 — Ôn vấn đáp (24/12 và 31/12)
+### Sprint 5 — Ôn vấn đáp và demo (24/12 và 31/12, 12:40–16:10, cs2:D105)
 
 - [ ] Mỗi người tự giải thích **toàn bộ** code của một người khác trong 15 phút, AI tắt, người kia hỏi vặn ("vì sao có dòng này", "kiểm tra nó thế nào")
-- [ ] Mỗi người chuẩn bị 3 commit "khó nhất" của mình và nói được vì sao, thử thế nào
-- [ ] Tập lại phần demo: chạy từ máy sạch theo README (cài, seed, chạy) dưới 5 phút
+- [ ] Mỗi người chuẩn bị 3 commit "khó nhất" của mình (`git log --author`) và nói được vì sao, thử thế nào
+- [ ] Tập lại phần demo từ máy sạch theo README (cài, seed, chạy) dưới 5 phút; thử hai luật làm ca sai và một truy cập trái vai trò
+- [ ] Mang **laptop demo** và **laptop thứ hai ở cùng commit `final`** (Hằng hoặc Yến), sạc, cáp HDMI, thẻ sinh viên; PostgreSQL và hai server chạy sẵn **trên máy**, một cửa sổ trình duyệt cho mỗi vai trò, đã đăng nhập; điện thoại phát wifi dự phòng
 
 ## 4. Lịch tóm tắt
 
 | Tuần | Thứ Hai–Chủ nhật | Mốc |
 | --- | --- | --- |
-| 16–22/11 | Sprint 0 → đầu sprint 1 | **21/11** Figma duyệt + nền tảng + demo chéo 1 |
+| 16–22/11 | Sprint 0 → đầu sprint 1 | **22/11** hạn Figma + nền tảng + demo chéo 1 |
 | 23–29/11 | Sprint 1 → sprint 2 | **25/11** contract + mock xong · **29/11** demo chéo 2 |
-| 30/11–6/12 | Sprint 2 → sprint 3 | **2/12 22:00 PA#3** |
+| 30/11–6/12 | Sprint 2 → sprint 3 | **1/12** nộp PA#3 · **2/12 22:00** hạn của thầy (dự phòng) |
 | 7–13/12 | Sprint 3 | **13/12** demo chéo 3 |
 | 14–20/12 | Sprint 3 → sprint 4 | **16/12 22:00 PA#4** |
 | 21–27/12 | Sprint 4 → demo | **23/12 22:00 PA#5 + slide/video** · **24/12 demo đợt 1** |
@@ -180,3 +222,23 @@ Phải **chạy qua API và có trong `docs/api/`** mới được trọn 4 đi�
 - Contract đổi → sửa `docs/api/` **trong commit riêng, trước** commit code.
 - Không `push --force`, không rebase nhánh đã push, không gộp/tách lịch sử sau khi làm xong (rubric không tính).
 - Mỗi người chỉ cho **một** trợ lý AI sửa repo cùng lúc.
+
+## 7. Quyết định ngày 22/11
+
+Quyết định của Vy (nhóm trưởng), có hiệu lực từ 22/11/2026. Hằng và Yến được báo sau khi file này được merge.
+
+1. **Cách chia việc**: theo tính năng F1–F11, mỗi người làm trọn một tính năng (contract, mock, màn, endpoint, test), không theo vai trò người dùng.
+2. **F7 chuyển hết sang Vy**: Lịch của tôi, chi tiết booking, trả cọc, kết quả thanh toán, trang thanh toán test, danh sách nhắc lịch. Hằng giữ F1, F3, F6 (khách), F8, F9 (F8 và F9 dùng chung dữ liệu thư viện ảnh nên ở cùng một người).
+3. **Tách file contract** để hai người không sửa chung một file: `bookings-admin.md` (Yến) và `bookings-customer.md` (Vy); `conversations-admin.md` (Yến) và `conversations-customer.md` (Hằng). Bảng *Resources* và cột Owner trong `docs/api/README.md` được sửa trong **commit riêng, trước** các commit contract.
+4. **Hạn Figma là 22/11.** Xong Figma thì Hằng và Yến viết contract.
+5. **PA#3: hoàn thành, build và nộp trong ngày 1/12.** Ngày 2/12 chỉ để dự phòng (hạn của thầy vẫn là 2/12, 22:00). Các hạn PA#4, PA#5, PA#6 của thầy không đổi.
+6. **Cơ sở dữ liệu: PostgreSQL**, thay cho SQLite ghi trong bản cũ. Lý do: đề PA#4 yêu cầu PostgreSQL (hoặc MongoDB), kết nối chỉ qua `DATABASE_URL`, không có file CSDL trong repo, và máy chấm cài bằng `npm ci --ignore-scripts` nên gói SQLite dùng mã native không chạy. Dữ liệu GradStudio có quan hệ, và các luật R1, R4, R8 hợp với ràng buộc và giao dịch của PostgreSQL.
+7. **R9 (e-mail nhắc lịch qua SMTP, `npm run reminders`) chuyển sang Yến**, vì cài đặt "nhắc trước bao nhiêu giờ" nằm ở F11 của Yến.
+8. **Phân công PA#4–PA#6** ở Sprint 3–5 viết theo đề PA#4–PA#6 trong `docs/requires/`. Nếu khối lượng lệch thì chia lại bằng một commit riêng.
+
+Việc còn mở:
+
+- Cổng thanh toán sandbox cho R8 (VNPay, MoMo, ZaloPay, PayOS hoặc Stripe): Vy chọn trước khi bắt đầu Sprint 3 (3/12); tên cổng và tài khoản thử ghi trong `BACKEND.md`.
+- B5 (mục 5): chốt trước 25/11.
+
+Lưu ý từ đề PA#4 (không phải quyết định của nhóm): máy chấm chạy offline với CSDL tự khởi động; chuỗi kết nối có mật khẩu của một CSDL đám mây được coi là bí mật (S2); `npm test` chạy trên CSDL rỗng nên mỗi người nên có PostgreSQL riêng trên máy. Cập nhật `AGENTS.md`, `README.md` và `docs/team/YEU-CAU.md` (còn ghi SQLite) làm trong commit riêng.
