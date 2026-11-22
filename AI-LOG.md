@@ -585,6 +585,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** (1) The plan and `AGENTS.md` (entry 1) said SQLite → caught by reading `docs/requires/PA4-rubric-express-back-end.md` (PostgreSQL or MongoDB, `DATABASE_URL` only, `npm ci --ignore-scripts`) → Vy chose PostgreSQL; `AGENTS.md`, `README.md` and `docs/team/YEU-CAU.md` still say SQLite and will change in their own commit. (2) The assistant wrote "Thứ Hai 1/12" in a heading, but 1/12/2026 is a Tuesday → found when it re-read the file before the commit; fixed in the same commit.
 - **Checks:** assistant ran `npm run check` (passes) and compared the number of ticked boxes before and after (2 and 2). Vy read the PA#4, PA#5 and PA#6 parts of the plan and agreed with them.
 
+### 5. Replace SQLite with PostgreSQL in the docs — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "sửa luôn cả 3 file để đồng nhất việc dùng PostgreSQL" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session)
+- **Changed:** `AGENTS.md`, `README.md`, `docs/team/YEU-CAU.md` · commit 3700976; `HARNESS.md` rules file timeline row · commit b7c9044
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `npm run check` (passes) and searched the repository for other mentions of SQLite (only `.gitignore` patterns remain, on purpose).
+
 ### 6. Auth contract — 2026-11-22
 
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
