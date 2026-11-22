@@ -30,7 +30,7 @@ cd server && npm install && npm run seed && npm start   # Express on :3001, same
 
 ## Demo accounts
 
-Listed in [FRONTEND.md](FRONTEND.md#demo-accounts).
+Listed in [FRONTEND.md §3](FRONTEND.md#3-demo-accounts).
 
 ## Repository layout
 

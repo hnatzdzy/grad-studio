@@ -17,7 +17,7 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | --- | --- | --- | --- | --- |
 | Formatter | `npm run format:check` (Prettier) | locally, CI | 2026-11-21 | any file is not formatted |
 | Linter | `npm run lint` (ESLint) | locally, CI | 2026-11-21 | a lint error, e.g. unused variable, hooks rule |
-| CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | 2026-11-18 | any step above fails |
+| CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | Workflow committed 2026-11-21; first run pending | any step above fails |
 | Contract check | `contract-check` (PA#3 assignment) | CI | <date added> | an example in `docs/api/` is malformed or the mock answers differently |
 | Server tests | `npm test` (`node:test`) | CI | <date added> | a contract example or a rule's failure case fails |
 | Client build | `npm run build` in `client/` | CI | <date added> | the build breaks |
