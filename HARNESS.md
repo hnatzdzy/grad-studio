@@ -10,6 +10,7 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | --- | --- | --- | --- |
 | 2026-11-04 | e5ff5e9 | PA#2 rules: static HTML + CSS, breakpoints, semantics, never list (history in `git log --follow -- AGENTS.md`) | Start of PA#2 |
 | 2026-11-21 | 909518a | Rewritten for PA#3: React + Vite stack, mock on port 3001, contract first, mock modes, "call only contract endpoints, stop and say so", screen tasks never edit `docs/api/` or `mock/`, forms and routing rules, commit before each assistant request | PA#3 rubric received (19/11); the 18/11 draft said port 4000 and missed the rubric's rules for the assistant |
+| 2026-11-22 | 3700976 | Stack row: SQLite replaced by PostgreSQL, reached only through `DATABASE_URL` | PA#4 rubric read on 22/11: PostgreSQL (or MongoDB), no database file in the repository, graders install with `npm ci --ignore-scripts` so a native SQLite package would not run |
 
 ## 2. Gates
 
