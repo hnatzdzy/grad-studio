@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "staff:mai": "Mai",
+    "staff:tuan": "Tuấn",
+    "room:phong-b": "Phòng B"
+  },
+  "blocks": [
+    {
+      "resource": "staff:mai",
+      "start": "2026-10-24T08:00:00+07:00",
+      "end": "2026-10-24T12:00:00+07:00"
+    }
+  ]
+}

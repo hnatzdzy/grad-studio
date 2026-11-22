@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "forItems": [
+        {
+          "resources": ["staff:mai"],
+          "start": "2026-10-24T08:00:00+07:00",
+          "end": "2026-10-24T09:00:00+07:00"
+        },
+        {
+          "resources": ["staff:tuan", "room:phong-b"],
+          "start": "2026-10-24T09:00:00+07:00",
+          "end": "2026-10-24T11:00:00+07:00"
+        }
+      ],
+      "suggestion": {
+        "items": [
+          {
+            "resources": ["staff:mai"],
+            "start": "2026-10-24T13:00:00+07:00",
+            "end": "2026-10-24T14:00:00+07:00"
+          },
+          {
+            "resources": ["staff:tuan", "room:phong-b"],
+            "start": "2026-10-24T14:00:00+07:00",
+            "end": "2026-10-24T16:00:00+07:00"
+          }
+        ],
+        "note": "Mai bận đến 12:00. Giờ trống cho cả ba: trang điểm 13:00–14:00 với Mai, chụp 14:00–16:00 với Tuấn ở Phòng B."
+      }
+    }
+  ]
+}

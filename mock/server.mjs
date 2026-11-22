@@ -117,6 +117,158 @@ routes.push({
   handler: ({ user }) => ({ status: 200, body: { user: publicUser(user) } }),
 });
 
+// availability.md: the clash check. It only answers; it never books or holds a slot.
+const RESOURCE_FORM = /^(staff|room):[a-z0-9-]+$/;
+const TIME_FORM = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?\+07:00$/;
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+const pad = (n) => String(n).padStart(2, '0');
+
+function instantOf(text) {
+  if (typeof text !== 'string' || !TIME_FORM.test(text)) return null;
+  const ms = Date.parse(text);
+  return Number.isNaN(ms) ? null : ms;
+}
+
+function vnParts(ms) {
+  const d = new Date(ms + VN_OFFSET_MS);
+  return {
+    date: `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`,
+    time: `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`,
+    iso: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}+07:00`,
+  };
+}
+
+const range = (from, to) => `${vnParts(from).time}–${vnParts(to).time}`;
+const overlaps = (aStart, aEnd, bStart, bEnd) => aStart < bEnd && bStart < aEnd;
+
+function itemFields(item, n, fields) {
+  const it = isObject(item) ? item : {};
+  for (const key of Object.keys(it)) {
+    if (!['resources', 'start', 'end'].includes(key)) fields[`items[${n}].${key}`] = UNKNOWN_FIELD;
+  }
+  const { resources } = it;
+  if (!Array.isArray(resources) || resources.length === 0) {
+    fields[`items[${n}].resources`] = 'Chọn ít nhất một người hoặc phòng.';
+  } else if (
+    resources.length > 5 ||
+    new Set(resources).size !== resources.length ||
+    !resources.every((r) => typeof r === 'string' && RESOURCE_FORM.test(r))
+  ) {
+    fields[`items[${n}].resources`] = 'Danh sách người và phòng không hợp lệ.';
+  }
+  const start = instantOf(it.start);
+  const end = instantOf(it.end);
+  if (start === null) fields[`items[${n}].start`] = 'Giờ không đúng định dạng.';
+  if (end === null) fields[`items[${n}].end`] = 'Giờ không đúng định dạng.';
+  if (start !== null && end !== null && end <= start) {
+    fields[`items[${n}].end`] = 'Giờ kết thúc phải sau giờ bắt đầu.';
+  }
+}
+
+function checkFields(body) {
+  const fields = {};
+  for (const key of Object.keys(body)) {
+    if (key !== 'items') fields[key] = UNKNOWN_FIELD;
+  }
+  const { items } = body;
+  if (!Array.isArray(items) || items.length === 0) fields.items = 'Nhập ít nhất một khung giờ.';
+  else if (items.length > 10) fields.items = 'Tối đa 10 khung giờ.';
+  else items.forEach((item, n) => itemFields(item, n, fields));
+  return fields;
+}
+
+function findClashes(items) {
+  const labels = data.busy?.resources || {};
+  const blocks = data.busy?.blocks || [];
+  const clashes = [];
+  items.forEach((item, i) => {
+    for (const resource of item.resources) {
+      const label = labels[resource];
+      for (const block of blocks.filter((b) => b.resource === resource)) {
+        const from = Date.parse(block.start);
+        const to = Date.parse(block.end);
+        if (!overlaps(item.start, item.end, from, to)) continue;
+        clashes.push({
+          itemIndex: i,
+          resource,
+          busyFrom: vnParts(from).iso,
+          busyTo: vnParts(to).iso,
+          otherItemIndex: null,
+          message: `${label} bận ${range(from, to)} ngày ${vnParts(from).date}.`,
+        });
+      }
+      // The same resource in an earlier item of this request: reported once, on the later item.
+      for (let j = 0; j < i; j++) {
+        const other = items[j];
+        if (
+          !other.resources.includes(resource) ||
+          !overlaps(item.start, item.end, other.start, other.end)
+        )
+          continue;
+        clashes.push({
+          itemIndex: i,
+          resource,
+          busyFrom: vnParts(other.start).iso,
+          busyTo: vnParts(other.end).iso,
+          otherItemIndex: j,
+          message: `${label} được xếp hai việc trùng nhau: ${range(other.start, other.end)} và ${range(item.start, item.end)} ngày ${vnParts(item.start).date}.`,
+        });
+      }
+    }
+  });
+  return clashes;
+}
+
+function sameItems(wanted, items) {
+  return (
+    wanted.length === items.length &&
+    wanted.every((w, n) => {
+      const sorted = (list) => [...list].sort().join(',');
+      return (
+        sorted(w.resources) === sorted(items[n].resources) &&
+        Date.parse(w.start) === items[n].start &&
+        Date.parse(w.end) === items[n].end
+      );
+    })
+  );
+}
+
+// A fixed alternative, only for a request that is exactly the one in the data file.
+// Nothing clashes, or every clash is between two items of the request: no suggestion.
+function suggestionFor(items, clashes) {
+  if (clashes.every((c) => c.otherItemIndex !== null)) return null;
+  const entry = (data.suggestions?.entries || []).find((e) => sameItems(e.forItems, items));
+  return entry ? entry.suggestion : null;
+}
+
+routes.push({
+  method: 'POST',
+  path: '/api/availability/check',
+  roles: ['admin'],
+  handler({ body }) {
+    const fields = checkFields(isObject(body) ? body : {});
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+    const items = body.items.map((item) => ({
+      resources: item.resources,
+      start: instantOf(item.start),
+      end: instantOf(item.end),
+    }));
+    const known = data.busy?.resources || {};
+    for (const item of items) {
+      for (const resource of item.resources) {
+        if (!(resource in known)) {
+          return apiError(404, 'NOT_FOUND', 'Không tìm thấy người hoặc phòng này.', { resource });
+        }
+      }
+    }
+    const clashes = findClashes(items);
+    return {
+      status: 200,
+      body: { available: clashes.length === 0, clashes, suggestion: suggestionFor(items, clashes) },
+    };
+  },
+});
+
 // --- Server ---
 
 function modeOf(url) {
