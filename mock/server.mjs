@@ -64,6 +64,59 @@ function userFromRequest(req) {
 // (`null` = anyone) and a handler that returns { status, body }.
 const routes = [];
 
+/// auth.md: sign in and the current user.
+const ALL_ROLES = ['customer', 'staff', 'admin', 'superadmin'];
+const EMAIL_FORM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const UNKNOWN_FIELD = 'Trường này không được hỗ trợ.';
+
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const publicUser = ({ id, name, role }) => ({ id, name, role });
+
+function validationFailed(fields) {
+  return apiError(400, 'VALIDATION_FAILED', 'Dữ liệu chưa hợp lệ.', { fields });
+}
+
+// A field that is missing, empty or not a string counts as missing.
+function loginFields(body) {
+  const fields = {};
+  const { email, password } = body;
+  if (typeof email !== 'string' || email === '') fields.email = 'Nhập e-mail.';
+  else if (email.length > 254) fields.email = 'E-mail tối đa 254 ký tự.';
+  else if (!EMAIL_FORM.test(email)) fields.email = 'E-mail không đúng định dạng.';
+  if (typeof password !== 'string' || password === '') fields.password = 'Nhập mật khẩu.';
+  else if (password.length > 100) fields.password = 'Mật khẩu tối đa 100 ký tự.';
+  for (const key of Object.keys(body)) {
+    if (key !== 'email' && key !== 'password') fields[key] = UNKNOWN_FIELD;
+  }
+  return fields;
+}
+
+routes.push({
+  method: 'POST',
+  path: '/api/auth/login',
+  roles: null,
+  handler({ body }) {
+    if (!isObject(body)) {
+      return validationFailed({ email: 'Nhập e-mail.', password: 'Nhập mật khẩu.' });
+    }
+    const fields = loginFields(body);
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+    const user = (data.users?.users || []).find(
+      (u) => u.email === body.email.toLowerCase() && u.password === body.password,
+    );
+    // The same answer for a wrong password and for an e-mail that does not exist.
+    if (!user) return apiError(401, 'UNAUTHENTICATED', 'Email hoặc mật khẩu không đúng.');
+    return { status: 200, body: { token: `token-${user.id}`, user: publicUser(user) } };
+  },
+});
+
+routes.push({
+  method: 'GET',
+  path: '/api/auth/me',
+  roles: ALL_ROLES,
+  handler: ({ user }) => ({ status: 200, body: { user: publicUser(user) } }),
+});
+
 // --- Server ---
 
 function modeOf(url) {

@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "id": "u-linh",
+      "email": "linh@gradstudio.test",
+      "password": "demo1234",
+      "name": "Nguyễn Thùy Linh",
+      "role": "customer"
+    },
+    {
+      "id": "u-thao",
+      "email": "thao@gradstudio.test",
+      "password": "demo1234",
+      "name": "Thảo",
+      "role": "admin"
+    },
+    {
+      "id": "u-mai",
+      "email": "mai@gradstudio.test",
+      "password": "demo1234",
+      "name": "Mai",
+      "role": "staff"
+    },
+    {
+      "id": "u-tuan",
+      "email": "tuan@gradstudio.test",
+      "password": "demo1234",
+      "name": "Tuấn",
+      "role": "staff"
+    },
+    {
+      "id": "u-superadmin",
+      "email": "superadmin@gradstudio.test",
+      "password": "demo1234",
+      "name": "Quản trị hệ thống",
+      "role": "superadmin"
+    }
+  ]
+}
