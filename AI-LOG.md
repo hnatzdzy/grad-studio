@@ -631,6 +631,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** the same inconsistency was in `auth.md` since entry 6 (the description said the message names the field, the table gave a fixed message) → found when the assistant applied the review note to `availability.md` and searched `auth.md` for the same sentence → the sentence now says the field name is the key in `details.fields` and the message is fixed.
 - **Checks:** assistant ran `npm run check` (passes) and Prettier on the file; it did not send the examples to a mock (none exists yet).
 
+### 10. Follow-ups: costume wording, PO decisions, B5 timing — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "1,2,3,4 làm đi" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session); the four items were proposed by the assistant in the message before it and are listed in brief.md
+- **Changed:** `docs/api/README.md` · commit 7eaf958; `docs/team/PO-DECISIONS.md` · commit 7587688; `docs/team/KE-HOACH.md` · commit e733e82; `AI-LOG.md` entry 9 · commit b1fb492; `brief.md` · commit 1fb9c52
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the assistant told Vy that a stopped command "had not run", but the merge commit cadea05 existed → caught when Vy asked what had been committed and the assistant read `git reflog` → the assistant now checks git before reporting what a stopped command did
+- **Checks:** assistant ran `npm run check` after each commit (passes). The link column in PO-DECISIONS.md is "chưa đăng" until Vy posts the answers.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
