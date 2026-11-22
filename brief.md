@@ -118,3 +118,61 @@ Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
 Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the earlier question, "sao chỗ này còn schema sqlite z", was sent with a pasted excerpt of KE-HOACH.md Sprint 0 and is not part of this prompt):
 
 > sửa luôn cả 3 file để đồng nhất việc dùng PostgreSQL, xong r thì bắt đầu task của Vy nhen
+
+### 2026-11-22 · Vy · availability and reminders contracts
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim. Vy then decided that commit 2 (reminders) waits until `payments.md` exists, so only commit 1 was done in this session:
+
+> Việc cần làm: viết contract kiểm tra trùng lịch và contract nhắc lịch. CHỈ sửa docs/api/README.md và tạo docs/api/availability.md, docs/api/reminders.md. Không đụng vào mock/, client/, server/, brief.md, AI-LOG.md hay file nào khác. Theo AGENTS.md §4 và các quy ước trong docs/api/README.md. Làm trên nhánh mới vy/sprint1-contracts, tách từ vy/auth-contract.
+>
+> Quy tắc giữ chỗ: Booking Chờ cọc 30% không giữ slot; endpoint kiểm tra không đặt hoặc giữ chỗ.
+>
+> Hai commit, theo thứ tự:
+>
+> Commit 1, tên "Add the clash check endpoint to the availability contract": tạo docs/api/availability.md với một endpoint POST /api/availability/check, CHỈ admin gọi được (superadmin không). Body: items (mảng 1–10 phần tử, bắt buộc). Mỗi phần tử có resources (mảng 1–5 chuỗi dạng "staff:mai", "staff:tuan", "room:phong-b"), start và end (ISO 8601 có múi giờ +07:00, end phải sau start, khoảng nửa mở [start, end)). Trường lạ bị từ chối 400 như auth.md. 200 trả { available: boolean, clashes: [...], suggestion: { items: [...], note: "..." } hoặc null }. Mỗi phần tử trong clashes có: itemIndex, resource, busyFrom, busyTo, message (tiếng Việt, nói bằng chữ ai bận từ mấy giờ đến mấy giờ, ví dụ "Mai bận 08:00–12:00 ngày 24/10/2026."). suggestion.items cùng dạng với items của request nhưng ở giờ trống, note là câu giải thích bằng chữ. suggestion là null khi không có trùng, và cũng là null khi có trùng nhưng không tìm được giờ thay thế. Có trùng vẫn trả 200 với available=false, vì đây là câu hỏi kiểm tra, không phải ghi dữ liệu (409 SLOT_CLASH dành cho endpoint ghi như tạo booking). Lỗi: 400 VALIDATION_FAILED có thông báo cho từng trường, 401, 403, 404 NOT_FOUND khi một resource không tồn tại, 500. Ví dụ, đúng theo câu chuyện GS-1024 ngày 24/10/2026, Linh muốn chụp lúc 09:00: (a) trang điểm 08:00–09:00 với staff:mai và chụp 09:00–11:00 với staff:tuan + room:phong-b → available=false, một clash vì Mai bận 08:00–12:00, suggestion là trang điểm 13:00–14:00 với Mai và chụp 14:00–16:00 với Tuấn ở Phòng B; (b) chính bộ giờ gợi ý đó → available=true, clashes là [], suggestion là null; (c) trang điểm 12:00–13:00 với Mai → available=true, để chứng minh 12:00–13:00 không trùng với 08:00–12:00; (d) một ví dụ 400, một ví dụ 403 dùng {{token:linh}}. Các ví dụ dùng {{token:thao}} và phải chạy đúng khi mock mới khởi động, chỉ dựa vào dữ liệu có sẵn từ đầu. Thêm dòng của endpoint vào bảng Endpoints trong docs/api/README.md ở commit này. Cuối file có mục "## Changes" để trống.
+>
+> Commit 2, tên "Add the reminder list endpoint to the reminders contract": tạo docs/api/reminders.md với một endpoint GET /api/reminders, CHỈ customer gọi được, chỉ trả nhắc lịch của chính người đó. 200 trả { reminders: [...] }. Mỗi phần tử có: id, bookingCode (ví dụ "GS-1024"), milestone (chữ mô tả mốc nhắc, ví dụ "Trang điểm 13:00"), sendAt (ISO, bằng mốc sớm nhất của booking trừ số giờ nhắc trước, mặc định 24 giờ; với GS-1024 là 23/10/2026 13:00 vì mốc sớm nhất là trang điểm 13:00), channels (mảng gồm "email" và "account"), emailStatus (một trong "Chưa gửi", "Đã gửi", "Gửi lỗi"). Lỗi: 401, 403 khi vai trò khác customer, 500. Ví dụ: Linh gọi và nhận nhắc lịch của GS-1024. File này chạy sau payments.md trong thứ tự gửi ví dụ. Đối chiếu dữ liệu khởi tạo và ví dụ payments; nếu chưa có thì báo phần phụ thuộc chưa chốt, không tự giả định. Dùng "…" cho những giá trị không cố định như id. Thêm một ví dụ 403 dùng {{token:thao}}. Thêm dòng của endpoint vào bảng Endpoints trong docs/api/README.md ở commit này. Cuối file có mục "## Changes" để trống.
+>
+> Được định nghĩa trường trong phạm vi hai endpoint được giao; nếu cần sửa contract khác hoặc thêm endpoint ngoài phạm vi thì hỏi mình, đừng tự chọn. Nếu có chỗ mâu thuẫn với rubric hoặc file khác thì cũng dừng lại hỏi. Cuối cùng liệt kê file đã đổi, rồi gửi mình bản nháp entry cho brief.md và AI-LOG.md (đề xuất Changed và Rejected để mình quyết định). Chưa ghi hai file đó cho đến khi mình duyệt.
+
+### 2026-11-22 · Vy · update the README: how to run, how to find your tasks
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
+
+> cập nhật file readme, cách chạy dự án (nếu có), cách các thành viên đọc để biết phân công của mình
+
+### 2026-11-22 · Vy · apply the confirmed follow-ups
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim. The four items are the assistant's list from the message before it, not Vy's words:
+
+> 1. sửa dòng 409 SLOT_CLASH (chữ "costume") trong docs/api/README.md
+> 2. điền docs/team/PO-DECISIONS.md (cần link bài đăng)
+> 3. sửa KE-HOACH.md §5 (hạn viết contract B5)
+> 4. ghi entry AI-LOG cho việc sửa auth.md (a8256d4)
+
+Vy's answer, verbatim:
+
+> 1,2,3,4 làm đi
+
+### 2026-11-22 · Vy · add the product owners' post link to PO-DECISIONS.md
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim:
+
+> https://www.facebook.com/share/p/1JgprcHUeE/
+> đây là link bài t đã đăng vào ngày 5/11, và hôm nay 22/11 t có trả lời một số câu hỏi về đồ án ở dưới comment.
+> Việc cần làm: điền link bài đăng vào docs/team/PO-DECISIONS.md. CHỈ sửa file đó. Không đụng vào file nào khác.
+>
+> Một commit, tiêu đề là một câu tiếng Anh. Nếu thiếu link cho một dòng, hoặc link không đúng dạng URL, thì dừng lại hỏi mình, đừng tự điền.
+
+Vy then sent two links to the comments under the post, verbatim. They were not in the prompt above, and which of the ten rows each one answers was not said:
+
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28787637377601727
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28787637377601727&reply_comment_id=28808596665505798
+
+Vy then said which row each link belongs to, verbatim:
+
+> bình luận là câu hỏi từ 1-10 và trả lời cũng trả lời theo thứ tự từ 1-10
+
+And, when asked whether the posted answers differ from the text in the file, verbatim:
+
+> tôi không đăng khác, ghi đi

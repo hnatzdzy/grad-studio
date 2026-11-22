@@ -604,6 +604,51 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** nothing went wrong
 - **Checks:** assistant ran a script that checks the http blocks alternate request and response, that every response body is valid JSON and that every error code is in the README table; and `npm run check` (passes)
 
+### 7. Availability contract — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: viết contract kiểm tra trùng lịch và contract nhắc lịch…" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session). Only the availability part was done; the reminders part waits for `payments.md`.
+- **Changed:** `docs/api/availability.md` (new), `docs/api/README.md` (Endpoints table) · commit e9eadc2; `brief.md` · commit 04c0c0d; fixes to `docs/api/availability.md` after review · commits e890402 (items of one request are checked against each other, new `otherItemIndex` field and example), 2f3232a (wording on the data the examples need, suggestions and unknown fields).
+- **Rejected:** (1) the first draft's rule that the items of one request are not checked against each other; (2) the first draft's statement that the mock already has the data, and that Tuấn and Phòng B are free all day with no other booking (replaced by the exact free ranges the examples need); (3) the first draft's wording about unknown fields, where the description promised a message naming the field but the table gave a fixed message (now the field name is the key in `details.fields` and the message is fixed).
+- **Went wrong → caught by → told it:** the first draft explicitly excluded overlap checks between items of the same request, so two overlapping jobs for the same person could get `available: true` when no stored booking clashed → caught by a review of the draft → told it to check items against each other and describe the response clearly.
+- **Checks:** assistant ran a script that checks the http blocks alternate request and response, that every response body is valid JSON and that every error code is in the README table (rerun after the fixes: 12 blocks); and `npm run check` (passes). The examples were not sent to a mock (none exists yet).
+
+### 8. README: how to run and how to find your tasks — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "cập nhật file readme, cách chạy dự án (nếu có), cách các thành viên đọc để biết phân công của mình" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session)
+- **Changed:** `README.md` · commit aa6463b; `brief.md` · commit c10c002
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `npm run check` (passes) and compared the owner table with KE-HOACH.md §2 row by row. The links to the headings in KE-HOACH.md and docs/api/README.md were not opened in a browser.
+
+### 9. Align the unknown-field wording in the auth contract — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** follow-up to entry 7: the review note that `availability.md` said the message names the unknown field while its table gave a fixed message. The assistant checked `auth.md` for the same wording and proposed the fix; Vy answered "làm tiếp". No separate prompt, so nothing was added to `brief.md`.
+- **Changed:** `docs/api/auth.md` · commit a8256d4
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the same inconsistency was in `auth.md` since entry 6 (the description said the message names the field, the table gave a fixed message) → found when the assistant applied the review note to `availability.md` and searched `auth.md` for the same sentence → the sentence now says the field name is the key in `details.fields` and the message is fixed.
+- **Checks:** assistant ran `npm run check` (passes) and Prettier on the file; it did not send the examples to a mock (none exists yet).
+
+### 10. Follow-ups: costume wording, PO decisions, B5 timing — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "1,2,3,4 làm đi" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session); the four items were proposed by the assistant in the message before it and are listed in brief.md
+- **Changed:** `docs/api/README.md` · commit 7eaf958; `docs/team/PO-DECISIONS.md` · commit 7587688; `docs/team/KE-HOACH.md` · commit e733e82; `AI-LOG.md` entry 9 · commit b1fb492; `brief.md` · commit 1fb9c52
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the assistant told Vy that a stopped command "had not run", but the merge commit cadea05 existed → caught when Vy asked what had been committed and the assistant read `git reflog` → the assistant now checks git before reporting what a stopped command did
+- **Checks:** assistant ran `npm run check` after each commit (passes). The link column in PO-DECISIONS.md is "chưa đăng" until Vy posts the answers.
+
+### 11. Link the product owners' post in PO-DECISIONS.md — 2026-11-22
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: điền link bài đăng vào docs/team/PO-DECISIONS.md…" (brief.md § PA#3 task prompts, 2026-11-22; recorded after the session)
+- **Changed:** `docs/team/PO-DECISIONS.md` · commits fcf98f2 (post link in all ten rows), e439658 (each row linked to its question comment and answer comment); `brief.md` · commits afa6116, 044e73b
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `npm run check` (passes), checked the form of the URLs and that all ten rows were replaced. The links were not opened in a browser. Vy said the answers were posted unchanged from the text in the file.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier

@@ -42,7 +42,7 @@ A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong
 | 401 | `UNAUTHENTICATED` | No token, bad token, expired token, wrong password |
 | 403 | `FORBIDDEN` | Wrong role, or not the owner |
 | 404 | `NOT_FOUND` | No such resource (also used instead of 403 where existence must not leak — say so per endpoint) |
-| 409 | `SLOT_CLASH` | A person, room or costume is busy for part of the range |
+| 409 | `SLOT_CLASH` | A person or room is busy for part of the range |
 | 409 | `NOT_AGREED` | Booking created before the customer agreed the proposed time |
 | 409 | `INVALID_STATUS` | Action not allowed in the booking's or conversation's current status |
 | 422 | `PHOTO_LIMIT_EXCEEDED` | More photos chosen than the package allows |
@@ -113,6 +113,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | --- | --- | --- | --- |
 | POST | `/api/auth/login` | public | [auth.md](auth.md) |
 | GET | `/api/auth/me` | customer, staff, admin, superadmin | [auth.md](auth.md) |
+| POST | `/api/availability/check` | admin | [availability.md](availability.md) |
 
 ## Resources
 

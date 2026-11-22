@@ -8,27 +8,59 @@ Booking and shoot management for one photo studio, from the first question to th
 
 ## Run it
 
-Requires Node.js 22 or later; from sprint 3 (PA#4) also a PostgreSQL server running on your own machine.
+Requires Node.js 22 or later; from sprint 3 (PA#4) also a PostgreSQL server running on your own machine. Git setup and the daily workflow are in [docs/team/HUONG-DAN.md](docs/team/HUONG-DAN.md) (Vietnamese).
+
+What runs today (the gates only):
 
 ```bash
-npm install              # gates (Prettier, ESLint) at the root
-npm run check            # format + lint
+npm install              # Prettier and ESLint at the root
+npm run check            # format + lint; run it before every commit
 ```
 
-From sprint 1 (PA#3):
+The rest is built in the sprints of [KE-HOACH.md](docs/team/KE-HOACH.md#3-các-sprint). Until its sprint is done, the command does not work yet:
 
-```bash
-npm run mock             # mock API on http://localhost:3001 (MOCK_MODE=normal|slow|error|empty)
-cd client && npm install && npm run dev      # http://localhost:5173, /api proxied to :3001
-```
+| Part | Command | Starts in | What it gives |
+| --- | --- | --- | --- |
+| Mock API | `npm run mock` | sprint 1 (by 25/11) | `http://localhost:3001`, `MOCK_MODE=normal\|slow\|error\|empty` |
+| Front end | `cd client && npm install && npm run dev` | sprint 1 | `http://localhost:5173`, `/api` proxied to `:3001` |
+| Express back end | see below | sprint 3 (from 3/12) | the same contract on `:3001`, with PostgreSQL |
 
-From sprint 3 (PA#4):
+PA#4, once `server/` exists:
 
 ```bash
 cd server && npm install
 cp .env.example .env        # set DATABASE_URL (your own local PostgreSQL) and JWT_SECRET
 npm run seed && npm start   # Express on :3001, same contract
 ```
+
+## Who does what
+
+The plan and the owners are in [docs/team/KE-HOACH.md](docs/team/KE-HOACH.md) (Vietnamese). It is the source of truth; the table below is a copy as of 22/11, and if they disagree, KE-HOACH.md wins. To find your own work:
+
+1. Open [KE-HOACH.md §2](docs/team/KE-HOACH.md#2-ai-sở-hữu-tính-năng-nào) and find your name in the **Owner** column: those features are yours end to end (contract, mock, screen, and later endpoint and tests). Your name in the **Review** column means you review that feature's pull request.
+2. Open [§3](docs/team/KE-HOACH.md#3-các-sprint) and read the checklist under your name for the current sprint, with its dates.
+3. Open the [Resources table in docs/api/README.md](docs/api/README.md#resources): it names the owner of each contract file, so nobody edits a file that is not theirs.
+4. When a feature is done, add your entry to [AI-LOG.md](AI-LOG.md) the same day and fill in your part of [FRONTEND.md](FRONTEND.md).
+
+| Feature | Owner | Review |
+| --- | --- | --- |
+| F1 Home and catalogue | Hằng | Yến |
+| F2 Sign-in and roles | Vy | Hằng |
+| F3 Ask the studio (customer) | Hằng | Vy |
+| F4 Conversations (Admin) | Yến | Hằng |
+| F5 Clash check: function and suggestions | Vy | Yến |
+| F5 Clash check: Admin screen | Yến | Vy |
+| F6 Agree or decline the time (customer) | Hằng | Yến |
+| F6 Create booking (Admin) | Yến | Hằng |
+| F7 My bookings and deposit | Vy | Hằng |
+| F7 Reminder e-mails (PA#4) | Yến | Vy |
+| F8 Staff jobs and previews | Hằng | Yến |
+| F9 Choose photos, pay 70%, Nhận ảnh | Hằng | Vy |
+| F10 Manage bookings | Yến | Vy |
+| F11 Superadmin | Yến | Vy |
+| Back-end base (PA#4), harness | Vy | everyone |
+
+The scored features F1–F11 are described in [docs/team/YEU-CAU.md](docs/team/YEU-CAU.md). The rules for every change (branch name, one commit per part, `npm run check`, pull request with another member's review, merge commit) are in [AGENTS.md §7](AGENTS.md#7-git).
 
 ## Demo accounts
 

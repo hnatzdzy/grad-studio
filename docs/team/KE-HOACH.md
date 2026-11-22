@@ -119,7 +119,7 @@ Mục tiêu: **contract của mọi endpoint đã commit**, mock chạy được
 - [ ] 24–25/11: contract `bookings-admin.md` (tạo, đổi, hủy, link file); rồi mock cho các endpoint của mình
 
 **Cả nhóm**
-- [ ] Chốt **B5** (mục 5) và viết contract cho nó
+- [ ] Chốt **B5** (mục 5): chỉ chọn tính năng, **chưa viết contract** (contract B5 viết từ 17/12, xem mục 5)
 - [ ] 25/11: Vy review toàn bộ `docs/api/` — một kiểu lỗi, mọi ví dụ trong khối ` ```http `, tên trạng thái đúng brief
 
 ### Sprint 2 — Màn React G1–G11 (Thứ Năm 26/11 → **Thứ Ba 1/12: nộp PA#3**; hạn của thầy là Thứ Tư 2/12, 22:00)
@@ -176,7 +176,7 @@ Mục tiêu: **contract của mọi endpoint đã commit**, mock chạy được
 
 ### Sprint 4 — Bản cuối + hồ sơ (Thứ Năm 17/12 → **Thứ Tư 23/12, 22:00: PA#5 + slide/video PA#6**)
 
-- [ ] B5 hoàn chỉnh qua API và có trong `docs/api/` (Chủ B5)
+- [ ] B5 hoàn chỉnh qua API và có trong `docs/api/` (Chủ B5): viết contract từ 17/12, rồi endpoint, test và màn
 - [ ] Sửa lỗi từ demo chéo 3; **tag `final`** trên commit sẽ demo (Vy) — sau đó chỉ sửa nếu bắt buộc, và gắn lại tag + ghi lý do. Bản demo PA#6 chính là commit nộp ở PA#5
 - [ ] `checks/gates-final.txt`: chạy toàn bộ gate trên tag `final` **trong một bản sao sạch** (clone mới, `git checkout final`) và dán kết quả (Vy)
 - [ ] `checks/ci-runs.png`: trang Actions đủ dài để thấy chạy của nhiều mốc, **có ít nhất một lần đỏ rồi xanh** (Vy)
@@ -207,7 +207,7 @@ Mục tiêu: **contract của mọi endpoint đã commit**, mock chạy được
 
 ## 5. B5 — phần làm thêm ngoài brief (4 điểm PA#6)
 
-Phải **chạy qua API và có trong `docs/api/`** mới được trọn 4 điểm. Chốt trước 25/11 để kịp viết contract. Không chọn thứ nằm trong "Not building" của brief.
+Phải **chạy qua API và có trong `docs/api/`** mới được trọn 4 điểm. **Chọn** tính năng trước 25/11, nhưng **viết contract từ 17/12** (đầu sprint 4), vì người chấm gửi mọi ví dụ trong `docs/api/` vào mock (PA#3) và vào server (PA#4): contract B5 đưa vào sớm thì mock và server phải trả lời được nó khi nộp, và `contract-check` trong CI sẽ đỏ nếu thiếu. Bản demo PA#6 là commit nộp PA#5 (23/12), nên B5 phải xong trước đó. Không chọn thứ nằm trong "Not building" của brief.
 
 | Ứng viên | Công sức | Ghi chú |
 | --- | --- | --- |

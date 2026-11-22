@@ -15,7 +15,7 @@ Request body (JSON):
 | `email` | string | yes | Not empty. Form `name@domain.tld` with no spaces (matches `^[^\s@]+@[^\s@]+\.[^\s@]+$`). At most 254 characters |
 | `password` | string | yes | 1 to 100 characters |
 
-A field that is not in this table is refused with `400`, and the message names that field.
+A field that is not in this table is refused with `400`: `details.fields` has the name of that field as its key and the message `Trường này không được hỗ trợ.`.
 
 Success `200`:
 
