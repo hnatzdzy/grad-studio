@@ -98,6 +98,13 @@ Put new code where this layout says. Do not create new top-level folders. This r
 - Body text ≥ 16 px. Text and buttons ≥ 4.5:1 contrast. Stand-alone buttons and links ≥ 44 px tall.
 - Semantics: `header`, `nav`, `main`, `footer` landmarks; exactly one `<h1>` per screen; no skipped heading levels; `<button>` for actions, router `<Link>` for navigation; every input has a visible `<label>`; every `<img>` has `alt`. No `div` with `onClick`.
 - No link to `#`, no demo controls (`Màn 1/2/3`, `Đặt lại demo`, `Mô phỏng…`), no photos of real people without a named licence.
+- Never join pieces of text on one line with a middle dot (`·`) or a similar separator (`•`, `|`, `/`, `–`), e.g. `Kỷ yếu · 2026`, `Makeup · 2 giờ chụp · 30 ảnh chỉnh`, `Thảo · Admin`. Use one of:
+  - two lines: the main text, then a smaller, muted secondary line below it;
+  - `Label: value`, e.g. `Thời lượng: 2 giờ`;
+  - separate chips or badges, one fact each;
+  - a normal sentence with commas, e.g. `Makeup, 2 giờ chụp và 30 ảnh chỉnh`.
+
+  Time ranges (`13:00–14:00`) and dates (`24/10/2026`) are not joined text. The rule covers screen text, seed and mock data, and e-mail content.
 - **All data comes from the API** through `client/src/api/`. No hard-coded bookings, packages or users in components.
 - **Call only endpoints that are in `docs/api/`.** If a screen needs one that is missing, **stop and say so** — do not invent it, and do not add it to the mock yourself. A screen task never edits `docs/api/` or `mock/`; the human reads `git diff -- docs/api mock` after every request.
 - Every screen that loads data shows three states through the shared component: loading, error with a **Thử lại** (Retry) button that reloads without a page reload, and empty. One request per thing loaded — no repeated requests while waiting.
