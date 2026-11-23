@@ -649,6 +649,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** nothing went wrong
 - **Checks:** assistant ran `npm run check` (passes), checked the form of the URLs and that all ten rows were replaced. The links were not opened in a browser. Vy said the answers were posted unchanged from the text in the file.
 
+### 12. Add the no-middle-dot text rule to AGENTS.md — 2026-11-23
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng · Claude Code (Claude Opus 5.5)
+- **Request:** add to `AGENTS.md` the text rule Hằng already uses in the customer Figma Make `guidelines/Guidelines.md`: never join pieces of text on one line with "·" (or "•", "|", "/", "–"), use two lines, "Label: value", chips or a comma sentence instead, so assistants keep the rule when the screens are coded in React.
+- **Changed:** `AGENTS.md` §5 Front-end rules, one new bullet with the four alternatives and the exception for time ranges and dates · commit 453cc83
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `git diff --stat` (7 insertions) and pushed `df55450..453cc83` to `origin/main`; `npm run check` could not run because the repository's packages are not installed (`npx` refused to download Prettier)
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
