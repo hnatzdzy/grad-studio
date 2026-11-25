@@ -121,7 +121,7 @@ One owner per file, so two people never edit the same file. The files are listed
 
 | File | Covers | Owner |
 | --- | --- | --- |
-| `admin.md` | admin accounts and system settings (superadmin) | Yến |
+| `admin.md` | admin accounts and system settings (superadmin) | Vy |
 | `auth.md` | sign-in, current user | Vy |
 | `availability.md` | clash check and suggested free times | Vy |
 | `bookings-admin.md` | create, list, detail, change, cancel, final file link | Yến |
@@ -142,3 +142,4 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 
 - 2026-11-21: port 3001 instead of 4000, the `{{token:…}}` and `…` conventions, the example order, the endpoint table, the rubric's definitions of the four mock modes; demo accounts moved to `FRONTEND.md`. No front-end code calls the API yet.
 - 2026-11-22: added the request preceding the failed sign-in response so every example has a request/response pair in execution order. No endpoint implementation exists yet.
+- 2026-11-25: the owner of `admin.md` moved from Yến to Vy, who now also builds the superadmin screens. No front-end code calls the API yet.
