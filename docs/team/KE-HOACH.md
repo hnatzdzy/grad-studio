@@ -63,6 +63,8 @@ Frame Figma K7–K10 do Hằng vẽ; Vy code F7 theo các frame đó. Vy cũng c
 | Hằng | `catalogue.md`, `conversations-customer.md`, `gallery.md`, `staff-jobs.md` |
 | Yến | `conversations-admin.md`, `bookings-admin.md` |
 
+**Note:**  Trạng thái mỗi khoản thanh toán: Chờ thanh toán, Đã thanh toán, Thất bại. Yến thống nhất các nhãn thanh toán của booking theo như 3 trạng thái trên.
+
 Thầy gửi ví dụ theo thứ tự chữ cái, nên `…-admin.md` chạy **trước** `…-customer.md`: ví dụ phía Admin phải chạy được trên dữ liệu có sẵn của mock.
 
 ## 3. Các sprint
