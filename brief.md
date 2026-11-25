@@ -230,3 +230,12 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The 
 
 > Bạn giúp minh sửa số entry AI-LOG trùng nhen bằng cách
 > Số entry AI-LOG trùng: main đã có entry 12 của Hằng ("no-middle-dot rule"), trong khi nhánh này có entry 12 (khung mock) và 13. Khi merge main vào nhánh sẽ đụng ở AI-LOG.md. Cách xử lý đúng quy tắc là merge main vào nhánh rồi đánh số lại entry của bạn thành 13 và 14, kèm cập nhật số trong brief.md nếu có tham chiếu.
+
+### 2026-11-25 · Vy · write the payments, reminders and admin contracts
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The last paragraph is a question to the assistant, answered in chat:
+
+> Việc cần làm: viết ba contract payments.md, reminders.md, admin.md. CHỈ sửa docs/api/README.md (bảng Endpoints) và tạo ba file đó. Không đụng mock/, client/, server/, brief.md, AI-LOG.md. Theo AGENTS.md §4 và quy ước trong docs/api/README.md. Nhánh vy/payments-contracts, ba commit, mỗi file một commit, tên là một câu tiếng Anh.
+> Luồng thanh toán thử: Sau khi đồng ý booking, màn hình hiển thị số tiền thanh toán thì khách bấm trả cọc thì gọi POST /api/payments, server tự tính số tiền (R3: 540.000đ cho GS-1024) và trả về đường dẫn tới trang thanh toán thử. Trang đó có hai nút Thành công và Thất bại, gọi tiếp một endpoint để chốt kết quả. Thành công thì booking thành Đã đặt lịch sau khi kiểm tra lại tài nguyên; thất bại thì giữ Chờ cọc 30%, cho thử lại không giới hạn (quyết định PO).
+> Ví dụ phải chạy đúng khi mock mới khởi động, thứ tự chữ cái. Nếu cần endpoint hay trường ngoài phạm vi, hoặc bookings-admin.md chưa có mà ví dụ cần, thì dừng lại hỏi. Cuối cùng liệt kê file đã đổi.
+> Với cho mình hỏi, ở phần này mình chỉ làm mô phỏng và để giao diện có dòng mô phỏng luôn hay nên làm việc thanh toán thật từ bây giờ
