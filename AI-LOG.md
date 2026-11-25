@@ -718,6 +718,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `npm run check` and `vite build` before each commit, `git diff -- docs/api mock` (empty), and a temporary script outside the repo that starts the mock and `vite preview` and drives headless Chrome: the preview proxy reaches the mock; a guarded route sends a signed-out user to sign-in with `next` and back; empty submit shows one message per field tied with `aria-describedby`; a wrong password shows the API message and keeps the e-mail; the five demo accounts land on their homes; a wrong role sees the no-access screen; an unknown path shows not-found; a reload keeps the session and sends `GET /api/auth/me` once; at 360, 768 and 1280 px no sideways scroll, one `h1`, the four landmarks, labelled inputs and tap targets of at least 44 px; mock `slow` shows the checking state, `error` shows the message with Thử lại and keeps the token, Thử lại works once the mock is back in `normal`, `empty` still signs in. Vy has not tried the app in a browser yet.
 - **Not checked yet:** the W3C checker (it sends the HTML to an outside service); the colours and fonts against the Figma frames (they come from the PA#2 palette, because the assistant could not read the Figma site); no teammate has read the standing brief yet. The role home routes (`/khach-hang`, `/quan-tri`, `/nhan-vien`, `/he-thong`) still have to go into `FRONTEND.md` §4.
 
+### 19. Fix the client lock file that failed CI — 2026-11-25
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "hãy sửa lại những lỗi này: …" (brief.md § PA#3 task prompts, 2026-11-25; committed before the work). The steps were the assistant's proposal after Vy asked what the red CI check on the pull request meant.
+- **Changed:** `client/package-lock.json` · commit 69c2bc8 (adds the missing `@emnapi/core` and `@emnapi/runtime` entries; `client/package.json` and the package versions are unchanged); `brief.md` · commit 952187c
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the lock file the assistant generated on Windows in commit 9641f17 named `@emnapi/core` and `@emnapi/runtime` (optional packages of Vite's build tool on other systems) without their entries; the assistant had only run `vite build` on Windows, not `npm ci` as CI runs it → caught by CI, step Client build of `CI / gates` on commit 095a8cf: `npm ci` refused the lock file ("Missing: @emnapi/core@2.0.0-beta.2 from lock file") → Vy told it to regenerate the lock file without changing `package.json`, check with npm 10 (the version CI uses with Node 22), then commit and push
+- **Checks:** assistant ran `npm install --package-lock-only` with npm 10.9, `npm ci --dry-run --os=linux --cpu=x64` with npm 10.9 (passes and installs `@emnapi/core`), `npm ci` and `vite build` on Windows, `npm run check` (pass), and read the GitHub Actions result for commit 69c2bc8: `CI / gates` succeeded for both the push and the pull_request runs.
+- **Not checked yet:** the pull request has not been reviewed by Hằng or Yến.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
