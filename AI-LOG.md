@@ -678,6 +678,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Not checked yet:** the dates for contract-check (28/11), the review of docs/api (27/11) and the standing brief (27/11) are the assistant's choice, Jira has none; B5 keeps "before 25/11"; HARNESS.md section 1 has no row yet for the AGENTS.md change in 1d2a970; entry numbers 12 here and on origin/main will collide at the next merge.
 - **Correction 2026-11-25:** the entry numbers named in the last line above collided with entry 12 of origin/main. When origin/main was merged into this branch, this entry became 14 and the mock skeleton entry became 13; the commit ids quoted in them are unchanged.
 
+### 15. Fix the duplicate AI-LOG entry numbers before the pull request — 2026-11-25
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Bạn giúp minh sửa số entry AI-LOG trùng nhen bằng cách … merge main vào nhánh rồi đánh số lại entry của bạn thành 13 và 14 …" (brief.md § PA#3 task prompts, 2026-11-25; committed before the work)
+- **Changed:** `AI-LOG.md` · merge commit 89ea74e (origin/main merged into vy/mock-skeleton; the mock skeleton entry 12 became 13 and the plan entry 13 became 14; Hằng's entry 12 kept; a dated correction line added to entry 14); `brief.md` · commit b805c94
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `git fetch`, `git merge origin/main` (one conflict, in AI-LOG.md only; AGENTS.md merged without conflict and holds both the middle-dot rule and the reviewer rule), `grep` for leftover conflict markers (none), `grep` of the entry headings (12, 13, 14 in order), Prettier and `npm run check` (pass). It searched brief.md, README.md, HARNESS.md and docs/team for references to entry numbers and found none to update.
+- **Not checked yet:** the branch was not pushed after the merge; the pull request has not been opened or reviewed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
