@@ -688,6 +688,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `git fetch`, `git merge origin/main` (one conflict, in AI-LOG.md only; AGENTS.md merged without conflict and holds both the middle-dot rule and the reviewer rule), `grep` for leftover conflict markers (none), `grep` of the entry headings (12, 13, 14 in order), Prettier and `npm run check` (pass). It searched brief.md, README.md, HARNESS.md and docs/team for references to entry numbers and found none to update.
 - **Not checked yet:** the branch was not pushed after the merge; the pull request has not been opened or reviewed.
 
+### 16. Payments, reminders and admin contracts — 2026-11-25
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: viết ba contract payments.md, reminders.md, admin.md. …" (brief.md § PA#3 task prompts, 2026-11-25; committed before the work). Vy then chose the way to handle the missing `bookings-admin.md`: write the payment examples on the assumption that its example creates GS-1024 for linh.
+- **Changed:** `docs/api/payments.md` · commit c8c8bb0; `docs/api/reminders.md` · commit 1cf71c4; `docs/api/admin.md` · commit 2ea7fe0; `docs/api/README.md` (Endpoints table, 8 rows, in the same three commits); `brief.md` · commit bae02d8
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `npm run check` and Prettier before each commit (pass), counted the `http` blocks in each file (payments 12 pairs, reminders 3, admin 9), and compared the layout, the error shape, the field-message style and the error codes with `auth.md`, `availability.md` and the code table of `docs/api/README.md` (no new code was needed, `PAYMENT_FAILED` was already there). It read the R3, R4, R6, R8 and R9 text of the PA#4 rubric for the payment and reminder rules. Vy chose the approach to the dependency on `bookings-admin.md` and answered "nothing" for Rejected and Went wrong.
+- **Not checked yet:** no example was sent to the mock, which has none of these endpoints yet; `contract-check` is not in the repo. The payment examples need the example of `bookings-admin.md` (Yến) that creates GS-1024 for linh in `Chờ cọc 30%`, and that file does not exist yet. Paying the remaining 70% has no success example, because it needs previews and a photo choice from `gallery.md`. The payment status names (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`) and the weekday and weekend opening hours of `admin.md` still have to be compared with `bookings-admin.md` and with Figma screen S2.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
