@@ -223,3 +223,10 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. Vy p
 > docs/api/README.md dòng 124 còn admin.md ghi Yến.
 > AGENTS.md §7 vẫn ghi "another member reviews (see KE-HOACH.md §2)", mà §2 giờ không còn cột Review. cho phù hợp kế hoạch
 > mình muốn hỏi F7 là chức năng bắt buộc có trong rubic à hay là tính năng thêm của mình
+
+### 2026-11-25 · Vy · fix the duplicate AI-LOG entry numbers before merging main
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The second paragraph is the assistant's own proposal from its previous reply, which Vy pasted into the message:
+
+> Bạn giúp minh sửa số entry AI-LOG trùng nhen bằng cách
+> Số entry AI-LOG trùng: main đã có entry 12 của Hằng ("no-middle-dot rule"), trong khi nhánh này có entry 12 (khung mock) và 13. Khi merge main vào nhánh sẽ đụng ở AI-LOG.md. Cách xử lý đúng quy tắc là merge main vào nhánh rồi đánh số lại entry của bạn thành 13 và 14, kèm cập nhật số trong brief.md nếu có tham chiếu.
