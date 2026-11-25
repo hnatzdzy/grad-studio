@@ -295,3 +295,12 @@ Tool: Claude Code (Claude Opus 5.5). Committed before the work. Vy pasted the wh
 > 4. Router với layout theo vai trò, màn đăng nhập K4 (F2) theo auth.md, trang chủ trống cho từng vai trò, màn 404.
 >
 > Kiểm tra: npm run check; npm run build rồi npx vite preview với mock chạy; đăng nhập bằng 5 tài khoản demo, mỗi vai trò vào đúng trang chủ; mở route được bảo vệ khi chưa đăng nhập; thử mock slow, error, empty với /api/auth/me; ba độ rộng 360, 768, 1280. Nếu cần endpoint hay trường chưa có trong contract, hoặc cần gói ngoài danh sách trên, thì dừng lại hỏi. Cuối cùng liệt kê file đã đổi.
+
+### 2026-11-25 · Vy · fix the client lock file that failed CI
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The three steps are the assistant's own proposal from its previous reply, after CI failed on `npm ci` in the Client build step; Vy pasted them under the first line:
+
+> hãy sửa lại những lỗi này:
+> Tạo lại client/package-lock.json cho đủ các gói phụ đó. Không thêm hay đổi gói nào trong package.json.
+> Kiểm tra bằng npm ci với npm 10 (bản CI dùng với Node 22), rồi vite build.
+> Commit riêng, tên kiểu "Regenerate the client lock file so npm ci works on Linux", rồi push. CI sẽ chạy lại và phải xanh mới merge được.
