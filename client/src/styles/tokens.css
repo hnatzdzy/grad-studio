@@ -1,0 +1,85 @@
+/* Design tokens. Colours and families follow the team's cream and brown palette
+   (the same one as the PA#2 prototype and the Figma frames). Layout code uses these
+   custom properties only: no other spacing values, no !important. */
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/fonts/PlayfairDisplay.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/BeVietnamPro-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/BeVietnamPro-Medium.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  src: url('../assets/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Spacing scale: the only spacing values allowed in layout code. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Colours. Text colours keep at least 4.5:1 on --paper and --surface. */
+  --paper: #faf6f0;
+  --surface: #fffdfa;
+  --sand: #f1e8dc;
+  --ink: #2b2118;
+  --muted: #6d6054;
+  --brand: #83551f;
+  --brand-dark: #744d1b;
+  --on-brand: #fffdfa;
+  --line: #d8cbbc;
+  --success: #365b3c;
+  --success-bg: #e9efdf;
+  --danger: #963c2c;
+  --danger-bg: #faeee8;
+  --focus: #2b2118;
+  --focus-ring: 3px solid var(--focus);
+
+  /* Type. Body text is never below 1rem (16 px). */
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --leading: 1.5;
+
+  /* Shapes and sizes. */
+  --radius: 0.75rem;
+  --border: 1px solid var(--line);
+  --tap-size: 2.75rem; /* 44 px: stand-alone buttons and links */
+  --content-max: 72rem;
+  --form-max: 28rem;
+
+  color-scheme: light;
+}
+
+/* Breakpoints (custom properties cannot be used in media queries):
+   48rem (768 px) and 80rem (1280 px), always with min-width. */
