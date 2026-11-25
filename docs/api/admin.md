@@ -1,0 +1,268 @@
+# Admin — Admin accounts and system settings
+
+Owner: Vy. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts).
+
+Only the `superadmin` uses this file. The superadmin lists and creates Admin accounts and sets the system settings: the opening hours and how many hours before a shoot a reminder goes out. The superadmin never handles bookings, and `admin`, `staff` and `customer` get `403` on every endpoint here.
+
+Decisions of the product owners that this file follows: the superadmin can list and create Admin accounts; accounts are not edited or deleted, and locking or unlocking an account is optional, so it has no endpoint yet.
+
+## GET /api/admin/accounts
+
+Who may call it: `superadmin` only.
+
+There are no parameters. The list is ordered by `createdAt`, oldest first.
+
+Success `200`: `{ "accounts": [ … ] }`. Each account:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The account's id, for example `u-thao` |
+| `name` | string | The Admin's name |
+| `email` | string | The e-mail they sign in with |
+| `role` | string | Always `admin` |
+| `createdAt` | string | ISO 8601 with `+07:00` |
+
+Errors:
+
+| Status | `code` | When | `message` (Vietnamese) |
+| --- | --- | --- | --- |
+| 401 | `UNAUTHENTICATED` | No token, a header that is not `Bearer <token>`, or an unknown token | `Bạn cần đăng nhập.` |
+| 403 | `FORBIDDEN` | The role is not `superadmin` | `Bạn không có quyền thực hiện thao tác này.` |
+| 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
+
+Data the examples need, so the starting data of the mock (and of the PA#4 seed) has to provide it: the Admin `thao` (`u-thao`, `thao@gradstudio.test`) is the first account of the list, and no account with the e-mail `phuong@gradstudio.test` exists.
+
+Example. The superadmin opens the Admin accounts:
+
+```http
+GET /api/admin/accounts HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "accounts": [ { "id": "u-thao", "name": "Thảo", "email": "thao@gradstudio.test", "role": "admin", "createdAt": "…" }, … ] }
+```
+
+## POST /api/admin/accounts
+
+Who may call it: `superadmin` only. The new account has the role `admin` and can sign in at once with the e-mail and the password sent here.
+
+Request body (JSON):
+
+| Field | Type | Required | Limits |
+| --- | --- | --- | --- |
+| `name` | string | yes | Not empty, at most 100 characters |
+| `email` | string | yes | Not empty. Form `name@domain.tld` with no spaces (matches `^[^\s@]+@[^\s@]+\.[^\s@]+$`). At most 254 characters. Not used by another account, whatever the case of the letters |
+| `password` | string | yes | 8 to 100 characters |
+
+A field that is not in this table, `role` included, is refused with `400`: `details.fields` has the name of that field as its key and the message `Trường này không được hỗ trợ.`.
+
+Success `201`: `{ "account": { … } }`, the new account with the fields above. The password is never returned.
+
+Errors, checked in this order:
+
+| Status | `code` | When | `message` (Vietnamese) |
+| --- | --- | --- | --- |
+| 401 | `UNAUTHENTICATED` | No token, a header that is not `Bearer <token>`, or an unknown token | `Bạn cần đăng nhập.` |
+| 403 | `FORBIDDEN` | The role is not `superadmin` | `Bạn không có quyền thực hiện thao tác này.` |
+| 400 | `VALIDATION_FAILED` | A field is missing, has the wrong type or breaks its limits, the e-mail is already used, a field is not in the contract, or the body is not valid JSON. `details.fields` has one message per field | `Dữ liệu chưa hợp lệ.` (for broken JSON: `Nội dung gửi lên không phải JSON hợp lệ.`) |
+| 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
+
+Field messages used in `details.fields`:
+
+| Field | Case | Message |
+| --- | --- | --- |
+| `name` | missing or empty | `Nhập tên.` |
+| `name` | longer than 100 | `Tên tối đa 100 ký tự.` |
+| `email` | missing or empty | `Nhập e-mail.` |
+| `email` | wrong form | `E-mail không đúng định dạng.` |
+| `email` | longer than 254 | `E-mail tối đa 254 ký tự.` |
+| `email` | already used by an account | `E-mail này đã được dùng.` |
+| `password` | missing or empty | `Nhập mật khẩu.` |
+| `password` | shorter than 8 or longer than 100 | `Mật khẩu phải từ 8 đến 100 ký tự.` |
+| any other field | not in the contract | `Trường này không được hỗ trợ.` |
+
+Examples. The superadmin creates a second Admin:
+
+```http
+POST /api/admin/accounts HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{ "name": "Phương", "email": "phuong@gradstudio.test", "password": "demo1234" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "account": { "id": "…", "name": "Phương", "email": "phuong@gradstudio.test", "role": "admin", "createdAt": "…" } }
+```
+
+An e-mail that an account already uses is refused on that field:
+
+```http
+POST /api/admin/accounts HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{ "name": "Thảo hai", "email": "thao@gradstudio.test", "password": "demo1234" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "email": "E-mail này đã được dùng." } } } }
+```
+
+A form with several mistakes gets one message for each field:
+
+```http
+POST /api/admin/accounts HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{ "name": "", "email": "khong-phai-email", "password": "123" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "name": "Nhập tên.", "email": "E-mail không đúng định dạng.", "password": "Mật khẩu phải từ 8 đến 100 ký tự." } } } }
+```
+
+An Admin may not create accounts:
+
+```http
+POST /api/admin/accounts HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "name": "Khôi", "email": "khoi@gradstudio.test", "password": "demo1234" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+## GET /api/admin/settings
+
+Who may call it: `superadmin` only.
+
+Success `200`: `{ "settings": { … } }`:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `openingHours` | object | `weekday` (Monday to Friday) and `weekend` (Saturday and Sunday), each `{ "open": "HH:MM", "close": "HH:MM" }` |
+| `reminderLeadHours` | integer | How many hours before the earliest milestone of a booking its reminder goes out (rule R4). 24 unless changed |
+
+Errors are the same as for `GET /api/admin/accounts`.
+
+Data the examples need: the starting settings are weekday 08:00–20:00, weekend 07:30–20:00 and `reminderLeadHours` 24.
+
+Example:
+
+```http
+GET /api/admin/settings HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "settings": { "openingHours": { "weekday": { "open": "08:00", "close": "20:00" }, "weekend": { "open": "07:30", "close": "20:00" } }, "reminderLeadHours": 24 } }
+```
+
+## PUT /api/admin/settings
+
+Who may call it: `superadmin` only. It replaces both settings, so the body has every field of the table below.
+
+Request body (JSON):
+
+| Field | Type | Required | Limits |
+| --- | --- | --- | --- |
+| `openingHours.weekday.open`, `.close` | string | yes | `HH:MM` on a 24-hour clock (matches `^([01][0-9]\|2[0-3]):[0-5][0-9]$`); `close` is later than `open` |
+| `openingHours.weekend.open`, `.close` | string | yes | The same |
+| `reminderLeadHours` | integer | yes | 1 to 168 |
+
+A field that is not in this table is refused with `400`, as for `POST /api/admin/accounts`.
+
+Success `200`: `{ "settings": { … } }`, the settings as saved. A change of `reminderLeadHours` applies to reminders created after it.
+
+Errors, checked in this order:
+
+| Status | `code` | When | `message` (Vietnamese) |
+| --- | --- | --- | --- |
+| 401 | `UNAUTHENTICATED` | No token, a header that is not `Bearer <token>`, or an unknown token | `Bạn cần đăng nhập.` |
+| 403 | `FORBIDDEN` | The role is not `superadmin` | `Bạn không có quyền thực hiện thao tác này.` |
+| 400 | `VALIDATION_FAILED` | A field is missing, has the wrong type or breaks its limits, a field is not in the contract, or the body is not valid JSON. `details.fields` has one message per field, keyed like `openingHours.weekday.close` | `Dữ liệu chưa hợp lệ.` (for broken JSON: `Nội dung gửi lên không phải JSON hợp lệ.`) |
+| 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
+
+Field messages used in `details.fields`:
+
+| Field | Case | Message |
+| --- | --- | --- |
+| `openingHours` | missing or not an object | `Nhập giờ mở cửa.` |
+| `openingHours.weekday.open`, `.close`, `openingHours.weekend.open`, `.close` | missing or wrong form | `Giờ không đúng định dạng.` |
+| `openingHours.weekday.close`, `openingHours.weekend.close` | not later than `open` | `Giờ đóng cửa phải sau giờ mở cửa.` |
+| `reminderLeadHours` | missing, not an integer, or outside 1 to 168 | `Số giờ nhắc trước phải là số nguyên từ 1 đến 168.` |
+| any other field | not in the contract | `Trường này không được hỗ trợ.` |
+
+Examples. The studio closes at 20:30 at the weekend. The examples keep `reminderLeadHours` at 24, because the examples of `reminders.md`, sent later, compute `sendAt` from it:
+
+```http
+PUT /api/admin/settings HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{ "openingHours": { "weekday": { "open": "08:00", "close": "20:00" }, "weekend": { "open": "07:30", "close": "20:30" } }, "reminderLeadHours": 24 }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "settings": { "openingHours": { "weekday": { "open": "08:00", "close": "20:00" }, "weekend": { "open": "07:30", "close": "20:30" } }, "reminderLeadHours": 24 } }
+```
+
+Closing before opening, and a reminder set 500 hours ahead, are refused field by field:
+
+```http
+PUT /api/admin/settings HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{ "openingHours": { "weekday": { "open": "20:00", "close": "08:00" }, "weekend": { "open": "07:30", "close": "20:30" } }, "reminderLeadHours": 500 }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "openingHours.weekday.close": "Giờ đóng cửa phải sau giờ mở cửa.", "reminderLeadHours": "Số giờ nhắc trước phải là số nguyên từ 1 đến 168." } } } }
+```
+
+An Admin may not read the settings:
+
+```http
+GET /api/admin/settings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+## Changes
