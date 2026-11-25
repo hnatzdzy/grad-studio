@@ -728,6 +728,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `npm install --package-lock-only` with npm 10.9, `npm ci --dry-run --os=linux --cpu=x64` with npm 10.9 (passes and installs `@emnapi/core`), `npm ci` and `vite build` on Windows, `npm run check` (pass), and read the GitHub Actions result for commit 69c2bc8: `CI / gates` succeeded for both the push and the pull_request runs.
 - **Not checked yet:** the pull request has not been reviewed by Hằng or Yến.
 
+### 20. Mock for admin, payments and reminders — 2026-11-25
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: viết mock cho admin, payments và reminders. …" (brief.md § PA#3 task prompts, 2026-11-25; committed before the work).
+- **Changed:** `mock/server.mjs`, `mock/data/users.json` (adds `createdAt`), `mock/data/settings.json` · commit 6614499 (Admin accounts and settings); `mock/server.mjs` (routes with `:id` segments, payments), `mock/data/bookings.json` (GS-1024 in `Chờ cọc 30%`) · commit 5439b9a; `mock/server.mjs` (reminder list) · commit 354c94f; `brief.md` · commit 9c4b2c2
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing in the mock was caught by a check. Two mistakes were in the assistant's own temporary check scripts, not in the mock or the repo: one expected 3 Admin accounts where the data has 2 (caught on its first run), and one write over an older script file failed because the file had not been read first.
+- **Checks:** assistant ran, with temporary scripts outside the repo, every example pair of `admin.md`, `payments.md` and `reminders.md` against a fresh mock in that order (24 of 24 match on status and body); cases the examples do not show (a new Admin can sign in, an e-mail used in another letter case, `role` refused, bad hours and `reminderLeadHours`, another customer's booking and payment give 403, a second payment for the same part is refused, `sendAt` follows `reminderLeadHours` at the time of the deposit, each customer sees only their own reminders); on a scratch copy of the mock with extra bookings, the `SLOT_CLASH` answer after a deposit and the payment of the remaining; the four modes on each endpoint; `npm run check` before each commit. Vy has not run the mock by hand.
+- **Not checked yet:** the contracts are not merged into `main` (they are in the same pull request); GS-1024 sits in `mock/data/bookings.json`, so Yến's mock for `bookings-admin.md` must not create it a second time; `POST /api/availability/check` does not yet see the slot of a booking held by a deposit.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
