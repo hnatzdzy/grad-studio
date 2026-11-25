@@ -45,6 +45,8 @@ You are helping a three-person team build the front end of GradStudio for PA#3. 
 <the prompt, verbatim>
 -->
 
+How these prompts were recorded: each one was copied verbatim from the Claude Code conversation record (a `.jsonl` file on Vy's machine), and the team keeps that record so a prompt can be compared with it on request. Up to and including 22/11 the prompts were committed after the code of the same task, and each entry says so. From 23/11 each prompt is committed before the code.
+
 ### 2026-11-21 · Vy · restructure the PA#2 repository for PA#3
 
 Tool: Claude Code (Claude Opus 5.5), with this folder and the 18/11 scaffold folder `grad-studio/` open. Recorded after the session, verbatim:
@@ -176,3 +178,55 @@ Vy then said which row each link belongs to, verbatim:
 And, when asked whether the posted answers differ from the text in the file, verbatim:
 
 > tôi không đăng khác, ghi đi
+
+### 2026-11-22 · Vy · write the mock skeleton
+
+Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the doubled words in the branch sentence are Vy's own):
+
+> Việc cần làm: viết khung mock. CHỈ sửa trong mock/. Không đổi package.json (script "mock" đã có sẵn). Không đụng vào docs/api/, client/, server/, brief.md, AI-LOG.md. Theo AGENTS.md §2 (mock chỉ dùng module có sẵn của Node, không npm package) và §4 (mock trả lời đúng từng ví dụ trong docs/api/). Làm trên nhánh  dùng nhánh vy/mock-skeleton Chạy npm run check trước mỗi commit.
+>
+> Ba commit, theo thứ tự:
+>
+> Commit 1, tên "Add the mock server skeleton with the four modes and the request log": mock/server.mjs dùng node:http, nghe ở PORT (mặc định 3001); đọc mock/data/*.json theo đường dẫn của chính server.mjs (import.meta.url), không phụ thuộc thư mục đang đứng; một bảng route gồm method + path + vai trò được gọi; MOCK_MODE hoặc ?mode= chọn normal (chờ khoảng 150 ms), slow (chờ 2 giây), error (mọi request trừ POST /api/auth/login trả 500 INTERNAL đúng dạng lỗi trong docs/api/README.md), empty (mọi mảng trong câu trả lời thành [], kể cả mảng nằm trong đối tượng; đối tượng đơn vẫn trả; không sửa trường nào khác); đường dẫn không có trong bảng trả 404 NOT_FOUND; mỗi request in một dòng "METHOD /path status"; body hỏng trả 400 VALIDATION_FAILED. Cập nhật mock/README.md ngắn gọn cho đúng.
+>
+> Commit 2, tên "Add the demo accounts and the sign-in endpoints to the mock": mock/data/users.json với các tài khoản trong FRONTEND.md §3 (linh, thao, mai, tuan, superadmin; mật khẩu demo1234). Cho mỗi tài khoản một id ổn định, đặt theo mẫu u-<tên> (u-linh, u-thao, u-mai, u-tuan, u-superadmin). Token là token-<id người dùng>. POST /api/auth/login và GET /api/auth/me trả lời đúng mọi ví dụ trong docs/api/auth.md, gồm giới hạn trường, thông báo từng trường, trường lạ, và hai câu 401 giống hệt nhau.
+>
+> Commit 3, tên "Add the clash check endpoint to the mock": mock/data/busy.json và POST /api/availability/check theo docs/api/availability.md. Thứ tự kiểm tra: 401, rồi 403 (chỉ admin gọi được), rồi 400, rồi 404. Tài nguyên hợp lệ chỉ có staff:mai, staff:tuan, room:phong-b; tài nguyên khác trả 404. Dữ liệu chỉ cần đúng các khoảng rảnh/bận mà phần "Data the examples need" ghi (ngày 24/10/2026, Mai bận 08:00–12:00). Phát hiện trùng với khoảng bận và giữa các item trong cùng request (otherItemIndex). suggestion là đáp án cố định trong mock/data khi có trùng và danh sách items của request giống hệt ví dụ đầu của availability.md; mọi trường hợp khác suggestion là null. Trả lời đúng mọi ví dụ trong docs/api/availability.md.
+>
+> Sau commit 3, gửi từng ví dụ trong README (docs/api), auth.md và availability.md vào mock mới khởi động, theo đúng thứ tự: README, rồi các file theo chữ cái, từ trên xuống. Dùng một script tạm đặt NGOÀI repo (không commit): thay {{token:<tên>}} bằng token lấy từ đăng nhập thật của tài khoản đó, coi … là "bất kỳ giá trị nào". Báo từng ví dụ đúng hay sai. Thử cả bốn chế độ với một đường dẫn. Nếu ví dụ nào mock không trả lời được đúng mà không sửa contract, hoặc cần endpoint hay trường chưa có trong contract, thì dừng lại hỏi mình, đừng tự chọn. Cuối cùng liệt kê file đã đổi, rồi gửi mình bản nháp entry cho brief.md và AI-LOG.md (đề xuất Changed và Rejected để mình quyết định). Chưa ghi hai file đó cho đến khi mình duyệt.
+
+### 2026-11-25 · Vy · update KE-HOACH.md to the new split and dates
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim (the list is Vy's Jira text, pasted in the message):
+
+> bạn chỉnh lại file kế hoạch giúp mình sao cho theo ý này
+>
+> Dựng khung React (WG-9) — Vy — 27/11
+> Contract: catalogue, conversations-customer — Hằng — 27/11
+> Contract: gallery, staff-jobs — Hằng — 27/11
+> Contract: conversations-admin, bookings-admin — Yến — 27/11
+> Contract: payments, reminders, bookings-customer, admin — Vy — 27/11
+> Mock phần của mình — mỗi người — 28/11
+> Màn F1, F3, F6 khách, F9 — Hằng — 30/11
+> Màn F4, F5, F6 Admin, F10 — Yến — 30/11
+> Màn F2, F7, F8, F11 — Vy — 30/11
+> Demo chéo, responsive, W3C — cả nhóm — 30/11
+> Nộp PA#3 — Vy — 1/12
+>
+> à sửa cái bảng tính năng ai sỡ hữu tính năng nào luôn nhen, bỏ cột review đi, rùi check lại đúng với kế hoạch đã giao trên jira chưa nhé. Nào có commit thì nhớ ghi brief lại nhé, xong coe r ai-log
+
+### 2026-11-25 · Vy · sync README.md, docs/api/README.md and AGENTS.md with the new plan
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. Vy pasted the assistant's own list of the three stale places from its previous reply and added the words after it; the screenshot Vy attached shows the F7 e-mail reminder row of the README owner table. The same message also asked a question about F7 and about the AI-LOG wording; those are answered in chat and are not tasks:
+
+> sửa README.md (dòng 45–60) còn bảng chủ tính năng có cột Review, F8 ở Hằng, F11 ở Yến.
+> docs/api/README.md dòng 124 còn admin.md ghi Yến.
+> AGENTS.md §7 vẫn ghi "another member reviews (see KE-HOACH.md §2)", mà §2 giờ không còn cột Review. cho phù hợp kế hoạch
+> mình muốn hỏi F7 là chức năng bắt buộc có trong rubic à hay là tính năng thêm của mình
+
+### 2026-11-25 · Vy · fix the duplicate AI-LOG entry numbers before merging main
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The second paragraph is the assistant's own proposal from its previous reply, which Vy pasted into the message:
+
+> Bạn giúp minh sửa số entry AI-LOG trùng nhen bằng cách
+> Số entry AI-LOG trùng: main đã có entry 12 của Hằng ("no-middle-dot rule"), trong khi nhánh này có entry 12 (khung mock) và 13. Khi merge main vào nhánh sẽ đụng ở AI-LOG.md. Cách xử lý đúng quy tắc là merge main vào nhánh rồi đánh số lại entry của bạn thành 13 và 14, kèm cập nhật số trong brief.md nếu có tham chiếu.

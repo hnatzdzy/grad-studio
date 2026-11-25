@@ -1,10 +1,21 @@
 # mock/
 
-The PA#3 mock API: `server.mjs`, **Node built-in modules only** (no npm packages), listening on the port in `PORT` (3001 by default). Data in `data/*.json` tells the GS-1024 story.
+The PA#3 mock API: `server.mjs`, **Node built-in modules only** (no npm packages), listening on the port in `PORT` (3001 by default). Data in `data/*.json` tells the GS-1024 story. It keeps every change in memory, so a restart starts over.
 
 ```bash
 npm run mock                     # normal
 MOCK_MODE=slow npm run mock      # or ?mode=slow on a single request
 ```
 
-Modes: `normal`, `slow`, `error`, `empty` — see `docs/api/README.md`.
+| Mode | Behaviour |
+| --- | --- |
+| `normal` | Answers after about 150 ms |
+| `slow` | Answers after 2 s |
+| `error` | Every request except `POST /api/auth/login` answers `500 INTERNAL` |
+| `empty` | Every list in an answer is `[]`, also lists inside objects; single objects still answer |
+
+Each request prints one line: method, path, status.
+
+Which endpoints it answers: the `routes` table in `server.mjs`. An endpoint is added there only after its contract in `docs/api/` is merged, and it answers every example of that contract. A path that is not in the table answers `404 NOT_FOUND`.
+
+The mock's token is `token-<user id>`, so it still works after a restart.
