@@ -698,6 +698,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `npm run check` and Prettier before each commit (pass), counted the `http` blocks in each file (payments 12 pairs, reminders 3, admin 9), and compared the layout, the error shape, the field-message style and the error codes with `auth.md`, `availability.md` and the code table of `docs/api/README.md` (no new code was needed, `PAYMENT_FAILED` was already there). It read the R3, R4, R6, R8 and R9 text of the PA#4 rubric for the payment and reminder rules. Vy chose the approach to the dependency on `bookings-admin.md` and answered "nothing" for Rejected and Went wrong.
 - **Not checked yet:** no example was sent to the mock, which has none of these endpoints yet; `contract-check` is not in the repo. The payment examples need the example of `bookings-admin.md` (Yến) that creates GS-1024 for linh in `Chờ cọc 30%`, and that file does not exist yet. Paying the remaining 70% has no success example, because it needs previews and a photo choice from `gallery.md`. The payment status names (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`) and the weekday and weekend opening hours of `admin.md` still have to be compared with `bookings-admin.md` and with Figma screen S2.
 
+### 17. Finalise the standing brief — 2026-11-25
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Mình chọn cách thêm danh sách G1–G11 ngắn, các quyết định PO, mục \"Fix these\" và ghi chú trang thanh toán thử, khoảng 15 dòng, rồi mới chốt. …" (brief.md § PA#3 task prompts, 2026-11-25; committed before the work). Vy first asked what she needed to do for criterion 7 and chose option B of three the assistant listed; she then approved the assistant's draft of the text unchanged and gave the Figma link.
+- **Changed:** `brief.md` · commit 774aa4b (standing brief: Status line, the steps G1–G11, product owner decisions, the test payment page, the Fix these list); `docs/design/README.md` · commit 77c9711 (Figma prototype link); `brief.md` prompt entries · commits 9375553, c4e2736
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing went wrong
+- **Checks:** assistant ran `npm run check` and Prettier before each commit (pass). It compared the standing brief with the nine points of criterion 7 in the PA#3 rubric before proposing the changes, and wrote the eleven steps from the G1–G11 table of that rubric and the decisions from `docs/team/PO-DECISIONS.md`. Vy read the draft in the chat and approved it.
+- **Not checked yet:** a teammate has not read the brief yet, and it has not been pasted into the assistant; the dates of both are to be added to its Status line as they happen. The assistant could not read the Figma site (it only returned the title "GradStudio – Quản trị"), so the link is as Vy gave it and the frame names were not compared with the site.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
