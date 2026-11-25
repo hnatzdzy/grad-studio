@@ -73,7 +73,8 @@
 
   /* Shapes and sizes. */
   --radius: 0.75rem;
-  --border: 1px solid var(--line);
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--line);
   --tap-size: 2.75rem; /* 44 px: stand-alone buttons and links */
   --content-max: 72rem;
   --form-max: 28rem;
