@@ -401,6 +401,219 @@ routes.push({
   },
 });
 
+// payments.md: deposit, remaining and the test gateway. Customer only.
+// The mock has no booking endpoints yet, so `data/bookings.json` holds GS-1024 as the
+// payment examples need it, and a successful deposit changes it in memory.
+const BOOKING_CODE_FORM = /^GS-[0-9]{4,}$/;
+const PAYMENT_TYPES = ['deposit', 'remaining'];
+const WAITING_FOR_DEPOSIT = 'Chờ cọc 30%';
+const BOOKED = 'Đã đặt lịch';
+
+const payments = [];
+const reminders = [];
+let nextPaymentNumber = 1;
+let nextReminderNumber = 1;
+
+const findBooking = (code) => (data.bookings?.bookings || []).find((b) => b.code === code);
+// R3: the deposit is 30% of the price, rounded to the nearest 1.000đ.
+const depositOf = (price) => Math.round((price * 3) / 10000) * 1000;
+const bookingBrief = ({ code, status }) => ({ code, status });
+const nowIso = () => vnParts(Date.now()).iso;
+
+function readyForRemaining(booking) {
+  return (
+    booking.status === BOOKED &&
+    booking.depositPaid &&
+    !booking.remainingPaid &&
+    booking.shootDone &&
+    booking.photosChosen
+  );
+}
+
+// R4: the fresh re-check. The first person or room that is busy during any item of the
+// booking, because of a block in busy.json or another booking that holds its slot.
+function recheck(booking) {
+  const blocks = [...(data.busy?.blocks || [])];
+  for (const other of data.bookings?.bookings || []) {
+    if (other.code === booking.code || other.status !== BOOKED) continue;
+    for (const item of other.items) {
+      for (const resource of item.resources) {
+        blocks.push({ resource, start: item.start, end: item.end });
+      }
+    }
+  }
+  for (const item of booking.items) {
+    for (const resource of item.resources) {
+      const block = blocks.find(
+        (b) =>
+          b.resource === resource &&
+          overlaps(
+            Date.parse(item.start),
+            Date.parse(item.end),
+            Date.parse(b.start),
+            Date.parse(b.end),
+          ),
+      );
+      if (block) {
+        return {
+          resource,
+          busyFrom: vnParts(Date.parse(block.start)).iso,
+          busyTo: vnParts(Date.parse(block.end)).iso,
+        };
+      }
+    }
+  }
+  return null;
+}
+
+// R4: the reminder goes out `reminderLeadHours` before the earliest milestone.
+function addReminder(booking) {
+  const first = [...booking.items].sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
+  const startsAt = Date.parse(first.start);
+  const { date, time } = vnParts(startsAt);
+  const lead = data.settings?.reminderLeadHours ?? 24;
+  reminders.push({
+    id: `rem-${nextReminderNumber++}`,
+    customerId: booking.customerId,
+    bookingCode: booking.code,
+    milestone: `${first.label} ${time} ngày ${date}`,
+    sendAt: vnParts(startsAt - lead * 3600000).iso,
+    channels: ['email', 'account'],
+    emailStatus: 'Chưa gửi',
+  });
+}
+
+function paymentFields(body) {
+  const fields = {};
+  const { bookingCode, type } = body;
+  if (typeof bookingCode !== 'string' || bookingCode === '') {
+    fields.bookingCode = 'Chọn booking cần thanh toán.';
+  } else if (!BOOKING_CODE_FORM.test(bookingCode)) {
+    fields.bookingCode = 'Mã booking không đúng định dạng.';
+  }
+  if (!PAYMENT_TYPES.includes(type)) fields.type = 'Chọn loại thanh toán: cọc hoặc phần còn lại.';
+  for (const key of Object.keys(body)) {
+    if (key !== 'bookingCode' && key !== 'type') fields[key] = UNKNOWN_FIELD;
+  }
+  return fields;
+}
+
+routes.push({
+  method: 'POST',
+  path: '/api/payments',
+  roles: ['customer'],
+  handler({ user, body }) {
+    const input = isObject(body) ? body : {};
+    const fields = paymentFields(input);
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+    const booking = findBooking(input.bookingCode);
+    if (!booking) return apiError(404, 'NOT_FOUND', 'Không tìm thấy booking này.');
+    if (booking.customerId !== user.id) return forbidden();
+    if (input.type === 'deposit' && booking.status !== WAITING_FOR_DEPOSIT) {
+      return apiError(409, 'INVALID_STATUS', 'Booking này không còn ở trạng thái chờ cọc.');
+    }
+    if (input.type === 'remaining' && !readyForRemaining(booking)) {
+      return apiError(409, 'INVALID_STATUS', 'Chưa thể thanh toán phần còn lại ở bước này.');
+    }
+    const deposit = depositOf(booking.price);
+    const payment = {
+      id: `pay-${nextPaymentNumber++}`,
+      bookingCode: booking.code,
+      type: input.type,
+      amount: input.type === 'deposit' ? deposit : booking.price - deposit,
+      status: 'Chờ thanh toán',
+      createdAt: nowIso(),
+      settledAt: null,
+    };
+    payments.push(payment);
+    return { status: 201, body: { payment, redirectUrl: `/thanh-toan-thu/${payment.id}` } };
+  },
+});
+
+// The payment of this id, if it belongs to the caller. `error` is the answer to send otherwise.
+function ownPayment(user, id) {
+  const payment = payments.find((p) => p.id === id);
+  if (!payment)
+    return { error: apiError(404, 'NOT_FOUND', 'Không tìm thấy khoản thanh toán này.') };
+  const booking = findBooking(payment.bookingCode);
+  if (booking.customerId !== user.id) return { error: forbidden() };
+  return { payment, booking };
+}
+
+routes.push({
+  method: 'GET',
+  path: '/api/payments/:id',
+  roles: ['customer'],
+  handler({ user, params }) {
+    const { error, payment, booking } = ownPayment(user, params.id);
+    if (error) return error;
+    return { status: 200, body: { payment, booking: bookingBrief(booking) } };
+  },
+});
+
+routes.push({
+  method: 'POST',
+  path: '/api/payments/:id/result',
+  roles: ['customer'],
+  handler({ user, params, body }) {
+    const input = isObject(body) ? body : {};
+    const fields = {};
+    if (input.outcome !== 'success' && input.outcome !== 'failure') {
+      fields.outcome = 'Chọn kết quả thanh toán: thành công hoặc thất bại.';
+    }
+    for (const key of Object.keys(input)) {
+      if (key !== 'outcome') fields[key] = UNKNOWN_FIELD;
+    }
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+
+    const { error, payment, booking } = ownPayment(user, params.id);
+    if (error) return error;
+    const stillNeeded =
+      payment.type === 'deposit'
+        ? booking.status === WAITING_FOR_DEPOSIT
+        : booking.status === BOOKED && !booking.remainingPaid;
+    if (payment.status !== 'Chờ thanh toán' || !stillNeeded) {
+      return apiError(409, 'INVALID_STATUS', 'Khoản thanh toán này đã được xử lý.');
+    }
+
+    payment.settledAt = nowIso();
+    if (input.outcome === 'failure') {
+      payment.status = 'Thất bại';
+      return apiError(
+        402,
+        'PAYMENT_FAILED',
+        'Thanh toán không thành công. Booking vẫn ở trạng thái chờ cọc, bạn có thể thử lại.',
+        { paymentId: payment.id, paymentStatus: payment.status, bookingStatus: booking.status },
+      );
+    }
+
+    payment.status = 'Đã thanh toán';
+    if (payment.type === 'remaining') {
+      booking.remainingPaid = true;
+      return { status: 200, body: { payment, booking: bookingBrief(booking) } };
+    }
+    const busy = recheck(booking);
+    if (busy) {
+      // The money was taken but the slot is gone: the booking stays as it was, nothing is refunded.
+      return apiError(
+        409,
+        'SLOT_CLASH',
+        'Đã nhận tiền cọc nhưng lịch này vừa có người khác đặt, booking chưa được giữ chỗ. Studio sẽ liên hệ với bạn.',
+        {
+          paymentId: payment.id,
+          paymentStatus: payment.status,
+          bookingStatus: booking.status,
+          ...busy,
+        },
+      );
+    }
+    booking.status = BOOKED;
+    booking.depositPaid = true;
+    addReminder(booking);
+    return { status: 200, body: { payment, booking: bookingBrief(booking) } };
+  },
+});
+
 // --- Server ---
 
 function modeOf(url) {
@@ -423,12 +636,32 @@ function readBody(req) {
   });
 }
 
+// A route path may have `:name` segments, for example /api/payments/:id/result.
+function matchRoute(method, pathname) {
+  const parts = pathname.split('/');
+  for (const route of routes) {
+    if (route.method !== method) continue;
+    const pattern = route.path.split('/');
+    if (pattern.length !== parts.length) continue;
+    const params = {};
+    const matches = pattern.every((segment, n) => {
+      if (!segment.startsWith(':')) return segment === parts[n];
+      if (parts[n] === '') return false;
+      params[segment.slice(1)] = parts[n];
+      return true;
+    });
+    if (matches) return { route, params };
+  }
+  return null;
+}
+
 function respond(req, url, mode, raw) {
   const isSignIn = req.method === 'POST' && url.pathname === '/api/auth/login';
   if (mode === 'error' && !isSignIn) return internal();
 
-  const route = routes.find((r) => r.method === req.method && r.path === url.pathname);
-  if (!route) return notFound();
+  const found = matchRoute(req.method, url.pathname);
+  if (!found) return notFound();
+  const { route, params } = found;
 
   let user = null;
   if (route.roles) {
@@ -451,7 +684,7 @@ function respond(req, url, mode, raw) {
 
   let result;
   try {
-    result = route.handler({ user, body, url });
+    result = route.handler({ user, body, params, url });
   } catch {
     return internal();
   }
