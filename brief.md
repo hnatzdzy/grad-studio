@@ -9,6 +9,8 @@ This file holds the prompts we gave our assistants, **in the order we gave them*
 ## PA#3 — standing brief (paste before the first line of React code)
 
 > Status: final text of 2026-11-25. The dates when it was read by a teammate and when it was pasted into the assistant are added below as they happen.
+>
+> Pasted into the assistant on 2026-11-25 by Vy, as the first part of the message that gave the task "dựng khung client/" (task prompts below, same date).
 
 You are helping a three-person team build the front end of GradStudio for PA#3. Read `AGENTS.md` first; everything in it applies.
 
@@ -278,3 +280,18 @@ Vy then approved the assistant's draft of the final text without changing it, an
 >
 > Link Figma: https://zebra-snail-31177136.figma.site .
 > đúng link rồi nhé, bạn chỉ cần dán vào
+
+### 2026-11-25 · Vy · build the client/ skeleton
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work. Vy pasted the whole standing brief above (lines 9 to 60 of this file, as they stood) and then wrote the task below, verbatim:
+
+> Việc cần làm: dựng khung client/. CHỈ sửa trong client/ (và package-lock.json của nó). Không đụng docs/api/, mock/, server/, AGENTS.md. Làm tiếp trên nhánh vy/payments-contracts, push một lần khi mình bảo.
+>
+> Bốn commit, theo thứ tự, tên là một câu tiếng Anh:
+>
+> 1. client/package.json với React 19, react-dom, react-router, Vite và plugin React (đúng stack trong AGENTS.md §2, không thêm gói nào khác), cùng package-lock.json.
+> 2. vite.config.js chuyển /api tới http://localhost:3001 ở cả server.proxy và preview.proxy; index.html; src/main.jsx; src/styles/tokens.css với thang --space-1 đến --space-8, màu và font theo Figma.
+> 3. src/api/ (gắn token, chuẩn hóa lỗi theo một kiểu lỗi trong docs/api/README.md), AuthContext đọc qua một hook, RequireRole (chưa đăng nhập thì sang /dang-nhap?next=… rồi quay lại; sai vai trò thì màn "không có quyền"), component <AsyncView> (đang tải, lỗi kèm Thử lại, trống).
+> 4. Router với layout theo vai trò, màn đăng nhập K4 (F2) theo auth.md, trang chủ trống cho từng vai trò, màn 404.
+>
+> Kiểm tra: npm run check; npm run build rồi npx vite preview với mock chạy; đăng nhập bằng 5 tài khoản demo, mỗi vai trò vào đúng trang chủ; mở route được bảo vệ khi chưa đăng nhập; thử mock slow, error, empty với /api/auth/me; ba độ rộng 360, 768, 1280. Nếu cần endpoint hay trường chưa có trong contract, hoặc cần gói ngoài danh sách trên, thì dừng lại hỏi. Cuối cùng liệt kê file đã đổi.
