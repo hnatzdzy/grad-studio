@@ -114,6 +114,14 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/auth/login` | public | [auth.md](auth.md) |
 | GET | `/api/auth/me` | customer, staff, admin, superadmin | [auth.md](auth.md) |
 | POST | `/api/availability/check` | admin | [availability.md](availability.md) |
+| GET | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
+| POST | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
+| GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
+| PUT | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
+| POST | `/api/payments` | customer | [payments.md](payments.md) |
+| GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
+| POST | `/api/payments/{id}/result` | customer | [payments.md](payments.md) |
+| GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
 
 ## Resources
 

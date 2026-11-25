@@ -1,0 +1,62 @@
+import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import { getCurrentUser, login } from '../api/auth.js';
+import { clearToken, getToken, setToken } from '../api/tokenStore.js';
+
+// The signed-in user and the token live here, and screens read them through useAuth().
+// status: 'checking' (a stored token is being checked), 'signedIn', 'signedOut', or
+// 'error' (the check failed for another reason than 401: the token is kept and the
+// user can press Thử lại).
+export const AuthContext = createContext(null);
+
+const SIGNED_OUT = { status: 'signedOut', user: null, error: null };
+// After the user presses Đăng xuất, a guarded screen must not send them to sign-in
+// with ?next=<that screen>: the next person to sign in may have another role.
+const SIGNED_OUT_BY_USER = { ...SIGNED_OUT, byUser: true };
+
+export function AuthProvider({ children }) {
+  const [state, setState] = useState(() =>
+    getToken() ? { status: 'checking', user: null, error: null } : SIGNED_OUT,
+  );
+
+  const checkSession = useCallback(() => {
+    getCurrentUser().then(
+      (data) => setState({ status: 'signedIn', user: data.user, error: null }),
+      (error) => {
+        if (error.status === 401) {
+          clearToken();
+          setState(SIGNED_OUT);
+        } else {
+          setState({ status: 'error', user: null, error });
+        }
+      },
+    );
+  }, []);
+
+  useEffect(() => {
+    if (getToken()) checkSession();
+  }, [checkSession]);
+
+  const retry = useCallback(() => {
+    setState({ status: 'checking', user: null, error: null });
+    checkSession();
+  }, [checkSession]);
+
+  const signIn = useCallback(async (email, password) => {
+    const data = await login(email, password);
+    setToken(data.token);
+    setState({ status: 'signedIn', user: data.user, error: null });
+    return data.user;
+  }, []);
+
+  const signOut = useCallback(() => {
+    clearToken();
+    setState(SIGNED_OUT_BY_USER);
+  }, []);
+
+  const value = useMemo(
+    () => ({ ...state, signIn, signOut, retry }),
+    [state, signIn, signOut, retry],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}

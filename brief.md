@@ -8,11 +8,37 @@ This file holds the prompts we gave our assistants, **in the order we gave them*
 
 ## PA#3 — standing brief (paste before the first line of React code)
 
-> Status: draft written 2026-11-18. Finalise and paste into the assistant before the first React commit (sprint 1), then record the date here.
+> Status: final text of 2026-11-25. The dates when it was read by a teammate and when it was pasted into the assistant are added below as they happen.
+>
+> Pasted into the assistant on 2026-11-25 by Vy, as the first part of the message that gave the task "dựng khung client/" (task prompts below, same date).
 
 You are helping a three-person team build the front end of GradStudio for PA#3. Read `AGENTS.md` first; everything in it applies.
 
 **What to build.** The whole main flow G1–G11 for four roles, as a React app made with Vite in `client/`, with `react-router`. Every screen's data comes from the API described in `docs/api/`, served during PA#3 by `mock/server.mjs` on port 3001 (`PORT`; Vite forwards `/api` to it in both `server.proxy` and `preview.proxy`). In PA#4 the same contract will be served by Express on the same port, so the front end must not depend on anything mock-specific.
+
+**The steps.** The lecturer's G1–G11; the routes are in `FRONTEND.md` §4 and the frames in Figma.
+
+- G1 Visitor: home and catalogue (services, packages and prices, extras, sample photos, reviews), no sign-in.
+- G2 Everyone: sign in with a demo account, land on the home of the role, sign out.
+- G3 Customer: chat with the studio or send a booking request (shoot type, preferred date and time, extras); it appears in the conversation.
+- G4 Admin: conversation list with status (`Chưa trả lời`, `Đang tư vấn`, `Đã chốt lịch`, `Hoàn thành`); open one and reply.
+- G5 Admin: clash check with the reason in words and a free time; propose a time in the chat.
+- G6 Customer agrees or declines in the chat. `Tạo booking` stays disabled, with the reason on screen, until the customer agrees; then the Admin creates the booking in `Chờ cọc 30%`.
+- G7 Customer: `Lịch chụp của tôi`; pay the 30% deposit on the test payment page (success → `Đã đặt lịch`, failure → still `Chờ cọc 30%` with a message); reminders listed with their e-mail status.
+- G8 Staff: assigned work, update the job status, add preview photos.
+- G9 Customer: choose photos (at most 30), pay the remaining 70%, press `Nhận ảnh` once the final file link is there → `Hoàn thành`.
+- G10 Admin: bookings with payment status; change or cancel with the clash check; add the final file link.
+- G11 Superadmin: list and create Admin accounts; settings (opening hours, reminder hours).
+
+**Product owner decisions** (`docs/team/PO-DECISIONS.md`):
+
+- Only the Admin cancels a booking (from `Chờ cọc 30%` or `Đã đặt lịch`), status `Đã hủy`; the customer has no cancel button.
+- Job statuses: `Chưa bắt đầu`, `Đang làm`, `Hoàn thành`. A failed payment keeps the booking status and the customer may retry without limit. The photo choice can change until the 70% is paid.
+- Extras have no separate price; the price is the package price. Costumes are not checked for clashes, only people and rooms. No registration, forgotten-password or profile screen; chat is requests (send, then reload or poll), not real-time.
+
+**The test payment page.** Route `/thanh-toan-thu/<payment id>`, labelled plainly "Thanh toán thử", with a **Thành công** and a **Thất bại** button; no "Mô phỏng" or other demo wording. It exists after G7: opened before, it shows a message. The amount comes from the API (`POST /api/payments`, then `POST /api/payments/{id}/result`).
+
+**Fix these** (the lecturer's list): no demo controls; no action that leads nowhere (a button is disabled only where the flow disables it, with the reason on screen); no photos of real people; the chat box never covers the page at 360 px; form and calendar labels are never cut off; no early promise to hold a slot (a booking in `Chờ cọc 30%` holds nothing); the exact status names; one story, GS-1024, on every screen.
 
 **Screens.** Our Figma frames (link in `docs/design/README.md`) at 360, 768 and 1280 px are the design. Layout and wording may differ from the lecturer's three screens; behaviour may not differ from the brief.
 
@@ -230,3 +256,51 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The 
 
 > Bạn giúp minh sửa số entry AI-LOG trùng nhen bằng cách
 > Số entry AI-LOG trùng: main đã có entry 12 của Hằng ("no-middle-dot rule"), trong khi nhánh này có entry 12 (khung mock) và 13. Khi merge main vào nhánh sẽ đụng ở AI-LOG.md. Cách xử lý đúng quy tắc là merge main vào nhánh rồi đánh số lại entry của bạn thành 13 và 14, kèm cập nhật số trong brief.md nếu có tham chiếu.
+
+### 2026-11-25 · Vy · write the payments, reminders and admin contracts
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The last paragraph is a question to the assistant, answered in chat:
+
+> Việc cần làm: viết ba contract payments.md, reminders.md, admin.md. CHỈ sửa docs/api/README.md (bảng Endpoints) và tạo ba file đó. Không đụng mock/, client/, server/, brief.md, AI-LOG.md. Theo AGENTS.md §4 và quy ước trong docs/api/README.md. Nhánh vy/payments-contracts, ba commit, mỗi file một commit, tên là một câu tiếng Anh.
+> Luồng thanh toán thử: Sau khi đồng ý booking, màn hình hiển thị số tiền thanh toán thì khách bấm trả cọc thì gọi POST /api/payments, server tự tính số tiền (R3: 540.000đ cho GS-1024) và trả về đường dẫn tới trang thanh toán thử. Trang đó có hai nút Thành công và Thất bại, gọi tiếp một endpoint để chốt kết quả. Thành công thì booking thành Đã đặt lịch sau khi kiểm tra lại tài nguyên; thất bại thì giữ Chờ cọc 30%, cho thử lại không giới hạn (quyết định PO).
+> Ví dụ phải chạy đúng khi mock mới khởi động, thứ tự chữ cái. Nếu cần endpoint hay trường ngoài phạm vi, hoặc bookings-admin.md chưa có mà ví dụ cần, thì dừng lại hỏi. Cuối cùng liệt kê file đã đổi.
+> Với cho mình hỏi, ở phần này mình chỉ làm mô phỏng và để giao diện có dòng mô phỏng luôn hay nên làm việc thanh toán thật từ bây giờ
+
+### 2026-11-25 · Vy · finalise the standing brief
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The first sentence answers the assistant's options A, B and C from its previous reply:
+
+> Mình chọn cách thêm danh sách G1–G11 ngắn, các quyết định PO, mục "Fix these" và ghi chú trang thanh toán thử, khoảng 15 dòng, rồi mới chốt.
+> Đây là link figma prototype của dự án: https://zebra-snail-31177136.figma.site
+> Dán nó vào làm tin nhắn đầu của phiên làm việc React rồi mới giao việc dựng khung client/
+
+Vy then approved the assistant's draft of the final text without changing it, and gave the Figma link, verbatim. The pasted draft is the assistant's own text from its previous reply:
+
+> mình xin chốt lại
+>
+> Link Figma: https://zebra-snail-31177136.figma.site .
+> đúng link rồi nhé, bạn chỉ cần dán vào
+
+### 2026-11-25 · Vy · build the client/ skeleton
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work. Vy pasted the whole standing brief above (lines 9 to 60 of this file, as they stood) and then wrote the task below, verbatim:
+
+> Việc cần làm: dựng khung client/. CHỈ sửa trong client/ (và package-lock.json của nó). Không đụng docs/api/, mock/, server/, AGENTS.md. Làm tiếp trên nhánh vy/payments-contracts, push một lần khi mình bảo.
+>
+> Bốn commit, theo thứ tự, tên là một câu tiếng Anh:
+>
+> 1. client/package.json với React 19, react-dom, react-router, Vite và plugin React (đúng stack trong AGENTS.md §2, không thêm gói nào khác), cùng package-lock.json.
+> 2. vite.config.js chuyển /api tới http://localhost:3001 ở cả server.proxy và preview.proxy; index.html; src/main.jsx; src/styles/tokens.css với thang --space-1 đến --space-8, màu và font theo Figma.
+> 3. src/api/ (gắn token, chuẩn hóa lỗi theo một kiểu lỗi trong docs/api/README.md), AuthContext đọc qua một hook, RequireRole (chưa đăng nhập thì sang /dang-nhap?next=… rồi quay lại; sai vai trò thì màn "không có quyền"), component <AsyncView> (đang tải, lỗi kèm Thử lại, trống).
+> 4. Router với layout theo vai trò, màn đăng nhập K4 (F2) theo auth.md, trang chủ trống cho từng vai trò, màn 404.
+>
+> Kiểm tra: npm run check; npm run build rồi npx vite preview với mock chạy; đăng nhập bằng 5 tài khoản demo, mỗi vai trò vào đúng trang chủ; mở route được bảo vệ khi chưa đăng nhập; thử mock slow, error, empty với /api/auth/me; ba độ rộng 360, 768, 1280. Nếu cần endpoint hay trường chưa có trong contract, hoặc cần gói ngoài danh sách trên, thì dừng lại hỏi. Cuối cùng liệt kê file đã đổi.
+
+### 2026-11-25 · Vy · fix the client lock file that failed CI
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The three steps are the assistant's own proposal from its previous reply, after CI failed on `npm ci` in the Client build step; Vy pasted them under the first line:
+
+> hãy sửa lại những lỗi này:
+> Tạo lại client/package-lock.json cho đủ các gói phụ đó. Không thêm hay đổi gói nào trong package.json.
+> Kiểm tra bằng npm ci với npm 10 (bản CI dùng với Node 22), rồi vite build.
+> Commit riêng, tên kiểu "Regenerate the client lock file so npm ci works on Linux", rồi push. CI sẽ chạy lại và phải xanh mới merge được.
