@@ -701,7 +701,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 ### 17. Finalise the standing brief — 2026-11-25
 
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
-- **Request:** "Mình chọn cách thêm danh sách G1–G11 ngắn, các quyết định PO, mục "Fix these" và ghi chú trang thanh toán thử, khoảng 15 dòng, rồi mới chốt. …" (brief.md § PA#3 task prompts, 2026-11-25; committed before the work). Vy first asked what she needed to do for criterion 7 and chose option B of three the assistant listed; she then approved the assistant's draft of the text unchanged and gave the Figma link.
+- **Request:** "Mình chọn cách thêm danh sách G1–G11 ngắn, các quyết định PO, mục "Fix these" và ghi chú trang thanh toán thử, khoảng 15 dòng, rồi mới chốt. …" (brief.md § PA#3 task prompts, 2026-11-25; committed before the work). Vy first asked what was needed for criterion 7 and chose option B of three the assistant listed; Vy then approved the assistant's draft of the text unchanged and gave the Figma link.
 - **Changed:** `brief.md` · commit 774aa4b (standing brief: Status line, the steps G1–G11, product owner decisions, the test payment page, the Fix these list); `docs/design/README.md` · commit 77c9711 (Figma prototype link); `brief.md` prompt entries · commits 9375553, c4e2736
 - **Rejected:** nothing
 - **Went wrong → caught by → told it:** nothing went wrong
