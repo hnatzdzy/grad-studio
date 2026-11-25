@@ -614,6 +614,21 @@ routes.push({
   },
 });
 
+// reminders.md: the customer's own reminders, earliest `sendAt` first. They are made by a
+// successful deposit (see payments above); the mock never sends an e-mail.
+routes.push({
+  method: 'GET',
+  path: '/api/reminders',
+  roles: ['customer'],
+  handler({ user }) {
+    const own = reminders
+      .filter((r) => r.customerId === user.id)
+      .sort((a, b) => a.sendAt.localeCompare(b.sendAt))
+      .map(({ customerId: _owner, ...reminder }) => reminder);
+    return { status: 200, body: { reminders: own } };
+  },
+});
+
 // --- Server ---
 
 function modeOf(url) {
