@@ -117,6 +117,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/{id}/result` | customer | [payments.md](payments.md) |
+| GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
 
 ## Resources
 
