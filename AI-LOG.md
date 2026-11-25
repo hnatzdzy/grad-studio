@@ -659,6 +659,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `npm run check` before each commit (passes). It sent the 15 examples of docs/api (README 2, auth 7, availability 6) in order to a freshly started mock with a temporary script outside the repo: all 15 matched. It tried the four modes (normal, slow, error, empty) on one path and some edge cases (broken JSON body, unknown path, unknown resource, two items clashing with each other). The code commits were made between 23:56 and 23:59 on 22/11; the brief.md entry was committed at 02:40 on 23/11 and this entry at 02:41, about 2 hours 40 minutes after the last code commit.
 - **Not checked yet:** the mock was not tried from a browser through the Vite proxy (no client yet); the script that sends the examples is not in the repo, so CI does not run it.
 
+### 13. Plan split and owner sync after the Jira assignment — 2026-11-25
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** two prompts, both in brief.md § PA#3 task prompts, 2026-11-25: "bạn chỉnh lại file kế hoạch giúp mình sao cho theo ý này …" (with Vy's Jira list) and "sửa README.md (dòng 45–60) còn bảng chủ tính năng có cột Review, F8 ở Hằng, F11 ở Yến. …". Both were committed to brief.md before the work.
+- **Changed:** `docs/team/KE-HOACH.md` · commit 2a2d614 (F8 screens and F11 to Vy, Review column dropped, contract/mock/screen dates, new section 8); `docs/api/README.md` · commit 79e22ae; `README.md` · commit bdd861e; `AGENTS.md` · commit 1d2a970; `brief.md` · commits c058481, f816fae
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the first two runs of the script that edits KE-HOACH.md failed (a shell syntax error from the heredoc, then a wrong script path) → the shell error and `git diff --stat` showing no change to the file → the assistant wrote the script as a file in its scratchpad and ran it again. The file was not changed by the failed runs.
+- **Checks:** assistant ran `npm run check` and Prettier after each edit (passes), and `grep` for the old dates and the word Review in KE-HOACH.md; it compared the new dates and owners with the Jira list Vy pasted. The Jira board itself and the Figma site were not opened by the assistant (the Figma page returned only its title). Vy has not yet read the diffs.
+- **Not checked yet:** the dates for contract-check (28/11), the review of docs/api (27/11) and the standing brief (27/11) are the assistant's choice, Jira has none; B5 keeps "before 25/11"; HARNESS.md section 1 has no row yet for the AGENTS.md change in 1d2a970; entry numbers 12 here and on origin/main will collide at the next merge.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
