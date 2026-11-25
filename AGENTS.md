@@ -125,7 +125,7 @@ Put new code where this layout says. Do not create new top-level folders. This r
 - **One commit per part**: contract, mock, screen, endpoint, test each in their own commit. The message is an English sentence saying what changed (`Add deposit endpoint to payments contract`), never `update` or `fix`.
 - Commit **before** each request to the assistant, so each of its changes is its own diff. Contract, then mock, each committed before the front-end code that uses them.
 - Before every commit: `npm run check` passes.
-- Open a pull request into `main`; another member reviews (see `docs/team/KE-HOACH.md` §2); CI must be green; merge with **a merge commit** (no squash, no rebase) so commit ids quoted in `AI-LOG.md` stay valid.
+- Open a pull request into `main`; another member reviews (whoever opens the pull request picks the reviewer; see `docs/team/KE-HOACH.md` §6); CI must be green; merge with **a merge commit** (no squash, no rebase) so commit ids quoted in `AI-LOG.md` stay valid.
 
 ## 8. AI-LOG.md
 
