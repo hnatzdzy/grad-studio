@@ -5,7 +5,7 @@ import NoAccess from '../pages/NoAccess.jsx';
 // Guards a screen. Signed out: go to sign-in with ?next=<this path>, and come back
 // after. Signed in with another role: the "no access" screen, never the screen itself.
 export default function RequireRole({ roles, children }) {
-  const { status, user, error, retry } = useAuth();
+  const { status, user, error, retry, byUser } = useAuth();
   const location = useLocation();
 
   if (status === 'checking') {
@@ -34,6 +34,7 @@ export default function RequireRole({ roles, children }) {
   }
 
   if (status === 'signedOut') {
+    if (byUser) return <Navigate to="/dang-nhap" replace />;
     const next = encodeURIComponent(location.pathname + location.search);
     return <Navigate to={`/dang-nhap?next=${next}`} replace />;
   }

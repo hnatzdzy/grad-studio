@@ -9,6 +9,9 @@ import { clearToken, getToken, setToken } from '../api/tokenStore.js';
 export const AuthContext = createContext(null);
 
 const SIGNED_OUT = { status: 'signedOut', user: null, error: null };
+// After the user presses Đăng xuất, a guarded screen must not send them to sign-in
+// with ?next=<that screen>: the next person to sign in may have another role.
+const SIGNED_OUT_BY_USER = { ...SIGNED_OUT, byUser: true };
 
 export function AuthProvider({ children }) {
   const [state, setState] = useState(() =>
@@ -47,7 +50,7 @@ export function AuthProvider({ children }) {
 
   const signOut = useCallback(() => {
     clearToken();
-    setState(SIGNED_OUT);
+    setState(SIGNED_OUT_BY_USER);
   }, []);
 
   const value = useMemo(
