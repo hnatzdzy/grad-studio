@@ -5,35 +5,40 @@
       "email": "linh@gradstudio.test",
       "password": "demo1234",
       "name": "Nguyễn Thùy Linh",
-      "role": "customer"
+      "role": "customer",
+      "createdAt": "2026-10-01T09:00:00+07:00"
     },
     {
       "id": "u-thao",
       "email": "thao@gradstudio.test",
       "password": "demo1234",
       "name": "Thảo",
-      "role": "admin"
+      "role": "admin",
+      "createdAt": "2026-10-01T09:05:00+07:00"
     },
     {
       "id": "u-mai",
       "email": "mai@gradstudio.test",
       "password": "demo1234",
       "name": "Mai",
-      "role": "staff"
+      "role": "staff",
+      "createdAt": "2026-10-01T09:10:00+07:00"
     },
     {
       "id": "u-tuan",
       "email": "tuan@gradstudio.test",
       "password": "demo1234",
       "name": "Tuấn",
-      "role": "staff"
+      "role": "staff",
+      "createdAt": "2026-10-01T09:15:00+07:00"
     },
     {
       "id": "u-superadmin",
       "email": "superadmin@gradstudio.test",
       "password": "demo1234",
       "name": "Quản trị hệ thống",
-      "role": "superadmin"
+      "role": "superadmin",
+      "createdAt": "2026-10-01T09:00:00+07:00"
     }
   ]
 }

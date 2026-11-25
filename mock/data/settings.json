@@ -1,0 +1,13 @@
+{
+  "openingHours": {
+    "weekday": {
+      "open": "08:00",
+      "close": "20:00"
+    },
+    "weekend": {
+      "open": "07:30",
+      "close": "20:00"
+    }
+  },
+  "reminderLeadHours": 24
+}

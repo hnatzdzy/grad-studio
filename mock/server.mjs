@@ -269,6 +269,138 @@ routes.push({
   },
 });
 
+// admin.md: Admin accounts and the system settings. Superadmin only.
+const adminAccount = ({ id, name, email, createdAt }) => ({
+  id,
+  name,
+  email,
+  role: 'admin',
+  createdAt,
+});
+
+routes.push({
+  method: 'GET',
+  path: '/api/admin/accounts',
+  roles: ['superadmin'],
+  handler() {
+    const accounts = (data.users?.users || [])
+      .filter((u) => u.role === 'admin')
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+      .map(adminAccount);
+    return { status: 200, body: { accounts } };
+  },
+});
+
+function accountFields(body) {
+  const fields = {};
+  const { name, email, password } = body;
+  if (typeof name !== 'string' || name.trim() === '') fields.name = 'Nhập tên.';
+  else if (name.length > 100) fields.name = 'Tên tối đa 100 ký tự.';
+  if (typeof email !== 'string' || email === '') fields.email = 'Nhập e-mail.';
+  else if (email.length > 254) fields.email = 'E-mail tối đa 254 ký tự.';
+  else if (!EMAIL_FORM.test(email)) fields.email = 'E-mail không đúng định dạng.';
+  else if ((data.users?.users || []).some((u) => u.email === email.toLowerCase())) {
+    fields.email = 'E-mail này đã được dùng.';
+  }
+  if (typeof password !== 'string' || password === '') fields.password = 'Nhập mật khẩu.';
+  else if (password.length < 8 || password.length > 100) {
+    fields.password = 'Mật khẩu phải từ 8 đến 100 ký tự.';
+  }
+  for (const key of Object.keys(body)) {
+    if (!['name', 'email', 'password'].includes(key)) fields[key] = UNKNOWN_FIELD;
+  }
+  return fields;
+}
+
+let nextAdminNumber = 2;
+
+routes.push({
+  method: 'POST',
+  path: '/api/admin/accounts',
+  roles: ['superadmin'],
+  handler({ body }) {
+    const input = isObject(body) ? body : {};
+    const fields = accountFields(input);
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+    const account = {
+      id: `u-admin-${nextAdminNumber++}`,
+      // Sign-in compares against the lower-cased e-mail, so it is stored that way.
+      email: input.email.toLowerCase(),
+      password: input.password,
+      name: input.name.trim(),
+      role: 'admin',
+      createdAt: vnParts(Date.now()).iso,
+    };
+    data.users.users.push(account);
+    return { status: 201, body: { account: adminAccount(account) } };
+  },
+});
+
+const HOUR_FORM = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+const DAY_PARTS = ['weekday', 'weekend'];
+
+function settingsFields(body) {
+  const fields = {};
+  for (const key of Object.keys(body)) {
+    if (key !== 'openingHours' && key !== 'reminderLeadHours') fields[key] = UNKNOWN_FIELD;
+  }
+  const hours = body.openingHours;
+  if (!isObject(hours)) {
+    fields.openingHours = 'Nhập giờ mở cửa.';
+  } else {
+    for (const key of Object.keys(hours)) {
+      if (!DAY_PARTS.includes(key)) fields[`openingHours.${key}`] = UNKNOWN_FIELD;
+    }
+    for (const part of DAY_PARTS) {
+      const day = isObject(hours[part]) ? hours[part] : {};
+      const where = `openingHours.${part}`;
+      for (const key of Object.keys(day)) {
+        if (key !== 'open' && key !== 'close') fields[`${where}.${key}`] = UNKNOWN_FIELD;
+      }
+      const openOk = typeof day.open === 'string' && HOUR_FORM.test(day.open);
+      const closeOk = typeof day.close === 'string' && HOUR_FORM.test(day.close);
+      if (!openOk) fields[`${where}.open`] = 'Giờ không đúng định dạng.';
+      if (!closeOk) fields[`${where}.close`] = 'Giờ không đúng định dạng.';
+      // "HH:MM" strings of the same length compare in time order.
+      else if (openOk && day.close <= day.open) {
+        fields[`${where}.close`] = 'Giờ đóng cửa phải sau giờ mở cửa.';
+      }
+    }
+  }
+  const lead = body.reminderLeadHours;
+  if (!Number.isInteger(lead) || lead < 1 || lead > 168) {
+    fields.reminderLeadHours = 'Số giờ nhắc trước phải là số nguyên từ 1 đến 168.';
+  }
+  return fields;
+}
+
+routes.push({
+  method: 'GET',
+  path: '/api/admin/settings',
+  roles: ['superadmin'],
+  handler: () => ({ status: 200, body: { settings: data.settings } }),
+});
+
+routes.push({
+  method: 'PUT',
+  path: '/api/admin/settings',
+  roles: ['superadmin'],
+  handler({ body }) {
+    const input = isObject(body) ? body : {};
+    const fields = settingsFields(input);
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+    const { weekday, weekend } = input.openingHours;
+    data.settings = {
+      openingHours: {
+        weekday: { open: weekday.open, close: weekday.close },
+        weekend: { open: weekend.open, close: weekend.close },
+      },
+      reminderLeadHours: input.reminderLeadHours,
+    };
+    return { status: 200, body: { settings: data.settings } };
+  },
+});
+
 // --- Server ---
 
 function modeOf(url) {
