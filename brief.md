@@ -247,3 +247,10 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The 
 > Mình chọn cách thêm danh sách G1–G11 ngắn, các quyết định PO, mục "Fix these" và ghi chú trang thanh toán thử, khoảng 15 dòng, rồi mới chốt.
 > Đây là link figma prototype của dự án: https://zebra-snail-31177136.figma.site
 > Dán nó vào làm tin nhắn đầu của phiên làm việc React rồi mới giao việc dựng khung client/
+
+Vy then approved the assistant's draft of the final text without changing it, and gave the Figma link, verbatim. The pasted draft is the assistant's own text from its previous reply:
+
+> mình xin chốt lại
+>
+> Link Figma: https://zebra-snail-31177136.figma.site .
+> đúng link rồi nhé, bạn chỉ cần dán vào
