@@ -304,3 +304,16 @@ Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The th
 > Tạo lại client/package-lock.json cho đủ các gói phụ đó. Không thêm hay đổi gói nào trong package.json.
 > Kiểm tra bằng npm ci với npm 10 (bản CI dùng với Node 22), rồi vite build.
 > Commit riêng, tên kiểu "Regenerate the client lock file so npm ci works on Linux", rồi push. CI sẽ chạy lại và phải xanh mới merge được.
+
+### 2026-11-25 · Vy · mock for admin, payments and reminders
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim.
+
+> Việc cần làm: viết mock cho admin, payments và reminders.
+> Đọc trước: docs/api/admin.md, payments.md, reminders.md, mock/server.mjs.
+> Làm theo thứ tự, mỗi phần một commit:
+> 1. Mock cho admin (accounts, settings)
+> 2. Mock cho payments (tạo, xem, gửi kết quả)
+> 3. Mock cho reminders
+> Kiểm tra: gửi từng ví dụ trong contract vào mock và so sánh, thử cả 4 chế độ, npm run check.
+> Không làm: mock của bookings-customer, không thêm gói npm.
