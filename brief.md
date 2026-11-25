@@ -214,3 +214,12 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim (the 
 > Nộp PA#3 — Vy — 1/12
 >
 > à sửa cái bảng tính năng ai sỡ hữu tính năng nào luôn nhen, bỏ cột review đi, rùi check lại đúng với kế hoạch đã giao trên jira chưa nhé. Nào có commit thì nhớ ghi brief lại nhé, xong coe r ai-log
+
+### 2026-11-25 · Vy · sync README.md, docs/api/README.md and AGENTS.md with the new plan
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. Vy pasted the assistant's own list of the three stale places from its previous reply and added the words after it; the screenshot Vy attached shows the F7 e-mail reminder row of the README owner table. The same message also asked a question about F7 and about the AI-LOG wording; those are answered in chat and are not tasks:
+
+> sửa README.md (dòng 45–60) còn bảng chủ tính năng có cột Review, F8 ở Hằng, F11 ở Yến.
+> docs/api/README.md dòng 124 còn admin.md ghi Yến.
+> AGENTS.md §7 vẫn ghi "another member reviews (see KE-HOACH.md §2)", mà §2 giờ không còn cột Review. cho phù hợp kế hoạch
+> mình muốn hỏi F7 là chức năng bắt buộc có trong rubic à hay là tính năng thêm của mình
