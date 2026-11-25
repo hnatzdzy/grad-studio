@@ -35,30 +35,31 @@ npm run seed && npm start   # Express on :3001, same contract
 
 ## Who does what
 
-The plan and the owners are in [docs/team/KE-HOACH.md](docs/team/KE-HOACH.md) (Vietnamese). It is the source of truth; the table below is a copy as of 22/11, and if they disagree, KE-HOACH.md wins. To find your own work:
+The plan and the owners are in [docs/team/KE-HOACH.md](docs/team/KE-HOACH.md) (Vietnamese). It is the source of truth; the table below is a copy as of 25/11, and if they disagree, KE-HOACH.md wins. To find your own work:
 
-1. Open [KE-HOACH.md §2](docs/team/KE-HOACH.md#2-ai-sở-hữu-tính-năng-nào) and find your name in the **Owner** column: those features are yours end to end (contract, mock, screen, and later endpoint and tests). Your name in the **Review** column means you review that feature's pull request.
+1. Open [KE-HOACH.md §2](docs/team/KE-HOACH.md#2-ai-sở-hữu-tính-năng-nào) and find your name in the **Owner** column: those features are yours end to end (contract, mock, screen, and later endpoint and tests). Whoever opens a pull request picks another member to review it.
 2. Open [§3](docs/team/KE-HOACH.md#3-các-sprint) and read the checklist under your name for the current sprint, with its dates.
 3. Open the [Resources table in docs/api/README.md](docs/api/README.md#resources): it names the owner of each contract file, so nobody edits a file that is not theirs.
 4. When a feature is done, add your entry to [AI-LOG.md](AI-LOG.md) the same day and fill in your part of [FRONTEND.md](FRONTEND.md).
 
-| Feature | Owner | Review |
-| --- | --- | --- |
-| F1 Home and catalogue | Hằng | Yến |
-| F2 Sign-in and roles | Vy | Hằng |
-| F3 Ask the studio (customer) | Hằng | Vy |
-| F4 Conversations (Admin) | Yến | Hằng |
-| F5 Clash check: function and suggestions | Vy | Yến |
-| F5 Clash check: Admin screen | Yến | Vy |
-| F6 Agree or decline the time (customer) | Hằng | Yến |
-| F6 Create booking (Admin) | Yến | Hằng |
-| F7 My bookings and deposit | Vy | Hằng |
-| F7 Reminder e-mails (PA#4) | Yến | Vy |
-| F8 Staff jobs and previews | Hằng | Yến |
-| F9 Choose photos, pay 70%, Nhận ảnh | Hằng | Vy |
-| F10 Manage bookings | Yến | Vy |
-| F11 Superadmin | Yến | Vy |
-| Back-end base (PA#4), harness | Vy | everyone |
+| Feature | Owner |
+| --- | --- |
+| F1 Home and catalogue | Hằng |
+| F2 Sign-in and roles | Vy |
+| F3 Ask the studio (customer) | Hằng |
+| F4 Conversations (Admin) | Yến |
+| F5 Clash check: function and suggestions | Vy |
+| F5 Clash check: Admin screen | Yến |
+| F6 Agree or decline the time (customer) | Hằng |
+| F6 Create booking (Admin) | Yến |
+| F7 My bookings and deposit | Vy |
+| F7 Reminder e-mails (PA#4) | Yến |
+| F8 Staff jobs and previews: contract, mock, endpoint | Hằng |
+| F8 Staff jobs and previews: screens | Vy |
+| F9 Choose photos, pay 70%, Nhận ảnh | Hằng |
+| F10 Manage bookings | Yến |
+| F11 Superadmin | Vy |
+| Back-end base (PA#4), harness | Vy |
 
 The scored features F1–F11 are described in [docs/team/YEU-CAU.md](docs/team/YEU-CAU.md). The rules for every change (branch name, one commit per part, `npm run check`, pull request with another member's review, merge commit) are in [AGENTS.md §7](AGENTS.md#7-git).
 
