@@ -8,11 +8,35 @@ This file holds the prompts we gave our assistants, **in the order we gave them*
 
 ## PA#3 — standing brief (paste before the first line of React code)
 
-> Status: draft written 2026-11-18. Finalise and paste into the assistant before the first React commit (sprint 1), then record the date here.
+> Status: final text of 2026-11-25. The dates when it was read by a teammate and when it was pasted into the assistant are added below as they happen.
 
 You are helping a three-person team build the front end of GradStudio for PA#3. Read `AGENTS.md` first; everything in it applies.
 
 **What to build.** The whole main flow G1–G11 for four roles, as a React app made with Vite in `client/`, with `react-router`. Every screen's data comes from the API described in `docs/api/`, served during PA#3 by `mock/server.mjs` on port 3001 (`PORT`; Vite forwards `/api` to it in both `server.proxy` and `preview.proxy`). In PA#4 the same contract will be served by Express on the same port, so the front end must not depend on anything mock-specific.
+
+**The steps.** The lecturer's G1–G11; the routes are in `FRONTEND.md` §4 and the frames in Figma.
+
+- G1 Visitor: home and catalogue (services, packages and prices, extras, sample photos, reviews), no sign-in.
+- G2 Everyone: sign in with a demo account, land on the home of the role, sign out.
+- G3 Customer: chat with the studio or send a booking request (shoot type, preferred date and time, extras); it appears in the conversation.
+- G4 Admin: conversation list with status (`Chưa trả lời`, `Đang tư vấn`, `Đã chốt lịch`, `Hoàn thành`); open one and reply.
+- G5 Admin: clash check with the reason in words and a free time; propose a time in the chat.
+- G6 Customer agrees or declines in the chat. `Tạo booking` stays disabled, with the reason on screen, until the customer agrees; then the Admin creates the booking in `Chờ cọc 30%`.
+- G7 Customer: `Lịch chụp của tôi`; pay the 30% deposit on the test payment page (success → `Đã đặt lịch`, failure → still `Chờ cọc 30%` with a message); reminders listed with their e-mail status.
+- G8 Staff: assigned work, update the job status, add preview photos.
+- G9 Customer: choose photos (at most 30), pay the remaining 70%, press `Nhận ảnh` once the final file link is there → `Hoàn thành`.
+- G10 Admin: bookings with payment status; change or cancel with the clash check; add the final file link.
+- G11 Superadmin: list and create Admin accounts; settings (opening hours, reminder hours).
+
+**Product owner decisions** (`docs/team/PO-DECISIONS.md`):
+
+- Only the Admin cancels a booking (from `Chờ cọc 30%` or `Đã đặt lịch`), status `Đã hủy`; the customer has no cancel button.
+- Job statuses: `Chưa bắt đầu`, `Đang làm`, `Hoàn thành`. A failed payment keeps the booking status and the customer may retry without limit. The photo choice can change until the 70% is paid.
+- Extras have no separate price; the price is the package price. Costumes are not checked for clashes, only people and rooms. No registration, forgotten-password or profile screen; chat is requests (send, then reload or poll), not real-time.
+
+**The test payment page.** Route `/thanh-toan-thu/<payment id>`, labelled plainly "Thanh toán thử", with a **Thành công** and a **Thất bại** button; no "Mô phỏng" or other demo wording. It exists after G7: opened before, it shows a message. The amount comes from the API (`POST /api/payments`, then `POST /api/payments/{id}/result`).
+
+**Fix these** (the lecturer's list): no demo controls; no action that leads nowhere (a button is disabled only where the flow disables it, with the reason on screen); no photos of real people; the chat box never covers the page at 360 px; form and calendar labels are never cut off; no early promise to hold a slot (a booking in `Chờ cọc 30%` holds nothing); the exact status names; one story, GS-1024, on every screen.
 
 **Screens.** Our Figma frames (link in `docs/design/README.md`) at 360, 768 and 1280 px are the design. Layout and wording may differ from the lecturer's three screens; behaviour may not differ from the brief.
 
