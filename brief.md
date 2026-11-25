@@ -239,3 +239,11 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The 
 > Luồng thanh toán thử: Sau khi đồng ý booking, màn hình hiển thị số tiền thanh toán thì khách bấm trả cọc thì gọi POST /api/payments, server tự tính số tiền (R3: 540.000đ cho GS-1024) và trả về đường dẫn tới trang thanh toán thử. Trang đó có hai nút Thành công và Thất bại, gọi tiếp một endpoint để chốt kết quả. Thành công thì booking thành Đã đặt lịch sau khi kiểm tra lại tài nguyên; thất bại thì giữ Chờ cọc 30%, cho thử lại không giới hạn (quyết định PO).
 > Ví dụ phải chạy đúng khi mock mới khởi động, thứ tự chữ cái. Nếu cần endpoint hay trường ngoài phạm vi, hoặc bookings-admin.md chưa có mà ví dụ cần, thì dừng lại hỏi. Cuối cùng liệt kê file đã đổi.
 > Với cho mình hỏi, ở phần này mình chỉ làm mô phỏng và để giao diện có dòng mô phỏng luôn hay nên làm việc thanh toán thật từ bây giờ
+
+### 2026-11-25 · Vy · finalise the standing brief
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The first sentence answers the assistant's options A, B and C from its previous reply:
+
+> Mình chọn cách thêm danh sách G1–G11 ngắn, các quyết định PO, mục "Fix these" và ghi chú trang thanh toán thử, khoảng 15 dòng, rồi mới chốt.
+> Đây là link figma prototype của dự án: https://zebra-snail-31177136.figma.site
+> Dán nó vào làm tin nhắn đầu của phiên làm việc React rồi mới giao việc dựng khung client/
