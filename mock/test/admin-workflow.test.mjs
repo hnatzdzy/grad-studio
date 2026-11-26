@@ -200,6 +200,26 @@ test('a slot taken during payment keeps the deposit for a new time on the same b
   );
 });
 
+test('an abandoned deposit attempt does not lock the booking once another attempt pays', async (t) => {
+  const { call } = await startMock(t);
+  const { booking } = await call('POST', bookingPath, createBody('conv-linh-1024'), 'thao', 201);
+  const body = { bookingCode: booking.code, type: 'deposit' };
+  // Linh leaves the first test payment page without an outcome, then pays with a new attempt.
+  const { payment: abandoned } = await call('POST', '/payments', body, 'linh', 201);
+  const { payment: second } = await call('POST', '/payments', body, 'linh', 201);
+  await call('POST', '/payments/' + second.id + '/result', { outcome: 'success' }, 'linh');
+  const path = bookingPath + '/' + booking.code;
+  const booked = (await call('GET', path)).booking;
+  assert.equal(booked.status, 'Đã đặt lịch');
+  assert.equal(booked.payments.find((p) => p.id === abandoned.id).status, 'Chờ thanh toán');
+  const { booking: moved } = await call('PATCH', path + '/schedule', {
+    items: changeDay(booking.items, '2026-10-25'),
+  });
+  assert.equal(moved.status, 'Đã đặt lịch');
+  const { booking: cancelled } = await call('POST', path + '/cancel', undefined);
+  assert.equal(cancelled.status, 'Đã hủy');
+});
+
 // These states have no staff, gateway-expiry or mail-worker endpoint on main yet.
 test('a stored payment deadline controls both writes and an expired attempt releases the lock', () => {
   const code = 'GS-1021',
