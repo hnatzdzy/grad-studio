@@ -390,3 +390,11 @@ Verbatim prompt:
 > Tôi muốn Thảo là người tạo GS-1024. Khi khởi động mock mới để chạy bộ ví dụ contract, chuẩn bị hội thoại Linh đã đồng ý giờ nhưng chưa có booking GS-1024. Ví dụ trong `bookings-admin.md` sẽ tạo booking đúng một lần, rồi các ví dụ thanh toán của Vy dùng chính booking vừa tạo. Chạy cả bộ ví dụ theo thứ tự trên cùng một mock để kiểm tra giúp tôi.
 >
 > Còn khi demo trên giao diện, tôi muốn đi được từ lúc Linh chưa đồng ý để thấy nút Tạo booking chỉ mở sau khi Linh chốt giờ trong chat. Phần trao đổi với Hằng tôi đã lo. Nếu repo đã có tên trường hoặc mã hội thoại phía khách thì dùng lại. Nếu chưa có, chọn một mã dễ đọc, ghi vào contract và gửi tôi tên chính xác để tôi báo Hằng.
+
+### 2026-11-26 · Yến · hold implementation for review
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). This instruction pauses implementation of the preceding request; only reading and recording are authorized until Yến asks to proceed.
+
+Verbatim prompt:
+
+> khoan làm, đọc ghi lại thôi, tôi xem đã rồi làm
