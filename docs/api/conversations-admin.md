@@ -56,7 +56,7 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "conversations": [{ "conversationId": "conv-first-reply", "status": "Chưa trả lời", "currentProposal": null, "bookingCode": null, … }, …] }
+{ "conversations": [{ "conversationId": "conv-first-reply", "status": "Chưa trả lời", "currentProposal": null, "bookingCode": null, … }, {…}, …] }
 ```
 
 ## GET /api/admin/conversations/{conversationId}
@@ -242,6 +242,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-26: The list example checks the first unanswered thread and allows other summaries to carry a proposal object. Detail examples check the accepted, pending and declined proposals.
 
 - 2026-11-26: Aligned both demo threads, customer routing, catalogue-backed offers, opening-hours checks and replacement after agreement with PO 16–18 and 22–24.
 
