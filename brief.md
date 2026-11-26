@@ -594,3 +594,15 @@ Tool: OpenAI Codex, gpt-6.2-astra. Branch: `yen/admin-api`.
 > AI-LOG và PR. Sau khi merge main vào nhánh, tìm đúng sáu tiêu đề 23–28 thuộc nhánh Yến chưa merge, đổi riêng dòng tiêu đề sang dạng “### YYYY-MM-DD — tên — việc”. Giữ nội dung các entry và các tiêu đề đã vào main. Entry mới cũng dùng dạng ngày, tên, việc. Trong WG-14-CHO-DUYET.md, ghi rõ các điểm Vy đã chốt và những phần còn phụ thuộc; thay tham chiếu “entry 28” bằng ngày và tên việc. Kiểm mô tả PR #9 và sửa tham chiếu đó nếu có. Push thay đổi trên yen/admin-api để cập nhật đúng PR #9.
 > \
 > Khi xong, cập nhật ngữ cảnh làm việc của phiên này theo bản đã sửa và xác nhận lại với tôi bằng ba phần: bạn hiểu luồng GS-1024 thế nào; bạn đã sửa ở file, commit nào và kiểm tra được gì; còn chờ Vy hoặc Hằng ở điểm nào. Nhớ phân biệt ví dụ lỗi do chưa có handler WG-15 với lỗi contract thực sự. Dừng sau bản xác nhận để tôi đọc. Chỉ khi tôi yêu cầu mới bắt đầu viết mock.
+
+### 2026-11-26 — Yến — Implement the WG-15 admin mock
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
+
+> Tôi đã đọc phần bạn xác nhận, ok rồi. Tôi đồng ý với luồng GS-1024 và hai contract trên PR #9. Giờ bắt đầu **WG-15**, làm mock trên nhánh `yen/admin-api` theo bản contract vừa sửa. Ghi prompt này vào `brief.md` trước khi triển khai và ghi `AI-LOG.md` theo rule mới của nhóm.
+>
+> Ưu tiên kiểm tra luồng từ đầu trên một mock mới. `conv-linh-pending` phải bị từ chối tạo booking vì khách chưa đồng ý. `conv-linh-1024` đã đồng ý nhưng lúc khởi động chưa có booking. Thảo tạo ra GS-1024 đúng một lần, gọi lại thì nhận `409`. Các ví dụ thanh toán và nhắc lịch chạy sau phải dùng chính booking vừa tạo. Nhớ xử lý dữ liệu seed cũ để việc GS-1024 có sẵn không làm ca kiểm qua nhầm.
+>
+> Làm các handler booking và hội thoại đúng theo contract hiện tại. Những phần còn chờ Vy hoặc Hằng thì kiểm tra lại trên repo trước khi dùng. Với mã gói, tạm theo `pkg-tot-nghiep-premium` như hai contract đang ghi. Nếu một hành vi chưa thể làm đúng vì thiếu dữ liệu đã chốt, ghi cụ thể hành vi nào còn vướng và tiếp tục các phần độc lập. Riêng ca khóa đổi/hủy khi đang thanh toán cần để ý `expiresAt` bên Vy.
+>
+> Xong thì chạy `npm run check`, chạy toàn bộ `contract-check` trên mock mới và thử bốn chế độ mock. Báo lại số ví dụ đạt, luồng tạo → trả cọc đã chạy được đến đâu và còn chờ ai. Push các commit mock lên **PR #9**, để Vy duyệt và merge. Dừng ở WG-15; phần React tôi sẽ giao sau.
