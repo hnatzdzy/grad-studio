@@ -43,8 +43,18 @@ export const paid = (booking, type) =>
   bookingPayments(booking).some((p) => p.type === type && p.status === 'Đã thanh toán');
 export const depositOf = (price) => Math.round((price * 3) / 10000) * 1000;
 
+// An attempt can still settle only while its part is unpaid and the booking is at that step,
+// the same condition the payment-result handler in server.mjs applies. An abandoned attempt
+// whose part another attempt has paid can never settle, so it must not lock the booking.
+const canSettle = (booking, p) =>
+  p.type === 'deposit'
+    ? booking.status === WAITING && !paid(booking, 'deposit')
+    : booking.status === BOOKED && !paid(booking, 'remaining');
+
 function paymentLock(booking, action) {
-  const attempts = bookingPayments(booking).filter((p) => p.status === 'Chờ thanh toán');
+  const attempts = bookingPayments(booking).filter(
+    (p) => p.status === 'Chờ thanh toán' && canSettle(booking, p),
+  );
   if (!attempts.length) return null;
   const deadlines = attempts.map(deadline);
   if (deadlines.some((t) => !Number.isFinite(t))) {
