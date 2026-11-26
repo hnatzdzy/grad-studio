@@ -317,3 +317,23 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim.
 > 3. Mock cho reminders
 > Kiểm tra: gửi từng ví dụ trong contract vào mock và so sánh, thử cả 4 chế độ, npm run check.
 > Không làm: mock của bookings-customer, không thêm gói npm.
+
+### 2026-11-26 · Vy · record the five PO answers in PO-DECISIONS.md
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The earlier questions and drafts of these answers were a question-and-answer talk and are not recorded here; Vy then changed the wording a little and posted this text. Vy pasted the links below the text; they are the question and Vy's reply in the course group.
+
+> Bạn giúp mình commit file PO-DECISIONS.md nhen.
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28852226657809465&reply_comment_id=28852825087749622: link trả lời
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28852226657809465: link câu hỏi
+> nội dung trả lời của mình có 1 xíu thay đổi so với bạn
+>
+> 1. [G8, G9 · Khách · Trả 70%]
+> Điều kiện "sau buổi chụp" xác định bằng trạng thái việc, không bằng đồng hồ. Khách chỉ trả 70% khi nhân viên đã cập nhật việc chụp ảnh của booking là Hoàn thành và khách đã lưu danh sách ảnh chọn. Khi chưa đủ điều kiện, nút trả 70% bị khóa và có chữ nói lý do.
+> 2. [G10, G4 · Admin · Hủy booking]
+> Hội thoại giữ nguyên Đã chốt lịch, không thêm trạng thái hội thoại mới. Booking hiển thị Đã hủy. Một hội thoại chỉ gắn một booking, nên khách muốn đặt lại thì gửi yêu cầu mới (xem câu 5).
+> 3. [G6 · Khách · Từ chối giờ đề xuất]
+> Hội thoại giữ Đang tư vấn. Admin được đề xuất giờ khác trong cùng hội thoại, không giới hạn số lần. Nút Tạo booking vẫn khóa cho đến khi khách đồng ý giờ, lúc đó hội thoại mới sang Đã chốt lịch.
+> 4. [G1, G9 · Gói dịch vụ]
+> Brief chỉ cố định Gói Tốt nghiệp Premium (GS-1024: 2 giờ, 30 ảnh chỉnh, 1.800.000đ). Các gói còn lại nhóm tự đặt, miễn mỗi gói có tên, thời lượng, số ảnh chỉnh và giá, và mỗi dịch vụ có ít nhất một gói. Giá "từ …đ" là giá thấp nhất của dịch vụ. Với Kỷ yếu lớp (từ 350.000đ/người), brief không quy định cách tính. Nhóm có thể tính giá booking bằng đơn giá mỗi người nhân số người, hoặc theo gói cố định. Dù tính cách nào, giá và cọc 30% phải do máy chủ tính (R3), và số ảnh khách được chọn là số ảnh chỉnh của gói (R5).
+> 5. [G3 · Khách · Hỏi hoặc gửi yêu cầu]
+> Nối vào hội thoại gần nhất của khách nếu hội thoại đó chưa Hoàn thành và chưa có booking, kể cả khi tin mới là một yêu cầu đặt lịch khác. Nếu hội thoại đó đã có booking (Đã chốt lịch) thì một yêu cầu đặt lịch mới mở hội thoại mới. Một câu hỏi thường (ví dụ nhắn xin hủy, theo câu trả lời 3 của bài trả lời trước) vẫn nối vào hội thoại cũ. Hội thoại đã Hoàn thành thì tin mới luôn mở hội thoại mới. Một hội thoại chỉ gắn một booking.
