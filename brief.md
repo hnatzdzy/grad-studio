@@ -414,3 +414,17 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
 > Tiếp tục trên nhánh API. Viết docs/api/conversations-admin.md cho những việc Thảo thực sự làm trên A1: xem danh sách, mở một hội thoại, trả lời và gửi đề xuất giờ. Tôi muốn nhìn vào response là biết Linh đang cân nhắc, đã từ chối hay đã đồng ý với đề xuất hiện tại, và hội thoại đã có booking hay chưa.
 >
 > Dùng đúng bốn trạng thái hội thoại trong quyết định PO. Lần đầu Thảo trả lời thì sang Đang tư vấn. Linh từ chối thì Thảo vẫn đề xuất giờ khác được. Thao tác đồng ý hoặc từ chối do phía khách của Hằng thực hiện. Viết rõ dữ liệu mà hai phía cùng đọc và ghi mã hội thoại mẫu ở chỗ dễ tìm. Cập nhật bảng endpoint, kiểm thứ tự ví dụ trên mock mới và commit riêng contract này.
+
+### 2026-11-26 · Yến · review the WG-14 contracts before the mock
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Official review turn; recorded before the review starts. Review only: no contract or mock is changed in this turn.
+
+> Bạn đã biết proposal GradStudio và prototype trên Figma rồi. Giờ tôi muốn nhờ bạn review phần tôi vừa làm trong repo gradstudio-team.
+>
+> Trước hết, đọc AGENTS.md và docs/team/HUONG-DAN.md để nắm quy tắc làm việc. Đây là lượt review chính thức. Kiểm tra đúng nhánh tôi đang làm, rồi ghi nguyên văn yêu cầu này vào brief.md theo cách nhóm quy định trước khi bắt đầu review.
+>
+> Tôi là Yến. Đọc docs/team/KE-HOACH.md để hiểu phần tôi được giao và chú ý bản phân công cập nhật ngày 25/11. Tôi vừa làm xong phần viết contract cho ticket WG-14, gồm docs/api/bookings-admin.md và docs/api/conversations-admin.md. Bước tiếp theo của tôi là viết mock cho hai contract này ở WG-15.
+>
+> Bạn xem diff của nhánh, đọc hai file tôi vừa viết rồi đối chiếu với yêu cầu PA#3, các quyết định của PO và những contract đã có trong repo. Review giúp tôi xem phần vừa làm đã đáp ứng ticket chưa, có chỗ nào thiếu, chưa rõ hoặc chưa khớp với phần của các bạn khác không. Nếu có vấn đề thì chỉ giúp tôi chỗ nào, vì sao cần sửa. Cuối cùng, cho tôi biết tôi có thể chuyển sang làm mock chưa.
+>
+> Lượt này bạn chỉ review, để tôi đọc nhận xét rồi quyết định sửa sau. Khi xong, ghi lại lượt review vào AI-LOG.md trên cùng nhánh theo rule của nhóm, ghi đúng những gì bạn thực sự đã đọc và kiểm tra.
