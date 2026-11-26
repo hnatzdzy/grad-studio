@@ -398,3 +398,11 @@ Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific mode
 Verbatim prompt:
 
 > khoan làm, đọc ghi lại thôi, tôi xem đã rồi làm
+
+### 2026-11-26 · Yến · specify the admin booking contract
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
+
+> Giờ làm contract booking phía Admin trước vì Vy còn dựa vào đó để viết phía khách. Tiếp tục trên nhánh yen/admin-api đã mở ở đầu phiên. Trong docs/api/bookings-admin.md, mô tả cách Thảo tạo booking từ hội thoại đã chốt, xem danh sách và chi tiết, đổi giờ, hủy và gắn link file cuối. Cho tôi thấy màn A2/A3 sẽ đọc trạng thái booking và trạng thái từng khoản thanh toán từ trường nào. Theo đúng tên và quy ước đang có trong payments.md.
+>
+> Mỗi endpoint cần có quyền gọi, trường gửi lên, dữ liệu trả về, các lỗi và cặp ví dụ HTTP. Nhớ đăng ký vào docs/api/README.md và có mục Changes. Lấy GS-1024 làm ví dụ tạo thành công. Cho thêm ca chưa đồng ý, tạo lần hai và đổi sang giờ bị trùng. Dùng booking khác cho ví dụ hủy hoặc đổi giờ nếu thao tác đó làm hỏng ví dụ thanh toán chạy phía sau. Kiểm tra diff, chạy gate rồi commit riêng phần contract. Đưa tôi commit để Vy có thể xem trước.
