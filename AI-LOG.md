@@ -930,6 +930,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Listed the local export root and matched its page and style paths with `rg --files`. Ran `git diff --cached --check` and `npm run check`. Yến supplied the export. Repeating the download with a second team member's Figma account is pending.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Publish the design README separately
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.2-astra).
+- **Request:** [Verbatim prompts](brief.md#2026-11-27--yến--publish-the-design-readme-separately), `feef5ba`.
+- **Changed:** [PR #13](https://github.com/NhatVy177/grad-studio/pull/13) published only `docs/design/README.md` from `83f97e4` to `main` via merge commit `f30b11d`. The brief and log are on the A1 branch.
+- **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
+- **Rejected:** None.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
