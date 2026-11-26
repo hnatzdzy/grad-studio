@@ -612,3 +612,19 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
 Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
 
 > Làm tiếp
+
+### 2026-11-27 — Yến — Review the WG-15 admin mock before Vy's merge
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Official review turn, recorded before the review. Code, seed and contracts stay unchanged in this turn.
+
+> Tôi vừa làm xong WG-15, phần mock API cho hội thoại và booking phía Admin của GradStudio. Tôi muốn bạn review độc lập trước khi tôi bàn giao cho Vy duyệt PR #9.
+>
+> Trước tiên, đọc AGENTS.md, docs/team/HUONG-DAN.md và phần phân công mới nhất trong docs/team/KE-HOACH.md để hiểu rule của repo và phạm vi của tôi. Kiểm tra đúng nhánh yen/admin-api và xem working tree. Đây là lượt review chính thức: ghi nguyên văn prompt này vào mục PA#3 của brief.md trên nhánh đó trước khi review. Chạy npm run check trước mỗi commit và chỉ stage file thuộc lượt của bạn.
+>
+> Đọc hai contract docs/api/bookings-admin.md, docs/api/conversations-admin.md và các quyết định của Vy trong docs/team/WG-14-CHO-DUYET.md. Sau đó xem diff phần mock tôi vừa làm. Tôi muốn biết mock có thực sự xử lý đúng contract và đúng nghiệp vụ không, nhất là những thao tác làm thay đổi dữ liệu hoặc liên quan đến phần của Vy và Hằng.
+>
+> Hãy tự chạy toàn bộ contract-check trên một mock mới. Sau đó khởi động lại mock và đi thử luồng GS-1024 qua API: kiểm tra hội thoại chưa đồng ý, tạo booking từ hội thoại đã đồng ý, thử tạo lần hai rồi trả cọc. Tôi muốn chắc chắn phần thanh toán dùng chính booking Thảo vừa tạo. Với các thao tác đổi giờ, hủy và gắn link cuối, bạn tự chọn những ca dễ sai từ contract để thử. Khi API từ chối, kiểm tra cả dữ liệu sau đó. Thử thêm các chế độ slow, error, empty và quyền truy cập bằng tài khoản khác vai trò.
+>
+> Giữ nguyên code, seed và contract trong lượt review để tôi đọc nhận xét trước. Nếu phát hiện lỗi, ghi file hoặc handler liên quan, cách tái hiện, kết quả mong đợi và kết quả thực tế. Phân biệt lỗi thuộc WG-15 với phần còn chờ contract của Vy hoặc Hằng. Cuối cùng trả lời thẳng giúp tôi: WG-15 đã sẵn sàng để Vy duyệt merge chưa?
+>
+> Xong việc, ghi kết quả thật vào AI-LOG.md trong ngày trên cùng nhánh. Theo mẫu mới, tiêu đề dùng ngày, tên người và tên việc, không đánh số. Dẫn tới prompt trong brief, ghi đúng lệnh đã chạy, số ca đạt hoặc lỗi và phần chưa kiểm được. Báo tôi vị trí hai mục vừa ghi và kết luận review. Để Vy duyệt merge; phần React tôi sẽ giao sau.
