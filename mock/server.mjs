@@ -1,39 +1,35 @@
 // GradStudio mock API for PA#3. Node built-in modules only (AGENTS.md §2).
 // Every endpoint here is written in docs/api/ first; the examples there are the spec.
 import http from 'node:http';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {
+  apiError,
+  data,
+  isObject,
+  validationFailed,
+  UNKNOWN_FIELD,
+  checkFields,
+  instantOf,
+  vnParts,
+  findClashes,
+} from './schedule.mjs';
+import { conversationRoutes } from './conversations-admin.mjs';
+import {
+  bookingRoutes,
+  confirmBooking,
+  payments,
+  reminders,
+  depositOf,
+  paid,
+  bookingPayments,
+} from './bookings-admin.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const PORT = Number(process.env.PORT) || 3001;
+const PORT = process.env.PORT === '0' ? 0 : Number(process.env.PORT) || 3001;
 const MODES = ['normal', 'slow', 'error', 'empty'];
 const DELAY_MS = { normal: 150, slow: 2000, error: 150, empty: 150 };
 const MAX_BODY_BYTES = 1_000_000;
 const defaultMode = MODES.includes(process.env.MOCK_MODE) ? process.env.MOCK_MODE : 'normal';
 
-// mock/data/*.json, read once at start from the folder next to this file.
-// The mock keeps every change in memory, so a restart starts over.
-function loadData() {
-  const dir = path.join(here, 'data');
-  const data = {};
-  if (!fs.existsSync(dir)) return data;
-  for (const file of fs.readdirSync(dir)) {
-    if (!file.endsWith('.json')) continue;
-    data[path.basename(file, '.json')] = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-  }
-  return data;
-}
-
-const data = loadData();
-
 // --- Answers ---
-
-function apiError(status, code, message, details) {
-  const error = { code, message };
-  if (details) error.details = details;
-  return { status, body: { error } };
-}
 
 const unauthenticated = () => apiError(401, 'UNAUTHENTICATED', 'Bạn cần đăng nhập.');
 const forbidden = () => apiError(403, 'FORBIDDEN', 'Bạn không có quyền thực hiện thao tác này.');
@@ -62,19 +58,12 @@ function userFromRequest(req) {
 // --- Routes ---
 // One entry per endpoint of docs/api/: method, path, the roles that may call it
 // (`null` = anyone) and a handler that returns { status, body }.
-const routes = [];
+const routes = [...bookingRoutes, ...conversationRoutes];
 
 /// auth.md: sign in and the current user.
 const ALL_ROLES = ['customer', 'staff', 'admin', 'superadmin'];
 const EMAIL_FORM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const UNKNOWN_FIELD = 'Trường này không được hỗ trợ.';
-
-const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const publicUser = ({ id, name, role }) => ({ id, name, role });
-
-function validationFailed(fields) {
-  return apiError(400, 'VALIDATION_FAILED', 'Dữ liệu chưa hợp lệ.', { fields });
-}
 
 // A field that is missing, empty or not a string counts as missing.
 function loginFields(body) {
@@ -118,107 +107,6 @@ routes.push({
 });
 
 // availability.md: the clash check. It only answers; it never books or holds a slot.
-const RESOURCE_FORM = /^(staff|room):[a-z0-9-]+$/;
-const TIME_FORM = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?\+07:00$/;
-const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
-const pad = (n) => String(n).padStart(2, '0');
-
-function instantOf(text) {
-  if (typeof text !== 'string' || !TIME_FORM.test(text)) return null;
-  const ms = Date.parse(text);
-  return Number.isNaN(ms) ? null : ms;
-}
-
-function vnParts(ms) {
-  const d = new Date(ms + VN_OFFSET_MS);
-  return {
-    date: `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`,
-    time: `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`,
-    iso: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}+07:00`,
-  };
-}
-
-const range = (from, to) => `${vnParts(from).time}–${vnParts(to).time}`;
-const overlaps = (aStart, aEnd, bStart, bEnd) => aStart < bEnd && bStart < aEnd;
-
-function itemFields(item, n, fields) {
-  const it = isObject(item) ? item : {};
-  for (const key of Object.keys(it)) {
-    if (!['resources', 'start', 'end'].includes(key)) fields[`items[${n}].${key}`] = UNKNOWN_FIELD;
-  }
-  const { resources } = it;
-  if (!Array.isArray(resources) || resources.length === 0) {
-    fields[`items[${n}].resources`] = 'Chọn ít nhất một người hoặc phòng.';
-  } else if (
-    resources.length > 5 ||
-    new Set(resources).size !== resources.length ||
-    !resources.every((r) => typeof r === 'string' && RESOURCE_FORM.test(r))
-  ) {
-    fields[`items[${n}].resources`] = 'Danh sách người và phòng không hợp lệ.';
-  }
-  const start = instantOf(it.start);
-  const end = instantOf(it.end);
-  if (start === null) fields[`items[${n}].start`] = 'Giờ không đúng định dạng.';
-  if (end === null) fields[`items[${n}].end`] = 'Giờ không đúng định dạng.';
-  if (start !== null && end !== null && end <= start) {
-    fields[`items[${n}].end`] = 'Giờ kết thúc phải sau giờ bắt đầu.';
-  }
-}
-
-function checkFields(body) {
-  const fields = {};
-  for (const key of Object.keys(body)) {
-    if (key !== 'items') fields[key] = UNKNOWN_FIELD;
-  }
-  const { items } = body;
-  if (!Array.isArray(items) || items.length === 0) fields.items = 'Nhập ít nhất một khung giờ.';
-  else if (items.length > 10) fields.items = 'Tối đa 10 khung giờ.';
-  else items.forEach((item, n) => itemFields(item, n, fields));
-  return fields;
-}
-
-function findClashes(items) {
-  const labels = data.busy?.resources || {};
-  const blocks = data.busy?.blocks || [];
-  const clashes = [];
-  items.forEach((item, i) => {
-    for (const resource of item.resources) {
-      const label = labels[resource];
-      for (const block of blocks.filter((b) => b.resource === resource)) {
-        const from = Date.parse(block.start);
-        const to = Date.parse(block.end);
-        if (!overlaps(item.start, item.end, from, to)) continue;
-        clashes.push({
-          itemIndex: i,
-          resource,
-          busyFrom: vnParts(from).iso,
-          busyTo: vnParts(to).iso,
-          otherItemIndex: null,
-          message: `${label} bận ${range(from, to)} ngày ${vnParts(from).date}.`,
-        });
-      }
-      // The same resource in an earlier item of this request: reported once, on the later item.
-      for (let j = 0; j < i; j++) {
-        const other = items[j];
-        if (
-          !other.resources.includes(resource) ||
-          !overlaps(item.start, item.end, other.start, other.end)
-        )
-          continue;
-        clashes.push({
-          itemIndex: i,
-          resource,
-          busyFrom: vnParts(other.start).iso,
-          busyTo: vnParts(other.end).iso,
-          otherItemIndex: j,
-          message: `${label} được xếp hai việc trùng nhau: ${range(other.start, other.end)} và ${range(item.start, item.end)} ngày ${vnParts(item.start).date}.`,
-        });
-      }
-    }
-  });
-  return clashes;
-}
-
 function sameItems(wanted, items) {
   return (
     wanted.length === items.length &&
@@ -238,7 +126,13 @@ function sameItems(wanted, items) {
 function suggestionFor(items, clashes) {
   if (clashes.every((c) => c.otherItemIndex !== null)) return null;
   const entry = (data.suggestions?.entries || []).find((e) => sameItems(e.forItems, items));
-  return entry ? entry.suggestion : null;
+  if (!entry) return null;
+  const suggested = entry.suggestion.items.map(({ resources, start, end }) => ({
+    resources,
+    start: instantOf(start),
+    end: instantOf(end),
+  }));
+  return findClashes(suggested).length ? null : entry.suggestion;
 }
 
 routes.push({
@@ -402,85 +296,37 @@ routes.push({
 });
 
 // payments.md: deposit, remaining and the test gateway. Customer only.
-// The mock has no booking endpoints yet, so `data/bookings.json` holds GS-1024 as the
-// payment examples need it, and a successful deposit changes it in memory.
 const BOOKING_CODE_FORM = /^GS-[0-9]{4,}$/;
 const PAYMENT_TYPES = ['deposit', 'remaining'];
 const WAITING_FOR_DEPOSIT = 'Chờ cọc 30%';
 const BOOKED = 'Đã đặt lịch';
 
-const payments = [];
-const reminders = [];
 let nextPaymentNumber = 1;
-let nextReminderNumber = 1;
 
 const findBooking = (code) => (data.bookings?.bookings || []).find((b) => b.code === code);
-// R3: the deposit is 30% of the price, rounded to the nearest 1.000đ.
-const depositOf = (price) => Math.round((price * 3) / 10000) * 1000;
 const bookingBrief = ({ code, status }) => ({ code, status });
 const nowIso = () => vnParts(Date.now()).iso;
 
 function readyForRemaining(booking) {
   return (
     booking.status === BOOKED &&
-    booking.depositPaid &&
-    !booking.remainingPaid &&
-    booking.shootDone &&
+    paid(booking, 'deposit') &&
+    !paid(booking, 'remaining') &&
+    booking.jobs.some((job) => job.type === 'shoot' && job.status === 'Hoàn thành') &&
     booking.photosChosen
   );
 }
 
-// R4: the fresh re-check. The first person or room that is busy during any item of the
-// booking, because of a block in busy.json or another booking that holds its slot.
 function recheck(booking) {
-  const blocks = [...(data.busy?.blocks || [])];
-  for (const other of data.bookings?.bookings || []) {
-    if (other.code === booking.code || other.status !== BOOKED) continue;
-    for (const item of other.items) {
-      for (const resource of item.resources) {
-        blocks.push({ resource, start: item.start, end: item.end });
-      }
-    }
-  }
-  for (const item of booking.items) {
-    for (const resource of item.resources) {
-      const block = blocks.find(
-        (b) =>
-          b.resource === resource &&
-          overlaps(
-            Date.parse(item.start),
-            Date.parse(item.end),
-            Date.parse(b.start),
-            Date.parse(b.end),
-          ),
-      );
-      if (block) {
-        return {
-          resource,
-          busyFrom: vnParts(Date.parse(block.start)).iso,
-          busyTo: vnParts(Date.parse(block.end)).iso,
-        };
-      }
-    }
-  }
-  return null;
-}
-
-// R4: the reminder goes out `reminderLeadHours` before the earliest milestone.
-function addReminder(booking) {
-  const first = [...booking.items].sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
-  const startsAt = Date.parse(first.start);
-  const { date, time } = vnParts(startsAt);
-  const lead = data.settings?.reminderLeadHours ?? 24;
-  reminders.push({
-    id: `rem-${nextReminderNumber++}`,
-    customerId: booking.customerId,
-    bookingCode: booking.code,
-    milestone: `${first.label} ${time} ngày ${date}`,
-    sendAt: vnParts(startsAt - lead * 3600000).iso,
-    channels: ['email', 'account'],
-    emailStatus: 'Chưa gửi',
-  });
+  const items = booking.items.map(({ resources, start, end }) => ({
+    resources,
+    start: instantOf(start),
+    end: instantOf(end),
+  }));
+  const [clash] = findClashes(items, booking.code);
+  if (!clash) return null;
+  const { resource, busyFrom, busyTo } = clash;
+  return { resource, busyFrom, busyTo };
 }
 
 function paymentFields(body) {
@@ -512,10 +358,14 @@ routes.push({
     if (input.type === 'deposit' && booking.status !== WAITING_FOR_DEPOSIT) {
       return apiError(409, 'INVALID_STATUS', 'Booking này không còn ở trạng thái chờ cọc.');
     }
+    if (input.type === 'deposit' && paid(booking, 'deposit')) {
+      return apiError(409, 'INVALID_STATUS', 'Booking đã nhận tiền cọc. Không cần thanh toán lại.');
+    }
     if (input.type === 'remaining' && !readyForRemaining(booking)) {
       return apiError(409, 'INVALID_STATUS', 'Chưa thể thanh toán phần còn lại ở bước này.');
     }
     const deposit = depositOf(booking.price);
+    while (payments.some((p) => p.id === `pay-${nextPaymentNumber}`)) nextPaymentNumber++;
     const payment = {
       id: `pay-${nextPaymentNumber++}`,
       bookingCode: booking.code,
@@ -537,6 +387,7 @@ function ownPayment(user, id) {
     return { error: apiError(404, 'NOT_FOUND', 'Không tìm thấy khoản thanh toán này.') };
   const booking = findBooking(payment.bookingCode);
   if (booking.customerId !== user.id) return { error: forbidden() };
+  bookingPayments(booking);
   return { payment, booking };
 }
 
@@ -570,8 +421,8 @@ routes.push({
     if (error) return error;
     const stillNeeded =
       payment.type === 'deposit'
-        ? booking.status === WAITING_FOR_DEPOSIT
-        : booking.status === BOOKED && !booking.remainingPaid;
+        ? booking.status === WAITING_FOR_DEPOSIT && !paid(booking, 'deposit')
+        : booking.status === BOOKED && !paid(booking, 'remaining');
     if (payment.status !== 'Chờ thanh toán' || !stillNeeded) {
       return apiError(409, 'INVALID_STATUS', 'Khoản thanh toán này đã được xử lý.');
     }
@@ -589,7 +440,6 @@ routes.push({
 
     payment.status = 'Đã thanh toán';
     if (payment.type === 'remaining') {
-      booking.remainingPaid = true;
       return { status: 200, body: { payment, booking: bookingBrief(booking) } };
     }
     const busy = recheck(booking);
@@ -607,9 +457,7 @@ routes.push({
         },
       );
     }
-    booking.status = BOOKED;
-    booking.depositPaid = true;
-    addReminder(booking);
+    confirmBooking(booking);
     return { status: 200, body: { payment, booking: bookingBrief(booking) } };
   },
 });
@@ -719,5 +567,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.info(`GradStudio mock on http://localhost:${PORT} (mode ${defaultMode})`);
+  console.info(
+    `GradStudio mock on http://localhost:${server.address().port} (mode ${defaultMode})`,
+  );
 });

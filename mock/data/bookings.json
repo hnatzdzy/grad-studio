@@ -1,29 +1,40 @@
 {
   "bookings": [
     {
-      "code": "GS-1024",
-      "customerId": "u-linh",
-      "package": "Gói Tốt nghiệp Premium",
-      "price": 1800000,
+      "code": "GS-1021",
+      "conversationId": "conv-studio-1021",
       "status": "Chờ cọc 30%",
-      "depositPaid": false,
-      "remainingPaid": false,
-      "shootDone": false,
-      "photosChosen": false,
-      "items": [
-        {
-          "label": "Trang điểm",
-          "resources": ["staff:mai"],
-          "start": "2026-10-24T13:00:00+07:00",
-          "end": "2026-10-24T14:00:00+07:00"
-        },
-        {
-          "label": "Chụp ảnh",
-          "resources": ["staff:tuan", "room:phong-b"],
-          "start": "2026-10-24T14:00:00+07:00",
-          "end": "2026-10-24T16:00:00+07:00"
-        }
-      ]
+      "createdBy": "u-thao",
+      "assignments": {
+        "makeup": "u-mai",
+        "shoot": "u-tuan",
+        "edit": "u-tuan"
+      },
+      "photosChosen": false
+    },
+    {
+      "code": "GS-1022",
+      "conversationId": "conv-studio-1022",
+      "status": "Đã đặt lịch",
+      "createdBy": "u-thao",
+      "assignments": {
+        "makeup": "u-mai",
+        "shoot": "u-tuan",
+        "edit": "u-tuan"
+      },
+      "photosChosen": true
+    },
+    {
+      "code": "GS-1023",
+      "conversationId": "conv-studio-1023",
+      "status": "Chờ cọc 30%",
+      "createdBy": "u-thao",
+      "assignments": {
+        "makeup": "u-mai",
+        "shoot": "u-tuan",
+        "edit": "u-tuan"
+      },
+      "photosChosen": false
     }
   ]
 }

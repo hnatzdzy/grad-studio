@@ -489,3 +489,154 @@ Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The te
 > 1. AI-LOG.md: đổi dòng tiêu đề trong khối "Entry template" ở đầu file thành "### <YYYY-MM-DD> — <name> — <task>". Không sửa entry nào.
 > 2. HARNESS.md §1: thêm hai dòng còn thiếu cho 453cc83 (23/11, quy tắc dấu chấm giữa của Hằng) và 1d2a970 (25/11, người duyệt PR trỏ về KE-HOACH mục 6), đặt đúng thứ tự ngày, theo bản trợ lý vừa đề xuất.
 > Mỗi phần một commit. Câu "entry cũ giữ số" trong AGENTS.md giữ nguyên.
+
+### 2026-11-26 · Yến · start the official PA#3 record and review the project
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (the runtime identifies the agent as GPT-6; a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). This is Yến's first official PA#3 prompt; earlier conversations and personal planning files remain local and outside this record.
+
+Verbatim prompt:
+
+> Bắt đầu làm chính thức nhé. Từ tin nhắn này mình mới bắt đầu ghi hồ sơ PA#3. Những trao đổi trước đó và file kế hoạch cá nhân cứ để riêng trên máy tôi.
+>
+> Trước tiên, đọc AGENTS.md và xem cách nhóm đang ghi brief.md và AI-LOG.md. Từ main mới nhất, mở nhánh yen/admin-api cho phần việc của tôi. Ghi nguyên văn prompt này vào phần PA#3 của brief.md, kèm ngày thực hiện, tên Yến và công cụ, model thực tế đang dùng. Chạy npm run check rồi commit phần brief trước khi bắt đầu đọc và phân tích dự án. Với các prompt chính thức tiếp theo, cũng ghi đúng lời tôi gửi, theo thứ tự và trên nhánh của phần việc đó.
+>
+> Giờ đọc đầy đủ tài liệu và các context để hiểu dự án, rồi tóm lại cho tôi để tôi xem bạn hiểu tới đâu. Đối chiếu với code vừa pull. Kể lại luồng từ lúc Linh hỏi lịch đến lúc nhận ảnh, chỉ cho tôi phần nào đã chạy được và phần nào đang ở thiết kế. Phần triển khai tính năng để lượt sau.
+>
+> Xong lượt này, ghi một entry trong mục PA#3 của AI-LOG.md ngay trong ngày, trên cùng nhánh. Làm theo mẫu của nhóm: dẫn tới prompt trong brief, ghi file và mã commit đã có, tài liệu hoặc code đã đối chiếu, lệnh thật sự đã chạy và đề xuất đã bỏ nếu có. Phần nào cần tôi tự kiểm thì ghi là đang chờ. Sau này mỗi task hoặc màn cũng ghi như vậy. Cuối lượt, cho tôi biết mục brief và entry AI-LOG nằm ở đâu để tôi đọc lại.
+
+### 2026-11-26 · Yến · map WG-14, WG-15 and WG-18 ownership and integration dependencies
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). Recorded before analysis. The attached Jira screenshot shows WG-14 due 27/11/2026, WG-15 due 28/11/2026 and WG-18 due 30/11/2026; this note describes the attachment and is not part of the verbatim text below.
+
+Verbatim prompt:
+
+> Ok tôi đã đọc, bạn hiểu ok. Tôi là Yến. Bây giờ tôi có 3 task ứng với 3 ticket Jira của tôi là WG-14 viết conversations-admin và bookings-admin, WG-15 viết mock cho phần đó, WG-18 làm F4, F5, F6 phía Admin và F10 (xem ảnh). Đọc lại phân công mới nhất, rule của nhóm và quyết định PO. Cho tôi biết file nào tôi phụ trách, tôi dùng lại phần nào của Vy và chỗ nào nối với phần khách của Hằng. Tóm tắt thứ tự làm trong hai ngày. Tôi làm trên nhánh riêng, mở PR cho Vy duyệt và để Vy merge. Trước khi sửa, báo cho tôi nếu contract thanh toán hoặc dữ liệu mẫu hiện tại có điểm nào khiến luồng GS-1024 bị vướng.
+
+### 2026-11-26 · Yến · let Thao create GS-1024 and separate contract and demo starting states
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). Recorded before implementation.
+
+Verbatim prompt:
+
+> Tôi muốn Thảo là người tạo GS-1024. Khi khởi động mock mới để chạy bộ ví dụ contract, chuẩn bị hội thoại Linh đã đồng ý giờ nhưng chưa có booking GS-1024. Ví dụ trong `bookings-admin.md` sẽ tạo booking đúng một lần, rồi các ví dụ thanh toán của Vy dùng chính booking vừa tạo. Chạy cả bộ ví dụ theo thứ tự trên cùng một mock để kiểm tra giúp tôi.
+>
+> Còn khi demo trên giao diện, tôi muốn đi được từ lúc Linh chưa đồng ý để thấy nút Tạo booking chỉ mở sau khi Linh chốt giờ trong chat. Phần trao đổi với Hằng tôi đã lo. Nếu repo đã có tên trường hoặc mã hội thoại phía khách thì dùng lại. Nếu chưa có, chọn một mã dễ đọc, ghi vào contract và gửi tôi tên chính xác để tôi báo Hằng.
+
+### 2026-11-26 · Yến · hold implementation for review
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). This instruction pauses implementation of the preceding request; only reading and recording are authorized until Yến asks to proceed.
+
+Verbatim prompt:
+
+> khoan làm, đọc ghi lại thôi, tôi xem đã rồi làm
+
+### 2026-11-26 · Yến · specify the admin booking contract
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
+
+> Giờ làm contract booking phía Admin trước vì Vy còn dựa vào đó để viết phía khách. Tiếp tục trên nhánh yen/admin-api đã mở ở đầu phiên. Trong docs/api/bookings-admin.md, mô tả cách Thảo tạo booking từ hội thoại đã chốt, xem danh sách và chi tiết, đổi giờ, hủy và gắn link file cuối. Cho tôi thấy màn A2/A3 sẽ đọc trạng thái booking và trạng thái từng khoản thanh toán từ trường nào. Theo đúng tên và quy ước đang có trong payments.md.
+>
+> Mỗi endpoint cần có quyền gọi, trường gửi lên, dữ liệu trả về, các lỗi và cặp ví dụ HTTP. Nhớ đăng ký vào docs/api/README.md và có mục Changes. Lấy GS-1024 làm ví dụ tạo thành công. Cho thêm ca chưa đồng ý, tạo lần hai và đổi sang giờ bị trùng. Dùng booking khác cho ví dụ hủy hoặc đổi giờ nếu thao tác đó làm hỏng ví dụ thanh toán chạy phía sau. Kiểm tra diff, chạy gate rồi commit riêng phần contract. Đưa tôi commit để Vy có thể xem trước.
+
+### 2026-11-26 · Yến · specify A1 admin conversations
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
+
+> Tiếp tục trên nhánh API. Viết docs/api/conversations-admin.md cho những việc Thảo thực sự làm trên A1: xem danh sách, mở một hội thoại, trả lời và gửi đề xuất giờ. Tôi muốn nhìn vào response là biết Linh đang cân nhắc, đã từ chối hay đã đồng ý với đề xuất hiện tại, và hội thoại đã có booking hay chưa.
+>
+> Dùng đúng bốn trạng thái hội thoại trong quyết định PO. Lần đầu Thảo trả lời thì sang Đang tư vấn. Linh từ chối thì Thảo vẫn đề xuất giờ khác được. Thao tác đồng ý hoặc từ chối do phía khách của Hằng thực hiện. Viết rõ dữ liệu mà hai phía cùng đọc và ghi mã hội thoại mẫu ở chỗ dễ tìm. Cập nhật bảng endpoint, kiểm thứ tự ví dụ trên mock mới và commit riêng contract này.
+
+### 2026-11-26 · Yến · review the WG-14 contracts before the mock
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Official review turn; recorded before the review starts. Review only: no contract or mock is changed in this turn.
+
+> Bạn đã biết proposal GradStudio và prototype trên Figma rồi. Giờ tôi muốn nhờ bạn review phần tôi vừa làm trong repo gradstudio-team.
+>
+> Trước hết, đọc AGENTS.md và docs/team/HUONG-DAN.md để nắm quy tắc làm việc. Đây là lượt review chính thức. Kiểm tra đúng nhánh tôi đang làm, rồi ghi nguyên văn yêu cầu này vào brief.md theo cách nhóm quy định trước khi bắt đầu review.
+>
+> Tôi là Yến. Đọc docs/team/KE-HOACH.md để hiểu phần tôi được giao và chú ý bản phân công cập nhật ngày 25/11. Tôi vừa làm xong phần viết contract cho ticket WG-14, gồm docs/api/bookings-admin.md và docs/api/conversations-admin.md. Bước tiếp theo của tôi là viết mock cho hai contract này ở WG-15.
+>
+> Bạn xem diff của nhánh, đọc hai file tôi vừa viết rồi đối chiếu với yêu cầu PA#3, các quyết định của PO và những contract đã có trong repo. Review giúp tôi xem phần vừa làm đã đáp ứng ticket chưa, có chỗ nào thiếu, chưa rõ hoặc chưa khớp với phần của các bạn khác không. Nếu có vấn đề thì chỉ giúp tôi chỗ nào, vì sao cần sửa. Cuối cùng, cho tôi biết tôi có thể chuyển sang làm mock chưa.
+>
+> Lượt này bạn chỉ review, để tôi đọc nhận xét rồi quyết định sửa sau. Khi xong, ghi lại lượt review vào AI-LOG.md trên cùng nhánh theo rule của nhóm, ghi đúng những gì bạn thực sự đã đọc và kiểm tra.
+
+### 2026-11-26 — Yến — check Claude's WG-14 review and ask Vy to decide the open points
+
+Yến pasted Claude's WG-14 review into Codex. The review said the two contracts covered all ten endpoints and flagged the starting state of GS-1024 and the source of the agreed package as issues to settle before writing the mock. Yến asked for a second opinion:
+
+> kết quả review như này, có đúng ko, giờ tui nên hỏi Vy hả
+
+After Codex checked the review against the contracts, Yến asked:
+
+> Vậy giờ task wg-14 là xong rồi chưa, nếu xong thì tạo PR, thì ghi các việc cần chốt vô file nào đó cho Vy, Vy xem rồi duyệt thì tôi sẽ làm tiếp
+
+### 2026-11-26 · Yến · Align WG-14 with the merged PO decisions
+
+Tool: OpenAI Codex, gpt-6.2-astra. Branch: `yen/admin-api`.
+
+> Sau khi viết xong hai contract của WG-14, bookings-admin.md và conversations-admin.md, trên nhánh yen/admin-api, tôi mở một phiên Claude riêng để nhờ review độc lập trước khi làm mock. Phần trao đổi đó diễn ra ngoài phiên của bạn, nên tôi kể lại từ đây để bạn nắm.
+> \
+> Tôi nhờ Claude đọc rule, yêu cầu của ba ticket và diff trên nhánh, rồi kiểm xem hai contract đã đủ để chuyển sang WG-15 chưa. Claude đếm được 10 endpoint. Khi chạy contract-check, 39/54 ví dụ trả đúng; 15 ví dụ mới trả 404 vì chưa viết handler. Ngoài kết quả chạy, Claude chỉ ra một số điểm cần chốt trong thiết kế: cùng một hội thoại của Linh đang có hai trạng thái khởi đầu; lúc tạo booking chưa rõ lấy gói đã chọn ở đâu; và nếu giờ bị chiếm sau khi Linh đồng ý thì Thảo chưa có cách đề xuất lại. Kết quả review được ghi trong AI-LOG.md, ở mục có tên “Review the WG-14 contracts before the mock”.
+> \
+> Tôi mang kết quả đó sang một phiên Codex khác để hỏi lại nhận xét nào đúng và việc nào cần hỏi Vy. Sau đó tôi nhờ mở draft PR #9 từ yen/admin-api vào main, gom các câu hỏi vào docs/team/WG-14-CHO-DUYET.md rồi gửi Vy xem. Vy đã đọc và trả lời tôi. Ví dụ, Claude có gợi ý đổi thứ tự file, nhưng Vy đã chốt giữ tên và thứ tự hiện tại, dùng hai hội thoại mẫu cho hai tình huống. Vì vậy, khi đọc lại repo, hãy dùng review của Claude để hiểu vì sao có câu hỏi, và dùng câu trả lời của Vy dưới đây để sửa contract.
+> \
+> Giờ tôi quay lại phiên này để tiếp tục WG-14 với bạn. Tôi muốn bạn cập nhật ngữ cảnh, đồng bộ nhánh, sửa đúng các điểm Vy đã chốt, rồi báo lại để tôi xác nhận. Phần mock WG-15 sẽ bắt đầu ở lượt sau.
+> \
+> Trước hết kiểm tra nhánh và working tree, fetch origin rồi xem thay đổi của Vy đã vào main chưa. Vy dặn đợi nhánh của Vy merge trước, sau đó mới merge origin/main vào yen/admin-api bằng merge, không rebase. Nếu main chưa có phần Vy nói, báo tôi đang chờ phần nào. Nếu đã có, đồng bộ rồi đọc lại AGENTS.md §8, PO-DECISIONS.md, các contract liên quan và ghi chú WG-14 trong repo. Ghi brief và AI-LOG của lượt chính thức này theo rule thực tế của nhánh. Bên dưới là các điểm tôi cần bạn đối chiếu và sửa.
+> \
+> GS-1024 dùng một trạng thái khởi đầu cho cả contract và giao diện. Linh đã đồng ý giờ trong conv-linh-1024, chưa có booking. Thảo tạo GS-1024 đúng một lần bằng ví dụ trong bookings-admin.md. Dùng conv-linh-pending để demo nút Tạo booking đang khóa và lý do. Bỏ câu yêu cầu khởi động conv-linh-1024 trước khi đồng ý ở cả hai file nếu có dẫn lại. Giữ tên và thứ tự file hiện tại. Đây là quyết định của Vy thay cho phương án đánh số lại file được nêu lúc review.
+> \
+> Gói và dữ liệu chung. Đề xuất giờ mang packageId từ catalogue của Hằng. Lúc tạo booking, máy chủ lấy gói và giá từ đúng đề xuất khách đã đồng ý. Booking trả thêm deposit, remaining do máy chủ tính, extras và customerName. Có headcount nếu catalogue tính gói kỷ yếu theo người (PO 16). Kiểm mã gói và cách tính với contract của Hằng; nếu chưa có thì ghi rõ điểm tôi cần hỏi Hằng. bookings-customer.md của Vy dùng cùng đối tượng booking. Từng phần tử payments[] theo payments.md; Vy thêm expiresAt trước rồi phía mình theo. Nguồn danh sách người/phòng cho A1 là GET /api/availability/resources do Vy phụ trách, có id, tên và vai trò; Hằng dùng để nối staff:mai với u-mai. Kiểm xem những phần này đã vào main tới đâu.
+> \
+> Đề xuất, tạo và đổi giờ. Theo PO 22, cả ba thao tác phải kiểm giờ mở cửa, trả lý do bằng chữ khi ngoài giờ; lịch trong quá khứ vẫn được phép. Theo PO 23, hội thoại đã đồng ý nhưng chưa có booking vẫn được đề xuất lại. Khi đó hội thoại về Đang tư vấn, giờ cũ hết hiệu lực và Linh phải chốt giờ mới. Theo PO 19, nếu booking còn Chờ cọc 30% nhưng đã nhận cọc thành công, khi đổi sang giờ còn trống thì hệ thống kiểm lại người/phòng, chuyển Đã đặt lịch, gán nhân viên và đặt nhắc. Trạng thái này do máy chủ chuyển. Theo PO 20–21, đổi hoặc hủy khi có khoản Chờ thanh toán còn hạn phải trả 409, thông báo rõ đang thanh toán và đến mấy giờ mới thao tác được. Theo PO 25, chặn đổi giờ bằng 409 khi việc chụp đang Đang làm hoặc Hoàn thành.
+> \
+> Phân công, nhắc lịch và hủy. Theo PO 29, lúc tạo booking Thảo chọn người cho ba việc trang điểm, chụp và chỉnh ảnh; booking lưu phân công cho phía nhân viên đọc. Ở GS-1024, Tuấn nhận cả chụp và chỉnh ảnh. Kiểm lại body tạo booking và ví dụ để thể hiện cách Thảo chọn người. Theo PO 30, khi đổi giờ booking Đã đặt lịch, nhắc chưa gửi được thay bằng nhắc mới; nhắc đã gửi giữ lịch sử và thêm nhắc mới theo giờ mới. Lượt này sửa contract; để phần tính lại nhắc trong mock/server.mjs sang WG-15. Theo PO 26, hủy booking vẫn giữ việc trong danh sách nhân viên, có chữ “Booking đã hủy”, khóa cập nhật và nhả lịch bận. Sửa câu “cancel related work” cho rõ. Quy định từ chối query lạ phải chừa ?mode= của mock để thử đủ bốn chế độ.
+> AI-LOG và PR. Sau khi merge main vào nhánh, tìm đúng sáu tiêu đề 23–28 thuộc nhánh Yến chưa merge, đổi riêng dòng tiêu đề sang dạng “### YYYY-MM-DD — tên — việc”. Giữ nội dung các entry và các tiêu đề đã vào main. Entry mới cũng dùng dạng ngày, tên, việc. Trong WG-14-CHO-DUYET.md, ghi rõ các điểm Vy đã chốt và những phần còn phụ thuộc; thay tham chiếu “entry 28” bằng ngày và tên việc. Kiểm mô tả PR #9 và sửa tham chiếu đó nếu có. Push thay đổi trên yen/admin-api để cập nhật đúng PR #9.
+> \
+> Khi xong, cập nhật ngữ cảnh làm việc của phiên này theo bản đã sửa và xác nhận lại với tôi bằng ba phần: bạn hiểu luồng GS-1024 thế nào; bạn đã sửa ở file, commit nào và kiểm tra được gì; còn chờ Vy hoặc Hằng ở điểm nào. Nhớ phân biệt ví dụ lỗi do chưa có handler WG-15 với lỗi contract thực sự. Dừng sau bản xác nhận để tôi đọc. Chỉ khi tôi yêu cầu mới bắt đầu viết mock.
+
+### 2026-11-26 — Yến — Implement the WG-15 admin mock
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
+
+> Tôi đã đọc phần bạn xác nhận, ok rồi. Tôi đồng ý với luồng GS-1024 và hai contract trên PR #9. Giờ bắt đầu **WG-15**, làm mock trên nhánh `yen/admin-api` theo bản contract vừa sửa. Ghi prompt này vào `brief.md` trước khi triển khai và ghi `AI-LOG.md` theo rule mới của nhóm.
+>
+> Ưu tiên kiểm tra luồng từ đầu trên một mock mới. `conv-linh-pending` phải bị từ chối tạo booking vì khách chưa đồng ý. `conv-linh-1024` đã đồng ý nhưng lúc khởi động chưa có booking. Thảo tạo ra GS-1024 đúng một lần, gọi lại thì nhận `409`. Các ví dụ thanh toán và nhắc lịch chạy sau phải dùng chính booking vừa tạo. Nhớ xử lý dữ liệu seed cũ để việc GS-1024 có sẵn không làm ca kiểm qua nhầm.
+>
+> Làm các handler booking và hội thoại đúng theo contract hiện tại. Những phần còn chờ Vy hoặc Hằng thì kiểm tra lại trên repo trước khi dùng. Với mã gói, tạm theo `pkg-tot-nghiep-premium` như hai contract đang ghi. Nếu một hành vi chưa thể làm đúng vì thiếu dữ liệu đã chốt, ghi cụ thể hành vi nào còn vướng và tiếp tục các phần độc lập. Riêng ca khóa đổi/hủy khi đang thanh toán cần để ý `expiresAt` bên Vy.
+>
+> Xong thì chạy `npm run check`, chạy toàn bộ `contract-check` trên mock mới và thử bốn chế độ mock. Báo lại số ví dụ đạt, luồng tạo → trả cọc đã chạy được đến đâu và còn chờ ai. Push các commit mock lên **PR #9**, để Vy duyệt và merge. Dừng ở WG-15; phần React tôi sẽ giao sau.
+
+### 2026-11-27 — Yến — Finish the WG-15 review handoff
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
+
+> Làm tiếp
+
+### 2026-11-27 — Yến — Review the WG-15 admin mock before Vy's merge
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Official review turn, recorded before the review. Code, seed and contracts stay unchanged in this turn.
+
+> Tôi vừa làm xong WG-15, phần mock API cho hội thoại và booking phía Admin của GradStudio. Tôi muốn bạn review độc lập trước khi tôi bàn giao cho Vy duyệt PR #9.
+>
+> Trước tiên, đọc AGENTS.md, docs/team/HUONG-DAN.md và phần phân công mới nhất trong docs/team/KE-HOACH.md để hiểu rule của repo và phạm vi của tôi. Kiểm tra đúng nhánh yen/admin-api và xem working tree. Đây là lượt review chính thức: ghi nguyên văn prompt này vào mục PA#3 của brief.md trên nhánh đó trước khi review. Chạy npm run check trước mỗi commit và chỉ stage file thuộc lượt của bạn.
+>
+> Đọc hai contract docs/api/bookings-admin.md, docs/api/conversations-admin.md và các quyết định của Vy trong docs/team/WG-14-CHO-DUYET.md. Sau đó xem diff phần mock tôi vừa làm. Tôi muốn biết mock có thực sự xử lý đúng contract và đúng nghiệp vụ không, nhất là những thao tác làm thay đổi dữ liệu hoặc liên quan đến phần của Vy và Hằng.
+>
+> Hãy tự chạy toàn bộ contract-check trên một mock mới. Sau đó khởi động lại mock và đi thử luồng GS-1024 qua API: kiểm tra hội thoại chưa đồng ý, tạo booking từ hội thoại đã đồng ý, thử tạo lần hai rồi trả cọc. Tôi muốn chắc chắn phần thanh toán dùng chính booking Thảo vừa tạo. Với các thao tác đổi giờ, hủy và gắn link cuối, bạn tự chọn những ca dễ sai từ contract để thử. Khi API từ chối, kiểm tra cả dữ liệu sau đó. Thử thêm các chế độ slow, error, empty và quyền truy cập bằng tài khoản khác vai trò.
+>
+> Giữ nguyên code, seed và contract trong lượt review để tôi đọc nhận xét trước. Nếu phát hiện lỗi, ghi file hoặc handler liên quan, cách tái hiện, kết quả mong đợi và kết quả thực tế. Phân biệt lỗi thuộc WG-15 với phần còn chờ contract của Vy hoặc Hằng. Cuối cùng trả lời thẳng giúp tôi: WG-15 đã sẵn sàng để Vy duyệt merge chưa?
+>
+> Xong việc, ghi kết quả thật vào AI-LOG.md trong ngày trên cùng nhánh. Theo mẫu mới, tiêu đề dùng ngày, tên người và tên việc, không đánh số. Dẫn tới prompt trong brief, ghi đúng lệnh đã chạy, số ca đạt hoặc lỗi và phần chưa kiểm được. Báo tôi vị trí hai mục vừa ghi và kết luận review. Để Vy duyệt merge; phần React tôi sẽ giao sau.
+
+### 2026-11-27 — Yến — Fix the WG-15 payment lock found in review
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the review's question whether to fix the payment-lock bug of `paymentLock` in `mock/bookings-admin.mjs` before Vy's review. Recorded before the fix.
+
+> Yes, fix it
+
+### 2026-11-27 — Yến — Push the WG-15 fix to PR #9
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the question whether to push the six local commits to PR #9 and update its description. Recorded before the push.
+
+> Yes, push
