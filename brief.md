@@ -634,3 +634,9 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Official r
 Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the review's question whether to fix the payment-lock bug of `paymentLock` in `mock/bookings-admin.mjs` before Vy's review. Recorded before the fix.
 
 > Yes, fix it
+
+### 2026-11-27 — Yến — Push the WG-15 fix to PR #9
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the question whether to push the six local commits to PR #9 and update its description. Recorded before the push.
+
+> Yes, push
