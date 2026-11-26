@@ -672,3 +672,9 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 > So sánh cùng kích thước và cùng trạng thái hội thoại của Linh. Tìm nguyên nhân những chỗ lệch, kiểm cả font trình duyệt thực sự dùng cho chữ tiếng Việt, cỡ chữ, độ đậm và khoảng cách dòng. Sửa component và CSS trên nhánh A1, giữ các thao tác chat, đề xuất giờ và tạo booking chạy qua API. Nếu đổi style dùng chung thì kiểm các màn bị ảnh hưởng.
 >
 > Cuối cùng, cho tôi xem ảnh trước và sau khi sửa đặt cạnh frame gốc. Kiểm bản build ở 360, 768 và 1280 px; cỡ nào có frame thì đối chiếu trực tiếp. Nêu ngắn chỗ còn lệch và lý do để tôi xem lại trước khi sang A2.
+
+### 2026-11-27 — Yến — Offer the Figma Make source for A1
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Hay tui bỏ source code do file Make figma làm ra bỏ vô, như vậy bạn làm sẽ dễ hơn
