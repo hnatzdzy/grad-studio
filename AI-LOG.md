@@ -5,7 +5,7 @@ One file for the whole project. Each milestone has its own `## PA#n` heading. Ad
 ## Entry template
 
 ```markdown
-### <n>. <task> — <YYYY-MM-DD>
+### <YYYY-MM-DD> — <name> — <task>
 
 - **Who / Tool:** <member> · <tool and model, e.g. Claude Code (Claude Opus 5.5)> — or `Tool: none`
 - **Request:** "<what was asked, verbatim>" — or see brief.md § <section>
@@ -768,6 +768,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran a word diff of `PO-DECISIONS.md` (rows 1–15: only the 15 names and the 2 pointer sentences added), counted the cells of all 31 rows (6 each), compared each new row with the posted text and reported to Vy the places it worded differently, and ran `npm run check` (pass) before each commit. Vy has not compared the rows with the posts.
 - **Not checked yet:** the assistant did not open the Facebook links. Which of the 3 question comments holds which questions is read from the breaks in the text Vy pasted (1–4, 5–10, 11–13); which reply comment holds which answer is not known, so each of rows 19–31 links all three. Rows 16 and 22 are worded a little differently from the post ("(dòng 6)" without "Admin không tự sửa giá"; "nhóm PO" for "nhóm mình"); Vy has not decided whether to change them. The contract and mock work in `KE-HOACH.md` section 9 is not done yet.
 - **Correction, 2026-11-26:** on Vy's request rows 16 and 22 now use the posted words: "(theo câu trả lời 6: Admin không tự sửa giá)" and "quy ước nhóm mình chọn" (commit f396e8a; prompt in `brief.md`, commit eb56300). The point about them under *Not checked yet* no longer holds.
+
+### 2026-11-26 — Vy — AI-LOG headings without shared numbers
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "Việc cần làm: đổi cách đặt tiêu đề entry AI-LOG để ba người không trùng số. …" and "Làm tiếp phần quy định entry AI-LOG: …" (brief.md § PA#3 task prompts, 2026-11-26; both committed before the work). Both prompts are texts the assistant proposed; Vy sent them unchanged. The question came up while the assistant read Yến's pull request #9, whose entries are numbered 23 to 28 while this branch already has an entry 23.
+- **Changed:** `AGENTS.md` §8 · commit d0085a5 (new entries are headed `### <YYYY-MM-DD> — <name> — <task>`, with no number; entries merged into `main` keep their numbers; an entry still only on an unmerged branch takes the new heading before the merge; entries are pointed to by date and task or by commit id); `AI-LOG.md` · commit 3ab8251 (the heading line of the entry template only); `HARNESS.md` §1 · commit 2d208e0 (the row for d0085a5) and commit 63ba596 (the missing rows for 453cc83 and 1d2a970, in date order); `brief.md` · commits f336856 and a764b7d
+- **Rejected:** the assistant first proposed that Yến renumber her entries to 24–29 in the merge commit; Vy chose to change the heading rule instead. The assistant also named one running number per person (V-1, Y-1) as another way, said it did not recommend it, and it was not chosen.
+- **Went wrong → caught by → told it:** the first wording of the rule said that entries already written keep their numbers and are not retitled; that would have forbidden Yến to retitle her unmerged entries, so the two entries 23 would still clash → caught by the assistant reading the sentence again before the commit → it changed "already written" to "already merged into `main`" and told Vy, who kept that wording; commit d0085a5 holds only the corrected sentence.
+- **Checks:** assistant read the course template `docs/requires/AI-LOG_template.md` (its entry heading is a date and a task, with no number), ran `git diff` on `AI-LOG.md` (one line changed, no entry touched), checked that the rows of `HARNESS.md` §1 are in date order, and ran `npm run check` (pass) before each commit.
+- **Not checked yet:** the rule is not on `main` yet; it works if this branch is merged before Yến's pull request, after which Yến retitles her entries 23 to 28 and the words "entry 28" in her pull request text and in `docs/team/WG-14-CHO-DUYET.md`. Hằng and Yến have not read the rule yet.
 
 ## PA#4 — Express back end
 

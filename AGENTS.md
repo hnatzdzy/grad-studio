@@ -145,6 +145,8 @@ One file for the whole project, with a `## PA#n` heading per milestone. Add an e
 - **Checks**: what the assistant ran vs. what a human checked (widths, W3C, Accessibility pane, test names, mock modes, curl).
 - When the assistant got something wrong: **what was wrong, which check caught it, what we told it.**
 
+**Entry headings carry no number.** Three people add entries on separate branches, so a shared running number clashes when the branches merge. Head every new entry `### <YYYY-MM-DD> — <name> — <task>`, for example `### 2026-11-26 — Vy — Mock for admin, payments and reminders`. Entries already merged into `main` keep their numbers; do not renumber or retitle them. An entry that is still only on an unmerged branch takes the new heading before that branch is merged, so that two branches never bring the same number. Point to an entry by its date and task, or by a commit id, never by a number alone.
+
 Never invent an entry, an error, or a check. An entry that contradicts the code or history scores 0.
 
 When you are an assistant finishing a task, **end your reply with a draft AI-LOG entry** for the human to correct and commit.
