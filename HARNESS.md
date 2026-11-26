@@ -11,6 +11,7 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | 2026-11-04 | e5ff5e9 | PA#2 rules: static HTML + CSS, breakpoints, semantics, never list (history in `git log --follow -- AGENTS.md`) | Start of PA#2 |
 | 2026-11-21 | 909518a | Rewritten for PA#3: React + Vite stack, mock on port 3001, contract first, mock modes, "call only contract endpoints, stop and say so", screen tasks never edit `docs/api/` or `mock/`, forms and routing rules, commit before each assistant request | PA#3 rubric received (19/11); the 18/11 draft said port 4000 and missed the rubric's rules for the assistant |
 | 2026-11-22 | 3700976 | Stack row: SQLite replaced by PostgreSQL, reached only through `DATABASE_URL` | PA#4 rubric read on 22/11: PostgreSQL (or MongoDB), no database file in the repository, graders install with `npm ci --ignore-scripts` so a native SQLite package would not run |
+| 2026-11-26 | d0085a5 | §8: new AI-LOG entries are headed `### <YYYY-MM-DD> — <name> — <task>`, with no number; entries merged into `main` keep their numbers; an entry still only on an unmerged branch takes the new heading before the merge; entries are pointed to by date and task or by commit id | Yến's PR #9 (branch `yen/admin-api`) numbers its entries 23 to 28, and Vy's branch `vy/payments-contracts` already has an entry 23: two branches written at the same time took the same running number |
 
 ## 2. Gates
 
