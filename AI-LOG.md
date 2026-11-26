@@ -922,6 +922,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** `npm run check`, `npm --prefix client run build`, `node --test mock/test/admin-workflow.test.mjs` (5/5), `git diff --check` and `git diff -- docs/api mock` (empty). Playwright drove Edge against the production build served by Vite preview and a freshly started `node mock/server.mjs`; non-local requests were blocked. Checked direct entry through sign-in, Admin navigation, selection and reload at 360/768/1280, no horizontal overflow, one H1, accessibility landmarks and no page errors. Applied normal/slow/error/empty to real conversation API requests and verified Retry. Checked the first reply and first proposal on an unanswered thread. On Linh’s pending fixture, the 09:00 check returned Mai’s 08:00–12:00 clash and the two suggested milestones were sent to the same chat. The declined fixture stayed locked. Linh’s accepted fixture returned GS-1024 after valid manual assignments. Two immediate clicks produced one create request; the code survived reload. Local Nu HTML Checker checked five rendered DOM snapshots, including the booking form and created state, with no messages.
 - **Human / not checked yet:** Yến approved the temporary input design. Pending, declined and accepted decisions were read from mock fixtures. No customer-side click to accept or decline was verified. Vy’s review and merge, Yến’s visual sign-off and the later resource selector are pending.
 
+### 2026-11-27 — Yến — Document the Figma Make handoff
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.2-astra), branch `yen/a1-hoi-thoai`.
+- **Request:** [Official prompt](brief.md#2026-11-27--yến--document-the-figma-make-handoff), commit `fd56483`.
+- **Changed:** [Design handoff](docs/design/README.md#hand-off-a-figma-make-screen-for-react), commit `9c3cb87`. Included Make export instructions, the sibling directory, the A1 source paths and a reusable agent prompt.
+- **Checks:** Listed the local export root and matched its page and style paths with `rg --files`. Ran `git diff --cached --check` and `npm run check`. Yến supplied the export. Repeating the download with a second team member's Figma account is pending.
+- **Rejected:** None.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
