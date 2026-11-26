@@ -26,9 +26,17 @@ jobs:
       - name: Lint (ESLint)
         run: npm run lint
 
-      # Sprint 1: add the contract-check from the PA#3 assignment here, e.g.
-      # - name: Contract check
-      #   run: node contract-check.mjs   (file from the assignment, at the repo root)
+      # The tool from the PA#3 assignment, kept unchanged in docs/requires/. It sends every
+      # example in docs/api/ to a freshly started mock and fails when an answer differs.
+      - name: Contract check
+        run: |
+          PORT=3001 node mock/server.mjs &
+          mock_pid=$!
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3001/api/auth/me
+          status=0
+          node docs/requires/contract-check.mjs --base http://localhost:3001 || status=$?
+          kill "$mock_pid"
+          exit "$status"
 
       - name: Client build
         if: hashFiles('client/package.json') != ''
