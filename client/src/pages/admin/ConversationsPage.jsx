@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useApi } from '../../api/useApi.js';
@@ -8,6 +8,14 @@ import Planner, { Milestones } from './Planner.jsx';
 import './conversations.css';
 
 const initial = (name) => name.trim().split(/\s+/).at(-1)?.[0];
+const prettyDate = (iso) =>
+  new Intl.DateTimeFormat('vi-VN', {
+    weekday: 'long',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(new Date(iso));
 const decisions = {
   pending: 'Đang chờ khách trả lời',
   accepted: 'Khách đã đồng ý',
@@ -31,7 +39,7 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
         aria-controls="a1-list"
         onClick={onToggle}
       >
-        {open ? 'Đóng danh sách' : 'Chọn hội thoại'}
+        <span aria-hidden="true">▤</span> {open ? 'Đóng danh sách' : 'Chọn hội thoại'}
       </button>
       <div id="a1-list">
         <p className="a1-label">Hội thoại</p>
@@ -40,6 +48,7 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
           <label htmlFor="a1-search">Tìm khách hàng</label>
           <input
             id="a1-search"
+            placeholder="Tìm khách hàng…"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -63,16 +72,21 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
             <li key={t.conversationId}>
               <button
                 type="button"
+                aria-label={
+                  t.customerName + ' ' + t.status + (t.bookingCode ? ' ' + t.bookingCode : '')
+                }
                 aria-current={selected === t.conversationId ? 'true' : undefined}
                 onClick={() => onSelect(t.conversationId)}
               >
                 <span className="a1-avatar" aria-hidden="true">
                   {initial(t.customerName)}
                 </span>
-                <span>
+                <span className="a1-row-copy">
                   <strong>{t.customerName}</strong>
-                  <small>{t.status}</small>
-                  <small>{t.bookingCode ?? decisions[t.currentProposal?.status]}</small>
+                  <small>{t.bookingCode ?? t.currentProposal?.package}</small>
+                  <span className="a1-badge" data-state={t.status}>
+                    {t.status}
+                  </span>
                 </span>
               </button>
             </li>
@@ -118,7 +132,15 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
         </span>
         <div>
           <h2>{thread.customerName}</h2>
-          <span className="a1-badge">{thread.status}</span>
+          <small>Mã hội thoại: {thread.conversationId}</small>
+        </div>
+        <div className="a1-chat-tags">
+          {thread.currentProposal && (
+            <span className="a1-package">{thread.currentProposal.package}</span>
+          )}
+          <span className="a1-badge" data-state={thread.status}>
+            {thread.status}
+          </span>
         </div>
       </div>
       <div
@@ -128,31 +150,41 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
         aria-label="Nội dung hội thoại"
         tabIndex="0"
       >
-        {thread.messages.map((m) => (
-          <div
-            key={m.messageId}
-            className={m.senderId === thread.customerId ? 'a1-incoming' : 'a1-outgoing'}
-          >
-            <div className="a1-bubble">
-              {m.text}
-              {m.kind === 'proposal' && (
-                <>
-                  <Milestones items={m.items} />
-                  <strong>
-                    {m.proposalId === thread.currentProposal?.proposalId
-                      ? decisions[thread.currentProposal.status]
-                      : 'Đề xuất đã được thay thế'}
-                  </strong>
-                </>
-              )}
-            </div>
-            <small>
-              {m.senderId === thread.customerId ? thread.customerName : 'Studio'}{' '}
-              <time dateTime={m.sentAt}>
-                {m.sentAt.slice(8, 10)}/{m.sentAt.slice(5, 7)} {m.sentAt.slice(11, 16)}
+        {thread.messages.map((m, i) => (
+          <Fragment key={m.messageId}>
+            {m.sentAt.slice(0, 10) !== thread.messages[i - 1]?.sentAt.slice(0, 10) && (
+              <time className="a1-date" dateTime={m.sentAt.slice(0, 10)}>
+                {prettyDate(m.sentAt)}
               </time>
-            </small>
-          </div>
+            )}
+            <div className={m.senderId === thread.customerId ? 'a1-incoming' : 'a1-outgoing'}>
+              {m.kind === 'proposal' ? (
+                <div className="a1-proposal">
+                  <div className="a1-proposal-head">
+                    <span className="a1-label">Đề xuất lịch</span>
+                    {m.proposalId === thread.currentProposal?.proposalId ? (
+                      <span className="a1-badge" data-state={thread.currentProposal.status}>
+                        {decisions[thread.currentProposal.status]}
+                      </span>
+                    ) : (
+                      <span className="a1-badge">Đề xuất đã được thay thế</span>
+                    )}
+                  </div>
+                  {m.items.length > 0 && <strong>{prettyDate(m.items[0].start)}</strong>}
+                  <Milestones items={m.items} />
+                  <p>{m.text}</p>
+                </div>
+              ) : (
+                <div className="a1-bubble">{m.text}</div>
+              )}
+              <small>
+                <span className="a1-sr">
+                  {m.senderId === thread.customerId ? thread.customerName : 'Studio'}{' '}
+                </span>
+                <time dateTime={m.sentAt}>{m.sentAt.slice(11, 16)}</time>
+              </small>
+            </div>
+          </Fragment>
         ))}
         {!thread.messages.length && <p>Hội thoại chưa có tin nhắn.</p>}
       </div>

@@ -7,6 +7,24 @@ export function Milestones({ items }) {
     <ul className="a1-times">
       {items.map((item, n) => (
         <li key={n}>
+          <svg
+            className="a1-step-icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          >
+            {item.resources.some((r) => r.startsWith('room:')) ? (
+              <>
+                <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </>
+            ) : (
+              <path d="m9 3 1.8 5.2L16 10l-5.2 1.8L9 17l-1.8-5.2L2 10l5.2-1.8z M18 13l1.2 3.8L23 18l-3.8 1.2L18 23l-1.2-3.8L13 18l3.8-1.2z" />
+            )}
+          </svg>
           <span className="a1-time-range">
             {item.start.slice(11, 16)}–{item.end.slice(11, 16)}
           </span>
@@ -28,17 +46,32 @@ function ResourceTimeline({ items, clashes = [] }) {
     ...clashes.map((c) => ({ resource: c.resource, start: c.busyFrom, end: c.busyTo, busy: true })),
   );
   if (!intervals.length) return null;
-  const start = Math.min(...intervals.map((i) => Date.parse(i.start)));
-  const end = Math.max(...intervals.map((i) => Date.parse(i.end)));
-  const axis = (ms) => vnTime(ms).slice(11, 16);
+  const earliest = Math.min(...intervals.map((i) => Date.parse(i.start)));
+  const date = vnTime(earliest).slice(0, 10);
+  const start = Math.min(earliest, Date.parse(date + 'T07:30:00+07:00'));
+  const end = Math.max(
+    Date.parse(date + 'T18:30:00+07:00'),
+    ...intervals.map((i) => Date.parse(i.end)),
+  );
+  const ticks = [8, 10, 12, 14, 16, 18];
   return (
     <figure className="a1-timeline">
-      <figcaption>
-        Lịch đang xét ngày {vnTime(start).slice(0, 10).split('-').reverse().join('/')}
-      </figcaption>
+      <figcaption>Lịch đang xét ngày {date.split('-').reverse().join('/')}</figcaption>
+      <div className="a1-key">
+        <span>Giờ đang xét</span>
+        <span className="busy">Trùng lịch</span>
+      </div>
       <div className="a1-axis">
-        <span>{axis(start)}</span>
-        <span>{axis(end)}</span>
+        {ticks.map((hour) => {
+          const label = String(hour).padStart(2, '0') + ':00';
+          const left =
+            (100 * (Date.parse(date + 'T' + label + ':00+07:00') - start)) / (end - start);
+          return (
+            <span key={hour} style={{ left: left + '%' }}>
+              {label}
+            </span>
+          );
+        })}
       </div>
       {[...new Set(intervals.map((i) => i.resource))].map((resource) => (
         <div className="a1-lane" key={resource}>
@@ -77,7 +110,9 @@ function TimeForm({ thread, offer, pending, run, apply }) {
     offer.items.findIndex((i) => i.resources.some((r) => r.startsWith('room:'))),
   );
   const [anchor, setAnchor] = useState(initialAnchor);
-  const initial = request?.preferredStart ?? offer.items[initialAnchor].start;
+  const plannedStart = offer.items[initialAnchor].start;
+  const initial =
+    offer.status === 'accepted' ? plannedStart : (request?.preferredStart ?? plannedStart);
   const [day, setDay] = useState(initial.slice(0, 10));
   const [time, setTime] = useState(initial.slice(11, 16));
   const [checked, setChecked] = useState(null);
@@ -225,7 +260,16 @@ export default function Planner({ thread, templates, ...actions }) {
   return (
     <section className="a1-planner">
       <p className="a1-label">Lịch tài nguyên</p>
-      <h2>Xếp lịch cho {thread.customerName}</h2>
+      <h2>
+        {offer?.items[0]
+          ? new Intl.DateTimeFormat('vi-VN', {
+              weekday: 'long',
+              day: '2-digit',
+              month: '2-digit',
+              timeZone: 'Asia/Ho_Chi_Minh',
+            }).format(new Date(offer.items[0].start))
+          : 'Xếp lịch cho ' + thread.customerName}
+      </h2>
       {!current && (
         <div className="field">
           <label htmlFor="a1-template">Dùng gói và các mốc lịch từ đề xuất có sẵn</label>
@@ -241,9 +285,8 @@ export default function Planner({ thread, templates, ...actions }) {
       )}
       {offer && offer.items.length > 0 && (
         <>
-          <p>{offer.package}</p>
           {current && (
-            <p className="a1-badge" role="status">
+            <p className="a1-badge" data-state={current.status} role="status">
               {
                 {
                   pending: 'Đang chờ khách xác nhận',
