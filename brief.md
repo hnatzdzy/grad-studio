@@ -698,3 +698,9 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 > Mở PR và merge cái file readme trong design vô main trước đi, để mọi người đọc làm cho dễ
 
 > nhớ ghi brief
+
+### 2026-11-27 — Yến — Compare A1 with the exported Make source
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Rồi giờ đối chiếu a1 với code figma, sửa lại cho giống prototype figma
