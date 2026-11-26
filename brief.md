@@ -463,3 +463,11 @@ Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim, except
 > 3. KE-HOACH.md: thêm một mục ngắn "Việc phát sinh từ quyết định PO ngày 26/11", liệt kê theo người: Vy (payments.md, availability.md, reminders.md và mock), Yến (bookings-admin.md), Hằng (staff-jobs.md, gallery.md), Hằng và Yến (conversations-*.md), kèm số dòng PO-DECISIONS liên quan. Không đổi hạn hay phân công khác.
 > Kiểm tra: npm run check; đối chiếu từng dòng mới với bản đã đăng, báo chỗ nào mình viết gọn khác nghĩa.
 > Không làm: không sửa contract hay mock trong task này; không tự thêm quyết định không có trong bản đã đăng. Chỗ nào bản đăng và bản nháp của trợ lý khác nhau thì theo bản đăng và báo lại.
+
+### 2026-11-26 · Vy · word two rows of PO-DECISIONS.md as posted
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The two lines under the first one are the assistant's own report from its previous reply, which Vy pasted.
+
+> sửa giúp mình 2 dòng ở bảng PO-DECISIONS để tránh nhầm lẫn nhen
+> Dòng 16 (bài 3, câu 1): bài đăng ghi "(theo câu trả lời 6: Admin không tự sửa giá)", trong bảng mình chỉ ghi "(dòng 6)".
+> Dòng 22 (bài 4, câu 4): bài đăng ghi "quy ước nhóm mình chọn", trong bảng mình ghi "quy ước nhóm PO chọn".
