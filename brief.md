@@ -372,3 +372,11 @@ Verbatim prompt:
 > Giờ đọc đầy đủ tài liệu và các context để hiểu dự án, rồi tóm lại cho tôi để tôi xem bạn hiểu tới đâu. Đối chiếu với code vừa pull. Kể lại luồng từ lúc Linh hỏi lịch đến lúc nhận ảnh, chỉ cho tôi phần nào đã chạy được và phần nào đang ở thiết kế. Phần triển khai tính năng để lượt sau.
 >
 > Xong lượt này, ghi một entry trong mục PA#3 của AI-LOG.md ngay trong ngày, trên cùng nhánh. Làm theo mẫu của nhóm: dẫn tới prompt trong brief, ghi file và mã commit đã có, tài liệu hoặc code đã đối chiếu, lệnh thật sự đã chạy và đề xuất đã bỏ nếu có. Phần nào cần tôi tự kiểm thì ghi là đang chờ. Sau này mỗi task hoặc màn cũng ghi như vậy. Cuối lượt, cho tôi biết mục brief và entry AI-LOG nằm ở đâu để tôi đọc lại.
+
+### 2026-11-26 · Yến · map WG-14, WG-15 and WG-18 ownership and integration dependencies
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). Recorded before analysis. The attached Jira screenshot shows WG-14 due 27/11/2026, WG-15 due 28/11/2026 and WG-18 due 30/11/2026; this note describes the attachment and is not part of the verbatim text below.
+
+Verbatim prompt:
+
+> Ok tôi đã đọc, bạn hiểu ok. Tôi là Yến. Bây giờ tôi có 3 task ứng với 3 ticket Jira của tôi là WG-14 viết conversations-admin và bookings-admin, WG-15 viết mock cho phần đó, WG-18 làm F4, F5, F6 phía Admin và F10 (xem ảnh). Đọc lại phân công mới nhất, rule của nhóm và quyết định PO. Cho tôi biết file nào tôi phụ trách, tôi dùng lại phần nào của Vy và chỗ nào nối với phần khách của Hằng. Tóm tắt thứ tự làm trong hai ngày. Tôi làm trên nhánh riêng, mở PR cho Vy duyệt và để Vy merge. Trước khi sửa, báo cho tôi nếu contract thanh toán hoặc dữ liệu mẫu hiện tại có điểm nào khiến luồng GS-1024 bị vướng.
