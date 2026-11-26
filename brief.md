@@ -654,3 +654,9 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 
 > Cho Thảo nhập ba ID tài khoản để tạo booking trong lúc chờ
+
+### 2026-11-27 — Yến — Replace temporary ID entry when Vy delivers the resource list
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Mà ghi chú lại, hiện cho 3 ID vậy, nhưng khi Vy xong sẽ sửa lại theo Vy
