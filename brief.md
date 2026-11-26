@@ -660,3 +660,15 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 
 > Mà ghi chú lại, hiện cho 3 ID vậy, nhưng khi Vy xong sẽ sửa lại theo Vy
+
+### 2026-11-27 — Yến — Match A1 to the published Figma frame
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Tôi vừa mở A1 bằng tài khoản Thảo. Màn chạy được nhưng nhìn khác bản demo trên Figma, nhất là font chữ, danh sách hội thoại, khung chat và form tạo booking. Trước khi làm A2, tôi muốn bạn xem lại đúng frame Admin A1 trong docs/design/README.md rồi sửa giao diện cho sát thiết kế nhóm đã chốt.
+>
+> Tôi thấy có nhóm tải ZIP từ Figma để làm giao diện. Nếu cần tôi cung cấp thêm thiết kế, hỏi tôi đang có file Make, file Design hay chỉ có link đã publish rồi hướng dẫn từng bước. Nếu Make cho tải source ZIP, chỉ tôi tải ở đâu và đặt vào thư mục figma-reference/A1 bên cạnh repo gradstudio-team. Nếu dùng Design, chỉ tôi lấy link frame, ảnh PNG và thông số nào là đủ. Khi tôi đưa file xong thì tiếp tục ngay từ đó.
+>
+> So sánh cùng kích thước và cùng trạng thái hội thoại của Linh. Tìm nguyên nhân những chỗ lệch, kiểm cả font trình duyệt thực sự dùng cho chữ tiếng Việt, cỡ chữ, độ đậm và khoảng cách dòng. Sửa component và CSS trên nhánh A1, giữ các thao tác chat, đề xuất giờ và tạo booking chạy qua API. Nếu đổi style dùng chung thì kiểm các màn bị ảnh hưởng.
+>
+> Cuối cùng, cho tôi xem ảnh trước và sau khi sửa đặt cạnh frame gốc. Kiểm bản build ở 360, 768 và 1280 px; cỡ nào có frame thì đối chiếu trực tiếp. Nêu ngắn chỗ còn lệch và lý do để tôi xem lại trước khi sang A2.
