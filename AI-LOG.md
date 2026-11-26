@@ -5,7 +5,7 @@ One file for the whole project. Each milestone has its own `## PA#n` heading. Ad
 ## Entry template
 
 ```markdown
-### <n>. <task> — <YYYY-MM-DD>
+### <YYYY-MM-DD> — <name> — <task>
 
 - **Who / Tool:** <member> · <tool and model, e.g. Claude Code (Claude Opus 5.5)> — or `Tool: none`
 - **Request:** "<what was asked, verbatim>" — or see brief.md § <section>
