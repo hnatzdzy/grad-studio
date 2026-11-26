@@ -684,3 +684,17 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 
 > **Tôi đã bỏ toàn bộ code từ figma trong D:\HK7\WAD\PA - GradStudio\figma-reference\\. Hãy document hướng dẫn trong 1 file nào đó và push lên để nhóm tôi khi làm tới phần react cũng làm cách download code và bỏ vô cho agent đọc để làm cho chuẩn y như cách tôi vừa làm**
+
+### 2026-11-27 — Yến — Keep the earlier Figma Make prompt
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> sao brief chỗ này lại xóa, giữ đi
+
+### 2026-11-27 — Yến — Publish the design README separately
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Mở PR và merge cái file readme trong design vô main trước đi, để mọi người đọc làm cho dễ
+
+> nhớ ghi brief
