@@ -807,6 +807,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** compared the fields and example order with `payments.md`, `availability.md`, `reminders.md`, the API index, mock booking/suggestion data and the prior PO review. Searched `docs/api`, `mock` and `client/src` for existing conversation IDs. Inspected the diff, ran `git diff --check`, `git diff --cached --check` and `npm run check` (passed). Ran `node docs/requires/contract-check.mjs --base http://localhost:41376` on one freshly started normal mock until the last example. All 17 indexed endpoints had an example. 39 of 48 examples passed (exit 1). Payments still used the old seeded booking.
 - **Not checked yet:** Vy’s contract review and WG-15 verification that the payment examples consume the booking created by Thảo. UI agreement and the A2/A3 screens await their respective tasks.
 
+### 27. Specify A1 conversation replies and proposals — 2026-11-26
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`.
+- **Request:** [A1 conversation contract prompt](brief.md#2026-11-26--yến--specify-a1-admin-conversations), recorded verbatim in `9b04630`.
+- **Changed:** [conversations-admin.md](docs/api/conversations-admin.md) and four endpoint rows in [README.md](docs/api/README.md), commit `21f2501`. Six example pairs illustrate list, detail, first reply, and a new offer after refusal. The customer and admin share `conversationId`, `currentProposal.proposalId`, its decision and the nullable booking link. The accepted GS-1024 thread is read after booking creation. Separate fixtures handle the writes.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** the fresh mock returned 404 for six A1 examples and the nine earlier admin booking examples. All fifteen need WG-15 handlers.
+- **Checks:** compared PO decisions 4, 12, 13 and 15 with the booking and availability contracts. Reviewed the endpoint and example inventory, `git diff --stat`, `git diff --check` and `git diff --cached --check`. `npm run check` passed before the contract commit. Ran `node docs/requires/contract-check.mjs --base http://localhost:41378` once against one fresh normal mock. The tool read bookings before conversations, then payments and reminders. All 21 indexed endpoints had examples. 39 of 54 examples passed (exit 1). Payment examples still consumed the old seed.
+- **Not checked yet:** Vy’s review, agreement with Hằng on the shared fields, and a passing sequential run with WG-15 handlers. Browser checks belong to WG-18.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
