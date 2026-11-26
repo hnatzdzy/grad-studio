@@ -259,3 +259,27 @@ Quyết định của Vy (nhóm trưởng), có hiệu lực từ 25/11/2026. Vi
 4. **Hạn mới**: khung React và contract của cả ba người 27/11; mock 28/11; màn 30/11; demo chéo 2, responsive và W3C 30/11; nộp PA#3 1/12. Cũ là 25/11 cho contract và mock, 29/11 cho demo chéo 2. Trong Sprint 1, hạn `contract-check` (28/11), review `docs/api/` (27/11) và `brief.md` chuẩn (27/11) do kế hoạch này đặt, Jira chưa ghi ngày.
 5. **R9 vẫn ở Yến** (mục 7, điểm 7), nhưng lý do "cài đặt nhắc lịch nằm ở F11 của Yến" không còn đúng. Số giờ nhắc trước nằm trong `admin.md` của Vy, nên Vy và Yến thống nhất tên trường cài đặt trước khi Yến viết R9.
 6. **B5** vẫn chốt như ở mục 5 và mục 7, chưa đổi hạn.
+
+## 9. Việc phát sinh từ quyết định PO ngày 26/11
+
+Các quyết định 16–31 trong `docs/team/PO-DECISIONS.md` (đăng ngày 26/11) làm thay đổi một số contract. Mỗi contract sửa trong một commit riêng, có dòng ở `## Changes`, trước mock của nó. Mục này không đổi hạn hay phân công ở các mục trên. Số trong ngoặc là số dòng trong `PO-DECISIONS.md`.
+
+**Vy**
+
+- `payments.md` và mock: khoản cọc đã thu của một booking còn `Chờ cọc 30%` được bảo lưu khi Admin đổi giờ, nên mock phải ghi nhận cọc cả khi kiểm tra lại báo trùng (19). Mỗi khoản thanh toán có thời hạn (gợi ý 15 phút); quá hạn thì tính là `Thất bại` và kết quả gửi tới sau bị từ chối; kết quả thành công đến sau khi booking đã hủy thì ghi `Đã thanh toán`, booking giữ `Đã hủy` (20).
+- `availability.md` và mock: lịch ngoài giờ mở cửa bị từ chối, có lý do bằng chữ như khi trùng lịch (22).
+- `reminders.md`: nhắc đến hạn khi thời điểm nhắc đã tới hoặc đã qua; đổi lịch thì nhắc chưa gửi bị thay, nhắc đã gửi thì có thêm nhắc mới (30). Số giờ nhắc chỉ áp dụng cho nhắc tạo sau và trạng thái `Gửi lỗi` (31) đã có trong `admin.md` và `reminders.md`. Phần gửi e-mail ở PA#4 (R9, `npm run reminders`) là của Yến (mục 7, điểm 7).
+
+**Yến**
+
+- `bookings-admin.md` và mock: đổi giờ một booking `Chờ cọc 30%` đã có cọc thì kiểm tra lại và sang `Đã đặt lịch` (19); từ chối hủy và đổi giờ khi khách có khoản `Chờ thanh toán` còn hạn (20, 21); giờ mở cửa khi tạo booking và đổi giờ (22); chỉ đổi giờ khi việc chụp ảnh chưa `Đang làm`, gói và giá khóa (25); chọn người cho cả ba việc khi tạo booking, và chỉ gắn link ảnh cuối khi đã trả đủ và việc chỉnh ảnh `Hoàn thành` (29); số người của Kỷ yếu lớp (16, 25). Mock đổi giờ của booking `Đã đặt lịch` phải tính lại nhắc (30).
+- R9 ở PA#4: gửi mọi nhắc đã đến hạn, kể cả khi thời điểm nhắc đã qua, như nhắc của GS-1024 (30).
+
+**Hằng**
+
+- `staff-jobs.md`: chuyển giữa ba trạng thái theo thứ tự nào cũng được, hai khóa khi chuyển ngược, việc của booking bị hủy vẫn hiện kèm chữ "Booking đã hủy" và không cập nhật được (26); việc chỉnh ảnh chỉ bắt đầu sau khi khách đã chọn ảnh và trả đủ 70% (29).
+- `gallery.md`: chọn từ 1 đến số ảnh của gói (27); khóa danh sách đã lưu gần nhất lúc trả 70% thành công (28); nút trả 70% khóa lại khi việc chụp ảnh bị chuyển ngược (26).
+
+**Hằng và Yến**
+
+- `conversations-customer.md` và `conversations-admin.md`: đề xuất mới thay đề xuất cũ (18); hội thoại quay về `Đang tư vấn` khi Admin đề xuất lại trước khi có booking (23); quy tắc nối tin vào hội thoại và việc mở một hội thoại cụ thể (17, 24); đề xuất giờ ngoài giờ mở cửa bị từ chối (22); số người của Kỷ yếu lớp khi gửi yêu cầu đặt lịch (16).
