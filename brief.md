@@ -606,3 +606,9 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
 > Làm các handler booking và hội thoại đúng theo contract hiện tại. Những phần còn chờ Vy hoặc Hằng thì kiểm tra lại trên repo trước khi dùng. Với mã gói, tạm theo `pkg-tot-nghiep-premium` như hai contract đang ghi. Nếu một hành vi chưa thể làm đúng vì thiếu dữ liệu đã chốt, ghi cụ thể hành vi nào còn vướng và tiếp tục các phần độc lập. Riêng ca khóa đổi/hủy khi đang thanh toán cần để ý `expiresAt` bên Vy.
 >
 > Xong thì chạy `npm run check`, chạy toàn bộ `contract-check` trên mock mới và thử bốn chế độ mock. Báo lại số ví dụ đạt, luồng tạo → trả cọc đã chạy được đến đâu và còn chờ ai. Push các commit mock lên **PR #9**, để Vy duyệt và merge. Dừng ở WG-15; phần React tôi sẽ giao sau.
+
+### 2026-11-27 — Yến — Finish the WG-15 review handoff
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`
+
+> Làm tiếp
