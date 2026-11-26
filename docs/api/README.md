@@ -120,6 +120,10 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PATCH | `/api/admin/bookings/{code}/schedule` | admin | [bookings-admin.md](bookings-admin.md) |
 | POST | `/api/admin/bookings/{code}/cancel` | admin | [bookings-admin.md](bookings-admin.md) |
 | PUT | `/api/admin/bookings/{code}/final-link` | admin | [bookings-admin.md](bookings-admin.md) |
+| GET | `/api/admin/conversations` | admin | [conversations-admin.md](conversations-admin.md) |
+| GET | `/api/admin/conversations/{conversationId}` | admin | [conversations-admin.md](conversations-admin.md) |
+| POST | `/api/admin/conversations/{conversationId}/messages` | admin | [conversations-admin.md](conversations-admin.md) |
+| POST | `/api/admin/conversations/{conversationId}/proposals` | admin | [conversations-admin.md](conversations-admin.md) |
 | GET | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | POST | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
