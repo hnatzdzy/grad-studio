@@ -337,3 +337,18 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The 
 > Brief chỉ cố định Gói Tốt nghiệp Premium (GS-1024: 2 giờ, 30 ảnh chỉnh, 1.800.000đ). Các gói còn lại nhóm tự đặt, miễn mỗi gói có tên, thời lượng, số ảnh chỉnh và giá, và mỗi dịch vụ có ít nhất một gói. Giá "từ …đ" là giá thấp nhất của dịch vụ. Với Kỷ yếu lớp (từ 350.000đ/người), brief không quy định cách tính. Nhóm có thể tính giá booking bằng đơn giá mỗi người nhân số người, hoặc theo gói cố định. Dù tính cách nào, giá và cọc 30% phải do máy chủ tính (R3), và số ảnh khách được chọn là số ảnh chỉnh của gói (R5).
 > 5. [G3 · Khách · Hỏi hoặc gửi yêu cầu]
 > Nối vào hội thoại gần nhất của khách nếu hội thoại đó chưa Hoàn thành và chưa có booking, kể cả khi tin mới là một yêu cầu đặt lịch khác. Nếu hội thoại đó đã có booking (Đã chốt lịch) thì một yêu cầu đặt lịch mới mở hội thoại mới. Một câu hỏi thường (ví dụ nhắn xin hủy, theo câu trả lời 3 của bài trả lời trước) vẫn nối vào hội thoại cũ. Hội thoại đã Hoàn thành thì tin mới luôn mở hội thoại mới. Một hội thoại chỉ gắn một booking.
+
+### 2026-11-26 · Vy · put the teacher's contract-check into CI
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The text is the prompt the assistant proposed in its previous reply, which Vy pasted and sent, with one line of Vy's own at the end.
+
+> Việc cần làm: đưa contract-check của thầy vào CI.
+> Đọc trước: docs/requires/contract-check-README.md, docs/requires/contract-check.mjs (chỉ đọc, KHÔNG sửa file nào trong hai file này), .github/workflows/ci.yml (đoạn comment "Sprint 1"), HARNESS.md bảng gate (dòng "Contract check").
+> Làm theo thứ tự, mỗi phần một commit:
+> 1. Commit nguyên trạng hai file docs/requires/contract-check.mjs và contract-check-README.md như thầy gửi.
+> 2. Trong ci.yml thay đoạn comment bằng bước thật, đặt sau Lint và trước Client build: khởi động mock ở nền trên cổng 3001, chờ đến khi nó trả lời, chạy `node docs/requires/contract-check.mjs --base http://localhost:3001`, rồi dừng mock. Chỉ dùng Node có sẵn, không thêm gói.
+> 3. Điền ngày thêm vào dòng "Contract check" của bảng gate trong HARNESS.md.
+> Kiểm tra: chạy lại đúng các lệnh của bước CI trên máy với mock mới (phải ra 39/39, exit 0); thử trên bản sao tạm một ví dụ bị sửa sai để thấy exit 1 (không commit bản sửa); npm run check; push và xem CI xanh.
+> Không làm: không sửa contract-check.mjs hay README của nó, không sửa docs/api/ hay mock/, không chuyển file sang thư mục khác, không thêm gói npm. Nếu bước CI cần gì ngoài danh sách trên thì dừng lại hỏi.
+>
+> Mình đã bỏ git checkout client/package-lock.json trưowcs đó rồi nha.
