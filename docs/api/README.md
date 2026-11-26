@@ -114,6 +114,12 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/auth/login` | public | [auth.md](auth.md) |
 | GET | `/api/auth/me` | customer, staff, admin, superadmin | [auth.md](auth.md) |
 | POST | `/api/availability/check` | admin | [availability.md](availability.md) |
+| POST | `/api/admin/bookings` | admin | [bookings-admin.md](bookings-admin.md) |
+| GET | `/api/admin/bookings` | admin | [bookings-admin.md](bookings-admin.md) |
+| GET | `/api/admin/bookings/{code}` | admin | [bookings-admin.md](bookings-admin.md) |
+| PATCH | `/api/admin/bookings/{code}/schedule` | admin | [bookings-admin.md](bookings-admin.md) |
+| POST | `/api/admin/bookings/{code}/cancel` | admin | [bookings-admin.md](bookings-admin.md) |
+| PUT | `/api/admin/bookings/{code}/final-link` | admin | [bookings-admin.md](bookings-admin.md) |
 | GET | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | POST | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
