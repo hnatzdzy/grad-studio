@@ -640,3 +640,11 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's an
 Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the question whether to push the six local commits to PR #9 and update its description. Recorded before the push.
 
 > Yes, push
+
+### 2026-11-27 — Yến — Build the A1 admin conversation screen
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Claude đã review phần mock, các lỗi đã được sửa và Vy đã merge PR #9. Giờ bắt đầu WG-18. Chuyển về `main`, chạy `git pull --ff-only`, rồi tạo nhánh `yen/a1-hoi-thoai` từ bản vừa pull. Ghi prompt vào brief trên nhánh mới và làm màn A1 theo contract đã merge.   Đây là màn Thảo dùng để xử lý một yêu cầu từ đầu: chọn hội thoại, xem nội dung, trả lời, kiểm tra giờ và gửi đề xuất. Bám frame Figma của nhóm. Dùng POST /api/availability/check của Vy để kiểm tra người và phòng. Khi chọn 09:00, màn phải nói rõ Mai bận 08:00–12:00. Khi có gợi ý, Thảo có thể gửi lịch makeup 13:00–14:00 với Mai và lịch chụp 14:00–16:00 với Tuấn ở Phòng B vào đúng cuộc chat.
+>
+> Đọc phản hồi của Linh từ API. Khi Linh chưa đồng ý hoặc đã từ chối, khóa nút Tạo booking và nói rõ lý do. Khi Linh đồng ý, Thảo tạo được booking và thấy mã trả về. Kiểm cả thao tác bấm hai lần. Nối màn vào menu Admin, thử mở thẳng và tải lại route. Nếu phía khách chưa ghép xong, chỉ ghi đúng những ca đã kiểm qua API hoặc dữ liệu mẫu.
