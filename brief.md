@@ -380,3 +380,13 @@ Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific mode
 Verbatim prompt:
 
 > Ok tôi đã đọc, bạn hiểu ok. Tôi là Yến. Bây giờ tôi có 3 task ứng với 3 ticket Jira của tôi là WG-14 viết conversations-admin và bookings-admin, WG-15 viết mock cho phần đó, WG-18 làm F4, F5, F6 phía Admin và F10 (xem ảnh). Đọc lại phân công mới nhất, rule của nhóm và quyết định PO. Cho tôi biết file nào tôi phụ trách, tôi dùng lại phần nào của Vy và chỗ nào nối với phần khách của Hằng. Tóm tắt thứ tự làm trong hai ngày. Tôi làm trên nhánh riêng, mở PR cho Vy duyệt và để Vy merge. Trước khi sửa, báo cho tôi nếu contract thanh toán hoặc dữ liệu mẫu hiện tại có điểm nào khiến luồng GS-1024 bị vướng.
+
+### 2026-11-26 · Yến · let Thao create GS-1024 and separate contract and demo starting states
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). Recorded before implementation.
+
+Verbatim prompt:
+
+> Tôi muốn Thảo là người tạo GS-1024. Khi khởi động mock mới để chạy bộ ví dụ contract, chuẩn bị hội thoại Linh đã đồng ý giờ nhưng chưa có booking GS-1024. Ví dụ trong `bookings-admin.md` sẽ tạo booking đúng một lần, rồi các ví dụ thanh toán của Vy dùng chính booking vừa tạo. Chạy cả bộ ví dụ theo thứ tự trên cùng một mock để kiểm tra giúp tôi.
+>
+> Còn khi demo trên giao diện, tôi muốn đi được từ lúc Linh chưa đồng ý để thấy nút Tạo booking chỉ mở sau khi Linh chốt giờ trong chat. Phần trao đổi với Hằng tôi đã lo. Nếu repo đã có tên trường hoặc mã hội thoại phía khách thì dùng lại. Nếu chưa có, chọn một mã dễ đọc, ghi vào contract và gửi tôi tên chính xác để tôi báo Hằng.
