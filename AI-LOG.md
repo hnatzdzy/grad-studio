@@ -902,6 +902,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** `npm run check` before each commit (passed). The new test was run against the previous `mock/bookings-admin.mjs` (restored from `HEAD~1` into the working tree, then put back with `git checkout`): it failed, 4 pass and 1 fail. With the fix: `node --test mock/test/admin-workflow.test.mjs` 5 pass, 0 fail. On four freshly started mocks: `node docs/requires/contract-check.mjs` 58/58; the review's probe script `main` 61 pass, `abandoned` 4 pass (was 2 pass, 2 fail), `modes` 13 pass, all 0 fail.
 - **Not checked yet:** a single abandoned attempt with no later payment still locks schedule and cancel until Vy adds `expiresAt` (PO 20–21); the two changes to Vy's part noted in the review entry are still to be pointed out to Vy in PR #9. Not pushed; the PR description still says 4/4 tests.
 
+### 2026-11-27 — Yến — Push the WG-15 fix to PR #9
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`.
+- **Request:** [push request](brief.md#2026-11-27--yến--push-the-wg-15-fix-to-pr-9), recorded in `a0282b1` before the push.
+- **Changed:** `git push origin yen/admin-api` moved the branch from `3b4cad1` to `a0282b1` (review `dbdf9c0`, `0379447`; fix `d81c9c9`, `2547a55`, `e6619a7`, `6189d9a`; this request `a0282b1`). `gh pr edit 9 --body-file …` updated the description of [PR #9](https://github.com/NhatVy177/grad-studio/pull/9): the fix and test commits, `node --test` 5/5 instead of 4/4, links to the two 27/11 entries, and a paragraph asking Vy to look at the two changes in her part of `mock/server.mjs` (the new deposit `409` message missing from `payments.md`, and the shared clash check that counts booked bookings). This entry is pushed after it.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** nothing went wrong in this turn.
+- **Checks:** `npm run check` before the brief commit (passed); `gh pr view 9` after the edit (the new lines are in the description; head `a0282b1`, open, not a draft); the app's PR status for `a0282b1`: 2 checks passing, 0 failing, mergeable. Vy's review and merge are pending.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
