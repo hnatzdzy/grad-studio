@@ -471,3 +471,12 @@ Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The tw
 > sửa giúp mình 2 dòng ở bảng PO-DECISIONS để tránh nhầm lẫn nhen
 > Dòng 16 (bài 3, câu 1): bài đăng ghi "(theo câu trả lời 6: Admin không tự sửa giá)", trong bảng mình chỉ ghi "(dòng 6)".
 > Dòng 22 (bài 4, câu 4): bài đăng ghi "quy ước nhóm mình chọn", trong bảng mình ghi "quy ước nhóm PO chọn".
+
+### 2026-11-26 · Vy · AI-LOG headings without shared numbers
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The text is the prompt the assistant proposed in an earlier reply; Vy sent it unchanged.
+
+> Việc cần làm: đổi cách đặt tiêu đề entry AI-LOG để ba người không trùng số.
+> 1. AGENTS.md §8: thêm quy tắc tiêu đề "### <YYYY-MM-DD> — <tên> — <việc>", không đánh số cho entry mới; entry cũ giữ số; dẫn chiếu bằng ngày + tên việc hoặc mã commit.
+> 2. HARNESS.md §1: thêm dòng cho thay đổi này (ngày, commit, lý do: PR #9 của Yến và nhánh của Vy cùng có entry 23).
+> Mỗi phần một commit. Không sửa entry cũ.
