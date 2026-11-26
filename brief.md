@@ -628,3 +628,9 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Official r
 > Giữ nguyên code, seed và contract trong lượt review để tôi đọc nhận xét trước. Nếu phát hiện lỗi, ghi file hoặc handler liên quan, cách tái hiện, kết quả mong đợi và kết quả thực tế. Phân biệt lỗi thuộc WG-15 với phần còn chờ contract của Vy hoặc Hằng. Cuối cùng trả lời thẳng giúp tôi: WG-15 đã sẵn sàng để Vy duyệt merge chưa?
 >
 > Xong việc, ghi kết quả thật vào AI-LOG.md trong ngày trên cùng nhánh. Theo mẫu mới, tiêu đề dùng ngày, tên người và tên việc, không đánh số. Dẫn tới prompt trong brief, ghi đúng lệnh đã chạy, số ca đạt hoặc lỗi và phần chưa kiểm được. Báo tôi vị trí hai mục vừa ghi và kết luận review. Để Vy duyệt merge; phần React tôi sẽ giao sau.
+
+### 2026-11-27 — Yến — Fix the WG-15 payment lock found in review
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the review's question whether to fix the payment-lock bug of `paymentLock` in `mock/bookings-admin.mjs` before Vy's review. Recorded before the fix.
+
+> Yes, fix it
