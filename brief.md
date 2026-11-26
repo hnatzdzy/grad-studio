@@ -428,3 +428,11 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Official r
 > Bạn xem diff của nhánh, đọc hai file tôi vừa viết rồi đối chiếu với yêu cầu PA#3, các quyết định của PO và những contract đã có trong repo. Review giúp tôi xem phần vừa làm đã đáp ứng ticket chưa, có chỗ nào thiếu, chưa rõ hoặc chưa khớp với phần của các bạn khác không. Nếu có vấn đề thì chỉ giúp tôi chỗ nào, vì sao cần sửa. Cuối cùng, cho tôi biết tôi có thể chuyển sang làm mock chưa.
 >
 > Lượt này bạn chỉ review, để tôi đọc nhận xét rồi quyết định sửa sau. Khi xong, ghi lại lượt review vào AI-LOG.md trên cùng nhánh theo rule của nhóm, ghi đúng những gì bạn thực sự đã đọc và kiểm tra.
+
+### 2026-11-26 — Yến — ask Vy to review the WG-14 decisions
+
+After the WG-14 review, Yến asked whether the contracts were ready to share and asked for a PR so Vy could decide the open points before mock work. Recorded at Yến's request after the review note was pushed in `8568ce7` and before the PR was opened. Her messages, in order:
+
+> Vậy giờ task wg-14 là xong rồi chưa, nếu xong thì tạo PR, thì ghi các việc cần chốt vô file nào đó cho Vy, Vy xem rồi duyệt thì tôi sẽ làm tiếp
+
+> ghi brief lại nha, ghi sao cho tự nhiên, sau khi review tôi hỏi lại bạn, r kêu b mở PR cho Vy duyệt gì á, ghi lại
