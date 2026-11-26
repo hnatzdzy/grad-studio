@@ -359,3 +359,16 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. Vy a
 
 > bạn sửa AGENTS.md cho khớp cổng 3001  giúp mình nhé
 > thêm câu tự sửa ở mục went wrong cụ thể  trước khi commit: ở HARNESS.md mình lỡ đổi cả cột lệnh, trong khi prompt chỉ bảo điền ngày
+### 2026-11-26 · Yến · start the official PA#3 record and review the project
+
+Member: Trần Kim Yến. Tool: OpenAI Codex. Model: GPT-6 (the runtime identifies the agent as GPT-6; a more specific model identifier is not exposed). Branch: `yen/admin-api`. Execution date: 2026-11-26 (Asia/Ho_Chi_Minh). This is Yến's first official PA#3 prompt; earlier conversations and personal planning files remain local and outside this record.
+
+Verbatim prompt:
+
+> Bắt đầu làm chính thức nhé. Từ tin nhắn này mình mới bắt đầu ghi hồ sơ PA#3. Những trao đổi trước đó và file kế hoạch cá nhân cứ để riêng trên máy tôi.
+>
+> Trước tiên, đọc AGENTS.md và xem cách nhóm đang ghi brief.md và AI-LOG.md. Từ main mới nhất, mở nhánh yen/admin-api cho phần việc của tôi. Ghi nguyên văn prompt này vào phần PA#3 của brief.md, kèm ngày thực hiện, tên Yến và công cụ, model thực tế đang dùng. Chạy npm run check rồi commit phần brief trước khi bắt đầu đọc và phân tích dự án. Với các prompt chính thức tiếp theo, cũng ghi đúng lời tôi gửi, theo thứ tự và trên nhánh của phần việc đó.
+>
+> Giờ đọc đầy đủ tài liệu và các context để hiểu dự án, rồi tóm lại cho tôi để tôi xem bạn hiểu tới đâu. Đối chiếu với code vừa pull. Kể lại luồng từ lúc Linh hỏi lịch đến lúc nhận ảnh, chỉ cho tôi phần nào đã chạy được và phần nào đang ở thiết kế. Phần triển khai tính năng để lượt sau.
+>
+> Xong lượt này, ghi một entry trong mục PA#3 của AI-LOG.md ngay trong ngày, trên cùng nhánh. Làm theo mẫu của nhóm: dẫn tới prompt trong brief, ghi file và mã commit đã có, tài liệu hoặc code đã đối chiếu, lệnh thật sự đã chạy và đề xuất đã bỏ nếu có. Phần nào cần tôi tự kiểm thì ghi là đang chờ. Sau này mỗi task hoặc màn cũng ghi như vậy. Cuối lượt, cho tôi biết mục brief và entry AI-LOG nằm ở đâu để tôi đọc lại.
