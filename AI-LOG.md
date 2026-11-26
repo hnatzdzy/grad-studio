@@ -797,6 +797,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** `git status --short --branch`, `git fetch origin` (`origin/main` still `d98c51f`), `git log`, file searches and targeted UTF-8 reads; `npm run check` before each brief commit (passed). A final `npm run check` and diff review are run before the log commit. The full sequential contract suite, mock scenarios and UI flow were not run or changed in this turn.
 - **Not checked yet:** awaiting Yến's review and explicit instruction to proceed. All implementation, shared-ID/schema selection, scenario setup, sequential contract run and UI acceptance checks remain pending. Earlier human/browser checks remain pending except for Yến's previously recorded acceptance of the project-understanding summary.
 
+### 26. Specify admin booking operations for Vy’s customer contract — 2026-11-26
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`.
+- **Request:** [WG-14 booking contract prompt](brief.md#2026-11-26--yến--specify-the-admin-booking-contract), recorded before contract work in `26b065f`.
+- **Changed:** [bookings-admin.md](docs/api/bookings-admin.md) and the endpoint table in [README.md](docs/api/README.md), commit `924f3c9`. Six admin operations and nine HTTP example pairs cover creation, list/detail, moving, cancelling and delivery. A2/A3 read the booking status and payment attempts separately. The agreed conversation is `conv-linh-1024`. The contract reserves GS-1023 for moving/cancelling and GS-1022 for delivery so later payment examples retain GS-1024.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** the current mock returned 404 on all nine new examples. The sequential contract run exposed the pending WG-15 handlers. Yến requested a separate contract commit.
+- **Checks:** compared the fields and example order with `payments.md`, `availability.md`, `reminders.md`, the API index, mock booking/suggestion data and the prior PO review. Searched `docs/api`, `mock` and `client/src` for existing conversation IDs. Inspected the diff, ran `git diff --check`, `git diff --cached --check` and `npm run check` (passed). Ran `node docs/requires/contract-check.mjs --base http://localhost:41376` on one freshly started normal mock until the last example. All 17 indexed endpoints had an example. 39 of 48 examples passed (exit 1). Payments still used the old seeded booking.
+- **Not checked yet:** Vy’s contract review and WG-15 verification that the payment examples consume the booking created by Thảo. UI agreement and the A2/A3 screens await their respective tasks.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
