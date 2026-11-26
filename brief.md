@@ -352,3 +352,10 @@ Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. The 
 > Không làm: không sửa contract-check.mjs hay README của nó, không sửa docs/api/ hay mock/, không chuyển file sang thư mục khác, không thêm gói npm. Nếu bước CI cần gì ngoài danh sách trên thì dừng lại hỏi.
 >
 > Mình đã bỏ git checkout client/package-lock.json trưowcs đó rồi nha.
+
+### 2026-11-26 · Vy · fix the port in AGENTS.md and finish the contract-check log
+
+Tool: Claude Code (Claude Sonnet 5.5). Committed before the work, verbatim. Vy answered the assistant's two draft lines for the AI-LOG entry of the contract-check task.
+
+> bạn sửa AGENTS.md cho khớp cổng 3001  giúp mình nhé
+> thêm câu tự sửa ở mục went wrong cụ thể  trước khi commit: ở HARNESS.md mình lỡ đổi cả cột lệnh, trong khi prompt chỉ bảo điền ngày
