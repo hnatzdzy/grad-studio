@@ -779,7 +779,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant read the course template `docs/requires/AI-LOG_template.md` (its entry heading is a date and a task, with no number), ran `git diff` on `AI-LOG.md` (one line changed, no entry touched), checked that the rows of `HARNESS.md` §1 are in date order, and ran `npm run check` (pass) before each commit.
 - **Not checked yet:** the rule is not on `main` yet; it works if this branch is merged before Yến's pull request, after which Yến retitles her entries 23 to 28 and the words "entry 28" in her pull request text and in `docs/team/WG-14-CHO-DUYET.md`. Hằng and Yến have not read the rule yet.
 
-### 23. Yen starts the official PA#3 record and reviews the current project — 2026-11-26
+### 2026-11-26 — Yến — Yen starts the official PA#3 record and reviews the current project
 
 - **Who / Tool:** Trần Kim Yến · OpenAI Codex (GPT-6; the runtime identifies the agent as GPT-6, but does not expose a more specific model identifier). Date: 2026-11-26, Asia/Ho_Chi_Minh. Branch: `yen/admin-api`.
 - **Request:** see [brief.md, 2026-11-26 · Yến · start the official PA#3 record and review the project](brief.md#2026-11-26--yến--start-the-official-pa3-record-and-review-the-project). The four paragraphs are copied verbatim. This is Yến's first official PA#3 prompt; earlier conversations and personal planning files are excluded. Future official prompts are to be copied verbatim, in order, on their task branch before work starts.
@@ -792,7 +792,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `npm run check` before the brief commit (Prettier and ESLint passed); `node mock/server.mjs` on port 3001, then `node docs/requires/contract-check.mjs --base http://localhost:3001` against that freshly started mock (39/39 examples, 11/11 listed endpoints covered, exit 0). An inline Node script run with `node --input-type=module` sent the post-deposit payment/availability/reminder requests described above, plus `GET /api/auth/me?mode=slow` (200 after about 2 seconds), `GET /api/auth/me?mode=error` (500 `INTERNAL`) and `GET /api/reminders?mode=empty` (200 with `[]`). These are API probes, not browser-mode checks. `npm ci` in `client/` and the second `npm run build` passed. `git diff -- docs/api mock client/package-lock.json` was empty. The assistant stopped its mock after checking. The new build output was preserved outside the repository at `D:/Temp/gradstudio-yen-pa3-review-1601c65-dist`; an attempted cleanup deletion was blocked by automatic execution policy, so the assistant verified the source path and moved the output instead. No existing build output was overwritten. A final `npm run check` is run before the separate log commit.
 - **Not checked yet:** awaiting Yến's reading of the summary and both documentation diffs; browser sign-in/sign-out/role navigation, direct routes and reload, offline preview, 360/768/1280 widths, keyboard/accessibility/contrast, W3C, and UI Retry across restarted mock modes were not checked in this turn. The Figma URL from `docs/design/README.md` was attempted but the web tool reported it inaccessible; frame content, approval and visual correspondence remain pending human inspection. Facebook/Jira claims are taken from repository notes, not independently verified on those services. No push, remote CI check, PR or teammate review was performed. The complete Linh flow, Express/PostgreSQL, sandbox gateway and SMTP remain future work.
 
-### 24. Map WG-14, WG-15 and WG-18 to owners and integration dependencies — 2026-11-26
+### 2026-11-26 — Yến — Map WG-14, WG-15 and WG-18 to owners and integration dependencies
 
 - **Who / Tool:** Trần Kim Yến · OpenAI Codex (GPT-6; a more specific runtime model identifier is not exposed). Branch: `yen/admin-api`. Date: 2026-11-26, Asia/Ho_Chi_Minh.
 - **Request:** see [brief.md, 2026-11-26 · Yến · map WG-14, WG-15 and WG-18 ownership and integration dependencies](brief.md#2026-11-26--yến--map-wg-14-wg-15-and-wg-18-ownership-and-integration-dependencies). The text is verbatim; the attachment is described separately. Yến said she had read and accepted the previous understanding; this does not claim she performed the pending browser checks.
@@ -806,7 +806,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `git status --short --branch`, `git log`, `git fetch origin`, `rg --files`, targeted UTF-8 document/code reads and searches, `npm run check` before the brief commit (passed), and `git diff 2762078 -- docs/api mock client` (empty). A final `npm run check` is run before this log commit. No mock, contract-check, build or browser checks were rerun in this planning turn; the prior entry's 39/39 result is not a new result here.
 - **Not checked yet:** awaiting Yến/Vy's agreement on the GS-1024 initialization and example order, and coordination with Hằng on the shared schema and transitions. No new contracts or endpoints are implemented; no PR, push, remote CI or merge has been performed. The proposed two-day work and all WG-18 browser checks remain future work. The attachment shows ticket labels and dates, not acceptance criteria beyond its visible text.
 
-### 25. Record GS-1024 starting-state decisions and hold implementation for review — 2026-11-26
+### 2026-11-26 — Yến — Record GS-1024 starting-state decisions and hold implementation for review
 
 - **Who / Tool:** Trần Kim Yến · OpenAI Codex (GPT-6; a more specific model identifier is not exposed). Branch: `yen/admin-api`. Date: 2026-11-26, Asia/Ho_Chi_Minh.
 - **Request:** see `brief.md` sections `2026-11-26 · Yến · let Thao create GS-1024 and separate contract and demo starting states` and `2026-11-26 · Yến · hold implementation for review`, both verbatim and in order. The second prompt arrived before any implementation and explicitly limits the work to reading and recording until Yến has reviewed it.
@@ -818,7 +818,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** `git status --short --branch`, `git fetch origin` (`origin/main` still `d98c51f`), `git log`, file searches and targeted UTF-8 reads; `npm run check` before each brief commit (passed). A final `npm run check` and diff review are run before the log commit. The full sequential contract suite, mock scenarios and UI flow were not run or changed in this turn.
 - **Not checked yet:** awaiting Yến's review and explicit instruction to proceed. All implementation, shared-ID/schema selection, scenario setup, sequential contract run and UI acceptance checks remain pending. Earlier human/browser checks remain pending except for Yến's previously recorded acceptance of the project-understanding summary.
 
-### 26. Specify admin booking operations for Vy’s customer contract — 2026-11-26
+### 2026-11-26 — Yến — Specify admin booking operations for Vy’s customer contract
 
 - **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`.
 - **Request:** [WG-14 booking contract prompt](brief.md#2026-11-26--yến--specify-the-admin-booking-contract), recorded before contract work in `26b065f`.
@@ -828,7 +828,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** compared the fields and example order with `payments.md`, `availability.md`, `reminders.md`, the API index, mock booking/suggestion data and the prior PO review. Searched `docs/api`, `mock` and `client/src` for existing conversation IDs. Inspected the diff, ran `git diff --check`, `git diff --cached --check` and `npm run check` (passed). Ran `node docs/requires/contract-check.mjs --base http://localhost:41376` on one freshly started normal mock until the last example. All 17 indexed endpoints had an example. 39 of 48 examples passed (exit 1). Payments still used the old seeded booking.
 - **Not checked yet:** Vy’s contract review and WG-15 verification that the payment examples consume the booking created by Thảo. UI agreement and the A2/A3 screens await their respective tasks.
 
-### 27. Specify A1 conversation replies and proposals — 2026-11-26
+### 2026-11-26 — Yến — Specify A1 conversation replies and proposals
 
 - **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/admin-api`.
 - **Request:** [A1 conversation contract prompt](brief.md#2026-11-26--yến--specify-a1-admin-conversations), recorded verbatim in `9b04630`.
@@ -838,7 +838,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** compared PO decisions 4, 12, 13 and 15 with the booking and availability contracts. Reviewed the endpoint and example inventory, `git diff --stat`, `git diff --check` and `git diff --cached --check`. `npm run check` passed before the contract commit. Ran `node docs/requires/contract-check.mjs --base http://localhost:41378` once against one fresh normal mock. The tool read bookings before conversations, then payments and reminders. All 21 indexed endpoints had examples. 39 of 54 examples passed (exit 1). Payment examples still consumed the old seed.
 - **Not checked yet:** Vy’s review, agreement with Hằng on the shared fields, and a passing sequential run with WG-15 handlers. Browser checks belong to WG-18.
 
-### 28. Review the WG-14 contracts before the mock — 2026-11-26
+### 2026-11-26 — Yến — Review the WG-14 contracts before the mock
 
 - **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`.
 - **Request:** [WG-14 contract review prompt](brief.md#2026-11-26--yến--review-the-wg-14-contracts-before-the-mock), recorded verbatim in `e456234` before the review. Review only: Yến decides the fixes later.
