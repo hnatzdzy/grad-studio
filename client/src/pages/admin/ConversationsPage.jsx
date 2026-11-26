@@ -1,0 +1,316 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
+import AsyncView from '../../components/AsyncView.jsx';
+import { useApi } from '../../api/useApi.js';
+import { getConversation, listConversations, reply } from '../../api/studio.js';
+import BookingPanel from './BookingPanel.jsx';
+import Planner, { Milestones } from './Planner.jsx';
+import './conversations.css';
+
+const initial = (name) => name.trim().split(/\s+/).at(-1)?.[0];
+const decisions = {
+  pending: 'Đang chờ khách trả lời',
+  accepted: 'Khách đã đồng ý',
+  declined: 'Khách đã từ chối',
+};
+
+function Inbox({ threads, selected, onSelect, open, onToggle }) {
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('');
+  const shown = threads.filter(
+    (t) =>
+      (!filter || t.status === filter) &&
+      t.customerName.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi').trim()),
+  );
+  return (
+    <aside className={'a1-inbox' + (open ? ' is-open' : '')}>
+      <button
+        type="button"
+        className="button button-secondary a1-toggle"
+        aria-expanded={open}
+        aria-controls="a1-list"
+        onClick={onToggle}
+      >
+        {open ? 'Đóng danh sách' : 'Chọn hội thoại'}
+      </button>
+      <div id="a1-list">
+        <p className="a1-label">Hội thoại</p>
+        <h2>Khách đang chờ</h2>
+        <div className="field">
+          <label htmlFor="a1-search">Tìm khách hàng</label>
+          <input
+            id="a1-search"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+        <div className="a1-filters" role="group" aria-label="Lọc theo trạng thái">
+          {['', ...new Set(threads.map((t) => t.status))].map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={filter === value}
+              onClick={() => setFilter(value)}
+            >
+              {value || 'Tất cả'} (
+              {value ? threads.filter((t) => t.status === value).length : threads.length})
+            </button>
+          ))}
+        </div>
+        <ul className="a1-thread-list">
+          {shown.map((t) => (
+            <li key={t.conversationId}>
+              <button
+                type="button"
+                aria-current={selected === t.conversationId ? 'true' : undefined}
+                onClick={() => onSelect(t.conversationId)}
+              >
+                <span className="a1-avatar" aria-hidden="true">
+                  {initial(t.customerName)}
+                </span>
+                <span>
+                  <strong>{t.customerName}</strong>
+                  <small>{t.status}</small>
+                  <small>{t.bookingCode ?? decisions[t.currentProposal?.status]}</small>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {!shown.length && <p>Không tìm thấy hội thoại phù hợp.</p>}
+      </div>
+    </aside>
+  );
+}
+
+function Chat({ thread, onRefresh, run, pending, apply }) {
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+  const historyRef = useRef(null);
+  const lastMessage = thread.messages.at(-1)?.messageId;
+  useEffect(() => {
+    const history = historyRef.current;
+    if (history) history.scrollTop = history.scrollHeight;
+  }, [lastMessage]);
+  async function submit(e) {
+    e.preventDefault();
+    if (!text.trim() || text.trim().length > 2000) {
+      setError('Nhập tin nhắn từ 1 đến 2000 ký tự.');
+      return;
+    }
+    await run('message', async () => {
+      setError('');
+      try {
+        const { conversation } = await reply(thread.conversationId, text.trim());
+        apply(conversation);
+        setText('');
+      } catch (err) {
+        setError(err.fields?.text ?? err.message);
+      }
+    });
+  }
+  return (
+    <section className="a1-chat">
+      <div className="a1-chat-head">
+        <span className="a1-avatar" aria-hidden="true">
+          {initial(thread.customerName)}
+        </span>
+        <div>
+          <h2>{thread.customerName}</h2>
+          <span className="a1-badge">{thread.status}</span>
+        </div>
+      </div>
+      <div
+        ref={historyRef}
+        role="log"
+        className="a1-history"
+        aria-label="Nội dung hội thoại"
+        tabIndex="0"
+      >
+        {thread.messages.map((m) => (
+          <div
+            key={m.messageId}
+            className={m.senderId === thread.customerId ? 'a1-incoming' : 'a1-outgoing'}
+          >
+            <div className="a1-bubble">
+              {m.text}
+              {m.kind === 'proposal' && (
+                <>
+                  <Milestones items={m.items} />
+                  <strong>
+                    {m.proposalId === thread.currentProposal?.proposalId
+                      ? decisions[thread.currentProposal.status]
+                      : 'Đề xuất đã được thay thế'}
+                  </strong>
+                </>
+              )}
+            </div>
+            <small>
+              {m.senderId === thread.customerId ? thread.customerName : 'Studio'}{' '}
+              <time dateTime={m.sentAt}>
+                {m.sentAt.slice(8, 10)}/{m.sentAt.slice(5, 7)} {m.sentAt.slice(11, 16)}
+              </time>
+            </small>
+          </div>
+        ))}
+        {!thread.messages.length && <p>Hội thoại chưa có tin nhắn.</p>}
+      </div>
+      <button type="button" className="a1-link" disabled={!!pending} onClick={onRefresh}>
+        Cập nhật phản hồi
+      </button>
+      {thread.status !== 'Hoàn thành' && (
+        <form className="a1-reply" onSubmit={submit} noValidate>
+          <label htmlFor="a1-message">Trả lời khách</label>
+          <div>
+            <textarea
+              id="a1-message"
+              rows="2"
+              aria-describedby={error ? 'a1-message-error' : undefined}
+              value={text}
+              disabled={!!pending}
+              onChange={(e) => {
+                setText(e.target.value);
+                setError('');
+              }}
+            />
+            <button className="button" disabled={!!pending}>
+              {pending === 'message' ? 'Đang gửi…' : 'Gửi'}
+            </button>
+          </div>
+          {error && (
+            <p id="a1-message-error" className="field-error" role="alert">
+              {error}
+            </p>
+          )}
+        </form>
+      )}
+    </section>
+  );
+}
+
+function Workspace({ loaded, templates, onChange }) {
+  const [thread, setThread] = useState(loaded);
+  const [view, setView] = useState('chat');
+  const [pending, setPending] = useState('');
+  const [error, setError] = useState('');
+  const busy = useRef(false);
+  function apply(next) {
+    setThread(next);
+    onChange(next);
+  }
+  async function run(name, action) {
+    if (busy.current) return;
+    busy.current = true;
+    setPending(name);
+    setError('');
+    try {
+      await action();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      busy.current = false;
+      setPending('');
+    }
+  }
+  const actions = { thread, pending, run, apply };
+  function refresh() {
+    run('refresh', async () => apply((await getConversation(thread.conversationId)).conversation));
+  }
+  return (
+    <div className={'a1-workspace a1-view-' + view}>
+      <nav className="a1-tabs" aria-label="Phần hội thoại">
+        {Object.entries({ chat: 'Chat', schedule: 'Lịch', booking: 'Booking' }).map(
+          ([value, label]) => (
+            <button
+              type="button"
+              aria-pressed={view === value}
+              key={value}
+              onClick={() => setView(value)}
+            >
+              {label}
+            </button>
+          ),
+        )}
+      </nav>
+      {error && (
+        <p role="alert" className="form-error">
+          {error}
+        </p>
+      )}
+      <div className="a1-center">
+        <Chat {...actions} onRefresh={refresh} />
+        <BookingPanel {...actions} />
+      </div>
+      <Planner {...actions} templates={templates} />
+    </div>
+  );
+}
+
+function Detail({ id, ...props }) {
+  const load = useCallback(() => getConversation(id), [id]);
+  const state = useApi(load);
+  return (
+    <AsyncView
+      {...state}
+      onRetry={state.reload}
+      isEmpty={!state.data?.conversation}
+      emptyMessage="Hội thoại chưa có nội dung."
+    >
+      {state.data && <Workspace loaded={state.data.conversation} {...props} />}
+    </AsyncView>
+  );
+}
+
+function Desk({ data }) {
+  const [params, setParams] = useSearchParams();
+  const [changes, setChanges] = useState({});
+  const [open, setOpen] = useState(false);
+  const threads = data.conversations.map((t) => changes[t.conversationId] ?? t);
+  const [defaultId] = useState(
+    () =>
+      (
+        data.conversations.find((t) => !t.bookingCode && t.currentProposal?.status === 'pending') ??
+        data.conversations[0]
+      ).conversationId,
+  );
+  const selected = params.get('conversationId') ?? defaultId;
+  const templates = threads.map((t) => t.currentProposal).filter((t) => t?.items.length);
+  return (
+    <div className="a1-desk">
+      <Inbox
+        threads={threads}
+        selected={selected}
+        open={open}
+        onToggle={() => setOpen(!open)}
+        onSelect={(id) => {
+          setParams({ conversationId: id });
+          setOpen(false);
+        }}
+      />
+      <Detail
+        key={selected}
+        id={selected}
+        templates={templates}
+        onChange={(next) => setChanges((prev) => ({ ...prev, [next.conversationId]: next }))}
+      />
+    </div>
+  );
+}
+
+export default function ConversationsPage() {
+  const state = useApi(listConversations);
+  return (
+    <section className="a1">
+      <h1>Hội thoại &amp; xếp lịch</h1>
+      <AsyncView
+        {...state}
+        onRetry={state.reload}
+        isEmpty={!state.data?.conversations.length}
+        emptyMessage="Chưa có hội thoại nào."
+      >
+        {!!state.data?.conversations.length && <Desk data={state.data} />}
+      </AsyncView>
+    </section>
+  );
+}
