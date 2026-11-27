@@ -770,3 +770,26 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`
 > 4. Bảng lựa chọn còn cần tôi chốt.
 >
 > Lượt này chỉ phân tích thiết kế; chưa sửa contract, mock, test hoặc màn.
+
+### 2026-11-27 — Hằng — Settle the design choices for WG-12 and draft the handoffs
+
+Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`).
+
+> Tôi chốt phương án cho phần của mình như sau:
+>
+> - Giữ ID Premium pkg-tot-nghiep-premium; các gói dùng tiền tố pkg-, dịch vụ dùng svc-.
+> - Kỷ yếu tính theo người, đơn giá 350.000đ/người, headcount là số nguyên 1–100. Khách phải nhập khi chọn gói tính theo người; Admin xác nhận khi đề xuất. Không làm endpoint sửa số người sau khi tạo booking.
+> - Gói Chân dung CV: 690.000đ, 60 phút, 10 ảnh chỉnh.
+> - Chọn fixture GS-1020 như bạn đề xuất, có 12 ảnh preview thật, đã cọc, chưa trả 70%, chưa lưu selection. Giới hạn lựa chọn lấy theo gói: CV thử biên 10/11, Premium thử 30/31.
+> - Upload JPEG/PNG, kiểm byte đầu, tối đa 2 MiB/file, một file/request, field photo. Chỉ người được giao việc chụp được upload khi booking Đã đặt lịch và chưa trả 70%.
+> - Chat dùng nút Tải tin mới; không tự poll.
+> - Giữ proposal ID hiện tại. Dùng ID seed trong ví dụ contract và lấy ID động từ response trong node:test.
+> - Đồng ý thêm request.packageId cạnh tên gói, nhưng phải khớp contract phía Admin.
+>
+> Đây là lựa chọn tôi chốt cho thiết kế phần mình, chưa có nghĩa Vy/Yến đã duyệt thay đổi ở phần của hai bạn. Quy tắc PO 24 còn mâu thuẫn thì tiếp tục chờ Vy xác nhận.
+>
+> Bạn chuẩn bị hai tin nhắn bàn giao ngắn để tôi tự gửi:
+> 1. Cho Yến: catalogue/headcount/request.packageId, fixture GS-1020, loader và các test bị ảnh hưởng. Gói CV cũng cần được hai phía dùng thống nhất.
+> 2. Cho Vy: fixture và reminders, giới hạn upload, mã lỗi, transport FormData/ảnh có token, điểm nối thanh toán và câu hỏi PO 24.
+>
+> Sau đó liệt kê phần contract nào có thể viết ngay, phần nào còn chờ xác nhận. Chưa sửa file của các bạn, chưa viết mock hoặc màn.
