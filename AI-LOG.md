@@ -955,6 +955,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Verified the previous Admin handoff in both files, checked the staged diff and ran `npm run check` before committing.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Align Admin pricing with the shared catalogue schema
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data` in D:/Temp/gs-shared.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--align-admin-pricing-with-the-shared-catalogue-schema), `89d93e6`.
+- **Compared:** Fetched origin and checked PR #16 (open at 9e317a4). Read Hằng’s committed docs/api/catalogue.md, especially “Seed data and the response”, and mock/catalogue.mjs from origin/hang/customer-staff-contracts at f74e98b. Reviewed Admin proposal lookup and booking hydration/creation. The shared seed still has the legacy unitPrice class field.
+- **Changed:** Contracts `10dde52` clarify pricing/price semantics, ownership and agreed package metadata. Mock `3c7e029` detects perPerson through pricing and multiplies catalogue price by headcount, retaining existing fixed-price seed compatibility. An incomplete price returns INTERNAL before appending any proposal. Tests `9cf2054` supply private canonical pricing objects without editing the shared JSON. Existing booking creation already copies the accepted proposal total and required no change.
+- **Checks:** npm run check before each commit. Admin tests 10/10, including 1 and 100, invalid/missing counts, fixed-price rejection of headcount, 350000 × 30 = 10500000 on the proposal and booking, deposit 3150000 and remaining 7350000, preserving that accepted total after a catalogue price change, fixed Premium 1800000, and atomic rejection of incomplete pricing. Fresh-mock contract-check 58/58 with the existing four reminder value notes caused by GS-1020 sorting before GS-1024. git diff against origin/yen/admin-shared-data shows no seed changes. A temporary checker invocation referenced an unavailable helper; replaced it with an explicit fresh-mock invocation and obtained the result above.
+- **Rejected / pending:** Hằng owns the shared seed update. No runtime fallback to unitPrice. Premium's old fixed-price seed still works; the legacy class record cannot produce a valid proposal until Hằng supplies price/pricing. Full integration with Hằng’s services, extras, reviews, metadata and catalogue image URLs is pending. The class booking test simulates the customer decision in shared data while testing the real proposal/booking handlers. Recheck catalogue endpoints and the end-to-end customer/Admin flow after combining Hằng's seed. Changes are local only; PR #16 and origin are unchanged for Yến's diff review.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
