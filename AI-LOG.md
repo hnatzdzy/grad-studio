@@ -957,6 +957,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** npm run check, production build and git diff --check passed. Edge on Vite preview with a fresh mock verified computed lining-nums and lnum on the resource heading, milestone times and booking title at 360/768/1280, with no horizontal overflow. Inspected the cropped 1280 heading. The first browser assertion expected the serialized feature value with an explicit 1; Edge omits the default value. Corrected the assertion and repeated it successfully.
 - **Rejected / pending:** None rejected. Yến's visual confirmation and Vy's PR #17 review are pending.
 
+### 2026-11-27 — Yến — Refresh A1 captures and inset select arrows
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--refresh-a1-captures-and-inset-select-arrows), `d6cd7fd`.
+- **Changed:** `12544d8` insets the select indicator 16 px and reserves 48 px for it in conversations.css. Native select interaction is retained. `5a3a84b` refreshes the three root A1 screenshots and affected side-by-side comparison images.
+- **Checks:** Production build, npm run check, git diff --check; Edge at 360/768/1280 on Vite preview with a fresh mock exercised the A1 workflow including select interaction, four API modes, retry, booking creation and duplicate clicks. Inspected the updated tablet select and lining numerals.
+- **Rejected / pending:** None rejected. Yến's visual review pending; the A2 part follows on its own branch.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
