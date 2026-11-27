@@ -985,6 +985,19 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Rejected:** dropping the direct-route gallery fixture, adding `customer2` for these examples, or requiring deterministic proposal IDs solely to accommodate static examples.
 - **Checks:** code and data inspection only; no mock, contract-check or tests run for this design analysis. Fixture values and integration remained proposals pending confirmation.
 
+### 2026-11-27 — Hằng — Settle WG-12 design choices and draft handoffs
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [design choices and handoff request in brief.md](brief.md#2026-11-27--hằng--settle-the-design-choices-for-wg-12-and-draft-the-handoffs), recorded in `dd0c1c6`.
+- **Changed:** no contract, mock, test or screen. Drafted messages for Yến and Vy and identified which contract sections could be written and which depended on coordination.
+- **Chosen by Hằng:** keep `pkg-tot-nghiep-premium`, use `pkg-` and `svc-` prefixes; price class packages at 350.000đ per person with integer `headcount` 1–100, entered by the customer and confirmed by Admin, with no endpoint to change headcount after booking; CV at 690.000đ, 60 minutes and 10 edited photos. Use GS-1020 with 12 real previews, a paid deposit, unpaid remaining balance and no saved selection; test CV selection boundaries 10/11 and Premium 30/31.
+- **Other choices:** JPEG/PNG uploads checked by first bytes, at most 2 MiB per file, one file per request in `photo`; only the assigned shoot worker may upload while the booking is `Đã đặt lịch` and the remaining balance is unpaid. Chat uses a manual refresh button. Keep proposal IDs unchanged, use seed IDs in static examples and response IDs in dynamic tests. Add `request.packageId` alongside the package name, coordinated with Admin.
+- **Handoff to Yến:** proposed catalogue sharing, headcount support, the booking-request field, GS-1020 seed data, per-job loader states and affected Admin tests. The CV deposit is 207.000đ and the remaining balance is 483.000đ.
+- **Handoff to Vy:** proposed reminder-example changes, upload error codes, multipart/image transport, authenticated image loading, shared remaining-payment conditions, the payment return route and the unresolved PO 24 routing case. These were drafts for Hằng to send, not messages sent by the assistant or teammate approvals.
+- **Still open at this stage:** class-package duration and photo count; nullable package IDs and exact job-ID format; the upload error registry entry; shared-file ownership and fixture integration; PO 24; and handling a remaining-payment result if the shoot job was moved back before it arrived.
+- **Review issue:** the draft said Vy's payment code needed no change, although the pending-payment case still required a decision. The later review requested separating the selection-lock mechanism from that unresolved case and marking proposals distinctly from approved choices.
+- **Checks:** no command was run in this analysis and drafting turn. No test, contract-check, build or implementation result is claimed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
