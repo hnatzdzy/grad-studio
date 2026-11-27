@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { conversationRoutes } from '../conversations-admin.mjs';
 import { data } from '../schedule.mjs';
 import { bookingRoutes, payments, reminders } from '../bookings-admin.mjs';
 
@@ -11,6 +12,10 @@ const createBody = (conversationId) => ({ conversationId, assignments });
 const bookingPath = '/admin/bookings';
 const threadPath = '/admin/conversations';
 const code = 'GS-1024';
+async function remindersFor(call, bookingCode) {
+  const { reminders } = await call('GET', '/reminders', undefined, 'linh');
+  return reminders.filter((r) => r.bookingCode === bookingCode);
+}
 
 function changeDay(items, day) {
   return items.map(({ resources, start, end }) => ({
@@ -84,7 +89,7 @@ test(
     );
     assert.deepEqual(
       (await call('GET', bookingPath)).bookings.map((b) => b.code),
-      ['GS-1023', 'GS-1022', 'GS-1021'],
+      ['GS-1023', 'GS-1022', 'GS-1021', 'GS-1020'],
     );
     await call('GET', bookingPath + '/' + code, undefined, 'thao', 404);
     const paymentBody = { bookingCode: code, type: 'deposit' };
@@ -121,7 +126,7 @@ test(
     const path = bookingPath + '/' + code;
     const items = booking.items.map(({ resources, start, end }) => ({ resources, start, end }));
     assert.equal((await call('POST', '/availability/check', { items })).available, true);
-    assert.deepEqual((await call('GET', '/reminders', undefined, 'linh')).reminders, []);
+    assert.deepEqual(await remindersFor(call, code), []);
     const { payment } = await call('POST', '/payments', paymentBody, 'linh', 201);
     assert.equal(payment.bookingCode, code);
     assert.equal(payment.amount, 540000);
@@ -141,12 +146,14 @@ test(
     assert.equal(result.booking.status, 'Đã đặt lịch');
     assert.deepEqual((await call('GET', path)).booking.payments, [result.payment]);
     assert.equal((await call('POST', '/availability/check', { items })).available, false);
-    const [reminder] = (await call('GET', '/reminders', undefined, 'linh')).reminders;
+    const matching = await remindersFor(call, code);
+    assert.equal(matching.length, 1);
+    const [reminder] = matching;
     assert.equal(reminder.bookingCode, code);
     assert.equal(reminder.sendAt, '2026-10-23T13:00:00+07:00');
     const moved = changeDay(items, '2026-10-25');
     await call('PATCH', path + '/schedule', { items: moved });
-    const afterMove = (await call('GET', '/reminders', undefined, 'linh')).reminders;
+    const afterMove = await remindersFor(call, code);
     assert.equal(afterMove.length, 1);
     assert.notEqual(afterMove[0].id, reminder.id);
     assert.equal(afterMove[0].sendAt, '2026-10-24T13:00:00+07:00');
@@ -163,7 +170,7 @@ test(
     assert.deepEqual((await call('GET', path + '?mode=normal')).booking.payments, [result.payment]);
     await call('POST', path + '/cancel', undefined, 'thao');
     assert.equal((await call('POST', '/availability/check', { items: moved })).available, true);
-    assert.deepEqual((await call('GET', '/reminders', undefined, 'linh')).reminders, []);
+    assert.deepEqual(await remindersFor(call, code), []);
   },
 );
 
@@ -193,11 +200,7 @@ test('a slot taken during payment keeps the deposit for a new time on the same b
   });
   assert.equal(moved.status, 'Đã đặt lịch');
   assert.deepEqual(moved.payments, waiting.payments);
-  const { reminders } = await call('GET', '/reminders', undefined, 'linh');
-  assert.deepEqual(
-    reminders.map((r) => r.bookingCode),
-    [booking.code],
-  );
+  assert.equal((await remindersFor(call, booking.code)).length, 1);
 });
 
 test('an abandoned deposit attempt does not lock the booking once another attempt pays', async (t) => {
@@ -275,4 +278,113 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
   );
   assert.equal(booking.jobs.length, 3);
   assert.ok(booking.jobs.every((j) => j.readOnly && j.notice === 'Booking đã hủy'));
+});
+
+test('historical CV booking hydrates the jobs and sent reminder on fresh starts', async (t) => {
+  const booking = data.bookings.bookings.find((b) => b.code === 'GS-1020');
+  assert.equal(booking.photosChosen, false);
+  assert.deepEqual(
+    booking.jobs.map((j) => [j.type, j.assigneeId, j.status]),
+    [
+      ['makeup', 'u-mai', 'Hoàn thành'],
+      ['shoot', 'u-tuan', 'Hoàn thành'],
+      ['edit', 'u-tuan', 'Chưa bắt đầu'],
+    ],
+  );
+  for (let launch = 0; launch < 2; launch++) {
+    const { call } = await startMock(t);
+    const { booking } = await call('GET', bookingPath + '/GS-1020');
+    assert.equal(booking.remaining, 483000);
+    assert.deepEqual(
+      booking.payments.map((p) => [p.id, p.amount, p.status]),
+      [['pay-9005', 207000, 'Đã thanh toán']],
+    );
+    assert.equal(
+      Date.parse(booking.payments[0].expiresAt) - Date.parse(booking.payments[0].createdAt),
+      900000,
+    );
+    const reminders = await remindersFor(call, booking.code);
+    assert.deepEqual(
+      reminders.map((r) => [r.sendAt, r.emailStatus]),
+      [['2026-10-16T08:30:00+07:00', 'Đã gửi']],
+    );
+  }
+});
+
+test('Admin confirms integer class sizes and ignores the package suggested in the request', async (t) => {
+  const { call } = await startMock(t);
+  const path = threadPath + '/conv-linh-pending';
+  const { conversation } = await call('GET', path);
+  assert.equal(
+    conversation.messages.find((m) => m.kind === 'bookingRequest').request.packageId,
+    'pkg-tot-nghiep-premium',
+  );
+  const { items } = conversation.currentProposal;
+  for (const headcount of [undefined, 0, 101, 1.5, '1', null]) {
+    const { error } = await call(
+      'POST',
+      path + '/proposals',
+      { packageId: 'pkg-ky-yeu', headcount, items },
+      'thao',
+      400,
+    );
+    assert.ok(error.details.fields.headcount);
+  }
+  for (const headcount of [1, 100]) {
+    const result = await call(
+      'POST',
+      path + '/proposals',
+      { packageId: 'pkg-ky-yeu', headcount, items },
+      'thao',
+      201,
+    );
+    assert.equal(result.conversation.currentProposal.price, 350000 * headcount);
+    assert.equal(result.conversation.currentProposal.headcount, headcount);
+  }
+  for (const packageId of ['pkg-tot-nghiep-premium', 'pkg-chan-dung-cv']) {
+    const { error } = await call(
+      'POST',
+      path + '/proposals',
+      { packageId, headcount: 1, items },
+      'thao',
+      400,
+    );
+    assert.ok(error.details.fields.headcount);
+  }
+});
+
+test('booking copies the confirmed class price even when the original request had no package', () => {
+  const thread = data.conversations.find((t) => t.conversationId === 'conv-offer-accepted');
+  assert.equal(thread.messages[0].request.packageId, null);
+  const oldOffer = thread.messages.find((m) => m.kind === 'proposal');
+  const ctx = {
+    user: { id: 'u-thao' },
+    params: { conversationId: thread.conversationId },
+    url: new URL('http://localhost/'),
+  };
+  const propose = conversationRoutes.find((r) => r.path.endsWith('/proposals')).handler;
+  const proposed = propose({
+    ...ctx,
+    body: { packageId: 'pkg-ky-yeu', headcount: 3, items: oldOffer.items },
+  });
+  assert.equal(proposed.status, 201);
+  const { proposalId } = proposed.body.conversation.currentProposal;
+  // Simulate the customer decision in the shared thread until the customer handler is available.
+  thread.messages.push({
+    kind: 'proposalAnswer',
+    proposalId,
+    decision: 'accepted',
+    senderId: thread.customerId,
+  });
+  thread.status = 'Đã chốt lịch';
+  const create = bookingRoutes.find(
+    (r) => r.method === 'POST' && r.path.endsWith('/bookings'),
+  ).handler;
+  const result = create({ ...ctx, body: createBody(thread.conversationId) });
+  assert.equal(result.status, 201);
+  const { booking } = result.body;
+  assert.deepEqual(
+    [booking.packageId, booking.headcount, booking.price, booking.deposit, booking.remaining],
+    ['pkg-ky-yeu', 3, 1050000, 315000, 735000],
+  );
 });
