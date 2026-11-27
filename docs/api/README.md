@@ -46,6 +46,7 @@ A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong
 | 409 | `NOT_AGREED` | Booking created before the customer agreed the proposed time |
 | 409 | `INVALID_STATUS` | Action not allowed in the booking's or conversation's current status |
 | 422 | `PHOTO_LIMIT_EXCEEDED` | More photos chosen than the package allows |
+| 413 | `FILE_TOO_LARGE` | An uploaded file is larger than the limit of its endpoint (`details.field`, `details.maxBytes`) |
 | 402 | `PAYMENT_FAILED` | The test gateway declined the payment |
 | 500 | `INTERNAL` | Unexpected server error (message is generic) |
 
@@ -138,6 +139,10 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/{id}/result` | customer | [payments.md](payments.md) |
 | GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
+| GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |
+| GET | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
+| PATCH | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
+| POST | `/api/staff/jobs/{jobId}/photos` | staff | [staff-jobs.md](staff-jobs.md) |
 
 ## Resources
 
@@ -169,3 +174,5 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 - 2026-11-25: the owner of `admin.md` moved from Yến to Vy, who now also builds the superadmin screens. No front-end code calls the API yet.
 - 2026-11-27: added the two public catalogue endpoints of `catalogue.md` to the endpoint table. No front-end code or mock handler calls them yet.
 - 2026-11-27: added the four customer conversation endpoints of `conversations-customer.md` to the endpoint table. No front-end code or mock handler calls them yet.
+- 2026-11-27: added `413 FILE_TOO_LARGE` to the error codes, first used by the preview upload of `staff-jobs.md`.
+- 2026-11-27: added the four staff job endpoints of `staff-jobs.md` to the endpoint table. No front-end code or mock handler calls them yet.
