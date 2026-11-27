@@ -764,3 +764,9 @@ Attachments: search overlap, footer link and simultaneously open header menus.
 Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
 
 > Thảo, Quản lý studio thì cái chữ Quản lý studio phải nhỏ hơn, và không được in đậm như chữ Thảo
+
+### 2026-11-27 — Yến — Preview a temporary completed booking
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Thử tạo thêm 1 data mock booking 23/10, trạng thái hoàn thành cho tôi xem thử giao diện như nào, sau khi tôi coi giao diện xong thì xóa
