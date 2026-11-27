@@ -813,3 +813,48 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`
 > Contract và mock có thể tách commit nhưng cần thống nhất cách đưa vào PR để kiểm tra qua trước khi merge. Không sửa công cụ kiểm tra của thầy hoặc bỏ ví dụ để làm CI xanh.
 >
 > Lượt này chỉ chỉnh nội dung trả lời, chưa viết contract, mock hoặc màn hình.
+
+### 2026-11-27 — Hằng — Write the catalogue contract
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before implementation.
+
+> Bây giờ bắt đầu WG-12, trước mắt viết contract catalogue.
+>
+> Kiểm tra branch, HEAD và working tree trước khi làm. Dùng tiếp hang/customer-staff-contracts nếu đúng nhánh. Không ghi đè thay đổi đang có. Prompt này được chuẩn bị trong brief trước khi triển khai; kiểm tra tránh ghi trùng.
+>
+> Tôi chốt dữ liệu catalogue:
+> - Dùng mock/data/studio.json → packages làm nguồn gói chung cho Admin và khách; không tạo bản giá/gói thứ hai.
+> - Giữ pkg-tot-nghiep-premium: 1.800.000đ, 120 phút, 30 ảnh chỉnh.
+> - pkg-chan-dung-cv: 690.000đ, 60 phút, 10 ảnh chỉnh.
+> - pkg-ky-yeu: 350.000đ/người, headcount nguyên 1–100, 240 phút, 60 ảnh chỉnh cố định cho cả booking, không nhân số ảnh theo số người.
+> - ID dịch vụ dùng tiền tố svc-, ID gói dùng pkg-.
+> - Extras chỉ mô tả nhu cầu, không cộng giá riêng.
+>
+> Yến đã xác nhận:
+> - Admin và khách dùng catalogue chung.
+> - Gói tính theo người nhận headcount; gói cố định từ chối headcount.
+> - Khách nhập số người, Admin xác nhận khi đề xuất.
+> - request.packageId có thể null khi khách chưa chọn gói.
+> - Khi tạo booking, server lấy gói và giá từ đề xuất đã được khách đồng ý.
+> - Yến nhận sửa JSON seed dùng chung, loader và test Admin. Lượt này bạn không sửa các phần đó.
+>
+> Bạn đọc quy ước docs/api/README.md, contract Admin và cấu trúc packages hiện có, rồi viết docs/api/catalogue.md và cập nhật các dòng endpoint tương ứng trong docs/api/README.md.
+>
+> Catalogue phục vụ F1: khách chưa đăng nhập xem dịch vụ, danh sách và chi tiết gói, giá, extras, ảnh mẫu và đánh giá. Chọn số endpoint vừa đủ cho giao diện; không thêm endpoint không có nhu cầu sử dụng.
+>
+> Yêu cầu:
+> 1. Schema nêu rõ kiểu dữ liệu, required/optional/null, đơn vị giá, thời lượng và giới hạn ảnh. Phân biệt giá theo người với giá cả gói; giá “từ” phải có đơn vị rõ.
+> 2. Giữ các tên trường dùng chung tương thích với Admin. Nếu cần field mới, phân biệt schema response API với cấu trúc seed, chỉ rõ phần cần Yến phối hợp.
+> 3. Contract viết tiếng Anh theo quy ước repo; thông báo lỗi cho khách bằng tiếng Việt.
+> 4. Có ví dụ HTTP cho các endpoint, danh sách trống và ID không tồn tại; đúng error shape và dữ liệu đã chốt.
+> 5. Ghi Changes theo quy định. Chưa viết mock hoặc React, chưa sửa contract/seed của Vy và Yến.
+> 6. Chưa thêm FILE_TOO_LARGE ở lượt catalogue; để phần đó cùng contract upload sau.
+>
+> Chạy npm run check và git diff --check. Nếu kiểm tra thất bại, sửa trong phạm vi được giao và báo kết quả thực tế. Không ghi contract-check PASS khi mock chưa có handler.
+>
+> Cuối lượt, cho tôi xem:
+> - Danh sách endpoint và schema chính.
+> - Diff và những field cần phối hợp với Yến.
+> - Các kiểm tra đã chạy, kết quả và phần chưa kiểm được.
+>
+> Cập nhật AI-LOG cho đúng việc thực sự làm và kết quả kiểm tra; không ghi đã có mock hay màn hình. Tôi sẽ review và tự thực hiện các thao tác Git; bạn chỉ chuẩn bị thay đổi và báo cáo kết quả.
