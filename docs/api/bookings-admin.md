@@ -1,0 +1,355 @@
+# Admin bookings
+
+Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 lists bookings and A3 opens the same records, including their payment history. A4 changes or cancels the appointment.
+
+## Fields shared with the customer flow
+
+| Field | Meaning |
+| --- | --- |
+| `code`, `conversationId`, `customerId`, `createdBy` | Server-assigned booking code, originating conversation ID, customer account ID, and the authenticated admin's account ID. A conversation can have one booking in its lifetime, including after cancellation. |
+| `customerName` | Customer display name for A2/A3 and the customer booking view. |
+| `status` | Booking state: `Chờ cọc 30%`, `Đã đặt lịch`, `Đã hủy` or `Hoàn thành`. |
+| `shootType`, `packageId`, `package`, `price` | Shoot type, catalogue ID, display name and total in integer đồng. The server copies the package and price snapshot of the **current accepted proposal**. The package and price are locked on creation. |
+| `headcount`, `extras` | For a per-person class package, copy the accepted positive integer headcount within the catalogue limits. Total = unit price × headcount. Omit headcount for fixed-price packages. Extras are the agreed names from the request, as an array, with no surcharge. |
+| `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
+| `assignments` | Object with staff account IDs in `makeup`, `shoot` and `edit`, as selected by Thảo on creation. The staff view reads the resulting jobs when the booking becomes confirmed. |
+| `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
+| `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
+| `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
+
+The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the provisional catalogue ID `pkg-tot-nghiep-premium` until Hằng confirms the ID and class-package pricing.
+
+A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
+
+## Access and common errors
+
+All six endpoints require an authenticated `admin`. Each returns `401 UNAUTHENTICATED` for a missing/invalid token, `403 FORBIDDEN` for any other role (including superadmin), and `500 INTERNAL` for a server error. Use the [shared error envelope](README.md). Reject unknown query parameters with 400. The mock accepts the `?mode=normal|slow|error|empty` override on all six endpoints. Malformed JSON, invalid path codes (expected `^GS-[0-9]{4,}$`), missing/invalid fields and unexpected fields return `400 VALIDATION_FAILED` with a Vietnamese message and field errors in `details.fields` where applicable. Each operation lists its additional errors below. Failed writes leave the booking and related records unchanged.
+
+## Starting data and example order
+
+The contract run uses one fresh mock. For the conversation with ID `conv-linh-1024`, customer `u-linh` has accepted the proposed afternoon milestones for 24/10/2026. It has no linked booking. A separate conversation `conv-linh-pending` has an unanswered proposal. The first successful creation allocates GS-1024. The UI starts with the same data. Open `conv-linh-pending` to see **Tạo booking** disabled with the reason “Khách chưa đồng ý giờ đề xuất.” Open `conv-linh-1024` to create the agreed booking. The server checks that agreement again on create.
+
+Use three older bookings owned by a separate fixture customer so Linh's payments and reminders stay isolated. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose deadline is relative to mock startup and beyond this run. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
+
+## POST /api/admin/bookings
+
+Send `conversationId` (nonempty string, up to 100 characters) and `assignments` with exactly three required staff account IDs, `makeup`, `shoot`, `edit`. A1 selects people and rooms from Vy’s planned `GET /api/availability/resources` list (ID, name and role). Resolve the schedule keys to staff accounts, e.g. `staff:mai` to `u-mai`. Makeup and shoot assignees must match the accepted milestones. Edit can be assigned to the photographer. Store all three choices now and create their jobs once the booking becomes `Đã đặt lịch`.
+
+The server resolves the customer and the current accepted proposal under the same write as booking creation. It reads that proposal’s package, price, applicable headcount, extras and milestones. The client cannot set any of those fields or a booking status. Recheck each [start, end) against the current weekday/weekend opening hours in [admin.md](admin.md) and against busy people/rooms. Past dates and same-day bookings are allowed. Reject an out-of-hours interval with `409 INVALID_STATUS` and a Vietnamese reason naming the interval and applicable hours. Insert the booking and link the conversation atomically, including for concurrent requests. Return `201 { "booking": ... }` with the fields above. Initial status is `Chờ cọc 30%` and the slot is still free. The conversation stays `Đã chốt lịch`.
+
+Additional errors: `404 NOT_FOUND` for an unknown conversation or staff account, `400 VALIDATION_FAILED` for a missing, ineligible or mismatched assignee (key such as `assignments.shoot`), `409 INVALID_STATUS` if it already has a booking, `409 NOT_AGREED` for a pending/declined proposal or no current agreement after validating the payload, `409 SLOT_CLASH` for a resource conflict (as under schedule below). A repeat never allocates another booking code.
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "conversationId": "conv-linh-pending",
+  "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" }
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_AGREED",
+    "message": "Khách chưa đồng ý giờ đề xuất."
+  }
+}
+```
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "conversationId": "conv-linh-1024",
+  "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" }
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "booking": {
+    "code": "GS-1024",
+    "conversationId": "conv-linh-1024",
+    "customerId": "u-linh",
+    "customerName": "Nguyễn Thùy Linh",
+    "createdBy": "u-thao",
+    "status": "Chờ cọc 30%",
+    "shootType": "Tốt nghiệp cá nhân",
+    "package": "Gói Tốt nghiệp Premium",
+    "packageId": "pkg-tot-nghiep-premium",
+    "price": 1800000,
+    "deposit": 540000,
+    "remaining": 1260000,
+    "extras": ["Trang điểm"],
+    "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" },
+    "items": [
+      {
+        "label": "Trang điểm",
+        "resources": [
+          "staff:mai"
+        ],
+        "start": "2026-10-24T13:00:00+07:00",
+        "end": "2026-10-24T14:00:00+07:00"
+      },
+      {
+        "label": "Chụp ảnh",
+        "resources": [
+          "staff:tuan",
+          "room:phong-b"
+        ],
+        "start": "2026-10-24T14:00:00+07:00",
+        "end": "2026-10-24T16:00:00+07:00"
+      }
+    ],
+    "payments": [],
+    "finalFileUrl": null
+  }
+}
+```
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "conversationId": "conv-linh-1024",
+  "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" }
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "INVALID_STATUS",
+    "message": "Hội thoại này đã có booking."
+  }
+}
+```
+
+Validation also applies to the three assignments. For example, omitting the editor gives a field error:
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"conversationId":"conv-linh-pending","assignments":{"makeup":"u-mai","shoot":"u-tuan"}}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "assignments.edit": "Chọn người chỉnh ảnh." } } } }
+```
+
+## GET /api/admin/bookings
+
+Admin sends no body. Return `200 { "bookings": [...] }` with one full record per booking, sorted by booking number descending. An empty list returns 200. Only the common errors apply.
+
+```http
+GET /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "bookings": [{ "code": "GS-1024", "status": "Chờ cọc 30%", "payments": [], … }, …] }
+```
+
+## GET /api/admin/bookings/{code}
+
+Admin sends the booking code in the path and no body. Return `200 { "booking": ... }` with the full record, or `404 NOT_FOUND` for an unknown code. Example of a paid booking in A3:
+
+```http
+GET /api/admin/bookings/GS-1022 HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1022", "status": "Đã đặt lịch", "payments": [
+  {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","settledAt":"…"},
+  {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","settledAt":"…"}
+], "finalFileUrl": null, … } }
+```
+
+## PATCH /api/admin/bookings/{code}/schedule
+
+Admin sends `items`, the full replacement schedule in original milestone order. Each item contains exactly `resources`, `start`, `end` with the types and limits of [availability.md](availability.md). Keep milestone count, labels, resources and durations. Only the times change. Changing a resource returns `400 VALIDATION_FAILED` at `items[n].resources`. Package, price, extras, assignees and headcount cannot be edited here. Check current opening hours, busy intervals, other booked appointments (exclude this booking), and overlaps within the request. The same opening-hours error and past-date rules as creation apply. On a clash preserve the original schedule and payments.
+
+A waiting booking without a successful deposit stays waiting. With an existing `deposit` marked `Đã thanh toán`, the server rechecks the people and room at the new time, holds them, changes the booking to `Đã đặt lịch`, creates the three assigned jobs and sets the reminder in one operation. The customer pays no second deposit. Moving an already booked appointment updates its assigned jobs and recomputes its reminder using the new earliest milestone and current `reminderLeadHours`. Replace an unsent reminder so it never sends at the old time. Keep a sent reminder in history and add one for the new time. A reminder already due appears in the account and is sent once on the next reminder run (PO 30). Customer agreement is not required again. Return `200 { "booking": ... }` with the updated record.
+
+Additional errors: `404 NOT_FOUND` for an unknown code/resource, `409 INVALID_STATUS` unless waiting for deposit or booked, or if the shoot job is `Đang làm` or `Hoàn thành`, `409 SLOT_CLASH` with a Vietnamese reason and the first conflicting resource and interval. Invalid or incomplete replacement items return the common 400.
+
+**Payment lock for schedule and cancel (PO 20–21).** Check both deposit and remaining attempts at the time of the write. While a `Chờ thanh toán` attempt is still live, return `409 INVALID_STATUS` with the operation and actual local deadline in `error.message`, e.g. “Khách đang thanh toán. Bạn có thể đổi giờ sau 14:15 ngày 26/11/2026.” For cancellation use “hủy booking”. At expiry an unresolved attempt counts as `Thất bại` and releases the lock. Once resolved, apply the normal booking and job rules. The payments contract owns the deadline.
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "resources": [
+        "staff:mai"
+      ],
+      "start": "2026-10-24T08:00:00+07:00",
+      "end": "2026-10-24T09:00:00+07:00"
+    },
+    {
+      "resources": [
+        "staff:tuan",
+        "room:phong-b"
+      ],
+      "start": "2026-10-24T09:00:00+07:00",
+      "end": "2026-10-24T11:00:00+07:00"
+    }
+  ]
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "SLOT_CLASH",
+    "message": "Mai bận 08:00–12:00 ngày 24/10/2026.",
+    "details": {
+      "resource": "staff:mai",
+      "busyFrom": "2026-10-24T08:00:00+07:00",
+      "busyTo": "2026-10-24T12:00:00+07:00"
+    }
+  }
+}
+```
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "resources": [
+        "staff:mai"
+      ],
+      "start": "2026-10-25T13:00:00+07:00",
+      "end": "2026-10-25T14:00:00+07:00"
+    },
+    {
+      "resources": [
+        "staff:tuan",
+        "room:phong-b"
+      ],
+      "start": "2026-10-25T14:00:00+07:00",
+      "end": "2026-10-25T16:00:00+07:00"
+    }
+  ]
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "status": "Đã đặt lịch", "payments": [{ "id": "pay-9003", "type": "deposit", "status": "Đã thanh toán", … }], "items": [
+  {
+    "label": "Trang điểm",
+    "resources": [
+      "staff:mai"
+    ],
+    "start": "2026-10-25T13:00:00+07:00",
+    "end": "2026-10-25T14:00:00+07:00"
+  },
+  {
+    "label": "Chụp ảnh",
+    "resources": [
+      "staff:tuan",
+      "room:phong-b"
+    ],
+    "start": "2026-10-25T14:00:00+07:00",
+    "end": "2026-10-25T16:00:00+07:00"
+  }
+], … } }
+```
+
+## POST /api/admin/bookings/{code}/cancel
+
+Admin sends the booking code and no body. Only `Chờ cọc 30%` and `Đã đặt lịch` can be cancelled. Apply the payment lock above before cancelling. Release the staff and room, remove pending reminders and retain the assigned jobs in staff lists with the text “Booking đã hủy”. Those jobs are read-only and no longer count as busy time. Keep payment history and the conversation link. The conversation stays `Đã chốt lịch` and refunds are handled outside GradStudio. Return `200 { "booking": ... }` with status `Đã hủy`. Additional errors: `404 NOT_FOUND` for an unknown code and `409 INVALID_STATUS` for an already cancelled or completed booking.
+
+```http
+POST /api/admin/bookings/GS-1023/cancel HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "status": "Đã hủy", "payments": [{ "id": "pay-9003", "status": "Đã thanh toán", … }], … } }
+```
+
+A live attempt blocks cancellation. The message includes the actual expiry in Vietnam time, which varies with mock startup:
+
+```http
+POST /api/admin/bookings/GS-1021/cancel HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "…" } }
+```
+
+## PUT /api/admin/bookings/{code}/final-link
+
+Admin sends exactly `finalFileUrl`, an absolute HTTPS URL with a host (1–2048 characters). Store the supplied delivery link after the edit job reaches `Hoàn thành` and the deposit and balance are paid. Admin may replace it until receipt. Return `200 { "booking": ... }` with the saved link. The booking stays `Đã đặt lịch` until the customer's **Nhận ảnh** action completes both booking and conversation. Additional errors: `404 NOT_FOUND` for an unknown code and `409 INVALID_STATUS` unless booked, paid in full and the assigned edit job is `Hoàn thành` (PO 29). An invalid URL returns the common 400 with a field message for `finalFileUrl`.
+
+```http
+PUT /api/admin/bookings/GS-1022/final-link HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "finalFileUrl": "https://files.example.org/GS-1022"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1022", "status": "Đã đặt lịch", "finalFileUrl": "https://files.example.org/GS-1022", … } }
+```
+
+## Changes
+
+- 2026-11-26: Applied the single GS-1024 seed and PO decisions 16, 19–22, 25, 26, 29 and 30 to the shared booking fields, creation, schedule, cancellation and delivery.
+
+- 2026-11-26: Initial contract for A1–A4 and the booking fields shared with the customer flow. WG-15 will implement the seed and handlers.

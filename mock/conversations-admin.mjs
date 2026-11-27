@@ -1,0 +1,110 @@
+import { randomUUID } from 'node:crypto';
+import { data, validationFailed, vnParts } from './schedule.mjs';
+import { adminRoute, checkSchedule, invalidStatus, itemErrors, missing } from './admin-route.mjs';
+
+// The chat history is shared with customer decisions. The latest offer alone can be accepted.
+export function currentProposal(thread) {
+  const offer = thread.messages.findLast((m) => m.kind === 'proposal');
+  if (!offer) return null;
+  const { proposalId, packageId, package: name, price, extras, items, headcount } = offer;
+  const answer = thread.messages.findLast(
+    (m) => m.kind === 'proposalAnswer' && m.proposalId === proposalId,
+  );
+  return {
+    proposalId,
+    status: answer?.decision ?? 'pending',
+    packageId,
+    package: name,
+    price,
+    extras,
+    items,
+    ...(headcount !== undefined ? { headcount } : {}),
+  };
+}
+
+function summary(thread) {
+  const { conversationId, customerId, customerName, status, bookingCode } = thread;
+  return {
+    conversationId,
+    customerId,
+    customerName,
+    status,
+    bookingCode,
+    currentProposal: currentProposal(thread),
+  };
+}
+
+function detail(thread, status = 200) {
+  return { status, body: { conversation: { ...summary(thread), messages: thread.messages } } };
+}
+
+function append(thread, user, message) {
+  thread.messages.push({
+    messageId: 'msg-' + randomUUID(),
+    senderId: user.id,
+    sentAt: vnParts(Date.now()).iso,
+    ...message,
+  });
+}
+
+function reply({ conversation, user, body }) {
+  if (typeof body.text !== 'string' || !body.text.trim() || body.text.trim().length > 2000) {
+    return validationFailed({ text: 'Nhập tin nhắn từ 1 đến 2000 ký tự.' });
+  }
+  if (conversation.status === 'Hoàn thành') return invalidStatus('Hội thoại đã hoàn thành.');
+  append(conversation, user, { kind: 'text', text: body.text.trim() });
+  if (conversation.status === 'Chưa trả lời') conversation.status = 'Đang tư vấn';
+  return detail(conversation, 201);
+}
+
+function propose({ conversation, user, body }) {
+  const { packageId, items } = body;
+  const fields = itemErrors(items, true);
+  if (typeof packageId !== 'string' || !packageId.trim()) fields.packageId = 'Chọn gói chụp.';
+  if (Object.keys(fields).length) return validationFailed(fields);
+  const pkg = data.studio.packages.find((p) => p.packageId === packageId);
+  if (!pkg) return missing('gói chụp này');
+  // Premium is fixed-price. No per-person package has been agreed with the catalogue owner yet.
+  if (body.headcount !== undefined)
+    return validationFailed({ headcount: 'Gói cố định không nhận số người.' });
+  if (conversation.bookingCode || conversation.status === 'Hoàn thành')
+    return invalidStatus('Không thể đề xuất giờ trong hội thoại này.');
+  const conflict = checkSchedule(items);
+  if (conflict) return conflict;
+  const request = conversation.messages.findLast((m) => m.kind === 'bookingRequest')?.request;
+  const milestones = items.map((item) => ({ ...item, label: item.label.trim() }));
+  const first = vnParts(Date.parse(milestones[0].start));
+  append(conversation, user, {
+    kind: 'proposal',
+    proposalId: 'prop-' + randomUUID(),
+    packageId,
+    package: pkg.name,
+    price: pkg.price,
+    extras: request?.extras ?? [],
+    items: milestones,
+    text: `Studio đề xuất ${pkg.name} ngày ${first.date}, bắt đầu lúc ${first.time}.`,
+  });
+  conversation.status = 'Đang tư vấn';
+  return detail(conversation, 201);
+}
+
+export const conversationRoutes = [
+  adminRoute('GET', 'conversations', null, () => ({
+    status: 200,
+    body: {
+      conversations: data.conversations
+        .map(summary)
+        .sort((a, b) => a.conversationId.localeCompare(b.conversationId)),
+    },
+  })),
+  adminRoute('GET', 'conversations/:conversationId', null, ({ conversation }) =>
+    detail(conversation),
+  ),
+  adminRoute('POST', 'conversations/:conversationId/messages', ['text'], reply),
+  adminRoute(
+    'POST',
+    'conversations/:conversationId/proposals',
+    ['packageId', 'items', 'headcount'],
+    propose,
+  ),
+];

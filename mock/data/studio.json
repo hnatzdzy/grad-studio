@@ -1,0 +1,67 @@
+{
+  "packages": [
+    {
+      "packageId": "pkg-tot-nghiep-premium",
+      "name": "Gói Tốt nghiệp Premium",
+      "shootType": "Tốt nghiệp cá nhân",
+      "price": 1800000
+    }
+  ],
+  "staff": [
+    {
+      "resource": "staff:mai",
+      "userId": "u-mai",
+      "jobs": ["makeup"]
+    },
+    {
+      "resource": "staff:tuan",
+      "userId": "u-tuan",
+      "jobs": ["shoot", "edit"]
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-9001",
+      "bookingCode": "GS-1022",
+      "type": "deposit",
+      "amount": 540000,
+      "status": "Đã thanh toán",
+      "createdAt": "2026-10-22T08:00:00+07:00",
+      "settledAt": "2026-10-22T08:01:00+07:00"
+    },
+    {
+      "id": "pay-9002",
+      "bookingCode": "GS-1022",
+      "type": "remaining",
+      "amount": 1260000,
+      "status": "Đã thanh toán",
+      "createdAt": "2026-10-22T18:00:00+07:00",
+      "settledAt": "2026-10-22T18:01:00+07:00"
+    },
+    {
+      "id": "pay-9003",
+      "bookingCode": "GS-1023",
+      "type": "deposit",
+      "amount": 540000,
+      "status": "Đã thanh toán",
+      "createdAt": "2026-10-23T08:00:00+07:00",
+      "settledAt": "2026-10-23T08:01:00+07:00"
+    },
+    {
+      "id": "pay-9004",
+      "bookingCode": "GS-1021",
+      "type": "deposit",
+      "amount": 540000,
+      "status": "Chờ thanh toán",
+      "createdAt": "2026-10-21T08:00:00+07:00",
+      "settledAt": null
+    }
+  ],
+  "fixtureDeadlines": [
+    {
+      "paymentId": "pay-9004",
+      "minutesAfterStartup": 30
+    }
+  ],
+  "completedJobs": ["GS-1022"]
+}
