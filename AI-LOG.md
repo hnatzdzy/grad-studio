@@ -998,6 +998,19 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Review issue:** the draft said Vy's payment code needed no change, although the pending-payment case still required a decision. The later review requested separating the selection-lock mechanism from that unresolved case and marking proposals distinctly from approved choices.
 - **Checks:** no command was run in this analysis and drafting turn. No test, contract-check, build or implementation result is claimed.
 
+### 2026-11-27 — Hằng — Refine handoffs and identify open design choices
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [handoff refinement in brief.md](brief.md#2026-11-27--hằng--shorten-the-handoffs-and-mark-the-open-points), recorded in `8adbd2b`.
+- **Changed:** no contract, mock, test or screen. Shortened the messages drafted for Yến and Vy, moved the detailed dependency list into a technical note and distinguished approved choices from proposals.
+- **Read and compared:** the course brief, PO decisions, team documents, contracts, `Proposal/`, `figma-make/` and `DU_LIEU_MAU_GRADSTUDIO.md` for class-package duration and edited-photo count. The brief specifies a starting price of 350.000đ per person; PO 14 lets the team define the other package details. The Figma reference gives four hours and per-person photo quantities, but those are not approved requirements.
+- **Proposal:** `pkg-ky-yeu-lop`, 240 minutes and 60 edited photos for the whole booking, with the chosen per-person price and headcount range. The package ID, duration and photo count were proposals at this stage, not final decisions. The alternative of scaling photo count with headcount was discussed but not recommended.
+- **Handoff refinements:** propose one shared catalogue source, identify shared seed/loader/test changes, and ask who owns each change. Keep nullable `packageId`, the exact job-ID format, `413 FILE_TOO_LARGE` and the helper module name explicitly open. The messages were drafted for Hằng; no message was sent by the assistant.
+- **Payment clarification:** removed the blanket claim that payment code needs no change. Selection locking after a successful remaining payment is distinct from the unresolved case where a shoot job moves back before a pending payment result arrives. No outcome for that case was chosen in this turn.
+- **Delivery plan:** keep contract and mock changes distinct, account for teammate dependencies and require passing checks before merge. Do not modify the assignment's contract-check tool or omit examples merely to get passing CI.
+- **Went wrong → caught by → told it:** Hằng's review identified an overconfident payment claim and handoff drafts that mixed decisions with proposals. The revised response separated the cases, marked pending choices and shortened the messages.
+- **Checks:** document inspection only; no mock, contract-check, tests or build run for this analysis. Implementation and teammate confirmation remained pending at the time of this response.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
