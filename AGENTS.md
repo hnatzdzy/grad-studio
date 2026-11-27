@@ -10,7 +10,7 @@ GradStudio: one photo studio's website that ties every step to **one booking fro
 
 Four roles: `customer`, `staff`, `admin`, `superadmin`. The superadmin never handles bookings.
 
-The scored features are F1–F11 in `docs/team/YEU-CAU.md` §2. Do not build anything on the brief's *Not building* list (marketplace, crawling, Zalo/Facebook sync, SMS, native apps, multiple branches, AI photo editing, face recognition).
+The scored features are F1–F11 in the table *The features of GradStudio you must implement* of the course [milestones file](<docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md>); `docs/team/YEU-CAU.md` §2 is a Vietnamese summary. Do not build anything on the brief's *Not building* list (marketplace, crawling, Zalo/Facebook sync, SMS, native apps, multiple branches, AI photo editing, face recognition).
 
 ### The story every seed, mock and demo tells (GS-1024)
 
