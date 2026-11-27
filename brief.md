@@ -858,3 +858,47 @@ Tool: Claude Code (Claude Opus 5.5)
 > **Nếu** đường 2 có bước cho kết quả khác dự đoán, kể cả trước khi sửa mock, thì dừng lại báo bước đó cùng HTTP và dữ liệu thực tế; không tự sửa kịch bản để test chạy qua. Nếu working tree có thay đổi không thuộc việc này, thiếu hai commit chưa push đã mô tả, hoặc cần sửa ngoài danh sách cho phép thì dừng lại hỏi mình.
 >
 > Khi hoàn tất, báo bằng tiếng Việt các thay đổi, mã commit, kết quả trước và sau khi sửa, kết quả PO 20, trạng thái CI và liên kết PR #14. Cuối báo cáo kèm bản nháp entry AI-LOG dựa trên việc thực tế đã làm.
+
+### 2026-11-27 — Vy — Availability resources and opening hours
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> **Việc cần làm:** Bổ sung danh sách nhân sự, phòng và kiểm tra giờ mở cửa cho availability. Ưu tiên phần này vì Yến và Hằng đang chờ để làm tiếp.
+>
+> **Đọc trước:** `AGENTS.md`, `docs/api/availability.md`, `docs/api/admin.md`, `docs/api/README.md`, `mock/server.mjs`, dữ liệu cài đặt Superadmin và các test hiện có của Yến.
+>
+> **Chỉ sửa:** Contract availability, mock và một file test mới của bạn. Cập nhật `brief.md` trước khi làm, `AI-LOG.md` sau cùng; chỉ sửa danh mục lỗi trong `docs/api/README.md` nếu cần bổ sung mã lỗi.
+>
+> **Nhánh:** Làm trên nhánh riêng của Vy cho availability, không làm lẫn vào nhánh payments hoặc nhánh của Yến, Hằng.
+>
+> **Làm theo thứ tự, mỗi phần một commit:**
+>
+> 1. **Contract — `docs/api/availability.md`:**
+>    - Thêm `GET /api/availability/resources`, chỉ role `admin` được gọi. Trả danh sách nhân sự theo loại việc trang điểm, chụp, chỉnh ảnh và danh sách phòng; mỗi mục có mã và tên hiển thị, dùng quy ước dữ liệu đang có.
+>    - Ghi đủ quyền truy cập, request, response thành công, lỗi 401/403 và ví dụ request/response trong khối `http`.
+>    - Bổ sung hành vi ngoài giờ mở cửa cho `POST /api/availability/check` (PO 22). Có lý do bằng chữ, tương tự cách giải thích trùng lịch; giữ đúng cấu trúc response hiện có.
+>    - Giờ kiểm tra lấy từ cài đặt hiện tại của Superadmin, phân biệt ngày thường và cuối tuần. Khoảng giờ nửa mở: kết thúc đúng giờ đóng cửa vẫn hợp lệ.
+>    - Commit contract trước khi sửa mock.
+>
+> 2. **Mock — `mock/server.mjs`:**
+>    - Cài endpoint resources, kiểm tra đăng nhập và đúng role Admin; lấy dữ liệu từ nguồn dùng chung, không tạo danh sách riêng bị lệch với dữ liệu hiện có.
+>    - Tạo một hàm dùng chung kiểm tra giờ mở cửa, rồi dùng trong availability check. Hàm phải đủ để Yến dùng tiếp khi đề xuất giờ, tạo booking và đổi giờ.
+>    - Đọc cài đặt hiện tại khi kiểm tra, không hard-code giờ mẫu. Cài đặt mẫu là ngày thường 08:00–20:00, cuối tuần 07:30–20:00.
+>    - Không thêm điều kiện chặn ngày quá khứ. GS-1024 ngày 24/10/2026, các mốc trong khoảng 09:00–16:00 vẫn kiểm được.
+>    - Giữ nguyên quy tắc trùng lịch và các mock mode đang có. Không tự sửa luồng hoặc file của Yến.
+>
+> 3. **Test — file mới trong `mock/test/`:**
+>    - Dùng `node:test` và cách khởi động mock trên cổng `0` như test hiện có.
+>    - Kiểm tra resources: chưa đăng nhập bị 401, sai role bị 403, Admin nhận đúng danh sách và đủ mã, tên, loại việc.
+>    - Kiểm tra ngoài giờ mở cửa có lý do rõ ràng; kiểm cả trước giờ mở cửa và sau giờ đóng cửa.
+>    - Có ca kết thúc đúng 20:00 hợp lệ, ca phân biệt ngày thường/cuối tuần và ca đổi cài đặt để chứng minh mock dùng giờ hiện tại.
+>    - Có ca ngày 24/10/2026 để xác nhận không bị chặn vì là ngày quá khứ. Chọn tài nguyên không trùng lịch để kiểm riêng quy tắc giờ mở cửa.
+>    - Không sửa file test của Yến.
+>
+> **Kiểm tra:** Chạy contract-check thường và `--strict-values`, mỗi lần trên mock mới; chạy test của Yến và test mới; chạy `npm run check` trước mỗi commit. Ghi kết quả thực tế, không điền trước số test đạt.
+>
+> **Không làm:** Không thêm dependency, sửa tính năng ngoài phạm vi, ghi đè thay đổi của người khác hoặc sửa entry lịch sử cũ. Không tự thêm quy tắc cấm ngày quá khứ hay coi Superadmin là người xử lý booking.
+>
+> **Nếu** contract hiện tại, cách phân loại nhân sự hoặc cấu trúc cài đặt có mâu thuẫn khiến phải đổi ngoài phạm vi thì dừng lại báo mình trước.
+>
+> Khi xong, báo các commit, kết quả kiểm tra và tên hàm dùng chung, vị trí, tham số, kết quả trả về để Yến dùng tiếp. Cuối báo cáo kèm bản nháp AI-LOG đúng những việc đã làm.
