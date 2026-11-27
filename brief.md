@@ -718,3 +718,11 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a1-hoi-thoai`
 > Ở màn A1, ở các số dùng font chữ có chân này, ở prototype tôi đã chỉnh cho nó cùng 1 kích cỡ cùng 1 hàng rồi, mà hiện react vẫn số to số nhỏ như ảnh. Xem và chỉnh sửa lại
 
 Attachment: screenshot of the resource calendar heading, “Thứ Bảy, 24/10”.
+
+### 2026-11-27 — Yến — Refresh A1 captures and inset select arrows
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a1-hoi-thoai`
+
+> Checkout qua A1, chụp hình update lại A1 cái đã đi, hiện ảnh trong screenshot vẫn cũ và tuy nhiên sửa 1 lỗi như ảnh nữa cho tôi: Ở combo box, nút mũi tên số xuống đang sát méo box quá, điều chỉnh lại. Ở màn A2 cũng mắc lỗi này, sau khi sửa A1 xong check sửa A2 lại
+
+Attachment: A1 anchor select with its arrow highlighted at the right border.
