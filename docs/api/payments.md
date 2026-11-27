@@ -8,7 +8,11 @@ The **server decides the money** (rule R3): the amount is never sent by the clie
 
 A booking in `Chờ cọc 30%` does not hold its people and room. Only a **successful deposit followed by a fresh re-check** moves it to `Đã đặt lịch` (rule R4). A failed payment changes nothing, and the customer may try again as often as they like. If the re-check finds the people or the room taken in the meantime, the booking stays in `Chờ cọc 30%` and says why; nothing is refunded automatically.
 
-Payment statuses: `Chờ thanh toán`, `Đã thanh toán`, `Thất bại`. A payment object has these fields:
+Payment statuses: `Chờ thanh toán`, `Đã thanh toán`, `Thất bại`.
+
+**Each payment has 15 minutes** (PO decision 20). A payment still `Chờ thanh toán` at its `expiresAt` counts as `Thất bại` from then on, with `settledAt` equal to `expiresAt`, and an outcome sent for it afterwards is refused. In PA#4 the same limit is sent to the gateway, so the gateway stops taking money when the payment runs out of time. While a deposit or a remaining payment of a booking is `Chờ thanh toán` and has not run out of time, the Admin can neither change the booking's time nor cancel it ([bookings-admin.md](bookings-admin.md)).
+
+A payment object has these fields:
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -18,7 +22,8 @@ Payment statuses: `Chờ thanh toán`, `Đã thanh toán`, `Thất bại`. A pay
 | `amount` | integer | Đồng, decided by the server |
 | `status` | string | One of the three statuses above |
 | `createdAt` | string | ISO 8601 with `+07:00` |
-| `settledAt` | string or `null` | When the outcome arrived; `null` while the status is `Chờ thanh toán` |
+| `expiresAt` | string | ISO 8601 with `+07:00`: `createdAt` plus 15 minutes. After it the payment can no longer settle |
+| `settledAt` | string or `null` | When the outcome arrived, or `expiresAt` if the payment ran out of time; `null` while the status is `Chờ thanh toán` |
 
 ## POST /api/payments
 
@@ -35,7 +40,7 @@ A field that is not in this table, `amount` included, is refused with `400`: `de
 
 Which type is allowed:
 
-- `deposit`: the booking is in `Chờ cọc 30%`.
+- `deposit`: the booking is in `Chờ cọc 30%` and no deposit of it is `Đã thanh toán`. A deposit taken when the slot was lost (see `SLOT_CLASH` below) is kept for the booking (PO decision 19): when the Admin moves the booking to a free time, it becomes `Đã đặt lịch` with that deposit ([bookings-admin.md](bookings-admin.md)), so the customer never pays the deposit twice.
 - `remaining`: the booking is in `Đã đặt lịch`, the deposit is paid, the remaining is not paid, and the shoot and the customer's photo choice are done (rule R6, see `gallery.md`). Otherwise `409 INVALID_STATUS`.
 
 Creating a payment does not change the booking. Several payments may exist for one booking, for example after a failed one; paying the same part twice is stopped later, when the second outcome arrives (see the result endpoint).
@@ -57,6 +62,7 @@ Errors, checked in this order:
 | 404 | `NOT_FOUND` | No booking has this code | `Không tìm thấy booking này.` |
 | 403 | `FORBIDDEN` | The booking belongs to another customer | `Bạn không có quyền thực hiện thao tác này.` |
 | 409 | `INVALID_STATUS` | `deposit` and the booking is not in `Chờ cọc 30%` | `Booking này không còn ở trạng thái chờ cọc.` |
+| 409 | `INVALID_STATUS` | `deposit`, the booking is in `Chờ cọc 30%` and a deposit of it is already `Đã thanh toán` | `Booking đã nhận tiền cọc. Không cần thanh toán lại.` |
 | 409 | `INVALID_STATUS` | `remaining` and the booking is not ready for it | `Chưa thể thanh toán phần còn lại ở bước này.` |
 | 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
 
@@ -136,7 +142,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "settledAt": null }, "redirectUrl": "/thanh-toan-thu/pay-1" }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "redirectUrl": "/thanh-toan-thu/pay-1" }
 ```
 
 ## GET /api/payments/{id}
@@ -171,7 +177,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "settledAt": null }, "booking": { "code": "GS-1024", "status": "Chờ cọc 30%" } }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "booking": { "code": "GS-1024", "status": "Chờ cọc 30%" } }
 ```
 
 ```http
@@ -204,6 +210,9 @@ What happens:
 - `success` on a deposit when the people or the room are taken in the meantime: the payment becomes `Đã thanh toán` (the money was taken), the booking stays in `Chờ cọc 30%`, and the answer is `409 SLOT_CLASH` whose `details` name the busy resource and the booking's status. Nothing is refunded automatically.
 - `success` on a remaining payment: the payment becomes `Đã thanh toán` and the booking records that the remaining is paid; its status does not change here. `Nhận ảnh` (see `gallery.md`) is what moves it to `Hoàn thành`. Answer `200`.
 - `failure`: the payment becomes `Thất bại`, the booking does not change, and the answer is `402 PAYMENT_FAILED`. The customer may create a new payment with `POST /api/payments`, without a limit on attempts.
+- A payment that has run out of time (`expiresAt` has passed) cannot receive an outcome: the answer is `409 INVALID_STATUS` and nothing changes. The customer creates a new payment.
+- A booking cancelled while the gateway still had the customer's money (PA#4: the gateway confirms the payment late), and the part this payment is for (the deposit or the remaining) has **not been paid by another payment**: the payment becomes `Đã thanh toán`, the booking stays `Đã hủy`, and the answer is `409 INVALID_STATUS` whose `details` name the payment and both statuses. The studio refunds the money outside GradStudio (PO decisions 3 and 20).
+- If that part has already been paid by another payment of the booking (for example a second deposit attempt after the first one succeeded, or after a deposit kept from `SLOT_CLASH`), the payment stays `Chờ thanh toán` and nothing in the booking changes, even after the booking is cancelled: the answer is `409 INVALID_STATUS` with `Khoản thanh toán này đã được xử lý.`
 - A payment that already has an outcome cannot receive another: the same result sent twice is applied once, and the second answer is `409 INVALID_STATUS` with nothing changed.
 
 Success `200`: `{ "payment": {…}, "booking": { "code": "…", "status": "…" } }`.
@@ -217,7 +226,9 @@ Errors, checked in this order:
 | 400 | `VALIDATION_FAILED` | `outcome` is missing or not one of the two values, a field is not in the contract, or the body is not valid JSON | `Dữ liệu chưa hợp lệ.` (for broken JSON: `Nội dung gửi lên không phải JSON hợp lệ.`) |
 | 404 | `NOT_FOUND` | No payment has this id | `Không tìm thấy khoản thanh toán này.` |
 | 403 | `FORBIDDEN` | The payment belongs to another customer | `Bạn không có quyền thực hiện thao tác này.` |
-| 409 | `INVALID_STATUS` | The payment already has an outcome, or the booking is no longer in the status this payment needs | `Khoản thanh toán này đã được xử lý.` |
+| 409 | `INVALID_STATUS` | The payment ran out of time (`expiresAt` has passed) | `Khoản thanh toán này đã hết hạn. Vui lòng tạo khoản thanh toán mới.` |
+| 409 | `INVALID_STATUS` | `outcome` is `success`, the booking is `Đã hủy`, and the part this payment is for has not been paid by another payment. The payment becomes `Đã thanh toán`; `details` has `paymentId`, `paymentStatus` (`Đã thanh toán`) and `bookingStatus` (`Đã hủy`) | `Booking đã bị hủy. Khoản tiền đã được ghi nhận, studio sẽ liên hệ để hoàn tiền.` |
+| 409 | `INVALID_STATUS` | The payment already has an outcome, the part it is for has been paid by another payment (also when the booking is `Đã hủy`; nothing changes), or the booking is no longer in the status this payment needs | `Khoản thanh toán này đã được xử lý.` |
 | 402 | `PAYMENT_FAILED` | `outcome` is `failure`. `details` has `paymentId`, `paymentStatus` (`Thất bại`) and `bookingStatus` | `Thanh toán không thành công. Booking vẫn ở trạng thái chờ cọc, bạn có thể thử lại.` |
 | 409 | `SLOT_CLASH` | `outcome` is `success` on a deposit and the people or the room are now busy. `details` has `paymentId`, `paymentStatus` (`Đã thanh toán`), `bookingStatus` (`Chờ cọc 30%`), `resource`, `busyFrom` and `busyTo` | `Đã nhận tiền cọc nhưng lịch này vừa có người khác đặt, booking chưa được giữ chỗ. Studio sẽ liên hệ với bạn.` |
 | 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
@@ -260,7 +271,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "payment": { "id": "pay-2", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "settledAt": null }, "redirectUrl": "/thanh-toan-thu/pay-2" }
+{ "payment": { "id": "pay-2", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "redirectUrl": "/thanh-toan-thu/pay-2" }
 ```
 
 This time she presses **Thành công**. The people and the room are still free, so the booking becomes `Đã đặt lịch`:
@@ -277,7 +288,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "payment": { "id": "pay-2", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Đã thanh toán", "createdAt": "…", "settledAt": "…" }, "booking": { "code": "GS-1024", "status": "Đã đặt lịch" } }
+{ "payment": { "id": "pay-2", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Đã thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": "…" }, "booking": { "code": "GS-1024", "status": "Đã đặt lịch" } }
 ```
 
 An outcome that is neither of the two is refused:
@@ -331,6 +342,9 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Booking này không còn ở trạng thái chờ cọc." } }
 ```
 
-Not shown by an example, because a fresh mock cannot produce them: paying the remaining (it needs a booking whose shoot is done and whose photos are chosen, which `gallery.md` defines), and the `SLOT_CLASH` answer after a deposit.
+Not shown by an example, because a fresh mock cannot produce them in this order: a payment that runs out of time (it needs 15 minutes), the deposit refused because one is already paid, the late success on a cancelled booking, paying the remaining (it needs a booking whose shoot is done and whose photos are chosen, which `gallery.md` defines), and the `SLOT_CLASH` answer after a deposit.
 
 ## Changes
+
+- 2026-11-27: a late success on a cancelled booking is recorded only when its part (deposit or remaining) has not been paid by another payment; otherwise the answer is `409 INVALID_STATUS` `Khoản thanh toán này đã được xử lý.` and nothing changes. Removed the sentence that this case cannot happen with the PA#3 test gateway (Hằng's review of pull request #14).
+- 2026-11-27: `expiresAt` (15 minutes) on every payment, a payment that runs out of time counts as `Thất bại` and refuses an outcome, and the Admin cannot change or cancel a booking while one of its payments is live (PO decision 20). A deposit taken when the slot was lost is kept for the booking and a second deposit is refused (PO decision 19). A late success on a cancelled booking is recorded and the booking stays `Đã hủy`.
