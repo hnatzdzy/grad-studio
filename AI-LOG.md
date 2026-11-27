@@ -938,6 +938,18 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
 - **Rejected:** None.
 
+### 2026-11-27 — Hằng — Read the project before WG-12, WG-13 and WG-16
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5). Read-only turn on `main` at `7f243c2`.
+- **Request:** [request in brief.md](brief.md#2026-11-27--hằng--read-the-project-before-wg-12-wg-13-and-wg-16): read the project, check the branch and commit, then summarise the problem, the four roles, the GS-1024 flow, what PA#3 hands in, the stack, how far the code is, where the documents no longer match the code, and Hằng's current share of the work.
+- **Changed:** nothing in that turn: no file edited, no branch, no commit. The documentation is prepared on `hang/customer-staff-contracts`.
+- **Read:** `AGENTS.md`, `CLAUDE.md`, `README.md`, `brief.md`, `FRONTEND.md`, `BACKEND.md`, `HARNESS.md`, `SELF_ASSESSMENT_REPORT.md`, `docs/team/{KE-HOACH,YEU-CAU,PO-DECISIONS,HUONG-DAN,WG-14-CHO-DUYET}.md`, `docs/api/` (all files; contracts not owned by Hằng in part), `docs/design/README.md`, the Markdown copies in `docs/requires/` (PA#3 rubric, course brief and milestones in full; PA#4 to PA#6 only in part), `contract-check-README.md`, the client source, `mock/` and `mock/data/`, `.github/workflows/ci.yml`, `eslint.config.js`, `.prettierignore`. Outside the repository: `Proposal/` (`PROPOSAL.md` and two of its three wireframes), `PA-2/PA1-gradstudio`, `figma-make/` and `DU_LIEU_MAU_GRADSTUDIO.md`.
+- **Checks the assistant ran:** `git status`, `git branch -a`, `git log`, and `git ls-remote --heads origin` compared with the local remote refs (all equal; PR #14 on `vy/payments-contracts` open, not merged). `node docs/requires/contract-check.mjs --base http://localhost:3101` on a freshly started `PORT=3101 node mock/server.mjs`: 58/58 examples answered as written, 21/21 endpoints have an example. A second contract-check run was then sent to the same mock, which was no longer fresh; its output was discarded and is not a result. `node --test mock/test/admin-workflow.test.mjs`: 5/5 pass. The mock was stopped and `git status` stayed clean.
+- **Found:** `FRONTEND.md` §1 still gives Hằng the F7 screen and F8, and Yến F11, against `KE-HOACH.md` §8. `HARNESS.md` §2 still says the first CI run is pending. `docs/design/README.md` points to a `data-model.md` that does not exist. `PA-2/PA1-gradstudio` is a second clone of this repository at the same commit, with the old remote name. `figma-make/guidelines/` is empty, and the Figma prototype and `DU_LIEU_MAU_GRADSTUDIO.md` carry rules that PO decisions 6, 16 and 22 replaced (priced extras, a booking date from tomorrow on, a class of at least 20).
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** after the valid run, the assistant sent contract-check a second time to the same mock, which was no longer freshly started, so that run could not count as a contract check. The output of that second run was never read; the assistant pointed the run out itself when it wrote this entry, and only the first run is reported. It was a mistake in how the check was run, not a fault in the contract or the mock.
+- **Not checked yet:** `npm run check` and `npm --prefix client run build` (no `node_modules` on this machine, and installing them was outside a read-only turn); the app in a browser; the published Figma links and the merged Figma Make file; the PDF copies of the rubrics.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
