@@ -76,7 +76,23 @@ export default function Layout() {
               )}
             </ul>
           </nav>
-          {signedIn && (
+          {onDesk && (
+            <details className="a1-profile">
+              <summary>
+                <span className="a1-avatar" aria-hidden="true">
+                  {user.name.trim().split(/\s+/).at(-1)?.[0]}
+                </span>
+                <span>
+                  <strong>{user.name}</strong>
+                  <small>Quản lý studio</small>
+                </span>
+              </summary>
+              <button className="button button-secondary" onClick={handleSignOut}>
+                Đăng xuất
+              </button>
+            </details>
+          )}
+          {signedIn && !onDesk && (
             <div className="account">
               <span className="account-name">{user.name}</span>
               <button type="button" className="button button-secondary" onClick={handleSignOut}>

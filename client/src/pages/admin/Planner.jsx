@@ -38,7 +38,7 @@ export function Milestones({ items }) {
   );
 }
 
-function ResourceTimeline({ items, clashes = [] }) {
+function ResourceTimeline({ items, clashes = [], customerName }) {
   const intervals = items.flatMap((item) =>
     item.resources.map((resource) => ({ resource, start: item.start, end: item.end })),
   );
@@ -56,7 +56,9 @@ function ResourceTimeline({ items, clashes = [] }) {
   const ticks = [8, 10, 12, 14, 16, 18];
   return (
     <figure className="a1-timeline">
-      <figcaption>Lịch đang xét ngày {date.split('-').reverse().join('/')}</figcaption>
+      <figcaption className="a1-sr">
+        Lịch đang xét ngày {date.split('-').reverse().join('/')}
+      </figcaption>
       <div className="a1-key">
         <span>Giờ đang xét</span>
         <span className="busy">Trùng lịch</span>
@@ -75,7 +77,14 @@ function ResourceTimeline({ items, clashes = [] }) {
       </div>
       {[...new Set(intervals.map((i) => i.resource))].map((resource) => (
         <div className="a1-lane" key={resource}>
-          <span>{resource}</span>
+          <span>
+            {resource}
+            <small>
+              {resource.startsWith('room:')
+                ? 'Phòng chụp'
+                : items.find((item) => item.resources.includes(resource))?.label}
+            </small>
+          </span>
           <div className="a1-track">
             {intervals
               .filter((i) => i.resource === resource)
@@ -94,7 +103,9 @@ function ResourceTimeline({ items, clashes = [] }) {
                     '–' +
                     item.end.slice(11, 16)
                   }
-                />
+                >
+                  {item.busy ? 'Bận' : customerName.split(' ').at(-1)}
+                </span>
               ))}
           </div>
         </div>
@@ -112,7 +123,9 @@ function TimeForm({ thread, offer, pending, run, apply }) {
   const [anchor, setAnchor] = useState(initialAnchor);
   const plannedStart = offer.items[initialAnchor].start;
   const initial =
-    offer.status === 'accepted' ? plannedStart : (request?.preferredStart ?? plannedStart);
+    thread.currentProposal?.status === 'accepted'
+      ? plannedStart
+      : (request?.preferredStart ?? plannedStart);
   const [day, setDay] = useState(initial.slice(0, 10));
   const [time, setTime] = useState(initial.slice(11, 16));
   const [checked, setChecked] = useState(null);
@@ -170,7 +183,21 @@ function TimeForm({ thread, offer, pending, run, apply }) {
   }
   return (
     <>
-      <ResourceTimeline items={checked?.requested ?? offer.items} clashes={checked?.clashes} />
+      <ResourceTimeline
+        items={checked?.requested ?? offer.items}
+        clashes={checked?.clashes}
+        customerName={thread.customerName}
+      />
+      {thread.currentProposal?.status === 'accepted' && (
+        <section className="a1-agreed">
+          <strong>Khách đã đồng ý lịch này</strong>
+          {offer.items.map((item) => (
+            <small key={item.start + item.label}>
+              {item.label} {item.start.slice(11, 16)}–{item.end.slice(11, 16)}
+            </small>
+          ))}
+        </section>
+      )}
       <form onSubmit={check}>
         <fieldset disabled={!!pending || !!fixed} className="a1-controls">
           <legend>Kiểm tra người và phòng</legend>
@@ -285,7 +312,7 @@ export default function Planner({ thread, templates, ...actions }) {
       )}
       {offer && offer.items.length > 0 && (
         <>
-          {current && (
+          {current && (current.status !== 'accepted' || thread.bookingCode) && (
             <p className="a1-badge" data-state={current.status} role="status">
               {
                 {

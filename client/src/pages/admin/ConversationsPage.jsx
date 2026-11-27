@@ -55,15 +55,17 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
           />
         </div>
         <div className="a1-filters" role="group" aria-label="Lọc theo trạng thái">
-          {['', ...new Set(threads.map((t) => t.status))].map((value) => (
+          {['', 'Chưa trả lời', 'Đang tư vấn', 'Đã chốt lịch', 'Hoàn thành'].map((value) => (
             <button
               key={value}
               type="button"
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
             >
-              {value || 'Tất cả'} (
-              {value ? threads.filter((t) => t.status === value).length : threads.length})
+              {value || 'Tất cả'}{' '}
+              <span>
+                {value ? threads.filter((t) => t.status === value).length : threads.length}
+              </span>
             </button>
           ))}
         </div>
@@ -136,7 +138,7 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
         </div>
         <div className="a1-chat-tags">
           {thread.currentProposal && (
-            <span className="a1-package">{thread.currentProposal.package}</span>
+            <span className="a1-package">Đang hỏi về: {thread.currentProposal.package}</span>
           )}
           <span className="a1-badge" data-state={thread.status}>
             {thread.status}
@@ -157,6 +159,11 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
                 {prettyDate(m.sentAt)}
               </time>
             )}
+            {m.kind === 'proposal' && m.text && (
+              <div className="a1-outgoing">
+                <div className="a1-bubble">{m.text}</div>
+              </div>
+            )}
             <div className={m.senderId === thread.customerId ? 'a1-incoming' : 'a1-outgoing'}>
               {m.kind === 'proposal' ? (
                 <div className="a1-proposal">
@@ -172,7 +179,6 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
                   </div>
                   {m.items.length > 0 && <strong>{prettyDate(m.items[0].start)}</strong>}
                   <Milestones items={m.items} />
-                  <p>{m.text}</p>
                 </div>
               ) : (
                 <div className="a1-bubble">{m.text}</div>

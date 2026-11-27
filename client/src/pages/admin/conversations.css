@@ -3,7 +3,7 @@
   max-width: none;
   padding: 0;
 }
-.a1-masthead {
+.site-header.a1-masthead {
   background: var(--paper);
 }
 .a1-masthead .header-inner {
@@ -730,4 +730,83 @@
 .a1-assign {
   border-top: var(--border);
   padding-top: var(--space-3);
+}
+
+.a1-axis span {
+  white-space: nowrap;
+}
+.a1-bar {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: var(--space-1);
+  font-size: 0.75rem;
+  line-height: var(--space-6);
+  font-weight: 600;
+  color: white;
+}
+.a1-bar.busy {
+  color: var(--ink);
+}
+.a1-track {
+  background-size: 100% 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0 var(--border-width),
+    transparent var(--border-width) calc(100% / 11)
+  );
+}
+.a1-agreed {
+  border: 1px solid color-mix(in srgb, var(--success) 40%, white);
+  border-radius: var(--space-4);
+  background: var(--success-bg);
+  padding: var(--space-4);
+  margin-block: var(--space-5);
+  color: var(--success);
+}
+.a1-agreed small {
+  color: inherit;
+}
+.a1-agreed strong {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+.a1-filters button {
+  font-size: 0.8125rem;
+}
+.a1-filters button span {
+  margin-inline-start: var(--space-1);
+}
+
+.a1-profile {
+  display: none;
+  position: relative;
+  margin-left: auto;
+}
+.a1-profile summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  cursor: pointer;
+}
+.a1-profile strong,
+.a1-profile small {
+  display: block;
+  font-size: 0.875rem;
+}
+.a1-profile small {
+  color: var(--muted);
+}
+.a1-profile .button {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  white-space: nowrap;
+  background: var(--surface);
+}
+@media (min-width: 80rem) {
+  .a1-profile {
+    display: block;
+  }
 }
