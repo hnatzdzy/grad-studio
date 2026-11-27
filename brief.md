@@ -1562,3 +1562,42 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Giữ nguyên các luật khác. Chính sách booking thiếu editedPhotos còn chờ Yến xác nhận; không tự triển khai hoặc fallback catalogue.
 >
 > Thêm Changes và ghi tiếp kết quả vào entry AI-LOG của lượt hoàn thiện contract. Chỉ sửa gallery.md và AI-LOG.md. Chạy npm run check, git diff --check và báo diff. Chưa sửa mock, seed, test hay client; tôi tự thực hiện các thao tác Git.
+
+
+### 2026-11-27 — Hằng — Implement the customer conversation mock for WG-13
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/customer-staff-mock`, branched from contract checkpoint `43832c6`.
+
+> Bắt đầu WG-13 trên nhánh hang/customer-staff-mock: triển khai mock conversations-customer theo contract đã commit. Catalogue đã có handler và seed, không làm lại catalogue. Lượt này chưa làm staff/upload/gallery hoặc màn React.
+>
+> Kiểm tra branch, HEAD, working tree và AGENTS.md trước khi sửa. Nhánh mock được tạo từ hang/customer-staff-contracts tại 43832c6, mang theo các contract và bàn giao Admin/GS-1020/jobId đã tích hợp; đây là nhánh phụ thuộc, không tự đổi gốc về main hoặc merge nhánh khác. Giữ mọi thay đổi có sẵn; không stash/reset, chuyển nhánh, stage, commit hay push. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc conversations-customer.md, API README, conversations-admin.md, bookings-admin.md, catalogue.md, PO 15/17/18/22/23/24, mock/server.mjs, schedule.mjs, conversations-admin.mjs, admin-route.mjs, bookings-admin.mjs và test/seed liên quan. Các xác nhận Vy ghi trong contract khách ưu tiên hơn câu PO cũ còn chờ đồng bộ; không tự sửa tài liệu đồng đội.
+>
+> Triển khai bốn endpoint:
+> - GET /api/conversations
+> - GET /api/conversations/{conversationId}
+> - POST /api/conversations/messages
+> - POST /api/conversations/{conversationId}/proposal-answers
+>
+> Tách module mock/conversations-customer.mjs và nối vào registry hiện có. Dùng Node built-ins, dữ liệu RAM chung data.conversations, catalogue packages và cùng nguồn currentProposal của Admin; không tạo bản sao hội thoại/proposal/booking hoặc import server.mjs vào resource. Nếu summary/detail/append cần dùng chung, được phép tách helper nhỏ vào module dùng chung hoặc export helper hiện có, chỉ đổi import/export và cách gọi cần thiết của Admin, giữ nguyên hành vi Admin. Nêu rõ diff phần này để tôi review, không refactor rộng hoặc sửa pricing/snapshot của Yến.
+>
+> Luật quan trọng:
+> 1. Customer chỉ đọc/ghi hội thoại của mình; auth/role, owner, ID/query/body và error shape theo contract. Sai request không thêm message/thread hoặc đổi proposal/status. Từ chối field lạ cả nested request. Lấy sender/customer từ token; server lấy package name/shootType từ catalogue, không tin giá/owner/status khách gửi.
+> 2. Dùng đúng bảng định tuyến trong contract: text trực tiếp vào hội thoại chưa Hoàn thành ở lại đó; bookingRequest từ B có booking nối A chưa có booking/chưa Hoàn thành hoặc mở mới. Text/bookingRequest từ hội thoại Hoàn thành cũng nối A hoặc mở mới, giữ nguyên hội thoại cũ, không fallback B. Text không chọn hội thoại từ trang dịch vụ giữ nhánh riêng của nó. Response trả conversationId đích. Chọn A theo tin cuối khi gặp ngoại lệ seed có nhiều A.
+> 3. Gói perPerson yêu cầu headcount nguyên trong headcountLimits, fixed từ chối headcount; packageId null theo contract; extras đúng catalogue, không cộng giá. Thời gian mong muốn đúng định dạng/offset và ngày hợp lệ; không cấm ngày quá khứ hoặc áp giờ mở cửa cho yêu cầu tư vấn.
+> 4. Chỉ owner phản hồi proposal hiện hành còn pending, kiểm đúng thứ tự lỗi. Đồng ý text không thay proposal-answer. Accepted cho phép Admin tạo booking qua API Admin; không tự tạo booking trong handler khách. Declined giữ Đang tư vấn. Proposal cũ/đã trả lời/booking đã có/Hoàn thành bị từ chối và không đổi dữ liệu. Tin thường hoặc bookingRequest không tự xóa sự đồng ý cũ.
+> 5. Giữ normal/slow/error/empty qua cơ chế chung; empty rỗng mọi array lồng nhau nhưng không ghi rỗng vào dữ liệu. Restart reset seed, token vẫn hợp lệ; reload browser không reset.
+> 6. editedPhotos đã chốt thiết kế nhưng code/contract Admin hiện còn chờ Yến. Dùng shape proposal chung đang có, không tự thêm snapshot hoặc fallback catalogue. Ghi rõ giới hạn kiểm thử snapshot, không che thiếu field bằng dữ liệu giả.
+>
+> Test hành vi bằng node:test/HTTP trên mock riêng:
+> - Khách gửi rồi Admin đọc thấy, Admin trả lời rồi khách đọc thấy; owner/role/token/unknown ID và validation không ghi một phần.
+> - Các nhánh định tuyến text/bookingRequest từ trang dịch vụ, A, B, hội thoại Hoàn thành; có A và không A. Dựng trạng thái kiểm thử riêng nếu cần vì chưa có receive handler: giữ seed chung, không coi harness đặt trạng thái Hoàn thành là đã chạy luồng Nhận ảnh.
+> - Thực sự accept/decline proposal tạo qua Admin, ID đọc từ response; lặp phản hồi, thay proposal rồi trả lời ID cũ; Admin chỉ tạo booking sau đồng ý. Giữ GS-1024 chỉ được tạo một lần, fixture pending chưa đồng ý trả NOT_AGREED. Mỗi ca dùng mock sạch hoặc dữ liệu riêng để không giả định sai trạng thái seed.
+> - Kỷ yếu/headcount, fixed, package null, ngày quá khứ, extras và field lạ; bốn mode, Retry sau error, restart với token cũ. Fixture kiểm owner khác nếu cần chỉ ở harness riêng, không thêm tài khoản seed chung.
+>
+> Chỉ sửa module/registry/helper thật sự cần, test mới, Changes của mock và entry AI-LOG cho lượt Claude thực hiện. Không đổi JSON seed, contract, PO, client, workflow, công cụ contract-check hoặc test expected cũ để làm xanh. Phát hiện lỗi contract hoặc phần Yến/Vy cần sửa thì báo cụ thể, không tự sửa ngoài phạm vi.
+>
+> Kiểm tra: test mới, npm test đầy đủ, npm run check, git diff --check. Chạy full contract-check thường và strict trên hai mock mới riêng; catalogue strict trên mock sạch riêng. Contract khách có ví dụ phụ thuộc ví dụ Admin chạy trước nên không mặc định chạy riêng file trên seed là đúng precondition. Mốc trước triển khai là 70/127 thường, 64/127 strict; kỳ vọng các ví dụ customer chuyển sang đúng response, gallery/staff vẫn thiếu handler và reminders có lỗi thứ tự đã biết. Báo từng nhóm, không hứa CI xanh chỉ từ phần hội thoại. Không sửa workflow để bỏ gate.
+>
+> Dừng đúng mock/harness bạn tạo theo PID/cổng, không dừng tiến trình người khác. AI-LOG ghi đúng tool/model, source/thay đổi và kiểm tra thực tế, không ghi trao đổi Codex hoặc hash commit chưa có. Cuối lượt đưa diff, kiểm tra, điểm còn chờ snapshot và danh sách file để tôi review, chia commit implementation/test phù hợp. Tôi tự stage/commit/push.
