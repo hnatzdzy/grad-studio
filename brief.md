@@ -742,3 +742,119 @@ Tool: Claude Code (Claude Opus 5.5)
 > Nếu nhánh nguồn PR #14 khác vy/payments-contracts hoặc có nhiều file milestones khiến chưa xác định được đích thì dừng lại hỏi mình.
 >
 > Push/PR: Push ba commit lên vy/payments-contracts, thêm một dòng vào mô tả PR #14 và gửi lại link để Hằng duyệt.
+
+### 2026-11-27 — Vy — Duplicate payment callback after the booking is cancelled
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> **Việc cần làm:** Sửa lỗi xử lý callback thanh toán trong PR #14: khi một phần tiền đã được trả bằng khoản khác, callback của khoản còn lại phải trả 409 và giữ nguyên dữ liệu, kể cả sau khi booking bị hủy. Hằng đang chặn merge vì lỗi này trong commit `6ddfe33`.
+>
+> **Đọc trước:**
+>
+> - `AGENTS.md`, `brief.md`, mẫu và các entry liên quan trong `AI-LOG.md`.
+> - `docs/api/payments.md`, nhất là các đoạn khoảng dòng 214, 229, mục `## Changes` và các tình huống PO 19, PO 20.
+> - `docs/api/README.md`, `mock/server.mjs` và cấu hình lệnh kiểm tra trong `package.json`.
+> - `mock/test/admin-workflow.test.mjs`, nhất là `startMock()` và test “a slot taken during payment…” khoảng dòng 170.
+> - Review của Hằng và mô tả hiện tại của PR #14.
+>
+> **Chỉ sửa:**
+>
+> - `docs/api/payments.md`.
+> - `mock/server.mjs`.
+> - File test mới do bạn tạo: `mock/test/payments.test.mjs`.
+> - `brief.md` và `AI-LOG.md` để ghi nhận đúng công việc này.
+>
+> Cho phép tạo bản sao mock tạm **ngoài repo** để kiểm tra PO 20. Không đưa bản sao này vào commit.
+>
+> **Nhánh:** Làm trên `vy/payments-contracts`, push vào PR #14 hiện có. Hai commit `brief.md` và `AI-LOG.md` đang chưa push cũng đi chung lần push này. Kiểm tra lịch sử và working tree trước khi bắt đầu để xác nhận đúng trạng thái.
+>
+> **Làm theo thứ tự, mỗi phần một commit:**
+>
+> 1. **`brief.md`: ghi nhận yêu cầu trước khi sửa.**
+>    Kiểm tra commit brief chưa push đã bao gồm yêu cầu này chưa. Nếu thiếu, bổ sung bằng commit mới trước phần contract. Giữ nguyên các entry cũ và các commit đã có.
+>
+> 2. **`docs/api/payments.md`: sửa contract trước và commit riêng.**
+>    - Bỏ câu “cannot happen with the PA#3 test gateway” ở đoạn khoảng dòng 214.
+>    - Ở cả hai đoạn khoảng dòng 214 và 229, ghi rõ nhánh xử lý booking đã hủy chỉ áp dụng khi phần tiền tương ứng, cọc hoặc 70%, **chưa được trả bằng khoản khác**.
+>    - Nếu phần tiền đó đã được trả bằng khoản khác, trả HTTP 409 với message chính xác: `Khoản thanh toán này đã được xử lý.`
+>    - Trường hợp này không thay đổi trạng thái khoản thanh toán hoặc dữ liệu booking.
+>    - Thêm một dòng vào `## Changes`, theo định dạng hiện có.
+>
+> 3. **Viết test mới và chạy trước khi sửa mock.**
+>    - Tạo `mock/test/payments.test.mjs`, tham khảo cách khởi động mock bằng `startMock()` của Yến, dùng cổng `0`.
+>    - Không sửa file test của Yến.
+>    - Viết đủ hai đường tái hiện bên dưới, chạy trên mock chưa sửa và ghi lại lỗi thực tế. Test phải thất bại vì lỗi thanh toán đang cần sửa, không phải do lỗi thiết lập.
+>    - Chưa commit file test ở bước này để giữ thứ tự commit contract → mock → test.
+>
+> 4. **`mock/server.mjs`: sửa mock và commit riêng.**
+>    - Nhánh xử lý booking đã hủy chỉ chạy khi `!paid(booking, payment.type)`.
+>    - Khi phần tiền đã được trả bằng khoản khác, trả đúng lỗi 409 nêu trong contract và không ghi nhận thêm khoản đã trả.
+>    - Giữ nguyên ca thành công trễ hợp lệ PO 20.
+>    - Chạy lại test mới để xác nhận lỗi đã được sửa, rồi chỉ commit phần thay đổi của mock.
+>
+> 5. **`mock/test/payments.test.mjs`: hoàn thiện kiểm tra và commit riêng.**
+>    - Bao phủ đủ hai đường dưới đây.
+>    - Kiểm tra cả HTTP, message và dữ liệu đọc lại qua API.
+>    - Xác nhận callback lặp thêm một lần vẫn giữ nguyên dữ liệu.
+>    - Ghi rõ bằng chứng test thất bại trước khi sửa mock và chạy qua sau khi sửa.
+>
+> 6. **`AI-LOG.md`: cập nhật sau cùng và commit riêng.**
+>    - Thêm entry theo đúng mẫu, ghi công cụ và model thực tế, yêu cầu, file thay đổi, mã commit đã có và kết quả kiểm tra thực sự.
+>    - Phân biệt rõ: người dùng đã chạy lại đường 1; đường 2 ban đầu mới được suy ra từ code và test của Yến. Ghi riêng kết quả bạn trực tiếp chạy.
+>    - Ghi cách kiểm tra PO 20 bằng bản sao tạm ngoài repo và giới hạn của cách kiểm tra đó.
+>    - Không sửa lại commit AI-LOG đã có bằng amend hoặc rebase.
+>
+> 7. **Ngoài repo: push và cập nhật PR #14.**
+>    - Push các commit trên nhánh, gồm cả hai commit brief và AI-LOG đang chưa push.
+>    - Trả lời review của Hằng bằng kết quả thực tế của hai đường tái hiện, kèm mã commit sửa lỗi và đề nghị Hằng review lại.
+>    - Bổ sung vào mô tả PR #14 các commit sửa và thông tin cập nhật `brief.md` / `AI-LOG.md`.
+>    - Kiểm tra CI sau khi push. Không tự merge hoặc tự đánh dấu review của Hằng đã được giải quyết.
+>
+> **Hai đường phải kiểm tra:**
+>
+> **Đường 1 — cọc đã trả bằng khoản khác, sau đó booking bị hủy:**
+>
+> 1. Thảo tạo GS-1024 từ `conv-linh-1024` → HTTP 201, booking `Chờ cọc 30%`.
+> 2. Linh tạo hai khoản cọc, gọi là pay-1 và pay-2 → HTTP 201 cả hai. Dùng ID thực tế API trả về.
+> 3. Gửi `success` cho pay-2 → HTTP 200, booking `Đã đặt lịch`.
+> 4. Gửi `success` cho pay-1 → HTTP 409, message `Khoản thanh toán này đã được xử lý.`, pay-1 vẫn `Chờ thanh toán`.
+> 5. Thảo hủy GS-1024 → HTTP 200, booking `Đã hủy`. Pay-1 không được làm khóa chặn hủy vì khoản này không còn thanh toán được.
+> 6. Gửi lại `success` cho pay-1 → HTTP 409 với đúng message trên, dữ liệu không đổi.
+> 7. Đọc `GET /api/admin/bookings/GS-1024`: booking `Đã hủy`, pay-1 vẫn `Chờ thanh toán`, chỉ pay-2 là khoản cọc `Đã thanh toán`. Tổng cọc đã trả là 540.000đ.
+> 8. Gửi `success` cho pay-1 thêm lần nữa và đọc lại dữ liệu để xác nhận kết quả vẫn giữ nguyên.
+>
+> **Đường 2 — cọc được ghi nhận nhưng gặp `SLOT_CLASH` (PO 19):**
+>
+> 1. Thảo tạo GS-1024 → HTTP 201.
+> 2. Linh tạo hai khoản cọc pay-1 và pay-2.
+> 3. Thảo gọi `PATCH /api/admin/bookings/GS-1023/schedule`, dùng `items` của GS-1024 với ngày `2026-10-24` → HTTP 200. Tham khảo cách Yến làm trong test “a slot taken during payment…”.
+> 4. Gửi `success` cho pay-2 → HTTP 409, code `SLOT_CLASH`; pay-2 `Đã thanh toán`, GS-1024 vẫn `Chờ cọc 30%`, cọc được giữ lại.
+> 5. Gửi `success` cho pay-1 → HTTP 409, message `Khoản thanh toán này đã được xử lý.`, pay-1 vẫn `Chờ thanh toán`.
+> 6. Thảo hủy GS-1024 → HTTP 200.
+> 7. Gửi lại `success` cho pay-1 → HTTP 409 với đúng message trên.
+> 8. Đọc `GET /api/admin/bookings/GS-1024`: booking `Đã hủy`, pay-1 vẫn `Chờ thanh toán`, chỉ pay-2 là khoản cọc `Đã thanh toán`, tổng cọc đã trả là 540.000đ.
+> 9. Gửi `success` cho pay-1 thêm lần nữa và đọc lại để xác nhận dữ liệu không đổi.
+>
+> **Kiểm tra PO 20 — thành công trễ hợp lệ:**
+>
+> Booking bị hủy khi chưa có khoản cọc nào được trả. API hiện tại không tạo được tình huống này: khoản còn hạn thì khóa chặn hủy, hết hạn thì khoản chuyển thành `Thất bại`.
+>
+> Dùng bản sao mock tạm ngoài repo, chỉ tắt khóa chặn hủy cần thiết để tạo tình huống. Giữ nguyên phần xử lý callback đã sửa và điều kiện `paid`. Kiểm tra callback thành công trễ vẫn đi vào nhánh hợp lệ và trả đúng kết quả, dữ liệu theo contract PO 20.
+>
+> Không sửa mock chính để export handler hoặc thêm cơ chế phục vụ test. Báo rõ PO 20 được kiểm tra trên bản sao tạm, không gọi đây là test HTTP tự động trên mock nguyên bản.
+>
+> **Kiểm tra:**
+>
+> - Contract-check: 58/58 ở chế độ thường và với `--strict-values`, dùng lệnh được repository quy định.
+> - Bộ test của Yến: 5/5.
+> - Test mới: thất bại đúng lỗi trước khi sửa mock, chạy qua sau khi sửa.
+> - PO 20: có kết quả thực tế từ bản sao tạm.
+> - Chạy `npm test` theo cấu hình hiện có.
+> - Chạy `npm run check` trước mỗi commit và chỉ commit khi qua.
+> - Kiểm tra diff, thứ tự commit, trạng thái push và CI của PR #14.
+>
+> **Không làm:** Không sửa file test của Yến, entry lịch sử cũ, code ngoài phạm vi hoặc thêm dependency. Không viết lại lịch sử Git, tạo nhánh hay PR khác, hoặc tự merge PR #14. Bình luận Issue #15 về `pay-9004` để làm riêng, ngoài phạm vi lần này. Không ghi kết quả dự đoán thành kết quả đã kiểm tra.
+>
+> **Nếu** đường 2 có bước cho kết quả khác dự đoán, kể cả trước khi sửa mock, thì dừng lại báo bước đó cùng HTTP và dữ liệu thực tế; không tự sửa kịch bản để test chạy qua. Nếu working tree có thay đổi không thuộc việc này, thiếu hai commit chưa push đã mô tả, hoặc cần sửa ngoài danh sách cho phép thì dừng lại hỏi mình.
+>
+> Khi hoàn tất, báo bằng tiếng Việt các thay đổi, mã commit, kết quả trước và sau khi sửa, kết quả PO 20, trạng thái CI và liên kết PR #14. Cuối báo cáo kèm bản nháp entry AI-LOG dựa trên việc thực tế đã làm.
