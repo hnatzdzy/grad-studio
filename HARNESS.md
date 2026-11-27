@@ -24,7 +24,7 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | Linter | `npm run lint` (ESLint) | locally, CI | 2026-11-21 | a lint error, e.g. unused variable, hooks rule |
 | CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | Workflow committed 2026-11-21; first run pending | any step above fails |
 | Contract check | `contract-check` (PA#3 assignment) | CI | 2026-11-26 | an example in `docs/api/` is malformed or the mock answers differently |
-| Server tests | `npm test` (`node:test`) | CI | <date added> | a contract example or a rule's failure case fails |
+| Server tests | `npm test` (`node:test`) | CI | 2026-11-27 (the mock tests in `mock/test/`; the tests of `server/` join in PA#4) | a contract example or a rule's failure case fails |
 | Client build | `npm run build` in `client/` | CI | <date added> | the build breaks |
 
 Final run on the `final` tag: `checks/gates-final.txt`. CI history: `checks/ci-runs.png`.
