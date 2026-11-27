@@ -938,6 +938,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Build the A2 booking list
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a2-danh-sach-booking` from origin/main `7f243c2`.
+- **Request:** [Official prompt](brief.md#2026-11-27--yến--build-the-a2-booking-list), `76772a0`.
+- **Changed:** `62dfcbc` adds BookingListPage.jsx and bookings.css, the documented list API helper, protected routes, Admin navigation and the A3 route handoff in FRONTEND.md. `b71a97c` adds build and published-prototype screenshots at 360/768/1280 under screenshots/a2.
+- **Compared:** Read Make BookingListPage.tsx, BookingList.tsx, booking/format.ts, imported form and badge components, theme.css, the current booking/payment contracts, shared API/auth/loading components and router. Used date grouping, serif lining numerals, cream palette, pill filters and responsive cards/rows. Individual payment history uses the API’s amount and three exact statuses. Parts without attempts explicitly say “Chưa có giao dịch”.
+- **Checks:** npm run check, production build and git diff --check passed. Edge on Vite preview with a fresh isolated mock checked all three widths, direct entry and reload, real GS-1022 links, payment amounts and statuses, search with no match, clear, empty, slow and error followed by Retry. Created GS-1024 and failed its deposit through the API in the isolated test to verify the failure label. No browser errors or horizontal overflow. Nu HTML Checker returned zero messages for the three rendered list pages. Existing Admin Node tests passed 5/5. The source and CSS use the existing local fonts. Temporary rendered HTML initially triggered formatting warnings; moved these test captures outside the repo and repeated the gate.
+- **Decisions / pending:** A3 has no open PR or implemented screen on main. The real-code detail route currently shows an explicit pending-integration message and a return link. Verify that route again when A3 is integrated. The source prototype’s phone, source and photo-progress fields are absent from the current list contract. The list uses the supported response fields, and date-descending groups. Additional rows for separate payment attempts make rows taller than Make’s aggregate payment text. Yến’s review of this first A2 version is pending. Kept the local branch for review as requested; no PR opened.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
