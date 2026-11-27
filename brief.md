@@ -900,3 +900,36 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > - Chạy test Admin hiện có, npm run check và git diff --check. Nếu sửa cấu hình client thì kiểm tra build tương ứng. Ghi đúng lệnh/kết quả; phân biệt chưa chạy, bị chặn bởi seed và lỗi triển khai.
 >
 > Cập nhật Changes của mock theo quy ước hiện có và thêm entry AI-LOG riêng cho lượt triển khai mock, đúng tool/model và bằng chứng thực tế. Không ghi trao đổi với trợ lý khác vào hồ sơ. Cuối lượt cho tôi xem diff, file đã sửa, phần cần phối hợp Yến/Vy, kiểm tra đã qua và phần còn thiếu. Tôi tự review và thực hiện các thao tác Git.
+
+### 2026-11-27 — Hằng — Write the customer conversations contract
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution.
+
+> Tiếp tục WG-12: viết contract conversations-customer.md cho F3 và F6 phía khách. Lượt này chỉ viết contract, chưa làm mock hoặc màn hình.
+>
+> Đầu tiên kiểm tra branch, HEAD và working tree. Dùng tiếp hang/customer-staff-contracts. Hai checkpoint catalogue là 4ac039d và f74e98b; catalogue vẫn chờ seed của Yến, chưa hoàn tất tích hợp. Không sửa hoặc tiếp tục phần catalogue trong lượt này. Giữ các thay đổi có sẵn, không tự stash/reset hay ghi đè. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc docs/api/README.md, conversations-admin.md, bookings-admin.md, catalogue.md, PO-DECISIONS, mock/conversations-admin.mjs và dữ liệu hội thoại hiện có. Contract khách và Admin phải dùng chung conversation, proposal, message, trạng thái và tên field; không tạo cấu trúc khách riêng cần chuyển đổi tùy tiện.
+>
+> Các điểm đã chốt:
+> - Khách đọc danh sách và chi tiết hội thoại của mình, gửi tin và yêu cầu đặt lịch, đồng ý/từ chối đề xuất hiện hành. Một endpoint ghi tin dùng kind và conversationId tùy chọn; giải thích rõ cách gọi từ trang dịch vụ và từ hội thoại đang mở. Không thêm endpoint trùng mục đích.
+> - Yến đã đồng ý request.packageId cạnh tên gói và cho phép null khi khách chưa chọn gói. Gói theo người yêu cầu headcount nguyên 1–100 khi khách chọn gói; gói cố định không nhận headcount. Phân biệt trường hợp chưa chọn gói với trường hợp đã chọn gói tính theo người.
+> - Gói/giá trong proposal là snapshot do server lập. Booking lấy snapshot từ đề xuất hiện hành đã được khách đồng ý, không lấy giá do khách gửi. Không tạo endpoint sửa số người sau khi có booking.
+> - Vy đã giải thích PO 24: gửi yêu cầu mới trong B đã có booking mà có A chưa có booking thì nối vào A và trả conversationId của A để client chuyển sang A. Chỉ mở mới khi chưa có hội thoại chưa có booking. Đối chiếu PO 17 về chọn hội thoại và seed ngoại lệ; nếu văn bản local chưa được cập nhật, ghi rõ đây là xác nhận Vy tôi cung cấp, không tự sửa PO hay đoán rằng code đã hỗ trợ.
+> - Chat dùng nút Tải tin mới, không polling.
+> - Giữ proposal ID hiện có: ví dụ contract dùng ID seed đã biết, test động sau này lấy ID từ response; không yêu cầu Yến đổi ID sang tất định.
+>
+> Yêu cầu thiết kế:
+> 1. Chọn bộ endpoint vừa đủ cho các thao tác trên. Nêu method/path, quyền customer, owner check, request, response, required/optional/null, validation và error shape. Các giới hạn chưa có nguồn phải nêu là đề xuất mới cùng lý do, không ghi thành PO đã chốt.
+> 2. Dùng conversationId, conv-linh-1024 và conv-linh-pending đúng bàn giao của Yến. Phân biệt fresh seed với dữ liệu sau các ví dụ Admin. Không làm mất luồng GS-1024 hoặc thay ví dụ/test của đồng đội để phục vụ phía khách.
+> 3. Với tin thường và bookingRequest, làm rõ field hợp lệ theo kind, cách kiểm packageId/headcount/extras và response chỉ ra hội thoại đích. Không tin package name, price hay owner do khách tự gửi. Dùng cấu trúc tên gói đang thống nhất với Admin; phần cần bổ sung phía Admin thì liệt kê để tôi phối hợp, không tự sửa.
+> 4. Phản hồi proposal phải chỉ rõ conversationId và proposalId; chỉ owner được trả lời đề xuất hiện hành còn chờ. Tin nhắn thường nói đồng ý không thay cho thao tác xác nhận. Phân biệt proposal cũ/bị thay, đã phản hồi, không tồn tại và hội thoại đã gắn booking. Lỗi không được làm thay đổi dữ liệu. Đối chiếu quy tắc Admin thay đề xuất và booking creation dùng đúng proposal hiện hành.
+> 5. Không cấm ngày quá khứ hoặc bắt ngày từ ngày mai. Giờ khách mong muốn là yêu cầu tư vấn, không phải lịch đã xác nhận để áp khóa giờ mở cửa. Áp dụng các PO liên quan sau khi đọc đúng nguồn.
+> 6. Contract tiếng Anh, message cho người dùng bằng tiếng Việt. Ví dụ HTTP có request/response, token đúng quy ước, đủ ca thành công và lỗi quan trọng: thiếu token, sai vai trò, sai owner, validation, proposal sai/trạng thái sai. Không coi seed đã từ chối là bằng chứng endpoint từ chối chạy đúng. Nếu chuỗi cần ID động không biểu diễn được bằng công cụ của thầy, nêu kế hoạch HTTP test lấy ID response; không đổi công cụ hay thiết kế ID để ép ví dụ chạy.
+> 7. Đọc thứ tự contract-check trước khi thiết kế ví dụ. Nêu rõ precondition và tác động của từng ví dụ; không sửa seed của Yến, thêm customer2 hoặc tạo booking GS-1024 lần nữa. Phân biệt mọi ca đã mô tả với ca có thể kiểm bằng mock hiện tại.
+>
+> Chỉ thêm docs/api/conversations-customer.md, các dòng endpoint/Changes liên quan trong docs/api/README.md và entry AI-LOG riêng cho việc viết contract này. Chưa sửa contract Admin, PO, mock, seed, test hoặc client. Các file/field cần Yến hay Vy cập nhật chỉ đưa vào danh sách bàn giao.
+>
+> Chạy npm run check, git diff --check và kiểm tra khoảng trắng của file mới. Nếu chạy contract-check để khảo sát thì ghi đúng kết quả và các handler còn thiếu; không báo PASS khi chưa triển khai. Không xử lý năm lỗi catalogue bằng cách mở rộng phạm vi lượt này.
+>
+> Cuối lượt cho tôi xem endpoint/schema chính, ví dụ và thứ tự trạng thái, lựa chọn mới cần tôi duyệt, điểm cần phối hợp đồng đội, diff và kết quả kiểm tra thực tế. Cập nhật AI-LOG đúng tool/model, không ghi đã triển khai tính năng. Tôi review và tự thực hiện các thao tác Git.
