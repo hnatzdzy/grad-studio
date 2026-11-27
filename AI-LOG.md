@@ -938,6 +938,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Supply names and progress to the Admin booking list
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-booking-display`, branched from main `7f243c2`.
+- **Request:** [Prompt and authorization](brief.md#2026-11-27--yến--supply-names-and-progress-to-the-admin-booking-list), `ec4f675`.
+- **Changed:** Contract `e15939c`, `b1163aa`, `70f3e09` adds resourceDetails and progress to the existing shared booking object and examples. Mock `93f36a6` resolves names from the availability resource labels and reads actual jobs and stored editing metadata. Admin fixture GS-1022 records previews uploaded and 30/30 edits. Tests `ce0cd9c` cover list/detail equivalence, legacy nulls and partial 12/20 editing with the edit job in progress.
+- **Compared:** Latest main, Admin/payment/availability contracts, Make booking/format.ts, hydration and current staff/resource fixtures. The newly fetched Hằng branch has no published customer/staff API files yet. Kept changes in Yến's booking contract, handler, seed and tests.
+- **Checks:** npm run check before each commit; Admin Node tests 7/7. Full contract-check on a fresh mock passes 58/58 after updating the complete creation example. The first run failed 1/58 because that closed example omitted the newly added fields; the explicit detail example and tests already passed. Corrected the creation example and repeated the full suite.
+- **Rejected / pending:** No endpoint added or progress inferred from appointment dates. Unknown photo metadata is null. Future photo/staff handlers owned by Hằng must keep the stored progress synchronized. Shared JSON/loader changes in PR #16 require coordinated review when merging. API review and A2 connection remain pending.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
