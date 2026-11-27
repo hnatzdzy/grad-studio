@@ -15,11 +15,21 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `assignments` | Object with staff account IDs in `makeup`, `shoot` and `edit`, as selected by Thảo on creation. The staff view reads the resulting jobs when the booking becomes confirmed. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
 | `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
+| `resourceDetails` | Array of `{id, name}` for the distinct milestone resource keys. `id` matches `items[].resources[]`; `name` is the shared availability resource display name, or `null` for legacy resources without a label. A2 shows the names, never the IDs. |
+| `progress` | Read-only work/photo progress, defined below. Present in list, detail and write responses. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
 
 The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the provisional catalogue ID `pkg-tot-nghiep-premium` until Hằng confirms the ID and class-package pricing.
 
 A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
+
+### Display names and progress for A2/A3
+
+`resourceDetails` resolves existing schedule keys through the same resource labels as availability. For example, `[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}]`. The list can display “Trang điểm: Mai”, “Chụp ảnh: Tuấn” and “Phòng B” without a separate lookup or hard-coded names.
+
+`progress` has `shootStatus` and `editStatus` (each `null` until jobs exist, otherwise `Chưa bắt đầu`, `Đang làm` or `Hoàn thành`), `previewsUploaded` (`true`, `false` or `null` when unknown), and `editing` (`null` when unknown, otherwise `{"done":12,"total":20}`). Counts describe actual edited images, with integer `0 <= done <= total`. A2 reads the server's job states rather than the date to distinguish “Chưa chụp”, “Đang chụp” and “Đã chụp”. A known editing count takes precedence and displays “Đã chỉnh 12/20”. A cancelled booking shows no progress subtitle. Unknown image counts stay unknown.
+
+These fields are additive and shared with future customer/staff contracts. They cannot be set through Admin create, schedule, cancel or final-link bodies. GS-1022 has completed shoot/edit jobs and editing `{"done":30,"total":30}`, with previews uploaded. Older fixtures with no photo metadata return `null` for those fields. Future photo/staff handlers must keep these values aligned with their real records. No photo or staff write endpoint is added here.
 
 ## Access and common errors
 
@@ -112,6 +122,12 @@ Content-Type: application/json
         "end": "2026-10-24T16:00:00+07:00"
       }
     ],
+    "resourceDetails": [
+      {"id":"staff:mai","name":"Mai"},
+      {"id":"staff:tuan","name":"Tuấn"},
+      {"id":"room:phong-b","name":"Phòng B"}
+    ],
+    "progress": {"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},
     "payments": [],
     "finalFileUrl": null
   }
@@ -187,7 +203,10 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "booking": { "code": "GS-1022", "status": "Đã đặt lịch", "payments": [
+{ "booking": { "code": "GS-1022", "status": "Đã đặt lịch",
+  "resourceDetails": [{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],
+  "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":{"done":30,"total":30}},
+  "payments": [
   {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","settledAt":"…"},
   {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","settledAt":"…"}
 ], "finalFileUrl": null, … } }
@@ -349,6 +368,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-27: Added resource display names and read-only job/photo progress for the Admin list and shared booking object.
 
 - 2026-11-26: Applied the single GS-1024 seed and PO decisions 16, 19–22, 25, 26, 29 and 30 to the shared booking fields, creation, schedule, cancellation and delivery.
 

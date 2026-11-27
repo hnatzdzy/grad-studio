@@ -91,6 +91,8 @@ function bookingFromProposal(code, thread, assignments, createdBy) {
     finalFileUrl: null,
     jobs: [],
     photosChosen: false,
+    previewsUploaded: null,
+    editing: null,
   };
 }
 
@@ -153,6 +155,8 @@ data.bookings.bookings = data.bookings.bookings.map((seed) => {
   const thread = data.conversations.find((c) => c.conversationId === seed.conversationId);
   const booking = bookingFromProposal(seed.code, thread, seed.assignments, seed.createdBy);
   booking.photosChosen = seed.photosChosen;
+  booking.previewsUploaded = seed.previewsUploaded ?? null;
+  booking.editing = seed.editing ?? null;
   if (seed.status === BOOKED) {
     confirmBooking(booking);
     if (data.studio.completedJobs.includes(seed.code)) {
@@ -166,9 +170,21 @@ const bookingNumber = (booking) => Number(booking.code.slice(3));
 let nextBookingNumber = Math.max(0, ...bookings.map(bookingNumber)) + 1;
 
 function publicBooking(booking) {
-  const { jobs: _jobs, photosChosen: _photosChosen, ...fields } = booking;
-  return { ...fields, payments: bookingPayments(booking) };
+  const { jobs, photosChosen: _photosChosen, previewsUploaded, editing, ...fields } = booking;
+  const resources = [...new Set(booking.items.flatMap((item) => item.resources))];
+  return {
+    ...fields,
+    resourceDetails: resources.map((id) => ({ id, name: data.busy.resources[id] ?? null })),
+    progress: {
+      shootStatus: jobs.find((job) => job.type === 'shoot')?.status ?? null,
+      editStatus: jobs.find((job) => job.type === 'edit')?.status ?? null,
+      previewsUploaded,
+      editing,
+    },
+    payments: bookingPayments(booking),
+  };
 }
+
 const detail = (booking, status = 200) => ({ status, body: { booking: publicBooking(booking) } });
 
 function create({ body, user }) {

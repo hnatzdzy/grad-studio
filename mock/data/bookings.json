@@ -22,7 +22,12 @@
         "shoot": "u-tuan",
         "edit": "u-tuan"
       },
-      "photosChosen": true
+      "photosChosen": true,
+      "previewsUploaded": true,
+      "editing": {
+        "done": 30,
+        "total": 30
+      }
     },
     {
       "code": "GS-1023",
