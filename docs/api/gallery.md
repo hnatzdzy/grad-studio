@@ -63,7 +63,7 @@ A choice that was never saved has `savedAt: null` and `photoIds: []`. A saved ch
 | Shoot job not `Hoàn thành` | `Studio chưa cập nhật buổi chụp đã xong.` |
 | No saved choice | `Hãy lưu danh sách ảnh chọn trước khi thanh toán 70%.` |
 
-A remaining payment `Chờ thanh toán` does not change `canPayRemaining`: [payments.md](payments.md) allows another attempt. While such a payment is pending and within its deadline, the shoot job cannot be moved back from `Hoàn thành`; that rule and its open details are in [staff-jobs.md](staff-jobs.md), not here.
+A remaining payment `Chờ thanh toán` does not change `canPayRemaining`: [payments.md](payments.md) allows another attempt. While at least one such payment is pending and within its deadline, the shoot job cannot be moved back from `Hoàn thành`, and once one is `Đã thanh toán` it cannot be moved at all; both rules, confirmed by Vy, are in [staff-jobs.md](staff-jobs.md#the-shoot-lock-and-remaining-payments), not here. Staff may still upload previews while a remaining payment is pending, and the customer may still save a new choice; uploads and saves stop once a remaining payment succeeds.
 
 ## Common rules
 
@@ -450,7 +450,7 @@ Content-Type: application/json
 
 Not static examples, because they need a payment ID, a deadline or bytes from an answer, or would change GS-1020 for the files sent later. Each starts its own fresh mock:
 
-1. **Pay and lock.** Save a choice on GS-1020; `POST /api/payments` `remaining` and read `id` and `redirectUrl`; save another choice while it is `Chờ thanh toán` (accepted); send `success`; check `selection.locked` and that the locked choice is the last saved one; a later `PUT` answers `409` and changes nothing.
+1. **Pay and lock.** Save a choice on GS-1020; `POST /api/payments` `remaining` and read `id` and `redirectUrl`; save another choice while it is `Chờ thanh toán` (accepted); start a second remaining payment, let the first fail and save once more (accepted, the second is still pending); send `success` for the second; check `selection.locked` and that the locked choice is the last saved one; a later `PUT` answers `409` and changes nothing.
 2. **Save and pay close together.** Send a save and the payment result without waiting for each other, many times; the locked choice is always the one the server handled last before the success, and a refused save left no trace.
 3. **Edit, link, `Nhận ảnh`.** After the payment, Tuấn sets the edit job `Đang làm` then `Hoàn thành` ([staff-jobs.md](staff-jobs.md)); Thảo sets the final link ([bookings-admin.md](bookings-admin.md)); `receive` answers `200`; the booking and `conv-linh-1020` are both `Hoàn thành`; a second `receive` answers `409`; setting the final link while the edit job is not `Hoàn thành` answers `409`.
 4. **Bytes and access.** For a JPEG and a PNG preview: the bytes equal the stored file and `Content-Type` matches; Linh and Tuấn get `200`; Mai and an unrelated customer get `404`; Thảo `403`; no token `401`; the token in a query string is not accepted.
@@ -482,3 +482,4 @@ Not made by a PO decision; Hằng to confirm:
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: review with `staff-jobs.md`. The photo limit read from the catalogue is marked as an unsettled draft with its risk for old and locked bookings, and an `editedPhotos` snapshot is proposed to Yến; the preview access table says the check is per assignment and job type and points the editor to the edit job's detail in `staff-jobs.md`; `expiresAt` dropped from the list of what Vy still has to add, now that `payments.md` has it. Endpoints and examples unchanged. No mock handler or front-end code calls them yet.
+- 2026-11-27: the note on pending remaining payments points to the shoot lock confirmed by Vy in `staff-jobs.md` (no open details left there) and says that uploads and saves continue while a payment is pending and stop at its success; the *Pay and lock* test plan covers two remaining payments. Endpoints, rules and examples unchanged. No mock handler or front-end code calls them yet.

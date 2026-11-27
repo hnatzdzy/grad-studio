@@ -13,7 +13,7 @@ The customer reads her own conversations, sends a chat message or a booking requ
 
 There is no polling. The chat screen has a **Tải tin mới** button that sends `GET /api/conversations/{conversationId}` again.
 
-Sources: PO 15, 17, 18, 22, 23, 24 and 16 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [catalogue.md](catalogue.md) for packages, extras and headcount limits; the transition table and the proposal rules of [conversations-admin.md](conversations-admin.md). One rule comes from Vy's explanation of PO 24 as passed on by Hằng on 27/11/2026, which the local `PO-DECISIONS.md` does not yet say: see *Which thread a message goes to*.
+Sources: PO 15, 17, 18, 22, 23, 24 and 16 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [catalogue.md](catalogue.md) for packages, extras and headcount limits; the transition table and the proposal rules of [conversations-admin.md](conversations-admin.md). Two routing rules come from Vy as passed on by Hằng on 27/11/2026 and are not yet in the local `PO-DECISIONS.md`: her explanation of PO 24 for a booking request from a booked thread, and her later confirmation for a message sent from a `Hoàn thành` thread. See *Which thread a message goes to*.
 
 ## Shared records
 
@@ -54,8 +54,19 @@ A customer has at most one thread that has no booking and is not `Hoàn thành` 
 | `text` | a thread of hers that is not `Hoàn thành` | That thread, also when it has a booking: asking to change or cancel goes there (PO 3, 15, 24) |
 | `bookingRequest` | omitted (services page) | The open thread; a new thread if there is none (PO 24) |
 | `bookingRequest` | a thread of hers with no booking, not `Hoàn thành` | That thread |
-| `bookingRequest` | a thread of hers that has a booking | The open thread, and the answer carries its `conversationId` so the client moves there. A new thread only if there is no open thread. This is Vy's explanation of PO 24 given to Hằng; the local PO 24 text and [conversations-admin.md](conversations-admin.md) still say "opens a new thread" |
-| `text` or `bookingRequest` | a thread of hers that is `Hoàn thành` | The open thread; a new thread if there is none. **New choice for review:** PO 15 says a message after `Hoàn thành` opens a new thread; sending it to an existing open thread instead keeps the one-open-thread rule of PO 17 |
+| `bookingRequest` | a thread of hers that has a booking, not `Hoàn thành` | The open thread, and the answer carries its `conversationId` so the client moves there. A new thread only if there is no open thread. Vy's explanation of PO 24 given to Hằng, confirmed again by Vy on 27/11/2026; the local PO 24 text and [conversations-admin.md](conversations-admin.md) still say "opens a new thread" |
+| `text` or `bookingRequest` | a thread of hers that is `Hoàn thành` | The open thread; a new thread if there is none. See *Messages sent from a `Hoàn thành` thread* |
+
+### Messages sent from a `Hoàn thành` thread
+
+Source: Vy's confirmation of 27/11/2026, passed on by Hằng. It replaces the earlier explanation that a text sent there stays in the old thread.
+
+- The `Hoàn thành` thread stays `Hoàn thành` and is read-only: no message is added to it and its status, proposal and booking do not change.
+- A `text` or a `bookingRequest` sent with its `conversationId` goes to the customer's open thread (no booking, not `Hoàn thành`) when she has one, otherwise to a new thread.
+- This is a routing branch of its own. With no open thread it does **not** fall back to another thread that has a booking (for example the not-`Hoàn thành` thread with the latest message): it opens a new thread. The rule for a `text` sent from the services page (row 1 of the table) is not changed by it.
+- The answer carries the `conversationId` of the thread that actually received the message, never the `Hoàn thành` one.
+
+PO 15 says a message after `Hoàn thành` always opens a new thread, and PO 24 says a booking request from a booked thread opens a new thread. Vy needs to bring both PO rows in line with these confirmations; this contract does not edit `PO-DECISIONS.md`. On the Admin side, [conversations-admin.md](conversations-admin.md) already answers an Admin reply to a completed thread with `409 INVALID_STATUS`, and its transition table still says that later customer messages open a new thread; Yến owns that file and confirms or updates it.
 
 A new thread has a new `conversationId`, the customer from the token, `status` `Chưa trả lời`, `currentProposal` `null` and `bookingCode` `null`.
 
@@ -161,6 +172,13 @@ Success `201`: `{ "conversation": { … } }`, the updated detail. An answer only
 These examples add messages to Linh's two threads, decline `prop-linh-pending` and, through Thảo, replace it with a new pending proposal on 28/10/2026. They create no booking and no payment and do not touch GS-1024, so `payments.md` and `reminders.md`, sent later, see the same booking as before. Linh is the only customer in the demo accounts; no second customer is added.
 
 **Not in the examples, for HTTP tests that read IDs from the answers:** accepting a proposal (a static example could only answer an existing pending ID once, and the only one, `prop-linh-pending`, is used here for the refusal); a new thread when the customer has no open thread (Linh always has `conv-linh-pending`); a message after `Hoàn thành`; a per-person request with `pkg-ky-yeu` (it needs the catalogue seed of [catalogue.md](catalogue.md)). The test plan: start a fresh mock; as Thảo send a proposal to `conv-linh-pending` and read its `proposalId` from the answer; as Linh accept it and check `Đã chốt lịch` and `accepted`; answer it again (409); as Thảo replace it, then answer the old ID (409) and the new one; check that a failed answer leaves the detail unchanged.
+
+Test plan for messages from a `Hoàn thành` thread and from a booked thread. Each test starts its own fresh mock and reads every `conversationId` from the answers; no fixture is added to the shared seed and the static examples above keep their order. The `Hoàn thành` thread is reached through the endpoints, for example by the *Edit, link, `Nhận ảnh`* test of [gallery.md](gallery.md) on GS-1020 and `conv-linh-1020` once that seed is integrated.
+
+1. **With an open thread.** Linh still has `conv-linh-pending`. A `text` and then a `bookingRequest` sent with the `Hoàn thành` thread's ID each answer `201` with `conversationId` `conv-linh-pending` and the new message last. `GET` the `Hoàn thành` thread before and after: same messages, status `Hoàn thành`, same proposal and booking.
+2. **Without an open thread.** First take `conv-linh-pending` out of the open state through the endpoints (Thảo proposes a free time, Linh accepts, Thảo creates its booking), so Linh's other threads all have a booking. A `text` sent with the `Hoàn thành` thread's ID answers `201` with a **new** `conversationId`, status `Chưa trả lời`, no proposal or booking; it is not added to `conv-linh-1024` or any other booked thread. A second message sent the same way goes to that new thread, now the open thread. Repeat with a `bookingRequest` from a fresh start.
+3. **From a booked thread.** A `bookingRequest` with `conv-linh-1024` goes to the open thread when there is one (as in the static example), and to a new thread when there is none (state of test 2). A `text` with `conv-linh-1024` stays there in both cases.
+4. **Nothing else moves.** In each case the receiving thread's status, proposal and booking are unchanged, and a refused request (bad body, unknown or foreign ID) adds nothing anywhere. `proposal-answers` on the `Hoàn thành` thread answers `409`.
 
 Linh's list. Her two threads; Bảo's are not in it:
 
@@ -453,3 +471,4 @@ What an acceptance answers, for the HTTP test above (not sent by the contract-ch
 ## Changes
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
+- 2026-11-27: messages sent from a `Hoàn thành` thread follow Vy's new confirmation (passed on by Hằng): the old thread stays read-only, the message goes to the open thread or, if there is none, a new thread, never to another booked thread; the answer names the receiving thread. A booking request from a booked thread keeps going to the open thread (confirmed again). PO 15/24 are left for Vy to align and the Admin side for Yến. Test plan added for both routes. Endpoints, fields and examples unchanged. No mock handler or front-end code calls them yet.
