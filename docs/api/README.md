@@ -126,6 +126,10 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/admin/conversations/{conversationId}` | admin | [conversations-admin.md](conversations-admin.md) |
 | POST | `/api/admin/conversations/{conversationId}/messages` | admin | [conversations-admin.md](conversations-admin.md) |
 | POST | `/api/admin/conversations/{conversationId}/proposals` | admin | [conversations-admin.md](conversations-admin.md) |
+| GET | `/api/conversations` | customer | [conversations-customer.md](conversations-customer.md) |
+| GET | `/api/conversations/{conversationId}` | customer | [conversations-customer.md](conversations-customer.md) |
+| POST | `/api/conversations/messages` | customer | [conversations-customer.md](conversations-customer.md) |
+| POST | `/api/conversations/{conversationId}/proposal-answers` | customer | [conversations-customer.md](conversations-customer.md) |
 | GET | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | POST | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
@@ -164,3 +168,4 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 - 2026-11-22: added the request preceding the failed sign-in response so every example has a request/response pair in execution order. No endpoint implementation exists yet.
 - 2026-11-25: the owner of `admin.md` moved from Yến to Vy, who now also builds the superadmin screens. No front-end code calls the API yet.
 - 2026-11-27: added the two public catalogue endpoints of `catalogue.md` to the endpoint table. No front-end code or mock handler calls them yet.
+- 2026-11-27: added the four customer conversation endpoints of `conversations-customer.md` to the endpoint table. No front-end code or mock handler calls them yet.

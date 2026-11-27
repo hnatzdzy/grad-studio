@@ -1,0 +1,455 @@
+# Customer conversations — Chat, booking requests and the answer to a proposed time (F3, F6)
+
+Owner: Hằng. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts).
+
+The customer reads her own conversations, sends a chat message or a booking request, and accepts or declines the current proposed time. The records are the ones Admin reads in [conversations-admin.md](conversations-admin.md): the same `conversationId`, summary, `currentProposal`, `messages[]`, `kind` values and conversation statuses. Nothing here is a second copy or a customer-only shape.
+
+| Method and path | What it does |
+| --- | --- |
+| `GET /api/conversations` | The customer's own conversations, as summaries |
+| `GET /api/conversations/{conversationId}` | One of her conversations with its messages |
+| `POST /api/conversations/messages` | A chat message or a booking request. `conversationId` in the body is optional; the server picks the thread and answers with it |
+| `POST /api/conversations/{conversationId}/proposal-answers` | Accept or decline the current pending proposal of that thread |
+
+There is no polling. The chat screen has a **Tải tin mới** button that sends `GET /api/conversations/{conversationId}` again.
+
+Sources: PO 15, 17, 18, 22, 23, 24 and 16 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [catalogue.md](catalogue.md) for packages, extras and headcount limits; the transition table and the proposal rules of [conversations-admin.md](conversations-admin.md). One rule comes from Vy's explanation of PO 24 as passed on by Hằng on 27/11/2026, which the local `PO-DECISIONS.md` does not yet say: see *Which thread a message goes to*.
+
+## Shared records
+
+The summary and the detail are exactly the objects of [conversations-admin.md § Shared conversation and chat data](conversations-admin.md#shared-conversation-and-chat-data): `conversationId`, `customerId`, `customerName`, `status`, `currentProposal` (`null`, or `proposalId`, `status`, `packageId`, `package`, `price`, `extras`, `items` and, for a per-person package, `headcount`), `bookingCode`; the detail adds `messages[]` with `messageId`, `senderId`, `sentAt`, `kind`, `text` and the payload of each kind.
+
+`currentProposal.price` is the **total** of the booking that the server computed when Thảo sent the proposal (for a per-person package: catalogue `price` × `headcount`). A booking copies the package and this total from the current accepted proposal ([bookings-admin.md](bookings-admin.md)). Nothing the customer sends sets a package name, a price, a customer or a status.
+
+### The booking request payload
+
+A `bookingRequest` message carries `request`. The customer sends the fields marked *sent*; the server adds the others.
+
+| Field | Type | Sent by the customer | Meaning |
+| --- | --- | --- | --- |
+| `packageId` | string or `null` | yes, required | A `packageId` of the catalogue, or `null` when she has not chosen a package |
+| `package` | string or `null` | no, added by the server | The catalogue `name` of `packageId` at the time of the request, `null` when `packageId` is `null`. The existing Admin field for the package name |
+| `shootType` | string | only when `packageId` is `null` | With a package, the server copies the package's `shootType`. Without one, what she wants to shoot, in her words |
+| `preferredStart` | string | yes, required | The time she would like, ISO 8601 with `+07:00` |
+| `extras` | list of strings | yes, required, may be `[]` | Names from the catalogue `extras`, each at most once |
+| `headcount` | integer | see below | Number of people |
+
+`headcount` depends on the package:
+
+| `packageId` | `headcount` |
+| --- | --- |
+| a `perPerson` package (`pkg-ky-yeu`) | Required, a whole number within the package's `headcountLimits` (1 to 100) |
+| a `fixed` package | Refused |
+| `null` (no package chosen yet) | Optional, a whole number from 1 to 100 when given, kept so that Thảo knows the size of the group. Thảo still confirms the count with the customer before proposing a per-person package (PO 16) |
+
+The preferred time is a wish for the consultation, not a schedule: it is not checked against opening hours, other bookings or today's date (PO 22). A past date or today is accepted.
+
+## Which thread a message goes to
+
+A customer has at most one thread that has no booking and is not `Hoàn thành` (PO 17), here called **the open thread**. The seed has two such threads for Linh (`conv-linh-1024` and `conv-linh-pending`, PO 17's seed exception); then the open thread is the one with the latest message.
+
+| Sent | `conversationId` | Goes to |
+| --- | --- | --- |
+| `text` | omitted (services page) | The open thread. If there is none, the not-`Hoàn thành` thread with the latest message. If there is none either, a new thread (PO 24) |
+| `text` | a thread of hers that is not `Hoàn thành` | That thread, also when it has a booking: asking to change or cancel goes there (PO 3, 15, 24) |
+| `bookingRequest` | omitted (services page) | The open thread; a new thread if there is none (PO 24) |
+| `bookingRequest` | a thread of hers with no booking, not `Hoàn thành` | That thread |
+| `bookingRequest` | a thread of hers that has a booking | The open thread, and the answer carries its `conversationId` so the client moves there. A new thread only if there is no open thread. This is Vy's explanation of PO 24 given to Hằng; the local PO 24 text and [conversations-admin.md](conversations-admin.md) still say "opens a new thread" |
+| `text` or `bookingRequest` | a thread of hers that is `Hoàn thành` | The open thread; a new thread if there is none. **New choice for review:** PO 15 says a message after `Hoàn thành` opens a new thread; sending it to an existing open thread instead keeps the one-open-thread rule of PO 17 |
+
+A new thread has a new `conversationId`, the customer from the token, `status` `Chưa trả lời`, `currentProposal` `null` and `bookingCode` `null`.
+
+Writing a message never changes the thread's status, its current proposal or its booking. A booking request added to a thread with a pending or accepted proposal leaves that proposal as it is; Thảo decides whether to send a new one. A text such as "em đồng ý" is a chat message and does not accept a proposal: only `POST …/proposal-answers` does.
+
+## Common rules
+
+- Who may call: `customer` only. No token or a bad token: `401 UNAUTHENTICATED` `Bạn cần đăng nhập.`. Another role: `403 FORBIDDEN` `Bạn không có quyền thực hiện thao tác này.`.
+- A path `conversationId` is a non-empty string of at most 100 characters. An ID no thread has: `404 NOT_FOUND` `Không tìm thấy hội thoại này.`. A thread of another customer: `403 FORBIDDEN` `Bạn không có quyền thực hiện thao tác này.`, as for other resources ([README](README.md#authentication)).
+- Query parameters other than the mock-only `?mode=` are refused with `400 VALIDATION_FAILED`. A body field not in this contract is refused field by field with `Trường này không được hỗ trợ.`, including `package`, `price`, `customerId` and `status`. Broken JSON: `400 VALIDATION_FAILED` `Nội dung gửi lên không phải JSON hợp lệ.`.
+- A failed request changes nothing: no message, no new thread, no change of proposal or status.
+- `500 INTERNAL` `Có lỗi xảy ra, vui lòng thử lại.` for an unexpected error and in mock `error` mode. In `empty` mode the list is `[]` and a detail keeps its object with `messages: []`.
+
+## GET /api/conversations
+
+Who may call it: `customer`. Her own threads only, as summaries.
+
+Success `200`: `{ "conversations": [ … ] }`, the thread with the latest message first, then by `conversationId`. `[]` when she has none.
+
+## GET /api/conversations/{conversationId}
+
+Who may call it: `customer`, owner of the thread.
+
+Success `200`: `{ "conversation": { … } }`, the summary and `messages[]` oldest first.
+
+## POST /api/conversations/messages
+
+Who may call it: `customer`.
+
+Request body (JSON):
+
+| Field | Type | Required | Limits |
+| --- | --- | --- | --- |
+| `kind` | string | yes | `text` or `bookingRequest` |
+| `conversationId` | string | no | A thread of hers. Omitted when sending from the services page |
+| `text` | string | yes | Trimmed, 1 to 2000 characters, as Admin's reply. For a booking request it is the visible text of the message |
+| `request` | object | with `bookingRequest` only | The *sent* fields of *The booking request payload*; refused with `text` |
+
+Checked in this order: token and role; body fields; `conversationId` (404, then 403); then the thread is chosen as in *Which thread a message goes to*.
+
+Success `201`: `{ "conversation": { … } }`, the detail of the thread that received the message, with the new message last. Its `conversationId` is the thread to show; it differs from the one sent when the message was moved to the open thread or a new one.
+
+Field messages in `details.fields`:
+
+| Field | Case | Message |
+| --- | --- | --- |
+| `kind` | missing or not one of the two | `Loại tin nhắn không hợp lệ.` |
+| `text` | missing or empty after trimming | `Nhập nội dung tin nhắn.` |
+| `text` | longer than 2000 | `Tin nhắn tối đa 2000 ký tự.` |
+| `request` | missing or not an object with `bookingRequest` | `Nhập thông tin yêu cầu đặt lịch.` |
+| `request.packageId` | missing, or a string that is no catalogue package | `Chọn gói chụp có trong danh mục.` |
+| `request.shootType` | missing or empty when `packageId` is `null`; longer than 100 | `Nhập loại buổi chụp (tối đa 100 ký tự).` |
+| `request.shootType` | sent with a package | `Trường này không được hỗ trợ.` |
+| `request.preferredStart` | missing or not `YYYY-MM-DDTHH:MM(:SS)+07:00` | `Chọn ngày giờ mong muốn.` |
+| `request.extras` | not a list, a name not in the catalogue, or a name twice | `Dịch vụ thêm không hợp lệ.` |
+| `request.headcount` | missing or outside the limits for a per-person package; outside 1 to 100 without a package | `Nhập số người nguyên từ 1 đến 100.` |
+| `request.headcount` | sent with a fixed package | `Gói cố định không nhận số người.` |
+| any other field, also inside `request` | not in the contract | `Trường này không được hỗ trợ.` |
+
+The limits 2000 (same as Admin's reply) and 100 for `shootType`, and the optional 1–100 headcount without a package, are new choices of this contract, not PO decisions.
+
+## POST /api/conversations/{conversationId}/proposal-answers
+
+Who may call it: `customer`, owner of the thread.
+
+Request body (JSON), exactly:
+
+| Field | Type | Required | Limits |
+| --- | --- | --- | --- |
+| `proposalId` | string | yes | Non-empty, at most 100 characters |
+| `decision` | string | yes | `accepted` or `declined` |
+
+Checked in this order, and the first failure answers:
+
+| Status | `code` | When | `message` |
+| --- | --- | --- | --- |
+| 401, 403 | | Token and role, as in *Common rules* | |
+| 400 | `VALIDATION_FAILED` | A field missing or wrong (`proposalId`: `Thiếu mã đề xuất.`; `decision`: `Chọn đồng ý hoặc từ chối.`) or not in the contract | `Dữ liệu chưa hợp lệ.` |
+| 404 | `NOT_FOUND` | No such thread | `Không tìm thấy hội thoại này.` |
+| 403 | `FORBIDDEN` | The thread is another customer's | `Bạn không có quyền thực hiện thao tác này.` |
+| 409 | `INVALID_STATUS` | The thread has a booking or is `Hoàn thành` | `Hội thoại này đã có booking, không thể trả lời đề xuất.` |
+| 404 | `NOT_FOUND` | No proposal with this ID in this thread | `Không tìm thấy đề xuất này.` |
+| 409 | `INVALID_STATUS` | The proposal exists but is not `currentProposal` (replaced, PO 18, 23) | `Đề xuất này đã được thay bằng đề xuất mới.` |
+| 409 | `INVALID_STATUS` | The current proposal is already `accepted` or `declined` | `Bạn đã trả lời đề xuất này.` |
+
+On success the server appends a `proposalAnswer` message (`proposalId`, `decision`, `senderId` from the token and the text `Đã đồng ý lịch đề xuất.` or `Đã từ chối lịch đề xuất.`) and:
+
+| `decision` | `currentProposal.status` | Thread `status` |
+| --- | --- | --- |
+| `accepted` | `accepted` | `Đã chốt lịch`. Admin can now create the booking from this proposal |
+| `declined` | `declined` | Unchanged (`Đang tư vấn`). Thảo may send a new proposal |
+
+Success `201`: `{ "conversation": { … } }`, the updated detail. An answer only settles the proposal it names. Booking creation re-checks on the server that the current proposal is accepted ([bookings-admin.md](bookings-admin.md)); a later Admin proposal replaces it and needs a new answer ([conversations-admin.md](conversations-admin.md)).
+
+## Examples
+
+**Order and data.** The examples are sent after `README.md`, `admin.md`, `auth.md`, `availability.md`, `bookings-admin.md`, `catalogue.md` and `conversations-admin.md` to one freshly started mock. At this point, compared with the fresh seed:
+
+- `conv-linh-1024` is linked to `GS-1024` (created by `bookings-admin.md`), `Đã chốt lịch`, current proposal `prop-linh-afternoon` accepted. In the fresh seed, which the UI uses, its `bookingCode` is still `null`.
+- `conv-linh-pending` is Linh's open thread: `Đang tư vấn`, current proposal `prop-linh-pending` pending, no booking. This is the same as in the fresh seed.
+- `conv-first-reply` belongs to Bảo (`u-bao`).
+
+These examples add messages to Linh's two threads, decline `prop-linh-pending` and, through Thảo, replace it with a new pending proposal on 28/10/2026. They create no booking and no payment and do not touch GS-1024, so `payments.md` and `reminders.md`, sent later, see the same booking as before. Linh is the only customer in the demo accounts; no second customer is added.
+
+**Not in the examples, for HTTP tests that read IDs from the answers:** accepting a proposal (a static example could only answer an existing pending ID once, and the only one, `prop-linh-pending`, is used here for the refusal); a new thread when the customer has no open thread (Linh always has `conv-linh-pending`); a message after `Hoàn thành`; a per-person request with `pkg-ky-yeu` (it needs the catalogue seed of [catalogue.md](catalogue.md)). The test plan: start a fresh mock; as Thảo send a proposal to `conv-linh-pending` and read its `proposalId` from the answer; as Linh accept it and check `Đã chốt lịch` and `accepted`; answer it again (409); as Thảo replace it, then answer the old ID (409) and the new one; check that a failed answer leaves the detail unchanged.
+
+Linh's list. Her two threads; Bảo's are not in it:
+
+```http
+GET /api/conversations HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "conversations": [
+  { "conversationId": "conv-linh-1024", "customerId": "u-linh", "customerName": "Nguyễn Thùy Linh", "status": "Đã chốt lịch", "currentProposal": { "proposalId": "prop-linh-afternoon", "status": "accepted", … }, "bookingCode": "GS-1024" },
+  { "conversationId": "conv-linh-pending", "customerId": "u-linh", "customerName": "Nguyễn Thùy Linh", "status": "Đang tư vấn", "currentProposal": { "proposalId": "prop-linh-pending", "status": "pending", … }, "bookingCode": null }
+] }
+```
+
+No token:
+
+```http
+GET /api/conversations HTTP/1.1
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{ "error": { "code": "UNAUTHENTICATED", "message": "Bạn cần đăng nhập." } }
+```
+
+An Admin uses the Admin paths, not these:
+
+```http
+GET /api/conversations HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Linh opens the thread with the pending proposal:
+
+```http
+GET /api/conversations/conv-linh-pending HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "customerId": "u-linh", "customerName": "Nguyễn Thùy Linh", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "pending", "packageId": "pkg-tot-nghiep-premium", "package": "Gói Tốt nghiệp Premium", "price": 1800000, "extras": ["Trang điểm"], "items": […] },
+  "messages": [ { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "bookingRequest", "text": "…", "request": {…} }, … ] } }
+```
+
+Another customer's thread:
+
+```http
+GET /api/conversations/conv-first-reply HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+A thread that does not exist:
+
+```http
+GET /api/conversations/conv-khong-co HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy hội thoại này." } }
+```
+
+In the booked thread, Linh asks a question. It stays there and changes nothing else:
+
+```http
+POST /api/conversations/messages HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "kind": "text", "conversationId": "conv-linh-1024", "text": "Em muốn hỏi studio có chỗ gửi xe không ạ?" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-1024", "status": "Đã chốt lịch", "bookingCode": "GS-1024",
+  "messages": [ {…}, …, { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "text", "text": "Em muốn hỏi studio có chỗ gửi xe không ạ?" } ], … } }
+```
+
+From the booked thread she sends a new booking request without a package. It goes to her open thread `conv-linh-pending` (PO 24 as explained by Vy), and the answer names that thread:
+
+```http
+POST /api/conversations/messages HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "kind": "bookingRequest", "conversationId": "conv-linh-1024", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "shootType": "Kỷ yếu lớp", "preferredStart": "2026-11-07T08:00:00+07:00", "extras": [], "headcount": 40 } }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "messages": [ {…}, …, { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "package": null, "shootType": "Kỷ yếu lớp", "preferredStart": "2026-11-07T08:00:00+07:00", "extras": [], "headcount": 40 } } ], … } }
+```
+
+From the services page (no `conversationId`), with the Premium package. It also goes to the open thread; the server adds the package name and shoot type:
+
+```http
+POST /api/conversations/messages HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", "preferredStart": "2026-10-31T09:00:00+07:00", "extras": ["Trang điểm"] } }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "messages": [ {…}, …, { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", "package": "Gói Tốt nghiệp Premium", "shootType": "Tốt nghiệp cá nhân", "preferredStart": "2026-10-31T09:00:00+07:00", "extras": ["Trang điểm"] } } ], … } }
+```
+
+A headcount with a fixed package, a price, and a time without the offset are refused field by field. Nothing is added:
+
+```http
+POST /api/conversations/messages HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "kind": "bookingRequest", "text": "Nhóm em 3 người.", "request": { "packageId": "pkg-tot-nghiep-premium", "preferredStart": "2026-10-31 09:00", "extras": [], "headcount": 3, "price": 1 } }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "request.preferredStart": "Chọn ngày giờ mong muốn.", "request.headcount": "Gói cố định không nhận số người.", "request.price": "Trường này không được hỗ trợ." } } } }
+```
+
+The booked thread cannot answer a proposal any more:
+
+```http
+POST /api/conversations/conv-linh-1024/proposal-answers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "proposalId": "prop-linh-afternoon", "decision": "declined" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Hội thoại này đã có booking, không thể trả lời đề xuất." } }
+```
+
+A proposal ID that is not in the thread:
+
+```http
+POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "proposalId": "prop-khong-co", "decision": "accepted" }
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy đề xuất này." } }
+```
+
+A decision that is neither value:
+
+```http
+POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "proposalId": "prop-linh-pending", "decision": "ok" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "decision": "Chọn đồng ý hoặc từ chối." } } } }
+```
+
+Linh declines the pending proposal. This is the endpoint at work, not a seeded refusal:
+
+```http
+POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "proposalId": "prop-linh-pending", "decision": "declined" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "declined", … },
+  "messages": [ {…}, …, { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "proposalAnswer", "text": "Đã từ chối lịch đề xuất.", "proposalId": "prop-linh-pending", "decision": "declined" } ], … } }
+```
+
+Changing her mind afterwards is refused, and the proposal stays declined:
+
+```http
+POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "proposalId": "prop-linh-pending", "decision": "accepted" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Bạn đã trả lời đề xuất này." } }
+```
+
+Thảo sends a new time with the Admin endpoint of [conversations-admin.md](conversations-admin.md). It replaces `prop-linh-pending`; its ID comes from the answer:
+
+```http
+POST /api/admin/conversations/conv-linh-pending/proposals HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"packageId":"pkg-tot-nghiep-premium","items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-28T13:00:00+07:00","end":"2026-10-28T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-28T14:00:00+07:00","end":"2026-10-28T16:00:00+07:00"}]}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null, "currentProposal": { "proposalId": "…", "status": "pending", "packageId": "pkg-tot-nghiep-premium", … }, … } }
+```
+
+An answer to the replaced proposal no longer counts:
+
+```http
+POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "proposalId": "prop-linh-pending", "decision": "accepted" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Đề xuất này đã được thay bằng đề xuất mới." } }
+```
+
+What an acceptance answers, for the HTTP test above (not sent by the contract-check, because the current ID is only known from the previous answer):
+
+```json
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đã chốt lịch", "bookingCode": null,
+  "currentProposal": { "proposalId": "<the new ID>", "status": "accepted", … },
+  "messages": [ …, { "kind": "proposalAnswer", "text": "Đã đồng ý lịch đề xuất.", "proposalId": "<the new ID>", "decision": "accepted", … } ], … } }
+```
+
+## Changes
+
+- 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
