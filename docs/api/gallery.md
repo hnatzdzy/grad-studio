@@ -1,0 +1,481 @@
+# Gallery — Previews, photo choice, the remaining 70% and `Nhận ảnh` (F9)
+
+Owner: Hằng. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts).
+
+After the shoot the customer sees the preview photos of her booking, saves the photos she wants edited (at most the package's number of edited photos), pays the remaining 70% through [payments.md](payments.md), follows the editing, and presses **Nhận ảnh** once the studio has sent the final link. That moves the booking and its conversation to `Hoàn thành`.
+
+| Method and path | Who | What it does |
+| --- | --- | --- |
+| `GET /api/bookings/{code}/gallery` | customer, owner | Previews, saved choice, whether the 70% can be paid, editing progress, final link, whether `Nhận ảnh` is possible |
+| `PUT /api/bookings/{code}/selection` | customer, owner | Replace the saved photo choice |
+| `POST /api/bookings/{code}/receive` | customer, owner | `Nhận ảnh` |
+| `GET /api/previews/{photoId}` | customer owner, assigned staff | The bytes of one preview photo |
+
+There is no payment endpoint here, no price and no "remaining paid" flag of its own. The gallery reads the same booking, jobs and payments as [bookings-admin.md](bookings-admin.md), [staff-jobs.md](staff-jobs.md) and [payments.md](payments.md). Uploading, deleting or reordering previews is not part of this file: staff upload them through [staff-jobs.md](staff-jobs.md), and nothing deletes them.
+
+Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11, 26, 27, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md). Choices of this contract that no PO decision makes are marked *(new choice)* and listed under *Decisions for review*.
+
+## The money and the limit
+
+- The remaining amount is the booking's `remaining` (total minus deposit, computed when the booking was created from the agreed proposal, [bookings-admin.md](bookings-admin.md)). It does not depend on how many photos are chosen (PO 28) or on today's catalogue price.
+- The photo limit is the `editedPhotos` of the booking's package in the catalogue ([catalogue.md](catalogue.md)), looked up by the booking's `packageId`: 10 for `pkg-chan-dung-cv`, 30 for `pkg-tot-nghiep-premium`, 60 for `pkg-ky-yeu` whatever the headcount. The booking keeps its own `package` name snapshot; a historical booking whose snapshot name differs from today's catalogue name (GS-1020 says `Chân dung CV`) still shows its snapshot. Bookings do not store `editedPhotos` today: see *Decisions for review*, 7.
+
+## The gallery object
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `bookingCode` | string | For example `GS-1020` |
+| `bookingStatus` | string | `Chờ cọc 30%`, `Đã đặt lịch`, `Hoàn thành` or `Đã hủy` |
+| `packageId`, `package` | string | The booking's snapshot |
+| `photoLimit` | integer | See *The money and the limit* |
+| `previews` | list of Preview photo | All previews of the booking, oldest first. The object of [staff-jobs.md § Preview photo](staff-jobs.md#preview-photo): `photoId`, `bookingCode`, `url`, `alt`, `uploadedAt` |
+| `selection` | object | `photoIds` (list of strings, in the order saved), `savedAt` (string, or `null` if never saved) and `locked` (boolean) |
+| `shootStatus`, `editStatus` | string or `null` | The status of the booking's `shoot` and `edit` jobs; `null` while the booking has no jobs (before `Đã đặt lịch`) |
+| `remaining` | integer | The booking's remaining amount in đồng |
+| `remainingPayments` | list | The booking's payments of type `remaining`, oldest first, each the payment object of [payments.md](payments.md) |
+| `canPayRemaining` | boolean | Whether `POST /api/payments` with `type: "remaining"` would be accepted now |
+| `payRemainingNotice` | string or `null` | Why not, in Vietnamese; `null` when `canPayRemaining` is `true` |
+| `finalFileUrl` | string or `null` | The booking's final link, set by Admin |
+| `canReceive` | boolean | Whether `Nhận ảnh` would be accepted now |
+| `receiveNotice` | string or `null` | Why not; `null` when `canReceive` is `true` |
+
+A choice that was never saved has `savedAt: null` and `photoIds: []`. A saved choice always has 1 to `photoLimit` IDs. `locked` is `true` once a remaining payment is `Đã thanh toán`.
+
+### When the 70% can be paid
+
+`canPayRemaining` is the same condition [payments.md](payments.md) checks when the customer asks to pay the remaining, so the screen and the server never disagree. Vy will move it into one shared helper; the gallery will call that helper and not have a copy. It is true when all hold (PO 11, R6):
+
+1. the booking is `Đã đặt lịch`;
+2. the deposit is `Đã thanh toán`;
+3. no remaining payment is `Đã thanh toán`;
+4. the `shoot` job is `Hoàn thành` (the job status, not the clock);
+5. a choice is saved (`savedAt` not `null`).
+
+`payRemainingNotice`, the first that applies:
+
+| Case | Notice |
+| --- | --- |
+| Booking `Đã hủy` | `Booking đã hủy.` |
+| Remaining already paid (booking `Đã đặt lịch` or `Hoàn thành`) | `Bạn đã thanh toán 70%.` |
+| Booking not `Đã đặt lịch` (still waiting for the deposit) | `Booking chưa được xác nhận.` |
+| Shoot job not `Hoàn thành` | `Studio chưa cập nhật buổi chụp đã xong.` |
+| No saved choice | `Hãy lưu danh sách ảnh chọn trước khi thanh toán 70%.` |
+
+A remaining payment `Chờ thanh toán` does not change `canPayRemaining`: [payments.md](payments.md) allows another attempt. While such a payment is pending and within its deadline, the shoot job cannot be moved back from `Hoàn thành`; that rule and its open details are in [staff-jobs.md](staff-jobs.md), not here.
+
+## Common rules
+
+- Who may call `GET …/gallery`, `PUT …/selection` and `POST …/receive`: `customer` only. No token or a bad token: `401 UNAUTHENTICATED` `Bạn cần đăng nhập.`. Another role: `403 FORBIDDEN` `Bạn không có quyền thực hiện thao tác này.`.
+- `{code}` matches `^GS-[0-9]{4,}$`; otherwise `400 VALIDATION_FAILED` with `details.fields.code` `Mã booking không đúng định dạng.`. No booking with that code: `404 NOT_FOUND` `Không tìm thấy booking này.`. Another customer's booking: `403 FORBIDDEN` `Bạn không có quyền thực hiện thao tác này.`, as in [payments.md](payments.md).
+- Query parameters other than the mock-only `?mode=` are refused with `400`.
+- A failed request changes nothing: no part of a choice is saved, no status moves.
+- `500 INTERNAL` `Có lỗi xảy ra, vui lòng thử lại.` on an unexpected error and in mock `error` mode; `slow` answers after 2 s. In `empty` mode every list in a JSON answer is `[]`: the gallery object stays, with `previews`, `selection.photoIds` and `remainingPayments` empty, while `savedAt`, `locked` and the flags keep their real values. `empty` only changes the answer; nothing is saved, and no empty choice is ever stored to show a state.
+
+## GET /api/bookings/{code}/gallery
+
+Who may call it: `customer`, owner of the booking. Any status of her booking may be read *(new choice)*: before the shoot the lists are empty; after `Đã hủy` or `Hoàn thành` everything is read-only and the notices say why.
+
+Success `200`: `{ "gallery": { … } }`.
+
+## PUT /api/bookings/{code}/selection
+
+Who may call it: `customer`, owner of the booking.
+
+Request body (JSON), exactly `{ "photoIds": [ … ] }`. It **replaces** the saved choice as a whole (PO 9). The customer may save again as often as she likes until a remaining payment succeeds.
+
+Checked in this order; the first failure answers and nothing is saved:
+
+| # | Status | `code` | When | `message` |
+| --- | --- | --- | --- | --- |
+| 1 | 401, 403 | | Token and role | As in *Common rules* |
+| 2 | 400 | `VALIDATION_FAILED` | `{code}` malformed | `Dữ liệu chưa hợp lệ.` |
+| 3 | 404, 403 | | No such booking; another customer's | As in *Common rules* |
+| 4 | 409 | `INVALID_STATUS` | The booking is not `Đã đặt lịch` (waiting for the deposit, cancelled or completed) | `Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch.` |
+| 5 | 409 | `INVALID_STATUS` | A remaining payment is `Đã thanh toán` (PO 9, 28) | `Bạn đã thanh toán 70%, danh sách ảnh đã khóa.` |
+| 6 | 400 | `VALIDATION_FAILED` | The body is wrong, see the field messages | `Dữ liệu chưa hợp lệ.` |
+| 7 | 422 | `PHOTO_LIMIT_EXCEEDED` | More distinct valid IDs than `photoLimit` (R5). `details`: `{ "limit": <photoLimit>, "chosen": <count> }` | `Gói này cho chọn tối đa <limit> ảnh, bạn đang chọn <count> ảnh.` |
+
+Field messages in `details.fields`:
+
+| Field | Case | Message |
+| --- | --- | --- |
+| `photoIds` | missing or not a list | `Chọn ảnh cần chỉnh.` |
+| `photoIds` | empty list (PO 27) | `Chọn ít nhất 1 ảnh.` |
+| `photoIds[n]` | not a string, or no preview of **this** booking has that ID (unknown, or another booking's) | `Ảnh này không thuộc booking của bạn.` |
+| `photoIds[n]` | the same ID again, at its second and later places | `Mỗi ảnh chỉ chọn một lần.` |
+| any other field | not in the contract | `Trường này không được hỗ trợ.` |
+
+An unknown ID and another booking's ID get the same message, so the answer does not reveal which IDs exist.
+
+Success `200`: `{ "gallery": { … } }` with the new `selection` (`savedAt` set) and, usually, `canPayRemaining` updated.
+
+### Saving and paying at the same moment
+
+The choice that is locked is the one **saved last before the remaining payment succeeds** (PO 28), not the one on screen when the payment was created or opened. The server handles a save and the success of a remaining payment for the same booking one after the other, never interleaved:
+
+- a save handled before the success is the locked choice;
+- a save handled after it answers `409` (row 5) and changes nothing;
+- a payment that is only `Chờ thanh toán` locks nothing.
+
+A remaining payment needs a saved choice to be created, and a later save always has 1 to `photoLimit` photos, so the locked choice is never empty.
+
+## POST /api/bookings/{code}/receive
+
+Who may call it: `customer`, owner of the booking. **Nhận ảnh**. No body (an empty body or `{}`; any field is refused with `Trường này không được hỗ trợ.`).
+
+Checked in this order:
+
+| # | Status | `code` | When | `message` |
+| --- | --- | --- | --- | --- |
+| 1–3 | | | As for `PUT …/selection` rows 1–3 | |
+| 4 | 409 | `INVALID_STATUS` | The booking is `Hoàn thành` already *(new choice: a second press is refused, not repeated as a success)* | `Bạn đã nhận ảnh cho booking này.` |
+| 5 | 409 | `INVALID_STATUS` | The booking is `Đã hủy` or still `Chờ cọc 30%` | `Booking này không thể nhận ảnh.` |
+| 6 | 409 | `INVALID_STATUS` | No remaining payment is `Đã thanh toán` (R6) | `Bạn cần thanh toán 70% trước khi nhận ảnh.` |
+| 7 | 409 | `INVALID_STATUS` | `finalFileUrl` is `null` (R6) | `Studio chưa gửi link ảnh cuối.` |
+
+Admin can only set the final link once the remaining is paid and the edit job is `Hoàn thành` (PO 29, [bookings-admin.md](bookings-admin.md)), so rule 7 also covers an unfinished edit.
+
+On success, in one step: the booking becomes `Hoàn thành` and its conversation becomes `Hoàn thành` (PO 4). Neither changes without the other. Payments, jobs and the locked choice do not change. `receiveNotice` for the same cases uses the same sentences.
+
+Success `200`: `{ "gallery": { … } }` with `bookingStatus: "Hoàn thành"`, `canReceive: false`, `receiveNotice: "Bạn đã nhận ảnh cho booking này."`.
+
+What a customer may send in that conversation afterwards is the open question of [conversations-customer.md](conversations-customer.md); this file does not decide it.
+
+## GET /api/previews/{photoId}
+
+The only endpoint that returns preview bytes, for the customer's gallery and for the staff screens of [staff-jobs.md](staff-jobs.md). Previews are private photos of a booking. They are not the public `/catalogue/…` photos of [catalogue.md](catalogue.md): they always need `Authorization: Bearer`, never a token in the URL. A screen fetches the URL with the header and shows the result as an object URL.
+
+Who may read a photo *(new choice; the team has not settled it)*:
+
+| Caller | May read | Why |
+| --- | --- | --- |
+| `customer` | Photos of her own booking | She chooses from them (F9) |
+| `staff` assigned to the booking's `shoot` job | Yes | They uploaded them and check them on N3 (F8) |
+| `staff` assigned to the booking's `edit` job | Yes | The edit job works on the chosen photos (PO 29); the editor needs to see which ones. For GS-1020 and GS-1024 this is the photographer anyway |
+| `staff` assigned only to the `makeup` job, or not assigned | No | No job needs the photos |
+| `admin` | No | No Admin screen in the contracts shows previews; add it only with such a screen |
+| `superadmin` | No | Never handles bookings |
+
+Reading does not depend on the booking's status *(new choice)*: a cancelled or completed booking's previews stay readable by the same people.
+
+Success `200`: the bytes of the file, with `Content-Type` `image/jpeg` or `image/png` (the type found from the first bytes at upload), `Content-Length`, `Cache-Control: private, no-store` *(new choice)* and `X-Content-Type-Options: nosniff`. Never JSON or base64.
+
+Errors (JSON, the shared shape):
+
+| Status | `code` | When | `message` |
+| --- | --- | --- | --- |
+| 401 | `UNAUTHENTICATED` | No token or a bad token | `Bạn cần đăng nhập.` |
+| 403 | `FORBIDDEN` | `admin` or `superadmin` | `Bạn không có quyền thực hiện thao tác này.` |
+| 404 | `NOT_FOUND` | No such photo, **or** a customer or staff member who may not read it *(new choice: 404, not 403, so that photo IDs, which are easy to guess, do not reveal other bookings' photos; README allows this when said per endpoint)* | `Không tìm thấy ảnh này.` |
+| 500 | `INTERNAL` | Unexpected error, mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
+
+Mock modes: `slow` delays the bytes; `error` answers the JSON `500`; `empty` does not change bytes.
+
+### What the contract-check can and cannot check here
+
+For an answer block that has no body, the contract-check compares only the status; a body in the answer becomes a note (a failure only with `--strict-values`). It does not compare headers or bytes. The success example below therefore shows the status and headers with no body, and is a check of the status only. The bytes, `Content-Type` and `Content-Length` of real JPEG and PNG previews, and every row of the access table, are checked by a separate HTTP test (see *Tests that read IDs and bytes*). The tool is not changed and is not asked to read images.
+
+## Examples
+
+**Order and data.** `gallery.md` is sent after `conversations-customer.md` and **before** `payments.md`, `reminders.md` and `staff-jobs.md`. At that point GS-1024 is still `Chờ cọc 30%` (its deposit is paid later, in `payments.md`) and has no jobs or previews. The examples use **GS-1020**, a historical booking of Linh agreed with Yến and Vy:
+
+- `GS-1020` (`conv-linh-1020`): Linh, snapshot `Chân dung CV`, `pkg-chan-dung-cv`, total 690.000đ, deposit `pay-9005` 207.000đ `Đã thanh toán`, remaining 483.000đ not paid; 17/10/2026; jobs make-up and shoot `Hoàn thành`, edit `Chưa bắt đầu`; **12 real previews `ph-GS-1020-001` to `ph-GS-1020-012`**; no choice saved; no final link.
+- `GS-1022` belongs to the fixture customer An.
+
+**This data is not on the branch yet.** GS-1020, `conv-linh-1020`, `pay-9005` and the job statuses come with Yến's loader (`77eef65`, tried but not merged). The 12 previews and the empty choice are new seed this file needs (*Dependencies*). Until both arrive, the examples on GS-1020 cannot pass.
+
+The examples save a choice for GS-1020 and change nothing else: no payment, no booking status, no job, no reminder. GS-1024 is only read. `payments.md`, `reminders.md` and `staff-jobs.md`, sent later, see GS-1024 as before; for GS-1020 they see a saved choice and still no remaining payment, so its edit job stays locked in `staff-jobs.md` (rule 9) and no reminder changes.
+
+Linh opens the gallery of GS-1020. Twelve previews, no choice yet, so the 70% cannot be paid:
+
+```http
+GET /api/bookings/GS-1020/gallery HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "bookingStatus": "Đã đặt lịch", "packageId": "pkg-chan-dung-cv", "package": "Chân dung CV", "photoLimit": 10,
+  "previews": [ { "photoId": "ph-GS-1020-001", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-001", "alt": "…", "uploadedAt": "…" }, … ],
+  "selection": { "photoIds": [], "savedAt": null, "locked": false },
+  "shootStatus": "Hoàn thành", "editStatus": "Chưa bắt đầu", "remaining": 483000, "remainingPayments": [],
+  "canPayRemaining": false, "payRemainingNotice": "Hãy lưu danh sách ảnh chọn trước khi thanh toán 70%.",
+  "finalFileUrl": null, "canReceive": false, "receiveNotice": "Bạn cần thanh toán 70% trước khi nhận ảnh." } }
+```
+
+No token:
+
+```http
+GET /api/bookings/GS-1020/gallery HTTP/1.1
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{ "error": { "code": "UNAUTHENTICATED", "message": "Bạn cần đăng nhập." } }
+```
+
+Staff use their job screens, not the customer gallery:
+
+```http
+GET /api/bookings/GS-1020/gallery HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Another customer's booking:
+
+```http
+GET /api/bookings/GS-1022/gallery HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+A booking that does not exist:
+
+```http
+GET /api/bookings/GS-9999/gallery HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy booking này." } }
+```
+
+GS-1024 is still waiting for its deposit: its gallery is empty and nothing can be done yet:
+
+```http
+GET /api/bookings/GS-1024/gallery HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1024", "bookingStatus": "Chờ cọc 30%", "previews": [], "selection": { "photoIds": [], "savedAt": null, "locked": false }, "shootStatus": null, "editStatus": null, "canPayRemaining": false, "payRemainingNotice": "Booking chưa được xác nhận.", "canReceive": false, … } }
+```
+
+…and no choice can be saved for it:
+
+```http
+PUT /api/bookings/GS-1024/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch." } }
+```
+
+An empty choice is refused (PO 27):
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": [] }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "photoIds": "Chọn ít nhất 1 ảnh." } } } }
+```
+
+A photo twice, an ID that does not exist, and a photo of another booking are refused one by one, and nothing is saved:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001", "ph-GS-1020-001", "ph-GS-1020-099", "ph-GS-1022-001"] }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "photoIds[1]": "Mỗi ảnh chỉ chọn một lần.", "photoIds[2]": "Ảnh này không thuộc booking của bạn.", "photoIds[3]": "Ảnh này không thuộc booking của bạn." } } } }
+```
+
+Eleven photos for a package of ten (R5):
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001", "ph-GS-1020-002", "ph-GS-1020-003", "ph-GS-1020-004", "ph-GS-1020-005", "ph-GS-1020-006", "ph-GS-1020-007", "ph-GS-1020-008", "ph-GS-1020-009", "ph-GS-1020-010", "ph-GS-1020-011"] }
+```
+
+```http
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json
+
+{ "error": { "code": "PHOTO_LIMIT_EXCEEDED", "message": "Gói này cho chọn tối đa 10 ảnh, bạn đang chọn 11 ảnh.", "details": { "limit": 10, "chosen": 11 } } }
+```
+
+Exactly ten is accepted. The shoot is done and the deposit paid, so the 70% can now be paid:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001", "ph-GS-1020-002", "ph-GS-1020-003", "ph-GS-1020-004", "ph-GS-1020-005", "ph-GS-1020-006", "ph-GS-1020-007", "ph-GS-1020-008", "ph-GS-1020-009", "ph-GS-1020-010"] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "selection": { "photoIds": ["ph-GS-1020-001", "ph-GS-1020-002", "ph-GS-1020-003", "ph-GS-1020-004", "ph-GS-1020-005", "ph-GS-1020-006", "ph-GS-1020-007", "ph-GS-1020-008", "ph-GS-1020-009", "ph-GS-1020-010"], "savedAt": "…", "locked": false }, "canPayRemaining": true, "payRemainingNotice": null, "remaining": 483000, … } }
+```
+
+She changes her mind and saves three; the whole choice is replaced:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "selection": { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "savedAt": "…", "locked": false }, "canPayRemaining": true, … } }
+```
+
+`Nhận ảnh` before paying the 70% is refused:
+
+```http
+POST /api/bookings/GS-1020/receive HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Bạn cần thanh toán 70% trước khi nhận ảnh." } }
+```
+
+Linh's own preview. The status is checked; the bytes and headers are checked by the HTTP test:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: image/jpeg
+Cache-Control: private, no-store
+```
+
+Without a token the photo is not served:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{ "error": { "code": "UNAUTHENTICATED", "message": "Bạn cần đăng nhập." } }
+```
+
+Mai only did the make-up of GS-1020, so for her the photo does not exist:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+Authorization: Bearer {{token:mai}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy ảnh này." } }
+```
+
+An Admin has no preview screen:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+### Tests that read IDs and bytes
+
+Not static examples, because they need a payment ID, a deadline or bytes from an answer, or would change GS-1020 for the files sent later. Each starts its own fresh mock:
+
+1. **Pay and lock.** Save a choice on GS-1020; `POST /api/payments` `remaining` and read `id` and `redirectUrl`; save another choice while it is `Chờ thanh toán` (accepted); send `success`; check `selection.locked` and that the locked choice is the last saved one; a later `PUT` answers `409` and changes nothing.
+2. **Save and pay close together.** Send a save and the payment result without waiting for each other, many times; the locked choice is always the one the server handled last before the success, and a refused save left no trace.
+3. **Edit, link, `Nhận ảnh`.** After the payment, Tuấn sets the edit job `Đang làm` then `Hoàn thành` ([staff-jobs.md](staff-jobs.md)); Thảo sets the final link ([bookings-admin.md](bookings-admin.md)); `receive` answers `200`; the booking and `conv-linh-1020` are both `Hoàn thành`; a second `receive` answers `409`; setting the final link while the edit job is not `Hoàn thành` answers `409`.
+4. **Bytes and access.** For a JPEG and a PNG preview: the bytes equal the stored file and `Content-Type` matches; Linh and Tuấn get `200`; Mai and an unrelated customer get `404`; Thảo `403`; no token `401`; the token in a query string is not accepted.
+5. **Premium 30/31 and class 60/61.** GS-1020 has 12 previews and a limit of 10, so it cannot test the other limits. The test needs a Premium booking with at least 31 previews and a class booking with at least 61; it creates them in its own mock (for example by uploading through `staff-jobs.md` after confirming a booking, as the Admin tests do), never in the shared seed used by the examples.
+6. **Modes.** `empty` keeps the gallery object with empty lists; `error` answers `500` on all four endpoints.
+
+## Dependencies
+
+| Who | What |
+| --- | --- |
+| Yến | Integrate the loader and seed of `77eef65`/`17348ea` (GS-1020, `conv-linh-1020`, `pay-9005`, job statuses) into this branch; job IDs; the Admin offer using `pricing` and `price`. Optionally keep `editedPhotos` in the proposal and booking snapshot (*Decisions for review*, 7) |
+| Vy | One shared helper for "the remaining can be paid", reading the saved choice instead of today's `photosChosen` flag in `mock/server.mjs`; `expiresAt` in `payments.md`; the remaining-payment success must lock the choice as described in *Saving and paying at the same moment*; `bookings-customer.md` will use the same `/api/bookings/{code}` prefix |
+| Hằng | Seed the 12 real preview files of GS-1020 and its empty choice; the preview store shared with `staff-jobs.md`; align `staff-jobs.md` with the access table above (it names only the shoot staff) and close its open decision on the edit job's photo count with `selection` |
+
+## Decisions for review
+
+Not made by a PO decision; Hằng to confirm:
+
+1. The gallery of any status of her own booking can be read, read-only when cancelled or completed.
+2. A second `Nhận ảnh` answers `409`, not a repeated success.
+3. Previews may be read by the customer and by the staff of the shoot **and** edit jobs, not by make-up staff or Admin.
+4. A preview someone may not read answers `404`, like a missing one.
+5. Preview access does not depend on the booking's status.
+6. `Cache-Control: private, no-store` on preview bytes.
+7. The photo limit is read from the catalogue by `packageId`. A booking does not snapshot `editedPhotos`, so a later catalogue change would change an old booking's limit; snapshotting it with the price would avoid that and needs Yến.
+8. `photoIds[n]` field keys, and one message for unknown and other bookings' IDs.
+
+## Changes
+
+- 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.

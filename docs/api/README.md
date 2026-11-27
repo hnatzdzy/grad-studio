@@ -135,6 +135,10 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
 | PUT | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
+| GET | `/api/bookings/{code}/gallery` | customer | [gallery.md](gallery.md) |
+| PUT | `/api/bookings/{code}/selection` | customer | [gallery.md](gallery.md) |
+| POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
+| GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/{id}/result` | customer | [payments.md](payments.md) |
@@ -176,3 +180,4 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 - 2026-11-27: added the four customer conversation endpoints of `conversations-customer.md` to the endpoint table. No front-end code or mock handler calls them yet.
 - 2026-11-27: added `413 FILE_TOO_LARGE` to the error codes, first used by the preview upload of `staff-jobs.md`.
 - 2026-11-27: added the four staff job endpoints of `staff-jobs.md` to the endpoint table. No front-end code or mock handler calls them yet.
+- 2026-11-27: added the four gallery endpoints of `gallery.md` to the endpoint table. No front-end code or mock handler calls them yet.
