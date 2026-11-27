@@ -189,14 +189,14 @@ function TimeForm({ thread, offer, pending, run, apply }) {
         customerName={thread.customerName}
       />
       {thread.currentProposal?.status === 'accepted' && (
-        <section className="a1-agreed">
+        <div className="a1-agreed">
           <strong>Khách đã đồng ý lịch này</strong>
           {offer.items.map((item) => (
             <small key={item.start + item.label}>
               {item.label} {item.start.slice(11, 16)}–{item.end.slice(11, 16)}
             </small>
           ))}
-        </section>
+        </div>
       )}
       <form onSubmit={check}>
         <fieldset disabled={!!pending || !!fixed} className="a1-controls">

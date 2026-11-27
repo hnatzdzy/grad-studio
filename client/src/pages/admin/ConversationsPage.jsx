@@ -136,6 +136,16 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
           <h2>{thread.customerName}</h2>
           <small>Mã hội thoại: {thread.conversationId}</small>
         </div>
+        <button
+          type="button"
+          className="a1-link"
+          aria-label="Cập nhật phản hồi"
+          title="Cập nhật phản hồi"
+          disabled={!!pending}
+          onClick={onRefresh}
+        >
+          ↻
+        </button>
         <div className="a1-chat-tags">
           {thread.currentProposal && (
             <span className="a1-package">Đang hỏi về: {thread.currentProposal.package}</span>
@@ -194,16 +204,15 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
         ))}
         {!thread.messages.length && <p>Hội thoại chưa có tin nhắn.</p>}
       </div>
-      <button type="button" className="a1-link" disabled={!!pending} onClick={onRefresh}>
-        Cập nhật phản hồi
-      </button>
+
       {thread.status !== 'Hoàn thành' && (
         <form className="a1-reply" onSubmit={submit} noValidate>
           <label htmlFor="a1-message">Trả lời khách</label>
           <div>
             <textarea
               id="a1-message"
-              rows="2"
+              rows="1"
+              placeholder="Nhập tin nhắn…"
               aria-describedby={error ? 'a1-message-error' : undefined}
               value={text}
               disabled={!!pending}

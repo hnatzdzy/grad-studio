@@ -420,7 +420,9 @@
 .a1-time-range {
   font: 400 1.25rem/1.4 var(--font-heading);
 }
-.a1-link {
+.a1-chat-head .a1-link {
+  font-size: var(--text-xl);
+  min-width: var(--tap-size);
   display: block;
   margin-left: auto;
   color: var(--brand-dark);
