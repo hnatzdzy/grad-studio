@@ -704,3 +704,9 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 
 > Rồi giờ đối chiếu a1 với code figma, sửa lại cho giống prototype figma
+
+### 2026-11-27 — Yến — Verify A1 against the Make prototype
+
+Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/a1-hoi-thoai`
+
+> Bây giờ tiếp tục phần màn A1, check lại xem, hiện code react đã khớp với code sinh ra từ figma Make chưa, phải đảm bảo giao diện giống prototype nhé
