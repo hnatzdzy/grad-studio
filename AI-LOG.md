@@ -972,8 +972,8 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
 - **Request:** "Việc cần làm: Thêm lệnh chạy test và đưa test vào CI để lỗi được phát hiện trước khi merge, đồng thời hoàn thiện gate tự động theo rubric PA#5. …" (brief.md § PA#3 task prompts, 2026-11-27, commit fe3522a, committed before the work). Vy wrote the prompt from a task list the assistant sent.
 - **Changed:** `package.json` · commit 8566785 (`"test": "node --test mock/test/*.test.mjs"`); `.github/workflows/ci.yml` · commit 9f1f952 (step "Mock tests" running `npm test` in job `gates`, after the contract check, no `continue-on-error`; the existing steps are unchanged); `HARNESS.md` §2 · commit 6364184 (`<date added>` of the "Server tests" row replaced by 2026-11-27, with a note that it is the mock tests for now and the tests of `server/` join in PA#4); `brief.md` · commit fe3522a
-- **Rejected:** pending, Vy to decide
-- **Went wrong → caught by → told it:** pending, Vy to decide
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing
 - **Checks:** assistant ran `npm test` locally: 2 files, 7 tests, 7 passed, 0 failed (5 in `admin-workflow.test.mjs`, 2 in `payments.test.mjs`; `main` has no other test file, so the availability tests of pull request #20 are not included); a throwaway failing `node:test` file outside the repository exits with code 1, and the new step has no `continue-on-error`, so a failing test fails the job; `npm run check` before each commit (pass). The "Server tests" row of HARNESS.md names the date as asked, but its step in `ci.yml` that runs in `server/` still does not run, since `server/` does not exist yet; the note in the row says so.
 - **Not checked yet:** the new step has not run on GitHub: the branch is not pushed, so there is no CI run to confirm it. The CI result is to be added once it runs.
 
