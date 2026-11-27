@@ -740,3 +740,9 @@ Attachment: the native A1 option list with a blue selected row.
 Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
 
 > Dùng chung cho mọi màn, không chỉ A1 A2
+
+### 2026-11-27 — Yến — Share Select across all screens
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> Dùng chung cho mọi màn, không chỉ A1 A2
