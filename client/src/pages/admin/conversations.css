@@ -103,6 +103,10 @@
   font: 400 1.25rem/1.4 var(--font-heading);
   margin: 0 0 var(--space-4);
 }
+.a1 :is(h1, h2, h3, .a1-time-range) {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+}
 .a1 h3 {
   font-size: var(--text-lg);
 }
