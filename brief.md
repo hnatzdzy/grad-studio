@@ -698,3 +698,13 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 > Mở PR và merge cái file readme trong design vô main trước đi, để mọi người đọc làm cho dễ
 
 > nhớ ghi brief
+
+### 2026-11-27 — Hằng — Read the project before WG-12, WG-13 and WG-16
+
+Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`). Read-only turn on `main` at `7f243c2`; no branch was created and no file changed in it.
+
+> Bạn đọc đầy đủ tài liệu trong grad-studio và các context liên quan trong thư mục Project giúp tôi trước nhé. Tôi muốn bạn hiểu đồ án rồi mới bắt đầu làm. Đọc CLAUDE.md, AGENTS.md, README, brief hiện có, tài liệu yêu cầu của môn, KE-HOACH, YEU-CAU, PO-DECISIONS, docs/api và xem code client, mock, dữ liệu mẫu, cấu hình kiểm tra. Xem thêm Proposal, PA-2 và figma-make để hiểu nguồn gốc giao diện; tài liệu cũ cần đối chiếu với bản mới.
+>
+> Đầu tiên kiểm tra đang ở nhánh nào và commit nào. Nếu có thay đổi chưa commit thì báo tôi, không tự xóa hay ghi đè. Nếu tài liệu hoặc hình tham khảo không đọc được, nói rõ phần thiếu.
+>
+> Sau khi đọc, bạn tóm lại bằng lời của bạn: GradStudio giải quyết vấn đề gì, bốn vai trò làm gì, luồng GS-1024 đi thế nào, PA-3 cần nộp gì, nhóm đang dùng công nghệ nào, code hiện có đến đâu và những điểm tài liệu không còn khớp với code. Chỉ ra tôi đang phụ trách phần nào theo phân công mới nhất để tôi xem bạn hiểu dự án tới đâu.
