@@ -1,3 +1,4 @@
+import Select from '../../components/Select.jsx';
 import { useState } from 'react';
 import { checkAvailability, sendProposal } from '../../api/studio.js';
 
@@ -141,7 +142,7 @@ function TimeForm({ thread, offer, pending, run, apply }) {
           <legend>Kiểm tra người và phòng</legend>
           <div className="field">
             <label htmlFor="a1-anchor">Mốc tính giờ</label>
-            <select
+            <Select
               id="a1-anchor"
               value={anchor}
               onChange={(e) => change(setAnchor, Number(e.target.value))}
@@ -151,7 +152,7 @@ function TimeForm({ thread, offer, pending, run, apply }) {
                   {item.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div className="a1-pair">
             <div className="field">
@@ -229,14 +230,14 @@ export default function Planner({ thread, templates, ...actions }) {
       {!current && (
         <div className="field">
           <label htmlFor="a1-template">Dùng gói và các mốc lịch từ đề xuất có sẵn</label>
-          <select id="a1-template" value={selected} onChange={(e) => setSelected(e.target.value)}>
+          <Select id="a1-template" value={selected} onChange={(e) => setSelected(e.target.value)}>
             <option value="">Chọn lịch mẫu</option>
             {templates.map((t) => (
               <option key={t.proposalId} value={t.proposalId}>
                 {t.package} ({t.items[0].start.slice(0, 10)}, {t.items[0].start.slice(11, 16)})
               </option>
             ))}
-          </select>
+          </Select>
         </div>
       )}
       {offer && offer.items.length > 0 && (

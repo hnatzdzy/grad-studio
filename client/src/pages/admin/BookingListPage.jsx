@@ -1,3 +1,4 @@
+import Select from '../../components/Select.jsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useApi } from '../../api/useApi.js';
@@ -173,12 +174,12 @@ function BookingList({ bookings }) {
           <div className="a2-filter-fields">
             <div className="field">
               <label htmlFor="a2-payment">Thanh toán</label>
-              <select id="a2-payment" value={payment} onChange={(e) => setPayment(e.target.value)}>
+              <Select id="a2-payment" value={payment} onChange={(e) => setPayment(e.target.value)}>
                 <option value="">Tất cả</option>
                 {paymentStatuses.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div className="field">
               <label htmlFor="a2-from">Từ ngày chụp</label>
