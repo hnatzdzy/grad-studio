@@ -1351,3 +1351,31 @@ Tool: Claude Code (Claude Sonnet 5.5)
 > Tự tổ chức thực hiện và commit theo AGENTS.md: ghi brief trước, AI-LOG sau cùng. Chạy npm test để xác nhận toàn bộ file test hiện có được chạy và đều qua; chạy npm run check trước mỗi commit. Nếu có test lỗi, báo rõ nguyên nhân, không tự sửa ngoài phạm vi.
 >
 > Khi xong, báo các commit, số test thực tế đã chạy và kết quả kiểm tra. Phân biệt kết quả chạy local với CI; chỉ ghi CI xanh khi đã có run xác nhận. Cuối báo cáo kèm bản nháp AI-LOG.
+
+
+### 2026-11-27 — Hằng — Integrate the Admin loader and GS-1020 handoff
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution. Hằng starts the merge after committing this brief; Claude resolves the reviewed conflicts and checks the result; Hằng stages and commits after review.
+
+> Tích hợp bàn giao loader/seed GS-1020 và Admin pricing/price của Yến vào hang/customer-staff-contracts theo phương án đã review.
+>
+> Tôi đã tự bắt đầu merge bằng git merge --no-ff --no-commit c2be07270370885467175119dcd8a89d805c8f9a sau khi commit brief này. Bạn kiểm tra branch, HEAD, MERGE_HEAD, git status và các stage xung đột trước khi sửa. MERGE_HEAD phải đúng SHA trên. Nếu chưa có merge hoặc nguồn khác thì báo trạng thái, không tự bắt đầu/abort merge, stash, reset, chuyển nhánh, cherry-pick, stage, commit hay push. Các thay đổi merge sạch trong index là một phần của merge, phải giữ.
+>
+> Phạm vi là hoàn tất tích hợp phần đã bàn giao: loader jobStatuses/reminder, seed GS-1020/conv-linh-1020/pay-9005, Admin pricing/price, test và hồ sơ của Yến. Job ID từng thêm ở 24f479a rồi revert tại c2be072: giữ kết quả revert, không tự khôi phục. Tôi vẫn chờ Yến trả lời jobId và snapshot editedPhotos; không triển khai hai thay đổi đó.
+>
+> Giải xung đột có đối chiếu:
+> 1. mock/data/studio.json: giữ packages cùng metadata catalogue phía Hằng, pricing/price, services/extras/reviews và URL ảnh. Nhận pay-9005 cùng dữ liệu nghiệp vụ của Yến; bỏ completedJobs theo loader mới. Không lấy toàn bộ ours/theirs hoặc thêm unitPrice để dung hòa.
+> 2. Giữ snapshot lịch sử package “Chân dung CV” của GS-1020 và conv-linh-1020. Giữ giá 690000, cọc 207000, remaining 483000, lịch 17/10/2026, makeup/shoot Hoàn thành, edit Chưa bắt đầu và nhắc lịch Đã gửi 16/10 08:30. Đối chiếu mốc payment createdAt/settledAt/expiresAt của bản bàn giao. Không đổi snapshot theo tên catalogue hiện tại.
+> 3. brief.md và AI-LOG.md: giữ đầy đủ prompt/entry của cả hai phía, đúng phần PA#3 và cấu trúc thực tế từng file. Giữ cả prompt tích hợp này. Không viết lại nội dung lịch sử, đổi model, xóa entry hay thêm trùng. Đọc file thật, không mặc định cả hai file đều có heading PA#4.
+> 4. Rà cả file tự merge sạch, đặc biệt conversations.json có packageId và conv-linh-1020; bookings.json có jobStatuses; loader và test Admin khớp nhau. Nếu có xung đột ngoài phương án đã review, trình bày cụ thể trước khi mở rộng phạm vi.
+>
+> Chưa thêm 12 preview, selection seed, handler customer/staff/gallery hoặc màn hình. Chưa sửa ví dụ contract của Hằng/Vy hay PO trong lượt tích hợp. Ghi rõ các việc tiếp nối: danh sách conversations có conv-linh-1020; danh sách staff có việc GS-1020 đứng trước GS-1022; reminders của Vy đổi thứ tự; gallery còn thiếu preview. Giới hạn headcount 1–100 hiện khớp quyết định, không tự refactor code Yến để đọc headcountLimits.
+>
+> Kiểm tra trên bản tích hợp thật:
+> - Parse các JSON đã thay đổi; kiểm conflict marker bằng mẫu đầu dòng trong các file merge. Kiểm unitPrice/completedJobs trong code và seed hiện hành, không yêu cầu các từ này biến mất khỏi brief/AI-LOG lịch sử.
+> - Chạy npm run check, npm test và git diff --check. Đối chiếu cả thay đổi đã stage tự động bởi merge và thay đổi chưa stage; chưa báo sạch toàn bộ khi chỉ kiểm unstaged diff.
+> - Chạy full contract-check thường và --strict-values trên hai mock mới riêng; catalogue strict trên mock sạch riêng. Bản thử trước Claude báo 22/22 test, full 70/126, strict 64/126; đây chỉ là mốc so sánh, không phải kết quả lần này. Strict còn nhiều lỗi; reminders là một lỗi tăng thêm, không phải lỗi duy nhất.
+> - Kiểm giá trên seed catalogue thật: kỷ yếu 40 người = 14000000; thiếu headcount bị từ chối; CV có headcount bị từ chối. Kiểm GET Admin GS-1020 và nhắc lịch Linh. Không sửa expected, công cụ hoặc workflow để làm xanh.
+> - Dừng và dọn tiến trình tạm của bạn. Báo lệnh/kết quả thực tế, hồi quy mới và phần thiếu handler/seed; chưa coi WG-12/13 hoàn tất hoặc đủ điều kiện merge main.
+>
+> Ghi entry AI-LOG cho lượt tích hợp Claude thực hiện, dẫn prompt này, đúng tool/model và kết quả; chưa ghi hash merge chưa tồn tại. Không ghi trao đổi Codex. Cuối lượt báo diff giải từng xung đột, dữ liệu giữ từ mỗi phía, kiểm tra đã chạy và các file tôi cần stage. Tôi sẽ review rồi tự stage và commit merge.
