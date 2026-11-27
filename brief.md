@@ -732,3 +732,19 @@ Attachment: the native A1 option list with a blue selected row.
 Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
 
 > Dùng chung cho mọi màn, không chỉ A1 A2
+
+### 2026-11-27 — Yến — Refine shared chrome and A2 prototype details
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> Sửa tiếp một số lỗi sau:
+> 
+> - Header không giống prototype (xem ảnh 1 và 2). Các phần chuyển trang căn giữa, font chữ nhỏ lại. Chưa có chuông thông báo, chưa có logo chữ cái chữ đầu tên, chưa hiện role người dùng dưới tên, nút đăng xuất không tách riêng như hiện tại mà khi ấn vào logo/tên mới hiện ra nút đăng xuất như prototype. (Sửa cả A1 A2)
+> - Khi ở trạng thái lọc Không có booking, font chữ vẫn đang lỗi font cũ, chưa khớp với các font của web như chữ GradStudio. (ảnh 3, A2)
+> - Màn A2: Các thẻ KPI (hay thẻ tổng hợp số lượng đầu trang, thiếu các icon, các subtitle như prototype. Thiếu icon kính lúp trong Thanh tìm kiếm, combo box Sắp xếp theo. Các pill lọc phần số đang bằng chữ tiêu chí lọc, cho phần số của số lượng nhỏ lại, các số này cũng phải font khác với chữ tiêu đề của pill lọc (xem code prototype). Ở các pill lọc này thiếu tiêu đề "Trạng thái booking" nằm trên. (Xem ảnh 4 5)
+> - Các booking khi hold vào thì phải đổi màu, con trỏ đổi thành bàn tay, để khi bấm vào chuyển sáng chi tiết booking của màn A3
+> - Footer ở các trang đang rất xấu, figma quên chưa thiết kế chỗ này, bạn tự thiết kế và code footer component chung cho đẹp, áp dụng cho các trang luôn.
+> - Sau khi làm xong nhớ last check lại xem có khớp code figma chưa
+> - Có 1 ngoại lệ là các combo box màn A2 á, ở đây bạn làm 3 combo: Thanh toán, Từ ngày, Đến ngày với nút xóa bộ lọc, tuy khác prototype nhưng tôi đồng ý làm vậy
+
+Attachments: five screenshots comparing the header, empty state, summary tiles and filters with the prototype.
