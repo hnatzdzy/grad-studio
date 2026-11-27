@@ -981,6 +981,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Compared / checks:** Make RoleLayout and the supplied header comparison. Navigation is centered at 14 px; initials, role, bell and account-triggered logout use shared components. npm run check and production build passed. Edge repeated A1 at 360/768/1280 including replies, proposal selection, availability clash, booking locks, duplicate clicks, persisted booking, four modes and Retry. Rechecked rendered HTML with Nu. The same footer and account components passed the five shared-route checks on the A2 branch.
 - **Rejected / pending:** Bell data awaits a documented Admin notification endpoint. Header links reflect each branch's implemented routes. Yến's visual review and Vy's review of PR #17 are pending.
 
+### 2026-11-27 — Yến — Correct the shared account menu and footer on A1
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Corrections](brief.md#2026-11-27--yến--correct-search-spacing-and-account-popovers) and [role typography](brief.md#2026-11-27--yến--differentiate-the-account-role-typography), recorded in `402062c`.
+- **Changed:** `67bce60` shares A2's corrected header/footer: one open menu at a time, hover/open feedback, outside/Escape dismissal, inline account name and smaller regular-weight role, aligned logout and no footer navigation. Refreshed root A1 screenshots, comparisons and open-menu captures, and added a1-account-*.png.
+- **Checks:** Build and npm run check passed. The full fresh-mock A1 browser workflow passed at three widths. Additional captures checked keyboard opening of the bell closes the account menu and Escape closes it at 360/768/1280. Source and screenshot comparison completed against the Make header. A2 remains checked out in the user's main workspace; final A1 captures are committed through a separate worktree.
+- **Rejected / pending:** None rejected. Visual approval pending.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
