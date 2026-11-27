@@ -22,7 +22,7 @@ export function currentProposal(thread) {
   };
 }
 
-function summary(thread) {
+export function summary(thread) {
   const { conversationId, customerId, customerName, status, bookingCode } = thread;
   return {
     conversationId,
@@ -34,11 +34,11 @@ function summary(thread) {
   };
 }
 
-function detail(thread, status = 200) {
+export function detail(thread, status = 200) {
   return { status, body: { conversation: { ...summary(thread), messages: thread.messages } } };
 }
 
-function append(thread, user, message) {
+export function append(thread, user, message) {
   thread.messages.push({
     messageId: 'msg-' + randomUUID(),
     senderId: user.id,

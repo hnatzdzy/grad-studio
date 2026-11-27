@@ -21,3 +21,7 @@ Which endpoints it answers: the `routes` table in `server.mjs`. An endpoint is a
 The mock's token is `token-<user id>`, so it still works after a restart.
 
 Catalogue photos are the one exception to the `routes` table: `GET /catalogue/<name>.jpg` answers a JPEG from `public/catalogue/` (see the README there), with no mode and no delay, because it is a static file and not an API answer. Any other name answers like an unknown path.
+
+## Changes
+
+- 2026-11-27: the four customer endpoints of `docs/api/conversations-customer.md` (`mock/conversations-customer.mjs`), on the shared `data.conversations` and the catalogue packages. `conversations-admin.mjs` now exports its existing `summary`, `detail` and `append` for them; Admin behaviour unchanged. Tests in `test/conversations-customer.test.mjs`.

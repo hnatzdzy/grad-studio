@@ -13,6 +13,7 @@ import {
   findClashes,
 } from './schedule.mjs';
 import { conversationRoutes } from './conversations-admin.mjs';
+import { customerConversationRoutes } from './conversations-customer.mjs';
 import { catalogueRoutes, cataloguePhoto } from './catalogue.mjs';
 import {
   bookingRoutes,
@@ -60,7 +61,12 @@ function userFromRequest(req) {
 // --- Routes ---
 // One entry per endpoint of docs/api/: method, path, the roles that may call it
 // (`null` = anyone) and a handler that returns { status, body }.
-const routes = [...bookingRoutes, ...conversationRoutes, ...catalogueRoutes];
+const routes = [
+  ...bookingRoutes,
+  ...conversationRoutes,
+  ...customerConversationRoutes,
+  ...catalogueRoutes,
+];
 
 /// auth.md: sign in and the current user.
 const ALL_ROLES = ['customer', 'staff', 'admin', 'superadmin'];
