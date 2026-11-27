@@ -1,0 +1,5 @@
+2026-11-27 — A1, /admin/hoi-thoai
+Nu HTML Checker (vnu-jar 26.11.26), local validation of rendered HTML captured from Edge on Vite preview.
+Checked the pending thread after the 09:00 availability clash at 360, 768 and 1280 px, the accepted booking form, and the result after reload.
+Output: {"messages": []}
+Exit: 0

@@ -1,0 +1,15 @@
+import { request } from './client.js';
+
+const conversations = '/api/admin/conversations';
+const threadPath = (id) => conversations + '/' + encodeURIComponent(id);
+
+export const listConversations = () => request(conversations);
+export const getConversation = (id) => request(threadPath(id));
+export const reply = (id, text) =>
+  request(threadPath(id) + '/messages', { method: 'POST', body: { text } });
+export const checkAvailability = (items) =>
+  request('/api/availability/check', { method: 'POST', body: { items } });
+export const sendProposal = (id, proposal) =>
+  request(threadPath(id) + '/proposals', { method: 'POST', body: proposal });
+export const createBooking = (conversationId, assignments) =>
+  request('/api/admin/bookings', { method: 'POST', body: { conversationId, assignments } });
