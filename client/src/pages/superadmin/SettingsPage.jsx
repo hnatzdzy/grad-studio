@@ -76,14 +76,39 @@ function SettingsForm({ settings }) {
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [formErrorFocus, setFormErrorFocus] = useState(0);
   const inputs = useRef({});
   const messageRef = useRef(null);
+  const formErrorRef = useRef(null);
+  const barRef = useRef(null);
   const dirty = JSON.stringify(values) !== JSON.stringify(saved);
 
   // After a save the Lưu button is gone: move focus to the confirmation.
   useEffect(() => {
     if (message) messageRef.current?.focus();
   }, [message]);
+
+  // The save bar is fixed to the bottom of the window: give the page the room it takes,
+  // measured, so it follows the bar when the text wraps or the page is zoomed.
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return undefined;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty('--save-bar-height', `${bar.offsetHeight}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--save-bar-height');
+    };
+  }, [dirty]);
+
+  // A message that belongs to no field is read at the top of the form, but the person
+  // pressed Lưu at the bottom: bring it into view.
+  useEffect(() => {
+    if (formErrorFocus > 0) formErrorRef.current?.focus();
+  }, [formErrorFocus]);
 
   function focusFirstError(errors) {
     const first = FIELD_ORDER.find((name) => errors[name]);
@@ -138,7 +163,7 @@ function SettingsForm({ settings }) {
       setFormError(
         Object.keys(mine).length > 0 ? others.join(' ') : [failure.message, ...others].join(' '),
       );
-      focusFirstError(mine);
+      if (!focusFirstError(mine)) setFormErrorFocus((count) => count + 1);
     } finally {
       setSending(false);
     }
@@ -154,7 +179,7 @@ function SettingsForm({ settings }) {
         )}
       </div>
       {formError && (
-        <p className="form-error" role="alert">
+        <p ref={formErrorRef} tabIndex={-1} className="form-error" role="alert">
           {formError}
         </p>
       )}
@@ -227,8 +252,8 @@ function SettingsForm({ settings }) {
         </div>
       </form>
       {dirty && (
-        <div role="region" aria-label="Lưu cài đặt" className="save-bar">
-          <div className="save-bar-inner">
+        <div ref={barRef} role="region" aria-label="Lưu cài đặt" className="save-bar">
+          <div className="container save-bar-inner">
             <p role="status" className="save-bar-text">
               Có thay đổi chưa lưu
             </p>

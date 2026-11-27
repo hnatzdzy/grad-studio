@@ -231,18 +231,27 @@
   color: var(--muted);
 }
 
-/* Sticks to the bottom of the screen while the form is long, and stops above the footer
-   when the end of the form is reached, so it never covers the footer. */
+/* The save bar is fixed to the bottom of the window, as wide as the window, with a line on
+   top only (as in Figma). SettingsPage measures the bar and sets --save-bar-height on <html>
+   while the bar is shown, so the page keeps that much room below the footer and a field
+   that gets focus is scrolled clear of the bar, whatever height the bar has. */
+html {
+  scroll-padding-bottom: var(--save-bar-height, 0);
+}
+
+body {
+  padding-bottom: var(--save-bar-height, 0);
+}
+
 .save-bar {
-  position: sticky;
+  position: fixed;
+  inset-inline: 0;
   bottom: 0;
   z-index: 10;
-  margin-top: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  border: var(--border);
-  border-radius: var(--radius);
+  padding-block: var(--space-3);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  border-top: var(--border);
   background: var(--surface);
-  box-shadow: var(--shadow-pop);
 }
 
 .save-bar-inner {
