@@ -726,7 +726,7 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`
 >
 > Bước này tiếp tục chỉ phân tích và trả lời, chưa viết contract, mock hoặc màn hình. Sau khi thống nhất phương án, tôi sẽ giao viết contract.
 
-### 2026-11-27 — Hằng — Clarify five design points and record P01
+### 2026-11-27 — Hằng — Clarify five WG-12 design points
 
 Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`).
 

@@ -961,6 +961,17 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** code and document inspection only; no tests, contract-check or mock run for this analysis. P01 test results are not new results for this request.
 - **Not checked yet:** the proposed design against implemented endpoints; no implementation was added.
 
+### 2026-11-27 — Hằng — Clarify five WG-12 design points
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [five design questions in brief.md](brief.md#2026-11-27--hằng--clarify-five-wg-12-design-points). The request was recorded in `3cf036f`; its heading is corrected with this entry to match the retained design scope.
+- **Changed:** no contract, mock, test or screen. Analysed conversation routing, gallery fixture dependencies, proposal-response examples, shared payment conditions and offline preview images.
+- **Read and compared:** booking-list and reminder assertions in `mock/test/admin-workflow.test.mjs`; the first example in `docs/api/reminders.md`; endpoint coverage in `docs/requires/contract-check.mjs`; payment examples on the PR #14 branch; `paid()` and `readyForRemaining()`; Linh's seeded proposal IDs; and the mock's synchronous handler execution and JSON response handling.
+- **Findings:** adding a gallery booking affects exact booking-list assertions and reminder expectations, not just the booking counter. Tests must preserve their original business checks. Dynamic proposal IDs can be obtained from API responses in HTTP tests. Gallery must not import the server entry point merely to reuse payment conditions. Upload-check bytes and valid images for browser previews serve different purposes.
+- **Proposals still open:** how a booking request identifies the current conversation, the fixture and affected examples, proposal acceptance/refusal test sequences, shared helper design and preview delivery. No new pricing, headcount or upload limits were approved by this analysis.
+- **Went wrong → caught by → told it:** the initial fixture discussion did not enumerate the affected Admin test assertions or reminder example order. Hằng's follow-up requested a complete dependency list; the assistant inspected and listed the affected assertions and examples.
+- **Checks:** document and code inspection only; no tests, contract-check or mock run for this analysis. The design still needs implementation and verification.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
