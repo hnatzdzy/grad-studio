@@ -710,3 +710,35 @@ Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The te
 > 2. Mock: cấp expiresAt cho mỗi khoản mới, dùng chung với khóa đổi giờ và hủy của Yến; xử lý khoản quá hạn; booking đã hủy.
 > Kiểm tra: contract-check trên mock mới (đủ mọi ví dụ), cả --strict-values; node --test mock/test/admin-workflow.test.mjs vẫn qua; thử quá hạn bằng bản sao tạm của mock; npm run check.
 > Không làm: không sửa bookings-admin.md hay conversations-admin.md (của Yến); nếu ví dụ payments[] trong bookings-admin.md phải thêm expiresAt thì dừng lại báo để Yến sửa. Không thêm gói npm.
+
+### 2026-11-27 — Vy — F1–F11 reference points to the course milestones file
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Chuẩn hóa tham chiếu F1–F11 theo yêu cầu của PO để các tài liệu dẫn đúng bảng F1–F11 trong file milestones tại docs/requires/.
+>
+> Đọc trước: AGENTS.md, README.md, HARNESS.md §1, file milestones trong docs/requires/, YEU-CAU.md và mô tả PR #14.
+>
+> Nhánh: Dùng vy/payments-contracts. Xác minh đây là nhánh nguồn của PR #14 trước khi sửa.
+> Chỉ sửa: AGENTS.md, README.md, HARNESS.md và mô tả PR #14.
+>
+> Làm theo thứ tự, mỗi phần một commit:
+> 1. AGENTS.md: Sửa link F1–F11 tại dòng 13 hoặc dòng tương ứng nếu số dòng đã thay đổi.
+> 2. README.md: Sửa link F1–F11 tại dòng 64 hoặc dòng tương ứng.
+> 3. HARNESS.md: Thêm một dòng trong §1 dẫn đến cùng file milestones.
+>
+> Yêu cầu cần đạt:
+> - Hai link trong AGENTS.md và README.md dẫn đúng file milestones chứa bảng F1–F11.
+> - Dòng mới trong HARNESS.md §1 dẫn đến cùng file.
+> - Có thể thêm “YEU-CAU.md is a Vietnamese summary” nếu cần.
+> - Có ba commit, mỗi commit chỉ sửa một file.
+> - npm run check qua.
+> - Mô tả PR #14 được bổ sung một dòng tóm tắt việc cập nhật tham chiếu.
+>
+> Kiểm tra: Xác minh các đường dẫn tương đối, xem diff và danh sách file của từng commit, chạy npm run check.
+>
+> Không làm: Sửa milestones, YEU-CAU.md, mã nguồn, thêm package, tạo PR mới, force-push hoặc merge.
+>
+> Nếu nhánh nguồn PR #14 khác vy/payments-contracts hoặc có nhiều file milestones khiến chưa xác định được đích thì dừng lại hỏi mình.
+>
+> Push/PR: Push ba commit lên vy/payments-contracts, thêm một dòng vào mô tả PR #14 và gửi lại link để Hằng duyệt.
