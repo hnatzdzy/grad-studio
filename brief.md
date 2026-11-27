@@ -927,6 +927,43 @@ Follow-up, after the F11 screens were built and Vy pointed to the folder of the 
 > "D:\Nam4\Web\Project\grad-studio\GradStudio – Prototype hoàn chỉnh (Khách, Admin, Nhân viên, Superadmin)"
 > bạn check xem vào được figma k nhé, nếu được thì kiểm tra và sửa lại nếu có gì khác với figma
 
+### 2026-11-28 — Vy — Screen conventions in FRONTEND.md
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> **Tên việc:** Viết quy định màn hình chung (Screen conventions) trong `FRONTEND.md` theo Figma.
+>
+> **Việc cần làm:** Thêm mục “Screen conventions” bằng tiếng Anh để cả nhóm thống nhất cách làm nội dung trang trước khi tiếp tục F7, F8. Đây là PR chỉ sửa tài liệu, không chỉnh giao diện.
+>
+> **Đọc trước:** `AGENTS.md`, `FRONTEND.md`, mã nguồn Figma Make (đặc biệt `index.css`), `tokens.css`, `superadmin.css` và các component dùng chung hiện có. Đọc phạm vi PR #17 để tránh quy định chồng lên phần `Layout` và `StudioHeader` của Yến.
+>
+> **Giới hạn:**
+>
+> - Chỉ sửa `FRONTEND.md`, `brief.md`, `AI-LOG.md`.
+> - Tạo nhánh `vy/screen-conventions` từ `origin/main` mới nhất.
+> - Không sửa CSS, component, contract, mock hoặc file Figma.
+> - Quy định chỉ áp dụng cho nội dung trang, không thay đổi khung chung, header hoặc điều hướng thuộc PR #17.
+> - Không mặc định mọi chi tiết trong `superadmin.css` là chuẩn chung; phải đối chiếu Figma, token và quy định repository.
+>
+> **Nội dung cần viết:**
+>
+> 1. **Token:** Ghi màu, kiểu chữ, khoảng cách, bo góc và bóng từ Figma; đối chiếu với token hiện có. Nêu rõ tên token và chỗ khác biệt, không tự quyết thay token hoặc thêm giá trị CSS mới.
+> 2. **Khuôn màn hình:** Hướng dẫn tiêu đề và mô tả bằng `.page-head`, thẻ trên màn nhỏ và bảng từ 768 px khi phù hợp, dialog, thanh lưu, trạng thái tải/lỗi/rỗng và thông báo thành công. Nêu trường hợp áp dụng, không ép mọi màn dùng cùng một kiểu.
+> 3. **Component dùng chung:** Kiểm tra thực tế rồi ghi khi nào dùng `Field`, `Avatar`, `Modal`, `AsyncView`. Nếu component chưa có hoặc khác tên thì ghi đúng hiện trạng. Cần component mới thì báo Vy; trước khi sửa `Layout`, `tokens.css`, `Modal` hoặc thành phần ảnh hưởng màn khác phải trao đổi với Yến và Hằng.
+> 4. **Chữ trên màn:** Theo Figma khi phù hợp contract và PO. Phần ngoài phạm vi ghi vào §7 “Not done”, không tự triển khai.
+> 5. **Cách kiểm:** Ghi checklist Chrome ở 360/768/1280 px, không cuộn ngang; kiểm mock mode `slow`, `error`, `empty`, bàn phím, focus, Accessibility pane và tương phản theo `AGENTS.md`.
+>
+> **Tiêu chí xong:**
+>
+> - Quy định có nguồn đối chiếu rõ ràng, dùng được cho màn tiếp theo và không mâu thuẫn `AGENTS.md`.
+> - Các khác biệt giữa Figma và code hiện tại được ghi rõ; không mô tả phần chưa có như đã triển khai.
+> - Diff chỉ gồm ba file cho phép. Brief ghi trước, một commit riêng cho `FRONTEND.md`, AI-LOG ghi sau cùng.
+> - `npm run check` và `npm test` qua trước mỗi commit. Không ghi đã kiểm giao diện chỉ vì hoàn thành tài liệu.
+>
+> Mở PR vào `main`, gửi liên kết cho Yến và Hằng để họ đọc trước khi làm tiếp. **Riêng PR doc-only này, mình cho phép tự merge bằng merge commit khi CI xanh trên commit mới nhất và không có phản hồi chặn merge.** Ghi rõ ngoại lệ yêu cầu review tại `AGENTS.md` §7 trong AI-LOG; không ghi là đã được người khác review nếu chưa có.
+>
+> Nếu thiếu nguồn Figma hoặc cần sửa ngoài phạm vi thì dừng lại báo mình. Khi xong, gửi link PR, các commit, kết quả kiểm tra và bản nháp AI-LOG. Chưa làm tiếp F7 trong việc này.
+
 ### 2026-11-28 — Vy — F11 layout comparison with Figma
 
 Tool: Claude Code (Claude Sonnet 5.5)
