@@ -438,10 +438,12 @@ routes.push({
       );
     }
     // The booking was cancelled while the money was on its way: record it, keep `Đã hủy`.
+    // Not when this part was already paid by another payment: that one falls through to 409 below.
     if (
       booking.status === CANCELLED &&
       payment.status === 'Chờ thanh toán' &&
-      input.outcome === 'success'
+      input.outcome === 'success' &&
+      !paid(booking, payment.type)
     ) {
       payment.status = 'Đã thanh toán';
       payment.settledAt = nowIso();
