@@ -39,9 +39,7 @@ function PaymentPart({ booking, type, label, amount }) {
             <span className="a2-badge" data-state={p.status}>
               {p.status}
             </span>
-            <small>
-              {p.id}: {money(p.amount)}
-            </small>
+            {p.amount !== amount && <small>{money(p.amount)}</small>}
           </span>
         ))
       ) : (
@@ -49,6 +47,15 @@ function PaymentPart({ booking, type, label, amount }) {
       )}
     </div>
   );
+}
+function bookingProgress(booking) {
+  if (booking.status === 'Đã hủy') return '—';
+  if (booking.status === 'Hoàn thành') return 'Đã hoàn tất và bàn giao ảnh';
+  if (booking.status === 'Chờ cọc 30%') return 'Chờ xác nhận lịch chụp';
+  const shoot = shootOf(booking);
+  if (!shoot) return 'Chưa có lịch chụp';
+  if (Date.parse(shoot.start) > Date.now()) return 'Chưa đến giờ chụp';
+  return 'Đã qua giờ chụp, chờ cập nhật tiến độ';
 }
 function BookingRow({ booking }) {
   const shoot = shootOf(booking);
@@ -73,14 +80,6 @@ function BookingRow({ booking }) {
             </small>
           ))}
         </div>
-        <div className="a2-resources">
-          {booking.items.map((item, i) => (
-            <div key={i}>
-              <span>{item.label}</span>
-              <small>{item.resources.join(', ')}</small>
-            </div>
-          ))}
-        </div>
         <div>
           <PaymentPart booking={booking} type="deposit" label="Cọc" amount={booking.deposit} />
           <PaymentPart
@@ -94,6 +93,7 @@ function BookingRow({ booking }) {
           <span className="a2-badge" data-state={booking.status}>
             {booking.status}
           </span>
+          <small className="a2-progress">{bookingProgress(booking)}</small>
         </div>
       </Link>
     </li>
