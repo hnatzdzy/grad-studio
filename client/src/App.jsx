@@ -3,6 +3,8 @@ import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
 import AdminAccountsPage from './pages/superadmin/AdminAccountsPage.jsx';
+import SettingsPage from './pages/superadmin/SettingsPage.jsx';
+import SystemHome from './pages/superadmin/SystemHome.jsx';
 import Layout from './components/Layout.jsx';
 import RoleHome from './components/RoleHome.jsx';
 import PublicHome from './pages/public/PublicHome.jsx';
@@ -53,7 +55,7 @@ export default function App() {
               path="he-thong"
               element={
                 <RequireRole roles={['superadmin']}>
-                  <RoleHome title="Quản trị hệ thống" />
+                  <SystemHome />
                 </RequireRole>
               }
             />
@@ -62,6 +64,14 @@ export default function App() {
               element={
                 <RequireRole roles={['superadmin']}>
                   <AdminAccountsPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="he-thong/cai-dat"
+              element={
+                <RequireRole roles={['superadmin']}>
+                  <SettingsPage />
                 </RequireRole>
               }
             />
