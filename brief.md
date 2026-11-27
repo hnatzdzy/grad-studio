@@ -725,3 +725,23 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`
 > Với từng điểm chưa chốt, đưa phương án bạn đề xuất cùng lý do và ảnh hưởng đến phần của các bạn. Tôi chưa chốt các giới hạn chỉ vì chúng xuất hiện trong Figma hoặc kế hoạch mẫu.
 >
 > Bước này tiếp tục chỉ phân tích và trả lời, chưa viết contract, mock hoặc màn hình. Sau khi thống nhất phương án, tôi sẽ giao viết contract.
+
+### 2026-11-27 — Hằng — Clarify five design points and record P01
+
+Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`).
+
+> Tôi đã đọc bảng đề xuất. Hướng thiết kế nhìn chung phù hợp, nhưng bạn làm rõ các điểm sau trước khi tôi chốt:
+>
+> 1. Booking request cần thể hiện được việc gửi từ trang dịch vụ và từ một hội thoại cụ thể theo PO 24. Hiện bảng endpoint chưa rõ cách truyền hội thoại đang mở. Đề xuất request/path cụ thể và kết quả nối hoặc mở mới, không tạo endpoint dư nếu một thiết kế đơn giản đã đáp ứng.
+>
+> 2. Fixture GS-1020 không chỉ ảnh hưởng bộ đếm. Test Admin hiện có kiểm danh sách booking chính xác và danh sách nhắc của Linh trước/sau cọc; contract reminders cũng mong GS-1024 xuất hiện đầu tiên. Liệt kê đầy đủ các ví dụ/test bị ảnh hưởng, đề xuất fixture và cách phối hợp Yến/Vy để vẫn kiểm được ý nghĩa nghiệp vụ cũ. Chưa sửa fixture, contract hay test của các bạn.
+>
+> 3. Thiết kế ví dụ khách thực sự đồng ý và thực sự từ chối. Không lấy hội thoại đã seed từ chối làm bằng chứng endpoint trả lời chạy đúng. Xem có thể dùng dữ liệu của Linh mà không cần thêm customer2 ở PA-3 không.
+>
+> 4. Nếu cần dùng chung điều kiện trả 70%, đề xuất module helper riêng phù hợp với cấu trúc mock, tránh gallery import server.mjs vốn khởi động server. Làm rõ cách bảo đảm selection lưu gần nhất được khóa tại thời điểm payment thành công, và các ca cần test.
+>
+> 5. Phân biệt PNG giả của contract-check dùng kiểm upload với ảnh hợp lệ để hiển thị. Đề xuất nguồn preview thật chạy offline; có thể dùng JPEG thật trong repo để kiểm JPEG. Không sửa công cụ của thầy.
+>
+> Tách rõ quy định đã có với lựa chọn mới của tôi, đặc biệt quyền upload, giới hạn file, headcount và cách tính kỷ yếu. Với các lựa chọn mới, đưa một bảng ngắn gồm phương án đề xuất, lý do và người cần phối hợp để tôi chốt sau lượt này.
+>
+> Hiện tôi chưa chốt toàn bộ đề xuất và các giới hạn. Với năm điểm thiết kế trên, bạn chỉ phân tích và trả lời; chưa viết contract, sửa mock, test hoặc màn hình.
