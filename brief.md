@@ -858,3 +858,19 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > - Các kiểm tra đã chạy, kết quả và phần chưa kiểm được.
 >
 > Cập nhật AI-LOG cho đúng việc thực sự làm và kết quả kiểm tra; không ghi đã có mock hay màn hình. Tôi sẽ review và tự thực hiện các thao tác Git; bạn chỉ chuẩn bị thay đổi và báo cáo kết quả.
+
+### 2026-11-27 — Hằng — Refine the catalogue contract after review
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution. Base contract: `d84433d`; `catalogue.md` is tracked at this commit, so the request's untracked-file check is conditional on the actual working tree.
+
+> Tôi đã review catalogue contract. Giữ thiết kế hai endpoint và các tên trường hiện tại, chỉnh các điểm sau:
+>
+> 1. Sửa phần mở đầu: khi tạo booking, server lấy snapshot gói và tổng giá từ đề xuất hiện hành đã được khách đồng ý, không lấy lại trực tiếp giá catalogue. Phân biệt đơn giá mỗi người trong catalogue với tổng giá trong proposal/booking.
+>
+> 2. Bỏ quy định ảnh mẫu không được dùng chung giữa các gói. Tôi chưa yêu cầu ràng buộc này.
+>
+> 3. Bỏ giới hạn cứng tối đa 6 highlights và 12 ảnh mẫu. Hai trường vẫn là mảng đúng kiểu, có thể rỗng; dữ liệu mẫu có số lượng vừa đủ cho giao diện.
+>
+> Đây là chỉnh tiếp trên diff catalogue đang có, không triển khai thêm tính năng. Giữ nguyên mock, seed, test và client.
+>
+> Cập nhật entry AI-LOG của công việc catalogue cho khớp thay đổi và kết quả kiểm tra thực tế, không tạo entry trùng. Chạy npm run check và git diff --check, kiểm tra riêng file catalogue chưa được theo dõi. Cho tôi xem diff cuối để review. Tôi tự thực hiện các thao tác Git.
