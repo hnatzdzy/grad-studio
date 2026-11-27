@@ -309,20 +309,12 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
     [sent],
   );
   assert.equal(booking.jobs.length, 3);
-  assert.deepEqual(
-    booking.jobs.map((job) => job.jobId),
-    ['job-GS-1023-makeup', 'job-GS-1023-shoot', 'job-GS-1023-edit'],
-  );
   assert.ok(booking.jobs.every((j) => j.readOnly && j.notice === 'Booking đã hủy'));
 });
 
 test('historical CV booking hydrates the jobs and sent reminder on fresh starts', async (t) => {
   const booking = data.bookings.bookings.find((b) => b.code === 'GS-1020');
   assert.equal(booking.photosChosen, false);
-  assert.deepEqual(
-    booking.jobs.map((job) => job.jobId),
-    ['job-GS-1020-makeup', 'job-GS-1020-shoot', 'job-GS-1020-edit'],
-  );
   assert.deepEqual(
     booking.jobs.map((j) => [j.type, j.assigneeId, j.status]),
     [

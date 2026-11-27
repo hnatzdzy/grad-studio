@@ -110,7 +110,6 @@ function scheduleJobs(booking) {
 
 function assignJobs(booking) {
   booking.jobs = Object.entries(booking.assignments).map(([type, assigneeId]) => ({
-    jobId: `job-${booking.code}-${type}`,
     bookingCode: booking.code,
     type,
     assigneeId,
