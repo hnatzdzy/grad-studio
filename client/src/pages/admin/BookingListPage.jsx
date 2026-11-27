@@ -193,14 +193,16 @@ function BookingList({ bookings }) {
         <div className="a2-search-row">
           <div className="field a2-search-field">
             <label htmlFor="a2-search">Tìm booking</label>
-            <UiIcon name="search" />
-            <input
-              id="a2-search"
-              type="search"
-              placeholder="Tìm theo mã, tên khách"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
+            <div className="a2-search-control">
+              <UiIcon name="search" />
+              <input
+                id="a2-search"
+                type="search"
+                placeholder="Tìm theo mã, tên khách"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+              />
+            </div>
           </div>
           <div className="field a2-sort">
             <label htmlFor="a2-sort">Sắp xếp theo</label>

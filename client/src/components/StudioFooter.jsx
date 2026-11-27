@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
-import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
+import { ROLE_HOME } from '../auth/roles.js';
 
 export default function StudioFooter() {
   const { status, user } = useAuth();
@@ -14,9 +14,7 @@ export default function StudioFooter() {
           </Link>
           <p>Studio ảnh tốt nghiệp</p>
         </div>
-        <nav aria-label="Điều hướng cuối trang">
-          <Link to={home}>{status === 'signedIn' ? ROLE_HOME_LABEL[user.role] : 'Trang chủ'}</Link>
-        </nav>
+
         <small>© 2026 GradStudio</small>
       </div>
     </footer>

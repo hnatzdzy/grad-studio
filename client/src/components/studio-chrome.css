@@ -215,3 +215,35 @@
     display: inline;
   }
 }
+
+.studio-account summary {
+  border-radius: var(--radius);
+  padding-inline: var(--space-2);
+}
+.studio-account summary:hover,
+.studio-account[open] summary {
+  background: var(--sand);
+}
+.studio-popover-panel .studio-account-heading {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  white-space: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.studio-account .studio-popover-panel {
+  min-width: min(18rem, calc(100vw - var(--space-6)));
+}
+.studio-footer-inner {
+  grid-template-columns: 1fr;
+}
+
+.studio-account-heading strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.studio-account-heading span {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}

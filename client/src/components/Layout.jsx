@@ -14,7 +14,14 @@ export default function Layout() {
   }
   return (
     <>
-      <StudioHeader key={pathname} onSignOut={handleSignOut} />
+      <StudioHeader
+        key={pathname}
+        onSignOut={handleSignOut}
+        adminLinks={[
+          ['/admin/hoi-thoai', 'Hội thoại'],
+          ['/admin/booking', 'Booking'],
+        ]}
+      />
       <main className="container site-main">
         <Outlet />
       </main>

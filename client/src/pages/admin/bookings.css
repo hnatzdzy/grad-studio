@@ -281,16 +281,6 @@
 .a2-search-field {
   position: relative;
 }
-.a2-search-field > svg {
-  position: absolute;
-  left: var(--space-4);
-  bottom: var(--space-3);
-  color: var(--muted);
-  pointer-events: none;
-}
-.a2 .a2-search-field input {
-  padding-left: var(--space-7);
-}
 .a2-filter-label {
   margin: var(--space-4) 0 var(--space-2);
   font-weight: 500;
@@ -334,4 +324,36 @@
 
 .a2 .field input {
   border-color: var(--line);
+}
+
+.site-main:has(.a2) {
+  padding-block: var(--space-6);
+}
+
+.a2-search-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.a2-search-control > svg {
+  flex: none;
+  color: var(--muted);
+}
+.a2 .a2-search-control input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+.a2-search-control:focus-within {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+.a2 .a2-search-control input:focus-visible {
+  outline: 0;
 }
