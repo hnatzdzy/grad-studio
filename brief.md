@@ -739,13 +739,13 @@ Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/admin-shared-data`
 Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
 
 > Tôi cập nhật việc vừa thống nhất với Hằng. Hằng đã viết mock catalogue và có seed thử, nhưng khi đối chiếu với nhánh `yen/admin-shared-data` thì thấy hai bên đang dùng hai tên trường cho đơn giá. Admin đang đọc `unitPrice`, còn contract `docs/api/catalogue.md` của Hằng quy định gói tính theo người có `pricing: "perPerson"` và `price` là đơn giá. Khi khách chốt lịch, `price` trên proposal và booking là **tổng giá đã chốt**.
-> 
+>
 > Tôi quyết định **để Hằng sửa file seed chung**. Hằng sẽ bổ sung `services`, `extras`, `reviews`, metadata của ba gói và các URL ảnh `/catalogue/<tên-file>.jpg`, đồng thời giữ dữ liệu booking, hội thoại, thanh toán và phân công đang có. Phần của mình là sửa **cách Admin đọc dữ liệu catalogue và tính giá**. Lượt này để nguyên file seed cho Hằng làm, kể cả khi seed hiện tại vẫn dùng `unitPrice`.
-> 
+>
 > Trước khi sửa, kiểm tra nhánh và trạng thái PR #16 để làm đúng trên phần Admin dùng chung, tránh trộn vào nhánh React hoặc issue #15. Đọc `docs/api/catalogue.md`, nhất là mục **“Seed data and the response”**, rồi tìm các chỗ Admin đang dùng `unitPrice`. Nếu contract đó mới có trên nhánh của Hằng, đọc đúng bản đã commit bên Hằng. Ghi prompt này vào `brief.md` và ghi `AI-LOG.md` theo rule của nhóm.
-> 
+>
 > Sửa mock Admin để tra gói bằng `packageId` và dùng schema catalogue đã chốt. Với gói tính theo người, dùng `price` làm đơn giá, kiểm tra `headcount` là số nguyên từ 1 đến 100 rồi tính tổng khi Thảo gửi đề xuất. Với gói giá cố định, lấy nguyên `price` và từ chối `headcount`. Khi tạo booking, giữ tổng tiền từ đề xuất khách đã đồng ý. **Đừng thay hàng loạt mọi trường `price`** vì giá trong catalogue và giá trong booking có ý nghĩa khác nhau. Rà lại contract và test Admin, chỉ sửa những chỗ thực sự bị ảnh hưởng.
-> 
+>
 > Kiểm giúp tôi ít nhất hai ca: gói kỷ yếu **350.000đ/người × 30 người = 10.500.000đ** trên cả đề xuất và booking; gói Premium giá cố định **1.800.000đ** vẫn giữ đúng giá. Nếu Hằng chưa gửi seed mới, có thể kiểm phần tính giá bằng dữ liệu test riêng theo schema đã chốt. Báo rõ phần nào đã chạy và phần nào còn chờ test tích hợp với seed thật của Hằng.
-> 
+>
 > Xong thì gửi tôi tên nhánh, danh sách file đã sửa, kết quả test và việc hai bên cần thử lại khi ghép seed. **Dừng để tôi xem diff trước khi push hoặc cập nhật PR.**
