@@ -902,3 +902,22 @@ Tool: Claude Code (Claude Opus 5.5)
 > **Nếu** contract hiện tại, cách phân loại nhân sự hoặc cấu trúc cài đặt có mâu thuẫn khiến phải đổi ngoài phạm vi thì dừng lại báo mình trước.
 >
 > Khi xong, báo các commit, kết quả kiểm tra và tên hàm dùng chung, vị trí, tham số, kết quả trả về để Yến dùng tiếp. Cuối báo cáo kèm bản nháp AI-LOG đúng những việc đã làm.
+
+Follow-up, after the assistant stopped to ask about the README endpoint table and the shape of the opening-hours answer:
+
+> Cho phép sửa bảng endpoint trong docs/api/README.md. Thêm đúng dòng cho GET /api/availability/resources, role admin, liên kết tới availability.md. Đưa vào cùng commit contract; không cần thêm mã lỗi nếu dùng các mã hiện có.
+>
+> Chọn phương án (a): thêm outsideHours.
+> - Giữ nguyên cấu trúc và ý nghĩa của clashes[].
+> - outsideHours luôn có mặt, rỗng khi không có lỗi giờ mở cửa.
+> - Mỗi phần tử gồm itemIndex, open, close, message. Contract phải nói rõ cách đánh số itemIndex và định dạng giờ.
+> - available chỉ là true khi cả clashes và outsideHours đều rỗng.
+> - Cập nhật bốn ví dụ cũ và thêm ví dụ ngoài giờ mở cửa, đủ để contract-check kiểm tra.
+>
+> Cho phép tạo mock/schedule.mjs để chứa hàm dùng chung. Tham khảo logic và cách viết message trong checkSchedule() của Yến, nhưng không sửa mock/admin-route.mjs. Báo lại tên hàm, tham số và kết quả trả về để Yến tích hợp sau.
+>
+> Giờ trong ví dụ phải theo trạng thái thực tế khi chạy contract-check. Nếu ví dụ trước đã đổi giờ cuối tuần thành 20:30 thì dùng 07:30–20:30. Test trên mock mới vẫn phải kiểm cài đặt mẫu đóng cửa 20:00, kết thúc đúng giờ đóng cửa hợp lệ, và việc đổi cài đặt có hiệu lực.
+>
+> Kiểm tra thêm cách A1 đọc response. Thêm trường mới không đồng nghĩa giao diện đã hiển thị được lý do ngoài giờ. Chỉ đọc để xác nhận; nếu A1 chưa xử lý outsideHours, báo rõ phần Yến cần tích hợp, không tự sửa file của Yến.
+>
+> Thêm nguyên văn chỉ dẫn bổ sung này vào brief.md bằng commit mới, giữ nguyên prompt ban đầu. Sau đó tiếp tục thứ tự contract → mock → test, cập nhật AI-LOG sau cùng. Chạy các kiểm tra đã yêu cầu và npm run check trước mỗi commit.
