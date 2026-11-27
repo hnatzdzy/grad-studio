@@ -198,94 +198,6 @@
   }
 }
 
-.a2-header .header-inner {
-  max-width: none;
-  padding: var(--space-2) var(--space-4);
-  flex-wrap: nowrap;
-  gap: var(--space-2);
-}
-.a2-header .brand {
-  font-weight: 400;
-}
-.a2-studio {
-  font-size: 0.875rem;
-  background: var(--sand);
-  color: var(--brand-dark);
-  padding-inline: var(--space-3);
-  border-radius: 100vmax;
-}
-.a2-header .header-inner > nav,
-.a2-header .account {
-  display: none;
-}
-.a2-menu {
-  margin-left: auto;
-  position: relative;
-}
-.a2-menu summary {
-  list-style: none;
-  cursor: pointer;
-  min-height: var(--tap-size);
-  min-width: var(--tap-size);
-  display: grid;
-  place-items: center;
-  font-size: var(--text-xl);
-}
-.a2-menu nav {
-  position: absolute;
-  right: 0;
-  z-index: 2;
-  display: grid;
-  background: var(--surface);
-  border: var(--border);
-  border-radius: var(--radius);
-  padding: var(--space-3);
-  min-width: max-content;
-}
-.a2-menu a {
-  display: flex;
-  align-items: center;
-  min-height: var(--tap-size);
-}
-.a2 #a2-filter-options {
-  display: none;
-}
-.a2 .is-open #a2-filter-options {
-  display: block;
-  margin-top: var(--space-4);
-}
-.a2 .field input {
-  border-color: var(--line);
-}
-.a2-summary button {
-  font-size: 0.875rem;
-}
-.a2-badge:is([data-state='Chờ thanh toán'], [data-state='Chờ cọc 30%']) {
-  background: #f8ebcf;
-  color: #7a5410;
-}
-.a2-badge[data-state='Đã hủy'] {
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-@media (min-width: 48rem) {
-  .a2 #a2-filter-options {
-    display: block;
-  }
-  .a2-filter-toggle {
-    display: none;
-  }
-}
-@media (min-width: 80rem) {
-  .a2-header .header-inner > nav,
-  .a2-header .account {
-    display: flex;
-  }
-  .a2-menu {
-    display: none;
-  }
-}
-
 .a2 .field,
 .a2 .field input {
   min-width: 0;
@@ -322,4 +234,104 @@
         1.5fr
       );
   }
+}
+
+.a2 {
+  font-family: var(--font-body);
+}
+.a2-empty {
+  text-align: center;
+  padding: var(--space-7) var(--space-5);
+}
+.a2-empty h2 {
+  font: 400 var(--text-xl)/1.33 var(--font-heading);
+}
+.a2-empty p {
+  font-family: var(--font-body);
+  color: var(--muted);
+}
+.a2-summary button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.a2-summary-icon {
+  display: none;
+  flex: none;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand-dark);
+  place-items: center;
+}
+.a2-summary-label {
+  display: block;
+  font-weight: 500;
+  margin-top: var(--space-1);
+}
+.a2-summary small {
+  display: none;
+}
+.a2-search-row {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+}
+.a2-search-field {
+  position: relative;
+}
+.a2-search-field > svg {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-3);
+  color: var(--muted);
+  pointer-events: none;
+}
+.a2 .a2-search-field input {
+  padding-left: var(--space-7);
+}
+.a2-filter-label {
+  margin: var(--space-4) 0 var(--space-2);
+  font-weight: 500;
+}
+.a2-status-count {
+  font: 400 0.875rem/1.5 var(--font-heading);
+  margin-left: var(--space-2);
+  font-variant-numeric: lining-nums;
+}
+.a2-row {
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.a2-row:hover {
+  background: var(--paper);
+}
+.a2-row:focus-visible {
+  outline-offset: calc(-1 * var(--space-1));
+}
+.a2-row .a2-code {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  color: var(--brand-dark);
+}
+.a2-row-shell:last-child .a2-row {
+  border-radius: 0 0 var(--space-4) var(--space-4);
+}
+@media (min-width: 48rem) {
+  .a2-summary-icon {
+    display: grid;
+  }
+  .a2-summary small {
+    display: block;
+  }
+  .a2-search-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  }
+}
+
+.a2 .field input {
+  border-color: var(--line);
 }
