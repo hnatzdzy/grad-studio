@@ -745,3 +745,28 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`
 > Tách rõ quy định đã có với lựa chọn mới của tôi, đặc biệt quyền upload, giới hạn file, headcount và cách tính kỷ yếu. Với các lựa chọn mới, đưa một bảng ngắn gồm phương án đề xuất, lý do và người cần phối hợp để tôi chốt sau lượt này.
 >
 > Hiện tôi chưa chốt toàn bộ đề xuất và các giới hạn. Với năm điểm thiết kế trên, bạn chỉ phân tích và trả lời; chưa viết contract, sửa mock, test hoặc màn hình.
+
+### 2026-11-27 — Hằng — Plan the gallery fixture and proposal examples
+
+Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`).
+
+> Về thiết kế, tôi muốn giữ các hướng sau:
+> - Một endpoint ghi tin có kind và conversationId tùy chọn.
+> - Job ID ghép bookingCode và loại việc.
+> - Helper nghiệp vụ nằm ở module riêng, tránh import server.mjs.
+> - File preview có bảo vệ quyền, dùng ảnh thật chạy offline.
+> Các giới hạn giá, headcount và upload vẫn chưa chốt.
+>
+> Tôi chưa chọn phương án bỏ fixture gallery. Rubric yêu cầu mock có booking với ảnh để chọn, nên ưu tiên fixture riêng phục vụ direct route F9. Việc bổ sung fixture có thể cần cập nhật test và ví dụ của Yến/Vy; cần giữ ý nghĩa kiểm tra nghiệp vụ, không giữ nguyên dữ liệu mong đợi bằng mọi giá. Bạn chuẩn bị một phương án fixture cụ thể và bản bàn giao ngắn về thay đổi cần phối hợp, chưa sửa file của hai bạn.
+>
+> Chưa yêu cầu Yến đổi ID proposal sang tất định. Đề xuất cách dùng proposal ID seed đã biết cho ví dụ contract; kiểm các chuỗi thao tác có ID động bằng node:test lấy ID từ response. Không cần ép mọi nhánh thành công vào contract-check nếu phải thay thiết kế API hoặc ID chỉ để làm được điều đó.
+>
+> Với điểm PO 24 còn mâu thuẫn về nhiều hội thoại mở, soạn một câu hỏi ngắn để tôi tự gửi Vy xác nhận. Chưa tự chọn cách diễn giải mới.
+>
+> Trả lời ngắn thành:
+> 1. Phương án fixture gallery và ảnh hưởng cần phối hợp.
+> 2. Bộ ví dụ contract và test động cho phản hồi proposal.
+> 3. Câu hỏi gửi Vy.
+> 4. Bảng lựa chọn còn cần tôi chốt.
+>
+> Lượt này chỉ phân tích thiết kế; chưa sửa contract, mock, test hoặc màn.
