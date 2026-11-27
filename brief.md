@@ -921,3 +921,19 @@ Follow-up, after the assistant stopped to ask about the README endpoint table an
 > Kiểm tra thêm cách A1 đọc response. Thêm trường mới không đồng nghĩa giao diện đã hiển thị được lý do ngoài giờ. Chỉ đọc để xác nhận; nếu A1 chưa xử lý outsideHours, báo rõ phần Yến cần tích hợp, không tự sửa file của Yến.
 >
 > Thêm nguyên văn chỉ dẫn bổ sung này vào brief.md bằng commit mới, giữ nguyên prompt ban đầu. Sau đó tiếp tục thứ tự contract → mock → test, cập nhật AI-LOG sau cùng. Chạy các kiểm tra đã yêu cầu và npm run check trước mỗi commit.
+
+### 2026-11-27 — Vy — Review PR #16 (Admin package prices and the GS-1020 fixture)
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Review PR #16 của Yến (yen/admin-shared-data) về giá gói Admin, fixture GS-1020 của Linh và test liên quan. Kiểm tra kỹ thay đổi trong reminders.md; nếu đạt yêu cầu và CI xanh trên commit mới nhất thì merge vào main bằng merge commit.
+>
+> Đọc trước:
+> - AGENTS.md, brief.md, AI-LOG.md.
+> - Mô tả, toàn bộ diff, review và kết quả CI của PR #16.
+> - Các contract, mock, fixture và test liên quan đến giá gói Admin, GS-1020 và reminders.
+> - docs/api/reminders.md và code tạo, sắp xếp danh sách nhắc lịch.
+> - Cấu hình kiểm tra trong package.json và .github/workflows/ci.yml.
+> Chỉ sửa: Không sửa file trong lần review này. Phạm vi được phép là đọc, chạy kiểm tra, đăng kết quả review trên PR #16 và merge khi đủ điều kiện. Cuối báo cáo gửi bản nháp AI-LOG để mình ghi nhận.
+>
+> Nhánh: Review nhánh yen/admin-shared-data của PR #16, đối chiếu với main mới nhất. Không đụng vào thay đổi đang làm trên vy/payments-contracts. Có thể dùng worktree riêng để kiểm tra. Không push commit lên nhánh của Yến.
