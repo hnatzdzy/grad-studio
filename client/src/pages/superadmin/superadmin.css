@@ -115,7 +115,7 @@
   background: var(--sand);
   color: var(--brand-dark);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -192,7 +192,7 @@
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
