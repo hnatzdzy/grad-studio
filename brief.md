@@ -998,3 +998,17 @@ Tool: Claude Code (Claude Sonnet 5.5)
 > Ghi brief trước khi thực hiện, cập nhật AI-LOG đúng việc thực tế; giữ nguyên các sự kiện Rejected/Went wrong đã ghi. Chạy gate phù hợp cho thay đổi trong repo, không ghi kết quả chạy Figma thành kết quả kiểm thử ứng dụng.
 >
 > Dừng sau báo cáo đối chiếu để mình chốt các chỗ sửa. Chưa push hoặc merge PR #22 trong bước này.
+
+Follow-up, after the comparison report (Vy chose the fixes of group A and left group B for a separate pull request):
+
+> Cho làm tiếp trên vy/f11-superadmin, trong PR #22. Chốt phần sửa như sau:
+> 1. Đổi giãn chữ tiêu đề cột S1 và nhãn tiêu đề thẻ S2 sang 0.12em.
+> 2. Tăng chiều rộng tối đa dialog lên 560 px như Figma, nhưng vẫn co vừa màn 360 px. Chỉ áp dụng cho F11, không sửa .modal dùng chung hoặc token toàn dự án.
+> 3. Đổi thanh lưu S2 theo Figma: nằm sát đáy cửa sổ, trải ngang và chỉ có viền trên. Phải bảo đảm ô cuối, thông báo lỗi, nút và chân trang vẫn xem được đầy đủ. Không hard-code chiều cao 105/69 px từ ảnh đo vì thanh có thể đổi chiều cao khi chữ xuống dòng hoặc zoom. Nếu không thể đáp ứng trong phạm vi S2 thì báo mình trước khi mở rộng.
+> 4. Giữ cỡ chữ và viền ô nhập đang đáp ứng quy định hiện tại. Không thêm tính năng ngoài contract/PO. Không sao chép các lỗi hiển thị của bản Figma.
+> 5. Chưa sửa nhóm B. Giữ danh sách khác biệt để xử lý bằng PR riêng có trao đổi với Yến và Hằng; Figma vẫn là chuẩn đích, các khác biệt này chưa được giải quyết.
+> 6. Ghi chỉ dẫn bổ sung vào brief trước khi sửa. Sau đó kiểm lại 360/768/1280 px, dialog, thanh lưu, bàn phím/focus, mock mode và các gate. Chụp ảnh đối chiếu mới; báo rõ phần đã khớp và phần còn lệch. Chưa tự merge.
+> Với entry đối chiếu trong AI-LOG, dùng hai dòng sau và bổ sung bằng commit mới, không sửa lịch sử:
+>
+> - **Rejected:** None recorded for the comparison task.
+> - **Went wrong → caught by → told it:** Figma's dev server returned 403 on the first run because it was started from a short Windows path → caught in the captured screenshot → updated the script to resolve the full path before starting the server.
