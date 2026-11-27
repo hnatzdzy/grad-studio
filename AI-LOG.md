@@ -948,6 +948,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong / correction:** Screenshot inspection caught the last timeline tick wrapping. Kept the tick on one line. Nu flagged a headingless section around the accepted schedule; changed it to a plain container and repeated validation.
 - **Rejected / pending:** Retained the API's messages, resource IDs and supported routes. The published prototype has extra contact details, sample conversations and resource calendars. The booking form keeps the three manual account IDs approved by Yến pending Vy's resource mapping. Customer decisions were verified through fixtures. Yến's visual sign-off and Vy's review are pending.
 
+### 2026-11-27 — Yến — Align A1 serif numerals with the prototype
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--align-a1-serif-numerals-with-the-prototype), `81b0b4c`, including the resource heading screenshot.
+- **Changed:** `5513760` adds lining numerals and the lnum feature to A1 headings and milestone times in `client/src/pages/admin/conversations.css`, refreshes comparison images and adds three cropped heading screenshots under `screenshots/a1-figma/`.
+- **Compared / correction:** The exported Make theme explicitly enables lining numerals for font-display. The prior A1 comparison missed this setting. Yến's screenshot exposed the oldstyle numerals; copied the font feature into A1.
+- **Checks:** npm run check, production build and git diff --check passed. Edge on Vite preview with a fresh mock verified computed lining-nums and lnum on the resource heading, milestone times and booking title at 360/768/1280, with no horizontal overflow. Inspected the cropped 1280 heading. The first browser assertion expected the serialized feature value with an explicit 1; Edge omits the default value. Corrected the assertion and repeated it successfully.
+- **Rejected / pending:** None rejected. Yến's visual confirmation and Vy's PR #17 review are pending.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
