@@ -1,16 +1,70 @@
-/* F11: the Superadmin screens. Spacing from the scale only; mobile first. */
+/* F11: the Superadmin screens (S1 Admin accounts, S2 settings). Spacing from the scale
+   only; mobile first, wider screens change the layout at 48rem and 80rem. */
 
-.system-columns {
-  display: grid;
-  gap: var(--space-6);
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
-.system-columns > section {
+.page-head > div {
+  flex: 1 1 0;
+  min-width: min(100%, var(--form-max));
+}
+
+.page-head h1 {
+  margin-bottom: var(--space-2);
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand-dark);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   min-width: 0;
 }
 
-.account-list,
-.system-links {
+.identity p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.identity-name {
+  font-weight: 600;
+}
+
+.identity-email {
+  color: var(--muted);
+}
+
+/* The accounts: cards on a phone, a table from 48rem. */
+.account-table-wrap {
+  display: none;
+}
+
+.account-cards {
   display: grid;
   gap: var(--space-3);
   margin: 0;
@@ -18,9 +72,9 @@
   list-style: none;
 }
 
-.account-item {
+.account-card {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-3);
   min-width: 0;
   padding: var(--space-4);
   border: var(--border);
@@ -28,34 +82,136 @@
   background: var(--surface);
 }
 
-.account-item span {
-  overflow-wrap: anywhere;
+.account-card dl {
+  margin: 0;
 }
 
-.account-meta {
+.account-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.account-card dt {
   color: var(--muted);
 }
 
-.system-form {
-  max-width: var(--form-max);
+.account-card dd {
+  margin: 0;
 }
 
-.system-links p {
-  margin: var(--space-2) 0 0;
-  color: var(--muted);
-}
-
-.hours-group {
-  min-inline-size: 0;
-  margin: 0 0 var(--space-4);
-  padding: var(--space-3) var(--space-4) 0;
+.account-table {
+  width: 100%;
   border: var(--border);
   border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  text-align: left;
 }
 
-.hours-group legend {
-  padding-inline: var(--space-2);
+.account-table th {
+  padding: var(--space-3) var(--space-4);
+  background: var(--sand);
+  color: var(--brand-dark);
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.account-table th:first-child {
+  border-top-left-radius: var(--radius);
+}
+
+.account-table th:last-child {
+  border-top-right-radius: var(--radius);
+}
+
+.account-table td {
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border);
+  vertical-align: middle;
+}
+
+/* The dialog that creates an Admin. */
+.modal {
+  width: 100%;
+  max-width: min(var(--form-max), calc(100% - var(--space-5)));
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+}
+
+.modal::backdrop {
+  background: var(--overlay);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.modal-head h2 {
+  margin-bottom: var(--space-2);
+}
+
+.modal-description {
+  color: var(--muted);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* S2: two cards, and a bar to save or drop the changes. */
+.settings-grid {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.settings-card {
+  min-width: 0;
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card-label {
+  margin-bottom: var(--space-4);
+  color: var(--brand-dark);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hours-item {
+  min-inline-size: 0;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+}
+
+.hours-item legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.hours-note {
+  color: var(--muted);
+  font-weight: 400;
 }
 
 .hours-row {
@@ -64,15 +220,56 @@
   gap: var(--space-3);
 }
 
+.card-note {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+/* Sticks to the bottom of the screen while the form is long, and stops above the footer
+   when the end of the form is reached, so it never covers the footer. */
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.save-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.save-bar-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.save-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 @media (min-width: 48rem) {
-  .account-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .account-table-wrap {
+    display: block;
+  }
+
+  .account-cards {
+    display: none;
   }
 }
 
 @media (min-width: 80rem) {
-  .system-columns {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: start;
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

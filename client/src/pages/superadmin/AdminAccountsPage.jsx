@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createAdminAccount, listAdminAccounts } from '../../api/superadmin.js';
 import { useApi } from '../../api/useApi.js';
 import AsyncView from '../../components/AsyncView.jsx';
+import Avatar from '../../components/Avatar.jsx';
 import Field from '../../components/Field.jsx';
+import Modal from '../../components/Modal.jsx';
 import './superadmin.css';
 
 // S1, step G11. The list and the create form follow docs/api/admin.md: name 1 to 100
@@ -27,20 +29,77 @@ function validate({ name, email, password }) {
 }
 
 // The API sends ISO 8601 with +07:00, already in Vietnam time: read it as written.
-function formatCreatedAt(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso ?? '');
-  return match ? `${match[3]}/${match[2]}/${match[1]} ${match[4]}:${match[5]}` : '';
+function formatDate(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? '');
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : '';
 }
 
-export default function AdminAccountsPage() {
-  const { status, data, error, reload } = useApi(listAdminAccounts);
+function Identity({ account }) {
+  return (
+    <div className="identity">
+      <Avatar name={account.name} />
+      <div>
+        <p className="identity-name">{account.name}</p>
+        <p className="identity-email">{account.email}</p>
+      </div>
+    </div>
+  );
+}
+
+// A table from 768 px, a list of cards below it.
+function AccountList({ accounts }) {
+  return (
+    <>
+      <div className="account-table-wrap">
+        <table className="account-table">
+          <caption className="visually-hidden">Danh sách tài khoản Admin</caption>
+          <thead>
+            <tr>
+              <th scope="col">Họ tên và e-mail</th>
+              <th scope="col">Ngày tạo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {accounts.map((account) => (
+              <tr key={account.id}>
+                <td>
+                  <Identity account={account} />
+                </td>
+                <td>{formatDate(account.createdAt)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul className="account-cards" aria-label="Danh sách tài khoản Admin">
+        {accounts.map((account) => (
+          <li key={account.id} className="account-card">
+            <Identity account={account} />
+            <dl>
+              <div>
+                <dt>Ngày tạo</dt>
+                <dd>{formatDate(account.createdAt)}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function CreateAdminDialog({ returnFocus, onClose, onCreated }) {
   const [values, setValues] = useState(EMPTY);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState('');
-  const [created, setCreated] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const inputs = useRef({});
+
+  // The dialog opens with the cursor in the first field.
+  useEffect(() => {
+    inputs.current.name?.focus();
+  }, []);
 
   function focusFirstError(errors) {
     const first = FIELD_NAMES.find((name) => errors[name]);
@@ -60,7 +119,6 @@ export default function AdminAccountsPage() {
     if (sending) return;
     setSubmitted(true);
     setFormError('');
-    setCreated('');
     const errors = validate(values);
     setFieldErrors(errors);
     if (focusFirstError(errors)) return;
@@ -72,11 +130,7 @@ export default function AdminAccountsPage() {
         email: values.email.trim(),
         password: values.password,
       });
-      setValues(EMPTY);
-      setSubmitted(false);
-      setFieldErrors({});
-      setCreated(`Đã tạo tài khoản Admin ${account.name} (${account.email}).`);
-      reload();
+      onCreated(account);
     } catch (failure) {
       const fields = failure.fields ?? {};
       const mine = Object.fromEntries(
@@ -91,91 +145,130 @@ export default function AdminAccountsPage() {
         Object.keys(mine).length > 0 ? others.join(' ') : [failure.message, ...others].join(' '),
       );
       focusFirstError(mine);
-    } finally {
       setSending(false);
     }
   }
 
   return (
-    <>
-      <h1>Tài khoản Admin</h1>
-      <p>Xem danh sách Admin và tạo tài khoản mới. Tài khoản Admin không sửa hay xóa được.</p>
-      <div className="system-columns">
-        <section aria-labelledby="accounts-title">
-          <h2 id="accounts-title">Danh sách Admin</h2>
-          <AsyncView
-            status={status}
-            error={error}
-            onRetry={reload}
-            isEmpty={data?.accounts?.length === 0}
-            emptyMessage="Chưa có tài khoản Admin nào."
-            loadingMessage="Đang tải danh sách Admin…"
+    <Modal
+      title="Tạo Admin"
+      description="Admin đăng nhập ngay bằng e-mail và mật khẩu đặt ở đây."
+      busy={sending}
+      returnFocus={returnFocus}
+      onClose={onClose}
+    >
+      {formError && (
+        <p className="form-error" role="alert">
+          {formError}
+        </p>
+      )}
+      <form noValidate onSubmit={handleSubmit}>
+        <Field
+          id="account-name"
+          name="name"
+          label="Tên"
+          autoComplete="off"
+          value={values.name}
+          onChange={handleChange}
+          error={fieldErrors.name}
+          ref={(element) => {
+            inputs.current.name = element;
+          }}
+        />
+        <Field
+          id="account-email"
+          name="email"
+          type="email"
+          label="E-mail đăng nhập"
+          autoComplete="off"
+          value={values.email}
+          onChange={handleChange}
+          error={fieldErrors.email}
+          ref={(element) => {
+            inputs.current.email = element;
+          }}
+        />
+        <Field
+          id="account-password"
+          name="password"
+          type="password"
+          label="Mật khẩu"
+          hint="Từ 8 đến 100 ký tự."
+          autoComplete="new-password"
+          value={values.password}
+          onChange={handleChange}
+          error={fieldErrors.password}
+          ref={(element) => {
+            inputs.current.password = element;
+          }}
+        />
+        <div className="modal-actions">
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={sending}
+            onClick={onClose}
           >
-            <ul className="account-list">
-              {data?.accounts.map((account) => (
-                <li key={account.id} className="account-item">
-                  <strong>{account.name}</strong>
-                  <span>{account.email}</span>
-                  <span className="account-meta">Tạo lúc {formatCreatedAt(account.createdAt)}</span>
-                </li>
-              ))}
-            </ul>
-          </AsyncView>
-        </section>
-        <section aria-labelledby="create-title">
-          <h2 id="create-title">Tạo Admin mới</h2>
-          <div role="status">{created && <p className="form-success">{created}</p>}</div>
-          {formError && (
-            <p className="form-error" role="alert">
-              {formError}
-            </p>
-          )}
-          <form className="system-form" noValidate onSubmit={handleSubmit}>
-            <Field
-              id="account-name"
-              name="name"
-              label="Tên"
-              autoComplete="off"
-              value={values.name}
-              onChange={handleChange}
-              error={fieldErrors.name}
-              ref={(element) => {
-                inputs.current.name = element;
-              }}
-            />
-            <Field
-              id="account-email"
-              name="email"
-              type="email"
-              label="E-mail đăng nhập"
-              autoComplete="off"
-              value={values.email}
-              onChange={handleChange}
-              error={fieldErrors.email}
-              ref={(element) => {
-                inputs.current.email = element;
-              }}
-            />
-            <Field
-              id="account-password"
-              name="password"
-              type="password"
-              label="Mật khẩu"
-              hint="Từ 8 đến 100 ký tự."
-              autoComplete="new-password"
-              value={values.password}
-              onChange={handleChange}
-              error={fieldErrors.password}
-              ref={(element) => {
-                inputs.current.password = element;
-              }}
-            />
-            <button type="submit" className="button" disabled={sending}>
-              {sending ? 'Đang tạo…' : 'Tạo tài khoản Admin'}
-            </button>
-          </form>
-        </section>
+            Hủy
+          </button>
+          <button type="submit" className="button" disabled={sending}>
+            {sending ? 'Đang tạo…' : 'Tạo Admin'}
+          </button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+export default function AdminAccountsPage() {
+  const { status, data, error, reload } = useApi(listAdminAccounts);
+  const [creating, setCreating] = useState(false);
+  const [created, setCreated] = useState('');
+  const openButton = useRef(null);
+
+  function handleCreated(account) {
+    setCreating(false);
+    setCreated(`Đã tạo tài khoản Admin ${account.name} (${account.email}).`);
+    reload();
+  }
+
+  return (
+    <>
+      <div className="page-head">
+        <div>
+          <h1>Tài khoản Admin</h1>
+          <p>Superadmin tạo tài khoản quản lý studio; không xử lý booking.</p>
+        </div>
+        <button
+          ref={openButton}
+          type="button"
+          className="button"
+          onClick={() => {
+            setCreated('');
+            setCreating(true);
+          }}
+        >
+          Tạo Admin
+        </button>
       </div>
+      <div role="status">{created && <p className="form-success">{created}</p>}</div>
+      <AsyncView
+        status={status}
+        error={error}
+        onRetry={reload}
+        isEmpty={data?.accounts?.length === 0}
+        emptyMessage="Chưa có tài khoản Admin. Tạo Admin đầu tiên để studio bắt đầu nhận booking."
+        loadingMessage="Đang tải tài khoản Admin…"
+      >
+        <AccountList accounts={data?.accounts ?? []} />
+      </AsyncView>
+      {creating && (
+        <CreateAdminDialog
+          returnFocus={openButton}
+          onClose={() => setCreating(false)}
+          onCreated={handleCreated}
+        />
+      )}
     </>
   );
 }
