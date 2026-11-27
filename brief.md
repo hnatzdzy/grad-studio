@@ -874,3 +874,29 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Đây là chỉnh tiếp trên diff catalogue đang có, không triển khai thêm tính năng. Giữ nguyên mock, seed, test và client.
 >
 > Cập nhật entry AI-LOG của công việc catalogue cho khớp thay đổi và kết quả kiểm tra thực tế, không tạo entry trùng. Chạy npm run check và git diff --check, kiểm tra riêng file catalogue chưa được theo dõi. Cho tôi xem diff cuối để review. Tôi tự thực hiện các thao tác Git.
+
+### 2026-11-27 — Hằng — Implement the catalogue mock
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; base contract 0a19483.
+
+> Bạn triển khai mock catalogue theo docs/api/catalogue.md đã review, bản contract hiện ở commit 0a19483. Lượt này chỉ làm catalogue, chưa triển khai các resource khác hoặc màn React.
+>
+> Đầu tiên kiểm tra branch, HEAD, working tree và đọc lại AGENTS.md, contract catalogue, mock/server.mjs, mock/schedule.mjs cùng cấu trúc dữ liệu hiện tại. Dùng tiếp hang/customer-staff-contracts; giữ mọi thay đổi đang có, không tự stash/reset hoặc ghi đè. Prompt này đã có trong brief, không ghi trùng.
+>
+> Điểm cần kiểm tra trước khi code: Yến nhận sửa mock/data/studio.json, seed dùng chung, loader và test Admin. Catalogue phải dùng studio.json → packages làm nguồn gói duy nhất. Kiểm tra nguồn dữ liệu mà Yến đã bàn giao thực tế; nếu còn thiếu hai gói hoặc field/mảng catalogue, liệt kê phần thiếu để tôi gửi Yến xác nhận. Không tự sửa các JSON dùng chung, lấy code nhánh chưa merge vào workspace, hard-code một bảng giá thứ hai hoặc dùng fallback để che dữ liệu thiếu. Có thể làm phần handler độc lập, nhưng báo rõ phần bị chặn và không tuyên bố CI xanh khi seed chưa đủ.
+>
+> Phần triển khai:
+> 1. Tạo module mock/catalogue.mjs cho GET /api/catalogue và GET /api/catalogue/packages/{packageId}, tích hợp vào registry route hiện có. Dùng Node built-in modules, không thêm dependency. Không import server.mjs từ module resource.
+> 2. Trả đúng schema, thứ tự, đơn vị giá và dữ liệu trong contract. Tính fromPrice, serviceName, extras và reviews từ nguồn chung, không sửa seed hoặc trạng thái nghiệp vụ trong handler GET. Phân biệt đơn giá theo người với tổng giá proposal/booking; không sửa logic Admin/thanh toán ở lượt này.
+> 3. Hai endpoint public, không phụ thuộc token, kể cả Authorization không hợp lệ. ID không tồn tại trả đúng 404 và message catalogue, không dựa vào 404 chung của route chưa tồn tại.
+> 4. Dùng cơ chế normal/slow/error/empty hiện có. Empty trả bốn danh sách catalogue rỗng; chi tiết gói vẫn tồn tại với mọi danh sách bên trong rỗng. Error và delay theo quy tắc mock chung.
+> 5. Ảnh catalogue là JPEG thật chạy offline, public, có alt và root-relative URL ngoài /api. Kiểm tra asset hợp lệ sẵn có trong repo để dùng lại. Chọn một nơi lưu ảnh, giải thích cách URL hoạt động qua cả mock trực tiếp và Vite dev/preview, không nhân đôi bộ ảnh. Chỉ phục vụ thư mục ảnh catalogue cần thiết, không mở truy cập file tùy ý trên máy. Nếu cần đổi URL hoặc hành vi contract thì báo trước, không tự sửa contract cho khớp code. Không làm upload hay ảnh gallery có bảo vệ quyền ở lượt này.
+>
+> Giữ route cũ và các mode hoạt động. Không sửa test Admin, contract của đồng đội hoặc công cụ contract-check. Nếu chưa thống nhất quyền sửa dữ liệu/ảnh nền thì nêu phần phụ thuộc, không tự mở rộng phạm vi.
+>
+> Kiểm tra khi dữ liệu đủ:
+> - Chạy catalogue contract-check với --strict-values trên mock mới khởi động; chạy full contract-check trên một mock sạch khác để kiểm hồi quy. Không chạy lại suite trên mock đã bị suite trước thay đổi trạng thái.
+> - Kiểm public với token thiếu/sai, ID sai, giá theo người, fromPrice, chi tiết gói và bốn mode. Kiểm ảnh tải được, content-type và URL khi đi qua Vite. Thêm HTTP test phù hợp nếu cần để giữ các hành vi quan trọng; không chỉ kiểm 404 ở endpoint chưa có handler.
+> - Chạy test Admin hiện có, npm run check và git diff --check. Nếu sửa cấu hình client thì kiểm tra build tương ứng. Ghi đúng lệnh/kết quả; phân biệt chưa chạy, bị chặn bởi seed và lỗi triển khai.
+>
+> Cập nhật Changes của mock theo quy ước hiện có và thêm entry AI-LOG riêng cho lượt triển khai mock, đúng tool/model và bằng chứng thực tế. Không ghi trao đổi với trợ lý khác vào hồ sơ. Cuối lượt cho tôi xem diff, file đã sửa, phần cần phối hợp Yến/Vy, kiểm tra đã qua và phần còn thiếu. Tôi tự review và thực hiện các thao tác Git.
