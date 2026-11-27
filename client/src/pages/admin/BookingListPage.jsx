@@ -50,12 +50,19 @@ function PaymentPart({ booking, type, label, amount }) {
 }
 function bookingProgress(booking) {
   if (booking.status === 'Đã hủy') return '—';
+  const progress = booking.progress;
+  if (progress?.editing) return 'Đã chỉnh ' + progress.editing.done + '/' + progress.editing.total;
+  if (progress?.shootStatus === 'Đang làm') return 'Đang chụp';
+  if (progress?.shootStatus === 'Chưa bắt đầu') return 'Chưa chụp';
+  if (progress?.shootStatus === 'Hoàn thành') {
+    if (progress.previewsUploaded === false) return 'Chưa đăng ảnh xem trước';
+    if (progress.editStatus === 'Đang làm') return 'Đang chỉnh ảnh';
+    if (progress.editStatus === 'Hoàn thành') return 'Đã chỉnh ảnh';
+    return 'Đã chụp';
+  }
   if (booking.status === 'Hoàn thành') return 'Đã hoàn tất và bàn giao ảnh';
-  if (booking.status === 'Chờ cọc 30%') return 'Chờ xác nhận lịch chụp';
-  const shoot = shootOf(booking);
-  if (!shoot) return 'Chưa có lịch chụp';
-  if (Date.parse(shoot.start) > Date.now()) return 'Chưa đến giờ chụp';
-  return 'Đã qua giờ chụp, chờ cập nhật tiến độ';
+  if (booking.status === 'Chờ cọc 30%') return 'Chưa chụp';
+  return 'Tiến độ đang chờ cập nhật';
 }
 function BookingRow({ booking }) {
   const shoot = shootOf(booking);
@@ -79,6 +86,25 @@ function BookingRow({ booking }) {
               {item.label} {item.start.slice(11, 16)}–{item.end.slice(11, 16)}
             </small>
           ))}
+        </div>
+        <div className="a2-resources">
+          {booking.items.map((item, index) => {
+            const names = (type) =>
+              item.resources
+                .filter((id) => id.startsWith(type + ':'))
+                .map((id) => booking.resourceDetails?.find((resource) => resource.id === id)?.name)
+                .filter(Boolean);
+            const staff = names('staff');
+            const rooms = names('room');
+            return (
+              <div key={index}>
+                <span>
+                  {item.label}: {staff.length ? staff.join(', ') : 'Chờ cập nhật phân công'}
+                </span>
+                {rooms.length > 0 && <small>{rooms.join(', ')}</small>}
+              </div>
+            );
+          })}
         </div>
         <div>
           <PaymentPart booking={booking} type="deposit" label="Cọc" amount={booking.deposit} />
