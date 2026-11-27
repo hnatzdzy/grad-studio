@@ -964,6 +964,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** npm run check before each commit. Admin tests 10/10, including 1 and 100, invalid/missing counts, fixed-price rejection of headcount, 350000 × 30 = 10500000 on the proposal and booking, deposit 3150000 and remaining 7350000, preserving that accepted total after a catalogue price change, fixed Premium 1800000, and atomic rejection of incomplete pricing. Fresh-mock contract-check 58/58 with the existing four reminder value notes caused by GS-1020 sorting before GS-1024. git diff against origin/yen/admin-shared-data shows no seed changes. A temporary checker invocation referenced an unavailable helper; replaced it with an explicit fresh-mock invocation and obtained the result above.
 - **Rejected / pending:** Hằng owns the shared seed update. No runtime fallback to unitPrice. Premium's old fixed-price seed still works; the legacy class record cannot produce a valid proposal until Hằng supplies price/pricing. Full integration with Hằng’s services, extras, reviews, metadata and catalogue image URLs is pending. The class booking test simulates the customer decision in shared data while testing the real proposal/booking handlers. Recheck catalogue endpoints and the end-to-end customer/Admin flow after combining Hằng's seed. Changes are local only; PR #16 and origin are unchanged for Yến's diff review.
 
+### 2026-11-27 — Yến — Add stable staff job IDs
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data`, local worktree D:/Temp/gs-shared.
+- **Request:** [Official prompt](brief.md#2026-11-27--yến--add-stable-staff-job-ids), `e9aa045`, gated and committed before the code change.
+- **Compared:** Read AGENTS.md and the Job IDs section of Hằng’s committed staff-jobs.md at origin/hang/customer-staff-contracts `7428882`. Started at `c2be072`, after the earlier jobId change had been reverted. Kept that history and used the current code as the baseline.
+- **Changed:** `b90a637` adds `jobId: job-<booking code>-<type>` at assignJobs in mock/bookings-admin.mjs, shared by seeded hydration and confirmation. `fb8f8d2` adds Admin test assertions for separate makeup/shoot/edit IDs, preservation after rescheduling and cancellation, and unique IDs across two fresh loader processes. Tests also check the historical CV/Premium package names and prices.
+- **Checks:** npm run check before each commit, node --test mock/test/admin-workflow.test.mjs (11/11), fresh-mock contract-check (58/58, 21/21 endpoint coverage), git diff --check. The checker retains the four existing reminder value notes because GS-1020 precedes GS-1024. The first format check flagged the edited file; ran Prettier and repeated the gate successfully. Production code diff from c2be072 is one added field.
+- **Rejected / pending:** None rejected. Hằng’s staff endpoint integration and Yến’s diff review remain pending. Admin publicBooking continues to omit jobs as its contract specifies. All commits remain local for approval before push or a PR #16 update.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
