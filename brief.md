@@ -1430,3 +1430,25 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
 > Kiểm giúp tôi ít nhất hai ca: gói kỷ yếu **350.000đ/người × 30 người = 10.500.000đ** trên cả đề xuất và booking; gói Premium giá cố định **1.800.000đ** vẫn giữ đúng giá. Nếu Hằng chưa gửi seed mới, có thể kiểm phần tính giá bằng dữ liệu test riêng theo schema đã chốt. Báo rõ phần nào đã chạy và phần nào còn chờ test tích hợp với seed thật của Hằng.
 >
 > Xong thì gửi tôi tên nhánh, danh sách file đã sửa, kết quả test và việc hai bên cần thử lại khi ghép seed. **Dừng để tôi xem diff trước khi push hoặc cập nhật PR.**
+
+
+### 2026-11-27 — Hằng — Review the stable job ID handoff before integration
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; follows merge `0ca5392`. Remote verification was unavailable during preparation; the local source was `bbd5445`.
+
+> Đối chiếu bản bàn giao jobId của Yến để chuẩn bị tích hợp tiếp vào hang/customer-staff-contracts. Loader/GS-1020 và Admin pricing/price đã merge tại 0ca5392; không làm lại phần đó.
+>
+> Kiểm tra branch, HEAD, working tree và trạng thái merge trước. Fetch và kiểm SHA thật của origin/yen/admin-shared-data; nếu không kết nối được thì báo rõ chỉ xác minh bản local. Ref local lúc chuẩn bị prompt là bbd544544cc8efb33f3ff5415fe3889c4cdc6962, sau 2578572; không mặc định đó là tip remote mới nhất.
+>
+> Tôi đã nhận xác nhận của Yến: dùng field jobId cho cả loader và việc của booking mới xác nhận; Yến báo 11/11 test Admin qua. Các commit đã thấy: e9aa045 ghi prompt, b90a637 thêm jobId, fb8f8d2 kiểm thử, 2578572 ghi kết quả, bbd5445 ghi hồ sơ push/review. Đọc code và diff thật từ c2be072 và từ merge-base hiện tại, không chỉ dựa vào báo cáo.
+>
+> Lượt này chỉ đọc, kiểm tra và chuẩn bị phương án:
+> 1. Xác nhận jobId dạng `job-<code>-<type>` được gán cho việc seed và booking mới qua cùng luồng, giữ nguyên sau đổi lịch/hủy; không đổi snapshot gói/giá. Phân biệt assertion có trong test với hành vi đã tự chạy.
+> 2. Liệt kê chính xác commit/file mới cần tích hợp so với 0ca5392. Ref local từng chỉ thay bốn file: mock/bookings-admin.mjs, mock/test/admin-workflow.test.mjs, brief.md, AI-LOG.md. Nếu nguồn mới mở rộng phạm vi thì nêu rõ, chưa tự lấy thêm.
+> 3. Đối chiếu test loader qua process mới, xác nhận booking bằng cọc, xác nhận từ khoản cọc giữ lại, đổi lịch và hủy: test nào kiểm jobId, test nào chỉ đi qua code đó; không báo độ bao phủ lớn hơn assertion thực tế.
+> 4. Xác định file có nguy cơ xung đột khi merge tiếp, đặc biệt brief và AI-LOG. Đề xuất giữ hồ sơ hai phía và prompt này; giữ metadata catalogue, GS-1020, payment và các contract hiện có.
+> 5. Đề xuất SHA nguồn cố định và lệnh merge --no-ff --no-commit để tôi tự chạy sau review. Đưa danh sách kiểm tra trên bản tích hợp: npm run check, npm test, git diff --check cho staged/unstaged, loader jobId ổn định và kiểm hồi quy phù hợp. Không coi kết quả 22/22 cũ hay 11/11 Yến báo là kết quả bản tích hợp mới.
+>
+> Xác nhận editedPhotos là thiết kế đã chốt, không còn chờ chọn field: Yến sẽ snapshot proposal.editedPhotos lúc gửi đề xuất và chép đúng proposal khách đã đồng ý sang booking.editedPhotos; seed lịch sử bổ sung và loader đọc lại, GS-1020 là 10. Theo lời Yến lúc trả lời thì phần này chưa code. Kiểm nguồn mới nhất có thay đổi thêm không; chưa triển khai hoặc sửa contract gallery trong lượt này, không fallback catalogue để che thiếu snapshot.
+>
+> Trả lời gọn: SHA local/remote và phần chưa xác minh; bảng diff/commit; kết quả kiểm tra thực sự; xung đột dự kiến; lệnh Git và kiểm tra sau tích hợp để tôi review. Chưa merge, cherry-pick, stage, commit, sửa file hoặc cập nhật hồ sơ. Không tự nhắn đồng đội.
