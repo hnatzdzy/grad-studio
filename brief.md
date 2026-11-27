@@ -698,3 +698,15 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 > Mở PR và merge cái file readme trong design vô main trước đi, để mọi người đọc làm cho dễ
 
 > nhớ ghi brief
+
+### 2026-11-27 — Yến — Supply names and progress to the Admin booking list
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-booking-display`
+
+> - Khi có booking trong cùng nhóm ngày, việc nhóm lại giao diện bị rời rạc ra (ảnh 1). Xem ảnh 3 là prototype để làm lại cho đúng, xem code xem cách nhóm (nhưng k cần cái thanh nâu đầu item như prototype)
+> - Đang lỗi hiển thị dữ liệu lên, đang hiện staff:tuan, pay-demo-completed,... tùm lùm hết
+> - Ở dưới thẻ trạng thái của từng item booking, phải hiện rõ subtitle trạng thái chi tiết như prototype (Đã chụp, Chưa chụp, Đã chỉnh,...), xem ảnh 2 3
+
+> Mở phần contract/mock riêng để bổ sung tên và tiến độ, rồi nối A2
+
+The last line is Yến’s answer to the session question about authorizing a separate contract/mock task.
