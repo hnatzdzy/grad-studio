@@ -3,7 +3,6 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { data } from '../schedule.mjs';
 import { catalogueBody, packageAnswer } from '../catalogue.mjs';
 
 // A studio.json shape for the builder tests only. The mock never loads it: the mock
@@ -251,51 +250,38 @@ test('error mode answers 500 on both catalogue endpoints', async (t) => {
   }
 });
 
-// These need the catalogue fields in mock/data/studio.json (Yến's handoff). Until then
-// node:test reports them as TODO, and they still run, so the output shows what fails.
-const seedReady = Array.isArray(data.studio?.services)
-  ? false
-  : 'waiting for the shared catalogue seed in studio.json';
+// These read the real catalogue seed in mock/data/studio.json.
+test('the mock answers the catalogue publicly, with the agreed prices', async (t) => {
+  const base = await startMock(t);
+  for (const h of headers) {
+    const response = await fetch(base + '/api/catalogue', { headers: h });
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    const byId = Object.fromEntries(body.packages.map((p) => [p.packageId, p]));
+    assert.deepEqual(
+      ['pkg-ky-yeu', 'pkg-tot-nghiep-premium', 'pkg-chan-dung-cv'].map((id) => [
+        byId[id]?.pricing,
+        byId[id]?.price,
+        byId[id]?.durationMinutes,
+        byId[id]?.editedPhotos,
+      ]),
+      [
+        ['perPerson', 350000, 240, 60],
+        ['fixed', 1800000, 120, 30],
+        ['fixed', 690000, 60, 10],
+      ],
+    );
+    assert.deepEqual(byId['pkg-ky-yeu'].headcountLimits, { min: 1, max: 100 });
+    assert.deepEqual(body.services[0].fromPrice, { amount: 350000, pricing: 'perPerson' });
+  }
+});
 
-test(
-  'the mock answers the catalogue publicly, with the agreed prices',
-  { todo: seedReady },
-  async (t) => {
-    const base = await startMock(t);
-    for (const h of headers) {
-      const response = await fetch(base + '/api/catalogue', { headers: h });
-      assert.equal(response.status, 200);
-      const body = await response.json();
-      const byId = Object.fromEntries(body.packages.map((p) => [p.packageId, p]));
-      assert.deepEqual(
-        ['pkg-ky-yeu', 'pkg-tot-nghiep-premium', 'pkg-chan-dung-cv'].map((id) => [
-          byId[id]?.pricing,
-          byId[id]?.price,
-          byId[id]?.durationMinutes,
-          byId[id]?.editedPhotos,
-        ]),
-        [
-          ['perPerson', 350000, 240, 60],
-          ['fixed', 1800000, 120, 30],
-          ['fixed', 690000, 60, 10],
-        ],
-      );
-      assert.deepEqual(byId['pkg-ky-yeu'].headcountLimits, { min: 1, max: 100 });
-      assert.deepEqual(body.services[0].fromPrice, { amount: 350000, pricing: 'perPerson' });
-    }
-  },
-);
-
-test(
-  'empty mode empties the four lists and the lists inside a package',
-  { todo: seedReady },
-  async (t) => {
-    const base = await startMock(t, 'empty');
-    const all = await (await fetch(base + '/api/catalogue')).json();
-    assert.deepEqual(all, { services: [], packages: [], extras: [], reviews: [] });
-    const one = await (await fetch(base + '/api/catalogue/packages/pkg-chan-dung-cv')).json();
-    assert.equal(one.package.packageId, 'pkg-chan-dung-cv');
-    for (const key of ['highlights', 'extras', 'samples', 'reviews'])
-      assert.deepEqual(one.package[key], []);
-  },
-);
+test('empty mode empties the four lists and the lists inside a package', async (t) => {
+  const base = await startMock(t, 'empty');
+  const all = await (await fetch(base + '/api/catalogue')).json();
+  assert.deepEqual(all, { services: [], packages: [], extras: [], reviews: [] });
+  const one = await (await fetch(base + '/api/catalogue/packages/pkg-chan-dung-cv')).json();
+  assert.equal(one.package.packageId, 'pkg-chan-dung-cv');
+  for (const key of ['highlights', 'extras', 'samples', 'reviews'])
+    assert.deepEqual(one.package[key], []);
+});
