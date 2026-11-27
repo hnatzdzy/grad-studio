@@ -150,73 +150,75 @@ function CreateAdminDialog({ returnFocus, onClose, onCreated }) {
   }
 
   return (
-    <Modal
-      title="Tạo Admin"
-      description="Admin đăng nhập ngay bằng e-mail và mật khẩu đặt ở đây."
-      busy={sending}
-      returnFocus={returnFocus}
-      onClose={onClose}
-    >
-      {formError && (
-        <p className="form-error" role="alert">
-          {formError}
-        </p>
-      )}
-      <form noValidate onSubmit={handleSubmit}>
-        <Field
-          id="account-name"
-          name="name"
-          label="Tên"
-          autoComplete="off"
-          value={values.name}
-          onChange={handleChange}
-          error={fieldErrors.name}
-          ref={(element) => {
-            inputs.current.name = element;
-          }}
-        />
-        <Field
-          id="account-email"
-          name="email"
-          type="email"
-          label="E-mail đăng nhập"
-          autoComplete="off"
-          value={values.email}
-          onChange={handleChange}
-          error={fieldErrors.email}
-          ref={(element) => {
-            inputs.current.email = element;
-          }}
-        />
-        <Field
-          id="account-password"
-          name="password"
-          type="password"
-          label="Mật khẩu"
-          hint="Từ 8 đến 100 ký tự."
-          autoComplete="new-password"
-          value={values.password}
-          onChange={handleChange}
-          error={fieldErrors.password}
-          ref={(element) => {
-            inputs.current.password = element;
-          }}
-        />
-        <div className="modal-actions">
-          <button
-            type="button"
-            className="button button-secondary"
-            disabled={sending}
-            onClick={onClose}
-          >
-            Hủy
-          </button>
-          <button type="submit" className="button" disabled={sending}>
-            {sending ? 'Đang tạo…' : 'Tạo Admin'}
-          </button>
-        </div>
-      </form>
-    </Modal>
+    <div className="admin-dialog">
+      <Modal
+        title="Tạo Admin"
+        description="Admin đăng nhập ngay bằng e-mail và mật khẩu đặt ở đây."
+        busy={sending}
+        returnFocus={returnFocus}
+        onClose={onClose}
+      >
+        {formError && (
+          <p className="form-error" role="alert">
+            {formError}
+          </p>
+        )}
+        <form noValidate onSubmit={handleSubmit}>
+          <Field
+            id="account-name"
+            name="name"
+            label="Tên"
+            autoComplete="off"
+            value={values.name}
+            onChange={handleChange}
+            error={fieldErrors.name}
+            ref={(element) => {
+              inputs.current.name = element;
+            }}
+          />
+          <Field
+            id="account-email"
+            name="email"
+            type="email"
+            label="E-mail đăng nhập"
+            autoComplete="off"
+            value={values.email}
+            onChange={handleChange}
+            error={fieldErrors.email}
+            ref={(element) => {
+              inputs.current.email = element;
+            }}
+          />
+          <Field
+            id="account-password"
+            name="password"
+            type="password"
+            label="Mật khẩu"
+            hint="Từ 8 đến 100 ký tự."
+            autoComplete="new-password"
+            value={values.password}
+            onChange={handleChange}
+            error={fieldErrors.password}
+            ref={(element) => {
+              inputs.current.password = element;
+            }}
+          />
+          <div className="modal-actions">
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={sending}
+              onClick={onClose}
+            >
+              Hủy
+            </button>
+            <button type="submit" className="button" disabled={sending}>
+              {sending ? 'Đang tạo…' : 'Tạo Admin'}
+            </button>
+          </div>
+        </form>
+      </Modal>
+    </div>
   );
 }
 

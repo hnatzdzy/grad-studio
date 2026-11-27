@@ -145,6 +145,12 @@
   box-shadow: var(--shadow-pop);
 }
 
+/* The Tạo Admin dialog is as wide as in Figma (560 px) but never wider than the screen
+   less a margin, so it fits at 360 px. Only this dialog: the shared .modal keeps its width. */
+.admin-dialog .modal {
+  max-width: min(35rem, calc(100% - var(--space-5)));
+}
+
 .modal::backdrop {
   background: var(--overlay);
 }
