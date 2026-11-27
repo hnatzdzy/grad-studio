@@ -1,10 +1,9 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
 import AdminAccountsPage from './pages/superadmin/AdminAccountsPage.jsx';
 import SettingsPage from './pages/superadmin/SettingsPage.jsx';
-import SystemHome from './pages/superadmin/SystemHome.jsx';
 import Layout from './components/Layout.jsx';
 import RoleHome from './components/RoleHome.jsx';
 import PublicHome from './pages/public/PublicHome.jsx';
@@ -51,14 +50,7 @@ export default function App() {
                 </RequireRole>
               }
             />
-            <Route
-              path="he-thong"
-              element={
-                <RequireRole roles={['superadmin']}>
-                  <SystemHome />
-                </RequireRole>
-              }
-            />
+            <Route path="he-thong" element={<Navigate to="/he-thong/tai-khoan" replace />} />
             <Route
               path="he-thong/tai-khoan"
               element={

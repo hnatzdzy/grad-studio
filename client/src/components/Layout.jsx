@@ -24,11 +24,14 @@ export default function Layout() {
           <nav aria-label="Điều hướng chính">
             <ul className="nav-list">
               {signedIn ? (
-                <li>
-                  <NavLink end to={ROLE_HOME[user.role]}>
-                    {ROLE_HOME_LABEL[user.role]}
-                  </NavLink>
-                </li>
+                // The Superadmin has no separate home: the two screens below are the menu.
+                user.role !== 'superadmin' && (
+                  <li>
+                    <NavLink end to={ROLE_HOME[user.role]}>
+                      {ROLE_HOME_LABEL[user.role]}
+                    </NavLink>
+                  </li>
+                )
               ) : (
                 <>
                   <li>

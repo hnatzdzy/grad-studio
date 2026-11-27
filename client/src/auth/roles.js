@@ -3,7 +3,7 @@ export const ROLE_HOME = {
   customer: '/khach-hang',
   admin: '/quan-tri',
   staff: '/nhan-vien',
-  superadmin: '/he-thong',
+  superadmin: '/he-thong/tai-khoan',
 };
 
 export const ROLE_HOME_LABEL = {
