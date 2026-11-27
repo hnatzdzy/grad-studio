@@ -965,6 +965,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong / correction:** The first mobile check found the extra account avatar made the header too wide. Hid the Studio chip at mobile widths and reran the checks. Screenshot inspection caught search icon/text overlap from CSS specificity; increased the input rule's specificity and asserted 48 px left padding.
 - **Rejected / pending:** No fabricated notification counts or data. The Admin notification API is absent, so the bell states that data is awaiting connection. Current booking responses lack createdAt; sorting offers shoot date or actual booking code. Header links cover implemented routes. A3 integration and Yến's review remain pending. This A2 branch stays local with no PR.
 
+### 2026-11-27 — Yến — Correct search spacing and account popovers
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a2-danh-sach-booking`.
+- **Request:** [Search/footer/popover correction](brief.md#2026-11-27--yến--correct-search-spacing-and-account-popovers), `c49019b`; [role typography](brief.md#2026-11-27--yến--differentiate-the-account-role-typography), `2ecb428`.
+- **Changed:** Search icon and input now occupy separate flex items, preventing overlap independently of input padding. Footer's home navigation link removed. Shared account trigger has hover/open feedback. Popup shows the name at 16 px/600 and role at 14 px/400 inline, with logout aligned to the same inset. Shared header closes other menus on pointer interaction, uses exclusive named details for keyboard interaction, and dismisses on outside pointer or Escape. Saved new screenshots/a2/account-*.png and refreshed the list, empty and select images.
+- **Checks:** Production build, npm run check and Nu validation (three rendered list pages, zero messages). Edge at 360/768/1280 asserted separate icon/input rectangles, role typography, exclusive bell/account menus, outside dismissal, absent footer navigation, sorting, row routing, four API modes and payment labels. Inspected the desktop account/search capture.
+- **Went wrong / correction:** An outside-click test targeted the page title covered by the open popup on mobile. Changed the test target to the visible result count, then reran successfully.
+- **Rejected / pending:** None rejected. Yến's review remains pending and A2 has no PR. Shared changes also follow on A1.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
