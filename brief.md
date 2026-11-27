@@ -1005,3 +1005,24 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Phạm vi sửa: các JSON seed bàn giao thật sự cần tích hợp, metadata catalogue trong studio.json, bỏ todo trong test catalogue, Changes của mock và entry AI-LOG riêng cho tích hợp seed. Không đổi contract, không sửa handler để dung thứ seed sai, không sửa code/test Admin, payments, client hoặc công cụ contract-check. Nếu phát hiện cần mở rộng phạm vi, trình bày vấn đề trước, chưa tự sửa phần đó.
 >
 > Cuối lượt cho tôi xem SHA seed nguồn, danh sách JSON đã tích hợp, diff metadata riêng với dữ liệu nghiệp vụ giữ nguyên, kết quả test/contract-check thật, phần còn chờ Yến và phạm vi file để tôi chia commit. Không tự mở PR hoặc nhắn Yến; tôi review và thực hiện các thao tác Git.
+
+### 2026-11-27 — Hằng — Plan integration of the Admin loader and historical booking
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution.
+
+> Catalogue seed và test đã commit tại 0ccde29 và c59c402. Bây giờ đối chiếu bàn giao loader/GS-1020 của Yến để chuẩn bị tích hợp đầy đủ, không làm lại metadata catalogue.
+>
+> Yến báo loader/seed ở 77eef65, test ở 17348ea trên yen/admin-shared-data và cho phép dùng phần đó để làm tiếp preview/selection. Tôi vẫn làm trên hang/customer-staff-contracts, không chuyển sang nhánh mới. Yến còn nhận sửa Admin từ unitPrice sang pricing/price. Lượt này chưa triển khai preview/selection hay các handler customer/staff.
+>
+> Kiểm tra branch, HEAD, working tree; fetch và đọc nhánh bàn giao mới nhất, ghi rõ SHA local/remote. Không coi SHA cũ là mới nhất khi chưa xác minh. Không stash/reset, merge, cherry-pick hay ghi đè seed/code. Tôi tự thực hiện các thao tác Git sau khi review phương án; prompt đã có trong brief, không ghi trùng.
+>
+> Đối chiếu merge-base, các commit Yến và nhánh Hằng, trả lời cụ thể:
+> 1. Những commit cần lấy cho loader jobStatuses/reminder, job ID, GS-1020/conv-linh-1020/pay-9005, test Admin và contract liên quan; phụ thuộc nào nằm ở commit cha. Phân biệt phần đã có trên nhánh Hằng với phần chưa có.
+> 2. Nhánh Yến mới nhất đã đổi propose sang pricing === 'perPerson' và price × headcount chưa? Đọc code thật và test, không chỉ commit message. Nếu chưa có, nêu đúng điểm đang chờ Yến; không tự sửa phần Admin hoặc thêm unitPrice vào seed để dung hòa.
+> 3. Nếu merge nhánh Yến vào nhánh Hằng thì file nào xung đột và cách giữ metadata catalogue, assertion catalogue không còn todo, packageId trong hội thoại, snapshot cũ, các booking/payment/assignments của Yến. Không giải quyết xung đột bằng việc lấy toàn bộ một phía.
+> 4. Test 17348ea có giả định unitPrice, tên gói, danh sách/nhắc lịch hoặc số lượng cố định nào cần đối chiếu với catalogue mới? Giữ ý nghĩa nghiệp vụ, không tự sửa assertion để xanh. Kiểm tra đặc biệt GS-1020 chỉ makeup/shoot Hoàn thành, edit Chưa bắt đầu, nhắc Đã gửi đúng mốc và pay-9005 có expiresAt.
+> 5. Những ví dụ contract sẽ bị GS-1020 ảnh hưởng: reminders của Vy, danh sách customer conversations và staff jobs của Hằng. Liệt kê cụ thể file/ví dụ; chưa tự sửa contract hay seed trong lượt này. Không để snapshot lịch sử bị đổi tên/giá theo catalogue hiện tại.
+>
+> Nếu cần kiểm thử phương án, dùng bản sao hoặc worktree tạm tách biệt có ghi rõ patch đang thử; không thay working tree chính. Phân biệt kết quả bản thử với nhánh thật, giữ nguyên công cụ của thầy và dọn tiến trình/tài nguyên tạm do bạn tạo. Không kết luận catalogue hay full suite xanh chỉ dựa vào code inspection.
+>
+> Lượt này chỉ đọc và lập phương án tích hợp, không sửa file dự án, không cập nhật brief/AI-LOG, không thực hiện merge hay commit. Trả lời gọn: SHA nguồn; bảng commit/file cần tích hợp và phụ thuộc; điểm đang chờ Yến; cách kiểm tra sau tích hợp; đề xuất bước Git để tôi review. Nếu chưa có commit sửa pricing/price, soạn một câu hỏi ngắn để tôi tự gửi Yến.
