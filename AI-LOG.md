@@ -911,6 +911,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** nothing went wrong in this turn.
 - **Checks:** `npm run check` before the brief commit (passed); `gh pr view 9` after the edit (the new lines are in the description; head `a0282b1`, open, not a draft); the app's PR status for `a0282b1`: 2 checks passing, 0 failing, mergeable. Vy's review and merge are pending.
 
+### 2026-11-27 — Vy — Payment deadline, retained deposit and cancelled-booking result
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "Việc cần làm: cập nhật payments.md và mock theo quyết định PO 19, 20 và chỗ Yến đã thêm vào mock. …" (brief.md § PA#3 task prompts, 2026-11-27; committed before the work). The prompt is the text the assistant proposed; Vy sent it unchanged. Before it, `origin/main` with Yến's admin mock and A1 screen was merged into this branch (merge commit 9224382).
+- **Changed:** `docs/api/payments.md` · commit ebf3e29 (`expiresAt`, 15 minutes after `createdAt`; a payment still `Chờ thanh toán` at that time counts as `Thất bại` and refuses an outcome with 409; no change or cancel by the Admin while a payment is live; the deposit taken when the slot was lost is kept, and a second deposit is refused with 409 "Booking đã nhận tiền cọc. Không cần thanh toán lại."; a late success on a cancelled booking is recorded `Đã thanh toán` and the booking stays `Đã hủy`; `expiresAt` in the four payment examples; a line in `## Changes`); `mock/server.mjs` · commit 6ddfe33 (each new payment gets `expiresAt`, read by Yến's Admin lock in `mock/bookings-admin.mjs`; the expired and the cancelled-booking results); `brief.md` · commit 15993ad
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing
+- **Checks:** assistant ran the teacher's `contract-check` on a fresh mock, plain and with `--strict-values` (58 of 58 both times); `node --test mock/test/admin-workflow.test.mjs` (5 of 5); a temporary script on the real mock (`expiresAt` is exactly 15 minutes after `createdAt`, the Admin's cancel is refused with the unlock time while the payment is live, the booking's payment history shows `expiresAt`); the same script on two temporary copies of the mock outside the repo, one with a 3-second limit (the payment turns `Thất bại` with `settledAt` equal to `expiresAt`, a late outcome gets the expiry message, the booking does not change, a new payment books the slot) and one with the Admin's lock switched off to reach the cancelled-booking case (409 with the refund message and details, the money recorded, the booking still `Đã hủy`, a repeat changes nothing); `npm run check` (pass) before each commit. Vy has not tried it by hand.
+- **Not checked yet:** Yến's sample payments have no `expiresAt`: the GS-1022 example in `bookings-admin.md` (`pay-9001`, `pay-9002`) and `mock/data/studio.json`; contract-check still passes because both lack it, but they no longer match `payments.md`. Yến was to be told rather than her files changed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
