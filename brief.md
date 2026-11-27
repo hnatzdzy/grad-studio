@@ -698,3 +698,32 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 > Mở PR và merge cái file readme trong design vô main trước đi, để mọi người đọc làm cho dễ
 
 > nhớ ghi brief
+
+### 2026-11-27 — Yến — Align Admin fixtures and shared package fields
+
+Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/admin-shared-data`
+
+> Tôi cập nhật một việc cần xử lý trước khi tiếp tục màn React. Sau đợt merge vừa rồi, Vy mở issue #15 giao cho tôi đồng bộ `expiresAt`. Hằng cũng đang viết contract phía khách và nhân viên, cần tôi xác nhận vài chỗ dùng chung với Admin. Bạn đọc `main` mới nhất, issue #15, `payments.md` và các contract, fixture, loader, test liên quan để giúp tôi trả lời hai bạn và sửa đúng phần của Yến.
+>
+>
+>
+> **Trước hết kiểm tra nhánh.** Nếu đang làm A1, giữ nguyên công việc trên nhánh đó. Tách thay đổi API sang nhánh riêng từ `main` mới nhất. Đây là lượt làm chính thức: ghi nguyên văn prompt vào `brief.md` trước khi sửa, cập nhật `AI-LOG.md` theo rule hiện tại và commit thay đổi contract trước mock.
+>
+>
+>
+> **Việc của Vy — issue #15.** Kiểm tra thay đổi `payments.md` mà Vy nhắc đã vào `main` chưa. Nếu đã merge, bổ sung `expiresAt = createdAt + 15 phút` cho `pay-9001`, `pay-9002` trong ví dụ `GET /api/admin/bookings/GS-1022` và cho các khoản mẫu trong `mock/data/studio.json`. Với GS-1021, xem có thể dùng trực tiếp `expiresAt` thay `fixtureDeadlines` ở đâu, rồi thử lại hai trường hợp đổi giờ/hủy khi khoản thanh toán còn hạn và khi đã hết hạn. Kiểm tra trực tiếp giá trị timestamp; issue này có thể tồn tại ngay cả khi `contract-check` đang xanh. Mở PR riêng cho phần này, ghi `Closes #15` và để Vy merge. Nếu thay đổi của Vy chưa vào `main`, báo đúng phụ thuộc rồi tiếp tục phần rà soát cho Hằng.
+>
+>
+>
+> **Việc của Hằng — kiểm tra và trả lời đủ bốn điểm sau:**
+>
+> 1. **Catalogue dùng chung.** Tôi đồng ý Admin và khách đọc cùng nguồn dữ liệu gói, giá. Hằng chốt tiền tố `pkg-`, `svc-`; gói Premium là `pkg-tot-nghiep-premium`. Gói Chân dung CV giá 690.000đ, 60 phút, 10 ảnh chỉnh. Xem Admin hiện đọc gói ở đâu và chỉ ra chỗ cần nối với catalogue của Hằng. Nếu đường dẫn file chung chưa chốt, ghi rõ để hai bên thống nhất khi làm mock.
+> 2. **Số người và giá.** Với gói kỷ yếu 350.000đ/người, khách nhập `headcount`, Admin xác nhận lại khi đề xuất; giá do máy chủ tính bằng đơn giá × số người. `headcount` là số nguyên từ 1 đến 100. Gói giá cố định phải từ chối trường này. Kiểm tra contract và mock Admin hiện tại, sửa cả hai và thử các giá trị biên. Không thêm endpoint đổi số người sau khi tạo booking. Thời lượng và số ảnh chỉnh của gói kỷ yếu vẫn chờ Hằng chốt.
+> 3. **Gói trong tin yêu cầu.** Tôi đồng ý thêm `request.packageId` cạnh tên gói trong tin `bookingRequest`, cho phép `null` khi khách chưa chọn. Phân biệt với `packageId` trên **đề xuất của Admin mà khách đồng ý**: đó mới là gói máy chủ dùng để tạo booking và tính tiền. Đối chiếu tên trường, ví dụ và dữ liệu mock để phía Hằng đọc cùng cấu trúc.
+> 4. **Fixture GS-1020.** Hằng đề xuất booking của Linh ngày 17/10/2026: `conv-linh-1020`, `prop-linh-1020` đã đồng ý; Mai trang điểm 08:30–09:00, Tuấn chụp Phòng B 09:00–10:00 và nhận việc chỉnh ảnh. Trang điểm và chụp đã hoàn thành, chỉnh ảnh chưa bắt đầu. Gói CV 690.000đ, đã cọc 207.000đ bằng `pay-9005`, chưa trả 70%; nhắc đã gửi ngày 16/10 lúc 08:30. Hằng phụ trách 12 ảnh preview thật và dữ liệu chưa lưu lựa chọn để mở màn chọn ảnh ngay trên mock mới. Trước khi thêm, đối chiếu mã, lịch người/phòng, tài khoản, thời gian thanh toán, nhắc lịch và bộ đếm ID với seed hiện có. Nếu thiếu `createdAt` để tính `expiresAt` cho `pay-9005`, nói rõ giá trị đề xuất hoặc điểm cần Hằng xác nhận. Kiểm tra loader có giữ đúng trạng thái **từng việc** và nhắc đã gửi sau khi khởi động lại không. Cập nhật test Admin để có GS-1020; các assertion dành riêng cho GS-1024 thì lọc đúng booking đó, vẫn giữ kiểm tra chống tạo hoặc gửi nhắc trùng.
+>
+> **Phân công tôi muốn trả lời Hằng:** Yến nhận contract Admin, phần seed/loader/test Admin liên quan; Hằng giữ catalogue, contract khách/nhân viên, preview và selection. Đừng sửa sang file Hằng đang làm. Nếu cả hai thực sự cần chạm cùng file, chỉ ra file, đề xuất một người sửa và người kia review. Tách phần phối hợp này khỏi PR đóng issue #15 để Vy có thể duyệt lỗi `expiresAt` độc lập.
+>
+>
+>
+> **Đầu ra tôi cần:** trước tiên soạn cho tôi **một tin nhắn ngắn có thể gửi Hằng ngay**, trả lời lần lượt bốn ý: đồng ý gì, mã/lịch đã kiểm có vướng gì, ai sửa file nào, còn chờ Hằng chốt gì. Phân biệt điều đã thống nhất với điều đã triển khai. Sau đó thực hiện phần của Yến đã đủ thông tin, chạy `npm run check`, `contract-check` trên mock mới và các test liên quan. Cuối lượt gửi tôi link PR, kết quả thực tế và một câu cập nhật cho Vy về issue #15. Tôi tự gửi tin cho hai bạn.
