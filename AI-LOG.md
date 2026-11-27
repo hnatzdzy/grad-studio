@@ -955,6 +955,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** npm run check, production build, git diff --check. Fresh-mock Edge tests at 360/768/1280 verified pointer selection and keyboard Home/Enter, End/Escape, selected payment filtering, no overflow, direct routes, reload, error/Retry, slow, empty and the failed-payment label. Nu HTML Checker checked three A2 rendered pages with zero messages. Reran the full A1 browser workflow on this branch including the new template picker and booking duplicate protection.
 - **Rejected / pending:** Superseded the native-arrow-only approach with the reusable menu requested by Yến. A1 captures and changes are pushed on PR #17. A2 stays local for Yến's review with no PR. A branch switch initially stopped because newly generated A1 captures were unsaved; committed them on A1 before switching. Removed the duplicate prompt entry created during that failed switch.
 
+### 2026-11-27 — Yến — Refine shared chrome and A2 prototype details
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a2-danh-sach-booking`.
+- **Request:** [Verbatim prompt and screenshot descriptions](brief.md#2026-11-27--yến--refine-shared-chrome-and-a2-prototype-details), `62f0920`.
+- **Changed:** `965e4df` introduces StudioHeader, StudioFooter, UiIcon and shared chrome CSS through Layout for all current routes. `dff8006` updates BookingListPage, bookings.css and screenshots/a2 with KPI icons/hints and calculated counts, search icon, sorting selector, a visible booking-status label, smaller serif counts, regular-weight empty heading and full-row detail links with hover feedback.
+- **Compared:** Make RoleLayout, BookingList/BookingListPage, badge/form components and theme.css. Preserved Yến's approved payment/date/reset filter arrangement. Shared header uses centered 14 px navigation, account initials/name/role and a dropdown logout. Footer design uses the existing brand, palette and supported navigation.
+- **Checks:** npm run check, production build and diff check. Edge tested A2 at 360/768/1280 including sorting, hover cursor, whole-row routing, account and bell popovers, search, selected payment filters, empty/slow/error/Retry and a failed payment from a fresh isolated mock. Nu checked three rendered A2 pages with zero messages. Verified shared header/footer and account menu on login and all four role homes at three widths.
+- **Went wrong / correction:** The first mobile check found the extra account avatar made the header too wide. Hid the Studio chip at mobile widths and reran the checks. Screenshot inspection caught search icon/text overlap from CSS specificity; increased the input rule's specificity and asserted 48 px left padding.
+- **Rejected / pending:** No fabricated notification counts or data. The Admin notification API is absent, so the bell states that data is awaiting connection. Current booking responses lack createdAt; sorting offers shoot date or actual booking code. Header links cover implemented routes. A3 integration and Yến's review remain pending. This A2 branch stays local with no PR.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
