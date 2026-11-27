@@ -2,7 +2,9 @@
 
 Owner: Hằng. Conventions (base path, the one error shape, the mock modes) are in [README.md](README.md).
 
-The catalogue serves F1: a visitor who has not signed in sees the services, the packages and their prices, the extras, sample photos and reviews. It is also the one list of packages that the Admin screens use: a proposal in [conversations-admin.md](conversations-admin.md) sends a `packageId` from here, and a booking in [bookings-admin.md](bookings-admin.md) copies that package's name and price. There is no second price list.
+The catalogue serves F1: a visitor who has not signed in sees the services, the packages and their prices, the extras, sample photos and reviews. It is also the one list of packages that the Admin screens use: a proposal in [conversations-admin.md](conversations-admin.md) sends a `packageId` from here, and the server then stores in the proposal a snapshot of the package name and the **total** price of the booking. When the Admin creates a booking in [bookings-admin.md](bookings-admin.md), the server copies the package and the total from the current proposal the customer agreed to; it does not read the catalogue price again. There is no second price list.
+
+The catalogue's `price` is a list price: for a per-person package it is the price for one person. A proposal's and a booking's `price` is always the total of the booking.
 
 Two endpoints are enough for the screens:
 
@@ -28,7 +30,7 @@ Money is an integer number of đồng. Every package has one pricing model:
 | `fixed` | The price of the whole booking | `price` |
 | `perPerson` | The price for **one** person | `price` × `headcount` |
 
-The server computes the total, the deposit and the remaining when the Admin sends a proposal (rule R3). The client never computes a price to send. A screen that shows a per-person price says so in words, for example `350.000đ/người`.
+The server computes the total when the Admin sends a proposal and keeps it in the proposal's snapshot; the booking takes that total, and the deposit and the remaining are computed from it (rule R3). A later change of a catalogue price does not change an existing proposal or booking. The client never computes a price to send. A screen that shows a per-person price says so in words, for example `350.000đ/người`.
 
 ### Photo
 
@@ -194,9 +196,9 @@ Success `200`: `{ "package": { … } }`, the fields of *Package (summary)* and:
 | --- | --- | --- | --- |
 | `serviceName` | string | yes | The `name` of the package's service |
 | `description` | string | yes | A short paragraph about the shoot |
-| `highlights` | list of strings | yes | What the package includes, one fact per item, 0 to 6 items |
+| `highlights` | list of strings | yes | What the package includes, one fact per item. May be empty |
 | `extras` | list of Extra | yes | The extras the customer may ask for with this package, in catalogue order |
-| `samples` | list of Photo | yes | Sample photos of this package, 0 to 12, none shared with another package |
+| `samples` | list of Photo | yes | Sample photos of this package. May be empty |
 | `reviews` | list of Review | yes | The reviews of the package's service |
 
 Errors:
@@ -207,6 +209,8 @@ Errors:
 | 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
 
 In mock `empty` mode the package still answers, with `highlights`, `extras`, `samples` and `reviews` as `[]`.
+
+The seed gives each package as many highlights and sample photos as K3 needs to look complete; the contract sets no maximum.
 
 Data the examples need: `pkg-tot-nghiep-premium` with the extras `Trang điểm` and `Thuê áo cử nhân`, at least one sample photo and at least one review of `svc-tot-nghiep`; no package `pkg-khong-co`.
 
@@ -277,3 +281,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-27: first version, two endpoints. No mock handler or front-end code calls them yet.
+- 2026-11-27: clarified that bookings use the agreed proposal's package and total-price snapshot, and removed unrequested sample-photo exclusivity and highlights/sample-count caps after review. Endpoint paths and HTTP examples are unchanged.
