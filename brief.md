@@ -780,3 +780,11 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
 > - Ở dưới thẻ trạng thái của từng item booking, phải hiện rõ subtitle trạng thái chi tiết như prototype (Đã chụp, Chưa chụp, Đã chỉnh,...), xem ảnh 2 3
 
 Attachments: the split same-day group and two prototype booking-list examples.
+
+### 2026-11-27 — Yến — Connect A2 to the separate display contract
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Mở phần contract/mock riêng để bổ sung tên và tiến độ, rồi nối A2
+
+Answer to the session question about supplying resource names and actual photo progress through a separate API task.
