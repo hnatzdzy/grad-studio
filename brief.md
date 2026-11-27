@@ -1286,3 +1286,14 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Rà ví dụ và bổ sung kế hoạch kiểm thử cho định tuyến từ hội thoại Hoàn thành và nhiều remaining payment; không tạo fixture hoặc ép ví dụ tĩnh làm thay đổi luồng suite. Thêm Changes, cập nhật các entry AI-LOG tương ứng cho công việc Claude thực hiện, giữ kết quả cũ đúng thời điểm. Không ghi trao đổi Codex vào hồ sơ.
 >
 > Chạy npm run check, git diff --check. Báo diff, kết quả thực tế và phần còn chờ; không coi handler đã được kiểm chỉ vì contract hợp lệ. Tôi tự thực hiện các thao tác Git.
+
+
+### 2026-11-27 — Hằng — Clarify conversation test setup and cancelled job lock precedence
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; follows contract checkpoint `e2a1b3b`.
+
+> Giữ nguyên các luật vừa sửa. Chỉnh kế hoạch test hội thoại để trên mỗi mock mới, tạo booking từ conv-linh-1024 trước khi coi conv-linh-pending là A duy nhất; ca không có A phải xử lý cả hai hội thoại và kiểm lại precondition. Ca gửi từ B phải bảo đảm B đã gắn booking. Không sửa seed.
+>
+> Trong bảng The shoot lock and remaining payments, ghi rõ bảng chỉ xét khóa do payment sau các kiểm tra trước đó; booking Đã hủy vẫn bị rule 5 khóa, không được trở thành readOnly false khi payment hết hạn/thất bại.
+>
+> Chạy lại npm run check và git diff --check, báo diff. Chưa triển khai handler hoặc test.
