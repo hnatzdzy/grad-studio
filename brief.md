@@ -640,3 +640,15 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's an
 Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the question whether to push the six local commits to PR #9 and update its description. Recorded before the push.
 
 > Yes, push
+
+### 2026-11-27 · Vy · payments.md and mock for PO decisions 19 and 20
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The text is the prompt the assistant proposed in its previous reply; Vy sent it unchanged.
+
+> Việc cần làm: cập nhật payments.md và mock theo quyết định PO 19, 20 và chỗ Yến đã thêm vào mock.
+> Đọc trước: docs/api/payments.md, docs/api/bookings-admin.md (đối tượng booking và khóa thanh toán), docs/team/PO-DECISIONS.md dòng 19–21, mock/server.mjs và mock/bookings-admin.mjs (phần thanh toán Yến đã sửa).
+> Làm theo thứ tự, mỗi phần một commit:
+> 1. payments.md: thêm expiresAt cho mỗi khoản thanh toán (15 phút từ lúc tạo); quá hạn thì tính là Thất bại và gửi kết quả bị từ chối 409; thêm lỗi 409 "Booking đã nhận tiền cọc. Không cần thanh toán lại." (đã có trong mock); ghi rõ cọc đã thu của booking còn Chờ cọc 30% được bảo lưu khi Admin đổi giờ; kết quả thành công đến sau khi booking đã hủy thì ghi Đã thanh toán, booking giữ Đã hủy. Thêm dòng ở ## Changes. Sửa ví dụ cho có expiresAt.
+> 2. Mock: cấp expiresAt cho mỗi khoản mới, dùng chung với khóa đổi giờ và hủy của Yến; xử lý khoản quá hạn; booking đã hủy.
+> Kiểm tra: contract-check trên mock mới (đủ mọi ví dụ), cả --strict-values; node --test mock/test/admin-workflow.test.mjs vẫn qua; thử quá hạn bằng bản sao tạm của mock; npm run check.
+> Không làm: không sửa bookings-admin.md hay conversations-admin.md (của Yến); nếu ví dụ payments[] trong bookings-admin.md phải thêm expiresAt thì dừng lại báo để Yến sửa. Không thêm gói npm.
