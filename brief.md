@@ -1478,3 +1478,37 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > - Dừng đúng tiến trình mock/harness do bạn tạo theo PID/cổng; không dừng mọi node.exe hoặc tiến trình người khác.
 >
 > Thêm entry AI-LOG cho lượt tích hợp Claude thực hiện, dẫn prompt này, đúng tool/model và kiểm tra có thật. Giữ báo cáo cũ đúng thời điểm; không ghi hash merge chưa tồn tại hoặc trao đổi Codex. Cuối lượt báo cách giải xung đột, diff, kết quả kiểm tra, phần chưa kiểm và các file tôi cần stage. Tôi review rồi tự stage và commit merge.
+
+### 2026-11-27 — Yến — Add stable staff job IDs
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> Hằng đang nối phần công việc nhân viên với loader booking của Admin. Bên Hằng dùng `jobId` dạng `job-<booking code>-<type>` để mở đúng việc, ví dụ `job-GS-1020-shoot`. Phần tính giá `pricing`/\`price\` đã có trên nhánh `yen/admin-shared-data`. Việc tôi giao lần này chỉ là bổ sung `jobId`.
+>
+> Trước tiên, đọc `AGENTS.md`, kiểm tra đúng nhánh `yen/admin-shared-data` và đối chiếu mục **Job IDs** trong `docs/api/staff-jobs.md` trên nhánh của Hằng. Trên nhánh Yến từng có một thay đổi `jobId` đã được hoàn tác. Lấy trạng thái hiện tại làm điểm bắt đầu. **Ghi nguyên văn prompt này vào `brief.md`, chạy `npm run check` và commit riêng phần brief trước khi sửa code.** Chỉ ghi yêu cầu chính thức tôi đang gửi ở phiên này.
+>
+> Tìm chỗ Admin tạo việc từ phân công và bổ sung ID theo định dạng đã thống nhất. Kiểm tra cả hai đường: việc được loader dựng từ booking có sẵn như GS-1020 và việc mới sinh khi booking được xác nhận. Mỗi loại `makeup`, `shoot`, `edit` cần có ID riêng; cùng một việc phải giữ nguyên ID sau khi đổi lịch hoặc hủy. Giữ nguyên tên gói và giá đã chốt của các booking cũ.
+>
+> Bổ sung kiểm tra vào test Admin, chạy test và các gate liên quan. Commit code và test theo quy định, rồi ghi `AI-LOG.md` ngay trong ngày với tên việc, commit và kết quả thực sự đã kiểm. **Dừng ở local** và gửi tôi diff, SHA các commit cùng một ví dụ `jobId` để tôi xem. Đợi tôi xác nhận rồi mới push và cập nhật PR #16.
+
+### 2026-11-27 — Yến — Push the approved job IDs to PR 16
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> Tôi đã kiểm tra và đồng ý phần `jobId`. Bạn push bốn commit đã duyệt lên nhánh `yen/admin-shared-data` lên origin ngay nhé. Giữ nguyên phần mô tả hiện có của PR #16 và bổ sung ngắn phần `jobId`: commit code `b90a637`, ví dụ `job-GS-1020-shoot`, dùng cho cả loader và booking mới xác nhận, có test kiểm mã giữ nguyên sau đổi lịch và hủy.
+>
+> Sau khi push, kiểm tra PR #16 đã nhận `2578572`, xem kết quả CI và yêu cầu Vy review nếu GitHub chưa có yêu cầu đang chờ. Gửi tôi link PR và một câu ngắn để tôi báo Hằng lấy bản mới. Phạm vi lượt này chỉ là push và cập nhật PR #16; phần `editedPhotos` tôi sẽ giao riêng. Để Vy quyết định merge.
+
+### 2026-11-27 — Yến — Defer PR 16 re-review until the fixes are ready
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> Vy đã review cái này rồi, mà tôi chưa có thời gian fix, nhắn lại Vy, cái này k cần review lại, nào fix rồi review 1 lượt
+
+Context: Yến referred to the pending review request added in the previous turn.
+
+### 2026-11-27 — Yến — Publish the pending session records
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> push luôn đi chứ để local chi

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -284,7 +284,12 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
   const move = bookingRoutes.find((r) => r.path.endsWith('/schedule')).handler;
   const cancel = bookingRoutes.find((r) => r.path.endsWith('/cancel')).handler;
   const moveTo = (day) => move({ params, url, body: { items: changeDay(booking.items, day) } });
+  assert.equal(booking.jobs.length, 0);
+  const agreed = { package: booking.package, price: booking.price };
   assert.equal(moveTo('2026-10-25').body.booking.status, 'Đã đặt lịch');
+  const jobIds = booking.jobs.map((job) => job.jobId);
+  assert.deepEqual(jobIds, ['job-GS-1023-makeup', 'job-GS-1023-shoot', 'job-GS-1023-edit']);
+  assert.equal(new Set(jobIds).size, 3);
   assert.deepEqual(
     booking.jobs.map((j) => [j.type, j.assigneeId]),
     Object.entries(assignments),
@@ -300,6 +305,10 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
   assert.equal(moveTo('2026-10-26').status, 200);
   assert.equal(shoot.start, '2026-10-26T14:00:00+07:00');
   assert.deepEqual(
+    booking.jobs.map((job) => job.jobId),
+    jobIds,
+  );
+  assert.deepEqual(
     reminders.filter((r) => r.bookingCode === code).map((r) => r.emailStatus),
     ['Đã gửi', 'Chưa gửi'],
   );
@@ -309,6 +318,11 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
     [sent],
   );
   assert.equal(booking.jobs.length, 3);
+  assert.deepEqual(
+    booking.jobs.map((job) => job.jobId),
+    jobIds,
+  );
+  assert.deepEqual({ package: booking.package, price: booking.price }, agreed);
   assert.ok(booking.jobs.every((j) => j.readOnly && j.notice === 'Booking đã hủy'));
 });
 
@@ -466,4 +480,36 @@ test('incomplete legacy pricing cannot append a proposal with an undefined total
   );
   const after = (await call('GET', path)).conversation;
   assert.deepEqual(after, before);
+});
+
+test('seeded job IDs are unique and stable across fresh loader processes', () => {
+  const script = `
+    import {data} from ${JSON.stringify(new URL('../schedule.mjs', import.meta.url).href)};
+    await import(${JSON.stringify(new URL('../bookings-admin.mjs', import.meta.url).href)});
+    console.log(JSON.stringify(data.bookings.bookings.map(({code,package:name,price,jobs})=>({code,name,price,jobs}))));
+  `;
+  const load = () =>
+    JSON.parse(
+      execFileSync(process.execPath, ['--input-type=module', '--eval', script], {
+        encoding: 'utf8',
+      }),
+    );
+  const first = load();
+  assert.deepEqual(load(), first);
+  const jobs = first.flatMap((booking) => booking.jobs);
+  assert.equal(jobs.length, 6);
+  assert.equal(new Set(jobs.map((job) => job.jobId)).size, jobs.length);
+  for (const booking of first)
+    for (const job of booking.jobs) {
+      assert.equal(job.jobId, `job-${booking.code}-${job.type}`);
+      assert.match(job.jobId, /^job-GS-[0-9]{4,}-(makeup|shoot|edit)$/);
+    }
+  const cv = first.find((b) => b.code === 'GS-1020');
+  assert.deepEqual([cv.name, cv.price], ['Chân dung CV', 690000]);
+  assert.deepEqual(
+    cv.jobs.map((j) => j.jobId),
+    ['job-GS-1020-makeup', 'job-GS-1020-shoot', 'job-GS-1020-edit'],
+  );
+  const premium = first.find((b) => b.code === 'GS-1022');
+  assert.deepEqual([premium.name, premium.price], ['Gói Tốt nghiệp Premium', 1800000]);
 });
