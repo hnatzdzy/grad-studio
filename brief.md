@@ -921,3 +921,8 @@ Tool: Claude Code (Claude Sonnet 5.5)
 > Không làm: Không thêm dependency, tự mở rộng chức năng quản lý Admin ngoài yêu cầu, sửa contract/mock hoặc tính năng của người khác. Nếu API thiếu hoặc khác contract khiến không thể hoàn thành thì báo mình trước khi sửa ngoài phạm vi.
 >
 > Khi xong, báo route, commit và kết quả kiểm tra thực tế, gồm ba kích thước màn hình, các mock mode và phân quyền. Nêu rõ phần chưa kiểm được; cuối báo cáo kèm bản nháp AI-LOG.
+
+Follow-up, after the F11 screens were built and Vy pointed to the folder of the Figma Make export:
+
+> "D:\Nam4\Web\Project\grad-studio\GradStudio – Prototype hoàn chỉnh (Khách, Admin, Nhân viên, Superadmin)"
+> bạn check xem vào được figma k nhé, nếu được thì kiểm tra và sửa lại nếu có gì khác với figma
