@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
@@ -10,6 +11,25 @@ const roleNames = {
   superadmin: 'Quản trị hệ thống',
 };
 export default function StudioHeader({ onSignOut, adminLinks = [] }) {
+  const header = useRef(null);
+  useEffect(() => {
+    function closeMenus(event) {
+      header.current?.querySelectorAll('details[open]').forEach((menu) => {
+        if (event.type === 'keydown') {
+          if (event.key === 'Escape') {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        } else if (!menu.contains(event.target)) menu.open = false;
+      });
+    }
+    document.addEventListener('pointerdown', closeMenus);
+    document.addEventListener('keydown', closeMenus);
+    return () => {
+      document.removeEventListener('pointerdown', closeMenus);
+      document.removeEventListener('keydown', closeMenus);
+    };
+  }, []);
   const { status, user } = useAuth();
   const signedIn = status === 'signedIn';
   const links = signedIn
@@ -29,7 +49,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
     </li>
   ));
   return (
-    <header className="studio-header">
+    <header className="studio-header" ref={header}>
       <div className="studio-header-inner">
         <div className="studio-brand-group">
           <Link className="studio-brand" to={signedIn ? ROLE_HOME[user.role] : '/'}>
@@ -44,7 +64,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
           {signedIn && (
             <>
               {user.role === 'admin' && (
-                <details className="studio-popover">
+                <details name="studio-header-menu" className="studio-popover">
                   <summary className="studio-icon-button" aria-label="Thông báo">
                     <UiIcon name="bell" />
                   </summary>
@@ -54,7 +74,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
                   </div>
                 </details>
               )}
-              <details className="studio-popover studio-account">
+              <details name="studio-header-menu" className="studio-popover studio-account">
                 <summary aria-label={'Tài khoản ' + user.name}>
                   <span className="studio-avatar" aria-hidden="true">
                     {user.name.trim().split(/\s+/).at(-1)?.[0]}
@@ -65,8 +85,9 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
                   </span>
                 </summary>
                 <div className="studio-popover-panel">
-                  <strong>{user.name}</strong>
-                  <small>{roleNames[user.role]}</small>
+                  <p className="studio-account-heading">
+                    <strong>{user.name}</strong>, <span>{roleNames[user.role]}</span>
+                  </p>
                   <button type="button" onClick={onSignOut}>
                     Đăng xuất
                   </button>
@@ -74,7 +95,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
               </details>
             </>
           )}
-          <details className="studio-mobile-menu studio-popover">
+          <details name="studio-header-menu" className="studio-mobile-menu studio-popover">
             <summary className="studio-icon-button" aria-label="Menu">
               ☰
             </summary>
