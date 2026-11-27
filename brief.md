@@ -1551,3 +1551,14 @@ Context: Yến referred to the pending review request added in the previous turn
 Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
 
 > push luôn đi chứ để local chi
+
+
+### 2026-11-27 — Hằng — Clarify gallery job statuses and preview availability
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; follows contract checkpoint `b8d2773`.
+
+> Sửa gallery.md: không xác định việc tồn tại hay danh sách preview bằng thời điểm trước/sau buổi chụp. shootStatus/editStatus chỉ null khi chưa có việc; khi booking Đã đặt lịch thì trả trạng thái việc thực tế. Preview rỗng khi chưa upload.
+>
+> Giữ nguyên các luật khác. Chính sách booking thiếu editedPhotos còn chờ Yến xác nhận; không tự triển khai hoặc fallback catalogue.
+>
+> Thêm Changes và ghi tiếp kết quả vào entry AI-LOG của lượt hoàn thiện contract. Chỉ sửa gallery.md và AI-LOG.md. Chạy npm run check, git diff --check và báo diff. Chưa sửa mock, seed, test hay client; tôi tự thực hiện các thao tác Git.
