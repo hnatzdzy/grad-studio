@@ -770,3 +770,13 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
 Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
 
 > Thử tạo thêm 1 data mock booking 23/10, trạng thái hoàn thành cho tôi xem thử giao diện như nào, sau khi tôi coi giao diện xong thì xóa
+
+### 2026-11-27 — Yến — Join booking rows and clarify list data
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> - Khi có booking trong cùng nhóm ngày, việc nhóm lại giao diện bị rời rạc ra (ảnh 1). Xem ảnh 3 là prototype để làm lại cho đúng, xem code xem cách nhóm (nhưng k cần cái thanh nâu đầu item như prototype)
+> - Đang lỗi hiển thị dữ liệu lên, đang hiện staff:tuan, pay-demo-completed,... tùm lùm hết
+> - Ở dưới thẻ trạng thái của từng item booking, phải hiện rõ subtitle trạng thái chi tiết như prototype (Đã chụp, Chưa chụp, Đã chỉnh,...), xem ảnh 2 3
+
+Attachments: the split same-day group and two prototype booking-list examples.
