@@ -411,5 +411,63 @@
         "decision": "accepted"
       }
     ]
+  },
+  {
+    "conversationId": "conv-linh-1020",
+    "customerId": "u-linh",
+    "customerName": "Nguyễn Thùy Linh",
+    "status": "Đã chốt lịch",
+    "bookingCode": "GS-1020",
+    "messages": [
+      {
+        "messageId": "msg-linh-1020-1",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-15T08:00:00+07:00",
+        "kind": "bookingRequest",
+        "text": "Em muốn chụp ảnh CV lúc 09:00 ngày 17/10.",
+        "request": {
+          "shootType": "Chân dung CV",
+          "preferredStart": "2026-10-17T09:00:00+07:00",
+          "extras": ["Trang điểm"],
+          "package": "Chân dung CV",
+          "packageId": "pkg-chan-dung-cv"
+        }
+      },
+      {
+        "messageId": "msg-linh-1020-2",
+        "senderId": "u-thao",
+        "sentAt": "2026-10-15T08:01:00+07:00",
+        "kind": "proposal",
+        "text": "Studio đề xuất trang điểm 08:30 và chụp ảnh CV lúc 09:00 ngày 17/10.",
+        "proposalId": "prop-linh-1020",
+        "package": "Chân dung CV",
+        "packageId": "pkg-chan-dung-cv",
+        "price": 690000,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "label": "Trang điểm",
+            "resources": ["staff:mai"],
+            "start": "2026-10-17T08:30:00+07:00",
+            "end": "2026-10-17T09:00:00+07:00"
+          },
+          {
+            "label": "Chụp ảnh",
+            "resources": ["staff:tuan", "room:phong-b"],
+            "start": "2026-10-17T09:00:00+07:00",
+            "end": "2026-10-17T10:00:00+07:00"
+          }
+        ]
+      },
+      {
+        "messageId": "msg-linh-1020-3",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-15T08:02:00+07:00",
+        "kind": "proposalAnswer",
+        "text": "Dạ em đồng ý lịch chụp CV lúc 09:00.",
+        "proposalId": "prop-linh-1020",
+        "decision": "accepted"
+      }
+    ]
   }
 ]

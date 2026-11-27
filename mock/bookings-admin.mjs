@@ -120,7 +120,7 @@ function assignJobs(booking) {
   scheduleJobs(booking);
 }
 
-function addReminder(booking) {
+function addReminder(booking, historical) {
   const first = booking.items[0];
   const start = Date.parse(first.start);
   const { date, time } = vnParts(start);
@@ -129,9 +129,9 @@ function addReminder(booking) {
     customerId: booking.customerId,
     bookingCode: booking.code,
     milestone: `${first.label} ${time} ngày ${date}`,
-    sendAt: vnParts(start - data.settings.reminderLeadHours * 3600000).iso,
+    sendAt: historical?.sendAt ?? vnParts(start - data.settings.reminderLeadHours * 3600000).iso,
     channels: ['email', 'account'],
-    emailStatus: 'Chưa gửi',
+    emailStatus: historical?.emailStatus ?? 'Chưa gửi',
   });
 }
 
@@ -154,10 +154,10 @@ data.bookings.bookings = data.bookings.bookings.map((seed) => {
   const booking = bookingFromProposal(seed.code, thread, seed.assignments, seed.createdBy);
   booking.photosChosen = seed.photosChosen;
   if (seed.status === BOOKED) {
-    confirmBooking(booking);
-    if (data.studio.completedJobs.includes(seed.code)) {
-      for (const job of booking.jobs) job.status = 'Hoàn thành';
-    }
+    booking.status = BOOKED;
+    assignJobs(booking);
+    for (const job of booking.jobs) job.status = seed.jobStatuses?.[job.type] ?? job.status;
+    addReminder(booking, seed.reminder);
   }
   return booking;
 });
