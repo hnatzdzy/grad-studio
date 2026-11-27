@@ -1026,3 +1026,41 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Nếu cần kiểm thử phương án, dùng bản sao hoặc worktree tạm tách biệt có ghi rõ patch đang thử; không thay working tree chính. Phân biệt kết quả bản thử với nhánh thật, giữ nguyên công cụ của thầy và dọn tiến trình/tài nguyên tạm do bạn tạo. Không kết luận catalogue hay full suite xanh chỉ dựa vào code inspection.
 >
 > Lượt này chỉ đọc và lập phương án tích hợp, không sửa file dự án, không cập nhật brief/AI-LOG, không thực hiện merge hay commit. Trả lời gọn: SHA nguồn; bảng commit/file cần tích hợp và phụ thuộc; điểm đang chờ Yến; cách kiểm tra sau tích hợp; đề xuất bước Git để tôi review. Nếu chưa có commit sửa pricing/price, soạn một câu hỏi ngắn để tôi tự gửi Yến.
+
+### 2026-11-27 — Hằng — Write the gallery contract
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution.
+
+> Tiếp tục WG-12: viết docs/api/gallery.md cho F9, gồm xem preview, lưu lựa chọn, điều kiện trả 70%, tiến độ chỉnh và Nhận ảnh. Lượt này chỉ viết contract, chưa làm handler, seed, test hoặc màn hình.
+>
+> Kiểm tra branch, HEAD và working tree trước. Dùng tiếp hang/customer-staff-contracts, giữ các thay đổi đang có, không stash/reset hay ghi đè. Prompt đã có trong brief, không ghi trùng. Catalogue đã có seed thật và test không còn todo. Loader/GS-1020 của Yến mới được xác minh trong bản thử, chưa merge vào nhánh Hằng; code Admin pricing/price và jobId vẫn đang chờ bàn giao. Không tự merge nhánh Yến hoặc sửa phần đó trong lượt này.
+>
+> Đọc AGENTS.md, docs/api/README.md, catalogue.md, staff-jobs.md, payments.md, bookings-admin.md, conversations-customer.md; yêu cầu F9/R5/R6/S4 và PO 4, 9, 11, 26–29. Đối chiếu mock/bookings-admin.mjs, server.mjs, seed hiện tại và commit Yến 77eef65/17348ea khi cần xác minh dữ liệu lịch sử. Nêu rõ điều nào từ contract/PO, điều nào là quyết định mới hoặc đang chờ đồng đội; không coi bản thử là trạng thái hiện tại của nhánh.
+>
+> Những điểm đã chốt:
+> - Gallery dùng cùng booking, job và payment với Admin/Vy, không tạo payment endpoint, bảng giá hoặc cờ remainingPaid riêng. Tạo payment theo payments.md, lấy payment ID và redirectUrl từ response. Tổng tiền theo snapshot booking, không đổi theo số ảnh chọn hoặc giá catalogue hiện tại.
+> - Khách chỉ xem/chọn/nhận ảnh của booking mình. Danh sách chọn gồm 1 đến giới hạn ảnh chỉnh của gói: CV 10, Premium 30, kỷ yếu 60 cố định cho cả booking. Rỗng trả 400, vượt giới hạn 422 PHOTO_LIMIT_EXCEEDED theo registry; kiểm ảnh thuộc đúng booking, ID không tồn tại và trùng lặp, không để lỗi lưu một phần.
+> - Được thay lựa chọn tới khi remaining thanh toán thành công; payment Chờ thanh toán không khóa selection. Khóa bản lưu thành công gần nhất đúng lúc remaining thành công theo PO 28, không khóa bản lúc mở trang hoặc tạo payment. Nêu yêu cầu nhất quán khi lưu selection và nhận kết quả thanh toán xảy ra sát nhau.
+> - canPayRemaining theo điều kiện dùng chung với API thanh toán: booking Đã đặt lịch, đã cọc, chưa trả remaining, shoot Hoàn thành và đã lưu selection hợp lệ. Không thay trạng thái việc bằng việc so đồng hồ. Response đủ để màn khóa nút và hiển thị lý do, nhưng server vẫn kiểm tra khi tạo payment.
+> - Vy nhận tách readyForRemaining thành helper chung; gallery dùng lại khi implement, không tự viết helper trùng hoặc import server.mjs. Quy tắc khóa chuyển ngược shoot khi remaining đang chờ còn hạn đã được Vy xác nhận, chi tiết mở khóa tạm còn chờ; chỉ dẫn sang staff-jobs, không tự đặt quy tắc mới trong gallery.
+> - Edit chỉ bắt đầu sau lựa chọn và trả đủ; Admin chỉ gắn link cuối sau trả đủ và edit Hoàn thành. Nhận ảnh chỉ thành công khi đã trả đủ và có link cuối, rồi booking và hội thoại liên quan cùng Hoàn thành. Không để trạng thái đổi một nửa. Không xử lý lại quy tắc gửi tin sau Hoàn thành đang hỏi Vy.
+>
+> Preview và ranh giới staff:
+> - Staff-jobs đã đề xuất Preview photo gồm photoId, bookingCode, url, alt, uploadedAt và một endpoint GET /api/previews/{photoId} trả byte ảnh có Bearer do gallery sở hữu. Dùng cùng object, không tạo endpoint byte ảnh thứ hai. Dạng ph-<booking code>-<nnn> và alt server sinh vẫn là lựa chọn cần review, không phải PO.
+> - Gallery đọc JSON cho khách, nhưng endpoint byte ảnh cần phục vụ cả owner customer và staff được phân công. Đọc yêu cầu vai trò để đề xuất chính xác quyền của shoot/edit staff và Admin; không mặc định mọi staff đều xem được, cũng không tự loại người chỉnh ảnh khỏi nguồn ảnh họ cần dùng mà không giải thích. Đánh dấu phần quyền mới chưa được nhóm chốt.
+> - Byte ảnh là JPEG/PNG thật, đúng Content-Type, không trả JSON/base64 chỉ để hợp công cụ kiểm tra. Không public ảnh riêng, không đưa token vào query; client fetch với Bearer rồi tạo object URL. Phân biệt ảnh catalogue public với preview booking.
+> - Đọc contract-check.mjs để biết giới hạn kiểm response nhị phân. Mô tả ví dụ HTTP đúng bản chất, nói rõ phần byte ảnh phải kiểm riêng bằng HTTP test nếu công cụ thầy không so được; không sửa công cụ hoặc ghi PASS giả. Đề xuất cách nêu ví dụ mà không khiến suite JSON thất bại chỉ vì minh họa dữ liệu nhị phân.
+>
+> Dữ liệu và thứ tự ví dụ:
+> GS-1020 là fixture dự kiến đã được Yến/Vy đồng ý: Linh, CV 690.000đ, 10 ảnh chỉnh, cọc pay-9005 207.000đ đã trả, remaining 483.000đ chưa trả; ngày 17/10/2026, makeup/shoot Hoàn thành, edit Chưa bắt đầu, 12 preview thật, selection chưa lưu. Snapshot tên gói lịch sử là Chân dung CV, không đổi thành Gói Chân dung CV theo catalogue mới. Nhánh Hằng chưa có GS-1020, preview/selection seed vẫn chưa viết; trình bày các precondition và phần seed cần bàn giao, không tự thêm file dữ liệu lúc viết contract.
+>
+> Thiết kế các ví dụ gallery trên GS-1020 để không chiếm hoặc thay trạng thái GS-1024 và không phá ví dụ payments/reminders/staff-jobs chạy sau. Đọc thứ tự alphabet thực tế. Nếu ví dụ dùng endpoint payments/Admin/staff để tạo trạng thái thì tính cả tác động đến reminder và staff list. Giới hạn thành công tĩnh ở những ca không phá ví dụ sau; chuỗi trả 70%, edit, link cuối, Nhận ảnh có thể đưa thành kế hoạch HTTP test lấy ID response, không ép vào suite bằng sửa dữ liệu đồng đội. Không dùng 12 ảnh của CV để kiểm biên Premium 30/31; nêu fixture/test riêng cần thiết. Chưa dùng customer2 nếu PA-3 chưa thống nhất thêm.
+>
+> Đầu ra:
+> 1. Bộ endpoint vừa đủ cho đọc gallery, thay toàn bộ selection, Nhận ảnh và đọc byte preview; không thêm chức năng quản lý ảnh/xóa ảnh không được yêu cầu. Nêu schema required/optional/null, quyền, validation, response, lỗi và mode normal/slow/error/empty. Phân biệt chưa lưu selection với đã khóa; mode empty phải giữ object và mọi list rỗng đúng quy ước, không được lưu danh sách rỗng để tạo trạng thái demo.
+> 2. Bảng điều kiện và lỗi cho read/save/receive/bytes: thiếu token, sai vai trò/owner, ID sai, ảnh sai booking/trùng/vượt giới hạn, selection khóa, booking hủy, chưa trả đủ hoặc chưa có link. Những hành vi chưa có quyết định như Nhận ảnh lần hai, gallery sau hủy hoặc quyền Admin phải được ghi là lựa chọn cần tôi duyệt, không gán thành PO.
+> 3. Ví dụ request/response HTTP, kế hoạch test động và danh sách phụ thuộc seed/loader/helper. Contract tiếng Anh, message người dùng tiếng Việt; không đổi error registry tùy tiện. Ghi Changes.
+>
+> Chỉ thêm docs/api/gallery.md, dòng endpoint/Changes liên quan trong docs/api/README.md và entry AI-LOG riêng. Không sửa staff-jobs, customer conversations, payments, Admin, PO, mock, seed, test hoặc client. Mâu thuẫn với contract khác thì ghi rõ để tôi review lượt sau.
+>
+> Chạy npm run check, git diff --check và kiểm tra khoảng trắng file mới. Nếu khảo sát contract-check, dùng mock sạch, phân loại ca chưa có handler/dữ liệu và giới hạn binary của công cụ; không chỉnh phần ngoài phạm vi để làm xanh. Cuối lượt cho tôi xem endpoint/schema, bảng điều kiện, thứ tự ví dụ, quyết định mới cần tôi chốt và kết quả kiểm tra thực tế. Tôi review và tự thực hiện các thao tác Git.
