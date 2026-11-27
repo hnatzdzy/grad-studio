@@ -38,6 +38,10 @@ jobs:
           kill "$mock_pid"
           exit "$status"
 
+      # node:test files in mock/test/. A failing test fails the job.
+      - name: Mock tests
+        run: npm test
+
       - name: Client build
         if: hashFiles('client/package.json') != ''
         run: |

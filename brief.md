@@ -858,3 +858,38 @@ Tool: Claude Code (Claude Opus 5.5)
 > **Nếu** đường 2 có bước cho kết quả khác dự đoán, kể cả trước khi sửa mock, thì dừng lại báo bước đó cùng HTTP và dữ liệu thực tế; không tự sửa kịch bản để test chạy qua. Nếu working tree có thay đổi không thuộc việc này, thiếu hai commit chưa push đã mô tả, hoặc cần sửa ngoài danh sách cho phép thì dừng lại hỏi mình.
 >
 > Khi hoàn tất, báo bằng tiếng Việt các thay đổi, mã commit, kết quả trước và sau khi sửa, kết quả PO 20, trạng thái CI và liên kết PR #14. Cuối báo cáo kèm bản nháp entry AI-LOG dựa trên việc thực tế đã làm.
+
+### 2026-11-27 — Vy — Shared rule for paying the remaining 70%
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Tách readyForRemaining() thành hàm dùng chung để Hằng sử dụng khi làm gallery. Đây là thay đổi tổ chức code, phải giữ nguyên hành vi hiện tại.
+>
+> Đọc trước: AGENTS.md, brief.md, AI-LOG.md, hàm readyForRemaining() cùng các chỗ gọi trong mock/server.mjs, contract payments và các test payments, admin workflow hiện có.
+>
+> Chỉ sửa: Một file mới trong mock/, phần định nghĩa/import liên quan trong mock/server.mjs, brief.md và AI-LOG.md.
+>
+> Nhánh: Tạo nhánh mới vy/shared-payment-rules từ origin/main mới nhất. Không làm trên vy/availability hoặc sửa nội dung PR #20 đang chờ review. Giữ nguyên các thay đổi local không thuộc việc này.
+>
+> Tự tổ chức cách thực hiện và commit theo AGENTS.md. Giữ nguyên hành vi; hoàn tất khi contract-check 58/58, payments 2/2, test của Yến và npm run check đều qua. Báo lại tên file, tên hàm và cách import để Hằng dùng tiếp. Nếu cần sửa ngoài phạm vi thì hỏi mình trước.
+
+### 2026-11-27 — Vy — Test script and tests in CI
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Việc cần làm: Thêm lệnh chạy test và đưa test vào CI để lỗi được phát hiện trước khi merge, đồng thời hoàn thiện gate tự động theo rubric PA#5.
+>
+> Đọc trước: AGENTS.md, package.json, .github/workflows/ci.yml, HARNESS.md §2 và các file trong mock/test/.
+>
+> Chỉ sửa: package.json, .github/workflows/ci.yml, HARNESS.md, brief.md và AI-LOG.md.
+>
+> Nhánh: Tạo nhánh mới vy/ci-tests từ origin/main mới nhất, không làm lẫn vào nhánh tính năng đang chờ review.
+>
+> Yêu cầu:
+> - Thêm vào scripts của package.json:"test": "node --test mock/test/*.test.mjs"
+> - Thêm bước npm test vào job CI đang có. Test thất bại phải làm job thất bại; không dùng continue-on-error. Giữ các gate hiện tại.
+> - Trong HARNESS.md §2, thay <date added> ở dòng “Server tests” bằng ngày thực tế bổ sung gate này, theo định dạng của bảng.
+> - Không thêm package hoặc sửa test chỉ để CI xanh.
+> Tự tổ chức thực hiện và commit theo AGENTS.md: ghi brief trước, AI-LOG sau cùng. Chạy npm test để xác nhận toàn bộ file test hiện có được chạy và đều qua; chạy npm run check trước mỗi commit. Nếu có test lỗi, báo rõ nguyên nhân, không tự sửa ngoài phạm vi.
+>
+> Khi xong, báo các commit, số test thực tế đã chạy và kết quả kiểm tra. Phân biệt kết quả chạy local với CI; chỉ ghi CI xanh khi đã có run xác nhận. Cuối báo cáo kèm bản nháp AI-LOG.
