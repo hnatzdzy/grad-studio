@@ -708,3 +708,20 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`
 > Đầu tiên kiểm tra đang ở nhánh nào và commit nào. Nếu có thay đổi chưa commit thì báo tôi, không tự xóa hay ghi đè. Nếu tài liệu hoặc hình tham khảo không đọc được, nói rõ phần thiếu.
 >
 > Sau khi đọc, bạn tóm lại bằng lời của bạn: GradStudio giải quyết vấn đề gì, bốn vai trò làm gì, luồng GS-1024 đi thế nào, PA-3 cần nộp gì, nhóm đang dùng công nghệ nào, code hiện có đến đâu và những điểm tài liệu không còn khớp với code. Chỉ ra tôi đang phụ trách phần nào theo phân công mới nhất để tôi xem bạn hiểu dự án tới đâu.
+
+### 2026-11-27 — Hằng — Propose the WG-12 design
+
+Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`).
+
+> Tôi đã đọc phần tóm tắt, bạn hiểu đúng phạm vi chính rồi. Lần này làm WG-12: bốn contract catalogue, conversations-customer, gallery, staff-jobs; WG-13: mock tương ứng; WG-16: F1, F3, F6 phía khách và F9. Màn staff do Vy làm, phần thanh toán dùng phần của Vy, Admin dùng phần của Yến.
+>
+> Có mấy điểm cần giữ rõ:
+> - PR #14 chưa merge và đang được yêu cầu sửa một lỗi: tạo hai payment cọc, thanh toán lần thứ hai thành công, Admin hủy booking, rồi gửi success cho payment đầu thì mock lại ghi nhận thêm cọc. Đừng coi nhánh PR đó đã được duyệt.
+> - Payment ID phải lấy từ response API; pay-1/pay-2 trong ví dụ không phải mã cố định của booking.
+> - Fixture gallery mới cần thiết kế để không chiếm GS-1024, không làm lệch bộ đếm và không phá thứ tự ví dụ chung. Chưa tự bổ sung dữ liệu ở bước này.
+>
+> Bây giờ bạn lập bảng đề xuất cho WG-12: mỗi resource cần những thao tác API nào, dữ liệu dùng chung với Vy/Yến là gì, phần nào đã được contract hoặc PO chốt, phần nào tôi cần quyết định. Tập trung vào ID gói, cách tính giá kỷ yếu và headcount, định danh job, quyền upload, loại/kích thước file, selection và điểm nối thanh toán 70%.
+>
+> Với từng điểm chưa chốt, đưa phương án bạn đề xuất cùng lý do và ảnh hưởng đến phần của các bạn. Tôi chưa chốt các giới hạn chỉ vì chúng xuất hiện trong Figma hoặc kế hoạch mẫu.
+>
+> Bước này tiếp tục chỉ phân tích và trả lời, chưa viết contract, mock hoặc màn hình. Sau khi thống nhất phương án, tôi sẽ giao viết contract.
