@@ -911,6 +911,33 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** nothing went wrong in this turn.
 - **Checks:** `npm run check` before the brief commit (passed); `gh pr view 9` after the edit (the new lines are in the description; head `a0282b1`, open, not a draft); the app's PR status for `a0282b1`: 2 checks passing, 0 failing, mergeable. Vy's review and merge are pending.
 
+### 2026-11-27 — Yến — Build and verify the A1 admin conversation screen
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.2-astra), branch `yen/a1-hoi-thoai`.
+- **Request:** [A1 prompt](brief.md#2026-11-27--yến--build-the-a1-admin-conversation-screen) in `9c29ea3`; [temporary staff ID entry](brief.md#2026-11-27--yến--enter-staff-account-ids-until-the-resource-list-is-available) in `98c4460`; [replace it with Vy’s selector](brief.md#2026-11-27--yến--replace-temporary-id-entry-when-vy-delivers-the-resource-list) in `972b3e6`.
+- **Changed:** `9d2fb48` adds `client/src/pages/admin/{ConversationsPage.jsx,Planner.jsx,BookingPanel.jsx,conversations.css}` and `client/src/api/studio.js`, connects the protected route in `client/src/App.jsx` and menu in `client/src/components/Layout.jsx`, and records the manual-ID handoff in `FRONTEND.md` §4. `2209799` adds the three full-page `screenshots/hoi-thoai-*.png` and `checks/validator-hoi-thoai.txt`. [PR #12](https://github.com/NhatVy177/grad-studio/pull/12) is open for Vy’s review.
+- **Compared:** Started with a clean tree, ran `git switch main`, `git pull --ff-only` and `git switch -c yen/a1-hoi-thoai` at `5b40bda`. Read the merged booking, conversation and availability contracts, local Figma handoff, published A1 Figma frame in Edge, PA#2 studio reference, shared router, authentication, API request helper, AsyncView and style tokens. The client uses the merged API’s proposal, package and resource data. A thread without an offer can start from an existing schedule selected by Thảo.
+- **Rejected / dependencies:** Vy’s resource-list API is still pending. Yến approved manual entry of the three staff account IDs for this iteration and requested replacing those fields with Vy’s resource selector and account mapping when published. Kept the check, proposal and creation requests on documented endpoints. The customer’s answer remains an API-owned state.
+- **Went wrong → caught by → correction:** The first browser script expected different text on the wrong-role page. Its accessibility snapshot showed the real guard heading; corrected the assertion and repeated the flow. The 360 px screenshot revealed the date and time inputs touching. Changed their grid to wrap and verified their rectangles no longer overlap at all three widths.
+- **Checks:** `npm run check`, `npm --prefix client run build`, `node --test mock/test/admin-workflow.test.mjs` (5/5), `git diff --check` and `git diff -- docs/api mock` (empty). Playwright drove Edge against the production build served by Vite preview and a freshly started `node mock/server.mjs`; non-local requests were blocked. Checked direct entry through sign-in, Admin navigation, selection and reload at 360/768/1280, no horizontal overflow, one H1, accessibility landmarks and no page errors. Applied normal/slow/error/empty to real conversation API requests and verified Retry. Checked the first reply and first proposal on an unanswered thread. On Linh’s pending fixture, the 09:00 check returned Mai’s 08:00–12:00 clash and the two suggested milestones were sent to the same chat. The declined fixture stayed locked. Linh’s accepted fixture returned GS-1024 after valid manual assignments. Two immediate clicks produced one create request; the code survived reload. Local Nu HTML Checker checked five rendered DOM snapshots, including the booking form and created state, with no messages.
+- **Human / not checked yet:** Yến approved the temporary input design. Pending, declined and accepted decisions were read from mock fixtures. No customer-side click to accept or decline was verified. Vy’s review and merge, Yến’s visual sign-off and the later resource selector are pending.
+
+### 2026-11-27 — Yến — Document the Figma Make handoff
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.2-astra), branch `yen/a1-hoi-thoai`.
+- **Request:** [Official prompt](brief.md#2026-11-27--yến--document-the-figma-make-handoff), commit `fd56483`.
+- **Changed:** [Design handoff](docs/design/README.md#hand-off-a-figma-make-screen-for-react), commit `9c3cb87`. Included Make export instructions, the sibling directory, the A1 source paths and a reusable agent prompt.
+- **Checks:** Listed the local export root and matched its page and style paths with `rg --files`. Ran `git diff --cached --check` and `npm run check`. Yến supplied the export. Repeating the download with a second team member's Figma account is pending.
+- **Rejected:** None.
+
+### 2026-11-27 — Yến — Publish the design README separately
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.2-astra).
+- **Request:** [Verbatim prompts](brief.md#2026-11-27--yến--publish-the-design-readme-separately), `feef5ba`.
+- **Changed:** [PR #13](https://github.com/NhatVy177/grad-studio/pull/13) published only `docs/design/README.md` from `83f97e4` to `main` via merge commit `f30b11d`. The brief and log are on the A1 branch.
+- **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
+- **Rejected:** None.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier

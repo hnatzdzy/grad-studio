@@ -1,0 +1,123 @@
+import { useState } from 'react';
+import { createBooking, getConversation } from '../../api/studio.js';
+
+const duties = { makeup: 'Trang điểm', shoot: 'Chụp ảnh', edit: 'Chỉnh ảnh' };
+
+function lockReason({ status, bookingCode, currentProposal }) {
+  if (bookingCode) return 'Hội thoại đã có booking ' + bookingCode + '.';
+  if (status === 'Hoàn thành') return 'Hội thoại đã hoàn thành.';
+  if (currentProposal?.status === 'declined')
+    return 'Khách đã từ chối giờ này. Hãy gửi đề xuất khác.';
+  if (!currentProposal) return 'Chưa có đề xuất giờ để khách đồng ý.';
+  if (currentProposal.status !== 'accepted' || status !== 'Đã chốt lịch')
+    return 'Khách chưa đồng ý giờ đề xuất.';
+  return '';
+}
+
+export default function BookingPanel({ thread, pending, run, apply }) {
+  // Yến approved manual account IDs until Vy publishes the resource list and its account mapping.
+  const [ids, setIds] = useState({ makeup: '', shoot: '', edit: '' });
+  const [fields, setFields] = useState({});
+  const [error, setError] = useState('');
+  const offer = thread.currentProposal;
+  const reason = lockReason(thread);
+  async function submit(event) {
+    event.preventDefault();
+    if (reason) return;
+    await run('booking', async () => {
+      setError('');
+      const assignments = Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, v.trim()]));
+      const invalid = Object.fromEntries(
+        Object.keys(duties)
+          .filter((k) => !assignments[k])
+          .map((k) => ['assignments.' + k, 'Nhập ID tài khoản.']),
+      );
+      setFields(invalid);
+      if (Object.keys(invalid).length) return;
+      try {
+        const { booking } = await createBooking(thread.conversationId, assignments);
+        apply({ ...thread, bookingCode: booking.code });
+      } catch (err) {
+        setError(err.message);
+        setFields(err.fields ?? {});
+        if (err.status === 409) {
+          try {
+            apply((await getConversation(thread.conversationId)).conversation);
+          } catch (refreshError) {
+            setError(err.message + ' ' + refreshError.message);
+          }
+        }
+      }
+    });
+  }
+  return (
+    <section className="a1-booking" aria-label="Booking mới">
+      <p className="a1-label">Booking mới</p>
+      <h2>{offer?.package ?? 'Thông tin booking'}</h2>
+      {offer && (
+        <dl className="a1-facts">
+          <div>
+            <dt>Khách hàng</dt>
+            <dd>{thread.customerName}</dd>
+          </div>
+          <div>
+            <dt>Giá gói</dt>
+            <dd>
+              {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(
+                offer.price,
+              )}
+            </dd>
+          </div>
+        </dl>
+      )}
+      {thread.bookingCode ? (
+        <p className="a1-success" role="status">
+          Mã booking <strong>{thread.bookingCode}</strong>
+        </p>
+      ) : (
+        <form onSubmit={submit} noValidate>
+          {offer?.status === 'accepted' && (
+            <fieldset className="a1-assign">
+              <legend>Phân công theo ID tài khoản</legend>
+              {Object.entries(duties).map(([key, label]) => (
+                <div className="field" key={key}>
+                  <label htmlFor={'a1-' + key}>{label}</label>
+                  <input
+                    id={'a1-' + key}
+                    value={ids[key]}
+                    disabled={!!pending}
+                    required
+                    aria-invalid={!!fields['assignments.' + key]}
+                    aria-describedby={fields['assignments.' + key] ? 'err-' + key : undefined}
+                    onChange={(e) => {
+                      setIds({ ...ids, [key]: e.target.value });
+                      setFields({ ...fields, ['assignments.' + key]: '' });
+                    }}
+                  />
+                  {fields['assignments.' + key] && (
+                    <span className="field-error" id={'err-' + key}>
+                      {fields['assignments.' + key]}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </fieldset>
+          )}
+          {error && (
+            <p role="alert" className="form-error">
+              {error}
+            </p>
+          )}
+          {reason && <p id="a1-booking-reason">{reason}</p>}
+          <button
+            className="button"
+            disabled={!!reason || !!pending}
+            aria-describedby={reason ? 'a1-booking-reason' : undefined}
+          >
+            {pending === 'booking' ? 'Đang tạo…' : 'Tạo booking'}
+          </button>
+        </form>
+      )}
+    </section>
+  );
+}

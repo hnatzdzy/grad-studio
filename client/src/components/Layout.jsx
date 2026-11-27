@@ -25,7 +25,9 @@ export default function Layout() {
             <ul className="nav-list">
               {signedIn ? (
                 <li>
-                  <NavLink to={ROLE_HOME[user.role]}>{ROLE_HOME_LABEL[user.role]}</NavLink>
+                  <NavLink end to={ROLE_HOME[user.role]}>
+                    {ROLE_HOME_LABEL[user.role]}
+                  </NavLink>
                 </li>
               ) : (
                 <>
@@ -38,6 +40,11 @@ export default function Layout() {
                     <NavLink to="/dang-nhap">Đăng nhập</NavLink>
                   </li>
                 </>
+              )}
+              {signedIn && user.role === 'admin' && (
+                <li>
+                  <NavLink to="/admin/hoi-thoai">Hội thoại</NavLink>
+                </li>
               )}
             </ul>
           </nav>

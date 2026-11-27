@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
+import ConversationsPage from './pages/admin/ConversationsPage.jsx';
 import Layout from './components/Layout.jsx';
 import RoleHome from './components/RoleHome.jsx';
 import PublicHome from './pages/public/PublicHome.jsx';
@@ -20,6 +21,14 @@ export default function App() {
               element={
                 <RequireRole roles={['customer']}>
                   <RoleHome title="Trang của tôi" />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="admin/hoi-thoai"
+              element={
+                <RequireRole roles={['admin']}>
+                  <ConversationsPage />
                 </RequireRole>
               }
             />

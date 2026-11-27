@@ -640,3 +640,61 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's an
 Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-api`. Yến's answer to the question whether to push the six local commits to PR #9 and update its description. Recorded before the push.
 
 > Yes, push
+
+### 2026-11-27 — Yến — Build the A1 admin conversation screen
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Claude đã review phần mock, các lỗi đã được sửa và Vy đã merge PR #9. Giờ bắt đầu WG-18. Chuyển về `main`, chạy `git pull --ff-only`, rồi tạo nhánh `yen/a1-hoi-thoai` từ bản vừa pull. Ghi prompt vào brief trên nhánh mới và làm màn A1 theo contract đã merge.   Đây là màn Thảo dùng để xử lý một yêu cầu từ đầu: chọn hội thoại, xem nội dung, trả lời, kiểm tra giờ và gửi đề xuất. Bám frame Figma của nhóm. Dùng POST /api/availability/check của Vy để kiểm tra người và phòng. Khi chọn 09:00, màn phải nói rõ Mai bận 08:00–12:00. Khi có gợi ý, Thảo có thể gửi lịch makeup 13:00–14:00 với Mai và lịch chụp 14:00–16:00 với Tuấn ở Phòng B vào đúng cuộc chat.
+>
+> Đọc phản hồi của Linh từ API. Khi Linh chưa đồng ý hoặc đã từ chối, khóa nút Tạo booking và nói rõ lý do. Khi Linh đồng ý, Thảo tạo được booking và thấy mã trả về. Kiểm cả thao tác bấm hai lần. Nối màn vào menu Admin, thử mở thẳng và tải lại route. Nếu phía khách chưa ghép xong, chỉ ghi đúng những ca đã kiểm qua API hoặc dữ liệu mẫu.
+
+### 2026-11-27 — Yến — Enter staff account IDs until the resource list is available
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Cho Thảo nhập ba ID tài khoản để tạo booking trong lúc chờ
+
+### 2026-11-27 — Yến — Replace temporary ID entry when Vy delivers the resource list
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Mà ghi chú lại, hiện cho 3 ID vậy, nhưng khi Vy xong sẽ sửa lại theo Vy
+
+### 2026-11-27 — Yến — Match A1 to the published Figma frame
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Tôi vừa mở A1 bằng tài khoản Thảo. Màn chạy được nhưng nhìn khác bản demo trên Figma, nhất là font chữ, danh sách hội thoại, khung chat và form tạo booking. Trước khi làm A2, tôi muốn bạn xem lại đúng frame Admin A1 trong docs/design/README.md rồi sửa giao diện cho sát thiết kế nhóm đã chốt.
+>
+> Tôi thấy có nhóm tải ZIP từ Figma để làm giao diện. Nếu cần tôi cung cấp thêm thiết kế, hỏi tôi đang có file Make, file Design hay chỉ có link đã publish rồi hướng dẫn từng bước. Nếu Make cho tải source ZIP, chỉ tôi tải ở đâu và đặt vào thư mục figma-reference/A1 bên cạnh repo gradstudio-team. Nếu dùng Design, chỉ tôi lấy link frame, ảnh PNG và thông số nào là đủ. Khi tôi đưa file xong thì tiếp tục ngay từ đó.
+>
+> So sánh cùng kích thước và cùng trạng thái hội thoại của Linh. Tìm nguyên nhân những chỗ lệch, kiểm cả font trình duyệt thực sự dùng cho chữ tiếng Việt, cỡ chữ, độ đậm và khoảng cách dòng. Sửa component và CSS trên nhánh A1, giữ các thao tác chat, đề xuất giờ và tạo booking chạy qua API. Nếu đổi style dùng chung thì kiểm các màn bị ảnh hưởng.
+>
+> Cuối cùng, cho tôi xem ảnh trước và sau khi sửa đặt cạnh frame gốc. Kiểm bản build ở 360, 768 và 1280 px; cỡ nào có frame thì đối chiếu trực tiếp. Nêu ngắn chỗ còn lệch và lý do để tôi xem lại trước khi sang A2.
+
+### 2026-11-27 — Yến — Offer the Figma Make source for A1
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Hay tui bỏ source code do file Make figma làm ra bỏ vô, như vậy bạn làm sẽ dễ hơn
+
+### 2026-11-27 — Yến — Document the Figma Make handoff
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> **Tôi đã bỏ toàn bộ code từ figma trong D:\HK7\WAD\PA - GradStudio\figma-reference\\. Hãy document hướng dẫn trong 1 file nào đó và push lên để nhóm tôi khi làm tới phần react cũng làm cách download code và bỏ vô cho agent đọc để làm cho chuẩn y như cách tôi vừa làm**
+
+### 2026-11-27 — Yến — Keep the earlier Figma Make prompt
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> sao brief chỗ này lại xóa, giữ đi
+
+### 2026-11-27 — Yến — Publish the design README separately
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Mở PR và merge cái file readme trong design vô main trước đi, để mọi người đọc làm cho dễ
+
+> nhớ ghi brief
