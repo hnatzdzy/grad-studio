@@ -954,7 +954,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
 - **Request:** "Việc cần làm: Chuẩn hóa tham chiếu F1–F11 theo yêu cầu của PO để các tài liệu dẫn đúng bảng F1–F11 trong file milestones tại docs/requires/. …" (brief.md § PA#3 task prompts, 2026-11-27, commit 8a057f2). Vy wrote the prompt from a task list with acceptance criteria the assistant sent.
 - **Changed:** `AGENTS.md` line 13 · commit 551f123 (F1–F11 point to the table *The features of GradStudio you must implement* in the course milestones file in `docs/requires/`; `docs/team/YEU-CAU.md` §2 named as a Vietnamese summary); `README.md` line 64 · commit e8b6953 (the same change); `HARNESS.md` §1 · commit 2ef1fdd (a row for 551f123); the description of pull request #14, one line; `brief.md` · commit 8a057f2
-- **Rejected:** pending, Vy to decide
+- **Rejected:** nothing
 - **Went wrong → caught by → told it:** the assistant did not commit the brief first: the prompt said "Chỉ sửa" and "ba commit", and it read that as leaving out `brief.md` and `AI-LOG.md`. Vy caught it after the push ("commit brief r ms làm việc chớ"); the brief was committed after the three commits (8a057f2), and the pushed history was not rewritten.
 - **Checks:** assistant checked that the head branch of pull request #14 is `vy/payments-contracts` and that `docs/requires/` has one milestones file; ran `npm run check` after each change (pass); checked that each of the three commits touches one file; rendered the new README line with the GitHub Markdown API, and the link resolves to the milestones file. Vy has not opened the links on GitHub yet.
 
