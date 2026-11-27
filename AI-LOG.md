@@ -972,6 +972,19 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** the initial fixture discussion did not enumerate the affected Admin test assertions or reminder example order. Hằng's follow-up requested a complete dependency list; the assistant inspected and listed the affected assertions and examples.
 - **Checks:** document and code inspection only; no tests, contract-check or mock run for this analysis. The design still needs implementation and verification.
 
+### 2026-11-27 — Hằng — Plan the gallery fixture and proposal examples
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [gallery fixture and proposal planning in brief.md](brief.md#2026-11-27--hằng--plan-the-gallery-fixture-and-proposal-examples), recorded in `a0700b4`.
+- **Changed:** no contract, mock, test or screen. Prepared a gallery fixture proposal, its dependencies, proposal-response examples and a question for Vy about PO 24.
+- **Read and compared:** dates in `docs/api/`, `mock/data/` and `mock/test/`, plus payment and reminder counters. The proposed 17/10/2026 fixture date was not used by the existing examples.
+- **Design directions retained by Hằng:** one message-write endpoint with `kind` and optional `conversationId`; job identifiers derived from booking code and job type; business helpers in a separate module; protected preview files backed by real offline images. Pricing, headcount and upload limits remained open at this stage.
+- **Fixture proposal:** GS-1020 for Linh, with a CV shoot on 17/10/2026, a paid deposit, unpaid remaining balance, completed makeup/shoot jobs and an edit job not started. Proposed conversation/proposal/payment IDs were `conv-linh-1020`, `prop-linh-1020` and `pay-9005`. The proposal required coordination on shared seeds, per-job loader states, reminder data, exact booking-list assertions and reminder examples; no shared file was changed.
+- **Proposal examples:** keep the current proposal-ID behaviour; use known seed IDs in contract examples and response IDs in dynamic HTTP tests. Test actual acceptance and refusal rather than treating a pre-seeded refused proposal as proof that the response endpoint works.
+- **Open question:** when a booked conversation receives a new booking request while another unbooked conversation exists, ask Vy how PO 24 routes it. The assistant drafted the question for Hằng; it sent no message and recorded no teammate approval.
+- **Rejected:** dropping the direct-route gallery fixture, adding `customer2` for these examples, or requiring deterministic proposal IDs solely to accommodate static examples.
+- **Checks:** code and data inspection only; no mock, contract-check or tests run for this design analysis. Fixture values and integration remained proposals pending confirmation.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
