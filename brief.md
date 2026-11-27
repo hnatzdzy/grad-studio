@@ -926,3 +926,38 @@ Follow-up, after the F11 screens were built and Vy pointed to the folder of the 
 
 > "D:\Nam4\Web\Project\grad-studio\GradStudio – Prototype hoàn chỉnh (Khách, Admin, Nhân viên, Superadmin)"
 > bạn check xem vào được figma k nhé, nếu được thì kiểm tra và sửa lại nếu có gì khác với figma
+
+### 2026-11-28 — Vy — F11 layout comparison with Figma
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Tên việc: Đối chiếu layout F11 với Figma trước khi chỉnh giao diện.
+>
+> Việc cần làm: Chạy bản export Figma và F11 cạnh nhau ở cùng kích thước, xác định những chỗ lệch của S1/S2 rồi báo mình trước khi sửa. Figma là chuẩn giao diện, nhưng vẫn phải tuân thủ contract, PO và AGENTS.md.
+>
+> Đọc trước: AGENTS.md, FRONTEND.md §9 “Screen conventions”, contract Admin, mã nguồn Figma, superadmin.css và hai trang S1/S2.
+>
+> Nhánh: Dùng vy/f11-superadmin, tiếp tục trong PR #22. Kiểm tra working tree trước, rồi merge origin/main mới nhất vào nhánh, không rebase. Nếu xung đột ở FRONTEND.md, đối chiếu để giữ đầy đủ nội dung hợp lệ hai phía và kiểm tra lại số mục, liên kết; không chọn máy móc toàn bộ một phía.
+>
+> Cho phép chạy Figma:
+> - Chạy export Figma trong thư mục riêng ngoài repo, được cài thư viện cần thiết tại đó.
+> - Không thêm dependency, thay lockfile hoặc chép cấu hình Figma vào dự án.
+> - Nếu không tìm thấy export hoặc không chạy được thì báo lỗi thực tế, không tự dựng bản thay thế rồi coi đó là Figma.
+>
+> Cách đối chiếu:
+> - Chạy Figma và ứng dụng thật, chụp cùng màn ở 360, 768 và 1280 px, chiều cao và mức zoom tương ứng.
+> - S1: So bề rộng nội dung, tiêu đề, khoảng cách, bảng/thẻ, nút Tạo Admin và dialog đang mở.
+> - S2: So hai thẻ cài đặt và trạng thái có thay đổi chưa lưu; kiểm vị trí thanh lưu khi cuộn xuống cuối trang.
+> - So thêm kiểu chữ, màu, viền, bo góc và bóng. Không coi khác biệt dữ liệu mẫu là lỗi layout.
+> - Không kết luận giống Figma chỉ dựa vào việc đọc mã nguồn.
+>
+> Báo cáo trước khi sửa: Gửi ảnh đối chiếu và bảng ngắn gồm vị trí — khác biệt — cách sửa dự kiến — file cần sửa. Chia rõ:
+> - Phần sửa được trong superadmin.css và S1/S2.
+> - Phần cần đổi token, Layout, header/footer hoặc component dùng chung.
+> - Phần Figma ngoài contract/PO hoặc mâu thuẫn quy định hiện tại, chẳng hạn cỡ chữ.
+>
+> Giới hạn: Trong bước này chưa chỉnh giao diện. Phạm vi layout sau khi mình chốt chỉ gồm superadmin.css và hai trang S1/S2. Không tự đổi token, thành phần dùng chung, thêm tính năng hoặc hạ cỡ chữ trái quy định. Các khác biệt thuộc phần chung vẫn phải báo đầy đủ, không bỏ qua vì chưa được phép sửa.
+>
+> Ghi brief trước khi thực hiện, cập nhật AI-LOG đúng việc thực tế; giữ nguyên các sự kiện Rejected/Went wrong đã ghi. Chạy gate phù hợp cho thay đổi trong repo, không ghi kết quả chạy Figma thành kết quả kiểm thử ứng dụng.
+>
+> Dừng sau báo cáo đối chiếu để mình chốt các chỗ sửa. Chưa push hoặc merge PR #22 trong bước này.
