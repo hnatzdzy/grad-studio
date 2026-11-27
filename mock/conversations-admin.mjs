@@ -64,8 +64,11 @@ function propose({ conversation, user, body }) {
   if (Object.keys(fields).length) return validationFailed(fields);
   const pkg = data.studio.packages.find((p) => p.packageId === packageId);
   if (!pkg) return missing('gói chụp này');
-  // Premium is fixed-price. No per-person package has been agreed with the catalogue owner yet.
-  if (body.headcount !== undefined)
+  const { headcount } = body;
+  const perPerson = pkg.unitPrice !== undefined;
+  if (perPerson && (!Number.isInteger(headcount) || headcount < 1 || headcount > 100))
+    return validationFailed({ headcount: 'Nhập số người nguyên từ 1 đến 100.' });
+  if (!perPerson && headcount !== undefined)
     return validationFailed({ headcount: 'Gói cố định không nhận số người.' });
   if (conversation.bookingCode || conversation.status === 'Hoàn thành')
     return invalidStatus('Không thể đề xuất giờ trong hội thoại này.');
@@ -79,7 +82,8 @@ function propose({ conversation, user, body }) {
     proposalId: 'prop-' + randomUUID(),
     packageId,
     package: pkg.name,
-    price: pkg.price,
+    price: perPerson ? pkg.unitPrice * headcount : pkg.price,
+    ...(perPerson ? { headcount } : {}),
     extras: request?.extras ?? [],
     items: milestones,
     text: `Studio đề xuất ${pkg.name} ngày ${first.date}, bắt đầu lúc ${first.time}.`,
