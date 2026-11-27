@@ -18,7 +18,9 @@ Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11
 ## The money and the limit
 
 - The remaining amount is the booking's `remaining` (total minus deposit, computed when the booking was created from the agreed proposal, [bookings-admin.md](bookings-admin.md)). It does not depend on how many photos are chosen (PO 28) or on today's catalogue price.
-- The photo limit is the `editedPhotos` of the booking's package in the catalogue ([catalogue.md](catalogue.md)), looked up by the booking's `packageId`: 10 for `pkg-chan-dung-cv`, 30 for `pkg-tot-nghiep-premium`, 60 for `pkg-ky-yeu` whatever the headcount. The booking keeps its own `package` name snapshot; a historical booking whose snapshot name differs from today's catalogue name (GS-1020 says `Chân dung CV`) still shows its snapshot. Bookings do not store `editedPhotos` today: see *Decisions for review*, 7.
+- The photo limit, **in this draft**, is the `editedPhotos` of the booking's package in today's catalogue ([catalogue.md](catalogue.md)), looked up by the booking's `packageId`: 10 for `pkg-chan-dung-cv`, 30 for `pkg-tot-nghiep-premium`, 60 for `pkg-ky-yeu` whatever the headcount. The booking keeps its own `package` name snapshot; a historical booking whose snapshot name differs from today's catalogue name (GS-1020 says `Chân dung CV`) still shows its snapshot.
+- **This is not settled and has a known risk.** Neither the proposal nor the booking stores `editedPhotos` today ([conversations-admin.md](conversations-admin.md), [bookings-admin.md](bookings-admin.md)), unlike the price. If the catalogue's `editedPhotos` changed, an existing booking's limit would change with it: a choice saved within the old limit could fall outside the new one, and a booking whose choice is already locked could show a limit different from what was agreed. Nothing in the contracts prevents this yet, so this draft does **not** promise that an old booking's limit never changes. It holds only while the catalogue's `editedPhotos` of a package does not change, which is the case for the three packages of [catalogue.md](catalogue.md) today.
+- **Proposal for Yến** (not part of any contract yet): snapshot `editedPhotos` with the package and price when Thảo sends a proposal, copy it into the booking on creation, and fill it in for the seeded historical bookings. The gallery would then read the booking's snapshot. The field name, the moment of the snapshot and how historical data gets it are hers to decide; see *Decisions for review*, 7.
 
 ## The gallery object
 
@@ -145,18 +147,18 @@ What a customer may send in that conversation afterwards is the open question of
 
 The only endpoint that returns preview bytes, for the customer's gallery and for the staff screens of [staff-jobs.md](staff-jobs.md). Previews are private photos of a booking. They are not the public `/catalogue/…` photos of [catalogue.md](catalogue.md): they always need `Authorization: Bearer`, never a token in the URL. A screen fetches the URL with the header and shows the result as an object URL.
 
-Who may read a photo *(new choice; the team has not settled it)*:
+Who may read a photo *(new choice; the team has not settled it)*. The check is the caller's assignment on the photo's booking, by job type; the `staff` role alone is not enough:
 
 | Caller | May read | Why |
 | --- | --- | --- |
 | `customer` | Photos of her own booking | She chooses from them (F9) |
 | `staff` assigned to the booking's `shoot` job | Yes | They uploaded them and check them on N3 (F8) |
-| `staff` assigned to the booking's `edit` job | Yes | The edit job works on the chosen photos (PO 29); the editor needs to see which ones. For GS-1020 and GS-1024 this is the photographer anyway |
+| `staff` assigned to the booking's `edit` job | Yes | The edit job works on the chosen photos (PO 29). The editor learns which ones from the edit job's detail in [staff-jobs.md](staff-jobs.md) (`selection`, `selectedPhotos`, proposed), not from this customer API. For GS-1020 and GS-1024 this is the photographer anyway |
 | `staff` assigned only to the `makeup` job, or not assigned | No | No job needs the photos |
 | `admin` | No | No Admin screen in the contracts shows previews; add it only with such a screen |
 | `superadmin` | No | Never handles bookings |
 
-Reading does not depend on the booking's status *(new choice)*: a cancelled or completed booking's previews stay readable by the same people.
+Reading does not depend on the booking's status *(new choice)*: a cancelled or completed booking's previews stay readable by the same people. This, and refusing Admin, are proposals for review (*Decisions for review*, 3–5), not settled rules.
 
 Success `200`: the bytes of the file, with `Content-Type` `image/jpeg` or `image/png` (the type found from the first bytes at upload), `Content-Length`, `Cache-Control: private, no-store` *(new choice)* and `X-Content-Type-Options: nosniff`. Never JSON or base64.
 
@@ -459,9 +461,9 @@ Not static examples, because they need a payment ID, a deadline or bytes from an
 
 | Who | What |
 | --- | --- |
-| Yến | Integrate the loader and seed of `77eef65`/`17348ea` (GS-1020, `conv-linh-1020`, `pay-9005`, job statuses) into this branch; job IDs; the Admin offer using `pricing` and `price`. Optionally keep `editedPhotos` in the proposal and booking snapshot (*Decisions for review*, 7) |
-| Vy | One shared helper for "the remaining can be paid", reading the saved choice instead of today's `photosChosen` flag in `mock/server.mjs`; `expiresAt` in `payments.md`; the remaining-payment success must lock the choice as described in *Saving and paying at the same moment*; `bookings-customer.md` will use the same `/api/bookings/{code}` prefix |
-| Hằng | Seed the 12 real preview files of GS-1020 and its empty choice; the preview store shared with `staff-jobs.md`; align `staff-jobs.md` with the access table above (it names only the shoot staff) and close its open decision on the edit job's photo count with `selection` |
+| Yến | Integrate the loader and seed of `77eef65`/`17348ea` (GS-1020, `conv-linh-1020`, `pay-9005`, job statuses) into this branch; the `jobId` field ([staff-jobs.md](staff-jobs.md#job-ids)); the Admin offer using `pricing` and `price`; decide on an `editedPhotos` snapshot in the proposal and booking (*The money and the limit*, *Decisions for review*, 7) |
+| Vy | One shared helper for "the remaining can be paid", reading the saved choice instead of today's `photosChosen` flag in `mock/server.mjs`; the remaining-payment success must lock the choice as described in *Saving and paying at the same moment*; `bookings-customer.md` will use the same `/api/bookings/{code}` prefix |
+| Hằng | Seed the 12 real preview files of GS-1020 and its empty choice; the preview store shared with `staff-jobs.md`; one choice record read by this gallery and by the edit job's detail in `staff-jobs.md` |
 
 ## Decisions for review
 
@@ -473,9 +475,10 @@ Not made by a PO decision; Hằng to confirm:
 4. A preview someone may not read answers `404`, like a missing one.
 5. Preview access does not depend on the booking's status.
 6. `Cache-Control: private, no-store` on preview bytes.
-7. The photo limit is read from the catalogue by `packageId`. A booking does not snapshot `editedPhotos`, so a later catalogue change would change an old booking's limit; snapshotting it with the price would avoid that and needs Yến.
+7. The photo limit is read from today's catalogue by `packageId` until a snapshot exists. Without one, a catalogue change would change an old booking's limit, also after its choice is locked. The proposed snapshot of `editedPhotos` in the proposal and booking needs Yến's decision; until then the draft only holds while catalogue values stay as they are.
 8. `photoIds[n]` field keys, and one message for unknown and other bookings' IDs.
 
 ## Changes
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
+- 2026-11-27: review with `staff-jobs.md`. The photo limit read from the catalogue is marked as an unsettled draft with its risk for old and locked bookings, and an `editedPhotos` snapshot is proposed to Yến; the preview access table says the check is per assignment and job type and points the editor to the edit job's detail in `staff-jobs.md`; `expiresAt` dropped from the list of what Vy still has to add, now that `payments.md` has it. Endpoints and examples unchanged. No mock handler or front-end code calls them yet.
