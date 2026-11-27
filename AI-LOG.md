@@ -949,6 +949,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Not checked yet:** Yến's sample payments have no `expiresAt`: the GS-1022 example in `bookings-admin.md` (`pay-9001`, `pay-9002`) and `mock/data/studio.json`; contract-check still passes because both lack it, but they no longer match `payments.md`. Yến was to be told rather than her files changed.
 - **Correction, 2026-11-27:** the *Request* line above says that merge commit 9224382 brought in Yến's admin mock and A1 screen. It brought in `main` only up to f30b11d (pull requests #9 and #13): the assistant merged pull request #12 on GitHub and then merged its local copy of `origin/main` without checking that the copy included that merge. Vy's question "ủa bạn merge code main vào nhánh payments chưa" led the assistant to compare the branch with `origin/main`; the A1 screen came in with merge commit 98935b4, where `brief.md` and `AI-LOG.md` conflicted and both sides were kept, Yến's entries first. The message of commit 9224382 has the same mistake and stays as it is, since it is pushed. The payment work did not depend on the A1 screen, so its checks still hold.
 
+### 2026-11-27 — Vy — F1–F11 reference points to the course milestones file
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "Việc cần làm: Chuẩn hóa tham chiếu F1–F11 theo yêu cầu của PO để các tài liệu dẫn đúng bảng F1–F11 trong file milestones tại docs/requires/. …" (brief.md § PA#3 task prompts, 2026-11-27, commit 8a057f2). Vy wrote the prompt from a task list with acceptance criteria the assistant sent.
+- **Changed:** `AGENTS.md` line 13 · commit 551f123 (F1–F11 point to the table *The features of GradStudio you must implement* in the course milestones file in `docs/requires/`; `docs/team/YEU-CAU.md` §2 named as a Vietnamese summary); `README.md` line 64 · commit e8b6953 (the same change); `HARNESS.md` §1 · commit 2ef1fdd (a row for 551f123); the description of pull request #14, one line; `brief.md` · commit 8a057f2
+- **Rejected:** pending, Vy to decide
+- **Went wrong → caught by → told it:** the assistant did not commit the brief first: the prompt said "Chỉ sửa" and "ba commit", and it read that as leaving out `brief.md` and `AI-LOG.md`. Vy caught it after the push ("commit brief r ms làm việc chớ"); the brief was committed after the three commits (8a057f2), and the pushed history was not rewritten.
+- **Checks:** assistant checked that the head branch of pull request #14 is `vy/payments-contracts` and that `docs/requires/` has one milestones file; ran `npm run check` after each change (pass); checked that each of the three commits touches one file; rendered the new README line with the GitHub Markdown API, and the link resolves to the milestones file. Vy has not opened the links on GitHub yet.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
