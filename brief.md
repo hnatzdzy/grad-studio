@@ -710,3 +710,11 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/a1-hoi-thoai`
 
 > Bây giờ tiếp tục phần màn A1, check lại xem, hiện code react đã khớp với code sinh ra từ figma Make chưa, phải đảm bảo giao diện giống prototype nhé
+
+### 2026-11-27 — Yến — Align A1 serif numerals with the prototype
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a1-hoi-thoai`
+
+> Ở màn A1, ở các số dùng font chữ có chân này, ở prototype tôi đã chỉnh cho nó cùng 1 kích cỡ cùng 1 hàng rồi, mà hiện react vẫn số to số nhỏ như ảnh. Xem và chỉnh sửa lại
+
+Attachment: screenshot of the resource calendar heading, “Thứ Bảy, 24/10”.
