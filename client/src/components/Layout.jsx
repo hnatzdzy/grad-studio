@@ -46,6 +46,11 @@ export default function Layout() {
                   <NavLink to="/admin/hoi-thoai">Hội thoại</NavLink>
                 </li>
               )}
+              {signedIn && user.role === 'superadmin' && (
+                <li>
+                  <NavLink to="/he-thong/tai-khoan">Tài khoản Admin</NavLink>
+                </li>
+              )}
             </ul>
           </nav>
           {signedIn && (

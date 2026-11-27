@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
+import AdminAccountsPage from './pages/superadmin/AdminAccountsPage.jsx';
 import Layout from './components/Layout.jsx';
 import RoleHome from './components/RoleHome.jsx';
 import PublicHome from './pages/public/PublicHome.jsx';
@@ -53,6 +54,14 @@ export default function App() {
               element={
                 <RequireRole roles={['superadmin']}>
                   <RoleHome title="Quản trị hệ thống" />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="he-thong/tai-khoan"
+              element={
+                <RequireRole roles={['superadmin']}>
+                  <AdminAccountsPage />
                 </RequireRole>
               }
             />

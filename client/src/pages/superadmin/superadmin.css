@@ -1,0 +1,78 @@
+/* F11: the Superadmin screens. Spacing from the scale only; mobile first. */
+
+.system-columns {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.system-columns > section {
+  min-width: 0;
+}
+
+.account-list,
+.system-links {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-item {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.account-item span {
+  overflow-wrap: anywhere;
+}
+
+.account-meta {
+  color: var(--muted);
+}
+
+.system-form {
+  max-width: var(--form-max);
+}
+
+.system-links p {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+.hours-group {
+  min-inline-size: 0;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4) 0;
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.hours-group legend {
+  padding-inline: var(--space-2);
+  font-weight: 600;
+}
+
+.hours-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .account-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .system-columns {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}

@@ -119,11 +119,23 @@
   color: var(--danger);
 }
 
+.field-hint {
+  margin: 0;
+  color: var(--muted);
+}
+
 .form-error {
   padding: var(--space-3);
   border-radius: var(--radius);
   background: var(--danger-bg);
   color: var(--danger);
+}
+
+.form-success {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--success-bg);
+  color: var(--success);
 }
 
 @media (min-width: 48rem) {
