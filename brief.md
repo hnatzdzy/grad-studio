@@ -893,3 +893,31 @@ Tool: Claude Code (Claude Sonnet 5.5)
 > Tự tổ chức thực hiện và commit theo AGENTS.md: ghi brief trước, AI-LOG sau cùng. Chạy npm test để xác nhận toàn bộ file test hiện có được chạy và đều qua; chạy npm run check trước mỗi commit. Nếu có test lỗi, báo rõ nguyên nhân, không tự sửa ngoài phạm vi.
 >
 > Khi xong, báo các commit, số test thực tế đã chạy và kết quả kiểm tra. Phân biệt kết quả chạy local với CI; chỉ ghi CI xanh khi đã có run xác nhận. Cuối báo cáo kèm bản nháp AI-LOG.
+
+### 2026-11-27 — Vy — F11 Superadmin screens (S1 Admin accounts, S2 settings)
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Việc cần làm: Hoàn thiện F11 cho Superadmin gồm S1 — danh sách và tạo Admin, S2 — cài đặt. Contract trong admin.md và mock đã có; dùng các API hiện tại.
+>
+> Đọc trước: AGENTS.md, standing brief ngày 25/11, docs/api/admin.md, đặc tả S1/S2, FRONTEND.md, cùng cấu trúc route, phân quyền, API và component dùng chung trong client/.
+>
+> Chỉ sửa: Các file frontend cần thiết cho S1/S2, FRONTEND.md và AI-LOG.md. Tận dụng component, token CSS và cách tổ chức hiện có.
+>
+> Nhánh: Tạo nhánh riêng vy/f11-superadmin từ origin/main mới nhất. Standing brief đã dán ngày 25/11, chỉ tham chiếu lại, không dán nguyên văn lần nữa.
+>
+> Yêu cầu:
+> - S1: Hiển thị danh sách Admin và tạo Admin theo contract.
+> - S2: Hiển thị và lưu cài đặt đúng các trường, điều kiện trong contract; dữ liệu lưu thành công phải được phản ánh đúng khi tải lại.
+> - Mọi dữ liệu đi qua client/src/api/, không hard-code dữ liệu hoặc giả lập thành công trong component.
+> - Cả hai màn dùng được ở 360, 768 và 1280 px, không cuộn ngang; không dùng cách ẩn overflow để che lỗi layout.
+> - Mỗi màn có đủ trạng thái loading, lỗi có nút Thử lại và rỗng, dùng component chung. Kiểm tra với mock mode slow, error, empty.
+> - Form kiểm lỗi tại trình duyệt, hiển thị message của API cạnh đúng trường và khóa nút gửi trong lúc request đang chạy. Lỗi không gắn với trường cụ thể phải được hiển thị rõ trong form.
+> - Chỉ Superadmin được vào. Người đã đăng nhập bằng vai trò khác thấy màn không có quyền; người chưa đăng nhập được chuyển tới đăng nhập và quay lại đúng đường dẫn sau đó.
+> - Bảo đảm label, heading, landmark, thao tác bàn phím và focus theo AGENTS.md.
+> - Thêm các route thực tế vào FRONTEND.md §4 và các dòng PO tương ứng bằng tiếng Anh vào §5.
+> Tự tổ chức thực hiện và commit theo AGENTS.md, cập nhật AI-LOG sau cùng. Chạy npm run check, npm test nếu đã có script, và kiểm tra luồng bằng tài khoản Superadmin demo cùng tài khoản sai vai trò.
+>
+> Không làm: Không thêm dependency, tự mở rộng chức năng quản lý Admin ngoài yêu cầu, sửa contract/mock hoặc tính năng của người khác. Nếu API thiếu hoặc khác contract khiến không thể hoàn thành thì báo mình trước khi sửa ngoài phạm vi.
+>
+> Khi xong, báo route, commit và kết quả kiểm tra thực tế, gồm ba kích thước màn hình, các mock mode và phân quyền. Nêu rõ phần chưa kiểm được; cuối báo cáo kèm bản nháp AI-LOG.
