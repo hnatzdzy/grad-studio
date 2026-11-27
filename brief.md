@@ -698,3 +698,15 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 > Mở PR và merge cái file readme trong design vô main trước đi, để mọi người đọc làm cho dễ
 
 > nhớ ghi brief
+
+### 2026-11-27 — Yến — Build the A2 booking list
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Làm A2 trên nhánh yen/a2-danh-sach-booking. Khi Thảo mở danh sách, tôi muốn nhìn một hàng là biết của khách nào, lịch nào, booking đang ở trạng thái gì, tiền cọc và phần còn lại ra sao. Dùng ba nhãn của nhóm cho từng khoản: Chờ thanh toán, Đã thanh toán, Thất bại. Số tiền và trạng thái lấy từ response.
+> 
+> Trước khi code, đọc source Figma Make đã giải nén ở ../figma-reference/src/pages/admin/booking/, cụ thể là BookingListPage.tsx và BookingList.tsx. Lần theo component được import, xem layout và token trong ../figma-reference/src/styles/theme.css. Đối chiếu bố cục, font, khoảng cách và trạng thái responsive với màn React khi chạy. Dữ liệu và thao tác dùng API theo contract của nhóm.
+> 
+> Bám thiết kế A2, dùng mã booking thật khi mở chi tiết. Thử danh sách có dữ liệu, trống, tải chậm và lỗi rồi bấm Thử lại. Nếu A3 đang ở PR khác, ghi rõ phụ thuộc khi bàn giao và xác nhận lại đường dẫn sau khi ghép.
+> 
+> Khi A2 chạy được, gửi tôi đường dẫn local và một booking mẫu để tôi xem bố cục, trạng thái thanh toán và thử mở chi tiết. Dừng trên nhánh A2 cho tôi kiểm. Nếu tôi góp ý, sửa rồi cho tôi xem lại. Chỉ mở PR khi tôi xác nhận bản cuối của A2.
