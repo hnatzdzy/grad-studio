@@ -13,14 +13,14 @@ After the shoot the customer sees the preview photos of her booking, saves the p
 
 There is no payment endpoint here, no price and no "remaining paid" flag of its own. The gallery reads the same booking, jobs and payments as [bookings-admin.md](bookings-admin.md), [staff-jobs.md](staff-jobs.md) and [payments.md](payments.md). Uploading, deleting or reordering previews is not part of this file: staff upload them through [staff-jobs.md](staff-jobs.md), and nothing deletes them.
 
-Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11, 26, 27, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md). Choices of this contract that no PO decision makes are marked *(new choice)* and listed under *Decisions for review*.
+Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11, 26, 27, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); Yến's confirmation of the `editedPhotos` snapshot, passed on by Hằng on 27/11/2026 (*The money and the limit*); Vy's confirmations on pending remaining payments, written in [staff-jobs.md](staff-jobs.md#the-shoot-lock-and-remaining-payments). Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026; they are marked *(Hằng's decision)* and listed under *Design decisions*. They are not PO decisions.
 
 ## The money and the limit
 
 - The remaining amount is the booking's `remaining` (total minus deposit, computed when the booking was created from the agreed proposal, [bookings-admin.md](bookings-admin.md)). It does not depend on how many photos are chosen (PO 28) or on today's catalogue price.
-- The photo limit, **in this draft**, is the `editedPhotos` of the booking's package in today's catalogue ([catalogue.md](catalogue.md)), looked up by the booking's `packageId`: 10 for `pkg-chan-dung-cv`, 30 for `pkg-tot-nghiep-premium`, 60 for `pkg-ky-yeu` whatever the headcount. The booking keeps its own `package` name snapshot; a historical booking whose snapshot name differs from today's catalogue name (GS-1020 says `Chân dung CV`) still shows its snapshot.
-- **This is not settled and has a known risk.** Neither the proposal nor the booking stores `editedPhotos` today ([conversations-admin.md](conversations-admin.md), [bookings-admin.md](bookings-admin.md)), unlike the price. If the catalogue's `editedPhotos` changed, an existing booking's limit would change with it: a choice saved within the old limit could fall outside the new one, and a booking whose choice is already locked could show a limit different from what was agreed. Nothing in the contracts prevents this yet, so this draft does **not** promise that an old booking's limit never changes. It holds only while the catalogue's `editedPhotos` of a package does not change, which is the case for the three packages of [catalogue.md](catalogue.md) today.
-- **Proposal for Yến** (not part of any contract yet): snapshot `editedPhotos` with the package and price when Thảo sends a proposal, copy it into the booking on creation, and fill it in for the seeded historical bookings. The gallery would then read the booking's snapshot. The field name, the moment of the snapshot and how historical data gets it are hers to decide; see *Decisions for review*, 7.
+- The photo limit `photoLimit` is the booking's own snapshot `booking.editedPhotos` *(confirmed by Yến)*. When Thảo sends a proposal, the server stores the package's catalogue `editedPhotos` in `proposal.editedPhotos`, next to the package name and total; when Admin creates the booking, the server copies `editedPhotos` from the very proposal the customer accepted. Seeded historical bookings get it in the seed and the loader reads it back: GS-1020 has 10. For the three packages of [catalogue.md](catalogue.md) the snapshot is 10 for `pkg-chan-dung-cv`, 30 for `pkg-tot-nghiep-premium` and 60 for `pkg-ky-yeu` whatever the headcount, but a later catalogue change does not change it.
+- The gallery never reads the catalogue for the limit and has no fallback to it. A booking keeps its own `package` name snapshot as well; a historical booking whose snapshot name differs from today's catalogue name (GS-1020 says `Chân dung CV`) still shows its snapshot.
+- **Not implemented yet.** Today neither the proposal nor the booking has `editedPhotos`: not in [conversations-admin.md](conversations-admin.md), [bookings-admin.md](bookings-admin.md), the mock or the seed. Yến adds the field to her contracts, the proposal and booking code, the seeded proposals (for example `prop-linh-afternoon`, from which GS-1024 is created) and the historical bookings. What the server answers for a booking that has no snapshot is to be agreed with Yến; this contract does not define it and does not fill the gap from the catalogue.
 
 ## The gallery object
 
@@ -29,7 +29,7 @@ Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11
 | `bookingCode` | string | For example `GS-1020` |
 | `bookingStatus` | string | `Chờ cọc 30%`, `Đã đặt lịch`, `Hoàn thành` or `Đã hủy` |
 | `packageId`, `package` | string | The booking's snapshot |
-| `photoLimit` | integer | See *The money and the limit* |
+| `photoLimit` | integer | The booking's `editedPhotos` snapshot, see *The money and the limit* |
 | `previews` | list of Preview photo | All previews of the booking, oldest first. The object of [staff-jobs.md § Preview photo](staff-jobs.md#preview-photo): `photoId`, `bookingCode`, `url`, `alt`, `uploadedAt` |
 | `selection` | object | `photoIds` (list of strings, in the order saved), `savedAt` (string, or `null` if never saved) and `locked` (boolean) |
 | `shootStatus`, `editStatus` | string or `null` | The status of the booking's `shoot` and `edit` jobs; `null` while the booking has no jobs (before `Đã đặt lịch`) |
@@ -45,7 +45,7 @@ A choice that was never saved has `savedAt: null` and `photoIds: []`. A saved ch
 
 ### When the 70% can be paid
 
-`canPayRemaining` is the same condition [payments.md](payments.md) checks when the customer asks to pay the remaining, so the screen and the server never disagree. Vy will move it into one shared helper; the gallery will call that helper and not have a copy. It is true when all hold (PO 11, R6):
+`canPayRemaining` is the same condition [payments.md](payments.md) checks when the customer asks to pay the remaining, so the screen and the server never disagree. The shared helper exists: `readyForRemaining` in `mock/payment-rules.mjs` (Vy), called by `POST /api/payments`; the gallery calls the same helper and keeps no copy. Its last check still reads the seed flag `booking.photosChosen`; it must read condition 5 below from the saved choice record instead, once that record exists (see *Dependencies*). It is true when all hold (PO 11, R6):
 
 1. the booking is `Đã đặt lịch`;
 2. the deposit is `Đã thanh toán`;
@@ -75,7 +75,7 @@ A remaining payment `Chờ thanh toán` does not change `canPayRemaining`: [paym
 
 ## GET /api/bookings/{code}/gallery
 
-Who may call it: `customer`, owner of the booking. Any status of her booking may be read *(new choice)*: before the shoot the lists are empty; after `Đã hủy` or `Hoàn thành` everything is read-only and the notices say why.
+Who may call it: `customer`, owner of the booking. Any status of her booking may be read *(Hằng's decision)*: before the shoot the lists are empty and `shootStatus`, `editStatus` are `null`; after `Đã hủy` or `Hoàn thành` everything is read-only (`PUT …/selection` and `POST …/receive` answer `409`) and the notices say why.
 
 Success `200`: `{ "gallery": { … } }`.
 
@@ -130,7 +130,7 @@ Checked in this order:
 | # | Status | `code` | When | `message` |
 | --- | --- | --- | --- | --- |
 | 1–3 | | | As for `PUT …/selection` rows 1–3 | |
-| 4 | 409 | `INVALID_STATUS` | The booking is `Hoàn thành` already *(new choice: a second press is refused, not repeated as a success)* | `Bạn đã nhận ảnh cho booking này.` |
+| 4 | 409 | `INVALID_STATUS` | The booking is `Hoàn thành` already *(Hằng's decision: a second press is refused, not repeated as a success)* | `Bạn đã nhận ảnh cho booking này.` |
 | 5 | 409 | `INVALID_STATUS` | The booking is `Đã hủy` or still `Chờ cọc 30%` | `Booking này không thể nhận ảnh.` |
 | 6 | 409 | `INVALID_STATUS` | No remaining payment is `Đã thanh toán` (R6) | `Bạn cần thanh toán 70% trước khi nhận ảnh.` |
 | 7 | 409 | `INVALID_STATUS` | `finalFileUrl` is `null` (R6) | `Studio chưa gửi link ảnh cuối.` |
@@ -141,26 +141,26 @@ On success, in one step: the booking becomes `Hoàn thành` and its conversation
 
 Success `200`: `{ "gallery": { … } }` with `bookingStatus: "Hoàn thành"`, `canReceive: false`, `receiveNotice: "Bạn đã nhận ảnh cho booking này."`.
 
-What a customer may send in that conversation afterwards is the open question of [conversations-customer.md](conversations-customer.md); this file does not decide it.
+After that the conversation is read-only: a message the customer sends with its ID goes to her open thread or to a new one, as Vy confirmed ([conversations-customer.md](conversations-customer.md), *Messages sent from a `Hoàn thành` thread*).
 
 ## GET /api/previews/{photoId}
 
 The only endpoint that returns preview bytes, for the customer's gallery and for the staff screens of [staff-jobs.md](staff-jobs.md). Previews are private photos of a booking. They are not the public `/catalogue/…` photos of [catalogue.md](catalogue.md): they always need `Authorization: Bearer`, never a token in the URL. A screen fetches the URL with the header and shows the result as an object URL.
 
-Who may read a photo *(new choice; the team has not settled it)*. The check is the caller's assignment on the photo's booking, by job type; the `staff` role alone is not enough:
+Who may read a photo *(Hằng's decision)*. The check is the caller's assignment on the photo's booking, by job type; the `staff` role alone is not enough:
 
 | Caller | May read | Why |
 | --- | --- | --- |
 | `customer` | Photos of her own booking | She chooses from them (F9) |
 | `staff` assigned to the booking's `shoot` job | Yes | They uploaded them and check them on N3 (F8) |
-| `staff` assigned to the booking's `edit` job | Yes | The edit job works on the chosen photos (PO 29). The editor learns which ones from the edit job's detail in [staff-jobs.md](staff-jobs.md) (`selection`, `selectedPhotos`, proposed), not from this customer API. For GS-1020 and GS-1024 this is the photographer anyway |
+| `staff` assigned to the booking's `edit` job | Yes | The edit job works on the chosen photos (PO 29). The editor learns which ones from the edit job's detail in [staff-jobs.md](staff-jobs.md) (`selection`, `selectedPhotos`), not from this customer API. For GS-1020 and GS-1024 this is the photographer anyway |
 | `staff` assigned only to the `makeup` job, or not assigned | No | No job needs the photos |
-| `admin` | No | No Admin screen in the contracts shows previews; add it only with such a screen |
+| `admin` | No | No Admin screen in the current scope shows previews |
 | `superadmin` | No | Never handles bookings |
 
-Reading does not depend on the booking's status *(new choice)*: a cancelled or completed booking's previews stay readable by the same people. This, and refusing Admin, are proposals for review (*Decisions for review*, 3–5), not settled rules.
+Reading does not depend on the booking's status *(Hằng's decision)*: a cancelled or completed booking's previews stay readable by the same people.
 
-Success `200`: the bytes of the file, with `Content-Type` `image/jpeg` or `image/png` (the type found from the first bytes at upload), `Content-Length`, `Cache-Control: private, no-store` *(new choice)* and `X-Content-Type-Options: nosniff`. Never JSON or base64.
+Success `200`: the bytes of the file, with `Content-Type` `image/jpeg` or `image/png` (the type found from the first bytes at upload), `Content-Length`, `Cache-Control: private, no-store` *(Hằng's decision)* and `X-Content-Type-Options: nosniff`. Never JSON or base64. This is the only answer of the API that is not JSON ([README](README.md#base)).
 
 Errors (JSON, the shared shape):
 
@@ -168,7 +168,7 @@ Errors (JSON, the shared shape):
 | --- | --- | --- | --- |
 | 401 | `UNAUTHENTICATED` | No token or a bad token | `Bạn cần đăng nhập.` |
 | 403 | `FORBIDDEN` | `admin` or `superadmin` | `Bạn không có quyền thực hiện thao tác này.` |
-| 404 | `NOT_FOUND` | No such photo, **or** a customer or staff member who may not read it *(new choice: 404, not 403, so that photo IDs, which are easy to guess, do not reveal other bookings' photos; README allows this when said per endpoint)* | `Không tìm thấy ảnh này.` |
+| 404 | `NOT_FOUND` | No such photo, **or** a customer or staff member who may not read it *(Hằng's decision: 404, not 403, so that photo IDs, which are easy to guess, do not reveal other bookings' photos; README allows this when said per endpoint)* | `Không tìm thấy ảnh này.` |
 | 500 | `INTERNAL` | Unexpected error, mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
 
 Mock modes: `slow` delays the bytes; `error` answers the JSON `500`; `empty` does not change bytes.
@@ -181,10 +181,10 @@ For an answer block that has no body, the contract-check compares only the statu
 
 **Order and data.** `gallery.md` is sent after `conversations-customer.md` and **before** `payments.md`, `reminders.md` and `staff-jobs.md`. At that point GS-1024 is still `Chờ cọc 30%` (its deposit is paid later, in `payments.md`) and has no jobs or previews. The examples use **GS-1020**, a historical booking of Linh agreed with Yến and Vy:
 
-- `GS-1020` (`conv-linh-1020`): Linh, snapshot `Chân dung CV`, `pkg-chan-dung-cv`, total 690.000đ, deposit `pay-9005` 207.000đ `Đã thanh toán`, remaining 483.000đ not paid; 17/10/2026; jobs make-up and shoot `Hoàn thành`, edit `Chưa bắt đầu`; **12 real previews `ph-GS-1020-001` to `ph-GS-1020-012`**; no choice saved; no final link.
+- `GS-1020` (`conv-linh-1020`): Linh, snapshot `Chân dung CV`, `pkg-chan-dung-cv`, total 690.000đ, deposit `pay-9005` 207.000đ `Đã thanh toán`, remaining 483.000đ not paid, no remaining payment; 17/10/2026; jobs `job-GS-1020-makeup` (Mai) and `job-GS-1020-shoot` (Tuấn) `Hoàn thành`, `job-GS-1020-edit` (Tuấn) `Chưa bắt đầu`; `editedPhotos` 10; **12 real previews `ph-GS-1020-001` to `ph-GS-1020-012`**; no choice saved; no final link.
 - `GS-1022` belongs to the fixture customer An.
 
-**This data is not on the branch yet.** GS-1020, `conv-linh-1020`, `pay-9005` and the job statuses come with Yến's loader (`77eef65`, tried but not merged). The 12 previews and the empty choice are new seed this file needs (*Dependencies*). Until both arrive, the examples on GS-1020 cannot pass.
+**What is on the branch.** GS-1020, `conv-linh-1020`, `pay-9005`, the job statuses and the sent reminder came with Yến's loader (merged in `0ca5392`), and the job IDs with `5527f13`. Still missing: the 12 previews and the empty choice record (Hằng's seed, *Dependencies*), GS-1020's `editedPhotos` snapshot (Yến), and the gallery handlers. Until they exist, the examples on GS-1020 cannot pass.
 
 The examples save a choice for GS-1020 and change nothing else: no payment, no booking status, no job, no reminder. GS-1024 is only read. `payments.md`, `reminders.md` and `staff-jobs.md`, sent later, see GS-1024 as before; for GS-1020 they see a saved choice and still no remaining payment, so its edit job stays locked in `staff-jobs.md` (rule 9) and no reminder changes.
 
@@ -454,32 +454,36 @@ Not static examples, because they need a payment ID, a deadline or bytes from an
 2. **Save and pay close together.** Send a save and the payment result without waiting for each other, many times; the locked choice is always the one the server handled last before the success, and a refused save left no trace.
 3. **Edit, link, `Nhận ảnh`.** After the payment, Tuấn sets the edit job `Đang làm` then `Hoàn thành` ([staff-jobs.md](staff-jobs.md)); Thảo sets the final link ([bookings-admin.md](bookings-admin.md)); `receive` answers `200`; the booking and `conv-linh-1020` are both `Hoàn thành`; a second `receive` answers `409`; setting the final link while the edit job is not `Hoàn thành` answers `409`.
 4. **Bytes and access.** For a JPEG and a PNG preview: the bytes equal the stored file and `Content-Type` matches; Linh and Tuấn get `200`; Mai and an unrelated customer get `404`; Thảo `403`; no token `401`; the token in a query string is not accepted.
-5. **Premium 30/31 and class 60/61.** GS-1020 has 12 previews and a limit of 10, so it cannot test the other limits. The test needs a Premium booking with at least 31 previews and a class booking with at least 61; it creates them in its own mock (for example by uploading through `staff-jobs.md` after confirming a booking, as the Admin tests do), never in the shared seed used by the examples.
+5. **Premium 30/31 and class 60/61.** GS-1020 has 12 previews and a limit of 10, so it cannot test the other limits. The limits come from each booking's `editedPhotos` snapshot; the test also changes the catalogue's `editedPhotos` after the booking is created and checks that `photoLimit` does not move. The test needs a Premium booking with at least 31 previews and a class booking with at least 61; it creates them in its own mock (for example by uploading through `staff-jobs.md` after confirming a booking, as the Admin tests do), never in the shared seed used by the examples.
 6. **Modes.** `empty` keeps the gallery object with empty lists; `error` answers `500` on all four endpoints.
 
 ## Dependencies
 
+Already on the branch: Yến's loader with GS-1020, `conv-linh-1020`, `pay-9005`, job statuses and the sent reminder, and the Admin offer using `pricing` and `price` (merged in `0ca5392`); the `jobId` field ([staff-jobs.md](staff-jobs.md#job-ids), merged in `5527f13`); the shared helper `readyForRemaining` in `mock/payment-rules.mjs` (Vy). Still to implement:
+
 | Who | What |
 | --- | --- |
-| Yến | Integrate the loader and seed of `77eef65`/`17348ea` (GS-1020, `conv-linh-1020`, `pay-9005`, job statuses) into this branch; the `jobId` field ([staff-jobs.md](staff-jobs.md#job-ids)); the Admin offer using `pricing` and `price`; decide on an `editedPhotos` snapshot in the proposal and booking (*The money and the limit*, *Decisions for review*, 7) |
-| Vy | One shared helper for "the remaining can be paid", reading the saved choice instead of today's `photosChosen` flag in `mock/server.mjs`; the remaining-payment success must lock the choice as described in *Saving and paying at the same moment*; `bookings-customer.md` will use the same `/api/bookings/{code}` prefix |
-| Hằng | Seed the 12 real preview files of GS-1020 and its empty choice; the preview store shared with `staff-jobs.md`; one choice record read by this gallery and by the edit job's detail in `staff-jobs.md` |
+| Yến | `editedPhotos` in the proposal and booking objects of [conversations-admin.md](conversations-admin.md) and [bookings-admin.md](bookings-admin.md), in the code that sends a proposal and creates a booking, in the seeded proposals and in the historical bookings (GS-1020: 10, GS-1022), read back by the loader (*The money and the limit*); agree with Hằng what a booking without the snapshot answers |
+| Vy | `readyForRemaining` reads the saved choice (condition 5) instead of the seed flag `photosChosen`; the remaining-payment success and a save are handled one after the other, as in *Saving and paying at the same moment*; `bookings-customer.md` will use the same `/api/bookings/{code}` prefix |
+| Hằng | The 12 real preview files of GS-1020 and its empty choice; a saved choice for GS-1022, whose seed only has `photosChosen: true`; the preview store shared with `staff-jobs.md`; one choice record read by this gallery and by the edit job's detail in `staff-jobs.md`; the gallery handlers |
 
-## Decisions for review
+## Design decisions
 
-Not made by a PO decision; Hằng to confirm:
+Decided by Hằng for this contract on 27/11/2026; not PO decisions and not teammates' confirmations:
 
-1. The gallery of any status of her own booking can be read, read-only when cancelled or completed.
+1. The customer reads the gallery of her own booking in any status; it is read-only once the booking is `Đã hủy` or `Hoàn thành`.
 2. A second `Nhận ảnh` answers `409`, not a repeated success.
-3. Previews may be read by the customer and by the staff of the shoot **and** edit jobs, not by make-up staff or Admin.
-4. A preview someone may not read answers `404`, like a missing one.
-5. Preview access does not depend on the booking's status.
-6. `Cache-Control: private, no-store` on preview bytes.
-7. The photo limit is read from today's catalogue by `packageId` until a snapshot exists. Without one, a catalogue change would change an old booking's limit, also after its choice is locked. The proposed snapshot of `editedPhotos` in the proposal and booking needs Yến's decision; until then the draft only holds while catalogue values stay as they are.
-8. `photoIds[n]` field keys, and one message for unknown and other bookings' IDs.
+3. Preview bytes may be read by the owning customer and by the staff assigned to the booking's `shoot` or `edit` job; not by staff assigned only to `makeup`, other staff, Admin or superadmin, in the current scope.
+4. A preview a customer or staff member may not read answers `404`, like a missing one; Admin and superadmin get `403` from the role check.
+5. Preview access does not depend on the booking's status; it stays the same after cancellation or completion.
+6. Preview bytes need `Authorization: Bearer` and answer `Cache-Control: private, no-store`; there is no second bytes endpoint and no token in a URL.
+7. `photoIds[n]` field keys, and one message for unknown and other bookings' IDs.
+
+The `editedPhotos` snapshot is not one of these: it is Yến's confirmed design (*The money and the limit*).
 
 ## Changes
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: review with `staff-jobs.md`. The photo limit read from the catalogue is marked as an unsettled draft with its risk for old and locked bookings, and an `editedPhotos` snapshot is proposed to Yến; the preview access table says the check is per assignment and job type and points the editor to the edit job's detail in `staff-jobs.md`; `expiresAt` dropped from the list of what Vy still has to add, now that `payments.md` has it. Endpoints and examples unchanged. No mock handler or front-end code calls them yet.
 - 2026-11-27: the note on pending remaining payments points to the shoot lock confirmed by Vy in `staff-jobs.md` (no open details left there) and says that uploads and saves continue while a payment is pending and stop at its success; the *Pay and lock* test plan covers two remaining payments. Endpoints, rules and examples unchanged. No mock handler or front-end code calls them yet.
+- 2026-11-27: final review after the GS-1020 and job ID merges (`0ca5392`, `5527f13`). `photoLimit` is the booking's `editedPhotos` snapshot, taken by the proposal and copied from the accepted proposal as Yến confirmed; the draft that read today's catalogue, its risk note and *Decisions for review* 7 are gone, with no catalogue fallback; what a booking without the snapshot answers is left to agree with Yến. The draft choices Hằng approved (reading in any status, second `Nhận ảnh` `409`, preview access by `shoot`/`edit` assignment and after cancellation or completion, `404` for callers who may not read, `private, no-store`, `photoIds[n]`) are now *Design decisions* marked *(Hằng's decision)*. `readyForRemaining` is named as the existing helper that still reads `photosChosen`; *Dependencies* lists what is on the branch and what is still to implement; the note on later messages points to the confirmed routing of `conversations-customer.md`. Endpoints, fields and examples unchanged. No mock handler or front-end code calls them yet.

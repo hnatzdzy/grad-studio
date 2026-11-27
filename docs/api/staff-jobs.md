@@ -13,19 +13,13 @@ A staff member sees the jobs assigned to them (when, where, what), changes a job
 
 No paging, filter or calendar endpoint: none is decided, and a staff member's list is short.
 
-Sources: PO 2, 3, 11, 26, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [bookings-admin.md](bookings-admin.md) for jobs, cancellation and the final link; [payments.md](payments.md) for payment statuses and deadlines. Confirmations passed on by Hằng on 27/11/2026 (including Vy's later confirmation of when the shoot lock ends and of uploads during a pending payment) and not yet written in those files are marked *(confirmed by Vy)*. Proposals of this contract that no PO decision or teammate has confirmed are marked *(new choice)* or *(proposed)*.
+Sources: PO 2, 3, 11, 26, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [bookings-admin.md](bookings-admin.md) for jobs, cancellation and the final link; [payments.md](payments.md) for payment statuses and deadlines. Confirmations passed on by Hằng on 27/11/2026 and not yet written in those files are marked *(confirmed by Vy)*: the job ID format, the pending-payment shoot lock and when it ends, and uploads during a pending payment. The `jobId` field is Yến's handover, merged into this branch in `5527f13`. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions.
 
 ## Job IDs
 
-`jobId` is `job-<booking code>-<type>`, for example `job-GS-1024-shoot`. A booking has at most one job of each type, so the ID is unique and stable, also after a cancellation. It matches `^job-GS-[0-9]{4,}-(makeup|shoot|edit)$`; any other value is an unknown job.
+`jobId` is `job-<booking code>-<type>`, for example `job-GS-1024-shoot`. A booking has at most one job of each type, so the ID is unique and stable, also after a schedule change or a cancellation. It matches `^job-GS-[0-9]{4,}-(makeup|shoot|edit)$`; any other value is an unknown job.
 
-The format `job-<booking code>-<type>` was agreed by Vy *(confirmed by Vy)*. The field name `jobId`, and adding it where the jobs are created, are **proposed** and not yet handed over by Yến, who owns that code. Today the mock's job records (`assignJobs` in `mock/bookings-admin.mjs`) have `bookingCode`, `type`, `assigneeId`, `status`, `start`, `end`, `readOnly` and `notice`, and no `jobId`; Yến's branch `yen/admin-shared-data` (`9e317a4`) has none either. To agree with Yến:
-
-1. the field name `jobId` on the job record;
-2. who sets it: the code that creates the jobs when a booking becomes `Đã đặt lịch`, and the loader for seeded bookings (GS-1022, and GS-1020 once integrated);
-3. whether Admin answers show it (today `publicBooking` leaves `jobs` out of Admin answers, so no Admin example needs it).
-
-Until then the server can derive the same ID from `bookingCode` and `type`, since a booking has one job per type.
+The format was agreed by Vy *(confirmed by Vy)*. The field `jobId` is set by Yến's code *(handed over by Yến, `5527f13`)*: `assignJobs` in `mock/bookings-admin.mjs` creates every job with it, both when the loader reads a seeded booking that is `Đã đặt lịch` (GS-1020, GS-1022) and when a booking becomes `Đã đặt lịch` through a deposit or a retained deposit. A schedule change only moves `start` and `end`, and a cancellation only locks the jobs, so neither changes the ID. Admin answers do not show jobs (`publicBooking` leaves `jobs` out), so only this file exposes `jobId`.
 
 ## The job object
 
@@ -33,7 +27,7 @@ Fields marked *existing* are already in the mock's job records (`mock/bookings-a
 
 | Field | Type | Origin | Meaning |
 | --- | --- | --- | --- |
-| `jobId` | string | proposed (format agreed by Vy) | See *Job IDs* |
+| `jobId` | string | existing | See *Job IDs* |
 | `bookingCode` | string | existing | For example `GS-1024` |
 | `type` | string | existing | `makeup`, `shoot` or `edit` |
 | `status` | string | existing | `Chưa bắt đầu`, `Đang làm` or `Hoàn thành` (PO 2) |
@@ -54,10 +48,10 @@ The detail adds three fields; each is `null` for the job types it does not conce
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `previews` | object for `shoot`, else `null` | `canUpload` (boolean), `notice` (string or `null`: why an upload is refused now, the same sentence as the matching error of the upload) and `photos` (list of Preview photo, oldest first) |
-| `selection` | object for `edit`, else `null` | The customer's saved photo choice: **the same object and the same record** as `selection` in [gallery.md](gallery.md), with `photoIds`, `savedAt` and `locked` *(proposed)* |
-| `selectedPhotos` | list for `edit`, else `null` | The Preview photo of each ID in `selection.photoIds`, in the saved order, so the editor can open them with `GET /api/previews/{photoId}` *(proposed)* |
+| `selection` | object for `edit`, else `null` | The customer's saved photo choice: **the same object and the same record** as `selection` in [gallery.md](gallery.md), with `photoIds`, `savedAt` and `locked` *(Hằng's decision)* |
+| `selectedPhotos` | list for `edit`, else `null` | The Preview photo of each ID in `selection.photoIds`, in the saved order, so the editor can open them with `GET /api/previews/{photoId}` *(Hằng's decision)* |
 
-### What the editor sees *(proposed, not yet agreed by the team)*
+### What the editor sees *(Hằng's decision)*
 
 The edit job needs to know which photos to edit (PO 29: editing starts once the choice is saved and the remaining is paid). The edit job's detail gives exactly that, read from the same saved choice as the customer's gallery: no copy of the choice, no second photo endpoint, and no new endpoint, because `GET /api/staff/jobs/{jobId}` already answers the edit job. The editor does not get the customer's gallery endpoint, the booking's payments, the amounts or any contact detail; `locked` is the only thing it tells about payment.
 
@@ -67,7 +61,7 @@ The edit job needs to know which photos to edit (PO 29: editing starts once the 
 | Saved, still changeable (remaining not paid) | the saved IDs, `savedAt`, `locked: false` | those photos | the same sentence |
 | Locked (a remaining payment `Đã thanh toán`, PO 28) | the locked IDs, `savedAt`, `locked: true` | those photos | `null`, until the final link locks the job (rule 8) |
 
-The editor sees the saved choice from the moment the edit job exists (the booking is `Đã đặt lịch`) and, read-only, after the booking is cancelled or completed. Showing a choice that may still change lets the editor prepare; they still cannot start (rule 9) until it is locked. Hiding the IDs until `locked` is the alternative, left to Hằng's review.
+The editor sees the saved choice from the moment the edit job exists (the booking is `Đã đặt lịch`), also before it is locked, and, read-only, after the booking is cancelled or completed. Showing a choice that may still change lets the editor prepare; they still cannot start (rule 9) until the choice is saved and the remaining is paid.
 
 In mock `empty` mode `selection.photoIds` and `selectedPhotos` are `[]` while `savedAt` and `locked` keep their real values (README).
 
@@ -75,17 +69,17 @@ In mock `empty` mode `selection.photoIds` and `selectedPhotos` are `[]` while `s
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `photoId` | string | Assigned by the server: `ph-<booking code>-<nnn>`, a three-digit number counted per booking from `001` *(new choice)* |
+| `photoId` | string | Assigned by the server: `ph-<booking code>-<nnn>`, a three-digit number counted per booking from `001` *(Hằng's decision)* |
 | `bookingCode` | string | The booking the photo belongs to |
 | `url` | string | `/api/previews/<photoId>`, see *Photo bytes* |
-| `alt` | string | Written by the server: `Ảnh xem trước <nnn> của booking <code>` *(new choice)*. The upload has no `alt` field, so no free text is stored with the file |
+| `alt` | string | Written by the server: `Ảnh xem trước <nnn> của booking <code>` *(Hằng's decision)*. The upload has no `alt` field, so no free text is stored with the file |
 | `uploadedAt` | string | ISO 8601 with `+07:00` |
 
 ### Photo bytes
 
 The bytes of a preview are served only by `GET /api/previews/{photoId}` in [gallery.md](gallery.md#get-apipreviewsphotoid), for the customer's gallery and for these staff screens; there is no second bytes endpoint. The token goes in `Authorization: Bearer`, never in the URL, and previews are never public like the `/catalogue/…` photos: the screen fetches the URL with the header and shows the result as an object URL.
 
-Who may read a photo is decided there, by the caller's assignment on **that** booking, not by the `staff` role alone. The proposal in `gallery.md`, not yet agreed by the team: the owning customer; the staff of the booking's `shoot` job (they upload and check previews on N3) and of its `edit` job (they open the chosen photos, see *What the editor sees*); not the staff of the `makeup` job only, not other staff, and not Admin. Whether access stays the same after the booking is cancelled or completed, and whether Admin should read previews, are listed under *Decisions for review* in `gallery.md`.
+Who may read a photo is decided there, by the caller's assignment on **that** booking, not by the `staff` role alone *(Hằng's decision)*: the owning customer; the staff of the booking's `shoot` job (they upload and check previews on N3) and of its `edit` job (they open the chosen photos, see *What the editor sees*). Not the staff of the `makeup` job only, not other staff (`404`, like a missing photo), and not Admin or superadmin (`403`) in the current scope. The same people keep access after the booking is cancelled or completed.
 
 ## Common rules
 
@@ -113,7 +107,7 @@ Who may call it: `staff`, the job's assignee.
 
 Request body (JSON), exactly `{ "status": "…" }` with one of the three statuses. Any order of statuses is allowed, also `Chưa bắt đầu` straight to `Hoàn thành` and back from `Hoàn thành` (PO 26), unless a rule below stops it.
 
-**Naming the current status.** Rules 1 to 6 and 8 apply to every request, also one that names the status the job already has: a missing token, another role, a bad body, an unknown or foreign job, a cancelled booking and a job locked as a whole are refused as usual. Rules 7 and 9 only stop a **change** of status, so they do not apply when the named status is the current one. A request that passes rules 1 to 6 and 8 and names the current status answers `200` with the job unchanged *(new choice)*. For example, while a remaining payment is pending, `Hoàn thành` on a shoot job that is already `Hoàn thành` answers `200`; the same request on GS-1022's shoot job, locked because the remaining is paid, answers `409`.
+**Naming the current status.** Rules 1 to 6 and 8 apply to every request, also one that names the status the job already has: a missing token, another role, a bad body, an unknown or foreign job, a cancelled booking and a job locked as a whole are refused as usual. Rules 7 and 9 only stop a **change** of status, so they do not apply when the named status is the current one. A request that passes rules 1 to 6 and 8 and names the current status answers `200` with the job unchanged *(Hằng's decision)*. For example, while a remaining payment is pending, `Hoàn thành` on a shoot job that is already `Hoàn thành` answers `200`; the same request on GS-1022's shoot job, locked because the remaining is paid, answers `409`.
 
 A job's status never changes the booking's status (PO 2). A shoot job moved away from `Hoàn thành` while the remaining is unpaid makes the remaining payment unavailable again (PO 11, 26), because [payments.md](payments.md) reads the shoot job when the customer asks to pay.
 
@@ -170,7 +164,7 @@ Checked in this order:
 | 1 | 401, 403 | | Token and role | As in *Common rules* |
 | 2 | 404 | `NOT_FOUND` | No such job | `Không tìm thấy việc này.` |
 | 3 | 403 | `FORBIDDEN` | The job is someone else's | `Bạn không có quyền thực hiện thao tác này.` |
-| 4 | 403 | `FORBIDDEN` | The job is not a `shoot` job *(new choice: 403 rather than 409, because only the shoot assignee may upload)* | `Chỉ người được giao việc chụp ảnh mới đăng được ảnh xem trước.` |
+| 4 | 403 | `FORBIDDEN` | The job is not a `shoot` job *(Hằng's decision: 403 rather than 409, because only the shoot assignee may upload)* | `Chỉ người được giao việc chụp ảnh mới đăng được ảnh xem trước.` |
 | 5 | 409 | `INVALID_STATUS` | The booking is not `Đã đặt lịch` (cancelled or completed) | `Chỉ đăng ảnh xem trước khi booking đang ở trạng thái Đã đặt lịch.` |
 | 6 | 409 | `INVALID_STATUS` | The remaining (70%) is `Đã thanh toán` | `Khách đã trả đủ 70%, không thêm ảnh xem trước được nữa.` |
 | 7 | 413 | `FILE_TOO_LARGE` | The `photo` file is larger than 2 097 152 bytes. `details`: `{ "field": "photo", "maxBytes": 2097152 }` | `Ảnh tối đa 2 MB.` |
@@ -203,19 +197,22 @@ Real previews, when the mock is written, are real JPEG or PNG files kept in the 
 - `GS-1023`: moved to 25/10/2026 (which confirmed it and created its jobs) and then cancelled by `bookings-admin.md`. Its jobs remain, `Chưa bắt đầu`, with `Booking đã hủy`.
 - `GS-1024` (Linh): `Đã đặt lịch` after the successful deposit `pay-2` in `payments.md`, remaining not paid, no photo choice; jobs `job-GS-1024-makeup` (Mai), `job-GS-1024-shoot` and `job-GS-1024-edit` (Tuấn), all `Chưa bắt đầu`.
 - `GS-1021` is still `Chờ cọc 30%` and has no jobs.
+- `GS-1020` (Linh, historical, loaded from the seed): `Đã đặt lịch`, snapshot `Chân dung CV`, 690.000đ, deposit `pay-9005` 207.000đ `Đã thanh toán`, remaining 483.000đ not paid and no remaining payment; 17/10/2026 make-up 08:30–09:00 with Mai and shoot 09:00–10:00 with Tuấn in Phòng B. Jobs `job-GS-1020-makeup` (Mai) and `job-GS-1020-shoot` (Tuấn) `Hoàn thành`, `job-GS-1020-edit` (Tuấn) `Chưa bắt đầu`. The `gallery.md` examples, sent earlier, saved Linh's choice `ph-GS-1020-012`, `ph-GS-1020-004`, `ph-GS-1020-007`, not locked.
 
-These examples change GS-1024's shoot job (to `Hoàn thành`, back to `Đang làm`, then `Hoàn thành`, then the same status again with no change) and its make-up job (to `Hoàn thành`), and add two stand-in previews to GS-1024. They create no payment and change no booking status. No fixture is added; GS-1020 is not used.
+In Tuấn's list GS-1020's shoot (17/10) comes first, before GS-1022's (22/10), GS-1024's (24/10) and GS-1023's (25/10); his edit jobs follow by booking code.
+
+These examples change GS-1024's shoot job (to `Hoàn thành`, back to `Đang làm`, then `Hoàn thành`, then the same status again with no change) and its make-up job (to `Hoàn thành`), and add two stand-in previews to GS-1024. They create no payment and change no booking status. No fixture is added; GS-1020 is only read.
 
 **Not in the examples, for HTTP tests that read state or IDs from answers:**
 
 - the shoot job locked by pending remaining payments (rule 7 and *The shoot lock and remaining payments*). It needs a booking whose shoot is done and whose photos are chosen, so that `POST /api/payments` with `remaining` succeeds; the test runs on its own fresh mock and reads each payment `id` and `expiresAt` from the answers. Steps: create remaining payment P1, then P2; moving the shoot job back answers `409` with the later `expiresAt` in the message, and the detail shows `readOnly: false`, `allowedStatuses: []`; naming `Hoàn thành` answers `200` unchanged; send `failure` for P1, the move is still `409` because P2 is live; upload a preview (`201`) and save a new photo choice (`200`) while P2 is pending; send `failure` for P2, the move answers `200` and `canPayRemaining` in `gallery.md` turns `false`; set the job `Hoàn thành` again, create P3 and send `success`: the move and the same-status request both answer `409` (rule 6), an upload answers `409`, and the locked choice is the last one saved before the success. A payment that runs out of time needs 15 minutes or a controlled clock, so it is checked by the same table only where the test controls the time;
 - the edit job started once the photo choice is saved and the remaining paid (rule 9 lifted);
-- what the editor sees in each state of the choice (not saved, saved and changeable, locked), on GS-1020 after the `gallery.md` examples have saved a choice and after a remaining payment succeeds; and that `selectedPhotos` follows a later save until the lock;
+- what the editor sees once the choice is locked (after a remaining payment succeeds), and that `selectedPhotos` follows a later save until the lock. The other two states are examples below: not saved on GS-1024, saved and changeable on GS-1020;
 - `Hoàn thành` again on a shoot job that is already `Hoàn thành` while a remaining payment is pending answers `200` unchanged (rule 7 does not apply to the current status);
 - reading an uploaded photo back with `GET /api/previews/{photoId}` (in `gallery.md`), with real files;
 - a job list in `empty` mode, and `?mode=error`.
 
-Tuấn's jobs. The first one is GS-1022's shoot, locked because the remaining is paid:
+Tuấn's jobs, earliest start first. GS-1020's shoot is done and nothing locks it, because no remaining payment exists; GS-1022's shoot is locked because the remaining is paid:
 
 ```http
 GET /api/staff/jobs HTTP/1.1
@@ -227,6 +224,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "jobs": [
+  { "jobId": "job-GS-1020-shoot", "bookingCode": "GS-1020", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-17T09:00:00+07:00", "end": "2026-10-17T10:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "Nguyễn Thùy Linh", "shootType": "Chân dung CV", "package": "Chân dung CV", "extras": ["Trang điểm"], "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"] },
   { "jobId": "job-GS-1022-shoot", "bookingCode": "GS-1022", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-22T14:00:00+07:00", "end": "2026-10-22T16:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "An", "shootType": "Tốt nghiệp cá nhân", "package": "Gói Tốt nghiệp Premium", "extras": ["Trang điểm"], "readOnly": true, "notice": "Khách đã trả đủ 70%, việc này đã khóa.", "allowedStatuses": [] },
   …
 ] }
@@ -654,13 +652,38 @@ Content-Type: application/json
 { "job": { "jobId": "job-GS-1024-edit", "type": "edit", "status": "Chưa bắt đầu", "start": null, "end": null, "rooms": [], "readOnly": false, "notice": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.", "allowedStatuses": [], "previews": null, "selection": { "photoIds": [], "savedAt": null, "locked": false }, "selectedPhotos": [], … } }
 ```
 
-## Open decisions
+Tuấn opens GS-1020's edit job. He sees the three photos Linh saved in the `gallery.md` examples, in her order, before the choice is locked; the remaining is not paid, so he cannot start yet:
 
-Not settled by a PO decision or a confirmation; this contract does not choose them. When the shoot lock ends and whether uploads continue during a pending payment are no longer open: Vy confirmed both (*The shoot lock and remaining payments*, *POST /api/staff/jobs/{jobId}/photos*).
+```http
+GET /api/staff/jobs/job-GS-1020-edit HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+```
 
-1. **Who may read previews.** The bytes endpoint is now in [gallery.md](gallery.md#get-apipreviewsphotoid). Its access table (shoot and edit staff, not make-up staff or Admin, the same after cancellation or completion) is a proposal for the team.
-2. **What the editor sees.** `selection` and `selectedPhotos` on the edit job are proposed above; whether the IDs are shown before the choice is locked is for Hằng to decide.
-3. **The field name `jobId`.** The format is agreed by Vy; the field and where it is set are for Yến (see *Job IDs*).
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1020-edit", "bookingCode": "GS-1020", "type": "edit", "status": "Chưa bắt đầu", "start": null, "end": null, "rooms": [], "bookingStatus": "Đã đặt lịch", "readOnly": false, "notice": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.", "allowedStatuses": [], "previews": null,
+  "selection": { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "savedAt": "…", "locked": false },
+  "selectedPhotos": [
+    { "photoId": "ph-GS-1020-012", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-012", "alt": "…", "uploadedAt": "…" },
+    { "photoId": "ph-GS-1020-004", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-004", "alt": "…", "uploadedAt": "…" },
+    { "photoId": "ph-GS-1020-007", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-007", "alt": "…", "uploadedAt": "…" }
+  ], … } }
+```
+
+## Decisions and what is still to implement
+
+No rule of this contract is waiting for a decision. Where each one comes from:
+
+| Source | What |
+| --- | --- |
+| PO 2, 3, 11, 26, 28, 29 | Job statuses, cancelled jobs, the 70% lock, the edit start condition, the final link lock |
+| Vy *(confirmed by Vy)* | The job ID format; the shoot lock while a remaining payment is pending, over all remaining payments, and when it ends; uploads during a pending payment |
+| Yến *(handed over, `5527f13`)* | The `jobId` field, set by `assignJobs` for seeded and newly confirmed bookings |
+| Hằng *(Hằng's decision, 27/11/2026)* | Preview access by assignment, the same after cancellation or completion, `404` for staff who may not read; the editor sees the saved choice and `selectedPhotos` before the lock, from the one choice record of `gallery.md`; a same-status request answers `200` after every permission, validation and whole-job lock; `403` for an upload to a non-shoot job; server-made `photoId` and `alt` |
+
+Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
 ## Changes
 
@@ -668,3 +691,4 @@ Not settled by a PO decision or a confirmation; this contract does not choose th
 - 2026-11-27: review with `gallery.md`. The edit job's detail adds the customer's saved choice (`selection`, `selectedPhotos`, proposed); preview bytes point to the one endpoint and access table of `gallery.md`; a request naming the current status still goes through token, role, owner, body, cancellation and the whole-job locks, and only then answers `200` unchanged, with `readOnly` and `allowedStatuses` redefined to match and two examples added; rule 7 reads `expiresAt` from `payments.md`; the job ID format is credited to Vy and the `jobId` field marked as pending Yến. Endpoints unchanged. No mock handler or front-end code calls them yet.
 - 2026-11-27: Vy's confirmation of the shoot lock with several remaining payments (passed on by Hằng): rule 7 holds while at least one remaining payment is pending within its deadline, a failed one does not unlock while another is live, an expired one follows `payments.md`, a paid one hands over to rule 6; new table *The shoot lock and remaining payments* with `readOnly`, `notice` and `allowedStatuses`. Uploads stay allowed while a remaining payment is pending and stop once one is paid. Open decisions 1 and 2 removed. The `GET /api/staff/jobs/{jobId}` row and its success line now name `previews`, `selection` and `selectedPhotos` as in *The job object*. Test plan extended to several remaining payments. Endpoints, fields and examples unchanged. No mock handler or front-end code calls them yet.
 - 2026-11-27: *The shoot lock and remaining payments* now says it only decides the payment locks (rules 6 and 7) after rules 1 to 5 have passed; a job of a cancelled booking stays locked by rule 5 (`readOnly` `true`) also when its remaining payments failed or expired. Rules, endpoints and examples unchanged.
+- 2026-11-27: final review after the GS-1020 and job ID merges (`0ca5392`, `5527f13`). *Job IDs* describes Yến's handed-over `jobId` from `assignJobs` for seeded and newly confirmed bookings, stable across schedule changes and cancellation; its origin is now *existing*. Preview access, what the editor sees before the lock, the same-status `200`, `403` for a non-shoot upload and server-made `photoId`/`alt` are marked *(Hằng's decision)*; *Open decisions* became *Decisions and what is still to implement*. *Order and data* adds GS-1020 and the choice saved by `gallery.md`; Tuấn's list example now starts with GS-1020's shoot, as the sort puts it before GS-1022's; one example added, GS-1020's edit job showing that saved choice. GS-1024's examples unchanged. No mock handler or front-end code calls them yet.

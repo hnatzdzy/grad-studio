@@ -2,7 +2,7 @@
 
 Owner: Hằng. Conventions (base path, the one error shape, the mock modes) are in [README.md](README.md).
 
-The catalogue serves F1: a visitor who has not signed in sees the services, the packages and their prices, the extras, sample photos and reviews. It is also the one list of packages that the Admin screens use: a proposal in [conversations-admin.md](conversations-admin.md) sends a `packageId` from here, and the server then stores in the proposal a snapshot of the package name and the **total** price of the booking. When the Admin creates a booking in [bookings-admin.md](bookings-admin.md), the server copies the package and the total from the current proposal the customer agreed to; it does not read the catalogue price again. There is no second price list.
+The catalogue serves F1: a visitor who has not signed in sees the services, the packages and their prices, the extras, sample photos and reviews. It is also the one list of packages that the Admin screens use: a proposal in [conversations-admin.md](conversations-admin.md) sends a `packageId` from here, and the server then stores in the proposal a snapshot of the package name, the **total** price of the booking and the package's `editedPhotos`. When the Admin creates a booking in [bookings-admin.md](bookings-admin.md), the server copies the package, the total and `editedPhotos` from the proposal the customer agreed to; it does not read the catalogue again. There is no second price list. The `editedPhotos` snapshot is Yến's confirmed design and is not in her contracts or code yet ([gallery.md](gallery.md), *The money and the limit*).
 
 The catalogue's `price` is a list price: for a per-person package it is the price for one person. A proposal's and a booking's `price` is always the total of the booking.
 
@@ -30,7 +30,7 @@ Money is an integer number of đồng. Every package has one pricing model:
 | `fixed` | The price of the whole booking | `price` |
 | `perPerson` | The price for **one** person | `price` × `headcount` |
 
-The server computes the total when the Admin sends a proposal and keeps it in the proposal's snapshot; the booking takes that total, and the deposit and the remaining are computed from it (rule R3). A later change of a catalogue price does not change an existing proposal or booking. The client never computes a price to send. A screen that shows a per-person price says so in words, for example `350.000đ/người`.
+The server computes the total when the Admin sends a proposal and keeps it in the proposal's snapshot; the booking takes that total, and the deposit and the remaining are computed from it (rule R3). A later change of a catalogue price, or of a package's `editedPhotos`, does not change an existing proposal or booking. The client never computes a price to send. A screen that shows a per-person price says so in words, for example `350.000đ/người`.
 
 ### Photo
 
@@ -63,7 +63,7 @@ The fields that Admin contracts already use keep their names: `packageId`, `name
 | `price` | integer | yes | Đồng. The whole booking for `fixed`, one person for `perPerson` |
 | `headcountLimits` | object or `null` | yes | `null` for `fixed`. For `perPerson`: `{ "min": <integer>, "max": <integer> }`, the inclusive range of a booking's whole-number `headcount` |
 | `durationMinutes` | integer | yes | Length of the shoot in minutes. It does not include make-up |
-| `editedPhotos` | integer | yes | Number of edited photos of the **whole booking**. It is the most photos the customer may choose (rule R5). It does not grow with `headcount` |
+| `editedPhotos` | integer | yes | Number of edited photos of the **whole booking**. It does not grow with `headcount`. A proposal stores it as `editedPhotos` and the booking copies it; the booking's copy is the most photos the customer may choose (rule R5, [gallery.md](gallery.md)) |
 | `cover` | Photo | yes | The package's picture on the list |
 
 ### Extra
@@ -100,7 +100,7 @@ Services, in this order: `svc-ky-yeu-lop` (Kỷ yếu lớp), `svc-tot-nghiep` (
 
 ### Seed data and the response
 
-The response is built from `mock/data/studio.json` (and the PA#4 seed). Today `studio.json` → `packages` holds only `packageId`, `name`, `shootType` and `price` for Premium. Yến owns that file, its loader and the Admin tests, and agreed to change them; this contract does not change them. What the seed needs to hold:
+The response is built from `mock/data/studio.json` (and the PA#4 seed). `studio.json` holds the catalogue seed below; Hằng owns the catalogue part of that shared seed ([bookings-admin.md](bookings-admin.md)), and Yến's Admin code reads the same `packages`. What the seed holds:
 
 | In the seed | Fields |
 | --- | --- |
@@ -111,11 +111,12 @@ The response is built from `mock/data/studio.json` (and the PA#4 seed). Today `s
 
 Computed by the server, never stored: `fromPrice` of each service, the `serviceName` of a package, the extra objects of a package (looked up by name), and the reviews of a package (the reviews of its service).
 
-Points for Yến, because her code reads `studio.json` → `packages` today:
+How Yến's Admin code uses these packages:
 
-1. A proposal for a `perPerson` package takes `headcount` within `headcountLimits` and its price is `price` × `headcount`; a `fixed` package refuses `headcount`. The mock currently refuses every `headcount` because no per-person package existed yet.
-2. The booking's `price` stays the total; the catalogue's `price` of a `perPerson` package is per person. Code that copies `pkg.price` into a proposal must multiply for `perPerson`.
-3. The new `extras[]` names must match the ones the seeded conversations use (`Trang điểm` today).
+1. A proposal for a `perPerson` package takes a whole-number `headcount` and its price is `price` × `headcount`; a `fixed` package refuses `headcount`. Done in Yến's code (merged in `0ca5392`); it checks 1 to 100, which is the `headcountLimits` of `pkg-ky-yeu`.
+2. The booking's `price` stays the total; the catalogue's `price` of a `perPerson` package is per person. Done in the same change.
+3. The `extras[]` names match the ones the seeded conversations use (`Trang điểm`).
+4. The proposal stores `editedPhotos` and the booking copies it from the accepted proposal *(confirmed by Yến)*. Not implemented yet.
 
 ## GET /api/catalogue
 
@@ -284,3 +285,4 @@ Content-Type: application/json
 - 2026-11-27: clarified that bookings use the agreed proposal's package and total-price snapshot, and removed unrequested sample-photo exclusivity and highlights/sample-count caps after review. Endpoint paths and HTTP examples are unchanged.
 - 2026-11-27: the mock answers both endpoints from `mock/catalogue.mjs`, reading `studio.json` only, and serves the photo URLs `/catalogue/<name>.jpg` from `mock/public/catalogue/` (Vite forwards `/catalogue/` to the mock). Endpoints, fields and examples are unchanged. Until the shared seed has the catalogue fields, `GET /api/catalogue` and a known package answer `500 INTERNAL`. No front-end code calls them yet.
 - 2026-11-27: `mock/data/studio.json` now holds the catalogue seed (three packages, `services`, `extras`, `reviews`, photo URLs), so the mock answers both endpoints on the branch's own data. Endpoints, fields and examples are unchanged. No front-end code calls them yet.
+- 2026-11-27: the proposal and booking snapshot now names `editedPhotos` with the package name and total (Yến's confirmed design, not implemented yet); *Seed data and the response* describes the seed as it is on the branch, and the points for Yến say which are done in her merged code. Schema, prices, metadata, endpoints and examples unchanged.
