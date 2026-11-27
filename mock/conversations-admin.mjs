@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { data, validationFailed, vnParts } from './schedule.mjs';
+import { apiError, data, validationFailed, vnParts } from './schedule.mjs';
 import { adminRoute, checkSchedule, invalidStatus, itemErrors, missing } from './admin-route.mjs';
 
 // The chat history is shared with customer decisions. The latest offer alone can be accepted.
@@ -64,8 +64,14 @@ function propose({ conversation, user, body }) {
   if (Object.keys(fields).length) return validationFailed(fields);
   const pkg = data.studio.packages.find((p) => p.packageId === packageId);
   if (!pkg) return missing('gói chụp này');
+  if (
+    !Number.isInteger(pkg.price) ||
+    pkg.price <= 0 ||
+    ![undefined, 'fixed', 'perPerson'].includes(pkg.pricing)
+  )
+    return apiError(500, 'INTERNAL', 'Có lỗi xảy ra, vui lòng thử lại.');
   const { headcount } = body;
-  const perPerson = pkg.unitPrice !== undefined;
+  const perPerson = pkg.pricing === 'perPerson';
   if (perPerson && (!Number.isInteger(headcount) || headcount < 1 || headcount > 100))
     return validationFailed({ headcount: 'Nhập số người nguyên từ 1 đến 100.' });
   if (!perPerson && headcount !== undefined)
@@ -82,7 +88,7 @@ function propose({ conversation, user, body }) {
     proposalId: 'prop-' + randomUUID(),
     packageId,
     package: pkg.name,
-    price: perPerson ? pkg.unitPrice * headcount : pkg.price,
+    price: perPerson ? pkg.price * headcount : pkg.price,
     ...(perPerson ? { headcount } : {}),
     extras: request?.extras ?? [],
     items: milestones,
