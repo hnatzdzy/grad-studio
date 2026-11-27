@@ -61,6 +61,8 @@
   --danger-bg: #faeee8;
   --focus: #2b2118;
   --focus-ring: 3px solid var(--focus);
+  --overlay: rgb(43 33 24 / 0.5);
+  --shadow-pop: 0 var(--space-2) var(--space-6) rgb(43 33 24 / 0.2);
 
   /* Type. Body text is never below 1rem (16 px). */
   --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
