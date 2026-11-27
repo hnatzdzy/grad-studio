@@ -70,3 +70,9 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
 ## 7. Not done
 
 -
+
+
+## 8. Shared Select
+
+Use `client/src/components/Select.jsx` for single-choice dropdowns on every screen.
+Keep a visible `label htmlFor` paired with its `id`, pass `value`, `onChange` and `option` children just as for a native select. The callback exposes `event.target.value`. Pass `disabled`, `aria-invalid` and `aria-describedby` for form feedback. The shared CSS owns both the trigger and option menu, arrow inset, hover, selection, focus and disabled styling. Arrow keys, Home/End and typing navigate; Enter/Space select, Escape closes and Tab continues through the form. A1 uses this component. A2 integrates the same files on its feature branch.
