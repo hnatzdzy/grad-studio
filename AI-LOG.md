@@ -1011,6 +1011,17 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** Hằng's review identified an overconfident payment claim and handoff drafts that mixed decisions with proposals. The revised response separated the cases, marked pending choices and shortened the messages.
 - **Checks:** document inspection only; no mock, contract-check, tests or build run for this analysis. Implementation and teammate confirmation remained pending at the time of this response.
 
+### 2026-11-27 — Hằng — Write the catalogue contract
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [catalogue contract request in brief.md](brief.md#2026-11-27--hằng--write-the-catalogue-contract), recorded in `71c98f2`.
+- **Changed:** added `docs/api/catalogue.md` with two public endpoints, `GET /api/catalogue` and `GET /api/catalogue/packages/{packageId}`; added their two rows and a Changes line to `docs/api/README.md`. Prepared on `hang/customer-staff-contracts` from a clean tree at `71c98f2`; not committed by the assistant (Hằng commits). No mock, seed, loader, test or screen changed, and no file of Vy or Yến was edited.
+- **Data used as set by Hằng:** `pkg-tot-nghiep-premium` 1.800.000đ, 120 minutes, 30 edited photos; `pkg-chan-dung-cv` 690.000đ, 60 minutes, 10 photos; `pkg-ky-yeu` 350.000đ per person, headcount 1–100, 240 minutes, 60 photos for the whole booking. Extras carry no price.
+- **Assistant choices for Hằng's review:** field names `pricing` (`fixed` or `perPerson`), `headcountLimits` (`null` or `{min, max}`), `durationMinutes`, `editedPhotos`, `fromPrice: {amount, pricing}`, `serviceName` in the detail; service IDs `svc-ky-yeu-lop`, `svc-tot-nghiep`, `svc-chan-dung`; service names and `shootType` values `Kỷ yếu lớp` and `Chân dung CV` for the two new packages (the latter avoids `Chân dung/CV`, which AGENTS.md's separator rule forbids); extras identified by their unique `name`, matching the `extras` strings that conversations and bookings already keep; photos as root-relative JPEG URLs outside `/api`, with the file location left to the mock turn; at most 6 highlights and 12 samples per package.
+- **Coordination with Yến (not done here):** the seed section lists the new `studio.json` fields and arrays (`services`, `extras`, `reviews`, the two new packages), and three points for her code: per-person proposals multiply `price` by `headcount`, the Admin mock currently refuses every `headcount`, and extra names must match the seeded conversations.
+- **Checks:** assistant ran `npm run check` (Prettier and ESLint passed; `.prettierignore` excludes `*.md`, so the Markdown itself is not formatted by it), `git diff --check` (no output, exit 0; it does not cover the untracked `catalogue.md`, which was checked separately for trailing whitespace with none found). Ran `node docs/requires/contract-check.mjs --base http://localhost:3001 --only catalogue.md` against the current mock for information: 1/6 examples answered as written, 5 FAIL with `404` because no catalogue handler exists. The one PASS (`pkg-khong-co` → 404) only matches the mock's generic unknown-path answer, so it is not evidence of a handler. The full CI contract-check will fail on these 5 examples until the mock handler is written.
+- **Not checked yet:** a mock handler, the examples against it, any screen, and Yến's confirmation of the new field names and seed shape.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
