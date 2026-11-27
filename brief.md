@@ -710,3 +710,11 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
 > Bám thiết kế A2, dùng mã booking thật khi mở chi tiết. Thử danh sách có dữ liệu, trống, tải chậm và lỗi rồi bấm Thử lại. Nếu A3 đang ở PR khác, ghi rõ phụ thuộc khi bàn giao và xác nhận lại đường dẫn sau khi ghép.
 > 
 > Khi A2 chạy được, gửi tôi đường dẫn local và một booking mẫu để tôi xem bố cục, trạng thái thanh toán và thử mở chi tiết. Dừng trên nhánh A2 cho tôi kiểm. Nếu tôi góp ý, sửa rồi cho tôi xem lại. Chỉ mở PR khi tôi xác nhận bản cuối của A2.
+
+### 2026-11-27 — Yến — Inset A2 select arrows after A1
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Checkout qua A1, chụp hình update lại A1 cái đã đi, hiện ảnh trong screenshot vẫn cũ và tuy nhiên sửa 1 lỗi như ảnh nữa cho tôi: Ở combo box, nút mũi tên số xuống đang sát méo box quá, điều chỉnh lại. Ở màn A2 cũng mắc lỗi này, sau khi sửa A1 xong check sửa A2 lại
+
+Attachment: A1 anchor select with its arrow highlighted at the right border.
