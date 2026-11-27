@@ -984,7 +984,7 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Rejected:** nothing
 - **Went wrong → caught by → told it:** nothing
 - **Checks:** assistant ran `npm test` locally: 2 files, 7 tests, 7 passed, 0 failed (5 in `admin-workflow.test.mjs`, 2 in `payments.test.mjs`; `main` has no other test file, so the availability tests of pull request #20 are not included); a throwaway failing `node:test` file outside the repository exits with code 1, and the new step has no `continue-on-error`, so a failing test fails the job; `npm run check` before each commit (pass). The "Server tests" row of HARNESS.md names the date as asked, but its step in `ci.yml` that runs in `server/` still does not run, since `server/` does not exist yet; the note in the row says so.
-- **Not checked yet:** the new step has not run on GitHub: the branch is not pushed, so there is no CI run to confirm it. The CI result is to be added once it runs.
+- **CI:** the work went into pull request #21 (branch `vy/shared-payment-rules`) through merge commit 4d880ff, instead of its own pull request, and was pushed with that merge. The CI run 46022044401 on 4d880ff succeeded: step "Mock tests" succeeded (the log of the 7 tests was not read), the other gates succeeded, and "Server tests" in `server/` was skipped since `server/` does not exist yet.
 
 ## PA#4 — Express back end
 
