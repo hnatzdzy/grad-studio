@@ -10,14 +10,14 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `customerName` | Customer display name for A2/A3 and the customer booking view. |
 | `status` | Booking state: `Chờ cọc 30%`, `Đã đặt lịch`, `Đã hủy` or `Hoàn thành`. |
 | `shootType`, `packageId`, `package`, `price` | Shoot type, catalogue ID, display name and total in integer đồng. The server copies the package and price snapshot of the **current accepted proposal**. The package and price are locked on creation. |
-| `headcount`, `extras` | For a per-person class package, copy the accepted integer headcount from 1 to 100. Total = unit price × headcount. Omit headcount for fixed-price packages. Extras are the agreed names from the request, as an array, with no surcharge. |
+| `headcount`, `extras` | For a per-person class package, copy the accepted integer headcount from 1 to 100. Total = catalogue `price` × headcount for `pricing: "perPerson"`; the accepted proposal already holds that total. Omit headcount for fixed-price packages. Extras are the agreed names from the request, as an array, with no surcharge. |
 | `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
 | `assignments` | Object with staff account IDs in `makeup`, `shoot` and `edit`, as selected by Thảo on creation. The staff view reads the resulting jobs when the booking becomes confirmed. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
 | `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
 
-The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the agreed catalogue ID `pkg-tot-nghiep-premium`. Class pricing is 350,000 đồng per person. Admin currently resolves packages from `mock/data/studio.json` in the proposal handler and during booking hydration. Hằng owns the shared catalogue; its final file path, class duration and edited-photo count are pending. The Admin fixture keys `pkg-chan-dung-cv` and `pkg-ky-yeu` are provisional.
+The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the agreed catalogue ID `pkg-tot-nghiep-premium`. Class pricing is 350,000 đồng per person. Admin currently resolves packages from `mock/data/studio.json` in the proposal handler and during booking hydration. Hằng owns updates to the shared `mock/data/studio.json` seed. Her catalogue contract at commit `f74e98b` fixes `pkg-chan-dung-cv` and `pkg-ky-yeu`; the class package lasts 240 minutes and includes 60 edited photos for the whole booking. Catalogue `price` is a per-person unit price when `pricing` is `perPerson`. Proposal and booking `price` are agreed totals; booking creation does not reprice from the catalogue. Integration with Hằng’s updated seed is pending.
 
 A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
 
@@ -349,6 +349,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-27: Clarified shared catalogue ownership and the distinction between catalogue unit price and the accepted total-price snapshot.
 
 - 2026-11-27: Documented the historical CV booking and class-package pricing snapshot.
 
