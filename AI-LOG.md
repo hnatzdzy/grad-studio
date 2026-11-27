@@ -982,6 +982,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** GET /api/admin/bookings/GS-1000 returned Hoàn thành, makeup 13:00–14:00 and shoot 14:00–16:00 on 23/10/2026, deposit 540000 and remaining 1260000, both paid. git diff -- mock is empty.
 - **Rejected / pending:** Runtime-only fixture chosen for this visual preview. Waiting for Yến to finish viewing, then restart the ordinary mock to remove it. The local helper path is D:/Temp/gs-demo-completed.mjs.
 
+### 2026-11-27 — Yến — Join booking rows and clarify list data
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a2-danh-sach-booking`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--join-booking-rows-and-clarify-list-data), `7727d59`.
+- **Changed:** `1b3bfe0` updates BookingListPage.jsx and bookings.css: one rounded group border with adjoining rows and separator lines, no brown rail; removes raw staff/resource and payment IDs; retains installment amounts and statuses, and adds status/time-derived descriptions below the booking badge. Added group-23 screenshots at all three widths and refreshed list captures. FRONTEND.md records the data dependency.
+- **Compared:** Make BookingList grouping and booking/format.ts. The prior .a2-row:last-child selector matched every link inside its own li, rounding every row. Border/radius ownership now follows the group and final li.
+- **Checks:** npm run check, production build, Nu HTML Checker on three rendered list pages (zero messages). Fresh-mock A2 browser checks passed. Live GS-1023 and temporary GS-1000 formed one group: rectangles touch, only the last row has bottom corner radii, no raw IDs, no horizontal overflow at 360/768/1280.
+- **Rejected / pending:** No fabricated resource names or actual job/photo progress. The documented response has no name mapping and strips jobs; it lacks edited-photo counts. Asked Yến whether to authorize separate contract/mock work or keep this dependency pending. Completion and waiting descriptions use current booking status; the past-schedule caption does not assert that the shoot actually completed. GS-1000 remains available until Yến finishes reviewing it. No PR opened.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier

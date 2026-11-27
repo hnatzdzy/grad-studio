@@ -76,3 +76,8 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
 
 Use `client/src/components/Select.jsx` for single-choice dropdowns on every screen.
 Keep a visible `label htmlFor` paired with its `id`, pass `value`, `onChange` and `option` children just as for a native select. The callback exposes `event.target.value`. Pass `disabled`, `aria-invalid` and `aria-describedby` for form feedback. The shared CSS owns both the trigger and option menu, arrow inset, hover, selection, focus and disabled styling. Arrow keys, Home/End and typing navigate; Enter/Space select, Escape closes and Tab continues through the form. A1 and A2 use this component. New screens should import the same shared files.
+
+
+## 9. A2 booking progress dependencies
+
+The current Admin booking response includes milestone resource keys and account IDs, but no resource display names. It also excludes jobs and photo-selection internals and provides no edited-photo counts. A2 therefore omits raw resource/payment IDs and displays progress descriptions derived from booking status and scheduled time. It cannot report actual shoot completion or edited-photo counts yet. Pending Yến's decision, define the resource display data and job/photo progress on a separate contract/mock branch before connecting them to A2. The temporary GS-1000 preview remains runtime-only until Yến finishes viewing it.
