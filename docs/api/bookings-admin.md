@@ -10,14 +10,14 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `customerName` | Customer display name for A2/A3 and the customer booking view. |
 | `status` | Booking state: `Chờ cọc 30%`, `Đã đặt lịch`, `Đã hủy` or `Hoàn thành`. |
 | `shootType`, `packageId`, `package`, `price` | Shoot type, catalogue ID, display name and total in integer đồng. The server copies the package and price snapshot of the **current accepted proposal**. The package and price are locked on creation. |
-| `headcount`, `extras` | For a per-person class package, copy the accepted positive integer headcount within the catalogue limits. Total = unit price × headcount. Omit headcount for fixed-price packages. Extras are the agreed names from the request, as an array, with no surcharge. |
+| `headcount`, `extras` | For a per-person class package, copy the accepted integer headcount from 1 to 100. Total = unit price × headcount. Omit headcount for fixed-price packages. Extras are the agreed names from the request, as an array, with no surcharge. |
 | `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
 | `assignments` | Object with staff account IDs in `makeup`, `shoot` and `edit`, as selected by Thảo on creation. The staff view reads the resulting jobs when the booking becomes confirmed. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
 | `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
 
-The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the provisional catalogue ID `pkg-tot-nghiep-premium` until Hằng confirms the ID and class-package pricing.
+The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the agreed catalogue ID `pkg-tot-nghiep-premium`. Class pricing is 350,000 đồng per person. Admin currently resolves packages from `mock/data/studio.json` in the proposal handler and during booking hydration. Hằng owns the shared catalogue; its final file path, class duration and edited-photo count are pending. The Admin fixture keys `pkg-chan-dung-cv` and `pkg-ky-yeu` are provisional.
 
 A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
 
@@ -29,7 +29,7 @@ All six endpoints require an authenticated `admin`. Each returns `401 UNAUTHENTI
 
 The contract run uses one fresh mock. For the conversation with ID `conv-linh-1024`, customer `u-linh` has accepted the proposed afternoon milestones for 24/10/2026. It has no linked booking. A separate conversation `conv-linh-pending` has an unanswered proposal. The first successful creation allocates GS-1024. The UI starts with the same data. Open `conv-linh-pending` to see **Tạo booking** disabled with the reason “Khách chưa đồng ý giờ đề xuất.” Open `conv-linh-1024` to create the agreed booking. The server checks that agreement again on create.
 
-Use three older bookings owned by a separate fixture customer so Linh's payments and reminders stay isolated. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose deadline is relative to mock startup and beyond this run. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
+Linh also owns historical GS-1020 (17/10, CV, 690,000 đồng, deposit 207,000, remaining 483,000). Its reminder has already been sent. Filter by booking code when checking GS-1024. Three further bookings belong to a separate fixture customer. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose deadline is relative to mock startup and beyond this run. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
 
 ## POST /api/admin/bookings
 
@@ -349,6 +349,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-27: Documented the historical CV booking and class-package pricing snapshot.
 
 - 2026-11-26: Applied the single GS-1024 seed and PO decisions 16, 19–22, 25, 26, 29 and 30 to the shared booking fields, creation, schedule, cancellation and delivery.
 
