@@ -1245,3 +1245,44 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chỉ sửa docs/api/gallery.md, docs/api/staff-jobs.md, và docs/api/README.md nếu thật sự có thay đổi cần đồng bộ. Thêm Changes ở từng contract đã sửa. Ghi tiếp diễn biến review trong các entry AI-LOG tương ứng và dẫn prompt này; giữ kết quả kiểm tra cũ đúng thời điểm, không biến thành test của handler chưa tồn tại. Không đưa cuộc trao đổi với trợ lý khác vào hồ sơ.
 >
 > Chạy npm run check, git diff --check; rà lại ví dụ JSON/schema và precondition suite. Nếu khảo sát contract-check thì dùng mock sạch, phân biệt handler/seed còn thiếu với lỗi do contract vừa sửa. Không đổi test hay công cụ để làm xanh. Cuối lượt cho tôi xem diff theo từng vấn đề, dữ liệu editor đọc được và quyền tương ứng, lựa chọn còn chờ xác nhận, tin hỏi Yến và kiểm tra thực tế. Tôi review và tự thực hiện các thao tác Git.
+
+
+### 2026-11-27 — Hằng — Align customer conversation routing and staff payment locks
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution.
+
+> Vy vừa xác nhận lại quy tắc hội thoại và khóa việc chụp. Bạn cập nhật contract phần của tôi theo các xác nhận dưới đây, chưa làm mock, seed, test hoặc màn hình.
+>
+> Kiểm tra branch, HEAD và working tree trước; dùng tiếp hang/customer-staff-contracts, giữ thay đổi đang có. Đọc conversations-customer.md, staff-jobs.md, gallery.md và các contract Admin/payments liên quan.
+>
+> 1. Hội thoại Hoàn thành:
+> - Xác nhận mới này thay lời giải thích trước rằng text ở lại hội thoại cũ.
+> - Hội thoại cũ giữ Hoàn thành, chỉ đọc; không thêm tin hoặc đổi trạng thái của nó.
+> - Khi khách gửi text hoặc bookingRequest với conversationId của hội thoại Hoàn thành: nối vào A chưa có booking, chưa Hoàn thành nếu có; nếu không có A thì tạo hội thoại mới.
+> - Response trả conversationId của hội thoại thực sự nhận tin.
+> - Đây là nhánh định tuyến riêng. Không fallback sang một hội thoại khác đã có booking khi không có A; không tự đổi quy tắc text gửi từ trang dịch vụ.
+> - BookingRequest từ B đã có booking cũng nối A nếu có, không có thì tạo mới.
+> - Ghi nguồn là xác nhận mới của Vy do tôi cung cấp; chỉ rõ PO 15/24 cần Vy đồng bộ, không tự sửa PO.
+> - Contract Admin hiện đã ghi trả lời hội thoại Hoàn thành bị 409 INVALID_STATUS. Dẫn đúng quy định đang có; Yến vẫn là người phụ trách xác nhận/cập nhật phần Admin.
+>
+> 2. Khóa việc chụp:
+> - Không được chuyển shoot khỏi Hoàn thành khi có ít nhất một remaining payment đang Chờ thanh toán còn hạn, hoặc có remaining đã thanh toán.
+> - Chỉ mở khóa tạm khi không còn remaining đang chờ còn hạn và chưa có remaining thành công.
+> - Một khoản thất bại không mở khóa nếu khoản khác vẫn đang chờ còn hạn.
+> - Khoản hết hạn được xử lý theo payments.md. Khi đã có khoản thành công thì áp dụng khóa sau trả đủ.
+> - Giữ no-op theo thiết kế hiện tại: pending chỉ chặn chuyển trạng thái, không chặn Hoàn thành → Hoàn thành; khóa cả việc sau trả đủ vẫn từ chối no-op.
+> - Đồng bộ rule 7, notice, allowedStatuses và Open decisions; không còn ghi điều kiện mở khóa là đang chờ Vy.
+>
+> 3. Upload:
+> - Vy xác nhận vẫn được upload trong lúc remaining đang chờ, theo điều kiện cũ: assigned shoot, booking Đã đặt lịch và chưa trả 70%.
+> - Khi remaining thành công thì dừng upload.
+> - Selection vẫn được đổi lúc payment đang chờ; khóa bản lưu thành công gần nhất tại thời điểm thanh toán thành công.
+> - Bỏ mục đang chờ xác nhận upload lúc pending, đồng bộ các đoạn liên quan.
+>
+> 4. Sửa câu mô tả GET job detail còn thiếu: response có previews, selection và selectedPhotos theo The job object.
+>
+> Chỉ sửa conversations-customer.md, staff-jobs.md và gallery.md nếu cần đồng bộ. Giữ các lựa chọn quyền đọc ảnh/editor và snapshot editedPhotos chưa được xác nhận ở trạng thái đề xuất. Không sửa contract Admin/payments, PO, mock, seed, test hoặc client.
+>
+> Rà ví dụ và bổ sung kế hoạch kiểm thử cho định tuyến từ hội thoại Hoàn thành và nhiều remaining payment; không tạo fixture hoặc ép ví dụ tĩnh làm thay đổi luồng suite. Thêm Changes, cập nhật các entry AI-LOG tương ứng cho công việc Claude thực hiện, giữ kết quả cũ đúng thời điểm. Không ghi trao đổi Codex vào hồ sơ.
+>
+> Chạy npm run check, git diff --check. Báo diff, kết quả thực tế và phần còn chờ; không coi handler đã được kiểm chỉ vì contract hợp lệ. Tôi tự thực hiện các thao tác Git.
