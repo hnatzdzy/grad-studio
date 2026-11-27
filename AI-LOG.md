@@ -965,6 +965,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Production build, npm run check, git diff --check; Edge at 360/768/1280 on Vite preview with a fresh mock exercised the A1 workflow including select interaction, four API modes, retry, booking creation and duplicate clicks. Inspected the updated tablet select and lining numerals.
 - **Rejected / pending:** None rejected. Yến's visual review pending; the A2 part follows on its own branch.
 
+### 2026-11-27 — Yến — Share styled dropdown menus across screens
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Dropdown style](brief.md#2026-11-27--yến--style-dropdown-menus-with-a-shared-select), `67a7889`; [all screens](brief.md#2026-11-27--yến--share-select-across-all-screens), `6f909cf`.
+- **Changed:** `0865eb2` adds reusable Select.jsx and select.css and documents the shared API in FRONTEND.md. A1's schedule anchor and template picker now use it. Added screenshots/a1-select-*.png showing the open menu at all three widths. Removed the superseded A1-only native-arrow styling.
+- **Checks:** npm run check, production build and Nu HTML Checker (five rendered pages, zero messages). Edge on a fresh isolated mock exercised the A1 workflow and new template selection, pointer selection, Home/End/Escape, four mock modes, duplicate create protection and no horizontal overflow at 360/768/1280. Inspected the open-menu tablet capture. The three root screenshots and comparison captures were regenerated.
+- **Rejected / pending:** Native platform option rendering replaced with the shared styled menu as requested. Human review pending; A2 adopts the same shared component on its branch.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
