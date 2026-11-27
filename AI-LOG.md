@@ -938,6 +938,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Verify A1 against the Make prototype
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/a1-hoi-thoai`.
+- **Request:** [Published frame](brief.md#2026-11-27--yến--match-a1-to-the-published-figma-frame), [exported source](brief.md#2026-11-27--yến--compare-a1-with-the-exported-make-source), [final verification](brief.md#2026-11-27--yến--verify-a1-against-the-make-prototype), recorded in `13fd869`, `07ea7e0`, `f2fabac`.
+- **Changed:** `d9e2f7a`, `1dd6666` and `bde4fe0` update the Admin conversation, planner and booking panels, route-specific CSS and account header. `4d45bef` contains the [six side-by-side comparisons](screenshots/a1-figma/) and the refreshed pending-thread screenshots. [PR #17](https://github.com/NhatVy177/grad-studio/pull/17) is separate from merged PR #12.
+- **Compared:** Make's Inbox, ConversationList, ChatPanel, ResourceGrid, ResourcePanel, BookingPanel and theme.css against the published accepted state and the production route for Thảo, conv-linh-1024, before booking creation. Captures use the same viewport, device scale and chat scroll origin. Edge reported Be Vietnam Pro SemiBold 15/24 for Linh's name, Medium 16/24 for chat and Playfair Display 20/28 for booking titles on both sides. At 1280 px the first bubble is 367 px wide in both and starts one pixel higher in the build. The booking title starts 29 px lower in the build.
+- **Checks:** npm run check, npm --prefix client run build, node --test mock/test/admin-workflow.test.mjs (5/5). Edge on Vite preview and a fresh mock exercised direct sign-in, role guard, menu, reload, replies, availability at 09:00, suggested times sent into the selected chat, pending/declined/accepted states, bad assignments, duplicate clicks (one create POST), persisted GS-1024, all four mock modes and Retry. No horizontal overflow at 360/768/1280. Login, Admin home and customer home screenshots matched their baselines at all three widths. Nu HTML Checker on five rendered documents returned zero messages.
+- **Went wrong / correction:** Screenshot inspection caught the last timeline tick wrapping. Kept the tick on one line. Nu flagged a headingless section around the accepted schedule; changed it to a plain container and repeated validation.
+- **Rejected / pending:** Retained the API's messages, resource IDs and supported routes. The published prototype has extra contact details, sample conversations and resource calendars. The booking form keeps the three manual account IDs approved by Yến pending Vy's resource mapping. Customer decisions were verified through fixtures. Yến's visual sign-off and Vy's review are pending.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
