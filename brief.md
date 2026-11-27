@@ -793,3 +793,23 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`
 > 2. Cho Vy: fixture và reminders, giới hạn upload, mã lỗi, transport FormData/ảnh có token, điểm nối thanh toán và câu hỏi PO 24.
 >
 > Sau đó liệt kê phần contract nào có thể viết ngay, phần nào còn chờ xác nhận. Chưa sửa file của các bạn, chưa viết mock hoặc màn.
+
+### 2026-11-27 — Hằng — Shorten the handoffs and mark the open points
+
+Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`).
+
+> Tôi đã đọc. Bạn chỉnh lại phần bàn giao để tôi gửi Vy/Yến:
+>
+> 1. Đề xuất catalogue có một nguồn dữ liệu chung cho Admin và khách, tránh hai bản giá/gói đồng bộ thủ công. Vị trí file cụ thể sẽ thống nhất khi làm mock.
+>
+> 2. Bỏ khẳng định “Code thanh toán của Vy không phải đổi gì”. Tách rõ cơ chế khóa selection theo khoản 70% đã thanh toán với trường hợp khoản thanh toán đã được tạo nhưng việc chụp bị chuyển ngược trước khi kết quả về. Trường hợp thứ hai cần Vy xác nhận cách xử lý; chưa tự kết luận phải từ chối hay vẫn ghi nhận tiền.
+>
+> 3. Đánh dấu rõ những chi tiết đang đề xuất, chưa được thống nhất: packageId có được null không, định danh job và mã lỗi FILE_TOO_LARGE. Phân biệt với các lựa chọn tôi đã chốt ở P03.
+>
+> 4. Với gói kỷ yếu còn thiếu thời lượng và số ảnh chỉnh: kiểm tra tài liệu hiện có, dẫn nguồn nếu đã quy định. Nếu chưa có, đề xuất một phương án cụ thể cùng lý do để tôi quyết định; chưa tự chốt.
+>
+> Rút gọn hai tin nhắn để các bạn thấy rõ cần xác nhận điều gì và ai sửa phần nào. Danh sách file/test chi tiết để riêng làm ghi chú kỹ thuật, không cần đưa hết vào tin nhắn.
+>
+> Contract và mock có thể tách commit nhưng cần thống nhất cách đưa vào PR để kiểm tra qua trước khi merge. Không sửa công cụ kiểm tra của thầy hoặc bỏ ví dụ để làm CI xanh.
+>
+> Lượt này chỉ chỉnh nội dung trả lời, chưa viết contract, mock hoặc màn hình.
