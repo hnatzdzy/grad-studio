@@ -282,3 +282,4 @@ Content-Type: application/json
 
 - 2026-11-27: first version, two endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: clarified that bookings use the agreed proposal's package and total-price snapshot, and removed unrequested sample-photo exclusivity and highlights/sample-count caps after review. Endpoint paths and HTTP examples are unchanged.
+- 2026-11-27: the mock answers both endpoints from `mock/catalogue.mjs`, reading `studio.json` only, and serves the photo URLs `/catalogue/<name>.jpg` from `mock/public/catalogue/` (Vite forwards `/catalogue/` to the mock). Endpoints, fields and examples are unchanged. Until the shared seed has the catalogue fields, `GET /api/catalogue` and a known package answer `500 INTERNAL`. No front-end code calls them yet.

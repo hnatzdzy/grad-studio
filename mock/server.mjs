@@ -13,6 +13,7 @@ import {
   findClashes,
 } from './schedule.mjs';
 import { conversationRoutes } from './conversations-admin.mjs';
+import { catalogueRoutes, cataloguePhoto } from './catalogue.mjs';
 import {
   bookingRoutes,
   confirmBooking,
@@ -58,7 +59,7 @@ function userFromRequest(req) {
 // --- Routes ---
 // One entry per endpoint of docs/api/: method, path, the roles that may call it
 // (`null` = anyone) and a handler that returns { status, body }.
-const routes = [...bookingRoutes, ...conversationRoutes];
+const routes = [...bookingRoutes, ...conversationRoutes, ...catalogueRoutes];
 
 /// auth.md: sign in and the current user.
 const ALL_ROLES = ['customer', 'staff', 'admin', 'superadmin'];
@@ -557,6 +558,14 @@ function respond(req, url, mode, raw) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  // Catalogue photos are static files, not API answers: no mode, no delay.
+  const photo = cataloguePhoto(req.method, url.pathname);
+  if (photo) {
+    res.writeHead(photo.status, photo.headers);
+    res.end(photo.body ?? undefined);
+    console.info(`${req.method} ${url.pathname} ${photo.status}`);
+    return;
+  }
   const mode = modeOf(url);
   const raw = await readBody(req);
   await new Promise((resolve) => setTimeout(resolve, DELAY_MS[mode]));
