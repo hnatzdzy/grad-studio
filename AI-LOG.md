@@ -950,6 +950,17 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** after the valid run, the assistant sent contract-check a second time to the same mock, which was no longer freshly started, so that run could not count as a contract check. The output of that second run was never read; the assistant pointed the run out itself when it wrote this entry, and only the first run is reported. It was a mistake in how the check was run, not a fault in the contract or the mock.
 - **Not checked yet:** `npm run check` and `npm --prefix client run build` (no `node_modules` on this machine, and installing them was outside a read-only turn); the app in a browser; the published Figma links and the merged Figma Make file; the PDF copies of the rubrics.
 
+### 2026-11-27 — Hằng — Propose the WG-12 design
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5). Analysis on `main` at `7f243c2`.
+- **Request:** [WG-12 design proposal in brief.md](brief.md#2026-11-27--hằng--propose-the-wg-12-design), recorded in commit `f4b78a2`.
+- **Changed:** no contract, mock, test or screen. Proposed the API operations, shared data and open design choices for catalogue, customer conversations, gallery and staff jobs.
+- **Read and compared:** `mock/bookings-admin.mjs` (job creation, seed loading and booking counter), `mock/conversations-admin.mjs` (proposals reject `headcount`), `mock/server.mjs` (remaining-payment conditions, payment results and body parsing), Linh's seeded booking request, `docs/requires/contract-check.mjs` (generated upload files), and the payments contract on `main` against `origin/vy/payments-contracts`.
+- **Found:** the next booking code depends on the highest seed code; adding a gallery fixture needs coordination. The body reader converts uploads to UTF-8 with a 1,000,000-byte cap. Payment expiry was documented on the unmerged payments branch. Gallery and payment conditions need to agree.
+- **Decisions pending:** per-person pricing and headcount, upload permissions and limits, job identifiers, proposal examples, the gallery fixture and shared remaining-payment conditions. The proposal does not establish approval from Hằng, Vy or Yến.
+- **Checks:** code and document inspection only; no tests, contract-check or mock run for this analysis. P01 test results are not new results for this request.
+- **Not checked yet:** the proposed design against implemented endpoints; no implementation was added.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
