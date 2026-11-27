@@ -972,8 +972,8 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
 - **Request:** "Việc cần làm: Tách readyForRemaining() thành hàm dùng chung để Hằng sử dụng khi làm gallery. …" (brief.md § PA#3 task prompts, 2026-11-27, commit 06fa4b6, committed before the work). Vy wrote the prompt from a task list with acceptance criteria the assistant sent.
 - **Changed:** `mock/payment-rules.mjs` (new) and `mock/server.mjs` · commit a2bb736 (`readyForRemaining(booking)` moved unchanged into the new file and exported; `server.mjs` imports it and no longer defines it); `brief.md` · commit 06fa4b6
-- **Rejected:** pending, Vy to decide
-- **Went wrong → caught by → told it:** pending, Vy to decide
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing
 - **Checks:** assistant ran the teacher's `contract-check` on a fresh mock, plain and with `--strict-values` (58 of 58 both times); `node --test mock/test/admin-workflow.test.mjs` (5 of 5) and `mock/test/payments.test.mjs` (2 of 2); `curl` of `POST /api/payments` with `type: "remaining"` for GS-1024 after the contract run, which goes through the moved function (409 "Chưa thể thanh toán phần còn lại ở bước này.", as before); `npm run check` before each commit (pass). No test reaches a successful remaining payment, since that needs a booking whose shoot is done and whose photos are chosen (gallery). Vy has not tried it by hand.
 
 ## PA#4 — Express back end
