@@ -748,3 +748,13 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
 > - Có 1 ngoại lệ là các combo box màn A2 á, ở đây bạn làm 3 combo: Thanh toán, Từ ngày, Đến ngày với nút xóa bộ lọc, tuy khác prototype nhưng tôi đồng ý làm vậy
 
 Attachments: five screenshots comparing the header, empty state, summary tiles and filters with the prototype.
+
+### 2026-11-27 — Yến — Correct search spacing and account popovers
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> - Kính lúp đang đè lên chữ trong Thanh tìm kiếm (ảnh 1)
+> - Footer bỏ nút về trang quản trị (ảnh 2)
+> - Chỗ bấm vào avt/tên người dùng thì phải có đổi màu. Box hiện ra bố cục lại, cho chữ thành 1 dòng Thảo, Quản lý studio. Chữ nút đang xuất và chữ tên role người dùng phải căn lề cho đều nhau. Ngoài ra, khi bấm 1 nút, nếu bấm nút khác thì nút cũ phải tự tắt, chứ như hiện tại hiện chi tiết 2 nút cùng lúc (ảnh 3)
+
+Attachments: search overlap, footer link and simultaneously open header menus.
