@@ -800,3 +800,19 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-booking-display`
 > Mở phần contract/mock riêng để bổ sung tên và tiến độ, rồi nối A2
 
 The last line is Yến’s answer to the session question about authorizing a separate contract/mock task.
+
+### 2026-11-27 — Yến — Independent review of A2 before publishing
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`
+
+> Tôi vừa làm xong A2 – Danh sách booking của Admin trong WG-18. Nhánh này chưa publish và tôi muốn bạn review độc lập trước khi tôi quyết định push và mở PR cho Vy. Lượt này bạn kiểm tra và báo lại để tôi xem; giữ nguyên code để tôi tự quyết định phần cần sửa.
+>
+> Trước tiên đọc AGENTS.md, kiểm tra đang ở đúng nhánh yen/a2-danh-sach-booking và xem git status. Đọc diff so với main, kể cả phần thay đổi local chưa commit nếu có. Đây là lượt review chính thức: ghi nguyên văn prompt vào brief.md trước khi review, rồi ghi kết quả thực tế vào AI-LOG.md theo rule của nhóm. Nếu commit tài liệu, chỉ stage đúng file của lượt review, tránh gom code A2 đang làm vào commit ghi chép.
+>
+> Tôi muốn bạn chạy giao diện bằng tài khoản Thảo và so trực tiếp với prototype. Source Figma Make đã giải nén ở ../figma-reference/. Đọc src/pages/admin/booking/BookingListPage.tsx, BookingList.tsx, các component liên quan và src/styles/theme.css trong đó. So A2 ở cùng kích thước và trạng thái, chú ý bố cục từng hàng booking, font tiếng Việt thực tế, badge trạng thái và cách danh sách hiển thị trên điện thoại. Cho tôi xem ảnh đối chiếu ở những chỗ lệch đáng kể để tôi quyết định chỉnh gì.
+>
+> Về nghiệp vụ, đọc docs/api/bookings-admin.md và đối chiếu response thật của mock với nội dung hiện trên một vài hàng. Thảo có nhìn ra đúng khách, mã booking, lịch chụp, trạng thái booking, tiền cọc và phần còn lại không? Chú ý ca chưa có giao dịch hoặc đã thanh toán thất bại rồi thử lại. Kiểm tra bấm vào một hàng có dẫn tới đúng mã booking không. Nếu màn A3 chưa ghép, ghi rõ phần nào của đường dẫn A2 đã kiểm được và phần nào còn chờ A3.
+>
+> Chạy các bước kiểm của repo trên bản build: mở thẳng route và reload, thử quyền truy cập, các chế độ mock normal, slow, error, empty và nút Thử lại. Kiểm ở 360, 768 và 1280 px, nhất là tràn ngang, nhãn khó đọc và thao tác bằng bàn phím. Ghi rõ lệnh đã chạy, ca nào đạt, ca nào lỗi và ca nào chưa kiểm được.
+>
+> Cuối lượt, trả lời thẳng: A2 đã sẵn sàng để tôi publish nhánh và mở PR chưa? Với lỗi cần sửa trước PR, ghi bước tái hiện, kết quả mong đợi, kết quả thực tế và file liên quan. Tách các góp ý thẩm mỹ nhỏ để tôi cân nhắc riêng. Dừng sau khi báo kết quả, chờ tôi xem và xác nhận bản cuối. Chưa push, chưa mở PR và chưa chuyển sang A3.
