@@ -2,7 +2,7 @@
 
 Owner: Hằng. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts).
 
-After the shoot the customer sees the preview photos of her booking, saves the photos she wants edited (at most the package's number of edited photos), pays the remaining 70% through [payments.md](payments.md), follows the editing, and presses **Nhận ảnh** once the studio has sent the final link. That moves the booking and its conversation to `Hoàn thành`.
+The customer sees the preview photos the staff have uploaded for her booking, saves the photos she wants edited (at most the package's number of edited photos), pays the remaining 70% through [payments.md](payments.md), follows the editing, and presses **Nhận ảnh** once the studio has sent the final link. That moves the booking and its conversation to `Hoàn thành`.
 
 | Method and path | Who | What it does |
 | --- | --- | --- |
@@ -30,9 +30,9 @@ Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11
 | `bookingStatus` | string | `Chờ cọc 30%`, `Đã đặt lịch`, `Hoàn thành` or `Đã hủy` |
 | `packageId`, `package` | string | The booking's snapshot |
 | `photoLimit` | integer | The booking's `editedPhotos` snapshot, see *The money and the limit* |
-| `previews` | list of Preview photo | All previews of the booking, oldest first. The object of [staff-jobs.md § Preview photo](staff-jobs.md#preview-photo): `photoId`, `bookingCode`, `url`, `alt`, `uploadedAt` |
+| `previews` | list of Preview photo | All previews uploaded for the booking, oldest first; `[]` while none has been uploaded, whatever the booking or job status. The object of [staff-jobs.md § Preview photo](staff-jobs.md#preview-photo): `photoId`, `bookingCode`, `url`, `alt`, `uploadedAt` |
 | `selection` | object | `photoIds` (list of strings, in the order saved), `savedAt` (string, or `null` if never saved) and `locked` (boolean) |
-| `shootStatus`, `editStatus` | string or `null` | The status of the booking's `shoot` and `edit` jobs; `null` while the booking has no jobs (before `Đã đặt lịch`) |
+| `shootStatus`, `editStatus` | string or `null` | The actual `status` of the booking's `shoot` and `edit` jobs ([staff-jobs.md](staff-jobs.md)). `null` only when the booking has no such job: the jobs are created when it becomes `Đã đặt lịch`, so a booking still `Chờ cọc 30%`, or cancelled before that, has none. Once the jobs exist the real status is returned, also after `Đã hủy` or `Hoàn thành`; the time of the shoot does not change it |
 | `remaining` | integer | The booking's remaining amount in đồng |
 | `remainingPayments` | list | The booking's payments of type `remaining`, oldest first, each the payment object of [payments.md](payments.md) |
 | `canPayRemaining` | boolean | Whether `POST /api/payments` with `type: "remaining"` would be accepted now |
@@ -75,7 +75,7 @@ A remaining payment `Chờ thanh toán` does not change `canPayRemaining`: [paym
 
 ## GET /api/bookings/{code}/gallery
 
-Who may call it: `customer`, owner of the booking. Any status of her booking may be read *(Hằng's decision)*: before the shoot the lists are empty and `shootStatus`, `editStatus` are `null`; after `Đã hủy` or `Hoàn thành` everything is read-only (`PUT …/selection` and `POST …/receive` answer `409`) and the notices say why.
+Who may call it: `customer`, owner of the booking. Any status of her booking may be read *(Hằng's decision)*. `previews` is `[]` until a preview is uploaded, and `shootStatus`, `editStatus` are `null` only while the booking has no jobs, as in *The gallery object*; neither is decided by the date or time of the shoot. After `Đã hủy` or `Hoàn thành` everything is read-only (`PUT …/selection` and `POST …/receive` answer `409`) and the notices say why.
 
 Success `200`: `{ "gallery": { … } }`.
 
@@ -344,7 +344,7 @@ Content-Type: application/json
 { "error": { "code": "PHOTO_LIMIT_EXCEEDED", "message": "Gói này cho chọn tối đa 10 ảnh, bạn đang chọn 11 ảnh.", "details": { "limit": 10, "chosen": 11 } } }
 ```
 
-Exactly ten is accepted. The shoot is done and the deposit paid, so the 70% can now be paid:
+Exactly ten is accepted. The shoot job is `Hoàn thành` and the deposit paid, so the 70% can now be paid:
 
 ```http
 PUT /api/bookings/GS-1020/selection HTTP/1.1
@@ -487,3 +487,4 @@ The `editedPhotos` snapshot is not one of these: it is Yến's confirmed design 
 - 2026-11-27: review with `staff-jobs.md`. The photo limit read from the catalogue is marked as an unsettled draft with its risk for old and locked bookings, and an `editedPhotos` snapshot is proposed to Yến; the preview access table says the check is per assignment and job type and points the editor to the edit job's detail in `staff-jobs.md`; `expiresAt` dropped from the list of what Vy still has to add, now that `payments.md` has it. Endpoints and examples unchanged. No mock handler or front-end code calls them yet.
 - 2026-11-27: the note on pending remaining payments points to the shoot lock confirmed by Vy in `staff-jobs.md` (no open details left there) and says that uploads and saves continue while a payment is pending and stop at its success; the *Pay and lock* test plan covers two remaining payments. Endpoints, rules and examples unchanged. No mock handler or front-end code calls them yet.
 - 2026-11-27: final review after the GS-1020 and job ID merges (`0ca5392`, `5527f13`). `photoLimit` is the booking's `editedPhotos` snapshot, taken by the proposal and copied from the accepted proposal as Yến confirmed; the draft that read today's catalogue, its risk note and *Decisions for review* 7 are gone, with no catalogue fallback; what a booking without the snapshot answers is left to agree with Yến. The draft choices Hằng approved (reading in any status, second `Nhận ảnh` `409`, preview access by `shoot`/`edit` assignment and after cancellation or completion, `404` for callers who may not read, `private, no-store`, `photoIds[n]`) are now *Design decisions* marked *(Hằng's decision)*. `readyForRemaining` is named as the existing helper that still reads `photosChosen`; *Dependencies* lists what is on the branch and what is still to implement; the note on later messages points to the confirmed routing of `conversations-customer.md`. Endpoints, fields and examples unchanged. No mock handler or front-end code calls them yet.
+- 2026-11-27: `previews` and the job statuses no longer depend on whether the shoot has taken place. `previews` is `[]` until a preview is uploaded; `shootStatus` and `editStatus` are `null` only while the booking has no jobs (still `Chờ cọc 30%`, or cancelled before that) and otherwise the actual job status, also after `Đã hủy` or `Hoàn thành`. The intro and one example sentence say the same. Other rules, endpoints and examples unchanged; the answer for a booking without `editedPhotos` is still to agree with Yến. No mock handler or front-end code calls them yet.
