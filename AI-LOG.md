@@ -973,6 +973,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** npm run check, production build and Nu HTML Checker (five rendered pages, zero messages). Edge on a fresh isolated mock exercised the A1 workflow and new template selection, pointer selection, Home/End/Escape, four mock modes, duplicate create protection and no horizontal overflow at 360/768/1280. Inspected the open-menu tablet capture. The three root screenshots and comparison captures were regenerated.
 - **Rejected / pending:** Native platform option rendering replaced with the shared styled menu as requested. Human review pending; A2 adopts the same shared component on its branch.
 
+### 2026-11-27 — Yến — Refine shared chrome on A1
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--refine-shared-chrome-and-a2-prototype-details), `2eb3bc6`.
+- **Changed:** `8b93f7d` applies the same shared StudioHeader, StudioFooter, UiIcon, chrome CSS and Layout as the A2 branch. `10c8489` lets Layout supply implemented Admin links to the common header. `be2f575` refreshes the three root A1 screenshots, comparisons and open-select captures.
+- **Compared / checks:** Make RoleLayout and the supplied header comparison. Navigation is centered at 14 px; initials, role, bell and account-triggered logout use shared components. npm run check and production build passed. Edge repeated A1 at 360/768/1280 including replies, proposal selection, availability clash, booking locks, duplicate clicks, persisted booking, four modes and Retry. Rechecked rendered HTML with Nu. The same footer and account components passed the five shared-route checks on the A2 branch.
+- **Rejected / pending:** Bell data awaits a documented Admin notification endpoint. Header links reflect each branch's implemented routes. Yến's visual review and Vy's review of PR #17 are pending.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
