@@ -938,6 +938,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Align Admin fixtures and shared package fields
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/admin-shared-data` from main `7f243c2`.
+- **Request:** [Official prompt](brief.md#2026-11-27--yến--align-admin-fixtures-and-shared-package-fields), `2ab3909`.
+- **Changed:** [PR #16](https://github.com/NhatVy177/grad-studio/pull/16). Admin booking and conversation contracts `7eb327a`; both Admin mock handlers and the bookings, conversations and studio fixtures `77eef65`; Admin workflow tests `17348ea`.
+- **Compared:** Issue #15, PR #14, payments and reminder contracts, API examples, user/resource fixtures, settings, ID allocation, loader and Admin tests. After fetching again, main still lacks Vy’s payment deadline commit. Direct inspection found no expiresAt on pay-9001 through pay-9004. GS-1021 still uses its startup deadline.
+- **Checks:** npm run check before each commit. Fresh mock contract-check 58/58, 21/21 endpoint coverage. Four value notes in Vy’s reminder example because GS-1020 now precedes GS-1024. Node Admin tests 8/8, including separate mock launches, direct job-state and timestamp assertions, per-booking reminder counts, duplicate creation, class size validation and accepted offer pricing. The booking snapshot unit test simulates the customer decision; customer UI, previews and selection await Hằng.
+- **Rejected / pending:** Deferred issue #15 until PR #14 merges. Proposed catalogue keys, catalogue file and pay-9005 historical times await Hằng’s confirmation. Hằng owns the catalogue, class duration and edited-photo count. Yến edits the shared seed in this PR and asks Hằng to review. Formatting gate flagged the new null package fixture; formatted the file and reran the gate. Pending team review.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
