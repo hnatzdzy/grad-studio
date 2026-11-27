@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useMatch, useNavigate } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
 
@@ -7,6 +7,7 @@ import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
 export default function Layout() {
   const { status, user, signOut } = useAuth();
   const navigate = useNavigate();
+  const bookingRoute = useMatch('/admin/booking/*');
   const signedIn = status === 'signedIn';
 
   function handleSignOut() {
@@ -16,11 +17,33 @@ export default function Layout() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={bookingRoute ? 'site-header a2-header' : 'site-header'}>
         <div className="container header-inner">
           <Link className="brand" to={signedIn ? ROLE_HOME[user.role] : '/'}>
-            GradStudio
+            {bookingRoute ? (
+              <>
+                Grad<i>Studio</i>
+              </>
+            ) : (
+              'GradStudio'
+            )}
           </Link>
+          {bookingRoute && (
+            <>
+              <span className="a2-studio">Studio</span>
+              <details className="a2-menu">
+                <summary aria-label="Menu Admin">☰</summary>
+                <nav aria-label="Menu Admin">
+                  <Link to="/quan-tri">Trang quản trị</Link>
+                  <Link to="/admin/hoi-thoai">Hội thoại</Link>
+                  <Link to="/admin/booking">Booking</Link>
+                  <button className="button button-secondary" onClick={handleSignOut}>
+                    Đăng xuất
+                  </button>
+                </nav>
+              </details>
+            </>
+          )}
           <nav aria-label="Điều hướng chính">
             <ul className="nav-list">
               {signedIn ? (
@@ -44,6 +67,7 @@ export default function Layout() {
               {signedIn && user.role === 'admin' && (
                 <li>
                   <NavLink to="/admin/hoi-thoai">Hội thoại</NavLink>
+                  <NavLink to="/admin/booking">Booking</NavLink>
                 </li>
               )}
             </ul>
