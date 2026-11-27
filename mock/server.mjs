@@ -300,6 +300,10 @@ const BOOKING_CODE_FORM = /^GS-[0-9]{4,}$/;
 const PAYMENT_TYPES = ['deposit', 'remaining'];
 const WAITING_FOR_DEPOSIT = 'Chờ cọc 30%';
 const BOOKED = 'Đã đặt lịch';
+const CANCELLED = 'Đã hủy';
+// PO decision 20: a payment can settle for 15 minutes. bookings-admin.mjs reads `expiresAt`
+// for the Admin's lock and turns a payment that ran out of time into `Thất bại`.
+const PAYMENT_MINUTES = 15;
 
 let nextPaymentNumber = 1;
 
@@ -365,6 +369,7 @@ routes.push({
       return apiError(409, 'INVALID_STATUS', 'Chưa thể thanh toán phần còn lại ở bước này.');
     }
     const deposit = depositOf(booking.price);
+    const now = Date.now();
     while (payments.some((p) => p.id === `pay-${nextPaymentNumber}`)) nextPaymentNumber++;
     const payment = {
       id: `pay-${nextPaymentNumber++}`,
@@ -372,7 +377,8 @@ routes.push({
       type: input.type,
       amount: input.type === 'deposit' ? deposit : booking.price - deposit,
       status: 'Chờ thanh toán',
-      createdAt: nowIso(),
+      createdAt: vnParts(now).iso,
+      expiresAt: vnParts(now + PAYMENT_MINUTES * 60000).iso,
       settledAt: null,
     };
     payments.push(payment);
@@ -419,6 +425,33 @@ routes.push({
 
     const { error, payment, booking } = ownPayment(user, params.id);
     if (error) return error;
+    // ownPayment has already turned a payment that ran out of time into `Thất bại` at `expiresAt`.
+    if (
+      payment.status === 'Thất bại' &&
+      payment.expiresAt &&
+      payment.settledAt === payment.expiresAt
+    ) {
+      return apiError(
+        409,
+        'INVALID_STATUS',
+        'Khoản thanh toán này đã hết hạn. Vui lòng tạo khoản thanh toán mới.',
+      );
+    }
+    // The booking was cancelled while the money was on its way: record it, keep `Đã hủy`.
+    if (
+      booking.status === CANCELLED &&
+      payment.status === 'Chờ thanh toán' &&
+      input.outcome === 'success'
+    ) {
+      payment.status = 'Đã thanh toán';
+      payment.settledAt = nowIso();
+      return apiError(
+        409,
+        'INVALID_STATUS',
+        'Booking đã bị hủy. Khoản tiền đã được ghi nhận, studio sẽ liên hệ để hoàn tiền.',
+        { paymentId: payment.id, paymentStatus: payment.status, bookingStatus: booking.status },
+      );
+    }
     const stillNeeded =
       payment.type === 'deposit'
         ? booking.status === WAITING_FOR_DEPOSIT && !paid(booking, 'deposit')
