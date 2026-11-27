@@ -973,6 +973,30 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** npm run check before each commit, node --test mock/test/admin-workflow.test.mjs (11/11), fresh-mock contract-check (58/58, 21/21 endpoint coverage), git diff --check. The checker retains the four existing reminder value notes because GS-1020 precedes GS-1024. The first format check flagged the edited file; ran Prettier and repeated the gate successfully. Production code diff from c2be072 is one added field.
 - **Rejected / pending:** None rejected. Hằng’s staff endpoint integration and Yến’s diff review remain pending. Admin publicBooking continues to omit jobs as its contract specifies. All commits remain local for approval before push or a PR #16 update.
 
+### 2026-11-27 — Yến — Push the approved job IDs to PR 16
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--push-the-approved-job-ids-to-pr-16).
+- **Changed:** Pushed exactly the four approved commits `e9aa045`, `b90a637`, `fb8f8d2`, `2578572` from c2be072 to origin/yen/admin-shared-data. Appended the jobId paragraph to [PR #16](https://github.com/NhatVy177/grad-studio/pull/16), preserving its existing description. Requested review from NhatVy177 because no review request was pending.
+- **Checks:** Verified PR head 25785721e22e55a00e73b3e836bfce205ded43cb, description prefix equality with the original, the code commit/example in the appended text and the pending reviewer. gh pr checks 16 --watch completed with gates passing in 24 seconds.
+- **Rejected / pending:** None rejected. Vy decides review and merge. This push-turn brief/log record remains local for review; the remote head remains the approved 2578572.
+
+### 2026-11-27 — Yến — Defer PR 16 re-review until the fixes are ready
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol).
+- **Request:** [Verbatim request](brief.md#2026-11-27--yến--defer-pr-16-re-review-until-the-fixes-are-ready), referring to the previous turn's review request.
+- **Changed:** Removed the pending NhatVy177 review request from PR #16 and [commented for Vy](https://github.com/NhatVy177/grad-studio/pull/16#issuecomment-7222199845) that Yến will ask for one review after addressing the feedback and conflicts.
+- **Checks:** Read Vy's existing review on c2be072; verified reviewRequests is empty after removing the request and posting the comment.
+- **Rejected / pending:** Fixes remain pending until Yến assigns that work. No code or PR head changed. This record is local with the previous push-turn brief/log.
+
+### 2026-11-27 — Yến — Publish the pending session records
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--publish-the-pending-session-records).
+- **Changed:** Publish the pending brief and AI-LOG entries for the approved jobId push, deferred review and this request. The earlier entries describe their local state at the time; this publication supersedes that pending status.
+- **Checks:** Reviewed the two-file diff, ran npm run check and git diff --check, and verified the pushed head on PR #16.
+- **Rejected / pending:** None rejected. Vy's earlier feedback remains to be addressed before requesting another review.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
