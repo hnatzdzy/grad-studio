@@ -7,6 +7,34 @@ import { conversationRoutes } from '../conversations-admin.mjs';
 import { data } from '../schedule.mjs';
 import { bookingRoutes, payments, reminders } from '../bookings-admin.mjs';
 
+// Private pricing fixtures; the shared catalogue seed and image assets belong to Hằng.
+const cataloguePackages = [
+  {
+    packageId: 'pkg-tot-nghiep-premium',
+    name: 'Gói Tốt nghiệp Premium',
+    shootType: 'Tốt nghiệp cá nhân',
+    pricing: 'fixed',
+    price: 1800000,
+    headcountLimits: null,
+  },
+  {
+    packageId: 'pkg-chan-dung-cv',
+    name: 'Gói Chân dung CV',
+    shootType: 'Chân dung CV',
+    pricing: 'fixed',
+    price: 690000,
+    headcountLimits: null,
+  },
+  {
+    packageId: 'pkg-ky-yeu',
+    name: 'Gói Kỷ yếu lớp',
+    shootType: 'Kỷ yếu lớp',
+    pricing: 'perPerson',
+    price: 350000,
+    headcountLimits: { min: 1, max: 100 },
+  },
+];
+
 const assignments = { makeup: 'u-mai', shoot: 'u-tuan', edit: 'u-tuan' };
 const createBody = (conversationId) => ({ conversationId, assignments });
 const bookingPath = '/admin/bookings';
@@ -25,15 +53,19 @@ function changeDay(items, day) {
   }));
 }
 
-async function startMock(t) {
-  const server = spawn(
-    process.execPath,
-    [fileURLToPath(new URL('../server.mjs', import.meta.url))],
-    {
-      env: { ...process.env, PORT: '0', MOCK_MODE: 'normal' },
-      stdio: ['ignore', 'pipe', 'inherit'],
-    },
-  );
+async function startMock(t, packages) {
+  const script = [
+    `const {data} = await import(${JSON.stringify(new URL('../schedule.mjs', import.meta.url).href)});`,
+    'data.studio.packages = JSON.parse(process.argv[1]);',
+    `await import(${JSON.stringify(new URL('../server.mjs', import.meta.url).href)});`,
+  ].join('\n');
+  const args = packages
+    ? ['--input-type=module', '--eval', script, JSON.stringify(packages)]
+    : [fileURLToPath(new URL('../server.mjs', import.meta.url))];
+  const server = spawn(process.execPath, args, {
+    env: { ...process.env, PORT: '0', MOCK_MODE: 'normal' },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
   const exited = once(server, 'exit');
   t.after(async () => {
     server.kill();
@@ -312,7 +344,7 @@ test('historical CV booking hydrates the jobs and sent reminder on fresh starts'
 });
 
 test('Admin confirms integer class sizes and ignores the package suggested in the request', async (t) => {
-  const { call } = await startMock(t);
+  const { call } = await startMock(t, cataloguePackages);
   const path = threadPath + '/conv-linh-pending';
   const { conversation } = await call('GET', path);
   assert.equal(
@@ -353,38 +385,85 @@ test('Admin confirms integer class sizes and ignores the package suggested in th
   }
 });
 
-test('booking copies the confirmed class price even when the original request had no package', () => {
-  const thread = data.conversations.find((t) => t.conversationId === 'conv-offer-accepted');
-  assert.equal(thread.messages[0].request.packageId, null);
-  const oldOffer = thread.messages.find((m) => m.kind === 'proposal');
-  const ctx = {
-    user: { id: 'u-thao' },
-    params: { conversationId: thread.conversationId },
-    url: new URL('http://localhost/'),
-  };
-  const propose = conversationRoutes.find((r) => r.path.endsWith('/proposals')).handler;
-  const proposed = propose({
-    ...ctx,
-    body: { packageId: 'pkg-ky-yeu', headcount: 3, items: oldOffer.items },
-  });
-  assert.equal(proposed.status, 201);
-  const { proposalId } = proposed.body.conversation.currentProposal;
-  // Simulate the customer decision in the shared thread until the customer handler is available.
-  thread.messages.push({
-    kind: 'proposalAnswer',
-    proposalId,
-    decision: 'accepted',
-    senderId: thread.customerId,
-  });
-  thread.status = 'Đã chốt lịch';
-  const create = bookingRoutes.find(
-    (r) => r.method === 'POST' && r.path.endsWith('/bookings'),
-  ).handler;
-  const result = create({ ...ctx, body: createBody(thread.conversationId) });
-  assert.equal(result.status, 201);
-  const { booking } = result.body;
-  assert.deepEqual(
-    [booking.packageId, booking.headcount, booking.price, booking.deposit, booking.remaining],
-    ['pkg-ky-yeu', 3, 1050000, 315000, 735000],
+test('booking keeps the accepted 30-person total after a catalogue price change', () => {
+  const previousPackages = data.studio.packages;
+  data.studio.packages = structuredClone(cataloguePackages);
+  try {
+    const thread = data.conversations.find((t) => t.conversationId === 'conv-offer-accepted');
+    assert.equal(thread.messages[0].request.packageId, null);
+    const oldOffer = thread.messages.find((m) => m.kind === 'proposal');
+    const ctx = {
+      user: { id: 'u-thao' },
+      params: { conversationId: thread.conversationId },
+      url: new URL('http://localhost/'),
+    };
+    const propose = conversationRoutes.find((r) => r.path.endsWith('/proposals')).handler;
+    const proposed = propose({
+      ...ctx,
+      body: { packageId: 'pkg-ky-yeu', headcount: 30, items: oldOffer.items },
+    });
+    assert.equal(proposed.status, 201);
+    const offer = proposed.body.conversation.currentProposal;
+    assert.equal(offer.price, 10500000);
+    assert.equal(offer.headcount, 30);
+    // The customer decision is shared data until Hằng's customer handler is integrated.
+    thread.messages.push({
+      kind: 'proposalAnswer',
+      proposalId: offer.proposalId,
+      decision: 'accepted',
+      senderId: thread.customerId,
+    });
+    thread.status = 'Đã chốt lịch';
+    data.studio.packages.find((pkg) => pkg.packageId === 'pkg-ky-yeu').price = 999999;
+    const create = bookingRoutes.find(
+      (r) => r.method === 'POST' && r.path.endsWith('/bookings'),
+    ).handler;
+    const result = create({ ...ctx, body: createBody(thread.conversationId) });
+    assert.equal(result.status, 201);
+    const { booking } = result.body;
+    assert.deepEqual(
+      [booking.packageId, booking.headcount, booking.price, booking.deposit, booking.remaining],
+      ['pkg-ky-yeu', 30, 10500000, 3150000, 7350000],
+    );
+  } finally {
+    data.studio.packages = previousPackages;
+  }
+});
+
+test('fixed Premium proposals and bookings keep the 1800000 price', async (t) => {
+  const { call } = await startMock(t, cataloguePackages);
+  const path = threadPath + '/conv-linh-pending';
+  const { conversation } = await call('GET', path);
+  const result = await call(
+    'POST',
+    path + '/proposals',
+    { packageId: 'pkg-tot-nghiep-premium', items: conversation.currentProposal.items },
+    'thao',
+    201,
   );
+  assert.equal(result.conversation.currentProposal.price, 1800000);
+  assert.equal(Object.hasOwn(result.conversation.currentProposal, 'headcount'), false);
+  const { booking } = await call('POST', bookingPath, createBody('conv-linh-1024'), 'thao', 201);
+  assert.equal(booking.price, 1800000);
+  assert.equal(booking.deposit, 540000);
+  assert.equal(booking.remaining, 1260000);
+});
+
+test('incomplete legacy pricing cannot append a proposal with an undefined total', async (t) => {
+  const packages = structuredClone(cataloguePackages);
+  const pkg = packages.find((p) => p.packageId === 'pkg-ky-yeu');
+  delete pkg.price;
+  delete pkg.pricing;
+  const { call } = await startMock(t, packages);
+  const path = threadPath + '/conv-linh-pending';
+  const before = (await call('GET', path)).conversation;
+  await call(
+    'POST',
+    path + '/proposals',
+    { packageId: pkg.packageId, headcount: 30, items: before.currentProposal.items },
+    'thao',
+    500,
+  );
+  const after = (await call('GET', path)).conversation;
+  assert.deepEqual(after, before);
 });
