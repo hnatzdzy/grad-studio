@@ -933,3 +933,42 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check, git diff --check và kiểm tra khoảng trắng của file mới. Nếu chạy contract-check để khảo sát thì ghi đúng kết quả và các handler còn thiếu; không báo PASS khi chưa triển khai. Không xử lý năm lỗi catalogue bằng cách mở rộng phạm vi lượt này.
 >
 > Cuối lượt cho tôi xem endpoint/schema chính, ví dụ và thứ tự trạng thái, lựa chọn mới cần tôi duyệt, điểm cần phối hợp đồng đội, diff và kết quả kiểm tra thực tế. Cập nhật AI-LOG đúng tool/model, không ghi đã triển khai tính năng. Tôi review và tự thực hiện các thao tác Git.
+
+### 2026-11-27 — Hằng — Write the staff jobs contract
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution.
+
+> Tiếp tục WG-12: viết docs/api/staff-jobs.md cho phần việc nhân viên. Tôi phụ trách contract và mock tài nguyên này; Vy làm màn nhân viên và sẽ dùng contract. Lượt này chỉ viết contract, chưa làm handler, upload thật hoặc màn hình.
+>
+> Đầu tiên kiểm tra branch, HEAD và working tree. Dùng tiếp hang/customer-staff-contracts, giữ mọi thay đổi đang có, không tự stash/reset hoặc ghi đè. Prompt đã có trong brief, không ghi trùng. Catalogue đang chờ seed chung của Yến; conversations-customer là bản nháp còn chờ làm rõ tin gửi sau Hoàn thành. Không sửa hai phần đó trong lượt này.
+>
+> Đọc AGENTS.md, docs/api/README.md, bookings-admin.md, payments.md, catalogue.md, PO-DECISIONS, yêu cầu F8/F9 và mock/bookings-admin.mjs, server.mjs cùng dữ liệu hiện có. Đối chiếu các job/assignment/payment/finalLink hiện tại; không tạo một trạng thái thanh toán hoặc bản sao công việc riêng chỉ cho staff.
+>
+> Các điểm đã chốt:
+> - ID việc job-<mã booking>-<loại việc>, ví dụ job-GS-1024-shoot. Một booking có tối đa một việc mỗi loại; booking hủy vẫn giữ ID. Yến nhận thêm ID vào nơi tạo việc, seed/loader và ví dụ Admin; hiện chưa coi thay đổi đó đã vào nhánh.
+> - Loại việc makeup, shoot, edit và ba trạng thái Chưa bắt đầu, Đang làm, Hoàn thành. Nhân viên chỉ xem/cập nhật việc của mình. Thay trạng thái việc không tự đổi trạng thái booking.
+> - Theo PO 26, không bắt chuyển trạng thái tuần tự. Việc trang điểm/chụp khóa khi đã trả 70%; việc chỉnh khóa khi Admin đã gắn link cuối. Booking hủy vẫn hiện việc và lý do, không được cập nhật, không tính lịch bận.
+> - Theo PO 29, việc chỉnh chỉ được bắt đầu sau khi có lựa chọn ảnh đã lưu và đã trả đủ 70%. Kiểm cả chuyển thẳng sang Hoàn thành để không đi vòng qua điều kiện bắt đầu.
+> - Upload: chỉ nhân viên được giao việc chụp, booking Đã đặt lịch và chưa trả 70%. JPEG/PNG, kiểm byte đầu, tối đa 2 MiB mỗi file, một file/request, field photo. Không tự thêm điều kiện việc chụp phải Hoàn thành nếu không có nguồn xác nhận.
+> - Vy đã đồng ý quá cỡ trả 413 FILE_TOO_LARGE; sai loại file trả 400 VALIDATION_FAILED với details.fields.photo. Tôi nhận thêm FILE_TOO_LARGE vào bảng lỗi README và báo Yến; tách rõ thay đổi bảng lỗi trong báo cáo để tôi tổ chức commit.
+> - Ảnh preview thuộc booking và có bảo vệ quyền, không phải ảnh public /catalogue/. Dùng ảnh thật chạy offline khi làm mock sau này.
+>
+> Điểm thanh toán cần phân biệt:
+> Vy đã xác nhận: khi có remaining Chờ thanh toán còn hạn hoặc remaining Đã thanh toán, không được chuyển việc chụp khỏi Hoàn thành; trả 409 INVALID_STATUS, message có giờ mở khóa nếu còn hạn hoặc lý do đã trả đủ. Khóa tạm lúc chờ chỉ áp dụng cho việc chụp theo xác nhận này, không tự mở rộng sang trang điểm. Vy nhận tách readyForRemaining thành helper chung và bổ sung tài liệu.
+> Tôi còn chờ Vy xác nhận đầy đủ điều kiện mở khóa tạm khi hết hạn/thất bại. Bạn ghi rõ phần đã được xác nhận và một mục Open decisions cho phần chưa rõ, không tự đặt thêm chính sách hoặc trình bày như đã có trong PO 26 local. Không khóa sửa selection trong lúc payment còn chờ; selection chỉ khóa sau thành công theo PO 28. Chưa sửa payments hoặc PO-DECISIONS ở lượt này.
+>
+> Thiết kế contract:
+> 1. Chọn bộ endpoint vừa đủ để nhân viên xem danh sách/chi tiết cần thiết, cập nhật trạng thái và upload preview. Tránh endpoint dư, chỉ thêm chi tiết riêng nếu màn thực sự cần. Đưa method/path, role staff, owner check, required/optional/null, body/query, response và lỗi. Giải thích loại ID đang dùng với dữ liệu của Yến.
+> 2. Response phải đủ cho Vy hiển thị booking, loại việc, trạng thái, thời gian/phòng liên quan, booking hủy và lý do không được thao tác. Phân biệt field có sẵn với field bạn đề xuất; không trả dữ liệu khách hoặc thanh toán thừa nhu cầu công việc. Chưa tự chốt phân trang, bộ lọc hoặc endpoint lịch mới.
+> 3. Viết bảng điều kiện cho đổi trạng thái và upload: không tồn tại, sai owner, booking hủy, các khóa theo thanh toán/link cuối, edit chưa đủ điều kiện. Dùng error registry hiện có và message tiếng Việt. Lỗi phải giữ dữ liệu nguyên vẹn. Không suy ra việc được làm từ role staff mà bỏ assignee check.
+> 4. Upload nêu multipart/form-data, field photo, 2 MiB = 2 × 1024 × 1024 byte của file, file thiếu/rỗng/sai loại/quá cỡ và response ảnh mới có ID/URL/alt cùng các field thực sự cần. Đề xuất rõ cách cung cấp alt thay vì thêm field request tùy ý. Mọi lựa chọn mới chưa có nguồn phải được đánh dấu để tôi review.
+> 5. Chốt rõ đơn vị sở hữu API trả byte ảnh có token để không trùng với gallery.md tương lai. Nếu cần endpoint GET ảnh để màn staff hiển thị preview vừa upload, nêu ranh giới với gallery; không đổi thành đường dẫn public hoặc đưa token vào URL. Việc implement multipart và trả ảnh thuộc lượt mock sau, dùng Node built-in modules, không thêm thư viện.
+> 6. Contract tiếng Anh, thông báo người dùng tiếng Việt, HTTP examples có request/response và token đúng quy ước. Đọc thứ tự chạy contract-check trước khi thiết kế chuỗi; sau payments/reminders thì GS-1024 có trạng thái gì phải kiểm từ ví dụ thật. Không sửa ví dụ/test của đồng đội, không dựa vào GS-1020 chưa được seed và không tự thêm fixture shared. Liệt kê ca cần HTTP test đọc ID động từ response thay vì ép static ID hay thay công cụ của thầy.
+> 7. Phân biệt bytes giả do contract-check tạo để kiểm upload với JPEG/PNG thật để hiển thị. Không yêu cầu công cụ của thầy tạo ảnh hợp lệ để né giới hạn; nêu cách kiểm riêng ảnh thật, quyền tải ảnh và nội dung byte khi làm mock.
+> 8. Mô tả normal/slow/error/empty theo quy ước chung, đặc biệt danh sách rỗng và object chi tiết; không ghi PASS khi chưa có handler.
+>
+> Chỉ sửa docs/api/staff-jobs.md, các dòng endpoint/bảng lỗi/Changes liên quan trong docs/api/README.md và thêm entry AI-LOG riêng cho lượt contract này. Ghi Changes ngay từ bản đầu. Không sửa mock, seed, test, client, contract Admin, payments hoặc tài liệu PO.
+>
+> Chạy npm run check, git diff --check và kiểm tra khoảng trắng file mới. Nếu khảo sát contract-check thì dùng mock sạch và báo đúng lỗi do endpoint chưa có, catalogue thiếu seed và conversations-customer chưa có handler; không mở rộng phạm vi để làm suite xanh.
+>
+> Cuối lượt cho tôi xem bộ endpoint/schema, bảng quyền/khóa, thứ tự ví dụ, lựa chọn mới và phần còn chờ Vy/Yến, diff cùng kiểm tra thực tế. AI-LOG ghi đúng tool/model và công việc đã làm, không ghi đã triển khai upload hoặc màn staff. Tôi review và tự thực hiện các thao tác Git.
