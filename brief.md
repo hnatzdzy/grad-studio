@@ -972,3 +972,36 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check, git diff --check và kiểm tra khoảng trắng file mới. Nếu khảo sát contract-check thì dùng mock sạch và báo đúng lỗi do endpoint chưa có, catalogue thiếu seed và conversations-customer chưa có handler; không mở rộng phạm vi để làm suite xanh.
 >
 > Cuối lượt cho tôi xem bộ endpoint/schema, bảng quyền/khóa, thứ tự ví dụ, lựa chọn mới và phần còn chờ Vy/Yến, diff cùng kiểm tra thực tế. AI-LOG ghi đúng tool/model và công việc đã làm, không ghi đã triển khai upload hoặc màn staff. Tôi review và tự thực hiện các thao tác Git.
+
+### 2026-11-27 — Hằng — Integrate the shared catalogue seed
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; seed integration authorised by Yến through Hằng.
+
+> Bạn tích hợp seed catalogue để mock catalogue đã viết chạy được trên dữ liệu thật của nhánh, theo bàn giao mới của Yến. Không tiếp tục triển khai conversations-customer hoặc staff-jobs trong lượt này.
+>
+> Yến đã xác nhận với tôi:
+> “Thống nhất theo catalogue.md: gói perPerson dùng price làm đơn giá, còn proposal/booking lưu tổng giá đã chốt. Hằng lấy bản seed hiện tại trên nhánh yen/admin-shared-data làm nền rồi bổ sung metadata catalogue, services, extras, reviews và URL ảnh. Giữ nguyên các booking, hội thoại, thanh toán và phân công đang có. Hằng làm trên nhánh của Hằng rồi gửi PR review. Yến sẽ sửa phần Admin đang đọc unitPrice và test giá gói cố định với gói tính theo người. Yến để Hằng sửa file seed chung trong lượt này.”
+>
+> Đây là quyền sửa seed mới, thay giới hạn không sửa seed trong prompt mock catalogue trước. Quyền này không giao bạn sửa code Admin Yến đang làm.
+>
+> Đầu tiên kiểm tra branch, HEAD và working tree. Dùng tiếp hang/customer-staff-contracts, không stash/reset hoặc ghi đè thay đổi đang có. Đọc contract catalogue, mock/catalogue.mjs, schedule.mjs, loader Admin, test catalogue/Admin và seed hiện tại. Các checkpoint catalogue là 4ac039d và f74e98b; prompt này đã có trong brief, không ghi trùng.
+>
+> Lấy thông tin mới nhất của origin/yen/admin-shared-data và xác định SHA thật sau fetch. Remote-tracking cũ từng thấy là 9e317a4, không coi đó là bản bàn giao mới nhất nếu chưa kiểm tra remote. Nếu không truy cập được thì báo phần chưa xác minh, không tự kết luận đã lấy bản mới. Đọc diff từ merge-base và đối chiếu với nhánh Hằng trước khi tích hợp.
+>
+> Tích hợp có chọn lọc:
+> 1. Dùng bản seed Yến bàn giao làm nền, đối chiếu từng JSON liên quan với bản nhánh Hằng. Có thể đưa vào các thay đổi seed nghiệp vụ của Yến cần cho dữ liệu bàn giao, nhưng giữ nguyên nội dung booking/hội thoại/payment/assignments từ bản bàn giao đó và giữ thay đổi hợp lệ chỉ có ở nhánh Hằng. Không checkout đè toàn bộ mock/data, merge nguyên nhánh code Admin chưa được giao hoặc tự sửa giá snapshot proposal/booking để khớp catalogue. Nếu có xung đột không thể giải quyết từ xác nhận hiện có, báo diff cụ thể, không tự bỏ dữ liệu.
+> 2. Trong mock/data/studio.json, packages là nguồn gói duy nhất. Thêm metadata cùng services, extras, reviews theo catalogue.md. Giữ các staff, payments, fixtureDeadlines và trường nghiệp vụ khác của bản seed nền. Không dùng seed thử nghiệm để thay cả studio.json. Seed thử trước chỉ được tham khảo nội dung catalogue sau khi đối chiếu; nếu file tạm không còn thì tự chuẩn bị metadata theo contract, không cần khôi phục đường dẫn scratchpad cũ.
+> 3. Đúng ba gói đã chốt: Premium pkg-tot-nghiep-premium 1.800.000đ/120 phút/30 ảnh; CV pkg-chan-dung-cv 690.000đ/60 phút/10 ảnh; kỷ yếu pkg-ky-yeu pricing perPerson, price 350000/người, headcount 1–100, 240 phút/60 ảnh cố định cho cả booking. Dùng tên gói, shootType và serviceId đúng catalogue.md. Không đổi snapshot của booking/hội thoại cũ theo tên catalogue mới.
+> 4. Nếu seed Yến có unitPrice, chuyển biểu diễn của gói catalogue theo schema đã thống nhất, không giữ hai trường giá cạnh tranh hoặc fallback ở handler. Yến vẫn nhận sửa Admin đọc unitPrice; không sửa code đó ở lượt này. Đọc phần Admin mới nhất để báo chính xác phụ thuộc còn lại và nguy cơ khi dùng seed mới với code Admin cũ.
+> 5. URL ảnh dùng đúng JPEG thật đang có trong mock/public/catalogue, alt mô tả nội dung ảnh, đủ metadata cho giao diện. Không đưa ảnh mới từ mạng hay thêm dependency. Dữ liệu mô tả/đánh giá mẫu phải được nhận diện là nội dung demo, không trình bày như phản hồi khách thật đã được xác minh. fromPrice/serviceName và các dữ liệu dẫn xuất vẫn do handler tính, không lưu giá dẫn xuất song song.
+> 6. Giữ GS-1020 và các mã/mốc giờ Yến đã bàn giao; kiểm tra counter không làm lệch luồng GS-1024. Không tự thêm GS-1020 nếu thiếu dữ liệu cần Yến bàn giao. Catalogue không cần fixture gallery để chạy; tách thiếu sót gallery khỏi kết quả catalogue.
+>
+> Test và xác minh:
+> - Bỏ đánh dấu todo có điều kiện seed trong mock/test/catalogue.test.mjs để hai ca HTTP là kiểm tra bắt buộc. Giữ nguyên assertion, không bỏ/skip hoặc thay expected 200 thành 500. Nếu chưa đạt thì sửa dữ liệu đúng nguồn hoặc báo lỗi thật.
+> - Chạy test catalogue và Admin trên seed thật đã tích hợp. Kiểm kê khác biệt fixture ảnh hưởng test Admin; không sửa test Admin hoặc loader để làm xanh trong lượt này. Nếu seed mới làm test cũ lệch, ghi assertion và nguyên nhân để phối hợp Yến.
+> - Chạy catalogue contract-check --strict-values trên mock sạch. Mục tiêu đủ 6/6 với seed thật, không dùng bản sao seed riêng để báo hoàn tất. Chạy full contract-check trên mock sạch khác, phân loại lỗi catalogue, lỗi resource chưa có handler và lỗi hồi quy do seed thay đổi. Hiện còn contract conversations-customer và staff-jobs chưa có handler, nên không mặc định full suite sẽ xanh chỉ vì catalogue đạt.
+> - Kiểm public với token thiếu/sai, bốn mode và ảnh qua mock/Vite theo test hiện có. Chạy npm run check và git diff --check. Ghi đúng lệnh, kết quả và điểm chưa kiểm; dừng và dọn các tiến trình tạm do bạn tạo.
+>
+> Phạm vi sửa: các JSON seed bàn giao thật sự cần tích hợp, metadata catalogue trong studio.json, bỏ todo trong test catalogue, Changes của mock và entry AI-LOG riêng cho tích hợp seed. Không đổi contract, không sửa handler để dung thứ seed sai, không sửa code/test Admin, payments, client hoặc công cụ contract-check. Nếu phát hiện cần mở rộng phạm vi, trình bày vấn đề trước, chưa tự sửa phần đó.
+>
+> Cuối lượt cho tôi xem SHA seed nguồn, danh sách JSON đã tích hợp, diff metadata riêng với dữ liệu nghiệp vụ giữ nguyên, kết quả test/contract-check thật, phần còn chờ Yến và phạm vi file để tôi chia commit. Không tự mở PR hoặc nhắn Yến; tôi review và thực hiện các thao tác Git.
