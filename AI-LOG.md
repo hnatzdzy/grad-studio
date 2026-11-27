@@ -974,6 +974,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong / correction:** An outside-click test targeted the page title covered by the open popup on mobile. Changed the test target to the visible result count, then reran successfully.
 - **Rejected / pending:** None rejected. Yến's review remains pending and A2 has no PR. Shared changes also follow on A1.
 
+### 2026-11-27 — Yến — Preview a temporary completed booking
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a2-danh-sach-booking`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--preview-a-temporary-completed-booking), `4f3d641`.
+- **Changed:** Started the local mock via a temporary helper outside the repo. It clones GS-1022 into an in-memory GS-1000 for An on 23 October, with completed jobs, a final link and two successful payment records. No seed or handler file was changed. Low booking number preserves the next GS-1024 allocation.
+- **Checks:** GET /api/admin/bookings/GS-1000 returned Hoàn thành, makeup 13:00–14:00 and shoot 14:00–16:00 on 23/10/2026, deposit 540000 and remaining 1260000, both paid. git diff -- mock is empty.
+- **Rejected / pending:** Runtime-only fixture chosen for this visual preview. Waiting for Yến to finish viewing, then restart the ordinary mock to remove it. The local helper path is D:/Temp/gs-demo-completed.mjs.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
