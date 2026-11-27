@@ -1141,6 +1141,25 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Update after Vy's confirmation, same day:** [conversation routing and staff payment lock request in brief.md](brief.md#2026-11-27--hằng--align-customer-conversation-routing-and-staff-payment-locks), recorded in `7fdd68e`, on a clean working tree. Changes in `docs/api/gallery.md`, uncommitted: the note on pending remaining payments points to the confirmed shoot lock in `staff-jobs.md` instead of "open details", and says that uploads and saves continue while a payment is pending and stop at its success; the *Pay and lock* test plan covers a failed and a successful remaining payment on the same booking. Rules, endpoints and examples unchanged; preview access and the `editedPhotos` snapshot stay for review.
 - **Checks after this update:** `npm run check` passed; `git diff --check` exit 0. Contract-check was not run in this turn, because no example changed. No handler exists for these endpoints, so nothing of the new routing or lock rules is implemented or tested; the earlier checks above are kept as they were at the time.
 
+### 2026-11-27 — Vy — Shared rule for paying the remaining 70%
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "Việc cần làm: Tách readyForRemaining() thành hàm dùng chung để Hằng sử dụng khi làm gallery. …" (brief.md § PA#3 task prompts, 2026-11-27, commit 06fa4b6, committed before the work). Vy wrote the prompt from a task list with acceptance criteria the assistant sent.
+- **Changed:** `mock/payment-rules.mjs` (new) and `mock/server.mjs` · commit a2bb736 (`readyForRemaining(booking)` moved unchanged into the new file and exported; `server.mjs` imports it and no longer defines it); `brief.md` · commit 06fa4b6
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing
+- **Checks:** assistant ran the teacher's `contract-check` on a fresh mock, plain and with `--strict-values` (58 of 58 both times); `node --test mock/test/admin-workflow.test.mjs` (5 of 5) and `mock/test/payments.test.mjs` (2 of 2); `curl` of `POST /api/payments` with `type: "remaining"` for GS-1024 after the contract run, which goes through the moved function (409 "Chưa thể thanh toán phần còn lại ở bước này.", as before); `npm run check` before each commit (pass). No test reaches a successful remaining payment, since that needs a booking whose shoot is done and whose photos are chosen (gallery). Vy has not tried it by hand.
+
+### 2026-11-27 — Vy — Test script and tests in CI
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Việc cần làm: Thêm lệnh chạy test và đưa test vào CI để lỗi được phát hiện trước khi merge, đồng thời hoàn thiện gate tự động theo rubric PA#5. …" (brief.md § PA#3 task prompts, 2026-11-27, commit fe3522a, committed before the work). Vy wrote the prompt from a task list the assistant sent.
+- **Changed:** `package.json` · commit 8566785 (`"test": "node --test mock/test/*.test.mjs"`); `.github/workflows/ci.yml` · commit 9f1f952 (step "Mock tests" running `npm test` in job `gates`, after the contract check, no `continue-on-error`; the existing steps are unchanged); `HARNESS.md` §2 · commit 6364184 (`<date added>` of the "Server tests" row replaced by 2026-11-27, with a note that it is the mock tests for now and the tests of `server/` join in PA#4); `brief.md` · commit fe3522a
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** nothing
+- **Checks:** assistant ran `npm test` locally: 2 files, 7 tests, 7 passed, 0 failed (5 in `admin-workflow.test.mjs`, 2 in `payments.test.mjs`; `main` has no other test file, so the availability tests of pull request #20 are not included); a throwaway failing `node:test` file outside the repository exits with code 1, and the new step has no `continue-on-error`, so a failing test fails the job; `npm run check` before each commit (pass). The "Server tests" row of HARNESS.md names the date as asked, but its step in `ci.yml` that runs in `server/` still does not run, since `server/` does not exist yet; the note in the row says so.
+- **CI:** the work went into pull request #21 (branch `vy/shared-payment-rules`) through merge commit 4d880ff, instead of its own pull request, and was pushed with that merge. The CI run 46022044401 on 4d880ff succeeded: step "Mock tests" succeeded (the log of the 7 tests was not read), the other gates succeeded, and "Server tests" in `server/` was skipped since `server/` does not exist yet.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier

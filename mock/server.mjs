@@ -23,6 +23,7 @@ import {
   paid,
   bookingPayments,
 } from './bookings-admin.mjs';
+import { readyForRemaining } from './payment-rules.mjs';
 
 const PORT = process.env.PORT === '0' ? 0 : Number(process.env.PORT) || 3001;
 const MODES = ['normal', 'slow', 'error', 'empty'];
@@ -311,16 +312,6 @@ let nextPaymentNumber = 1;
 const findBooking = (code) => (data.bookings?.bookings || []).find((b) => b.code === code);
 const bookingBrief = ({ code, status }) => ({ code, status });
 const nowIso = () => vnParts(Date.now()).iso;
-
-function readyForRemaining(booking) {
-  return (
-    booking.status === BOOKED &&
-    paid(booking, 'deposit') &&
-    !paid(booking, 'remaining') &&
-    booking.jobs.some((job) => job.type === 'shoot' && job.status === 'Hoàn thành') &&
-    booking.photosChosen
-  );
-}
 
 function recheck(booking) {
   const items = booking.items.map(({ resources, start, end }) => ({
