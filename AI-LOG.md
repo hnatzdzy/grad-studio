@@ -947,6 +947,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** npm run check before each commit. Fresh mock contract-check 58/58, 21/21 endpoint coverage. Four value notes in Vy’s reminder example because GS-1020 now precedes GS-1024. Node Admin tests 8/8, including separate mock launches, direct job-state and timestamp assertions, per-booking reminder counts, duplicate creation, class size validation and accepted offer pricing. The booking snapshot unit test simulates the customer decision; customer UI, previews and selection await Hằng.
 - **Rejected / pending:** Deferred issue #15 until PR #14 merges. Proposed catalogue keys, catalogue file and pay-9005 historical times await Hằng’s confirmation. Hằng owns the catalogue, class duration and edited-photo count. Yến edits the shared seed in this PR and asks Hằng to review. Formatting gate flagged the new null package fixture; formatted the file and reran the gate. Pending team review.
 
+### 2026-11-27 — Yến — Record every prompt in this session
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/admin-shared-data`.
+- **Request:** [Verbatim prompt in brief.md](brief.md#2026-11-27--yến--record-every-prompt-in-this-session), commit `9862d14`.
+- **Changed:** Recorded Yến’s standing instruction for this session. Append each new user prompt verbatim and in order to the PA#3 brief on the relevant task branch before acting, including short follow-ups and corrections. Link each prompt addressed in the same-day AI-LOG entry and record the work and checks actually performed.
+- **Checks:** Verified the previous Admin handoff in both files, checked the staged diff and ran `npm run check` before committing.
+- **Rejected:** None.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
