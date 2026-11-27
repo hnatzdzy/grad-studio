@@ -9,18 +9,13 @@ const roleNames = {
   staff: 'Nhân viên',
   superadmin: 'Quản trị hệ thống',
 };
-export default function StudioHeader({ onSignOut }) {
+export default function StudioHeader({ onSignOut, adminLinks = [] }) {
   const { status, user } = useAuth();
   const signedIn = status === 'signedIn';
   const links = signedIn
     ? [
         [ROLE_HOME[user.role], ROLE_HOME_LABEL[user.role]],
-        ...(user.role === 'admin'
-          ? [
-              ['/admin/hoi-thoai', 'Hội thoại'],
-              ['/admin/booking', 'Booking'],
-            ]
-          : []),
+        ...(user.role === 'admin' ? adminLinks : []),
       ]
     : [
         ['/', 'Trang chủ'],
