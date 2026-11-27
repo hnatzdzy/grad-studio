@@ -1000,6 +1000,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** npm run check before each commit; Admin Node tests 7/7. Full contract-check on a fresh mock passes 58/58 after updating the complete creation example. The first run failed 1/58 because that closed example omitted the newly added fields; the explicit detail example and tests already passed. Corrected the creation example and repeated the full suite.
 - **Rejected / pending:** No endpoint added or progress inferred from appointment dates. Unknown photo metadata is null. Future photo/staff handlers owned by Hằng must keep the stored progress synchronized. Shared JSON/loader changes in PR #16 require coordinated review when merging. API review and A2 connection remain pending.
 
+### 2026-11-27 — Yến — Connect booking display names and actual progress to A2
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a2-danh-sach-booking`.
+- **Request:** [Authorization](brief.md#2026-11-27--yến--connect-a2-to-the-separate-display-contract), `e34a99e`.
+- **Changed:** Separate API work is on `yen/admin-booking-display`, [draft PR #18](https://github.com/NhatVy177/grad-studio/pull/18). Merge `3ec7de6` integrates its contract/mock locally into A2. `e66d13e` resolves names through resourceDetails and renders subtitles from progress, restores the named resource column and refreshes screenshots/a2. Preserved both branches' prompts/log entries when resolving the documentation-only merge conflicts.
+- **Checks:** API contract-check 58/58 on a fresh mock and Admin tests 7/7. A2 build, npm run check and Nu validation (three rendered pages, zero messages) passed. Browser tests at 360/768/1280 covered same-day row adjacency/corners, readable names, payment labels, no technical IDs, four mock modes, filters, sorting and row navigation. A separate ephemeral mock returned 12/20 edits and Edge verified the production list displayed “Đã chỉnh 12/20”. Live GS-1000 displays “Đã chỉnh 30/30” and remains completed for Yến's review.
+- **Compared / pending:** Rechecked Make booking grouping and photoProgress formatting. Actual job state replaces the former date-based fallback. API name labels share the availability data source. Stored image metadata is null when unknown; future staff/photo endpoints must maintain it. Vy's API review and Yến's A2 visual review remain pending. A2 has no PR and stays checked out locally. The live mock was restarted with the existing temporary completed-booking helper to load the new API; remove that fixture when Yến finishes viewing it.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
