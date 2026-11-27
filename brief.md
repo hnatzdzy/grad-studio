@@ -1452,3 +1452,29 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Xác nhận editedPhotos là thiết kế đã chốt, không còn chờ chọn field: Yến sẽ snapshot proposal.editedPhotos lúc gửi đề xuất và chép đúng proposal khách đã đồng ý sang booking.editedPhotos; seed lịch sử bổ sung và loader đọc lại, GS-1020 là 10. Theo lời Yến lúc trả lời thì phần này chưa code. Kiểm nguồn mới nhất có thay đổi thêm không; chưa triển khai hoặc sửa contract gallery trong lượt này, không fallback catalogue để che thiếu snapshot.
 >
 > Trả lời gọn: SHA local/remote và phần chưa xác minh; bảng diff/commit; kết quả kiểm tra thực sự; xung đột dự kiến; lệnh Git và kiểm tra sau tích hợp để tôi review. Chưa merge, cherry-pick, stage, commit, sửa file hoặc cập nhật hồ sơ. Không tự nhắn đồng đội.
+
+
+### 2026-11-27 — Hằng — Integrate the stable staff job ID handoff
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; follows the review request in `bcd0e9a`. Hằng starts the pinned merge after committing this brief and commits the merge after review.
+
+> Hoàn tất tích hợp bản bàn giao jobId của Yến vào hang/customer-staff-contracts theo lượt đối chiếu vừa review.
+>
+> Sau khi commit brief này, tôi tự bắt đầu merge bằng git merge --no-ff --no-commit bbd544544cc8efb33f3ff5415fe3889c4cdc6962. Bạn kiểm tra branch, HEAD, MERGE_HEAD, working tree và index trước khi sửa. MERGE_HEAD phải đúng SHA trên; nếu chưa có merge hoặc khác nguồn thì báo, chưa tự bắt đầu hay abort merge. Không stash, reset, chuyển nhánh, cherry-pick, stage, commit hoặc push. Giữ các thay đổi merge sạch trong index.
+>
+> Phạm vi nguồn đã review so với c2be072: mock/bookings-admin.mjs thêm jobId trong assignJobs; mock/test/admin-workflow.test.mjs bổ sung assertion và test loader; brief.md và AI-LOG.md nhận hồ sơ của Yến. Giữ jobId dạng `job-<code>-<type>` cho việc seed và booking mới, ổn định qua đổi lịch/hủy. Loader/GS-1020 và Admin pricing/price đã tích hợp tại 0ca5392, không làm lại hoặc lấy toàn bộ seed từ nhánh Yến.
+>
+> 1. Giải xung đột dự kiến ở brief.md và AI-LOG.md bằng cách giữ khối Hằng trước, rồi khối Yến, đúng phần PA#3 và cấu trúc từng file. Giữ cả prompt này, không đổi nội dung lịch sử, model, mất entry hoặc ghi trùng. Kiểm nội dung hai phía đầy đủ, không chỉ dựa vào số dòng. Nếu có xung đột ngoài hai file dự kiến, báo cụ thể trước khi mở rộng phạm vi.
+> 2. Kiểm hai file code/test tự merge sạch đúng bản bbd5445. Metadata catalogue, GS-1020, pay-9005, snapshot lịch sử và các contract hiện có phải giữ nguyên.
+> 3. Chưa sửa staff-jobs.md hoặc các ví dụ contract bị GS-1020 ảnh hưởng. Việc cập nhật nguồn xác nhận jobId và ví dụ sẽ thành lượt contract riêng. Chưa thêm handler, preview, selection hoặc màn hình.
+> 4. editedPhotos đã chốt thiết kế: proposal.editedPhotos lúc gửi đề xuất, chép đúng proposal đã đồng ý sang booking.editedPhotos; seed lịch sử và loader do Yến bổ sung, GS-1020 = 10. Phần đó chưa thuộc nguồn merge này; không tự triển khai hoặc fallback catalogue.
+>
+> Kiểm tra trên bản tích hợp thật:
+> - Không còn conflict marker đầu dòng trong mọi file merge; giữ đủ hồ sơ cả hai phía.
+> - Chạy npm run check, npm test và git diff --check cho unstaged, staged và HEAD tới working tree. Bản thử trước Claude báo 23/23 (Admin 11, catalogue 10, payments 2); đây là mốc so sánh, phải báo kết quả mới.
+> - Kiểm loader qua process mới có ID duy nhất và ổn định, GS-1020/GS-1022 đủ ba ID đúng loại việc.
+> - Kiểm booking mới GS-1024 chưa có việc trước cọc, sau cọc thành công có đủ ba ID, ID giữ nguyên qua đổi lịch/hủy và snapshot gói/giá giữ nguyên. publicBooking không trả jobs: nếu kiểm qua harness đọc dữ liệu nội bộ, ghi rõ phương pháp đó, không gọi là response HTTP có jobs. Không mở rộng API Admin chỉ để kiểm.
+> - Chạy contract-check thường, strict-values và catalogue strict trên ba mock mới riêng. Mốc bản thử là 70/126, 64/126 và 6/6; strict có 62 FAIL, trong đó reminders.md:38 là hồi quy thứ tự đã biết, các phần customer/staff/gallery chưa có handler. Không đổi expected, công cụ, workflow hoặc contract để làm xanh. Phân biệt hồi quy mới với lỗi đã tồn tại.
+> - Dừng đúng tiến trình mock/harness do bạn tạo theo PID/cổng; không dừng mọi node.exe hoặc tiến trình người khác.
+>
+> Thêm entry AI-LOG cho lượt tích hợp Claude thực hiện, dẫn prompt này, đúng tool/model và kiểm tra có thật. Giữ báo cáo cũ đúng thời điểm; không ghi hash merge chưa tồn tại hoặc trao đổi Codex. Cuối lượt báo cách giải xung đột, diff, kết quả kiểm tra, phần chưa kiểm và các file tôi cần stage. Tôi review rồi tự stage và commit merge.
