@@ -727,3 +727,9 @@ Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/admin-shared-data`
 >
 >
 > **Đầu ra tôi cần:** trước tiên soạn cho tôi **một tin nhắn ngắn có thể gửi Hằng ngay**, trả lời lần lượt bốn ý: đồng ý gì, mã/lịch đã kiểm có vướng gì, ai sửa file nào, còn chờ Hằng chốt gì. Phân biệt điều đã thống nhất với điều đã triển khai. Sau đó thực hiện phần của Yến đã đủ thông tin, chạy `npm run check`, `contract-check` trên mock mới và các test liên quan. Cuối lượt gửi tôi link PR, kết quả thực tế và một câu cập nhật cho Vy về issue #15. Tôi tự gửi tin cho hai bạn.
+
+### 2026-11-27 — Yến — Record every prompt in this session
+
+Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/admin-shared-data`
+
+> Ghi brief và log lại đi, sau này mọi prompt trong đoạn chat/session này đều ghi lại
