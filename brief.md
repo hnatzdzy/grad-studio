@@ -1297,3 +1297,22 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Trong bảng The shoot lock and remaining payments, ghi rõ bảng chỉ xét khóa do payment sau các kiểm tra trước đó; booking Đã hủy vẫn bị rule 5 khóa, không được trở thành readOnly false khi payment hết hạn/thất bại.
 >
 > Chạy lại npm run check và git diff --check, báo diff. Chưa triển khai handler hoặc test.
+
+
+### 2026-11-27 — Hằng — Review the latest Admin handoff before integration
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution. Yến's confirmation of the editedPhotos snapshot and jobId handoff is still pending.
+
+> Bây giờ đối chiếu bản bàn giao mới nhất trên yen/admin-shared-data để chuẩn bị tích hợp loader và GS-1020 vào nhánh Hằng.
+>
+> Kiểm tra branch, HEAD, working tree; dùng tiếp hang/customer-staff-contracts. Fetch nhánh bàn giao và ghi SHA thực tế. Lượt này chỉ đọc và đề xuất phương án, chưa merge, cherry-pick, sửa file hoặc cập nhật hồ sơ.
+>
+> Đọc diff từ merge-base, code và test thật để xác định:
+> 1. Những thay đổi loader, seed GS-1020, trạng thái việc, nhắc lịch và payment cần tích hợp; phần nào đã có trên nhánh Hằng.
+> 2. Admin đã dùng pricing/price và tính tổng perPerson đúng chưa. Ref local từng có 3c7e029 và 9cf2054; kiểm bản mới nhất, không coi SHA cũ là hiện trạng.
+> 3. Job ID từng được thêm ở 24f479a rồi revert tại c2be072. Kiểm trạng thái mới nhất và phần còn chờ Yến, không tự khôi phục commit đã revert.
+> 4. Đã có snapshot editedPhotos trong proposal/booking chưa; nếu chưa thì ghi còn chờ xác nhận.
+> 5. File có nguy cơ xung đột và cách giữ metadata catalogue, packageId, snapshot lịch sử, dữ liệu nghiệp vụ cùng hồ sơ của cả hai phía.
+> 6. Ví dụ/test nào bị GS-1020 ảnh hưởng và những kiểm tra phải chạy sau tích hợp.
+>
+> Trả lời bằng bảng commit/file cần lấy, phụ thuộc, điểm còn chờ và phương án merge commit để tôi review. Không thêm unitPrice để dung hòa, không lấy toàn bộ một phía khi có xung đột. Tôi tự thực hiện các thao tác Git.
