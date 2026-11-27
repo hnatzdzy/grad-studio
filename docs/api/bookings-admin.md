@@ -122,6 +122,12 @@ Content-Type: application/json
         "end": "2026-10-24T16:00:00+07:00"
       }
     ],
+    "resourceDetails": [
+      {"id":"staff:mai","name":"Mai"},
+      {"id":"staff:tuan","name":"Tuấn"},
+      {"id":"room:phong-b","name":"Phòng B"}
+    ],
+    "progress": {"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},
     "payments": [],
     "finalFileUrl": null
   }
