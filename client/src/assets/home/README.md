@@ -134,28 +134,37 @@ The export's `YearbookGravity` draws 18 polaroids through `Illustration` with th
 
 The 18 cards in order are then: `dich-vu-tot-nghiep`, `goi-hoa`, `dich-vu-ky-yeu`, `dich-vu-chan-dung`, `dich-vu-tot-nghiep`, `bouquet`, `mau-ky-yeu-1`, `goi-studio`, `goi-mu`, `phu-kien-hoa-mai`, `mau-ky-yeu-2`, `hero-1`, `hero-3`, `phu-kien-hoa-mai`, `mau-ky-yeu-2`, `thiet-bi-1`, `gallery-tot-nghiep-4`, `goi-hoa`. The implementation keeps this as a fixed list instead of the rotation, so no private key can come back. No other block of K1–K3 in the export uses a `xem-truoc-*` or `linh-*` photo; the service and package cards use catalogue photos from the API instead of the rotation.
 
-## Catalogue photos (proposal, not done)
+## Catalogue photos (done 2026-11-28)
 
-The prototype's service cards, package cards, K3 covers and K3 samples map onto the three services and packages of the API as below. Nothing here is copied into `mock/public/catalogue/`, `mock/data/studio.json` or the contract. Doing it is a separate seed and asset checkpoint, committed before the client uses it.
+Hằng approved the mapping proposed here, and it is now in the mock: 24 JPEG files in `mock/public/catalogue/`, and the photo fields of `mock/data/studio.json` point to them. The contract is unchanged (`Photo` is still `url` and `alt`), so the client gets every catalogue photo from `GET /api/catalogue` and `GET /api/catalogue/packages/{packageId}`; no component embeds them.
 
-| API object | Field | Prototype source | Export key | Pixels, KB | Looked at |
+| API object | Field | Prototype source | Export module, key | File in `mock/public/catalogue/` | Pixels, bytes |
 | --- | --- | --- | --- | --- | --- |
-| `svc-ky-yeu-lop` | `cover` | `ServiceCard`, motif `frame` | `dich-vu-ky-yeu` | 451 × 560, 55.4 | yes |
-| `svc-tot-nghiep` | `cover` | `ServiceCard`, motif `cap` | `dich-vu-tot-nghiep` | 451 × 560, 35.9 | yes |
-| `svc-chan-dung` | `cover` | `ServiceCard`, motif `camera` | `dich-vu-chan-dung` | 451 × 560, 25.2 | yes |
-| `pkg-ky-yeu` | `cover` | `PHOTOS_K3["ky-yeu-co-ban"]` (4 giờ, like the API's 240 min) | `photosK3.ts`, `ky-yeu-co-ban` | 1440 × 1075, 246.0 | yes |
-| `pkg-ky-yeu` | `samples` | `PACKAGE_PHOTOS["ky-yeu-co-ban"]` | `ky-yeu-outdoor-2`, `ky-yeu-stair-1`, `ky-yeu-class-2`, `ky-yeu-stair-4`, `gallery-ky-yeu-1`, `mau-ky-yeu-1` | 520–560 px, 33–60 each | all but `gallery-ky-yeu-1` |
-| `pkg-tot-nghiep-premium` | `cover` | `PHOTOS_K3["tot-nghiep-premium"]` (the hero-4 picture, a visible AI face) | `photosK3.ts`, `tot-nghiep-premium` | 1440 × 804, 101.4 | yes |
-| `pkg-tot-nghiep-premium` | `samples` | `PACKAGE_PHOTOS["tot-nghiep-premium"]` | `grad-creative-4`, `grad-family-3`, `grad-ceremony-3`, `grad-creative-1`, `grad-family-2`, `mau-tot-nghiep-1` | 520–560 px, 17–45 each | yes |
-| `pkg-chan-dung-cv` | `cover` | `PHOTOS_K3["chan-dung-cv"]` (visible AI face) | `photosK3.ts`, `chan-dung-cv` | 1440 × 1075, 112.8 | yes |
-| `pkg-chan-dung-cv` | `samples` | `PACKAGE_PHOTOS["chan-dung-cv"]` | `portrait-m-1`, `mat-11`, `portrait-f-4`, `mat-13`, `gallery-chan-dung-3`, `mat-5` | 520–560 px, 15–31 each | all but `gallery-chan-dung-3` |
+| `svc-ky-yeu-lop` | `cover` | `ServiceCard`, motif `frame` | `photosA.ts`, `dich-vu-ky-yeu` | `dich-vu-ky-yeu.jpg` | 451 × 560, 56 770 |
+| `svc-tot-nghiep` | `cover` | `ServiceCard`, motif `cap` | `photosA.ts`, `dich-vu-tot-nghiep` | `dich-vu-tot-nghiep.jpg` | 451 × 560, 36 737 |
+| `svc-chan-dung` | `cover` | `ServiceCard`, motif `camera` | `photosA.ts`, `dich-vu-chan-dung` | `dich-vu-chan-dung.jpg` | 451 × 560, 25 770 |
+| `pkg-ky-yeu` | `cover` | `PHOTOS_K3["ky-yeu-co-ban"]` | `photosK3.ts`, `ky-yeu-co-ban` | `bia-ky-yeu-co-ban.jpg` | 1440 × 1075, 251 930 |
+| `pkg-ky-yeu` | `samples` 0–5 | `PACKAGE_PHOTOS["ky-yeu-co-ban"]` | `photosC.ts` `ky-yeu-outdoor-2`, `ky-yeu-stair-1`, `ky-yeu-class-2`, `ky-yeu-stair-4`, `gallery-ky-yeu-1`; `photosA.ts` `mau-ky-yeu-1` | the key + `.jpg`, same order | 520–560 px, 33 873–60 967 each |
+| `pkg-tot-nghiep-premium` | `cover` | `PHOTOS_K3["tot-nghiep-premium"]` | `photosK3.ts`, `tot-nghiep-premium` | `bia-tot-nghiep-premium.jpg` | 1440 × 804, 103 863 |
+| `pkg-tot-nghiep-premium` | `samples` 0–5 | `PACKAGE_PHOTOS["tot-nghiep-premium"]` | `photosC.ts` `grad-creative-4`, `grad-family-3`, `grad-ceremony-3`, `grad-creative-1`, `grad-family-2`; `photosA.ts` `mau-tot-nghiep-1` | the key + `.jpg`, same order | 520–560 px, 17 271–46 001 each |
+| `pkg-chan-dung-cv` | `cover` | `PHOTOS_K3["chan-dung-cv"]` | `photosK3.ts`, `chan-dung-cv` | `bia-chan-dung-cv.jpg` | 1440 × 1075, 115 469 |
+| `pkg-chan-dung-cv` | `samples` 0–5 | `PACKAGE_PHOTOS["chan-dung-cv"]` | `photosC.ts` `portrait-m-1`; `photosE.ts` `mat-11`; `photosC.ts` `portrait-f-4`; `photosE.ts` `mat-13`, `gallery-chan-dung-3`; `photosB.ts` `mat-5` | the key + `.jpg`, same order | 520–560 px, 15 727–30 761 each |
 
-Notes for that checkpoint:
+`mock/public/catalogue/README.md` has the full list with the SHA-256 of each file, and the sources and licences of both groups of photos in that folder.
 
-- The contract has one package `cover` for both the K2 card and the K3 header; the prototype uses a 1440 px image on K3 only. Using the K3 image as `cover` makes the K2 page load about 460 KB of covers.
-- `Photo` has `url` and `alt` only. `mock/public/catalogue/README.md` keeps to CC0 and public-domain photos "because the catalogue answer has no field for an author credit", and says no photo shows a recognisable face. Gemini images need a way to say they are AI-made (the prototype's K3 line `Ảnh mẫu minh họa, tạo bằng AI`): either a contract change (for example `aiGenerated` on `Photo`, contract first, then the mock), or a fixed sentence in the alt. That README has to be rewritten in the same checkpoint.
-- Alts come from the export (`PHOTO_ALT_ALL`, `PHOTO_ALT_C`, `PHOTO_ALT_E`).
-- File names must match `^[a-z0-9-]+\.jpg$` (`mock/catalogue.mjs`).
+What was done and checked:
+
+- Each file is the export's data URI decoded byte for byte (no re-encoding, no download). 24 files, 24 different hashes, 1 165 201 bytes. No key exists in two export modules, so no file has two possible sources. All 24 were decoded and looked at, including `gallery-ky-yeu-1` (girls in white áo dài with backpacks walking down a yellow school corridor, seen from behind) and `gallery-chan-dung-3` (an empty studio set: white backdrop, softbox, wooden stool, nobody in it; kept as the approved sample of the set-up, not of a finished portrait).
+- The alts are Vietnamese and start from the export's (`PHOTO_ALT_ALL`, `PHOTO_ALT_C`, `PHOTO_ALT_E`; for a K3 cover, the alt of its `PACKAGE_PHOTOS[…].cover` key), corrected where the picture shows more or less than the export's text.
+- Only `services[].cover`, `packages[].cover` and `packages[].samples` changed in `studio.json`. IDs, order, prices, pricing, limits, durations, edited photos, highlights, extras, reviews and descriptions are the same as before.
+- The five older PA#2 photos stay in the folder for the tests; the seed no longer uses them.
+
+For the F1 implementation:
+
+- **A visible caption, decided by Hằng.** All 24 are AI-generated illustrations (Google Gemini), and most show generated people. Where F1 shows them (service cards, package cards, K3 cover and samples), the screen shows the sentence `Ảnh minh họa, tạo bằng AI` near them, as the prototype does under the K3 samples. The alt describes the picture; it does not replace the caption. The earlier note here said there were only two ways, a contract field such as `aiGenerated` or a sentence in the alt; a third, the one chosen, is a caption that is part of the screen, which works because every photo the seed uses is from this group. No contract field is added for it.
+- None of these pictures is a customer, a reviewer or Linh. A review card shows the reviewer's name (and, in `FacesGrid`, initials), never one of these faces.
+- The contract has one package `cover` for both the K2 card and the K3 header, and the covers are the prototype's 1440 px images: the K2 page loads 471 262 bytes of covers. Lazy loading (`loading="lazy"`) and an explicit width and height on the `<img>` are the implementation's call; the files stay as exported.
+- File names match `^[a-z0-9-]+\.jpg$` (`mock/catalogue.mjs`); serving and path checks are unchanged.
 
 ## Interactions to keep, and how
 
