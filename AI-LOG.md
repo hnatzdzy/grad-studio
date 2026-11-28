@@ -1075,7 +1075,8 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Rejected:** None recorded for this task.
 - **Went wrong → caught by → told it:** No assistant errors recorded during this task.
 - **Checks:** before editing, the assistant ran the whole contract on a fresh mock and then read `GET /api/reminders` as Linh: two reminders, `GS-1020` (sendAt 16/10 08:30, `Đã gửi`) then `GS-1024` (sendAt 23/10 13:00, `Chưa gửi`), the order the contract expected. After the edit: `npm run check` passed (exit 0); `npm test` 15 of 15; contract-check on a fresh mock 58 of 58 with no note at `reminders.md`, and with `--strict-values` on another fresh mock 58 of 58 (it was 57 of 58 on `main` at 5d178f3, failing at this example).
-- **Not checked yet:** Hằng is asked to review pull request for this branch; Vy allowed merging it as soon as CI is green on the latest commit, without waiting for that review. This is an exception to the review that `AGENTS.md` §7 asks for, and it is not a review by another member.
+- **CI:** pull request #28 (branch `vy/reminders-order`). The runs 46201159947 (push) and 46201190747 (pull request) on 6311f35 both succeeded: Prettier, ESLint, contract check, mock tests and client build succeeded, and "Server tests" was skipped since `server/` does not exist yet. This line was added after those runs, so CI must run again on the commit that adds it.
+- **Not checked yet:** Hằng was asked to review pull request #28; Vy allowed merging it as soon as CI is green on the latest commit, without waiting for that review. This is an exception to the review that `AGENTS.md` §7 asks for, and it is not a review by another member.
 
 ## PA#4 — Express back end
 
