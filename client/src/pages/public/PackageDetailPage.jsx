@@ -2,7 +2,9 @@ import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
 import { getPackage } from '../../api/catalogue.js';
 import { useApi } from '../../api/useApi.js';
+import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../../components/AsyncView.jsx';
+import { offersCustomerChat } from '../../components/customer/customerAccess.js';
 import {
   AI_NOTE,
   formatDuration,
@@ -16,6 +18,9 @@ import '../../components/catalogue/catalogue.css';
 // the API's; nothing is computed or filled in. A per-person price says so, the edited
 // photos are those of the whole booking, extras carry no price. Changing the packageId
 // shows the loading state at once (useApi), never the previous package.
+// F3: the price card offers Gửi yêu cầu đặt lịch (/yeu-cau?packageId=…, which keeps the
+// package through sign-in) and Chat với studio (/chat, which does not carry the package)
+// to a visitor or a customer; another signed-in role sees neither.
 
 function Check() {
   return (
@@ -55,6 +60,7 @@ function Section({ id, title, children }) {
 
 function PriceCard({ pkg }) {
   const perPerson = pkg.pricing === 'perPerson';
+  const chat = offersCustomerChat(useAuth());
   return (
     <aside className="f1-price-card" aria-labelledby="gia-goi">
       <h2 id="gia-goi" className="f1-label">
@@ -84,13 +90,28 @@ function PriceCard({ pkg }) {
         Giá tham khảo, giá chốt được ghi trên booking sau khi tư vấn. Dịch vụ thêm không tính thêm
         tiền.
       </p>
-      <Link
-        to="/goi"
-        state={backToList(pkg.packageId)}
-        className="f1-button f1-button-outline f1-button-block"
-      >
-        Xem các gói khác
-      </Link>
+      <div className="f1-price-actions">
+        {chat && (
+          <>
+            <Link
+              to={'/yeu-cau?packageId=' + encodeURIComponent(pkg.packageId)}
+              className="f1-button f1-button-block"
+            >
+              Gửi yêu cầu đặt lịch
+            </Link>
+            <Link to="/chat" className="f1-button f1-button-outline f1-button-block">
+              Chat với studio
+            </Link>
+          </>
+        )}
+        <Link
+          to="/goi"
+          state={backToList(pkg.packageId)}
+          className="f1-button f1-button-outline f1-button-block"
+        >
+          Xem các gói khác
+        </Link>
+      </div>
     </aside>
   );
 }

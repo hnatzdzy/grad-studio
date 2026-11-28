@@ -1641,6 +1641,12 @@
   margin-bottom: var(--space-4);
 }
 
+/* F3: Gửi yêu cầu đặt lịch, Chat với studio and Xem các gói khác, one under the other. */
+.f1-price-actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
 .f1-checks {
   display: grid;
   gap: var(--space-2);

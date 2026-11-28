@@ -1,0 +1,893 @@
+/* F3 customer screens (/chat, /yeu-cau), after ChatPage.tsx and BookingRequestPage.tsx of
+   the full prototype export. Every rule is scoped under .cu-*, so the F1 pages, sign-in,
+   Admin and the role homes are untouched. Colours and spacing come from styles/tokens.css;
+   the export's warn tone, which has no token, is declared here as F1 declares its own.
+   Text is never below 1rem. Breakpoints: 48rem and 80rem, min-width only. */
+
+.cu {
+  --cu-warn: #7a5410;
+  --cu-warn-bg: #f8ebcf;
+  --cu-card-radius: 1rem;
+  --cu-card-max: 26.25rem;
+  --cu-avatar: 2.5rem;
+  --cu-list-width: 20rem;
+  --cu-aside-width: 20rem;
+
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  color: var(--ink);
+}
+
+.cu h2,
+.cu h3 {
+  margin: 0;
+}
+
+.cu-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: clip;
+}
+
+.cu-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.cu-lead {
+  max-width: 35rem;
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+.cu-label {
+  color: var(--brand-dark);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.cu-muted,
+.cu-hint {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cu-dashed {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) dashed var(--line);
+  border-radius: var(--cu-card-radius);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.cu-callout {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--cu-warn-bg);
+  color: var(--cu-warn);
+}
+
+.cu-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cu-back:hover {
+  color: var(--ink);
+}
+
+/* Buttons: the export's pill buttons (Button.tsx), filled and outline. */
+
+.cu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-width) solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+.cu-button:hover {
+  border-color: var(--brand-dark);
+  background: var(--brand-dark);
+}
+
+.cu-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.cu-button-outline {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.cu-button-outline:hover {
+  border-color: var(--line);
+  background: var(--sand);
+}
+
+.cu-button-block {
+  width: 100%;
+}
+
+/* Status and booking chips: the status is always written; the colour only supports it. */
+
+.cu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cu-status,
+.cu-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cu-status::before {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.cu-status.is-waiting {
+  background: var(--cu-warn-bg);
+  color: var(--cu-warn);
+}
+
+.cu-status.is-talking,
+.cu-status.is-done {
+  background: var(--sand);
+  color: var(--brand-dark);
+}
+
+.cu-status.is-agreed {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.cu-chip {
+  border: var(--border);
+  background: var(--surface);
+}
+
+.cu-avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--cu-avatar);
+  height: var(--cu-avatar);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-heading);
+}
+
+.cu-avatar-lg {
+  width: var(--tap-size);
+  height: var(--tap-size);
+}
+
+/* /chat */
+
+.cu-notice {
+  margin: 0;
+}
+
+.cu-notice:not(:empty) {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.cu-chat-grid {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.cu-list {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cu-chat.has-thread .cu-list {
+  display: none;
+}
+
+.cu-threads {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cu-thread-link {
+  display: flex;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+  padding: var(--space-3);
+  border: var(--border);
+  border-radius: var(--cu-card-radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cu-thread-link:hover {
+  background: var(--sand);
+}
+
+.cu-thread-link[aria-current='page'] {
+  border-color: var(--brand);
+  background: var(--sand);
+}
+
+.cu-thread-text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.cu-thread-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cu-thread-sub {
+  color: var(--muted);
+}
+
+.cu-skeleton-row,
+.cu-skeleton-bar,
+.cu-skeleton-bubble {
+  border-radius: var(--cu-card-radius);
+  background: var(--sand);
+  animation: cu-shimmer 1.4s ease-in-out infinite;
+}
+
+.cu-skeleton-row {
+  height: var(--space-8);
+}
+
+.cu-skeleton {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--cu-card-radius);
+  background: var(--surface);
+}
+
+.cu-skeleton-bar {
+  width: 50%;
+  height: var(--space-6);
+}
+
+.cu-skeleton-bubble {
+  width: 75%;
+  height: var(--space-7);
+}
+
+.cu-skeleton-bubble.is-right {
+  width: 66%;
+  margin-left: auto;
+}
+
+@keyframes cu-shimmer {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.cu-main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cu-new,
+.cu-problem {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--cu-card-radius);
+  background: var(--surface);
+}
+
+.cu-new h2,
+.cu-problem h2 {
+  font-size: var(--text-xl);
+}
+
+.cu-problem p {
+  margin: 0;
+}
+
+.cu-problem .cu-button {
+  justify-self: start;
+}
+
+.cu-new-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.cu-workspace {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.cu-thread {
+  min-width: 0;
+  border: var(--border);
+  border-radius: var(--cu-card-radius);
+  background: var(--paper);
+}
+
+.cu-thread-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border);
+  border-radius: var(--cu-card-radius) var(--cu-card-radius) 0 0;
+  background: var(--surface);
+}
+
+.cu-thread-heading {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.cu-thread-heading h2 {
+  font-size: var(--text-xl);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.cu-refresh {
+  flex-shrink: 0;
+}
+
+.cu-inline-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.cu-inline-error p {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.cu-log {
+  padding: var(--space-4);
+}
+
+.cu-messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cu-message {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  animation: cu-bubble-in 0.35s ease-out both;
+}
+
+.cu-message.is-mine {
+  align-items: flex-end;
+}
+
+.cu-message.is-studio {
+  align-items: flex-start;
+}
+
+.cu-message.is-note {
+  align-items: center;
+}
+
+@keyframes cu-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+.cu-bubble {
+  max-width: 85%;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--cu-card-radius);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.is-mine .cu-bubble {
+  border-bottom-right-radius: var(--space-1);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.is-studio .cu-bubble {
+  border-bottom-left-radius: var(--space-1);
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.cu-note-bubble {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--success-bg);
+  color: var(--success);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.cu-meta {
+  margin: var(--space-1) var(--space-1) 0;
+  color: var(--muted);
+}
+
+.cu-card {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--cu-card-max);
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--cu-card-radius);
+  background: var(--surface);
+}
+
+.is-mine .cu-card {
+  border-color: var(--brand);
+  border-bottom-right-radius: var(--space-1);
+}
+
+.is-studio .cu-card {
+  border-bottom-left-radius: var(--space-1);
+}
+
+.cu-card-title {
+  color: var(--brand-dark);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cu-card-text {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: var(--border);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cu-proposal-state {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--sand);
+  color: var(--brand-dark);
+  font-weight: 500;
+}
+
+.cu-proposal-state.is-pending {
+  background: var(--cu-warn-bg);
+  color: var(--cu-warn);
+}
+
+.cu-proposal-state.is-accepted {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.cu-rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.cu-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.cu-row dt {
+  color: var(--muted);
+}
+
+.cu-row dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cu-milestones {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  border-top: var(--border);
+  list-style: none;
+}
+
+.cu-milestones li {
+  display: grid;
+}
+
+.cu-milestone-label {
+  font-weight: 600;
+}
+
+.cu-empty {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cu-done-note {
+  margin: 0 var(--space-4) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--sand);
+  color: var(--brand-dark);
+}
+
+.cu-composer {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-top: var(--border);
+  border-radius: 0 0 var(--cu-card-radius) var(--cu-card-radius);
+  background: var(--surface);
+}
+
+.cu-new .cu-composer {
+  padding: 0;
+  border-top: 0;
+  background: transparent;
+}
+
+.cu-composer-label {
+  font-weight: 500;
+}
+
+.cu-composer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.cu-composer textarea,
+.cu-field textarea {
+  width: 100%;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  resize: vertical;
+}
+
+.cu-composer textarea {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 0;
+}
+
+.cu-composer textarea[aria-invalid='true'],
+.cu-field textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.cu-field-error,
+.cu-form-error {
+  margin: 0;
+}
+
+.cu-form-error p {
+  margin: 0;
+}
+
+.cu-form-error p + p {
+  margin-top: var(--space-2);
+}
+
+.cu-info {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--cu-card-radius);
+  background: var(--surface);
+}
+
+.cu-info-actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* /yeu-cau */
+
+.cu-request .cu-title {
+  margin-top: var(--space-2);
+}
+
+.cu-context {
+  margin-top: var(--space-4);
+}
+
+.cu-request-grid {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.cu-form-skeleton {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.cu-form {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--cu-card-radius);
+  background: var(--surface);
+}
+
+.cu-fieldset {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cu-fieldset legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 500;
+}
+
+.cu-field {
+  min-width: 0;
+  margin: 0;
+}
+
+.cu-options {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cu-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.cu-option:hover {
+  background: var(--paper);
+}
+
+.cu-option:has(input:checked) {
+  border-color: var(--brand);
+  background: var(--sand);
+}
+
+.cu-option input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: var(--space-1) 0 0;
+  accent-color: var(--brand);
+}
+
+.cu-option-text {
+  display: grid;
+  min-width: 0;
+}
+
+.cu-option-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.cu-option-sub {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.cu-readonly {
+  margin: 0;
+  font-weight: 500;
+}
+
+.cu-when {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cu-submit {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-5);
+  border-top: var(--border);
+}
+
+.cu-submit .cu-button {
+  justify-self: stretch;
+}
+
+.cu-price-name {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.cu-price {
+  margin: 0;
+  color: var(--brand);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  line-height: 1.25;
+}
+
+@media (min-width: 48rem) {
+  .cu {
+    padding-inline: var(--space-6);
+  }
+
+  .cu-chat-grid {
+    grid-template-columns: minmax(16rem, var(--cu-list-width)) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .cu-chat.has-thread .cu-list {
+    display: grid;
+  }
+
+  .cu-back:not(.cu-back-always) {
+    display: none;
+  }
+
+  .cu-log,
+  .cu-composer,
+  .cu-thread-head {
+    padding-inline: var(--space-5);
+  }
+
+  .cu-form {
+    padding: var(--space-5);
+  }
+
+  .cu-options-two,
+  .cu-when {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cu-submit .cu-button {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 80rem) {
+  .cu-workspace {
+    grid-template-columns: minmax(0, 1fr) var(--cu-aside-width);
+    align-items: start;
+  }
+
+  .cu-request-grid {
+    grid-template-columns: minmax(0, 1fr) var(--cu-aside-width);
+    align-items: start;
+  }
+
+  .cu-info {
+    position: sticky;
+    top: calc(var(--space-8) + var(--space-5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cu-message,
+  .cu-skeleton-row,
+  .cu-skeleton-bar,
+  .cu-skeleton-bubble {
+    animation: none;
+  }
+
+  .cu-button {
+    transition: none;
+  }
+}

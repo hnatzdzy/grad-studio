@@ -11,7 +11,8 @@ import Logo from './Logo.jsx';
 //   and K2 it is the same state as the page's own Thử lại; on K3 it is the only way to
 //   retry the catalogue, since K3's Thử lại reloads the package only.
 // - Tài khoản: only links that exist. The export's "Lịch chụp của tôi" has no route yet,
-//   so a signed-in user gets the home of their role; a signed-out user gets Đăng nhập.
+//   so a signed-in user gets the home of their role, and a customer also Tin nhắn (/chat,
+//   F3); a signed-out user gets Đăng nhập.
 // - The studio line and Liên hệ are the prototype's demo text (data/customer/gradstudio.ts,
 //   STUDIO), not data from the API; the em dash of the tagline is a comma here.
 const STUDIO = {
@@ -95,6 +96,13 @@ export default function PublicFooter({ catalogue }) {
           <ul className="pub-footer-links">
             {status === 'signedIn' && (
               <>
+                {user.role === 'customer' && (
+                  <li>
+                    <Link to="/chat" className="pub-footer-link">
+                      Tin nhắn
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Link to={ROLE_HOME[user.role]} className="pub-footer-link">
                     {ROLE_HOME_LABEL[user.role]}

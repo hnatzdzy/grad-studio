@@ -1,9 +1,16 @@
 import { Link } from 'react-router';
+import { useAuth } from '../../auth/useAuth.js';
+import { offersCustomerChat } from '../customer/customerAccess.js';
 
-// The chat card of the home page, kept for its design (export: ChatSection). F1 has no
-// chat yet: one static greeting from the studio, no input, no timer, no automatic reply,
-// and a link that works today. F3 replaces the inside with the customer chat API.
+// The chat card of the home page, kept for its design (export: ChatSection). It stays a
+// static introduction: one greeting from the studio, no input, no timer, no automatic
+// reply and no conversation data. The customer's real chat is /chat (F3): a signed-out
+// visitor or a customer gets Chat với studio (the guard of /chat asks a visitor to sign
+// in and comes back); another role keeps the way to the packages.
 export default function ChatSection() {
+  const auth = useAuth();
+  const chat = offersCustomerChat(auth);
+  const signedIn = auth.status === 'signedIn';
   return (
     <section id="chat" className="f1-chat" aria-labelledby="f1-chat-title">
       <div className="f1-wrap f1-chat-grid">
@@ -13,8 +20,9 @@ export default function ChatSection() {
             Hỏi nhanh, <em>chốt lịch</em> rõ ràng
           </h2>
           <p className="f1-lead">
-            Studio tư vấn gói chụp, concept và lịch trống cho từng buổi chụp. Bắt đầu bằng việc xem
-            gói phù hợp với bạn.
+            {chat
+              ? 'Nhắn trực tiếp cho studio về gói chụp, concept và lịch trống. Mọi tin nhắn đều lưu trong tài khoản của bạn.'
+              : 'Studio tư vấn gói chụp, concept và lịch trống cho từng buổi chụp. Bắt đầu bằng việc xem gói phù hợp với bạn.'}
           </p>
         </div>
 
@@ -35,10 +43,25 @@ export default function ChatSection() {
             </p>
           </div>
           <div className="f1-chat-foot">
-            <p>Xem giá, thời lượng và số ảnh chỉnh của từng gói.</p>
-            <Link to="/goi" className="f1-button">
-              Xem gói chụp
-            </Link>
+            {chat ? (
+              <>
+                <p>
+                  {signedIn
+                    ? 'Nhắn studio và nhận trả lời ngay trong tài khoản của bạn.'
+                    : 'Đăng nhập để nhắn tin và nhận trả lời từ studio.'}
+                </p>
+                <Link to="/chat" className="f1-button">
+                  Chat với studio
+                </Link>
+              </>
+            ) : (
+              <>
+                <p>Xem giá, thời lượng và số ảnh chỉnh của từng gói.</p>
+                <Link to="/goi" className="f1-button">
+                  Xem gói chụp
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
