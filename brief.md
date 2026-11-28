@@ -1938,3 +1938,34 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > 7. Soạn bản trả lời ngắn cho Issue #24 để tôi tự gửi: nhánh/SHA đã xác minh, phạm vi dự kiến, phần còn thiếu, thứ tự bàn giao. Không tự gửi comment, mở PR hoặc hứa đã merge.
 >
 > Chỉ được thêm entry AI-LOG cho công việc khảo sát thực tế của bạn, đúng tool/model, dẫn prompt, bằng chứng Git/code và phần chưa kiểm. Không sửa code, seed, ảnh, contract, client F1, workflow, brief hoặc tài liệu đồng đội. Không ghi hoạt động Codex. Chạy npm run check và git diff --check sau khi ghi log. Cuối lượt báo phương án có thể thực hiện, các bước tôi cần chạy và diff AI-LOG; chưa yêu cầu tôi duyệt lại quyết định đã chốt. Tôi review rồi tự commit checkpoint khảo sát, sau đó mới tạo nhánh và giao triển khai theo phạm vi đã xác định.
+
+### 2026-11-28 — Hằng — Restore the prototype public header and footer and correct F1 review issues
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoint `464c98a`.
+
+> Sửa F1 theo review giao diện của tôi trên hang/f1-catalogue, sau checkpoint F1 dbe2e9e/df24f2d và khảo sát bàn giao 464c98a. Kiểm AGENTS.md, branch/HEAD/working tree thực tế; giữ client/dist/ chưa track. Không chuyển nhánh, stage, commit, push, merge hoặc stash/reset. Prompt đã có trong brief, không ghi trùng. Lượt này sửa F1, không làm phần bàn giao store/gallery cho Vy.
+>
+> Tôi muốn giao diện giữ đúng prototype, đặc biệt:
+> 1. Bỏ nút nổi “Dừng” trên hero mà bản F1 đã thêm. Giữ đủ slideshow năm ảnh, dots/progress, cross-fade, zoom và parallax; không tắt autoplay mặc định hoặc thay bằng ảnh tĩnh. Giữ reduced-motion và dừng khi focus tương tác. Nếu cần điều khiển pause bằng bàn phím, có thể dùng điều khiển chỉ hiện khi focus, tên truy cập rõ, không để nút pill nổi thường trực như cũ. Báo chính xác cơ chế còn lại và giới hạn accessibility, không tự tuyên bố đạt chỉ vì ẩn nút. Yêu cầu này chỉ nhắm nút hero, không tự xóa nút Thả lại hay điều khiển khác.
+> 2. Header public phải theo ../figma-make-full-20261128/src/components/customer/Header.tsx và ảnh prototype tôi đã gửi: logo Grad + Studio italic, nav “Dịch vụ”, “Gói chụp” giữa, tài khoản bên phải; active underline thay nền pill. Trang chủ header phủ lên hero, trong suốt khi ở đầu, chuyển nền kem khi cuộn qua ngưỡng 40px của source. K2/K3 có nền/header phù hợp theo source. Giữ responsive/menu mobile, mở/đóng, Escape và focus; đọc toàn bộ source thay vì chỉ dựng theo ảnh chụp desktop.
+> 3. Footer public theo Footer.tsx của export: nền kem, logo/mô tả studio, cột Dịch vụ, Tài khoản, Liên hệ và dòng bản quyền. Khôi phục tỷ lệ, spacing, font và đường phân cách, không giữ footer một dòng. Dịch vụ lấy từ catalogue API hiện có, tận dụng dữ liệu đã tải nếu phù hợp, không tạo request trùng do render. Thông tin liên hệ/giới thiệu studio tĩnh có thể dùng đúng nội dung prototype như nội dung demo, không invent thông tin mới. Link tài khoản phải đúng khả năng hiện có.
+> 4. Chỉ áp dụng header/footer mới cho ba route F1 public; không làm lệch layout Admin/staff/superadmin/login. Dùng auth thật hiện có, giữ đăng xuất và điều hướng vai trò. Chưa có route đăng ký, lịch chụp/chat thì không tạo nút/link giả để giống ảnh. Giữ bố cục thiết kế và ghi rõ các mục chưa thể nối; dùng nhãn/đích thật, ví dụ Trang của tôi thay Lịch chụp của tôi nếu chỉ có role home. Đăng nhập từ chi tiết gói phải giữ next đúng. Không triển khai chức năng mới ngoài F1.
+>
+> Đồng thời sửa các lỗi review kỹ thuật:
+> - useApi.js: reload gọi run nhưng bỏ cleanup; request Retry A còn sống khi chuyển loader B, nếu A về sau B nó ghi đè state làm màn B loading mãi. Tái hiện bằng response trì hoãn có kiểm soát rồi sửa để chỉ request hiện hành được cập nhật state, kể cả Retry, đổi loader và unmount. Không chỉ che dữ liệu cũ ở render. Kiểm cả màn Hội thoại Admin đang dùng hook.
+> - ScrollManager.jsx: decodeURIComponent(hash) có thể throw với /#% hoặc chuỗi mã hóa sai. Xử lý an toàn; hash không hợp lệ không làm crash app. Kiểm lại anchor thật, đổi route/query, Back/Forward.
+> - FacesGrid: nâng tương phản chữ viết tắt ở trạng thái nghỉ và tương tác theo yêu cầu repo, giữ hiệu ứng phóng to/đẩy ô/ảnh/dialog. Không chuyển cả khối thành tĩnh. Đổi “Khách đã ghé / Những gương mặt đã ghé GradStudio” thành lời giới thiệu ảnh minh họa phù hợp, không khẳng định người AI là khách thật. Giữ đánh giá thật từ API riêng với chân dung AI.
+>
+> Đọc implementation hiện tại, Header/Footer/CustomerLayout, ServicesPage và theme của export để đối chiếu. Giữ React/plain CSS/token/breakpoint repo, font và matter-js đã duyệt. Không thêm dependency. Các hiệu ứng Gallery, FacesGrid và vật lý/kéo thả polaroid đã có phải giữ nguyên ngoài sửa cần thiết.
+>
+> Phạm vi được sửa: client/src/components/Layout.jsx, component header/footer public mới nếu cần, ScrollManager.jsx, api/useApi.js, HomeHero.jsx, FacesGrid.jsx và CSS F1 liên quan; App.jsx, trang F1 hoặc cách chia sẻ dữ liệu catalogue chỉ nếu cần nối layout/footer. Giữ API/contract hiện có; không sửa mock, seed, docs/api, dependency/lockfile, workflow hoặc export. Không đụng logic Admin ngoài kiểm hồi quy hook chung. Cập nhật đúng phần liên quan trong client/src/assets/home/README.md, FRONTEND.md, AI-LOG.md, screenshot/check artifact. Không thêm test runner; có thể dùng công cụ kiểm browser sẵn có và ghi cách tái hiện.
+>
+> Kiểm tra:
+> - npm run check, npm test, build client, git diff --check. Báo diff phần dùng chung; không stage dist.
+> - Preview + mock ở 360/768/1280: header đầu trang/trạng thái cuộn/menu mobile, footer đủ cột, font/logo, không cuộn ngang, không che tiêu đề/anchor. So song song với source/prototype, ghi điểm khác có lý do. Kiểm route trực tiếp/reload K1/K2/K3, đăng nhập/next/đăng xuất, màn Admin.
+> - Hero không còn nút Dừng nổi mặc định; slide/dots/zoom/parallax vẫn chạy, reduced-motion đúng. Kiểm bàn phím và cơ chế pause còn lại; không dùng aria-hidden để che một nút vẫn focus được.
+> - Tái hiện race Retry A → B → B trả trước → A trả sau, màn vẫn giữ B; thử Retry liên tiếp/unmount. Hash sai không throw; hash thật vẫn cuộn.
+> - Đo lại tương phản FacesGrid ở trạng thái nghỉ/focus/dialog; axe và HTML validator nếu công cụ có sẵn. Kiểm nhanh Gallery/FacesGrid/polaroid chuột, bàn phím, touch giả lập để bảo đảm hiệu ứng còn nguyên.
+> - Ghi rõ tự kiểm gì, chưa kiểm gì; không lấy build pass làm browser pass. Cập nhật screenshot bị thay đổi, kết quả W3C/axe đúng phiên bản và trạng thái thật. Dừng chỉ các tiến trình bạn tự tạo.
+>
+> Thêm AI-LOG cho công việc thực tế của bạn, tool/model thực tế, dẫn prompt, quyết định bỏ nút hero của tôi, lỗi đã tái hiện và kết quả kiểm. Không ghi hoạt động Codex, không tạo hash commit tương lai. Cuối lượt báo diff, ảnh so sánh header/footer, kiểm tra đã chạy và lệnh/URL tôi mở review. Tôi tự review rồi stage/commit; chưa đánh dấu F1/WG-16 xong.
