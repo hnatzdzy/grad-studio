@@ -310,7 +310,12 @@ function ChatScreen() {
     </button>
   ) : null;
 
-  const continueTo = threads.find((t) => t.status !== DONE && t.conversationId !== selectedId);
+  // Where a Hoàn thành thread continues: an open thread (no booking, not Hoàn thành, as the
+  // contract's routing for a finished thread), the first in the list's order. None: the
+  // finished thread's own box sends with its ID and the server decides.
+  const continueTo = threads.find(
+    (t) => t.status !== DONE && !t.bookingCode && t.conversationId !== selectedId,
+  );
 
   let pane;
   if (selectedId) {
@@ -354,8 +359,8 @@ function ChatScreen() {
           </span>
           <p className="cu-start-title">Hỏi studio về gói, concept và lịch trống</p>
           <p className="cu-muted cu-start-text">
-            Nếu bạn đang có cuộc trò chuyện chưa có booking, tin nhắn sẽ vào cuộc đó. Nếu chưa có,
-            studio mở cuộc trò chuyện mới cho bạn.
+            Tin nhắn vào cuộc trò chuyện chưa có booking của bạn. Nếu không có, tin vào cuộc trò
+            chuyện chưa hoàn thành gần nhất; nếu cũng không có, studio mở cuộc trò chuyện mới.
           </p>
           <div className="cu-suggestions">
             {SUGGESTIONS.map((s) => (

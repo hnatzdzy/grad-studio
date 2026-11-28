@@ -22,8 +22,13 @@ import { isNewer, versionOf } from './freshness.js';
 //   with no booking that is not Hoàn thành. Both wait while one is out. A refusal is told on
 //   the card; a 404 or 409 (replaced, already answered, booked) reads the thread again, so
 //   the card shows the real state. Nothing is added to the thread but the server's answer.
-// - A Hoàn thành thread is read only: no box, only ways to continue elsewhere. Nothing on
-//   this screen writes into it.
+// - A Hoàn thành thread is read only. With an open thread in the list (no booking, not
+//   Hoàn thành, the first in the API's order) it offers Tiếp tục there; without one, its box
+//   sends with the finished thread's ID, so the server applies the contract's branch for a
+//   Hoàn thành thread (the open thread, else a new one) and the page moves to the answer.
+//   Nothing is ever written into the finished thread.
+// - Gửi yêu cầu đặt lịch opens the existing form with this thread's ID, also for a booked
+//   thread: the server sends that request to the open thread and the form follows the answer.
 // - Booking: only `bookingCode` is known here. The customer booking and payment screens
 //   (F7) do not exist yet, so no link to them is drawn and no deposit is derived.
 
@@ -245,7 +250,7 @@ function Details({ open, onClose, conversation, messages, topic, packageId, trig
         </p>
       )}
       <div className="cu-details-actions">
-        {!done && !bookingCode && (
+        {!done && (
           <Link to={requestHref(conversationId, packageId)} className="cu-button">
             Gửi yêu cầu đặt lịch
           </Link>
@@ -626,24 +631,15 @@ export default function ThreadWorkspace({
           )}
         </div>
 
-        {done ? (
+        {done && continueTo ? (
           <div className="cu-readonly-foot">
             <p className="cu-readonly-title">Cuộc trò chuyện đã hoàn thành, chỉ xem lại.</p>
             <p className="cu-muted">
-              Muốn hỏi thêm hoặc đặt buổi chụp mới, bạn tiếp tục ở cuộc đang mở hoặc nhắn studio.
+              Muốn hỏi thêm hoặc đặt buổi chụp mới, bạn tiếp tục ở cuộc trò chuyện đang mở.
             </p>
             <div className="cu-readonly-actions">
-              {continueTo && (
-                <Link to={threadHref(continueTo.conversationId)} className="cu-button">
-                  Tiếp tục: {threadTitle(continueTo)}
-                </Link>
-              )}
-              <Link
-                to="/chat"
-                state={{ compose: true }}
-                className={`cu-button${continueTo ? ' cu-button-outline' : ''}`}
-              >
-                Nhắn studio
+              <Link to={threadHref(continueTo.conversationId)} className="cu-button">
+                Tiếp tục: {threadTitle(continueTo)}
               </Link>
               <Link to={requestHref(conversationId, null)} className="cu-button cu-button-outline">
                 Gửi yêu cầu đặt lịch
@@ -651,21 +647,34 @@ export default function ThreadWorkspace({
             </div>
           </div>
         ) : (
-          <Composer
-            id="cu-thread-text"
-            value={draft}
-            onChange={onDraft}
-            onSend={send}
-            pending={pending}
-            inputRef={inputRef}
-            footer={
-              booked ? null : (
-                <Link to={requestHref(conversationId, packageId)} className="cu-text-link">
+          <>
+            {done && (
+              <div className="cu-readonly-note">
+                <p className="cu-readonly-title">Cuộc trò chuyện đã hoàn thành, chỉ xem lại.</p>
+                <p className="cu-muted" id="cu-done-hint">
+                  Tin bạn gửi dưới đây vào cuộc trò chuyện đang mở của bạn, hoặc một cuộc trò chuyện
+                  mới. Cuộc này không thay đổi.
+                </p>
+              </div>
+            )}
+            <Composer
+              id="cu-thread-text"
+              label={done ? 'Nhắn studio để tư vấn tiếp' : undefined}
+              value={draft}
+              onChange={onDraft}
+              onSend={send}
+              pending={pending}
+              inputRef={inputRef}
+              footer={
+                <Link
+                  to={requestHref(conversationId, done ? null : packageId)}
+                  className="cu-text-link"
+                >
                   <span aria-hidden="true">+</span> Gửi yêu cầu đặt lịch
                 </Link>
-              )
-            }
-          />
+              }
+            />
+          </>
         )}
       </div>
 

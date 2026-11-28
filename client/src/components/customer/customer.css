@@ -232,16 +232,17 @@
 
 .cu-row {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-4);
 }
 
 .cu-row dt {
+  flex-shrink: 0;
   color: var(--muted);
 }
 
 .cu-row dd {
+  min-width: 0;
   margin: 0;
   font-weight: 500;
   text-align: right;
@@ -480,7 +481,22 @@
    --cu-card-radius, rounded-xl = --radius. Its 14 px text-small is 16 px here (AGENTS.md
    §5). It splits list and chat at 1024 px; here at 80rem, the app's breakpoint. */
 
+/* The export's colours (styles/theme.css of ../figma-make-full-20261128): white panels on the
+   cream page, its line, muted, caramel, brown and success values. They differ slightly from
+   the app tokens, so they are set here for the chat screen only (Hằng's decision of
+   28/11/2026); the tokens of the other screens are not changed. Text pairs keep 5:1 or more.
+   --border is declared again because :root resolved it with the app's line colour. */
 .cu:has(> .cu-chat) {
+  --surface: #fff;
+  --line: #e2d3bf;
+  --muted: #6b5e52;
+  --brand: #8e6126;
+  --brand-dark: #7d5420;
+  --on-brand: #fff;
+  --success: #4f6b3a;
+  --success-bg: #e7ede0;
+  --border: var(--border-width) solid var(--line);
+
   max-width: 90rem;
   padding: var(--space-5) var(--space-4) var(--space-6);
 }
@@ -562,6 +578,7 @@
 
 .cu-status.is-done {
   background: color-mix(in srgb, var(--line) 60%, transparent);
+  color: var(--brand-dark);
 }
 
 /* The list (export: nav "Các cuộc trò chuyện"). */
@@ -1202,8 +1219,16 @@
   font-weight: 500;
 }
 
-.cu-readonly-foot .cu-muted {
+.cu-readonly-foot .cu-muted,
+.cu-readonly-note .cu-muted {
   margin-top: var(--space-1);
+}
+
+/* A finished thread with no open thread to continue in: the note above its box. */
+.cu-readonly-note {
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border);
+  background: var(--paper);
 }
 
 .cu-readonly-actions {
@@ -1296,7 +1321,9 @@
   border-radius: var(--cu-card-radius) var(--cu-card-radius) 0 0;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 var(--space-4) var(--space-7) color-mix(in srgb, var(--ink) 25%, transparent);
+  box-shadow:
+    0 1.25rem 1.5rem -0.3rem color-mix(in srgb, var(--ink) 10%, transparent),
+    0 0.5rem 0.6rem -0.4rem color-mix(in srgb, var(--ink) 10%, transparent);
   animation: cu-sheet-in 0.3s ease-out;
 }
 
@@ -1319,11 +1346,12 @@
 }
 
 .cu-details-head .cu-icon-button {
-  background: var(--sand);
+  margin-right: calc(-1 * var(--space-2));
 }
 
-.cu-details-head .cu-icon-button:hover {
-  background: var(--line);
+.cu-details-head h2 {
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .cu-details-head {
@@ -1511,8 +1539,8 @@
     inset: 0 0 0 auto;
     z-index: 50;
     width: 22.5rem;
+    height: auto;
     max-height: none;
-    border-width: 0 0 0 var(--border-width);
     border-radius: 0 var(--cu-card-radius) var(--cu-card-radius) 0;
     animation-name: cu-drawer-in;
   }
