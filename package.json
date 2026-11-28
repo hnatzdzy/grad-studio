@@ -11,6 +11,7 @@
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings 0",
     "check": "npm run format:check && npm run lint",
+    "test": "node --test mock/test/*.test.mjs",
     "mock": "node mock/server.mjs"
   },
   "devDependencies": {

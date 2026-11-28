@@ -776,3 +776,235 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
 ### 2026-11-29 — Yến — Merge main into A1 and verify the screen
 
 Trên yen/a1-hoi-thoai, đồng bộ main bằng merge, xử lý xung đột #17 và giữ đầy đủ chức năng A1 đã có ở #12. So với Figma, kiểm menu/footer, điều hướng theo vai, hội thoại, kiểm lịch, đề xuất và tạo GS-1024. Đối chiếu dự kiến menu Superadmin của #22 và chỗ A2 dùng Layout. Chạy kiểm màn theo Prompt 11 ở kế hoạch cá nhân rồi gửi ảnh, route, diff, SHA và mô tả PR cập nhật cho tôi duyệt. Báo điểm Vy cần kiểm lại trên #22 sau khi #17 merge.
+
+### 2026-11-27 · Vy · payments.md and mock for PO decisions 19 and 20
+
+Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The text is the prompt the assistant proposed in its previous reply; Vy sent it unchanged.
+
+> Việc cần làm: cập nhật payments.md và mock theo quyết định PO 19, 20 và chỗ Yến đã thêm vào mock.
+> Đọc trước: docs/api/payments.md, docs/api/bookings-admin.md (đối tượng booking và khóa thanh toán), docs/team/PO-DECISIONS.md dòng 19–21, mock/server.mjs và mock/bookings-admin.mjs (phần thanh toán Yến đã sửa).
+> Làm theo thứ tự, mỗi phần một commit:
+> 1. payments.md: thêm expiresAt cho mỗi khoản thanh toán (15 phút từ lúc tạo); quá hạn thì tính là Thất bại và gửi kết quả bị từ chối 409; thêm lỗi 409 "Booking đã nhận tiền cọc. Không cần thanh toán lại." (đã có trong mock); ghi rõ cọc đã thu của booking còn Chờ cọc 30% được bảo lưu khi Admin đổi giờ; kết quả thành công đến sau khi booking đã hủy thì ghi Đã thanh toán, booking giữ Đã hủy. Thêm dòng ở ## Changes. Sửa ví dụ cho có expiresAt.
+> 2. Mock: cấp expiresAt cho mỗi khoản mới, dùng chung với khóa đổi giờ và hủy của Yến; xử lý khoản quá hạn; booking đã hủy.
+> Kiểm tra: contract-check trên mock mới (đủ mọi ví dụ), cả --strict-values; node --test mock/test/admin-workflow.test.mjs vẫn qua; thử quá hạn bằng bản sao tạm của mock; npm run check.
+> Không làm: không sửa bookings-admin.md hay conversations-admin.md (của Yến); nếu ví dụ payments[] trong bookings-admin.md phải thêm expiresAt thì dừng lại báo để Yến sửa. Không thêm gói npm.
+
+### 2026-11-27 — Vy — F1–F11 reference points to the course milestones file
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Chuẩn hóa tham chiếu F1–F11 theo yêu cầu của PO để các tài liệu dẫn đúng bảng F1–F11 trong file milestones tại docs/requires/.
+>
+> Đọc trước: AGENTS.md, README.md, HARNESS.md §1, file milestones trong docs/requires/, YEU-CAU.md và mô tả PR #14.
+>
+> Nhánh: Dùng vy/payments-contracts. Xác minh đây là nhánh nguồn của PR #14 trước khi sửa.
+> Chỉ sửa: AGENTS.md, README.md, HARNESS.md và mô tả PR #14.
+>
+> Làm theo thứ tự, mỗi phần một commit:
+> 1. AGENTS.md: Sửa link F1–F11 tại dòng 13 hoặc dòng tương ứng nếu số dòng đã thay đổi.
+> 2. README.md: Sửa link F1–F11 tại dòng 64 hoặc dòng tương ứng.
+> 3. HARNESS.md: Thêm một dòng trong §1 dẫn đến cùng file milestones.
+>
+> Yêu cầu cần đạt:
+> - Hai link trong AGENTS.md và README.md dẫn đúng file milestones chứa bảng F1–F11.
+> - Dòng mới trong HARNESS.md §1 dẫn đến cùng file.
+> - Có thể thêm “YEU-CAU.md is a Vietnamese summary” nếu cần.
+> - Có ba commit, mỗi commit chỉ sửa một file.
+> - npm run check qua.
+> - Mô tả PR #14 được bổ sung một dòng tóm tắt việc cập nhật tham chiếu.
+>
+> Kiểm tra: Xác minh các đường dẫn tương đối, xem diff và danh sách file của từng commit, chạy npm run check.
+>
+> Không làm: Sửa milestones, YEU-CAU.md, mã nguồn, thêm package, tạo PR mới, force-push hoặc merge.
+>
+> Nếu nhánh nguồn PR #14 khác vy/payments-contracts hoặc có nhiều file milestones khiến chưa xác định được đích thì dừng lại hỏi mình.
+>
+> Push/PR: Push ba commit lên vy/payments-contracts, thêm một dòng vào mô tả PR #14 và gửi lại link để Hằng duyệt.
+
+### 2026-11-27 — Vy — Duplicate payment callback after the booking is cancelled
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> **Việc cần làm:** Sửa lỗi xử lý callback thanh toán trong PR #14: khi một phần tiền đã được trả bằng khoản khác, callback của khoản còn lại phải trả 409 và giữ nguyên dữ liệu, kể cả sau khi booking bị hủy. Hằng đang chặn merge vì lỗi này trong commit `6ddfe33`.
+>
+> **Đọc trước:**
+>
+> - `AGENTS.md`, `brief.md`, mẫu và các entry liên quan trong `AI-LOG.md`.
+> - `docs/api/payments.md`, nhất là các đoạn khoảng dòng 214, 229, mục `## Changes` và các tình huống PO 19, PO 20.
+> - `docs/api/README.md`, `mock/server.mjs` và cấu hình lệnh kiểm tra trong `package.json`.
+> - `mock/test/admin-workflow.test.mjs`, nhất là `startMock()` và test “a slot taken during payment…” khoảng dòng 170.
+> - Review của Hằng và mô tả hiện tại của PR #14.
+>
+> **Chỉ sửa:**
+>
+> - `docs/api/payments.md`.
+> - `mock/server.mjs`.
+> - File test mới do bạn tạo: `mock/test/payments.test.mjs`.
+> - `brief.md` và `AI-LOG.md` để ghi nhận đúng công việc này.
+>
+> Cho phép tạo bản sao mock tạm **ngoài repo** để kiểm tra PO 20. Không đưa bản sao này vào commit.
+>
+> **Nhánh:** Làm trên `vy/payments-contracts`, push vào PR #14 hiện có. Hai commit `brief.md` và `AI-LOG.md` đang chưa push cũng đi chung lần push này. Kiểm tra lịch sử và working tree trước khi bắt đầu để xác nhận đúng trạng thái.
+>
+> **Làm theo thứ tự, mỗi phần một commit:**
+>
+> 1. **`brief.md`: ghi nhận yêu cầu trước khi sửa.**
+>    Kiểm tra commit brief chưa push đã bao gồm yêu cầu này chưa. Nếu thiếu, bổ sung bằng commit mới trước phần contract. Giữ nguyên các entry cũ và các commit đã có.
+>
+> 2. **`docs/api/payments.md`: sửa contract trước và commit riêng.**
+>    - Bỏ câu “cannot happen with the PA#3 test gateway” ở đoạn khoảng dòng 214.
+>    - Ở cả hai đoạn khoảng dòng 214 và 229, ghi rõ nhánh xử lý booking đã hủy chỉ áp dụng khi phần tiền tương ứng, cọc hoặc 70%, **chưa được trả bằng khoản khác**.
+>    - Nếu phần tiền đó đã được trả bằng khoản khác, trả HTTP 409 với message chính xác: `Khoản thanh toán này đã được xử lý.`
+>    - Trường hợp này không thay đổi trạng thái khoản thanh toán hoặc dữ liệu booking.
+>    - Thêm một dòng vào `## Changes`, theo định dạng hiện có.
+>
+> 3. **Viết test mới và chạy trước khi sửa mock.**
+>    - Tạo `mock/test/payments.test.mjs`, tham khảo cách khởi động mock bằng `startMock()` của Yến, dùng cổng `0`.
+>    - Không sửa file test của Yến.
+>    - Viết đủ hai đường tái hiện bên dưới, chạy trên mock chưa sửa và ghi lại lỗi thực tế. Test phải thất bại vì lỗi thanh toán đang cần sửa, không phải do lỗi thiết lập.
+>    - Chưa commit file test ở bước này để giữ thứ tự commit contract → mock → test.
+>
+> 4. **`mock/server.mjs`: sửa mock và commit riêng.**
+>    - Nhánh xử lý booking đã hủy chỉ chạy khi `!paid(booking, payment.type)`.
+>    - Khi phần tiền đã được trả bằng khoản khác, trả đúng lỗi 409 nêu trong contract và không ghi nhận thêm khoản đã trả.
+>    - Giữ nguyên ca thành công trễ hợp lệ PO 20.
+>    - Chạy lại test mới để xác nhận lỗi đã được sửa, rồi chỉ commit phần thay đổi của mock.
+>
+> 5. **`mock/test/payments.test.mjs`: hoàn thiện kiểm tra và commit riêng.**
+>    - Bao phủ đủ hai đường dưới đây.
+>    - Kiểm tra cả HTTP, message và dữ liệu đọc lại qua API.
+>    - Xác nhận callback lặp thêm một lần vẫn giữ nguyên dữ liệu.
+>    - Ghi rõ bằng chứng test thất bại trước khi sửa mock và chạy qua sau khi sửa.
+>
+> 6. **`AI-LOG.md`: cập nhật sau cùng và commit riêng.**
+>    - Thêm entry theo đúng mẫu, ghi công cụ và model thực tế, yêu cầu, file thay đổi, mã commit đã có và kết quả kiểm tra thực sự.
+>    - Phân biệt rõ: người dùng đã chạy lại đường 1; đường 2 ban đầu mới được suy ra từ code và test của Yến. Ghi riêng kết quả bạn trực tiếp chạy.
+>    - Ghi cách kiểm tra PO 20 bằng bản sao tạm ngoài repo và giới hạn của cách kiểm tra đó.
+>    - Không sửa lại commit AI-LOG đã có bằng amend hoặc rebase.
+>
+> 7. **Ngoài repo: push và cập nhật PR #14.**
+>    - Push các commit trên nhánh, gồm cả hai commit brief và AI-LOG đang chưa push.
+>    - Trả lời review của Hằng bằng kết quả thực tế của hai đường tái hiện, kèm mã commit sửa lỗi và đề nghị Hằng review lại.
+>    - Bổ sung vào mô tả PR #14 các commit sửa và thông tin cập nhật `brief.md` / `AI-LOG.md`.
+>    - Kiểm tra CI sau khi push. Không tự merge hoặc tự đánh dấu review của Hằng đã được giải quyết.
+>
+> **Hai đường phải kiểm tra:**
+>
+> **Đường 1 — cọc đã trả bằng khoản khác, sau đó booking bị hủy:**
+>
+> 1. Thảo tạo GS-1024 từ `conv-linh-1024` → HTTP 201, booking `Chờ cọc 30%`.
+> 2. Linh tạo hai khoản cọc, gọi là pay-1 và pay-2 → HTTP 201 cả hai. Dùng ID thực tế API trả về.
+> 3. Gửi `success` cho pay-2 → HTTP 200, booking `Đã đặt lịch`.
+> 4. Gửi `success` cho pay-1 → HTTP 409, message `Khoản thanh toán này đã được xử lý.`, pay-1 vẫn `Chờ thanh toán`.
+> 5. Thảo hủy GS-1024 → HTTP 200, booking `Đã hủy`. Pay-1 không được làm khóa chặn hủy vì khoản này không còn thanh toán được.
+> 6. Gửi lại `success` cho pay-1 → HTTP 409 với đúng message trên, dữ liệu không đổi.
+> 7. Đọc `GET /api/admin/bookings/GS-1024`: booking `Đã hủy`, pay-1 vẫn `Chờ thanh toán`, chỉ pay-2 là khoản cọc `Đã thanh toán`. Tổng cọc đã trả là 540.000đ.
+> 8. Gửi `success` cho pay-1 thêm lần nữa và đọc lại dữ liệu để xác nhận kết quả vẫn giữ nguyên.
+>
+> **Đường 2 — cọc được ghi nhận nhưng gặp `SLOT_CLASH` (PO 19):**
+>
+> 1. Thảo tạo GS-1024 → HTTP 201.
+> 2. Linh tạo hai khoản cọc pay-1 và pay-2.
+> 3. Thảo gọi `PATCH /api/admin/bookings/GS-1023/schedule`, dùng `items` của GS-1024 với ngày `2026-10-24` → HTTP 200. Tham khảo cách Yến làm trong test “a slot taken during payment…”.
+> 4. Gửi `success` cho pay-2 → HTTP 409, code `SLOT_CLASH`; pay-2 `Đã thanh toán`, GS-1024 vẫn `Chờ cọc 30%`, cọc được giữ lại.
+> 5. Gửi `success` cho pay-1 → HTTP 409, message `Khoản thanh toán này đã được xử lý.`, pay-1 vẫn `Chờ thanh toán`.
+> 6. Thảo hủy GS-1024 → HTTP 200.
+> 7. Gửi lại `success` cho pay-1 → HTTP 409 với đúng message trên.
+> 8. Đọc `GET /api/admin/bookings/GS-1024`: booking `Đã hủy`, pay-1 vẫn `Chờ thanh toán`, chỉ pay-2 là khoản cọc `Đã thanh toán`, tổng cọc đã trả là 540.000đ.
+> 9. Gửi `success` cho pay-1 thêm lần nữa và đọc lại để xác nhận dữ liệu không đổi.
+>
+> **Kiểm tra PO 20 — thành công trễ hợp lệ:**
+>
+> Booking bị hủy khi chưa có khoản cọc nào được trả. API hiện tại không tạo được tình huống này: khoản còn hạn thì khóa chặn hủy, hết hạn thì khoản chuyển thành `Thất bại`.
+>
+> Dùng bản sao mock tạm ngoài repo, chỉ tắt khóa chặn hủy cần thiết để tạo tình huống. Giữ nguyên phần xử lý callback đã sửa và điều kiện `paid`. Kiểm tra callback thành công trễ vẫn đi vào nhánh hợp lệ và trả đúng kết quả, dữ liệu theo contract PO 20.
+>
+> Không sửa mock chính để export handler hoặc thêm cơ chế phục vụ test. Báo rõ PO 20 được kiểm tra trên bản sao tạm, không gọi đây là test HTTP tự động trên mock nguyên bản.
+>
+> **Kiểm tra:**
+>
+> - Contract-check: 58/58 ở chế độ thường và với `--strict-values`, dùng lệnh được repository quy định.
+> - Bộ test của Yến: 5/5.
+> - Test mới: thất bại đúng lỗi trước khi sửa mock, chạy qua sau khi sửa.
+> - PO 20: có kết quả thực tế từ bản sao tạm.
+> - Chạy `npm test` theo cấu hình hiện có.
+> - Chạy `npm run check` trước mỗi commit và chỉ commit khi qua.
+> - Kiểm tra diff, thứ tự commit, trạng thái push và CI của PR #14.
+>
+> **Không làm:** Không sửa file test của Yến, entry lịch sử cũ, code ngoài phạm vi hoặc thêm dependency. Không viết lại lịch sử Git, tạo nhánh hay PR khác, hoặc tự merge PR #14. Bình luận Issue #15 về `pay-9004` để làm riêng, ngoài phạm vi lần này. Không ghi kết quả dự đoán thành kết quả đã kiểm tra.
+>
+> **Nếu** đường 2 có bước cho kết quả khác dự đoán, kể cả trước khi sửa mock, thì dừng lại báo bước đó cùng HTTP và dữ liệu thực tế; không tự sửa kịch bản để test chạy qua. Nếu working tree có thay đổi không thuộc việc này, thiếu hai commit chưa push đã mô tả, hoặc cần sửa ngoài danh sách cho phép thì dừng lại hỏi mình.
+>
+> Khi hoàn tất, báo bằng tiếng Việt các thay đổi, mã commit, kết quả trước và sau khi sửa, kết quả PO 20, trạng thái CI và liên kết PR #14. Cuối báo cáo kèm bản nháp entry AI-LOG dựa trên việc thực tế đã làm.
+
+### 2026-11-27 — Vy — Shared rule for paying the remaining 70%
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Tách readyForRemaining() thành hàm dùng chung để Hằng sử dụng khi làm gallery. Đây là thay đổi tổ chức code, phải giữ nguyên hành vi hiện tại.
+>
+> Đọc trước: AGENTS.md, brief.md, AI-LOG.md, hàm readyForRemaining() cùng các chỗ gọi trong mock/server.mjs, contract payments và các test payments, admin workflow hiện có.
+>
+> Chỉ sửa: Một file mới trong mock/, phần định nghĩa/import liên quan trong mock/server.mjs, brief.md và AI-LOG.md.
+>
+> Nhánh: Tạo nhánh mới vy/shared-payment-rules từ origin/main mới nhất. Không làm trên vy/availability hoặc sửa nội dung PR #20 đang chờ review. Giữ nguyên các thay đổi local không thuộc việc này.
+>
+> Tự tổ chức cách thực hiện và commit theo AGENTS.md. Giữ nguyên hành vi; hoàn tất khi contract-check 58/58, payments 2/2, test của Yến và npm run check đều qua. Báo lại tên file, tên hàm và cách import để Hằng dùng tiếp. Nếu cần sửa ngoài phạm vi thì hỏi mình trước.
+
+### 2026-11-27 — Vy — Test script and tests in CI
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Việc cần làm: Thêm lệnh chạy test và đưa test vào CI để lỗi được phát hiện trước khi merge, đồng thời hoàn thiện gate tự động theo rubric PA#5.
+>
+> Đọc trước: AGENTS.md, package.json, .github/workflows/ci.yml, HARNESS.md §2 và các file trong mock/test/.
+>
+> Chỉ sửa: package.json, .github/workflows/ci.yml, HARNESS.md, brief.md và AI-LOG.md.
+>
+> Nhánh: Tạo nhánh mới vy/ci-tests từ origin/main mới nhất, không làm lẫn vào nhánh tính năng đang chờ review.
+>
+> Yêu cầu:
+> - Thêm vào scripts của package.json:"test": "node --test mock/test/*.test.mjs"
+> - Thêm bước npm test vào job CI đang có. Test thất bại phải làm job thất bại; không dùng continue-on-error. Giữ các gate hiện tại.
+> - Trong HARNESS.md §2, thay <date added> ở dòng “Server tests” bằng ngày thực tế bổ sung gate này, theo định dạng của bảng.
+> - Không thêm package hoặc sửa test chỉ để CI xanh.
+> Tự tổ chức thực hiện và commit theo AGENTS.md: ghi brief trước, AI-LOG sau cùng. Chạy npm test để xác nhận toàn bộ file test hiện có được chạy và đều qua; chạy npm run check trước mỗi commit. Nếu có test lỗi, báo rõ nguyên nhân, không tự sửa ngoài phạm vi.
+>
+> Khi xong, báo các commit, số test thực tế đã chạy và kết quả kiểm tra. Phân biệt kết quả chạy local với CI; chỉ ghi CI xanh khi đã có run xác nhận. Cuối báo cáo kèm bản nháp AI-LOG.
+
+### 2026-11-28 — Vy — Screen conventions in FRONTEND.md
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> **Tên việc:** Viết quy định màn hình chung (Screen conventions) trong `FRONTEND.md` theo Figma.
+>
+> **Việc cần làm:** Thêm mục “Screen conventions” bằng tiếng Anh để cả nhóm thống nhất cách làm nội dung trang trước khi tiếp tục F7, F8. Đây là PR chỉ sửa tài liệu, không chỉnh giao diện.
+>
+> **Đọc trước:** `AGENTS.md`, `FRONTEND.md`, mã nguồn Figma Make (đặc biệt `index.css`), `tokens.css`, `superadmin.css` và các component dùng chung hiện có. Đọc phạm vi PR #17 để tránh quy định chồng lên phần `Layout` và `StudioHeader` của Yến.
+>
+> **Giới hạn:**
+>
+> - Chỉ sửa `FRONTEND.md`, `brief.md`, `AI-LOG.md`.
+> - Tạo nhánh `vy/screen-conventions` từ `origin/main` mới nhất.
+> - Không sửa CSS, component, contract, mock hoặc file Figma.
+> - Quy định chỉ áp dụng cho nội dung trang, không thay đổi khung chung, header hoặc điều hướng thuộc PR #17.
+> - Không mặc định mọi chi tiết trong `superadmin.css` là chuẩn chung; phải đối chiếu Figma, token và quy định repository.
+>
+> **Nội dung cần viết:**
+>
+> 1. **Token:** Ghi màu, kiểu chữ, khoảng cách, bo góc và bóng từ Figma; đối chiếu với token hiện có. Nêu rõ tên token và chỗ khác biệt, không tự quyết thay token hoặc thêm giá trị CSS mới.
+> 2. **Khuôn màn hình:** Hướng dẫn tiêu đề và mô tả bằng `.page-head`, thẻ trên màn nhỏ và bảng từ 768 px khi phù hợp, dialog, thanh lưu, trạng thái tải/lỗi/rỗng và thông báo thành công. Nêu trường hợp áp dụng, không ép mọi màn dùng cùng một kiểu.
+> 3. **Component dùng chung:** Kiểm tra thực tế rồi ghi khi nào dùng `Field`, `Avatar`, `Modal`, `AsyncView`. Nếu component chưa có hoặc khác tên thì ghi đúng hiện trạng. Cần component mới thì báo Vy; trước khi sửa `Layout`, `tokens.css`, `Modal` hoặc thành phần ảnh hưởng màn khác phải trao đổi với Yến và Hằng.
+> 4. **Chữ trên màn:** Theo Figma khi phù hợp contract và PO. Phần ngoài phạm vi ghi vào §7 “Not done”, không tự triển khai.
+> 5. **Cách kiểm:** Ghi checklist Chrome ở 360/768/1280 px, không cuộn ngang; kiểm mock mode `slow`, `error`, `empty`, bàn phím, focus, Accessibility pane và tương phản theo `AGENTS.md`.
+>
+> **Tiêu chí xong:**
+>
+> - Quy định có nguồn đối chiếu rõ ràng, dùng được cho màn tiếp theo và không mâu thuẫn `AGENTS.md`.
+> - Các khác biệt giữa Figma và code hiện tại được ghi rõ; không mô tả phần chưa có như đã triển khai.
+> - Diff chỉ gồm ba file cho phép. Brief ghi trước, một commit riêng cho `FRONTEND.md`, AI-LOG ghi sau cùng.
+> - `npm run check` và `npm test` qua trước mỗi commit. Không ghi đã kiểm giao diện chỉ vì hoàn thành tài liệu.
+>
+> Mở PR vào `main`, gửi liên kết cho Yến và Hằng để họ đọc trước khi làm tiếp. **Riêng PR doc-only này, mình cho phép tự merge bằng merge commit khi CI xanh trên commit mới nhất và không có phản hồi chặn merge.** Ghi rõ ngoại lệ yêu cầu review tại `AGENTS.md` §7 trong AI-LOG; không ghi là đã được người khác review nếu chưa có.
+>
+> Nếu thiếu nguồn Figma hoặc cần sửa ngoài phạm vi thì dừng lại báo mình. Khi xong, gửi link PR, các commit, kết quả kiểm tra và bản nháp AI-LOG. Chưa làm tiếp F7 trong việc này.

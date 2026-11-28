@@ -61,7 +61,7 @@ The plan and the owners are in [docs/team/KE-HOACH.md](docs/team/KE-HOACH.md) (V
 | F11 Superadmin | Vy |
 | Back-end base (PA#4), harness | Vy |
 
-The scored features F1–F11 are described in [docs/team/YEU-CAU.md](docs/team/YEU-CAU.md). The rules for every change (branch name, one commit per part, `npm run check`, pull request with another member's review, merge commit) are in [AGENTS.md §7](AGENTS.md#7-git).
+The scored features F1–F11 are described in the table *The features of GradStudio you must implement* of the course [milestones file](<docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md>); [docs/team/YEU-CAU.md](docs/team/YEU-CAU.md) is a Vietnamese summary. The rules for every change (branch name, one commit per part, `npm run check`, pull request with another member's review, merge commit) are in [AGENTS.md §7](AGENTS.md#7-git).
 
 ## Demo accounts
 
