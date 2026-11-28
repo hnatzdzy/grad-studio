@@ -243,18 +243,23 @@ function photoFrom({ url, upload }) {
     fields.photo = CHOOSE_PHOTO;
     return { error: validationFailed(fields) };
   }
+  // A file part has a `filename` parameter (RFC 7578 § 4.2). Its value is never used: the type
+  // comes from the bytes and the name from the server. A `photo` part without one is a plain
+  // field, not a file, whatever its bytes.
   const photos = parts.filter((p) => p.name === 'photo');
-  if (photos.some((p) => p.data.length > MAX_PHOTO_BYTES)) return { error: tooLarge() };
+  const files = photos.filter((p) => p.filename !== null);
+  if (files.some((p) => p.data.length > MAX_PHOTO_BYTES)) return { error: tooLarge() };
   for (const part of parts) if (part.name !== 'photo') fields[part.name] = UNKNOWN_FIELD;
   let type = null;
-  if (photos.length > 1) fields.photo = 'Mỗi lần chỉ đăng một ảnh.';
-  else if (photos.length === 0 || photos[0].data.length === 0) fields.photo = CHOOSE_PHOTO;
-  else {
-    type = imageType(photos[0].data);
+  if (files.length > 1) fields.photo = 'Mỗi lần chỉ đăng một ảnh.';
+  else if (files.length === 0 || photos.length > 1 || files[0].data.length === 0) {
+    fields.photo = CHOOSE_PHOTO;
+  } else {
+    type = imageType(files[0].data);
     if (!type) fields.photo = 'Ảnh phải là JPEG hoặc PNG.';
   }
   if (Object.keys(fields).length) return { error: validationFailed(fields) };
-  return { bytes: photos[0].data, type };
+  return { bytes: files[0].data, type };
 }
 
 const tooLarge = () =>
