@@ -930,3 +930,7 @@ Tool: Claude Code (Claude Sonnet 5.5)
 > Mở PR vào `main`, gửi liên kết cho Yến và Hằng để họ đọc trước khi làm tiếp. **Riêng PR doc-only này, mình cho phép tự merge bằng merge commit khi CI xanh trên commit mới nhất và không có phản hồi chặn merge.** Ghi rõ ngoại lệ yêu cầu review tại `AGENTS.md` §7 trong AI-LOG; không ghi là đã được người khác review nếu chưa có.
 >
 > Nếu thiếu nguồn Figma hoặc cần sửa ngoài phạm vi thì dừng lại báo mình. Khi xong, gửi link PR, các commit, kết quả kiểm tra và bản nháp AI-LOG. Chưa làm tiếp F7 trong việc này.
+
+### 2026-11-29 — Yến — Review availability PR #20
+
+> Review PR #20 của Vy tại head mới nhất bằng checkout riêng. Đọc ba câu hỏi trong mô tả PR. Kiểm quyền Admin, staff/rooms, userId và jobs từ resources, ngày thường/cuối tuần, kết thúc đúng giờ đóng cửa, chỉ ngoài giờ, chỉ trùng và cả hai; kiểm available và message. Đối chiếu Planner, form booking và checkSchedule ở main/#17, đánh giá việc dùng chung outsideOpeningHours mà vẫn giữ lỗi Admin hiện hành. Báo finding theo mức độ kèm file/dòng, kết quả chạy, phần Vy cần xử lý do xung đột và phần Yến sẽ nối sau merge. Soạn nhận xét cho Vy, dừng trước khi gửi review.
