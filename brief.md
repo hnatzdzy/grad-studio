@@ -1822,3 +1822,27 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check và git diff --check; kiểm dung lượng, khả năng decode và nguồn của asset được xuất. Không dùng git add -N/reset để kiểm file mới, không thay đổi index. Ghi rõ không chạy build/browser nếu chưa chạy; đọc source hoặc contact sheet không chứng minh hiệu ứng đã hoạt động trong app.
 >
 > Thêm entry AI-LOG cho công việc Claude thực tế, đúng tool/model phiên này, dẫn prompt, file/asset đã chuẩn bị, biến đổi ảnh và kiểm tra thật, các dependency còn chờ. Không ghi trao đổi/hoạt động Codex hoặc hash chưa có. Cuối lượt báo mapping asset, bảng giữ hiệu ứng, các quyết định dependency/seed/Layout thực sự cần chốt và diff. Không hỏi lại có muốn giữ kéo thả hay không: Hằng đã chốt giữ. Tôi review rồi tự commit checkpoint trước khi giao phần tiếp theo.
+
+
+### 2026-11-28 — Hằng — Add the approved physics dependency and local italic font for F1
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/f1-catalogue`, after assets `3628f5d` and record `b6b47e1`.
+
+> Chuẩn bị dependency vật lý và font Italic cho F1 sau checkpoint asset 3628f5d và hồ sơ b6b47e1. Kiểm tra AGENTS.md, branch, HEAD, working tree; dùng tiếp hang/f1-catalogue, giữ thay đổi có sẵn. Không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Thêm matter-js 0.20.0 để giữ nguyên kéo thả, rơi, va chạm của YearbookGravity và bổ sung Playfair Display Italic từ nguồn local. Đây là lượt chuẩn bị riêng trước code màn; không thay hiệu ứng bằng bản tĩnh. Bố cục public full-width đã được tôi đồng ý về hướng thiết kế, nhưng chưa sửa Layout trong lượt này.
+>
+> 1. Thêm matter-js phiên bản chính xác 0.20.0 vào dependencies của client/package.json bằng package manager/lockfile hiện có. Cập nhật client/package-lock.json tương ứng. Không cài vào root, không thêm @types hoặc package khác, không nâng cấp các dependency không liên quan, không dùng npm audit fix. Kiểm metadata/license của đúng phiên bản và dependency tree thực tế; nếu lockfile có thay đổi ngoài phạm vi, giải thích và giữ diff tối thiểu. Tôi duyệt dependency này theo AGENTS.md §2; không cần hỏi lại việc giữ vật lý.
+> 2. Chép nguyên bytes docs/pa2/assets/fonts/PlayfairDisplay-Italic.ttf sang client/src/assets/fonts/. Kiểm font thực tế và giấy phép OFL hiện có, không sửa tài liệu PA#2. Thêm @font-face vào client/src/styles/tokens.css với font-family Playfair Display, font-style italic, font-weight 400 900, font-display swap và URL local. Giữ nguyên token/màu/khoảng cách/font-face khác. Cập nhật README font với nguồn và giấy phép đúng, không dùng Google Fonts/CDN.
+> 3. Cập nhật FRONTEND.md mục Libraries để ghi matter-js đã thêm cho YearbookGravity, chưa có component sử dụng; giữ hướng dẫn và phân công khác. Trong client/src/assets/home/README.md, cập nhật trạng thái hai đề xuất dependency/font thành đã được tôi duyệt và đã chuẩn bị theo kết quả thực tế. Không ghi hiệu ứng đã chạy hoặc hứa kết quả giống prototype chỉ vì cài cùng thư viện. Việc lazy-load engine khi khối vào viewport và kiểm tương tác thuộc lượt implementation sau.
+>
+> Chỉ sửa client/package.json, client/package-lock.json, file font mới, client/src/assets/fonts/README.md, phần @font-face cần thêm trong client/src/styles/tokens.css, FRONTEND.md mục Libraries, trạng thái dependency/font trong client/src/assets/home/README.md và AI-LOG.md. Không sửa màn, component, route, Layout, mock, seed, contract, workflow, ảnh hoặc bản export. Không thêm code demo để ép matter-js vào bundle.
+>
+> Kiểm tra:
+> - Xác nhận phiên bản matter-js được resolve là 0.20.0 và đọc được package từ client; kiểm engine tối thiểu trong tiến trình kiểm tra riêng nếu cần, không tạo tính năng.
+> - So hash font nguồn/đích, kiểm @font-face và giấy phép.
+> - Chạy npm run check, git diff --check ở root repo; npm run build trong client. Kiểm build output và chỉ báo size engine nếu thực sự được bundle; chưa import trong app thì không dùng kích thước build hiện tại làm size của matter-js.
+> - Không commit node_modules hoặc build output ngoài phạm vi. Nếu build thay artifact đã track, báo rõ, không tự reset/stash hoặc stage chúng.
+> - Chưa chạy browser/drag/physics/font render thì ghi chưa kiểm; build pass không thay thế kiểm giao diện. Không cần chạy mock HTTP tests hoặc contract-check khi không đổi các phần đó.
+>
+> Thêm entry AI-LOG cho công việc thực tế bạn thực hiện: đúng tool/model, dẫn prompt, sự đồng ý của tôi, file thay đổi, kiểm tra đã chạy và phần chưa tích hợp; không ghi trao đổi/hoạt động Codex hoặc hash chưa có. Báo diff tách phần dependency và font để tôi tự chia commit phù hợp, dependency riêng trước feature. Tôi review rồi tự stage/commit/push.
