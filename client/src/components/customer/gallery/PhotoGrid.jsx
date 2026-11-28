@@ -15,6 +15,7 @@ export default function PhotoGrid({
   images,
   onToggle,
   onNeedPhoto,
+  onBrokenPhoto,
   onRetryPhoto,
   onZoom,
   zoomId,
@@ -46,7 +47,13 @@ export default function PhotoGrid({
               <span className="cu-visually-hidden">
                 Chọn ảnh {number}. {preview.alt}
               </span>
-              <PreviewFrame preview={preview} image={image} onNeed={onNeedPhoto} />
+              <PreviewFrame
+                preview={preview}
+                image={image}
+                onNeed={onNeedPhoto}
+                onBroken={onBrokenPhoto}
+                errorText="Ảnh lỗi"
+              />
               <span className="cu-g-number" aria-hidden="true">
                 {number}
               </span>

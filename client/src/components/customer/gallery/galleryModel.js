@@ -76,21 +76,37 @@ export const remainingPaid = (gallery) =>
 // The six steps after the shoot (the prototype's POST_SHOOT_STEPS), and which one is
 // current, from the contract's fields only. `locked` is true exactly when a remaining
 // payment is paid, and keeps its value in the mock's empty mode, so it decides "paid".
+// The third step is named for the work, not its state ("Chỉnh ảnh", the prototype:
+// "Đang chỉnh"), so being the current step never claims the editing has started.
 export const POST_SHOOT_STEPS = [
   'Ảnh xem trước',
   'Chọn ảnh',
-  'Đang chỉnh',
+  'Chỉnh ảnh',
   'Link file cuối',
   'Nhận ảnh',
   'Hoàn thành',
 ];
+
+// The edit job's statuses (staff-jobs.md); anything else, null included, is "unknown".
+export const EDIT_NOT_STARTED = 'Chưa bắt đầu';
+export const EDIT_IN_PROGRESS = 'Đang làm';
+export const EDIT_DONE = 'Hoàn thành';
+
+// Paid in full and no final link yet: what the edit job says decides the stage. Only an
+// edit job in `Hoàn thành` marks the editing step as done; paying does not.
+function paidStage(editStatus) {
+  if (editStatus === EDIT_NOT_STARTED) return { key: 'edit-waiting', step: 2 };
+  if (editStatus === EDIT_IN_PROGRESS) return { key: 'editing', step: 2 };
+  if (editStatus === EDIT_DONE) return { key: 'edited', step: 3 };
+  return { key: 'edit-unknown', step: 2 };
+}
 
 export function receiveStage(gallery) {
   if (!gallery) return null;
   if (gallery.bookingStatus === CANCELLED) return { key: 'cancelled', step: null };
   if (gallery.bookingStatus === COMPLETED) return { key: 'done', step: 5 };
   if (gallery.finalFileUrl) return { key: 'link', step: 4 };
-  if (remainingPaid(gallery)) return { key: 'editing', step: 2 };
+  if (remainingPaid(gallery)) return paidStage(gallery.editStatus);
   if (gallery.bookingStatus === BOOKED && (gallery.previews ?? []).length > 0)
     return { key: 'choose', step: 1 };
   return { key: 'before', step: 0 };

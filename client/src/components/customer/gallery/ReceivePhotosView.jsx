@@ -20,6 +20,28 @@ import './gallery.css';
 //   'done' means the server answered 200; only then the glitter runs.
 // - backLink, chooseLink: nodes from the container (router links), or nothing.
 
+// Paid in full, no final link yet: one card per edit job status (receiveStage). Each says
+// only what editStatus says; an unknown or null status never reads as "đang chỉnh". No
+// edited count, due date or percentage: the gallery has none.
+const PAID_CARDS = {
+  'edit-waiting': {
+    title: 'Chờ studio chỉnh ảnh',
+    next: 'Studio chưa bắt đầu chỉnh. Khi chỉnh xong, studio gắn link file cuối ở đây.',
+  },
+  editing: {
+    title: 'Studio đang chỉnh ảnh',
+    next: 'Khi chỉnh xong, studio gắn link file cuối ở đây.',
+  },
+  edited: {
+    title: 'Studio đã chỉnh xong ảnh',
+    next: 'Đang chờ studio gắn link file cuối. Khi có link, bạn tải ảnh và bấm Nhận ảnh tại đây.',
+  },
+  'edit-unknown': {
+    title: 'Chưa có trạng thái chỉnh ảnh',
+    next: 'Màn hình chưa nhận được trạng thái chỉnh ảnh của booking này. Studio gắn link file cuối ở đây khi chỉnh xong.',
+  },
+};
+
 function Steps({ current }) {
   return (
     <ol className="cu-g-steps" aria-label="Các bước sau buổi chụp">
@@ -129,17 +151,20 @@ export default function ReceivePhotosView({
         {stage.key === 'choose' && chooseLink}
       </div>
     );
-  } else if (stage?.key === 'editing') {
+  } else if (stage && PAID_CARDS[stage.key]) {
+    const copy = PAID_CARDS[stage.key];
     const count = gallery.selection?.photoIds?.length ?? 0;
     card = (
       <div className="cu-g-card-body">
-        <h2>Studio đang chỉnh ảnh</h2>
-        <p>
-          Trạng thái chỉnh ảnh:{' '}
-          <span className="cu-chip">{gallery.editStatus ?? 'Chưa có việc chỉnh ảnh'}</span>
-        </p>
-        {count > 0 && <p>Studio chỉnh {count} ảnh bạn đã chọn.</p>}
-        <p className="cu-muted">Khi chỉnh xong, studio gắn link file cuối ở đây.</p>
+        <h2>{copy.title}</h2>
+        {stage.key !== 'edit-unknown' && (
+          <p>
+            Trạng thái chỉnh ảnh: <span className="cu-chip">{gallery.editStatus}</span>
+          </p>
+        )}
+        {count > 0 && <p>Bạn đã chọn {count} ảnh để studio chỉnh.</p>}
+        <p className="cu-muted">{copy.next}</p>
+        {gallery.receiveNotice && <p className="cu-callout">{gallery.receiveNotice}</p>}
       </div>
     );
   } else if (stage?.key === 'link') {

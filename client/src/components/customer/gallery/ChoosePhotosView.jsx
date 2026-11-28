@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import AsyncView from '../../AsyncView.jsx';
 import { formatDateTime } from '../format.js';
 import PhotoGrid from './PhotoGrid.jsx';
@@ -30,7 +30,9 @@ import './gallery.css';
 // - save: { status: 'idle' | 'saving' | 'error', error, sentIds }; onSave(). The draft
 //   cannot change while saving, so the answer never wipes a newer draft.
 // - pay: { status: 'idle' | 'starting' | 'error', error }; onPayRemaining().
-// - images: { [photoId]: { status, src } }; onNeedPhoto(id), onRetryPhoto(id).
+// - images: { [photoId]: { status, src } }; onNeedPhoto(id), onRetryPhoto(id). A ready
+//   src that fails to load or decode is shown as that photo's error with Thử lại, which
+//   calls onRetryPhoto(id); the view never fetches or retries by itself.
 // - backLink, progressLink: nodes from the container (router links), or nothing.
 
 function SkeletonGrid() {
@@ -66,6 +68,13 @@ export default function ChoosePhotosView({
   const [view, setView] = useState('grid');
   const [zoom, setZoom] = useState(null);
   const [overLimit, setOverLimit] = useState(false);
+  // Previews whose ready object URL failed to load or decode: photoId -> the srcs that
+  // failed. The src, not the photo, is broken: a new src from the container is tried again.
+  const [broken, setBroken] = useState(() => new Map());
+  // Unticking the last photo under Đã chọn removes the control that had focus; focus then
+  // goes to the sentence that replaces the list.
+  const noneRef = useRef(null);
+  const focusNone = useRef(false);
 
   const ready = status === 'ready' && gallery;
   const previews = useMemo(() => (ready ? (gallery.previews ?? []) : []), [ready, gallery]);
@@ -104,7 +113,9 @@ export default function ChoosePhotosView({
     if (blocked || saving || !onDraftChange) return;
     if (!wantOn) {
       setOverLimit(false);
-      onDraftChange(ids.filter((x) => x !== id));
+      const rest = ids.filter((x) => x !== id);
+      if (filter === 'chosen' && rest.length === 0) focusNone.current = true;
+      onDraftChange(rest);
       return;
     }
     if (limit !== null && ids.length >= limit) {
@@ -115,7 +126,48 @@ export default function ChoosePhotosView({
     onDraftChange(sortByPreview([...ids, id], index));
   };
 
+  const onBroken = useCallback(
+    (id, src) =>
+      setBroken((map) => {
+        if (map.get(id)?.has(src)) return map;
+        return new Map(map).set(id, new Set(map.get(id)).add(src));
+      }),
+    [],
+  );
+  // The images as the photos show them: a broken ready one is an error, with Thử lại.
+  const shownImages = useMemo(() => {
+    if (!images || broken.size === 0) return images;
+    let out = null;
+    for (const [id, srcs] of broken) {
+      const image = images[id];
+      if (image?.status === 'ready' && srcs.has(image.src)) {
+        out = out ?? { ...images };
+        out[id] = { status: 'error', src: null };
+      }
+    }
+    return out ?? images;
+  }, [images, broken]);
+  // Thử lại forgets what failed for that photo and asks the container, once per press.
+  const retryPhoto = onRetryPhoto
+    ? (id) => {
+        setBroken((map) => {
+          if (!map.has(id)) return map;
+          const next = new Map(map);
+          next.delete(id);
+          return next;
+        });
+        onRetryPhoto(id);
+      }
+    : undefined;
+
   const shown = filter === 'chosen' ? previews.filter((p) => chosen.has(p.photoId)) : previews;
+  const noneShown = ready && previews.length > 0 && shown.length === 0;
+
+  useEffect(() => {
+    if (!noneShown || !focusNone.current) return;
+    focusNone.current = false;
+    noneRef.current?.focus();
+  }, [noneShown]);
 
   const openZoom = (id) => {
     setZoom({ id, from: id, key: Date.now() });
@@ -301,7 +353,9 @@ export default function ChoosePhotosView({
           </div>
 
           {shown.length === 0 ? (
-            <p className="cu-dashed cu-g-none">Bạn chưa chọn ảnh nào.</p>
+            <p ref={noneRef} tabIndex={-1} className="cu-dashed cu-g-none">
+              Bạn chưa chọn ảnh nào.
+            </p>
           ) : view === 'stack' ? (
             <PhotoStack
               key={zoom?.key ?? 'stack'}
@@ -313,10 +367,11 @@ export default function ChoosePhotosView({
               describedBy={describedBy}
               photoErrors={errors.byPhoto}
               errorId={ID.photo}
-              images={images}
+              images={shownImages}
               onToggle={toggle}
               onNeedPhoto={onNeedPhoto}
-              onRetryPhoto={onRetryPhoto}
+              onBrokenPhoto={onBroken}
+              onRetryPhoto={retryPhoto}
               onExit={exitStack}
               autoFocus={Boolean(zoom)}
             />
@@ -329,10 +384,11 @@ export default function ChoosePhotosView({
               describedBy={describedBy}
               photoErrors={errors.byPhoto}
               errorId={ID.photo}
-              images={images}
+              images={shownImages}
               onToggle={toggle}
               onNeedPhoto={onNeedPhoto}
-              onRetryPhoto={onRetryPhoto}
+              onBrokenPhoto={onBroken}
+              onRetryPhoto={retryPhoto}
               onZoom={openZoom}
               zoomId={ID.zoom}
             />

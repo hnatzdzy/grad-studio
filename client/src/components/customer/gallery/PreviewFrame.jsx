@@ -5,9 +5,22 @@ import { useEffect, useRef } from 'react';
 // them and hands an object URL in `image` ({ status: 'loading' | 'ready' | 'error', src }).
 // No `image` yet means nothing was asked for: `onNeed` is called once the frame is near
 // the screen, and the container decides whether to fetch.
-export default function PreviewFrame({ preview, image, onNeed, className = '' }) {
+// A ready object URL whose bytes do not load or decode calls `onBroken(photoId, src)` once,
+// with the src that failed; the owner of the images then shows that photo as an error
+// (ChoosePhotosView). The frame itself never retries or fetches.
+export default function PreviewFrame({
+  preview,
+  image,
+  onNeed,
+  onBroken,
+  errorText = 'Không tải được ảnh',
+  className = '',
+}) {
   const ref = useRef(null);
   const status = image?.status;
+  // Each src gets its own <img> (key), and its error handler keeps the src it was made for,
+  // so a late event of an earlier src can only ever be reported as that earlier src.
+  const src = image?.src;
 
   useEffect(() => {
     if (status || !onNeed) return undefined;
@@ -32,11 +45,18 @@ export default function PreviewFrame({ preview, image, onNeed, className = '' })
   return (
     <span ref={ref} className={`cu-g-frame ${className}`} data-state={status ?? 'idle'}>
       {status === 'ready' && image.src ? (
-        <img src={image.src} alt={preview.alt} draggable="false" decoding="async" />
+        <img
+          key={image.src}
+          src={image.src}
+          alt={preview.alt}
+          draggable="false"
+          decoding="async"
+          onError={() => onBroken?.(preview.photoId, src)}
+        />
       ) : (
         <span className="cu-g-frame-state">
           {status === 'error' ? (
-            <span className="cu-g-frame-error">Không tải được ảnh</span>
+            <span className="cu-g-frame-error">{errorText}</span>
           ) : (
             <span className="cu-visually-hidden">Đang tải ảnh</span>
           )}
