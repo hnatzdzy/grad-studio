@@ -1056,6 +1056,17 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Reviewed the two-file diff, ran npm run check and git diff --check, and verified the pushed head on PR #16.
 - **Rejected / pending:** None rejected. Vy's earlier feedback remains to be addressed before requesting another review.
 
+### 2026-11-29 — Yến — Resolve PR #16 review and snapshot the agreed photo limit
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
+- **Request:** See brief.md entries “Resolve PR #16 review and snapshot photo limits” and “Confirm the Premium seed scope” (`62e01d6`, `42c7cd3`).
+- **Changed:** Merged main a463ecb in `3b9381c`, retaining both histories in brief.md and AI-LOG.md. Both Admin contracts in `86e89e1` cover the photo snapshot, the catalogue dependency and the customer routing clarification at b8d2773. Both Admin handlers and the conversation, booking and studio seeds in `45309f8` capture the offer limit, copy it on agreement and preserve the stored booking value on restart. Admin workflow tests in `85212dc` exercise changed catalogue values, historical limits, invalid inputs and fresh loaders.
+- **Rejected:** Importing Hằng’s class catalogue metadata or using legacy unitPrice / a default photo count. Yến approved just the missing Premium limit in the shared catalogue. Gallery’s missing-snapshot response and selection persistence remain Hằng’s work.
+- **Went wrong → caught by → corrected:** Windows stdin damaged Vietnamese characters in the initial unpublished brief. Reading it back caught the encoding loss. Rewrote it in UTF-8, verified the prompt and corrected the local brief commit before implementation.
+- **Checks (Codex):** npm run check before every commit. npm test: 13 Admin and 2 payment tests passed. Fresh mock contract-check: normal 58/58, four value notes; strict-values 57/58, only reminders.md:38 (code, milestone, sendAt and emailStatus of GS-1020 versus GS-1024; Vy owns the example). Two concurrent GS-1024 creates returned 201/409. GS-1020 kept its three job IDs, completed makeup/shoot, pending edit, pay-9005 (207,000) and sent reminder at 2026-10-16T08:30:00+07:00. GS-1020 had 10 photos, GS-1021/1022/1023 and newly created Premium GS-1024 had 30.
+- **Catalogue integration (Codex):** Verified f74e98b outside main a463ecb. Inspected b8d2773 and the packages in Hằng’s customer-staff-mock (71846af) and f1-catalogue (ac35728). A fresh standalone mock rejected the class offer with 500 INTERNAL, leaving its thread intact. Replaced only the running process’s packages with the real array from 71846af. A 30-person 14:00–18:00 class offer returned 201, 10,500,000 total and 60 photos on message and currentProposal (350,000 per person, 240 minutes). Simulated the matching customer acceptance in shared memory. Changed catalogue price/limit before creation, then the limit again after creation: HTTP create/read kept 60 photos, deposit 3,150,000 and remaining 7,350,000.
+- **Not checked yet:** Yến’s local review, review by Vy and end-to-end integration with Hằng’s customer/gallery handlers.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
