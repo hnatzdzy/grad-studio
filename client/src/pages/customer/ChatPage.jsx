@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { listMyConversations, sendText, summaryOf } from '../../api/conversations.js';
 import { useApi } from '../../api/useApi.js';
 import { useAuth } from '../../auth/useAuth.js';
@@ -9,6 +9,8 @@ import ThreadList, { threadHref } from '../../components/customer/ThreadList.jsx
 import ThreadWorkspace, { ThreadProblem } from '../../components/customer/ThreadWorkspace.jsx';
 import { dropHandoff, handOff, peekHandoff } from '../../components/customer/chatHandoff.js';
 import { validConversationId } from '../../components/customer/format.js';
+import { isNewer, versionOf } from '../../components/customer/freshness.js';
+import { useViewToken } from '../../components/customer/useViewToken.js';
 import '../../components/customer/customer.css';
 
 // K5, F3: the customer's chat with the studio (export: ChatPage.tsx, which shows one fixed
@@ -25,6 +27,11 @@ import '../../components/customer/customer.css';
 //   up to date from the answers of the page's own GETs and POSTs, without a new list GET.
 // - Drafts are kept per thread (and one for "Nhắn studio") while the page is open; they go
 //   with the page when the user signs out or leaves.
+// - An answer acts on the screen only where it was sent from (useViewToken): if the user
+//   moved to another thread, went Back, left the page or signed out meanwhile, it never
+//   moves the URL, writes a notice or hands data over. While the page is still open it
+//   updates the list, the draft it was sent from and the thread it landed in (versioned,
+//   freshness.js). The server has the message either way; opening a thread reads it.
 
 const NEW = 'new';
 const NO_PATCH = { order: [], byId: {} };
@@ -71,13 +78,13 @@ export default function ChatPage() {
   const [params] = useSearchParams();
   const raw = params.get('conversationId');
   const selectedId = raw ? raw : null;
-  const selectedKey = selectedId ?? NEW;
 
+  const location = useLocation();
   const list = useApi(listMyConversations);
   const [patch, setPatch] = useState(NO_PATCH);
   const [drafts, setDrafts] = useState({});
   const [notice, setNotice] = useState(() => {
-    const handed = selectedId && peekHandoff(user.id, selectedId);
+    const handed = selectedId && peekHandoff(user, selectedId);
     return handed?.notice ? { id: selectedId, text: handed.notice } : null;
   });
   const [newPending, setNewPending] = useState('');
@@ -86,16 +93,14 @@ export default function ChatPage() {
   // read and cleared only in effects.
   const focusIntent = useRef(notice ? 'notice' : null);
 
-  const current = useRef(selectedKey);
   const live = useRef(null);
+  const seq = useRef(0);
+  const page = useViewToken('page');
+  const view = useViewToken(location.key);
   const newBusy = useRef(false);
   const noticeRef = useRef(null);
   const listHeadingRef = useRef(null);
   const newInputRef = useRef(null);
-
-  useEffect(() => {
-    current.current = selectedKey;
-  }, [selectedKey]);
 
   // The notice handed over by /yeu-cau, and the list after its back link. A thread's
   // heading or box is focused by the workspace, through takeFocus.
@@ -118,7 +123,7 @@ export default function ChatPage() {
       ...patch.order,
       ...fromApi.map((t) => t.conversationId).filter((id) => !patch.order.includes(id)),
     ];
-    return ids.map((id) => patch.byId[id] ?? known.get(id)).filter(Boolean);
+    return ids.map((id) => patch.byId[id]?.summary ?? known.get(id)).filter(Boolean);
   }, [list.status, list.data, patch]);
 
   const reloadList = () => {
@@ -126,13 +131,31 @@ export default function ChatPage() {
     list.reload();
   };
 
-  // A GET of the workspace: the list row takes the new summary, in its place.
-  const onLoaded = useCallback((conversation) => {
-    setPatch((p) => ({
-      ...p,
-      byId: { ...p.byId, [conversation.conversationId]: summaryOf(conversation) },
-    }));
+  // One counter for the whole page: the version of each answer (freshness.js).
+  const stamp = useCallback(() => {
+    seq.current += 1;
+    return seq.current;
   }, []);
+
+  // Puts an answer's summary in the list if it is newer than the one there; a new message
+  // also moves its thread to the top (the list is ordered by latest message).
+  const patchList = useCallback((conversation, at, toTop) => {
+    setPatch((p) => {
+      const id = conversation.conversationId;
+      const version = versionOf(conversation, at);
+      const byId = isNewer(version, p.byId[id])
+        ? { ...p.byId, [id]: { ...version, summary: summaryOf(conversation) } }
+        : p.byId;
+      const order = toTop ? [id, ...p.order.filter((x) => x !== id)] : p.order;
+      return byId === p.byId && order === p.order ? p : { order, byId };
+    });
+  }, []);
+
+  // An answer the workspace accepted: the list row takes its summary, in its place.
+  const onLoaded = useCallback(
+    (conversation, at) => patchList(conversation, at, false),
+    [patchList],
+  );
 
   const registerLive = useCallback((conversationId, apply) => {
     const entry = { conversationId, apply };
@@ -152,20 +175,22 @@ export default function ChatPage() {
   const setDraft = (key) => (value) => setDrafts((d) => ({ ...d, [key]: value }));
 
   // Sends a text from `fromKey` (NEW or a thread ID) and puts the answer where it belongs.
+  // Resolves to the answer while this page is still open for the same session, else null.
   async function send(fromKey, rawText) {
     const knownBefore =
       list.status === 'ready' ? new Set(threads.map((t) => t.conversationId)) : null;
+    const sentFrom = view.capture();
+    const sentOn = page.capture();
+    const at = stamp();
     const { conversation } = await sendText(rawText.trim(), fromKey === NEW ? undefined : fromKey);
+    if (!page.isCurrent(sentOn)) return null;
     const toId = conversation.conversationId;
-    setPatch((p) => ({
-      order: [toId, ...p.order.filter((id) => id !== toId)],
-      byId: { ...p.byId, [toId]: summaryOf(conversation) },
-    }));
+    patchList(conversation, at, true);
     setDrafts((d) => ({ ...d, [fromKey]: remainder(d[fromKey] ?? '', rawText) }));
 
-    if (current.current === fromKey) {
+    if (view.isCurrent(sentFrom)) {
       if (toId !== fromKey) {
-        handOff(user.id, conversation, null);
+        handOff(user, conversation, null);
         setNotice({
           id: toId,
           text: movedNotice(fromKey !== NEW, knownBefore ? !knownBefore.has(toId) : null),
@@ -174,7 +199,8 @@ export default function ChatPage() {
         navigate(threadHref(toId), { replace: true });
       }
     } else if (live.current?.conversationId === toId) {
-      // The user opened the receiving thread while the message was out.
+      // The user opened the receiving thread while the message was out: it takes the
+      // answer if it is newer than what it shows.
       live.current.apply(conversation);
     }
     return conversation;
@@ -204,7 +230,7 @@ export default function ChatPage() {
   };
 
   const shownNotice = notice && notice.id === selectedId ? notice.text : '';
-  const primed = selectedId ? (peekHandoff(user.id, selectedId)?.conversation ?? null) : null;
+  const primed = selectedId ? (peekHandoff(user, selectedId)?.conversation ?? null) : null;
 
   // The handed-over answer is used by the workspace's first render only.
   useEffect(() => {
@@ -257,6 +283,7 @@ export default function ChatPage() {
                   onLoaded={onLoaded}
                   registerLive={registerLive}
                   takeFocus={takeFocus}
+                  stamp={stamp}
                 />
               ) : (
                 <ThreadProblem status={400} />

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { sendBookingRequest } from '../../api/conversations.js';
 import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../../components/AsyncView.jsx';
@@ -7,6 +7,7 @@ import { formatDuration, formatPrice } from '../../components/catalogue/format.j
 import { useCatalogue } from '../../components/public/useCatalogue.js';
 import { threadHref } from '../../components/customer/ThreadList.jsx';
 import { handOff } from '../../components/customer/chatHandoff.js';
+import { useViewToken } from '../../components/customer/useViewToken.js';
 import '../../components/customer/customer.css';
 
 // K6, F3: a booking request (export: BookingRequestPage.tsx), sent with
@@ -26,6 +27,11 @@ import '../../components/customer/customer.css';
 //   start times, 20-person minimum and its own shoot type list are not built (contract).
 // - After the first try every field is checked on each change; a 400's field messages go
 //   next to their control, others above the form. The button cannot send twice.
+// - The answer belongs to the submit that sent it (useViewToken): only if the user is still
+//   on this form, at the same URL entry and in the same session does it open the chat or
+//   show its errors. Left, moved to another /yeu-cau entry or signed out: no move, no
+//   notice, nothing handed over; on the same form the button is released and what was typed
+//   stays. The server keeps a request it accepted; the chat shows it when opened.
 
 const NONE = 'none';
 const TEXT_MAX = 2000;
@@ -94,6 +100,7 @@ export default function BookingRequestPage() {
   const catalogue = useCatalogue();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [params] = useSearchParams();
   const queryPackage = params.get('packageId') || null;
   const fromThread = params.get('conversationId') || undefined;
@@ -112,6 +119,8 @@ export default function BookingRequestPage() {
   const [formError, setFormError] = useState(null);
   const [sending, setSending] = useState(false);
   const busy = useRef(false);
+  const page = useViewToken('page');
+  const view = useViewToken(location.key);
   const form = useRef(null);
   const title = useRef(null);
 
@@ -200,11 +209,24 @@ export default function BookingRequestPage() {
     }
     busy.current = true;
     setSending(true);
+    const sentFrom = view.capture();
+    const sentOn = page.capture();
+    // Released when the answer came for a form that is still open but no longer where it
+    // was sent from: no error, no move.
+    const release = () => {
+      if (!page.isCurrent(sentOn)) return;
+      busy.current = false;
+      setSending(false);
+    };
     try {
       const { conversation } = await sendBookingRequest(values.text.trim(), build(), fromThread);
+      if (!view.isCurrent(sentFrom)) {
+        release();
+        return;
+      }
       const moved = fromThread !== undefined && conversation.conversationId !== fromThread;
       handOff(
-        user.id,
+        user,
         conversation,
         moved
           ? 'Đã gửi yêu cầu đặt lịch. Cuộc trò chuyện trước đã có booking hoặc đã hoàn thành, nên yêu cầu được đưa vào cuộc trò chuyện này.'
@@ -212,6 +234,10 @@ export default function BookingRequestPage() {
       );
       navigate(threadHref(conversation.conversationId));
     } catch (error) {
+      if (!view.isCurrent(sentFrom)) {
+        release();
+        return;
+      }
       busy.current = false;
       setSending(false);
       const fields = error.fields ?? {};
