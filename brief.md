@@ -930,3 +930,7 @@ Tool: Claude Code (Claude Sonnet 5.5)
 > Mở PR vào `main`, gửi liên kết cho Yến và Hằng để họ đọc trước khi làm tiếp. **Riêng PR doc-only này, mình cho phép tự merge bằng merge commit khi CI xanh trên commit mới nhất và không có phản hồi chặn merge.** Ghi rõ ngoại lệ yêu cầu review tại `AGENTS.md` §7 trong AI-LOG; không ghi là đã được người khác review nếu chưa có.
 >
 > Nếu thiếu nguồn Figma hoặc cần sửa ngoài phạm vi thì dừng lại báo mình. Khi xong, gửi link PR, các commit, kết quả kiểm tra và bản nháp AI-LOG. Chưa làm tiếp F7 trong việc này.
+
+### 2026-11-29 — Yến — Sample payment expiry for issue #15
+
+> Làm issue #15 riêng trên yen/payment-expiry từ main mới nhất. #14 đã merge. Đồng bộ ví dụ GS-1022 pay-9001/pay-9002 trong bookings-admin.md trước, rồi rà mọi khoản thanh toán mẫu trong studio.json: expiresAt = createdAt + 15 phút, đúng múi giờ. Kiểm khóa đổi/hủy GS-1021 khi thanh toán còn hiệu lực và khi hết hạn; rà fixtureDeadlines trước khi thay. Giữ nguyên dữ liệu Hằng/Yến mới ghép, tránh sửa đồng thời cùng seed với #16. Chạy contract-check và regression payment/Admin. Bàn giao SHA, diff, kết quả, mô tả PR riêng ghi Closes #15. Có thể giao lúc đang chờ Vy nếu đã điều phối phần seed.
