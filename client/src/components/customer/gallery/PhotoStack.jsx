@@ -11,7 +11,9 @@ import { photoNumber } from './galleryModel.js';
 // Choosing: the top card is a second <label> of the checkbox under the stack, so a click
 // or tap on the photo toggles that same checkbox, exactly once, through the browser's own
 // label activation; a disabled checkbox (saving, locked, no photoLimit) ignores it. The
-// checkbox stays the keyboard control. A gesture that moved more than TAP_SLOP at any
+// checkbox stays the keyboard control: it is visually hidden inside the pill under the
+// stack (the export's button, "Chọn ảnh" filled, "Bỏ chọn" outline once chosen), keeps
+// the name "Chọn ảnh 004" and its checked state, and the pill shows its focus. A gesture that moved more than TAP_SLOP at any
 // point, was cancelled, lost its capture or had a second finger is not a tap: the click
 // the browser sends after it is cancelled, so the label never toggles. The cards behind
 // are decoration only (aria-hidden, no handlers).
@@ -80,7 +82,6 @@ export default function PhotoStack({
   const on = chosen.has(topId);
   const fieldError = photoErrors.get(topId);
   const checkId = `cu-g-stack-check-${topId}`;
-  const nameId = `${checkId}-name`;
   const isLeaving = Boolean(leaving && leaving.id === topId);
 
   useEffect(() => {
@@ -330,10 +331,10 @@ export default function PhotoStack({
           <input
             id={checkId}
             type="checkbox"
-            className="cu-g-check"
+            className="cu-g-choose-input cu-visually-hidden"
             checked={on}
             disabled={disabled}
-            aria-labelledby={nameId}
+            aria-label={`Chọn ảnh ${number}`}
             aria-invalid={fieldError ? 'true' : undefined}
             aria-describedby={
               [fieldError ? errorId(topId) : null, describedBy].filter(Boolean).join(' ') ||
@@ -341,7 +342,7 @@ export default function PhotoStack({
             }
             onChange={(event) => onToggle(topId, event.target.checked)}
           />
-          <span id={nameId}>Chọn ảnh {number}</span>
+          <span aria-hidden="true">{on ? 'Bỏ chọn' : 'Chọn ảnh'}</span>
         </label>
         <button
           type="button"
@@ -357,9 +358,8 @@ export default function PhotoStack({
         Ảnh {number} ({cur + 1}/{n})
       </p>
       <p className="cu-g-stack-hint">
-        {disabled
-          ? 'Kéo ảnh sang bên hoặc dùng phím mũi tên để xem ảnh tiếp. Esc để về lưới.'
-          : 'Chạm vào ảnh để chọn hoặc bỏ chọn. Kéo ảnh sang bên hoặc dùng phím mũi tên để xem ảnh tiếp. Esc để về lưới.'}
+        Kéo ảnh sang bên hoặc dùng phím mũi tên để xem ảnh tiếp.
+        {disabled ? '' : ' Chạm vào ảnh để chọn.'}
       </p>
     </div>
   );
