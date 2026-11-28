@@ -2046,3 +2046,51 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > 8. Kế hoạch kiểm khi triển khai: normal/slow/error/empty, Retry, form errors, rapid switch/race, direct/reload/Back, 360/768/1280, keyboard/touch/focus/landmarks/heading/contrast, W3C HTML render, network ngoài bị chặn; thử Linh gửi → Thảo đọc và trả lời → Linh Tải tin mới, không reload trang. Phân biệt kết quả tự chạy với checklist tương lai; không ghi browser pass nếu chưa triển khai.
 >
 > Chỉ được thêm entry AI-LOG cho công việc khảo sát thực tế của bạn, tool/model phiên thực tế, dẫn prompt, file/SHA đã đọc, phương án và kiểm đã chạy/chưa chạy. Không ghi hoạt động Codex. Không sửa client/mock/seed/contract, dependency/lockfile, brief, screenshot của F1 hoặc tài liệu đồng đội. Sau ghi log chạy npm run check và git diff --check. Không cần build/browser lại F1 chỉ vì khảo sát này. Dừng chỉ tiến trình bạn tạo. Cuối lượt báo route/API/component map, khoảng trống thật, nhánh đề xuất và danh sách file dự kiến, diff AI-LOG. Tôi review/commit khảo sát rồi chốt nhánh và brief triển khai; chưa đánh dấu F3 hay WG-16 hoàn tất.
+
+
+### 2026-11-28 — Hằng — Implement customer chat and booking request screens
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after survey checkpoint `dcf7b0b`. Intended branch: `hang/f3-customer-chat`, created by Hằng from that checkpoint before committing this brief.
+
+> Triển khai WG-16 F3: chat khách và form yêu cầu đặt lịch theo khảo sát đã commit dcf7b0b. Tôi tự tạo nhánh hang/f3-customer-chat từ checkpoint đó và commit brief này trước khi gửi bạn. Kiểm branch/HEAD/working tree thực tế; nếu chưa ở nhánh F3 thì báo lại, không tự chuyển. Đây là nhánh phụ thuộc F1, mang theo contract/mock/F1 chưa merge; không coi đã có trên main. Không stage, commit, push, merge, stash/reset, tạo/chuyển nhánh hoặc worktree. Giữ client/dist/ chưa track. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc AGENTS.md, khảo sát F3 trong AI-LOG, docs/api/conversations-customer.md và các contract Admin/catalogue/auth liên quan, client API/auth/shared components, mock và test khách. Đọc FRONTEND.md §9 Screen conventions tại ref origin/main đã kiểm trong khảo sát (a463ecb); không chép đè hồ sơ nhánh này. Dùng bản full ../figma-make-full-20261128/src/pages/customer/ChatPage.tsx, BookingRequestPage.tsx và component/CSS được import để chuyển đúng bố cục, font, màu và tương tác phù hợp. Không bê store/timer giả, hash router, Tailwind hoặc dependency của export.
+>
+> Route và shell đã chốt:
+> - /chat: danh sách hội thoại và composer Nhắn studio, gửi text không kèm conversationId để server chọn thread.
+> - /chat?conversationId=<id>: mở thread cụ thể, direct/reload hoạt động. Query rỗng coi như chưa chọn thread; ID không hợp lệ/404/403 báo trong workspace, không hiện dữ liệu thread cũ. Chỉ dựng path/body API từ query đã đọc, không chuyển location.search nguyên sang API.
+> - /yeu-cau với packageId và conversationId tùy chọn. Cả hai màn dùng RequireRole customer, next giữ đúng path/query qua đăng nhập; wrong role không gửi request API hội thoại. Catalogue public của shell có thể tải như hiện có.
+> - Tái sử dụng PublicLayout/header/footer của Hằng; login/Admin/staff/superadmin giữ layout hiện hành. Không sửa Layout.jsx, auth/roles.js hoặc logic auth của Vy chỉ để thêm nav khách.
+> - Mobile: /chat hiện danh sách và composer mới; khi chọn thread hiện workspace cùng nút về danh sách. Desktop có danh sách cạnh workspace theo prototype. Giữ draft khi chuyển thread/Back, focus hợp lý khi đổi màn, không dùng overflow trang để che lỗi.
+>
+> API và dữ liệu:
+> Tạo helper client/src/api/conversations.js dùng client API hiện có. Dùng GET list/detail và POST /api/conversations/messages; chưa gọi proposal-answers (P15 riêng), chưa tạo booking. List chỉ hiện field thật trong summary, không tự tạo lastMessage/time. Message dùng snapshot chính message; proposal so proposalId với currentProposal để phân biệt hiện hành/đã thay và trạng thái pending/accepted/declined. Không đè package/price snapshot bằng catalogue. editedPhotos thiếu thì không bịa số. resources là key chưa có endpoint tra tên thì không dựng tên Mai/Phòng B. Tin ngoài loại hiển thị chuyên biệt dùng text an toàn, không render HTML raw.
+>
+> Tải tin mới là hành động rõ ràng GET detail, không polling. Chỉ một request cho dữ liệu cần tải; loading/error/Retry/empty qua AsyncView. Cache chỉ phục vụ tránh GET trùng sau POST và điều hướng response, không giữ detail cũ mãi: khi người dùng mở lại thread phải revalidate phù hợp và luôn có Tải tin mới. Phản hồi trễ từ thread A không ghi đè B; điều phối GET và POST để GET cũ không xóa message vừa gửi. Tách draft theo thread/ngữ cảnh mới, không giữ dữ liệu user trước khi sign-out/đổi tài khoản.
+>
+> Gửi text đúng contract: text trim 1–2000; conversationId bỏ hẳn khi gửi mới, không null; thread đang mở gửi ID của thread đó. Thread Hoàn thành giữ lịch sử chỉ đọc, composer đặt rõ ngữ cảnh tiếp tục tư vấn sang hội thoại khác, không khiến người dùng tưởng đang ghi vào thread đã hoàn thành. Server quyết định thread đích. Sau 201 cập nhật detail/list bằng response, không GET lại ngay để thay response. Khi server đổi ID, chuyển URL bằng replace và thông báo role=status; nội dung thông báo phải đúng cả trường hợp thread đang mở lẫn thread mới. Nếu người dùng đã chuyển thread khi request gửi còn chờ, chỉ cập nhật cache/list phù hợp, không kéo họ về. Chống gửi đôi và không làm mất draft mới gõ trong lúc gửi; chỉ xóa draft đã gửi thành công.
+>
+> Form yêu cầu:
+> - Dùng catalogue của PublicLayout. packageId thật hoặc null, shootType chỉ gửi khi null; extras là tên theo catalogue, không giá extra. headcount bắt buộc theo headcountLimits với perPerson, optional 1–100 nếu null, không gửi với fixed.
+> - Ngày/giờ là mong muốn, ghép ISO +07:00 đúng contract, không cấm hôm nay/quá khứ hoặc giới hạn giờ tự đặt. Bỏ đại diện, tạm tính, tối thiểu 20 và danh sách loại chụp hard-code của prototype. Có thể hiện giá tham khảo đúng fixed/perPerson, không tính giá chốt/giữ slot.
+> - Lời nhắn bắt buộc theo contract, có label/hint rõ; sau lần submit đầu validate từng field, giữ dữ liệu khi lỗi. details.fields.text hiện cạnh ô lời nhắn; request.* cạnh control tương ứng; conversationId hoặc lỗi không có control phù hợp ở thông báo chung. aria-describedby, focus lỗi hợp lý, disabled và guard chống gửi đôi.
+> - Gói từ query không còn trong catalogue: thông báo rõ, cho chọn lại hoặc Chưa chọn gói; không âm thầm gửi ID sai. Gói bị gỡ khi submit thì xử lý 400 field và cho tải lại catalogue.
+> - Thành công chuyển /chat?conversationId=<id response>, hiển thị response thật, xử lý mode empty trả messages=[] trung thực; không tự thêm message giả để che empty.
+>
+> Component form: Field/Select của PR #17/#22 chưa có trên base. Không tự merge/cherry-pick hay tạo bản trùng dùng chung. Lượt này được dùng markup .field có label cho input/textarea, checkbox cho extras và nhóm radio có fieldset/legend cho danh sách gói nhỏ từ catalogue, chỉ trong F3; không dùng bare select trái quy ước §9. Nếu component chính thức đã được tích hợp vào nhánh thực tế thì dùng nó sau khi đọc API. CSS mới đặt trong components/customer/customer.css với scope riêng, không đổi tokens/styles dùng chung/AsyncView. Phần cần shared mới hoặc thay code đồng đội ngoài phạm vi thì báo cụ thể, tiếp tục phần độc lập.
+>
+> CTA:
+> - K3 thêm Gửi yêu cầu đặt lịch tới /yeu-cau?packageId=… và Chat với studio tới /chat. Nhãn chat dùng chung, không hứa mang ngữ cảnh gói khi URL chưa mang ngữ cảnh. Form giữ packageId qua next.
+> - Header/footer thêm Tin nhắn cho customer; không thêm đăng ký/lịch chụp/thông báo chưa có route.
+> - ChatSection giữ lời chào giới thiệu tĩnh, đổi CTA sang Chat với studio cho khách hoặc người chưa đăng nhập; vai trò khác giữ đường xem gói. Không dựng hội thoại giả. Testimonials band nối /chat phù hợp role.
+> - Hero và Yearbook giữ CTA hiện tại. Giữ đầy đủ hiệu ứng F1, không đường dọc Gallery, không hàng hướng dẫn/nút Thả lại, polaroid khung trắng và hành vi quay lại danh sách. Đăng ký tiếp tục chờ F2.
+>
+> Phạm vi file dự kiến: client API conversations, pages/customer/ChatPage.jsx và BookingRequestPage.jsx, components/customer và CSS riêng, App.jsx, PublicHeader/PublicFooter/PublicLayout nếu cần, ChatSection/Testimonials/PackageDetailPage cho CTA. Không sửa mock/seed/contract, dependency/lockfile, CI, export hoặc logic Admin. Không thêm runner/dependency. Nếu API thật trái contract thì báo bằng request/response, không tự sửa server trong task màn.
+>
+> Kiểm và bàn giao:
+> - npm run check, npm test, build client, git diff --check; đọc diff docs/api mock để xác nhận không đổi ngoài phạm vi.
+> - Mock riêng cho kiểm, không dùng instance đang demo làm seed sạch. Linh gửi text/request → Thảo đọc/trả lời → Linh Tải tin mới thấy response không reload. BookingRequest từ thread có booking đi đúng ID server trả. Thread Hoàn thành có thể kiểm bằng harness riêng theo test hiện có, không sửa seed chính; ghi rõ đây là fixture kiểm, chưa phải luồng Nhận ảnh thật.
+> - normal/slow/error/empty, Retry; field errors và giữ draft, gửi đôi, đổi A→B khi GET/POST đang chờ, quay lại thread lấy tin mới; ownership/wrong role/401; direct/reload/Back, next; không giữ dữ liệu sau đổi tài khoản.
+> - 360/768/1280: mobile list/workspace, header sau thêm Tin nhắn, form radio/checkbox/tên dài không tràn. Keyboard/touch giả lập, focus, landmarks/h1/heading/alt/label, body >=16px, tap >=44px, contrast. W3C HTML render và axe nếu công cụ sẵn có; ghi rõ giới hạn, không kết luận WCAG đầy đủ từ axe 0. Chặn mạng ngoài vẫn dùng mock/local asset. Hồi quy F1 return-position, footer Retry, menu và Admin.
+> - Cập nhật FRONTEND routes/walkthrough/Not done, screenshots/chat-* và yeu-cau-* ở ba chiều rộng, checks/validator-f3.txt và AI-LOG đúng tool/model thực tế, dẫn prompt, diff và kiểm tự chạy/chưa chạy. Không ghi hoạt động Codex hoặc hash tương lai, không đánh dấu F3/WG-16 hoàn tất nếu chưa kiểm.
+> - Cuối lượt báo diff theo phần API helper/chat/form/shell-CTA/hồ sơ để tôi tự chia commit, khác prototype và lý do, phụ thuộc còn thiếu, lệnh/URL để tôi review. Dừng chỉ tiến trình bạn tạo. Không chạy hai assistant cùng sửa repo.
