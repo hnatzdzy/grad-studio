@@ -934,3 +934,7 @@ Tool: Claude Code (Claude Sonnet 5.5)
 ### 2026-11-29 — Yến — Review availability PR #20
 
 > Review PR #20 của Vy tại head mới nhất bằng checkout riêng. Đọc ba câu hỏi trong mô tả PR. Kiểm quyền Admin, staff/rooms, userId và jobs từ resources, ngày thường/cuối tuần, kết thúc đúng giờ đóng cửa, chỉ ngoài giờ, chỉ trùng và cả hai; kiểm available và message. Đối chiếu Planner, form booking và checkSchedule ở main/#17, đánh giá việc dùng chung outsideOpeningHours mà vẫn giữ lỗi Admin hiện hành. Báo finding theo mức độ kèm file/dòng, kết quả chạy, phần Vy cần xử lý do xung đột và phần Yến sẽ nối sau merge. Soạn nhận xét cho Vy, dừng trước khi gửi review.
+
+### 2026-11-29 — Yến — Publish the full review on PR #20
+
+> Ghi đầy đủ kết quả review, chi tiết lên PR20 đi, không chỉ ghi tóm tắt thôi, trả lời chi tiết review trên github, không thông qua nhắn tin hay gửi gì riêng.
