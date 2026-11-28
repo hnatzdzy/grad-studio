@@ -1,6 +1,6 @@
 # mock/data/previews/
 
-The preview photo bytes of the store in `mock/previews.mjs`. The metadata (`photoId`, `bookingCode`, `uploadedAt`) and the saved photo choices are in `../previews.json`. The store reads and checks both once, when a module first imports it; a wrong entry makes that import throw with an error naming the entry (see `mock/README.md`). `server.mjs` does not import the store yet, so starting the mock does not read them. The file name is the `photoId` plus `.jpg`; the type is decided by the first bytes.
+The preview photo bytes of the store in `mock/previews.mjs`. The metadata (`photoId`, `bookingCode`, `uploadedAt`) and the saved photo choices are in `../previews.json`. `schedule.mjs` parses `../previews.json` at start together with the other files of `mock/data/`. The store validates that seed and loads these image bytes once, when a module first imports `previews.mjs`; a wrong entry makes that import throw with an error naming the entry (see `mock/README.md`). `server.mjs` does not import the store yet, so starting the mock does not validate the preview seed or load its image bytes. The file name is the `photoId` plus `.jpg`; the type is decided by the first bytes.
 
 There is no route that serves these files yet, and they are not static files: they are private booking photos and must only be served by a handler that checks the caller.
 
