@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } f
 import { Link } from 'react-router';
 import { answerProposal, getMyConversation } from '../../api/conversations.js';
 import AsyncView from '../AsyncView.jsx';
-import Composer from './Composer.jsx';
+import Composer, { RequestLink } from './Composer.jsx';
 import MessageItem from './MessageItem.jsx';
 import { DONE, StatusChip, threadHref } from './ThreadList.jsx';
 import { dayKey, formatDateTime, formatDay, formatTime, threadTitle } from './format.js';
@@ -665,14 +665,7 @@ export default function ThreadWorkspace({
               onSend={send}
               pending={pending}
               inputRef={inputRef}
-              footer={
-                <Link
-                  to={requestHref(conversationId, done ? null : packageId)}
-                  className="cu-text-link"
-                >
-                  <span aria-hidden="true">+</span> Gửi yêu cầu đặt lịch
-                </Link>
-              }
+              footer={<RequestLink to={requestHref(conversationId, done ? null : packageId)} />}
             />
           </>
         )}

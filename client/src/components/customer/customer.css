@@ -571,6 +571,45 @@
   color: var(--brand-dark);
 }
 
+/* The request link under the message box (Hằng's request of 29/11/2026): on a device that
+   can hover, the colour turns to the export's dark brown and an underline fades in; a press
+   (mouse or touch) moves it down 1 px and back on release. Only colour, underline and a
+   transform change, so its size and the row around it never move. Reduced motion keeps the
+   colour and underline and drops the movement and the transitions. */
+.cu-composer-foot .cu-text-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    color 0.15s ease-out,
+    text-decoration-color 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.cu-composer-foot .cu-text-link:hover {
+  color: var(--brand);
+}
+
+@media (hover: hover) {
+  .cu-composer-foot .cu-text-link:hover {
+    color: var(--brand-dark);
+    text-decoration-color: currentColor;
+  }
+}
+
+.cu-composer-foot .cu-text-link:active,
+.cu-composer-foot .cu-text-link.is-pressed {
+  color: var(--brand-dark);
+  text-decoration-color: currentColor;
+  transform: translateY(1px);
+}
+
+.cu-composer-foot .cu-text-link:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 /* Badges of the chat (status, booking code, proposal state): the export's text-small labels,
    14/20 px, padding px-3 py-1 and, compact, px-2 py-0.5, an 8 px dot. Hằng's decision of
    28/11/2026 for these labels only, which are not interactive; the 16 px rule of AGENTS.md §5
@@ -1576,7 +1615,13 @@
     animation: none;
   }
 
-  .cu-row-link {
+  .cu-row-link,
+  .cu-composer-foot .cu-text-link {
     transition: none;
+  }
+
+  .cu-composer-foot .cu-text-link:active,
+  .cu-composer-foot .cu-text-link.is-pressed {
+    transform: none;
   }
 }

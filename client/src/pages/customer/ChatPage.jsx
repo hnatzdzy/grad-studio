@@ -4,7 +4,7 @@ import { listMyConversations, sendText, summaryOf } from '../../api/conversation
 import { useApi } from '../../api/useApi.js';
 import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../../components/AsyncView.jsx';
-import Composer from '../../components/customer/Composer.jsx';
+import Composer, { RequestLink } from '../../components/customer/Composer.jsx';
 import ThreadList, { DONE, threadHref } from '../../components/customer/ThreadList.jsx';
 import ThreadWorkspace, {
   PaneLead,
@@ -385,11 +385,7 @@ function ChatScreen() {
           onSend={sendNew}
           pending={newPending}
           inputRef={newInputRef}
-          footer={
-            <Link to="/yeu-cau" className="cu-text-link">
-              <span aria-hidden="true">+</span> Gửi yêu cầu đặt lịch
-            </Link>
-          }
+          footer={<RequestLink to="/yeu-cau" />}
         />
       </section>
     );

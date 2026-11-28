@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
+import { Link } from 'react-router';
 
 // The message box under a thread (export: the form at the bottom of ChatPage.tsx).
 // - One line that grows with the text up to about six lines, then scrolls inside.
@@ -18,6 +19,27 @@ import { useLayoutEffect, useState } from 'react';
 // - `footer`: the row under the box (the request link of the export), next to the hint.
 export const TEXT_MAX = 2000;
 const MAX_HEIGHT_REM = 10.5;
+
+// The "+ Gửi yêu cầu đặt lịch" link under the box. A router Link to `to`; while a pointer
+// (mouse, pen or touch) presses it, it carries is-pressed, because touch browsers delay or
+// skip :active on a tap. The class goes on pointer up, cancel or leave, so nothing stays
+// pressed after a tap, a scroll or Back. Its look is in customer.css (.cu-composer-foot).
+export function RequestLink({ to }) {
+  const [pressed, setPressed] = useState(false);
+  const release = () => setPressed(false);
+  return (
+    <Link
+      to={to}
+      className={`cu-text-link${pressed ? ' is-pressed' : ''}`}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
+    >
+      <span aria-hidden="true">+</span> Gửi yêu cầu đặt lịch
+    </Link>
+  );
+}
 
 function check(value) {
   const text = value.trim();
