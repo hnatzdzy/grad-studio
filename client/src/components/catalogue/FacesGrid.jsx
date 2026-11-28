@@ -16,6 +16,12 @@ import { FACE_OBJECTS, FACE_PORTRAITS } from './homeAssets.js';
 // Added: one Tab stop for the grid, arrow keys move between tiles and focusing a tile
 // magnifies it like the pointer does; the dialog is a modal <dialog> (focus stays in it,
 // Escape and Đóng close it) and focus returns to the tile.
+// Who magnifies: a mouse or pen moving over the grid, and keyboard focus (:focus-visible,
+// so also the tile focus returns to after Escape). A tap does not: it opens the dialog,
+// and the focus a tap or a click leaves on a tile (or gives back after Đóng) is not
+// keyboard focus, so the tile stays at rest instead of staying grown under the finger.
+// Geometry: a grown or pushed tile is kept inside the grid's own box, so an edge tile at
+// 3× never reaches past the section and the page never scrolls sideways.
 const MAX_SCALE = 3;
 const BASE = 1 / MAX_SCALE;
 
@@ -145,7 +151,11 @@ export default function FacesGrid({ reviews, serviceNames }) {
       if (s.t !== tt || s.x !== tx || s.y !== ty) moving = true;
 
       const scale = BASE * (1 + (MAX_SCALE - 1) * s.t);
-      element.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+      // Keep the tile's drawn box inside [0, GRID_W]: the smoothed offset s.x is left as it
+      // is, only the drawn position is held back at the grid's edges.
+      const half = (TILE * scale) / 2;
+      const x = Math.min(GRID_W - half, Math.max(half, face.cx + s.x)) - face.cx;
+      element.style.transform = `translate(${x.toFixed(1)}px, ${s.y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
       // Initials are text: they stay fully opaque so they keep 4.5:1 at every scale.
       element.style.opacity = face.tile.kind === 'initials' ? '' : String(0.6 + 0.4 * s.t);
       element.style.filter =
@@ -199,7 +209,10 @@ export default function FacesGrid({ reviews, serviceNames }) {
     start();
   };
 
-  const onMouseMove = (event) => {
+  // Mouse and pen only: a tap sends a compatibility mousemove, which would leave the tapped
+  // tile grown after its dialog closes.
+  const onPointerMove = (event) => {
+    if (event.pointerType === 'touch') return;
     const rect = area.current.getBoundingClientRect();
     aimAt((event.clientX - rect.left) / fit, (event.clientY - rect.top) / fit);
   };
@@ -271,8 +284,8 @@ export default function FacesGrid({ reviews, serviceNames }) {
                 height: `${GRID_H}px`,
                 transform: `translateX(-50%) scale(${fit})`,
               }}
-              onMouseMove={onMouseMove}
-              onMouseLeave={release}
+              onPointerMove={onPointerMove}
+              onPointerLeave={(event) => event.pointerType !== 'touch' && release()}
               onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) release();
               }}
@@ -295,9 +308,9 @@ export default function FacesGrid({ reviews, serviceNames }) {
                     transform: `scale(${BASE})`,
                   }}
                   onClick={() => openTile(i)}
-                  onFocus={() => {
+                  onFocus={(event) => {
                     setFocusIndex(i);
-                    aimAt(face.cx, face.cy);
+                    if (event.currentTarget.matches(':focus-visible')) aimAt(face.cx, face.cy);
                   }}
                   onKeyDown={(event) => moveFocus(event, i)}
                 >

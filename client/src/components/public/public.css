@@ -125,12 +125,13 @@
 }
 
 .pub-nav-link {
+  white-space: nowrap;
   position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-size);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-base);
   text-decoration: none;
   transition: color 0.3s;
 }
@@ -175,6 +176,7 @@
 }
 
 .pub-text-action {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-size);
@@ -182,7 +184,7 @@
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-base);
   text-decoration: none;
   cursor: pointer;
   transition: color 0.3s;
@@ -218,10 +220,35 @@
   padding-right: var(--space-3);
   border-radius: 999px;
   color: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-base);
   font-weight: 500;
   text-decoration: none;
   transition: background-color 0.3s;
+}
+
+/* A long given name is cut with an ellipsis so the header row keeps its buttons; the full
+   name stays in the accessible name and the title. */
+.pub-user-name {
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* In the header row from 48rem to 80rem, with 16 px text, the three links, the name and
+   Đăng xuất do not fit on one line: the chip shows the avatar only and its name is kept for
+   screen readers (and the title). From 80rem the name is shown, as in the prototype. The
+   drawer's chip always shows it. */
+.pub-account .pub-user {
+  padding-right: 0;
+}
+
+.pub-account .pub-user-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
 }
 
 .pub-user:hover {
@@ -420,8 +447,8 @@
   max-width: 20rem;
   margin: var(--space-2) 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-base);
+  line-height: var(--leading);
 }
 
 .pub-footer-heading {
@@ -440,8 +467,8 @@
   margin: var(--space-4) 0 0;
   padding: 0;
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-base);
+  line-height: var(--leading);
   list-style: none;
 }
 
@@ -456,8 +483,8 @@
 .pub-footer-text {
   margin: var(--space-4) 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-base);
+  line-height: var(--leading);
 }
 
 .pub-footer-link {
@@ -468,10 +495,30 @@
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-base);
   text-decoration: none;
   text-underline-offset: 4px;
   cursor: pointer;
+}
+
+.pub-footer-error .pub-footer-text {
+  margin-bottom: 0;
+}
+
+/* The footer's own Thử lại when the catalogue failed: a text action, underlined so it reads
+   as one even at rest. */
+.pub-footer-retry {
+  color: var(--brand-dark);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.pub-footer-heading:focus {
+  outline: none;
+}
+
+.pub-footer-heading:focus-visible {
+  outline: var(--focus-ring);
 }
 
 .pub-footer-link:hover {
@@ -485,8 +532,8 @@
   padding: var(--space-5) var(--space-4);
   border-top: var(--border);
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--text-base);
+  line-height: var(--leading);
 }
 
 .pub-footer-bottom p {
@@ -526,6 +573,18 @@
 /* 1280 px and wider: the four footer columns. */
 
 @media (min-width: 80rem) {
+  .pub-account .pub-user {
+    padding-right: var(--space-3);
+  }
+
+  .pub-account .pub-user-name {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: none;
+  }
+
   .pub-footer-grid {
     grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
   }

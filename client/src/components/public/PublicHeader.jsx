@@ -33,11 +33,11 @@ function navClass({ isActive }) {
 
 function UserChip({ user }) {
   return (
-    <Link to={ROLE_HOME[user.role]} className="pub-user">
+    <Link to={ROLE_HOME[user.role]} className="pub-user" title={user.name}>
       <span className="pub-avatar" aria-hidden="true">
         {firstLetter(user.name)}
       </span>
-      <span>
+      <span className="pub-user-name">
         <span className="pub-visually-hidden">{ROLE_HOME_LABEL[user.role]}, </span>
         {shortName(user.name)}
       </span>
