@@ -1475,6 +1475,28 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   - Mock and preview stopped by their own process IDs at the end.
 - **Not checked:** a real phone or tablet, Safari, Firefox, a screen reader, a side-by-side comparison of timing and look with the export, the Accessibility pane of DevTools by a human, `npx vite preview` with the network physically off (external requests were blocked in the browser instead). F1 is not marked done before Hằng's review.
 
+### 2026-11-28 — Hằng — Survey the preview store and gallery handoff for Issue #24
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [preview store and gallery handoff planning request in brief.md](brief.md#2026-11-28--hằng--plan-the-preview-store-and-gallery-handoff-for-payment-integration), recorded in `57fb7e6`. A survey only: no code, seed, contract, branch or ref change.
+- **Starting point:** `hang/f1-catalogue` at `57fb7e6`, clean except the untracked `client/dist/` (left as it was).
+- **Read:** `AGENTS.md`; Issue #24 through `gh api` (read-only; `gh issue view --comments` printed nothing); PR #16 state through `gh pr view --json` (open, `gates` green, one comment review by Vy); `git log`/`git diff` of `origin/main`, `hang/customer-staff-mock`, `hang/f1-catalogue`; at `70020e9` `mock/previews.mjs`, `staff-jobs.mjs`, `server.mjs`, `bookings-admin.mjs`, `payment-rules.mjs`, `mock/data/bookings.json`, `previews.json`, `studio.json`, `conversations.json`, `docs/api/gallery.md`, `staff-jobs.md`, `mock/test/staff-jobs.test.mjs`; `figma-make/PROMPT_GEMINI_ANH.md` and the file list of `figma-make/anh-gemini/` in Hằng's workspace.
+- **Findings (Git):**
+  - `git ls-remote origin`: remote `main` `a463ecb` equals the cached `origin/main`; `hang/customer-staff-mock` `71846af`, `hang/f1-catalogue` `4076757`, `yen/admin-shared-data` `bbd5445` equal their cached refs, so no fetch was needed. Local `main` `7f243c2` is 39 commits behind. All `hang/*` branches fork from `caab020`, 5 commits (#23, documents only) behind `main`.
+  - `4076757` only adds an AI-LOG entry. The store, staff handlers, upload and the 12 GS-1020 previews are `1e3979b`; then tests `8f848df`, multipart `a55ee90`, `5e8b006`, filename rule `90c2c11`, `eae17f2`; mock checkpoint `70020e9`. `70020e9` is on the remote only inside `origin/hang/f1-catalogue`; `origin/hang/customer-staff-mock` stops at `71846af`, before `1e3979b`.
+  - `70020e9` contains Yến's open PR #16 (`bbd5445`, 20 commits, not in `main`) through Hằng's merges `0ca5392` and `5527f13`: GS-1020, `pay-9005`, `jobStatuses`, the sent reminder and `jobId`.
+  - `mock/previews.mjs` imports only `data`, `vnParts` (`schedule.mjs`) and `paid` (`bookings-admin.mjs`), both on `main`, and reads `mock/data/previews.json` and `mock/data/previews/*.jpg`. Users: `staff-jobs.mjs` (upload, shoot and edit detail, preview bytes) and `server.mjs` (`MAX_PHOTO_BYTES`). `staff-jobs.mjs` also needs `jobId` and GS-1020 from PR #16, `multipart.mjs`, and the upload and binary changes of `server.mjs`, which sit on the catalogue and customer conversation changes of the same file.
+  - `git merge-tree --write-tree` (writes objects only, no ref or working tree change): `origin/main` with `bbd5445`, and with `70020e9`, conflict only in `AI-LOG.md` and `brief.md`. `70020e9` with Yến's PR #18 (`c0d6b85`) also conflicts in `docs/api/bookings-admin.md`, `mock/data/bookings.json` and `mock/test/admin-workflow.test.mjs`.
+- **Findings (contract and data):**
+  - `gallery.md`: of four endpoints only `GET /api/previews/{photoId}` has a handler; `GET …/gallery`, `PUT …/selection`, `POST …/receive` have none, and `saveSelection` stores without checks. `photoLimit` needs the booking's `editedPhotos` snapshot, which no branch has (only the catalogue packages in `studio.json`).
+  - GS-1022 (An, `pkg-tot-nghiep-premium`, 22/10/2026, shoot 14:00–16:00): `pay-9001` and `pay-9002` (remaining, created 18:00) `Đã thanh toán`, three jobs `Hoàn thành`, `photosChosen: true`, no preview, no saved choice. `job-GS-1022-edit` therefore answers `{ photoIds: [], savedAt: null, locked: true }`, asserted by `staff-jobs.test.mjs` but ruled out by `gallery.md` (a locked choice is never empty).
+  - In `figma-make/anh-gemini/`, the faceless preview originals not used for GS-1020 are `xem-truoc-13` to `-16`; `linh-*` show Linh's face. No licence or terms record exists for the folder.
+- **Changed:** `AI-LOG.md` (this entry), uncommitted. Nothing else.
+- **Rejected:** nothing yet; Hằng has not reviewed the plan.
+- **Went wrong → caught by → told it:** the first contract-check run on the exported trees had no `FRONTEND.md`, so every `{{token:…}}` example failed → the tool's "no demo accounts" line → the assistant added `FRONTEND.md` and `BACKEND.md` to the export and reran.
+- **Checks (by the assistant):** `git archive` of `origin/main` and `70020e9` into the scratchpad (no worktree), a mock started on each: `origin/main` contract-check 58/58, `node --test mock/test/*.test.mjs` 7/7; `70020e9` contract-check 114/127 (the 12 `gallery.md` examples of the missing handlers and `staff-jobs.md:659`, which needs the GS-1020 choice those examples save), tests 58/58. After this entry: `npm run check`, `git diff --check`.
+- **Not checked:** HTTP by hand on the store, previews or staff routes; a restart; CI of any `hang/*` branch; whether PR #16 will be merged as it is. The Issue #24 reply was drafted for Hằng, not sent.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
