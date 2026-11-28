@@ -1029,6 +1029,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong / caught by / correction:** An immediate padding read after clicking navigation still sampled the outgoing S2. Repeated after S1 mounted and verified zero at all six viewport/text combinations.
 - **Pending:** Review the integrated head, including the A1 Admin link, both Superadmin links in StudioHeader, and the two S1 reflow cases. This review is a local draft.
 
+### 2026-11-29 — Yến — Publish the full Superadmin review
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (GPT-6).
+- **Request:** See “Publish the full review on PR #22” in brief.md (e14751c). The prompt was recovered from the implementation session after publication.
+- **Changed:** [Submitted review](https://github.com/NhatVy177/grad-studio/pull/22#pullrequestreview-6100195395) at 8b5dc8b. The GitHub review records both S1 findings and the proposed integration order. The local draft above describes the earlier stage.
+- **Rejected:** No changes to either feature PR. The temporary review branch and worktree were removed after saving the records.
+- **Checks:** Read the submitted body back through the GitHub API, matched it to the draft and confirmed CHANGES_REQUESTED. The browser results belong to the reviewed head and are recorded in the preceding entry. The integrated head remains pending.
+- **Archive:** The original local PR #20 commits (1d77158, 99e9778, b1444bd, db4168e) and PR #22 commits (c09b768, ee7424a) were recovered into PA#3 as separate documentation commits based on main. The recovery updated brief references to the corresponding published commits.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
