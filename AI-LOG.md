@@ -1000,3 +1000,13 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
+
+### 2026-11-29 — Yến — Sample payment expiry for issue #15
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol).
+- **Request:** See the same-day issue #15 prompt in brief.md, commit e627fc7.
+- **Changed:** Based on latest origin/main a463ecb after PR #14 merged. Contracts 4158ee3 and 87aea52 precede mock 034b23c. Both GS-1022 examples include expiresAt. All four studio payments have a +07:00 deadline 15 minutes after creation. GS-1021 retains fixtureDeadlines with 15 minutes after startup; initialization resets both timestamps. Regression 3773b7a and the following exact-boundary test commit verify JSON and runtime expiry, live locks, and release at expiry. Only payment fields and the fixture duration changed in studio.json. PR draft closes #15.
+- **Rejected:** Removing fixtureDeadlines or keeping the historical expiry at runtime would make GS-1021 immediately expired and lose the live-lock demo. Retained the fixture mechanism. No changes from the unmerged PR #16 were copied into this branch.
+- **Went wrong → caught by → corrected:** A Python script piped through PowerShell failed to match Unicode strings in the first contract edit; git diff caught the missing fields and they were added in 87aea52 before mock edits. A subsequent PowerShell string parse failed without writing files. Prettier caught formatting after script edits; formatted the affected files and reran check before committing.
+- **Checks:** npm test passed 7/7 twice (5 Admin, 2 payments), including the exact expiresAt boundary using the test clock. Both Admin writes return 409 INVALID_STATUS while live; schedule and cancel succeed at expiry, with status failed and settledAt equal to expiresAt. Default and strict contract-check each passed 58/58 against separate fresh mocks. npm run check passed before each commit. Simulated merge with PR #16 at a7d9df7 auto-merges studio.json and bookings-admin.mjs; contract, Admin tests and brief have conflicts (this log may also need reconciliation when merging).
+- **Not checked yet:** The combined runtime with unmerged #16. No human acceptance or published PR for this task yet.
