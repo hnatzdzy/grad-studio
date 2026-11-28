@@ -149,6 +149,8 @@ Who may call it: `staff`, the assignee of the job, and the job must be the booki
 
 Request: `multipart/form-data` with exactly one part, a file in the field `photo`. The part's file name and declared content type are ignored; the server decides the type from the first bytes of the file and stores it under a name it generates (S5).
 
+The `photo` part must carry a `filename` parameter in its `Content-Disposition` header; this endpoint refuses a `photo` part without one with `400` (*Hằng's decision*, decided on 28/11/2026 after the mock implemented it). This is this endpoint's own rule, not a requirement of RFC 7578: there, § 4.2 says a file part SHOULD carry a `filename` and that it is not mandatory when the name is unavailable, meaningless or private. Requiring the parameter is not the same as using its value: the value is never read, may be anything, is not checked for an extension or for being empty, and never becomes a stored name, a path or displayed text. `filename*` does not replace `filename` (RFC 7578 § 4.2 says it must not be used).
+
 | Limit | Value |
 | --- | --- |
 | Type | JPEG (file starts with `FF D8 FF`) or PNG (starts with `89 50 4E 47 0D 0A 1A 0A`) |
@@ -168,13 +170,13 @@ Checked in this order:
 | 5 | 409 | `INVALID_STATUS` | The booking is not `Đã đặt lịch` (cancelled or completed) | `Chỉ đăng ảnh xem trước khi booking đang ở trạng thái Đã đặt lịch.` |
 | 6 | 409 | `INVALID_STATUS` | The remaining (70%) is `Đã thanh toán` | `Khách đã trả đủ 70%, không thêm ảnh xem trước được nữa.` |
 | 7 | 413 | `FILE_TOO_LARGE` | The `photo` file is larger than 2 097 152 bytes. `details`: `{ "field": "photo", "maxBytes": 2097152 }` | `Ảnh tối đa 2 MB.` |
-| 8 | 400 | `VALIDATION_FAILED` | Not `multipart/form-data`; no `photo` part; an empty file; more than one file; another field; or the first bytes are neither JPEG nor PNG. `details.fields` as below | `Dữ liệu chưa hợp lệ.` |
+| 8 | 400 | `VALIDATION_FAILED` | Not `multipart/form-data`; no `photo` part; a `photo` part without a `filename` parameter; an empty file; more than one file; another field; or the first bytes are neither JPEG nor PNG. `details.fields` as below | `Dữ liệu chưa hợp lệ.` |
 
 Field messages:
 
 | Field | Case | Message |
 | --- | --- | --- |
-| `photo` | missing, empty, or the request is not `multipart/form-data` | `Chọn một ảnh JPEG hoặc PNG.` |
+| `photo` | missing, without a `filename` parameter, empty, or the request is not `multipart/form-data` | `Chọn một ảnh JPEG hoặc PNG.` |
 | `photo` | more than one file | `Mỗi lần chỉ đăng một ảnh.` |
 | `photo` | first bytes are neither JPEG nor PNG | `Ảnh phải là JPEG hoặc PNG.` |
 | any other field | not in the contract | `Trường này không được hỗ trợ.` |
@@ -681,7 +683,7 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 | PO 2, 3, 11, 26, 28, 29 | Job statuses, cancelled jobs, the 70% lock, the edit start condition, the final link lock |
 | Vy *(confirmed by Vy)* | The job ID format; the shoot lock while a remaining payment is pending, over all remaining payments, and when it ends; uploads during a pending payment |
 | Yến *(handed over, `5527f13`)* | The `jobId` field, set by `assignJobs` for seeded and newly confirmed bookings |
-| Hằng *(Hằng's decision, 27/11/2026)* | Preview access by assignment, the same after cancellation or completion, `404` for staff who may not read; the editor sees the saved choice and `selectedPhotos` before the lock, from the one choice record of `gallery.md`; a same-status request answers `200` after every permission, validation and whole-job lock; `403` for an upload to a non-shoot job; server-made `photoId` and `alt` |
+| Hằng *(Hằng's decision, 27/11/2026)* | Preview access by assignment, the same after cancellation or completion, `404` for staff who may not read; the editor sees the saved choice and `selectedPhotos` before the lock, from the one choice record of `gallery.md`; a same-status request answers `200` after every permission, validation and whole-job lock; `403` for an upload to a non-shoot job; server-made `photoId` and `alt`. On 28/11/2026, after the mock implemented it: the upload's `photo` part must have a `filename` parameter, whose value is ignored (an endpoint rule, not an RFC 7578 requirement) |
 
 Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
@@ -692,3 +694,4 @@ Still to implement, none of it done by this contract: the four staff handlers an
 - 2026-11-27: Vy's confirmation of the shoot lock with several remaining payments (passed on by Hằng): rule 7 holds while at least one remaining payment is pending within its deadline, a failed one does not unlock while another is live, an expired one follows `payments.md`, a paid one hands over to rule 6; new table *The shoot lock and remaining payments* with `readOnly`, `notice` and `allowedStatuses`. Uploads stay allowed while a remaining payment is pending and stop once one is paid. Open decisions 1 and 2 removed. The `GET /api/staff/jobs/{jobId}` row and its success line now name `previews`, `selection` and `selectedPhotos` as in *The job object*. Test plan extended to several remaining payments. Endpoints, fields and examples unchanged. No mock handler or front-end code calls them yet.
 - 2026-11-27: *The shoot lock and remaining payments* now says it only decides the payment locks (rules 6 and 7) after rules 1 to 5 have passed; a job of a cancelled booking stays locked by rule 5 (`readOnly` `true`) also when its remaining payments failed or expired. Rules, endpoints and examples unchanged.
 - 2026-11-27: final review after the GS-1020 and job ID merges (`0ca5392`, `5527f13`). *Job IDs* describes Yến's handed-over `jobId` from `assignJobs` for seeded and newly confirmed bookings, stable across schedule changes and cancellation; its origin is now *existing*. Preview access, what the editor sees before the lock, the same-status `200`, `403` for a non-shoot upload and server-made `photoId`/`alt` are marked *(Hằng's decision)*; *Open decisions* became *Decisions and what is still to implement*. *Order and data* adds GS-1020 and the choice saved by `gallery.md`; Tuấn's list example now starts with GS-1020's shoot, as the sort puts it before GS-1022's; one example added, GS-1020's edit job showing that saved choice. GS-1024's examples unchanged. No mock handler or front-end code calls them yet.
+- 2026-11-28: the upload's `photo` part must carry a `filename` parameter; without one the endpoint answers `400` with `photo` `Chọn một ảnh JPEG hoặc PNG.`. Hằng decided this after the mock had started refusing such a part (`a55ee90`), to keep that behaviour; earlier versions of this file did not say it. It is this endpoint's rule, not an RFC 7578 requirement (§ 4.2 makes `filename` a SHOULD). The value is still ignored; no check of an empty name, of an extension or of `filename*` is added. Request description, row 8, the field message table and *Decisions* updated; schema, messages, other rules and examples unchanged. No front-end code calls the endpoint yet.
