@@ -188,7 +188,9 @@ In the export `matter-js` does the whole physics: a world with gravity `y: 1.1`;
 | A. Add `matter-js` 0.20.0, as the export does | Team approval (`AGENTS.md` §2), then its own commit: `client/package.json` and `client/package-lock.json`, a line in `FRONTEND.md` *Libraries* and in `AI-LOG.md`. MIT licence; no dependencies; the npm package is 926 734 bytes unpacked over 38 files (npm registry, `npm view matter-js@0.20.0`). Its size in our built bundle is not measured. It ships as one UMD build, so the whole engine is bundled. The import can be lazy (`import('matter-js')` when the section comes into view) so it does not slow the first paint | Same physics as the export, by construction |
 | B. Write the physics in the repository | No dependency. About the same parts by hand: integration, rotated-rectangle collision (separating axis) with impulse, friction and resting contacts, pointer dragging | Possible, but stacking 18 rotated boxes without jitter is the hard part of a physics engine; more code to test, and the result may not match the export |
 
-The block is kept with its drag, fall and collisions in both cases; until the team decides, the implementation must not replace it with a static layout.
+The block is kept with its drag, fall and collisions in both cases; the implementation must not replace it with a static layout.
+
+**Status (2026-11-28): option A approved by Hằng and prepared.** `matter-js` is in `client/package.json` as exactly `0.20.0`, and `client/package-lock.json` resolves it to `0.20.0` (MIT, no dependencies of its own, the registry's integrity hash). No component imports it yet, so the built bundle does not contain it and its size there is still not measured. Loading it only when the block comes into view, the block itself and the interaction checks belong to the implementation turn; nothing here shows that the physics works in the app.
 
 ## Layout
 
@@ -201,7 +203,11 @@ The block is kept with its drag, fall and collisions in both cases; until the te
 
 ## Font
 
-The export loads Playfair Display (also italic) and Be Vietnam Pro from Google Fonts; the app keeps its local fonts (`client/src/assets/fonts/`). The export's `<em>` headings are italic Playfair, which the app does not have, so the browser would slant the upright font. `docs/pa2/assets/fonts/PlayfairDisplay-Italic.ttf` (278 688 bytes) is a variable font, weight 400–900, name table "Playfair Display Italic", version 1.203, licensed under the SIL Open Font License 1.1; the licence text is `docs/pa2/assets/fonts/OFL.txt` and `docs/pa2/assets/README.md` names its source, google/fonts `ofl/playfairdisplay`. Proposal: copy it to `client/src/assets/fonts/` with an `@font-face` (`font-style: italic`, `font-weight: 400 900`) and a row in that folder's README, in its own commit. Be Vietnam Pro 700 (also in the export's font request) is not in the app; it is used only if a block needs it.
+The export loads Playfair Display (also italic) and Be Vietnam Pro from Google Fonts; the app keeps its local fonts (`client/src/assets/fonts/`). The export's `<em>` headings are italic Playfair, which the app does not have, so the browser would slant the upright font. `docs/pa2/assets/fonts/PlayfairDisplay-Italic.ttf` (278 688 bytes) is a variable font, weight 400–900, name table "Playfair Display Italic", version 1.203, licensed under the SIL Open Font License 1.1; the licence text is `docs/pa2/assets/fonts/OFL.txt` and `docs/pa2/assets/README.md` names its source, google/fonts `ofl/playfairdisplay`. Proposal: copy it to `client/src/assets/fonts/` with an `@font-face` (`font-style: italic`, `font-weight: 400 900`) and a row in that folder's README, in its own commit.
+
+**Status (2026-11-28): approved by Hằng and prepared.** The file was copied byte for byte to `client/src/assets/fonts/PlayfairDisplay-Italic.ttf` (same SHA-256 as the PA#2 copy), `client/src/styles/tokens.css` declares it as `Playfair Display`, `font-style: italic`, `font-weight: 400 900`, `font-display: swap` with a local URL, and `client/src/assets/fonts/README.md` lists it. How it renders in a browser has not been checked yet.
+
+Be Vietnam Pro 700 (also in the export's font request) is not in the app; it is used only if a block needs it.
 
 ## CTA
 

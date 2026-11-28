@@ -1406,6 +1406,26 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Dependency waiting for a decision:** `matter-js` 0.20.0 for `YearbookGravity` (MIT, no dependencies, 926 734 bytes unpacked per `npm view matter-js@0.20.0`; size in our bundle not measured). Not installed. Without it the block's physics has to be written by hand.
 - **Checks (this turn, by the assistant):** every exported file re-read with Pillow (`verify()` then `load()`): 90 JPEG, 0 failures. The export script refused any `xem-truoc-*` or `linh-*` key and checked that each key exists once in the export. All 90 looked at in three contact sheets in the scratchpad; `couple-mm-2`, `ky-yeu-class-3` and `grad-ceremony-1` also full size. The catalogue candidates `gallery-ky-yeu-1` and `gallery-chan-dung-3` were not looked at. Font: the name table of `docs/pa2/assets/fonts/PlayfairDisplay-Italic.ttf` read with fontTools (Playfair Display Italic 1.203, OFL 1.1, weight axis 400–900). `npm run check` passed; `git diff --check` clean (it does not see the new untracked files; the index was not touched, no `git add -N`). Not run: build, preview, any browser, W3C, `npm test`, contract-check. Reading the source and the contact sheets does not show that any effect works in the app.
 
+### 2026-11-28 — Hằng — Add the approved physics dependency and local italic font for F1
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [physics dependency and italic font request in brief.md](brief.md#2026-11-28--hằng--add-the-approved-physics-dependency-and-local-italic-font-for-f1), recorded in `80e0a42`. Hằng approved `matter-js` 0.20.0 under `AGENTS.md` §2 in that request, to keep the drag, fall and collisions of the prototype's `YearbookGravity`, and the local Playfair Display Italic. No screen code in this turn.
+- **Starting point:** `hang/f1-catalogue` at `80e0a42` (assets `3628f5d`, record `b6b47e1`), clean working tree. Node 22.20.0, npm 10.9.3; `npm ls --depth=0` in `client/` showed the five existing packages before the install.
+- **Changed (uncommitted, Hằng commits):**
+  - Dependency: `npm install matter-js@0.20.0 --save-exact --no-audit --no-fund` in `client/`. `client/package.json` gains `"matter-js": "0.20.0"` in `dependencies`; `client/package-lock.json` gains the same line in the root package and one entry `node_modules/matter-js` (version `0.20.0`, the registry tarball, integrity `sha512-iC9fYR7z…`, licence MIT). 8 lines added, none removed; no other package changed. Nothing installed at the repository root.
+  - Font: `client/src/assets/fonts/PlayfairDisplay-Italic.ttf`, copied from `docs/pa2/assets/fonts/PlayfairDisplay-Italic.ttf` (PA#2 copy unchanged). `client/src/styles/tokens.css`: one `@font-face` (`Playfair Display`, local URL, `font-style: italic`, `font-weight: 400 900`, `font-display: swap`) after the upright one; other rules unchanged. `client/src/assets/fonts/README.md`: one row with source, hash and licence.
+  - `FRONTEND.md` *Libraries*: one row for `matter-js`, saying no component uses it yet.
+  - `client/src/assets/home/README.md`: a status paragraph under the `matter-js` options and one under the font proposal, saying what was approved and done, and that nothing is integrated or checked in a browser.
+  - `AI-LOG.md`: this entry.
+- **Not changed:** screens, components, routes, `App.jsx`, `Layout.jsx`, mock, seed, contracts, workflow, photos, the export, `docs/pa2/`.
+- **Checks (this turn, by the assistant):**
+  - `npm view matter-js@0.20.0`: MIT, no `dependencies` or `peerDependencies`, repository `liabru/matter-js`. After the install `npm ls matter-js` shows `matter-js@0.20.0` alone; the installed `package.json` says 0.20.0, MIT, no dependencies; `LICENSE` is MIT (Liam Brummitt and contributors); `build/matter.min.js` is 83 476 bytes, `build/matter.js` 374 389 bytes. A separate `node -e` run from `client/` created an engine with gravity 1.1, a 150 × 182 box and a static floor, stepped it 300 times and the box rested at y 309.1 (on the floor, as expected). No app code was written for it.
+  - npm printed `EBADENGINE` for `react-router@8.5.3`, which wants Node ≥ 22.22.0; it was already installed and is not changed by this turn.
+  - Font: the SHA-256 of the source and the copy are the same (`a5e26dc5…1378b`). fontTools on the copy: name "Playfair Display Italic", version 1.203, OFL 1.1 in the name table, `italicAngle` −14, the italic bit set, weight axis 400–900, and the Vietnamese letters tried (`ằ ữ ệ đ Ạ ỹ Ư ơ`) are in the character map. `client/src/assets/fonts/OFL.txt` is byte-identical to `docs/pa2/assets/fonts/OFL.txt`.
+  - `npm run build` in `client/` passed. The built CSS has the italic `@font-face` with the hashed font file; no `.js` file of the build mentions `matter`, so the engine is not in the bundle and the build says nothing about its size. The build wrote `client/dist/`, which was not there before and is not tracked; it was left as it is, not staged.
+  - `npm run check` passed; `git diff --check` clean (it does not see the untracked font file; the index was not touched).
+  - Not run: a browser (font rendering, drag, physics), `vite preview`, W3C, `npm test` and contract-check (mock and contracts unchanged).
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
