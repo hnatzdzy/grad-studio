@@ -898,8 +898,9 @@ describe('upload', () => {
 
   // RFC 2046 § 5.1.1: a delimiter is CRLF "--" boundary, then transport padding (spaces or
   // tabs) and CRLF; the close delimiter is CRLF "--" boundary "--", then transport padding and
-  // either the end of the body or CRLF and an epilogue. RFC 7578 § 4.2: a file part has a
-  // `filename` parameter; a part without one is a plain field, whatever its bytes.
+  // either the end of the body or CRLF and an epilogue. The `filename` rule is this endpoint's
+  // own (staff-jobs.md, Hằng's decision): a `photo` part without the parameter is refused,
+  // whatever its bytes; RFC 7578 § 4.2 only says a file part SHOULD carry one.
   test('a photo part must be a file, and only a real delimiter ends it', async (t) => {
     const api = await startMock(t);
     const ids = async () =>

@@ -243,9 +243,10 @@ function photoFrom({ url, upload }) {
     fields.photo = CHOOSE_PHOTO;
     return { error: validationFailed(fields) };
   }
-  // A file part has a `filename` parameter (RFC 7578 § 4.2). Its value is never used: the type
-  // comes from the bytes and the name from the server. A `photo` part without one is a plain
-  // field, not a file, whatever its bytes.
+  // This endpoint's own rule (staff-jobs.md, Hằng's decision): the `photo` part must carry a
+  // `filename` parameter, or it is refused whatever its bytes. RFC 7578 § 4.2 only says a file
+  // part SHOULD have one. The value is never used: the type comes from the bytes and the name
+  // from the server; an empty value is accepted and `filename*` does not count.
   const photos = parts.filter((p) => p.name === 'photo');
   const files = photos.filter((p) => p.filename !== null);
   if (files.some((p) => p.data.length > MAX_PHOTO_BYTES)) return { error: tooLarge() };
