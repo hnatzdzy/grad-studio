@@ -1728,3 +1728,22 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy test staff, npm test đầy đủ, npm run check và git diff --check. Chạy full contract-check thường và strict-values trên hai mock mới riêng để kiểm hồi quy multipart, không chạy riêng staff với precondition thiếu. Mốc Claude ghi tại checkpoint: thường 114/127, strict 111/127; staff 28/29. Báo kết quả thật và từng thay đổi PASS/FAIL nếu có. Những lỗi gallery chưa triển khai, staff cần selection từ gallery, body nhị phân ở strict và reminders đã biết không được che bằng sửa ví dụ hoặc seed.
 >
 > Thêm entry AI-LOG riêng cho lượt sửa này, dẫn prompt, ghi đúng tool/model phiên thực tế, hai lỗi tái hiện, phạm vi sửa và kiểm tra đã chạy. Giữ entry checkpoint cũ như lịch sử; không ghi trao đổi hay hoạt động Codex, không ghi hash chưa có. Dừng đúng mock do bạn tạo theo PID/cổng. Cuối lượt báo diff, kết quả tái hiện trước/sau, test và phần chưa kiểm. Tôi tự stage/commit/push.
+
+
+### 2026-11-28 — Hằng — Clarify the upload filename policy and RFC attribution
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/customer-staff-mock`, after code `a55ee90`, tests `5e8b006` and record `b786e39`.
+
+> Làm rõ yêu cầu filename của endpoint upload sau checkpoint code a55ee90, test 5e8b006 và hồ sơ b786e39. Dùng tiếp hang/customer-staff-mock; kiểm Git và AGENTS.md trước khi sửa. Giữ thay đổi có sẵn, không chuyển nhánh, stash/reset, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Hằng chốt giữ hành vi hiện tại: endpoint POST /api/staff/jobs/{jobId}/photos yêu cầu part photo có tham số filename. Đây là quy tắc riêng của endpoint (Hằng's decision), không phải yêu cầu bắt buộc của RFC 7578. Giá trị filename vẫn bị bỏ qua; server xác định loại ảnh bằng signature và tự tạo tên/ID. Không thêm yêu cầu filename phải khác rỗng, không dùng filename* thay filename và không bổ sung kiểm tra tên/đuôi file trong lượt này.
+>
+> Đọc docs/api/staff-jobs.md, các comment liên quan trong mock/staff-jobs.mjs và mock/test/staff-jobs.test.mjs, entry AI-LOG của lượt sửa multipart. Đối chiếu nguồn chuẩn https://www.rfc-editor.org/rfc/rfc7578.html#section-4.2: filename là SHOULD và có trường hợp được bỏ qua; filename* không được dùng. Không diễn giải mọi part thiếu filename là field thường theo RFC.
+>
+> 1. Cập nhật mô tả request upload, bảng lỗi/field message và phần Design decisions của staff-jobs.md ở nơi cần thiết: part photo thiếu filename bị endpoint này từ chối 400 VALIDATION_FAILED, details.fields.photo là Chọn một ảnh JPEG hoặc PNG. Ghi rõ phân biệt yêu cầu có tham số với việc bỏ qua giá trị tên. Thêm Changes ngày thực hiện, nêu đây là quyết định được chốt sau implementation; không dựng lại lịch sử như contract đã yêu cầu điều này trước a55ee90.
+> 2. Sửa comment sai trong mock/staff-jobs.mjs và mock/test/staff-jobs.test.mjs để mô tả chính sách riêng của endpoint. Chỉ sửa comment, giữ nguyên logic handler, assertion, tên/kết quả test và parser delimiter.
+> 3. Thêm entry AI-LOG riêng cho lượt làm rõ này, đúng tool/model phiên thực tế, dẫn prompt và nguồn chuẩn. Đính chính cách diễn giải RFC trong entry multipart trước bằng ghi chú correction rõ ràng, giữ các kết quả tái hiện và kiểm tra lịch sử. Nêu việc từ chối part thiếu filename là chính sách ứng dụng đã chốt, không phải bằng chứng request vi phạm RFC. Không ghi trao đổi hoặc hoạt động Codex, không ghi hash chưa có.
+>
+> Chỉ sửa docs/api/staff-jobs.md, comment trong mock/staff-jobs.mjs và mock/test/staff-jobs.test.mjs, cùng AI-LOG.md. Giữ nguyên schema response, error shape/message, ví dụ HTTP, code thực thi, test assertions, multipart.mjs, transport/store/seed/assets, gallery/payment, client và workflow. Không mở rộng luật upload.
+>
+> Chạy npm run check và git diff --check. Rà diff để xác nhận phần code/test chỉ đổi comment và ví dụ HTTP giữ nguyên; nếu đúng thì không cần chạy lại npm test hoặc contract-check, phải ghi rõ chưa chạy lại thay vì dùng kết quả cũ làm kết quả lượt này. Cuối lượt báo diff theo file, câu dẫn RFC đã sửa và kiểm tra thực tế. Tôi tự stage/commit/push.
