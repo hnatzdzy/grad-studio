@@ -22,7 +22,10 @@ const fixtureDeadlines = new Map(
   data.studio.fixtureDeadlines.map((f) => [f.paymentId, startup + f.minutesAfterStartup * 60000]),
 );
 for (const payment of payments) {
-  if (fixtureDeadlines.has(payment.id)) payment.createdAt = vnParts(startup).iso;
+  if (fixtureDeadlines.has(payment.id)) {
+    payment.createdAt = vnParts(startup).iso;
+    payment.expiresAt = vnParts(fixtureDeadlines.get(payment.id)).iso;
+  }
 }
 const deadline = (payment) =>
   payment.expiresAt ? Date.parse(payment.expiresAt) : fixtureDeadlines.get(payment.id);

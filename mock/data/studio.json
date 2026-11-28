@@ -27,6 +27,7 @@
       "amount": 540000,
       "status": "Đã thanh toán",
       "createdAt": "2026-10-22T08:00:00+07:00",
+      "expiresAt": "2026-10-22T08:15:00+07:00",
       "settledAt": "2026-10-22T08:01:00+07:00"
     },
     {
@@ -36,6 +37,7 @@
       "amount": 1260000,
       "status": "Đã thanh toán",
       "createdAt": "2026-10-22T18:00:00+07:00",
+      "expiresAt": "2026-10-22T18:15:00+07:00",
       "settledAt": "2026-10-22T18:01:00+07:00"
     },
     {
@@ -45,6 +47,7 @@
       "amount": 540000,
       "status": "Đã thanh toán",
       "createdAt": "2026-10-23T08:00:00+07:00",
+      "expiresAt": "2026-10-23T08:15:00+07:00",
       "settledAt": "2026-10-23T08:01:00+07:00"
     },
     {
@@ -54,13 +57,14 @@
       "amount": 540000,
       "status": "Chờ thanh toán",
       "createdAt": "2026-10-21T08:00:00+07:00",
+      "expiresAt": "2026-10-21T08:15:00+07:00",
       "settledAt": null
     }
   ],
   "fixtureDeadlines": [
     {
       "paymentId": "pay-9004",
-      "minutesAfterStartup": 30
+      "minutesAfterStartup": 15
     }
   ],
   "completedJobs": ["GS-1022"]
