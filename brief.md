@@ -1698,3 +1698,33 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy test mới, npm test đầy đủ, npm run check, git diff --check. Chạy full contract-check thường và strict trên hai mock mới riêng; lấy baseline trước sửa nếu cần đối chiếu. Checkpoint hiện tại: thường 84/127, strict 80/127; customer 17/17 cả hai chế độ. Không chạy riêng staff rồi giả định precondition suite đã có. Staff ở sau gallery/payments; ví dụ detail GS-1020 trông đợi selection do gallery lưu, nên có thể còn FAIL vì PUT selection chưa triển khai. Liệt kê chính xác FAIL còn lại, phân biệt phụ thuộc chưa có với lỗi handler mới; không sửa/bỏ ví dụ, giảm assertion hoặc seed sẵn selection để làm xanh. Các resource không liên quan phải giữ kết quả; không hứa CI xanh toàn bộ.
 >
 > Dừng đúng mock do bạn tạo theo PID/cổng. AI-LOG ghi đúng tool/model phiên thực tế, thay đổi và kiểm tra thật, không ghi trao đổi Codex hoặc hash chưa có. Cuối lượt báo diff theo phần transport/store/staff/upload/bytes/test/assets, nguồn ảnh, kết quả kiểm tra, giới hạn harness, phần còn chờ Yến/Vy và module cần bàn giao. Tôi review rồi tự stage/commit/push.
+
+
+### 2026-11-28 — Hằng — Correct multipart file validation and closing delimiters
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/customer-staff-mock`, after implementation `1e3979b`, tests `8f848df` and record `acdf329`.
+
+> Sửa hai lỗi upload sau checkpoint implementation 1e3979b, test 8f848df và hồ sơ acdf329. Dùng tiếp hang/customer-staff-mock. Kiểm tra Git, AGENTS.md và prompt trước khi sửa; giữ thay đổi có sẵn, không chuyển nhánh, stash/reset, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc phần multipart/upload của docs/api/staff-jobs.md, mock/multipart.mjs, mock/staff-jobs.mjs và mock/test/staff-jobs.test.mjs. Lượt này sửa implementation theo contract hiện có, không đặt luật nghiệp vụ mới.
+>
+> Hai ca cần tái hiện trên mock riêng:
+> 1. POST /api/staff/jobs/job-GS-1020-shoot/photos bằng token Tuấn, Content-Type multipart/form-data; boundary=b. Part có Content-Disposition: form-data; name="photo", không có filename, nội dung bắt đầu FF D8 FF, closing delimiter hợp lệ. Hiện trả 201 và lưu ảnh dù đây là part thường. Phải từ chối 400 VALIDATION_FAILED với details.fields.photo theo contract. Việc bỏ qua giá trị filename/MIME để xác định loại ảnh không đồng nghĩa nhận part thường như file.
+> 2. File photo có filename và signature hợp lệ, nhưng body kết thúc bằng CRLF--b--NOT-A-DELIMITER rồi CRLF, không có dấu đóng hợp lệ. Hiện parser nhận dấu đóng và trả 201. Phải từ chối multipart sai bằng 400. Đồng thời, nếu chuỗi giống dấu đóng sai này nằm trong bytes ảnh và có closing delimiter hợp lệ phía sau, phải giữ toàn bộ bytes ảnh, không cắt tại chuỗi giả.
+>
+> Kiểm đầy đủ cú pháp delimiter thường và closing delimiter. Giữ multipart hợp lệ với boundary có/không có nháy, transport padding hợp lệ, preamble/epilogue và cách kết thúc hợp lệ; không giải quyết bằng cách từ chối mọi file chứa chuỗi giống boundary. Parser làm việc trên Buffer. Nếu cần đối chiếu cú pháp multipart, dùng nguồn chuẩn và báo quy tắc đã áp dụng.
+>
+> Giữ nguyên thứ tự auth/role, job existence, assignment, job type, booking/payment lock rồi lỗi file; signature JPEG/PNG, giới hạn file đúng 2 MiB, error shape và trạng thái theo contract. Request bị từ chối không lưu preview hoặc tiêu thụ số ID; filename và MIME không quyết định loại ảnh, không trở thành đường dẫn lưu.
+>
+> Chỉ sửa mock/multipart.mjs, mock/staff-jobs.mjs nếu cần, mock/test/staff-jobs.test.mjs và AI-LOG.md. Không sửa transport ngoài phạm vi này, store, contract, seed/assets, gallery/payment, client, workflow hoặc công cụ contract-check. Nếu phát hiện cần thay đổi ngoài phạm vi, báo bằng chứng và phần phụ thuộc trước.
+>
+> Thêm test hồi quy qua HTTP:
+> - Part photo không có filename nhưng có signature ảnh: 400, đúng lỗi photo.
+> - Multipart chỉ có closing delimiter sai: 400.
+> - File chứa chuỗi giống closing delimiter sai, sau đó có dấu đóng thật: 201; đọc lại bằng GET /api/previews/{photoId}, so byte-for-byte và Content-Length.
+> - Với mỗi request bị từ chối, so danh sách preview trước/sau; upload hợp lệ kế tiếp vẫn nhận ID liên tiếp, không có khoảng trống do lỗi.
+> - Giữ và chạy các ca hợp lệ/malformed hiện có, filename/MIME giả, giới hạn 2 MiB và thứ tự lỗi. Test mới phải bắt được lỗi trên implementation checkpoint, rồi pass với bản sửa.
+>
+> Chạy test staff, npm test đầy đủ, npm run check và git diff --check. Chạy full contract-check thường và strict-values trên hai mock mới riêng để kiểm hồi quy multipart, không chạy riêng staff với precondition thiếu. Mốc Claude ghi tại checkpoint: thường 114/127, strict 111/127; staff 28/29. Báo kết quả thật và từng thay đổi PASS/FAIL nếu có. Những lỗi gallery chưa triển khai, staff cần selection từ gallery, body nhị phân ở strict và reminders đã biết không được che bằng sửa ví dụ hoặc seed.
+>
+> Thêm entry AI-LOG riêng cho lượt sửa này, dẫn prompt, ghi đúng tool/model phiên thực tế, hai lỗi tái hiện, phạm vi sửa và kiểm tra đã chạy. Giữ entry checkpoint cũ như lịch sử; không ghi trao đổi hay hoạt động Codex, không ghi hash chưa có. Dừng đúng mock do bạn tạo theo PID/cổng. Cuối lượt báo diff, kết quả tái hiện trước/sau, test và phần chưa kiểm. Tôi tự stage/commit/push.
