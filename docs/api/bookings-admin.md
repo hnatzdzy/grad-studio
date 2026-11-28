@@ -17,7 +17,7 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
 
-The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the provisional catalogue ID `pkg-tot-nghiep-premium` until Hằng confirms the ID and class-package pricing.
+The planned customer booking contract uses this same booking object for list and detail. Every payment includes `expiresAt`, equal to `createdAt` plus 15 minutes in the +07:00 timezone, as in `payments.md`. For the Premium example both contracts use the provisional catalogue ID `pkg-tot-nghiep-premium` until Hằng confirms the ID and class-package pricing.
 
 A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
 
@@ -188,8 +188,8 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "booking": { "code": "GS-1022", "status": "Đã đặt lịch", "payments": [
-  {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","settledAt":"…"},
-  {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","settledAt":"…"}
+  {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"},
+  {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"}
 ], "finalFileUrl": null, … } }
 ```
 
