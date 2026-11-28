@@ -60,6 +60,7 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
 | React 19 + Vite | Required by the rubric |
 | React Router | Routing with `BrowserRouter`; required by the rubric |
 | Plain CSS with custom properties | No CSS framework: the team kept the PA#2 tokens and breakpoints |
+| matter-js 0.20.0 (MIT) | 2D physics for the F1 home block *Cả lớp, một khung hình* (`YearbookGravity` in the prototype): falling, colliding and dragged polaroids. Approved by Hằng on 2026-11-28 under `AGENTS.md` §2 and added on its own. No component uses it yet |
 
 ## 7. Not done
 
