@@ -45,3 +45,12 @@ Same capture method and the same 29 page states as the P13c run above (the assis
 removed from the captures).
 Output: {"messages":[]}
 Exit: 0
+
+2026-11-28 — Hero text after F3 (tracking, leading and block width of the heading, the export's lead sentence), on hang/f3-customer-chat
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+Rendered HTML of / signed out at 360, 768, 1280 and 1520 px, captured the same way as above (Chrome 158
+through Playwright-core 1.65.1 on vite preview of client/dist + a mock started for the check, reduced
+motion, after scrolling through the page). Checked together with the 35 F3 documents of
+checks/validator-f3.txt (39 documents in one run).
+Output: {"messages":[]}
+Exit: 0

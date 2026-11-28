@@ -21,3 +21,10 @@ inputMode was removed (type="number" already asks for a number keypad), the clie
 captured and checked again.
 Output: {"messages":[]}
 Exit: 0
+
+2026-11-28 — F3 late answers (versioned thread updates, answers tied to the view and session they were sent from)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+The same 35 documents as above captured again from the new build (same states, widths and method),
+checked together with 4 renderings of / (checks/validator-f1.txt). 39 documents.
+Output: {"messages":[]}
+Exit: 0
