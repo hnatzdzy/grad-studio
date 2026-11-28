@@ -11,3 +11,17 @@ title that only exists while it is open. Fixed in FacesGrid.jsx (the attribute i
 picture is open), then everything was captured and checked again.
 Output: {"messages":[]}
 Exit: 0
+
+2026-11-28 — F1 correction (public header/footer, hero pause, FacesGrid, useApi, ScrollManager)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front) captured from Chrome
+(Playwright) on vite preview + mock, reduced motion, after scrolling through each page:
+- /, /goi, /goi/pkg-tot-nghiep-premium, /goi/pkg-khong-co (404) at 360, 768 and 1280 px;
+- at 1280 px: / scrolled past 40 px (cream header), / with the focused hero pause button, / with the
+  FacesGrid dialog open, / and /goi signed in as Linh, the three routes in mock slow, error and empty
+  (through the mock's ?mode=);
+- at 360 px: /goi with the menu drawer open, / signed in with the drawer open.
+28 documents. The first run also flagged the axe-core script that the assistant's audit script had
+injected before capturing (not app markup); it was removed from the captures and the checker run again.
+Output: {"messages":[]}
+Exit: 0

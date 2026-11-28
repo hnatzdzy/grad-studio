@@ -20,7 +20,7 @@ Not taken, on purpose:
 
 ## How to use them (rules for the implementation)
 
-- The pages that show AI people keep the export's notes next to them: *Thư viện ảnh* says `Ảnh minh họa cho từng loại buổi chụp, tạo bằng AI, không phải ảnh khách thật.`; *Những gương mặt* says `Ảnh minh họa. Chân dung trong mục này do AI tạo, không phải khách thật của studio.` and each portrait's caption is `Ảnh minh họa, tạo bằng AI`.
+- The pages that show AI people keep the export's notes next to them: *Thư viện ảnh* says `Ảnh minh họa cho từng loại buổi chụp, tạo bằng AI, không phải ảnh khách thật.`; the FacesGrid section (since the 2026-11-28 correction titled *Ảnh minh họa* / *Những khung hình minh họa phong cách GradStudio*, no longer *Khách đã ghé* / *Những gương mặt đã ghé GradStudio*, so it does not present the AI people as visitors) says `Chân dung và đồ vật trong lưới do AI tạo để minh họa phong cách chụp, không phải khách của studio. Ô chữ viết tắt là người đã gửi đánh giá ở mục Khách hàng nói gì, không kèm ảnh.` and each portrait's caption is `Ảnh minh họa, tạo bằng AI`.
 - An AI portrait never carries a reviewer's name and is never an avatar of a review. Reviews come from `GET /api/catalogue` (`reviews[]`) and show the author's initials.
 - Each `<img>` takes the alt from the last column of the table; the alt can be shortened but must still describe the photo.
 
@@ -233,13 +233,12 @@ Be Vietnam Pro 700 (also in the export's font request) is not in the app; it is 
 
 ## F1 implementation (2026-11-28)
 
-Done in `client/src/pages/public/` (`PublicHome.jsx`, `PackagesPage.jsx`, `PackageDetailPage.jsx`), `client/src/components/catalogue/` (one file per export block, `catalogue.css` scoped under `.f1`), `client/src/hooks/` (`useInView`, `useReducedMotion`) and `client/src/api/catalogue.js`. Shared code touched: `App.jsx` (a second layout route `<Layout wide />` for `/`, `/goi`, `/goi/:packageId`; one `ScrollManager`), `Layout.jsx` (`wide` prop; `Gói chụp` for guests and customers), `api/useApi.js` (state tagged with its loader: a new `packageId` shows loading at once and a late answer of the old one is dropped), `AsyncView.jsx` (optional `loadingView`, for the skeletons). Other screens keep their markup and behaviour.
+Done in `client/src/pages/public/` (`PublicHome.jsx`, `PackagesPage.jsx`, `PackageDetailPage.jsx`), `client/src/components/catalogue/` (one file per export block, `catalogue.css` scoped under `.f1`), `client/src/hooks/` (`useInView`, `useReducedMotion`) and `client/src/api/catalogue.js`. Shared code touched: `App.jsx` (a second layout route for `/`, `/goi`, `/goi/:packageId`, since the correction below `<PublicLayout />`; one `ScrollManager`), `Layout.jsx` (`Gói chụp` for guests and customers; its `wide` prop was removed in the correction), `api/useApi.js` (state tagged with its loader: a new `packageId` shows loading at once; since the correction only the latest request may write the state), `AsyncView.jsx` (optional `loadingView`, for the skeletons). Other screens keep their markup and behaviour.
 
 Differences from the export, and why:
 
 | Export | Here | Why |
 | --- | --- | --- |
-| Header transparent over the hero on `/` | The app's header, unchanged except `Gói chụp` | Shared header; only the minimum Layout change was approved |
 | Service badge `Phổ biến`, package badges, per-package cover `object-position` | Not shown; one cover position for all | Not in the API; would be hard-coded package data |
 | K2 card highlights | Duration, edited photos and, for per-person packages, the headcount range | `GET /api/catalogue` has no highlights; K2 sends one request |
 | K3 `Gói khác cùng nhóm` | Not shown | The detail answer does not list other packages, and each service has one package now |
@@ -251,8 +250,31 @@ Differences from the export, and why:
 | Testimonials: a hidden and a visible `h2` | One `h2` | One heading per section |
 | Breakpoints `md`/`lg`/`xl` (768/1024/1280) | 48rem and 80rem only | `AGENTS.md` §5; between 768 and 1279 px some grids have 2 columns where the export has 3 |
 | Polaroids 150 × 182 at every width | Scaled down to 60 % on narrow boxes | 18 full-size cards are three times the area of the 360 px box |
-| Added | Pause/play for the hero and the gallery autoplay, the slides also wait while a dot has focus; gallery slices are buttons with arrow keys, `Ảnh trước`/`Ảnh sau`; FacesGrid roving focus with the same magnify, modal `<dialog>`; polaroids pick up with Enter or Space, move with arrows; touch: hold 180 ms or a sideways swipe drags, a quick vertical swipe scrolls | Keyboard, touch and WCAG 2.2.2 equivalents; default motion unchanged |
+| Added | Pause/play for the gallery autoplay; the hero slides wait while its dots group has focus and have a pause/play button drawn only while focused (see the correction below); gallery slices are buttons with arrow keys, `Ảnh trước`/`Ảnh sau`; FacesGrid roving focus with the same magnify, modal `<dialog>`; polaroids pick up with Enter or Space, move with arrows; touch: hold 180 ms or a sideways swipe drags, a quick vertical swipe scrolls | Keyboard, touch and WCAG 2.2.2 equivalents; default motion unchanged |
 
 Reduced motion: no hero autoplay, zoom or parallax, no gallery autoplay, headings and blocks shown at once, polaroids resting in rows that move only while dragged; all controls stay.
 
 Checked by the assistant in Chrome (Playwright, vite preview + mock, every non-localhost request blocked, none made): the routes opened directly at 360/768/1280 with no horizontal scroll and one `h1` each; interactions with a mouse and the keyboard at 1280; emulated touch at 360 (Chrome device emulation, not a real phone); reduced motion; mock `slow`, `error`, `empty` and `Thử lại`; axe-core; W3C (`checks/validator-f1.txt`); screenshots in `screenshots/`. Not checked: a real phone or tablet, Safari or Firefox, a screen reader, the exact timing and look side by side with the export.
+
+## F1 correction (2026-11-28, after Hằng's visual review)
+
+- **Public header and footer.** `/`, `/goi` and `/goi/:packageId` now use `client/src/components/public/PublicLayout.jsx` with `PublicHeader.jsx`, `PublicFooter.jsx`, `Logo.jsx` and `public.css`, after the export's `Header.tsx`, `Footer.tsx` and `CustomerLayout.tsx`. Sign-in, the role homes, Admin and the not-found screen keep `Layout.jsx`.
+  - Header: logo `Grad` + italic `Studio` (Playfair Display), `Dịch vụ` and `Gói chụp` in the middle, the account on the right, the current page underlined (gold over the hero, brand brown on cream), never a filled pill. On `/` it is fixed over the hero, transparent until the page has scrolled more than 40 px, then cream with a rule; on `/goi` and `/goi/:id` it is sticky on cream. Under 48rem the links move into a drawer: a modal `<dialog>` (Escape, `Đóng menu`, a click on the backdrop and every navigation close it; focus returns to `Mở menu`).
+  - Footer: on `--sand` (the export's `bg-beige`), logo and the studio line, `Dịch vụ` (the service names of `GET /api/catalogue`), `Tài khoản`, `Liên hệ`, then `© <year> GradStudio` under a rule; one column, two from 48rem, the export's `1.5fr 1fr 1fr 1.3fr` from 80rem.
+  - Data: `PublicLayout` loads `GET /api/catalogue` once; K1 and K2 read the same state through `useCatalogue()`, so the footer adds no request there and moving between the three pages sends none. K3 still loads its package and, opened directly, also the catalogue for the footer (two different things). The footer shows `Đang tải dịch vụ…`, `Chưa tải được danh sách dịch vụ.` or `Studio chưa mở dịch vụ nào.` in the other states; on K3 its error has no Thử lại of its own.
+
+| Export | Here | Why |
+| --- | --- | --- |
+| `Đăng ký` (header, drawer) | Not shown | No register route (F2 has demo accounts only); no fake link |
+| `Tin nhắn`, `Lịch chụp của tôi`, bell `Thông báo` for a signed-in user; footer `Lịch chụp của tôi` | The role's home with its own label (`Trang của tôi` for a customer, `Trang quản trị`, `Việc của tôi`, `Quản trị hệ thống`) in the nav, the avatar chip and the footer | Those routes do not exist yet |
+| Chip opens `/ho-so` | Chip opens the role's home; its name is `<role home label>, <given name>` | No profile route |
+| `Đăng xuất` link to `/dang-nhap?state=da-dang-xuat` | A button: signs out with the app's auth, then `/dang-nhap` | Same behaviour as `Layout.jsx`; the login page has no signed-out notice |
+| Desktop navigation from `lg` (1024 px) | From 48rem (768 px) | `AGENTS.md` §5 allows 48rem and 80rem only; at 768 px the two links and the account fit in one row |
+| Drawer with `document.body.style.overflow = 'hidden'` | Native modal `<dialog>` (background inert, focus kept inside) | Focus handling without locking `body` |
+| Studio line with an em dash | A comma | `AGENTS.md` §5 separators rule |
+| Studio line, address, phone, hours | The prototype's demo text (`data/customer/gradstudio.ts`, `STUDIO`), written in `PublicFooter.jsx` | No studio endpoint in `docs/api/`; nothing invented |
+| Footer text and nav links 14 px (`text-small`) | Kept at 14 px | As in the export and in the other F1 notes; `AGENTS.md` asks 16 px for body text, so this is a known difference for Hằng to accept or change |
+
+- **Hero pause.** The floating `Dừng`/`Phát` pill F1 had added is removed (Hằng's decision, 2026-11-28). Slides, dots and progress, cross-fade, zoom and parallax are unchanged and autoplay stays on by default. What is left: the slides wait while anything in the dots group has focus, and the group's first Tab stop is a `Dừng trình chiếu ảnh` / `Phát trình chiếu ảnh` button clipped like a visually hidden element until it has focus, then drawn above the dots; once pressed, the slides stay paused after focus leaves. It is never `aria-hidden`. Limit: a mouse or touch user without a keyboard has no way to pause the hero, so WCAG 2.2.2 is met only for keyboard users; under reduced motion the hero does not autoplay at all.
+- **FacesGrid.** The initials tiles keep full opacity in every state (only photo tiles fade to 0.6 at rest), with the rest filter `grayscale(1) sepia(0.3)`, scale, push and dialog unchanged. Computed contrast of the five tone pairs under the rest filter: 6.78, 11.94, 6.19, 6.92 and 5.51 (before: 3.95, 5.24, 3.78, 4.02, 3.51 at opacity 0.6 over `--ink`). The section heading changed as described in *Notes* above.
+- **Anchors.** `.pub-main [id]` has `scroll-margin-top` of the header height plus `--space-4`, so `/#dich-vu` and `/goi#<serviceId>` stop below the sticky or fixed header; the three old per-section values in `catalogue.css` were removed.
