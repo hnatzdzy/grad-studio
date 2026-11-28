@@ -895,6 +895,86 @@ describe('upload', () => {
       [13, 14, 15, 16, 17, 18].map((n) => `ph-GS-1020-0${n}`),
     );
   });
+
+  // RFC 2046 § 5.1.1: a delimiter is CRLF "--" boundary, then transport padding (spaces or
+  // tabs) and CRLF; the close delimiter is CRLF "--" boundary "--", then transport padding and
+  // either the end of the body or CRLF and an epilogue. RFC 7578 § 4.2: a file part has a
+  // `filename` parameter; a part without one is a plain field, whatever its bytes.
+  test('a photo part must be a file, and only a real delimiter ends it', async (t) => {
+    const api = await startMock(t);
+    const ids = async () =>
+      (await api.job('job-GS-1020-shoot')).previews.photos.map((p) => p.photoId);
+    const send = (raw) =>
+      api.send('POST', '/staff/jobs/job-GS-1020-shoot/photos', {
+        raw,
+        type: 'multipart/form-data; boundary=b',
+      });
+    const jpeg = SEED_JPEG('005');
+    const file = (data = jpeg) => [{ name: 'photo', filename: 'a.jpg', type: 'image/jpeg', data }];
+    const head = (extra) =>
+      Buffer.from(`--b\r\nContent-Disposition: form-data; name="photo"${extra}\r\n\r\n`);
+    const fakeClose = '\r\n--b--NOT-A-DELIMITER\r\n';
+    let expected = [...SEED_IDS];
+    let next = 13;
+
+    const refused = [
+      ['no filename, JPEG bytes', multipart('b', [{ name: 'photo', data: jpeg }])],
+      [
+        'only a broken close',
+        Buffer.concat([head('; filename="a.jpg"'), jpeg, Buffer.from(fakeClose)]),
+      ],
+      [
+        'close followed by other bytes',
+        Buffer.concat([multipart('b', file(), { close: false }), Buffer.from('--b--x')]),
+      ],
+      [
+        'close, padding, then other bytes',
+        Buffer.concat([multipart('b', file(), { close: false }), Buffer.from('--b-- \tx\r\n')]),
+      ],
+      [
+        'delimiter followed by other bytes',
+        Buffer.concat([Buffer.from('--bx\r\n'), multipart('b', file()).subarray(5)]),
+      ],
+      ['a close before any part', Buffer.from('--b--\r\n')],
+    ];
+    for (const [label, raw] of refused) {
+      const answer = await send(raw);
+      assert.equal(answer.status, 400, `${label}: ${answer.bytes.toString().slice(0, 200)}`);
+      assert.deepEqual(errorOf(answer).details.fields, { photo: CHOOSE }, label);
+      assert.deepEqual(await ids(), expected, `${label} changed the previews`);
+    }
+
+    // Valid endings and padding are kept, and a fake close inside the file stays file content.
+    const insideFake = Buffer.concat([
+      jpeg.subarray(0, 100),
+      Buffer.from(fakeClose),
+      jpeg.subarray(100),
+    ]);
+    const accepted = [
+      ['fake close inside the file', multipart('b', file(insideFake)), insideFake],
+      ['close at the very end, no CRLF', multipart('b', file()).subarray(0, -2), jpeg],
+      [
+        'padding after the delimiter and the close, then an epilogue',
+        Buffer.concat([
+          Buffer.from('preamble\r\n--b \t\r\n'),
+          multipart('b', file()).subarray(5, -2 - 5),
+          Buffer.from('--b-- \t\r\nepilogue'),
+        ]),
+        jpeg,
+      ],
+    ];
+    for (const [label, raw, bytes] of accepted) {
+      const answer = await send(raw);
+      assert.equal(answer.status, 201, `${label}: ${answer.bytes.toString().slice(0, 200)}`);
+      const photoId = `ph-GS-1020-0${next++}`;
+      assert.equal(answer.json.photo.photoId, photoId, `${label}: an ID was skipped`);
+      expected = [...expected, photoId];
+      const read = await api.photo(photoId, 'u-tuan');
+      assert.ok(read.bytes.equals(bytes), `${label}: bytes differ`);
+      assert.equal(read.headers.get('content-length'), String(bytes.length), label);
+    }
+    assert.deepEqual(await ids(), expected);
+  });
 });
 
 describe('preview bytes: who may read', () => {
