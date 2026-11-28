@@ -1649,3 +1649,52 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check và git diff --check. Vì chỉ sửa diễn giải, nếu không đổi ví dụ thì không cần chạy lại contract-check; ghi rõ phần đã kiểm và chưa chạy.
 >
 > Thêm entry AI-LOG cho công việc thực tế, dẫn prompt và ghi đúng tool/model phiên này. Báo diff cùng kết quả kiểm tra. Tôi tự stage/commit/push.
+
+
+### 2026-11-28 — Hằng — Implement staff jobs and private preview uploads for WG-13
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/customer-staff-mock`, after catalogue `3ab75ff` and record `ad7a72f`.
+
+> Triển khai mock staff/upload và dữ liệu ảnh dùng chung cho WG-13 trên hang/customer-staff-mock, sau checkpoint catalogue 3ab75ff và hồ sơ ad7a72f. Chưa triển khai ba endpoint gallery đọc gallery, lưu selection và nhận ảnh; chưa làm màn React.
+>
+> Kiểm tra branch, HEAD, working tree và AGENTS.md trước khi sửa. Giữ thay đổi có sẵn; không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc toàn bộ staff-jobs.md và gallery.md, API README, bookings-admin.md, payments.md, PO liên quan, mock/server.mjs, schedule.mjs, bookings-admin.mjs, payment-rules.mjs, seed và test hiện có. Phân biệt contract đã chốt với code thực tế. Xác nhận mới ghi trong contract ưu tiên hơn đoạn PO cũ còn chờ đồng bộ; không tự sửa tài liệu đồng đội.
+>
+> Phạm vi endpoint:
+> - GET /api/staff/jobs
+> - GET /api/staff/jobs/{jobId}
+> - PATCH /api/staff/jobs/{jobId}
+> - POST /api/staff/jobs/{jobId}/photos
+> - GET /api/previews/{photoId} theo contract gallery, để ảnh upload đọc lại được.
+>
+> 1. Staff dùng chính booking.jobs, assignments, users/resources và payments hiện có. Không tạo bản sao jobs/booking/payment; không thay assignJobs, jobId, pricing hoặc snapshot Admin. List chỉ việc của caller, đúng thứ tự; detail đủ trường, không lộ contact hoặc payment. Tính readOnly/notice/allowedStatuses từ cùng luật dùng cho PATCH, không lưu cờ quyết định riêng. Giữ nguyên booking status khi đổi job status.
+>
+> 2. Thực thi đúng thứ tự lỗi trong contract: auth/role, validation, existence, assignment và các khóa nghiệp vụ. Booking hủy ưu tiên hơn khóa payment; makeup/shoot khóa khi remaining thành công; chỉ shoot Hoàn thành bị khóa chuyển ngược khi còn bất kỳ remaining pending chưa hết hạn. Dùng expiresAt thực tế, thông báo lấy hạn muộn nhất; một payment thất bại không mở khóa nếu còn khoản khác live. No-op vẫn bị chặn bởi khóa toàn việc; pending chỉ chặn thay đổi, no-op hợp lệ trả 200. Edit chỉ sang Đang làm/Hoàn thành khi có selection thực sự đã lưu và remaining thành công; finalFileUrl khóa edit. Không suy ra savedAt/photoIds từ boolean photosChosen.
+>
+> 3. Tạo module dữ liệu preview/selection dùng chung để staff đọc và gallery sau này sử dụng, không hai kho riêng. Preview có metadata và bytes; selection giữ photoIds theo thứ tự cùng savedAt, locked suy ra từ payment chung. Booking chưa có bản lưu dùng photoIds [] và savedAt null; không tự tạo lựa chọn cho GS-1022 chỉ vì seed photosChosen=true. Nếu thiếu dữ liệu lịch sử gây bất nhất, báo rõ giới hạn, không bịa ID hoặc timestamp để khớp test. Không thêm API nội bộ/debug để seed hoặc đổi selection. Chỉ harness test riêng được dựng selection/payment/trạng thái chưa có đường HTTP, ghi rõ đó chưa phải luồng khách lưu ảnh và thanh toán tích hợp.
+>
+> 4. Bổ sung 12 preview thật cho GS-1020, ID ph-GS-1020-001 tới ph-GS-1020-012, selection chưa lưu. Dùng JPEG/PNG có sẵn, có nguồn/quyền sử dụng rõ trong workspace; kiểm ảnh đọc được, chạy offline và ghi nguồn khi tái sử dụng. Không dùng file chỉ có signature làm ảnh demo. Nếu không tìm được nguồn phù hợp thì báo thiếu asset, không tự tải nguồn ngoài không rõ quyền. Metadata/asset seed mới đặt trong cấu trúc mock hiện có; không sửa seed booking/conversation/payment/studio/users của đồng đội. Upload mới chỉ lưu RAM, restart trở về seed; không public hóa ảnh trong đường static catalogue. ID/alt do server tạo, không dùng filename client làm đường dẫn hoặc metadata hiển thị. selectedPhotos lấy từ cùng preview store theo thứ tự selection.
+>
+> 5. Multipart dùng Node built-ins, đúng một file photo. Giữ nguyên bytes, không chuyển file qua UTF-8; xử lý boundary/CRLF, thiếu boundary, body lỗi, thiếu file, nhiều file, field lạ. Kiểm JPEG/PNG bằng signature đúng contract, không tin MIME/filename. File đúng 2 MiB được nhận; vượt 2 MiB trả 413 FILE_TOO_LARGE với details đúng. Body limit phải tính overhead multipart, không dùng giới hạn JSON 1 MB để từ chối ảnh hợp lệ. Giữ giới hạn nhận dữ liệu hữu hạn; không phá thứ tự auth/owner/booking/payment trước lỗi file. Request thất bại không lưu một phần, không tạo photo mồ côi. Upload được khi shoot chưa Hoàn thành và khi remaining pending, nhưng không được sau remaining thành công hoặc booking không Đã đặt lịch.
+>
+> 6. Trả ảnh qua duy nhất GET /api/previews/{photoId}, Bearer header; không token trong URL. Đúng bảng quyền: customer owner, assigned shoot/edit được đọc kể cả sau hủy/hoàn tất; makeup-only hoặc người khác nhận 404, admin/superadmin 403, thiếu/sai token 401. Trả bytes thật cùng Content-Type, Content-Length, Cache-Control private, no-store và X-Content-Type-Options nosniff. Lỗi vẫn JSON. Mode slow trì hoãn, error trả JSON 500, empty không đổi bytes. JSON mode empty phải rỗng mọi array lồng nhau mà không đổi dữ liệu.
+>
+> 7. Chỉ mở rộng transport/registry của server ở mức cần thiết cho multipart và binary response, giữ hành vi JSON và auth/mode các route cũ. Tách module hợp lý, Node built-ins, không dependency mới hoặc refactor rộng. Được sửa mock/server.mjs, thêm module staff/preview/store/parser và test/assets/metadata liên quan, cập nhật Changes của mock/README.md và AI-LOG.md. Không sửa contract, PO, client, workflow, công cụ contract-check hoặc test cũ để làm xanh. Nếu cần sửa shared helper ngoài transport thì báo cụ thể trước, không âm thầm đổi nghiệp vụ đồng đội.
+>
+> Phụ thuộc giữ nguyên:
+> - proposal.editedPhotos -> booking.editedPhotos do Yến bàn giao; không tự thêm, không fallback catalogue, không tự đặt lỗi cho booking thiếu snapshot.
+> - readyForRemaining của Vy hiện đọc photosChosen. Không sửa helper/payment callback hoặc đồng bộ photosChosen để che việc chưa tích hợp selection. Bàn giao API/module selection mới và việc Vy cần nối; chưa tuyên bố luồng gallery/payment hoàn tất.
+> - Ba endpoint GET gallery, PUT selection, POST receive để lượt sau. Không thêm endpoint tạm hoặc ghi sẵn selection để các ví dụ phụ thuộc chúng pass.
+>
+> Kiểm thử:
+> - HTTP trên mock/harness riêng: list/detail đúng assignee, thứ tự, không lộ dữ liệu; role/token/unknown/foreign ID/query/body; Admin và staff thấy cùng job record; jobId giữ nguyên sau đổi lịch/hủy.
+> - PATCH: các chuyển trạng thái/no-op; hủy ưu tiên; pending nhiều khoản, failure một khoản, hết hạn với clock kiểm soát, paid; makeup không khóa bởi pending; edit cần cả saved selection và paid, final link khóa. Detail và PATCH thống nhất.
+> - Upload: JPEG và PNG thật, MIME/filename giả không quyết định loại; đúng 2 MiB và vượt biên; sai signature, multipart lỗi, nhiều file/field lạ; request bị từ chối không đổi store. Upload liên tiếp/đồng thời không trùng ID.
+> - Đọc lại bytes bằng HTTP và so byte-for-byte, đủ headers; mọi nhánh quyền, quyền sau hủy/hoàn tất. Test assigned shoot và edit bằng người khác nhau trong harness để không bỏ sót quyền edit vì Tuấn đang giữ cả hai.
+> - Selection trong harness: chưa lưu, đã lưu chưa khóa, đã trả tiền; selectedPhotos đúng thứ tự, thay đổi cùng record; không coi harness dựng trạng thái là đã chạy PUT selection/receive. Các test payment tích hợp dùng API thật khi precondition đã có, nếu phải dựng photosChosen cho helper cũ thì công khai trong kết quả, không ghi đó là đã kiểm saved choice với payment.
+> - Bốn mode, Retry sau error, restart xóa upload và khôi phục 12 preview seed; token cũ vẫn dùng được. Hồi quy JSON/Admin/catalogue/conversations/payments hiện có.
+>
+> Chạy test mới, npm test đầy đủ, npm run check, git diff --check. Chạy full contract-check thường và strict trên hai mock mới riêng; lấy baseline trước sửa nếu cần đối chiếu. Checkpoint hiện tại: thường 84/127, strict 80/127; customer 17/17 cả hai chế độ. Không chạy riêng staff rồi giả định precondition suite đã có. Staff ở sau gallery/payments; ví dụ detail GS-1020 trông đợi selection do gallery lưu, nên có thể còn FAIL vì PUT selection chưa triển khai. Liệt kê chính xác FAIL còn lại, phân biệt phụ thuộc chưa có với lỗi handler mới; không sửa/bỏ ví dụ, giảm assertion hoặc seed sẵn selection để làm xanh. Các resource không liên quan phải giữ kết quả; không hứa CI xanh toàn bộ.
+>
+> Dừng đúng mock do bạn tạo theo PID/cổng. AI-LOG ghi đúng tool/model phiên thực tế, thay đổi và kiểm tra thật, không ghi trao đổi Codex hoặc hash chưa có. Cuối lượt báo diff theo phần transport/store/staff/upload/bytes/test/assets, nguồn ảnh, kết quả kiểm tra, giới hạn harness, phần còn chờ Yến/Vy và module cần bàn giao. Tôi review rồi tự stage/commit/push.
