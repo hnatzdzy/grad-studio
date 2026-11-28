@@ -399,13 +399,16 @@
   max-width: 40rem;
 }
 
+/* The export's text-[44px] md:text-[64px] xl:text-[84px], leading 1.06 then 1.04 from
+   80rem, and tracking-tight (-0.025em): with -0.02em the last line "theo cách của bạn" did
+   not fit the 40rem block at 84 px and "bạn" fell to a fourth line on desktop. */
 .f1-hero-title {
   margin-top: var(--space-5);
   font-family: var(--font-heading);
   font-size: var(--f1-hero);
   font-weight: 400;
   line-height: 1.06;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .f1-hero-title em {
@@ -1911,6 +1914,17 @@
 
   .f1-hero {
     height: 100vh;
+  }
+
+  /* At 84 px, "theo cách của bạn" fills the export's 40rem block to 2-3 px (measured with
+     the local Playfair Display); 42rem keeps it on one line when glyphs render a little
+     wider. The lead keeps its own 32.5rem. */
+  .f1-hero-text {
+    max-width: 42rem;
+  }
+
+  .f1-hero-title {
+    line-height: 1.04;
   }
 
   .f1-hero-values {
