@@ -70,6 +70,8 @@ The fields that Admin contracts already use keep their names: `packageId`, `name
 
 Extras describe what the customer needs on the day (make-up, a rented gown). They have no price and do not change the total (PO 6).
 
+A booking request checks its `extras` against this shared `extras` list only, not against the `extras` a package detail shows; Thảo settles the extras in the proposal ([conversations-customer.md](conversations-customer.md), *POST /api/conversations/messages*).
+
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `name` | string | yes | Unique. It is the exact string a booking request, proposal and booking keep in `extras`, for example `Trang điểm` |
@@ -198,7 +200,7 @@ Success `200`: `{ "package": { … } }`, the fields of *Package (summary)* and:
 | `serviceName` | string | yes | The `name` of the package's service |
 | `description` | string | yes | A short paragraph about the shoot |
 | `highlights` | list of strings | yes | What the package includes, one fact per item. May be empty |
-| `extras` | list of Extra | yes | The extras the customer may ask for with this package, in catalogue order |
+| `extras` | list of Extra | yes | The extras shown with this package on K3, in catalogue order. A display list only: it is not a further limit on a booking request (see *Extra*) |
 | `samples` | list of Photo | yes | Sample photos of this package. May be empty |
 | `reviews` | list of Review | yes | The reviews of the package's service |
 
@@ -286,3 +288,4 @@ Content-Type: application/json
 - 2026-11-27: the mock answers both endpoints from `mock/catalogue.mjs`, reading `studio.json` only, and serves the photo URLs `/catalogue/<name>.jpg` from `mock/public/catalogue/` (Vite forwards `/catalogue/` to the mock). Endpoints, fields and examples are unchanged. Until the shared seed has the catalogue fields, `GET /api/catalogue` and a known package answer `500 INTERNAL`. No front-end code calls them yet.
 - 2026-11-27: `mock/data/studio.json` now holds the catalogue seed (three packages, `services`, `extras`, `reviews`, photo URLs), so the mock answers both endpoints on the branch's own data. Endpoints, fields and examples are unchanged. No front-end code calls them yet.
 - 2026-11-27: the proposal and booking snapshot now names `editedPhotos` with the package name and total (Yến's confirmed design, not implemented yet); *Seed data and the response* describes the seed as it is on the branch, and the points for Yến say which are done in her merged code. Schema, prices, metadata, endpoints and examples unchanged.
+- 2026-11-28: the `extras` of a package detail is described as the list shown with the package, not a further limit on a booking request, and *Extra* says that a booking request checks the shared `extras` list and Thảo settles the extras in the proposal, as [conversations-customer.md](conversations-customer.md) (`462d846`) and the mock already do. Wording only: schema, data, order, prices, snapshot, endpoints and examples unchanged. No front-end code calls them yet.
