@@ -1089,3 +1089,19 @@ Tool: Claude Code (Claude Opus 5.5)
 > Ghi brief trước, commit contract riêng, AI-LOG sau cùng. Chạy contract-check thường và --strict-values trên các mock mới, cùng npm run check và npm test.
 >
 > Nếu API trả thứ tự khác dự đoán thì báo dữ liệu thực tế trước khi sửa. Mở PR vào main, nhờ thành viên khác review; chưa tự merge.
+
+### 2026-11-29 — Vy — Remaining payment reads the saved photo choice
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Sau khi #25 merge, đổi readyForRemaining() từ cờ booking.photosChosen sang lựa chọn ảnh khách đã lưu.
+>
+> Tạo nhánh vy/remaining-saved-selection từ origin/main mới nhất. Đọc AGENTS.md, mock/payment-rules.mjs, mock/previews.mjs, contract payments/gallery và test hiện có.
+>
+> Chỉ sửa module quy tắc thanh toán, test mới của mình, brief và AI-LOG. Import hasSavedSelection(booking) từ kho của Hằng, giữ nguyên các điều kiện khác và kiểm tra không tạo vòng import. Không tự xóa photosChosen trong file của Hằng/Yến.
+>
+> Test phải chứng minh: khi các điều kiện khác đã đủ, chưa lưu lựa chọn thì không trả 70% được dù cờ mẫu là true; lưu lựa chọn hợp lệ rồi thì được dù cờ mẫu là false. Kiểm cả dữ liệu, không chỉ HTTP.
+>
+> Ưu tiên kiểm qua API gallery. Nếu API lưu chưa có thì báo rõ, không tự mở rộng làm endpoint hoặc giả lập thành công. Nếu cần đổi contract thì viết và commit contract trước code.
+>
+> Brief trước, mock và test tách commit, AI-LOG cuối. Chạy các gate, test payments và contract-check thường/strict. Mở PR, nhờ review, báo branch/SHA trong Issue #24. Chưa tự merge.
