@@ -1,0 +1,64 @@
+{
+  "previews": [
+    {
+      "photoId": "ph-GS-1020-001",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:00:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-002",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:01:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-003",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:02:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-004",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:03:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-005",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:04:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-006",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:05:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-007",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:06:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-008",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:07:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-009",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:08:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-010",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:09:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-011",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:10:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1020-012",
+      "bookingCode": "GS-1020",
+      "uploadedAt": "2026-10-17T15:11:00+07:00"
+    }
+  ]
+}
