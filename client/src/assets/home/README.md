@@ -1,0 +1,215 @@
+# client/src/assets/home/
+
+Decorative photos for the F1 home page (K1): the hero slideshow, the photo strip (*Thư viện ảnh*), the grid of faces (*Những gương mặt*) and the falling yearbook polaroids (*Cả lớp, một khung hình*). Prepared on 2026-11-28 for `hang/f1-catalogue`; no component imports them yet.
+
+They are decoration, not catalogue data. The covers and sample photos of services and packages are not here: they come from the API as root-relative URLs (`docs/api/catalogue.md`, *Photo*). A component must not import a file of this folder to show a service or a package.
+
+## Where the files come from
+
+The design source is the full Figma Make export that Hằng downloaded on 2026-11-28 as `figma-make-full.zip` and unpacked next to this repository as `figma-make-full-20261128/` (outside the repository, not changed). In that export each photo is a JPEG data URI in a module of `src/data/customer/`. Each file here is the base64 of one data URI decoded to bytes, **unchanged**: no resize, no crop, no re-compression, no metadata added or removed (the export's JPEGs carry no Exif). The crop and position the export applies in CSS (`object-position`, the five light zooms of `Illustration`) are layout, to be rebuilt in CSS, and are not baked into the files. Gemini's ✦ mark in the bottom-right corner of the AI images is kept, because the bytes are unchanged.
+
+- **Gemini (AI):** 89 files. Nguyễn Thị Trúc Hằng made them with Google Gemini for the team's prototype, from the prompts in `figma-make/PROMPT_GEMINI_ANH.md` of her workspace (outside this repository); the originals are in `figma-make/anh-gemini/` there. They are not photos of real people or of the studio's customers. The export records no licence or terms of use for them, and none is claimed here: they are not CC0 and not "free". Whether the course or Google's terms allow them in the hand-in is not verified.
+- **Wikimedia Commons:** 1 file, `bouquet.jpg`, from `PHOTO_CREDITS` of the export's `photos.ts`: *Bridal bouquet (Unsplash).jpg*, Tamara Menzi, CC0 1.0, <https://commons.wikimedia.org/wiki/File:Bridal_bouquet_(Unsplash).jpg>. It is the same source photo as `mock/public/catalogue/bo-hoa.jpg`, resized differently by the export.
+
+Not taken, on purpose:
+
+- `xem-truoc-1` … `xem-truoc-16`: `xem-truoc-1` … `-12` are the private GS-1020 previews of the mock (`mock/data/previews/README.md`), and the whole set shows that private shoot.
+- `linh-1` … `linh-25`: Linh's own shoot.
+- The catalogue candidates (`photosK3.ts` and the K3 samples): see *Catalogue photos* below.
+- The other 90 images of the export that no F1 block needs.
+
+## How to use them (rules for the implementation)
+
+- The pages that show AI people keep the export's notes next to them: *Thư viện ảnh* says `Ảnh minh họa cho từng loại buổi chụp, tạo bằng AI, không phải ảnh khách thật.`; *Những gương mặt* says `Ảnh minh họa. Chân dung trong mục này do AI tạo, không phải khách thật của studio.` and each portrait's caption is `Ảnh minh họa, tạo bằng AI`.
+- An AI portrait never carries a reviewer's name and is never an avatar of a review. Reviews come from `GET /api/catalogue` (`reviews[]`) and show the author's initials.
+- Each `<img>` takes the alt from the last column of the table; the alt can be shortened but must still describe the photo.
+
+## Files
+
+`Blocks`: `hero` HeroSlideshow, `gallery` the photo strip, `faces` FacesGrid, `yearbook` YearbookGravity. 90 files, 3218.2 KB in all. Every file was decoded with Pillow (`verify()` and `load()`, all JPEG, none failed), and all 90 were looked at in contact sheets; `couple-mm-2`, `ky-yeu-class-3` and `grad-ceremony-1` were also looked at full size (clothed people, the blackboard has no readable words). No file shows text, a logo or a real person's face.
+
+| File | Export module, key | Source | Author, licence | Blocks | Pixels | KB | SHA-256 (first 12) | Alt in the export |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `bouquet.jpg` | `photos.ts`, `bouquet` | Wikimedia Commons | Tamara Menzi, CC0 1.0 (`PHOTO_CREDITS`) | yearbook | 900 × 600 | 63.6 | `f68377040c50` | Bó hoa cầm trên tay |
+| `couple-ff-1.jpg` | `photosC.ts`, `couple-ff-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 41.6 | `899bececa1d3` | Cô gái cõng bạn gái ôm bó hoa trên đồng cỏ nắng |
+| `couple-ff-2.jpg` | `photosC.ts`, `couple-ff-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 27.0 | `69567608f7bd` | Hai cô gái áp má nhau, tay tạo hình trái tim |
+| `couple-ff-3.jpg` | `photosC.ts`, `couple-ff-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 28.0 | `703397a50c3c` | Hai cô gái nằm trên đồi cỏ lúc chạng vạng, giơ tay lên trời |
+| `couple-mf-1.jpg` | `photosC.ts`, `couple-mf-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 34.0 | `37bb875e2ba5` | Chàng trai ôm bạn gái từ phía sau trên đồi cỏ xanh |
+| `couple-mf-2.jpg` | `photosC.ts`, `couple-mf-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 59.0 | `7e52566c575e` | Đôi bạn trẻ nằm ngược đầu nhau trên đồng hoa dại, chụp từ trên cao |
+| `couple-mf-3.jpg` | `photosC.ts`, `couple-mf-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 37.9 | `a6e8cf4b5f9f` | Đôi bạn trẻ đứng giữa cánh đồng hoa trắng lúc hoàng hôn |
+| `couple-mf-4.jpg` | `photosC.ts`, `couple-mf-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 23.7 | `8ca5a6cf8fb4` | Đôi bạn trẻ mặc đồ tối màu, mỗi người cầm bông lan che một mắt |
+| `couple-mf-5.jpg` | `photosC.ts`, `couple-mf-5` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 16.6 | `402e0fd904e4` | Đôi bạn trẻ mặc đồ đen ngồi tựa lưng nhau trên nền trắng |
+| `couple-mf-6.jpg` | `photosC.ts`, `couple-mf-6` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 30.9 | `7841411cdc9c` | Đôi bạn trẻ ngồi cạnh tường đá, mỗi người ngậm một bông cúc vàng |
+| `couple-mm-2.jpg` | `photosC.ts`, `couple-mm-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 26.1 | `bc93c75b0620` | Hai chàng trai nằm ngược đầu nhau, nắm tay, chụp từ trên cao |
+| `couple-mm-3.jpg` | `photosC.ts`, `couple-mm-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 29.5 | `b41c9a86981a` | Hai chàng trai nắm tay đi trên đồi cỏ lúc hoàng hôn |
+| `dich-vu-chan-dung.jpg` | `photosA.ts`, `dich-vu-chan-dung` | Gemini (AI) | Not recorded | faces, yearbook | 451 × 560 | 25.2 | `63c71ad01efe` | Hậu trường buổi chụp chân dung, tay thợ ảnh cầm máy |
+| `dich-vu-ky-yeu.jpg` | `photosA.ts`, `dich-vu-ky-yeu` | Gemini (AI) | Not recorded | yearbook | 451 × 560 | 55.4 | `296e3da8113c` | Cả lớp mặc áo dài trắng ngồi trên bậc thềm sân trường, nhìn từ sau |
+| `dich-vu-tot-nghiep.jpg` | `photosA.ts`, `dich-vu-tot-nghiep` | Gemini (AI) | Not recorded | yearbook | 451 × 560 | 35.9 | `40742ba7de1f` | Tân cử nhân nhìn từ sau lưng đi trên lối đi rợp cây trong trường |
+| `family-1.jpg` | `photosC.ts`, `family-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 17.7 | `302382bd2284` | Gia đình ba người mặc áo đen quần trắng ngồi chống cằm trước phông trắng |
+| `family-2.jpg` | `photosC.ts`, `family-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 21.0 | `c88b78e7dd14` | Bố mẹ và con gái nằm chụm đầu trên sàn trắng, chụp từ trên cao |
+| `family-4.jpg` | `photosC.ts`, `family-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 38.9 | `325ed4782bd5` | Bố mẹ ôm em bé ở giữa, hai tay tạo hình trái tim |
+| `family-5.jpg` | `photosC.ts`, `family-5` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 26.5 | `fed32a2eddea` | Gia đình năm người mặc đồ đen trang trọng trong studio |
+| `family-6.jpg` | `photosC.ts`, `family-6` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 13.2 | `582c2e7a13f5` | Em bé mặc đồ trắng được nâng bay, với tay lấy gấu bông |
+| `family-pet-1.jpg` | `photosC.ts`, `family-pet-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 28.3 | `b89608b340c6` | Cận mặt hai vợ chồng kẹp giữa chú mèo Xiêm mắt xanh |
+| `family-pet-2.jpg` | `photosC.ts`, `family-pet-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 25.3 | `3ca6bee83b0d` | Hai vợ chồng ló vào khung hình cười, bế chú chó trắng |
+| `family-pet-3.jpg` | `photosC.ts`, `family-pet-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 26.8 | `11865006a7f5` | Hai vợ chồng ngồi sàn nhà, chú chó lông vàng cười phía trước |
+| `family-pet-4.jpg` | `photosC.ts`, `family-pet-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 28.0 | `9c96b97072e5` | Tay vợ chồng đặt chồng lên nhau trên bàn gỗ, chân mèo đặt lên trên |
+| `family-pet-5.jpg` | `photosC.ts`, `family-pet-5` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 23.8 | `7785bc9350f6` | Hai vợ chồng chạm trán nhau, chú mèo tam thể ngồi giữa |
+| `family-pet-6.jpg` | `photosC.ts`, `family-pet-6` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 29.8 | `ddf8e896300c` | Bố mẹ hôn nhau phía trên em bé mặc yếm bò |
+| `gallery-tot-nghiep-4.jpg` | `photosE.ts`, `gallery-tot-nghiep-4` | Gemini (AI) | Not recorded | yearbook | 520 × 388 | 30.9 | `60829105adc2` | Mũ tốt nghiệp, bằng buộc ruy băng đỏ và bó hoa trên bàn gỗ trắng |
+| `goi-ao-cu-nhan.jpg` | `photosA.ts`, `goi-ao-cu-nhan` | Gemini (AI) | Not recorded | faces | 560 × 418 | 27.7 | `1f39181c0c76` | Áo cử nhân treo trên giá gỗ trong phòng thay đồ của studio |
+| `goi-hoa.jpg` | `photosA.ts`, `goi-hoa` | Gemini (AI) | Not recorded | faces, yearbook | 560 × 418 | 29.2 | `e3a78c21a212` | Tay cầm bó hướng dương và hoa hồng trắng gói giấy kraft |
+| `goi-mu.jpg` | `photosA.ts`, `goi-mu` | Gemini (AI) | Not recorded | faces, yearbook | 560 × 418 | 20.3 | `2d3da7c8517c` | Mũ tốt nghiệp đen có tua vàng đặt trên áo cử nhân gấp |
+| `goi-polaroid.jpg` | `photosA.ts`, `goi-polaroid` | Gemini (AI) | Not recorded | faces | 560 × 418 | 41.7 | `35b7f9d97d71` | Ảnh lấy liền rải trên khăn vải kem, cạnh máy ảnh phim và hoa khô |
+| `goi-studio.jpg` | `photosA.ts`, `goi-studio` | Gemini (AI) | Not recorded | yearbook | 560 × 418 | 30.0 | `e3e87cb0171d` | Phông chụp kem, ghế gỗ và bình cỏ lau chuẩn bị cho buổi chụp tốt nghiệp |
+| `grad-ceremony-1.jpg` | `photosC.ts`, `grad-ceremony-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 31.2 | `8101f2102d84` | Tân cử nhân nữ ngước lên giữa biển mũ tốt nghiệp trong lễ trao bằng |
+| `grad-ceremony-2.jpg` | `photosC.ts`, `grad-ceremony-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 38.4 | `ade4ea44237b` | Tân cử nhân nam ngước lên cười giữa hàng ghế đội mũ tốt nghiệp |
+| `grad-ceremony-3.jpg` | `photosC.ts`, `grad-ceremony-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 16.9 | `a878e783cbc1` | Cô gái mặc áo cử nhân ngồi một mình trong hội trường, ôm bó hoa |
+| `grad-ceremony-4.jpg` | `photosC.ts`, `grad-ceremony-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 39.1 | `6f045e01f8a2` | Tân cử nhân bước lên nhận bằng trong hội trường lớn |
+| `grad-creative-1.jpg` | `photosC.ts`, `grad-creative-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 31.7 | `d00a706506a0` | Cô gái mặc áo cử nhân ngồi trên bậc thang, giấy tờ bay quanh |
+| `grad-creative-2.jpg` | `photosC.ts`, `grad-creative-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 27.4 | `b894fba2cd47` | Nhóm bạn mặc áo cử nhân tung mũ lên trời xanh |
+| `grad-creative-3.jpg` | `photosC.ts`, `grad-creative-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 62.8 | `c110382ccf9b` | Áo cử nhân, mũ, bằng và bó hoa xếp trên bãi cỏ như người đang nằm |
+| `grad-creative-4.jpg` | `photosC.ts`, `grad-creative-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 29.4 | `ccc60203e13b` | Tân cử nhân cầm máy ảnh lấy liền che một bên mặt, cười |
+| `grad-family-1.jpg` | `photosC.ts`, `grad-family-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 26.6 | `5ff3e2ae1357` | Tân cử nhân đứng giữa hành lang, bố mẹ đứng hai bên nhìn con |
+| `grad-family-2.jpg` | `photosC.ts`, `grad-family-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 44.9 | `f246806ee6b0` | Bố bế bổng con trai mặc áo cử nhân, mẹ cầm hoa hướng dương cười |
+| `grad-family-3.jpg` | `photosC.ts`, `grad-family-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 19.6 | `11895f10f939` | Hai bàn tay bố mẹ đặt mũ tốt nghiệp lên đầu con gái |
+| `grad-family-4.jpg` | `photosC.ts`, `grad-family-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 18.7 | `5259447dbd0c` | Bóng tân cử nhân giơ cao bằng trước hoàng hôn |
+| `hero-1.jpg` | `photosHero.ts`, `hero-1` | Gemini (AI) | Not recorded | hero, yearbook | 1280 × 714 | 106.0 | `92330ced52b3` | Phòng chụp studio vắng với hai đèn softbox, phông kem và máy ảnh trên chân máy |
+| `hero-2.jpg` | `photosHero.ts`, `hero-2` | Gemini (AI) | Not recorded | hero | 1280 × 714 | 145.4 | `435e1c74b685` | Các tân cử nhân nhìn từ sau lưng tung mũ lên trời trong nắng chiều |
+| `hero-3.jpg` | `photosHero.ts`, `hero-3` | Gemini (AI) | Not recorded | hero, yearbook | 1280 × 714 | 76.0 | `4aef2c90a3a7` | Mũ tốt nghiệp, bằng cuộn buộc nơ và bó hoa trên bàn gỗ |
+| `hero-4.jpg` | `photosHero.ts`, `hero-4` | Gemini (AI) | Not recorded | hero | 1280 × 714 | 72.8 | `fed9f6197f56` | Tân cử nhân cười, cầm bằng tốt nghiệp trong sân trường |
+| `hero-5.jpg` | `photosHero.ts`, `hero-5` | Gemini (AI) | Not recorded | hero | 1280 × 714 | 117.4 | `5cdc5624e54b` | Nhóm bạn mặc áo cử nhân cười và ôm nhau trên bậc thềm trường |
+| `ky-yeu-class-1.jpg` | `photosC.ts`, `ky-yeu-class-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 33.1 | `a3315da88340` | Bốn bạn nữ ngồi trên bàn học trong lớp đầy nắng |
+| `ky-yeu-class-2.jpg` | `photosC.ts`, `ky-yeu-class-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 37.0 | `60162f57e20e` | Nhóm bạn quây quanh bàn học cười đùa, một bạn gục đầu ngủ |
+| `ky-yeu-class-3.jpg` | `photosC.ts`, `ky-yeu-class-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 36.5 | `8f5e39ae3b74` | Bốn bạn nữ ngồi bàn đầu, máy bay giấy bay trước bảng xanh |
+| `ky-yeu-class-4.jpg` | `photosC.ts`, `ky-yeu-class-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 33.8 | `e66656ee4141` | Bạn nam áo trắng ngồi một mình bên cửa sổ lớp học |
+| `ky-yeu-outdoor-1.jpg` | `photosC.ts`, `ky-yeu-outdoor-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 33.7 | `5e47e5e8cb7c` | Bốn bạn nữ mặc áo cử nhân chụm đầu nhìn xuống máy ảnh, nền trời xanh |
+| `ky-yeu-outdoor-2.jpg` | `photosC.ts`, `ky-yeu-outdoor-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 59.5 | `b2f88ea1c45e` | Cả lớp áo trắng tạo dáng dưới cây phượng đỏ ở sân trường |
+| `ky-yeu-outdoor-3.jpg` | `photosC.ts`, `ky-yeu-outdoor-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 49.6 | `6880a6251f7d` | Các bạn áo dài trắng cầm bóng bay chạy trên bãi cỏ |
+| `ky-yeu-outdoor-4.jpg` | `photosC.ts`, `ky-yeu-outdoor-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 50.0 | `50dfa98c1ef2` | Cả lớp áo thun kem nằm thành vòng tròn trên bãi cỏ, chụp từ trên cao |
+| `ky-yeu-stair-1.jpg` | `photosC.ts`, `ky-yeu-stair-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 40.6 | `186babb100e6` | Cả lớp áo trắng ngồi kín bậc cầu thang trường, nhìn từ trên xuống |
+| `ky-yeu-stair-2.jpg` | `photosC.ts`, `ky-yeu-stair-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 33.0 | `b4c6dc830cbf` | Các bạn nữ áo trắng đứng nối nhau trên cầu thang, ngước lên cười |
+| `ky-yeu-stair-3.jpg` | `photosC.ts`, `ky-yeu-stair-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 39.0 | `3273c6b455aa` | Nhìn qua khung cửa sổ vàng xuống sân trường, cả lớp xếp hàng bên dưới |
+| `ky-yeu-stair-4.jpg` | `photosC.ts`, `ky-yeu-stair-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 41.1 | `3984391f4142` | Năm bạn áo trắng khoác vai nhau đi dọc hành lang trường |
+| `mat-1.jpg` | `photosB.ts`, `mat-1` | Gemini (AI) | Not recorded | faces | 560 × 560 | 25.7 | `be9f4e6ee4af` | Chân dung cô gái mặc áo cử nhân trước phông kem |
+| `mat-10.jpg` | `photosE.ts`, `mat-10` | Gemini (AI) | Not recorded | faces | 520 × 520 | 43.7 | `f32f49dfa20f` | Chàng trai mặc áo cử nhân cầm bằng dưới gốc cây đa |
+| `mat-11.jpg` | `photosE.ts`, `mat-11` | Gemini (AI) | Not recorded | faces | 520 × 520 | 30.0 | `979e102bacea` | Chị mặc sơ mi kem ngồi bàn làm việc, ảnh chân dung hồ sơ |
+| `mat-12.jpg` | `photosE.ts`, `mat-12` | Gemini (AI) | Not recorded | faces | 520 × 520 | 48.7 | `0dae48c5ad1d` | Ba bạn mặc áo cử nhân ngồi trên cỏ cười nói |
+| `mat-13.jpg` | `photosE.ts`, `mat-13` | Gemini (AI) | Not recorded | faces | 520 × 520 | 15.4 | `509a4b6eaee0` | Chân dung chàng trai mặc sơ mi trắng cười, nền kem |
+| `mat-14.jpg` | `photosE.ts`, `mat-14` | Gemini (AI) | Not recorded | faces | 520 × 520 | 42.6 | `6e8427819666` | Cô gái mặc áo dài trắng ngồi ghế đá dưới giàn hoa giấy |
+| `mat-2.jpg` | `photosB.ts`, `mat-2` | Gemini (AI) | Not recorded | faces | 560 × 560 | 31.7 | `64605038d273` | Chàng trai mặc áo cử nhân cười, cầm mũ trên tay |
+| `mat-3.jpg` | `photosB.ts`, `mat-3` | Gemini (AI) | Not recorded | faces | 560 × 560 | 34.3 | `c3a3fc86e227` | Cô gái mặc áo dài trắng ôm bó hoa ly ở hành lang trường |
+| `mat-4.jpg` | `photosB.ts`, `mat-4` | Gemini (AI) | Not recorded | faces | 560 × 560 | 25.1 | `73e6607319ce` | Ảnh chân dung làm hồ sơ, cô gái mặc áo blazer be |
+| `mat-5.jpg` | `photosB.ts`, `mat-5` | Gemini (AI) | Not recorded | faces | 560 × 560 | 19.3 | `1cd1bf914a90` | Ảnh chân dung làm hồ sơ, chàng trai mặc vest xanh |
+| `mat-6.jpg` | `photosB.ts`, `mat-6` | Gemini (AI) | Not recorded | faces | 560 × 560 | 38.2 | `7ddb695f9202` | Hai bạn nữ mặc áo cử nhân áp má cười, ôm hoa hướng dương |
+| `mat-7.jpg` | `photosB.ts`, `mat-7` | Gemini (AI) | Not recorded | faces | 560 × 560 | 38.3 | `c24809f28e4a` | Chàng trai đeo kính mặc áo cử nhân ôm bằng trước giá sách |
+| `mat-8.jpg` | `photosB.ts`, `mat-8` | Gemini (AI) | Not recorded | faces | 560 × 560 | 19.1 | `9c2fdcb00072` | Cô gái mặc áo cử nhân tung mũ và nhìn lên trời |
+| `mau-ky-yeu-1.jpg` | `photosA.ts`, `mau-ky-yeu-1` | Gemini (AI) | Not recorded | yearbook | 560 × 418 | 50.4 | `4ac04b4851ac` | Cả lớp mặc áo thun kem giơ tay reo hò trên bãi cỏ |
+| `mau-ky-yeu-2.jpg` | `photosA.ts`, `mau-ky-yeu-2` | Gemini (AI) | Not recorded | yearbook | 560 × 418 | 53.0 | `13f88a905169` | Các bạn mặc áo dài trắng tung giấy màu trong sân trường |
+| `phu-kien-hoa-mai.jpg` | `photosE.ts`, `phu-kien-hoa-mai` | Gemini (AI) | Not recorded | yearbook | 520 × 520 | 29.5 | `5e0690e2f0bd` | Bó hoa mai vàng và baby trắng gói giấy kraft trên áo cử nhân |
+| `portrait-f-1.jpg` | `photosC.ts`, `portrait-f-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 23.3 | `fab1cec97031` | Chân dung cô gái tóc ngắn cài hoa cúc, tay chống cằm |
+| `portrait-f-2.jpg` | `photosC.ts`, `portrait-f-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 22.4 | `961cc7198521` | Chân dung cô gái tóc buộc thấp, má hồng, nhìn nghiêng |
+| `portrait-f-3.jpg` | `photosC.ts`, `portrait-f-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 20.8 | `f3cbdfc9de5b` | Chân dung cô gái búi tóc rối, áp hai tay lên má cười |
+| `portrait-f-4.jpg` | `photosC.ts`, `portrait-f-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 21.4 | `b20639f3a037` | Cô gái tóc mái bằng đeo tai nghe trắng, mặc đồng phục |
+| `portrait-f-5.jpg` | `photosC.ts`, `portrait-f-5` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 23.2 | `7a4752542c74` | Cô gái mặc vest đen ngồi cạnh chú mèo xám lông dài |
+| `portrait-f-6.jpg` | `photosC.ts`, `portrait-f-6` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 20.9 | `87be65c88d56` | Cô gái búi tóc cao tì cằm lên tay, cạnh chú mèo đen nhỏ |
+| `portrait-m-1.jpg` | `photosC.ts`, `portrait-m-1` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 17.3 | `e84ef64fea82` | Ảnh chân dung chàng trai mặc vest đen, cà vạt, nền xám |
+| `portrait-m-2.jpg` | `photosC.ts`, `portrait-m-2` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 22.0 | `8998817d5620` | Chàng trai tóc mái cầm lát bánh mì vẽ hình trái tim che miệng |
+| `portrait-m-3.jpg` | `photosC.ts`, `portrait-m-3` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 22.2 | `9fabc9acdc27` | Chàng trai mặc vest che đầu bằng tờ báo, cười tinh nghịch |
+| `portrait-m-4.jpg` | `photosC.ts`, `portrait-m-4` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 14.1 | `a269e997f8b8` | Chân dung đen trắng chàng trai mặc vest, tay chạm thái dương |
+| `portrait-m-5.jpg` | `photosC.ts`, `portrait-m-5` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 26.2 | `44a039e7ea6d` | Chàng trai mặc áo len kem ôm chú mèo cam |
+| `portrait-m-6.jpg` | `photosC.ts`, `portrait-m-6` | Gemini (AI) | Not recorded | gallery | 520 × 520 | 28.5 | `7d2918279711` | Cận mặt chàng trai cạnh chú mèo đen mắt xanh lá |
+| `thiet-bi-1.jpg` | `photosE.ts`, `thiet-bi-1` | Gemini (AI) | Not recorded | yearbook | 520 × 520 | 26.2 | `839ff49f3b24` | Máy ảnh gắn ống kính chân dung đặt trên khăn vải kem |
+
+## Replacements in the yearbook polaroids
+
+The export's `YearbookGravity` draws 18 polaroids through `Illustration` with the motifs `cap`, `flower`, `frame`, `camera` in turn; the photo is picked by the motif's rotation in `MOTIF_PHOTOS`. Worked out from the source, four cards show GS-1020 previews. The block keeps 18 cards, the same motifs and the same order; only these photos change, to public illustrations of the same motif:
+
+| Card (0-based) | Motif | Export photo | Replaced by |
+| --- | --- | --- | --- |
+| 5 | flower | `xem-truoc-5` | `bouquet` (Commons; the last photo of the export's `flower` rotation) |
+| 9 | flower | `xem-truoc-5` | `phu-kien-hoa-mai` (next in the `flower` rotation) |
+| 16 | cap | `xem-truoc-10` | `gallery-tot-nghiep-4` (next in the `cap` rotation) |
+| 17 | flower | `xem-truoc-11` | `goi-hoa` (first in the `flower` rotation) |
+
+The 18 cards in order are then: `dich-vu-tot-nghiep`, `goi-hoa`, `dich-vu-ky-yeu`, `dich-vu-chan-dung`, `dich-vu-tot-nghiep`, `bouquet`, `mau-ky-yeu-1`, `goi-studio`, `goi-mu`, `phu-kien-hoa-mai`, `mau-ky-yeu-2`, `hero-1`, `hero-3`, `phu-kien-hoa-mai`, `mau-ky-yeu-2`, `thiet-bi-1`, `gallery-tot-nghiep-4`, `goi-hoa`. The implementation keeps this as a fixed list instead of the rotation, so no private key can come back. No other block of K1–K3 in the export uses a `xem-truoc-*` or `linh-*` photo; the service and package cards use catalogue photos from the API instead of the rotation.
+
+## Catalogue photos (proposal, not done)
+
+The prototype's service cards, package cards, K3 covers and K3 samples map onto the three services and packages of the API as below. Nothing here is copied into `mock/public/catalogue/`, `mock/data/studio.json` or the contract. Doing it is a separate seed and asset checkpoint, committed before the client uses it.
+
+| API object | Field | Prototype source | Export key | Pixels, KB | Looked at |
+| --- | --- | --- | --- | --- | --- |
+| `svc-ky-yeu-lop` | `cover` | `ServiceCard`, motif `frame` | `dich-vu-ky-yeu` | 451 × 560, 55.4 | yes |
+| `svc-tot-nghiep` | `cover` | `ServiceCard`, motif `cap` | `dich-vu-tot-nghiep` | 451 × 560, 35.9 | yes |
+| `svc-chan-dung` | `cover` | `ServiceCard`, motif `camera` | `dich-vu-chan-dung` | 451 × 560, 25.2 | yes |
+| `pkg-ky-yeu` | `cover` | `PHOTOS_K3["ky-yeu-co-ban"]` (4 giờ, like the API's 240 min) | `photosK3.ts`, `ky-yeu-co-ban` | 1440 × 1075, 246.0 | yes |
+| `pkg-ky-yeu` | `samples` | `PACKAGE_PHOTOS["ky-yeu-co-ban"]` | `ky-yeu-outdoor-2`, `ky-yeu-stair-1`, `ky-yeu-class-2`, `ky-yeu-stair-4`, `gallery-ky-yeu-1`, `mau-ky-yeu-1` | 520–560 px, 33–60 each | all but `gallery-ky-yeu-1` |
+| `pkg-tot-nghiep-premium` | `cover` | `PHOTOS_K3["tot-nghiep-premium"]` (the hero-4 picture, a visible AI face) | `photosK3.ts`, `tot-nghiep-premium` | 1440 × 804, 101.4 | yes |
+| `pkg-tot-nghiep-premium` | `samples` | `PACKAGE_PHOTOS["tot-nghiep-premium"]` | `grad-creative-4`, `grad-family-3`, `grad-ceremony-3`, `grad-creative-1`, `grad-family-2`, `mau-tot-nghiep-1` | 520–560 px, 17–45 each | yes |
+| `pkg-chan-dung-cv` | `cover` | `PHOTOS_K3["chan-dung-cv"]` (visible AI face) | `photosK3.ts`, `chan-dung-cv` | 1440 × 1075, 112.8 | yes |
+| `pkg-chan-dung-cv` | `samples` | `PACKAGE_PHOTOS["chan-dung-cv"]` | `portrait-m-1`, `mat-11`, `portrait-f-4`, `mat-13`, `gallery-chan-dung-3`, `mat-5` | 520–560 px, 15–31 each | all but `gallery-chan-dung-3` |
+
+Notes for that checkpoint:
+
+- The contract has one package `cover` for both the K2 card and the K3 header; the prototype uses a 1440 px image on K3 only. Using the K3 image as `cover` makes the K2 page load about 460 KB of covers.
+- `Photo` has `url` and `alt` only. `mock/public/catalogue/README.md` keeps to CC0 and public-domain photos "because the catalogue answer has no field for an author credit", and says no photo shows a recognisable face. Gemini images need a way to say they are AI-made (the prototype's K3 line `Ảnh mẫu minh họa, tạo bằng AI`): either a contract change (for example `aiGenerated` on `Photo`, contract first, then the mock), or a fixed sentence in the alt. That README has to be rewritten in the same checkpoint.
+- Alts come from the export (`PHOTO_ALT_ALL`, `PHOTO_ALT_C`, `PHOTO_ALT_E`).
+- File names must match `^[a-z0-9-]+\.jpg$` (`mock/catalogue.mjs`).
+
+## Interactions to keep, and how
+
+The export is the reference for look and behaviour; the repository's stack stays React 19, Vite, `BrowserRouter` and plain CSS with the tokens of `client/src/styles/tokens.css`. "Same" below is checked in the browser against the export at 360, 768 and 1280 px, with and without `prefers-reduced-motion`.
+
+| Export component | Behaviour | Dependency in the export | In the repository | How to check it is the same |
+| --- | --- | --- | --- | --- |
+| `ServicesPage` hero | Full-height dark section; photo layer moves at 0.3 × scroll (parallax), off under reduced motion; gradients over the photo | none (Tailwind classes) | A `useEffect` with a passive scroll listener writing `transform` on a ref; CSS gradients | Scroll at 1280: photo lags the text; reduced motion: no movement |
+| `HeroSlideshow`, `SlideDots` | Five slides, cross-fade 1.2 s, slow zoom to 1.08 over 7 s, next slide every 6 s; five dot buttons with a progress line (`slideProgress`); no autoplay under reduced motion; photo shifted right on phones | none | Same state machine in React, CSS transitions and the keyframe. **Add a visible pause/play button** (WCAG 2.2.2, the slides move for more than 5 s); pause also while a dot has focus. Dots keep `aria-label` and gain `aria-current` | Timing by stopwatch; pause stops both the timer and the progress line; Tab reaches dots and pause |
+| `FocusReveal` (h1) | Words go from blurred, faded, scaled 1.06 to sharp, 90 ms apart | none | Same split into word spans, inline transition; `IntersectionObserver` hook; reduced motion shows the text at once | The h1 text is whole in the accessibility tree before and after |
+| `MaskHeading`, `Reveal` | Lines slide up out of a mask; blocks rise 24 px and fade in, staggered | none | Same, one `useInView` hook (`IntersectionObserver`, threshold) and CSS classes | Each section animates once when scrolled into view |
+| `ServiceCard` | Image unveiled by `clip-path` from the bottom, lift and shadow on hover, image zoom 1.05 | none | CSS `clip-path` transition triggered by `useInView`; hover in CSS. Data from `services[]` | Same at 1280; reduced motion: no unveil |
+| `ChatSection` | Chat card; signed out: greeting and a sign-in link; signed in: local list, a timer that adds `CHAT_AUTO_REPLY` after 2.2 s | none | Keep the card and its look. **No timer, no automatic reply, no local message list.** In F1: a static studio greeting and one real link. F3 replaces the inside with the customer chat API | No message appears that the API did not send |
+| `Gallery` | Five filters with a 300 ms fade; a strip of slices where the active one opens to 60 % (max 380 px), others desaturated; hover opens a slice; autoplay every 3 s, paused on hover; a vertical line follows the active slice; a cursor bubble `Xem`; caption with chip and title; a disabled `Xem toàn bộ thư viện` with a note | none | Same layout math in React (`ResizeObserver`), CSS transitions. Add: each slice focusable (button, `aria-pressed`), arrow keys move the active slice, focus opens it like hover; a pause button for the 3 s autoplay; tap opens a slice on touch screens. Keep the disabled button and note only if the team accepts it (it is not a link to `#`) | Hover, focus and tap all open the same slice; autoplay stops on pause, hover and focus |
+| `FacesGrid` | Grid of tiles (art photos, AI portraits, initials); tiles near the pointer grow up to 3× and lose the sepia, neighbours are pushed away (rAF loop); click opens a dialog with the large picture, Escape and `Đóng` close it | none | Same rAF math on refs. Add: focusing a tile moves the "pointer" to its centre so keyboard users get the same magnify; the dialog moves focus in, keeps it there and returns it to the tile. Captions of the initials tiles come from `reviews[]` (`authorName`, service name); portraits keep `Ảnh minh họa, tạo bằng AI` | Mouse and Tab give the same magnify; Escape closes and focus returns |
+| `Process` | Four steps; a line draws across in 2.4 s and each number fills in turn | none | Same, CSS transitions with delays from `useInView`. Copy from the export (`đề xuất lịch phù hợp`) | — |
+| `YearbookGravity` | 18 polaroids fall in from above, bounce (restitution 0.35), collide and pile up in a box; drag with mouse or touch, dragged card on top; `Thả lại ↻` drops them again; simulation runs only while visible; resize rebuilds; reduced motion lays them out in rows without physics | **`matter-js` 0.20.0** (`Engine`, `Bodies`, `Composite`, `Mouse`, `MouseConstraint`, `Events`): gravity, rotated-box collisions with friction and restitution, walls, dragging by a spring constraint | See *YearbookGravity and `matter-js`* below. Add: each card a focusable button; Enter or Space picks it up and drops it, arrow keys push it, `Thả lại` stays; `touch-action: pan-y` so vertical swipes still scroll the page | Falling, bouncing, stacking and dragging look the same; the page still scrolls on a phone with a vertical swipe on the box |
+| `Testimonials` | Quote cards that rise in; a dark call-to-action band | none | Cards from `reviews[]`. One `h2` (the export has a hidden and a visible one). The band keeps its look with a real link (see *CTA*) | — |
+| `CustomerLayout`, `Header` | Full-width sections; scroll to top on a new path; guest navigation `Dịch vụ`, `Gói chụp`, `Đăng nhập`, `Đăng ký` | none | See *Layout* below. `Đăng ký` does not exist in the app (F2 has demo accounts only) | — |
+| `PackagesPage`, `PackageDetailPage` | Skeleton while loading, error with `Thử lại`, empty; K3 two columns with a sticky price card at 1024 px and wider; `Tất cả gói` back link | none | Through `useApi` and `AsyncView`, data from the API. The skeleton look can be a loading message styled as the export's skeleton, with its shimmer turned off under reduced motion | 360/768/1280; sticky card only on wide screens |
+
+The export's `theme.css` also has `kenburns`, `bubble-in`, `skeleton` shimmer and `scroll-line` animations, all switched off under `prefers-reduced-motion`; the repository keeps the same rule. No effect is switched off for everyone.
+
+### YearbookGravity and `matter-js`
+
+In the export `matter-js` does the whole physics: a world with gravity `y: 1.1`; 18 rectangle bodies 150 × 182 with rounded corners, restitution 0.35, friction 0.6, air friction 0.012; three static walls; collisions between rotated rectangles, so the cards stack and tilt; `MouseConstraint`, a spring that drags the body under the pointer (mouse and touch); `startdrag` to raise the dragged card. The page copies each body's position and angle to the card's `transform` every frame while the section is visible.
+
+| Option | What it takes | Effect |
+| --- | --- | --- |
+| A. Add `matter-js` 0.20.0, as the export does | Team approval (`AGENTS.md` §2), then its own commit: `client/package.json` and `client/package-lock.json`, a line in `FRONTEND.md` *Libraries* and in `AI-LOG.md`. MIT licence; no dependencies; the npm package is 926 734 bytes unpacked over 38 files (npm registry, `npm view matter-js@0.20.0`). Its size in our built bundle is not measured. It ships as one UMD build, so the whole engine is bundled. The import can be lazy (`import('matter-js')` when the section comes into view) so it does not slow the first paint | Same physics as the export, by construction |
+| B. Write the physics in the repository | No dependency. About the same parts by hand: integration, rotated-rectangle collision (separating axis) with impulse, friction and resting contacts, pointer dragging | Possible, but stacking 18 rotated boxes without jitter is the hard part of a physics engine; more code to test, and the result may not match the export |
+
+The block is kept with its drag, fall and collisions in both cases; until the team decides, the implementation must not replace it with a static layout.
+
+## Layout
+
+`client/src/components/Layout.jsx` (Vy wrote it, Yến added the Admin link) puts every page inside `<main className="container site-main">`, so a page cannot be full width. Proposal, to agree with Vy and Yến before anyone edits it:
+
+- The public routes `/`, `/goi` and `/goi/:packageId` get a layout without the `container` and `site-main` padding on `main` (for example a second layout route in `App.jsx`, or a prop or route `handle` that `Layout` reads); every other route keeps today's markup.
+- The same header and footer; the guest navigation gains `Gói chụp` (`/goi`); a customer also sees it.
+- Scroll to the top when the path changes (the export's `CustomerLayout` does it); `BrowserRouter` does not.
+- Nothing changes for `/dang-nhap`, the role homes, `/admin/hoi-thoai` and the not-found page.
+
+## Font
+
+The export loads Playfair Display (also italic) and Be Vietnam Pro from Google Fonts; the app keeps its local fonts (`client/src/assets/fonts/`). The export's `<em>` headings are italic Playfair, which the app does not have, so the browser would slant the upright font. `docs/pa2/assets/fonts/PlayfairDisplay-Italic.ttf` (278 688 bytes) is a variable font, weight 400–900, name table "Playfair Display Italic", version 1.203, licensed under the SIL Open Font License 1.1; the licence text is `docs/pa2/assets/fonts/OFL.txt` and `docs/pa2/assets/README.md` names its source, google/fonts `ofl/playfairdisplay`. Proposal: copy it to `client/src/assets/fonts/` with an `@font-face` (`font-style: italic`, `font-weight: 400 900`) and a row in that folder's README, in its own commit. Be Vietnam Pro 700 (also in the export's font request) is not in the app; it is used only if a block needs it.
+
+## CTA
+
+| Place in the export | Target there | In F1 |
+| --- | --- | --- |
+| Hero `Xem gói chụp` | `/#dich-vu` | Scroll to the services section of `/` (a link to `#dich-vu` on the same page, which exists) |
+| Hero, `ChatSection`, the dark band of `Testimonials`: `Chat với studio`, `Đăng nhập để chat` | `/chat` or sign-in then `/chat` | `/chat` does not exist yet. Until F3 adds the customer chat, these places keep their design with a link that works: `Xem gói chụp` (`/goi`) for the band and the hero. The chat card keeps its header and the studio's greeting, without an input and without promising a chat that F1 cannot open; its footer links to `/goi`. F3 then replaces the footer with the real way in (sign-in with `next` back to its chat route, or the chat itself) |
+| `ServiceCard`, `YearbookGravity`: `Tư vấn gói này`, `Tư vấn kỷ yếu` | `/#chat` with a topic | Link to `/goi/<packageId>` of that service's package, from the API |
+| K2 card `Xem chi tiết` | `/goi/:ma` | `/goi/<packageId>` |
+| K3 `Gửi yêu cầu đặt lịch`, `Chat với studio về gói này` | `/yeu-cau?goi=…`, `/chat?goi=…` | Not shown in F1. F3 adds them: a booking request sends the package as `request.packageId` in `POST /api/conversations/messages` (body `kind: "bookingRequest"`), not at the top level |
+| K2 empty state `Chat với studio` | `/#chat` | Link to `/` |
