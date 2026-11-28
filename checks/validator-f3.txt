@@ -1,0 +1,23 @@
+2026-11-28 — F3, /chat, /chat?conversationId=…, /yeu-cau
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11; vnu-jar 26.11.28 needs Java 17), run on the working
+tree of hang/f3-customer-chat before Hằng's commit.
+Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front) captured from Chrome
+158 (Playwright-core 1.65.1, scratchpad only) on `vite preview` of client/dist + a mock started for the
+check (port 3102, fresh mock/data seed), signed in as Linh, reduced motion, after scrolling through each
+page and before the assistant's axe-core script was injected:
+- at 360, 768 and 1280 px: /chat (list and the "Nhắn studio" box), /chat?conversationId=conv-linh-pending,
+  /yeu-cau?packageId=pkg-ky-yeu, /yeu-cau with "Chưa chọn gói" and the field errors of an empty submit;
+- at 360 and 1280 px: the list in mock error and empty, a thread in mock error and slow (loading), an
+  unknown thread (conv-khong-co), the booked thread conv-linh-1020, /yeu-cau with the catalogue in mock
+  error and empty, /yeu-cau with an unknown packageId and a conversationId, /yeu-cau with a catalogue
+  whose package name is very long, a thread with a 400-character unbroken message (the last two are
+  answers given by the test harness, not by the mock: mock modes through the mock's ?mode=, added by the
+  test's request routing);
+- at 1280 px: /chat signed in as Thảo (no access).
+35 documents.
+First run: 0 errors, 6 info warnings, the same one on each /yeu-cau page with a headcount field:
+"The inputmode attribute is not supported in all browsers" on <input type="number" inputmode="numeric">.
+inputMode was removed (type="number" already asks for a number keypad), the client rebuilt, everything
+captured and checked again.
+Output: {"messages":[]}
+Exit: 0
