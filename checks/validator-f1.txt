@@ -1,0 +1,13 @@
+2026-11-28 — F1, /, /goi, /goi/:packageId
+Nu HTML Checker (vnu-jar 24.10.17, local; the machine has Java 11 only, and vnu-jar 26.11.28 needs Java 17).
+Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front) captured from Chrome
+on vite preview + mock, after scrolling through each page:
+- /, /goi, /goi/pkg-tot-nghiep-premium, /goi/pkg-khong-co (404) at 360, 768 and 1280 px;
+- at 1280 px: / with the FacesGrid dialog open; / in mock error and empty; /goi in slow (loading),
+  error and empty; /goi/pkg-ky-yeu in slow, error and empty (states through the mock's ?mode=).
+21 documents.
+First run: 3 errors, the same one at each width: the closed <dialog> had aria-labelledby pointing to a
+title that only exists while it is open. Fixed in FacesGrid.jsx (the attribute is set only when a
+picture is open), then everything was captured and checked again.
+Output: {"messages":[]}
+Exit: 0

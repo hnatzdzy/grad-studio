@@ -1,6 +1,6 @@
 # client/src/assets/home/
 
-Decorative photos for the F1 home page (K1): the hero slideshow, the photo strip (*Thư viện ảnh*), the grid of faces (*Những gương mặt*) and the falling yearbook polaroids (*Cả lớp, một khung hình*). Prepared on 2026-11-28 for `hang/f1-catalogue`; no component imports them yet.
+Decorative photos for the F1 home page (K1): the hero slideshow, the photo strip (*Thư viện ảnh*), the grid of faces (*Những gương mặt*) and the falling yearbook polaroids (*Cả lớp, một khung hình*). Prepared on 2026-11-28 for `hang/f1-catalogue`. Since the F1 implementation (2026-11-28) they are imported through `client/src/components/catalogue/homeAssets.js` (hero, gallery, faces, polaroids) with the alts of the table below (`homeAlt.js`).
 
 They are decoration, not catalogue data. The covers and sample photos of services and packages are not here: they come from the API as root-relative URLs (`docs/api/catalogue.md`, *Photo*). A component must not import a file of this folder to show a service or a package.
 
@@ -15,7 +15,7 @@ Not taken, on purpose:
 
 - `xem-truoc-1` … `xem-truoc-16`: `xem-truoc-1` … `-12` are the private GS-1020 previews of the mock (`mock/data/previews/README.md`), and the whole set shows that private shoot.
 - `linh-1` … `linh-25`: Linh's own shoot.
-- The catalogue candidates (`photosK3.ts` and the K3 samples): see *Catalogue photos* below.
+- The catalogue photos (the `photosK3.ts` covers and the K3 samples): they are served by the mock from `mock/public/catalogue/` and reach the screens through the catalogue API, not from this folder; see *Catalogue photos* below.
 - The other 90 images of the export that no F1 block needs.
 
 ## How to use them (rules for the implementation)
@@ -201,9 +201,11 @@ The block is kept with its drag, fall and collisions in both cases; the implemen
 
 **Status (2026-11-28): option A approved by Hằng and prepared.** `matter-js` is in `client/package.json` as exactly `0.20.0`, and `client/package-lock.json` resolves it to `0.20.0` (MIT, no dependencies of its own, the registry's integrity hash). No component imports it yet, so the built bundle does not contain it and its size there is still not measured. Loading it only when the block comes into view, the block itself and the interaction checks belong to the implementation turn; nothing here shows that the physics works in the app.
 
+**Status (2026-11-28, F1 implementation):** `client/src/components/catalogue/YearbookGravity.jsx` imports it with `import('matter-js')` when the block is within 400 px of the screen; Vite puts it in its own chunk (`dist/assets/matter-*.js`, 83 755 bytes, 26.22 kB gzip, as served by `vite preview` when the block came near). Dragging is written in the component with a `Constraint`, not with `Matter.Mouse`, because `Matter.Mouse` cancels every `touchmove` on the box (non-passive listeners with `preventDefault()`), which would stop a phone from scrolling past the block. See *F1 implementation* below for what was checked.
+
 ## Layout
 
-`client/src/components/Layout.jsx` (Vy wrote it, Yến added the Admin link) puts every page inside `<main className="container site-main">`, so a page cannot be full width. Proposal, to agree with Vy and Yến before anyone edits it:
+`client/src/components/Layout.jsx` (Vy wrote it, Yến added the Admin link) puts every page inside `<main className="container site-main">`, so a page cannot be full width. Proposal (approved by Hằng on 2026-11-28 and done in the F1 implementation, see below; Vy and Yến still to be told):
 
 - The public routes `/`, `/goi` and `/goi/:packageId` get a layout without the `container` and `site-main` padding on `main` (for example a second layout route in `App.jsx`, or a prop or route `handle` that `Layout` reads); every other route keeps today's markup.
 - The same header and footer; the guest navigation gains `Gói chụp` (`/goi`); a customer also sees it.
@@ -228,3 +230,29 @@ Be Vietnam Pro 700 (also in the export's font request) is not in the app; it is 
 | K2 card `Xem chi tiết` | `/goi/:ma` | `/goi/<packageId>` |
 | K3 `Gửi yêu cầu đặt lịch`, `Chat với studio về gói này` | `/yeu-cau?goi=…`, `/chat?goi=…` | Not shown in F1. F3 adds them: a booking request sends the package as `request.packageId` in `POST /api/conversations/messages` (body `kind: "bookingRequest"`), not at the top level |
 | K2 empty state `Chat với studio` | `/#chat` | Link to `/` |
+
+## F1 implementation (2026-11-28)
+
+Done in `client/src/pages/public/` (`PublicHome.jsx`, `PackagesPage.jsx`, `PackageDetailPage.jsx`), `client/src/components/catalogue/` (one file per export block, `catalogue.css` scoped under `.f1`), `client/src/hooks/` (`useInView`, `useReducedMotion`) and `client/src/api/catalogue.js`. Shared code touched: `App.jsx` (a second layout route `<Layout wide />` for `/`, `/goi`, `/goi/:packageId`; one `ScrollManager`), `Layout.jsx` (`wide` prop; `Gói chụp` for guests and customers), `api/useApi.js` (state tagged with its loader: a new `packageId` shows loading at once and a late answer of the old one is dropped), `AsyncView.jsx` (optional `loadingView`, for the skeletons). Other screens keep their markup and behaviour.
+
+Differences from the export, and why:
+
+| Export | Here | Why |
+| --- | --- | --- |
+| Header transparent over the hero on `/` | The app's header, unchanged except `Gói chụp` | Shared header; only the minimum Layout change was approved |
+| Service badge `Phổ biến`, package badges, per-package cover `object-position` | Not shown; one cover position for all | Not in the API; would be hard-coded package data |
+| K2 card highlights | Duration, edited photos and, for per-person packages, the headcount range | `GET /api/catalogue` has no highlights; K2 sends one request |
+| K3 `Gói khác cùng nhóm` | Not shown | The detail answer does not list other packages, and each service has one package now |
+| Prices of extras | No price; "Không tính thêm tiền vào giá gói" | Extras have no price (contract, PO 6) |
+| `Chat với studio`, `Tư vấn gói này`, `Gửi yêu cầu đặt lịch`, `Đăng ký` | `Xem gói chụp` (`/goi`, `/#dich-vu`), card links to `/goi/<packageId>` | No chat or request route before F3; no fake route |
+| Chat card with timer and automatic reply, `Đang hoạt động` | A static greeting, no input, a link to `/goi` | No reply the API did not send |
+| Gallery disabled `Xem toàn bộ thư viện` button | A plain note | No `#` link or fake library |
+| FacesGrid captions with reviewer names on photo tiles | Names only on initials tiles; photo tiles say what they show and `Ảnh minh họa, tạo bằng AI` | No AI face tied to a reviewer |
+| Testimonials: a hidden and a visible `h2` | One `h2` | One heading per section |
+| Breakpoints `md`/`lg`/`xl` (768/1024/1280) | 48rem and 80rem only | `AGENTS.md` §5; between 768 and 1279 px some grids have 2 columns where the export has 3 |
+| Polaroids 150 × 182 at every width | Scaled down to 60 % on narrow boxes | 18 full-size cards are three times the area of the 360 px box |
+| Added | Pause/play for the hero and the gallery autoplay, the slides also wait while a dot has focus; gallery slices are buttons with arrow keys, `Ảnh trước`/`Ảnh sau`; FacesGrid roving focus with the same magnify, modal `<dialog>`; polaroids pick up with Enter or Space, move with arrows; touch: hold 180 ms or a sideways swipe drags, a quick vertical swipe scrolls | Keyboard, touch and WCAG 2.2.2 equivalents; default motion unchanged |
+
+Reduced motion: no hero autoplay, zoom or parallax, no gallery autoplay, headings and blocks shown at once, polaroids resting in rows that move only while dragged; all controls stay.
+
+Checked by the assistant in Chrome (Playwright, vite preview + mock, every non-localhost request blocked, none made): the routes opened directly at 360/768/1280 with no horizontal scroll and one `h1` each; interactions with a mouse and the keyboard at 1280; emulated touch at 360 (Chrome device emulation, not a real phone); reduced motion; mock `slow`, `error`, `empty` and `Thử lại`; axe-core; W3C (`checks/validator-f1.txt`); screenshots in `screenshots/`. Not checked: a real phone or tablet, Safari or Firefox, a screen reader, the exact timing and look side by side with the export.
