@@ -11,13 +11,14 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `status` | Booking state: `Chờ cọc 30%`, `Đã đặt lịch`, `Đã hủy` or `Hoàn thành`. |
 | `shootType`, `packageId`, `package`, `price` | Shoot type, catalogue ID, display name and total in integer đồng. The server copies the package and price snapshot of the **current accepted proposal**. The package and price are locked on creation. |
 | `headcount`, `extras` | For a per-person class package, copy the accepted integer headcount from 1 to 100. Total = catalogue `price` × headcount for `pricing: "perPerson"`; the accepted proposal already holds that total. Omit headcount for fixed-price packages. Extras are the agreed names from the request, as an array, with no surcharge. |
+| `editedPhotos` | Positive integer photo limit for the whole booking, copied from the current accepted offer. The loader preserves the stored booking limit across restarts. Gallery uses this snapshot. Handling a missing booking limit (500 INTERNAL without saving a selection) belongs to Hằng. |
 | `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
 | `assignments` | Object with staff account IDs in `makeup`, `shoot` and `edit`, as selected by Thảo on creation. The staff view reads the resulting jobs when the booking becomes confirmed. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
 | `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
 
-The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the agreed catalogue ID `pkg-tot-nghiep-premium`. Class pricing is 350,000 đồng per person. Admin currently resolves packages from `mock/data/studio.json` in the proposal handler and during booking hydration. Hằng owns updates to the shared `mock/data/studio.json` seed. Her catalogue contract at commit `f74e98b` fixes `pkg-chan-dung-cv` and `pkg-ky-yeu`; the class package lasts 240 minutes and includes 60 edited photos for the whole booking. Catalogue `price` is a per-person unit price when `pricing` is `perPerson`. Proposal and booking `price` are agreed totals; booking creation does not reprice from the catalogue. Integration with Hằng’s updated seed is pending.
+The planned customer booking contract uses this same booking object for list and detail. Payment expiry follows Vy’s `payments.md`; add `expiresAt` to shared examples once it appears there. For the Premium example both contracts use the agreed catalogue ID `pkg-tot-nghiep-premium`. Until Hằng’s catalogue seed is integrated, new class proposals on this branch return 500 INTERNAL. Admin currently resolves packages from `mock/data/studio.json` in the proposal handler and during booking hydration. Hằng owns updates to the shared `mock/data/studio.json` seed. Her catalogue contract at commit `f74e98b` (outside main at a463ecb), with the actual seed verified at b8d2773, fixes `pkg-chan-dung-cv` and `pkg-ky-yeu`; the class package lasts 240 minutes and includes 60 edited photos for the whole booking. Catalogue `price` is a per-person unit price when `pricing` is `perPerson`. Proposal and booking `price` are agreed totals; booking creation does not reprice from the catalogue. Integration with Hằng’s updated seed is pending.
 
 A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
 
@@ -35,7 +36,7 @@ Linh also owns historical GS-1020 (17/10, CV, 690,000 đồng, deposit 207,000, 
 
 Send `conversationId` (nonempty string, up to 100 characters) and `assignments` with exactly three required staff account IDs, `makeup`, `shoot`, `edit`. A1 selects people and rooms from Vy’s planned `GET /api/availability/resources` list (ID, name and role). Resolve the schedule keys to staff accounts, e.g. `staff:mai` to `u-mai`. Makeup and shoot assignees must match the accepted milestones. Edit can be assigned to the photographer. Store all three choices now and create their jobs once the booking becomes `Đã đặt lịch`.
 
-The server resolves the customer and the current accepted proposal under the same write as booking creation. It reads that proposal’s package, price, applicable headcount, extras and milestones. The client cannot set any of those fields or a booking status. Recheck each [start, end) against the current weekday/weekend opening hours in [admin.md](admin.md) and against busy people/rooms. Past dates and same-day bookings are allowed. Reject an out-of-hours interval with `409 INVALID_STATUS` and a Vietnamese reason naming the interval and applicable hours. Insert the booking and link the conversation atomically, including for concurrent requests. Return `201 { "booking": ... }` with the fields above. Initial status is `Chờ cọc 30%` and the slot is still free. The conversation stays `Đã chốt lịch`.
+The server resolves the customer and the current accepted proposal under the same write as booking creation. It reads that proposal’s package, price, editedPhotos, applicable headcount, extras and milestones. The client cannot set any of those fields or a booking status. A missing or invalid accepted photo limit returns `500 INTERNAL` without creating or linking a booking. Recheck each [start, end) against the current weekday/weekend opening hours in [admin.md](admin.md) and against busy people/rooms. Past dates and same-day bookings are allowed. Reject an out-of-hours interval with `409 INVALID_STATUS` and a Vietnamese reason naming the interval and applicable hours. Insert the booking and link the conversation atomically, including for concurrent requests. Return `201 { "booking": ... }` with the fields above. Initial status is `Chờ cọc 30%` and the slot is still free. The conversation stays `Đã chốt lịch`.
 
 Additional errors: `404 NOT_FOUND` for an unknown conversation or staff account, `400 VALIDATION_FAILED` for a missing, ineligible or mismatched assignee (key such as `assignments.shoot`), `409 INVALID_STATUS` if it already has a booking, `409 NOT_AGREED` for a pending/declined proposal or no current agreement after validating the payload, `409 SLOT_CLASH` for a resource conflict (as under schedule below). A repeat never allocates another booking code.
 
@@ -89,6 +90,7 @@ Content-Type: application/json
     "package": "Gói Tốt nghiệp Premium",
     "packageId": "pkg-tot-nghiep-premium",
     "price": 1800000,
+    "editedPhotos": 30,
     "deposit": 540000,
     "remaining": 1260000,
     "extras": ["Trang điểm"],
@@ -349,6 +351,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-29: Preserve the agreed photo limit on creation and the stored historical limit on restart (GS-1020: 10, GS-1021/1022/1023: 30, GS-1024 on creation: 30).
 
 - 2026-11-27: Clarified shared catalogue ownership and the distinction between catalogue unit price and the accepted total-price snapshot.
 
