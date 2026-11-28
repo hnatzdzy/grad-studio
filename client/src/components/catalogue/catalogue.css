@@ -479,23 +479,37 @@
   gap: var(--space-2);
 }
 
+/* Pause/play: in the tab order but only drawn while it has focus (no floating pill, as in
+   the prototype). Off focus it is clipped like .f1-visually-hidden, never display:none,
+   so it keeps its name and its tab stop. */
 .f1-hero-play {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: var(--tap-size);
-  min-height: var(--tap-size);
-  padding: 0 var(--space-3);
-  border: var(--border-width) solid color-mix(in srgb, var(--paper) 50%, transparent);
-  border-radius: 999px;
-  background: rgb(43 33 24 / 0.4);
-  color: var(--paper);
-  font-size: 0.875rem;
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.f1-hero-play:hover {
-  border-color: var(--paper);
+.f1-hero-play:focus {
+  width: auto;
+  height: auto;
+  min-height: var(--tap-size);
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-4);
+  overflow: visible;
+  clip-path: none;
+  border: var(--border-width) solid var(--paper);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
 }
 
 .f1-hero-dot-list {
@@ -553,7 +567,6 @@
 
 .f1-services {
   padding-block: var(--f1-section-y);
-  scroll-margin-top: var(--space-4);
 }
 
 .f1-split-head {
@@ -717,7 +730,6 @@
 .f1-chat {
   padding-block: var(--f1-section-y);
   background: var(--sand);
-  scroll-margin-top: var(--space-4);
 }
 
 .f1-chat-grid {
@@ -1172,6 +1184,11 @@
   cursor: pointer;
 }
 
+/* Initials are text: never faded, so they keep 4.5:1 at rest and while they grow. */
+.f1-tile.is-initials {
+  opacity: 1;
+}
+
 .f1-faces-area.is-still .f1-tile {
   transition:
     opacity 0.3s,
@@ -1398,7 +1415,6 @@
 
 .f1-package-group {
   margin-top: var(--space-7);
-  scroll-margin-top: var(--space-6);
 }
 
 .f1-package-group h2,

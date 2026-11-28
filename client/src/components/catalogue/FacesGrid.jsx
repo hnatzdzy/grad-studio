@@ -11,6 +11,8 @@ import { FACE_OBJECTS, FACE_PORTRAITS } from './homeAssets.js';
 // Identity rule: an AI portrait is captioned with the kind of shoot and "Ảnh minh họa,
 // tạo bằng AI", never with a name. Only the initials tiles carry a reviewer's name, from
 // the reviews of GET /api/catalogue, and they never show a face.
+// Contrast: the initials tiles keep full opacity in every state (only the photos fade
+// at rest), and their tone pairs keep 4.5:1 under the rest filter.
 // Added: one Tab stop for the grid, arrow keys move between tiles and focusing a tile
 // magnifies it like the pointer does; the dialog is a modal <dialog> (focus stays in it,
 // Escape and Đóng close it) and focus returns to the tile.
@@ -144,7 +146,8 @@ export default function FacesGrid({ reviews, serviceNames }) {
 
       const scale = BASE * (1 + (MAX_SCALE - 1) * s.t);
       element.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
-      element.style.opacity = String(0.6 + 0.4 * s.t);
+      // Initials are text: they stay fully opaque so they keep 4.5:1 at every scale.
+      element.style.opacity = face.tile.kind === 'initials' ? '' : String(0.6 + 0.4 * s.t);
       element.style.filter =
         s.t > 0.995
           ? 'none'
@@ -237,20 +240,22 @@ export default function FacesGrid({ reviews, serviceNames }) {
       <div className="f1-wrap">
         <div className="f1-center-head">
           <Reveal>
-            <p className="f1-eyebrow f1-eyebrow-light">Khách đã ghé</p>
+            <p className="f1-eyebrow f1-eyebrow-light">Ảnh minh họa</p>
           </Reveal>
           <MaskHeading
             id="f1-faces-title"
             className="f1-display"
             lines={[
-              'Những gương mặt',
+              'Những khung hình',
               <>
-                <em>đã ghé</em> GradStudio
+                <em>minh họa</em> phong cách GradStudio
               </>,
             ]}
           />
           <p className="f1-note f1-note-light">
-            Ảnh minh họa. Chân dung trong mục này do AI tạo, không phải khách thật của studio.
+            Chân dung và đồ vật trong lưới do AI tạo để minh họa phong cách chụp, không phải khách
+            của studio. Ô chữ viết tắt là người đã gửi đánh giá ở mục Khách hàng nói gì, không kèm
+            ảnh.
           </p>
         </div>
 
@@ -279,7 +284,7 @@ export default function FacesGrid({ reviews, serviceNames }) {
                     nodes.current[i] = element;
                   }}
                   type="button"
-                  className="f1-tile"
+                  className={`f1-tile${face.tile.kind === 'initials' ? ' is-initials' : ''}`}
                   tabIndex={i === rovingIndex ? 0 : -1}
                   aria-label={`Xem lớn: ${face.tile.alt}. ${face.tile.caption.title}, ${face.tile.caption.sub}`}
                   style={{

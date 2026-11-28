@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
-import { getCatalogue } from '../../api/catalogue.js';
-import { useApi } from '../../api/useApi.js';
 import AsyncView from '../../components/AsyncView.jsx';
+import { useCatalogue } from '../../components/public/useCatalogue.js';
 import ChatSection from '../../components/catalogue/ChatSection.jsx';
 import FacesGrid from '../../components/catalogue/FacesGrid.jsx';
 import Gallery from '../../components/catalogue/Gallery.jsx';
@@ -18,12 +17,12 @@ import '../../components/catalogue/catalogue.css';
 
 const NO_REVIEWS = [];
 
-// K1, step G1: the home page of the full prototype. One GET /api/catalogue feeds the
-// services and the reviews; the rest of the page is decoration and stays whatever that
+// K1, step G1: the home page of the full prototype. One GET /api/catalogue (loaded once by
+// PublicLayout, read through useCatalogue) feeds the services and the reviews; the rest of the page is decoration and stays whatever that
 // request does. Its loading, error (with Thử lại) and empty states show inside the
 // sections that need the data.
 export default function PublicHome() {
-  const state = useApi(getCatalogue);
+  const state = useCatalogue();
   const services = state.data?.services ?? [];
   const packages = state.data?.packages ?? [];
   const reviews = state.data?.reviews ?? NO_REVIEWS;

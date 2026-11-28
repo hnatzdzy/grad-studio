@@ -3,6 +3,7 @@ import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
 import Layout from './components/Layout.jsx';
+import PublicLayout from './components/public/PublicLayout.jsx';
 import ScrollManager from './components/ScrollManager.jsx';
 import RoleHome from './components/RoleHome.jsx';
 import PublicHome from './pages/public/PublicHome.jsx';
@@ -17,8 +18,8 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
         <Routes>
-          {/* F1 catalogue pages: full-width sections, same header and footer. */}
-          <Route element={<Layout wide />}>
+          {/* F1 catalogue pages: the prototype's header and footer (PublicLayout). */}
+          <Route element={<PublicLayout />}>
             <Route index element={<PublicHome />} />
             <Route path="goi" element={<PackagesPage />} />
             <Route path="goi/:packageId" element={<PackageDetailPage />} />

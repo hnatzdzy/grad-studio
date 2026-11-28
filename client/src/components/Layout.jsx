@@ -2,11 +2,11 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
 
-// One layout for every screen: header with the navigation of the signed-in role,
-// the main landmark, and the footer. The navigation only lists screens that exist.
-// `wide`: the public catalogue pages (/, /goi, /goi/:packageId) lay out their own
-// full-width sections, so main has no container or padding there.
-export default function Layout({ wide = false }) {
+// The layout of sign-in, the role homes, Admin and the not-found screen: header with
+// the navigation of the signed-in role, the main landmark, and the footer. The
+// navigation only lists screens that exist. The F1 catalogue pages (/, /goi,
+// /goi/:packageId) use components/public/PublicLayout.jsx instead.
+export default function Layout() {
   const { status, user, signOut } = useAuth();
   const navigate = useNavigate();
   const signedIn = status === 'signedIn';
@@ -68,7 +68,7 @@ export default function Layout({ wide = false }) {
           )}
         </div>
       </header>
-      <main className={wide ? 'site-main-wide' : 'container site-main'}>
+      <main className="container site-main">
         <Outlet />
       </main>
       <footer className="site-footer">

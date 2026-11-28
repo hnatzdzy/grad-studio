@@ -1,0 +1,545 @@
+/* Header, footer and shell of the F1 pages (PublicLayout), after the export's Header.tsx
+   and Footer.tsx. Scoped under .pub-*, so Layout.jsx (sign-in, role homes, Admin) is
+   untouched. Colours and spacing from styles/tokens.css; the export's gold is declared
+   here. Breakpoints: 48rem and 80rem, min-width only. */
+
+.pub {
+  --pub-gold: #e2d3bf;
+  --pub-header-h: var(--space-8);
+  --pub-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pub-main {
+  flex: 1;
+}
+
+/* A section reached through a #hash stops below the sticky or floating header. */
+.pub-main [id] {
+  scroll-margin-top: calc(var(--pub-header-h) + var(--space-4));
+}
+
+.pub-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: clip;
+}
+
+.pub :focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Logo: Grad + italic Studio. */
+
+.pub-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 2rem;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.pub-logo-italic {
+  font-style: italic;
+}
+
+/* Header. */
+
+.pub-header {
+  top: 0;
+  z-index: 40;
+  border-bottom: var(--border-width) solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 0.5s,
+    border-color 0.5s,
+    color 0.5s;
+}
+
+.pub-header.is-page {
+  position: sticky;
+}
+
+.pub-header.is-home {
+  position: fixed;
+  right: 0;
+  left: 0;
+}
+
+.pub-header.is-clear {
+  border-bottom-color: transparent;
+  background: transparent;
+  color: var(--surface);
+}
+
+.pub-header.is-clear :focus-visible {
+  outline-color: var(--paper);
+}
+
+.pub-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 75rem;
+  height: var(--pub-header-h);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.pub-header.is-home .pub-header-inner {
+  max-width: 90rem;
+}
+
+.pub-nav,
+.pub-account {
+  display: none;
+}
+
+.pub-nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.pub-nav-link:hover,
+.pub-nav-link.is-active {
+  color: var(--ink);
+}
+
+.pub-nav-link.is-active {
+  font-weight: 500;
+}
+
+/* The current page: a short rule under the word, never a filled pill. */
+.pub-nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: var(--space-2);
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.is-clear .pub-nav-link {
+  color: var(--paper);
+}
+
+.is-clear .pub-nav-link:hover,
+.is-clear .pub-nav-link.is-active {
+  color: var(--surface);
+}
+
+.is-clear .pub-nav-link.is-active::after {
+  background: var(--pub-gold);
+}
+
+.pub-account {
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.pub-text-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.pub-text-action:hover {
+  color: var(--ink);
+}
+
+.pub-login {
+  padding-inline: var(--space-2);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.pub-login:hover {
+  color: var(--brand-dark);
+}
+
+.is-clear .pub-text-action {
+  color: var(--paper);
+}
+
+.is-clear .pub-text-action:hover {
+  color: var(--surface);
+}
+
+.pub-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  padding-right: var(--space-3);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.pub-user:hover {
+  background: var(--sand);
+}
+
+.is-clear .pub-user:hover {
+  background: rgb(250 246 240 / 0.1);
+}
+
+.pub-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+}
+
+.is-clear .pub-avatar {
+  border: var(--border-width) solid var(--line);
+  background: var(--sand);
+  color: var(--brand-dark);
+}
+
+.pub-menu-button,
+.pub-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pub-menu-button:hover,
+.pub-icon-button:hover {
+  background: var(--sand);
+}
+
+.is-clear .pub-menu-button:hover {
+  background: rgb(250 246 240 / 0.15);
+}
+
+/* Drawer (under 48rem): a modal dialog on the right. */
+
+.pub-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(17.5rem, 85vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 48px rgb(43 33 24 / 0.25);
+}
+
+.pub-drawer::backdrop {
+  background: rgb(43 33 24 / 0.4);
+}
+
+@keyframes pub-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.pub-drawer[open] {
+  animation: pub-drawer-in 0.3s var(--pub-ease) both;
+}
+
+.pub-drawer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  padding: var(--space-4);
+}
+
+.pub-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pub-drawer-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 2rem;
+}
+
+.pub-drawer-nav {
+  padding-top: var(--space-4);
+  border-top: var(--border);
+}
+
+.pub-drawer-nav ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-drawer-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--tap-size);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font-size: var(--text-base);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pub-drawer-link:hover,
+.pub-drawer-link[aria-current='page'] {
+  background: var(--sand);
+}
+
+.pub-drawer-link[aria-current='page'] {
+  color: var(--brand-dark);
+  font-weight: 500;
+}
+
+.pub-drawer-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: var(--border);
+}
+
+.pub-drawer-foot .pub-drawer-link {
+  color: var(--muted);
+}
+
+.pub-drawer-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-size);
+  padding: 0 var(--space-5);
+  border: var(--border-width) solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pub-drawer-login:hover {
+  background: var(--sand);
+}
+
+/* Footer. */
+
+.pub-footer {
+  border-top: var(--border);
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.pub-footer-grid {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-4);
+}
+
+.pub-footer-tagline {
+  max-width: 20rem;
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.pub-footer-heading {
+  margin: 0;
+  color: var(--brand-dark);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pub-footer-list,
+.pub-footer-links {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  list-style: none;
+}
+
+.pub-footer-list li + li {
+  margin-top: var(--space-2);
+}
+
+.pub-footer-links {
+  margin-top: var(--space-2);
+}
+
+.pub-footer-text {
+  margin: var(--space-4) 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.pub-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.pub-footer-link:hover {
+  color: var(--brand-dark);
+  text-decoration: underline;
+}
+
+.pub-footer-bottom {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
+  border-top: var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.pub-footer-bottom p {
+  margin: 0;
+}
+
+/* 768 px and wider: the links leave the drawer. */
+
+@media (min-width: 48rem) {
+  .pub-header.is-page .pub-header-inner {
+    padding-inline: var(--space-6);
+  }
+
+  .pub-header.is-home .pub-header-inner {
+    padding-inline: var(--space-8);
+  }
+
+  .pub-nav,
+  .pub-account {
+    display: flex;
+  }
+
+  .pub-menu-button {
+    display: none;
+  }
+
+  .pub-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: var(--space-6);
+  }
+
+  .pub-footer-bottom {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* 1280 px and wider: the four footer columns. */
+
+@media (min-width: 80rem) {
+  .pub-footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-header,
+  .pub-nav-link,
+  .pub-text-action,
+  .pub-user {
+    transition: none;
+  }
+
+  .pub-drawer[open] {
+    animation: none;
+  }
+}

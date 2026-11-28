@@ -6,7 +6,20 @@ import { useLocation, useNavigationType } from 'react-router';
 //   ?conversationId=…) keeps the scroll, and Back/Forward (POP) leave the browser's own
 //   scroll restoration alone.
 // - A link with a hash (/#dich-vu) scrolls to that section instead of the top, waiting a
-//   few frames for it to be rendered; following the same link again scrolls again.
+//   few frames for it to be rendered; following the same link again scrolls again. A hash
+//   that is not valid percent-encoding never throws; it matches nothing and is ignored.
+// The element id named by a URL hash. A hash typed or pasted by hand may be badly
+// encoded (/#%, /#%E0%A4%A): decodeURIComponent throws on it, so the raw text is tried
+// instead, and it simply matches no element.
+function hashId(hash) {
+  const raw = hash.slice(1);
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 export default function ScrollManager() {
   const { pathname, hash, key } = useLocation();
   const navigationType = useNavigationType();
@@ -21,7 +34,8 @@ export default function ScrollManager() {
 
   useEffect(() => {
     if (!hash) return undefined;
-    const id = decodeURIComponent(hash.slice(1));
+    const id = hashId(hash);
+    if (!id) return undefined;
     let frame = 0;
     let tries = 0;
     const find = () => {

@@ -6,9 +6,15 @@ import { HERO_SLIDES } from './homeAssets.js';
 
 // The home hero (export: ServicesPage hero, HeroSlideshow, SlideDots).
 // Five photos cross-fade every 6 s with a slow zoom; the dots show the progress.
-// Added for WCAG 2.2.2: a visible pause/play button, and the slides also wait while a
-// dot has keyboard focus. Under reduced motion the slides start paused, without zoom
-// or parallax; the dots and the play button still work.
+// As in the prototype there is no visible pause button (the team decided on 2026-11-28
+// to remove the floating "Dừng" pill F1 had added). What is left for WCAG 2.2.2:
+// - the slides wait while anything in the dots group has focus;
+// - the first stop of that group is a pause/play button that is only drawn while it has
+//   focus (it is never aria-hidden, so it is named and reachable like any button); once
+//   pressed, the slides stay paused after focus leaves.
+// A mouse or touch user without a keyboard has no pause control: a known limit.
+// Under reduced motion the slides start paused, without zoom or parallax; the dots and
+// the play button still work.
 const SLIDE_MS = 6000;
 
 const VALUES = [
@@ -155,8 +161,8 @@ export default function HomeHero() {
         className="f1-hero-dots"
         role="group"
         aria-label="Ảnh nền"
-        onFocus={(event) => {
-          if (event.target.dataset.dot !== undefined) {
+        onFocus={() => {
+          if (!holding) {
             freeze();
             setHolding(true);
           }
@@ -165,14 +171,8 @@ export default function HomeHero() {
           if (!event.currentTarget.contains(event.relatedTarget)) setHolding(false);
         }}
       >
-        <button
-          type="button"
-          className="f1-hero-play"
-          onClick={togglePlay}
-          aria-label={playing ? 'Dừng trình chiếu ảnh' : 'Phát trình chiếu ảnh'}
-        >
-          <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
-          <span className="f1-hero-play-text">{playing ? 'Dừng' : 'Phát'}</span>
+        <button type="button" className="f1-hero-play" onClick={togglePlay}>
+          {playing ? 'Dừng trình chiếu ảnh' : 'Phát trình chiếu ảnh'}
         </button>
         <div className="f1-hero-dot-list">
           {HERO_SLIDES.map((photo, i) => (

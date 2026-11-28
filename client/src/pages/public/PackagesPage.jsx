@@ -1,11 +1,10 @@
 import { Link } from 'react-router';
-import { getCatalogue } from '../../api/catalogue.js';
-import { useApi } from '../../api/useApi.js';
 import AsyncView from '../../components/AsyncView.jsx';
+import { useCatalogue } from '../../components/public/useCatalogue.js';
 import { AI_NOTE, formatDuration, formatPrice } from '../../components/catalogue/format.js';
 import '../../components/catalogue/catalogue.css';
 
-// K2: the packages of GET /api/catalogue, grouped by service in the API's order, then the
+// K2: the packages of GET /api/catalogue (loaded once by PublicLayout), grouped by service in the API's order, then the
 // extras (no price: they never change a booking's total). Each card links to its K3.
 
 function PackageCard({ pkg, serviceName }) {
@@ -63,7 +62,7 @@ function Skeleton() {
 }
 
 export default function PackagesPage() {
-  const state = useApi(getCatalogue);
+  const state = useCatalogue();
   const services = state.data?.services ?? [];
   const packages = state.data?.packages ?? [];
   const extras = state.data?.extras ?? [];
