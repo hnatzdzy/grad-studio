@@ -29,7 +29,7 @@ All six endpoints require an authenticated `admin`. Each returns `401 UNAUTHENTI
 
 The contract run uses one fresh mock. For the conversation with ID `conv-linh-1024`, customer `u-linh` has accepted the proposed afternoon milestones for 24/10/2026. It has no linked booking. A separate conversation `conv-linh-pending` has an unanswered proposal. The first successful creation allocates GS-1024. The UI starts with the same data. Open `conv-linh-pending` to see **Tạo booking** disabled with the reason “Khách chưa đồng ý giờ đề xuất.” Open `conv-linh-1024` to create the agreed booking. The server checks that agreement again on create.
 
-Use three older bookings owned by a separate fixture customer so Linh's payments and reminders stay isolated. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose deadline is relative to mock startup and beyond this run. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
+Use three older bookings owned by a separate fixture customer so Linh's payments and reminders stay isolated. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose createdAt is reset to mock startup and whose expiresAt is 15 minutes later. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
 
 ## POST /api/admin/bookings
 
@@ -353,3 +353,5 @@ Content-Type: application/json
 - 2026-11-26: Applied the single GS-1024 seed and PO decisions 16, 19–22, 25, 26, 29 and 30 to the shared booking fields, creation, schedule, cancellation and delivery.
 
 - 2026-11-26: Initial contract for A1–A4 and the booking fields shared with the customer flow. WG-15 will implement the seed and handlers.
+
+- 2026-11-29: Align GS-1022 payment examples and the live GS-1021 fixture with the 15-minute payment expiry in payments.md (issue #15).
