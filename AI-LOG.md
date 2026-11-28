@@ -1009,6 +1009,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Assistant ran npm run check before each documentation commit, all 11 mock tests, and both default and strict contract checks against separate fresh mocks (63/63 each). HTTP probes verified both endpoints for anonymous, customer, staff, superadmin and admin, staff/room mapping, Monday/Sunday opening, exact closing, clash-only and both reasons on one item. Tests also cover Friday/Saturday, settings changes and the past GS-1024 date. Verified the noon suggestion defect over HTTP and confirmed GitHub reports conflicting on b3bb93c.
 - **Not checked yet:** Browser rendering and the future merged result. Yến has not verified the local review or sent it to Vy.
 
+### 2026-11-29 — Yến — Publish the full availability review
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (GPT-6).
+- **Request:** See brief.md, “Publish the full review on PR #20”, commit 681e11b.
+- **Changed:** Submitted [the full review](https://github.com/NhatVy177/grad-studio/pull/20#pullrequestreview-6100168248) against b3bb93c. This follow-up adds the prompt and this log on yen/review-pr20. The earlier entry records the reproduction and test runs.
+- **Rejected:** Nothing. The review requests a fix for the out-of-hours suggestion and answers all three integration questions.
+- **Went wrong:** Nothing.
+- **Checks:** Reconfirmed the PR, main and #17 SHAs. Read the submitted review back through GitHub’s API and matched its full text to the draft. GitHub reports CHANGES_REQUESTED. Ran npm run check before both local documentation commits.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
