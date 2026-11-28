@@ -1601,3 +1601,34 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Kiểm tra: test mới, npm test đầy đủ, npm run check, git diff --check. Chạy full contract-check thường và strict trên hai mock mới riêng; catalogue strict trên mock sạch riêng. Contract khách có ví dụ phụ thuộc ví dụ Admin chạy trước nên không mặc định chạy riêng file trên seed là đúng precondition. Mốc trước triển khai là 70/127 thường, 64/127 strict; kỳ vọng các ví dụ customer chuyển sang đúng response, gallery/staff vẫn thiếu handler và reminders có lỗi thứ tự đã biết. Báo từng nhóm, không hứa CI xanh chỉ từ phần hội thoại. Không sửa workflow để bỏ gate.
 >
 > Dừng đúng mock/harness bạn tạo theo PID/cổng, không dừng tiến trình người khác. AI-LOG ghi đúng tool/model, source/thay đổi và kiểm tra thực tế, không ghi trao đổi Codex hoặc hash commit chưa có. Cuối lượt đưa diff, kiểm tra, điểm còn chờ snapshot và danh sách file để tôi review, chia commit implementation/test phù hợp. Tôi tự stage/commit/push.
+
+
+### 2026-11-28 — Hằng — Correct customer conversation examples and ID validation
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution after implementation `e9e01af`, tests `41e9e75` and record `f6776d1`.
+
+> Sửa contract conversations-customer sau khi mock hội thoại đã triển khai và review. Bản implementation e9e01af, test 41e9e75, hồ sơ f6776d1; có 18 test hội thoại mới và full 41/41 tại lượt kiểm trước. Kiểm tra branch, HEAD và working tree trước khi sửa, dùng tiếp hang/customer-staff-mock. Prompt đã có trong brief, không ghi trùng. Lượt này chỉ sửa contract và hồ sơ, không sửa handler hoặc test.
+>
+> Đọc docs/api/conversations-customer.md, quy ước ví dụ README, code so sánh mảng trong docs/requires/contract-check.mjs, mock/conversations-customer.mjs, helper Admin và test hội thoại. Không sửa công cụ của thầy.
+>
+> 1. Sửa bốn ví dụ đang FAIL ở mốc contract trước: GET conv-linh-pending, POST text vào conv-linh-1024, POST bookingRequest Premium từ trang dịch vụ, POST decline proposal (dòng cũ 245/289/325/411).
+> - Công cụ so list theo vị trí, không hiểu dấu … ở giữa là nhảy tới phần tử cuối. Viết chuỗi messages đúng thứ tự và precondition của cả suite, với từng kind có shape phù hợp. Có thể dùng … bên trong object cho field không cần so, nhưng không thay toàn bộ messages bằng […] hoặc bỏ dữ liệu cần chứng minh.
+> - Giữ kiểm tra cụ thể tin vừa gửi/decision mới ở đúng vị trí: kind, senderId, text, proposalId/decision hoặc request tương ứng. Những timestamp/ID động dùng wildcard theo quy ước. Không chỉnh hành vi, trạng thái seed hoặc số message để khớp ví dụ sai.
+> - GET pending cần so được cả bookingRequest và proposal khác shape. Các ví dụ gửi sau phải tính cả message đã được ví dụ trước thêm vào.
+> - currentProposal phải cho phép field bổ sung bằng wildcard object phù hợp để khi Yến thêm editedPhotos không gây lỗi chỉ vì example đóng; vẫn giữ các field đang cần kiểm. Không thêm editedPhotos giả vào mock.
+>
+> 2. Ghi rõ các điểm validation còn thiếu trong contract, theo thiết kế hiện tại đã review:
+> - conversationId tùy chọn trong body phải là string không rỗng sau trim, tối đa 100 ký tự khi có mặt; null không có nghĩa omitted và bị từ chối. Path ID không hợp lệ/sai decode và body ID sai kiểu/giới hạn trả 400 VALIDATION_FAILED, details.fields.conversationId: Mã hội thoại không hợp lệ.
+> - Không tự thay đổi cách tra ID hoặc trim ID để tìm record; phân biệt validation với ID hợp lệ nhưng không tồn tại (404), rồi owner (403).
+> - Extras được kiểm theo danh sách extras chung của catalogue, không thêm ràng buộc phải nằm trong extras riêng của gói. Fixed vẫn từ chối headcount; perPerson kiểm headcountLimits. Thông báo 1 đến 100 hiện theo ba gói đã chốt, không tự thiết kế việc cập nhật catalogue hoặc refactor message ở lượt này.
+> - Đây là thiết kế Hằng duyệt cho contract khách, không ghi thành PO hay xác nhận của đồng đội.
+>
+> 3. Giữ editedPhotos là thiết kế đã chốt nhưng triển khai Admin còn chờ; không tự sửa contract Admin hoặc thêm fallback. Thêm Changes đúng phạm vi, không viết lại lịch sử.
+>
+> Chỉ sửa docs/api/conversations-customer.md và AI-LOG.md. Không sửa contract khác, mock, seed, test, client, workflow hoặc công cụ. Nếu xác minh cho thấy lỗi handler mới thì báo bằng chứng để tách lượt, không âm thầm đổi contract cho khớp code sai.
+>
+> Chạy full contract-check thường và strict-values trên hai mock mới riêng, vì ví dụ Admin phải chạy trước customer. Mốc trước sửa: thường 80/127, strict 76/127; bốn ví dụ customer là lỗi đã xác minh. Mục tiêu không còn FAIL hay value mismatch của resource conversations-customer; PASS/FAIL ngoài resource giữ nguyên. Giữ tổng số ví dụ trừ khi có lý do rõ để thêm; gallery/staff thiếu handler và reminders thứ tự vẫn là lỗi đã biết. Không hứa CI xanh toàn bộ.
+>
+> Chạy npm run check, git diff --check; test hội thoại 18/18 để xác nhận code đang dùng làm căn cứ vẫn đúng. Rà JSON/anchor và placeholder có ngoặc nhọn phải bọc inline backtick ngoài code fence. Dừng mock do bạn tạo theo PID/cổng.
+>
+> Thêm entry AI-LOG riêng cho lượt sửa ví dụ contract này, dẫn prompt, đúng tool/model, mô tả lỗi so mảng theo vị trí và kết quả thực tế. Không ghi trao đổi Codex hoặc hash chưa có. Cuối lượt báo diff bốn ví dụ, validation mới được ghi rõ, kiểm tra và phần còn chờ. Tôi tự stage/commit/push.
