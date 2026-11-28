@@ -942,3 +942,7 @@ Tool: Claude Code (Claude Sonnet 5.5)
 ### 2026-11-29 — Yến — Review PR #22 before integration with #17
 
 > Review PR #22 tại head mới nhất và đối chiếu #17 ở Layout.jsx, auth/roles.js và StudioHeader. Kiểm đăng nhập Superadmin, route mặc định /he-thong/tai-khoan, hai mục menu, quyền sai vai, tạo Admin, lỗi trùng email, sửa giờ và lưu rồi reload. Thử bản build ở 360/768/1280, chữ 200%, bàn phím, modal, thanh lưu và hai ô giờ S2; kiểm scroll-padding/padding trên html/body khi vào rồi rời S2 và tương phản. Phân biệt lỗi cản merge với phần giao diện chung nhóm B dành cho PR riêng. Soạn review kèm bằng chứng, chốt đề xuất #17 trước rồi Vy cập nhật #22 và Yến kiểm lại đúng head sau tích hợp. Dừng trước khi gửi.
+
+### 2026-11-29 — Yến — Publish the full review on PR #22
+
+> Ghi đầy đủ kết quả review, chi tiết lên PR22 đi, không chỉ ghi tóm tắt thôi, trả lời chi tiết review trên github, không thông qua nhắn tin hay gửi gì riêng. Xóa branch tạm luôn, sau này review trực tiếp trên PR, không tạo branch hay worktree.
