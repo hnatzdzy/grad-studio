@@ -15,6 +15,7 @@ const cataloguePackages = [
     shootType: 'Tốt nghiệp cá nhân',
     pricing: 'fixed',
     price: 1800000,
+    editedPhotos: 30,
     headcountLimits: null,
   },
   {
@@ -23,6 +24,7 @@ const cataloguePackages = [
     shootType: 'Chân dung CV',
     pricing: 'fixed',
     price: 690000,
+    editedPhotos: 10,
     headcountLimits: null,
   },
   {
@@ -31,6 +33,7 @@ const cataloguePackages = [
     shootType: 'Kỷ yếu lớp',
     pricing: 'perPerson',
     price: 350000,
+    editedPhotos: 60,
     headcountLimits: { min: 1, max: 100 },
   },
 ];
@@ -149,6 +152,7 @@ test(
       'INVALID_STATUS',
     );
     assert.equal(booking.code, code);
+    assert.equal(booking.editedPhotos, 30);
     assert.equal(booking.createdBy, 'u-thao');
     assert.deepEqual(booking.assignments, assignments);
     assert.equal(
@@ -340,6 +344,7 @@ test('historical CV booking hydrates the jobs and sent reminder on fresh starts'
   for (let launch = 0; launch < 2; launch++) {
     const { call } = await startMock(t);
     const { booking } = await call('GET', bookingPath + '/GS-1020');
+    assert.equal(booking.editedPhotos, 10);
     assert.equal(booking.remaining, 483000);
     assert.deepEqual(
       booking.payments.map((p) => [p.id, p.amount, p.status]),
@@ -386,6 +391,7 @@ test('Admin confirms integer class sizes and ignores the package suggested in th
     );
     assert.equal(result.conversation.currentProposal.price, 350000 * headcount);
     assert.equal(result.conversation.currentProposal.headcount, headcount);
+    assert.equal(result.conversation.currentProposal.editedPhotos, 60);
   }
   for (const packageId of ['pkg-tot-nghiep-premium', 'pkg-chan-dung-cv']) {
     const { error } = await call(
@@ -420,6 +426,8 @@ test('booking keeps the accepted 30-person total after a catalogue price change'
     const offer = proposed.body.conversation.currentProposal;
     assert.equal(offer.price, 10500000);
     assert.equal(offer.headcount, 30);
+    const message = proposed.body.conversation.messages.at(-1);
+    assert.equal(message.proposalId, offer.proposalId);
     // The customer decision is shared data until Hằng's customer handler is integrated.
     thread.messages.push({
       kind: 'proposalAnswer',
@@ -428,13 +436,20 @@ test('booking keeps the accepted 30-person total after a catalogue price change'
       senderId: thread.customerId,
     });
     thread.status = 'Đã chốt lịch';
-    data.studio.packages.find((pkg) => pkg.packageId === 'pkg-ky-yeu').price = 999999;
+    const pkg = data.studio.packages.find((pkg) => pkg.packageId === 'pkg-ky-yeu');
+    pkg.price = 999999;
+    pkg.editedPhotos = 41;
+    assert.equal(message.editedPhotos, 60);
+    assert.equal(offer.editedPhotos, 60);
     const create = bookingRoutes.find(
       (r) => r.method === 'POST' && r.path.endsWith('/bookings'),
     ).handler;
     const result = create({ ...ctx, body: createBody(thread.conversationId) });
     assert.equal(result.status, 201);
     const { booking } = result.body;
+    pkg.editedPhotos = 17;
+    assert.equal(booking.editedPhotos, 60);
+    assert.equal(data.bookings.bookings.find((b) => b.code === booking.code).editedPhotos, 60);
     assert.deepEqual(
       [booking.packageId, booking.headcount, booking.price, booking.deposit, booking.remaining],
       ['pkg-ky-yeu', 30, 10500000, 3150000, 7350000],
@@ -444,8 +459,8 @@ test('booking keeps the accepted 30-person total after a catalogue price change'
   }
 });
 
-test('fixed Premium proposals and bookings keep the 1800000 price', async (t) => {
-  const { call } = await startMock(t, cataloguePackages);
+test('fixed Premium proposals and bookings keep the seed limits and reject client limits', async (t) => {
+  const { call } = await startMock(t);
   const path = threadPath + '/conv-linh-pending';
   const { conversation } = await call('GET', path);
   const result = await call(
@@ -456,6 +471,18 @@ test('fixed Premium proposals and bookings keep the 1800000 price', async (t) =>
     201,
   );
   assert.equal(result.conversation.currentProposal.price, 1800000);
+  assert.equal(result.conversation.currentProposal.editedPhotos, 30);
+  assert.equal(result.conversation.messages.at(-1).editedPhotos, 30);
+  for (const [route, body] of [
+    [
+      path + '/proposals',
+      { packageId: 'pkg-tot-nghiep-premium', items: conversation.currentProposal.items },
+    ],
+    [bookingPath, createBody('conv-linh-1024')],
+  ]) {
+    const { error } = await call('POST', route, { ...body, editedPhotos: 1 }, 'thao', 400);
+    assert.ok(error.details.fields.editedPhotos);
+  }
   assert.equal(Object.hasOwn(result.conversation.currentProposal, 'headcount'), false);
   const { booking } = await call('POST', bookingPath, createBody('conv-linh-1024'), 'thao', 201);
   assert.equal(booking.price, 1800000);
@@ -482,11 +509,53 @@ test('incomplete legacy pricing cannot append a proposal with an undefined total
   assert.deepEqual(after, before);
 });
 
+test('a missing catalogue photo limit leaves the conversation untouched', async (t) => {
+  const packages = structuredClone(cataloguePackages);
+  delete packages[0].editedPhotos;
+  const { call } = await startMock(t, packages);
+  const path = threadPath + '/conv-offer-accepted';
+  const before = (await call('GET', path)).conversation;
+  const { error } = await call(
+    'POST',
+    path + '/proposals',
+    { packageId: packages[0].packageId, items: before.currentProposal.items },
+    'thao',
+    500,
+  );
+  assert.equal(error.code, 'INTERNAL');
+  assert.deepEqual((await call('GET', path)).conversation, before);
+});
+
+test('historical proposal messages and booking details expose the saved limits', async (t) => {
+  const { call } = await startMock(t);
+  for (const [id, proposalId, limit] of [
+    ['conv-linh-1024', 'prop-linh-afternoon', 30],
+    ['conv-linh-1020', 'prop-linh-1020', 10],
+    ['conv-studio-1022', 'prop-studio-1022', 30],
+  ]) {
+    const { conversation } = await call('GET', threadPath + '/' + id);
+    assert.equal(conversation.currentProposal.proposalId, proposalId);
+    assert.equal(conversation.currentProposal.editedPhotos, limit);
+    assert.equal(
+      conversation.messages.find((m) => m.kind === 'proposal' && m.proposalId === proposalId)
+        .editedPhotos,
+      limit,
+    );
+    if (conversation.bookingCode)
+      assert.equal(
+        (await call('GET', bookingPath + '/' + conversation.bookingCode)).booking.editedPhotos,
+        limit,
+      );
+  }
+});
+
 test('seeded job IDs are unique and stable across fresh loader processes', () => {
   const script = `
     import {data} from ${JSON.stringify(new URL('../schedule.mjs', import.meta.url).href)};
+    for (const pkg of data.studio.packages) pkg.editedPhotos = 99;
+    for (const t of data.conversations) for (const m of t.messages) if (m.kind === 'proposal') m.editedPhotos = 88;
     await import(${JSON.stringify(new URL('../bookings-admin.mjs', import.meta.url).href)});
-    console.log(JSON.stringify(data.bookings.bookings.map(({code,package:name,price,jobs})=>({code,name,price,jobs}))));
+    console.log(JSON.stringify(data.bookings.bookings.map(({code,package:name,price,jobs,editedPhotos})=>({code,name,price,jobs,editedPhotos}))));
   `;
   const load = () =>
     JSON.parse(
@@ -496,6 +565,12 @@ test('seeded job IDs are unique and stable across fresh loader processes', () =>
     );
   const first = load();
   assert.deepEqual(load(), first);
+  assert.deepEqual(Object.fromEntries(first.map((b) => [b.code, b.editedPhotos])), {
+    'GS-1020': 10,
+    'GS-1021': 30,
+    'GS-1022': 30,
+    'GS-1023': 30,
+  });
   const jobs = first.flatMap((booking) => booking.jobs);
   assert.equal(jobs.length, 6);
   assert.equal(new Set(jobs.map((job) => job.jobId)).size, jobs.length);
