@@ -1747,3 +1747,28 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chỉ sửa docs/api/staff-jobs.md, comment trong mock/staff-jobs.mjs và mock/test/staff-jobs.test.mjs, cùng AI-LOG.md. Giữ nguyên schema response, error shape/message, ví dụ HTTP, code thực thi, test assertions, multipart.mjs, transport/store/seed/assets, gallery/payment, client và workflow. Không mở rộng luật upload.
 >
 > Chạy npm run check và git diff --check. Rà diff để xác nhận phần code/test chỉ đổi comment và ví dụ HTTP giữ nguyên; nếu đúng thì không cần chạy lại npm test hoặc contract-check, phải ghi rõ chưa chạy lại thay vì dùng kết quả cũ làm kết quả lượt này. Cuối lượt báo diff theo file, câu dẫn RFC đã sửa và kiểm tra thực tế. Tôi tự stage/commit/push.
+
+
+### 2026-11-28 — Hằng — Audit F1 catalogue screens and prototype sources
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution for `hang/f1-catalogue`, to be created by Hằng from `hang/customer-staff-mock` at `70020e9`.
+
+> Chuẩn bị WG-16 F1: rà nguồn giao diện trang chủ, danh mục và chi tiết gói trước khi triển khai. Lượt này khảo sát và lập phương án cụ thể, chưa sửa code giao diện.
+>
+> Kiểm tra AGENTS.md, branch, HEAD và working tree. Nhánh dự kiến hang/f1-catalogue do Hằng tự tạo từ hang/customer-staff-mock tại 70020e9, mang theo catalogue contract/mock và lịch sử WG-13. Đây là nhánh phụ thuộc; không tự chuyển gốc về main, tạo/chuyển nhánh, merge, stash/reset, stage, commit hoặc push. Nếu nhánh thực tế khác thì báo lại trước khi sửa hồ sơ. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc FRONTEND.md, docs/team/KE-HOACH.md, yêu cầu F1 và hướng dẫn frontend của repo; docs/api/catalogue.md, API README; client/src/App.jsx, pages/public/PublicHome.jsx, layout, tokens/styles, API client, useApi và AsyncView. Đọc mock/catalogue.mjs, metadata catalogue và nguồn ảnh hiện có để biết dữ liệu thật API trả.
+>
+> Rà nguồn prototype trong ../figma-make/ và docs/design/: xác định file thực tế của K1 Dịch vụ/trang chủ, K2 danh mục gói, K3 chi tiết gói, component/style và ảnh liên quan. Bản Figma gộp là nguồn tham khảo thiết kế, nhưng local có thể cũ hoặc thiếu ảnh; ghi rõ file nào thực sự đọc được, file nào chỉ có ghi chú. Không coi chuỗi ảnh rỗng, tên file hoặc ảnh screenshot là bằng chứng đã có asset dùng được. Không tự truy cập/sửa Figma hoặc tải thêm thư viện, ảnh/font từ bên ngoài.
+>
+> Báo phương án triển khai F1 gồm:
+> 1. Hiện trạng app và route thực tế; phần tái sử dụng từ khung React 19/Vite/BrowserRouter hiện tại và phần cần thêm. Đề xuất route công khai cho danh mục/chi tiết gói, phân biệt route đã tồn tại với route mới đề xuất; khách vãng lai phải xem được.
+> 2. Bảng ánh xạ từng khối UI K1/K2/K3 sang dữ liệu GET /api/catalogue hoặc GET /api/catalogue/packages/{packageId}. Bao gồm services, packages, extras, reviews, highlights, samples, giá fixed/perPerson và headcountLimits. Giá/metadata lấy từ API; không mang dữ liệu nghiệp vụ hard-code từ prototype sang. Extras của chi tiết gói là danh sách hiển thị theo quyết định đã chốt, không tự dựng luật đặt lịch mới.
+> 3. Danh sách file dự kiến sửa/thêm, component dùng chung vừa đủ, CSS theo token hiện có. Prototype chỉ tham khảo bố cục/trải nghiệm; không mang nguyên dependency, router hoặc state giả vào repo.
+> 4. Kiểm kê asset/font: đường dẫn thật, khả năng dùng offline, nguồn/quyền sử dụng và nội dung còn thiếu. Ảnh catalogue phải dùng URL API cung cấp; không dùng ảnh private preview GS-1020 làm ảnh public. Không dùng ảnh AI gắn danh tính khách đánh giá như ảnh thật.
+> 5. CTA của F1: đối chiếu route chat/yêu cầu/đăng nhập đang có, nêu rõ đích nào chưa triển khai và cách bàn giao sang F3. Không đề xuất href="#", nút giả thành công hoặc route tưởng tượng như đã tồn tại. Phụ thuộc CTA chưa có không đồng nghĩa phải chờ editedPhotos hoặc helper thanh toán mới làm được nội dung catalogue.
+> 6. Kế hoạch kiểm tra khi triển khai: loading/error/Retry/empty và package không tồn tại; normal/slow/error/empty; API request không lặp vô ích; direct route/reload/Back; mobile 360/768/1280 không tràn; keyboard, focus, heading/landmark/alt, vùng bấm, reduced-motion; build và preview offline với mock vẫn chạy; W3C trên HTML render thực tế. Liệt kê rõ phần chỉ là kế hoạch, chưa được kiểm.
+>
+> Phạm vi F1 là trang chủ/dịch vụ, danh mục và chi tiết gói. Không triển khai chat, booking, gallery, payment, staff, Admin A7 hoặc các màn ngoài phân công. editedPhotos của proposal/booking, readyForRemaining và selection GS-1022 vẫn là các việc WG-13 đang chờ; không tự sửa để mở rộng lượt này.
+>
+> Chỉ được thêm entry AI-LOG cho công việc khảo sát thực tế của Claude, đúng tool/model phiên này, dẫn prompt, ghi file đã đọc, kết luận và kiểm tra thực sự đã chạy. Không sửa client, mock, seed/assets, contract, workflow, brief hoặc tài liệu đồng đội. Không ghi trao đổi/hoạt động Codex. Nếu cập nhật AI-LOG thì chạy npm run check và git diff --check; không gọi build/browser/test là đã pass nếu chưa chạy. Cuối lượt báo phương án, những quyết định cần Hằng chốt, phần thiếu bằng chứng và diff AI-LOG. Tôi review rồi tự commit checkpoint trước khi giao triển khai.
