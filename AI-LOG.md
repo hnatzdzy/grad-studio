@@ -1297,6 +1297,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks (this turn, by the assistant):** contract-check on fresh mocks, each stopped by its PID: normal 84/127 (43 FAIL: 15 gallery, 28 staff-jobs), `--strict-values` 80/127 (47 FAIL: 17 gallery, 29 staff-jobs, `reminders.md:38`); `conversations-customer.md` 17/17 PASS in both, no value note; outside that file the PASS/FAIL lines are identical to the baseline. A temporary swap of two messages in the decline example (in a copy of `docs/`) made it FAIL under `--strict-values`. `node --test mock/test/conversations-customer.test.mjs` 18/18; `npm run check` passed; `git diff --check` clean. No placeholder in angle or curly brackets outside backticks or fences in the new text; the links and anchors of the file resolve.
 - **Still open:** `editedPhotos` in `conversations-admin.md` and the mock (Yến). `catalogue.md` describes a package's `extras` as "the extras the customer may ask for with this package", while this contract checks the shared list only; to align with Yến if needed. The gallery and staff handlers and `reminders.md:38` under `--strict-values` are known failures outside this resource; CI is not green.
 
+### 2026-11-28 — Hằng — Align catalogue extras wording with customer requests
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [catalogue extras wording request in brief.md](brief.md#2026-11-28--hằng--align-catalogue-extras-wording-with-customer-requests), recorded in `6c4bff5`.
+- **Starting point:** `hang/customer-staff-mock` at `6c4bff5`, clean working tree. Read `AGENTS.md` (§4, §7, §8), `docs/api/catalogue.md` (*Extra*, the package detail table, *Changes*), the extras rule of `conversations-customer.md` at `462d846`, the extras check in `mock/conversations-customer.mjs` (`data.studio.extras`) and how `mock/catalogue.mjs` builds a package's `extras`.
+- **Changed (uncommitted, Hằng commits):** `docs/api/catalogue.md` only. The package detail row for `extras` now says it is the list shown with the package on K3, not a further limit on a booking request (it said "the extras the customer may ask for with this package"); *Extra* has one sentence: a booking request checks the shared `extras` list, Thảo settles the extras in the proposal, with a link to `conversations-customer.md`. One `## Changes` line. No new rule: this is what `conversations-customer.md` and the mock already do.
+- **Not changed:** schema, data, catalogue order, prices, snapshot, endpoints, HTTP examples; mock, seed, tests, client, workflow, other contracts.
+- **Checks (this turn, by the assistant):** `npm run check` passed; `git diff --check` clean. Not run: contract-check (no example changed) and `npm test` (no code changed).
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
