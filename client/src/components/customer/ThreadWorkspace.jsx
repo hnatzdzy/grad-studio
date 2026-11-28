@@ -244,7 +244,7 @@ function Details({ open, onClose, conversation, messages, topic, packageId, trig
           <p className="cu-muted">Studio đã tạo booking này từ lịch bạn đồng ý.</p>
         </div>
       ) : (
-        <p className="cu-dashed cu-details-gap">
+        <p className="cu-dashed cu-details-gap cu-justify">
           Chưa có booking. Booking chỉ được tạo sau khi bạn đồng ý đề xuất và studio kiểm tra lại
           thợ chụp, makeup, phòng.
         </p>
@@ -262,7 +262,7 @@ function Details({ open, onClose, conversation, messages, topic, packageId, trig
           {packageId ? 'Xem gói này' : 'Xem các gói chụp'}
         </Link>
       </div>
-      <p className="cu-muted cu-details-gap">
+      <p className="cu-muted cu-details-gap cu-justify">
         Đồng ý đề xuất là thống nhất giờ, chưa phải booking. Lịch chỉ được giữ khi bạn cọc 30% thành
         công và studio kiểm tra lại thợ chụp, makeup, phòng.
       </p>
