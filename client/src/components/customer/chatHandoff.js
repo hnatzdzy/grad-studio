@@ -7,10 +7,13 @@
 // - Read once: the workspace that shows it removes it, so opening the thread later
 //   (from the list, Back, a link) always loads it again.
 // - Only written by a sender whose view and session are still current (useViewToken).
+// - version (freshness.js): the chat page's own sends pass the version of their POST; a
+//   sender from another page (/yeu-cau) has none, and the chat takes the answer as written
+//   just before it opened.
 let entry = null;
 
-export function handOff(session, conversation, notice) {
-  entry = { session, conversationId: conversation.conversationId, conversation, notice };
+export function handOff(session, conversation, notice, version = null) {
+  entry = { session, conversationId: conversation.conversationId, conversation, notice, version };
 }
 
 // The waiting answer for this session and thread, without removing it.

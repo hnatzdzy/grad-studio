@@ -1,10 +1,9 @@
 import { request } from './client.js';
 
-// docs/api/conversations-customer.md: the signed-in customer's own threads. Only the
-// endpoints F3 uses: the list, one thread, and a text or a booking request. Each path and
-// body is built here from the values passed in; a screen never forwards its own URL query
-// (the API refuses every query parameter but the mock's ?mode=).
-// POST …/proposal-answers belongs to P15 and is not called yet.
+// docs/api/conversations-customer.md: the signed-in customer's own threads: the list, one
+// thread, a text or a booking request, and the answer to the current proposal. Each path
+// and body is built here from the values passed in; a screen never forwards its own URL
+// query (the API refuses every query parameter but the mock's ?mode=).
 
 const base = '/api/conversations';
 
@@ -26,6 +25,13 @@ export const sendText = (text, conversationId) => send({ kind: 'text', text }, c
 // only without a package, preferredStart, extras, headcount where it applies).
 export const sendBookingRequest = (text, bookingRequest, conversationId) =>
   send({ kind: 'bookingRequest', text, request: bookingRequest }, conversationId);
+
+// decision: 'accepted' or 'declined'. The body has exactly the two fields of the contract.
+export const answerProposal = (conversationId, proposalId, decision) =>
+  request(base + '/' + encodeURIComponent(conversationId) + '/proposal-answers', {
+    method: 'POST',
+    body: { proposalId, decision },
+  });
 
 // The summary of a detail answer: the same object without its messages.
 export function summaryOf(conversation) {

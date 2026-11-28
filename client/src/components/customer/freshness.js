@@ -1,19 +1,29 @@
-// Which of two answers about the same thread is the newer one.
-// The server never removes a message (docs/api/conversations-customer.md and
-// conversations-admin.md: messages are appended, earlier offers are kept), so an answer
-// with fewer messages than the one on screen was read before it, whatever order the two
-// answers arrived in. With the same number of messages, the request that started later
-// wins: a booking code or a status can change without a new message.
-// seq comes from one counter per chat page (ChatPage's stamp), taken when the request
-// starts, or when an answer of another thread's send is handed to this one.
-// Mock `empty` mode answers every thread with no message, so there the start order decides.
+// Which of two answers about the same thread to show.
+//
+// The answers carry no server version, so the order is taken from when each request ran on
+// this page. Every request takes a number from one counter per chat page (ChatPage's stamp)
+// when it starts (`from`) and another when its answer arrives (`to`): the server read or
+// wrote the thread somewhere in between. An answer is a `read` (GET) or a `write` (a POST
+// that sent a message or answered a proposal).
+//
+// - A started after B answered (A.from > B.to): A is newer, whatever it contains. Fewer
+//   messages than on screen (a restarted mock, mock `empty` mode) is still the newer state.
+// - A answered before B started (A.to < B.from): A is older and never replaces B.
+// - The two overlapped, so the server may have handled either first:
+//   - a write is kept over a read, so the user's own message or answer never disappears
+//     because a GET that was out at the same time came back after it. A later Tải tin mới
+//     or reopening the thread reads everything again;
+//   - between two of the same kind, the one that started later wins.
+//
+// The message count is not used: it was the earlier rule, and it refused the real state
+// whenever the server had fewer messages than the screen.
 
-export const versionOf = (conversation, seq) => ({
-  count: Array.isArray(conversation?.messages) ? conversation.messages.length : 0,
-  seq,
-});
+export const versionOf = (kind, from, to) => ({ kind, from, to });
 
-export const isNewer = (next, current) =>
-  !current ||
-  next.count > current.count ||
-  (next.count === current.count && next.seq > current.seq);
+export function isNewer(next, current) {
+  if (!current) return true;
+  if (next.from > current.to) return true;
+  if (next.to < current.from) return false;
+  if (next.kind !== current.kind) return next.kind === 'write';
+  return next.from > current.from;
+}
