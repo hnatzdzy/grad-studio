@@ -4,10 +4,13 @@ import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
 
 // One layout for every screen: header with the navigation of the signed-in role,
 // the main landmark, and the footer. The navigation only lists screens that exist.
-export default function Layout() {
+// `wide`: the public catalogue pages (/, /goi, /goi/:packageId) lay out their own
+// full-width sections, so main has no container or padding there.
+export default function Layout({ wide = false }) {
   const { status, user, signOut } = useAuth();
   const navigate = useNavigate();
   const signedIn = status === 'signedIn';
+  const seesCatalogue = !signedIn || user.role === 'customer';
 
   function handleSignOut() {
     signOut();
@@ -36,10 +39,17 @@ export default function Layout() {
                       Trang chủ
                     </NavLink>
                   </li>
-                  <li>
-                    <NavLink to="/dang-nhap">Đăng nhập</NavLink>
-                  </li>
                 </>
+              )}
+              {seesCatalogue && (
+                <li>
+                  <NavLink to="/goi">Gói chụp</NavLink>
+                </li>
+              )}
+              {!signedIn && (
+                <li>
+                  <NavLink to="/dang-nhap">Đăng nhập</NavLink>
+                </li>
               )}
               {signedIn && user.role === 'admin' && (
                 <li>
@@ -58,7 +68,7 @@ export default function Layout() {
           )}
         </div>
       </header>
-      <main className="container site-main">
+      <main className={wide ? 'site-main-wide' : 'container site-main'}>
         <Outlet />
       </main>
       <footer className="site-footer">
