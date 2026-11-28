@@ -4,7 +4,8 @@
       "packageId": "pkg-tot-nghiep-premium",
       "name": "Gói Tốt nghiệp Premium",
       "shootType": "Tốt nghiệp cá nhân",
-      "price": 1800000
+      "price": 1800000,
+      "editedPhotos": 30
     },
     {
       "packageId": "pkg-chan-dung-cv",

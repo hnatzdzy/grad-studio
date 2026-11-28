@@ -81,6 +81,7 @@ function bookingFromProposal(code, thread, assignments, createdBy) {
     shootType: pkg.shootType,
     packageId: offer.packageId,
     package: offer.package,
+    editedPhotos: offer.editedPhotos,
     price,
     deposit,
     remaining: price - deposit,
@@ -153,6 +154,7 @@ export function confirmBooking(booking) {
 data.bookings.bookings = data.bookings.bookings.map((seed) => {
   const thread = data.conversations.find((c) => c.conversationId === seed.conversationId);
   const booking = bookingFromProposal(seed.code, thread, seed.assignments, seed.createdBy);
+  booking.editedPhotos = seed.editedPhotos;
   booking.photosChosen = seed.photosChosen;
   if (seed.status === BOOKED) {
     booking.status = BOOKED;
@@ -207,6 +209,8 @@ function create({ body, user }) {
   if (thread.status !== 'Đã chốt lịch' || offer?.status !== 'accepted') {
     return apiError(409, 'NOT_AGREED', 'Khách chưa đồng ý giờ đề xuất.');
   }
+  if (!Number.isSafeInteger(offer.editedPhotos) || offer.editedPhotos <= 0)
+    return apiError(500, 'INTERNAL', 'Có lỗi xảy ra, vui lòng thử lại.');
   const conflict = checkSchedule(offer.items);
   if (conflict) return conflict;
   const booking = bookingFromProposal(
