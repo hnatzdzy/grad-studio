@@ -4,7 +4,22 @@
       "packageId": "pkg-tot-nghiep-premium",
       "name": "Gói Tốt nghiệp Premium",
       "shootType": "Tốt nghiệp cá nhân",
-      "price": 1800000
+      "price": 1800000,
+      "editedPhotos": 30
+    },
+    {
+      "packageId": "pkg-chan-dung-cv",
+      "name": "Chân dung CV",
+      "shootType": "Chân dung CV",
+      "price": 690000,
+      "durationMinutes": 60,
+      "editedPhotos": 10
+    },
+    {
+      "packageId": "pkg-ky-yeu",
+      "name": "Kỷ yếu",
+      "shootType": "Kỷ yếu",
+      "unitPrice": 350000
     }
   ],
   "staff": [
@@ -59,6 +74,16 @@
       "createdAt": "2026-10-21T08:00:00+07:00",
       "expiresAt": "2026-10-21T08:15:00+07:00",
       "settledAt": null
+    },
+    {
+      "id": "pay-9005",
+      "bookingCode": "GS-1020",
+      "type": "deposit",
+      "amount": 207000,
+      "status": "Đã thanh toán",
+      "createdAt": "2026-10-15T09:00:00+07:00",
+      "settledAt": "2026-10-15T09:01:00+07:00",
+      "expiresAt": "2026-10-15T09:15:00+07:00"
     }
   ],
   "fixtureDeadlines": [
@@ -66,6 +91,5 @@
       "paymentId": "pay-9004",
       "minutesAfterStartup": 15
     }
-  ],
-  "completedJobs": ["GS-1022"]
+  ]
 }
