@@ -997,6 +997,18 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Not checked yet:** whether Yến and Hằng agree with 9.3 and 9.4, which touch their files (`Layout`, `StudioHeader`, `Select`, `styles/*.css`); the statements about PR #22 and PR #17 are true for the commits named in 9.1 and may change when those pull requests change. Vy allowed this documentation-only pull request to be merged by Vy without another review when CI is green on the latest commit and no one blocks it; this is an exception to the review that `AGENTS.md` §7 asks for, and it is not a review by another member, and none has happened yet.
 - **CI:** pull request #23 (branch `vy/screen-conventions`). The runs 46048131162 (push) and 46048185178 (pull request) on 65e1e68 both succeeded: Prettier, ESLint, contract check, mock tests and client build succeeded, and "Server tests" was skipped since `server/` does not exist yet. The line was added after those runs, so CI must run again on the commit that adds it.
 
+### 2026-11-29 — Yến — Review availability PR #20
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (GPT-6).
+- **Request:** See the matching 2026-11-29 PR #20 review prompt in brief.md.
+- **Changed:** Local branch yen/review-pr20, based on Vy’s b3bb93c. Commit 749172a recorded the prompt. This entry records the review. The review branch diff contains only brief.md and AI-LOG.md. The PR diff from its merge base is seven files (+469/-7), with contract daa807b before mock 93d77b6 and tests a20f22f.
+- **Finding:** At mock/server.mjs line 136, suggestionFor checks candidate clashes only. After setting weekend closing to noon, the GS-1024 morning clash still suggests 13:00–16:00. Posting those two suggested items returns available false and two outsideHours entries. Vy should suppress that candidate and add a regression test. Git’s simulated merge with main a463ecb reports content conflicts in brief.md and AI-LOG.md. Preserve both histories and rerun gates after resolution.
+- **Integration:** Compared main a463ecb and PR #17 at 80b81c8. Planner renders only clash messages. BookingPanel starts three manual ID inputs empty. After merge Yến can show both reason lists and select staff by jobs, map accepted resources to userId for makeup and shoot, and select an eligible editor. Preserve checkSchedule’s per-item order (unknown resource, then hours), its first INVALID_STATUS, and subsequent SLOT_CLASH details and excludeCode.
+- **Rejected:** No edits to Vy’s implementation or the Admin screens. The request ends at a local draft review.
+- **Went wrong → caught by → corrected:** A direct checkSchedule probe omitted the mock booking seed initialization and threw while iterating booking.items. Repeated with the same booking module initialization as the server and verified all three error responses.
+- **Checks:** Assistant ran npm run check before each documentation commit, all 11 mock tests, and both default and strict contract checks against separate fresh mocks (63/63 each). HTTP probes verified both endpoints for anonymous, customer, staff, superadmin and admin, staff/room mapping, Monday/Sunday opening, exact closing, clash-only and both reasons on one item. Tests also cover Friday/Saturday, settings changes and the past GS-1024 date. Verified the noon suggestion defect over HTTP and confirmed GitHub reports conflicting on b3bb93c.
+- **Not checked yet:** Browser rendering and the future merged result. Yến has not verified the local review or sent it to Vy.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
