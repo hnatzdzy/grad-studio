@@ -951,3 +951,19 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Cập nhật AI-LOG công việc Claude thật, tool/model, dẫn prompt, nguồn SHA, file và kiểm; không bịa commit tương lai hoặc ghi hoạt động Codex. Tạo bàn giao ngoài repo tại ../PA-3/issue-24-handoff/ gồm danh sách file/nguồn phụ thuộc, draft title/body PR và draft trả lời Issue để tôi tự đăng sau review/merge. PR title/body bằng tiếng Anh, nêu “store + GS-1022 seed”, không nhận đã hoàn thành F9/payment integration; sau merge tôi cung cấp SHA thật, không dùng placeholder như hash đã tồn tại. Ghi thứ tự commit đề xuất module/data/test/hồ sơ theo AGENTS; không tự thực hiện Git. Không Close #24, không nhận thay helper của Vy. Cuối lượt báo diff và bằng chứng test, phần API/editedPhotos còn chờ, lệnh stage đúng file. Dừng để tôi review.
 
+### 2026-11-29 — Hằng — Correct preview seed validation after review
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Tôi đã review bản store + seed GS-1022 chưa commit. Bạn sửa tiếp trên hang/issue-24-preview-store, giữ các thay đổi hiện có và phạm vi store-only của brief trước. Kiểm branch/HEAD/status trước khi làm; không Git mutation (kể cả git add -N), không chạy thêm agent. Tôi tự stage và commit.
+>
+> Bỏ hai ràng buộc bạn thêm vào loader chung: selection chỉ thuộc booking Đã đặt lịch/Hoàn thành, và savedAt phải trước mọi khoản remaining. Trạng thái hiện tại không xác định tính hợp lệ của lựa chọn lịch sử; selection mới nhất có thể được lưu lại sau một lần thanh toán thất bại. Giữ validation cấu trúc, ID, booking tồn tại, ảnh đúng booking/có byte, savedAt hợp lệ và không trước uploadedAt. Giữ kiểm tra riêng trong test fixture GS-1022 rằng uploadedAt <= savedAt < pay-9002.createdAt; không sửa seed hoặc payment để né kiểm tra này. Quyền lưu theo trạng thái/thanh toán vẫn thuộc handler tương lai.
+>
+> Thay các test đang yêu cầu từ chối vì hai ràng buộc trên bằng ca hồi quy có ý nghĩa: seed selection hợp lệ vẫn import được khi khoản remaining trước đó đã thất bại, và khi booking hiện đã hủy nhưng còn lựa chọn lịch sử. Chạy các ca thay đổi trong process riêng bằng dữ liệu RAM như bộ test hiện có, không sửa seed dùng chung hay thêm HTTP control route. Giữ các test seed hỏng và store khác.
+>
+> Sửa comment và tài liệu đang nói seed hỏng sẽ làm mock dừng lúc khởi động: hiện server chưa import previews.mjs, nên chỉ store từ chối seed hỏng khi được import. Không thêm import vào server hay sửa payment-rules chỉ để khớp lời mô tả. Đồng bộ mock/README.md, mock/data/previews/README.md và ba file trong ../PA-3/issue-24-handoff/ theo hành vi thực tế.
+>
+> Chỉ sửa mock/previews.mjs, mock/test/previews.test.mjs, hai README trên và entry AI-LOG nháp của lượt này; bộ bàn giao ở ngoài repo. Cập nhật AI-LOG bằng công việc và kiểm tra bạn thực sự làm, dẫn thêm prompt này; không ghi hoạt động review của Codex thành việc Claude. Không sửa brief lịch sử, handler, dữ liệu booking/payment, contract hoặc client/dist/.
+>
+> Chạy npm run check, npm test và diff-check cả file tracked lẫn file văn bản mới bằng cách không đổi index. Đây là lượt sửa loader/test/tài liệu; không cần browser, build hoặc lặp contract-check nếu server/contract không đổi. Báo số test thực tế, diff còn lại và lệnh stage theo thứ tự seed → module/tài liệu → test → AI-LOG. Tôi sẽ điền SHA thật của các commit code/test vào AI-LOG trước commit hồ sơ; không cần SHA của chính commit AI-LOG. Chưa push, mở PR hoặc đăng Issue; dừng để tôi review.
+
