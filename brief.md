@@ -1027,3 +1027,17 @@ Test thay catalogue sau khi gửi proposal và sau khi tạo booking, khởi đ�
 ### 2026-11-29 — Yến — Confirm the Premium seed scope
 
 Bổ sung riêng Premium `editedPhotos: 30` để giữ luồng A1; để Hằng nhập metadata Kỷ yếu.
+
+### 2026-11-29 — Vy — Order of the reminders example after PR #16
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Sửa ví dụ reminders để đúng thứ tự dữ liệu sau khi PR #16 đã merge.
+>
+> Tạo nhánh vy/reminders-order từ origin/main mới nhất. Đọc AGENTS.md, contract reminders, dữ liệu GS-1020/GS-1024 và logic sắp xếp hiện tại.
+>
+> Chỉ sửa docs/api/reminders.md, brief.md, AI-LOG.md. Kiểm tra đoạn khoảng dòng 38; đưa nhắc GS-1020 trước GS-1024 nếu đúng thứ tự thời gian API thực sự trả về. Không đổi logic mock chỉ để khớp ví dụ.
+>
+> Ghi brief trước, commit contract riêng, AI-LOG sau cùng. Chạy contract-check thường và --strict-values trên các mock mới, cùng npm run check và npm test.
+>
+> Nếu API trả thứ tự khác dự đoán thì báo dữ liệu thực tế trước khi sửa. Mở PR vào main, nhờ thành viên khác review; chưa tự merge.
