@@ -1067,6 +1067,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Catalogue integration (Codex):** Verified f74e98b outside main a463ecb. Inspected b8d2773 and the packages in Hằng’s customer-staff-mock (71846af) and f1-catalogue (ac35728). A fresh standalone mock rejected the class offer with 500 INTERNAL, leaving its thread intact. Replaced only the running process’s packages with the real array from 71846af. A 30-person 14:00–18:00 class offer returned 201, 10,500,000 total and 60 photos on message and currentProposal (350,000 per person, 240 minutes). Simulated the matching customer acceptance in shared memory. Changed catalogue price/limit before creation, then the limit again after creation: HTTP create/read kept 60 photos, deposit 3,150,000 and remaining 7,350,000.
 - **Not checked yet:** Yến’s local review, review by Vy and end-to-end integration with Hằng’s customer/gallery handlers.
 
+### 2026-11-29 — Vy — Order of the reminders example after PR #16
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "Việc cần làm: Sửa ví dụ reminders để đúng thứ tự dữ liệu sau khi PR #16 đã merge. …" (brief.md § PA#3 task prompts, 2026-11-29, commit 35e0ef6, committed before the work).
+- **Changed:** `docs/api/reminders.md` · commit 2fd0b52: the answer of the example `GET /api/reminders` (Linh) now lists the `GS-1020` reminder (`Trang điểm 08:30 ngày 17/10/2026`, `sendAt` `2026-10-16T08:30:00+07:00`, `Đã gửi`) before the `GS-1024` one, which is unchanged; a sentence before the example says why, and a line under *Changes*. The mock was not changed: it already sorts by `sendAt` (`mock/server.mjs`, route `GET /api/reminders`), and `GS-1020` with its sent reminder comes from the seed merged in PR #16. `brief.md` · commit 35e0ef6.
+- **Rejected:** pending, Vy to decide.
+- **Went wrong → caught by → told it:** pending, Vy to decide.
+- **Checks:** before editing, the assistant ran the whole contract on a fresh mock and then read `GET /api/reminders` as Linh: two reminders, `GS-1020` (sendAt 16/10 08:30, `Đã gửi`) then `GS-1024` (sendAt 23/10 13:00, `Chưa gửi`), the order the contract expected. After the edit: `npm run check` passed (exit 0); `npm test` 15 of 15; contract-check on a fresh mock 58 of 58 with no note at `reminders.md`, and with `--strict-values` on another fresh mock 58 of 58 (it was 57 of 58 on `main` at 5d178f3, failing at this example).
+- **Not checked yet:** no review by another member yet; the branch is not pushed, so CI has not run.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
