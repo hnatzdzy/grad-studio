@@ -1,12 +1,13 @@
 import { Link } from 'react-router';
-import { formatDay, threadTitle } from './format.js';
+import { threadTitle } from './format.js';
 
 // The customer's threads (export: ListItem and the two groups of ChatPage.tsx), in the
 // API's order (latest message first), split into Đang mở and Đã hoàn thành by `status`.
 // A row shows only fields of the summary. The export's last-message preview, time and
-// unread dot have no field in the summary, so the second line is the current proposal (its
-// first day and the customer's answer) and the dot marks a proposal waiting for her answer.
-// No thread detail is loaded to fill a row. Each row is a link to /chat?conversationId=….
+// unread dot have no field in the summary, so the second line says where the thread stands,
+// from the summary's own fields (status, booking code, current proposal), and the dot marks
+// a proposal waiting for her answer. No date is repeated there: the proposal's day is on its
+// card and in Chi tiết. No thread detail is loaded to fill a row. Each row is a link to /chat?conversationId=….
 export const STATUS_TONE = {
   'Chưa trả lời': 'is-waiting',
   'Đang tư vấn': 'is-talking',
@@ -29,18 +30,19 @@ export function StatusChip({ status, compact = false }) {
 export const threadHref = (conversationId) =>
   '/chat?conversationId=' + encodeURIComponent(conversationId);
 
-const ANSWER = {
-  pending: 'chờ bạn trả lời',
-  accepted: 'bạn đã đồng ý',
-  declined: 'bạn đã từ chối',
-};
-
-function proposalLine(proposal) {
-  if (!proposal) return 'Chưa có đề xuất lịch';
-  const day = formatDay(proposal.items?.[0]?.start);
-  const answer = ANSWER[proposal.status];
-  const head = day ? `Đề xuất lịch: ${day}` : 'Đề xuất lịch';
-  return answer ? `${head}, ${answer}` : head;
+function stateLine(thread) {
+  if (thread.status === DONE) return 'Cuộc trò chuyện đã hoàn thành';
+  if (thread.bookingCode) return `Booking ${thread.bookingCode} đã được tạo`;
+  switch (thread.currentProposal?.status) {
+    case 'pending':
+      return 'Đang chờ bạn trả lời đề xuất';
+    case 'accepted':
+      return 'Bạn đã đồng ý đề xuất';
+    case 'declined':
+      return 'Bạn đã từ chối đề xuất';
+    default:
+      return 'Chưa có đề xuất lịch';
+  }
 }
 
 function Row({ thread, selected, onPick }) {
@@ -56,7 +58,7 @@ function Row({ thread, selected, onPick }) {
       >
         <span className="cu-row-title">{threadTitle(thread)}</span>
         <span className="cu-row-line">
-          <span className="cu-row-preview">{proposalLine(proposal)}</span>
+          <span className="cu-row-preview">{stateLine(thread)}</span>
           {waiting && (
             <span className="cu-row-dot">
               <span className="cu-visually-hidden">Đề xuất đang chờ bạn trả lời</span>

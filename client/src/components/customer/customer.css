@@ -605,6 +605,7 @@
 .cu-side-head h2 {
   font-family: var(--font-body);
   font-size: var(--text-base);
+  line-height: 1.5;
   font-weight: 500;
 }
 
@@ -652,6 +653,7 @@
 
 .cu-group-title {
   font-family: var(--font-body);
+  line-height: 1.5;
   padding: var(--space-2) var(--space-4) var(--space-1);
   color: var(--muted);
   font-size: var(--text-base);
@@ -660,6 +662,7 @@
 
 .cu-group + .cu-group .cu-group-title {
   font-family: var(--font-body);
+  line-height: 1.5;
   padding-top: var(--space-4);
 }
 
