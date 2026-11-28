@@ -997,6 +997,76 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Not checked yet:** whether Yến and Hằng agree with 9.3 and 9.4, which touch their files (`Layout`, `StudioHeader`, `Select`, `styles/*.css`); the statements about PR #22 and PR #17 are true for the commits named in 9.1 and may change when those pull requests change. Vy allowed this documentation-only pull request to be merged by Vy without another review when CI is green on the latest commit and no one blocks it; this is an exception to the review that `AGENTS.md` §7 asks for, and it is not a review by another member, and none has happened yet.
 - **CI:** pull request #23 (branch `vy/screen-conventions`). The runs 46048131162 (push) and 46048185178 (pull request) on 65e1e68 both succeeded: Prettier, ESLint, contract check, mock tests and client build succeeded, and "Server tests" was skipped since `server/` does not exist yet. The line was added after those runs, so CI must run again on the commit that adds it.
 
+### 2026-11-27 — Yến — Align Admin fixtures and shared package fields
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/admin-shared-data` from main `7f243c2`.
+- **Request:** [Official prompt](brief.md#2026-11-27--yến--align-admin-fixtures-and-shared-package-fields), `2ab3909`.
+- **Changed:** [PR #16](https://github.com/NhatVy177/grad-studio/pull/16). Admin booking and conversation contracts `7eb327a`; both Admin mock handlers and the bookings, conversations and studio fixtures `77eef65`; Admin workflow tests `17348ea`.
+- **Compared:** Issue #15, PR #14, payments and reminder contracts, API examples, user/resource fixtures, settings, ID allocation, loader and Admin tests. After fetching again, main still lacks Vy’s payment deadline commit. Direct inspection found no expiresAt on pay-9001 through pay-9004. GS-1021 still uses its startup deadline.
+- **Checks:** npm run check before each commit. Fresh mock contract-check 58/58, 21/21 endpoint coverage. Four value notes in Vy’s reminder example because GS-1020 now precedes GS-1024. Node Admin tests 8/8, including separate mock launches, direct job-state and timestamp assertions, per-booking reminder counts, duplicate creation, class size validation and accepted offer pricing. The booking snapshot unit test simulates the customer decision; customer UI, previews and selection await Hằng.
+- **Rejected / pending:** Deferred issue #15 until PR #14 merges. Proposed catalogue keys, catalogue file and pay-9005 historical times await Hằng’s confirmation. Hằng owns the catalogue, class duration and edited-photo count. Yến edits the shared seed in this PR and asks Hằng to review. Formatting gate flagged the new null package fixture; formatted the file and reran the gate. Pending team review.
+
+### 2026-11-27 — Yến — Record every prompt in this session
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/admin-shared-data`.
+- **Request:** [Verbatim prompt in brief.md](brief.md#2026-11-27--yến--record-every-prompt-in-this-session), commit `9862d14`.
+- **Changed:** Recorded Yến’s standing instruction for this session. Append each new user prompt verbatim and in order to the PA#3 brief on the relevant task branch before acting, including short follow-ups and corrections. Link each prompt addressed in the same-day AI-LOG entry and record the work and checks actually performed.
+- **Checks:** Verified the previous Admin handoff in both files, checked the staged diff and ran `npm run check` before committing.
+- **Rejected:** None.
+
+### 2026-11-27 — Yến — Align Admin pricing with the shared catalogue schema
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data` in D:/Temp/gs-shared.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--align-admin-pricing-with-the-shared-catalogue-schema), `89d93e6`.
+- **Compared:** Fetched origin and checked PR #16 (open at 9e317a4). Read Hằng’s committed docs/api/catalogue.md, especially “Seed data and the response”, and mock/catalogue.mjs from origin/hang/customer-staff-contracts at f74e98b. Reviewed Admin proposal lookup and booking hydration/creation. The shared seed still has the legacy unitPrice class field.
+- **Changed:** Contracts `10dde52` clarify pricing/price semantics, ownership and agreed package metadata. Mock `3c7e029` detects perPerson through pricing and multiplies catalogue price by headcount, retaining existing fixed-price seed compatibility. An incomplete price returns INTERNAL before appending any proposal. Tests `9cf2054` supply private canonical pricing objects without editing the shared JSON. Existing booking creation already copies the accepted proposal total and required no change.
+- **Checks:** npm run check before each commit. Admin tests 10/10, including 1 and 100, invalid/missing counts, fixed-price rejection of headcount, 350000 × 30 = 10500000 on the proposal and booking, deposit 3150000 and remaining 7350000, preserving that accepted total after a catalogue price change, fixed Premium 1800000, and atomic rejection of incomplete pricing. Fresh-mock contract-check 58/58 with the existing four reminder value notes caused by GS-1020 sorting before GS-1024. git diff against origin/yen/admin-shared-data shows no seed changes. A temporary checker invocation referenced an unavailable helper; replaced it with an explicit fresh-mock invocation and obtained the result above.
+- **Rejected / pending:** Hằng owns the shared seed update. No runtime fallback to unitPrice. Premium's old fixed-price seed still works; the legacy class record cannot produce a valid proposal until Hằng supplies price/pricing. Full integration with Hằng’s services, extras, reviews, metadata and catalogue image URLs is pending. The class booking test simulates the customer decision in shared data while testing the real proposal/booking handlers. Recheck catalogue endpoints and the end-to-end customer/Admin flow after combining Hằng's seed. Changes are local only; PR #16 and origin are unchanged for Yến's diff review.
+
+### 2026-11-27 — Yến — Add stable staff job IDs
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data`, local worktree D:/Temp/gs-shared.
+- **Request:** [Official prompt](brief.md#2026-11-27--yến--add-stable-staff-job-ids), `e9aa045`, gated and committed before the code change.
+- **Compared:** Read AGENTS.md and the Job IDs section of Hằng’s committed staff-jobs.md at origin/hang/customer-staff-contracts `7428882`. Started at `c2be072`, after the earlier jobId change had been reverted. Kept that history and used the current code as the baseline.
+- **Changed:** `b90a637` adds `jobId: job-<booking code>-<type>` at assignJobs in mock/bookings-admin.mjs, shared by seeded hydration and confirmation. `fb8f8d2` adds Admin test assertions for separate makeup/shoot/edit IDs, preservation after rescheduling and cancellation, and unique IDs across two fresh loader processes. Tests also check the historical CV/Premium package names and prices.
+- **Checks:** npm run check before each commit, node --test mock/test/admin-workflow.test.mjs (11/11), fresh-mock contract-check (58/58, 21/21 endpoint coverage), git diff --check. The checker retains the four existing reminder value notes because GS-1020 precedes GS-1024. The first format check flagged the edited file; ran Prettier and repeated the gate successfully. Production code diff from c2be072 is one added field.
+- **Rejected / pending:** None rejected. Hằng’s staff endpoint integration and Yến’s diff review remain pending. Admin publicBooking continues to omit jobs as its contract specifies. All commits remain local for approval before push or a PR #16 update.
+
+### 2026-11-27 — Yến — Push the approved job IDs to PR 16
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--push-the-approved-job-ids-to-pr-16).
+- **Changed:** Pushed exactly the four approved commits `e9aa045`, `b90a637`, `fb8f8d2`, `2578572` from c2be072 to origin/yen/admin-shared-data. Appended the jobId paragraph to [PR #16](https://github.com/NhatVy177/grad-studio/pull/16), preserving its existing description. Requested review from NhatVy177 because no review request was pending.
+- **Checks:** Verified PR head 25785721e22e55a00e73b3e836bfce205ded43cb, description prefix equality with the original, the code commit/example in the appended text and the pending reviewer. gh pr checks 16 --watch completed with gates passing in 24 seconds.
+- **Rejected / pending:** None rejected. Vy decides review and merge. This push-turn brief/log record remains local for review; the remote head remains the approved 2578572.
+
+### 2026-11-27 — Yến — Defer PR 16 re-review until the fixes are ready
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol).
+- **Request:** [Verbatim request](brief.md#2026-11-27--yến--defer-pr-16-re-review-until-the-fixes-are-ready), referring to the previous turn's review request.
+- **Changed:** Removed the pending NhatVy177 review request from PR #16 and [commented for Vy](https://github.com/NhatVy177/grad-studio/pull/16#issuecomment-7222199845) that Yến will ask for one review after addressing the feedback and conflicts.
+- **Checks:** Read Vy's existing review on c2be072; verified reviewRequests is empty after removing the request and posting the comment.
+- **Rejected / pending:** Fixes remain pending until Yến assigns that work. No code or PR head changed. This record is local with the previous push-turn brief/log.
+
+### 2026-11-27 — Yến — Publish the pending session records
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-shared-data`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--publish-the-pending-session-records).
+- **Changed:** Publish the pending brief and AI-LOG entries for the approved jobId push, deferred review and this request. The earlier entries describe their local state at the time; this publication supersedes that pending status.
+- **Checks:** Reviewed the two-file diff, ran npm run check and git diff --check, and verified the pushed head on PR #16.
+- **Rejected / pending:** None rejected. Vy's earlier feedback remains to be addressed before requesting another review.
+
+### 2026-11-29 — Yến — Resolve PR #16 review and snapshot the agreed photo limit
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
+- **Request:** See brief.md entries “Resolve PR #16 review and snapshot photo limits” and “Confirm the Premium seed scope” (`62e01d6`, `42c7cd3`).
+- **Changed:** Merged main a463ecb in `3b9381c`, retaining both histories in brief.md and AI-LOG.md. Both Admin contracts in `86e89e1` cover the photo snapshot, the catalogue dependency and the customer routing clarification at b8d2773. Both Admin handlers and the conversation, booking and studio seeds in `45309f8` capture the offer limit, copy it on agreement and preserve the stored booking value on restart. Admin workflow tests in `85212dc` exercise changed catalogue values, historical limits, invalid inputs and fresh loaders.
+- **Rejected:** Importing Hằng’s class catalogue metadata or using legacy unitPrice / a default photo count. Yến approved just the missing Premium limit in the shared catalogue. Gallery’s missing-snapshot response and selection persistence remain Hằng’s work.
+- **Went wrong → caught by → corrected:** Windows stdin damaged Vietnamese characters in the initial unpublished brief. Reading it back caught the encoding loss. Rewrote it in UTF-8, verified the prompt and corrected the local brief commit before implementation.
+- **Checks (Codex):** npm run check before every commit. npm test: 13 Admin and 2 payment tests passed. Fresh mock contract-check: normal 58/58, four value notes; strict-values 57/58, only reminders.md:38 (code, milestone, sendAt and emailStatus of GS-1020 versus GS-1024; Vy owns the example). Two concurrent GS-1024 creates returned 201/409. GS-1020 kept its three job IDs, completed makeup/shoot, pending edit, pay-9005 (207,000) and sent reminder at 2026-10-16T08:30:00+07:00. GS-1020 had 10 photos, GS-1021/1022/1023 and newly created Premium GS-1024 had 30.
+- **Catalogue integration (Codex):** Verified f74e98b outside main a463ecb. Inspected b8d2773 and the packages in Hằng’s customer-staff-mock (71846af) and f1-catalogue (ac35728). A fresh standalone mock rejected the class offer with 500 INTERNAL, leaving its thread intact. Replaced only the running process’s packages with the real array from 71846af. A 30-person 14:00–18:00 class offer returned 201, 10,500,000 total and 60 photos on message and currentProposal (350,000 per person, 240 minutes). Simulated the matching customer acceptance in shared memory. Changed catalogue price/limit before creation, then the limit again after creation: HTTP create/read kept 60 photos, deposit 3,150,000 and remaining 7,350,000.
+- **Not checked yet:** Yến’s local review, review by Vy and end-to-end integration with Hằng’s customer/gallery handlers.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
