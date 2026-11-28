@@ -179,12 +179,14 @@
 
 /* S2: two cards, and a bar to save or drop the changes. */
 .settings-grid {
+  container: settings-page / inline-size;
   display: grid;
   gap: var(--space-4);
   align-items: start;
 }
 
 .settings-card {
+  container: settings-card / inline-size;
   min-width: 0;
   padding: var(--space-5);
   border: var(--border);
@@ -220,10 +222,33 @@
   font-weight: 400;
 }
 
+/* The two time fields of a day sit one under the other, and side by side only when the
+   card is wide enough for both: a time field cannot be narrower than its own value, about
+   9 rem, and it grows with the text size. The queries read the width of the card and of the
+   page area in rem, so they follow the text size and not only the width of the window. */
 .hours-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
+  align-items: start;
+}
+
+@container settings-card (min-width: 18.5rem) {
+  .hours-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* When the page area is hardly wider than one time field (a narrow window with large
+   text), the card and the field give up part of their padding so the value is not cut. */
+@container settings-page (max-width: 12rem) {
+  .settings-card {
+    padding: var(--space-2);
+  }
+
+  .hours-row .field input {
+    padding-inline: var(--space-2);
+  }
 }
 
 .card-note {
