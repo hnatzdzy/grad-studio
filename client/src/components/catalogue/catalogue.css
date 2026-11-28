@@ -228,28 +228,6 @@
   color: var(--ink);
 }
 
-.f1-text-button {
-  min-height: var(--tap-size);
-  padding: 0 var(--space-2);
-  border: 0;
-  background: none;
-  color: var(--brand-dark);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-.f1-text-button:hover {
-  text-decoration: underline;
-}
-
-.f1-text-button:disabled {
-  cursor: default;
-  opacity: 0.6;
-  text-decoration: none;
-}
-
 .f1 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: 3px;
@@ -816,16 +794,6 @@
   color: var(--f1-on-dark);
 }
 
-.f1-gallery-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: color-mix(in srgb, var(--paper) 60%, transparent);
-  pointer-events: none;
-  transition: left 0.7s var(--f1-ease);
-}
-
 .f1-gallery-head {
   position: relative;
   display: flex;
@@ -1074,19 +1042,6 @@
   padding: var(--f1-section-y) var(--space-4) 0;
 }
 
-.f1-yearbook-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-5);
-}
-
-.f1-yearbook-tools .f1-note {
-  max-width: 24rem;
-  margin: 0;
-}
-
 .f1-yearbook-box {
   position: relative;
   display: flex;
@@ -1100,9 +1055,11 @@
   user-select: none;
 }
 
+/* One card: the white frame (padding set inline, 10 10 42 at full size, scaled with the
+   card) and the photo window. The button is the physics body's box (border-box). */
 .f1-polaroid {
+  display: block;
   flex-shrink: 0;
-  padding: var(--space-2) var(--space-2) var(--space-6);
   border: 0;
   border-radius: 3px;
   background: var(--paper);
@@ -1114,9 +1071,22 @@
   -webkit-touch-callout: none;
 }
 
-.f1-polaroid img {
+.f1-polaroid-photo {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
+  overflow: clip;
+  background: var(--sand);
+}
+
+/* The crop's zoom (CROPS) stays inside the photo window. */
+.f1-polaroid-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   object-fit: cover;
   pointer-events: none;
 }
@@ -2073,7 +2043,6 @@
   .f1-slice,
   .f1-slice img,
   .f1-slice-frame,
-  .f1-gallery-line,
   .f1-gallery-caption,
   .f1-strip,
   .f1-service,

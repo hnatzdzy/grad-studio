@@ -7,7 +7,15 @@ import { CROPS, POLAROIDS } from './homeAssets.js';
 
 // "Cả lớp, một khung hình" (export: YearbookGravity): 18 polaroids fall into a box, bounce
 // (restitution 0.35), collide and pile up; drag one with the mouse, a finger or the
-// keyboard, the dragged card comes on top, and Thả lại drops them all again.
+// keyboard, and the dragged card comes on top. The visible hint row and the Thả lại button
+// were removed on 2026-11-28 (Hằng's review); the instructions stay for screen readers in a
+// visually hidden note tied to every card.
+//
+// Card look (export: a 150 × 182 div, padding 10 10 42, cream, the same shadow, and the
+// photo inside Illustration's overflow-hidden box): the photo sits in its own clipping
+// box, so the crops' zoom (scale 1.08–1.25) stays inside the white frame, and the padding
+// scales with the card, so every card at one width has the same size and frame. The DOM
+// box (border-box) and the physics body are both cw × ch.
 //
 // matter-js (approved, 0.20.0) is imported only when the block comes near the screen.
 // The simulation steps only while the block is visible, is rebuilt when the box changes
@@ -24,9 +32,11 @@ import { CROPS, POLAROIDS } from './homeAssets.js';
 // - keyboard: each card is a button; Enter or Space picks it up, the arrow keys move it,
 //   Enter, Space or Escape drops it.
 // Reduced motion: no falling. The cards rest in rows; a card moves only while the visitor
-// drags it, and settles on the pile when dropped. Thả lại puts the rows back.
+// drags it, and settles on the pile when dropped.
 const CARD_W = 150;
 const CARD_H = 182;
+const FRAME = 10;
+const FRAME_BOTTOM = 42;
 const HOLD_MS = 180;
 const SLOP = 8;
 const KEY_STEP = 30;
@@ -48,7 +58,6 @@ export default function YearbookGravity() {
   const [matter, setMatter] = useState(null);
   const [loadError, setLoadError] = useState(false);
   const [size, setSize] = useState(0);
-  const [round, setRound] = useState(0);
 
   // Load matter-js once the block is within 400 px of the screen.
   useEffect(() => {
@@ -367,7 +376,7 @@ export default function YearbookGravity() {
         delete element.dataset.lifted;
       });
     };
-  }, [matter, size, round, reduced]);
+  }, [matter, size, reduced]);
 
   const onCardKey = (event, index) => {
     const moves = {
@@ -409,20 +418,6 @@ export default function YearbookGravity() {
               Xem các gói chụp
             </Link>
           </div>
-          <div className="f1-yearbook-tools">
-            <p className="f1-note" id="f1-yearbook-hint">
-              Kéo thả ảnh thử xem <span aria-hidden="true">↘</span> Trên điện thoại: giữ một ảnh rồi
-              kéo, hoặc vuốt ngang. Bàn phím: Enter để nhấc, mũi tên để di chuyển.
-            </p>
-            <button
-              type="button"
-              className="f1-text-button"
-              onClick={() => setRound((r) => r + 1)}
-              disabled={!matter}
-            >
-              Thả lại <span aria-hidden="true">↻</span>
-            </button>
-          </div>
           {loadError && (
             <p className="f1-note" role="status">
               Không tải được hiệu ứng ảnh rơi. Các ảnh vẫn xếp sẵn bên dưới.
@@ -441,21 +436,31 @@ export default function YearbookGravity() {
             type="button"
             data-card={i}
             className="f1-polaroid"
-            style={{ width: `${CARD_W * scale}px`, height: `${CARD_H * scale}px` }}
+            style={{
+              width: `${CARD_W * scale}px`,
+              height: `${CARD_H * scale}px`,
+              padding: `${FRAME * scale}px ${FRAME * scale}px ${FRAME_BOTTOM * scale}px`,
+            }}
             aria-describedby="f1-yearbook-hint"
             onKeyDown={(event) => onCardKey(event, i)}
             onBlur={() => api.current?.release(i)}
           >
-            <img
-              src={photo.src}
-              alt={`Ảnh polaroid ${i + 1}: ${photo.alt}`}
-              style={CROPS[i % CROPS.length]}
-              draggable="false"
-              loading="lazy"
-              decoding="async"
-            />
+            <span className="f1-polaroid-photo">
+              <img
+                src={photo.src}
+                alt={`Ảnh polaroid ${i + 1}: ${photo.alt}`}
+                style={CROPS[i % CROPS.length]}
+                draggable="false"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
           </button>
         ))}
+        <p className="f1-visually-hidden" id="f1-yearbook-hint">
+          Kéo thả ảnh bằng chuột. Trên điện thoại: giữ một ảnh rồi kéo, hoặc vuốt ngang. Bàn phím:
+          Enter hoặc Space để nhấc, mũi tên để di chuyển, Enter, Space hoặc Escape để thả.
+        </p>
         <p ref={status} className="f1-visually-hidden" role="status" aria-live="polite" />
       </div>
     </section>

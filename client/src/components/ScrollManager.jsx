@@ -3,40 +3,72 @@ import { useLocation, useNavigationType } from 'react-router';
 
 // BrowserRouter does not scroll by itself, and the browser's own restoration runs before
 // React has drawn the page it goes back to, so it lands on a shorter page and is clamped.
-// This component takes over (history.scrollRestoration = 'manual', put back on unmount):
-// - Every history entry keeps its own position, keyed by React Router's location.key and
-//   recorded on every scroll. Two visits of /goi are two entries with two positions.
-//   Positions also go to sessionStorage, so a reload of an entry comes back to it; the
-//   first entry of a page load has no key of its own ('default') and is kept in memory only.
-// - Back/Forward (POP) restore the entry's position. If the page is not tall enough yet (K3
-//   loads its package first), it tries again on each frame until it is, for at most 3 s,
-//   and stops as soon as the user scrolls, taps or presses a key.
-// - A new path starts at the top. A change of the query only (the Admin inbox's
-//   ?conversationId=…) keeps the scroll.
-// - A link with a hash (/#dich-vu), or an entry with a hash and no saved position, scrolls to
-//   that section (waiting a few frames for it to be rendered); following the same link again
-//   scrolls again. The section's scroll-margin keeps it below the header. A hash that is not
+// This component takes over (history.scrollRestoration = 'manual', put back on unmount).
+//
+// Entries. Every history entry gets an id of its own, kept in history.state next to React
+// Router's fields (gsEntry). The browser keeps history.state for a reload and for
+// Back/Forward, so the id survives both, while a URL typed in the address bar starts a new
+// document with a new id (React Router's location.key is 'default' for every first entry,
+// so it cannot tell them apart). Positions are recorded per id on every scroll, and the
+// entry each one was opened from is remembered; both go to sessionStorage (last 50).
+//
+// What happens on a navigation:
+// - Back/Forward and reload (POP): the entry's saved position comes back. With no saved
+//   position, a #hash scrolls to its section.
+// - A link that asks to return to a list (state.returnTo, the K3 links back to /goi): if the
+//   page being left was opened from an entry of that same path, that entry's position comes
+//   back (and if the package's card, state.returnTo.anchor, is then entirely off screen, it
+//   is scrolled into view); otherwise the page scrolls to that card, below the header; if
+//   there is no such card, it stays at the top.
+// - Any other new path starts at the top; a change of the query only (the Admin inbox's
+//   ?conversationId=…) keeps the scroll; a #hash scrolls to its section. A hash that is not
 //   valid percent-encoding never throws; it matches nothing and is ignored.
+//
+// Waiting for content. A position or a section is applied when the page can show it: while
+// anything marked data-loading is on the page (AsyncView's loading state) it keeps trying on
+// each DOM or size change (MutationObserver, ResizeObserver; no timer loop, no time limit
+// while a request is out). Once nothing is loading it stops when the target is reached, or
+// when the page has not changed for 1 s (an error, an empty list, a shorter page). It also
+// stops at the user's first wheel, touch, pointer or key, and when the route changes.
 const STORE = 'gradstudio:scroll';
+const ENTRY = 'gsEntry';
 const MAX_ENTRIES = 50;
-const WAIT_MS = 3000;
-const FIRST_ENTRY = 'default';
+const SETTLE_MS = 1000;
+const INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
 function readStore() {
   try {
-    return new Map(Object.entries(JSON.parse(sessionStorage.getItem(STORE)) ?? {}));
+    const saved = JSON.parse(sessionStorage.getItem(STORE)) ?? {};
+    return {
+      positions: new Map(Object.entries(saved.positions ?? {})),
+      origins: new Map(Object.entries(saved.origins ?? {})),
+    };
   } catch {
-    return new Map();
+    return { positions: new Map(), origins: new Map() };
   }
 }
 
-function writeStore(positions) {
-  const kept = [...positions].filter(([key]) => key !== FIRST_ENTRY).slice(-MAX_ENTRIES);
+function writeStore({ positions, origins }) {
+  const last = (map) => Object.fromEntries([...map].slice(-MAX_ENTRIES));
   try {
-    sessionStorage.setItem(STORE, JSON.stringify(Object.fromEntries(kept)));
+    sessionStorage.setItem(
+      STORE,
+      JSON.stringify({ positions: last(positions), origins: last(origins) }),
+    );
   } catch {
     // Storage full or blocked: positions still work for this page load.
   }
+}
+
+// The id of the entry on screen, given to it the first time it is seen.
+function entryId() {
+  const state = window.history.state;
+  if (state?.[ENTRY]) return state[ENTRY];
+  const id =
+    window.crypto?.randomUUID?.() ??
+    `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  window.history.replaceState({ ...state, [ENTRY]: id }, '');
+  return id;
 }
 
 // The element id named by a URL hash. A hash typed or pasted by hand may be badly
@@ -51,50 +83,80 @@ function hashId(hash) {
   }
 }
 
-function scrollToHash(hash) {
-  const id = hashId(hash);
-  if (!id) return undefined;
-  let frame = 0;
-  let tries = 0;
-  const find = () => {
-    const target = document.getElementById(id);
-    if (target) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    } else if (tries++ < 60) {
-      frame = requestAnimationFrame(find);
-    }
-  };
-  frame = requestAnimationFrame(find);
-  return () => cancelAnimationFrame(frame);
-}
-
-// Scrolls to y once the page is tall enough; until then it scrolls as far as it can.
-function restore(y) {
-  const started = performance.now();
-  let frame = 0;
-  const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+// Calls attempt(loading) now and after every change of the page until it returns true
+// (then done()), the page settles, the user takes over or the returned stop() is called.
+function whenReady(attempt, done) {
+  let settle = 0;
+  let stopped = false;
   const stop = () => {
-    cancelAnimationFrame(frame);
-    inputs.forEach((type) => window.removeEventListener(type, stop, true));
+    if (stopped) return;
+    stopped = true;
+    window.clearTimeout(settle);
+    mutations.disconnect();
+    sizes.disconnect();
+    INPUTS.forEach((type) => window.removeEventListener(type, stop, true));
   };
   const step = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo(0, Math.min(y, Math.max(0, max)));
-    if (max >= y || performance.now() - started > WAIT_MS) stop();
-    else frame = requestAnimationFrame(step);
+    if (stopped) return;
+    const loading = Boolean(document.querySelector('[data-loading]'));
+    if (attempt(loading)) {
+      stop();
+      done?.();
+      return;
+    }
+    window.clearTimeout(settle);
+    if (!loading) settle = window.setTimeout(stop, SETTLE_MS);
   };
-  inputs.forEach((type) => window.addEventListener(type, stop, { capture: true, passive: true }));
+  const mutations = new MutationObserver(step);
+  const sizes = new ResizeObserver(step);
+  mutations.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['data-loading'],
+  });
+  sizes.observe(document.documentElement);
+  INPUTS.forEach((type) => window.addEventListener(type, stop, { capture: true, passive: true }));
   step();
   return stop;
 }
 
+// Scrolls to y as far as the page allows, until it is tall enough and nothing is loading.
+function restore(y, done) {
+  return whenReady((loading) => {
+    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo(0, Math.min(y, max));
+    return !loading && max >= y;
+  }, done);
+}
+
+// After a list position came back: the card that was open must be on screen.
+function showIfHidden(id) {
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  const { top, bottom } = target.getBoundingClientRect();
+  if (bottom <= 0 || top >= window.innerHeight) target.scrollIntoView({ block: 'start' });
+}
+
+// Scrolls a section into view (its scroll-margin keeps it below the header) once it exists
+// and nothing is loading.
+function reveal(id, smooth) {
+  if (!id) return undefined;
+  return whenReady((loading) => {
+    const target = document.getElementById(id);
+    if (!target || loading) return false;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto', block: 'start' });
+    return true;
+  });
+}
+
 export default function ScrollManager() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
   const navigationType = useNavigationType();
-  const [positions] = useState(readStore);
-  const current = useRef(key);
-  const lastPath = useRef(pathname);
+  const [store] = useState(readStore);
+  const current = useRef(null);
+  const lastPath = useRef(null);
 
   useEffect(() => {
     if (!('scrollRestoration' in window.history)) return undefined;
@@ -106,36 +168,50 @@ export default function ScrollManager() {
   }, []);
 
   // Record the position of the entry on screen. current is switched in the layout effect
-  // below, before the new page can fire a scroll event, so a page that is shorter than
-  // the previous one never overwrites the previous entry's position.
+  // below, before the new page can fire a scroll event, so a page that is shorter than the
+  // previous one never overwrites the previous entry's position.
   useEffect(() => {
-    const onScroll = () => positions.set(current.current, Math.round(window.scrollY));
-    const save = () => writeStore(positions);
+    const onScroll = () => {
+      if (current.current) store.positions.set(current.current, Math.round(window.scrollY));
+    };
+    const save = () => writeStore(store);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pagehide', save);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pagehide', save);
     };
-  }, [positions]);
+  }, [store]);
 
   // Runs once per navigation (every navigation has a new key), before the browser paints.
   useLayoutEffect(() => {
-    current.current = key;
-    writeStore(positions);
-    const pathChanged = lastPath.current !== pathname;
+    const left = current.current;
+    const leftPath = lastPath.current;
+    const id = entryId();
+    current.current = id;
     lastPath.current = pathname;
+    if (navigationType !== 'POP' && left) store.origins.set(id, { id: left, path: leftPath });
+    writeStore(store);
 
     if (navigationType === 'POP') {
-      const saved = positions.get(key);
+      const saved = store.positions.get(id);
       if (saved !== undefined) return restore(saved);
-      if (hash) return scrollToHash(hash);
-      return undefined;
+      return hash ? reveal(hashId(hash), true) : undefined;
     }
-    if (hash) return scrollToHash(hash);
-    if (pathChanged) window.scrollTo({ top: 0, left: 0 });
+
+    const returnTo = state?.returnTo;
+    if (returnTo) {
+      window.scrollTo({ top: 0, left: 0 });
+      const from = left && store.origins.get(left);
+      if (from && from.path === pathname && store.positions.has(from.id)) {
+        return restore(store.positions.get(from.id), () => showIfHidden(returnTo.anchor));
+      }
+      return reveal(returnTo.anchor, false);
+    }
+    if (hash) return reveal(hashId(hash), true);
+    if (leftPath !== pathname) window.scrollTo({ top: 0, left: 0 });
     return undefined;
-  }, [key, pathname, hash, navigationType, positions]);
+  }, [key, pathname, hash, state, navigationType, store]);
 
   return null;
 }

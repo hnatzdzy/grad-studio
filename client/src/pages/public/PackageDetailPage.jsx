@@ -31,9 +31,14 @@ function Check() {
   );
 }
 
-function BackLink() {
+// The links back to /goi ask ScrollManager to return to the list where it was left (the
+// /goi entry this page was opened from) or, opened directly, to this package's card.
+// They stay ordinary links to /goi: never history.back(), which could leave the app.
+const backToList = (packageId) => ({ returnTo: { anchor: `goi-${packageId}` } });
+
+function BackLink({ packageId }) {
   return (
-    <Link to="/goi" className="f1-back">
+    <Link to="/goi" state={backToList(packageId)} className="f1-back">
       <span aria-hidden="true">←</span> Tất cả gói
     </Link>
   );
@@ -79,7 +84,11 @@ function PriceCard({ pkg }) {
         Giá tham khảo, giá chốt được ghi trên booking sau khi tư vấn. Dịch vụ thêm không tính thêm
         tiền.
       </p>
-      <Link to="/goi" className="f1-button f1-button-outline f1-button-block">
+      <Link
+        to="/goi"
+        state={backToList(pkg.packageId)}
+        className="f1-button f1-button-outline f1-button-block"
+      >
         Xem các gói khác
       </Link>
     </aside>
@@ -217,12 +226,12 @@ export default function PackageDetailPage() {
 
   return (
     <div className="f1 f1-page">
-      <BackLink />
+      <BackLink packageId={packageId} />
       {notFound ? (
         <div className="f1-not-found">
           <h1 className="f1-page-title">Không tìm thấy gói</h1>
           <p className="f1-muted">Gói bạn tìm có thể đã ngừng hoặc đường dẫn bị sai.</p>
-          <Link to="/goi" className="f1-button">
+          <Link to="/goi" state={backToList(packageId)} className="f1-button">
             Xem tất cả gói
           </Link>
         </div>

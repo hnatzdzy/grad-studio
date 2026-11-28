@@ -8,8 +8,10 @@ import { GALLERY_FILTERS, galleryShots } from './homeAssets.js';
 // booking's photos and the Gia đình and Cặp đôi filters are not services.
 // Same as the export: five filters with a 300 ms fade, slices where the active one opens
 // to 60 % of the strip (at most 380 px) and the others are desaturated, hover opens a
-// slice, autoplay every 3 s that stops on hover, a line that follows the active slice,
-// a "Xem" bubble that follows the mouse, a caption with a chip and a title.
+// slice, autoplay every 3 s that stops on hover, a "Xem" bubble that follows the mouse,
+// a caption with a chip and a title.
+// Not kept: the export's vertical line that followed the active slice through the heading
+// and the strip (removed on Hằng's review, 2026-11-28).
 // Added: each slice is a button (tap and focus open it too), arrow keys move along the
 // strip, previous/next buttons, and a pause button for the autoplay, which also stops
 // while focus is inside the strip.
@@ -93,17 +95,12 @@ export default function Gallery() {
   const slice = count > 1 ? (width - openWidth) / (count - 1) : 0;
   const current = items[Math.min(active, count - 1)];
   const activeLeft = active * slice;
-  const lineX = activeLeft + openWidth / 2;
   const captionWidth = Math.max(0, Math.min(480, width - 32));
   const pad = width < 768 ? 16 : 64;
   const captionLeft = Math.max(16, Math.min(Math.max(activeLeft, pad), width - captionWidth - pad));
 
   return (
     <section id="thu-vien" className="f1-gallery" aria-labelledby="f1-gallery-title">
-      {width > 0 && (
-        <div className="f1-gallery-line" aria-hidden="true" style={{ left: `${lineX}px` }} />
-      )}
-
       <div className="f1-wrap f1-gallery-head">
         <div>
           <Reveal>

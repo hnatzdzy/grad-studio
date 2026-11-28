@@ -6,10 +6,12 @@ import '../../components/catalogue/catalogue.css';
 
 // K2: the packages of GET /api/catalogue (loaded once by PublicLayout), grouped by service in the API's order, then the
 // extras (no price: they never change a booking's total). Each card links to its K3.
+// Each card has the id goi-<packageId>: K3's links back to the list scroll to it when the
+// list position they came from is not known (see ScrollManager).
 
 function PackageCard({ pkg, serviceName }) {
   return (
-    <article className="f1-package">
+    <article id={`goi-${pkg.packageId}`} className="f1-package">
       <img
         className="f1-package-cover"
         src={pkg.cover.url}
