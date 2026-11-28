@@ -1027,6 +1027,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → told it:** the two extra checks, and the description of a wrong seed as stopping the mock at start, while `server.mjs` does not import the store → Hằng's review of the uncommitted diff → remove the checks, replace their tests with regression tests, and describe the actual behaviour. A first scripted edit of the test file failed on regex escaping and threw before writing anything; the assistant made the edit with the editor tool instead.
 - **Checks:** assistant ran `node --test mock/test/previews.test.mjs` (26 of 26), `npm run check` (pass), `npm test` (33 of 33: the 7 existing tests and the 26 of the store), `git diff --check` on tracked files (clean) and `git diff --no-index --check` against `/dev/null` on the four new text files (no whitespace error), without changing the index. Not run again: `contract-check` and a mock start, since neither `server.mjs` nor `docs/api/` changed; no browser or build. Hằng has not reviewed this round yet.
 
+### 2026-11-29 — Hằng — Separate preview seed parsing from validation in the docs
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng · Claude Code (Claude Opus 5.5)
+- **Request:** "Tôi cần sửa một chi tiết tài liệu trước khi mở PR Issue #24. … Trong mock/data/previews/README.md, sửa câu “starting the mock does not read them” thành “starting the mock does not validate the preview seed or load its image bytes”. …" (brief.md § the entry added in commit 619c84e, committed by Hằng before the work, after c1129b7).
+- **Changed (not committed yet):** `mock/data/previews/README.md` and the *Preview store* section of `mock/README.md`: they now say that `schedule.mjs` parses `previews.json` at start with the other JSON files, and that only importing `previews.mjs` validates the preview seed and loads its image bytes, which starting the mock does not do since `server.mjs` does not import the store. Outside the repository: the same distinction in `../PA-3/issue-24-handoff/` (README, PR and Issue drafts); its README now lists the commits 251af75, e8e5286, be6cd96 and c1129b7 instead of the old "not staged, not committed" state; the Issue draft keeps labelled blanks for the pull request number and merge commit. No code, test, seed or earlier commit changed.
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the previous wording "starting the mock does not read them" (and "does not read or check this seed") merged parsing the JSON with validating it → Hằng's review before opening the pull request → state the two steps separately.
+- **Checks:** assistant ran `npm run check` (pass) and `git diff --check` (clean). Not run, since only wording changed: `npm test`, a mock start, `contract-check`, browser, build.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
