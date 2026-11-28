@@ -1846,3 +1846,39 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > - Chưa chạy browser/drag/physics/font render thì ghi chưa kiểm; build pass không thay thế kiểm giao diện. Không cần chạy mock HTTP tests hoặc contract-check khi không đổi các phần đó.
 >
 > Thêm entry AI-LOG cho công việc thực tế bạn thực hiện: đúng tool/model, dẫn prompt, sự đồng ý của tôi, file thay đổi, kiểm tra đã chạy và phần chưa tích hợp; không ghi trao đổi/hoạt động Codex hoặc hash chưa có. Báo diff tách phần dependency và font để tôi tự chia commit phù hợp, dependency riêng trước feature. Tôi review rồi tự stage/commit/push.
+
+### 2026-11-28 — Hằng — Prepare catalogue photos from the full F1 prototype
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/f1-catalogue`, after checkpoint `bccab6d`.
+
+> Chuẩn bị ảnh catalogue cho F1 trên hang/f1-catalogue sau checkpoint dependency/font 720c743, a318ff4 và hồ sơ bccab6d. Đọc AGENTS.md, brief, contract catalogue, mock/catalogue.mjs và các test liên quan; kiểm branch, HEAD, working tree thực tế trước khi sửa. Giữ thay đổi có sẵn, kể cả client/dist/ chưa track; không xóa, stage hoặc đưa build output vào phạm vi. Không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Tôi đồng ý dùng mapping ảnh catalogue từ prototype full đã đề xuất trong client/src/assets/home/README.md. Đây là checkpoint asset/seed trước implementation F1. Tôi vẫn yêu cầu giữ giao diện, hiệu ứng và tương tác prototype, gồm kéo thả/vật lý polaroid; lượt này chỉ chuẩn bị ảnh, không triển khai hoặc giản lược hiệu ứng.
+>
+> Nguồn: ../figma-make-full-20261128/src/data/customer/ và các component/trang customer thực sự dùng ảnh. Đọc bảng Catalogue photos trong README, đối chiếu module và key để tránh trùng tên giữa các module. Không sửa export hoặc docs/pa2/. Xuất JPEG nguyên byte từ data URI, không tải ảnh thay thế, không dùng ảnh riêng tư linh-* hoặc xem-truoc-* của GS-1020. Kiểm trực quan mọi ảnh sẽ đưa vào catalogue, đặc biệt gallery-ky-yeu-1 và gallery-chan-dung-3 chưa được xem ở lượt trước; nếu ảnh không phù hợp, báo đúng ảnh và lý do, không tự đổi sang ảnh không liên quan.
+>
+> Mapping giữ đúng thứ tự:
+> - Service cover: svc-ky-yeu-lop → dich-vu-ky-yeu; svc-tot-nghiep → dich-vu-tot-nghiep; svc-chan-dung → dich-vu-chan-dung.
+> - pkg-ky-yeu: cover photosK3.ts key ky-yeu-co-ban; samples ky-yeu-outdoor-2, ky-yeu-stair-1, ky-yeu-class-2, ky-yeu-stair-4, gallery-ky-yeu-1, mau-ky-yeu-1.
+> - pkg-tot-nghiep-premium: cover photosK3.ts key tot-nghiep-premium; samples grad-creative-4, grad-family-3, grad-ceremony-3, grad-creative-1, grad-family-2, mau-tot-nghiep-1.
+> - pkg-chan-dung-cv: cover photosK3.ts key chan-dung-cv; samples portrait-m-1, mat-11, portrait-f-4, mat-13, gallery-chan-dung-3, mat-5.
+>
+> Đặt file trong mock/public/catalogue/, tên rõ nghĩa khớp regex hiện có của static handler. Một file có thể được tham chiếu nhiều lần nếu cùng ảnh; ghi mapping source module/key → file → service/package/field, kích thước, dung lượng và SHA-256. Giữ các ảnh catalogue cũ vì test hoặc nguồn khác có thể còn dùng; không ghi đè byte ảnh cũ dưới tên cũ để che thay đổi mapping.
+>
+> Trong mock/data/studio.json, chỉ thay services[].cover và packages[].cover/samples theo mapping trên, với Photo vẫn chỉ có url và alt. URL /catalogue/... trỏ tới file mới; alt tiếng Việt mô tả đúng nội dung, dựa trên source và ảnh thật đã xem. Không đổi ID, thứ tự service/package, giá, pricing, headcountLimits, durationMinutes, editedPhotos, highlights, extras, reviews, description hoặc bất kỳ dữ liệu nghiệp vụ/snapshot nào khác. Không gán chân dung AI làm avatar hoặc danh tính của người đánh giá.
+>
+> Ghi nguồn ảnh Gemini là ảnh minh họa do AI tạo theo bằng chứng export; không tự gán CC0 hoặc tên tác giả thật. Cập nhật mock/public/catalogue/README.md để tách rõ nguồn/licence các ảnh cũ với ảnh mới, bỏ khẳng định bao trùm rằng tất cả ảnh không có gương mặt hoặc chỉ là CC0/public domain. Tôi chọn hiển thị chú thích nhìn thấy được “Ảnh minh họa, tạo bằng AI” cho nhóm ảnh AI khi triển khai F1; alt không thay cho chú thích này. Lượt này ghi yêu cầu đó trong README để implementation nối tiếp, chưa sửa UI. Không thêm aiGenerated hoặc field contract chỉ để phục vụ chú thích; không coi ảnh minh họa là ảnh khách hàng thật.
+>
+> Cập nhật riêng mục Catalogue photos trong client/src/assets/home/README.md từ proposal sang kết quả thực tế: mapping, file đã xuất, seed đã nối và yêu cầu chú thích nhìn thấy được ở F1. Sửa nhận định cũ rằng chỉ có hai cách là thêm field contract hoặc ghi trong alt. Giữ nguyên asset trang trí và các mục hiệu ứng/Layout/font/CTA khác.
+>
+> Phạm vi chỉ gồm ảnh mới và README trong mock/public/catalogue/, các trường ảnh nêu trên của mock/data/studio.json, mục Catalogue photos trong client/src/assets/home/README.md và AI-LOG.md. Không sửa handler, test, transport/store, contract/ví dụ HTTP, client code/styles/routes/Layout, dependency, workflow, brief hoặc tài liệu đồng đội. Nếu phát hiện cần đổi schema/endpoint hay file ngoài phạm vi, báo bằng chứng và phần cần tách lượt, không tự mở rộng.
+>
+> Kiểm tra:
+> - So byte/hash ảnh nguồn và đích, decode JPEG, thống kê số file duy nhất và tổng dung lượng. Xem ảnh/contact sheet, phân biệt rõ đã xem ảnh với đã kiểm màn trong trình duyệt.
+> - So studio.json trước/sau bằng dữ liệu parse: chỉ các trường ảnh được phép khác; mọi giá trị còn lại giữ nguyên.
+> - Trên mock riêng mới khởi động, GET /api/catalogue và chi tiết cả ba package: đúng mapping/thứ tự, mỗi package đủ sáu samples, metadata nghiệp vụ giữ nguyên. Fetch mọi URL ảnh mới không token: 200, Content-Type image/jpeg, byte response khớp file và độ dài đúng. Giữ cách chặn path traversal hiện có.
+> - Chạy npm test, npm run check và git diff --check. Không sửa test hoặc giảm assertion để pass.
+> - Chạy contract-check thường và --strict-values trước/sau trên mock mới riêng cho mỗi lượt, theo thứ tự checker thật. Catalogue phải giữ PASS; so từng PASS/FAIL ngoài catalogue với baseline, báo rõ lỗi có sẵn và lỗi mới nếu có. Không bỏ ví dụ, đổi checker hoặc tắt CI. Dừng đúng tiến trình mock bạn tạo, không tắt server của người khác.
+> - Chưa triển khai màn nên không coi asset/HTTP pass là đã kiểm responsive, font, kéo thả, physics, browser hoặc W3C.
+>
+> Thêm entry AI-LOG cho công việc thực tế bạn làm, dẫn prompt, đúng tool/model phiên này, file thay đổi, kiểm tra đã chạy và phần chưa kiểm. Không ghi trao đổi/hoạt động Codex, không đoán hash commit tương lai. Cuối lượt báo diff theo file, mapping ảnh, số file/dung lượng, kết quả kiểm trước/sau và phần còn lại để triển khai F1. Tôi review rồi tự stage/commit trước khi giao làm màn.
