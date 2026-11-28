@@ -1632,3 +1632,20 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check, git diff --check; test hội thoại 18/18 để xác nhận code đang dùng làm căn cứ vẫn đúng. Rà JSON/anchor và placeholder có ngoặc nhọn phải bọc inline backtick ngoài code fence. Dừng mock do bạn tạo theo PID/cổng.
 >
 > Thêm entry AI-LOG riêng cho lượt sửa ví dụ contract này, dẫn prompt, đúng tool/model, mô tả lỗi so mảng theo vị trí và kết quả thực tế. Không ghi trao đổi Codex hoặc hash chưa có. Cuối lượt báo diff bốn ví dụ, validation mới được ghi rõ, kiểm tra và phần còn chờ. Tôi tự stage/commit/push.
+
+
+### 2026-11-28 — Hằng — Align catalogue extras wording with customer requests
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/customer-staff-mock`, after contract `462d846` and record `6ca55a4`.
+
+> Đồng bộ mô tả extras trong catalogue với conversations-customer đã chốt tại 462d846.
+>
+> Kiểm tra Git và đọc AGENTS.md trước khi sửa. Dùng tiếp hang/customer-staff-mock. Chỉ sửa docs/api/catalogue.md và AI-LOG.md.
+>
+> Làm rõ extras trong chi tiết gói là danh sách hiển thị của gói, không phải giới hạn bổ sung khi gửi bookingRequest. Yêu cầu đặt lịch kiểm extras theo danh sách chung của catalogue; Thảo chốt extras trong đề xuất. Đối chiếu conversations-customer.md và handler hiện có, không đặt luật mới.
+>
+> Giữ nguyên schema, dữ liệu trả về, thứ tự catalogue, giá, snapshot, endpoint và các ví dụ HTTP. Không sửa mock, seed, test, client, workflow hoặc contract khác. Thêm Changes đúng phạm vi.
+>
+> Chạy npm run check và git diff --check. Vì chỉ sửa diễn giải, nếu không đổi ví dụ thì không cần chạy lại contract-check; ghi rõ phần đã kiểm và chưa chạy.
+>
+> Thêm entry AI-LOG cho công việc thực tế, dẫn prompt và ghi đúng tool/model phiên này. Báo diff cùng kết quả kiểm tra. Tôi tự stage/commit/push.
