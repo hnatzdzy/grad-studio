@@ -1012,3 +1012,7 @@ Follow-up, after the comparison report (Vy chose the fixes of group A and left g
 >
 > - **Rejected:** None recorded for the comparison task.
 > - **Went wrong → caught by → told it:** Figma's dev server returned 403 on the first run because it was started from a short Windows path → caught in the captured screenshot → updated the script to resolve the full path before starting the server.
+
+Second follow-up, after the report on the layout fixes (Vy allowed the repair of the sideways scroll found in S2):
+
+> Mình cho phép sửa lỗi S2 cuộn ngang khi chữ gốc phóng 200% ở 360 px. Chỉ sửa superadmin.css, cho hai ô giờ xuống hàng khi không đủ chỗ; không dùng ẩn overflow để che lỗi. Kiểm lại ở 360/768/1280 px với chữ thường và chữ 200%, bảo đảm nhãn, giá trị và thông báo lỗi không bị cắt. Ghi brief trước khi sửa, chạy các gate và cập nhật AI-LOG bằng kết quả thực tế; chỉ bỏ ghi chú chưa kiểm sau khi đã xác nhận đạt.
