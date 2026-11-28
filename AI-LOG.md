@@ -1752,6 +1752,28 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   - axe-core 4.14.1: 0 violations on 10 changed states at 360 and 1280 (20 runs; not a full WCAG result). W3C: vnu-jar 24.10.17 on the 10 rendered documents at 1280, taken before axe was injected: `{"messages":[]}`.
 - **Not checked, and what waits:** a real phone or tablet, Safari, Firefox, a screen reader, the DevTools Accessibility pane by a human; fixtures prove neither the API, preview access, the Bearer fetch, races, payments nor `Nhận ảnh`; no F9 route, direct open, reload or mock mode. Unticking under *Đã chọn* in the grid still leaves focus nowhere when the list does not become empty (not changed this turn). F9 is not complete: the page containers, gallery API module and preview fetch wait as in the previous entry.
 
+### 2026-11-28 — Hằng — Match the prototype photo stack controls
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5), VS Code extension.
+- **Request:** [the prompt in brief.md](brief.md#2026-11-28--hằng--match-the-prototype-photo-stack-controls), recorded by Hằng in `6a70a68`.
+- **Starting point:** `hang/f9-gallery` at `6a70a68` (Hằng's brief commit after `2aeab07`); clean except the untracked `client/dist/`.
+- **Read:** `AGENTS.md`; `SwipeStack` and `Button.tsx` (`buttonCls`) of `../figma-make-full-20261128/src/`; the export screenshots `k11-tung-anh-figma-*.png` of the harness.
+- **Changed (uncommitted, Hằng commits):**
+  - `PhotoStack.jsx`: the middle control shows *Chọn ảnh*, or *Bỏ chọn* once chosen (`aria-hidden` text); the real checkbox stays inside it, visually hidden with the shared `cu-visually-hidden` class (not `display: none`), named *Chọn ảnh 004* by `aria-label` with its checked state; the round mark and the photo number are no longer visible on the control. The hint is *Kéo ảnh sang bên hoặc dùng phím mũi tên để xem ảnh tiếp. Chạm vào ảnh để chọn.*, without the last sentence while choosing is not allowed; the Esc sentence is gone, Esc still works. The *Ảnh 004 (4/36)* line is unchanged.
+  - `gallery.css`: the control as the export's button (min 150 px wide, `--space-3`/`--space-5` padding, pill, filled or outline, 0.6 opacity when disabled), the focus ring on the control while the hidden checkbox has keyboard focus; the arrows get the export's `--space-5` side padding.
+  - Records: `AI-LOG.md` (this entry). `FRONTEND.md` still describes the behaviour correctly and was not changed.
+- **Not changed:** the tap, drag, cancel and multi-touch handling, K12, image errors, `App.jsx`, API, mock, seed, contract, F3, shared components, dependencies, lockfiles, CI, the export. The focus loss when unticking in the grid under *Đã chọn* stays for the later F9 pass.
+- **Rejected:** nothing yet; Hằng has not reviewed this turn.
+- **Went wrong → caught by → fixed:** the first version named the checkbox with a visually hidden span inside the label; the ARIA snapshot of the check showed that span as an extra text line next to the checkbox, so the name moved to `aria-label`. The first control check read `innerText`, which includes the hidden span; it now reads the visible text. The first axe run started before the harness preview was listening; its vnu step had no files, so that result was discarded and both were run again.
+- **Checks (this turn, by the assistant):**
+  - `npm run check` passed; `npx vite build` in `client/` and the harness build passed; `git diff --check` clean (see the reply of this turn for the final run).
+  - Chrome through Playwright-core 1.65.1 (scratch folder) on a separate harness instance (dev 5391, build 5393), both stopped by process ID; Hằng's preview on 5291, 4173 and 3001 not used or stopped.
+  - Control screenshots before/after at 360, 768 and 1280 for not chosen, chosen and locked, compared with the export screenshots (`../PA-3/f9-ui-preview/so-sanh/dieu-khien-tung-anh/`).
+  - Control check 39/39 at three widths: Tab from the stage reaches the checkbox and the control shows a 3 px ring; the checkbox is clipped, not `display: none`; *Chọn ảnh* then *Bỏ chọn* on Space, name *Chọn ảnh 004* with checked state and no extra text; control at least 150×44 px, arrows 44 px tall; a click on the control toggles once; *Ảnh 004 (4/36)*; the hint text; Esc back to *Xem lớn ảnh 004*; locked, saving and missing `photoLimit` show the short hint and ignore a click.
+  - The one-photo suite of the previous turn again, 105/105 (tap, drag out and back, touch swipe, cancel, multi-touch, keyboard, locks, limit, filter, fly-off, reduced motion).
+  - axe-core 4.14.1: 0 violations on 4 one-photo states at 360 and 1280; vnu-jar 24.10.17 on their 4 rendered documents at 1280: `{"messages":[]}`.
+- **Not checked:** a real phone, Safari, Firefox, a screen reader; no F9 route, API or mock mode. F9 is not complete.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
