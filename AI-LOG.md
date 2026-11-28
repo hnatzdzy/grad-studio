@@ -1010,3 +1010,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → corrected:** A Python script piped through PowerShell failed to match Unicode strings in the first contract edit; git diff caught the missing fields and they were added in 87aea52 before mock edits. A subsequent PowerShell string parse failed without writing files. Prettier caught formatting after script edits; formatted the affected files and reran check before committing.
 - **Checks:** npm test passed 7/7 twice (5 Admin, 2 payments), including the exact expiresAt boundary using the test clock. Both Admin writes return 409 INVALID_STATUS while live; schedule and cancel succeed at expiry, with status failed and settledAt equal to expiresAt. Default and strict contract-check each passed 58/58 against separate fresh mocks. npm run check passed before each commit. Simulated merge with PR #16 at a7d9df7 auto-merges studio.json and bookings-admin.mjs; contract, Admin tests and brief have conflicts (this log may also need reconciliation when merging).
 - **Not checked yet:** The combined runtime with unmerged #16. No human acceptance or published PR for this task yet.
+
+### 2026-11-29 — Yến — Publish issue #15
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol).
+- **Request:** See brief.md, Publish issue #15.
+- **Changed:** Yến approved publishing the implementation at 823f259. This commit records approval before pushing yen/payment-expiry and opening its separate PR with Closes #15.
+- **Rejected:** Nothing.
+- **Checks:** Worktree clean before recording approval, origin/main still a463ecb, no existing PR for this branch. git diff --check passed. Implementation validation is recorded in the preceding entry. npm run check passed before this documentation commit.
+- **Not checked yet:** GitHub CI after publication and combined runtime with #16.
