@@ -1018,6 +1018,17 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong:** Nothing.
 - **Checks:** Reconfirmed the PR, main and #17 SHAs. Read the submitted review back through GitHub’s API and matched its full text to the draft. GitHub reports CHANGES_REQUESTED. Ran npm run check before both local documentation commits.
 
+### 2026-11-29 — Yến — Review PR #22 before integration with #17
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (GPT-6).
+- **Request:** See the same-date review request in `brief.md`, committed first at 4efd5e1.
+- **Changed:** Review records only on `yen/review-pr22`. Compared PR #22 at 8b5dc8b to #17 at 80b81c8. The review diff adds the verbatim request and this entry. Neither PR was modified.
+- **Findings:** At 360 CSS px with Chrome default font size 32 px, the seeded Thảo card ends at x=328 but its creation date reaches x=363. The create dialog has 310 px of client width and 404 px of scroll width. Its close button extends outside the box. Request local S1 reflow fixes. A simulated merge reports conflicts in Layout.jsx, brief.md, AI-LOG.md and FRONTEND.md. The StudioHeader on #17 supplies only the role home for Superadmin. Merge #17 first, then port both S1/S2 links into its desktop and mobile navigation and keep the S1 home. Yến should review the resulting SHA again.
+- **Rejected:** Kept group B token, frame and shared component restyling for its separate agreed PR. No feature changes during review.
+- **Checks:** Assistant ran the production build, mock tests (7/7) and strict contract examples for admin.md (9/9 on a fresh mock). Tested login, role home, both menu destinations, denied routes for three roles and all four contract operations (403), duplicate email (400 and focus on email), creation (201 and list refresh), invalid closing time, save and reload (08:19), guest redirect, all four mock modes for screen data and Retry after 500. Chrome keyboard and geometry runs covered 360/768/1280 px, normal and twice-normal text. Esc restored focus, Tab reached Hủy then Lưu, and exiting a dirty S2 restored html scroll-padding and body padding to 0 after S1 mounted. At 200% browser text the save bar heights were 369/209/137 px. S2 time fields stayed within the viewport. Sampled contrast ratios from the CSS colours: muted on surface 5.99:1, button text on brand 6.30:1, error text on surface 6.94:1. Evidence in D:/Temp/gs22-evidence, gs22-native.txt and gs22-extra.txt. No human visual approval claimed.
+- **Went wrong / caught by / correction:** An immediate padding read after clicking navigation still sampled the outgoing S2. Repeated after S1 mounted and verified zero at all six viewport/text combinations.
+- **Pending:** Review the integrated head, including the A1 Admin link, both Superadmin links in StudioHeader, and the two S1 reflow cases. This review is a local draft.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
