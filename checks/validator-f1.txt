@@ -26,7 +26,7 @@ injected before capturing (not app markup); it was removed from the captures and
 Output: {"messages":[]}
 Exit: 0
 
-2026-11-28 — F1 follow-up P13b (footer retry, 16 px header/footer text, FacesGrid geometry, scroll restoration)
+2026-11-28 — F1 follow-up P13c, first recorded as P13b (footer retry, 16 px header/footer text, FacesGrid geometry, scroll restoration)
 Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
 Same capture method as the run above (Chrome through Playwright on vite preview + mock, reduced motion,
 after scrolling through each page; the assistant's own axe-core script tags removed from the captures):
@@ -36,5 +36,12 @@ after scrolling through each page; the assistant's own axe-core script tags remo
   /goi/pkg-tot-nghiep-premium with the package loaded and GET /api/catalogue failing (footer Thử lại);
 - at 360 px: /goi with the menu drawer open, / signed in with the drawer open.
 29 documents.
+Output: {"messages":[]}
+Exit: 0
+
+2026-11-28 — F1 follow-up P13d (Gallery line removed, polaroid frame, hint and reset removed, return to the list, scroll restoration)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+Same capture method and the same 29 page states as the P13c run above (the assistant's own axe-core script tags
+removed from the captures).
 Output: {"messages":[]}
 Exit: 0
