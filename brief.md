@@ -931,6 +931,91 @@ Tool: Claude Code (Claude Sonnet 5.5)
 >
 > Nếu thiếu nguồn Figma hoặc cần sửa ngoài phạm vi thì dừng lại báo mình. Khi xong, gửi link PR, các commit, kết quả kiểm tra và bản nháp AI-LOG. Chưa làm tiếp F7 trong việc này.
 
+### 2026-11-27 — Yến — Align Admin fixtures and shared package fields
+
+Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/admin-shared-data`
+
+> Tôi cập nhật một việc cần xử lý trước khi tiếp tục màn React. Sau đợt merge vừa rồi, Vy mở issue #15 giao cho tôi đồng bộ `expiresAt`. Hằng cũng đang viết contract phía khách và nhân viên, cần tôi xác nhận vài chỗ dùng chung với Admin. Bạn đọc `main` mới nhất, issue #15, `payments.md` và các contract, fixture, loader, test liên quan để giúp tôi trả lời hai bạn và sửa đúng phần của Yến.
+>
+>
+>
+> **Trước hết kiểm tra nhánh.** Nếu đang làm A1, giữ nguyên công việc trên nhánh đó. Tách thay đổi API sang nhánh riêng từ `main` mới nhất. Đây là lượt làm chính thức: ghi nguyên văn prompt vào `brief.md` trước khi sửa, cập nhật `AI-LOG.md` theo rule hiện tại và commit thay đổi contract trước mock.
+>
+>
+>
+> **Việc của Vy — issue #15.** Kiểm tra thay đổi `payments.md` mà Vy nhắc đã vào `main` chưa. Nếu đã merge, bổ sung `expiresAt = createdAt + 15 phút` cho `pay-9001`, `pay-9002` trong ví dụ `GET /api/admin/bookings/GS-1022` và cho các khoản mẫu trong `mock/data/studio.json`. Với GS-1021, xem có thể dùng trực tiếp `expiresAt` thay `fixtureDeadlines` ở đâu, rồi thử lại hai trường hợp đổi giờ/hủy khi khoản thanh toán còn hạn và khi đã hết hạn. Kiểm tra trực tiếp giá trị timestamp; issue này có thể tồn tại ngay cả khi `contract-check` đang xanh. Mở PR riêng cho phần này, ghi `Closes #15` và để Vy merge. Nếu thay đổi của Vy chưa vào `main`, báo đúng phụ thuộc rồi tiếp tục phần rà soát cho Hằng.
+>
+>
+>
+> **Việc của Hằng — kiểm tra và trả lời đủ bốn điểm sau:**
+>
+> 1. **Catalogue dùng chung.** Tôi đồng ý Admin và khách đọc cùng nguồn dữ liệu gói, giá. Hằng chốt tiền tố `pkg-`, `svc-`; gói Premium là `pkg-tot-nghiep-premium`. Gói Chân dung CV giá 690.000đ, 60 phút, 10 ảnh chỉnh. Xem Admin hiện đọc gói ở đâu và chỉ ra chỗ cần nối với catalogue của Hằng. Nếu đường dẫn file chung chưa chốt, ghi rõ để hai bên thống nhất khi làm mock.
+> 2. **Số người và giá.** Với gói kỷ yếu 350.000đ/người, khách nhập `headcount`, Admin xác nhận lại khi đề xuất; giá do máy chủ tính bằng đơn giá × số người. `headcount` là số nguyên từ 1 đến 100. Gói giá cố định phải từ chối trường này. Kiểm tra contract và mock Admin hiện tại, sửa cả hai và thử các giá trị biên. Không thêm endpoint đổi số người sau khi tạo booking. Thời lượng và số ảnh chỉnh của gói kỷ yếu vẫn chờ Hằng chốt.
+> 3. **Gói trong tin yêu cầu.** Tôi đồng ý thêm `request.packageId` cạnh tên gói trong tin `bookingRequest`, cho phép `null` khi khách chưa chọn. Phân biệt với `packageId` trên **đề xuất của Admin mà khách đồng ý**: đó mới là gói máy chủ dùng để tạo booking và tính tiền. Đối chiếu tên trường, ví dụ và dữ liệu mock để phía Hằng đọc cùng cấu trúc.
+> 4. **Fixture GS-1020.** Hằng đề xuất booking của Linh ngày 17/10/2026: `conv-linh-1020`, `prop-linh-1020` đã đồng ý; Mai trang điểm 08:30–09:00, Tuấn chụp Phòng B 09:00–10:00 và nhận việc chỉnh ảnh. Trang điểm và chụp đã hoàn thành, chỉnh ảnh chưa bắt đầu. Gói CV 690.000đ, đã cọc 207.000đ bằng `pay-9005`, chưa trả 70%; nhắc đã gửi ngày 16/10 lúc 08:30. Hằng phụ trách 12 ảnh preview thật và dữ liệu chưa lưu lựa chọn để mở màn chọn ảnh ngay trên mock mới. Trước khi thêm, đối chiếu mã, lịch người/phòng, tài khoản, thời gian thanh toán, nhắc lịch và bộ đếm ID với seed hiện có. Nếu thiếu `createdAt` để tính `expiresAt` cho `pay-9005`, nói rõ giá trị đề xuất hoặc điểm cần Hằng xác nhận. Kiểm tra loader có giữ đúng trạng thái **từng việc** và nhắc đã gửi sau khi khởi động lại không. Cập nhật test Admin để có GS-1020; các assertion dành riêng cho GS-1024 thì lọc đúng booking đó, vẫn giữ kiểm tra chống tạo hoặc gửi nhắc trùng.
+>
+> **Phân công tôi muốn trả lời Hằng:** Yến nhận contract Admin, phần seed/loader/test Admin liên quan; Hằng giữ catalogue, contract khách/nhân viên, preview và selection. Đừng sửa sang file Hằng đang làm. Nếu cả hai thực sự cần chạm cùng file, chỉ ra file, đề xuất một người sửa và người kia review. Tách phần phối hợp này khỏi PR đóng issue #15 để Vy có thể duyệt lỗi `expiresAt` độc lập.
+>
+>
+>
+> **Đầu ra tôi cần:** trước tiên soạn cho tôi **một tin nhắn ngắn có thể gửi Hằng ngay**, trả lời lần lượt bốn ý: đồng ý gì, mã/lịch đã kiểm có vướng gì, ai sửa file nào, còn chờ Hằng chốt gì. Phân biệt điều đã thống nhất với điều đã triển khai. Sau đó thực hiện phần của Yến đã đủ thông tin, chạy `npm run check`, `contract-check` trên mock mới và các test liên quan. Cuối lượt gửi tôi link PR, kết quả thực tế và một câu cập nhật cho Vy về issue #15. Tôi tự gửi tin cho hai bạn.
+
+### 2026-11-27 — Yến — Record every prompt in this session
+
+Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/admin-shared-data`
+
+> Ghi brief và log lại đi, sau này mọi prompt trong đoạn chat/session này đều ghi lại
+
+### 2026-11-27 — Yến — Align Admin pricing with the shared catalogue schema
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> Tôi cập nhật việc vừa thống nhất với Hằng. Hằng đã viết mock catalogue và có seed thử, nhưng khi đối chiếu với nhánh `yen/admin-shared-data` thì thấy hai bên đang dùng hai tên trường cho đơn giá. Admin đang đọc `unitPrice`, còn contract `docs/api/catalogue.md` của Hằng quy định gói tính theo người có `pricing: "perPerson"` và `price` là đơn giá. Khi khách chốt lịch, `price` trên proposal và booking là **tổng giá đã chốt**.
+>
+> Tôi quyết định **để Hằng sửa file seed chung**. Hằng sẽ bổ sung `services`, `extras`, `reviews`, metadata của ba gói và các URL ảnh `/catalogue/<tên-file>.jpg`, đồng thời giữ dữ liệu booking, hội thoại, thanh toán và phân công đang có. Phần của mình là sửa **cách Admin đọc dữ liệu catalogue và tính giá**. Lượt này để nguyên file seed cho Hằng làm, kể cả khi seed hiện tại vẫn dùng `unitPrice`.
+>
+> Trước khi sửa, kiểm tra nhánh và trạng thái PR #16 để làm đúng trên phần Admin dùng chung, tránh trộn vào nhánh React hoặc issue #15. Đọc `docs/api/catalogue.md`, nhất là mục **“Seed data and the response”**, rồi tìm các chỗ Admin đang dùng `unitPrice`. Nếu contract đó mới có trên nhánh của Hằng, đọc đúng bản đã commit bên Hằng. Ghi prompt này vào `brief.md` và ghi `AI-LOG.md` theo rule của nhóm.
+>
+> Sửa mock Admin để tra gói bằng `packageId` và dùng schema catalogue đã chốt. Với gói tính theo người, dùng `price` làm đơn giá, kiểm tra `headcount` là số nguyên từ 1 đến 100 rồi tính tổng khi Thảo gửi đề xuất. Với gói giá cố định, lấy nguyên `price` và từ chối `headcount`. Khi tạo booking, giữ tổng tiền từ đề xuất khách đã đồng ý. **Đừng thay hàng loạt mọi trường `price`** vì giá trong catalogue và giá trong booking có ý nghĩa khác nhau. Rà lại contract và test Admin, chỉ sửa những chỗ thực sự bị ảnh hưởng.
+>
+> Kiểm giúp tôi ít nhất hai ca: gói kỷ yếu **350.000đ/người × 30 người = 10.500.000đ** trên cả đề xuất và booking; gói Premium giá cố định **1.800.000đ** vẫn giữ đúng giá. Nếu Hằng chưa gửi seed mới, có thể kiểm phần tính giá bằng dữ liệu test riêng theo schema đã chốt. Báo rõ phần nào đã chạy và phần nào còn chờ test tích hợp với seed thật của Hằng.
+>
+> Xong thì gửi tôi tên nhánh, danh sách file đã sửa, kết quả test và việc hai bên cần thử lại khi ghép seed. **Dừng để tôi xem diff trước khi push hoặc cập nhật PR.**
+
+### 2026-11-27 — Yến — Add stable staff job IDs
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> Hằng đang nối phần công việc nhân viên với loader booking của Admin. Bên Hằng dùng `jobId` dạng `job-<booking code>-<type>` để mở đúng việc, ví dụ `job-GS-1020-shoot`. Phần tính giá `pricing`/\`price\` đã có trên nhánh `yen/admin-shared-data`. Việc tôi giao lần này chỉ là bổ sung `jobId`.
+>
+> Trước tiên, đọc `AGENTS.md`, kiểm tra đúng nhánh `yen/admin-shared-data` và đối chiếu mục **Job IDs** trong `docs/api/staff-jobs.md` trên nhánh của Hằng. Trên nhánh Yến từng có một thay đổi `jobId` đã được hoàn tác. Lấy trạng thái hiện tại làm điểm bắt đầu. **Ghi nguyên văn prompt này vào `brief.md`, chạy `npm run check` và commit riêng phần brief trước khi sửa code.** Chỉ ghi yêu cầu chính thức tôi đang gửi ở phiên này.
+>
+> Tìm chỗ Admin tạo việc từ phân công và bổ sung ID theo định dạng đã thống nhất. Kiểm tra cả hai đường: việc được loader dựng từ booking có sẵn như GS-1020 và việc mới sinh khi booking được xác nhận. Mỗi loại `makeup`, `shoot`, `edit` cần có ID riêng; cùng một việc phải giữ nguyên ID sau khi đổi lịch hoặc hủy. Giữ nguyên tên gói và giá đã chốt của các booking cũ.
+>
+> Bổ sung kiểm tra vào test Admin, chạy test và các gate liên quan. Commit code và test theo quy định, rồi ghi `AI-LOG.md` ngay trong ngày với tên việc, commit và kết quả thực sự đã kiểm. **Dừng ở local** và gửi tôi diff, SHA các commit cùng một ví dụ `jobId` để tôi xem. Đợi tôi xác nhận rồi mới push và cập nhật PR #16.
+
+### 2026-11-27 — Yến — Push the approved job IDs to PR 16
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> Tôi đã kiểm tra và đồng ý phần `jobId`. Bạn push bốn commit đã duyệt lên nhánh `yen/admin-shared-data` lên origin ngay nhé. Giữ nguyên phần mô tả hiện có của PR #16 và bổ sung ngắn phần `jobId`: commit code `b90a637`, ví dụ `job-GS-1020-shoot`, dùng cho cả loader và booking mới xác nhận, có test kiểm mã giữ nguyên sau đổi lịch và hủy.
+>
+> Sau khi push, kiểm tra PR #16 đã nhận `2578572`, xem kết quả CI và yêu cầu Vy review nếu GitHub chưa có yêu cầu đang chờ. Gửi tôi link PR và một câu ngắn để tôi báo Hằng lấy bản mới. Phạm vi lượt này chỉ là push và cập nhật PR #16; phần `editedPhotos` tôi sẽ giao riêng. Để Vy quyết định merge.
+
+### 2026-11-27 — Yến — Defer PR 16 re-review until the fixes are ready
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> Vy đã review cái này rồi, mà tôi chưa có thời gian fix, nhắn lại Vy, cái này k cần review lại, nào fix rồi review 1 lượt
+
+Context: Yến referred to the pending review request added in the previous turn.
+
+### 2026-11-27 — Yến — Publish the pending session records
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
+
+> push luôn đi chứ để local chi
+
 ### 2026-11-29 — Hằng — Prepare the preview store handoff for Issue 24
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Verified remote main base: `a463ecb4ffb169a848e282576e4b4a1096b1e4fc`.
@@ -979,3 +1064,28 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Thêm ghi nhận ngắn cho công việc tài liệu thực tế của bạn vào AI-LOG, đúng tool/model và dẫn prompt này; không sửa lại lịch sử commit cũ. Chỉ sửa hai README nói trên, AI-LOG và bộ bàn giao ngoài repo. Chạy npm run check và git diff --check; không cần npm test, mock startup, contract-check, browser hoặc build cho lượt chỉ sửa câu chữ này. Báo diff và lệnh stage đúng file để tôi review, tự commit. Chưa push, mở PR hoặc đăng Issue.
 
+### 2026-11-29 — Yến — Resolve PR #16 review and snapshot photo limits
+
+Xử lý PR #16 trên đúng yen/admin-shared-data ở worktree riêng. Đọc toàn bộ review của Vy ở c2be072 và diff hiện tại. Merge main vào nhánh giữ lịch sử. Chốt phần catalogue theo nguồn của Hằng: đối chiếu b8d2773 và seed thực tế trên nhánh mock/catalogue, kiểm nguồn f74e98b đã vào main chưa. Nếu chưa có thỏa thuận nhập metadata của Hằng, báo chính xác dữ liệu còn thiếu và tách phụ thuộc; không để contract hứa gói Kỷ yếu dùng được khi seed thật trả 500. Kiểm với seed thực cả pricing perPerson 350.000đ/người, 240 phút, 60 ảnh cho cả booking. Chuẩn bị nội dung cập nhật mô tả PR và lời nhờ Vy review lại.
+
+Cập nhật conversations-admin và bookings-admin: lúc Thảo gửi đề xuất, lấy editedPhotos từ catalogue vào proposal, currentProposal và message; lúc tạo booking chỉ chép từ đúng đề xuất đã đồng ý. Người dùng không tự đặt giới hạn. Đồng bộ seed đề xuất, booking lịch sử và loader: prop-linh-afternoon/GS-1024 là 30, GS-1020 là 10, prop-studio-1022/GS-1022 là 30 theo gói Premium; rà cả các booking còn lại theo lịch sử. Loader giữ giá trị đã lưu. Gallery thiếu snapshot trả 500 INTERNAL và không lưu selection là phần Hằng phụ trách. Trong bảng trạng thái Admin, đồng bộ với conversations-customer ở b8d2773 cho cả text và bookingRequest từ hội thoại Hoàn thành: chọn A chưa có booking, chưa Hoàn thành của cùng khách; nếu không có thì tạo mới, trả conversationId nhận tin, hội thoại cũ chỉ đọc. Rà luôn dòng bookingRequest từ hội thoại đã có booking còn hoạt động theo xác nhận PO 24, giữ quy tắc riêng của text từ trang dịch vụ.
+
+Test thay catalogue sau khi gửi proposal và sau khi tạo booking, khởi động lại để kiểm seed lịch sử, kiểm Kỷ yếu không nhân số ảnh theo sĩ số, GS-1024 tạo đúng một lần, jobId/trạng thái job và nhắc GS-1020 còn nguyên. Chạy test Admin, payment và contract-check; phân biệt kết quả thường với strict-values, nhắc Vy phần reminders thuộc Vy. Bàn giao diff, branch, SHA từng phần, các giá trị đã thấy ở response và tin nháp gửi Hằng/Vy. Chỉ gọi là SHA bàn giao cho Hằng khi SHA đã có trên remote.
+
+### 2026-11-29 — Yến — Confirm the Premium seed scope
+
+Bổ sung riêng Premium `editedPhotos: 30` để giữ luồng A1; để Hằng nhập metadata Kỷ yếu.
+
+### 2026-11-29 — Vy — Order of the reminders example after PR #16
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Sửa ví dụ reminders để đúng thứ tự dữ liệu sau khi PR #16 đã merge.
+>
+> Tạo nhánh vy/reminders-order từ origin/main mới nhất. Đọc AGENTS.md, contract reminders, dữ liệu GS-1020/GS-1024 và logic sắp xếp hiện tại.
+>
+> Chỉ sửa docs/api/reminders.md, brief.md, AI-LOG.md. Kiểm tra đoạn khoảng dòng 38; đưa nhắc GS-1020 trước GS-1024 nếu đúng thứ tự thời gian API thực sự trả về. Không đổi logic mock chỉ để khớp ví dụ.
+>
+> Ghi brief trước, commit contract riêng, AI-LOG sau cùng. Chạy contract-check thường và --strict-values trên các mock mới, cùng npm run check và npm test.
+>
+> Nếu API trả thứ tự khác dự đoán thì báo dữ liệu thực tế trước khi sửa. Mở PR vào main, nhờ thành viên khác review; chưa tự merge.
