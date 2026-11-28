@@ -1774,6 +1774,23 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   - The smoke sent two texts to `conv-linh-pending` on the review mock 3101 (the assistant's own); that mock was restarted afterwards so the review starts from the seed.
 - **Not checked:** `npm test`, the 91-case browser suite, mock modes and races, axe and W3C (not asked for this turn); real devices. F3, F6 and WG-16 are not marked done.
 
+### 2026-11-29 — Hằng — Add hover and press feedback to the booking request link
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [the prompt in brief.md](brief.md#2026-11-29--hằng--add-hover-and-press-feedback-to-the-booking-request-link), recorded by Hằng in `725aede` on top of `9f02831`.
+- **Starting point:** `hang/f3-customer-chat` at `725aede`, clean except the untracked `client/dist/`.
+- **Changed (uncommitted, Hằng commits):**
+  - `client/src/components/customer/customer.css`: `.cu-composer-foot .cu-text-link` only. On a device that can hover (`@media (hover: hover)`), the export's dark brown `#7d5420` and an underline that fades in (1 px, offset 0.2em, transparent at rest); on press (`:active` or `.is-pressed`) the same colour and underline and `translateY(1px)`; transitions of 150 ms on colour, underline colour and transform; a 2 px caramel `:focus-visible` ring. Under reduced motion no transition and no movement, the colour and underline still change. Size, weight and padding do not change, so the row does not move.
+  - `client/src/components/customer/Composer.jsx`: `RequestLink`, the router `Link` with that text, which adds `is-pressed` between pointer down and pointer up, cancel or leave, because touch browsers delay or skip `:active` on a tap. `ThreadWorkspace.jsx` (thread box) and `pages/customer/ChatPage.jsx` (*Nhắn studio*) use it with their existing URLs.
+  - `AI-LOG.md` (this entry). `FRONTEND.md` not changed: nothing it says became wrong.
+- **Not changed:** the composer, badges, *Chi tiết*, borders, *Gửi* and the hint (16 px), other links, header, API, mock, contract, F9, dependencies, CI, the export.
+- **Went wrong → caught by → told it:** with CSS `:active` alone a touch press showed nothing in Chrome's touch emulation (Chrome applies `:active` to a tap late) → the smoke's touch-press check → `RequestLink` with `is-pressed`.
+- **Rejected:** nothing yet; Hằng has not reviewed this turn.
+- **Checks (this turn, by the assistant; narrow scope chosen by Hằng, not the acceptance of `AGENTS.md` §10):**
+  - `npm run check` passed; `npx vite build` passed; `git diff --check` clean.
+  - Smoke on the review preview 4181 (mock 3101, navigation only, no message sent), Chrome through Playwright-core, 14 checks: at 1280 rest (caramel, underline transparent, 44 px tall, 150 ms), hover (dark brown, underline shown, same size, weight and position of the hint and the box), press (1 px down, same box), release after moving off (back, no navigation); Tab from the box reaches the link with a 2 px ring and Enter opens `/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending` with the package selected; at 360 with touch (`hover: none`) no hover style, a held touch shows the press state, the tap opens the form with the same context, after Back the link is at rest, no horizontal scroll; reduced motion: no transition or movement, colour and underline change; no other chat link has the effect.
+- **Not checked:** `npm test`, the 91-case browser suite, mock modes and races, axe and W3C (not asked for this turn); a real phone and Safari. F3, F6 and WG-16 are not marked done.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
