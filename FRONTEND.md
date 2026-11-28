@@ -177,3 +177,14 @@ Done means `AGENTS.md` §10, which asks for these checks in Chrome. Write in the
 5. Forms: an empty submit shows one message per field, the API message appears next to its field, the submit button is disabled while the request runs, and a second click sends nothing.
 6. Contrast of any new text and button colour is at least 4.5:1; targets are at least 44 px; body text is at least 16 px.
 7. The wrong role sees the no-access screen and no request is sent; a signed-out user goes to `/dang-nhap?next=<path>` and comes back.
+
+
+## A1 integration review — 29 November 2026
+
+Built preview route: `/admin/hoi-thoai?conversationId=conv-linh-1024`. Use Thảo (`thao@gradstudio.test`, `demo1234`). Fresh mock plus the accepted thread creates GS-1024 once. The pending thread starts with the 09:00 clash and locks booking creation.
+
+Verification is recorded in `checks/a1-integration/README.md`; matching-state prototype comparisons are in `screenshots/a1-integration/`. A1 still uses the existing Admin API contracts and the approved temporary staff account ID fields.
+
+PR #22 integration requires Vy to merge main after #17 and transfer both Superadmin links into StudioHeader. Set ROLE_HOME to /he-thong/tai-khoan, remove the extra Superadmin home menu item and keep Tài khoản Admin and Cài đặt. Check brand and footer destinations, active links, direct routes, signing out and keyboard/mobile navigation at 360/768/1280. Verify that the S2 save bar and its html/body bottom spacing leave StudioFooter and focused fields visible, including at 200% text size.
+
+A2 currently supplies the same Layout with one additional Admin link, /admin/booking. Retain that link when integrating A2 and keep the StudioHeader key, Outlet, sign-out handler and StudioFooter. The A2 route is pending on its own branch and is absent from this build.
