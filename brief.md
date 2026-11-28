@@ -967,3 +967,15 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Chạy npm run check, npm test và diff-check cả file tracked lẫn file văn bản mới bằng cách không đổi index. Đây là lượt sửa loader/test/tài liệu; không cần browser, build hoặc lặp contract-check nếu server/contract không đổi. Báo số test thực tế, diff còn lại và lệnh stage theo thứ tự seed → module/tài liệu → test → AI-LOG. Tôi sẽ điền SHA thật của các commit code/test vào AI-LOG trước commit hồ sơ; không cần SHA của chính commit AI-LOG. Chưa push, mở PR hoặc đăng Issue; dừng để tôi review.
 
+### 2026-11-29 — Hằng — Clarify preview seed reading in the handoff docs
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Tôi cần sửa một chi tiết tài liệu trước khi mở PR Issue #24. Kiểm lại nhánh hang/issue-24-preview-store và trạng thái Git; lúc chuẩn bị prompt, HEAD đã là c1129b7 (AI-LOG), sau 251af75 (seed), e8e5286 (module), be6cd96 (test). Tracked tree sạch, chỉ client/dist/ untracked. Tôi tự commit; không Git mutation, không chạy thêm agent.
+>
+> Trong mock/data/previews/README.md, sửa câu “starting the mock does not read them” thành “starting the mock does not validate the preview seed or load its image bytes”. Phân biệt chính xác: schedule.mjs vẫn đọc previews.json cùng các JSON khác lúc khởi động; validation nội dung seed và nạp byte ảnh chỉ chạy khi import previews.mjs. Rà câu tương đương trong mock/README.md và ba file ../PA-3/issue-24-handoff/, sửa đúng chỗ đang gộp việc đọc JSON với validation; không đổi code hoặc test.
+>
+> Cập nhật README bộ bàn giao theo bốn SHA thật trên, bỏ trạng thái “chưa stage, chưa commit” đã cũ và chuyển hướng dẫn điền SHA thành kết quả đã có. Chưa có số PR hoặc SHA merge thì giữ chỗ trống có nhãn trong draft Issue, không ghi như đã merge. Giữ các mốc kiểm tra cũ đúng lượt, không biến kết quả cũ thành kiểm mới.
+>
+> Thêm ghi nhận ngắn cho công việc tài liệu thực tế của bạn vào AI-LOG, đúng tool/model và dẫn prompt này; không sửa lại lịch sử commit cũ. Chỉ sửa hai README nói trên, AI-LOG và bộ bàn giao ngoài repo. Chạy npm run check và git diff --check; không cần npm test, mock startup, contract-check, browser hoặc build cho lượt chỉ sửa câu chữ này. Báo diff và lệnh stage đúng file để tôi review, tự commit. Chưa push, mở PR hoặc đăng Issue.
+
