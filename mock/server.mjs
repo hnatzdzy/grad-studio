@@ -26,6 +26,7 @@ import {
 } from './bookings-admin.mjs';
 import { readyForRemaining } from './payment-rules.mjs';
 import { staffRoutes } from './staff-jobs.mjs';
+import { galleryRoutes } from './gallery.mjs';
 import { MAX_PHOTO_BYTES } from './previews.mjs';
 
 const PORT = process.env.PORT === '0' ? 0 : Number(process.env.PORT) || 3001;
@@ -73,6 +74,7 @@ const routes = [
   ...customerConversationRoutes,
   ...catalogueRoutes,
   ...staffRoutes,
+  ...galleryRoutes,
 ];
 
 /// auth.md: sign in and the current user.

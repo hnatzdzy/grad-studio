@@ -1,13 +1,14 @@
 // staff-jobs.md and the preview bytes of gallery.md over HTTP. Every test starts its own mock
 // from the shared seed; payment IDs, deadlines and photo IDs are read from the answers.
 //
-// Harness-only state. The gallery's PUT …/selection and POST …/receive do not exist yet, and
-// readyForRemaining (payment-rules.mjs, Vy) still reads the seed flag `photosChosen`. Where a
-// test needs a saved choice, a payable remaining or a completed booking, it sets it inside the
-// mock's own process through a control line on stdin (`control` below): `select` calls the
-// store's saveSelection, `photosChosen` sets the old flag, `bookingStatus` sets a status, and
-// `advance` moves the mock's clock. None of this is the customer saving a choice or the
-// integrated gallery and payment flow; mock/data/*.json is never touched.
+// The gallery's endpoints (gallery.md) are tested over HTTP in gallery.test.mjs.
+//
+// Harness-only state. readyForRemaining (payment-rules.mjs, Vy, #29) reads the saved choice of
+// the store, never the seed flag `photosChosen`. Where a test needs a saved choice, a payable
+// remaining or a completed booking, it sets it inside the mock's own process: `setup` code runs
+// before the loader, and control lines on stdin (`control` below) run later: `select` calls the
+// store's saveSelection, `bookingStatus` sets a status, and `advance` moves the mock's clock.
+// None of this is the customer saving a choice; mock/data/*.json is never touched.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -101,7 +102,6 @@ async function startMock(t, setup = '') {
     '  const { id, cmd, code, value } = JSON.parse(line);',
     "  if (cmd === 'advance') offset += value;",
     "  if (cmd === 'select') store.saveSelection(byCode(code), value);",
-    "  if (cmd === 'photosChosen') byCode(code).photosChosen = value;",
     "  if (cmd === 'bookingStatus') byCode(code).status = value;",
     '  process.stdout.write(`harness-ack ${id}\\n`);',
     '});',
@@ -477,17 +477,29 @@ describe('jobs: the same records as Admin and payments', () => {
       const job = await api.job(jobId, as);
       assert.deepEqual([job.readOnly, job.notice, job.allowedStatuses], [true, PAID_JOB, []]);
     }
-    // GS-1022 has no final link in the seed and no saved choice (only photosChosen: true), so its
-    // edit job is not locked as a whole; rule 9 refuses a start, going back is allowed.
+    // GS-1022 has no final link in the seed, so its edit job is not locked as a whole. Its seed
+    // holds a saved choice (mock/data/previews.json) and its remaining is paid, so rule 9 lets
+    // the edit start again; the choice is locked by that payment. Without a saved choice the
+    // start is refused: see "a paid remaining without a saved choice does not start the edit".
     const edit = await api.job('job-GS-1022-edit');
     assert.deepEqual(
       [edit.readOnly, edit.notice, edit.allowedStatuses, edit.selection],
-      [false, EDIT_START, ['Chưa bắt đầu'], { photoIds: [], savedAt: null, locked: true }],
+      [
+        false,
+        null,
+        ['Chưa bắt đầu', 'Đang làm'],
+        {
+          photoIds: ['ph-GS-1022-003', 'ph-GS-1022-001'],
+          savedAt: '2026-10-22T17:30:00+07:00',
+          locked: true,
+        },
+      ],
     );
-    const start = await api.send('PATCH', '/staff/jobs/job-GS-1022-edit', {
-      body: { status: 'Đang làm' },
-    });
-    assert.equal(errorOf(start).message, EDIT_START);
+    assert.deepEqual(
+      edit.selectedPhotos.map((p) => p.photoId),
+      ['ph-GS-1022-003', 'ph-GS-1022-001'],
+    );
+    await api.patch('job-GS-1022-edit', 'Đang làm');
     await api.patch('job-GS-1022-edit', 'Chưa bắt đầu');
 
     // No remaining payment exists for GS-1020: back and forth, no-op included, booking unchanged.
@@ -502,14 +514,13 @@ describe('jobs: the same records as Admin and payments', () => {
 });
 
 describe('jobs: remaining payments, the shoot lock and the edit start', () => {
-  // GS-1020: deposit paid, shoot `Hoàn thành`. The remaining can only be created when the old
-  // flag photosChosen is true, so the harness sets it and saves a choice in the store.
+  // GS-1020: deposit paid, shoot `Hoàn thành`. The remaining can be created once a choice is
+  // saved in the store, so the harness saves one.
   async function payableGS1020(
     api,
     photoIds = ['ph-GS-1020-012', 'ph-GS-1020-004', 'ph-GS-1020-007'],
   ) {
     await api.control('select', { code: 'GS-1020', value: photoIds });
-    await api.control('photosChosen', { code: 'GS-1020', value: true });
   }
 
   test('pending payments lock the shoot until they fail or expire; a paid one locks every job but edit', async (t) => {
@@ -635,11 +646,20 @@ describe('jobs: remaining payments, the shoot lock and the edit start', () => {
     await api.patch('job-GS-1020-shoot', 'Đang làm');
   });
 
-  test('a paid remaining without a saved choice does not start the edit: photosChosen is not a choice', async (t) => {
-    const api = await startMock(t);
-    // Only the old flag, no saved choice in the store.
-    await api.control('photosChosen', { code: 'GS-1020', value: true });
-    await api.settle(await api.pay('GS-1020'), 'success');
+  test('a paid remaining without a saved choice does not start the edit', async (t) => {
+    // A state the API cannot reach now that the remaining needs a saved choice: a paid remaining
+    // of GS-1020 is added to this mock's own payments before it starts, the store has no choice
+    // and the flag photosChosen is set as well. The edit rule must still refuse the start.
+    const api = await startMock(
+      t,
+      [
+        'data.studio.payments.push({ id: "pay-test-paid-remaining", bookingCode: "GS-1020",',
+        '  type: "remaining", amount: 483000, status: "Đã thanh toán",',
+        '  createdAt: "2026-10-18T09:00:00+07:00", expiresAt: "2026-10-18T09:15:00+07:00",',
+        '  settledAt: "2026-10-18T09:01:00+07:00" });',
+        "data.bookings.bookings.find((b) => b.code === 'GS-1020').photosChosen = true;",
+      ].join('\n'),
+    );
     const edit = await api.job('job-GS-1020-edit');
     assert.deepEqual(edit.selection, { photoIds: [], savedAt: null, locked: true });
     assert.deepEqual(edit.selectedPhotos, []);
