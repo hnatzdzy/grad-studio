@@ -127,9 +127,10 @@ export default function HomeHero() {
             className="f1-hero-title"
             lines={['Lưu lại ngày', <em key="em">ra trường</em>, 'theo cách của bạn']}
           />
+          {/* The export's sentence, em dash included: Hằng chose this wording on 2026-11-28. */}
           <p className="f1-hero-lead">
-            Kỷ yếu lớp, tốt nghiệp, chân dung CV: xem gói và giá ngay trên web, chốt lịch rõ ràng,
-            chọn ảnh trong tài khoản của bạn.
+            Kỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh
+            trong tài khoản của bạn.
           </p>
           <div className="f1-actions">
             <Link to={{ pathname: '/', hash: '#dich-vu' }} className="f1-button">
