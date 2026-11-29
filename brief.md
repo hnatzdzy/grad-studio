@@ -2260,6 +2260,50 @@ Tool: Claude Code (Claude Opus 5.5)
 
 > Ok publish và mở PR đi
 
+### 2026-11-29 — Vy — Shared typography (base.css, layout.css) and the F11 typography follow-up
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Mình chọn hướng B, chia thành hai phần:
+>
+> 1. Typography dùng chung — PR riêng
+>
+> - Tạo nhánh vy/shared-typography từ main mới nhất.
+> - Báo Yến và Hằng trước khi sửa base.css, layout.css.
+> - Đối chiếu Figma rồi chỉnh độ đậm, line-height của tiêu đề và typography của label, hint, error. Không mặc định mọi heading đều có cùng kích thước hoặc line-height.
+> - Không đổi token, font family, chức năng hoặc cấu trúc layout trong lần này.
+> - Kiểm ảnh hưởng tới các màn đang dùng các quy tắc đó, đặc biệt đăng nhập, A1 và form hiện có. Kiểm ba độ rộng, chữ 200%, tương phản và focus.
+> - Ghi brief trước, AI-LOG cuối, chạy các gate, mở PR và nhờ Yến/Hằng review. Chưa tự merge.
+>
+> 2. Phần riêng F11 — tiếp tục PR #22
+>
+> Sau khi PR typography chung được duyệt và merge, ghép main vào vy/f11-superadmin, rồi sửa các dòng 3–5 trong bảng: nhãn cột, nhãn thẻ, e-mail và “Ngày tạo”, theo Figma. Không thêm các override cho phần đã sửa chung.
+>
+> Kiểm lại S1/S2 và dialog ở 360/768/1280 px, chữ thường/200%, kèm ảnh đối chiếu. Thay đổi chữ có thể làm nội dung xuống dòng khác; phải kiểm lại tràn, chồng và cắt chữ.
+>
+> Chưa sửa kerning hoặc lining-nums trong đợt này. Không mở rộng sang các khác biệt ngoài typography.
+
+Follow-up order (2026-11-29, before acting):
+
+> Riêng PR #32, mình cho phép merge khi các gate và CI xanh trên SHA mới nhất, không cần chờ Yến/Hằng duyệt. Ghi rõ ngoại lệ do Vy quyết định trong AI-LOG, không ghi là đã có review độc lập nếu chưa có.
+>
+> Thông báo quyết định trong PR rồi merge bằng merge commit. Không coi các lỗi có sẵn được liệt kê là đã sửa.
+>
+> Sau đó ghép main vào vy/f11-superadmin, xử lý .field-hint theo typography mới và làm tiếp phần riêng F11 theo Figma. Kiểm lại ba độ rộng, chữ thường/200%, chạy các gate rồi cập nhật PR #22. Chưa tự merge #22.
+
+Second follow-up order (2026-11-29, before acting):
+
+> oke chọn cách 1, nma nói rõ với Hằng là trong rubic k quy định + với mình sẽ theo Figma làm chuẩn khi làm
+
+
+
+### 2026-11-29 — Vy — Typography rule in AGENTS.md and FRONTEND.md on main
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> oke merge rồi cập nhật AGENTS.md và FRONTEND.md trên main
+> k cần ghi chú gì thêm cho Hằng âu
+
 ### 2026-11-29 — Hằng — Integrate the shared foundation and implement the F9 mock API
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared on `hang/customer-staff-mock` at `70020e9`.
@@ -2315,6 +2359,30 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Tôi review F9 sau merge 442a640 và còn một lỗi thứ tự validation. Trong mock/gallery.mjs, receive truyền lỗi body vào ownBooking, khiến body thừa field trả 400 trước bước tìm booking/chủ booking/snapshot. Với chủ booking GS-1020 thiếu editedPhotos và body { "unexpected": true }, hiện trả 400 VALIDATION_FAILED; gallery.md yêu cầu 500 INTERNAL sau các kiểm token/role/query/code/booking/owner, trước kiểm body. Sửa thứ tự trong handler theo contract, giữ validation body nhưng thực hiện sau kiểm snapshot; không chuyển lỗi body lên trước quyền hoặc booking lookup. Không sửa contract để khớp implementation.
 >
 > Thêm hồi quy HTTP cho receive với body thừa field và body JSON không phải object khi thiếu snapshot: 500, selection/savedAt/booking/hội thoại không đổi. Kèm kiểm không token, sai role/khác chủ và booking không tồn tại vẫn được xử lý trước body; booking có snapshot hợp lệ vẫn từ chối body sai bằng 400. Dùng fixture RAM và harness sẵn có, không sửa seed hoặc thêm route test. Chỉ sửa gallery.mjs, gallery.test.mjs và entry AI-LOG công việc thực tế của bạn; giữ toàn bộ F9 chưa commit. Chạy test gallery, npm run check, npm test và diff-check; báo bằng chứng trước/sau. Không Git mutation, push hoặc mở PR. Dừng để tôi review trước các commit F9 theo kế hoạch cũ.
+
+### 2026-11-29 — Hằng — Correct the catalogue and gallery AI-LOG commit attribution
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/customer-staff-mock` at `b0d7673`, PR #31.
+
+> Sửa đúng lỗi hồ sơ trên hang/customer-staff-mock để tôi cập nhật PR #31. Trong AI-LOG.md, entry “2026-11-27 — Hằng — Implement the catalogue mock” đang có dòng Changed nói về gallery với SHA 68fe5de/6bc5734/c0ed807. Đây là lỗi Codex thay nhầm dòng khi điền SHA, không phải lỗi Claude triển khai catalogue. Kiểm branch/HEAD/status trước, không sửa code hoặc nhánh F1/F3/F9, không chạy thêm agent. Tôi tự stage/commit/push; bạn không Git mutation.
+>
+> Đọc nguyên hai entry catalogue và “2026-11-29 — Hằng — Implement the gallery, selection and Nhận ảnh mock handlers for F9”. Đối chiếu git show b0d7673^:AI-LOG.md để lấy đúng dòng catalogue trước khi bị thay nhầm; khôi phục dòng đó và giữ nguyên các bullet file catalogue, nguồn, kết quả kiểm lịch sử. Không dùng tìm/thay thế chung theo dòng Changed: xác định entry bằng toàn bộ heading, chỉ sửa trong phạm vi heading đó. Không gán các SHA gallery cho catalogue hoặc tự đoán commit catalogue.
+>
+> Ghi nguồn SHA vào đúng entry gallery còn đang nói “uncommitted”: đối chiếu git show --stat 68fe5de, 6bc5734, c0ed807 và prompt sửa receive 725d606. Ghi rõ 68fe5de cập nhật contract helper, 6bc5734 chứa handler/comment/README, c0ed807 chứa test (25 ca gallery sau sửa receive); sửa receive đã làm trước commit handler/test nên không có commit code riêng. Giữ kết quả 107/111, scratchpad, 115/115 và lượt sửa receive đúng thứ tự lịch sử, không thay kết quả kiểm cũ bằng số mới. Không đổi nội dung các entry khác.
+>
+> Thêm ghi nhận correction ngắn cho công việc hồ sơ bạn thực sự làm, đúng tool/model và dẫn prompt này; nêu nguồn Git xác minh. Không biến hoạt động review/điền SHA của Codex thành công việc Claude, không ghi Claude là tác giả gây lỗi. Chỉ AI-LOG.md được sửa; không tạo lại brief này. Chạy npm run check và git diff --check, rà diff theo heading để chắc không sửa nhầm entry; không cần npm test/build/contract-check/browser cho lượt chỉ sửa hồ sơ. Báo diff và lệnh commit/push để tôi tự cập nhật #31; không bịa SHA commit correction chưa có. Các nhánh phụ thuộc sẽ đồng bộ bản sửa bằng merge sau, không tự sửa chúng trong lượt này.
+
+### 2026-11-29 — Hằng — Resolve PR 31 conflicts with the updated main branch
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/customer-staff-mock` at `e76ff92`.
+
+> PR #31 đang conflict với main ở AI-LOG.md và brief.md. Bạn tự fetch origin, merge origin/main vào hang/customer-staff-mock và giải conflict bằng merge commit. Tôi cho phép stage đúng file và commit tích hợp sau khi kiểm đạt; chưa push, gửi comment, mở/merge PR từ xa, đổi nhánh, stash/reset/rebase/amend hoặc chạy thêm agent. Tôi commit prompt này trước khi giao bạn. Kiểm branch/HEAD/status và merge đang dở; nếu đã có merge thì tiếp tục đúng checkpoint, không tạo merge thứ hai. client/dist/ giữ nguyên untracked, không add/xóa/ignore. Nếu có thay đổi ngoài prompt chưa commit thì giữ nguyên và báo trước khi xử lý.
+>
+> Đọc diff main mới và xác nhận danh sách conflict thực tế, không coi dự đoán hai file là chắc chắn. Trong brief/AI-LOG, giữ đủ entry và nội dung hai phía, không chọn nguyên ours/theirs hay dùng tìm-thay thế chung theo dòng Changed. Giữ correction e76ff92: entry catalogue ngày 27/11 có nội dung catalogue gốc, SHA 68fe5de/6bc5734/c0ed807 chỉ nằm đúng entry gallery, giữ entry correction. Đối chiếu theo toàn bộ heading và nội dung để phát hiện mất dòng/trùng entry; không renumber hoặc viết lại prompt lịch sử. Giữ code/mock/seed/store/gallery hiện tại của #31 và mọi thay đổi main đã được merge, không kéo UI F1/F3/F9 từ các PR draft vào nhánh mock. Nếu có conflict code ngoài hồ sơ thì rà hai phía và báo phạm vi trước khi sửa logic nghiệp vụ ngoài tích hợp.
+>
+> Chạy npm run check và diff-check working tree/index, xác nhận không còn unmerged entry hoặc conflict marker. Nếu main mới chỉ thêm hồ sơ, không cần lặp npm test/contract-check/build/browser; nếu thay code/mock/contract nền thì chạy test hồi quy phù hợp, npm test khi ảnh hưởng mock chung, contract-check khi contract/mock thay đổi. Ghi rõ kiểm đã chạy, không dùng kết quả CI cũ làm kiểm mới. Các lỗi khoảng trắng có sẵn từ main chỉ được để nguyên nếu đối chiếu chứng minh cùng nội dung/vị trí nguồn và ghi rõ; không bỏ qua lỗi mới do giải conflict. Không commit khi check/test liên quan còn lỗi mới chưa xử lý. Chỉ dùng/dừng mock riêng nếu phải chạy.
+>
+> Thêm entry AI-LOG cho công việc tích hợp thực tế, đúng tool/model, dẫn prompt và quyền Git; ghi SHA main nguồn và cách giữ lịch sử/correction. Không bịa SHA của chính merge commit trong nội dung nó. Stage danh sách file cụ thể, không git add ., hoàn tất merge commit dưới tên Git hiện có của tôi, không Co-Authored-By. Cuối lượt báo SHA merge/cha, conflict và diff so với main, bằng chứng không mất entry/correction, kiểm thực tế, git status và lệnh push đúng nhánh để tôi tự cập nhật #31. Dừng để tôi review trước push; chưa cập nhật các nhánh/PR phụ thuộc #33/#35/#36, chưa nhận CI xanh trên HEAD mới khi chưa push.
 
 ### 2026-11-29 — Hằng — Keep process step numbers readable throughout their colour change
 
