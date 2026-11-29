@@ -1,6 +1,6 @@
 // The one in-memory store of preview photos and of each booking's saved photo choice, shared by
-// staff-jobs.md (upload, the shoot and edit job details) and gallery.md (GET /api/previews/{photoId}
-// today; the gallery, the selection and Nhận ảnh handlers are not implemented yet). It starts
+// staff-jobs.md (upload, the shoot and edit job details) and gallery.md (gallery.mjs: the gallery,
+// the selection and Nhận ảnh; staff-jobs.mjs: GET /api/previews/{photoId}). It starts
 // from data/previews.json and the bytes in data/previews/; a restart goes back to that seed.
 // schedule.mjs parses the JSON; server.mjs imports this module (directly and through
 // staff-jobs.mjs), so the seed is checked and the bytes are loaded when the mock starts.
