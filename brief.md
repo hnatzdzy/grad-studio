@@ -2099,3 +2099,48 @@ Follow-up message (2026-11-29, before acting; it holds the text of the answer th
 > đây là ndung PO 32 33 nhé
 > mình đa merge luôn nhánh 31 rồi nhen
 
+
+### 2026-11-29 — Vy — Merge PO decisions, implement F7 mock and support bookings without make-up
+
+Member: Nguyễn Nhật Vy. Tool: Codex (gpt-6.1-sol).
+
+**Việc cần làm:** Merge PR #37, rồi làm hai việc: mock cho F7 và sửa booking không makeup theo quyết định PO mới.
+
+**Đọc trước:** `AGENTS.md`, PR #37, các quyết định PO liên quan, rubric G7–G8, contract booking, payments, reminders, staff và cấu trúc mock/test hiện tại.
+
+**Làm theo thứ tự:**
+
+**1. Merge PR #37**
+
+- Xác nhận Hằng đã approve đúng SHA cuối, CI xanh và không còn yêu cầu sửa chưa xử lý.
+- Nếu đạt thì merge vào `main` bằng **merge commit**, báo merge SHA và kiểm CI sau merge.
+- Nếu trạng thái khác báo cáo thì báo lại, chưa merge.
+
+**2. Làm mock F7**
+
+- Tạo nhánh `vy/f7-bookings-mock` từ `origin/main` sau khi #37 merge.
+- Kiểm tra contract hiện có, bổ sung phần còn thiếu để khách xem danh sách booking, chi tiết lịch hẹn, trạng thái, gói, các mốc giờ, giá, cọc và phần còn lại; xem nhắc lịch cùng trạng thái e-mail.
+- Viết và commit contract trước code. Mỗi endpoint đủ quyền truy cập, request, response, lỗi và ví dụ `http`; cập nhật bảng endpoint nếu cần.
+- Dữ liệu phải lấy từ booking, payment và reminder dùng chung. Dùng lại các endpoint thanh toán hiện có, giữ `redirectUrl` và cơ chế kết quả thanh toán thử; không tạo luồng thanh toán hoặc kho dữ liệu thứ hai.
+- Khách chỉ đọc được dữ liệu của mình; kiểm đủ đăng nhập, role, ownership, mã không tồn tại và mock mode.
+- Viết test kiểm dữ liệu trả về, quyền truy cập và trạng thái sau thanh toán thành công/thất bại. Giữ đúng quy tắc cọc chưa trả không giữ chỗ, cọc thành công phải kiểm lại tài nguyên.
+- Phần này chỉ làm contract và mock, chưa viết màn React hoặc trang gateway.
+
+**3. Sửa booking không makeup**
+
+- Tạo nhánh riêng `vy/booking-without-makeup` từ `origin/main` mới nhất, làm lần lượt sau việc trên; không chạy hai trợ lý cùng lúc.
+- Đối chiếu PO dòng 32: gói không bao gồm makeup và khách không chọn thêm thì booking chỉ có việc chụp và chỉnh ảnh, không phân công hay kiểm trùng nhân sự makeup. Nhắc lịch tính từ mốc sớm nhất thực tế, trường hợp này là giờ chụp.
+- Xác định rõ dữ liệu nào thể hiện makeup được bao gồm hoặc đã chọn. **Không nhầm danh sách extras gói hỗ trợ với extras khách thực sự chọn.** Nếu dữ liệu chưa đủ để quyết định thì báo trước khi thiết kế thêm.
+- Cập nhật contract trước, rồi sửa việc kiểm assignment, lịch và tạo job ở các luồng liên quan. Báo Yến/Hằng trước khi sửa file họ phụ trách.
+- Có test cho booking không makeup và booking có makeup; kiểm cả job, tài nguyên và thời điểm nhắc. Giữ nguyên câu chuyện GS-1024 có makeup 13:00–14:00 và chụp 14:00–16:00.
+
+**Giới hạn:** Chỉ sửa contract, mock, test và brief/AI-LOG liên quan. Không làm báo cáo tự đánh giá, PR tài liệu chung, P2 của #20 hoặc giao diện trong lượt này. Không thêm dependency, sửa rubric/checker hoặc viết lại lịch sử Git.
+
+Mỗi việc ghi brief trước, tách commit contract → mock → test, AI-LOG cuối. Tạo file test riêng cho phần mới; không tự sửa test người khác để chạy qua.
+
+Chạy `npm run check`, toàn bộ test và contract-check thường/strict trên mock mới. Ghi đúng giới hạn strict-values của response ảnh nhị phân đã biết; không che lỗi đó và không để phát sinh lỗi mới.
+
+Mở **hai PR riêng** vào `main`, gửi branch/SHA, kết quả kiểm tra và nhờ người phụ trách liên quan review. **Chỉ PR #37 được phép merge trong chỉ dẫn này; chưa tự merge hai PR triển khai mới.**
+
+bạn thực hiện luôn giúp mình nhé, khi thực hiện thì viết brief trước xong r thực hiện và gửi ai-log nhé
+
