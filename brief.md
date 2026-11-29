@@ -1921,6 +1921,22 @@ Tool: Claude Code (Claude Opus 5.5)
 >
 > Nếu API trả thứ tự khác dự đoán thì báo dữ liệu thực tế trước khi sửa. Mở PR vào main, nhờ thành viên khác review; chưa tự merge.
 
+### 2026-11-29 — Vy — Remaining payment reads the saved photo choice
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Sau khi #25 merge, đổi readyForRemaining() từ cờ booking.photosChosen sang lựa chọn ảnh khách đã lưu.
+>
+> Tạo nhánh vy/remaining-saved-selection từ origin/main mới nhất. Đọc AGENTS.md, mock/payment-rules.mjs, mock/previews.mjs, contract payments/gallery và test hiện có.
+>
+> Chỉ sửa module quy tắc thanh toán, test mới của mình, brief và AI-LOG. Import hasSavedSelection(booking) từ kho của Hằng, giữ nguyên các điều kiện khác và kiểm tra không tạo vòng import. Không tự xóa photosChosen trong file của Hằng/Yến.
+>
+> Test phải chứng minh: khi các điều kiện khác đã đủ, chưa lưu lựa chọn thì không trả 70% được dù cờ mẫu là true; lưu lựa chọn hợp lệ rồi thì được dù cờ mẫu là false. Kiểm cả dữ liệu, không chỉ HTTP.
+>
+> Ưu tiên kiểm qua API gallery. Nếu API lưu chưa có thì báo rõ, không tự mở rộng làm endpoint hoặc giả lập thành công. Nếu cần đổi contract thì viết và commit contract trước code.
+>
+> Brief trước, mock và test tách commit, AI-LOG cuối. Chạy các gate, test payments và contract-check thường/strict. Mở PR, nhờ review, báo branch/SHA trong Issue #24. Chưa tự merge.
+
 ### 2026-11-29 — Yến — Sample payment expiry for issue #15
 
 > Làm issue #15 riêng trên yen/payment-expiry từ main mới nhất. #14 đã merge. Đồng bộ ví dụ GS-1022 pay-9001/pay-9002 trong bookings-admin.md trước, rồi rà mọi khoản thanh toán mẫu trong studio.json: expiresAt = createdAt + 15 phút, đúng múi giờ. Kiểm khóa đổi/hủy GS-1021 khi thanh toán còn hiệu lực và khi hết hạn; rà fixtureDeadlines trước khi thay. Giữ nguyên dữ liệu Hằng/Yến mới ghép, tránh sửa đồng thời cùng seed với #16. Chạy contract-check và regression payment/Admin. Bàn giao SHA, diff, kết quả, mô tả PR riêng ghi Closes #15. Có thể giao lúc đang chờ Vy nếu đã điều phối phần seed.
