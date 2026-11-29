@@ -1626,6 +1626,18 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Final full `npm test` passed 126/126, including all 10 new tests. The new HTTP tests cover CV without makeup at 09:00 while Mai is busy, exactly two jobs/no makeup job, shoot-based reminder, rescheduling and cancellation; selected makeup and included Premium makeup; class pricing/photo limit; accepted snapshots surviving later catalogue/request changes in both directions; missing metadata/snapshot and forbidden client overrides; resource-validation failures; original GS-1024 amounts/times and historical makeup jobs. Contract-check ran on a fresh mock for each mode: normal 127/127, strict 126/127. The sole strict failure is the existing binary-preview example at `gallery.md:416`; real preview-byte HTTP tests pass and no checker/rubric was changed. `npm run check` passed before each implementation commit. No dependency, frontend screen or second payment/reminder store was added.
 - **Not checked yet:** GitHub CI and another member's review after publication. No human manual check or frontend build is claimed for this mock-only task. F7's separate PR is not merged by this work.
 
+**Approved summary — Vy, 2026-11-29:** The following is the concise draft Vy approved in chat after CI passed on `e72660c`. It supplements the detailed record above.
+
+> - **Who / Tool:** Nguyễn Nhật Vy · Codex (GPT-6; exact model variant unavailable).
+> - **Request:** See brief.md, commit 986d83b, including Vy's approval of metadata and snapshots.
+> - **Changed:** Contract b63c048, 7d0fb3d; mock 6efd898; tests b686417; AI-LOG e72660c.
+> - **Rejected:** None recorded.
+> - **Went wrong → caught by → told it:** Missing snapshot returned 400 instead of 500 → caught by the new test → moved snapshot validation before assignment matching.
+> - **Checks:** 126/126 tests; contract normal 127/127, strict 126/127 with only the known binary-preview failure; npm run check passed; CI green on e72660c.
+> - **Not checked yet:** Peer review and human manual acceptance.
+
+CI evidence for the approved summary: push run 46247310250 and pull request run 46247328900 both succeeded on `e72660c`. Vy's approval in chat: "oke commit bản ai-log đó luôn nha". No new implementation checks are claimed for this documentation-only addition.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
