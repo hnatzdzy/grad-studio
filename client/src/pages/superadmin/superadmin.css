@@ -159,15 +159,25 @@
   background: var(--overlay);
 }
 
+/* With large text the title and Đóng do not fit on one line: Đóng goes under the title. */
 .modal-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
 }
 
 .modal-head h2 {
+  min-width: 0;
   margin-bottom: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* A button is never wider than the dialog: its label wraps instead of reaching past the edge. */
+.modal-head .button,
+.modal-actions .button {
+  max-width: 100%;
 }
 
 .modal-description {
