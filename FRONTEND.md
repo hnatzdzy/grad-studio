@@ -149,7 +149,7 @@ Layout code uses the custom properties of `client/src/styles/tokens.css` only: n
 | Playfair Display and Be Vietnam Pro, loaded from Google Fonts | the same two families, bundled in `client/src/assets/fonts/` | families yes |
 
 - Font files stay bundled: `AGENTS.md` §2 forbids a font service.
-- Text size: the Figma guidelines allow 12 to 14 px for secondary text and dense screens. `AGENTS.md` §5 says body text is at least 16 px, and that wins. Write all text a user must read at `--text-base` or larger; do not add a small-text token.
+- Text size: Figma is the typography standard, including its 12 to 14 px for secondary text and dense screens. The team sets no minimum size (Vy's decision of 29/11/2026, which replaces the earlier rule that all text a user must read is at least 16 px; recorded in `AI-LOG.md`). Every text must still be easy to read, have a contrast of at least 4.5:1, never be cut off or overlap, and work when the browser text is enlarged to 200 %. There is no token for sizes below `--text-base`; adding one is a separate change agreed by the three of us (9.4).
 - Colour contrast: every Figma text and background pair I computed (primary, brown, muted, danger, success and warn on their backgrounds) is at least 4.83:1, and the repo pairs I computed are at least 5.02:1. Computed by a script on 2026-11-28, not measured in a browser. Measure any new pair.
 
 ### 9.3 Building a screen
@@ -203,7 +203,7 @@ Done means `AGENTS.md` §10, which asks for these checks in Chrome. Write in the
 3. Keyboard only: Tab order follows the reading order; every button, link and field can be reached and used; Esc closes a dialog and focus goes back to the button that opened it; the focus ring is visible.
 4. Accessibility pane: one `<h1>`, no skipped level, `header`, `nav`, `main` and `footer` landmarks, a label for every input, `alt` on every image.
 5. Forms: an empty submit shows one message per field, the API message appears next to its field, the submit button is disabled while the request runs, and a second click sends nothing.
-6. Contrast of any new text and button colour is at least 4.5:1; targets are at least 44 px; body text is at least 16 px.
+6. Contrast of any new text and button colour is at least 4.5:1; targets are at least 44 px; text is easy to read, not cut off or overlapping, also with the browser text enlarged to 200 %.
 7. The wrong role sees the no-access screen and no request is sent; a signed-out user goes to `/dang-nhap?next=<path>` and comes back.
 
 
