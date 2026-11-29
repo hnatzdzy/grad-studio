@@ -3,8 +3,12 @@ import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
 import Layout from './components/Layout.jsx';
+import PublicLayout from './components/public/PublicLayout.jsx';
+import ScrollManager from './components/ScrollManager.jsx';
 import RoleHome from './components/RoleHome.jsx';
 import PublicHome from './pages/public/PublicHome.jsx';
+import PackagesPage from './pages/public/PackagesPage.jsx';
+import PackageDetailPage from './pages/public/PackageDetailPage.jsx';
 import LoginPage from './pages/public/LoginPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -12,9 +16,15 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <ScrollManager />
         <Routes>
-          <Route element={<Layout />}>
+          {/* F1 catalogue pages: the prototype's header and footer (PublicLayout). */}
+          <Route element={<PublicLayout />}>
             <Route index element={<PublicHome />} />
+            <Route path="goi" element={<PackagesPage />} />
+            <Route path="goi/:packageId" element={<PackageDetailPage />} />
+          </Route>
+          <Route element={<Layout />}>
             <Route path="dang-nhap" element={<LoginPage />} />
             <Route
               path="khach-hang"
