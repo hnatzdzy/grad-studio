@@ -53,6 +53,14 @@ function Section({ id, title, children }) {
   );
 }
 
+// The big price may wrap only after a thousands dot or the slash (350.<wbr>000đ/<wbr>người).
+// With the browser text at 200 % at 360 px it is wider than the card; without these points
+// it overflowed the page, and a break anywhere would split a group of digits. The text is
+// unchanged and stays on one line while it fits.
+function breakablePrice(text) {
+  return text.split(/(?<=[./])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+}
+
 function PriceCard({ pkg }) {
   const perPerson = pkg.pricing === 'perPerson';
   return (
@@ -60,7 +68,7 @@ function PriceCard({ pkg }) {
       <h2 id="gia-goi" className="f1-label">
         Giá gói
       </h2>
-      <p className="f1-price-big">{formatPrice(pkg.price, pkg.pricing)}</p>
+      <p className="f1-price-big">{breakablePrice(formatPrice(pkg.price, pkg.pricing))}</p>
       <p className="f1-muted">
         {perPerson
           ? `Giá cho một người. Một booking từ ${pkg.headcountLimits.min} đến ${pkg.headcountLimits.max} người.`
