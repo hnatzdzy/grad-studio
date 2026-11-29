@@ -32,6 +32,10 @@ Money is an integer number of đồng. Every package has one pricing model:
 
 The server computes the total when the Admin sends a proposal and keeps it in the proposal's snapshot; the booking takes that total, and the deposit and the remaining are computed from it (rule R3). A later change of a catalogue price, or of a package's `editedPhotos`, does not change an existing proposal or booking. The client never computes a price to send. A screen that shows a per-person price says so in words, for example `350.000đ/người`.
 
+### Scheduling metadata (PO 32)
+
+The package seed stores a boolean `includesMakeup`: Premium is true; CV and class are false, as confirmed by Vy on 29/11/2026. It describes what the package includes, not the optional extras it supports. This is server scheduling metadata, not an added field of the public catalogue response; the current response shape remains unchanged. A proposal snapshots whether makeup is required from this metadata or an explicit Trang điểm extra selected by the customer. Never infer it from descriptions, highlights or the package's extras menu.
+
 ### Photo
 
 | Field | Type | Required | Meaning |
@@ -282,6 +286,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-29: Documented includesMakeup scheduling metadata and its confirmed seed values for PO 32; public catalogue response unchanged.
 
 - 2026-11-27: first version, two endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: clarified that bookings use the agreed proposal's package and total-price snapshot, and removed unrequested sample-photo exclusivity and highlights/sample-count caps after review. Endpoint paths and HTTP examples are unchanged.

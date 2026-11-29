@@ -15,6 +15,10 @@ No paging, filter or calendar endpoint: none is decided, and a staff member's li
 
 Sources: PO 2, 3, 11, 26, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [bookings-admin.md](bookings-admin.md) for jobs, cancellation and the final link; [payments.md](payments.md) for payment statuses and deadlines. Confirmations passed on by Hằng on 27/11/2026 and not yet written in those files are marked *(confirmed by Vy)*: the job ID format, the pending-payment shoot lock and when it ends, and uploads during a pending payment. The `jobId` field is Yến's handover, merged into this branch in `5527f13`. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions.
 
+## Optional makeup (PO 32)
+
+A confirmed booking has one job per accepted assignment. A booking without included or selected makeup has only shoot and edit; there is no placeholder makeup job, assignment or makeup calendar clash. A booking with makeup keeps all three jobs. Existing job IDs, status and payment locks are unchanged.
+
 ## Job IDs
 
 `jobId` is `job-<booking code>-<type>`, for example `job-GS-1024-shoot`. A booking has at most one job of each type, so the ID is unique and stable, also after a schedule change or a cancellation. It matches `^job-GS-[0-9]{4,}-(makeup|shoot|edit)$`; any other value is an unknown job.
@@ -688,6 +692,8 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
 ## Changes
+
+- 2026-11-29: Documented two jobs for bookings without makeup and three when makeup is required (PO 32).
 
 - 2026-11-27: first version, four endpoints, and `413 FILE_TOO_LARGE` for the upload. No mock handler or front-end code calls them yet.
 - 2026-11-27: review with `gallery.md`. The edit job's detail adds the customer's saved choice (`selection`, `selectedPhotos`, proposed); preview bytes point to the one endpoint and access table of `gallery.md`; a request naming the current status still goes through token, role, owner, body, cancellation and the whole-job locks, and only then answers `200` unchanged, with `readOnly` and `allowedStatuses` redefined to match and two examples added; rule 7 reads `expiresAt` from `payments.md`; the job ID format is credited to Vy and the `jobId` field marked as pending Yến. Endpoints unchanged. No mock handler or front-end code calls them yet.

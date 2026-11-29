@@ -21,7 +21,7 @@ The summary and the detail are exactly the objects of [conversations-admin.md §
 
 `currentProposal.price` is the **total** of the booking that the server computed when Thảo sent the proposal (for a per-person package: catalogue `price` × `headcount`). `currentProposal.editedPhotos` is the package's catalogue `editedPhotos` at that moment, the number of photos the customer will choose *(confirmed by Yến)*. A booking copies the package, this total and `editedPhotos` from the proposal the customer accepted ([bookings-admin.md](bookings-admin.md), [gallery.md](gallery.md)). Nothing the customer sends sets a package name, a price, a photo count, a customer or a status.
 
-**Not in the Admin contract and the mock yet.** [conversations-admin.md](conversations-admin.md) does not list `editedPhotos` in `currentProposal` or the `proposal` message, and the mock and the seeded proposals do not have it. Yến owns that file and that code and updates them; until then an answer has no `editedPhotos`, and the examples here do not show it. Each `currentProposal` and `proposal` message in the examples ends with `, …`, so the examples keep passing when the field is added; the mock does not add a placeholder value in the meantime.
+The Admin contract and mock now provide the editedPhotos snapshot. Proposal messages and currentProposal also include boolean makeupRequired under PO 32, resolved and saved by Admin from included makeup or selected extras. Customers may not send or change this snapshot; later request/catalogue changes do not rewrite an existing proposal.
 
 ### The booking request payload
 
@@ -525,6 +525,8 @@ What an acceptance answers, for the HTTP test above (not sent by the contract-ch
 ```
 
 ## Changes
+
+- 2026-11-29: Documented the shared makeupRequired proposal snapshot for PO 32; corrected the stale note about editedPhotos integration.
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: messages sent from a `Hoàn thành` thread follow Vy's new confirmation (passed on by Hằng): the old thread stays read-only, the message goes to the open thread or, if there is none, a new thread, never to another booked thread; the answer names the receiving thread. A booking request from a booked thread keeps going to the open thread (confirmed again). PO 15/24 are left for Vy to align and the Admin side for Yến. Test plan added for both routes. Endpoints, fields and examples unchanged. No mock handler or front-end code calls them yet.
