@@ -1076,3 +1076,21 @@ Tool: Claude Code (Claude Opus 5.5)
 > Nếu có lỗi thì bình luận và chưa merge. Nếu đạt, CI xanh trên đúng SHA đã review và không còn yêu cầu sửa thì review rồi merge bằng merge commit.
 >
 > Báo kết quả, merge SHA và những điểm F11 cần ghép vào header mới. Không kèm chữ ký tự động.
+
+Follow-up order (2026-11-29, before acting):
+
+> Khoan yêu cầu Yến nâng cả 21 chỗ lên 16 px. Mình vừa đối chiếu rubric: PA#2 ghi “Body text 16 px or larger”; PA#3 dẫn lại yêu cầu responsive/semantic nhưng không nhắc rõ ngưỡng này và không nói mọi chữ đều phải ≥16 px.
+>
+> Quy định “mọi chữ người dùng cần đọc đều từ 16 px” nằm trong FRONTEND.md §9.2 của nhóm, rộng hơn nguyên văn rubric. Vì vậy, hãy kiểm lại nhận xét cỡ chữ:
+>
+> - Phân loại từng chỗ là chữ nội dung, nhãn, badge, chú thích hay thành phần khác; đối chiếu với Figma.
+> - Phân biệt rõ yêu cầu của thầy và quy định nhóm. Chưa kết luận mọi chữ dưới 16 px đều vi phạm rubric.
+> - Báo đề xuất cỡ chữ phù hợp và câu cần chỉnh trong quy định nhóm. Chưa sửa code hoặc quy định cỡ chữ trong lần này.
+>
+> Nếu review đã ghi quy định nhóm thành yêu cầu trực tiếp của thầy, thêm bình luận đính chính trong PR, không xóa lịch sử.
+>
+> Về chuông Admin: mình chấp nhận tạm thời việc chưa nối API, không yêu cầu Yến làm thêm trước khi merge. Tạo Issue theo dõi để xử lý sau, ghi rõ hiện nút chưa có chức năng thông báo thật.
+>
+> Riêng PR #17, mình cho phép merge trước, chấp nhận các điểm cỡ chữ và chuông đang chờ xử lý. Đây là ngoại lệ do Vy quyết định, cần ghi trong AI-LOG; không ghi các điểm đó đã được sửa. Kiểm tra SHA mới nhất, các gate và CI; nếu không có lỗi chặn khác thì merge bằng merge commit. Báo merge SHA và link Issue.
+>
+> Về AI-LOG: hai dòng “None recorded…” / “No assistant errors…” trước đó áp dụng cho cả PR #29 và review PR #26, mỗi entry riêng. Entry review #17 phải ghi các lỗi script đã báo, không dùng “No assistant errors”. Thư mục wt26 đang khóa thì để nguyên.
