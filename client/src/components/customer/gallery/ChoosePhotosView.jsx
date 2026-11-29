@@ -4,6 +4,7 @@ import { formatDateTime } from '../format.js';
 import PhotoGrid from './PhotoGrid.jsx';
 import PhotoStack from './PhotoStack.jsx';
 import RollingNumber from './RollingNumber.jsx';
+import useBarSticks from './useBarSticks.js';
 import {
   EMPTY_CHOICE_MESSAGE,
   formatDong,
@@ -84,6 +85,10 @@ export default function ChoosePhotosView({
   // the one before it, for the last tile).
   const gridRef = useRef(null);
   const focusAfter = useRef(null);
+  // The bar under the photos (below 80rem) sticks to the bottom only while it leaves the
+  // photos enough room (useBarSticks); otherwise it scrolls with the page where it stands.
+  const [bar, setBar] = useState(null);
+  const barSticks = useBarSticks(bar);
 
   const ready = status === 'ready' && gallery;
   const previews = useMemo(() => (ready ? (gallery.previews ?? []) : []), [ready, gallery]);
@@ -422,7 +427,7 @@ export default function ChoosePhotosView({
             />
           )}
 
-          <div className="cu-g-bar">
+          <div ref={setBar} className={`cu-g-bar${barSticks ? '' : ' is-static'}`}>
             {messages('bar')}
             <div className="cu-g-bar-row">
               <p className="cu-g-bar-count">

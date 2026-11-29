@@ -793,6 +793,11 @@
   background: var(--surface);
 }
 
+/* Too tall to stick (useBarSticks): the bar stays where it stands in the page, same box. */
+.cu-g-bar.is-static {
+  position: static;
+}
+
 .cu-g-bar .cu-g-messages:not(:empty) {
   margin: 0 0 var(--space-2);
 }
