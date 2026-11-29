@@ -1245,3 +1245,24 @@ Tool: Claude Code (Claude Sonnet 5.5)
 > https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28887378394294291&reply_comment_id=28887730134259117: link câu trả lời
 
 > mình đăng bản mà bạn chỉnh á
+
+Follow-up message (2026-11-29, before acting; it holds the text of the answer that Vy posted, and two facts):
+
+> Vy đã kiểm tay F11 nhé
+>
+> Chào các bạn Product Owner, nhóm mình muốn xác nhận thêm hai trường hợp:
+> 1. [G7–G8 · Booking không có makeup] Cho nhóm mình xác nhận một ngoại lệ. Nếu gói chụp không bao gồm makeup và khách cũng không chọn thêm, khi booking chuyển sang Đã đặt lịch, hệ thống có bỏ qua việc makeup và chỉ tạo hai công việc chụp ảnh và chỉnh ảnh không?
+> 2. [G5–G7 · Lý do trùng ca 09:00] Trong ví dụ của Linh, ca 09:00 bị trùng vì Mai bận 08:00–12:00. Sau khi Admin kiểm ca 14:00 và Linh đồng ý giờ mới, phiếu lịch hẹn của khách có cần hiển thị cả lý do ca 09:00 bị trùng cùng lịch mới đã chốt không?
+> Cảm ơn các bạn đã đọc và trả lời câu thắc mắc của nhóm!
+> Trả lời
+> Chia sẻ
+> Nhật Vy
+>  ·
+> Chào bạn, nhóm PO xác nhận hai trường hợp:
+> 1. Booking không có makeup: Đúng. Nếu gói không bao gồm makeup và khách không chọn thêm, khi booking sang Đã đặt lịch hệ thống bỏ qua việc makeup, chỉ tạo việc chụp ảnh và chỉnh ảnh. Không cần phân công hay kiểm trùng lịch nhân sự makeup. Nhắc lịch tính theo mốc sớm nhất thực tế của booking, ở trường hợp này là giờ chụp.
+> 2. Lý do trùng ca 09:00: Không bắt buộc lặp lại lý do bằng chữ trên phiếu lịch hẹn của khách. Lý do "Mai bận 08:00–12:00" phải được nêu bằng chữ ở bước kiểm tra lịch/tư vấn, kèm phương án giờ khác. Sau khi Linh đồng ý, màn Lịch của tôi cần hiển thị rõ lịch đã chốt (makeup 13:00–14:00, chụp 14:00–16:00) cùng trạng thái, gói, giá, cọc 30% và phần còn lại. Nhóm nào muốn gạch ca 09:00 trên timeline như màn 3 của brief thì được, không bắt buộc. Lịch sử tư vấn vẫn nằm trong hội thoại để khách xem lại.
+> Cảm ơn nhóm đã đặt câu hỏi!
+>
+> đây là ndung PO 32 33 nhé
+> mình đa merge luôn nhánh 31 rồi nhen
+
