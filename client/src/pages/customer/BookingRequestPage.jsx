@@ -73,6 +73,13 @@ function check(values, choice, pkg) {
   return errors;
 }
 
+// The reference price may wrap only after a thousands dot or the slash (350.<wbr>000đ/<wbr>người),
+// as the F1 price card does: with the browser text at 200 % at 360 px it is wider than the
+// card. The text is unchanged and stays on one line while it fits.
+function breakablePrice(text) {
+  return text.split(/(?<=[./])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+}
+
 function Skeleton() {
   return (
     <div className="cu-form-skeleton" role="status" aria-label="Đang tải danh sách gói">
@@ -577,7 +584,7 @@ export default function BookingRequestPage() {
             {pkg ? (
               <>
                 <p className="cu-price-name">{pkg.name}</p>
-                <p className="cu-price">{formatPrice(pkg.price, pkg.pricing)}</p>
+                <p className="cu-price">{breakablePrice(formatPrice(pkg.price, pkg.pricing))}</p>
                 <p className="cu-muted">
                   {perPerson
                     ? 'Giá cho một người. Studio ghi tổng giá theo số người trong đề xuất.'
