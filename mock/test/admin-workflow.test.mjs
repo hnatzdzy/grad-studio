@@ -1,16 +1,53 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { conversationRoutes } from '../conversations-admin.mjs';
 import { data } from '../schedule.mjs';
 import { bookingRoutes, payments, reminders } from '../bookings-admin.mjs';
+
+// Private pricing fixtures; the shared catalogue seed and image assets belong to Hằng.
+const cataloguePackages = [
+  {
+    packageId: 'pkg-tot-nghiep-premium',
+    name: 'Gói Tốt nghiệp Premium',
+    shootType: 'Tốt nghiệp cá nhân',
+    pricing: 'fixed',
+    price: 1800000,
+    editedPhotos: 30,
+    headcountLimits: null,
+  },
+  {
+    packageId: 'pkg-chan-dung-cv',
+    name: 'Gói Chân dung CV',
+    shootType: 'Chân dung CV',
+    pricing: 'fixed',
+    price: 690000,
+    editedPhotos: 10,
+    headcountLimits: null,
+  },
+  {
+    packageId: 'pkg-ky-yeu',
+    name: 'Gói Kỷ yếu lớp',
+    shootType: 'Kỷ yếu lớp',
+    pricing: 'perPerson',
+    price: 350000,
+    editedPhotos: 60,
+    headcountLimits: { min: 1, max: 100 },
+  },
+];
 
 const assignments = { makeup: 'u-mai', shoot: 'u-tuan', edit: 'u-tuan' };
 const createBody = (conversationId) => ({ conversationId, assignments });
 const bookingPath = '/admin/bookings';
 const threadPath = '/admin/conversations';
 const code = 'GS-1024';
+async function remindersFor(call, bookingCode) {
+  const { reminders } = await call('GET', '/reminders', undefined, 'linh');
+  return reminders.filter((r) => r.bookingCode === bookingCode);
+}
 
 function changeDay(items, day) {
   return items.map(({ resources, start, end }) => ({
@@ -20,15 +57,19 @@ function changeDay(items, day) {
   }));
 }
 
-async function startMock(t) {
-  const server = spawn(
-    process.execPath,
-    [fileURLToPath(new URL('../server.mjs', import.meta.url))],
-    {
-      env: { ...process.env, PORT: '0', MOCK_MODE: 'normal' },
-      stdio: ['ignore', 'pipe', 'inherit'],
-    },
-  );
+async function startMock(t, packages) {
+  const script = [
+    `const {data} = await import(${JSON.stringify(new URL('../schedule.mjs', import.meta.url).href)});`,
+    'data.studio.packages = JSON.parse(process.argv[1]);',
+    `await import(${JSON.stringify(new URL('../server.mjs', import.meta.url).href)});`,
+  ].join('\n');
+  const args = packages
+    ? ['--input-type=module', '--eval', script, JSON.stringify(packages)]
+    : [fileURLToPath(new URL('../server.mjs', import.meta.url))];
+  const server = spawn(process.execPath, args, {
+    env: { ...process.env, PORT: '0', MOCK_MODE: 'normal' },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
   const exited = once(server, 'exit');
   t.after(async () => {
     server.kill();
@@ -84,7 +125,7 @@ test(
     );
     assert.deepEqual(
       (await call('GET', bookingPath)).bookings.map((b) => b.code),
-      ['GS-1023', 'GS-1022', 'GS-1021'],
+      ['GS-1023', 'GS-1022', 'GS-1021', 'GS-1020'],
     );
     await call('GET', bookingPath + '/' + code, undefined, 'thao', 404);
     const paymentBody = { bookingCode: code, type: 'deposit' };
@@ -112,6 +153,7 @@ test(
       'INVALID_STATUS',
     );
     assert.equal(booking.code, code);
+    assert.equal(booking.editedPhotos, 30);
     assert.equal(booking.createdBy, 'u-thao');
     assert.deepEqual(booking.assignments, assignments);
     assert.equal(
@@ -121,7 +163,7 @@ test(
     const path = bookingPath + '/' + code;
     const items = booking.items.map(({ resources, start, end }) => ({ resources, start, end }));
     assert.equal((await call('POST', '/availability/check', { items })).available, true);
-    assert.deepEqual((await call('GET', '/reminders', undefined, 'linh')).reminders, []);
+    assert.deepEqual(await remindersFor(call, code), []);
     const { payment } = await call('POST', '/payments', paymentBody, 'linh', 201);
     assert.equal(payment.bookingCode, code);
     assert.equal(payment.amount, 540000);
@@ -141,12 +183,14 @@ test(
     assert.equal(result.booking.status, 'Đã đặt lịch');
     assert.deepEqual((await call('GET', path)).booking.payments, [result.payment]);
     assert.equal((await call('POST', '/availability/check', { items })).available, false);
-    const [reminder] = (await call('GET', '/reminders', undefined, 'linh')).reminders;
+    const matching = await remindersFor(call, code);
+    assert.equal(matching.length, 1);
+    const [reminder] = matching;
     assert.equal(reminder.bookingCode, code);
     assert.equal(reminder.sendAt, '2026-10-23T13:00:00+07:00');
     const moved = changeDay(items, '2026-10-25');
     await call('PATCH', path + '/schedule', { items: moved });
-    const afterMove = (await call('GET', '/reminders', undefined, 'linh')).reminders;
+    const afterMove = await remindersFor(call, code);
     assert.equal(afterMove.length, 1);
     assert.notEqual(afterMove[0].id, reminder.id);
     assert.equal(afterMove[0].sendAt, '2026-10-24T13:00:00+07:00');
@@ -163,7 +207,7 @@ test(
     assert.deepEqual((await call('GET', path + '?mode=normal')).booking.payments, [result.payment]);
     await call('POST', path + '/cancel', undefined, 'thao');
     assert.equal((await call('POST', '/availability/check', { items: moved })).available, true);
-    assert.deepEqual((await call('GET', '/reminders', undefined, 'linh')).reminders, []);
+    assert.deepEqual(await remindersFor(call, code), []);
   },
 );
 
@@ -193,11 +237,7 @@ test('a slot taken during payment keeps the deposit for a new time on the same b
   });
   assert.equal(moved.status, 'Đã đặt lịch');
   assert.deepEqual(moved.payments, waiting.payments);
-  const { reminders } = await call('GET', '/reminders', undefined, 'linh');
-  assert.deepEqual(
-    reminders.map((r) => r.bookingCode),
-    [booking.code],
-  );
+  assert.equal((await remindersFor(call, booking.code)).length, 1);
 });
 
 test('an abandoned deposit attempt does not lock the booking once another attempt pays', async (t) => {
@@ -221,7 +261,13 @@ test('an abandoned deposit attempt does not lock the booking once another attemp
 });
 
 // These states have no staff, gateway-expiry or mail-worker endpoint on main yet.
-test('a stored payment deadline controls both writes and an expired attempt releases the lock', () => {
+test('a stored payment deadline controls both writes and an expired attempt releases the lock', (t) => {
+  const seed = JSON.parse(fs.readFileSync(new URL('../data/studio.json', import.meta.url), 'utf8'));
+  for (const payment of [...seed.payments, ...payments]) {
+    assert.match(payment.createdAt, /\+07:00$/);
+    assert.match(payment.expiresAt, /\+07:00$/);
+    assert.equal(Date.parse(payment.expiresAt) - Date.parse(payment.createdAt), 15 * 60000);
+  }
   const code = 'GS-1021',
     params = { code },
     url = new URL('http://localhost/');
@@ -232,12 +278,14 @@ test('a stored payment deadline controls both writes and an expired attempt rele
     body = { items: changeDay(booking.items, '2026-10-27') };
   for (const response of [cancel(args), schedule({ ...args, body })]) {
     assert.equal(response.status, 409);
+    assert.equal(response.body.error.code, 'INVALID_STATUS');
     assert.match(response.body.error.message, /đang thanh toán.*\d{2}:\d{2} ngày/);
   }
   const attempt = payments.find((p) => p.bookingCode === code);
-  attempt.expiresAt = '2020-01-01T12:00:00+07:00';
+  t.mock.method(Date, 'now', () => Date.parse(attempt.expiresAt));
   assert.equal(schedule({ ...args, body }).status, 200);
   assert.equal(attempt.status, 'Thất bại');
+  assert.equal(attempt.settledAt, attempt.expiresAt);
   assert.equal(cancel(args).status, 200);
 });
 
@@ -249,7 +297,12 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
   const move = bookingRoutes.find((r) => r.path.endsWith('/schedule')).handler;
   const cancel = bookingRoutes.find((r) => r.path.endsWith('/cancel')).handler;
   const moveTo = (day) => move({ params, url, body: { items: changeDay(booking.items, day) } });
+  assert.equal(booking.jobs.length, 0);
+  const agreed = { package: booking.package, price: booking.price };
   assert.equal(moveTo('2026-10-25').body.booking.status, 'Đã đặt lịch');
+  const jobIds = booking.jobs.map((job) => job.jobId);
+  assert.deepEqual(jobIds, ['job-GS-1023-makeup', 'job-GS-1023-shoot', 'job-GS-1023-edit']);
+  assert.equal(new Set(jobIds).size, 3);
   assert.deepEqual(
     booking.jobs.map((j) => [j.type, j.assigneeId]),
     Object.entries(assignments),
@@ -265,6 +318,10 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
   assert.equal(moveTo('2026-10-26').status, 200);
   assert.equal(shoot.start, '2026-10-26T14:00:00+07:00');
   assert.deepEqual(
+    booking.jobs.map((job) => job.jobId),
+    jobIds,
+  );
+  assert.deepEqual(
     reminders.filter((r) => r.bookingCode === code).map((r) => r.emailStatus),
     ['Đã gửi', 'Chưa gửi'],
   );
@@ -274,5 +331,269 @@ test('a retained deposit confirms the new slot, preserves sent reminders and kee
     [sent],
   );
   assert.equal(booking.jobs.length, 3);
+  assert.deepEqual(
+    booking.jobs.map((job) => job.jobId),
+    jobIds,
+  );
+  assert.deepEqual({ package: booking.package, price: booking.price }, agreed);
   assert.ok(booking.jobs.every((j) => j.readOnly && j.notice === 'Booking đã hủy'));
+});
+
+test('historical CV booking hydrates the jobs and sent reminder on fresh starts', async (t) => {
+  const booking = data.bookings.bookings.find((b) => b.code === 'GS-1020');
+  assert.equal(booking.photosChosen, false);
+  assert.deepEqual(
+    booking.jobs.map((j) => [j.type, j.assigneeId, j.status]),
+    [
+      ['makeup', 'u-mai', 'Hoàn thành'],
+      ['shoot', 'u-tuan', 'Hoàn thành'],
+      ['edit', 'u-tuan', 'Chưa bắt đầu'],
+    ],
+  );
+  for (let launch = 0; launch < 2; launch++) {
+    const { call } = await startMock(t);
+    const { booking } = await call('GET', bookingPath + '/GS-1020');
+    assert.equal(booking.editedPhotos, 10);
+    assert.equal(booking.remaining, 483000);
+    assert.deepEqual(
+      booking.payments.map((p) => [p.id, p.amount, p.status]),
+      [['pay-9005', 207000, 'Đã thanh toán']],
+    );
+    assert.equal(
+      Date.parse(booking.payments[0].expiresAt) - Date.parse(booking.payments[0].createdAt),
+      900000,
+    );
+    const reminders = await remindersFor(call, booking.code);
+    assert.deepEqual(
+      reminders.map((r) => [r.sendAt, r.emailStatus]),
+      [['2026-10-16T08:30:00+07:00', 'Đã gửi']],
+    );
+  }
+});
+
+test('Admin confirms integer class sizes and ignores the package suggested in the request', async (t) => {
+  const { call } = await startMock(t, cataloguePackages);
+  const path = threadPath + '/conv-linh-pending';
+  const { conversation } = await call('GET', path);
+  assert.equal(
+    conversation.messages.find((m) => m.kind === 'bookingRequest').request.packageId,
+    'pkg-tot-nghiep-premium',
+  );
+  const { items } = conversation.currentProposal;
+  for (const headcount of [undefined, 0, 101, 1.5, '1', null]) {
+    const { error } = await call(
+      'POST',
+      path + '/proposals',
+      { packageId: 'pkg-ky-yeu', headcount, items },
+      'thao',
+      400,
+    );
+    assert.ok(error.details.fields.headcount);
+  }
+  for (const headcount of [1, 100]) {
+    const result = await call(
+      'POST',
+      path + '/proposals',
+      { packageId: 'pkg-ky-yeu', headcount, items },
+      'thao',
+      201,
+    );
+    assert.equal(result.conversation.currentProposal.price, 350000 * headcount);
+    assert.equal(result.conversation.currentProposal.headcount, headcount);
+    assert.equal(result.conversation.currentProposal.editedPhotos, 60);
+  }
+  for (const packageId of ['pkg-tot-nghiep-premium', 'pkg-chan-dung-cv']) {
+    const { error } = await call(
+      'POST',
+      path + '/proposals',
+      { packageId, headcount: 1, items },
+      'thao',
+      400,
+    );
+    assert.ok(error.details.fields.headcount);
+  }
+});
+
+test('booking keeps the accepted 30-person total after a catalogue price change', () => {
+  const previousPackages = data.studio.packages;
+  data.studio.packages = structuredClone(cataloguePackages);
+  try {
+    const thread = data.conversations.find((t) => t.conversationId === 'conv-offer-accepted');
+    assert.equal(thread.messages[0].request.packageId, null);
+    const oldOffer = thread.messages.find((m) => m.kind === 'proposal');
+    const ctx = {
+      user: { id: 'u-thao' },
+      params: { conversationId: thread.conversationId },
+      url: new URL('http://localhost/'),
+    };
+    const propose = conversationRoutes.find((r) => r.path.endsWith('/proposals')).handler;
+    const proposed = propose({
+      ...ctx,
+      body: { packageId: 'pkg-ky-yeu', headcount: 30, items: oldOffer.items },
+    });
+    assert.equal(proposed.status, 201);
+    const offer = proposed.body.conversation.currentProposal;
+    assert.equal(offer.price, 10500000);
+    assert.equal(offer.headcount, 30);
+    const message = proposed.body.conversation.messages.at(-1);
+    assert.equal(message.proposalId, offer.proposalId);
+    // The customer decision is shared data until Hằng's customer handler is integrated.
+    thread.messages.push({
+      kind: 'proposalAnswer',
+      proposalId: offer.proposalId,
+      decision: 'accepted',
+      senderId: thread.customerId,
+    });
+    thread.status = 'Đã chốt lịch';
+    const pkg = data.studio.packages.find((pkg) => pkg.packageId === 'pkg-ky-yeu');
+    pkg.price = 999999;
+    pkg.editedPhotos = 41;
+    assert.equal(message.editedPhotos, 60);
+    assert.equal(offer.editedPhotos, 60);
+    const create = bookingRoutes.find(
+      (r) => r.method === 'POST' && r.path.endsWith('/bookings'),
+    ).handler;
+    const result = create({ ...ctx, body: createBody(thread.conversationId) });
+    assert.equal(result.status, 201);
+    const { booking } = result.body;
+    pkg.editedPhotos = 17;
+    assert.equal(booking.editedPhotos, 60);
+    assert.equal(data.bookings.bookings.find((b) => b.code === booking.code).editedPhotos, 60);
+    assert.deepEqual(
+      [booking.packageId, booking.headcount, booking.price, booking.deposit, booking.remaining],
+      ['pkg-ky-yeu', 30, 10500000, 3150000, 7350000],
+    );
+  } finally {
+    data.studio.packages = previousPackages;
+  }
+});
+
+test('fixed Premium proposals and bookings keep the seed limits and reject client limits', async (t) => {
+  const { call } = await startMock(t);
+  const path = threadPath + '/conv-linh-pending';
+  const { conversation } = await call('GET', path);
+  const result = await call(
+    'POST',
+    path + '/proposals',
+    { packageId: 'pkg-tot-nghiep-premium', items: conversation.currentProposal.items },
+    'thao',
+    201,
+  );
+  assert.equal(result.conversation.currentProposal.price, 1800000);
+  assert.equal(result.conversation.currentProposal.editedPhotos, 30);
+  assert.equal(result.conversation.messages.at(-1).editedPhotos, 30);
+  for (const [route, body] of [
+    [
+      path + '/proposals',
+      { packageId: 'pkg-tot-nghiep-premium', items: conversation.currentProposal.items },
+    ],
+    [bookingPath, createBody('conv-linh-1024')],
+  ]) {
+    const { error } = await call('POST', route, { ...body, editedPhotos: 1 }, 'thao', 400);
+    assert.ok(error.details.fields.editedPhotos);
+  }
+  assert.equal(Object.hasOwn(result.conversation.currentProposal, 'headcount'), false);
+  const { booking } = await call('POST', bookingPath, createBody('conv-linh-1024'), 'thao', 201);
+  assert.equal(booking.price, 1800000);
+  assert.equal(booking.deposit, 540000);
+  assert.equal(booking.remaining, 1260000);
+});
+
+test('incomplete legacy pricing cannot append a proposal with an undefined total', async (t) => {
+  const packages = structuredClone(cataloguePackages);
+  const pkg = packages.find((p) => p.packageId === 'pkg-ky-yeu');
+  delete pkg.price;
+  delete pkg.pricing;
+  const { call } = await startMock(t, packages);
+  const path = threadPath + '/conv-linh-pending';
+  const before = (await call('GET', path)).conversation;
+  await call(
+    'POST',
+    path + '/proposals',
+    { packageId: pkg.packageId, headcount: 30, items: before.currentProposal.items },
+    'thao',
+    500,
+  );
+  const after = (await call('GET', path)).conversation;
+  assert.deepEqual(after, before);
+});
+
+test('a missing catalogue photo limit leaves the conversation untouched', async (t) => {
+  const packages = structuredClone(cataloguePackages);
+  delete packages[0].editedPhotos;
+  const { call } = await startMock(t, packages);
+  const path = threadPath + '/conv-offer-accepted';
+  const before = (await call('GET', path)).conversation;
+  const { error } = await call(
+    'POST',
+    path + '/proposals',
+    { packageId: packages[0].packageId, items: before.currentProposal.items },
+    'thao',
+    500,
+  );
+  assert.equal(error.code, 'INTERNAL');
+  assert.deepEqual((await call('GET', path)).conversation, before);
+});
+
+test('historical proposal messages and booking details expose the saved limits', async (t) => {
+  const { call } = await startMock(t);
+  for (const [id, proposalId, limit] of [
+    ['conv-linh-1024', 'prop-linh-afternoon', 30],
+    ['conv-linh-1020', 'prop-linh-1020', 10],
+    ['conv-studio-1022', 'prop-studio-1022', 30],
+  ]) {
+    const { conversation } = await call('GET', threadPath + '/' + id);
+    assert.equal(conversation.currentProposal.proposalId, proposalId);
+    assert.equal(conversation.currentProposal.editedPhotos, limit);
+    assert.equal(
+      conversation.messages.find((m) => m.kind === 'proposal' && m.proposalId === proposalId)
+        .editedPhotos,
+      limit,
+    );
+    if (conversation.bookingCode)
+      assert.equal(
+        (await call('GET', bookingPath + '/' + conversation.bookingCode)).booking.editedPhotos,
+        limit,
+      );
+  }
+});
+
+test('seeded job IDs are unique and stable across fresh loader processes', () => {
+  const script = `
+    import {data} from ${JSON.stringify(new URL('../schedule.mjs', import.meta.url).href)};
+    for (const pkg of data.studio.packages) pkg.editedPhotos = 99;
+    for (const t of data.conversations) for (const m of t.messages) if (m.kind === 'proposal') m.editedPhotos = 88;
+    await import(${JSON.stringify(new URL('../bookings-admin.mjs', import.meta.url).href)});
+    console.log(JSON.stringify(data.bookings.bookings.map(({code,package:name,price,jobs,editedPhotos})=>({code,name,price,jobs,editedPhotos}))));
+  `;
+  const load = () =>
+    JSON.parse(
+      execFileSync(process.execPath, ['--input-type=module', '--eval', script], {
+        encoding: 'utf8',
+      }),
+    );
+  const first = load();
+  assert.deepEqual(load(), first);
+  assert.deepEqual(Object.fromEntries(first.map((b) => [b.code, b.editedPhotos])), {
+    'GS-1020': 10,
+    'GS-1021': 30,
+    'GS-1022': 30,
+    'GS-1023': 30,
+  });
+  const jobs = first.flatMap((booking) => booking.jobs);
+  assert.equal(jobs.length, 6);
+  assert.equal(new Set(jobs.map((job) => job.jobId)).size, jobs.length);
+  for (const booking of first)
+    for (const job of booking.jobs) {
+      assert.equal(job.jobId, `job-${booking.code}-${job.type}`);
+      assert.match(job.jobId, /^job-GS-[0-9]{4,}-(makeup|shoot|edit)$/);
+    }
+  const cv = first.find((b) => b.code === 'GS-1020');
+  assert.deepEqual([cv.name, cv.price], ['Chân dung CV', 690000]);
+  assert.deepEqual(
+    cv.jobs.map((j) => j.jobId),
+    ['job-GS-1020-makeup', 'job-GS-1020-shoot', 'job-GS-1020-edit'],
+  );
+  const premium = first.find((b) => b.code === 'GS-1022');
+  assert.deepEqual([premium.name, premium.price], ['Gói Tốt nghiệp Premium', 1800000]);
 });
