@@ -2464,3 +2464,11 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Nếu diff nền thực sự chỉ tài liệu thì chạy npm run check, diff-check working tree/index, kiểm không còn unmerged entry/conflict marker; đối chiếu file client/mock/contract với trước merge để xác nhận không đổi, không chạy lại build/browser/npm test/contract-check. Nếu có code mới thì kiểm hồi quy đúng phần ảnh hưởng và báo rõ. Không lấy kết quả 34/34 trước đó làm kiểm mới. AI-LOG ghi công việc tích hợp Claude thực tế, tool/model, quyền Git, main SHA và bằng chứng giữ đủ lịch sử; không bịa SHA của chính merge commit. Stage file cụ thể và commit dưới tên Git hiện có của tôi, không Co-Authored-By.
 >
 > Cập nhật ../PA-3/f1-ui-handoff/PR-DRAFT-F1.md theo base main và checkpoint thật: responsive 0c58400, hồ sơ c9e1de6 và merge mới; giữ các lượt kiểm riêng, bỏ ghi chú pending đã hết, không nói CI HEAD mới xanh trước push. Cuối lượt báo merge SHA/cha, conflict/cách giải, diff so với main và bằng chứng client không đổi, kiểm thực tế, git status và lệnh push để tôi cập nhật #33. Dừng review trước push; chưa Ready for review hoặc sửa #35/#36.
+
+### 2026-11-29 — Vy — Review and conditionally merge Hằng's PR 35
+
+Member: Nguyễn Nhật Vy. Tool: Codex (GPT-6; the exact runtime model variant is not exposed).
+
+> review #35 của Hằng giúp mình nhé, nếu k xung đột gì thì merge giúp mình
+
+Review the actual final PR SHA, inspect the customer chat/request/proposal flows against the contract, run relevant gates and independent browser checks, and merge with a merge commit only if there is no conflict or blocking defect and CI is green on that SHA. Preserve Hằng's implementation and the original working tree. Record actual results and any limitations in AI-LOG; do not infer that green CI alone proves the user flows work.
