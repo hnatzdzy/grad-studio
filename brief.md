@@ -1228,3 +1228,10 @@ Second follow-up order (2026-11-29, before acting):
 > oke chọn cách 1, nma nói rõ với Hằng là trong rubic k quy định + với mình sẽ theo Figma làm chuẩn khi làm
 
 
+
+### 2026-11-29 — Vy — Typography rule in AGENTS.md and FRONTEND.md on main
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> oke merge rồi cập nhật AGENTS.md và FRONTEND.md trên main
+> k cần ghi chú gì thêm cho Hằng âu
