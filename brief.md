@@ -91,7 +91,6 @@ Tool: OpenAI Codex (GPT-6). Excerpts from the user's handoff in this conversatio
 
 The handoff also says the standing brief needs a team member's approval before React work. This task reviews the layout and prepares its PR; it does not implement auth, the mock or React, and does not delete the old scaffold directory.
 
-
 ### 2026-11-22 · Vy · rebalance the feature owners and plan the days up to PA#6
 
 Tool: Claude Code (Claude Sonnet 5.5). Recorded after the session, verbatim (the prompt Vy sent; the assistant had already discussed the split with Vy in the same conversation):
@@ -699,6 +698,83 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 
 > nhớ ghi brief
 
+### 2026-11-27 — Yến — Compare A1 with the exported Make source
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Rồi giờ đối chiếu a1 với code figma, sửa lại cho giống prototype figma
+
+### 2026-11-27 — Yến — Verify A1 against the Make prototype
+
+Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/a1-hoi-thoai`
+
+> Bây giờ tiếp tục phần màn A1, check lại xem, hiện code react đã khớp với code sinh ra từ figma Make chưa, phải đảm bảo giao diện giống prototype nhé
+
+### 2026-11-27 — Yến — Align A1 serif numerals with the prototype
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a1-hoi-thoai`
+
+> Ở màn A1, ở các số dùng font chữ có chân này, ở prototype tôi đã chỉnh cho nó cùng 1 kích cỡ cùng 1 hàng rồi, mà hiện react vẫn số to số nhỏ như ảnh. Xem và chỉnh sửa lại
+
+Attachment: screenshot of the resource calendar heading, “Thứ Bảy, 24/10”.
+
+### 2026-11-27 — Yến — Refresh A1 captures and inset select arrows
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a1-hoi-thoai`
+
+> Checkout qua A1, chụp hình update lại A1 cái đã đi, hiện ảnh trong screenshot vẫn cũ và tuy nhiên sửa 1 lỗi như ảnh nữa cho tôi: Ở combo box, nút mũi tên số xuống đang sát méo box quá, điều chỉnh lại. Ở màn A2 cũng mắc lỗi này, sau khi sửa A1 xong check sửa A2 lại
+
+Attachment: A1 anchor select with its arrow highlighted at the right border.
+
+### 2026-11-27 — Yến — Style dropdown menus with a shared Select
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Ngoài ra, combo box còn lỗi như ảnh này nữa, Các list trong box sổ xuống đang style mặc định, chỉnh A1 và A2 lại cho chỉnh thành style cho khớp với combo, chỉnh components lại luôn để về sau không dính lỗi này nữa
+
+Attachment: the native A1 option list with a blue selected row.
+
+### 2026-11-27 — Yến — Share Select across all screens
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Dùng chung cho mọi màn, không chỉ A1 A2
+
+### 2026-11-27 — Yến — Refine shared chrome and A2 prototype details
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Sửa tiếp một số lỗi sau:
+> 
+> - Header không giống prototype (xem ảnh 1 và 2). Các phần chuyển trang căn giữa, font chữ nhỏ lại. Chưa có chuông thông báo, chưa có logo chữ cái chữ đầu tên, chưa hiện role người dùng dưới tên, nút đăng xuất không tách riêng như hiện tại mà khi ấn vào logo/tên mới hiện ra nút đăng xuất như prototype. (Sửa cả A1 A2)
+> - Khi ở trạng thái lọc Không có booking, font chữ vẫn đang lỗi font cũ, chưa khớp với các font của web như chữ GradStudio. (ảnh 3, A2)
+> - Màn A2: Các thẻ KPI (hay thẻ tổng hợp số lượng đầu trang, thiếu các icon, các subtitle như prototype. Thiếu icon kính lúp trong Thanh tìm kiếm, combo box Sắp xếp theo. Các pill lọc phần số đang bằng chữ tiêu chí lọc, cho phần số của số lượng nhỏ lại, các số này cũng phải font khác với chữ tiêu đề của pill lọc (xem code prototype). Ở các pill lọc này thiếu tiêu đề "Trạng thái booking" nằm trên. (Xem ảnh 4 5)
+> - Các booking khi hold vào thì phải đổi màu, con trỏ đổi thành bàn tay, để khi bấm vào chuyển sáng chi tiết booking của màn A3
+> - Footer ở các trang đang rất xấu, figma quên chưa thiết kế chỗ này, bạn tự thiết kế và code footer component chung cho đẹp, áp dụng cho các trang luôn.
+> - Sau khi làm xong nhớ last check lại xem có khớp code figma chưa
+> - Có 1 ngoại lệ là các combo box màn A2 á, ở đây bạn làm 3 combo: Thanh toán, Từ ngày, Đến ngày với nút xóa bộ lọc, tuy khác prototype nhưng tôi đồng ý làm vậy
+
+Attachments: five screenshots comparing the header, empty state, summary tiles and filters with the prototype.
+
+### 2026-11-27 — Yến — Correct search spacing and account popovers
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> - Kính lúp đang đè lên chữ trong Thanh tìm kiếm (ảnh 1)
+> - Footer bỏ nút về trang quản trị (ảnh 2)
+> - Chỗ bấm vào avt/tên người dùng thì phải có đổi màu. Box hiện ra bố cục lại, cho chữ thành 1 dòng Thảo, Quản lý studio. Chữ nút đang xuất và chữ tên role người dùng phải căn lề cho đều nhau. Ngoài ra, khi bấm 1 nút, nếu bấm nút khác thì nút cũ phải tự tắt, chứ như hiện tại hiện chi tiết 2 nút cùng lúc (ảnh 3)
+
+Attachments: search overlap, footer link and simultaneously open header menus.
+
+### 2026-11-27 — Yến — Differentiate the account role typography
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Thảo, Quản lý studio thì cái chữ Quản lý studio phải nhỏ hơn, và không được in đậm như chữ Thảo
+
+### 2026-11-29 — Yến — Merge main into A1 and verify the screen
+
+Trên yen/a1-hoi-thoai, đồng bộ main bằng merge, xử lý xung đột #17 và giữ đầy đủ chức năng A1 đã có ở #12. So với Figma, kiểm menu/footer, điều hướng theo vai, hội thoại, kiểm lịch, đề xuất và tạo GS-1024. Đối chiếu dự kiến menu Superadmin của #22 và chỗ A2 dùng Layout. Chạy kiểm màn theo Prompt 11 ở kế hoạch cá nhân rồi gửi ảnh, route, diff, SHA và mô tả PR cập nhật cho tôi duyệt. Báo điểm Vy cần kiểm lại trên #22 sau khi #17 merge.
 ### 2026-11-27 · Vy · payments.md and mock for PO decisions 19 and 20
 
 Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The text is the prompt the assistant proposed in its previous reply; Vy sent it unchanged.
@@ -1246,7 +1322,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Chạy npm run check, git diff --check; rà lại ví dụ JSON/schema và precondition suite. Nếu khảo sát contract-check thì dùng mock sạch, phân biệt handler/seed còn thiếu với lỗi do contract vừa sửa. Không đổi test hay công cụ để làm xanh. Cuối lượt cho tôi xem diff theo từng vấn đề, dữ liệu editor đọc được và quyền tương ứng, lựa chọn còn chờ xác nhận, tin hỏi Yến và kiểm tra thực tế. Tôi review và tự thực hiện các thao tác Git.
 
-
 ### 2026-11-27 — Hằng — Align customer conversation routing and staff payment locks
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution.
@@ -1287,7 +1362,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Chạy npm run check, git diff --check. Báo diff, kết quả thực tế và phần còn chờ; không coi handler đã được kiểm chỉ vì contract hợp lệ. Tôi tự thực hiện các thao tác Git.
 
-
 ### 2026-11-27 — Hằng — Clarify conversation test setup and cancelled job lock precedence
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; follows contract checkpoint `e2a1b3b`.
@@ -1297,7 +1371,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Trong bảng The shoot lock and remaining payments, ghi rõ bảng chỉ xét khóa do payment sau các kiểm tra trước đó; booking Đã hủy vẫn bị rule 5 khóa, không được trở thành readOnly false khi payment hết hạn/thất bại.
 >
 > Chạy lại npm run check và git diff --check, báo diff. Chưa triển khai handler hoặc test.
-
 
 ### 2026-11-27 — Hằng — Review the latest Admin handoff before integration
 
@@ -1352,7 +1425,6 @@ Tool: Claude Code (Claude Sonnet 5.5)
 >
 > Khi xong, báo các commit, số test thực tế đã chạy và kết quả kiểm tra. Phân biệt kết quả chạy local với CI; chỉ ghi CI xanh khi đã có run xác nhận. Cuối báo cáo kèm bản nháp AI-LOG.
 
-
 ### 2026-11-27 — Hằng — Integrate the Admin loader and GS-1020 handoff
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution. Hằng starts the merge after committing this brief; Claude resolves the reviewed conflicts and checks the result; Hằng stages and commits after review.
@@ -1379,6 +1451,43 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > - Dừng và dọn tiến trình tạm của bạn. Báo lệnh/kết quả thực tế, hồi quy mới và phần thiếu handler/seed; chưa coi WG-12/13 hoàn tất hoặc đủ điều kiện merge main.
 >
 > Ghi entry AI-LOG cho lượt tích hợp Claude thực hiện, dẫn prompt này, đúng tool/model và kết quả; chưa ghi hash merge chưa tồn tại. Không ghi trao đổi Codex. Cuối lượt báo diff giải từng xung đột, dữ liệu giữ từ mỗi phía, kiểm tra đã chạy và các file tôi cần stage. Tôi sẽ review rồi tự stage và commit merge.
+
+### 2026-11-28 — Vy — Screen conventions in FRONTEND.md
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> **Tên việc:** Viết quy định màn hình chung (Screen conventions) trong `FRONTEND.md` theo Figma.
+>
+> **Việc cần làm:** Thêm mục “Screen conventions” bằng tiếng Anh để cả nhóm thống nhất cách làm nội dung trang trước khi tiếp tục F7, F8. Đây là PR chỉ sửa tài liệu, không chỉnh giao diện.
+>
+> **Đọc trước:** `AGENTS.md`, `FRONTEND.md`, mã nguồn Figma Make (đặc biệt `index.css`), `tokens.css`, `superadmin.css` và các component dùng chung hiện có. Đọc phạm vi PR #17 để tránh quy định chồng lên phần `Layout` và `StudioHeader` của Yến.
+>
+> **Giới hạn:**
+>
+> - Chỉ sửa `FRONTEND.md`, `brief.md`, `AI-LOG.md`.
+> - Tạo nhánh `vy/screen-conventions` từ `origin/main` mới nhất.
+> - Không sửa CSS, component, contract, mock hoặc file Figma.
+> - Quy định chỉ áp dụng cho nội dung trang, không thay đổi khung chung, header hoặc điều hướng thuộc PR #17.
+> - Không mặc định mọi chi tiết trong `superadmin.css` là chuẩn chung; phải đối chiếu Figma, token và quy định repository.
+>
+> **Nội dung cần viết:**
+>
+> 1. **Token:** Ghi màu, kiểu chữ, khoảng cách, bo góc và bóng từ Figma; đối chiếu với token hiện có. Nêu rõ tên token và chỗ khác biệt, không tự quyết thay token hoặc thêm giá trị CSS mới.
+> 2. **Khuôn màn hình:** Hướng dẫn tiêu đề và mô tả bằng `.page-head`, thẻ trên màn nhỏ và bảng từ 768 px khi phù hợp, dialog, thanh lưu, trạng thái tải/lỗi/rỗng và thông báo thành công. Nêu trường hợp áp dụng, không ép mọi màn dùng cùng một kiểu.
+> 3. **Component dùng chung:** Kiểm tra thực tế rồi ghi khi nào dùng `Field`, `Avatar`, `Modal`, `AsyncView`. Nếu component chưa có hoặc khác tên thì ghi đúng hiện trạng. Cần component mới thì báo Vy; trước khi sửa `Layout`, `tokens.css`, `Modal` hoặc thành phần ảnh hưởng màn khác phải trao đổi với Yến và Hằng.
+> 4. **Chữ trên màn:** Theo Figma khi phù hợp contract và PO. Phần ngoài phạm vi ghi vào §7 “Not done”, không tự triển khai.
+> 5. **Cách kiểm:** Ghi checklist Chrome ở 360/768/1280 px, không cuộn ngang; kiểm mock mode `slow`, `error`, `empty`, bàn phím, focus, Accessibility pane và tương phản theo `AGENTS.md`.
+>
+> **Tiêu chí xong:**
+>
+> - Quy định có nguồn đối chiếu rõ ràng, dùng được cho màn tiếp theo và không mâu thuẫn `AGENTS.md`.
+> - Các khác biệt giữa Figma và code hiện tại được ghi rõ; không mô tả phần chưa có như đã triển khai.
+> - Diff chỉ gồm ba file cho phép. Brief ghi trước, một commit riêng cho `FRONTEND.md`, AI-LOG ghi sau cùng.
+> - `npm run check` và `npm test` qua trước mỗi commit. Không ghi đã kiểm giao diện chỉ vì hoàn thành tài liệu.
+>
+> Mở PR vào `main`, gửi liên kết cho Yến và Hằng để họ đọc trước khi làm tiếp. **Riêng PR doc-only này, mình cho phép tự merge bằng merge commit khi CI xanh trên commit mới nhất và không có phản hồi chặn merge.** Ghi rõ ngoại lệ yêu cầu review tại `AGENTS.md` §7 trong AI-LOG; không ghi là đã được người khác review nếu chưa có.
+>
+> Nếu thiếu nguồn Figma hoặc cần sửa ngoài phạm vi thì dừng lại báo mình. Khi xong, gửi link PR, các commit, kết quả kiểm tra và bản nháp AI-LOG. Chưa làm tiếp F7 trong việc này.
 
 ### 2026-11-27 — Yến — Align Admin fixtures and shared package fields
 
@@ -1431,7 +1540,6 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
 >
 > Xong thì gửi tôi tên nhánh, danh sách file đã sửa, kết quả test và việc hai bên cần thử lại khi ghép seed. **Dừng để tôi xem diff trước khi push hoặc cập nhật PR.**
 
-
 ### 2026-11-27 — Hằng — Review the stable job ID handoff before integration
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; follows merge `0ca5392`. Remote verification was unavailable during preparation; the local source was `bbd5445`.
@@ -1452,7 +1560,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Xác nhận editedPhotos là thiết kế đã chốt, không còn chờ chọn field: Yến sẽ snapshot proposal.editedPhotos lúc gửi đề xuất và chép đúng proposal khách đã đồng ý sang booking.editedPhotos; seed lịch sử bổ sung và loader đọc lại, GS-1020 là 10. Theo lời Yến lúc trả lời thì phần này chưa code. Kiểm nguồn mới nhất có thay đổi thêm không; chưa triển khai hoặc sửa contract gallery trong lượt này, không fallback catalogue để che thiếu snapshot.
 >
 > Trả lời gọn: SHA local/remote và phần chưa xác minh; bảng diff/commit; kết quả kiểm tra thực sự; xung đột dự kiến; lệnh Git và kiểm tra sau tích hợp để tôi review. Chưa merge, cherry-pick, stage, commit, sửa file hoặc cập nhật hồ sơ. Không tự nhắn đồng đội.
-
 
 ### 2026-11-27 — Hằng — Integrate the stable staff job ID handoff
 
@@ -1478,7 +1585,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > - Dừng đúng tiến trình mock/harness do bạn tạo theo PID/cổng; không dừng mọi node.exe hoặc tiến trình người khác.
 >
 > Thêm entry AI-LOG cho lượt tích hợp Claude thực hiện, dẫn prompt này, đúng tool/model và kiểm tra có thật. Giữ báo cáo cũ đúng thời điểm; không ghi hash merge chưa tồn tại hoặc trao đổi Codex. Cuối lượt báo cách giải xung đột, diff, kết quả kiểm tra, phần chưa kiểm và các file tôi cần stage. Tôi review rồi tự stage và commit merge.
-
 
 ### 2026-11-27 — Hằng — Finalize the customer and staff API contracts after integration
 
@@ -1552,7 +1658,6 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-shared-data`
 
 > push luôn đi chứ để local chi
 
-
 ### 2026-11-27 — Hằng — Clarify gallery job statuses and preview availability
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution; follows contract checkpoint `b8d2773`.
@@ -1562,7 +1667,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Giữ nguyên các luật khác. Chính sách booking thiếu editedPhotos còn chờ Yến xác nhận; không tự triển khai hoặc fallback catalogue.
 >
 > Thêm Changes và ghi tiếp kết quả vào entry AI-LOG của lượt hoàn thiện contract. Chỉ sửa gallery.md và AI-LOG.md. Chạy npm run check, git diff --check và báo diff. Chưa sửa mock, seed, test hay client; tôi tự thực hiện các thao tác Git.
-
 
 ### 2026-11-27 — Hằng — Implement the customer conversation mock for WG-13
 
@@ -1602,7 +1706,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Dừng đúng mock/harness bạn tạo theo PID/cổng, không dừng tiến trình người khác. AI-LOG ghi đúng tool/model, source/thay đổi và kiểm tra thực tế, không ghi trao đổi Codex hoặc hash commit chưa có. Cuối lượt đưa diff, kiểm tra, điểm còn chờ snapshot và danh sách file để tôi review, chia commit implementation/test phù hợp. Tôi tự stage/commit/push.
 
-
 ### 2026-11-28 — Hằng — Correct customer conversation examples and ID validation
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution after implementation `e9e01af`, tests `41e9e75` and record `f6776d1`.
@@ -1633,7 +1736,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Thêm entry AI-LOG riêng cho lượt sửa ví dụ contract này, dẫn prompt, đúng tool/model, mô tả lỗi so mảng theo vị trí và kết quả thực tế. Không ghi trao đổi Codex hoặc hash chưa có. Cuối lượt báo diff bốn ví dụ, validation mới được ghi rõ, kiểm tra và phần còn chờ. Tôi tự stage/commit/push.
 
-
 ### 2026-11-28 — Hằng — Align catalogue extras wording with customer requests
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/customer-staff-mock`, after contract `462d846` and record `6ca55a4`.
@@ -1649,7 +1751,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check và git diff --check. Vì chỉ sửa diễn giải, nếu không đổi ví dụ thì không cần chạy lại contract-check; ghi rõ phần đã kiểm và chưa chạy.
 >
 > Thêm entry AI-LOG cho công việc thực tế, dẫn prompt và ghi đúng tool/model phiên này. Báo diff cùng kết quả kiểm tra. Tôi tự stage/commit/push.
-
 
 ### 2026-11-28 — Hằng — Implement staff jobs and private preview uploads for WG-13
 
@@ -1699,7 +1800,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Dừng đúng mock do bạn tạo theo PID/cổng. AI-LOG ghi đúng tool/model phiên thực tế, thay đổi và kiểm tra thật, không ghi trao đổi Codex hoặc hash chưa có. Cuối lượt báo diff theo phần transport/store/staff/upload/bytes/test/assets, nguồn ảnh, kết quả kiểm tra, giới hạn harness, phần còn chờ Yến/Vy và module cần bàn giao. Tôi review rồi tự stage/commit/push.
 
-
 ### 2026-11-28 — Hằng — Correct multipart file validation and closing delimiters
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/customer-staff-mock`, after implementation `1e3979b`, tests `8f848df` and record `acdf329`.
@@ -1728,7 +1828,6 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy test staff, npm test đầy đủ, npm run check và git diff --check. Chạy full contract-check thường và strict-values trên hai mock mới riêng để kiểm hồi quy multipart, không chạy riêng staff với precondition thiếu. Mốc Claude ghi tại checkpoint: thường 114/127, strict 111/127; staff 28/29. Báo kết quả thật và từng thay đổi PASS/FAIL nếu có. Những lỗi gallery chưa triển khai, staff cần selection từ gallery, body nhị phân ở strict và reminders đã biết không được che bằng sửa ví dụ hoặc seed.
 >
 > Thêm entry AI-LOG riêng cho lượt sửa này, dẫn prompt, ghi đúng tool/model phiên thực tế, hai lỗi tái hiện, phạm vi sửa và kiểm tra đã chạy. Giữ entry checkpoint cũ như lịch sử; không ghi trao đổi hay hoạt động Codex, không ghi hash chưa có. Dừng đúng mock do bạn tạo theo PID/cổng. Cuối lượt báo diff, kết quả tái hiện trước/sau, test và phần chưa kiểm. Tôi tự stage/commit/push.
-
 
 ### 2026-11-28 — Hằng — Clarify the upload filename policy and RFC attribution
 
@@ -2062,3 +2161,157 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check, diff-check, client build vào thư mục scratch ngoài repo để không thay client/dist/. Test nền một lần sau merge nếu cần kiểm tích hợp; không lặp full mock test/contract-check vì đổi câu chữ UI. Preview cổng riêng, bàn giao URL sớm. Smoke F1 ở 360/768/1280: direct/reload, catalogue loading/error/empty và Retry, ảnh offline, bàn phím/focus/không tràn và quay lại danh sách gói; kiểm đúng phần thay đổi, không kéo ma trận F3/F9 vào lượt này. Phân biệt kết quả mới với bằng chứng F1 lịch sử, không bịa nghiệm thu toàn bộ.
 >
 > Chuẩn bị ngoài repo tại ../PA-3/f1-ui-handoff/ bản nháp PR tiếng Anh: base theo trạng thái mock thực tế, chỉ mô tả F1, nguồn/phụ thuộc, diff so với base dự kiến, kiểm và phần chờ F3/F7. Nếu mock chưa merge thì ghi draft/phụ thuộc rõ, không mở PR sai base để kéo lại cả mock. AI-LOG ghi tool/model thật và nguồn SHA; không ghi hoạt động Codex, không bịa commit UI tương lai. Cuối lượt báo merge SHA, diff F1 đã chuyển/để lại, URL preview và lệnh stage nhóm client → hồ sơ. Dừng để tôi review và tự commit phần UI; chưa push hoặc sửa các nhánh F3/F9.
+
+### 2026-11-29 — Hằng — Prepare the preview store handoff for Issue 24
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Verified remote main base: `a463ecb4ffb169a848e282576e4b4a1096b1e4fc`.
+
+> Ưu tiên gỡ phần Hằng cần bàn giao cho Vy ở Issue #24: store preview/selection vào main cùng selection seed thật cho GS-1022. Triển khai code và test cho một PR nhỏ, không khảo sát vòng nữa. Tôi sẽ tự tạo nhánh hang/issue-24-preview-store từ origin/main, nối prompt này vào brief.md và commit trước khi giao bạn. Đọc AGENTS.md, kiểm branch/base/HEAD/status và khác biệt với main; base remote vừa xác minh là a463ecb. Nếu main đổi thì báo phạm vi thích nghi thực tế. Không Git mutation, fetch, tạo/chuyển nhánh/worktree, stage/commit/push/merge hoặc gửi comment/nhắn đồng đội. client/dist/ vẫn untracked. Không sửa F3/F9 UI. Quyết định mới của tôi: Hằng làm phần store/selection seed tối thiểu để gỡ chờ cho Vy, thay việc chờ Yến tích hợp toàn bộ phần này; snapshot proposal/booking vẫn của Yến, helper/payment vẫn của Vy.
+>
+> Nguồn store thật: git show hang/customer-staff-mock:mock/previews.mjs (được thêm ở 1e3979b; Issue nhắc checkpoint cũ 4076757). Đọc các import và consumer ở nhánh nguồn; không cherry-pick/merge cả nhánh hoặc mang hàng chục file catalogue/staff/chat/UI vào PR này. main đã có schedule.data/vnParts và bookings-admin.paid mà module cần; xác minh import chạy được nguyên trên main, không kéo thêm loader/seed Yến chỉ vì nhánh nguồn có chúng. Giữ các export publicPreview/findPreview/previewsOf/addPreview/selectionOf/hasSavedSelection/selectedPhotos/saveSelection/imageType/MAX_PHOTO_BYTES tương thích consumer hiện có. Một store RAM dùng chung; không tạo bản selection thứ hai, không tạo vòng import với payment-rules khi Vy chuyển sang hasSavedSelection sau này. Node built-ins only.
+>
+> Bổ sung metadata và byte preview thật dành riêng GS-1022, kèm seed selection có photoIds/savedAt vào store khi khởi động. Dùng file seed riêng thuộc store (ví dụ mock/data/previews.json mở rộng), không sửa mock/data/bookings.json, conversations.json, studio.json, users.json hoặc handler Admin. GS-1022/payment đã có trên main. Không mang metadata GS-1020 vào main nếu booking GS-1020 chưa có ở base; PR không tự tích hợp toàn bộ dữ liệu Yến. Khi sau này ghép vào nhánh Hằng có 12 GS-1020, dữ liệu phải cộng thêm, không xóa hoặc đổi ID ảnh/lựa chọn cũ; báo các điểm merge cần giữ trong bàn giao.
+>
+> GS-1022 cần ít nhất một preview và một lựa chọn không rỗng thuộc đúng booking; không mượn photoId của GS-1020 hoặc chọn ID không có byte ảnh. Được tái sử dụng byte từ ảnh AI có nguồn/licence đã ghi của Hằng ở nhánh nguồn dưới ID GS-1022 mới; ghi rõ đây là ảnh seed minh họa tái sử dụng, không phải upload thật hoặc ảnh khách An thật. Không tạo ảnh mới bằng dịch vụ ngoài hoặc thêm dependency. Metadata uploadedAt <= selection.savedAt < thời điểm tạo remaining pay-9002, đối chiếu timestamp từ seed thật (đang là createdAt 22/10/2026 18:00 +07, paid 18:01); không sửa payment để khớp seed mới. SelectionOf(GS-1022) phải có savedAt, ID hợp lệ và locked:true do payment thật. Booking khác chưa có selection vẫn false/[]/null. Không tạo tài khoản u-an chỉ để kiểm store nội bộ.
+>
+> Loader seed store phải kiểm shape/ID trùng/booking có thật/photo thuộc đúng booking/file bytes và savedAt hợp lệ, fail rõ khi dữ liệu hỏng thay vì âm thầm dựng saved selection. Không tự fallback catalogue cho photoLimit hoặc thêm editedPhotos vào seed/booking/proposal. Thiếu snapshot không chặn việc đọc record selection tối thiểu này; gallery API khi triển khai sau vẫn phải dùng snapshot và quyết định thiếu snapshot của Yến. Không coi hasSavedSelection=true chỉ vì photosChosen=true. saveSelection tiếp tục là primitive nội bộ, handler tương lai phải kiểm quyền/giới hạn/trạng thái trước khi gọi; đừng biến primitive thành API công khai bỏ qua validation.
+>
+> Không sửa mock/payment-rules.mjs hoặc các payment handlers; không xóa photosChosen lúc này vì Vy chưa đổi helper. Để tránh hiểu lầm, ghi rõ PR chỉ gỡ import store và seed; chưa cung cấp PUT gallery/selection/receive hoặc kiểm payment sau lưu qua HTTP. Các endpoint đó chờ contract/snapshot và lượt F9; không invent endpoint hoặc HTTP control route phục vụ test. Tài liệu store chỉ mô tả đúng phần nội bộ đã có trên nhánh, không chép README nguồn khẳng định endpoint byte ảnh/gallery đã chạy khi main chưa có handler. Không sửa API contract hoặc field nghiệp vụ mới trong PR store-only.
+>
+> Viết test Node có giá trị cho handoff: import module trên base main; GS-1022 selection thực, từng ID/byte thuộc đúng booking, locked từ payments; booking chưa lưu không bị coi đã chọn; sao chép mảng khi đọc/lưu không cho caller sửa store; save thay thế record và selectedPhotos đúng thứ tự; restart bằng process mới phục hồi seed và bỏ thay đổi RAM; seed lỗi bị từ chối. Kiểm import theo thứ tự mà payment-rules có thể dùng sau này để tránh vòng phụ thuộc. Không ghi test giả “API gallery đã hoạt động”. Chạy npm run check, npm test (các test main cũ và test store mới), git diff --check; khởi động mock riêng để chắc server main không hỏng. Đây là thay đổi dữ liệu/store nên cần test logic, không cần browser/axe/W3C/UI build hoặc full ma trận giao diện. Không dùng/dừng mock đang demo, chỉ dừng process tự tạo. Contract-check dùng công cụ có sẵn nếu khả dụng; ghi thật phần chưa chạy, không sửa checker/CI.
+>
+> Cập nhật AI-LOG công việc Claude thật, tool/model, dẫn prompt, nguồn SHA, file và kiểm; không bịa commit tương lai hoặc ghi hoạt động Codex. Tạo bàn giao ngoài repo tại ../PA-3/issue-24-handoff/ gồm danh sách file/nguồn phụ thuộc, draft title/body PR và draft trả lời Issue để tôi tự đăng sau review/merge. PR title/body bằng tiếng Anh, nêu “store + GS-1022 seed”, không nhận đã hoàn thành F9/payment integration; sau merge tôi cung cấp SHA thật, không dùng placeholder như hash đã tồn tại. Ghi thứ tự commit đề xuất module/data/test/hồ sơ theo AGENTS; không tự thực hiện Git. Không Close #24, không nhận thay helper của Vy. Cuối lượt báo diff và bằng chứng test, phần API/editedPhotos còn chờ, lệnh stage đúng file. Dừng để tôi review.
+
+### 2026-11-29 — Hằng — Correct preview seed validation after review
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Tôi đã review bản store + seed GS-1022 chưa commit. Bạn sửa tiếp trên hang/issue-24-preview-store, giữ các thay đổi hiện có và phạm vi store-only của brief trước. Kiểm branch/HEAD/status trước khi làm; không Git mutation (kể cả git add -N), không chạy thêm agent. Tôi tự stage và commit.
+>
+> Bỏ hai ràng buộc bạn thêm vào loader chung: selection chỉ thuộc booking Đã đặt lịch/Hoàn thành, và savedAt phải trước mọi khoản remaining. Trạng thái hiện tại không xác định tính hợp lệ của lựa chọn lịch sử; selection mới nhất có thể được lưu lại sau một lần thanh toán thất bại. Giữ validation cấu trúc, ID, booking tồn tại, ảnh đúng booking/có byte, savedAt hợp lệ và không trước uploadedAt. Giữ kiểm tra riêng trong test fixture GS-1022 rằng uploadedAt <= savedAt < pay-9002.createdAt; không sửa seed hoặc payment để né kiểm tra này. Quyền lưu theo trạng thái/thanh toán vẫn thuộc handler tương lai.
+>
+> Thay các test đang yêu cầu từ chối vì hai ràng buộc trên bằng ca hồi quy có ý nghĩa: seed selection hợp lệ vẫn import được khi khoản remaining trước đó đã thất bại, và khi booking hiện đã hủy nhưng còn lựa chọn lịch sử. Chạy các ca thay đổi trong process riêng bằng dữ liệu RAM như bộ test hiện có, không sửa seed dùng chung hay thêm HTTP control route. Giữ các test seed hỏng và store khác.
+>
+> Sửa comment và tài liệu đang nói seed hỏng sẽ làm mock dừng lúc khởi động: hiện server chưa import previews.mjs, nên chỉ store từ chối seed hỏng khi được import. Không thêm import vào server hay sửa payment-rules chỉ để khớp lời mô tả. Đồng bộ mock/README.md, mock/data/previews/README.md và ba file trong ../PA-3/issue-24-handoff/ theo hành vi thực tế.
+>
+> Chỉ sửa mock/previews.mjs, mock/test/previews.test.mjs, hai README trên và entry AI-LOG nháp của lượt này; bộ bàn giao ở ngoài repo. Cập nhật AI-LOG bằng công việc và kiểm tra bạn thực sự làm, dẫn thêm prompt này; không ghi hoạt động review của Codex thành việc Claude. Không sửa brief lịch sử, handler, dữ liệu booking/payment, contract hoặc client/dist/.
+>
+> Chạy npm run check, npm test và diff-check cả file tracked lẫn file văn bản mới bằng cách không đổi index. Đây là lượt sửa loader/test/tài liệu; không cần browser, build hoặc lặp contract-check nếu server/contract không đổi. Báo số test thực tế, diff còn lại và lệnh stage theo thứ tự seed → module/tài liệu → test → AI-LOG. Tôi sẽ điền SHA thật của các commit code/test vào AI-LOG trước commit hồ sơ; không cần SHA của chính commit AI-LOG. Chưa push, mở PR hoặc đăng Issue; dừng để tôi review.
+
+### 2026-11-29 — Hằng — Clarify preview seed reading in the handoff docs
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Tôi cần sửa một chi tiết tài liệu trước khi mở PR Issue #24. Kiểm lại nhánh hang/issue-24-preview-store và trạng thái Git; lúc chuẩn bị prompt, HEAD đã là c1129b7 (AI-LOG), sau 251af75 (seed), e8e5286 (module), be6cd96 (test). Tracked tree sạch, chỉ client/dist/ untracked. Tôi tự commit; không Git mutation, không chạy thêm agent.
+>
+> Trong mock/data/previews/README.md, sửa câu “starting the mock does not read them” thành “starting the mock does not validate the preview seed or load its image bytes”. Phân biệt chính xác: schedule.mjs vẫn đọc previews.json cùng các JSON khác lúc khởi động; validation nội dung seed và nạp byte ảnh chỉ chạy khi import previews.mjs. Rà câu tương đương trong mock/README.md và ba file ../PA-3/issue-24-handoff/, sửa đúng chỗ đang gộp việc đọc JSON với validation; không đổi code hoặc test.
+>
+> Cập nhật README bộ bàn giao theo bốn SHA thật trên, bỏ trạng thái “chưa stage, chưa commit” đã cũ và chuyển hướng dẫn điền SHA thành kết quả đã có. Chưa có số PR hoặc SHA merge thì giữ chỗ trống có nhãn trong draft Issue, không ghi như đã merge. Giữ các mốc kiểm tra cũ đúng lượt, không biến kết quả cũ thành kiểm mới.
+>
+> Thêm ghi nhận ngắn cho công việc tài liệu thực tế của bạn vào AI-LOG, đúng tool/model và dẫn prompt này; không sửa lại lịch sử commit cũ. Chỉ sửa hai README nói trên, AI-LOG và bộ bàn giao ngoài repo. Chạy npm run check và git diff --check; không cần npm test, mock startup, contract-check, browser hoặc build cho lượt chỉ sửa câu chữ này. Báo diff và lệnh stage đúng file để tôi review, tự commit. Chưa push, mở PR hoặc đăng Issue.
+
+### 2026-11-29 — Yến — Resolve PR #16 review and snapshot photo limits
+
+Xử lý PR #16 trên đúng yen/admin-shared-data ở worktree riêng. Đọc toàn bộ review của Vy ở c2be072 và diff hiện tại. Merge main vào nhánh giữ lịch sử. Chốt phần catalogue theo nguồn của Hằng: đối chiếu b8d2773 và seed thực tế trên nhánh mock/catalogue, kiểm nguồn f74e98b đã vào main chưa. Nếu chưa có thỏa thuận nhập metadata của Hằng, báo chính xác dữ liệu còn thiếu và tách phụ thuộc; không để contract hứa gói Kỷ yếu dùng được khi seed thật trả 500. Kiểm với seed thực cả pricing perPerson 350.000đ/người, 240 phút, 60 ảnh cho cả booking. Chuẩn bị nội dung cập nhật mô tả PR và lời nhờ Vy review lại.
+
+Cập nhật conversations-admin và bookings-admin: lúc Thảo gửi đề xuất, lấy editedPhotos từ catalogue vào proposal, currentProposal và message; lúc tạo booking chỉ chép từ đúng đề xuất đã đồng ý. Người dùng không tự đặt giới hạn. Đồng bộ seed đề xuất, booking lịch sử và loader: prop-linh-afternoon/GS-1024 là 30, GS-1020 là 10, prop-studio-1022/GS-1022 là 30 theo gói Premium; rà cả các booking còn lại theo lịch sử. Loader giữ giá trị đã lưu. Gallery thiếu snapshot trả 500 INTERNAL và không lưu selection là phần Hằng phụ trách. Trong bảng trạng thái Admin, đồng bộ với conversations-customer ở b8d2773 cho cả text và bookingRequest từ hội thoại Hoàn thành: chọn A chưa có booking, chưa Hoàn thành của cùng khách; nếu không có thì tạo mới, trả conversationId nhận tin, hội thoại cũ chỉ đọc. Rà luôn dòng bookingRequest từ hội thoại đã có booking còn hoạt động theo xác nhận PO 24, giữ quy tắc riêng của text từ trang dịch vụ.
+
+Test thay catalogue sau khi gửi proposal và sau khi tạo booking, khởi động lại để kiểm seed lịch sử, kiểm Kỷ yếu không nhân số ảnh theo sĩ số, GS-1024 tạo đúng một lần, jobId/trạng thái job và nhắc GS-1020 còn nguyên. Chạy test Admin, payment và contract-check; phân biệt kết quả thường với strict-values, nhắc Vy phần reminders thuộc Vy. Bàn giao diff, branch, SHA từng phần, các giá trị đã thấy ở response và tin nháp gửi Hằng/Vy. Chỉ gọi là SHA bàn giao cho Hằng khi SHA đã có trên remote.
+
+### 2026-11-29 — Yến — Confirm the Premium seed scope
+
+Bổ sung riêng Premium `editedPhotos: 30` để giữ luồng A1; để Hằng nhập metadata Kỷ yếu.
+
+### 2026-11-29 — Vy — Order of the reminders example after PR #16
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Sửa ví dụ reminders để đúng thứ tự dữ liệu sau khi PR #16 đã merge.
+>
+> Tạo nhánh vy/reminders-order từ origin/main mới nhất. Đọc AGENTS.md, contract reminders, dữ liệu GS-1020/GS-1024 và logic sắp xếp hiện tại.
+>
+> Chỉ sửa docs/api/reminders.md, brief.md, AI-LOG.md. Kiểm tra đoạn khoảng dòng 38; đưa nhắc GS-1020 trước GS-1024 nếu đúng thứ tự thời gian API thực sự trả về. Không đổi logic mock chỉ để khớp ví dụ.
+>
+> Ghi brief trước, commit contract riêng, AI-LOG sau cùng. Chạy contract-check thường và --strict-values trên các mock mới, cùng npm run check và npm test.
+>
+> Nếu API trả thứ tự khác dự đoán thì báo dữ liệu thực tế trước khi sửa. Mở PR vào main, nhờ thành viên khác review; chưa tự merge.
+
+### 2026-11-29 — Vy — Remaining payment reads the saved photo choice
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Sau khi #25 merge, đổi readyForRemaining() từ cờ booking.photosChosen sang lựa chọn ảnh khách đã lưu.
+>
+> Tạo nhánh vy/remaining-saved-selection từ origin/main mới nhất. Đọc AGENTS.md, mock/payment-rules.mjs, mock/previews.mjs, contract payments/gallery và test hiện có.
+>
+> Chỉ sửa module quy tắc thanh toán, test mới của mình, brief và AI-LOG. Import hasSavedSelection(booking) từ kho của Hằng, giữ nguyên các điều kiện khác và kiểm tra không tạo vòng import. Không tự xóa photosChosen trong file của Hằng/Yến.
+>
+> Test phải chứng minh: khi các điều kiện khác đã đủ, chưa lưu lựa chọn thì không trả 70% được dù cờ mẫu là true; lưu lựa chọn hợp lệ rồi thì được dù cờ mẫu là false. Kiểm cả dữ liệu, không chỉ HTTP.
+>
+> Ưu tiên kiểm qua API gallery. Nếu API lưu chưa có thì báo rõ, không tự mở rộng làm endpoint hoặc giả lập thành công. Nếu cần đổi contract thì viết và commit contract trước code.
+>
+> Brief trước, mock và test tách commit, AI-LOG cuối. Chạy các gate, test payments và contract-check thường/strict. Mở PR, nhờ review, báo branch/SHA trong Issue #24. Chưa tự merge.
+
+### 2026-11-29 — Yến — Sample payment expiry for issue #15
+
+> Làm issue #15 riêng trên yen/payment-expiry từ main mới nhất. #14 đã merge. Đồng bộ ví dụ GS-1022 pay-9001/pay-9002 trong bookings-admin.md trước, rồi rà mọi khoản thanh toán mẫu trong studio.json: expiresAt = createdAt + 15 phút, đúng múi giờ. Kiểm khóa đổi/hủy GS-1021 khi thanh toán còn hiệu lực và khi hết hạn; rà fixtureDeadlines trước khi thay. Giữ nguyên dữ liệu Hằng/Yến mới ghép, tránh sửa đồng thời cùng seed với #16. Chạy contract-check và regression payment/Admin. Bàn giao SHA, diff, kết quả, mô tả PR riêng ghi Closes #15. Có thể giao lúc đang chờ Vy nếu đã điều phối phần seed.
+
+### 2026-11-29 — Yến — Publish issue #15
+
+> Ok publish và mở PR đi
+
+### 2026-11-29 — Hằng — Integrate the shared foundation and implement the F9 mock API
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared on `hang/customer-staff-mock` at `70020e9`.
+
+> Tôi tiếp tục F9 trên hang/customer-staff-mock: tích hợp nền đã bàn giao, chốt contract rồi làm API gallery, lưu lựa chọn, nhận ảnh và trả byte preview. Đọc AGENTS.md, gallery.md, staff-jobs.md, các module store/payment/Admin liên quan và bộ bàn giao ../PA-3/issue-24-handoff/. Giữ checkpoint mock hiện có, không khảo sát lại toàn dự án. Tôi tự fetch, merge, stage, commit và push; bạn không Git mutation (kể cả add -N), không đổi nhánh/worktree, không chạy thêm agent. client/dist/ giữ nguyên. Lượt này chưa làm client/UI.
+>
+> Trước khi sửa, kiểm branch/HEAD/status và so với main mới. #16 đã merge ở 5d178f3, chứa snapshot editedPhotos từ nhánh Yến bàn giao a7d9df7; #25 đã merge ở 97ad374, chứa store/selection seed GS-1022. #29 của Vy chuyển readyForRemaining sang hasSavedSelection, đang được review riêng; xác minh trạng thái/SHA mới nhất, không tự review lại hoặc viết helper thay Vy. origin/main local có thể cũ. Trước tiên đưa tôi lệnh Git cụ thể để tích hợp nền cần thiết vào nhánh này và danh sách conflict dự kiến; nếu thiếu nền thì dừng ở checkpoint đó để tôi thực hiện. Không chép đè file Admin từ SHA cũ hoặc viết lại phần snapshot đã có. Sau khi tôi tích hợp và báo tiếp tục, kiểm diff thật rồi làm các bước dưới.
+>
+> Khi ghép store, giữ loader và selection GS-1022 của #25, cộng đủ 12 preview GS-1020 đang có trên nhánh này với 3 preview GS-1022; không đổi ID, byte, uploadedAt hay lựa chọn seed. Chỉ có một store RAM. Giữ lịch sử cả hai bên trong brief/AI-LOG, các cải tiến multipart và filename đã chốt. Sửa test staff “seed locks” đang giả định GS-1022 chưa chọn ảnh cho đúng seed mới; giữ một ca riêng kiểm chưa có lựa chọn vẫn khóa bắt đầu chỉnh. Không xóa photosChosen hoặc tự sửa payment-rules của Vy. Xác nhận snapshot GS-1020 = 10, GS-1022 và proposal tạo GS-1024 = 30; catalogue Kỷ yếu vẫn theo dữ liệu thật của nhánh Hằng (60 ảnh), không ghi đè seed chung để ghép cho qua test. Báo SHA nguồn catalogue dùng trong bàn giao cho Yến, không tự gửi tin.
+>
+> Cập nhật contract gallery.md trước code: Yến đã xác nhận gallery đọc photoLimit từ booking.editedPhotos, không fallback catalogue. Sau kiểm xác thực/quyền và tìm booking, thiếu snapshot thì trả 500 INTERNAL theo error shape chung và message “Có lỗi xảy ra, vui lòng thử lại.” cho các thao tác gallery cần snapshot, kể cả PUT selection; không ghi một phần hoặc đổi lựa chọn cũ. Ghi rõ thứ tự kiểm và phạm vi lỗi này trong từng endpoint liên quan, không kéo snapshot thành điều kiện truy cập byte ảnh nếu contract không yêu cầu. Thay ghi chú snapshot “chưa triển khai” bằng nguồn bàn giao đã kiểm; cập nhật Dependencies/Changes và ví dụ lỗi cần thiết. Giữ các quyết định nghiệp vụ khác đã chốt. Chỉ sửa docs/api/gallery.md và mục index liên quan nếu thực sự cần; không sửa contract Admin/payment của đồng đội. Chạy check/diff-check và dừng để tôi commit contract trước khi bạn viết handler.
+>
+> Sau khi tôi commit contract và báo tiếp tục, triển khai đủ GET /api/bookings/{code}/gallery, PUT /api/bookings/{code}/selection, POST /api/bookings/{code}/receive và GET /api/previews/{photoId} theo contract. Tách module gallery, nối server/transport tối thiểu bằng Node built-ins. Dùng booking/jobs/payments và store chung; canPayRemaining gọi readyForRemaining đã tích hợp từ Vy, không nhân đôi điều kiện. Kiểm quyền owner và staff theo đúng assignment/job type trong contract; byte ảnh có Content-Type và cache policy đúng, không public static. Handler PUT kiểm body, ID trùng/sai/khác booking, giới hạn snapshot và khóa trước khi gọi primitive saveSelection. Pending remaining vẫn được đổi lựa chọn; thành công khóa bản lưu gần nhất. Nhận ảnh chỉ khi đủ điều kiện contract, cập nhật booking và hội thoại chung, lần hai trả lỗi đúng; không tạo payment flow hoặc trạng thái riêng. Normal/slow/error/empty dùng cơ chế mock hiện có, empty chỉ đổi response và không ghi selection rỗng vào store.
+>
+> Viết test HTTP có giá trị cho quyền, lỗi và dữ liệu: lưu 0/1/đúng giới hạn/vượt giới hạn, ID sai/trùng/khác booking, reload/read lại, lỗi giữ lựa chọn cũ, thiếu snapshot trả 500 mà không đổi dữ liệu, đổi catalogue không đổi photoLimit. Kiểm biên 10/11, 30/31, 60/61 bằng fixture cô lập; không nhồi ảnh/test data vào seed dùng chung. Kiểm chưa chọn thì trả 70% bị từ chối, lưu qua API rồi tạo payment được, pending/failure vẫn đổi selection, success khóa bản mới nhất; kiểm save/payment result đồng thời không ghi sau khóa. Kiểm nhận ảnh thiếu tiền/link, thành công và lần hai, trạng thái hội thoại; kiểm byte thật, quyền ảnh và restart phục hồi seed. Dùng dữ liệu RAM hoặc mock riêng cho fixture lỗi, không thêm HTTP control route phục vụ test và không sửa handler Admin chỉ để mở đường test.
+>
+> Phạm vi code: module gallery mới, server/transport cần thiết, store/seed preview khi tích hợp, test gallery và test staff bị ảnh hưởng; tài liệu mock liên quan và AI-LOG công việc thực tế. Nếu phải sửa logic Admin/payment/shared loader ngoài tích hợp đã thống nhất thì báo nguyên nhân và diff đề xuất trước. Chạy npm run check, npm test, git diff --check và contract-check thường/strict trên các mock mới do bạn tạo; giữ thứ tự ví dụ toàn bộ contract, ghi lỗi baseline riêng nếu có, không sửa checker hoặc contract đồng đội để xanh. Không dùng/dừng mock người dùng; không cần browser, axe/W3C hoặc client build ở lượt mock này. Bổ sung AI-LOG đúng tool/model, nguồn SHA và kiểm thực tế, không bịa hash hoặc ghi hoạt động Codex. Cuối lượt báo diff, bằng chứng test, phần còn chờ, lệnh stage tách mock → test → hồ sơ; chưa push/mở PR/đóng Issue #24. Tôi review trước khi nối route/container với UI F9.
+
+### 2026-11-29 — Hằng — Merge the shared foundation and resolve mock integration conflicts
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Tôi giao bạn tự tích hợp main vào hang/customer-staff-mock và giải conflict, không chuyển việc sửa từng file sang tôi. Riêng lượt tích hợp này, tôi cho phép bạn fetch origin, merge origin/main bằng merge commit, stage đúng các file liên quan và commit merge sau khi kiểm tra đạt. Quyền này thay checkpoint “tôi tự fetch/merge/stage/commit” trong brief F9 trước, chỉ áp dụng việc tích hợp nền; chưa cho phép push, mở PR, merge PR trên GitHub, đổi nhánh, rebase/amend/reset/stash hoặc sửa config. Không chạy thêm agent. Ghi ngoại lệ quyền Git này vào AI-LOG.
+>
+> Kiểm branch/HEAD/status và merge đang dở trước khi làm. Nếu tôi đã bắt đầu merge thì tiếp tục giải nó, không khởi động merge thứ hai. Giữ mọi thay đổi ngoài phạm vi; client/dist/ để nguyên untracked, không add/xóa/ignore. Prompt này tôi commit trước khi giao bạn. Fetch origin để lấy main mới; kiểm #29, nếu đã merge thì lấy luôn qua main, nếu còn mở thì tích hợp main hiện có và ghi rõ helper còn chờ, không tự sửa payment-rules hoặc nhập head PR chưa merge. Không cần đợi #29 để giải conflict nền hiện tại.
+>
+> Tự giải toàn bộ conflict và rà cả phần auto-merge: lấy store của #25 trên main làm nền, giữ loader/selection seed và export tương thích; gộp 12 preview GS-1020 với 3 GS-1022, giữ nguyên ID/byte/timestamp và thứ tự lựa chọn GS-1022. Hai phiên bản store khác cả loader và khởi tạo selection, không chỉ comment. Giữ catalogue đầy đủ của nhánh tôi (Kỷ yếu 60 ảnh, pricing/headcount/alt và metadata), đồng thời giữ snapshot editedPhotos và mọi cập nhật payment/expiry từ main; không chọn nguyên ours/theirs cho studio.json. Giữ staffRoutes, MAX_PHOTO_BYTES, transport/multipart và các sửa filename hiện có. Giữ đủ các entry brief/AI-LOG hai phía, không xóa hoặc viết lại lịch sử.
+>
+> Sửa test staff “seed locks” theo selection GS-1022 đã có, giữ ca độc lập chứng minh chưa lưu lựa chọn vẫn khóa bắt đầu chỉnh. Rà test preview/payment được đưa vào, điều chỉnh fixture/assertion thật sự thay đổi do gộp seed, không bỏ kiểm nghiệp vụ để xanh. Cập nhật comment/README theo nhánh tích hợp: server hiện import store nên validation/nạp byte chạy lúc khởi động; schedule vẫn parse JSON. Giữ phân biệt các endpoint đã có với gallery/selection/receive chưa triển khai. Chưa viết handler F9 ở lượt này.
+>
+> Kiểm đủ 15 preview, selection GS-1022 đúng và locked theo payment, snapshot GS-1020 = 10, GS-1022 = 30 và proposal tạo GS-1024 = 30. Chạy npm run check, npm test, diff-check cả working tree/index và kiểm không còn conflict marker hoặc unmerged entry. Khởi động mock riêng, chạy contract-check thường/strict trên các instance mới; chỉ dừng process bạn tạo. Nếu gate lỗi thì tìm và sửa đúng lỗi tích hợp; không commit khi check/test còn đỏ, không tự sửa checker hoặc logic đồng đội ngoài phạm vi để qua gate. Nếu có lỗi nền ngoài phạm vi thì báo bằng chứng và giữ checkpoint chưa commit.
+>
+> Khi kiểm đạt, stage danh sách file cụ thể (không git add .), ghi AI-LOG công việc tích hợp thực tế cùng quyền Git, nguồn SHA và kết quả, rồi hoàn tất merge commit với message tiếng Anh. Không bịa SHA của chính commit đó trong nội dung nó. Nếu main đã là ancestor và không cần merge, báo đúng trạng thái; chỉ commit sửa tích hợp thực sự cần thiết, không tạo merge giả. Cuối lượt báo merge SHA, file conflict/cách giải, kết quả kiểm, git status và phụ thuộc #29 còn chờ hay đã có. Dừng để tôi review trước checkpoint sửa contract F9 của brief trước; chưa push hoặc triển khai API/UI.
+
+### 2026-11-29 — Hằng — Integrate PR 29 without losing the uncommitted F9 handlers
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> #29 đã merge vào main ở 82535e5, sau commit giải conflict ce08757. Bạn tích hợp helper thật vào hang/customer-staff-mock, giữ toàn bộ handler/test F9 chưa commit. Tôi cho phép fetch, merge main bằng merge commit, stage đúng file và commit phần tích hợp sau khi check/test liên quan đạt; không push, đổi nhánh, stash/reset/rebase/amend hoặc chạy thêm agent. Đây là phần tiếp nối quyền tích hợp trước, không cấp quyền tự commit handler F9.
+>
+> Kiểm Git và diff trước. Vì đang có thay đổi tracked và file mới của F9, sao lưu nguyên byte từng file đang đổi cùng diff/manifest SHA-256 ra thư mục riêng ngoài repo trong ../PA-3/; không sao chép hoặc đụng client/dist/. Đọc lại và so hash để xác nhận bản sao đầy đủ. Nếu Git chặn merge vì file chồng lấn, chỉ được restore đúng các tracked file đã sao lưu/đối chiếu thành công, không dùng lệnh diện rộng hoặc xóa file mới. Giữ các file F9 mới ngoài index. Giải conflict main, giữ đủ lịch sử brief/AI-LOG và toàn bộ 15 preview/selection/snapshot/catalogue đã ghép. Không nhập code từ head PR cũ hoặc tự viết lại helper.
+>
+> Tách checkpoint tích hợp với code F9: trước commit merge, chỉ áp dụng sửa tương thích test cần thiết của nền. Trong remaining-selection.test.mjs của Vy, dùng ID thực do addPreview trả về thay giả định ảnh thêm mới luôn là 001/002, vì seed đã có 12 ảnh; giữ assertion nghiệp vụ. Báo rõ phần điều chỉnh fixture để tôi bàn giao Vy. Với test staff “a paid remaining without a saved choice…”, dựng tình huống phòng vệ trong RAM của mock riêng: payment đã trả nhưng store không có selection vẫn không cho bắt đầu chỉnh; không dùng photosChosen để vượt helper mới. Không mở HTTP control route hoặc sửa seed/handler production. Cho mỗi test Vy tự chuẩn bị selection nếu đang phụ thuộc ca trước. Cập nhật comment và AI-LOG tích hợp thực tế, có nguồn SHA.
+>
+> Nếu tạm restore phần F9, sau commit merge hãy khôi phục có chọn lọc toàn bộ thay đổi từ bản sao, gộp AI-LOG/comment thay vì ghi đè bản mới; so manifest/diff chứng minh không mất handler, route, test và hồ sơ. Phần F9 vẫn chưa commit. Không stage gộp handler vào commit merge. Nếu cách tách không an toàn hoặc test nền có lỗi ngoài tích hợp thì giữ bản sao và dừng báo, không tự xóa hay commit checkpoint test đỏ.
+>
+> Kiểm helper gọi hasSavedSelection, không thêm cờ photosChosen tạm. Khi F9 được khôi phục đầy đủ, cập nhật trạng thái #29 trong gallery.md, comment/test/README/AI-LOG đang nói “needs #29” hoặc còn chờ; giữ kết quả fail cũ như lịch sử có nhãn. Chạy check và test nền trước commit merge; sau khôi phục chạy npm run check, npm test toàn bộ và contract-check thường/strict trên mock riêng. Chứng minh đủ luồng lưu selection qua HTTP → trả remaining → khóa bản cuối → Nhận ảnh, cùng race và snapshot lỗi. Không sửa checker để che ca byte ảnh strict đã ghi giới hạn. Báo số test và FAIL thực tế, phân biệt với scratchpad. Cuối lượt đưa merge SHA, diff F9 còn lại, bằng chứng không mất file và lệnh stage tách mock/test/hồ sơ theo brief trước. Dừng để tôi review, chưa commit F9 hoặc push.
+
+### 2026-11-29 — Hằng — Check the snapshot before the receive request body
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Tôi review F9 sau merge 442a640 và còn một lỗi thứ tự validation. Trong mock/gallery.mjs, receive truyền lỗi body vào ownBooking, khiến body thừa field trả 400 trước bước tìm booking/chủ booking/snapshot. Với chủ booking GS-1020 thiếu editedPhotos và body { "unexpected": true }, hiện trả 400 VALIDATION_FAILED; gallery.md yêu cầu 500 INTERNAL sau các kiểm token/role/query/code/booking/owner, trước kiểm body. Sửa thứ tự trong handler theo contract, giữ validation body nhưng thực hiện sau kiểm snapshot; không chuyển lỗi body lên trước quyền hoặc booking lookup. Không sửa contract để khớp implementation.
+>
+> Thêm hồi quy HTTP cho receive với body thừa field và body JSON không phải object khi thiếu snapshot: 500, selection/savedAt/booking/hội thoại không đổi. Kèm kiểm không token, sai role/khác chủ và booking không tồn tại vẫn được xử lý trước body; booking có snapshot hợp lệ vẫn từ chối body sai bằng 400. Dùng fixture RAM và harness sẵn có, không sửa seed hoặc thêm route test. Chỉ sửa gallery.mjs, gallery.test.mjs và entry AI-LOG công việc thực tế của bạn; giữ toàn bộ F9 chưa commit. Chạy test gallery, npm run check, npm test và diff-check; báo bằng chứng trước/sau. Không Git mutation, push hoặc mở PR. Dừng để tôi review trước các commit F9 theo kế hoạch cũ.
