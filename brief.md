@@ -2735,3 +2735,11 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Kiểm trước/sau trên build với Chrome riêng --blink-settings=defaultFontSize=32 như Vy, xác nhận html computed 32px, viewport 360px, ghi clientWidth/scrollWidth và bounding box nút “+ Mới” so với vùng hiển thị thực. Rà thêm bằng profile font preference nếu cách này cho kết quả khác. Kiểm lại danh sách /chat ở chữ thường/200% và 360/768/1280, header list khi có đủ nút, thread /chat?conversationId=… và /yeu-cau bằng smoke hẹp. Không lấy 92 PASS cũ làm bằng chứng danh sách đã hết tràn; thêm ca hồi quy cụ thể vào script kiểm ngoài repo, không thêm test soi CSS. Kiểm Tab/Enter vào “+ Mới” vẫn đúng hành vi và không thiếu control khi xuống dòng. Chạy npm run check, diff-check và build scratch ngoài repo; không cần npm test/contract-check hoặc lặp toàn bộ 31 luồng Vy đã kiểm đạt. Dùng preview/mock riêng strictPort, không dừng process phiên khác.
 >
 > AI-LOG ghi công việc Claude thực tế, tool/model, review Vy trên bb0a16b, lỗi trước/sau và kiểm; giữ số 67/92 như lịch sử, ghi rõ lượt trước đã bỏ sót trạng thái danh sách này. Cập nhật bản nháp PR F3 ngoài repo với kết quả mới và chuẩn bị draft trả lời review cho tôi tự đăng, chưa tự gửi/resolve thread hoặc yêu cầu review. Để CSS/client và hồ sơ chưa commit cho tôi review, báo diff, URL preview và lệnh stage tách client → hồ sơ; chưa push hoặc merge #35.
+
+### 2026-11-29 — Vy — Review Hằng's F9 client PR 36
+
+Member: Nguyễn Nhật Vy. Tool: Codex (GPT-6; exact runtime model variant unavailable).
+
+> review #36 giúp hằng nhé
+
+Review the latest exact PR SHA against gallery.md and the author's review request: authorization, private preview bytes and lifetime, selection/save/reload and failed-save drafts, paid selection locks, receive transitions, stale answers across bookings and sign-ins, responsive layout and adaptive action bar. Run relevant gates and independent browser checks. Report findings directly to Hằng in the PR. This request authorizes review, not product edits or merge. Keep review records local; preserve the original dirty working tree and other tasks.
