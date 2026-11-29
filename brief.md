@@ -1094,3 +1094,18 @@ Follow-up order (2026-11-29, before acting):
 > Riêng PR #17, mình cho phép merge trước, chấp nhận các điểm cỡ chữ và chuông đang chờ xử lý. Đây là ngoại lệ do Vy quyết định, cần ghi trong AI-LOG; không ghi các điểm đó đã được sửa. Kiểm tra SHA mới nhất, các gate và CI; nếu không có lỗi chặn khác thì merge bằng merge commit. Báo merge SHA và link Issue.
 >
 > Về AI-LOG: hai dòng “None recorded…” / “No assistant errors…” trước đó áp dụng cho cả PR #29 và review PR #26, mỗi entry riêng. Entry review #17 phải ghi các lỗi script đã báo, không dùng “No assistant errors”. Thư mục wt26 đang khóa thì để nguyên.
+
+Second follow-up order (2026-11-29, before acting; the assistant is now Claude Sonnet 5.5):
+
+> Chốt entry review PR #17 như sau:
+>
+> - **Rejected:** Did not require all small text to be raised to 16 px or the Admin bell to be removed before merging. Vy explicitly accepted these outstanding items for PR #17; the bell is tracked in Issue #30, and the typography convention will be discussed separately.
+> - **Went wrong → caught by → told it:** The browser script produced false failures for three menu interactions and the native date-picker focus → caught by a second probe → corrected the verification and distinguished script faults from application faults. The review also counted 21 font-size rules instead of 20 and applied the body-text rule to every small-text element → caught after Vy requested a rubric comparison and recheck → corrected the count and scope in a PR comment.
+>
+> Bổ sung bằng commit mới, không sửa lịch sử. Làm tiếp lần lượt:
+>
+> 1. Push nhánh F11: Kiểm tra các commit chưa push, bảo đảm không có thay đổi ngoài ý muốn; chạy các gate rồi push vy/f11-superadmin. Báo SHA cuối và CI.
+> 2. Gỡ xung đột PR #29: Trên vy/remaining-saved-selection, merge origin/main mới nhất, không rebase. Giữ điều kiện hasSavedSelection(booking), các test hồi quy và đầy đủ entry tài liệu. Nếu xung đột logic chưa rõ thì báo trước, không tự chọn một phía. Chạy lại toàn bộ test, test payments, test remaining-selection, contract-check thường/strict và npm run check. Push, đợi CI trên SHA mới nhất rồi cập nhật branch/SHA trong Issue #24 và nhờ Hằng review lại. Chưa merge PR #29.
+> 3. Chưa đổi quy định typography hoặc thêm token. Câu §9.2 và các token mới hiện chỉ là đề xuất, chưa được mình chốt.
+>
+> Có một điểm cần sửa cách diễn đạt trong báo cáo: bảng ghi “AGENTS.md không vi phạm”, nhưng phía dưới lại phân loại tên khách 15 px là chữ nội dung cần 16 px. Hãy làm rõ trường hợp đó, không kết luận toàn bộ PR đều phù hợp quy định cỡ chữ. Việc merge đã dựa trên ngoại lệ, không phải xác nhận mọi điểm đều đạt.
