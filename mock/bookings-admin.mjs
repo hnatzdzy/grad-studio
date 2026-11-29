@@ -22,7 +22,10 @@ const fixtureDeadlines = new Map(
   data.studio.fixtureDeadlines.map((f) => [f.paymentId, startup + f.minutesAfterStartup * 60000]),
 );
 for (const payment of payments) {
-  if (fixtureDeadlines.has(payment.id)) payment.createdAt = vnParts(startup).iso;
+  if (fixtureDeadlines.has(payment.id)) {
+    payment.createdAt = vnParts(startup).iso;
+    payment.expiresAt = vnParts(fixtureDeadlines.get(payment.id)).iso;
+  }
 }
 const deadline = (payment) =>
   payment.expiresAt ? Date.parse(payment.expiresAt) : fixtureDeadlines.get(payment.id);
@@ -81,6 +84,7 @@ function bookingFromProposal(code, thread, assignments, createdBy) {
     shootType: pkg.shootType,
     packageId: offer.packageId,
     package: offer.package,
+    editedPhotos: offer.editedPhotos,
     price,
     deposit,
     remaining: price - deposit,
@@ -110,6 +114,7 @@ function scheduleJobs(booking) {
 
 function assignJobs(booking) {
   booking.jobs = Object.entries(booking.assignments).map(([type, assigneeId]) => ({
+    jobId: `job-${booking.code}-${type}`,
     bookingCode: booking.code,
     type,
     assigneeId,
@@ -120,7 +125,7 @@ function assignJobs(booking) {
   scheduleJobs(booking);
 }
 
-function addReminder(booking) {
+function addReminder(booking, historical) {
   const first = booking.items[0];
   const start = Date.parse(first.start);
   const { date, time } = vnParts(start);
@@ -129,9 +134,9 @@ function addReminder(booking) {
     customerId: booking.customerId,
     bookingCode: booking.code,
     milestone: `${first.label} ${time} ngày ${date}`,
-    sendAt: vnParts(start - data.settings.reminderLeadHours * 3600000).iso,
+    sendAt: historical?.sendAt ?? vnParts(start - data.settings.reminderLeadHours * 3600000).iso,
     channels: ['email', 'account'],
-    emailStatus: 'Chưa gửi',
+    emailStatus: historical?.emailStatus ?? 'Chưa gửi',
   });
 }
 
@@ -152,12 +157,13 @@ export function confirmBooking(booking) {
 data.bookings.bookings = data.bookings.bookings.map((seed) => {
   const thread = data.conversations.find((c) => c.conversationId === seed.conversationId);
   const booking = bookingFromProposal(seed.code, thread, seed.assignments, seed.createdBy);
+  booking.editedPhotos = seed.editedPhotos;
   booking.photosChosen = seed.photosChosen;
   if (seed.status === BOOKED) {
-    confirmBooking(booking);
-    if (data.studio.completedJobs.includes(seed.code)) {
-      for (const job of booking.jobs) job.status = 'Hoàn thành';
-    }
+    booking.status = BOOKED;
+    assignJobs(booking);
+    for (const job of booking.jobs) job.status = seed.jobStatuses?.[job.type] ?? job.status;
+    addReminder(booking, seed.reminder);
   }
   return booking;
 });
@@ -206,6 +212,8 @@ function create({ body, user }) {
   if (thread.status !== 'Đã chốt lịch' || offer?.status !== 'accepted') {
     return apiError(409, 'NOT_AGREED', 'Khách chưa đồng ý giờ đề xuất.');
   }
+  if (!Number.isSafeInteger(offer.editedPhotos) || offer.editedPhotos <= 0)
+    return apiError(500, 'INTERNAL', 'Có lỗi xảy ra, vui lòng thử lại.');
   const conflict = checkSchedule(offer.items);
   if (conflict) return conflict;
   const booking = bookingFromProposal(

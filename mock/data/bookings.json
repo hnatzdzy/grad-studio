@@ -2,6 +2,7 @@
   "bookings": [
     {
       "code": "GS-1021",
+      "editedPhotos": 30,
       "conversationId": "conv-studio-1021",
       "status": "Chờ cọc 30%",
       "createdBy": "u-thao",
@@ -14,6 +15,7 @@
     },
     {
       "code": "GS-1022",
+      "editedPhotos": 30,
       "conversationId": "conv-studio-1022",
       "status": "Đã đặt lịch",
       "createdBy": "u-thao",
@@ -22,10 +24,16 @@
         "shoot": "u-tuan",
         "edit": "u-tuan"
       },
-      "photosChosen": true
+      "photosChosen": true,
+      "jobStatuses": {
+        "makeup": "Hoàn thành",
+        "shoot": "Hoàn thành",
+        "edit": "Hoàn thành"
+      }
     },
     {
       "code": "GS-1023",
+      "editedPhotos": 30,
       "conversationId": "conv-studio-1023",
       "status": "Chờ cọc 30%",
       "createdBy": "u-thao",
@@ -35,6 +43,28 @@
         "edit": "u-tuan"
       },
       "photosChosen": false
+    },
+    {
+      "code": "GS-1020",
+      "editedPhotos": 10,
+      "conversationId": "conv-linh-1020",
+      "status": "Đã đặt lịch",
+      "createdBy": "u-thao",
+      "assignments": {
+        "makeup": "u-mai",
+        "shoot": "u-tuan",
+        "edit": "u-tuan"
+      },
+      "photosChosen": false,
+      "jobStatuses": {
+        "makeup": "Hoàn thành",
+        "shoot": "Hoàn thành",
+        "edit": "Chưa bắt đầu"
+      },
+      "reminder": {
+        "sendAt": "2026-10-16T08:30:00+07:00",
+        "emailStatus": "Đã gửi"
+      }
     }
   ]
 }
