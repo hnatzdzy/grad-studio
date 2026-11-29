@@ -57,6 +57,8 @@
 
 .identity-email {
   color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 /* The accounts: cards on a phone, a table from 48rem. */
@@ -98,6 +100,8 @@
 
 .account-card dt {
   color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 .account-card dd {
@@ -118,6 +122,8 @@
   padding: var(--space-3) var(--space-4);
   background: var(--sand);
   color: var(--brand-dark);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -212,7 +218,8 @@
   margin-bottom: var(--space-4);
   color: var(--brand-dark);
   font-family: var(--font-body);
-  font-size: var(--text-base);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
