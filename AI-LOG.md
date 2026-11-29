@@ -1216,6 +1216,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** run by the assistant: `npm run check` passed; `npm test` 45 of 45. Only three lines of two documents changed; no code. CI on `main` after the merge of #32: run 46232983822 on 5f1fd6b succeeded.
 - **Not checked yet:** no member other than Vy has reviewed this pull request; CI has not run on this branch yet.
 
+### 2026-11-29 — Vy — PO decisions 32 and 33 (Đạt Bùi: no make-up, reason of the 09:00 clash)
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "à cập nhật lại file PO theo quy định mình đã trả lời trên bài …" with the link of the question and the link of the answer, and "mình đăng bản mà bạn chỉnh á" (brief.md § PA#3 task prompts, 2026-11-29, commit 543a3b4, committed before the file was changed).
+- **Changed:** `docs/team/PO-DECISIONS.md` · commit after 543a3b4: two rows, 32 and 33, dated 29/11/2026, asked by Đạt Bùi, answered by Vy, with the two links Vy gave. Row 32 (G7, G8) adds to row 29: a booking whose package has no make-up and to which the customer added none gets only the shoot and the edit jobs when it becomes `Đã đặt lịch`; no make-up assignment or clash check; the reminder is counted from the earliest real milestone (row 5), here the shoot. Row 33 (G5, G6, G7): the reason of the 09:00 clash does not have to be repeated in words on the customer's appointment ticket; it must be said in words at the check and advice step with another time; after the customer agrees, Lịch của tôi shows the agreed schedule (make-up 13:00–14:00, shoot 14:00–16:00) with the status, package, price, 30 % deposit and the remainder; a group may strike out the 09:00 slot on the timeline as in screen 3 of the brief, which is not required; the advice history stays in the conversation. The text of the rows follows the answer that the assistant wrote for Vy; Vy said they posted that version. The assistant cannot open the Facebook group, so it did not compare the rows with the post. Row 32 changes a rule that the contract and the mock of this group still apply the other way (`bookings-admin.md` requires the three assignments and the mock always creates three jobs): that change is not made here and is planned before the build of 1/12. `brief.md` · commit 543a3b4.
+- **Rejected:** pending, Vy to decide.
+- **Went wrong → caught by → told it:** pending, Vy to decide. The assistant first said the new decision would be row 30 → caught when it read the table, which already has rows 30 and 31 → the rows are 32 and 33, and Vy was told the correction in the same conversation.
+- **Checks:** run by the assistant: `npm run check` passed (Prettier on the changed files); the table has 33 rows and the reference "dòng 5" matches the reminder rule of row 30; no code changed. CI has not run on this branch yet.
+- **Not checked yet:** the rows were not compared with the posted answer; no member other than Vy has reviewed this pull request.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
