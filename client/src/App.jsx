@@ -12,6 +12,8 @@ import PackageDetailPage from './pages/public/PackageDetailPage.jsx';
 import LoginPage from './pages/public/LoginPage.jsx';
 import ChatPage from './pages/customer/ChatPage.jsx';
 import BookingRequestPage from './pages/customer/BookingRequestPage.jsx';
+import ChoosePhotosPage from './pages/customer/ChoosePhotosPage.jsx';
+import ReceivePhotosPage from './pages/customer/ReceivePhotosPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -20,8 +22,9 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
         <Routes>
-          {/* F1 catalogue pages and the F3 customer chat and booking request: the
-              prototype's header and footer (PublicLayout). /chat and /yeu-cau are for a
+          {/* F1 catalogue pages, the F3 customer chat and booking request, and the F9
+              photo choice and delivery of one booking: the prototype's header and footer
+              (PublicLayout). /chat, /yeu-cau, /chon-anh/:code and /nhan-anh/:code are for a
               customer; the .cu wrapper also frames the guard's own screens. */}
           <Route element={<PublicLayout />}>
             <Route index element={<PublicHome />} />
@@ -43,6 +46,26 @@ export default function App() {
                 <div className="cu">
                   <RequireRole roles={['customer']}>
                     <BookingRequestPage />
+                  </RequireRole>
+                </div>
+              }
+            />
+            <Route
+              path="chon-anh/:code"
+              element={
+                <div className="cu">
+                  <RequireRole roles={['customer']}>
+                    <ChoosePhotosPage />
+                  </RequireRole>
+                </div>
+              }
+            />
+            <Route
+              path="nhan-anh/:code"
+              element={
+                <div className="cu">
+                  <RequireRole roles={['customer']}>
+                    <ReceivePhotosPage />
                   </RequireRole>
                 </div>
               }

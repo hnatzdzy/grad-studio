@@ -18,10 +18,10 @@ import '../customer.css';
 import './gallery.css';
 
 // K11 Chọn ảnh cần chỉnh, after ChoosePhotosPage.tsx of the full prototype export. A view
-// only: a page container (not built yet) loads GET /api/bookings/{code}/gallery, keeps the
-// draft, fetches the preview bytes with the Bearer header and passes them in as object
-// URLs, and calls PUT …/selection and POST /api/payments. This file sends no request,
-// stores nothing and never decides that a save or a payment succeeded.
+// only: its container, pages/customer/ChoosePhotosPage.jsx, loads
+// GET /api/bookings/{code}/gallery, keeps the draft, fetches the preview bytes with the
+// Bearer header and passes them in as object URLs, and calls PUT …/selection. This file
+// sends no request, stores nothing and never decides that a save or a payment succeeded.
 //
 // Props:
 // - status, error, onRetry: the gallery load, as useApi() gives them (for <AsyncView>).
@@ -29,7 +29,10 @@ import './gallery.css';
 // - draft: the photo IDs the customer has ticked; onDraftChange(nextIds).
 // - save: { status: 'idle' | 'saving' | 'error', error, sentIds }; onSave(). The draft
 //   cannot change while saving, so the answer never wipes a newer draft.
-// - pay: { status: 'idle' | 'starting' | 'error', error }; onPayRemaining().
+// - pay: { status: 'idle' | 'starting' | 'error', error }; onPayRemaining(). Without
+//   onPayRemaining (no test gateway route in the app yet) the button stays disabled and
+//   says so.
+// - notice: a sentence from the container about the draft after a reload, or nothing.
 // - images: { [photoId]: { status, src } }; onNeedPhoto(id), onRetryPhoto(id). A ready
 //   src that fails to load or decode is shown as that photo's error with Thử lại, which
 //   calls onRetryPhoto(id); the view never fetches or retries by itself.
@@ -60,6 +63,7 @@ export default function ChoosePhotosView({
   images,
   onNeedPhoto,
   onRetryPhoto,
+  notice,
   backLink,
   progressLink,
 }) {
@@ -75,6 +79,11 @@ export default function ChoosePhotosView({
   // goes to the sentence that replaces the list.
   const noneRef = useRef(null);
   const focusNone = useRef(false);
+  // Unticking a photo under Đã chọn in the grid removes its tile, and the checkbox that had
+  // focus with it; focus then goes to the checkbox of the photo that took its place (or
+  // the one before it, for the last tile).
+  const gridRef = useRef(null);
+  const focusAfter = useRef(null);
 
   const ready = status === 'ready' && gallery;
   const previews = useMemo(() => (ready ? (gallery.previews ?? []) : []), [ready, gallery]);
@@ -115,6 +124,11 @@ export default function ChoosePhotosView({
       setOverLimit(false);
       const rest = ids.filter((x) => x !== id);
       if (filter === 'chosen' && rest.length === 0) focusNone.current = true;
+      else if (filter === 'chosen' && view === 'grid') {
+        const at = shown.findIndex((p) => p.photoId === id);
+        const next = shown[at + 1] ?? shown[at - 1];
+        if (next) focusAfter.current = next.photoId;
+      }
       onDraftChange(rest);
       return;
     }
@@ -163,6 +177,14 @@ export default function ChoosePhotosView({
   const shown = filter === 'chosen' ? previews.filter((p) => chosen.has(p.photoId)) : previews;
   const noneShown = ready && previews.length > 0 && shown.length === 0;
 
+  // After the render without the unticked tile (no dependency list: it checks every render).
+  useEffect(() => {
+    const id = focusAfter.current;
+    if (!id) return;
+    focusAfter.current = null;
+    gridRef.current?.querySelector(`input[data-photo-id="${CSS.escape(id)}"]`)?.focus();
+  });
+
   useEffect(() => {
     if (!noneShown || !focusNone.current) return;
     focusNone.current = false;
@@ -198,7 +220,8 @@ export default function ChoosePhotosView({
   if (!gallery?.canPayRemaining) payWhy = gallery?.payRemainingNotice ?? 'Chưa thể thanh toán 70%.';
   else if (dirty) payWhy = 'Lưu lựa chọn trước khi thanh toán 70%.';
   else if (saving) payWhy = 'Đang lưu lựa chọn…';
-  else if (!onPayRemaining) payWhy = 'Thanh toán chưa sẵn sàng.';
+  else if (!onPayRemaining)
+    payWhy = 'Trang thanh toán thử chưa có trên bản này, chưa thanh toán 70% được.';
   else if (starting) payWhy = 'Đang mở trang thanh toán thử…';
   const canPay = payWhy === null;
   const paid = Boolean(gallery?.selection?.locked);
@@ -244,6 +267,11 @@ export default function ChoosePhotosView({
             ))}
           </ul>
         </div>
+      )}
+      {notice && (
+        <p className="cu-g-alert" role="status">
+          {notice}
+        </p>
       )}
       {pay?.status === 'error' && pay.error && (
         <p className="cu-g-alert" role="alert">
@@ -296,7 +324,7 @@ export default function ChoosePhotosView({
     const left = limit === null ? null : limit - count;
     body = (
       <div className="cu-g-layout">
-        <div className="cu-g-main">
+        <div className="cu-g-main" ref={gridRef}>
           {blocked && (
             <p id={ID.lock} className={`${paid ? 'cu-g-paid' : 'cu-callout'} cu-g-lock`}>
               {blocked}

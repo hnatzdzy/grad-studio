@@ -8,8 +8,8 @@ import '../customer.css';
 import './gallery.css';
 
 // K12 Nhận ảnh, after ReceivePhotosPage.tsx of the full prototype export. A view only:
-// the page container (not built yet) loads GET /api/bookings/{code}/gallery and calls
-// POST …/receive; this file shows the gallery's fields and calls back. Opening the final
+// its container, pages/customer/ReceivePhotosPage.jsx, loads
+// GET /api/bookings/{code}/gallery and calls POST …/receive; this file shows the gallery's fields and calls back. Opening the final
 // link is a plain link; confirming is onReceive(), and the status shown changes only when
 // the container passes the server's answer. The prototype's edited-photo count, due date,
 // percentage and rating form are not here: the contract has none of them.

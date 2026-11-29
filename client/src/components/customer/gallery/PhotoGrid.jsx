@@ -38,6 +38,7 @@ export default function PhotoGrid({
               <input
                 type="checkbox"
                 className="cu-g-check"
+                data-photo-id={id}
                 checked={on}
                 disabled={disabled}
                 aria-invalid={fieldError ? 'true' : undefined}
