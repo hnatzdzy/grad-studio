@@ -224,14 +224,14 @@ POST /api/admin/conversations/conv-offer-accepted/proposals HTTP/1.1
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{"packageId":"pkg-tot-nghiep-premium","items":[{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-26T06:00:00+07:00","end":"2026-10-26T08:00:00+07:00"}]}
+{"packageId":"pkg-tot-nghiep-premium","items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-26T05:00:00+07:00","end":"2026-10-26T06:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-26T06:00:00+07:00","end":"2026-10-26T08:00:00+07:00"}]}
 ```
 
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{ "error": { "code": "INVALID_STATUS", "message": "Lịch 06:00–08:00 ngày 26/10/2026 nằm ngoài giờ mở cửa 08:00–20:00." } }
+{ "error": { "code": "INVALID_STATUS", "message": "Lịch 05:00–06:00 ngày 26/10/2026 nằm ngoài giờ mở cửa 08:00–20:00." } }
 ```
 
 ```http
