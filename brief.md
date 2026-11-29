@@ -1235,3 +1235,13 @@ Tool: Claude Code (Claude Sonnet 5.5)
 
 > oke merge rồi cập nhật AGENTS.md và FRONTEND.md trên main
 > k cần ghi chú gì thêm cho Hằng âu
+
+### 2026-11-29 — Vy — PO decisions 32 and 33 (Đạt Bùi: no make-up, reason of the 09:00 clash)
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> à cập nhật lại file PO theo quy định mình đã trả lời trên bài
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28887378394294291: link câu hỏi
+> https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28887378394294291&reply_comment_id=28887730134259117: link câu trả lời
+
+> mình đăng bản mà bạn chỉnh á
