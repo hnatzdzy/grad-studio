@@ -1,14 +1,18 @@
 import { Link } from 'react-router';
+import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../AsyncView.jsx';
+import { offersCustomerChat } from '../customer/customerAccess.js';
 import MaskHeading from './MaskHeading.jsx';
 import Reveal from './Reveal.jsx';
 import { initials } from './format.js';
 
 // Reviews of GET /api/catalogue as quote cards, then the dark call-to-action band
 // (export: Testimonials). A review shows its author's name and initials, never a photo.
-// The band's link goes to the packages, since F1 has no chat route.
+// The band's link goes to the customer chat (/chat, F3) for a visitor or a customer, as in
+// the export; another signed-in role keeps the link to the packages.
 export default function Testimonials({ state, serviceNames }) {
   const reviews = state.data?.reviews ?? [];
+  const chat = offersCustomerChat(useAuth());
   return (
     <>
       <section id="danh-gia" className="f1-reviews" aria-labelledby="f1-reviews-title">
@@ -81,9 +85,15 @@ export default function Testimonials({ state, serviceNames }) {
               Chọn gói phù hợp để GradStudio tư vấn và xếp lịch đẹp cho mùa tốt nghiệp này.
             </p>
             <div className="f1-band-actions">
-              <Link to="/goi" className="f1-button">
-                Xem gói chụp
-              </Link>
+              {chat ? (
+                <Link to="/chat" className="f1-button">
+                  Chat với studio
+                </Link>
+              ) : (
+                <Link to="/goi" className="f1-button">
+                  Xem gói chụp
+                </Link>
+              )}
             </div>
           </Reveal>
         </div>

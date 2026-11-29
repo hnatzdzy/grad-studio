@@ -10,19 +10,25 @@ import Logo from './Logo.jsx';
 // - On / the header floats over the hero: transparent at the top, cream once the page
 //   has scrolled more than 40 px (the export's threshold). On /goi and /goi/:id it sticks
 //   to the top on cream.
-// - Under 48rem the links move into a drawer: a modal <dialog> (focus stays inside,
+// - Under 80rem the links move into a drawer: a modal <dialog> (focus stays inside,
 //   Escape and Đóng menu close it, focus goes back to the menu button), closed again on
-//   every navigation.
-// Only what exists is linked. The export's Đăng ký, Tin nhắn, Lịch chụp của tôi and
-// Thông báo have no route yet, so they are left out; a signed-in user gets the home of
-// their role (Trang của tôi for a customer) instead.
+//   every navigation. The export keeps its menu button below 1024 px; 80rem is the app's
+//   breakpoint that matches it at 360, 768 and 1280.
+// Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3) as in the
+// export; the export's Đăng ký, Lịch chụp của tôi and the Thông báo bell have no route yet
+// (F2, F7), so they are left out, and a signed-in user gets the home of their role (Trang
+// của tôi for a customer) instead, under that name.
 const SCROLL_THRESHOLD = 40;
-const DESKTOP = '(min-width: 48rem)';
+const DESKTOP = '(min-width: 80rem)';
 
 const NAV = [
   { to: '/', label: 'Dịch vụ', end: true },
   { to: '/goi', label: 'Gói chụp', end: false },
 ];
+
+// F3: the customer's chat. Only a customer sees it; the guard of /chat would show any
+// other role "no access".
+const CHAT = { to: '/chat', label: 'Tin nhắn', end: false };
 
 const firstLetter = (name) => (name.trim().split(/\s+/).pop() ?? '').charAt(0).toUpperCase();
 const shortName = (name) => name.trim().split(/\s+/).pop() ?? name;
@@ -60,7 +66,11 @@ export default function PublicHeader() {
   // From K2 and K3, signing in comes back to the same page (LoginPage reads ?next=).
   const loginTo = home ? '/dang-nhap' : `/dang-nhap?next=${encodeURIComponent(pathname + search)}`;
   const links = signedIn
-    ? [...NAV, { to: ROLE_HOME[user.role], label: ROLE_HOME_LABEL[user.role], end: true }]
+    ? [
+        ...NAV,
+        ...(user.role === 'customer' ? [CHAT] : []),
+        { to: ROLE_HOME[user.role], label: ROLE_HOME_LABEL[user.role], end: true },
+      ]
     : NAV;
 
   useEffect(() => {

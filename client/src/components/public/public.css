@@ -235,22 +235,6 @@
   white-space: nowrap;
 }
 
-/* In the header row from 48rem to 80rem, with 16 px text, the three links, the name and
-   Đăng xuất do not fit on one line: the chip shows the avatar only and its name is kept for
-   screen readers (and the title). From 80rem the name is shown, as in the prototype. The
-   drawer's chip always shows it. */
-.pub-account .pub-user {
-  padding-right: 0;
-}
-
-.pub-account .pub-user-name {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  clip-path: inset(50%);
-}
-
 .pub-user:hover {
   background: var(--sand);
 }
@@ -303,7 +287,7 @@
   background: rgb(250 246 240 / 0.15);
 }
 
-/* Drawer (under 48rem): a modal dialog on the right. */
+/* Drawer (under 80rem): a modal dialog on the right. */
 
 .pub-drawer {
   position: fixed;
@@ -540,7 +524,8 @@
   margin: 0;
 }
 
-/* 768 px and wider: the links leave the drawer. */
+/* 768 px and wider: wider gutters and two footer columns. The links stay in the drawer
+   until 80rem, as the export keeps its menu button below 1024 px. */
 
 @media (min-width: 48rem) {
   .pub-header.is-page .pub-header-inner {
@@ -549,15 +534,6 @@
 
   .pub-header.is-home .pub-header-inner {
     padding-inline: var(--space-8);
-  }
-
-  .pub-nav,
-  .pub-account {
-    display: flex;
-  }
-
-  .pub-menu-button {
-    display: none;
   }
 
   .pub-footer-grid {
@@ -570,19 +546,16 @@
   }
 }
 
-/* 1280 px and wider: the four footer columns. */
+/* 1280 px and wider: the links and the account leave the drawer; four footer columns. */
 
 @media (min-width: 80rem) {
-  .pub-account .pub-user {
-    padding-right: var(--space-3);
+  .pub-nav,
+  .pub-account {
+    display: flex;
   }
 
-  .pub-account .pub-user-name {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    clip-path: none;
+  .pub-menu-button {
+    display: none;
   }
 
   .pub-footer-grid {

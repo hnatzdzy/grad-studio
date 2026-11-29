@@ -10,6 +10,8 @@ import PublicHome from './pages/public/PublicHome.jsx';
 import PackagesPage from './pages/public/PackagesPage.jsx';
 import PackageDetailPage from './pages/public/PackageDetailPage.jsx';
 import LoginPage from './pages/public/LoginPage.jsx';
+import ChatPage from './pages/customer/ChatPage.jsx';
+import BookingRequestPage from './pages/customer/BookingRequestPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -18,11 +20,33 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
         <Routes>
-          {/* F1 catalogue pages: the prototype's header and footer (PublicLayout). */}
+          {/* F1 catalogue pages and the F3 customer chat and booking request: the
+              prototype's header and footer (PublicLayout). /chat and /yeu-cau are for a
+              customer; the .cu wrapper also frames the guard's own screens. */}
           <Route element={<PublicLayout />}>
             <Route index element={<PublicHome />} />
             <Route path="goi" element={<PackagesPage />} />
             <Route path="goi/:packageId" element={<PackageDetailPage />} />
+            <Route
+              path="chat"
+              element={
+                <div className="cu">
+                  <RequireRole roles={['customer']}>
+                    <ChatPage />
+                  </RequireRole>
+                </div>
+              }
+            />
+            <Route
+              path="yeu-cau"
+              element={
+                <div className="cu">
+                  <RequireRole roles={['customer']}>
+                    <BookingRequestPage />
+                  </RequireRole>
+                </div>
+              }
+            />
           </Route>
           <Route element={<Layout />}>
             <Route path="dang-nhap" element={<LoginPage />} />
