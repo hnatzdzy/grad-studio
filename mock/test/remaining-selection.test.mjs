@@ -11,9 +11,10 @@ import * as store from '../previews.mjs';
 
 // payment-rules.mjs: the remaining 70% needs a saved photo choice in the store of previews.mjs,
 // not the seed flag `photosChosen`. GS-1020 (Linh) is `Đã đặt lịch` with the deposit pay-9005
-// paid, no remaining payment and the shoot `Hoàn thành`, so only the choice is missing. There is
-// no API to save a choice yet (gallery.md is not in docs/api/), so the tests save it with the
-// store's internal saveSelection, as a gallery handler would after its own checks.
+// paid, no remaining payment and the shoot `Hoàn thành`, so only the choice is missing. The tests
+// save it with the store's internal saveSelection, as a gallery handler does after its own
+// checks. GS-1020 already has 12 seeded previews, so a preview added here takes the next number;
+// the tests use the IDs addPreview returns, and each test saves the choice it relies on.
 
 const href = (file) => new URL(file, import.meta.url).href;
 const bookingOf = (code) => data.bookings.bookings.find((b) => b.code === code);
@@ -39,8 +40,18 @@ test('the rule reads the saved choice, not the photosChosen flag', () => {
 
     booking.photosChosen = false;
     const bytes = fs.readFileSync(SEED_PHOTO);
+    const before = store.previewsOf('GS-1020').map((p) => p.photoId);
+    const next = before.length + 1;
     const ids = [1, 2].map(() => store.addPreview('GS-1020', bytes, 'image/jpeg').photoId);
-    assert.deepEqual(ids, ['ph-GS-1020-001', 'ph-GS-1020-002']);
+    assert.deepEqual(
+      ids,
+      [next, next + 1].map((n) => `ph-GS-1020-${String(n).padStart(3, '0')}`),
+      'the next numbers after the previews already there',
+    );
+    for (const id of ids) {
+      assert.ok(!before.includes(id), id);
+      assert.equal(store.findPreview(id).bookingCode, 'GS-1020', id);
+    }
     assert.ok(ids.length <= booking.editedPhotos);
     const saved = store.saveSelection(booking, ids);
     assert.deepEqual(saved.photoIds, ids);
@@ -58,9 +69,17 @@ test('a saved choice does not replace the other conditions', () => {
   assert.equal(store.hasSavedSelection(paidOff), true);
   assert.equal(readyForRemaining(paidOff), false, 'remaining already paid');
 
-  // GS-1020 got its choice in the test above (tests in one file run in order).
+  // GS-1020 gets a choice of its own seeded previews here, so this test does not rely on the
+  // one above.
   const booking = bookingOf('GS-1020');
+  const own = store
+    .previewsOf('GS-1020')
+    .slice(0, 2)
+    .map((p) => p.photoId);
+  assert.equal(own.length, 2);
+  store.saveSelection(booking, own);
   assert.equal(store.hasSavedSelection(booking), true);
+  assertOtherConditionsMet(booking);
   const shoot = booking.jobs.find((job) => job.type === 'shoot');
   const { status } = booking;
   const shootStatus = shoot.status;

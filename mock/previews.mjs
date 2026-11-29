@@ -1,9 +1,10 @@
-// The one in-memory store of preview photos and of each booking's saved photo choice. Nothing
-// in this mock serves it over HTTP yet: the staff upload and the gallery handlers that will use
-// it wait for their contracts (staff-jobs.md and gallery.md, not yet in docs/api/). It starts
+// The one in-memory store of preview photos and of each booking's saved photo choice, shared by
+// staff-jobs.md (upload, the shoot and edit job details) and gallery.md (gallery.mjs: the gallery,
+// the selection and Nhận ảnh; staff-jobs.mjs: GET /api/previews/{photoId}). It starts
 // from data/previews.json and the bytes in data/previews/; a restart goes back to that seed.
-// server.mjs does not import it yet, so the seed is read and checked only when a module imports
-// this one. Imports only schedule.mjs and bookings-admin.mjs, so payment-rules.mjs can import it.
+// schedule.mjs parses the JSON; server.mjs imports this module (directly and through
+// staff-jobs.mjs), so the seed is checked and the bytes are loaded when the mock starts.
+// Imports only schedule.mjs and bookings-admin.mjs, so payment-rules.mjs can import it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

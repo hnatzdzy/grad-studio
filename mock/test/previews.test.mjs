@@ -7,9 +7,9 @@ import test from 'node:test';
 import { data } from '../schedule.mjs';
 import * as store from '../previews.mjs';
 
-// mock/previews.mjs: the in-memory store of previews and saved photo choices. It has no HTTP
-// route yet, so these tests call the module directly. Anything that changes the store runs in
-// a process of its own, so each test starts from the seed.
+// mock/previews.mjs: the in-memory store of previews and saved photo choices. These tests call
+// the module directly; its HTTP routes are tested in staff-jobs.test.mjs. Anything that changes
+// the store runs in a process of its own, so each test starts from the seed.
 
 const href = (file) => new URL(file, import.meta.url).href;
 const bookingOf = (code) => data.bookings.bookings.find((b) => b.code === code);
@@ -95,6 +95,24 @@ test('GS-1022 has its seeded choice, locked by its paid remaining payment', () =
       uploadedAt: '2026-10-22T16:30:00+07:00',
     },
   ]);
+});
+
+test('the seed holds the 12 GS-1020 previews without a choice and the 3 GS-1022 previews', () => {
+  const ids = (code) => store.previewsOf(code).map((p) => p.photoId);
+  const range = (code, n) =>
+    Array.from({ length: n }, (_, i) => `ph-${code}-${String(i + 1).padStart(3, '0')}`);
+  assert.deepEqual(ids('GS-1020'), range('GS-1020', 12));
+  assert.deepEqual(ids('GS-1022'), range('GS-1022', 3));
+  assert.equal(data.previews.previews.length, 15);
+  for (const id of [...range('GS-1020', 12), ...range('GS-1022', 3)]) {
+    const preview = store.findPreview(id);
+    assert.equal(preview.type, 'image/jpeg', id);
+    assert.ok(preview.bytes.equals(seedFile(id)), `${id} holds the bytes of its own file`);
+  }
+  assert.equal(store.previewsOf('GS-1020')[0].uploadedAt, '2026-10-17T15:00:00+07:00');
+  const gs1020 = bookingOf('GS-1020');
+  assert.equal(store.hasSavedSelection(gs1020), false);
+  assert.deepEqual(store.selectionOf(gs1020), { photoIds: [], savedAt: null, locked: false });
 });
 
 test('a booking without a saved choice is not chosen, even when photosChosen is true', () => {
@@ -215,7 +233,9 @@ test('payment-rules.mjs can import the store in either order without a cycle', a
 });
 
 // Each case changes the parsed seed (and, for the bytes, what fs reads) before the store loads.
-const firstPhoto = 'data.previews.previews[0]';
+// The seed lists the 12 GS-1020 previews before the three of GS-1022, so a case finds its entry
+// by ID; a pushed copy lands at index 15.
+const firstPhoto = "data.previews.previews.find((p) => p.photoId === 'ph-GS-1022-001')";
 const selection = 'data.previews.selections[0]';
 const fakeBytes = (name, bytes) =>
   [
@@ -234,7 +254,7 @@ const badSeeds = [
   [
     'a photo listed twice',
     `data.previews.previews.push({ ...${firstPhoto} });`,
-    /previews\[3\]: ph-GS-1022-001 is listed twice/,
+    /previews\[15\]: ph-GS-1022-001 is listed twice/,
   ],
   [
     'a photo ID of another booking',

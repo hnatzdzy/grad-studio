@@ -1,25 +1,166 @@
 {
+  "services": [
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "name": "Kỷ yếu lớp",
+      "description": "Một người đại diện đặt lịch và quản lý booking cho cả lớp.",
+      "cover": {
+        "url": "/catalogue/khuon-vien-truong.jpg",
+        "alt": "Sân cỏ rộng của một trường đại học cổ, có tháp đồng hồ dưới trời xanh"
+      }
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "name": "Tốt nghiệp",
+      "description": "Chụp tốt nghiệp cá nhân, có trang điểm và thuê áo cử nhân.",
+      "cover": {
+        "url": "/catalogue/mu-tot-nghiep.jpg",
+        "alt": "Mũ tốt nghiệp màu đen có tua, đặt trên nền trắng"
+      }
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "name": "Chân dung",
+      "description": "Buổi chụp ngắn cho ảnh hồ sơ xin việc hoặc ảnh cá nhân.",
+      "cover": {
+        "url": "/catalogue/may-anh.jpg",
+        "alt": "Máy ảnh nhỏ màu đen có dây đeo, đặt trên nền tối"
+      }
+    }
+  ],
   "packages": [
     {
       "packageId": "pkg-tot-nghiep-premium",
       "name": "Gói Tốt nghiệp Premium",
       "shootType": "Tốt nghiệp cá nhân",
       "price": 1800000,
-      "editedPhotos": 30
+      "serviceId": "svc-tot-nghiep",
+      "pricing": "fixed",
+      "headcountLimits": null,
+      "durationMinutes": 120,
+      "editedPhotos": 30,
+      "cover": {
+        "url": "/catalogue/mu-tot-nghiep.jpg",
+        "alt": "Mũ tốt nghiệp màu đen có tua, đặt trên nền trắng"
+      },
+      "description": "Buổi chụp tốt nghiệp cá nhân 2 giờ tại studio, có trang điểm trước giờ chụp. Sau buổi chụp, bạn chọn 30 ảnh cần chỉnh ngay trong tài khoản.",
+      "highlights": [
+        "Có trang điểm trước buổi chụp",
+        "2 giờ chụp tại studio",
+        "30 ảnh chỉnh, bạn tự chọn trong tài khoản"
+      ],
+      "extras": ["Trang điểm", "Thuê áo cử nhân"],
+      "samples": [
+        {
+          "url": "/catalogue/studio.jpg",
+          "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
+        },
+        {
+          "url": "/catalogue/mu-tot-nghiep.jpg",
+          "alt": "Mũ tốt nghiệp màu đen có tua, đặt trên nền trắng"
+        },
+        {
+          "url": "/catalogue/bo-hoa.jpg",
+          "alt": "Bó hoa hồng nhạt và trắng được cầm trên tay"
+        }
+      ]
     },
     {
       "packageId": "pkg-chan-dung-cv",
-      "name": "Chân dung CV",
+      "name": "Gói Chân dung CV",
       "shootType": "Chân dung CV",
       "price": 690000,
+      "serviceId": "svc-chan-dung",
+      "pricing": "fixed",
+      "headcountLimits": null,
       "durationMinutes": 60,
-      "editedPhotos": 10
+      "editedPhotos": 10,
+      "cover": {
+        "url": "/catalogue/may-anh.jpg",
+        "alt": "Máy ảnh nhỏ màu đen có dây đeo, đặt trên nền tối"
+      },
+      "description": "Buổi chụp chân dung 1 giờ với phông nền trơn, phù hợp làm ảnh hồ sơ xin việc.",
+      "highlights": ["Phông nền trơn", "Hướng dẫn tạo dáng trước khi chụp", "10 ảnh chỉnh"],
+      "extras": ["Trang điểm"],
+      "samples": [
+        {
+          "url": "/catalogue/may-anh.jpg",
+          "alt": "Máy ảnh nhỏ màu đen có dây đeo, đặt trên nền tối"
+        },
+        {
+          "url": "/catalogue/studio.jpg",
+          "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
+        }
+      ]
     },
     {
       "packageId": "pkg-ky-yeu",
-      "name": "Kỷ yếu",
-      "shootType": "Kỷ yếu",
-      "unitPrice": 350000
+      "name": "Gói Kỷ yếu lớp",
+      "shootType": "Kỷ yếu lớp",
+      "price": 350000,
+      "serviceId": "svc-ky-yeu-lop",
+      "pricing": "perPerson",
+      "headcountLimits": {
+        "min": 1,
+        "max": 100
+      },
+      "durationMinutes": 240,
+      "editedPhotos": 60,
+      "cover": {
+        "url": "/catalogue/khuon-vien-truong.jpg",
+        "alt": "Sân cỏ rộng của một trường đại học cổ, có tháp đồng hồ dưới trời xanh"
+      },
+      "description": "Buổi chụp 4 giờ cho cả lớp tại trường hoặc tại studio. Một người đại diện đặt lịch và chọn 60 ảnh chỉnh cho cả lớp.",
+      "highlights": [
+        "Giá tính theo số người, từ 1 đến 100 người",
+        "4 giờ chụp",
+        "60 ảnh chỉnh cho cả booking, không tăng theo số người"
+      ],
+      "extras": ["Trang điểm", "Thuê áo dài"],
+      "samples": [
+        {
+          "url": "/catalogue/khuon-vien-truong.jpg",
+          "alt": "Sân cỏ rộng của một trường đại học cổ, có tháp đồng hồ dưới trời xanh"
+        },
+        {
+          "url": "/catalogue/studio.jpg",
+          "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "name": "Trang điểm",
+      "description": "Trang điểm trước giờ chụp."
+    },
+    {
+      "name": "Thuê áo cử nhân",
+      "description": "Áo, mũ và dây tua theo màu khoa."
+    },
+    {
+      "name": "Thuê áo dài",
+      "description": "Nhiều màu và kích cỡ, studio chuẩn bị sẵn."
+    }
+  ],
+  "reviews": [
+    {
+      "reviewId": "rev-demo-1",
+      "serviceId": "svc-tot-nghiep",
+      "authorName": "Khách demo 1",
+      "text": "Đánh giá mẫu cho bản demo: lịch trang điểm và giờ chụp được báo rõ, chọn ảnh ngay trên web."
+    },
+    {
+      "reviewId": "rev-demo-2",
+      "serviceId": "svc-ky-yeu-lop",
+      "authorName": "Khách demo 2",
+      "text": "Đánh giá mẫu cho bản demo: một bạn đặt lịch cho cả lớp mà mọi người vẫn theo dõi được."
+    },
+    {
+      "reviewId": "rev-demo-3",
+      "serviceId": "svc-chan-dung",
+      "authorName": "Khách demo 3",
+      "text": "Đánh giá mẫu cho bản demo: buổi chụp CV ngắn gọn, được hướng dẫn tạo dáng."
     }
   ],
   "staff": [
