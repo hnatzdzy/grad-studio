@@ -1,0 +1,110 @@
+import { useEffect, useRef } from 'react';
+import { Link, NavLink } from 'react-router';
+import { useAuth } from '../auth/useAuth.js';
+import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
+import UiIcon from './UiIcon.jsx';
+
+const roleNames = {
+  admin: 'Quản lý studio',
+  customer: 'Khách hàng',
+  staff: 'Nhân viên',
+  superadmin: 'Quản trị hệ thống',
+};
+export default function StudioHeader({ onSignOut, adminLinks = [] }) {
+  const header = useRef(null);
+  useEffect(() => {
+    function closeMenus(event) {
+      header.current?.querySelectorAll('details[open]').forEach((menu) => {
+        if (event.type === 'keydown') {
+          if (event.key === 'Escape') {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        } else if (!menu.contains(event.target)) menu.open = false;
+      });
+    }
+    document.addEventListener('pointerdown', closeMenus);
+    document.addEventListener('keydown', closeMenus);
+    return () => {
+      document.removeEventListener('pointerdown', closeMenus);
+      document.removeEventListener('keydown', closeMenus);
+    };
+  }, []);
+  const { status, user } = useAuth();
+  const signedIn = status === 'signedIn';
+  const links = signedIn
+    ? [
+        [ROLE_HOME[user.role], ROLE_HOME_LABEL[user.role]],
+        ...(user.role === 'admin' ? adminLinks : []),
+      ]
+    : [
+        ['/', 'Trang chủ'],
+        ['/dang-nhap', 'Đăng nhập'],
+      ];
+  const navigation = links.map(([to, label]) => (
+    <li key={to}>
+      <NavLink end={to === '/' || to === ROLE_HOME[user?.role]} to={to}>
+        {label}
+      </NavLink>
+    </li>
+  ));
+  return (
+    <header className="studio-header" ref={header}>
+      <div className="studio-header-inner">
+        <div className="studio-brand-group">
+          <Link className="studio-brand" to={signedIn ? ROLE_HOME[user.role] : '/'}>
+            Grad<i>Studio</i>
+          </Link>
+          {signedIn && <span className="studio-chip">Studio</span>}
+        </div>
+        <nav className="studio-desktop-nav" aria-label="Điều hướng chính">
+          <ul>{navigation}</ul>
+        </nav>
+        <div className="studio-header-actions">
+          {signedIn && (
+            <>
+              {user.role === 'admin' && (
+                <details name="studio-header-menu" className="studio-popover">
+                  <summary className="studio-icon-button" aria-label="Thông báo">
+                    <UiIcon name="bell" />
+                  </summary>
+                  <div className="studio-popover-panel">
+                    <strong>Thông báo</strong>
+                    <p>Dữ liệu thông báo đang chờ kết nối.</p>
+                  </div>
+                </details>
+              )}
+              <details name="studio-header-menu" className="studio-popover studio-account">
+                <summary aria-label={'Tài khoản ' + user.name}>
+                  <span className="studio-avatar" aria-hidden="true">
+                    {user.name.trim().split(/\s+/).at(-1)?.[0]}
+                  </span>
+                  <span className="studio-account-copy">
+                    <strong>{user.name}</strong>
+                    <small>{roleNames[user.role]}</small>
+                  </span>
+                </summary>
+                <div className="studio-popover-panel">
+                  <p className="studio-account-heading">
+                    <strong>{user.name}</strong>, <span>{roleNames[user.role]}</span>
+                  </p>
+                  <button type="button" onClick={onSignOut}>
+                    Đăng xuất
+                  </button>
+                </div>
+              </details>
+            </>
+          )}
+          <details name="studio-header-menu" className="studio-mobile-menu studio-popover">
+            <summary className="studio-icon-button" aria-label="Menu">
+              ☰
+            </summary>
+            <nav className="studio-popover-panel" aria-label="Menu">
+              <ul>{navigation}</ul>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  );
+}

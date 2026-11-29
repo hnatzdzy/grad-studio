@@ -938,6 +938,57 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Verify A1 against the Make prototype
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/a1-hoi-thoai`.
+- **Request:** [Published frame](brief.md#2026-11-27--yến--match-a1-to-the-published-figma-frame), [exported source](brief.md#2026-11-27--yến--compare-a1-with-the-exported-make-source), [final verification](brief.md#2026-11-27--yến--verify-a1-against-the-make-prototype), recorded in `13fd869`, `07ea7e0`, `f2fabac`.
+- **Changed:** `d9e2f7a`, `1dd6666` and `bde4fe0` update the Admin conversation, planner and booking panels, route-specific CSS and account header. `4d45bef` contains the [six side-by-side comparisons](screenshots/a1-figma/) and the refreshed pending-thread screenshots. [PR #17](https://github.com/NhatVy177/grad-studio/pull/17) is separate from merged PR #12.
+- **Compared:** Make's Inbox, ConversationList, ChatPanel, ResourceGrid, ResourcePanel, BookingPanel and theme.css against the published accepted state and the production route for Thảo, conv-linh-1024, before booking creation. Captures use the same viewport, device scale and chat scroll origin. Edge reported Be Vietnam Pro SemiBold 15/24 for Linh's name, Medium 16/24 for chat and Playfair Display 20/28 for booking titles on both sides. At 1280 px the first bubble is 367 px wide in both and starts one pixel higher in the build. The booking title starts 29 px lower in the build.
+- **Checks:** npm run check, npm --prefix client run build, node --test mock/test/admin-workflow.test.mjs (5/5). Edge on Vite preview and a fresh mock exercised direct sign-in, role guard, menu, reload, replies, availability at 09:00, suggested times sent into the selected chat, pending/declined/accepted states, bad assignments, duplicate clicks (one create POST), persisted GS-1024, all four mock modes and Retry. No horizontal overflow at 360/768/1280. Login, Admin home and customer home screenshots matched their baselines at all three widths. Nu HTML Checker on five rendered documents returned zero messages.
+- **Went wrong / correction:** Screenshot inspection caught the last timeline tick wrapping. Kept the tick on one line. Nu flagged a headingless section around the accepted schedule; changed it to a plain container and repeated validation.
+- **Rejected / pending:** Retained the API's messages, resource IDs and supported routes. The published prototype has extra contact details, sample conversations and resource calendars. The booking form keeps the three manual account IDs approved by Yến pending Vy's resource mapping. Customer decisions were verified through fixtures. Yến's visual sign-off and Vy's review are pending.
+
+### 2026-11-27 — Yến — Align A1 serif numerals with the prototype
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--align-a1-serif-numerals-with-the-prototype), `81b0b4c`, including the resource heading screenshot.
+- **Changed:** `5513760` adds lining numerals and the lnum feature to A1 headings and milestone times in `client/src/pages/admin/conversations.css`, refreshes comparison images and adds three cropped heading screenshots under `screenshots/a1-figma/`.
+- **Compared / correction:** The exported Make theme explicitly enables lining numerals for font-display. The prior A1 comparison missed this setting. Yến's screenshot exposed the oldstyle numerals; copied the font feature into A1.
+- **Checks:** npm run check, production build and git diff --check passed. Edge on Vite preview with a fresh mock verified computed lining-nums and lnum on the resource heading, milestone times and booking title at 360/768/1280, with no horizontal overflow. Inspected the cropped 1280 heading. The first browser assertion expected the serialized feature value with an explicit 1; Edge omits the default value. Corrected the assertion and repeated it successfully.
+- **Rejected / pending:** None rejected. Yến's visual confirmation and Vy's PR #17 review are pending.
+
+### 2026-11-27 — Yến — Refresh A1 captures and inset select arrows
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--refresh-a1-captures-and-inset-select-arrows), `d6cd7fd`.
+- **Changed:** `12544d8` insets the select indicator 16 px and reserves 48 px for it in conversations.css. Native select interaction is retained. `5a3a84b` refreshes the three root A1 screenshots and affected side-by-side comparison images.
+- **Checks:** Production build, npm run check, git diff --check; Edge at 360/768/1280 on Vite preview with a fresh mock exercised the A1 workflow including select interaction, four API modes, retry, booking creation and duplicate clicks. Inspected the updated tablet select and lining numerals.
+- **Rejected / pending:** None rejected. Yến's visual review pending; the A2 part follows on its own branch.
+
+### 2026-11-27 — Yến — Share styled dropdown menus across screens
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Dropdown style](brief.md#2026-11-27--yến--style-dropdown-menus-with-a-shared-select), `67a7889`; [all screens](brief.md#2026-11-27--yến--share-select-across-all-screens), `6f909cf`.
+- **Changed:** `0865eb2` adds reusable Select.jsx and select.css and documents the shared API in FRONTEND.md. A1's schedule anchor and template picker now use it. Added screenshots/a1-select-*.png showing the open menu at all three widths. Removed the superseded A1-only native-arrow styling.
+- **Checks:** npm run check, production build and Nu HTML Checker (five rendered pages, zero messages). Edge on a fresh isolated mock exercised the A1 workflow and new template selection, pointer selection, Home/End/Escape, four mock modes, duplicate create protection and no horizontal overflow at 360/768/1280. Inspected the open-menu tablet capture. The three root screenshots and comparison captures were regenerated.
+- **Rejected / pending:** Native platform option rendering replaced with the shared styled menu as requested. Human review pending; A2 adopts the same shared component on its branch.
+
+### 2026-11-27 — Yến — Refine shared chrome on A1
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--refine-shared-chrome-and-a2-prototype-details), `2eb3bc6`.
+- **Changed:** `8b93f7d` applies the same shared StudioHeader, StudioFooter, UiIcon, chrome CSS and Layout as the A2 branch. `10c8489` lets Layout supply implemented Admin links to the common header. `be2f575` refreshes the three root A1 screenshots, comparisons and open-select captures.
+- **Compared / checks:** Make RoleLayout and the supplied header comparison. Navigation is centered at 14 px; initials, role, bell and account-triggered logout use shared components. npm run check and production build passed. Edge repeated A1 at 360/768/1280 including replies, proposal selection, availability clash, booking locks, duplicate clicks, persisted booking, four modes and Retry. Rechecked rendered HTML with Nu. The same footer and account components passed the five shared-route checks on the A2 branch.
+- **Rejected / pending:** Bell data awaits a documented Admin notification endpoint. Header links reflect each branch's implemented routes. Yến's visual review and Vy's review of PR #17 are pending.
+
+### 2026-11-27 — Yến — Correct the shared account menu and footer on A1
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Corrections](brief.md#2026-11-27--yến--correct-search-spacing-and-account-popovers) and [role typography](brief.md#2026-11-27--yến--differentiate-the-account-role-typography), recorded in `402062c`.
+- **Changed:** `67bce60` shares A2's corrected header/footer: one open menu at a time, hover/open feedback, outside/Escape dismissal, inline account name and smaller regular-weight role, aligned logout and no footer navigation. Refreshed root A1 screenshots, comparisons and open-menu captures, and added a1-account-*.png.
+- **Checks:** Build and npm run check passed. The full fresh-mock A1 browser workflow passed at three widths. Additional captures checked keyboard opening of the bell closes the account menu and Escape closes it at 360/768/1280. Source and screenshot comparison completed against the Make header. A2 remains checked out in the user's main workspace; final A1 captures are committed through a separate worktree.
+- **Rejected / pending:** None rejected. Visual approval pending.
+
 ### 2026-11-27 — Vy — Payment deadline, retained deposit and cancelled-booking result
 
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
@@ -1116,6 +1167,18 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** before editing, the assistant ran the whole contract on a fresh mock and then read `GET /api/reminders` as Linh: two reminders, `GS-1020` (sendAt 16/10 08:30, `Đã gửi`) then `GS-1024` (sendAt 23/10 13:00, `Chưa gửi`), the order the contract expected. After the edit: `npm run check` passed (exit 0); `npm test` 15 of 15; contract-check on a fresh mock 58 of 58 with no note at `reminders.md`, and with `--strict-values` on another fresh mock 58 of 58 (it was 57 of 58 on `main` at 5d178f3, failing at this example).
 - **CI:** pull request #28 (branch `vy/reminders-order`). The runs 46201159947 (push) and 46201190747 (pull request) on 6311f35 both succeeded: Prettier, ESLint, contract check, mock tests and client build succeeded, and "Server tests" was skipped since `server/` does not exist yet. This line was added after those runs, so CI must run again on the commit that adds it.
 - **Not checked yet:** Hằng was asked to review pull request #28; Vy allowed merging it as soon as CI is green on the latest commit, without waiting for that review. This is an exception to the review that `AGENTS.md` §7 asks for, and it is not a review by another member.
+
+### 2026-11-29 — Yến — Merge main into A1 and verify the screen
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol), Python Playwright with Edge headless, local Nu validator.
+- **Request:** See brief.md “Merge main into A1 and verify the screen” (`9bbbbd1`).
+- **Changed:** `f9efc6d` merges main a463ecb into yen/a1-hoi-thoai and resolves brief.md, AI-LOG.md and FRONTEND.md while preserving both sides. `d1477ee` records verification, rendered HTML, request traces, six Figma comparison sheets and browser captures, plus the A2 / PR #22 integration notes in FRONTEND.md. Follow-up diff against main in docs/api and mock is empty.
+- **Rejected:** No speculative merge of #22 or A2. The two Superadmin routes will be supplied by Vy’s #22; A2 owns its Booking link. No dependency or feature was added.
+- **Went wrong → caught by → corrected:** The client initially had no installed Vite; build failed, then npm ci --offline and build passed. The role-menu test first read the menu during authentication; its Superadmin assertion failed. Waited for the role’s brand destination before inspecting links; the full browser run passed.
+- **Checks:** npm run check before commits; npm test 7/7 (5 Admin, 2 payment); Vite build; fresh normal and strict contract checks both 58/58. Built browser run with external resources blocked checked 360/768/1280, direct route, reload, sign-out and login return, wrong roles without Admin data requests, no horizontal scroll, inbox and mobile tabs, real clash/suggestion, proposal POST, reply, pending/declined locks, assignment errors and retained inputs, one POST after two clicks and persisted GS-1024. Normal/slow/error/empty and Retry recovery passed. Menu Escape/focus, all role homes, brand/footer and unknown route passed. CDP accessibility tree had four landmarks and one h1 on the created screen. Five locally validated rendered documents had 0 errors and 0 warnings; results and hashes are in checks/a1-integration/w3c.json.
+- **Visual comparison:** Existing Figma accepted-Linh captures versus newly captured React build, same viewport sizes and accepted pre-booking state. Remaining differences include actual chat/inbox records and resource IDs, temporary staff ID inputs, refresh/labels, available-route menu, the required footer, and the tablet schedule representation. Sources and limitations are in checks/a1-integration/README.md.
+- **Not checked yet:** Yến’s acceptance, manual DevTools Accessibility inspection, full contrast/screen-reader checks, the actual merged #22 save bar/footer behavior and A2 navigation integration.
+- **Workflow:** Yến’s later instruction authorizes pushing checked task commits. The updated PR description is supplied for Yến’s approval.
 
 ## PA#4 — Express back end
 

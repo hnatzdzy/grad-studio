@@ -1,0 +1,84 @@
+.studio-select {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+.studio-select > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.studio-select > button > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studio-select > button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.studio-select > button[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.studio-select-arrow {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  margin-right: var(--space-1);
+}
+.studio-select-menu {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--space-1));
+  z-index: 30;
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: var(--space-1);
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 var(--space-2) var(--space-5) rgb(43 33 24 / 0.12);
+}
+.studio-select-menu [role='option'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--space-2);
+  cursor: pointer;
+}
+.studio-select-menu [role='option'][aria-selected='true'] {
+  color: var(--brand-dark);
+  background: var(--sand);
+  font-weight: 600;
+}
+.studio-select-menu [role='option'][data-active='true'] {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+  background: var(--sand);
+}
+.studio-select-menu [role='option'][aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .studio-select-menu [role='option'][data-active='true'] {
+    outline-color: Highlight;
+  }
+}
