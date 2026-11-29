@@ -1006,9 +1006,12 @@
   color: var(--brand);
   font-family: var(--font-heading);
   font-size: 1.125rem;
+  /* The fill and the number change together, in one step, when the line reaches the step
+     (its delay). Blending both colours over 0.4 s passed through browns where no text
+     colour keeps 4.5:1 (down to 1.33:1 halfway); each end state is above 5.9:1. */
   transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
+    background-color 0.4s step-start,
+    color 0.4s step-start;
   transition-delay: var(--f1-delay, 0ms);
 }
 

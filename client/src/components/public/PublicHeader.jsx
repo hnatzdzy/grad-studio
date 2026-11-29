@@ -10,15 +10,16 @@ import Logo from './Logo.jsx';
 // - On / the header floats over the hero: transparent at the top, cream once the page
 //   has scrolled more than 40 px (the export's threshold). On /goi and /goi/:id it sticks
 //   to the top on cream.
-// - Under 48rem the links move into a drawer: a modal <dialog> (focus stays inside,
+// - Under 80rem the links move into a drawer: a modal <dialog> (focus stays inside,
 //   Escape and Đóng menu close it, focus goes back to the menu button), closed again on
-//   every navigation.
+//   every navigation. The export keeps its menu button below 1024 px; 80rem is the app's
+//   breakpoint that matches it at 360, 768 and 1280.
 // Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3) as in the
-// export; the export's Đăng ký, Lịch chụp của tôi and Thông báo have no route yet, so they
-// are left out, and a signed-in user gets the home of their role (Trang của tôi for a
-// customer) instead.
+// export; the export's Đăng ký, Lịch chụp của tôi and the Thông báo bell have no route yet
+// (F2, F7), so they are left out, and a signed-in user gets the home of their role (Trang
+// của tôi for a customer) instead, under that name.
 const SCROLL_THRESHOLD = 40;
-const DESKTOP = '(min-width: 48rem)';
+const DESKTOP = '(min-width: 80rem)';
 
 const NAV = [
   { to: '/', label: 'Dịch vụ', end: true },

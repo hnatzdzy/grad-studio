@@ -28,3 +28,21 @@ The same 35 documents as above captured again from the new build (same states, w
 checked together with 4 renderings of / (checks/validator-f1.txt). 39 documents.
 Output: {"messages":[]}
 Exit: 0
+
+2026-11-28 — F3 chat matched to the approved prototype, with Đồng ý/Từ chối (customer side of F6)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11; --errors-only), run on the working tree before
+Hằng's commit. Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front)
+captured from Chrome (Playwright-core, scratchpad only) on `vite preview` of client/dist with /api sent
+to a mock started for this turn on 3101, signed in as Linh, before axe was injected into the page.
+10 documents:
+- 1280 px: /chat?conversationId=conv-linh-pending (pending proposal), the same with Chi tiết open,
+  /chat (Nhắn studio), /chat?conversationId=conv-linh-1020 with the list collapsed,
+  /chat?conversationId=conv-khong-co (404), /yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending;
+- 768 px: /chat?conversationId=conv-linh-1020 answered as Hoàn thành by the test's request routing
+  (a fixture: no Nhận ảnh endpoint yet);
+- 360 px: /chat (list), /chat?conversationId=conv-linh-pending with Chi tiết open (bottom sheet),
+  /chat with GET /api/conversations answered in mock empty mode.
+First run: 3 errors per document, "Forbidden code point U+0001/U+0002" on line 20: the axe-core
+script the check itself had injected before capturing. The capture was moved before the injection.
+Output: no error on the 10 documents
+Exit: 0

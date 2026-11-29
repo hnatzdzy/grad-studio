@@ -43,3 +43,25 @@ export const PROPOSAL_STATUS = {
 // characters. Checked before a request so that a broken link sends nothing.
 export const validConversationId = (id) =>
   typeof id === 'string' && id.trim().length > 0 && id.length <= 100;
+
+const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+// "Thứ Bảy, 24/10/2026": the day separator of a thread and the day of a proposal. The weekday
+// is taken from the written date itself (UTC arithmetic), never from the browser's zone.
+export function formatDay(iso) {
+  const match = typeof iso === 'string' ? ISO.exec(iso) : null;
+  if (!match) return '';
+  const [, year, month, day] = match;
+  const weekday = WEEKDAYS[new Date(Date.UTC(+year, +month - 1, +day)).getUTCDay()];
+  return `${weekday}, ${day}/${month}/${year}`;
+}
+
+// "09:02": the time under a message (the day is on its separator).
+export function formatTime(iso) {
+  return parts(iso)?.time ?? '';
+}
+
+// "24/10/2026": the calendar day of an ISO time, to group messages by day.
+export function dayKey(iso) {
+  return parts(iso)?.date ?? '';
+}
