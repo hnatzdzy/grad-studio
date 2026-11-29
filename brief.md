@@ -1395,3 +1395,15 @@ Tool: Claude Code (Claude Sonnet 5.5)
 >
 > Commit từng phần, AI-LOG cuối; push vào PR #22, theo dõi CI trên SHA mới nhất và nhờ Yến re-review. Chưa tự merge.
 
+
+### 2026-11-29 — Vy — F11 typography against the running Figma export
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Mình kiểm tay thấy typography F11 vẫn khác Figma. Hãy đối chiếu riêng phần chữ trên hai bản đang chạy: tiêu đề trang, mô tả, nhãn, bảng/thẻ, nút, dialog và cài đặt.
+>
+> Kiểm tra font thực tế được trình duyệt render, file font có tải thành công không, có dùng fallback hoặc tự tạo nét đậm không. Đối chiếu từng thuộc tính: font-family, font-weight, font-size, line-height và letter-spacing. Không kết luận khớp chỉ vì CSS ghi cùng tên font.
+>
+> Chụp cùng vị trí, cùng kích thước và zoom; báo bảng khác biệt cùng file gây ra. Figma là chuẩn typography, không còn áp ngưỡng 16 px của nhóm.
+>
+> Lần này tập trung vào chữ, không sửa lan sang bố cục hoặc chức năng. Chưa chỉnh code trước khi báo rõ nguyên nhân và phạm vi, nhất là phần thuộc base.css, token hoặc component dùng chung.
