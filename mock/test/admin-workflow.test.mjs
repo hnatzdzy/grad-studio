@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
@@ -260,7 +261,13 @@ test('an abandoned deposit attempt does not lock the booking once another attemp
 });
 
 // These states have no staff, gateway-expiry or mail-worker endpoint on main yet.
-test('a stored payment deadline controls both writes and an expired attempt releases the lock', () => {
+test('a stored payment deadline controls both writes and an expired attempt releases the lock', (t) => {
+  const seed = JSON.parse(fs.readFileSync(new URL('../data/studio.json', import.meta.url), 'utf8'));
+  for (const payment of [...seed.payments, ...payments]) {
+    assert.match(payment.createdAt, /\+07:00$/);
+    assert.match(payment.expiresAt, /\+07:00$/);
+    assert.equal(Date.parse(payment.expiresAt) - Date.parse(payment.createdAt), 15 * 60000);
+  }
   const code = 'GS-1021',
     params = { code },
     url = new URL('http://localhost/');
@@ -271,12 +278,14 @@ test('a stored payment deadline controls both writes and an expired attempt rele
     body = { items: changeDay(booking.items, '2026-10-27') };
   for (const response of [cancel(args), schedule({ ...args, body })]) {
     assert.equal(response.status, 409);
+    assert.equal(response.body.error.code, 'INVALID_STATUS');
     assert.match(response.body.error.message, /đang thanh toán.*\d{2}:\d{2} ngày/);
   }
   const attempt = payments.find((p) => p.bookingCode === code);
-  attempt.expiresAt = '2020-01-01T12:00:00+07:00';
+  t.mock.method(Date, 'now', () => Date.parse(attempt.expiresAt));
   assert.equal(schedule({ ...args, body }).status, 200);
   assert.equal(attempt.status, 'Thất bại');
+  assert.equal(attempt.settledAt, attempt.expiresAt);
   assert.equal(cancel(args).status, 200);
 });
 
