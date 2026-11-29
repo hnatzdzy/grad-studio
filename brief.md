@@ -1223,3 +1223,8 @@ Follow-up order (2026-11-29, before acting):
 >
 > Sau đó ghép main vào vy/f11-superadmin, xử lý .field-hint theo typography mới và làm tiếp phần riêng F11 theo Figma. Kiểm lại ba độ rộng, chữ thường/200%, chạy các gate rồi cập nhật PR #22. Chưa tự merge #22.
 
+Second follow-up order (2026-11-29, before acting):
+
+> oke chọn cách 1, nma nói rõ với Hằng là trong rubic k quy định + với mình sẽ theo Figma làm chuẩn khi làm
+
+
