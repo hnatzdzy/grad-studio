@@ -101,8 +101,11 @@
 
 /* Layout: the photos, then the panel; side by side from 80rem. */
 
+/* minmax(0, 1fr): the one column follows the page instead of growing to its widest content
+   (360 px with text at 200 %); from 80rem the two columns below. */
 .cu-g-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start;
 }
@@ -183,8 +186,11 @@
   font-weight: 400;
 }
 
+/* Wraps (one view per line) only when both do not fit, as at 360 px with text at 200 %. */
 .cu-g-views {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   margin-bottom: var(--space-2);
   padding: var(--space-1);
   border: var(--border);
@@ -556,8 +562,11 @@
   color: var(--danger);
 }
 
+/* Wraps when the arrows and the pill do not fit on one line (360 px with text at 200 %),
+   so the stack's clip never hides an arrow. */
 .cu-g-stack-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
@@ -581,7 +590,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 9.375rem;
+  min-width: min(9.375rem, 100%);
   min-height: var(--tap-size);
   padding: var(--space-3) var(--space-5);
   border: var(--border-width) solid var(--brand);
@@ -720,6 +729,7 @@
 
 .cu-g-actions {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   margin-top: var(--space-5);
   padding-top: var(--space-4);
@@ -739,8 +749,10 @@
   margin-top: var(--space-3);
 }
 
+/* The amount goes under its label when both do not fit (360 px with text at 200 %). */
 .cu-g-money {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-4);
   margin: 0;
@@ -900,9 +912,12 @@
   color: var(--on-brand);
 }
 
+/* The panel and the link box keep their padding, except when the column is very narrow for
+   the text (360 px with text at 200 %): a percentage of the width then caps it, so the link
+   buttons stay inside the box. At 100 % from 360 px the percentage is the larger value. */
 .cu-g-panel {
   margin-top: var(--space-5);
-  padding: var(--space-5);
+  padding: min(var(--space-5), 9%);
   border: var(--border);
   border-radius: var(--cu-card-radius);
   background: var(--surface);
@@ -910,6 +925,7 @@
 
 .cu-g-card-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--space-4);
 }
@@ -925,7 +941,7 @@
 
 .cu-g-link {
   justify-self: stretch;
-  padding: var(--space-4);
+  padding: min(var(--space-4), 7%);
   border: var(--border);
   border-radius: var(--radius);
   background: var(--paper);
