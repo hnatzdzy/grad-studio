@@ -8,6 +8,7 @@ import {
   validId,
 } from './admin-route.mjs';
 import { currentProposal } from './conversations-admin.mjs';
+import { makeupScheduleError } from './makeup.mjs';
 
 const WAITING = 'Chờ cọc 30%',
   BOOKED = 'Đã đặt lịch',
@@ -85,6 +86,7 @@ function bookingFromProposal(code, thread, assignments, createdBy) {
     packageId: offer.packageId,
     package: offer.package,
     editedPhotos: offer.editedPhotos,
+    makeupRequired: offer.makeupRequired,
     price,
     deposit,
     remaining: price - deposit,
@@ -158,6 +160,7 @@ data.bookings.bookings = data.bookings.bookings.map((seed) => {
   const thread = data.conversations.find((c) => c.conversationId === seed.conversationId);
   const booking = bookingFromProposal(seed.code, thread, seed.assignments, seed.createdBy);
   booking.editedPhotos = seed.editedPhotos;
+  booking.makeupRequired = seed.makeupRequired ?? booking.makeupRequired;
   booking.photosChosen = seed.photosChosen;
   if (seed.status === BOOKED) {
     booking.status = BOOKED;
@@ -181,12 +184,15 @@ function create({ body, user }) {
   const { conversationId, assignments } = body;
   const fields = Object.create(null);
   if (!validId(conversationId)) fields.conversationId = 'Mã hội thoại không hợp lệ.';
-  if (!isObject(assignments)) fields.assignments = 'Chọn người cho cả ba việc.';
+  if (!isObject(assignments)) fields.assignments = 'Chọn người cho từng việc cần thực hiện.';
   else {
     for (const key of Object.keys(assignments))
       if (!Object.hasOwn(duties, key)) fields['assignments.' + key] = UNKNOWN_FIELD;
     for (const [type, label] of Object.entries(duties)) {
-      if (typeof assignments[type] !== 'string' || !assignments[type].trim())
+      if (
+        (type !== 'makeup' || Object.hasOwn(assignments, type)) &&
+        (typeof assignments[type] !== 'string' || !assignments[type].trim())
+      )
         fields['assignments.' + type] = `Chọn người ${label}.`;
     }
   }
@@ -194,7 +200,16 @@ function create({ body, user }) {
   const thread = data.conversations.find((c) => c.conversationId === conversationId);
   if (!thread) return missing('hội thoại này');
   const offer = currentProposal(thread);
-  for (const type of Object.keys(duties)) {
+  if (offer?.status === 'accepted' && typeof offer.makeupRequired !== 'boolean')
+    return apiError(500, 'INTERNAL', 'Có lỗi xảy ra, vui lòng thử lại.');
+  const needsMakeup = offer?.makeupRequired !== false;
+  if (needsMakeup && !Object.hasOwn(assignments, 'makeup'))
+    fields['assignments.makeup'] = 'Chọn người trang điểm.';
+  if (!needsMakeup && Object.hasOwn(assignments, 'makeup'))
+    fields['assignments.makeup'] = 'Booking này không có trang điểm.';
+  if (Object.keys(fields).length) return validationFailed(fields);
+  const requiredDuties = needsMakeup ? Object.keys(duties) : ['shoot', 'edit'];
+  for (const type of requiredDuties) {
     const id = assignments[type];
     if (!data.users.users.some((u) => u.id === id)) return missing('tài khoản nhân viên này');
     const staff = data.studio.staff.find((s) => s.userId === id);
@@ -214,6 +229,8 @@ function create({ body, user }) {
   }
   if (!Number.isSafeInteger(offer.editedPhotos) || offer.editedPhotos <= 0)
     return apiError(500, 'INTERNAL', 'Có lỗi xảy ra, vui lòng thử lại.');
+  const makeupError = makeupScheduleError(offer.items, offer.makeupRequired);
+  if (makeupError) return validationFailed({ items: makeupError });
   const conflict = checkSchedule(offer.items);
   if (conflict) return conflict;
   const booking = bookingFromProposal(

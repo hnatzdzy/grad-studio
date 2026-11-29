@@ -63,7 +63,8 @@
           "url": "/catalogue/bo-hoa.jpg",
           "alt": "Bó hoa hồng nhạt và trắng được cầm trên tay"
         }
-      ]
+      ],
+      "includesMakeup": true
     },
     {
       "packageId": "pkg-chan-dung-cv",
@@ -91,7 +92,8 @@
           "url": "/catalogue/studio.jpg",
           "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
         }
-      ]
+      ],
+      "includesMakeup": false
     },
     {
       "packageId": "pkg-ky-yeu",
@@ -126,7 +128,8 @@
           "url": "/catalogue/studio.jpg",
           "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
         }
-      ]
+      ],
+      "includesMakeup": false
     }
   ],
   "extras": [
