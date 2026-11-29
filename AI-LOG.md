@@ -1618,13 +1618,14 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 
 ### 2026-11-29 — Vy — Customer booking mock for F7
 
-- **Who / Tool:** Nguyễn Nhật Vy · Codex (`gpt-6.1-sol`).
+- **Who / Tool:** Nguyễn Nhật Vy · Codex (GPT-6; the exact runtime model variant is not exposed in this session).
 - **Request:** The combined PR #37, F7 mock and make-up-free booking request in `brief.md`, committed before implementation in `8feb505`. This entry covers F7 only. PR #37 had already been merged as `558814f` when this task inspected it; the assistant did not merge it again. Its main CI run 46245504018 succeeded.
 - **Changed:** `docs/api/bookings-customer.md` and the endpoint index · `7eb1219`, before mock code: customer-only list/detail, shared booking snapshots and payment history, validation and errors, mock modes, and reuse of payments/reminders. `mock/bookings-customer.mjs`, route registration, mock README and the export of the existing Admin `publicBooking` helper · `7f4f85b`. Yến and Hằng were notified in PR #37 before the shared-file edits (comment 7253567630); the helper logic is unchanged. `mock/test/bookings-customer.test.mjs` · `5899128`: eight HTTP tests. No React screen, gateway page, dependency, second payment flow or copied data store was added.
 - **Rejected:** None recorded for this task.
 - **Went wrong → caught by → told it:** The first gate invocation ran while installation of the worktree's existing tools was still in progress → the shell reported that Prettier was unavailable → waited for `npm ci --ignore-scripts` to complete and reran the gate successfully. No dependency was added or changed.
 - **Checks:** Before mock implementation, the new list/detail test failed with 404 instead of 200. After implementation, 8/8 new HTTP tests and 124/124 total tests passed. Tests verify ownership and role refusals, invalid and decoded codes, unknown queries and GET bodies, Admin/customer snapshot equality, payment failure/retry, a retained deposit after SLOT_CLASH, earliest-milestone reminders, the existing saved-choice remaining-payment flow through receipt, cancellation, and slow/error/empty with normal-mode recovery. Contract-check on two fresh mocks: normal 136/136; strict 135/136, with only the existing binary-preview failure at gallery.md:416. The checker was not modified. `npm run check` passed before each implementation commit. No human acceptance or frontend build is claimed for this mock-only change.
-- **Not checked yet:** Review by Yến or Hằng and CI after publication. The make-up-free booking work is on a separate branch; F7's React screens and gateway are outside this task.
+- **Not checked yet:** Review by Yến or Hằng. The make-up-free booking work is on a separate branch; F7's React screens and gateway are outside this task.
+- **Update, 2026-11-29:** Published PR #38 and requested both Yến and Hằng as reviewers. CI on `05bd177` passed for push (46246284152) and pull request (46246302159). The earlier exact model label was not verified by session metadata and is corrected above to the model-family information available to this session; no implementation or test result changed. The CI result after this documentation commit is reported separately.
 
 ## PA#4 — Express back end
 
