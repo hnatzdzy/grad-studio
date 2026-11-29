@@ -1,6 +1,8 @@
 // staff-jobs.md and the preview bytes of gallery.md over HTTP. Every test starts its own mock
 // from the shared seed; payment IDs, deadlines and photo IDs are read from the answers.
 //
+// The gallery's endpoints (gallery.md) are tested over HTTP in gallery.test.mjs.
+//
 // Harness-only state. readyForRemaining (payment-rules.mjs, Vy, #29) reads the saved choice of
 // the store, never the seed flag `photosChosen`. Where a test needs a saved choice, a payable
 // remaining or a completed booking, it sets it inside the mock's own process: `setup` code runs
