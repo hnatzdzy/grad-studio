@@ -1228,6 +1228,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **CI:** pull request #37 (branch `vy/po-decisions-32-33`). The runs 46242302769 (push) and 46242321843 (pull request) on bc18b89 both succeeded (job `gates`). This line was added after those runs, so CI must run again on the commit that adds it.
 - **Not checked yet:** the rows were not compared with the posted answer; no member other than Vy has reviewed this pull request.
 
+### 2026-11-29 — Vy — Review and merge Hằng's PR #31
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex (`gpt-6.1-sol`).
+- **Request:** “bạn giúp mình review PR #31 của Hằng nhé, nếu được merge luôn giúp mình”.
+- **Changed:** Reviewed and approved head `fa5b5ea`, then merged PR #31 into main with merge commit `720d82c`. No source files were edited; the existing workspace changes were preserved.
+- **Rejected:** None recorded for this review.
+- **Went wrong → caught by → told it:** The initial Git inspection ran outside a Git repository → caught by Git's “not a git repository” error → reran it in the correct project directory and performed the review in a separate temporary checkout.
+- **Checks:** On `fa5b5ea`, `npm run check`, 116/116 tests and the client build passed. An independent 20-request HTTP walkthrough verified GS-1024 from deposit through upload, saved selection, remaining payment and receipt, including access refusals, selection locking and invalid-receipt atomicity. Contract-check passed 127/127 normally and 126/127 with strict values, each on a fresh mock; the remaining strict failure concerns a binary preview response and the checker's body comparison. The checker was not modified. CI passed on the reviewed head and on merged main (run 46242682736). No human browser acceptance was performed in this review.
+- **Follow-up:** The review notes stale statements about the editedPhotos snapshot in catalogue.md and conversations-customer.md. This review does not establish acceptance of the React screens.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
