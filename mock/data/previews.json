@@ -59,6 +59,28 @@
       "photoId": "ph-GS-1020-012",
       "bookingCode": "GS-1020",
       "uploadedAt": "2026-10-17T15:11:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1022-001",
+      "bookingCode": "GS-1022",
+      "uploadedAt": "2026-10-22T16:30:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1022-002",
+      "bookingCode": "GS-1022",
+      "uploadedAt": "2026-10-22T16:31:00+07:00"
+    },
+    {
+      "photoId": "ph-GS-1022-003",
+      "bookingCode": "GS-1022",
+      "uploadedAt": "2026-10-22T16:32:00+07:00"
+    }
+  ],
+  "selections": [
+    {
+      "bookingCode": "GS-1022",
+      "photoIds": ["ph-GS-1022-003", "ph-GS-1022-001"],
+      "savedAt": "2026-10-22T17:30:00+07:00"
     }
   ]
 }

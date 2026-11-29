@@ -6,7 +6,16 @@ import { adminRoute, checkSchedule, invalidStatus, itemErrors, missing } from '.
 export function currentProposal(thread) {
   const offer = thread.messages.findLast((m) => m.kind === 'proposal');
   if (!offer) return null;
-  const { proposalId, packageId, package: name, price, extras, items, headcount } = offer;
+  const {
+    proposalId,
+    packageId,
+    package: name,
+    price,
+    editedPhotos,
+    extras,
+    items,
+    headcount,
+  } = offer;
   const answer = thread.messages.findLast(
     (m) => m.kind === 'proposalAnswer' && m.proposalId === proposalId,
   );
@@ -16,6 +25,7 @@ export function currentProposal(thread) {
     packageId,
     package: name,
     price,
+    editedPhotos,
     extras,
     items,
     ...(headcount !== undefined ? { headcount } : {}),
@@ -67,6 +77,8 @@ function propose({ conversation, user, body }) {
   if (
     !Number.isInteger(pkg.price) ||
     pkg.price <= 0 ||
+    !Number.isSafeInteger(pkg.editedPhotos) ||
+    pkg.editedPhotos <= 0 ||
     ![undefined, 'fixed', 'perPerson'].includes(pkg.pricing)
   )
     return apiError(500, 'INTERNAL', 'Có lỗi xảy ra, vui lòng thử lại.');
@@ -88,6 +100,7 @@ function propose({ conversation, user, body }) {
     proposalId: 'prop-' + randomUUID(),
     packageId,
     package: pkg.name,
+    editedPhotos: pkg.editedPhotos,
     price: perPerson ? pkg.price * headcount : pkg.price,
     ...(perPerson ? { headcount } : {}),
     extras: request?.extras ?? [],

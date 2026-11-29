@@ -1,8 +1,24 @@
 # mock/data/previews/
 
-The seeded preview photos of the historical booking GS-1020 ([`docs/api/gallery.md`](../../../docs/api/gallery.md), [`docs/api/staff-jobs.md`](../../../docs/api/staff-jobs.md)). `mock/previews.mjs` reads them once at start, next to the metadata in `../previews.json`, and serves them only through `GET /api/previews/{photoId}` with a Bearer token. They are private booking photos: they are not served as static files like `mock/public/catalogue/`.
+The preview photo bytes of the store in `mock/previews.mjs` ([`docs/api/gallery.md`](../../../docs/api/gallery.md), [`docs/api/staff-jobs.md`](../../../docs/api/staff-jobs.md)). The metadata (`photoId`, `bookingCode`, `uploadedAt`) and the saved photo choices are in `../previews.json`. `schedule.mjs` parses `../previews.json` at start together with the other files of `mock/data/`. `server.mjs` imports the store, so starting the mock validates that seed and loads these image bytes once; a wrong entry stops the start with an error naming the entry (see `mock/README.md`). The file name is the `photoId` plus `.jpg`; `Content-Type` comes from the file's first bytes, as for an upload.
 
-The file name is the server's `photoId`. The bytes are JPEG; `Content-Type` comes from the file's first bytes, as for an upload. `uploadedAt` in `../previews.json` is seed data written for this fixture (the afternoon of the 17/10/2026 shoot), not a recorded upload.
+They are private booking photos, not static files like `mock/public/catalogue/`: they are served only through `GET /api/previews/{photoId}`, which checks the caller's Bearer token and access.
+
+## GS-1020
+
+Twelve previews of the historical booking GS-1020, no saved choice. `uploadedAt` in `../previews.json` is seed data written for this fixture (the afternoon of the 17/10/2026 shoot), not a recorded upload. Sources in the table under **Source**.
+
+## GS-1022
+
+Three previews of the finished booking GS-1022 (shoot 22/10/2026 14:00–16:00) and its saved choice, `ph-GS-1022-003` then `ph-GS-1022-001`, saved 17:30, before the remaining payment `pay-9002` was created at 18:00. Times are seed data written for this fixture, not recorded uploads.
+
+These are **reused seed illustrations, not uploads and not photos of the customer An**. The bytes are copied unchanged from three files Hằng added in commit `1e3979b` on the branch `hang/customer-staff-mock`:
+
+| File | Same bytes as (branch `hang/customer-staff-mock`) | Gemini original |
+| --- | --- | --- |
+| `ph-GS-1022-001.jpg` | `mock/data/previews/ph-GS-1020-001.jpg` | `xem-truoc-1.jpg` |
+| `ph-GS-1022-002.jpg` | `mock/data/previews/ph-GS-1020-002.jpg` | `xem-truoc-2.jpg` |
+| `ph-GS-1022-003.jpg` | `mock/data/previews/ph-GS-1020-004.jpg` | `xem-truoc-4.jpg` |
 
 ## Source
 

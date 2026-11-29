@@ -1,15 +1,20 @@
-// The one store of preview photos and of the customer's saved photo choice, shared by
-// staff-jobs.md (upload, the shoot and edit job details) and gallery.md (the gallery, the
-// selection and GET /api/previews/{photoId}). Kept in memory: a restart goes back to the seed.
+// The one in-memory store of preview photos and of each booking's saved photo choice, shared by
+// staff-jobs.md (upload, the shoot and edit job details) and gallery.md (gallery.mjs: the gallery,
+// the selection and Nhận ảnh; staff-jobs.mjs: GET /api/previews/{photoId}). It starts
+// from data/previews.json and the bytes in data/previews/; a restart goes back to that seed.
+// schedule.mjs parses the JSON; server.mjs imports this module (directly and through
+// staff-jobs.mjs), so the seed is checked and the bytes are loaded when the mock starts.
+// Imports only schedule.mjs and bookings-admin.mjs, so payment-rules.mjs can import it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { data, vnParts } from './schedule.mjs';
+import { data, instantOf, isObject, vnParts } from './schedule.mjs';
 import { paid } from './bookings-admin.mjs';
 
 const SEED_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'previews');
+const SEED_FILE = 'mock/data/previews.json';
 
-// staff-jobs.md, *POST /api/staff/jobs/{jobId}/photos*: the type is decided by the first bytes.
+// The type of a photo is decided by its first bytes, never by its name.
 const SIGNATURES = [
   { type: 'image/jpeg', bytes: Buffer.from([0xff, 0xd8, 0xff]) },
   { type: 'image/png', bytes: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]) },
@@ -25,19 +30,119 @@ const number = (photoId) => Number(photoId.slice(photoId.lastIndexOf('-') + 1));
 const alt = (bookingCode, n) =>
   `Ảnh xem trước ${String(n).padStart(3, '0')} của booking ${bookingCode}`;
 
-// { photoId, bookingCode, uploadedAt, type, bytes }, oldest first.
-const previews = (data.previews?.previews ?? []).map(({ photoId, bookingCode, uploadedAt }) => {
-  const bytes = fs.readFileSync(path.join(SEED_DIR, photoId + '.jpg'));
+// --- The seed. A wrong entry makes the import of this module throw, naming the entry. ---
+
+const PHOTO_ID = /^ph-(GS-\d{4})-(\d{3})$/;
+
+const seedError = (where, message) => Error(`${SEED_FILE}, ${where}: ${message}`);
+const bookingOf = (code) => data.bookings.bookings.find((b) => b.code === code) ?? null;
+
+function exactFields(value, fields, where) {
+  if (!isObject(value)) throw seedError(where, 'must be an object');
+  const keys = Object.keys(value);
+  if (keys.length !== fields.length || !fields.every((f) => keys.includes(f))) {
+    throw seedError(where, `must have exactly the fields ${fields.join(', ')}`);
+  }
+}
+
+function listOf(value, where) {
+  if (!Array.isArray(value)) throw seedError(where, 'must be a list');
+  return value;
+}
+
+function timeOf(text, where) {
+  const ms = instantOf(text);
+  if (ms === null) {
+    throw seedError(where, `${JSON.stringify(text)} is not a time like 2026-10-22T16:30:00+07:00`);
+  }
+  return ms;
+}
+
+function loadPreview(entry, where, previews) {
+  exactFields(entry, ['photoId', 'bookingCode', 'uploadedAt'], where);
+  const { photoId, bookingCode, uploadedAt } = entry;
+  const match = typeof photoId === 'string' ? PHOTO_ID.exec(photoId) : null;
+  if (!match || Number(match[2]) === 0) {
+    throw seedError(where, `photoId ${JSON.stringify(photoId)} is not like ph-GS-1022-001`);
+  }
+  if (match[1] !== bookingCode) {
+    throw seedError(where, `${photoId} does not belong to booking ${JSON.stringify(bookingCode)}`);
+  }
+  if (!bookingOf(bookingCode)) throw seedError(where, `booking ${bookingCode} does not exist`);
+  if (previews.some((p) => p.photoId === photoId)) {
+    throw seedError(where, `${photoId} is listed twice`);
+  }
+  const at = timeOf(uploadedAt, where + '.uploadedAt');
+  let bytes;
+  try {
+    bytes = fs.readFileSync(path.join(SEED_DIR, photoId + '.jpg'));
+  } catch (e) {
+    throw seedError(
+      where,
+      `cannot read mock/data/previews/${photoId}.jpg (${e.code ?? e.message})`,
+    );
+  }
   const type = imageType(bytes);
-  if (!type) throw Error(`mock/data/previews/${photoId}.jpg is not a JPEG or PNG`);
-  return { photoId, bookingCode, uploadedAt, type, bytes };
-});
+  if (!type) throw seedError(where, `mock/data/previews/${photoId}.jpg is not a JPEG or PNG`);
+  if (bytes.length > MAX_PHOTO_BYTES) {
+    throw seedError(where, `mock/data/previews/${photoId}.jpg is larger than 2 MiB`);
+  }
+  return { photoId, bookingCode, uploadedAt: vnParts(at).iso, type, bytes };
+}
 
-// bookingCode -> { photoIds, savedAt }. Only a saved choice is stored; there is no seed entry,
-// so a booking without one answers photoIds [] and savedAt null.
-const selections = new Map();
+// A saved choice is a record of what was saved: an existing booking, a non-empty list of that
+// booking's own previews, and a savedAt not before any of them was uploaded. The booking's
+// current status and its payments do not decide whether a past choice is valid (a choice may be
+// saved again after a failed payment, and a cancelled booking keeps its last choice); whether a
+// customer may save now is for the handler that calls saveSelection. The package photo limit is
+// not checked here either: it belongs to the booking's snapshot.
+function loadSelection(entry, where, previews, selections) {
+  exactFields(entry, ['bookingCode', 'photoIds', 'savedAt'], where);
+  const { bookingCode, photoIds, savedAt } = entry;
+  const booking = bookingOf(bookingCode);
+  if (!booking) throw seedError(where, `booking ${JSON.stringify(bookingCode)} does not exist`);
+  if (selections.has(bookingCode)) throw seedError(where, `${bookingCode} is listed twice`);
+  if (!Array.isArray(photoIds) || photoIds.length === 0) {
+    throw seedError(where, 'photoIds must be a non-empty list');
+  }
+  if (new Set(photoIds).size !== photoIds.length) {
+    throw seedError(where, 'photoIds lists a photo twice');
+  }
+  const saved = timeOf(savedAt, where + '.savedAt');
+  for (const id of photoIds) {
+    const preview = previews.find((p) => p.photoId === id);
+    if (!preview) throw seedError(where, `${JSON.stringify(id)} is not a seeded preview`);
+    if (preview.bookingCode !== bookingCode) {
+      throw seedError(where, `${id} belongs to ${preview.bookingCode}, not ${bookingCode}`);
+    }
+    if (Date.parse(preview.uploadedAt) > saved) {
+      throw seedError(where, `savedAt is before ${id} was uploaded (${preview.uploadedAt})`);
+    }
+  }
+  return { photoIds: [...photoIds], savedAt: vnParts(saved).iso };
+}
 
-// The Preview photo object of staff-jobs.md § Preview photo.
+function loadSeed(seed) {
+  if (seed === undefined) throw Error(`${SEED_FILE} is missing`);
+  exactFields(seed, ['previews', 'selections'], 'the file');
+  const previews = [];
+  listOf(seed.previews, 'previews').forEach((entry, i) => {
+    previews.push(loadPreview(entry, `previews[${i}]`, previews));
+  });
+  const selections = new Map();
+  listOf(seed.selections, 'selections').forEach((entry, i) => {
+    const saved = loadSelection(entry, `selections[${i}]`, previews, selections);
+    selections.set(entry.bookingCode, saved);
+  });
+  return { previews, selections };
+}
+
+// previews: { photoId, bookingCode, uploadedAt, type, bytes }, oldest first.
+// selections: bookingCode -> { photoIds, savedAt }. Only a saved choice is stored, so a booking
+// without one answers photoIds [] and savedAt null, whatever its `photosChosen` flag says.
+const { previews, selections } = loadSeed(data.previews);
+
+// The public form of a preview: what a handler may send, without the bytes.
 export const publicPreview = ({ photoId, bookingCode, uploadedAt }) => ({
   photoId,
   bookingCode,
@@ -64,8 +169,8 @@ export function addPreview(bookingCode, bytes, type) {
   return preview;
 }
 
-// gallery.md § The gallery object, `selection`: the saved IDs in their order, when they were
-// saved, and `locked` once a remaining payment is `Đã thanh toán` (read from the payments).
+// The saved IDs in their order, when they were saved, and `locked` once a remaining payment of
+// the booking is `Đã thanh toán` (read from the payments every time). Always a fresh copy.
 export function selectionOf(booking) {
   const saved = selections.get(booking.code);
   return {
@@ -77,12 +182,13 @@ export function selectionOf(booking) {
 
 export const hasSavedSelection = (booking) => selections.has(booking.code);
 
-// The Preview photo of each saved ID, in the saved order (staff-jobs.md, `selectedPhotos`).
+// The public preview of each saved ID, in the saved order.
 export const selectedPhotos = (booking) =>
   selectionOf(booking).photoIds.map((id) => publicPreview(findPreview(id)));
 
-// Replaces the saved choice as a whole. For the gallery's PUT …/selection, which is not
-// implemented yet: it must check the booking, the payments and every ID before calling this.
+// Internal primitive: replaces the saved choice as a whole and stamps savedAt. It checks
+// nothing. A handler must first check the caller, the booking's status and payments, the
+// package photo limit and that every ID is a preview of this booking.
 export function saveSelection(booking, photoIds) {
   const saved = { photoIds: [...photoIds], savedAt: vnParts(Date.now()).iso };
   selections.set(booking.code, saved);
