@@ -64,8 +64,11 @@
   display: none;
 }
 
+/* One column that may be narrower than its card's content: with large text a bare `grid` column
+   grows to the widest card and the whole list leaves the window. */
 .account-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin: 0;
   padding: 0;
@@ -88,6 +91,7 @@
 
 .account-card dl > div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-4);
 }
