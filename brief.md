@@ -699,6 +699,84 @@ Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
 
 > nhớ ghi brief
 
+### 2026-11-27 — Yến — Compare A1 with the exported Make source
+
+Trần Kim Yến · OpenAI Codex (gpt-6.2-astra) · `yen/a1-hoi-thoai`
+
+> Rồi giờ đối chiếu a1 với code figma, sửa lại cho giống prototype figma
+
+### 2026-11-27 — Yến — Verify A1 against the Make prototype
+
+Trần Kim Yến · OpenAI Codex (GPT-6) · `yen/a1-hoi-thoai`
+
+> Bây giờ tiếp tục phần màn A1, check lại xem, hiện code react đã khớp với code sinh ra từ figma Make chưa, phải đảm bảo giao diện giống prototype nhé
+
+### 2026-11-27 — Yến — Align A1 serif numerals with the prototype
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a1-hoi-thoai`
+
+> Ở màn A1, ở các số dùng font chữ có chân này, ở prototype tôi đã chỉnh cho nó cùng 1 kích cỡ cùng 1 hàng rồi, mà hiện react vẫn số to số nhỏ như ảnh. Xem và chỉnh sửa lại
+
+Attachment: screenshot of the resource calendar heading, “Thứ Bảy, 24/10”.
+
+### 2026-11-27 — Yến — Refresh A1 captures and inset select arrows
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a1-hoi-thoai`
+
+> Checkout qua A1, chụp hình update lại A1 cái đã đi, hiện ảnh trong screenshot vẫn cũ và tuy nhiên sửa 1 lỗi như ảnh nữa cho tôi: Ở combo box, nút mũi tên số xuống đang sát méo box quá, điều chỉnh lại. Ở màn A2 cũng mắc lỗi này, sau khi sửa A1 xong check sửa A2 lại
+
+Attachment: A1 anchor select with its arrow highlighted at the right border.
+
+### 2026-11-27 — Yến — Style dropdown menus with a shared Select
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Ngoài ra, combo box còn lỗi như ảnh này nữa, Các list trong box sổ xuống đang style mặc định, chỉnh A1 và A2 lại cho chỉnh thành style cho khớp với combo, chỉnh components lại luôn để về sau không dính lỗi này nữa
+
+Attachment: the native A1 option list with a blue selected row.
+
+### 2026-11-27 — Yến — Share Select across all screens
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Dùng chung cho mọi màn, không chỉ A1 A2
+
+### 2026-11-27 — Yến — Refine shared chrome and A2 prototype details
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Sửa tiếp một số lỗi sau:
+> 
+> - Header không giống prototype (xem ảnh 1 và 2). Các phần chuyển trang căn giữa, font chữ nhỏ lại. Chưa có chuông thông báo, chưa có logo chữ cái chữ đầu tên, chưa hiện role người dùng dưới tên, nút đăng xuất không tách riêng như hiện tại mà khi ấn vào logo/tên mới hiện ra nút đăng xuất như prototype. (Sửa cả A1 A2)
+> - Khi ở trạng thái lọc Không có booking, font chữ vẫn đang lỗi font cũ, chưa khớp với các font của web như chữ GradStudio. (ảnh 3, A2)
+> - Màn A2: Các thẻ KPI (hay thẻ tổng hợp số lượng đầu trang, thiếu các icon, các subtitle như prototype. Thiếu icon kính lúp trong Thanh tìm kiếm, combo box Sắp xếp theo. Các pill lọc phần số đang bằng chữ tiêu chí lọc, cho phần số của số lượng nhỏ lại, các số này cũng phải font khác với chữ tiêu đề của pill lọc (xem code prototype). Ở các pill lọc này thiếu tiêu đề "Trạng thái booking" nằm trên. (Xem ảnh 4 5)
+> - Các booking khi hold vào thì phải đổi màu, con trỏ đổi thành bàn tay, để khi bấm vào chuyển sáng chi tiết booking của màn A3
+> - Footer ở các trang đang rất xấu, figma quên chưa thiết kế chỗ này, bạn tự thiết kế và code footer component chung cho đẹp, áp dụng cho các trang luôn.
+> - Sau khi làm xong nhớ last check lại xem có khớp code figma chưa
+> - Có 1 ngoại lệ là các combo box màn A2 á, ở đây bạn làm 3 combo: Thanh toán, Từ ngày, Đến ngày với nút xóa bộ lọc, tuy khác prototype nhưng tôi đồng ý làm vậy
+
+Attachments: five screenshots comparing the header, empty state, summary tiles and filters with the prototype.
+
+### 2026-11-27 — Yến — Correct search spacing and account popovers
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> - Kính lúp đang đè lên chữ trong Thanh tìm kiếm (ảnh 1)
+> - Footer bỏ nút về trang quản trị (ảnh 2)
+> - Chỗ bấm vào avt/tên người dùng thì phải có đổi màu. Box hiện ra bố cục lại, cho chữ thành 1 dòng Thảo, Quản lý studio. Chữ nút đang xuất và chữ tên role người dùng phải căn lề cho đều nhau. Ngoài ra, khi bấm 1 nút, nếu bấm nút khác thì nút cũ phải tự tắt, chứ như hiện tại hiện chi tiết 2 nút cùng lúc (ảnh 3)
+
+Attachments: search overlap, footer link and simultaneously open header menus.
+
+### 2026-11-27 — Yến — Differentiate the account role typography
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a1-hoi-thoai
+
+> Thảo, Quản lý studio thì cái chữ Quản lý studio phải nhỏ hơn, và không được in đậm như chữ Thảo
+
+### 2026-11-29 — Yến — Merge main into A1 and verify the screen
+
+Trên yen/a1-hoi-thoai, đồng bộ main bằng merge, xử lý xung đột #17 và giữ đầy đủ chức năng A1 đã có ở #12. So với Figma, kiểm menu/footer, điều hướng theo vai, hội thoại, kiểm lịch, đề xuất và tạo GS-1024. Đối chiếu dự kiến menu Superadmin của #22 và chỗ A2 dùng Layout. Chạy kiểm màn theo Prompt 11 ở kế hoạch cá nhân rồi gửi ảnh, route, diff, SHA và mô tả PR cập nhật cho tôi duyệt. Báo điểm Vy cần kiểm lại trên #22 sau khi #17 merge.
+
 ### 2026-11-27 · Vy · payments.md and mock for PO decisions 19 and 20
 
 Tool: Claude Code (Claude Opus 5.5). Committed before the work, verbatim. The text is the prompt the assistant proposed in its previous reply; Vy sent it unchanged.
@@ -1105,3 +1183,11 @@ Tool: Claude Code (Claude Opus 5.5)
 > Ưu tiên kiểm qua API gallery. Nếu API lưu chưa có thì báo rõ, không tự mở rộng làm endpoint hoặc giả lập thành công. Nếu cần đổi contract thì viết và commit contract trước code.
 >
 > Brief trước, mock và test tách commit, AI-LOG cuối. Chạy các gate, test payments và contract-check thường/strict. Mở PR, nhờ review, báo branch/SHA trong Issue #24. Chưa tự merge.
+
+### 2026-11-29 — Yến — Sample payment expiry for issue #15
+
+> Làm issue #15 riêng trên yen/payment-expiry từ main mới nhất. #14 đã merge. Đồng bộ ví dụ GS-1022 pay-9001/pay-9002 trong bookings-admin.md trước, rồi rà mọi khoản thanh toán mẫu trong studio.json: expiresAt = createdAt + 15 phút, đúng múi giờ. Kiểm khóa đổi/hủy GS-1021 khi thanh toán còn hiệu lực và khi hết hạn; rà fixtureDeadlines trước khi thay. Giữ nguyên dữ liệu Hằng/Yến mới ghép, tránh sửa đồng thời cùng seed với #16. Chạy contract-check và regression payment/Admin. Bàn giao SHA, diff, kết quả, mô tả PR riêng ghi Closes #15. Có thể giao lúc đang chờ Vy nếu đã điều phối phần seed.
+
+### 2026-11-29 — Yến — Publish issue #15
+
+> Ok publish và mở PR đi
