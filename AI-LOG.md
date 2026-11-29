@@ -1980,6 +1980,11 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Browser checks:** Separate Vite preview/private mock, Chrome headless/CDP, demo accounts, no external requests or uncaught app exception. All 31 flow checks passed: sign-in/query, role/ownership/error refusals, slow/error/empty/retry, duplicate-submit suppression, failed-send draft, stale proposal 409 without write, decline/accept read by Admin without auto-booking, delayed send in its source thread, and a booked-thread request following the server's conversation with past date/package intact. Normal geometry, one h1, landmarks, accessibility-tree and dialog focus/Esc passed at 360/768/1280. Initial complete run 62/66; four root-font fixture failures, three not reproduced with real browser font. Real Chrome 32px layout run 33/35; two failed assertions are the same 360px list issue, with/without a redundant root override. Images inspected: 360px overflow fixture, normal 360px thread, normal 1280px request. Scratch evidence is outside repo beside temporary gradstudio-review35-1795960657254.
 - **Not checked yet:** Hằng's correction and re-review. Existing W3C evidence read, not rerun; Accessibility tree checked programmatically, no human pane check. No Safari/Firefox/real-phone/screen-reader or human acceptance claimed. Original workspace/uncommitted files preserved; no merge or post-merge CI claimed.
 
+**Approved summary — Vy, 2026-11-29:** Vy confirmed the draft in chat and requested no push. The detailed checks and limitations above are retained.
+
+> **Rejected:** None recorded.
+> **Went wrong:** Browser-check selectors mishandled uppercase text and an icon button → caught by inspecting the page → corrected the scratch script; application code unchanged.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
