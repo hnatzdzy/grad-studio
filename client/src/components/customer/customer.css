@@ -692,8 +692,11 @@
   background: var(--surface);
 }
 
+/* Wraps when the title and the buttons do not fit side by side (360 px with text at 200 %):
+   the buttons then go on a line of their own under the title. */
 .cu-side-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -715,6 +718,7 @@
 
 .cu-side-tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
 }
