@@ -1191,3 +1191,40 @@ Tool: Claude Code (Claude Opus 5.5)
 ### 2026-11-29 — Yến — Publish issue #15
 
 > Ok publish và mở PR đi
+
+### 2026-11-29 — Vy — Shared typography (base.css, layout.css) and the F11 typography follow-up
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Mình chọn hướng B, chia thành hai phần:
+>
+> 1. Typography dùng chung — PR riêng
+>
+> - Tạo nhánh vy/shared-typography từ main mới nhất.
+> - Báo Yến và Hằng trước khi sửa base.css, layout.css.
+> - Đối chiếu Figma rồi chỉnh độ đậm, line-height của tiêu đề và typography của label, hint, error. Không mặc định mọi heading đều có cùng kích thước hoặc line-height.
+> - Không đổi token, font family, chức năng hoặc cấu trúc layout trong lần này.
+> - Kiểm ảnh hưởng tới các màn đang dùng các quy tắc đó, đặc biệt đăng nhập, A1 và form hiện có. Kiểm ba độ rộng, chữ 200%, tương phản và focus.
+> - Ghi brief trước, AI-LOG cuối, chạy các gate, mở PR và nhờ Yến/Hằng review. Chưa tự merge.
+>
+> 2. Phần riêng F11 — tiếp tục PR #22
+>
+> Sau khi PR typography chung được duyệt và merge, ghép main vào vy/f11-superadmin, rồi sửa các dòng 3–5 trong bảng: nhãn cột, nhãn thẻ, e-mail và “Ngày tạo”, theo Figma. Không thêm các override cho phần đã sửa chung.
+>
+> Kiểm lại S1/S2 và dialog ở 360/768/1280 px, chữ thường/200%, kèm ảnh đối chiếu. Thay đổi chữ có thể làm nội dung xuống dòng khác; phải kiểm lại tràn, chồng và cắt chữ.
+>
+> Chưa sửa kerning hoặc lining-nums trong đợt này. Không mở rộng sang các khác biệt ngoài typography.
+
+Follow-up order (2026-11-29, before acting):
+
+> Riêng PR #32, mình cho phép merge khi các gate và CI xanh trên SHA mới nhất, không cần chờ Yến/Hằng duyệt. Ghi rõ ngoại lệ do Vy quyết định trong AI-LOG, không ghi là đã có review độc lập nếu chưa có.
+>
+> Thông báo quyết định trong PR rồi merge bằng merge commit. Không coi các lỗi có sẵn được liệt kê là đã sửa.
+>
+> Sau đó ghép main vào vy/f11-superadmin, xử lý .field-hint theo typography mới và làm tiếp phần riêng F11 theo Figma. Kiểm lại ba độ rộng, chữ thường/200%, chạy các gate rồi cập nhật PR #22. Chưa tự merge #22.
+
+Second follow-up order (2026-11-29, before acting):
+
+> oke chọn cách 1, nma nói rõ với Hằng là trong rubic k quy định + với mình sẽ theo Figma làm chuẩn khi làm
+
+
