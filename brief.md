@@ -1109,3 +1109,27 @@ Second follow-up order (2026-11-29, before acting; the assistant is now Claude S
 > 3. Chưa đổi quy định typography hoặc thêm token. Câu §9.2 và các token mới hiện chỉ là đề xuất, chưa được mình chốt.
 >
 > Có một điểm cần sửa cách diễn đạt trong báo cáo: bảng ghi “AGENTS.md không vi phạm”, nhưng phía dưới lại phân loại tên khách 15 px là chữ nội dung cần 16 px. Hãy làm rõ trường hợp đó, không kết luận toàn bộ PR đều phù hợp quy định cỡ chữ. Việc merge đã dựa trên ngoại lệ, không phải xác nhận mọi điểm đều đạt.
+
+### 2026-11-29 — Vy — Update F11 in PR #22 (shared header, 200 % text, text-size rule)
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Làm tiếp **bước 7 trên `vy/f11-superadmin`, cập nhật PR #22**, chưa làm #20.
+>
+> **Chốt lại quy định cỡ chữ:** Mình quyết định không áp ngưỡng tối thiểu 16 px cho mọi chữ hoặc tiếp tục giữ nó như quy định bắt buộc của nhóm trong PA#3. Không tự suy rộng yêu cầu PA#2 thành yêu cầu PA#3 khi rubric không ghi rõ.
+>
+> - Figma là chuẩn typography; vẫn phải kiểm chữ dễ đọc, tương phản, không cắt/chồng và dùng được khi phóng chữ 200%.
+> - Đây là chỉ dẫn thay thế quy định cỡ chữ liên quan trong `AGENTS.md` §5 và `FRONTEND.md` §9.2. Cập nhật hai tài liệu cho nhất quán bằng commit tài liệu riêng, ghi quyết định của Vy trong AI-LOG.
+> - Không sửa rubric của thầy, không viết lại entry lịch sử hoặc tự đổi toàn bộ cỡ chữ của các màn. Chưa thêm token mới trong việc này.
+>
+> **Phần F11:**
+>
+> 1. Ghi brief trước, rồi merge `origin/main` mới nhất vào nhánh, không rebase. Giữ đầy đủ nội dung hợp lệ khi giải quyết xung đột.
+> 2. Báo Yến trước khi sửa phần header dùng chung. Tích hợp “Tài khoản Admin” và “Cài đặt” cho Superadmin vào `StudioHeader`, dùng `/he-thong/tai-khoan` làm trang chủ vai trò. Giữ nguyên điều hướng và chức năng của các vai trò khác.
+> 3. Tái hiện và sửa hai lỗi S1 khi chữ 200%: cuộn ngang và nút Đóng vượt mép. Không tăng chữ đồng loạt lên 16 px hoặc ẩn overflow để né lỗi.
+> 4. Kiểm lại S1/S2, dialog, thanh lưu, footer, focus và phân quyền ở 360/768/1280 px, chữ thường/200%, cùng các mock mode và gate.
+> 5. Bổ sung ghi chú có ngày về việc PR #29 đã được Hằng review và merge; không sửa lời ghi nhận đúng ở thời điểm entry cũ.
+>
+> Không cần đăng thêm nhận xét yêu cầu nâng tên khách lên 16 px theo quy định nhóm đã bỏ. Nếu cần làm rõ review cũ, ghi rằng quyết định typography của nhóm đã thay đổi, không khẳng định rubric PA#2 chưa từng có yêu cầu này.
+>
+> Commit từng phần, AI-LOG cuối; push vào PR #22, theo dõi CI trên SHA mới nhất và nhờ Yến re-review. Chưa tự merge.
