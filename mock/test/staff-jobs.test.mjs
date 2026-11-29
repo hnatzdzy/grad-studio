@@ -477,17 +477,29 @@ describe('jobs: the same records as Admin and payments', () => {
       const job = await api.job(jobId, as);
       assert.deepEqual([job.readOnly, job.notice, job.allowedStatuses], [true, PAID_JOB, []]);
     }
-    // GS-1022 has no final link in the seed and no saved choice (only photosChosen: true), so its
-    // edit job is not locked as a whole; rule 9 refuses a start, going back is allowed.
+    // GS-1022 has no final link in the seed, so its edit job is not locked as a whole. Its seed
+    // holds a saved choice (mock/data/previews.json) and its remaining is paid, so rule 9 lets
+    // the edit start again; the choice is locked by that payment. Without a saved choice the
+    // start is refused: see "a paid remaining without a saved choice does not start the edit".
     const edit = await api.job('job-GS-1022-edit');
     assert.deepEqual(
       [edit.readOnly, edit.notice, edit.allowedStatuses, edit.selection],
-      [false, EDIT_START, ['Chưa bắt đầu'], { photoIds: [], savedAt: null, locked: true }],
+      [
+        false,
+        null,
+        ['Chưa bắt đầu', 'Đang làm'],
+        {
+          photoIds: ['ph-GS-1022-003', 'ph-GS-1022-001'],
+          savedAt: '2026-10-22T17:30:00+07:00',
+          locked: true,
+        },
+      ],
     );
-    const start = await api.send('PATCH', '/staff/jobs/job-GS-1022-edit', {
-      body: { status: 'Đang làm' },
-    });
-    assert.equal(errorOf(start).message, EDIT_START);
+    assert.deepEqual(
+      edit.selectedPhotos.map((p) => p.photoId),
+      ['ph-GS-1022-003', 'ph-GS-1022-001'],
+    );
+    await api.patch('job-GS-1022-edit', 'Đang làm');
     await api.patch('job-GS-1022-edit', 'Chưa bắt đầu');
 
     // No remaining payment exists for GS-1020: back and forth, no-op included, booking unchanged.

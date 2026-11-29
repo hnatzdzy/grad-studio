@@ -10,7 +10,7 @@ The list returns summaries. Detail and both writes return a summary plus the cha
 | --- | --- |
 | `conversationId`, `customerId`, `customerName` | Strings. Stable thread ID, customer account ID (e.g. `u-linh`) and display name. |
 | `status` | One of the four conversation states in the transition table below. |
-| `currentProposal` | `null` before the first offer. Otherwise an object with `proposalId`, `status`, `packageId`, `package`, `price`, `extras`, `items` and, for a per-person class package, `headcount`. Package name, total price in đồng and any agreed extras are a snapshot taken when the offer is issued. The schedule is an ordered array of milestones with `label`, `resources`, `start` and `end`, as in [bookings-admin.md](bookings-admin.md). |
+| `currentProposal` | `null` before the first offer. Otherwise an object with `proposalId`, `status`, `packageId`, `package`, `price`, `editedPhotos`, `extras`, `items` and, for a per-person class package, `headcount`. Package name, total price in đồng and any agreed extras are a snapshot taken when the offer is issued. The schedule is an ordered array of milestones with `label`, `resources`, `start` and `end`, as in [bookings-admin.md](bookings-admin.md). |
 | `currentProposal.status` | `pending` while the customer is considering this offer, `declined` after refusal, `accepted` after agreement. Only the customer who owns the conversation can answer the current pending offer. |
 | `bookingCode` | `null` until booking creation succeeds, then the linked booking's code. It stays populated after a cancellation or completion. |
 
@@ -20,7 +20,7 @@ Detail adds `messages[]`, oldest first in insertion order. Every entry has `mess
 | --- | --- |
 | `text` | Customer question or admin reply. |
 | `bookingRequest` | `request` with `shootType`, `preferredStart`, `extras` (array of names) and both `packageId` and `package` (catalogue ID and display name, both `null` when undecided). For per-person pricing include the requested `headcount` when known. Thảo confirms any missing count with the customer before proposing a package. |
-| `proposal` | `proposalId`, the proposed `items` and the same package, price, extras and applicable headcount snapshot as `currentProposal`. The chat retains earlier offers even after a replacement. |
+| `proposal` | `proposalId`, the proposed `items` and the same package, price, editedPhotos, extras and applicable headcount snapshot as `currentProposal`. The chat retains earlier offers even after a replacement. |
 | `proposalAnswer` | `proposalId` and `decision` (`accepted` or `declined`). A customer action in Hằng's flow records the answer. Free text alone does not settle the offer. |
 
 | Event | Result |
@@ -30,12 +30,12 @@ Detail adds `messages[]`, oldest first in insertion order. Every entry has `mess
 | Customer declines the current offer | Keep `Đang tư vấn`, mark that offer `declined`. Thảo may propose another time in the same thread as often as needed. Each new offer has a new ID and starts `pending`. |
 | Customer accepts the current offer | Mark it `accepted` and set `Đã chốt lịch`. A1 enables **Tạo booking** when the current offer is accepted and `bookingCode` is null. Creation fills in the code. |
 | Admin sends another offer after agreement, before booking | Invalidate the previous agreement, append a new `proposalId` with `pending`, clear the agreement and return to `Đang tư vấn`. Disable **Tạo booking** until the customer accepts this new offer. |
-| Admin changes or cancels the booking | Keep `Đã chốt lịch` and the booking link. A customer can still send an ordinary question in that thread. A new booking request after a booking exists opens a new thread. |
-| Customer presses **Nhận ảnh** and the booking completes | Set `Hoàn thành`. Subsequent customer messages open a new thread. |
+| Admin changes or cancels the booking | Keep `Đã chốt lịch` and the booking link. A customer can still send an ordinary question in that thread. A bookingRequest explicitly sent from this booked, active thread goes to the same customer's open thread (no booking and unfinished), or a new thread if none exists. Return the receiving conversationId. |
+| Customer presses **Nhận ảnh** and the booking completes | Set `Hoàn thành`. The completed thread stays read-only. Route both text and bookingRequest to the same customer's open thread, or create one if absent. Return the receiving conversationId. |
 
 Customer decisions identify both the thread and the offer. An answer for a previous offer cannot change the current offer or unlock creation. Mark superseded offers in chat by comparing their IDs with `currentProposal.proposalId`. Only Hằng’s customer action accepts or declines the current pending ID. A stale answer cannot settle its replacement (PO 18, 23). Booking creation still enforces the agreement on the server.
 
-From the services page, a message or booking request goes to the customer’s unfinished thread without a booking. If seed data has more than one, use the one with the latest message. Without one, a booking request opens a new thread, while ordinary chat continues the most recently messaged unfinished thread (or opens one if none exists). Opening a specific thread keeps chat there until completion. A new booking request in an already booked thread opens a new thread. See [PO 15, 17 and 24](../team/PO-DECISIONS.md).
+From the services page, a message or booking request goes to the customer’s unfinished thread without a booking. If seed data has more than one, use the one with the latest message. Without one, a booking request opens a new thread, while ordinary chat continues the most recently messaged unfinished thread (or opens one if none exists). Ordinary text explicitly sent to an unfinished booked thread stays there. The table follows Vy’s clarification of PO 15/24 recorded in Hằng’s conversations-customer.md at b8d2773.
 
 ## Access, errors and example order
 
@@ -76,7 +76,7 @@ Content-Type: application/json
   "conversationId": "conv-linh-1024", "customerId": "u-linh", "customerName": "Nguyễn Thùy Linh",
   "status": "Đã chốt lịch", "bookingCode": "GS-1024",
   "currentProposal": { "proposalId": "prop-linh-afternoon", "status": "accepted", "packageId": "pkg-tot-nghiep-premium",
-    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "extras": ["Trang điểm"], "items": [
+    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "editedPhotos": 30, "extras": ["Trang điểm"], "items": [
   {
     "label": "Trang điểm",
     "resources": [
@@ -149,7 +149,9 @@ Content-Type: application/json
 
 ## POST /api/admin/conversations/{conversationId}/proposals
 
-Send `packageId` (a nonempty catalogue ID) and `items`. For a per-person class package also send `headcount`, an integer from 1 to 100 inclusive. Omit it for a fixed-price package. The server looks up the package by `packageId` in the shared catalogue. For `pricing: "perPerson"`, catalogue `price` is the unit price and the proposal snapshots `price * headcount` as its total. For `pricing: "fixed"`, it snapshots catalogue `price` unchanged and refuses `headcount`. It snapshots the selected request extras at no charge. The proposal and resulting booking retain this agreed total when catalogue prices later change. Premium uses `pkg-tot-nghiep-premium`. The class package costs 350,000 đồng per person. Missing, non-integer or out-of-range counts, or any count on a fixed-price offer, return 400 with `details.fields.headcount`. A request can suggest a different package from the final offer. A1 obtains staff and rooms from Vy’s planned `GET /api/availability/resources` (ID, name and role); schedule items use the resource keys from availability. Supply 1–10 chronological milestones. Each takes a trimmed `label` (1–100 characters) and the resource IDs and time fields from [availability.md](availability.md#post-apiavailabilitycheck). A1 uses that check to show clashes and suggested times. On send, validate each half-open interval against the superadmin’s current weekday/weekend opening hours at +07:00; past dates and same-day appointments are allowed. An out-of-hours interval returns `409 INVALID_STATUS` and a Vietnamese reason naming the hours. Recheck the items against the current schedule, append a proposal message with the new ID and schedule, and set `currentProposal` to the new pending offer. Sending a proposal reserves no slot.
+Send `packageId` (a nonempty catalogue ID) and `items`. For a per-person class package also send `headcount`, an integer from 1 to 100 inclusive. Omit it for a fixed-price package. The server looks up the package by `packageId` in the shared catalogue. For `pricing: "perPerson"`, catalogue `price` is the unit price and the proposal snapshots `price * headcount` as its total. For `pricing: "fixed"`, it snapshots catalogue `price` unchanged and refuses `headcount`. It snapshots the selected request extras at no charge. The proposal and resulting booking retain this agreed total when catalogue prices later change. Premium uses `pkg-tot-nghiep-premium`. Hằng’s catalogue seed prices the class package at 350,000 đồng per person for 240 minutes and 60 edited photos per booking. The standalone PR #16 class seed only has unitPrice and lacks pricing, price, durationMinutes and editedPhotos. Until the catalogue seed lands, this offer returns 500 INTERNAL and creates no message. Missing, non-integer or out-of-range counts, or any count on a fixed-price offer, return 400 with `details.fields.headcount`. A request can suggest a different package from the final offer. A1 obtains staff and rooms from Vy’s planned `GET /api/availability/resources` (ID, name and role); schedule items use the resource keys from availability. Supply 1–10 chronological milestones. Each takes a trimmed `label` (1–100 characters) and the resource IDs and time fields from [availability.md](availability.md#post-apiavailabilitycheck). A1 uses that check to show clashes and suggested times. On send, validate each half-open interval against the superadmin’s current weekday/weekend opening hours at +07:00; past dates and same-day appointments are allowed. An out-of-hours interval returns `409 INVALID_STATUS` and a Vietnamese reason naming the hours. Recheck the items against the current schedule, append a proposal message with the new ID and schedule, and set `currentProposal` to the new pending offer. Sending a proposal reserves no slot.
+
+At send time copy the catalogue’s positive integer `editedPhotos` onto the proposal message and expose that same value in `currentProposal`. It applies to the whole booking at any headcount. Refuse client-supplied `editedPhotos` (400). Missing or invalid catalogue limits return `500 INTERNAL` without appending a message.
 
 Success: `201 { "conversation": ... }` with updated detail. Common errors and 404 apply (unknown conversation, package or resource). Invalid items return 400 with field keys such as `items[0].end`. A clash returns `409 SLOT_CLASH` with a reason in words and the first conflicting resource and interval. A linked booking or completed thread returns `409 INVALID_STATUS`. With `bookingCode: null`, Thảo may replace a pending, declined or accepted offer. A successful replacement sets `Đang tư vấn`, invalidates the old offer and requires fresh agreement. A failed replacement preserves the previous offer and its decision. Creation and replacement must agree on the same current offer even if they arrive concurrently.
 
@@ -188,7 +190,7 @@ Content-Type: application/json
 
 { "conversation": { "conversationId": "conv-reschedule-offer", "status": "Đang tư vấn", "bookingCode": null,
   "currentProposal": { "proposalId": "…", "status": "pending", "packageId": "pkg-tot-nghiep-premium",
-    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "extras": ["Trang điểm"], "items": [
+    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "editedPhotos": 30, "extras": ["Trang điểm"], "items": [
   {
     "label": "Trang điểm",
     "resources": [
@@ -244,6 +246,8 @@ Content-Type: application/json
 For example, a customer request can contain `{"shootType":"Chân dung CV","preferredStart":"2026-10-17T09:00:00+07:00","extras":["Trang điểm"],"packageId":"pkg-chan-dung-cv","package":"Chân dung CV"}`. When undecided, send `"packageId":null,"package":null`. Thảo explicitly confirms the count on the proposal even when the request included one.
 
 ## Changes
+
+- 2026-11-29: Snapshot the catalogue photo limit on each offer and align customer message routing with b8d2773.
 
 - 2026-11-27: Aligned catalogue pricing with Hằng’s committed catalogue.md (f74e98b). Catalogue price is per person for perPerson packages; proposal price is the total.
 

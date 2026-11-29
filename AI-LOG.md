@@ -79,7 +79,6 @@ Entries 01–07 were written for the earlier draft; see entry 08 for the re-base
 - Reassessed total: 98/100, with the old 94 preserved in history. Criterion 1: 19→20 (no extra Classroom-access requirement); criterion 3: 18→19 (no observed semantic defect, retain a point for missing public W3C result); criterion 5: 9→10 (full real brief/rules and delegated CSS choice); criterion 6: 8→9 (specific before/fix/after evidence following the real user audit request). Remaining limits and the fact that this is an assistant estimate are explicit. No student-performed test or lecturer mark is fabricated.
 - Packaging follow-up: the packager now refuses incomplete/stale Chrome/Edge interaction evidence. Added a separate ZIP extraction audit that checks Git integrity/HEAD and the main flow from the extracted files at all three widths.
 
-
 ### 08 — Re-base on the GradStudio brief (05/11/2026)
 
 Entries 01–07 above were written for the earlier draft (files `scheduling.html`, `appointment.html`; tool OpenAI Codex). From here the tool is **Claude Code** (Claude Sonnet 5.5) in the same repository.
@@ -98,7 +97,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Removed because they no longer describe the pages: the Chrome/Edge interaction audit, the old public-W3C attempt records, and the old per-page validator and accessibility files for the previous file names. They remain in Git history. Their claims (186 link clicks, keyboard flows, disabled-hover fix) are **not** repeated for the new pages.
 - Not done: no student testing, no public W3C upload, no keyboard-flow re-run, no submission. The updated rubric for PA#2 was not provided to the assistant; the criteria in the self-assessment are those of the rubric PDF in the repository.
 
-
 ### 09 — Student review of Screen 1, public W3C upload, restyle (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Requests from Vy, verbatim in `brief.md`.
@@ -112,7 +110,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   2. `screenshots/studio-360.png`: the new *Makeup: đã chọn* line kept the old flex class and split into two columns. Fixed by using a plain paragraph.
 - Checks re-run (assistant): `check_browser.py` 9/9 pass; local Nu 0 errors on all three pages; contrast script pass. The public W3C screenshots for `index.html` and `studio.html` are now out of date until Vy uploads them again.
 
-
 ### 10 — Collapsible chat, questions about PA#1 photos and Figma export (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Request from Vy, verbatim in `brief.md`: reuse the exact PA#1 photos with sources in PROTOTYPE.md, make the chat box open/close like the PA#1 popup, and whether a Figma HTML export would help.
@@ -120,7 +117,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: chat on `index.html` wrapped in `<details open>` with a summary header showing *Thu nhỏ* / *Mở chat*; handoff link kept outside so it never disappears; CSS fade-in with a reduced-motion guard.
 - Mistake caught: the local Nu checker gave a warning "Section lacks heading" because the chat title moved from an `h2` into the summary (a heading inside a summary would lose its heading role). Changed the chat `section` to `div role="region" aria-labelledby="chat-title"`; Nu then 0 errors, 0 warnings.
 - Checks (assistant): `check_browser.py` 9/9 pass (it also clicks the summary, i.e. measures the closed state); extra screenshots of the open and closed chat at 1280 and 360 px with JavaScript off; local Nu 0/0 on all pages. `index.html` needs a fresh public W3C upload by Vy.
-
 
 ### 11 — Screen 1 rebuilt to match the PA#1 prototype (05/11/2026)
 
@@ -133,14 +129,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   3. New `check_hero_contrast.py` (real pixels behind each text): 2 failures at 1280 px (4.0:1, 4.37:1). Darkened the overlay behind the text column; all 34 pass, lowest 5.06:1. First version of this script hung because `add_style_tag` needs JavaScript; it now appends the test rule when `styles.css` is loaded.
 - Checks (assistant): browser 9/9, palette contrast pass, hero pixel contrast pass, local Nu 0/0 on all pages. `index.html` needs a new public W3C upload by Vy.
 
-
 ### 12 — Sections below the hero follow the PA#1 prototype (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Vy: "mình chưa thấy giao diện oke, có mấy mục hiển thị bị dư thừa, k thể làm như prototype được ạ". The assistant listed which extra items are required by the brief (role handoff, disabled-action note) and which are optional, and asked; Vy chose only "Làm phần dưới hero giống prototype".
 - Changed: read the prototype bundle's section components (services card, process, yearbook, CTA) and rebuilt them in static HTML/CSS in `index.html`/`styles.css`. Not carried over: gallery and faces grid (identifiable people, JavaScript physics/hover effects). Reworded the prototype's step "Chốt lịch … giữ lịch cho bạn", which is exactly the brief's "promises too early" defect.
 - Mistake caught: `check_browser.py` flagged `overflowMasking` on the four process icons — browsers give inline `svg` `overflow: hidden` by default. Set `overflow: visible` on `.process-icon`; 9/9 pass.
 - Checks (assistant): browser 9/9, palette contrast, hero pixel contrast (34/34, lowest 5.06:1), local Nu 0/0 on all three pages. The items Vy did not select (handoff box, timestamps, footer role links, credit line) are unchanged.
-
 
 ### 13 — Hero and chat matched to the prototype frame (05/11/2026)
 
@@ -150,7 +144,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistakes caught: Vy saw "Cuộn xuống" overlapping the trust line in our page — fixed with bottom space under the hero text. Assistant screenshots at 1536×790 and 1100×800 showed the heading wrapping "bạn" alone and the handoff link wrapping — fixed. `check_hero_contrast.py` then failed the gold eyebrow at 1280 px (3.4:1, over the bright softbox); overlay kept at 92% to 55% of the width; now lowest 4.99:1.
 - Checks (assistant): browser 9/9, hero pixel contrast 34/34, palette contrast, local Nu 0/0. `check_browser.py` now clicks the new handoff link name.
 
-
 ### 14 — Updated rubric and assignment (05/11/2026)
 
 - Tool: Claude Code (Claude Opus 5.5). Vy pasted the lecturer's announcement and the updated assignment, and attached the updated rubric PDF.
@@ -158,7 +151,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Decided (assistant recommendation, Vy had already said to keep going static): stay with static HTML + plain CSS; no React.
 - Changed: PROTOTYPE.md intro and §4 heading with a feature check per screen; SELF_ASSESSMENT criterion names and two rows re-read against the new bands (criterion 1: 19 → 20 because a difference from the brief no longer costs marks; criterion 7: 4 → 5, the history matches the 5-point band); AGENTS.md first paragraph; brief.md holds both lecturer texts verbatim.
 - Not done: the updated rubric PDF is only in the chat, not in the repository; Vy should save it next to the old one. Criterion 3/4/6 rows still wait for Vy's public W3C re-upload, Accessibility pane and colour-picker checks.
-
 
 ### 15 — Gallery and customer sections from the prototype (05/11/2026)
 
@@ -168,7 +160,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistakes caught: (1) `screenshots/index-1280.png` showed every gallery caption half visible: the screenshot was taken during the CSS opacity/filter transition. Removed those two transitions (kept the width transition) and made `check_browser.py` move the mouse away and wait before screenshots. (2) `screenshots/index-768.png`: captions of the first row were drawn over the second row because images were forced to 100% height outside the desktop strip; the 100% height now applies only at 1100 px and up. (3) A big empty band between the reviews and the CTA; removed the reviews section's bottom padding.
 - Checks (assistant): browser 9/9, hover measured (hovered slice 580 px, others 116 px), palette and hero pixel contrast pass, local Nu 0/0 on all three pages.
 
-
 ### 16 — Hover effects and faces grid like the prototype (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy: the hover effects differ from the prototype, and the customer section in the prototype is a photo grid, not reviews; asked whether effects affect the score and to fix them if not.
@@ -177,13 +168,11 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistakes caught by the checks: (1) overflow:hidden on the zoomed card image was flagged as overflow masking, replaced by clip-path; (2) first version cropped tiles by scaling the images, which pushed them past the left edge at 360 px; replaced by object-view-box, no scaling at rest.
 - Checks (assistant): browser 9/9 with no failures, hovered tile measured at scale 2.6 (neighbours 1.6), palette and hero pixel contrast pass, local Nu 0/0 on all three pages.
 
-
 ### 17 — Polaroid pile, footer, chat link (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy asked: why the yearbook photos do not fall like the prototype, choose photos that satisfy the lecturer, fix the odd footer, drop the "Nhân viên studio: mở chat này" link under the chat.
 - Changed: the three polaroids became a pile of 12 tilted polaroids (6 licensed photos whole, 6 crops of them) in a 3-column grid (4 from 768 px) that drop into place as the section scrolls into view (CSS scroll-driven animation, only where supported and motion is allowed; otherwise they simply sit there). The prototype's drag-and-drop needs JavaScript and is not carried over. The students' photos in the prototype are identifiable people, so they stay out (brief "Fix these"). Footer: brand and the three role links on one row, the photo credits in a full-width row under a rule, no gap between the dark call-to-action and the footer. Removed the chat link; the studio page is reached from the footer link "Admin: Tư vấn & xếp lịch", and check_browser.py follows that link.
 - Checks (assistant): browser 9/9 with no failures, local Nu 0/0, palette and hero contrast pass.
-
 
 ### 18 — Chat bubble, polaroid physics, footer, booking page (08/11/2026)
 
@@ -193,7 +182,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistakes caught by the checks: the bubble's SVG had default `overflow: hidden` (flagged as masking), the script counter in `check_browser.py` rejected the first allowed script, my edit script did not match CRLF text in `booking.html`, and the first payment-note rewrite dropped the words the flow test looks for.
 - Checks (assistant): browser 9/9 with JavaScript off, JavaScript-on run (drop, drag moved a photo and kept it inside the window, no sideways scroll at 360/768/1280), local Nu 0/0, palette and hero contrast pass.
 
-
 ### 19 — Booking page closer to the prototype (08/11/2026)
 
 - Tool: Claude Code (Claude Haiku 5.5). Vy sent a screenshot of our booking page next to the prototype and asked: why the extra intro line, why the tab says "Chờ cọc 30%" when it should say "Chờ cọc", and why the text is bigger.
@@ -202,14 +190,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Not changed: body text is still 16 px (Vy's decision on 05/11); the prototype uses 13–15 px there, which is the reason the page looks bigger.
 - Checks (assistant): browser run with JavaScript off, local Nu, palette contrast (see checks/).
 
-
 ### 20 — Booking calendar and tabs: muted until selected (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy sent our calendar and tabs beside the prototype's: in the prototype the days and tabs are faded and only the selected one is dark; the writing style also differed.
 - Changed: unselected week days and weekday names and unselected tabs use a lighter brown (#7a6d60, 4.66:1 on the page, 4.94:1 on the card, still above 4.5:1); the selected day stays dark with a gold dot; numbers in the calendar heading, the week and the timeline times use lining figures like the prototype (they were old-style); "Tuần 43" is upper case with wide letter spacing.
 - Not changed: text stays 16 px or more (Vy's decision), so it is still larger than the prototype's 11–14 px.
 - Checks (assistant): browser run with JavaScript off, palette contrast, local Nu 0/0 on all three pages; looked at a 1280 px screenshot.
-
 
 ### 21 — Booking page copied from the prototype (08/11/2026)
 
@@ -220,7 +206,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Mistake caught: the first script run failed at the shell because of a heredoc, and the new SVG icons were flagged for default `overflow: hidden` by `check_browser.py`; fixed with `overflow: visible`.
 - Checks (assistant): browser run with JavaScript off at 360, 768 and 1280, local Nu 0/0, palette contrast; looked at 1280 and 360 px screenshots.
 
-
 ### 22 — Booking colours as close to the prototype as the rubric allows (08/11/2026)
 
 - Tool: Claude Code (Claude Sonnet 5.5). Vy: colours and type on the timeline are not the same as the prototype, "đâu vi phạm đâu mà không sửa được".
@@ -228,7 +213,6 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - Changed: every muted text is now espresso at the lowest alpha that passes (63%, #79726b), the caramel is the prototype's exact #8e6126 (it replaced our #83551f on this page), gold text is #8b7149 (the prototype's gold darkened until it passes); the make-up icon, the × icon, borders, connectors, the top bar and the dot use the prototype's exact colours because they are not text. `scripts/check_contrast.py` now also checks these text colours.
 - Not changed: text stays 16 px or more (rubric and Vy's earlier decision).
 - Checks (assistant): palette contrast (all pairs pass), browser run with JavaScript off, local Nu 0/0; looked at the 1280 px screenshot.
-
 
 ### 23 — Fade the rejected 09:00 slot and unselected weekdays (08/11/2026)
 
@@ -938,6 +922,56 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** Ran `npm run check`, inspected the PR file list, waited for both CI gates to pass and verified the README matched the merged copy with `git diff --exit-code 83f97e4 origin/main -- docs/design/README.md`.
 - **Rejected:** None.
 
+### 2026-11-27 — Yến — Verify A1 against the Make prototype
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/a1-hoi-thoai`.
+- **Request:** [Published frame](brief.md#2026-11-27--yến--match-a1-to-the-published-figma-frame), [exported source](brief.md#2026-11-27--yến--compare-a1-with-the-exported-make-source), [final verification](brief.md#2026-11-27--yến--verify-a1-against-the-make-prototype), recorded in `13fd869`, `07ea7e0`, `f2fabac`.
+- **Changed:** `d9e2f7a`, `1dd6666` and `bde4fe0` update the Admin conversation, planner and booking panels, route-specific CSS and account header. `4d45bef` contains the [six side-by-side comparisons](screenshots/a1-figma/) and the refreshed pending-thread screenshots. [PR #17](https://github.com/NhatVy177/grad-studio/pull/17) is separate from merged PR #12.
+- **Compared:** Make's Inbox, ConversationList, ChatPanel, ResourceGrid, ResourcePanel, BookingPanel and theme.css against the published accepted state and the production route for Thảo, conv-linh-1024, before booking creation. Captures use the same viewport, device scale and chat scroll origin. Edge reported Be Vietnam Pro SemiBold 15/24 for Linh's name, Medium 16/24 for chat and Playfair Display 20/28 for booking titles on both sides. At 1280 px the first bubble is 367 px wide in both and starts one pixel higher in the build. The booking title starts 29 px lower in the build.
+- **Checks:** npm run check, npm --prefix client run build, node --test mock/test/admin-workflow.test.mjs (5/5). Edge on Vite preview and a fresh mock exercised direct sign-in, role guard, menu, reload, replies, availability at 09:00, suggested times sent into the selected chat, pending/declined/accepted states, bad assignments, duplicate clicks (one create POST), persisted GS-1024, all four mock modes and Retry. No horizontal overflow at 360/768/1280. Login, Admin home and customer home screenshots matched their baselines at all three widths. Nu HTML Checker on five rendered documents returned zero messages.
+- **Went wrong / correction:** Screenshot inspection caught the last timeline tick wrapping. Kept the tick on one line. Nu flagged a headingless section around the accepted schedule; changed it to a plain container and repeated validation.
+- **Rejected / pending:** Retained the API's messages, resource IDs and supported routes. The published prototype has extra contact details, sample conversations and resource calendars. The booking form keeps the three manual account IDs approved by Yến pending Vy's resource mapping. Customer decisions were verified through fixtures. Yến's visual sign-off and Vy's review are pending.
+
+### 2026-11-27 — Yến — Align A1 serif numerals with the prototype
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--align-a1-serif-numerals-with-the-prototype), `81b0b4c`, including the resource heading screenshot.
+- **Changed:** `5513760` adds lining numerals and the lnum feature to A1 headings and milestone times in `client/src/pages/admin/conversations.css`, refreshes comparison images and adds three cropped heading screenshots under `screenshots/a1-figma/`.
+- **Compared / correction:** The exported Make theme explicitly enables lining numerals for font-display. The prior A1 comparison missed this setting. Yến's screenshot exposed the oldstyle numerals; copied the font feature into A1.
+- **Checks:** npm run check, production build and git diff --check passed. Edge on Vite preview with a fresh mock verified computed lining-nums and lnum on the resource heading, milestone times and booking title at 360/768/1280, with no horizontal overflow. Inspected the cropped 1280 heading. The first browser assertion expected the serialized feature value with an explicit 1; Edge omits the default value. Corrected the assertion and repeated it successfully.
+- **Rejected / pending:** None rejected. Yến's visual confirmation and Vy's PR #17 review are pending.
+
+### 2026-11-27 — Yến — Refresh A1 captures and inset select arrows
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--refresh-a1-captures-and-inset-select-arrows), `d6cd7fd`.
+- **Changed:** `12544d8` insets the select indicator 16 px and reserves 48 px for it in conversations.css. Native select interaction is retained. `5a3a84b` refreshes the three root A1 screenshots and affected side-by-side comparison images.
+- **Checks:** Production build, npm run check, git diff --check; Edge at 360/768/1280 on Vite preview with a fresh mock exercised the A1 workflow including select interaction, four API modes, retry, booking creation and duplicate clicks. Inspected the updated tablet select and lining numerals.
+- **Rejected / pending:** None rejected. Yến's visual review pending; the A2 part follows on its own branch.
+
+### 2026-11-27 — Yến — Share styled dropdown menus across screens
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Dropdown style](brief.md#2026-11-27--yến--style-dropdown-menus-with-a-shared-select), `67a7889`; [all screens](brief.md#2026-11-27--yến--share-select-across-all-screens), `6f909cf`.
+- **Changed:** `0865eb2` adds reusable Select.jsx and select.css and documents the shared API in FRONTEND.md. A1's schedule anchor and template picker now use it. Added screenshots/a1-select-*.png showing the open menu at all three widths. Removed the superseded A1-only native-arrow styling.
+- **Checks:** npm run check, production build and Nu HTML Checker (five rendered pages, zero messages). Edge on a fresh isolated mock exercised the A1 workflow and new template selection, pointer selection, Home/End/Escape, four mock modes, duplicate create protection and no horizontal overflow at 360/768/1280. Inspected the open-menu tablet capture. The three root screenshots and comparison captures were regenerated.
+- **Rejected / pending:** Native platform option rendering replaced with the shared styled menu as requested. Human review pending; A2 adopts the same shared component on its branch.
+
+### 2026-11-27 — Yến — Refine shared chrome on A1
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Verbatim prompt](brief.md#2026-11-27--yến--refine-shared-chrome-and-a2-prototype-details), `2eb3bc6`.
+- **Changed:** `8b93f7d` applies the same shared StudioHeader, StudioFooter, UiIcon, chrome CSS and Layout as the A2 branch. `10c8489` lets Layout supply implemented Admin links to the common header. `be2f575` refreshes the three root A1 screenshots, comparisons and open-select captures.
+- **Compared / checks:** Make RoleLayout and the supplied header comparison. Navigation is centered at 14 px; initials, role, bell and account-triggered logout use shared components. npm run check and production build passed. Edge repeated A1 at 360/768/1280 including replies, proposal selection, availability clash, booking locks, duplicate clicks, persisted booking, four modes and Retry. Rechecked rendered HTML with Nu. The same footer and account components passed the five shared-route checks on the A2 branch.
+- **Rejected / pending:** Bell data awaits a documented Admin notification endpoint. Header links reflect each branch's implemented routes. Yến's visual review and Vy's review of PR #17 are pending.
+
+### 2026-11-27 — Yến — Correct the shared account menu and footer on A1
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/a1-hoi-thoai`.
+- **Request:** [Corrections](brief.md#2026-11-27--yến--correct-search-spacing-and-account-popovers) and [role typography](brief.md#2026-11-27--yến--differentiate-the-account-role-typography), recorded in `402062c`.
+- **Changed:** `67bce60` shares A2's corrected header/footer: one open menu at a time, hover/open feedback, outside/Escape dismissal, inline account name and smaller regular-weight role, aligned logout and no footer navigation. Refreshed root A1 screenshots, comparisons and open-menu captures, and added a1-account-*.png.
+- **Checks:** Build and npm run check passed. The full fresh-mock A1 browser workflow passed at three widths. Additional captures checked keyboard opening of the bell closes the account menu and Escape closes it at 360/768/1280. Source and screenshot comparison completed against the Make header. A2 remains checked out in the user's main workspace; final A1 captures are committed through a separate worktree.
+- **Rejected / pending:** None rejected. Visual approval pending.
 ### 2026-11-27 — Vy — Payment deadline, retained deposit and cancelled-booking result
 
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
@@ -1160,6 +1194,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Checks:** assistant ran `npm test` locally: 2 files, 7 tests, 7 passed, 0 failed (5 in `admin-workflow.test.mjs`, 2 in `payments.test.mjs`; `main` has no other test file, so the availability tests of pull request #20 are not included); a throwaway failing `node:test` file outside the repository exits with code 1, and the new step has no `continue-on-error`, so a failing test fails the job; `npm run check` before each commit (pass). The "Server tests" row of HARNESS.md names the date as asked, but its step in `ci.yml` that runs in `server/` still does not run, since `server/` does not exist yet; the note in the row says so.
 - **CI:** the work went into pull request #21 (branch `vy/shared-payment-rules`) through merge commit 4d880ff, instead of its own pull request, and was pushed with that merge. The CI run 46022044401 on 4d880ff succeeded: step "Mock tests" succeeded (the log of the 7 tests was not read), the other gates succeeded, and "Server tests" in `server/` was skipped since `server/` does not exist yet.
 
+### 2026-11-28 — Vy — Screen conventions in FRONTEND.md
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5)
+- **Request:** "Tên việc: Viết quy định màn hình chung (Screen conventions) trong `FRONTEND.md` theo Figma. Việc cần làm: Thêm mục “Screen conventions” bằng tiếng Anh để cả nhóm thống nhất cách làm nội dung trang trước khi tiếp tục F7, F8. …" (brief.md § PA#3 task prompts, 2026-11-28, commit 1c8cc3f, committed before the work). Vy wrote the prompt after the assistant proposed the scope.
+- **Changed:** `FRONTEND.md` · commit 5011f44 (new §9 "Screen conventions": 9.1 sources and where each thing lives (`main`, PR #22, PR #17, the Figma export); 9.2 a table of the Figma tokens against `tokens.css` with the differences recorded and not decided, plus the rules on fonts, text size and contrast; 9.3 the patterns for a screen (heading, list as table or cards, form, success message, disabled action with its reason, dialog, save bar, loading/error/empty, status text) with when to use each; 9.4 the shared components that exist and who to tell before changing one; 9.5 words on the screen and what is not copied from Figma; 9.6 the checklist before a screen PR); `brief.md` · commit 1c8cc3f. Nothing else changed: no CSS, component, contract or mock. The section is numbered 9 because PR #17 already uses §8 of `FRONTEND.md` for the shared Select.
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** The first attempt to append section 9 to FRONTEND.md failed because the shell command could not be parsed; no content was written → caught by checking that the file remained unchanged → wrote the text to a scratch file, appended it successfully, and checked the diff.
+- **Checks:** assistant read `theme.css`, `index.css`, `components/ui/*`, `ScreenState.tsx`, the Superadmin pages and `guidelines/Guidelines.md` of the Figma export, and `tokens.css`, `base.css`, `components.css`, `layout.css`, `AsyncView.jsx` on `origin/main` (caab020), and `Field.jsx`, `Avatar.jsx`, `Modal.jsx`, `superadmin.css` on PR #22 (758880a) and the file list and `FRONTEND.md` of PR #17 (80b81c8) to say where each thing lives. A script computed the contrast of the Figma and repo colour pairs (Figma at least 4.83:1, repo at least 5.02:1); this is arithmetic, not a browser measurement. `npm run check` and `npm test` (7 of 7) passed before the commit. `git diff --stat origin/main..HEAD` lists `FRONTEND.md` and `brief.md` only. A person has not yet read the section; nobody has checked it against a running screen, because this change is documentation and no screen was built or changed.
+- **Not checked yet:** whether Yến and Hằng agree with 9.3 and 9.4, which touch their files (`Layout`, `StudioHeader`, `Select`, `styles/*.css`); the statements about PR #22 and PR #17 are true for the commits named in 9.1 and may change when those pull requests change. Vy allowed this documentation-only pull request to be merged by Vy without another review when CI is green on the latest commit and no one blocks it; this is an exception to the review that `AGENTS.md` §7 asks for, and it is not a review by another member, and none has happened yet.
+- **CI:** pull request #23 (branch `vy/screen-conventions`). The runs 46048131162 (push) and 46048185178 (pull request) on 65e1e68 both succeeded: Prettier, ESLint, contract check, mock tests and client build succeeded, and "Server tests" was skipped since `server/` does not exist yet. The line was added after those runs, so CI must run again on the commit that adds it.
 ### 2026-11-27 — Yến — Align Admin fixtures and shared package fields
 
 - **Who / Tool:** Trần Kim Yến, OpenAI Codex (GPT-6), `yen/admin-shared-data` from main `7f243c2`.
@@ -1358,6 +1402,119 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
   - `AI-LOG.md`: a correction note on the multipart entry; this entry.
 - **Checks (this turn, by the assistant):** `npm run check` passed; `git diff --check` clean; the diff of the two `.mjs` files has only comment lines, and no `http` or `sh` block of `staff-jobs.md` changed. Not run again in this turn: `npm test` and contract-check (no code, test assertion or example changed); the last results are those of the multipart turn, not of this one.
 
+### 2026-11-29 — Hằng — Preview store and GS-1022 seed for Issue 24
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng · Claude Code (Claude Opus 5.5)
+- **Request:** "Ưu tiên gỡ phần Hằng cần bàn giao cho Vy ở Issue #24: store preview/selection vào main cùng selection seed thật cho GS-1022. …" (brief.md § 2026-11-29 — Hằng — Prepare the preview store handoff for Issue 24, commit e196646, committed by Hằng before the work, on branch `hang/issue-24-preview-store` from `origin/main` a463ecb). Hằng decided that she does this minimal store part instead of waiting for Yến; the proposal and booking snapshot stay Yến's, the payment helper stays Vy's.
+- **Source:** `mock/previews.mjs` of branch `hang/customer-staff-mock`, added in 1e3979b (read with `git show`, not cherry-picked or merged). Its imports (`data`, `vnParts` of `schedule.mjs`; `paid` of `bookings-admin.mjs`) exist on `main` unchanged; its consumers there (`staff-jobs.mjs`, `server.mjs`, `test/staff-jobs.test.mjs`) were read for the exports they use and were not brought over.
+- **Changed:** commits 251af75 (seed), e8e5286 (store and `mock/README.md`), be6cd96 (tests), by Hằng after the review round of the next entry, so they hold the reviewed version:
+  - `mock/previews.mjs` (new) · commit e8e5286: the source module with the same ten exports and signatures; the seed now comes from `data/previews.json` with `previews` and `selections`, and a loader that makes the import of the store throw with a message naming the entry when the seed is wrong (exact fields, IDs listed twice, booking exists, photo ID belongs to its booking, JPEG/PNG bytes of at most 2 MiB, non-empty choice of that booking's own previews, booked or finished booking, `uploadedAt` ≤ `savedAt` < `createdAt` of any remaining payment of the booking). The assistant first described this as stopping the mock at start, which is wrong since `server.mjs` does not import the store; the "booked or finished" and "before any remaining payment" checks were its own additions and were removed after Hằng's review (next entry). The comments no longer cite `gallery.md`/`staff-jobs.md` as existing, since neither is in `docs/api/` on `main`.
+  - `mock/data/previews.json` (new) · commit 251af75: three previews of GS-1022 (16:30, 16:31, 16:32 on 22/10/2026, after the 14:00–16:00 shoot) and its saved choice `ph-GS-1022-003`, `ph-GS-1022-001` at 17:30, before `pay-9002` was created at 18:00. No GS-1020 data, since GS-1020 is not on `main`.
+  - `mock/data/previews/ph-GS-1022-001.jpg`, `-002.jpg`, `-003.jpg` (new) · commit 251af75: the unchanged bytes of `ph-GS-1020-001`, `-002`, `-004` of 1e3979b (same Git blob ids), Gemini illustrations Hằng made; `mock/data/previews/README.md` (new, commit 251af75) says they are reused seed illustrations, not uploads or photos of An, and keeps the source and licence text of the source README.
+  - `mock/test/previews.test.mjs` (new, 26 tests) · commit be6cd96; `mock/README.md` (section *Preview store*, saying no route uses the store yet) · commit e8e5286.
+  - Not changed: `payment-rules.mjs`, the payment handlers, `bookings.json`, `conversations.json`, `studio.json`, `users.json`, the Admin handlers, `docs/api/`, `client/`.
+- **Rejected:** nothing yet; Hằng has not reviewed the diff.
+- **Went wrong → caught by → told it:** the assistant appended `git add -N` on the new files to a check command, a Git mutation the prompt forbids → the Claude Code permission check refused the whole command, so nothing ran and the index is unchanged → the assistant re-ran the checks without it and used `git diff --no-index --check` for the new files.
+- **Checks:** assistant ran `npm run check` (pass); `npm test` (33 of 33: the 7 existing tests and the 26 new ones); `git diff --check` on tracked files and `git diff --no-index --check` on each new text file (no whitespace error); a mock it started itself with `PORT=3097` (the process on 3001 was left alone): sign-in and `GET /api/admin/bookings` answered 200, `GET /api/previews/ph-GS-1022-001` answered 404 since no route exists, and the teacher's `contract-check` against it answered 58 of 58; then it stopped only that process. No browser, axe, W3C or UI build: the change has no screen. Hằng has not checked it yet.
+- **Not checked yet:** any HTTP behaviour of previews, the gallery, the selection or `Nhận ảnh` (no endpoint exists); the photo limit, which waits for the booking snapshot.
+
+### 2026-11-29 — Hằng — Correct preview seed validation after review
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng · Claude Code (Claude Opus 5.5)
+- **Request:** "Tôi đã review bản store + seed GS-1022 chưa commit. Bạn sửa tiếp trên hang/issue-24-preview-store, … Bỏ hai ràng buộc bạn thêm vào loader chung: selection chỉ thuộc booking Đã đặt lịch/Hoàn thành, và savedAt phải trước mọi khoản remaining. …" (brief.md § 2026-11-29 — Hằng — Correct preview seed validation after review, commit b182451, committed by Hằng before the work). Hằng reviewed the uncommitted changes of the previous entry.
+- **Changed:** not committed separately: this round changed files of the previous entry before they were first committed, so its changes are in the same commits 251af75, e8e5286 and be6cd96:
+  - `mock/previews.mjs` · commit e8e5286: removed the check that a saved choice belongs to a booking `Đã đặt lịch` or `Hoàn thành`, and the check that `savedAt` is before every remaining payment of the booking (with them the `payments` import and two status constants). The loader keeps the checks of shape, IDs, existing booking, photo of the right booking with readable JPEG/PNG bytes, valid `savedAt` not before `uploadedAt`. Comments now say a wrong seed makes the import of the store throw, and that `server.mjs` does not import it yet; and that the booking's status and payments do not decide whether a past choice is valid.
+  - `mock/test/previews.test.mjs` · commit be6cd96: removed the two cases that expected a refusal for those checks; added "a choice saved again after a failed remaining payment still loads" (a `Thất bại` remaining at 17:00 added in memory before the 17:30 choice) and "a cancelled booking still loads its saved choice" (GS-1022 set to `Đã hủy` and `pay-9002` to `Thất bại` in memory, so `locked` is false); each runs in its own process. The GS-1022 fixture test still checks `uploadedAt` ≤ `savedAt` < `pay-9002.createdAt`; the seed and payments are unchanged.
+  - `mock/README.md` (commit e8e5286), `mock/data/previews/README.md` (commit 251af75): say the seed is read and checked when a module imports the store, not when the mock starts, and that status and payments are not checked against a saved choice.
+  - Outside the repository: `../PA-3/issue-24-handoff/` (README, PR and Issue drafts) brought in line with the above.
+  - Not changed: `server.mjs`, `payment-rules.mjs`, booking or payment data, `docs/api/`, `brief.md`.
+- **Rejected:** the assistant's two extra loader checks (status and remaining payment), because the current status does not decide whether a past choice was valid and a choice may be saved again after a failed payment; whether a customer may save is for the future handler.
+- **Went wrong → caught by → told it:** the two extra checks, and the description of a wrong seed as stopping the mock at start, while `server.mjs` does not import the store → Hằng's review of the uncommitted diff → remove the checks, replace their tests with regression tests, and describe the actual behaviour. A first scripted edit of the test file failed on regex escaping and threw before writing anything; the assistant made the edit with the editor tool instead.
+- **Checks:** assistant ran `node --test mock/test/previews.test.mjs` (26 of 26), `npm run check` (pass), `npm test` (33 of 33: the 7 existing tests and the 26 of the store), `git diff --check` on tracked files (clean) and `git diff --no-index --check` against `/dev/null` on the four new text files (no whitespace error), without changing the index. Not run again: `contract-check` and a mock start, since neither `server.mjs` nor `docs/api/` changed; no browser or build. Hằng has not reviewed this round yet.
+
+### 2026-11-29 — Hằng — Separate preview seed parsing from validation in the docs
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng · Claude Code (Claude Opus 5.5)
+- **Request:** "Tôi cần sửa một chi tiết tài liệu trước khi mở PR Issue #24. … Trong mock/data/previews/README.md, sửa câu “starting the mock does not read them” thành “starting the mock does not validate the preview seed or load its image bytes”. …" (brief.md § the entry added in commit 619c84e, committed by Hằng before the work, after c1129b7).
+- **Changed (not committed yet):** `mock/data/previews/README.md` and the *Preview store* section of `mock/README.md`: they now say that `schedule.mjs` parses `previews.json` at start with the other JSON files, and that only importing `previews.mjs` validates the preview seed and loads its image bytes, which starting the mock does not do since `server.mjs` does not import the store. Outside the repository: the same distinction in `../PA-3/issue-24-handoff/` (README, PR and Issue drafts); its README now lists the commits 251af75, e8e5286, be6cd96 and c1129b7 instead of the old "not staged, not committed" state; the Issue draft keeps labelled blanks for the pull request number and merge commit. No code, test, seed or earlier commit changed.
+- **Rejected:** nothing
+- **Went wrong → caught by → told it:** the previous wording "starting the mock does not read them" (and "does not read or check this seed") merged parsing the JSON with validating it → Hằng's review before opening the pull request → state the two steps separately.
+- **Checks:** assistant ran `npm run check` (pass) and `git diff --check` (clean). Not run, since only wording changed: `npm test`, a mock start, `contract-check`, browser, build.
+
+### 2026-11-29 — Yến — Resolve PR #16 review and snapshot the agreed photo limit
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
+- **Request:** See brief.md entries “Resolve PR #16 review and snapshot photo limits” and “Confirm the Premium seed scope” (`62e01d6`, `42c7cd3`).
+- **Changed:** Merged main a463ecb in `3b9381c`, retaining both histories in brief.md and AI-LOG.md. Both Admin contracts in `86e89e1` cover the photo snapshot, the catalogue dependency and the customer routing clarification at b8d2773. Both Admin handlers and the conversation, booking and studio seeds in `45309f8` capture the offer limit, copy it on agreement and preserve the stored booking value on restart. Admin workflow tests in `85212dc` exercise changed catalogue values, historical limits, invalid inputs and fresh loaders.
+- **Rejected:** Importing Hằng’s class catalogue metadata or using legacy unitPrice / a default photo count. Yến approved just the missing Premium limit in the shared catalogue. Gallery’s missing-snapshot response and selection persistence remain Hằng’s work.
+- **Went wrong → caught by → corrected:** Windows stdin damaged Vietnamese characters in the initial unpublished brief. Reading it back caught the encoding loss. Rewrote it in UTF-8, verified the prompt and corrected the local brief commit before implementation.
+- **Checks (Codex):** npm run check before every commit. npm test: 13 Admin and 2 payment tests passed. Fresh mock contract-check: normal 58/58, four value notes; strict-values 57/58, only reminders.md:38 (code, milestone, sendAt and emailStatus of GS-1020 versus GS-1024; Vy owns the example). Two concurrent GS-1024 creates returned 201/409. GS-1020 kept its three job IDs, completed makeup/shoot, pending edit, pay-9005 (207,000) and sent reminder at 2026-10-16T08:30:00+07:00. GS-1020 had 10 photos, GS-1021/1022/1023 and newly created Premium GS-1024 had 30.
+- **Catalogue integration (Codex):** Verified f74e98b outside main a463ecb. Inspected b8d2773 and the packages in Hằng’s customer-staff-mock (71846af) and f1-catalogue (ac35728). A fresh standalone mock rejected the class offer with 500 INTERNAL, leaving its thread intact. Replaced only the running process’s packages with the real array from 71846af. A 30-person 14:00–18:00 class offer returned 201, 10,500,000 total and 60 photos on message and currentProposal (350,000 per person, 240 minutes). Simulated the matching customer acceptance in shared memory. Changed catalogue price/limit before creation, then the limit again after creation: HTTP create/read kept 60 photos, deposit 3,150,000 and remaining 7,350,000.
+- **Not checked yet:** Yến’s local review, review by Vy and end-to-end integration with Hằng’s customer/gallery handlers.
+
+### 2026-11-29 — Vy — Order of the reminders example after PR #16
+
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Opus 5.5)
+- **Request:** "Việc cần làm: Sửa ví dụ reminders để đúng thứ tự dữ liệu sau khi PR #16 đã merge. …" (brief.md § PA#3 task prompts, 2026-11-29, commit 35e0ef6, committed before the work).
+- **Changed:** `docs/api/reminders.md` · commit 2fd0b52: the answer of the example `GET /api/reminders` (Linh) now lists the `GS-1020` reminder (`Trang điểm 08:30 ngày 17/10/2026`, `sendAt` `2026-10-16T08:30:00+07:00`, `Đã gửi`) before the `GS-1024` one, which is unchanged; a sentence before the example says why, and a line under *Changes*. The mock was not changed: it already sorts by `sendAt` (`mock/server.mjs`, route `GET /api/reminders`), and `GS-1020` with its sent reminder comes from the seed merged in PR #16. `brief.md` · commit 35e0ef6.
+- **Rejected:** None recorded for this task.
+- **Went wrong → caught by → told it:** No assistant errors recorded during this task.
+- **Checks:** before editing, the assistant ran the whole contract on a fresh mock and then read `GET /api/reminders` as Linh: two reminders, `GS-1020` (sendAt 16/10 08:30, `Đã gửi`) then `GS-1024` (sendAt 23/10 13:00, `Chưa gửi`), the order the contract expected. After the edit: `npm run check` passed (exit 0); `npm test` 15 of 15; contract-check on a fresh mock 58 of 58 with no note at `reminders.md`, and with `--strict-values` on another fresh mock 58 of 58 (it was 57 of 58 on `main` at 5d178f3, failing at this example).
+- **CI:** pull request #28 (branch `vy/reminders-order`). The runs 46201159947 (push) and 46201190747 (pull request) on 6311f35 both succeeded: Prettier, ESLint, contract check, mock tests and client build succeeded, and "Server tests" was skipped since `server/` does not exist yet. This line was added after those runs, so CI must run again on the commit that adds it.
+- **Not checked yet:** Hằng was asked to review pull request #28; Vy allowed merging it as soon as CI is green on the latest commit, without waiting for that review. This is an exception to the review that `AGENTS.md` §7 asks for, and it is not a review by another member.
+
+### 2026-11-29 — Yến — Merge main into A1 and verify the screen
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol), Python Playwright with Edge headless, local Nu validator.
+- **Request:** See brief.md “Merge main into A1 and verify the screen” (`9bbbbd1`).
+- **Changed:** `f9efc6d` merges main a463ecb into yen/a1-hoi-thoai and resolves brief.md, AI-LOG.md and FRONTEND.md while preserving both sides. `d1477ee` records verification, rendered HTML, request traces, six Figma comparison sheets and browser captures, plus the A2 / PR #22 integration notes in FRONTEND.md. Follow-up diff against main in docs/api and mock is empty.
+- **Rejected:** No speculative merge of #22 or A2. The two Superadmin routes will be supplied by Vy’s #22; A2 owns its Booking link. No dependency or feature was added.
+- **Went wrong → caught by → corrected:** The client initially had no installed Vite; build failed, then npm ci --offline and build passed. The role-menu test first read the menu during authentication; its Superadmin assertion failed. Waited for the role’s brand destination before inspecting links; the full browser run passed.
+- **Checks:** npm run check before commits; npm test 7/7 (5 Admin, 2 payment); Vite build; fresh normal and strict contract checks both 58/58. Built browser run with external resources blocked checked 360/768/1280, direct route, reload, sign-out and login return, wrong roles without Admin data requests, no horizontal scroll, inbox and mobile tabs, real clash/suggestion, proposal POST, reply, pending/declined locks, assignment errors and retained inputs, one POST after two clicks and persisted GS-1024. Normal/slow/error/empty and Retry recovery passed. Menu Escape/focus, all role homes, brand/footer and unknown route passed. CDP accessibility tree had four landmarks and one h1 on the created screen. Five locally validated rendered documents had 0 errors and 0 warnings; results and hashes are in checks/a1-integration/w3c.json.
+- **Visual comparison:** Existing Figma accepted-Linh captures versus newly captured React build, same viewport sizes and accepted pre-booking state. Remaining differences include actual chat/inbox records and resource IDs, temporary staff ID inputs, refresh/labels, available-route menu, the required footer, and the tablet schedule representation. Sources and limitations are in checks/a1-integration/README.md.
+- **Not checked yet:** Yến’s acceptance, manual DevTools Accessibility inspection, full contrast/screen-reader checks, the actual merged #22 save bar/footer behavior and A2 navigation integration.
+- **Workflow:** Yến’s later instruction authorizes pushing checked task commits. The updated PR description is supplied for Yến’s approval.
+
+### 2026-11-29 — Hằng — Merge the shared foundation into the customer and staff mock
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** [merge request in brief.md](brief.md#2026-11-29--hằng--merge-the-shared-foundation-and-resolve-mock-integration-conflicts), committed by Hằng in `7cb28d0` before the work. The assistant had first only listed the commands and the expected conflicts (read-only Git and `git merge-tree` printing to stdout); Hằng then handed the merge itself to it.
+- **Git permission (exception to the F9 brief and AGENTS.md § 7 practice):** for this merge only, Hằng let the assistant run `git fetch origin`, `git merge --no-ff origin/main`, stage the named files and make the merge commit after the checks passed. Not allowed: push, opening or merging a pull request, changing branch or worktree, rebase, amend, reset, stash, config. The commit is under Hằng's name (`Truc Hang`), without a `Co-Authored-By` line.
+- **Sources:** `hang/customer-staff-mock` at `7cb28d0`; `origin/main` at `0739851` after the fetch (unchanged from before), merge base `bbd5445`. It brings #16 (`5d178f3`, Yến's `a7d9df7` with the `editedPhotos` snapshot), #25 (`97ad374`, the preview store with the GS-1022 seed), #26, #28 and #17. #29 (Vy, `vy/remaining-saved-selection`, head `792ebf0`) is still **open** (approved, GitHub reports it conflicting with `main`), so `readyForRemaining` in `mock/payment-rules.mjs` still reads `photosChosen`; its head was not merged and `payment-rules.mjs` was not touched.
+- **Conflicts and how they were resolved:**
+  - `mock/previews.mjs` (both added): #25's version as the base, with its seed loader and checks and the saved choices read from the seed; the ten exports are the same as the branch's, whose version had no loader and started with no saved choice. Only the header comment changed: `server.mjs` imports the store now, so the seed is checked and the bytes are loaded when the mock starts; the gallery, selection and `Nhận ảnh` handlers are still not implemented.
+  - `mock/data/previews.json` (both added): the 12 GS-1020 previews of the branch (`1e3979b`) followed by the 3 GS-1022 previews of #25, and #25's one saved choice (`ph-GS-1022-003`, `ph-GS-1022-001`, 17:30). IDs, times, bytes and order unchanged; GS-1020 has no saved choice.
+  - `mock/data/previews/README.md` (both added): one text with a GS-1020 and a GS-1022 section, both source tables kept; says the store is read at start.
+  - `mock/data/studio.json`: the branch's catalogue kept whole (`0ca5392`: Kỷ yếu with 60 edited photos, `pricing`, `headcountLimits`, `alt` and the other metadata) plus main's `expiresAt` on four seed payments and `fixtureDeadlines` 15 minutes. Main's Premium `editedPhotos: 30` was already in the branch's package; a first resolution added it a second time, which a duplicate-key check found before any test, and the second line was removed.
+  - `mock/README.md`: the branch's notes on the binary answers and the catalogue photos, #25's *Preview store* section rewritten for the merged state (used by the staff endpoints and `GET /api/previews/{photoId}`; three gallery endpoints not implemented; seed checked at start), and a `## Changes` line for this merge.
+  - `brief.md`, `AI-LOG.md`: every entry of both sides kept, in date order; no line of either side lost (counted line by line). In `brief.md` the branch's two 29/11 prompts (F9 plan, this merge) come after main's 29/11 entries.
+  - Auto-merged and reviewed: `mock/server.mjs` equals the branch's (every line main added was already there), `mock/conversations-admin.mjs` takes main's `editedPhotos` on proposals.
+- **Tests changed by the merged seed:**
+  - `mock/test/staff-jobs.test.mjs`, "seed locks": GS-1022 now has a saved choice and a paid remaining, so its edit job may start again (`notice` null, `allowedStatuses` `Chưa bắt đầu`, `Đang làm`, the seeded `selection` locked, `selectedPhotos` in order); the test patches it to `Đang làm` and back. The refusal without a saved choice stays in its own test, "a paid remaining without a saved choice does not start the edit".
+  - `mock/test/previews.test.mjs`: the seed cases find `ph-GS-1022-001` by ID instead of `previews[0]`, and a copied entry lands at `previews[15]`, not `[3]`; a new test checks the 12 + 3 previews, their bytes and that GS-1020 has no choice. Header comment updated.
+- **Checks (by the assistant):** `npm run check` passed; `npm test` 87 of 87. `git diff --check` on the working tree is clean. `git diff --cached --check` reports `brief.md` (`> ` with a trailing space in Yến's A1 prompt), a blank line at the end of `checks/a1-integration/README.md` and trailing spaces in five captured `checks/a1-integration/*.html.txt` files; `git diff --check bbd5445 origin/main` reports the same set, so they came with `main` and were left as recorded (the captures are verbatim output). No conflict marker in the tree, no unmerged entry. Fresh mocks on free ports, started and stopped by the assistant (the process on 3001 left alone): `GET /api/admin/bookings/GS-1020` `editedPhotos` 10, GS-1022 30, `POST /api/admin/bookings` from `conv-linh-1024` creates GS-1024 with 30; Tuấn's `job-GS-1022-edit` shows the seeded choice `locked: true`; `GET /api/previews/ph-GS-1022-003` answers the seed bytes as `image/jpeg`, `private, no-store`; Thảo gets 403 on a preview, as in `gallery.md`. Teacher's `contract-check` (unchanged): 114 of 127, and 112 of 127 with `--strict-values`. Each FAIL is a gallery example (`GET …/gallery`, `PUT …/selection`, `POST …/receive`, not implemented) or depends on one (`staff-jobs.md:659`; strict `gallery.md:397`). The same checker on `7cb28d0` gives 114 and 111 (strict also `reminders.md:38`, fixed by #28), and `origin/main` alone gives 58 of 58. No browser, axe, W3C or client build: no screen changed. Hằng has not reviewed it yet.
+- **Went wrong → caught by → told it:** the first contract-check run on `git archive` copies of the two baselines left out `FRONTEND.md`, so the checker had no demo accounts and almost every example failed. The checker's `INFO` line showed it, and the assistant re-ran with the file before comparing.
+- **Waiting:** #29 (Vy). Once it is in `main`, another merge brings `readyForRemaining` reading `hasSavedSelection`; then the comment at the top of `mock/test/staff-jobs.test.mjs` and the `photosChosen` control there need a second look. The F9 contract change to `gallery.md` and the handlers come after Hằng's review of this merge.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
+
+### 2026-11-29 — Yến — Sample payment expiry for issue #15
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol).
+- **Request:** See the same-day issue #15 prompt in brief.md, commit e627fc7.
+- **Changed:** Based on latest origin/main a463ecb after PR #14 merged. Contracts 4158ee3 and 87aea52 precede mock 034b23c. Both GS-1022 examples include expiresAt. All four studio payments have a +07:00 deadline 15 minutes after creation. GS-1021 retains fixtureDeadlines with 15 minutes after startup; initialization resets both timestamps. Regression 3773b7a and the following exact-boundary test commit verify JSON and runtime expiry, live locks, and release at expiry. Only payment fields and the fixture duration changed in studio.json. PR draft closes #15.
+- **Rejected:** Removing fixtureDeadlines or keeping the historical expiry at runtime would make GS-1021 immediately expired and lose the live-lock demo. Retained the fixture mechanism. No changes from the unmerged PR #16 were copied into this branch.
+- **Went wrong → caught by → corrected:** A Python script piped through PowerShell failed to match Unicode strings in the first contract edit; git diff caught the missing fields and they were added in 87aea52 before mock edits. A subsequent PowerShell string parse failed without writing files. Prettier caught formatting after script edits; formatted the affected files and reran check before committing.
+- **Checks:** npm test passed 7/7 twice (5 Admin, 2 payments), including the exact expiresAt boundary using the test clock. Both Admin writes return 409 INVALID_STATUS while live; schedule and cancel succeed at expiry, with status failed and settledAt equal to expiresAt. Default and strict contract-check each passed 58/58 against separate fresh mocks. npm run check passed before each commit. Simulated merge with PR #16 at a7d9df7 auto-merges studio.json and bookings-admin.mjs; contract, Admin tests and brief have conflicts (this log may also need reconciliation when merging).
+- **Not checked yet:** The combined runtime with unmerged #16. No human acceptance or published PR for this task yet.
+
+### 2026-11-29 — Yến — Publish issue #15
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol).
+- **Request:** See brief.md, Publish issue #15.
+- **Changed:** Yến approved publishing the implementation at 823f259. This commit records approval before pushing yen/payment-expiry and opening its separate PR with Closes #15.
+- **Rejected:** Nothing.
+- **Checks:** Worktree clean before recording approval, origin/main still a463ecb, no existing PR for this branch. git diff --check passed. Implementation validation is recorded in the preceding entry. npm run check passed before this documentation commit.
+- **Not checked yet:** GitHub CI after publication and combined runtime with #16.
