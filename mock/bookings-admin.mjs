@@ -171,7 +171,7 @@ const bookings = data.bookings.bookings;
 const bookingNumber = (booking) => Number(booking.code.slice(3));
 let nextBookingNumber = Math.max(0, ...bookings.map(bookingNumber)) + 1;
 
-function publicBooking(booking) {
+export function publicBooking(booking) {
   const { jobs: _jobs, photosChosen: _photosChosen, ...fields } = booking;
   return { ...fields, payments: bookingPayments(booking) };
 }
