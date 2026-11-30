@@ -101,6 +101,18 @@ test('customer list and detail use the Admin booking snapshot and only the calle
   assert.equal(historical.price, 690000);
   assert.equal(historical.package, 'Chân dung CV');
   assert.equal(historical.editedPhotos, 10);
+  assert.equal(historical.makeupRequired, true);
+  assert.deepEqual(historical.progress, {
+    shootStatus: 'Hoàn thành',
+    editStatus: 'Chưa bắt đầu',
+    previewsUploaded: true,
+    editing: null,
+  });
+  assert.equal(historical.resourceDetails.find((r) => r.id === 'staff:tuan').name, 'Tuấn');
+  assert.deepEqual(
+    historical.resourceDetails.map((r) => r.id),
+    [...new Set(historical.items.flatMap((item) => item.resources))],
+  );
   assert.equal(historical.payments[0].amount, 207000);
   assert.ok(!Object.hasOwn(historical, 'jobs'));
   assert.ok(!Object.hasOwn(historical, 'photosChosen'));
@@ -288,4 +300,55 @@ test('slow, error with Retry and empty modes preserve stored booking data', asyn
   assert.deepEqual(await api.detail('GS-1020', '?mode=slow'), before);
   assert.ok(Date.now() - started >= 1900);
   assert.deepEqual((await api.list())[0], before);
+});
+
+for (const path of ['/bookings', '/bookings/GS-1020']) {
+  for (const [name, raw] of [
+    ['spaces', '   '],
+    ['tabs and newlines', '\t\r\n'],
+  ]) {
+    test(`GET booking body: ${path} rejects JSON containing only ${name}`, async (t) => {
+      const api = await startMock(t);
+      const answer = await api.send('GET', path, { raw });
+      assert.equal(answer.status, 400);
+      assert.deepEqual(answer.json, {
+        error: {
+          code: 'VALIDATION_FAILED',
+          message: 'Nội dung gửi lên không phải JSON hợp lệ.',
+        },
+      });
+    });
+  }
+}
+
+test('GET booking body: empty bodies, explicit JSON and auth priority retain their behavior', async (t) => {
+  const api = await startMock(t);
+  const before = await api.detail('GS-1020');
+  for (const path of ['/bookings', '/bookings/GS-1020']) {
+    const empty = await api.call('GET', path, { raw: '' });
+    const absent = await api.call('GET', path);
+    assert.deepEqual(empty, absent);
+    for (const raw of ['{}', 'null', '[]', '"text"', '0', 'false']) {
+      const explicit = await api.send('GET', path, { raw });
+      assert.equal(explicit.status, 400);
+      assert.equal(explicit.json.error.message, 'Dữ liệu chưa hợp lệ.');
+      assert.equal(explicit.json.error.details.fields.body, 'Không gửi nội dung cho thao tác này.');
+    }
+    for (const raw of ['   ', '\t\r\n']) {
+      for (const [as, status, code] of [
+        [null, 401, 'UNAUTHENTICATED'],
+        ['u-not-a-user', 401, 'UNAUTHENTICATED'],
+        ['u-thao', 403, 'FORBIDDEN'],
+        ['u-mai', 403, 'FORBIDDEN'],
+        ['u-tuan', 403, 'FORBIDDEN'],
+        ['u-superadmin', 403, 'FORBIDDEN'],
+      ]) {
+        const answer = await api.send('GET', path, { raw, as });
+        assert.equal(answer.status, status);
+        assert.equal(answer.json.error.code, code);
+      }
+    }
+  }
+  assert.deepEqual(await api.detail('GS-1020'), before);
+  assert.deepEqual(await api.list(), [before]);
 });
