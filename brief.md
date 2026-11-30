@@ -3001,3 +3001,17 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this se
 Nếu việc ghép nhánh buộc phải đổi nghiệp vụ ngoài lỗi đã nêu thì dừng, báo rõ trước khi sửa.
 
 **Báo cuối:** SHA đã kiểm, kết quả test fail trước/pass sau, các gate, trạng thái review, merge SHA và CI sau merge nếu đã merge, kèm bản nháp AI-LOG.
+
+### 2026-12-01 · Vy · Cập nhật và merge Mock F7 trong PR #38
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+Cập nhật PR #38 trên `vy/f7-bookings-mock` theo `main` mới nhất rồi merge nếu đạt. Yến đã approve SHA `14fc579`, lỗi GET có body khoảng trắng đã sửa xong.
+Đọc `AGENTS.md`, review mới nhất của #38 và contract booking khách. Lấy head PR trên GitHub làm điểm xuất phát; giữ nguyên thay đổi local, dùng worktree riêng nếu cần.
+Ghi prompt nguyên văn vào `brief.md` theo mẫu đã chốt, commit trước khi làm. Merge `origin/main` bằng **merge commit**, giữ đủ hồ sơ hai phía, `resourceDetails`, `progress` của #18 và snapshot `makeupRequired` của #39. Giữ nguyên logic đã được duyệt.
+Chạy test F7, toàn bộ `npm test`, `npm run check` và contract-check thường/strict, mỗi lượt dùng mock mới. Kiểm lại body khoảng trắng trả 400 trên cả hai GET; body 0 byte vẫn hợp lệ, token/role được kiểm trước validation. Ghi rõ lỗi strict ảnh nhị phân đã biết.
+
+Cập nhật mô tả PR: bộ đọc body dùng chung nên thay đổi validation áp dụng cho mọi endpoint JSON. Ghi AI-LOG cuối, commit rồi push.
+Nếu không đổi logic đã duyệt, các kiểm tra đạt, CI xanh trên SHA cuối và không có yêu cầu sửa mới thì **merge #38 bằng merge commit**, kiểm CI trên `main`. Nếu cần sửa logic mới, ưu tiên nhờ Hằng review trước.
+Không làm giao diện F7, sửa test người khác, checker, thêm dependency hoặc viết lại lịch sử. Báo SHA đã kiểm, kết quả, merge SHA, CI sau merge và bản nháp AI-LOG.
+
