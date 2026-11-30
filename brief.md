@@ -710,3 +710,7 @@ Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-booking-display`
 > Mở phần contract/mock riêng để bổ sung tên và tiến độ, rồi nối A2
 
 The last line is Yến’s answer to the session question about authorizing a separate contract/mock task.
+
+### 2026-11-30 — Yến — Integrate booking display with main
+
+> Khi #16 đã merge, cập nhật yen/admin-booking-display bằng main mới, xử lý xung đột thật ở contract, seed booking, loader/test và hồ sơ nhóm. Đối chiếu publicBooking dùng chung với F7 #38 và makeupRequired ở #39 trên đúng phiên bản đã ghép; bảo toàn hai job ở ca không makeup khi nền đã hỗ trợ. Kiểm resourceDetails và progress đúng cho list/detail/write, phân biệt số ảnh đã chỉnh với số ảnh được chọn, giữ null khi chưa biết; giữ snapshot, giá, jobId, lịch sử GS-1020, GS-1022 và các thay đổi #16. Chạy test và contract-check trên kết quả ghép. Gửi tôi diff riêng của #18 và ví dụ response cho A2, nêu việc Hằng cần cập nhật khi có ảnh/tiến độ mới. Đợi tôi xác nhận trước khi push và chuyển ready for review cho Vy.
