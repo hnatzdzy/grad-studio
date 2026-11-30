@@ -816,3 +816,26 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`
 > Chạy các bước kiểm của repo trên bản build: mở thẳng route và reload, thử quyền truy cập, các chế độ mock normal, slow, error, empty và nút Thử lại. Kiểm ở 360, 768 và 1280 px, nhất là tràn ngang, nhãn khó đọc và thao tác bằng bàn phím. Ghi rõ lệnh đã chạy, ca nào đạt, ca nào lỗi và ca nào chưa kiểm được.
 >
 > Cuối lượt, trả lời thẳng: A2 đã sẵn sàng để tôi publish nhánh và mở PR chưa? Với lỗi cần sửa trước PR, ghi bước tái hiện, kết quả mong đợi, kết quả thực tế và file liên quan. Tách các góp ý thẩm mỹ nhỏ để tôi cân nhắc riêng. Dừng sau khi báo kết quả, chờ tôi xem và xác nhận bản cuối. Chưa push, chưa mở PR và chưa chuyển sang A3.
+
+### 2026-12-01 — Yến — Fix A2 after the review and merge main
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Làm A2 trên nhánh yen/a2-danh-sach-booking. Đọc AGENTS.md (bản trên origin/main), review e925f2d và ảnh ở ../review-a2-2026-11-27/. Kiểm git status trước: nếu thư mục đang có thay đổi chưa commit hoặc trợ lý khác đang làm thì dừng và báo tôi. Ghi nguyên văn prompt này vào brief.md trước khi sửa, ghi AI-LOG.md sau; mỗi phần một commit, npm run check đạt trước mỗi commit. Không sửa docs/api, mock; thiếu contract thì nêu endpoint và trường thiếu để tách việc API.
+>
+> 1. Trước khi ghép, chụp "trước" ở 360 px và tái hiện lỗi Bộ lọc.
+> 2. git fetch, merge origin/main (đã có #18), không rebase. Giữ cả hai phía của brief.md, AI-LOG.md, FRONTEND.md; Layout.jsx theo main và thêm link Booking. Cho tôi thấy git diff origin/main...HEAD chỉ còn phần A2, docs/api và mock không đổi.
+> 3. Sửa nút Bộ lọc: ở 360 px thật sự ẩn/hiện khối lọc; aria-expanded và thứ tự Tab khớp phần đang thấy. Ở 768/1280 khối lọc luôn hiện.
+> 4. Sửa tên truy cập của liên kết hàng để trình đọc màn hình nghe được khách, lịch, mã và trạng thái.
+> 5. Chỉ báo cáo, chưa sửa: lọc theo mọi lần hay lần thanh toán mới nhất; thứ tự các lần thử; ô "Đã chụp, đang xử lý ảnh" đang đếm theo ngày; lý do GS-1023 đã cọc mà chưa xác nhận lịch. Nêu contract/PO nói gì, trường nào thiếu và các lựa chọn cho tôi.
+> 6. So BookingListPage.tsx, BookingList.tsx, component liên quan và theme.css trong ../figma-reference/. Liệt kê chỗ lệch kèm ảnh, chờ tôi chọn rồi mới sửa.
+> 7. Kiểm trên bản build bằng vite preview, tài khoản Thảo, ở 360/768/1280 và chữ phóng 200%:
+>    - Từng hàng khớp response: khách, lịch, mã, trạng thái, từng lần thanh toán cọc và còn lại, số tiền; gồm ca chưa giao dịch và thất bại rồi thử lại.
+>    - Click và Enter mở đúng mã. A3 chưa ghép thì ghi rõ là placeholder.
+>    - Mở thẳng, reload; chưa đăng nhập mà vào route thì đăng nhập xong quay lại đúng route; tự đăng xuất thì giữ hành vi chung hiện tại; sai vai.
+>    - Mock normal/slow/error/empty, Thử lại, mỗi lần tải một request.
+>    - Bàn phím, accessibility tree, W3C trên HTML đã render (được phép gửi HTML chứa dữ liệu demo lên validator.w3.org/nu).
+>    - Nếu header chung còn tràn ngang ở 200% vì #40 chưa merge, ghi rõ, không sửa trong A2.
+>    Ảnh lưu vào screenshots/, kết quả vào checks/, route và tài khoản ghi vào FRONTEND.md.
+>
+> Cuối lượt đưa tôi: trước/sau 360 px, ảnh 768/1280, route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA, phần cần kiểm tay. Dừng ở local. Chưa push, chưa mở PR, chưa làm A3 cho tới khi tôi xác nhận bản cuối.
