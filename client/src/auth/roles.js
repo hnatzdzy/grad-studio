@@ -3,12 +3,12 @@ export const ROLE_HOME = {
   customer: '/khach-hang',
   admin: '/quan-tri',
   staff: '/nhan-vien',
-  superadmin: '/he-thong',
+  superadmin: '/he-thong/tai-khoan',
 };
 
 export const ROLE_HOME_LABEL = {
   customer: 'Trang của tôi',
   admin: 'Trang quản trị',
   staff: 'Việc của tôi',
-  superadmin: 'Quản trị hệ thống',
+  superadmin: 'Tài khoản Admin',
 };
