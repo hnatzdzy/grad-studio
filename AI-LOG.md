@@ -2651,6 +2651,22 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks:** For both files, the non-blank lines equal the base plus both sides' additions, with nothing missing or extra. brief.md has 2832 base, 2894 ours and 2980 main lines, giving 3042. AI-LOG.md has 2431 base, 2544 ours and 2536 main lines, giving 2649 before this entry. No `###` heading is duplicated, and no conflict markers remain. The diff from main adds only lines in both files, apart from the moved PA#4/PA#5 headings. `npm run check` passed and `npm test` passed 128/128.
 - **Not checked yet:** GitHub mergeability and CI for PR #27 after the push.
 
+### 2026-12-01 — Yến — Re-review PR #20 at the head after b3bb93c
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (claude-opus-5-5).
+- **Request:** See brief.md “Re-review PR #20 at the head after b3bb93c”, committed in `54f436c` before the review. Before that commit the records branch was clean and equal to remote `5821a31`. It had been waiting while another session finished merging main into it.
+- **Changed:** Records only on `yen/pa3-review-records`. Reviewed the detached PR #20 head `c257080471ab6029dea0ab2a4b3a9c8759180077` in a separate worktree, against `main@e490d44` and the first-round Request changes at `b3bb93c` ([6100168248](https://github.com/NhatVy177/grad-studio/pull/20#pullrequestreview-6100168248)). The 5 new commits are `c855f94` (brief), `0f6f5c6` (merge of main plus the contract clarification), `f2236b5` (`suggestionFor` also checks `outsideOpeningHours(suggested)`, `mock/server.mjs` line 153), `ce70032` (three regression tests, `availability.test.mjs` lines 191, 212 and 233) and `c257080` (AI-LOG).
+- **Result:** The P2 finding is fixed, so the verdict is Approve. Over HTTP on a fresh mock, Superadmin set the weekend to 07:30–12:00. For the GS-1024 morning request, Thảo's check returned `available: false`, Mai's clash at item 0 (“Mai bận 08:00–12:00 ngày 24/10/2026.”), `outsideHours: []` and `suggestion: null`. Sending the old 13:00–14:00 and 14:00–16:00 alternative returned `outsideHours` at items 0 and 1 with close 12:00.
+  - Same hours: Mai 06:00–07:00 was outside the hours only. Mai 07:00–09:00 had both reasons on item 0. Phòng B 11:00–12:00 was valid. 11:30–12:30 was outside. Sunday 25/10 used the weekend hours and Friday 23/10 the weekday hours.
+  - Closing at 15:30 gave `suggestion: null`. Closing at 16:00 gave the suggestion, and sending it back answered `available: true`. Reopening to 20:00 brought the suggestion back, and it validated.
+  - Unchanged on the default hours: Phòng B 19:00–20:00 was valid, and the intra-request clash was reported once on item 1 with no suggestion. Both endpoints: Thảo 200, no token 401, Linh, Mai and Superadmin 403.
+- **Checks:** Ran on the reviewed head after `npm ci`. `npm run check` passed. Availability tests passed 7/7 and `npm test` 135/135. Contract-check on fresh mocks passed 132/132, README table 36/36. With `--strict-values` it passed 131/132; the only failure was the old `gallery.md:416` binary preview, which is not in this PR's diff. All 11 `availability.md` examples passed in both modes. CI `gates` was green twice. GitHub reported MERGEABLE/CLEAN. `git merge-tree` against `origin/main` `e490d44` exited 0 with no conflicted files, and `git diff --check` was clean. The head was rechecked just before posting.
+- **Review:** [Approved PR #20 at c257080](https://github.com/NhatVy177/grad-studio/pull/20#pullrequestreview-6116929636). GitHub returned APPROVED, pinned to the reviewed commit. The review lists the SHA, scope, 12 cases with expected and actual results, file and line links, and the commands run.
+- **Note (not blocking):** `0f6f5c6` is both the merge of main and the contract commit. Vy logged this. The contract still comes before the mock and the test.
+- **Rejected:** No change to Vy's branch. No new review branch or PR.
+- **Went wrong → caught by → corrected:** The first attempt to post the review used `jq`, which is not installed. The command stopped before posting. The request body was then built with `node` and posted once.
+- **Not checked:** The Planner, BookingPanel and `checkSchedule` ordering in the browser. These are Yến's integration after merge, not part of this PR. No layout or human acceptance.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
