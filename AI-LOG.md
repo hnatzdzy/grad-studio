@@ -2476,6 +2476,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong / caught by / correction:** The merge reported one content conflict in brief.md, resolved by retaining the team prompts and the recovered review prompts. The original review records had been stored after PA#5 locally; their recovered entries remain under PA#3.
 - **Publication:** This update is intended for the existing PR #27. Verify the pushed head and GitHub mergeability after publication. Yến has authorized continued review records on this branch while the PR remains open.
 
+### 2026-11-30 — Yến — Review optional makeup on PR #39
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
+- **Request:** See the matching PR #39 prompt in brief.md, committed first at 96a4065.
+- **Changed:** Submitted [the approved GitHub review](https://github.com/NhatVy177/grad-studio/pull/39#pullrequestreview-6106210299) on Vy’s head 651041b. Compared PO 32 to the six affected contracts and the 16-file PR diff (+562/-28). The documentation branch contains the prompt, this log and a correction to the placement and spelling of the preceding synchronization entry.
+- **Checks:** Ran 126/126 mock tests on the detached reviewed head, including the 10/10 optional makeup cases. Two additional HTTP tests followed 30-person class bookings through acceptance, creation, deposit, staff jobs and reminders. Both retained 10,500,000 đồng and 60 photos. Without makeup the jobs were shoot/edit and the reminder was at 09:00 the previous day. With makeup there were three jobs and the reminder was at 13:00. CV, Premium, accepted snapshots after catalogue/request changes, GS-1020/1024, rescheduling and cancellation are detailed in the review. Both CI runs passed at 651041b. GitHub and git merge-tree showed a conflict against main 66b0ceb in brief.md and AI-LOG.md. Verified the posted review body, SHA, APPROVED state and the reply to Hằng through the API.
+- **Rejected / pending:** No mock changes requested. BookingPanel on main still requires all three IDs. Yến accepted A1-32 after merge, with browser verification of CV, class and GS-1024 still pending. This review used HTTP and source inspection.
+- **Went wrong / correction:** Reading the log headings before insertion exposed an earlier entry embedded in a quoted heading in another contributor’s sentence. Restored that exact sentence against main, repaired the previous entry’s Vietnamese text and placed both entries before the actual PA#4 heading.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
