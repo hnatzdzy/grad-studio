@@ -161,7 +161,8 @@ data.bookings.bookings = data.bookings.bookings.map((seed) => {
   const booking = bookingFromProposal(seed.code, thread, seed.assignments, seed.createdBy);
   booking.editedPhotos = seed.editedPhotos;
   booking.photosChosen = seed.photosChosen;
-  booking.previewsUploaded = seed.previewsUploaded ?? null;
+  const hasPreviews = data.previews.previews.some((photo) => photo.bookingCode === seed.code);
+  booking.previewsUploaded = hasPreviews ? true : (seed.previewsUploaded ?? null);
   booking.editing = seed.editing ?? null;
   if (seed.status === BOOKED) {
     booking.status = BOOKED;
@@ -175,7 +176,7 @@ const bookings = data.bookings.bookings;
 const bookingNumber = (booking) => Number(booking.code.slice(3));
 let nextBookingNumber = Math.max(0, ...bookings.map(bookingNumber)) + 1;
 
-function publicBooking(booking) {
+export function publicBooking(booking) {
   const { jobs, photosChosen: _photosChosen, previewsUploaded, editing, ...fields } = booking;
   const resources = [...new Set(booking.items.flatMap((item) => item.resources))];
   return {
