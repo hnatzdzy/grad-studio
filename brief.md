@@ -2881,3 +2881,9 @@ Cuối lượt gửi Yến **link review mới trên #22**, **SHA hồ sơ đã 
 ### 2026-12-01 — Yến — Publish the PR #38 re-review
 
 > Đăng review
+
+### 2026-12-01 — Yến — Repair the PA#3 log structure
+
+> > Lỗi sắp xếp trong AI-LOG vẫn chưa sửa: entry review #38 lần trước nằm nhầm dưới ## PA#5, ngay sau đó là một heading ## PA#4 bị hỏng.
+>
+> Hãy sửa lỗi đó
