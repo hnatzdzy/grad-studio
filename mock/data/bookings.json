@@ -11,7 +11,8 @@
         "shoot": "u-tuan",
         "edit": "u-tuan"
       },
-      "photosChosen": false
+      "photosChosen": false,
+      "makeupRequired": true
     },
     {
       "code": "GS-1022",
@@ -34,7 +35,8 @@
         "makeup": "Hoàn thành",
         "shoot": "Hoàn thành",
         "edit": "Hoàn thành"
-      }
+      },
+      "makeupRequired": true
     },
     {
       "code": "GS-1023",
@@ -47,7 +49,8 @@
         "shoot": "u-tuan",
         "edit": "u-tuan"
       },
-      "photosChosen": false
+      "photosChosen": false,
+      "makeupRequired": true
     },
     {
       "code": "GS-1020",
@@ -69,7 +72,8 @@
       "reminder": {
         "sendAt": "2026-10-16T08:30:00+07:00",
         "emailStatus": "Đã gửi"
-      }
+      },
+      "makeupRequired": true
     }
   ]
 }

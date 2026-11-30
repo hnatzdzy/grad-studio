@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { apiError, data, validationFailed, vnParts } from './schedule.mjs';
 import { adminRoute, checkSchedule, invalidStatus, itemErrors, missing } from './admin-route.mjs';
+import { makeupRequirement, makeupScheduleError } from './makeup.mjs';
 
 // The chat history is shared with customer decisions. The latest offer alone can be accepted.
 export function currentProposal(thread) {
@@ -12,6 +13,7 @@ export function currentProposal(thread) {
     package: name,
     price,
     editedPhotos,
+    makeupRequired,
     extras,
     items,
     headcount,
@@ -26,6 +28,7 @@ export function currentProposal(thread) {
     package: name,
     price,
     editedPhotos,
+    makeupRequired,
     extras,
     items,
     ...(headcount !== undefined ? { headcount } : {}),
@@ -90,9 +93,14 @@ function propose({ conversation, user, body }) {
     return validationFailed({ headcount: 'Gói cố định không nhận số người.' });
   if (conversation.bookingCode || conversation.status === 'Hoàn thành')
     return invalidStatus('Không thể đề xuất giờ trong hội thoại này.');
+  const request = conversation.messages.findLast((m) => m.kind === 'bookingRequest')?.request;
+  const extras = request?.extras ?? [];
+  const makeupRequired = makeupRequirement(pkg, extras);
+  if (makeupRequired === null) return apiError(500, 'INTERNAL', 'Có lỗi xảy ra, vui lòng thử lại.');
+  const makeupError = makeupScheduleError(items, makeupRequired);
+  if (makeupError) return validationFailed({ items: makeupError });
   const conflict = checkSchedule(items);
   if (conflict) return conflict;
-  const request = conversation.messages.findLast((m) => m.kind === 'bookingRequest')?.request;
   const milestones = items.map((item) => ({ ...item, label: item.label.trim() }));
   const first = vnParts(Date.parse(milestones[0].start));
   append(conversation, user, {
@@ -101,9 +109,10 @@ function propose({ conversation, user, body }) {
     packageId,
     package: pkg.name,
     editedPhotos: pkg.editedPhotos,
+    makeupRequired,
     price: perPerson ? pkg.price * headcount : pkg.price,
     ...(perPerson ? { headcount } : {}),
-    extras: request?.extras ?? [],
+    extras: [...extras],
     items: milestones,
     text: `Studio đề xuất ${pkg.name} ngày ${first.date}, bắt đầu lúc ${first.time}.`,
   });
