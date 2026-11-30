@@ -1237,17 +1237,37 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Starting point:** Hằng started the merge herself with `git merge --no-ff --no-commit c2be07270370885467175119dcd8a89d805c8f9a` on `hang/customer-staff-contracts` at `39c899e`. Before editing, the assistant checked: `MERGE_HEAD` = `c2be072…` (tip of `origin/yen/admin-shared-data`, pull request #16); unmerged `AI-LOG.md`, `brief.md`, `mock/data/studio.json`; staged by the merge and equal to Yến's blobs: `docs/api/bookings-admin.md`, `docs/api/conversations-admin.md`, `mock/bookings-admin.mjs`, `mock/conversations-admin.mjs`, `mock/data/bookings.json`, `mock/data/conversations.json`, `mock/test/admin-workflow.test.mjs`. The assistant did not stage, commit, abort or push.
 - **Conflicts resolved (working tree only, Hằng stages and commits):**
   - `mock/data/studio.json`, one hunk in `packages`: kept Hằng's side (catalogue metadata, `pricing`/`price`, `serviceId`, `headcountLimits`, `cover`, `samples`, catalogue names and shoot types) and dropped Yến's side of the hunk, which held the old short records (`Chân dung CV`, `Kỷ yếu`, `unitPrice`). Outside the hunk the merge had already taken Yến's `pay-9005` and the removal of `completedJobs`. Checked: `packages`, `services`, `extras`, `reviews` equal `HEAD`; every other key equals `c2be072`. No `unitPrice`.
-  - `brief.md` (no PA#4 heading; the conflict is at the end of *PA#3 — task prompts*) and `AI-LOG.md` (the conflict is the end of PA#3, before `
+  - `brief.md` (no PA#4 heading; the conflict is at the end of *PA#3 — task prompts*) and `AI-LOG.md` (the conflict is the end of PA#3, before `### 2026-11-30 — Yến — Synchronize the PA3 review records with main
 
-### 2026-11-30 ? Y?n ? Synchronize the PA3 review records with main
-
-- **Who / Tool:** Tr?n Kim Y?n ? OpenAI Codex (gpt-6.1-sol).
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol).
 - **Request:** See the same-day synchronization prompt in brief.md, commit ed4c5e7.
 - **Changed:** Continued the existing remote yen/pa3-review-records at 6cd697a in the existing documentation checkout. Created its matching local tracking branch. Merge commit 6b1d2b9 incorporates origin/main 66b0ceb. Resolved the appended brief conflict by preserving both sides and inserting the older review entries before later dates. Moved the two issue #15 log entries verbatim from PA#5 into PA#3.
 - **Checks:** npm test passed 116/116 (14 suites) on the merged tree. npm run check passed before the brief, merge and log commits. Compared every heading and normalized entry body from both source versions against the result: all retained, no duplicate headings or conflict markers. Diff against main contains only brief.md and AI-LOG.md. GitHub API verified review 6100168248 on #20 at b3bb93c and review 6100195395 on #22 at 8b5dc8b, both CHANGES_REQUESTED. Historical findings remain associated with those reviewed heads.
 - **Rejected:** No entries discarded. No feature changes were needed.
 - **Went wrong / caught by / correction:** The merge reported one content conflict in brief.md, resolved by retaining the team prompts and the recovered review prompts. The original review records had been stored after PA#5 locally; their recovered entries remain under PA#3.
-- **Publication:** This update is intended for the existing PR #27. Verify the pushed head and GitHub mergeability after publication. Y?n has authorized continued review records on this branch while the PR remains open.
+- **Publication:** This update is intended for the existing PR #27. Verify the pushed head and GitHub mergeability after publication. Yến has authorized continued review records on this branch while the PR remains open.
+
+### 2026-11-30 — Yến — Review optional makeup on PR #39
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
+- **Request:** See the matching PR #39 prompt in brief.md, committed first at 96a4065.
+- **Changed:** Submitted [the approved GitHub review](https://github.com/NhatVy177/grad-studio/pull/39#pullrequestreview-6106210299) on Vy’s head 651041b. Compared PO 32 to the six affected contracts and the 16-file PR diff (+562/-28). The documentation branch contains the prompt, this log and a correction to the placement and spelling of the preceding synchronization entry.
+- **Checks:** Ran 126/126 mock tests on the detached reviewed head, including the 10/10 optional makeup cases. Two additional HTTP tests followed 30-person class bookings through acceptance, creation, deposit, staff jobs and reminders. Both retained 10,500,000 đồng and 60 photos. Without makeup the jobs were shoot/edit and the reminder was at 09:00 the previous day. With makeup there were three jobs and the reminder was at 13:00. CV, Premium, accepted snapshots after catalogue/request changes, GS-1020/1024, rescheduling and cancellation are detailed in the review. Both CI runs passed at 651041b. GitHub and git merge-tree showed a conflict against main 66b0ceb in brief.md and AI-LOG.md. Verified the posted review body, SHA, APPROVED state and the reply to Hằng through the API.
+- **Rejected / pending:** No mock changes requested. BookingPanel on main still requires all three IDs. Yến accepted A1-32 after merge, with browser verification of CV, class and GS-1024 still pending. This review used HTTP and source inspection.
+- **Went wrong / correction:** Reading the log headings before insertion exposed an earlier entry embedded in a quoted heading in another contributor’s sentence. Restored that exact sentence against main, repaired the previous entry’s Vietnamese text and placed both entries before the actual PA#4 heading.
+
+## PA#4 — Express back end
+
+## PA#5 — Harness and AI dossier
+
+### 2026-11-30 — Yến — Review customer bookings PR #38
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
+- **Request and changes:** Matching PA#3 prompt in brief.md, a7ffe5e. Reviewed detached head 41bc81adc01fcf1994bdc6b791e0592ebaa45dc3. The records diff adds the prompt and this entry. Contract 7eb1219 preceded mock 7f4f85b and tests 5899128.
+- **Review:** [Requested changes on PR #38](https://github.com/NhatVy177/grad-studio/pull/38#pullrequestreview-6106218598). Verified the head immediately before submission and read back the review SHA and state. A three-space JSON body on either customer GET returns 200 instead of the contracted 400 because mock/server.mjs line 594 skips parsing whitespace. Other mixed-input probes matched auth, role, validation, lookup and ownership order. The nested gallery GET returned the gallery envelope.
+- **Checks:** Fresh mock runs passed 124/124 tests (8 customer booking tests), 136/136 contract examples and 135/136 strict (gallery.md:416 binary preview only). HTTP probes verified PO 33's consultation clash and alternative, accepted GS-1024 milestones and amounts, and the validation issue. Tests verified ownership, Admin equality, historical snapshot, payment retry and retained deposit, reminders and selection/receipt. npm run check passed before each records commit.
+- **Rejected:** No implementation changes during review. Shared serializer export has identical logic at this head. PR #18 would also expose resourceDetails and progress to the customer, based on its serializer diff.
+- **Not checked:** Combined runtime with #18, customer portal/payment gateway in the browser, responsive layout and human acceptance. Customer routes in this checkout still need the F7 screens.
 
 ## PA#4`): kept Hằng's block, then Yến's three entries, separated by one blank line. Line counts equal base plus both sides' additions (brief 700 + 681 + 51 = 1432; AI-LOG 943 + 222 + 26 = 1191 before this entry), and no line of either side is missing. Yến's three headings each appear once. No entry, model or text of either side was rewritten.
 - **Kept from Yến:** the loader (`jobStatuses`, the historical reminder), GS-1022's `jobStatuses`, GS-1020, `conv-linh-1020`, `pay-9005`, Admin pricing (`pricing: "perPerson"` → `price × headcount`, 1–100; fixed refuses `headcount`; incomplete price → 500 before any write), her five new tests and her contract and record entries. The job ID commit `24f479a` and its revert `c2be072` come in together with no net change; `jobId` is not restored.
@@ -2477,16 +2497,3 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Rejected:** Nothing.
 - **Checks:** Worktree clean before recording approval, origin/main still a463ecb, no existing PR for this branch. git diff --check passed. Implementation validation is recorded in the preceding entry. npm run check passed before this documentation commit.
 - **Not checked yet:** GitHub CI after publication and combined runtime with #16.
-
-## PA#4 — Express back end
-
-## PA#5 — Harness and AI dossier
-
-### 2026-11-30 — Yến — Review customer bookings PR #38
-
-- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
-- **Request and changes:** Matching PA#3 prompt in brief.md, a7ffe5e. Reviewed detached head 41bc81adc01fcf1994bdc6b791e0592ebaa45dc3. The records diff adds the prompt and this entry. Contract 7eb1219 preceded mock 7f4f85b and tests 5899128.
-- **Review:** [Requested changes on PR #38](https://github.com/NhatVy177/grad-studio/pull/38#pullrequestreview-6106218598). Verified the head immediately before submission and read back the review SHA and state. A three-space JSON body on either customer GET returns 200 instead of the contracted 400 because mock/server.mjs line 594 skips parsing whitespace. Other mixed-input probes matched auth, role, validation, lookup and ownership order. The nested gallery GET returned the gallery envelope.
-- **Checks:** Fresh mock runs passed 124/124 tests (8 customer booking tests), 136/136 contract examples and 135/136 strict (gallery.md:416 binary preview only). HTTP probes verified PO 33's consultation clash and alternative, accepted GS-1024 milestones and amounts, and the validation issue. Tests verified ownership, Admin equality, historical snapshot, payment retry and retained deposit, reminders and selection/receipt. npm run check passed before each records commit.
-- **Rejected:** No implementation changes during review. Shared serializer export has identical logic at this head. PR #18 would also expose resourceDetails and progress to the customer, based on its serializer diff.
-- **Not checked:** Combined runtime with #18, customer portal/payment gateway in the browser, responsive layout and human acceptance. Customer routes in this checkout still need the F7 screens.
