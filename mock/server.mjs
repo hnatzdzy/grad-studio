@@ -13,6 +13,8 @@ import {
   findClashes,
 } from './schedule.mjs';
 import { conversationRoutes } from './conversations-admin.mjs';
+import { customerConversationRoutes } from './conversations-customer.mjs';
+import { catalogueRoutes, cataloguePhoto } from './catalogue.mjs';
 import {
   bookingRoutes,
   confirmBooking,
@@ -22,11 +24,19 @@ import {
   paid,
   bookingPayments,
 } from './bookings-admin.mjs';
+import { readyForRemaining } from './payment-rules.mjs';
+import { staffRoutes } from './staff-jobs.mjs';
+import { galleryRoutes } from './gallery.mjs';
+import { MAX_PHOTO_BYTES } from './previews.mjs';
 
 const PORT = process.env.PORT === '0' ? 0 : Number(process.env.PORT) || 3001;
 const MODES = ['normal', 'slow', 'error', 'empty'];
 const DELAY_MS = { normal: 150, slow: 2000, error: 150, empty: 150 };
 const MAX_BODY_BYTES = 1_000_000;
+// The preview upload (staff-jobs.md) takes one file of up to 2 MiB in multipart/form-data: its
+// limit is the file plus room for the part headers and boundaries. A larger body is still read
+// to the end but not kept, and answers 413 after the job, owner and booking checks.
+const MAX_UPLOAD_BYTES = MAX_PHOTO_BYTES + 1024 * 1024;
 const defaultMode = MODES.includes(process.env.MOCK_MODE) ? process.env.MOCK_MODE : 'normal';
 
 // --- Answers ---
@@ -58,7 +68,14 @@ function userFromRequest(req) {
 // --- Routes ---
 // One entry per endpoint of docs/api/: method, path, the roles that may call it
 // (`null` = anyone) and a handler that returns { status, body }.
-const routes = [...bookingRoutes, ...conversationRoutes];
+const routes = [
+  ...bookingRoutes,
+  ...conversationRoutes,
+  ...customerConversationRoutes,
+  ...catalogueRoutes,
+  ...staffRoutes,
+  ...galleryRoutes,
+];
 
 /// auth.md: sign in and the current user.
 const ALL_ROLES = ['customer', 'staff', 'admin', 'superadmin'];
@@ -300,22 +317,16 @@ const BOOKING_CODE_FORM = /^GS-[0-9]{4,}$/;
 const PAYMENT_TYPES = ['deposit', 'remaining'];
 const WAITING_FOR_DEPOSIT = 'Chờ cọc 30%';
 const BOOKED = 'Đã đặt lịch';
+const CANCELLED = 'Đã hủy';
+// PO decision 20: a payment can settle for 15 minutes. bookings-admin.mjs reads `expiresAt`
+// for the Admin's lock and turns a payment that ran out of time into `Thất bại`.
+const PAYMENT_MINUTES = 15;
 
 let nextPaymentNumber = 1;
 
 const findBooking = (code) => (data.bookings?.bookings || []).find((b) => b.code === code);
 const bookingBrief = ({ code, status }) => ({ code, status });
 const nowIso = () => vnParts(Date.now()).iso;
-
-function readyForRemaining(booking) {
-  return (
-    booking.status === BOOKED &&
-    paid(booking, 'deposit') &&
-    !paid(booking, 'remaining') &&
-    booking.jobs.some((job) => job.type === 'shoot' && job.status === 'Hoàn thành') &&
-    booking.photosChosen
-  );
-}
 
 function recheck(booking) {
   const items = booking.items.map(({ resources, start, end }) => ({
@@ -365,6 +376,7 @@ routes.push({
       return apiError(409, 'INVALID_STATUS', 'Chưa thể thanh toán phần còn lại ở bước này.');
     }
     const deposit = depositOf(booking.price);
+    const now = Date.now();
     while (payments.some((p) => p.id === `pay-${nextPaymentNumber}`)) nextPaymentNumber++;
     const payment = {
       id: `pay-${nextPaymentNumber++}`,
@@ -372,7 +384,8 @@ routes.push({
       type: input.type,
       amount: input.type === 'deposit' ? deposit : booking.price - deposit,
       status: 'Chờ thanh toán',
-      createdAt: nowIso(),
+      createdAt: vnParts(now).iso,
+      expiresAt: vnParts(now + PAYMENT_MINUTES * 60000).iso,
       settledAt: null,
     };
     payments.push(payment);
@@ -419,6 +432,35 @@ routes.push({
 
     const { error, payment, booking } = ownPayment(user, params.id);
     if (error) return error;
+    // ownPayment has already turned a payment that ran out of time into `Thất bại` at `expiresAt`.
+    if (
+      payment.status === 'Thất bại' &&
+      payment.expiresAt &&
+      payment.settledAt === payment.expiresAt
+    ) {
+      return apiError(
+        409,
+        'INVALID_STATUS',
+        'Khoản thanh toán này đã hết hạn. Vui lòng tạo khoản thanh toán mới.',
+      );
+    }
+    // The booking was cancelled while the money was on its way: record it, keep `Đã hủy`.
+    // Not when this part was already paid by another payment: that one falls through to 409 below.
+    if (
+      booking.status === CANCELLED &&
+      payment.status === 'Chờ thanh toán' &&
+      input.outcome === 'success' &&
+      !paid(booking, payment.type)
+    ) {
+      payment.status = 'Đã thanh toán';
+      payment.settledAt = nowIso();
+      return apiError(
+        409,
+        'INVALID_STATUS',
+        'Booking đã bị hủy. Khoản tiền đã được ghi nhận, studio sẽ liên hệ để hoàn tiền.',
+        { paymentId: payment.id, paymentStatus: payment.status, bookingStatus: booking.status },
+      );
+    }
     const stillNeeded =
       payment.type === 'deposit'
         ? booking.status === WAITING_FOR_DEPOSIT && !paid(booking, 'deposit')
@@ -484,18 +526,18 @@ function modeOf(url) {
   return MODES.includes(asked) ? asked : defaultMode;
 }
 
-function readBody(req) {
+// The body as bytes, kept up to `limit`. JSON routes decode it as UTF-8 in respond(); the
+// upload route gets the bytes as they came, so a file is never turned into text.
+function readBody(req, limit) {
   return new Promise((resolve) => {
     const chunks = [];
     let size = 0;
     req.on('data', (chunk) => {
       size += chunk.length;
-      if (size <= MAX_BODY_BYTES) chunks.push(chunk);
+      if (size <= limit) chunks.push(chunk);
     });
-    req.on('end', () =>
-      resolve({ text: Buffer.concat(chunks).toString('utf8'), tooLarge: size > MAX_BODY_BYTES }),
-    );
-    req.on('error', () => resolve({ text: '', tooLarge: false }));
+    req.on('end', () => resolve({ bytes: Buffer.concat(chunks), tooLarge: size > limit }));
+    req.on('error', () => resolve({ bytes: Buffer.alloc(0), tooLarge: false }));
   });
 }
 
@@ -518,11 +560,10 @@ function matchRoute(method, pathname) {
   return null;
 }
 
-function respond(req, url, mode, raw) {
+function respond(req, url, mode, raw, found) {
   const isSignIn = req.method === 'POST' && url.pathname === '/api/auth/login';
   if (mode === 'error' && !isSignIn) return internal();
 
-  const found = matchRoute(req.method, url.pathname);
   if (!found) return notFound();
   const { route, params } = found;
 
@@ -533,13 +574,24 @@ function respond(req, url, mode, raw) {
     if (!route.roles.includes(user.role)) return forbidden();
   }
 
+  // A multipart route reads its own body, after the checks its contract puts first.
+  if (route.upload) {
+    const upload = { ...raw, contentType: req.headers['content-type'] };
+    try {
+      return route.handler({ user, params, url, upload });
+    } catch {
+      return internal();
+    }
+  }
+
   let body;
   if (raw.tooLarge) {
     return apiError(400, 'VALIDATION_FAILED', 'Nội dung gửi lên quá lớn.');
   }
-  if (raw.text.trim() !== '') {
+  const text = raw.bytes.toString('utf8');
+  if (text.trim() !== '') {
     try {
-      body = JSON.parse(raw.text);
+      body = JSON.parse(text);
     } catch {
       return apiError(400, 'VALIDATION_FAILED', 'Nội dung gửi lên không phải JSON hợp lệ.');
     }
@@ -551,18 +603,35 @@ function respond(req, url, mode, raw) {
   } catch {
     return internal();
   }
-  if (mode === 'empty' && result.status < 400) return { ...result, body: emptyLists(result.body) };
+  // A binary answer (preview bytes) is never changed by `empty`.
+  if (mode === 'empty' && result.status < 400 && !result.binary) {
+    return { ...result, body: emptyLists(result.body) };
+  }
   return result;
 }
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  // Catalogue photos are static files, not API answers: no mode, no delay.
+  const photo = cataloguePhoto(req.method, url.pathname);
+  if (photo) {
+    res.writeHead(photo.status, photo.headers);
+    res.end(photo.body ?? undefined);
+    console.info(`${req.method} ${url.pathname} ${photo.status}`);
+    return;
+  }
   const mode = modeOf(url);
-  const raw = await readBody(req);
+  const found = matchRoute(req.method, url.pathname);
+  const raw = await readBody(req, found?.route.upload ? MAX_UPLOAD_BYTES : MAX_BODY_BYTES);
   await new Promise((resolve) => setTimeout(resolve, DELAY_MS[mode]));
-  const { status, body } = respond(req, url, mode, raw);
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify(body));
+  const { status, body, binary, headers } = respond(req, url, mode, raw, found);
+  if (binary) {
+    res.writeHead(status, headers);
+    res.end(body);
+  } else {
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(body));
+  }
   console.info(`${req.method} ${url.pathname} ${status}`);
 });
 

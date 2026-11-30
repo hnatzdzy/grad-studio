@@ -5,7 +5,7 @@
 ## Base
 
 - Base path: `/api`. The mock (`mock/server.mjs`) and later the Express server both listen on the port in `PORT`, `http://localhost:3001` by default. The front end calls relative paths only (`/api/bookings`).
-- Requests and responses are JSON (`Content-Type: application/json; charset=utf-8`), except photo uploads (`multipart/form-data`).
+- Requests and responses are JSON (`Content-Type: application/json; charset=utf-8`), with two exceptions: the preview upload `POST /api/staff/jobs/{jobId}/photos` sends `multipart/form-data` ([staff-jobs.md](staff-jobs.md)), and a successful `GET /api/previews/{photoId}` answers the photo's bytes as `image/jpeg` or `image/png` ([gallery.md](gallery.md)). That is the only endpoint that serves preview bytes, and its errors are JSON in the shape below. The public catalogue photos under `/catalogue/…` are static files, not part of `/api`.
 - Times are ISO 8601 with the Vietnam offset: `2026-10-24T13:00:00+07:00`. Ranges are half-open `[start, end)`.
 - Money is an integer number of đồng: `1800000`.
 - IDs are strings. Booking codes look like `GS-1024`.
@@ -45,7 +45,8 @@ A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong
 | 409 | `SLOT_CLASH` | A person or room is busy for part of the range |
 | 409 | `NOT_AGREED` | Booking created before the customer agreed the proposed time |
 | 409 | `INVALID_STATUS` | Action not allowed in the booking's or conversation's current status |
-| 422 | `PHOTO_LIMIT_EXCEEDED` | More photos chosen than the package allows |
+| 422 | `PHOTO_LIMIT_EXCEEDED` | More photos chosen than the booking allows (its `editedPhotos` snapshot, `details.limit`, `details.chosen`) |
+| 413 | `FILE_TOO_LARGE` | An uploaded file is larger than the limit of its endpoint (`details.field`, `details.maxBytes`) |
 | 402 | `PAYMENT_FAILED` | The test gateway declined the payment |
 | 500 | `INTERNAL` | Unexpected server error (message is generic) |
 
@@ -59,6 +60,7 @@ Every endpoint section ends with at least one request and one response, fenced a
 - `…` stands for anything: a value (`"token": "…"`), an object (`{…}`), a list (`[…]`), or more items or fields at the end (`, …`).
 - The examples are sent to **one freshly started mock** in this order: this file, then the other files of `docs/api/` alphabetically, each top to bottom. Write them so they work in that order; number the files (`01-auth.md`) if the flow needs another order.
 - An upload may be written as a `curl` line in a ` ```sh ` block instead.
+- A binary answer (preview bytes) is written with its status line and headers and no body; the contract-check then compares the status only, and the bytes are checked by an HTTP test ([gallery.md](gallery.md)).
 
 ```http
 POST /api/auth/login HTTP/1.1
@@ -120,18 +122,32 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PATCH | `/api/admin/bookings/{code}/schedule` | admin | [bookings-admin.md](bookings-admin.md) |
 | POST | `/api/admin/bookings/{code}/cancel` | admin | [bookings-admin.md](bookings-admin.md) |
 | PUT | `/api/admin/bookings/{code}/final-link` | admin | [bookings-admin.md](bookings-admin.md) |
+| GET | `/api/catalogue` | public | [catalogue.md](catalogue.md) |
+| GET | `/api/catalogue/packages/{packageId}` | public | [catalogue.md](catalogue.md) |
 | GET | `/api/admin/conversations` | admin | [conversations-admin.md](conversations-admin.md) |
 | GET | `/api/admin/conversations/{conversationId}` | admin | [conversations-admin.md](conversations-admin.md) |
 | POST | `/api/admin/conversations/{conversationId}/messages` | admin | [conversations-admin.md](conversations-admin.md) |
 | POST | `/api/admin/conversations/{conversationId}/proposals` | admin | [conversations-admin.md](conversations-admin.md) |
+| GET | `/api/conversations` | customer | [conversations-customer.md](conversations-customer.md) |
+| GET | `/api/conversations/{conversationId}` | customer | [conversations-customer.md](conversations-customer.md) |
+| POST | `/api/conversations/messages` | customer | [conversations-customer.md](conversations-customer.md) |
+| POST | `/api/conversations/{conversationId}/proposal-answers` | customer | [conversations-customer.md](conversations-customer.md) |
 | GET | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | POST | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
 | PUT | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
+| GET | `/api/bookings/{code}/gallery` | customer | [gallery.md](gallery.md) |
+| PUT | `/api/bookings/{code}/selection` | customer | [gallery.md](gallery.md) |
+| POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
+| GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/{id}/result` | customer | [payments.md](payments.md) |
 | GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
+| GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |
+| GET | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
+| PATCH | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
+| POST | `/api/staff/jobs/{jobId}/photos` | staff | [staff-jobs.md](staff-jobs.md) |
 
 ## Resources
 
@@ -150,7 +166,7 @@ One owner per file, so two people never edit the same file. The files are listed
 | `gallery.md` | previews, photo choice, `Nhận ảnh` | Hằng |
 | `payments.md` | deposit 30%, remaining 70%, test gateway result | Vy |
 | `reminders.md` | reminders and their e-mail status | Vy |
-| `staff-jobs.md` | a staff member's assigned work and its status | Hằng |
+| `staff-jobs.md` | a staff member's assigned work, its status and the preview upload | Hằng |
 
 ## Changes in each resource file
 
@@ -161,3 +177,9 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 - 2026-11-21: port 3001 instead of 4000, the `{{token:…}}` and `…` conventions, the example order, the endpoint table, the rubric's definitions of the four mock modes; demo accounts moved to `FRONTEND.md`. No front-end code calls the API yet.
 - 2026-11-22: added the request preceding the failed sign-in response so every example has a request/response pair in execution order. No endpoint implementation exists yet.
 - 2026-11-25: the owner of `admin.md` moved from Yến to Vy, who now also builds the superadmin screens. No front-end code calls the API yet.
+- 2026-11-27: added the two public catalogue endpoints of `catalogue.md` to the endpoint table. No front-end code or mock handler calls them yet.
+- 2026-11-27: added the four customer conversation endpoints of `conversations-customer.md` to the endpoint table. No front-end code or mock handler calls them yet.
+- 2026-11-27: added `413 FILE_TOO_LARGE` to the error codes, first used by the preview upload of `staff-jobs.md`.
+- 2026-11-27: added the four staff job endpoints of `staff-jobs.md` to the endpoint table. No front-end code or mock handler calls them yet.
+- 2026-11-27: added the four gallery endpoints of `gallery.md` to the endpoint table. No front-end code or mock handler calls them yet.
+- 2026-11-27: *Base* names both non-JSON exceptions, the multipart preview upload and the binary answer of `GET /api/previews/{photoId}`, and that the catalogue photos are static files outside `/api`; *Example format* says how a binary answer is written; `PHOTO_LIMIT_EXCEEDED` refers to the booking's `editedPhotos` snapshot; the `staff-jobs.md` row mentions the upload. Endpoints, roles and codes unchanged. No front-end code or mock handler calls these endpoints yet.
