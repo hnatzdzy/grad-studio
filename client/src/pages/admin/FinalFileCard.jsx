@@ -43,9 +43,8 @@ export default function FinalFileCard({ booking, onChange }) {
   const locked = reasons.length > 0;
   const fieldError = serverField || (tried && !locked ? linkError(value.trim()) : '');
   const editing = booking.progress?.editing;
-  const describedBy = [fieldError ? 'a3-link-error' : '', locked ? 'a3-link-lock' : 'a3-link-hint']
-    .filter(Boolean)
-    .join(' ');
+  // One message at the field at a time: why it is locked, what is wrong, or the hint.
+  const describedBy = locked ? 'a3-link-lock' : fieldError ? 'a3-link-error' : 'a3-link-hint';
 
   async function submit(event) {
     event.preventDefault();
@@ -140,7 +139,7 @@ export default function FinalFileCard({ booking, onChange }) {
                 {fieldError}
               </p>
             )}
-            {!locked && (
+            {!locked && !fieldError && (
               <p className="field-hint" id="a3-link-hint">
                 Dán địa chỉ bắt đầu bằng https://
               </p>
@@ -161,10 +160,12 @@ export default function FinalFileCard({ booking, onChange }) {
               </ul>
             </div>
           )}
+          {/* While a request is out the button stays focusable; submit() ignores it. */}
           <button
             type="submit"
             className="button a3-submit"
-            disabled={locked || pending}
+            disabled={locked}
+            aria-disabled={pending || undefined}
             aria-describedby={locked ? 'a3-link-lock' : undefined}
           >
             {pending ? 'Đang lưu link…' : booking.finalFileUrl ? 'Thay link' : 'Gắn link'}

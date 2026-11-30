@@ -221,8 +221,9 @@
   margin-bottom: var(--space-2);
   font-weight: 500;
 }
-.a3-payment h3 .a3-money {
-  font-size: var(--text-lg);
+.a3 .a3-payment h3 .a3-money {
+  font-family: var(--font-body);
+  font-weight: 600;
 }
 .a3-payment ol {
   display: grid;
@@ -358,6 +359,16 @@
 }
 .a3-submit {
   width: 100%;
+}
+.a3 .a3-submit:disabled {
+  border-color: var(--line);
+  background: var(--sand);
+  color: var(--muted);
+  opacity: 1;
+}
+.a3 .a3-submit[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
 }
 .a3 .form-success {
   margin-top: var(--space-3);
