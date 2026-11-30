@@ -2940,3 +2940,40 @@ Báo cuối: SHA đã kiểm, kết quả kiểm tra, merge SHA, CI sau merge v�
 
 2:50 PM
 ```
+
+### 2026-11-30 — Yến — Reflow the shared header with enlarged browser text
+
+Kiểm riêng tab A1 bị bẻ chữ ở 360 px/chữ 200% mà #32 đã ghi; đối chiếu prototype và ghi nhận chỗ còn cần sửa. Tái hiện lỗi khung chung mà Vy báo trên #22: 360 px, cỡ chữ gốc 200%, trang Khách và Admin trên main có #17, đối chiếu với số đo 534/345 của Vy. Nếu xác nhận, sửa trong phạm vi header dùng chung trên nhánh code của Yến, không sửa nhánh F11 của Vy. Phối hợp với prop superadminLinks ở #22 và adminLinks của A2. Kiểm 360/768/1280, chữ thường và 200%, menu, điều hướng bàn phím, đăng xuất và footer. Không che tràn bằng overflow. Bàn giao local cho tôi kiểm; #30 là việc riêng.
+
+### 2026-11-30 — Yến — Open the shared header pull request and clean up merged worktrees
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow`
+
+> Tôi đã kiểm bản G1 trên yen/shared-header-reflow (9d39343) và đồng ý mở PR. Làm tuần tự hai việc, không dùng subagent.
+>
+> Việc 1, mở PR G1: trong thư mục repo chính, giữ nguyên client/dist/ untracked, không commit nó. Kiểm nhánh đã chứa origin/main mới nhất; nếu main đổi thì ghép bằng merge commit. Rà diff so với main: chỉ còn studio-chrome.css, ảnh đo và hồ sơ G1. Ghi nguyên văn prompt này vào brief.md mục PA#3, chạy npm run check, ghi AI-LOG.md, commit rồi push lên origin với upstream yen/shared-header-reflow. Mở PR vào main, chọn Vy review. Trong PR ghi số đo trước/sau ở 360 px/200%, cách thử, liên hệ với #22 (superadminLinks) và A2 (adminLinks), và việc tab A1 bẻ chữ được tách thành việc riêng sau khi PR này merge. Xác minh CI chạy đúng SHA.
+>
+> Việc 2, dọn máy (không đổi GitHub, không ghi brief/AI-LOG): với từng worktree D:\Temp\gs-a1-final, D:\Temp\gs-expiry, D:\Temp\gradstudio-design-handoff-pr, xác minh nhánh đã nằm trong origin/main và không có commit chưa push. Trong D:\Temp\gs-shared, đưa main lên origin/main bằng fast-forward. Liệt kê file chưa commit (kể cả client/dist/) và các nhánh local của Yến đã merge, rồi dừng chờ tôi đồng ý. Sau khi tôi đồng ý mới gỡ worktree sạch bằng git worktree remove (không --force), chạy git worktree prune và xóa nhánh đã duyệt bằng git branch -d. Không xóa nhánh của Vy/Hằng; không động vào repo chính, gs-booking-display và gs-records38. Báo lại git worktree list trước/sau.
+>
+> Gửi tôi link PR G1, SHA, kết quả CI và danh sách đã dọn.
+
+### 2026-11-30 — Yến — Merge main into the shared header branch
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow`
+
+> Về [NhatVy177/grad-studio#40 · Let the shared header reflow…](https://github.com/NhatVy177/grad-studio/pull/40): đúng như dự đoán, sau khi #18 merge thì [#40](https://github.com/NhatVy177/grad-studio/pull/40) đã bị xung đột. Cần ghép main vào nhánh yen/shared-header-reflow, gỡ xung đột rồi push, sau đó lead mới merge được. Đây là việc riêng, không chặn prompt trên.
+> Hỗ trợ tôi giải quyết việc này
+
+> Phiên kia đã xong, ghép đi
+
+The second message answers the assistant's report that another session was still running on the repository.
+
+### 2026-11-30 — Yến — Push the merged shared header branch
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow`
+
+> Push đi
+
+> Phiên kia đã xong, push đi
+
+The second message answers the assistant's report that another session was running on the repository.
