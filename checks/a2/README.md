@@ -37,7 +37,7 @@ At 768 and 1280 px with 200 % text, and at all three widths with normal text, no
 
 ## W3C
 
-`w3c.json`: Nu Html Checker 26.11.26, run locally on the eight rendered documents kept here as `rendered-*.html.txt` (list at 360 px with the filters closed and open, list at 1280 px, loading, error, empty, no match, A3 placeholder). No message. The public service `validator.w3.org/nu` answered 403 with a bot-check page to both requests sent to it; it was not bypassed.
+`w3c.json`: Nu Html Checker 26.11.26, run locally on the eight rendered documents kept here as `rendered-*.html.txt` (list at 360 px with the filters closed and open, list at 1280 px, loading, error, empty, no match, A3 placeholder). No message. The 1280 px list and the closed 360 px list are the same markup (only CSS differs), so there are seven distinct documents. The public service `validator.w3.org/nu` answered 403 with a bot-check page to both requests sent to it; it was not bypassed.
 
 ## Observed, shared code, not changed
 
