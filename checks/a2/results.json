@@ -1,0 +1,2367 @@
+[
+  {
+    "group": "data",
+    "name": "fresh mock 360px font 16: 4 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "fresh mock 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "fresh mock 768px font 16: 4 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "fresh mock 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "fresh mock 1280px font 16: 4 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "fresh mock 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "fresh mock 360px font 32: 4 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "fresh mock 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "fresh mock 768px font 32: 4 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "fresh mock 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "fresh mock 1280px font 32: 4 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "fresh mock 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data-state",
+    "name": "fresh mock",
+    "ok": true,
+    "detail": {
+      "GS-1023": ["Chờ cọc 30%", [["deposit", "Đã thanh toán"]]],
+      "GS-1022": [
+        "Đã đặt lịch",
+        [
+          ["deposit", "Đã thanh toán"],
+          ["remaining", "Đã thanh toán"]
+        ]
+      ],
+      "GS-1021": ["Chờ cọc 30%", [["deposit", "Chờ thanh toán"]]],
+      "GS-1020": ["Đã đặt lịch", [["deposit", "Đã thanh toán"]]]
+    }
+  },
+  {
+    "group": "data",
+    "name": "create GS-1024 answers 201",
+    "ok": true,
+    "detail": 201
+  },
+  {
+    "group": "data",
+    "name": "no transaction 360px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "no transaction 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "no transaction 768px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "no transaction 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "no transaction 1280px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "no transaction 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "no transaction 360px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "no transaction 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "no transaction 768px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "no transaction 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "no transaction 1280px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "no transaction 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data-state",
+    "name": "no transaction",
+    "ok": true,
+    "detail": {
+      "GS-1024": ["Chờ cọc 30%", []],
+      "GS-1023": ["Chờ cọc 30%", [["deposit", "Đã thanh toán"]]],
+      "GS-1022": [
+        "Đã đặt lịch",
+        [
+          ["deposit", "Đã thanh toán"],
+          ["remaining", "Đã thanh toán"]
+        ]
+      ],
+      "GS-1021": ["Chờ cọc 30%", [["deposit", "Chờ thanh toán"]]],
+      "GS-1020": ["Đã đặt lịch", [["deposit", "Đã thanh toán"]]]
+    }
+  },
+  {
+    "group": "data",
+    "name": "first deposit fails with 402",
+    "ok": true,
+    "detail": [201, 402]
+  },
+  {
+    "group": "data",
+    "name": "deposit failed 360px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "deposit failed 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "deposit failed 768px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "deposit failed 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "deposit failed 1280px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "deposit failed 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "deposit failed 360px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "deposit failed 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "deposit failed 768px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "deposit failed 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "deposit failed 1280px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "deposit failed 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data-state",
+    "name": "deposit failed",
+    "ok": true,
+    "detail": {
+      "GS-1024": ["Chờ cọc 30%", [["deposit", "Thất bại"]]],
+      "GS-1023": ["Chờ cọc 30%", [["deposit", "Đã thanh toán"]]],
+      "GS-1022": [
+        "Đã đặt lịch",
+        [
+          ["deposit", "Đã thanh toán"],
+          ["remaining", "Đã thanh toán"]
+        ]
+      ],
+      "GS-1021": ["Chờ cọc 30%", [["deposit", "Chờ thanh toán"]]],
+      "GS-1020": ["Đã đặt lịch", [["deposit", "Đã thanh toán"]]]
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry pending 360px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry pending 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry pending 768px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry pending 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry pending 1280px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry pending 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry pending 360px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry pending 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry pending 768px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry pending 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry pending 1280px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry pending 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data-state",
+    "name": "retry pending",
+    "ok": true,
+    "detail": {
+      "GS-1024": [
+        "Chờ cọc 30%",
+        [
+          ["deposit", "Thất bại"],
+          ["deposit", "Chờ thanh toán"]
+        ]
+      ],
+      "GS-1023": ["Chờ cọc 30%", [["deposit", "Đã thanh toán"]]],
+      "GS-1022": [
+        "Đã đặt lịch",
+        [
+          ["deposit", "Đã thanh toán"],
+          ["remaining", "Đã thanh toán"]
+        ]
+      ],
+      "GS-1021": ["Chờ cọc 30%", [["deposit", "Chờ thanh toán"]]],
+      "GS-1020": ["Đã đặt lịch", [["deposit", "Đã thanh toán"]]]
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry succeeds with 200",
+    "ok": true,
+    "detail": 200
+  },
+  {
+    "group": "data",
+    "name": "retry paid 360px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry paid 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry paid 768px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry paid 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry paid 1280px font 16: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry paid 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry paid 360px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry paid 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry paid 768px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry paid 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data",
+    "name": "retry paid 1280px font 32: 5 rows match the response",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "overflow",
+    "name": "retry paid 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "data-state",
+    "name": "retry paid",
+    "ok": true,
+    "detail": {
+      "GS-1024": [
+        "Đã đặt lịch",
+        [
+          ["deposit", "Thất bại"],
+          ["deposit", "Đã thanh toán"]
+        ]
+      ],
+      "GS-1023": ["Chờ cọc 30%", [["deposit", "Đã thanh toán"]]],
+      "GS-1022": [
+        "Đã đặt lịch",
+        [
+          ["deposit", "Đã thanh toán"],
+          ["remaining", "Đã thanh toán"]
+        ]
+      ],
+      "GS-1021": ["Chờ cọc 30%", [["deposit", "Chờ thanh toán"]]],
+      "GS-1020": ["Đã đặt lịch", [["deposit", "Đã thanh toán"]]]
+    }
+  },
+  {
+    "group": "navigation",
+    "name": "360px GS-1024: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "360px GS-1023: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "360px GS-1022: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "360px GS-1021: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "360px GS-1020: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "1280px GS-1024: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "1280px GS-1023: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "1280px GS-1022: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "1280px GS-1021: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "navigation",
+    "name": "1280px GS-1020: click, Enter and reload keep the code (A3 placeholder)",
+    "ok": true,
+    "detail": [true, true, true]
+  },
+  {
+    "group": "routes",
+    "name": "direct open and reload show the list",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "group": "requests",
+    "name": "one list request per load (2 loads)",
+    "ok": true,
+    "detail": [
+      "GET /api/auth/me",
+      "GET /api/admin/bookings",
+      "GET /api/auth/me",
+      "GET /api/admin/bookings"
+    ]
+  },
+  {
+    "group": "routes",
+    "name": "signed out /admin/booking: sign-in returns there",
+    "ok": true,
+    "detail": "/dang-nhap?next=%2Fadmin%2Fbooking"
+  },
+  {
+    "group": "routes",
+    "name": "own sign-out clears the token, shows sign-in without next, next sign-in opens the role home",
+    "ok": true,
+    "detail": ["/dang-nhap", null, "/quan-tri"]
+  },
+  {
+    "group": "routes",
+    "name": "signed out /admin/booking/GS-1022: sign-in returns there",
+    "ok": true,
+    "detail": "/dang-nhap?next=%2Fadmin%2Fbooking%2FGS-1022"
+  },
+  {
+    "group": "roles",
+    "name": "linh on /admin/booking: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "roles",
+    "name": "linh on /admin/booking/GS-1022: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "roles",
+    "name": "mai on /admin/booking: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "roles",
+    "name": "mai on /admin/booking/GS-1022: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "roles",
+    "name": "tuan on /admin/booking: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "roles",
+    "name": "tuan on /admin/booking/GS-1022: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "roles",
+    "name": "superadmin on /admin/booking: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "roles",
+    "name": "superadmin on /admin/booking/GS-1022: no-access screen, no Admin request, no Booking link",
+    "ok": true,
+    "detail": [["GET /api/auth/me"], 0]
+  },
+  {
+    "group": "routes",
+    "name": "/admin/khong-co shows \"Không tìm thấy trang\"",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "group": "routes",
+    "name": "/admin/booking/GS-9999 shows \"Booking GS-9999\"",
+    "ok": true,
+    "detail": "A3 placeholder"
+  },
+  {
+    "group": "routes",
+    "name": "/admin/booking/abc shows \"Booking abc\"",
+    "ok": true,
+    "detail": "A3 placeholder"
+  },
+  {
+    "group": "modes",
+    "name": "normal 360px font 16",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "normal state 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "slow 360px font 16",
+    "ok": true,
+    "detail": {
+      "seconds": 3.0,
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "slow state 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "error 360px font 16",
+    "ok": true,
+    "detail": {
+      "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "requests": [1, 2],
+      "noReload": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "error state 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 360,
+      "sw": 360,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "empty 360px font 16",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "empty state 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 360,
+      "sw": 360,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "normal 768px font 16",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "normal state 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "slow 768px font 16",
+    "ok": true,
+    "detail": {
+      "seconds": 3.0,
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "slow state 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "error 768px font 16",
+    "ok": true,
+    "detail": {
+      "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "requests": [1, 2],
+      "noReload": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "error state 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 768,
+      "sw": 768,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "empty 768px font 16",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "empty state 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 768,
+      "sw": 768,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "normal 1280px font 16",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "normal state 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "slow 1280px font 16",
+    "ok": true,
+    "detail": {
+      "seconds": 2.9,
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "slow state 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "error 1280px font 16",
+    "ok": true,
+    "detail": {
+      "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "requests": [1, 2],
+      "noReload": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "error state 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1280,
+      "sw": 1280,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "empty 1280px font 16",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "empty state 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1280,
+      "sw": 1280,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "normal 360px font 32",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "normal state 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "slow 360px font 32",
+    "ok": true,
+    "detail": {
+      "seconds": 3.0,
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "slow state 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "error 360px font 32",
+    "ok": true,
+    "detail": {
+      "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "requests": [1, 2],
+      "noReload": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "error state 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "empty 360px font 32",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "empty state 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "normal 768px font 32",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "normal state 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "slow 768px font 32",
+    "ok": true,
+    "detail": {
+      "seconds": 3.0,
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "slow state 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "error 768px font 32",
+    "ok": true,
+    "detail": {
+      "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "requests": [1, 2],
+      "noReload": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "error state 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "empty 768px font 32",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "empty state 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "normal 1280px font 32",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "normal state 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "slow 1280px font 32",
+    "ok": true,
+    "detail": {
+      "seconds": 3.0,
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "slow state 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "error 1280px font 32",
+    "ok": true,
+    "detail": {
+      "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "requests": [1, 2],
+      "noReload": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "error state 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "empty 1280px font 32",
+    "ok": true,
+    "detail": {
+      "requests": 1
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "empty state 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "modes",
+    "name": "MOCK_MODE=slow at start: list arrives",
+    "ok": true,
+    "detail": ["GET /api/auth/me", "GET /api/admin/bookings"]
+  },
+  {
+    "group": "modes",
+    "name": "MOCK_MODE=error at start: the shared sign-in check fails, Thử lại recovers in normal",
+    "ok": true,
+    "detail": [
+      "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      ["GET /api/auth/me", "GET /api/auth/me", "GET /api/admin/bookings"]
+    ]
+  },
+  {
+    "group": "modes",
+    "name": "MOCK_MODE=empty at start: empty message",
+    "ok": true,
+    "detail": ["GET /api/auth/me", "GET /api/admin/bookings"]
+  },
+  {
+    "group": "filters",
+    "name": "360px font 16 closed: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "false",
+      "panel": false
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "360px font 16 closed: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 0,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "360px font 16 closed: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "360px font 16 closed: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": false
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": false
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters closed 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "360px font 16 open: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "true",
+      "panel": true
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "360px font 16 open: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Tất cả 4",
+        "Chờ cọc 30% 2",
+        "Đã đặt lịch 2",
+        "Hoàn thành 0",
+        "Đã hủy 0",
+        "Thanh toán",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Xóa lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 2,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "360px font 16 open: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "360px font 16 open: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": true
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters open 360px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "360px font 16: Space and click toggle the block",
+    "ok": true,
+    "detail": [
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      },
+      {
+        "toggle": true,
+        "expanded": "true",
+        "panel": true
+      },
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      }
+    ]
+  },
+  {
+    "group": "filters",
+    "name": "768px font 16 wide: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": false,
+      "expanded": "false",
+      "panel": true
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "768px font 16 wide: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp Đã đặt lịch, từ hôm nay",
+        "2 Chờ cọc 30% Chưa chặn người, phòng",
+        "2 Đã chụp, đang xử lý ảnh Chưa hoàn thàn",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Tất cả 4",
+        "Chờ cọc 30% 2",
+        "Đã đặt lịch 2",
+        "Hoàn thành 0",
+        "Đã hủy 0",
+        "Thanh toán",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Xóa lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 2,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "768px font 16 wide: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "768px font 16 wide: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters wide 768px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "1280px font 16 wide: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": false,
+      "expanded": "false",
+      "panel": true
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "1280px font 16 wide: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp Đã đặt lịch, từ hôm nay",
+        "2 Chờ cọc 30% Chưa chặn người, phòng",
+        "2 Đã chụp, đang xử lý ảnh Chưa hoàn thàn",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Tất cả 4",
+        "Chờ cọc 30% 2",
+        "Đã đặt lịch 2",
+        "Hoàn thành 0",
+        "Đã hủy 0",
+        "Thanh toán",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Xóa lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 2,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "1280px font 16 wide: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "1280px font 16 wide: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": true,
+      "navigationAvailable": true,
+      "toggle": [],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters wide 1280px font 16",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "360px font 32 closed: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "false",
+      "panel": false
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "360px font 32 closed: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 0,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "360px font 32 closed: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "360px font 32 closed: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": false
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": false
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters closed 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "360px font 32 open: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "true",
+      "panel": true
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "360px font 32 open: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Tất cả 4",
+        "Chờ cọc 30% 2",
+        "Đã đặt lịch 2",
+        "Hoàn thành 0",
+        "Đã hủy 0",
+        "Thanh toán",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Xóa lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 2,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "360px font 32 open: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "360px font 32 open: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": true
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters open 360px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 345,
+      "sw": 345,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "360px font 32: Space and click toggle the block",
+    "ok": true,
+    "detail": [
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      },
+      {
+        "toggle": true,
+        "expanded": "true",
+        "panel": true
+      },
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      }
+    ]
+  },
+  {
+    "group": "filters",
+    "name": "768px font 32 closed: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "false",
+      "panel": false
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "768px font 32 closed: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 0,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "768px font 32 closed: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "768px font 32 closed: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": false
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": false
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters closed 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "768px font 32 open: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "true",
+      "panel": true
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "768px font 32 open: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Tất cả 4",
+        "Chờ cọc 30% 2",
+        "Đã đặt lịch 2",
+        "Hoàn thành 0",
+        "Đã hủy 0",
+        "Thanh toán",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Xóa lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 2,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "768px font 32 open: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "768px font 32 open: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": true
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters open 768px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 753,
+      "sw": 753,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "768px font 32: Space and click toggle the block",
+    "ok": true,
+    "detail": [
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      },
+      {
+        "toggle": true,
+        "expanded": "true",
+        "panel": true
+      },
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      }
+    ]
+  },
+  {
+    "group": "filters",
+    "name": "1280px font 32 closed: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "false",
+      "panel": false
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "1280px font 32 closed: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 0,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "1280px font 32 closed: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "1280px font 32 closed: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": false
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": false
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters closed 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "1280px font 32 open: button, aria-expanded and block agree",
+    "ok": true,
+    "detail": {
+      "toggle": true,
+      "expanded": "true",
+      "panel": true
+    }
+  },
+  {
+    "group": "keyboard",
+    "name": "1280px font 32 open: Tab order, visible focus ring on every stop",
+    "ok": true,
+    "detail": {
+      "order": [
+        "0 Sắp chụp",
+        "2 Chờ cọc 30%",
+        "2 Đã chụp, đang xử lý ảnh",
+        "Tìm booking",
+        "Sắp xếp theo",
+        "Bộ lọc",
+        "Tất cả 4",
+        "Chờ cọc 30% 2",
+        "Đã đặt lịch 2",
+        "Hoàn thành 0",
+        "Đã hủy 0",
+        "Thanh toán",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Từ ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Đến ngày chụp",
+        "Xóa lọc",
+        "Booking GS-1023, khách An, lịch Thứ Sáu,",
+        "Booking GS-1022, khách An, lịch Thứ Năm,",
+        "Booking GS-1021, khách An, lịch Thứ Tư, ",
+        "Booking GS-1020, khách Nguyễn Thùy Linh,"
+      ],
+      "noRing": [],
+      "nativePickerStops": 2,
+      "hidden": []
+    }
+  },
+  {
+    "group": "targets",
+    "name": "1280px font 32 open: controls in main at least 44 px high",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "a11y-tree",
+    "name": "1280px font 32 open: landmarks, one h1, names, filters present only when shown",
+    "ok": true,
+    "detail": {
+      "headings": [
+        [1, "Booking"],
+        [2, "Thứ Sáu, 23/10/2026"],
+        [2, "Thứ Năm, 22/10/2026"],
+        [2, "Thứ Tư, 21/10/2026"],
+        [2, "Thứ Bảy, 17/10/2026"]
+      ],
+      "navigationWithMenuClosed": false,
+      "navigationAvailable": true,
+      "toggle": [
+        {
+          "role": "button",
+          "name": "Bộ lọc",
+          "level": null,
+          "expanded": true
+        }
+      ],
+      "rowLinks": [
+        "Booking GS-1023, khách An, lịch Thứ Sáu, 23/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1022, khách An, lịch Thứ Năm, 22/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Đã đặt lịch",
+        "Booking GS-1021, khách An, lịch Thứ Tư, 21/10/2026, Trang điểm 13:00–14:00, Chụp ảnh 14:00–16:00, trạng thái Chờ cọc 30%",
+        "Booking GS-1020, khách Nguyễn Thùy Linh, lịch Thứ Bảy, 17/10/2026, Trang điểm 08:30–09:00, Chụp ảnh 09:00–10:00, trạng thái Đã đặt lịch"
+      ],
+      "unnamed": [],
+      "paymentControl": true
+    }
+  },
+  {
+    "group": "overflow",
+    "name": "filters open 1280px font 32",
+    "ok": true,
+    "detail": {
+      "cw": 1265,
+      "sw": 1265,
+      "bad": [],
+      "badCount": 0,
+      "clipped": []
+    }
+  },
+  {
+    "group": "filters",
+    "name": "1280px font 32: Space and click toggle the block",
+    "ok": true,
+    "detail": [
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      },
+      {
+        "toggle": true,
+        "expanded": "true",
+        "panel": true
+      },
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      }
+    ]
+  },
+  {
+    "group": "filters",
+    "name": "360px: a chosen filter stays applied while the block is closed",
+    "ok": true,
+    "detail": {
+      "rows": [4, 2, 2],
+      "buttonText": "Bộ lọc"
+    }
+  },
+  {
+    "group": "filters",
+    "name": "resize 360 to 768 and back keeps button and block in agreement",
+    "ok": true,
+    "detail": [
+      {
+        "toggle": false,
+        "expanded": "false",
+        "panel": true
+      },
+      {
+        "toggle": true,
+        "expanded": "false",
+        "panel": false
+      }
+    ]
+  },
+  {
+    "group": "filters",
+    "name": "no match: Xóa lọc restores the list",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "group": "offline",
+    "name": "the preview asked for nothing outside localhost",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "group": "console",
+    "name": "no console or page errors apart from the intended 500 answers",
+    "ok": true,
+    "detail": []
+  }
+]
