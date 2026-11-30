@@ -2150,3 +2150,41 @@ Question: Để sửa booking không makeup đúng PO 32, mình đề xuất th�
 
 Vy's answer: Đồng ý bổ sung dữ liệu và snapshot như đề xuất.
 
+### 2026-11-30 — Vy — Update and conditionally merge PR #39
+
+User request, recorded verbatim before integration:
+
+```text
+**Việc cần làm:** Cập nhật PR #39 theo `main` mới nhất, kiểm lại và merge nếu đạt, để Yến tiếp tục sửa form Admin cho booking không makeup.
+
+
+
+**Đọc trước:** `AGENTS.md`, mô tả và review mới nhất của PR #39, PO dòng 32, contract và test liên quan. Đọc thêm thay đổi PR #18 đã merge để giữ đúng dữ liệu tiến độ booking.
+
+
+
+**Nhánh:** Làm tiếp trên `vy/booking-without-makeup`, dùng chung PR #39. Được push thường và merge theo điều kiện dưới đây.
+
+
+
+**Làm theo thứ tự:**
+
+1. Kiểm trạng thái GitHub và working tree trước. Ghi nguyên văn prompt vào `brief.md`, chạy `npm run check` rồi commit brief trước khi làm.
+2. Fetch và merge `origin/main` vào nhánh bằng merge commit. Gỡ xung đột, giữ đủ nội dung hai phía trong brief/AI-LOG và giữ các thay đổi đã vào `main`.
+3. Giữ nguyên nghiệp vụ đã được Yến/Hằng duyệt: booking không makeup chỉ có shoot/edit, không kiểm nhân sự makeup, nhắc theo giờ chụp; snapshot không đổi theo catalogue; GS-1020 và câu chuyện GS-1024 được giữ nguyên. Giữ `resourceDetails` và `progress` của #18.
+4. Chạy suite không makeup, toàn bộ `npm test`, `npm run check` và contract-check thường/strict, mỗi lượt contract dùng mock mới. Lỗi strict ảnh nhị phân đã biết phải ghi rõ; không sửa checker hoặc bỏ qua lỗi mới.
+5. Cập nhật AI-LOG theo việc thực sự đã làm, commit riêng, push và chờ CI trên SHA cuối.
+6. Nếu nội dung đã duyệt được giữ nguyên, không còn yêu cầu sửa và CI xanh thì **merge #39 bằng merge commit**, kiểm CI trên `main`. Bình luận báo Yến/Hằng merge SHA để Yến làm tiếp BookingPanel.
+
+**Không làm:** Không sửa giao diện Admin, không xử lý PR khác, không thêm dependency, không viết lại lịch sử Git hay sửa các entry lịch sử.
+
+
+
+Nếu gỡ xung đột buộc phải đổi nghiệp vụ ngoài nội dung đã duyệt, dừng và báo rõ phần cần đổi trước khi sửa.
+
+
+
+Báo cuối: SHA đã kiểm, kết quả kiểm tra, merge SHA, CI sau merge và bản nháp AI-LOG.
+
+2:50 PM
+```
