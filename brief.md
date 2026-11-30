@@ -2940,3 +2940,11 @@ Báo cuối: SHA đã kiểm, kết quả kiểm tra, merge SHA, CI sau merge v�
 
 2:50 PM
 ```
+
+### 2026-11-30 — Yến — A1 booking form without make-up (PO 32)
+
+User request, recorded verbatim before the change:
+
+```text
+Khi #39 đã merge, trên nhánh code riêng của Yến sửa BookingPanel theo makeupRequired của proposal đã đồng ý. Khi false, bỏ yêu cầu chọn makeup và bỏ hẳn thuộc tính makeup trong assignments; không gửi chuỗi rỗng. Khi true, bắt buộc chọn đủ người theo contract. Không suy từ danh sách extras có thể mua. Thử bằng Thảo từ A1: CV/Kỷ yếu không makeup tạo thành công, Premium hoặc chọn thêm makeup vẫn kiểm đúng phân công, GS-1024 không hồi quy. Kiểm cả validate, lỗi API và chống gửi trùng. Không đợi endpoint resources của #20 mới sửa phần điều kiện. Bàn giao local với diff, SHA, màn hình và dữ liệu thử để tôi duyệt.
+```
