@@ -3114,3 +3114,11 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking
 > Sửa lỗi 200%
 
 The answer to the assistant’s question, after its report of the broken text at 360 px with 200 % browser text, whether to fix it on this branch.
+
+### 2026-12-01 — Yến — Merge main with the Superadmin screens into A2
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Ghép main
+
+The answer to the assistant’s question whether to merge the new `main` (PR #22) into the A2 branch.
