@@ -591,7 +591,7 @@ function respond(req, url, mode, raw, found) {
     return apiError(400, 'VALIDATION_FAILED', 'Nội dung gửi lên quá lớn.');
   }
   const text = raw.bytes.toString('utf8');
-  if (text.trim() !== '') {
+  if (raw.bytes.length > 0) {
     try {
       body = JSON.parse(text);
     } catch {
