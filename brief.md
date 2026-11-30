@@ -2829,3 +2829,25 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Build scratch và kiểm hẹp 360/768/1280, chữ thường/200% với thanh cuộn thật, thêm một viewport thấp và resize cao trở lại. Ghi cách đặt Chrome font 32px và số đo vùng ảnh trước/sau. Tại 360/32px/800px thanh phải cuộn bình thường, người dùng click/chạm được nút chuyển lưới/từng ảnh và các ảnh sau khi cuộn, Tab vẫn tới nút lưu/tiến độ, lỗi và lý do khóa vẫn đọc đủ. Trạng thái ít/có lựa chọn, lỗi lưu và locked không làm mất control hoặc che focus. Ở 100% thông thường sticky/layout giữ như trước; màn lớn vẫn dùng panel như đã thiết kế. Chạy npm run check, diff-check; không lặp npm test/contract-check/84 luồng browser/W3C vì chỉ đổi cách bố trí thanh. Không đụng preview phiên khác, xác nhận strictPort/build đúng rồi bàn giao URL sớm.
 >
 > AI-LOG ghi đúng quyết định này, công việc Claude thật/tool/model và kiểm mới, không dùng 264 PASS hay 84/84 cũ làm kết quả lượt mới. Cập nhật FRONTEND và ../PA-3/f9-ui-handoff/PR-DRAFT-F9.md để bỏ ghi chú “left for Hằng to decide” khi đã thực hiện, giữ lỗi/giới hạn lịch sử và phần F7 chưa nghiệm thu. Báo diff, cơ chế/ngưỡng nếu có, bằng chứng trước/sau và stage tách client → hồ sơ; để chưa commit cho tôi review. Chưa push/Ready/merge #36 hoặc đóng #24.
+
+### 2026-11-27 — Yến — Supply names and progress to the Admin booking list
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-booking-display`
+
+> - Khi có booking trong cùng nhóm ngày, việc nhóm lại giao diện bị rời rạc ra (ảnh 1). Xem ảnh 3 là prototype để làm lại cho đúng, xem code xem cách nhóm (nhưng k cần cái thanh nâu đầu item như prototype)
+> - Đang lỗi hiển thị dữ liệu lên, đang hiện staff:tuan, pay-demo-completed,... tùm lùm hết
+> - Ở dưới thẻ trạng thái của từng item booking, phải hiện rõ subtitle trạng thái chi tiết như prototype (Đã chụp, Chưa chụp, Đã chỉnh,...), xem ảnh 2 3
+
+> Mở phần contract/mock riêng để bổ sung tên và tiến độ, rồi nối A2
+
+The last line is Yến’s answer to the session question about authorizing a separate contract/mock task.
+
+### 2026-11-30 — Yến — Integrate booking display with main
+
+> Khi #16 đã merge, cập nhật yen/admin-booking-display bằng main mới, xử lý xung đột thật ở contract, seed booking, loader/test và hồ sơ nhóm. Đối chiếu publicBooking dùng chung với F7 #38 và makeupRequired ở #39 trên đúng phiên bản đã ghép; bảo toàn hai job ở ca không makeup khi nền đã hỗ trợ. Kiểm resourceDetails và progress đúng cho list/detail/write, phân biệt số ảnh đã chỉnh với số ảnh được chọn, giữ null khi chưa biết; giữ snapshot, giá, jobId, lịch sử GS-1020, GS-1022 và các thay đổi #16. Chạy test và contract-check trên kết quả ghép. Gửi tôi diff riêng của #18 và ví dụ response cho A2, nêu việc Hằng cần cập nhật khi có ảnh/tiến độ mới. Đợi tôi xác nhận trước khi push và chuyển ready for review cho Vy.
+
+### 2026-11-30 — Yến — Publish the booking display integration for review
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-booking-display`
+
+> Trong D:\Temp\gs-booking-display trên yen/admin-booking-display, kiểm HEAD là e86fc4d, worktree sạch và đã chứa origin/main mới nhất. Nếu main đổi sau 66b0ceb thì ghép main bằng merge commit, xử lý xung đột thật và ghi lại. Ghi nguyên văn prompt này vào brief.md mục PA#3 trên nhánh, commit brief trước khi làm. Chạy npm run check, npm test và contract-check trên bản cuối. Rà lại diff so với main: chỉ còn contract, mock, test và hồ sơ của #18. Đối chiếu với #38 vì cả hai sửa mock/bookings-admin.mjs; ghi rõ cách gỡ nếu #38 merge trước. Tôi đồng ý cho push: ghi AI-LOG.md cùng ngày, commit, push thường (không force) lên yen/admin-booking-display, chuyển #18 sang ready for review, mời @NhatVy177. Viết thêm comment trên #18 bằng tiếng Việt nêu SHA, các xung đột đã gỡ, kết quả check/test, ví dụ response cho A2 và điều Hằng cần biết về progress. Xác minh trên GitHub #18 không còn draft, mergeable và CI chạy đúng SHA. Gửi tôi link PR, SHA và kết quả CI.

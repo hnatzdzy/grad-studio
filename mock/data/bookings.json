@@ -25,6 +25,11 @@
         "edit": "u-tuan"
       },
       "photosChosen": true,
+      "previewsUploaded": true,
+      "editing": {
+        "done": 30,
+        "total": 30
+      },
       "jobStatuses": {
         "makeup": "Hoàn thành",
         "shoot": "Hoàn thành",
