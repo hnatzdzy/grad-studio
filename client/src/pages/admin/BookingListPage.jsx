@@ -64,13 +64,29 @@ function bookingProgress(booking) {
   if (booking.status === 'Chờ cọc 30%') return 'Chưa chụp';
   return 'Tiến độ đang chờ cập nhật';
 }
+// The accessible name of a row link: the code, the customer, the shoot day with every
+// milestone, and the booking status. A milestone on another day says its own day.
+function rowName(booking) {
+  const day = dayOf(booking);
+  const milestones = booking.items.map((item) => {
+    const itemDay = item.start.slice(0, 10);
+    const range = item.label + ' ' + item.start.slice(11, 16) + '–' + item.end.slice(11, 16);
+    return itemDay === day ? range : range + ' ngày ' + dateLabel(itemDay);
+  });
+  return [
+    'Booking ' + booking.code,
+    'khách ' + booking.customerName,
+    'lịch ' + [dateLabel(day), ...milestones].join(', '),
+    'trạng thái ' + booking.status,
+  ].join(', ');
+}
 function BookingRow({ booking }) {
   const shoot = shootOf(booking);
   return (
     <li className="a2-row-shell">
       <Link
         className="a2-row"
-        aria-label={booking.code}
+        aria-label={rowName(booking)}
         to={'/admin/booking/' + encodeURIComponent(booking.code)}
       >
         <div>
