@@ -1,6 +1,6 @@
 # A2 booking list: checks of 1 December 2026
 
-Run by the assistant (Claude Code) on `yen/a2-danh-sach-booking` at code commit `cf244be`, which contains `origin/main` `e490d44`. No person has repeated them yet.
+Run by the assistant (Claude Code) on `yen/a2-danh-sach-booking` at code commit `55ac1b0` (the 200 % text fix), which contains `origin/main` `e490d44`; `main` has since moved with PR #22, not merged here. The first run, at `cf244be`, found the fault below. No person has repeated the checks yet.
 
 ## Setup
 
@@ -11,7 +11,7 @@ Run by the assistant (Claude Code) on `yen/a2-danh-sach-booking` at code commit 
 
 ## Results
 
-`results.json` holds 199 checks and 5 recorded data states. All 199 pass. One fault they did not catch is listed under *Failed* below.
+`results.json` holds 199 checks and 5 recorded data states, rerun after the fix. All 199 pass. They did not catch the text fault below; that one has its own measurement.
 
 | Group | Count | What was checked |
 | --- | --- | --- |
@@ -25,15 +25,15 @@ Run by the assistant (Claude Code) on `yen/a2-danh-sach-booking` at code commit 
 
 Also: `npm run check` and `npm test` (128/128) passed; contract check on a fresh mock 127/127.
 
-## Failed
+## Text at 200 %: found, then fixed in `55ac1b0`
 
-**Text at 360 px with 200 % browser text** (`text-200.json`, `screenshots/a2/fail-360-200-*.png`). The page does not scroll sideways, but:
+Before (`text-200-before-fix.json`, `screenshots/a2/fail-360-200-*.png`): at 360 px with 200 % browser text the time, booking codes and status badges broke inside a word, the summary tile labels ran outside their tiles, and the search placeholder and date fields were cut. The same layout existed before this branch merged `main` (`screenshots/a2/before-360-200.png`).
 
-- the time, the booking codes and the status badges break inside a word (`14:0` / `0`, `GS-` / `1023`, one or two letters per line in `Chờ cọc 30%`);
-- the labels of the three summary tiles run outside their tile;
-- the search placeholder shows only its first letters, and the two date fields are cut on the left.
+Fix: when the list itself is at most 16rem wide it uses one column with smaller insets; the search icon is hidden there; time ranges no longer break at the dash; the search placeholder is shorter (*Mã, tên khách*, all sizes) so that it fits.
 
-At 768 and 1280 px with 200 % text, and at all three widths with normal text, no word is split and no text leaves its box. The same layout existed before this branch merged `main` (`screenshots/a2/before-360-200.png`). It is not fixed yet; it breaks `AGENTS.md` §5.
+After (`text-sizes-after-fix.json`, `screenshots/a2/fixed-360-200-*.png`): browser text 16, 20, 24, 28 and 32 px at 320, 360, 768 and 1280 px, filters open, plus the no-match state. In all cases at 360, 768 and 1280 px no word or time range is split, no text leaves its box, the page does not scroll sideways and the placeholder fits. The script cannot see inside the native date fields; at 360 px / 200 % they were checked in screenshots, empty and filled, and are whole. The two dropdown menus stay inside the window there. At 100 % the 360, 768 and 1280 px screens differ from the screenshots taken before the fix only inside the search box (pixel comparison).
+
+**Still failing, outside the three required widths:** at 320 px with 200 % text the day in each group heading runs past its box and the search placeholder is cut.
 
 ## W3C
 
