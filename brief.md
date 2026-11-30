@@ -946,3 +946,7 @@ Tool: Claude Code (Claude Sonnet 5.5)
 ### 2026-11-29 — Yến — Publish the full review on PR #22
 
 > Ghi đầy đủ kết quả review, chi tiết lên PR22 đi, không chỉ ghi tóm tắt thôi, trả lời chi tiết review trên github, không thông qua nhắn tin hay gửi gì riêng. Xóa branch tạm luôn, sau này review trực tiếp trên PR, không tạo branch hay worktree.
+
+### 2026-11-30 — Yến — Synchronize the PA3 review records with main
+
+> Xử lý PR #27 trên đúng nhánh remote hiện có yen/pa3-review-records. Kiểm worktree, đồng bộ chính xác với remote trước khi sửa; nếu máy chưa có local tracking ref, dùng đúng tên và lịch sử của nhánh remote đó. Ghi brief/log của việc này trên chính nhánh đó. Merge main mới vào nhánh, giữ đủ prompt và log của mọi người đúng thứ tự và mục PA#3, kiểm các link review cũ, kiểm diff so với main chỉ còn hồ sơ đúng phạm vi. Chạy check, push lại cùng nhánh, xác minh trạng thái #27. Không tạo nhánh tính năng hay PR mới, không tự merge PR. Có thể tiếp tục ghi review vào cùng nhánh khi #27 còn mở.
