@@ -99,7 +99,10 @@ function BookingRow({ booking }) {
           <small>{booking.package}</small>
           {booking.items.map((item, i) => (
             <small key={i}>
-              {item.label} {item.start.slice(11, 16)}–{item.end.slice(11, 16)}
+              {item.label}{' '}
+              <span className="a2-range">
+                {item.start.slice(11, 16)}–{item.end.slice(11, 16)}
+              </span>
             </small>
           ))}
         </div>
@@ -240,7 +243,7 @@ function BookingList({ bookings }) {
               <input
                 id="a2-search"
                 type="search"
-                placeholder="Tìm theo mã, tên khách"
+                placeholder="Mã, tên khách"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
               />

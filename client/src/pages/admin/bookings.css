@@ -412,3 +412,47 @@
       );
   }
 }
+
+/* A time range moves to the next line as a whole, never at its dash. */
+.a2-range {
+  white-space: nowrap;
+}
+
+/* A narrow screen with enlarged text (360 px at 200 % browser text leaves about 9rem):
+   one column and smaller insets, so words stay whole and nothing leaves its box. The
+   width is the list's own, measured in the browser's text size, so the normal layouts
+   at 360, 768 and 1280 px are not affected. */
+.a2 {
+  container: a2 / inline-size;
+}
+@container a2 (max-width: 16rem) {
+  .a2-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a2-filters {
+    padding: var(--space-4) var(--space-1);
+  }
+  .a2-empty {
+    padding: var(--space-4) var(--space-2);
+  }
+  .a2-search-control {
+    padding-inline: var(--space-1);
+  }
+  .a2-search-control > svg {
+    display: none;
+  }
+  .a2 .field input[type='date'] {
+    padding-inline: var(--space-1);
+  }
+  .a2-group > header,
+  .a2-row {
+    padding-inline: var(--space-2);
+  }
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a2-row > div:last-child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
