@@ -2977,3 +2977,19 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow
 > Phiên kia đã xong, push đi
 
 The second message answers the assistant's report that another session was running on the repository.
+
+### 2026-11-30 — Hằng — Add customer navigation and open chat after sign-in
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record the actual session. Branch: `hang/customer-home-links`.
+
+> Tôi chốt bỏ màn tạm “Trang của tôi” của khách: nghiệp vụ có K7 “Lịch chụp của tôi” thuộc F7, không có dashboard riêng chỉ hiện lời chào. Khách đăng nhập bình thường vào `/chat`; nếu có `next` hợp lệ thì vẫn quay lại đúng đường dẫn và query đã yêu cầu. Không thay đổi đích đăng nhập của Admin, staff hoặc Superadmin, và giữ kiểm tra an toàn của `next`.
+>
+> Thêm điều hướng khách rõ ràng trên header desktop và menu mobile: giữ Dịch vụ, Gói chụp, Tin nhắn, thêm “Gửi yêu cầu” tới `/yeu-cau`; bỏ mục “Trang của tôi”. Không tạo hai mục cùng trỏ `/chat` khi đổi ROLE_HOME. Avatar/tên khách có thể dẫn tới Tin nhắn với nhãn truy cập đúng; rà footer và các link khách đang lấy ROLE_HOME để không còn tên hoặc đích cũ. `/khach-hang` vẫn có guard customer rồi chuyển hướng replace sang `/chat`, không còn render RoleHome; không xóa RoleHome dùng cho các vai trò khác. Không tạo trang mới.
+>
+> Tôi cho phép sửa nhánh hiển thị customer trong header dùng chung và cấu hình role home để hoàn thành việc này; giữ nguyên giao diện, menu, đích điều hướng và hành vi của các vai trò khác. Đọc AGENTS.md và code thật, nhất là roles.js, LoginPage, App, PublicHeader/footer và StudioHeader trước khi sửa. Giữ thiết kế header/drawer đã duyệt, active link, focus/Esc, thao tác đăng xuất và luồng next. Đây chỉ là lối đi tới màn đã có, không làm lại header. Chuẩn bị ghi chú phạm vi gửi Vy/Yến để tôi tự gửi; không tự đăng tin.
+>
+> Chưa thêm “Lịch chụp của tôi”, chuông hay link payment khi F7 chưa có route thật. Chọn ảnh/Nhận ảnh cần booking cụ thể, không thêm link cố định GS-1020 hoặc ô nhập mã giả làm menu. Không sửa API, mock, contract, dữ liệu, F7 hay logic gallery/chat; không thêm dependency. Chỉ sửa client cần thiết cùng FRONTEND.md, ghi chú điều hướng assets/home/README.md nếu lỗi thời và AI-LOG. Không sửa prompt lịch sử. Không chạy thêm agent, không Git mutation; để nguyên client/dist/.
+>
+> Kiểm hẹp trên build scratch: đăng nhập Linh không next vào /chat; mở thẳng /yeu-cau hoặc /chon-anh/GS-1020 khi chưa đăng nhập rồi đăng nhập quay về đúng next (giữ query); /khach-hang chuyển hướng đúng, reload và Back không vòng lặp; menu khách và avatar/footer không còn “Trang của tôi” hoặc Tin nhắn trùng; sai role vẫn bị chặn. Smoke các đích mặc định của ba vai trò khác để xác nhận không đổi. Kiểm header desktop/mobile ở 360/768/1280, chữ thường và Chrome defaultFontSize=32 với thanh cuộn thật: không tràn hoặc mất nút, active link đúng, Tab/Esc và đóng menu sau điều hướng. Không lặp toàn bộ luồng gallery/chat hoặc npm test/contract-check vì không đổi nghiệp vụ/API. Chạy npm run check, diff-check và build ra scratch; bàn giao preview riêng strictPort sớm, không đụng process phiên khác.
+>
+> Ghi AI-LOG đúng công việc/tool/model và kết quả thực chạy, phân biệt phần chưa kiểm. Cập nhật FRONTEND và tài liệu điều hướng theo hành vi cuối. Báo diff, URL preview, kết quả và lệnh stage tách client rồi hồ sơ. Để thay đổi chưa commit cho tôi review; chưa push, mở PR hoặc merge.
