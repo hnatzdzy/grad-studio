@@ -2511,6 +2511,19 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** Before the records commit, `origin/main` was still `a7d1414`, contained in the branch, with no conflict; `npm run check` passed.
 - **Not checked yet:** The CI result and the merge state for the pushed commit are reported on PR #40. No human check of the merged build.
 
+### 2026-11-30 — Yến — Reflow the A1 tabs with enlarged browser text
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a1-tab-reflow` from main `e490d44` (PR #40 merged), in a separate worktree `D:/Temp/gs-a1-reflow`.
+- **Request:** [Prompt](brief.md#2026-11-30--yến--reflow-the-a1-tabs-with-enlarged-browser-text), `fb0da3c`.
+- **Earlier local fix:** A local branch of the same name already existed, built on `66b0ceb` and never pushed (`43d0931`, quoted in the entry about opening the shared header pull request). The assistant renamed it to `yen/a1-tab-reflow-old-66b0ceb`, kept its three commits, and created this branch from main. Those commits, including that branch's own request and log entry, are not part of this branch. The assistant read the old diff before writing the CSS; the approach is the same.
+- **Cause:** The tab buttons inherit `overflow-wrap: anywhere` from `.a1-desk`, and the strip could not wrap. At 360 px with a 32 px browser font each button was 82.33 × 288 px, “Chat” and “Lịch” on 3 lines and “Booking” on 6, equal to the G1 numbers (`650bce5`) and the fault noted on PR #32.
+- **Changed:** `b938dc0`, `client/src/pages/admin/conversations.css` only: `.a1-tabs` gets `flex-wrap: wrap` and `overflow-wrap: normal`, and its radius becomes half the height of a one-row strip. At 360 px / 32 px Chat and Lịch are 127.5 × 88 px on row 1 and Booking is 263 × 88 px on row 2, each on one line. No markup, overflow hiding or shared header change. `2a2b511` adds the before and after screenshots in `screenshots/a1-tab-reflow` and the measurements in `checks/a1-tab-reflow`.
+- **Rejected:** Following the Figma segment control (`Inbox.tsx:396–417`: three equal columns, 14 px text): as a style overlay on the unfixed build the words stayed whole but overflowed their buttons (Booking `scrollWidth` 139, `clientWidth` 82). The old branch's radius, 1 px smaller than the one-row pill: `--border-width` was added, and the normal-text screenshots are identical pixel for pixel to the unfixed ones.
+- **Went wrong → caught by → told it:** The first measurement run stopped while printing Vietnamese text (`UnicodeEncodeError`, Windows code page) → the script's own error → rerun in Python's UTF-8 mode; the numbers recorded are from complete runs.
+- **Checks (assistant):** `npm run check` passed before each commit; `npm test` 128/128; client build passed. Headless Chrome 158 with real scrollbars and the browser's own font setting at 16 and 32 px, 360/768/1280 px, plus 320 px at 32 px, before and after, signed in as the demo admin: tab sizes, line counts, text inside each button, page `scrollWidth` equal to `clientWidth`, accessibility tree names and pressed state (same before and after), and the keyboard path with Tab, Shift+Tab, Enter and Space. In the app's built-in browser, on the build at 360 px with normal text: three tabs of 103 × 44 px on one row, no console error.
+- **Not checked yet:** No check by Yến. No screen reader, real phone, Safari or Firefox; W3C not rerun (markup unchanged); mock `slow`, `error` and `empty` not rerun.
+- **Noticed, not changed:** At 360 px / 32 px other A1 text still breaks inside a word (chat dates and bubbles, proposal badge and times, a schedule lane, the booking view), from the same inherited rule; listed in `checks/a1-tab-reflow/README.md`.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
