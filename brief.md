@@ -3106,3 +3106,11 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking
 >    Ảnh lưu vào screenshots/, kết quả vào checks/, route và tài khoản ghi vào FRONTEND.md.
 >
 > Cuối lượt đưa tôi: trước/sau 360 px, ảnh 768/1280, route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA, phần cần kiểm tay. Dừng ở local. Chưa push, chưa mở PR, chưa làm A3 cho tới khi tôi xác nhận bản cuối.
+
+### 2026-12-01 — Yến — Fix the A2 text at 200 percent
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Sửa lỗi 200%
+
+The answer to the assistant’s question, after its report of the broken text at 360 px with 200 % browser text, whether to fix it on this branch.
