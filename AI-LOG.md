@@ -2481,6 +2481,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Evidence:** The first browser run and its 405/410 result remain in the local gradstudio-review40 browser-output directory; corrected results, measurements, rendered Admin HTML and screenshots are in its browser-output-corrected directory. These scratch artifacts are outside the repository. The review relied on the candidate's built production app and its real mock, with browser network access restricted to the local previews.
 - **Not checked yet:** Nu/W3C was not rerun locally; the PR's existing W3C evidence was read. No screen-reader or physical-device acceptance, no full business acceptance outside the header, and no actual integration build with F11 PR22 or unpublished A2 is claimed. Notification functionality (#30) and A1 tab-label wrapping remain separate work. The original F11 working tree and its pre-existing package-lock/dist changes were not touched.
 
+### 2026-11-30 — Vy — Merge the reviewed shared header PR #40
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in this session).
+- **Request:** The merge authorization recorded verbatim in brief.md, commit 7a0970b: "nếu k thấy lỗi ở pr40 thì bạn giúp mình merge nhé".
+- **Changed:** Merged PR40 with merge commit e490d445a11c4e853206da39791108ee7d63f1ad, preserving Yến's reviewed head a0cd0e33804098b476e91e90639e1bb2d8e2d0b2. The two parents are main a7d1414 and that reviewed head; their resulting tree matches the reviewed head. No feature source, dependency, test or contract was edited during this merge task. Local review records remain on vy/review-pr40 and are not pushed. The original F11 working tree remains unchanged.
+- **Rejected:** None recorded for this merge task.
+- **Went wrong → caught by → corrected:** Nothing went wrong during this merge task. The earlier browser-script correction is recorded in the preceding PR40 review entry.
+- **Checks:** Rechecked the latest PR head, mergeability, approval 6109612825 on the exact head, absence of new review/change-request comments, and successful push CI 46380820039 and pull_request CI 46380829150. The prior review's npm test 128/128, production builds and corrected browser matrix 410/410 apply to this unchanged tree; they were not rerun or represented as new tests here. After the merge, main push CI 46391186959 succeeded on e490d445a11c4e853206da39791108ee7d63f1ad, including format, lint, contract check, mock tests and client build.
+- **Not checked yet:** No additional F11 PR22 or unpublished A2 integration build, physical-device or screen-reader acceptance was performed. Their remaining integration checks are separate from this reviewed header merge.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
