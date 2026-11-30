@@ -597,3 +597,70 @@ test('seeded job IDs are unique and stable across fresh loader processes', () =>
   const premium = first.find((b) => b.code === 'GS-1022');
   assert.deepEqual([premium.name, premium.price], ['Gói Tốt nghiệp Premium', 1800000]);
 });
+
+test('the list and detail expose display names and persisted photo progress on a fresh mock', async (t) => {
+  const { call } = await startMock(t);
+  const { booking } = await call('GET', bookingPath + '/GS-1022');
+  assert.deepEqual(booking.resourceDetails, [
+    { id: 'staff:mai', name: 'Mai' },
+    { id: 'staff:tuan', name: 'Tuấn' },
+    { id: 'room:phong-b', name: 'Phòng B' },
+  ]);
+  assert.deepEqual(booking.progress, {
+    shootStatus: 'Hoàn thành',
+    editStatus: 'Hoàn thành',
+    previewsUploaded: true,
+    editing: { done: 30, total: 30 },
+  });
+  const { bookings } = await call('GET', bookingPath);
+  assert.deepEqual(bookings.find((b) => b.code === booking.code).progress, booking.progress);
+  const cv = bookings.find((b) => b.code === 'GS-1020');
+  assert.equal(cv.progress.previewsUploaded, true);
+  assert.equal(cv.progress.editing, null);
+  await call('PUT', '/bookings/GS-1020/selection', { photoIds: ['ph-GS-1020-001'] }, 'linh');
+  const afterSelection = (await call('GET', bookingPath + '/GS-1020')).booking;
+  assert.deepEqual(afterSelection.progress, cv.progress);
+  const { booking: created } = await call(
+    'POST',
+    bookingPath,
+    createBody('conv-linh-1024'),
+    'thao',
+    201,
+  );
+  const { booking: cancelled } = await call('POST', bookingPath + '/' + created.code + '/cancel');
+  for (const result of [created, cancelled]) {
+    assert.deepEqual(result.resourceDetails, booking.resourceDetails);
+    assert.deepEqual(result.progress, {
+      shootStatus: null,
+      editStatus: null,
+      previewsUploaded: null,
+      editing: null,
+    });
+  }
+  const waiting = bookings.find((b) => b.code === 'GS-1021');
+  assert.deepEqual(waiting.progress, {
+    shootStatus: null,
+    editStatus: null,
+    previewsUploaded: null,
+    editing: null,
+  });
+  assert.equal(Object.hasOwn(booking, 'jobs'), false);
+});
+
+test('editing counts and job states reflect stored work rather than the appointment date', () => {
+  const booking = data.bookings.bookings.find((b) => b.code === 'GS-1022');
+  const detail = bookingRoutes.find((r) => r.method === 'GET' && r.path.endsWith('/:code')).handler;
+  const before = structuredClone({ editing: booking.editing, jobs: booking.jobs });
+  try {
+    booking.editing = { done: 12, total: 20 };
+    booking.jobs.find((j) => j.type === 'edit').status = 'Đang làm';
+    const result = detail({ params: { code: booking.code }, url: new URL('http://localhost/') });
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.body.booking.progress.editing, { done: 12, total: 20 });
+    assert.equal(result.body.booking.progress.editStatus, 'Đang làm');
+    assert.equal(result.body.booking.progress.shootStatus, 'Hoàn thành');
+  } finally {
+    booking.editing = before.editing;
+    booking.jobs = before.jobs;
+  }
+});

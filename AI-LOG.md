@@ -2406,6 +2406,36 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Left as the threshold gives it:** locked at 360 × 800 and 200 %, the bar (count and *Xem tiến độ*, 291 px) fits in the half (336 px) and keeps sticking, leaving 380 px for the photos; clicks and Tab pass there. A smaller share (one third) would release it too, and also the bar at 768 × 800 and 200 %; not done without Hằng's word.
 - **Not run:** `npm test`, contract-check, the 84 browser flows, W3C, axe (only the bar's placement changed); a real phone, Safari, Firefox, a screen reader; the payment through the F7 gateway, which is still not in the app.
 
+### 2026-11-27 — Yến — Supply names and progress to the Admin booking list
+
+- **Who / Tool:** Trần Kim Yến, OpenAI Codex (gpt-6.1-sol), `yen/admin-booking-display`, branched from main `7f243c2`.
+- **Request:** [Prompt and authorization](brief.md#2026-11-27--yến--supply-names-and-progress-to-the-admin-booking-list), `ec4f675`.
+- **Changed:** Contract `e15939c`, `b1163aa`, `70f3e09` adds resourceDetails and progress to the existing shared booking object and examples. Mock `93f36a6` resolves names from the availability resource labels and reads actual jobs and stored editing metadata. Admin fixture GS-1022 records previews uploaded and 30/30 edits. Tests `ce0cd9c` cover list/detail equivalence, legacy nulls and partial 12/20 editing with the edit job in progress.
+- **Compared:** Latest main, Admin/payment/availability contracts, Make booking/format.ts, hydration and current staff/resource fixtures. The newly fetched Hằng branch has no published customer/staff API files yet. Kept changes in Yến's booking contract, handler, seed and tests.
+- **Checks:** npm run check before each commit; Admin Node tests 7/7. Full contract-check on a fresh mock passes 58/58 after updating the complete creation example. The first run failed 1/58 because that closed example omitted the newly added fields; the explicit detail example and tests already passed. Corrected the creation example and repeated the full suite.
+- **Rejected / pending:** No endpoint added or progress inferred from appointment dates. Unknown photo metadata is null. Future photo/staff handlers owned by Hằng must keep the stored progress synchronized. Shared JSON/loader changes in PR #16 require coordinated review when merging. API review and A2 connection remain pending.
+
+### 2026-11-30 — Yến — Integrate booking display with main
+
+- **Who / Tool:** Tran Kim Yen, OpenAI Codex (gpt-6.2-astra).
+- **Request:** See the same-day PA#3 brief, 81d8e7c.
+- **Changed:** Merged main 66b0ceb including #16 into #18 at 1aebbbf. Reconciled Admin contract, GS-1022 seed, loader, regression tests, brief and team log. Compared against main, the product diff covers the Admin booking contract, serializer/loader, GS-1022 photo metadata, upload store and Admin tests. Commit 68e89f3 exports publicBooking and propagates known previews; 0436493 verifies selection and booking writes; 29f0df1 preserves the gallery module's own seed diagnostics.
+- **Rejected:** Inferring editing counts from selection or package limits. Open PRs #38 and #39 were exercised together only in a detached runtime checkout.
+- **Went wrong and correction:** The full suite found that a missing previews seed caused the booking loader to throw before gallery validation. Guarded the lookup and reran the full suite and both contract checks.
+- **Checks:** Final local implementation passed 118/118 mock tests, normal contract 127/127, strict 126/127 (only the binary preview example at gallery.md:416). Fresh Admin list returned GS-1020 at 690000 with 10 allowed photos, completed shoot, pending edit, uploaded previews and unknown edit count. GS-1022 returned 1800000, completed jobs and explicit 30/30 editing. Saving a gallery selection left editing unchanged. Checked the upload store transition from unknown to true. Detached runtime with #38 at 41bc81a and #39 at 651041b passed all 18 customer booking and optional makeup tests, including Admin/customer equality, two jobs without makeup, and historical job IDs. npm run check passed before each commit.
+- **Not checked yet:** Human A2 screen acceptance and CI on this unpublished integration. The combined checkout exercises the candidate mock implementations only. Hằng should supply actual completed/total counts when edit progress is recorded; unknown counts stay null.
+
+### 2026-11-30 — Yến — Publish the booking display integration for review
+
+- **Who / Tool:** Trần Kim Yến, Claude Code (Claude Opus 5.5), `yen/admin-booking-display` in the worktree `D:\Temp\gs-booking-display`.
+- **Request:** [Prompt](brief.md#2026-11-30--yến--publish-the-booking-display-integration-for-review), `c5b8d4b`.
+- **Starting point:** HEAD `e86fc4d`, clean worktree, already containing `origin/main` `66b0ceb`; main had not moved, so no new merge was needed. GitHub still had `c0d6b85`, which conflicts with main in `AI-LOG.md`, `brief.md`, `docs/api/bookings-admin.md`, `mock/data/bookings.json` and `mock/test/admin-workflow.test.mjs`; the local merge `1aebbbf` had already resolved those five.
+- **Went wrong and correction:** Reviewing the diff against main showed that the 2026-11-30 integration entry had been inserted inside a line of Hằng's entry *2026-11-27 — Integrate the Admin loader and GS-1020 handoff* (the `brief.md`/`AI-LOG.md` conflict bullet), splitting it in two, and its heading and one name had lost their Vietnamese letters (`? Y?n ?`, `H?ng`). `7d7ef3f` restores Hằng's line byte for byte from `main` and moves the entry, unchanged apart from those letters, to the end of PA#3. After the move the diff against main adds only Yến's entries.
+- **Diff against main:** `docs/api/bookings-admin.md`, `mock/bookings-admin.mjs`, `mock/data/bookings.json` (GS-1022 `previewsUploaded`, `editing` 30/30), `mock/previews.mjs` (an upload sets `previewsUploaded`), `mock/test/admin-workflow.test.mjs`, and Yến's `brief.md`/`AI-LOG.md` entries. No client code.
+- **PR #38 overlap:** #38 (`41bc81a`) changes one line of `mock/bookings-admin.mjs`, `function publicBooking` → `export function publicBooking`, and imports it in `mock/bookings-customer.mjs`. #18 makes the same export and also adds `resourceDetails` and `progress`. If #38 merges first, the conflict is that one hunk: keep #18's version of `publicBooking` (already exported). Then the customer list/detail also return `resourceDetails` (staff and room names) and `progress`; #38's contract examples end in `…`, so contract-check still passes, but whether the customer may see these fields is for Vy to decide on #18 (keep, or strip them in `bookings-customer.mjs`). Against #39 (`651041b`) only `AI-LOG.md`/`brief.md` overlap.
+- **Checks (assistant):** on the final tree, `npm run check` passed; `npm test` 118/118; contract-check against a fresh mock on port 3011: 127/127 examples answered as written, README table 35/35.
+- **Not checked:** human A2 acceptance; the combined result with #38 after the conflict is resolved; the CI run on the pushed SHA is reported on PR #18.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
