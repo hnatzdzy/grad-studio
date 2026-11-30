@@ -2144,3 +2144,28 @@ Mở **hai PR riêng** vào `main`, gửi branch/SHA, kết quả kiểm tra và
 
 bạn thực hiện luôn giúp mình nhé, khi thực hiện thì viết brief trước xong r thực hiện và gửi ai-log nhé
 
+### 2026-11-30 · Vy · Sửa validation và cập nhật PR #38
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+**Việc cần làm:** Sửa lỗi validation của PR #38, cập nhật theo `main` mới nhất và merge khi đạt để mở đường cho giao diện F7.
+
+**Đọc trước:** `AGENTS.md`, mô tả và review mới nhất của #38, `docs/api/bookings-customer.md`, bộ đọc body trong `mock/server.mjs`, handler booking khách và test liên quan.
+
+**Nhánh:** Làm tiếp trên `vy/f7-bookings-mock`, dùng chung PR #38. Được push thường; merge theo điều kiện bên dưới.
+
+**Làm theo thứ tự:**
+
+1. Kiểm trạng thái GitHub và working tree. Ghi nguyên văn prompt vào `brief.md` theo khung đã chốt: tiêu đề ngày · Vy · tên việc, dòng `tool:` đúng công cụ/model thực tế, rồi nội dung prompt. Chạy `npm run check` và commit brief trước khi làm.
+2. Merge `origin/main` mới nhất vào nhánh bằng merge commit. Giữ đầy đủ nội dung hai phía khi gỡ xung đột, đặc biệt serializer có `resourceDetails`/\`progress\` của #18 và snapshot `makeupRequired` của #39.
+3. Thêm test hồi quy cho cả `GET /api/bookings` và `GET /api/bookings/{code}`: body chỉ chứa dấu cách hoặc tab/xuống dòng phải trả **400 `VALIDATION_FAILED`**, message **“Nội dung gửi lên không phải JSON hợp lệ.”** Dùng `node:http` để gửi GET có body thật. Chạy test trước khi sửa để xác nhận fail đúng lỗi.
+4. Sửa bộ đọc body để phân biệt **0 byte** với **body có nội dung nhưng không phải JSON hợp lệ**. GET không có body vẫn hoạt động; thiếu token vẫn 401, sai role vẫn 403 trước validation. Giữ nguyên cách từ chối GET có body JSON và các hành vi đã được contract quy định.
+5. Chạy lại test hồi quy, toàn bộ `npm test`, `npm run check` và contract-check thường/strict trên các mock mới. Kiểm dữ liệu và quyền sở hữu booking; không làm mất tên tài nguyên, tiến độ, snapshot makeup hoặc lịch sử thanh toán.
+6. Tách commit sửa mock và test; AI-LOG ghi cuối theo kết quả thực tế. Push, cập nhật mô tả PR và trả lời review của Yến bằng SHA cùng kết quả kiểm tra, nhờ Yến kiểm lại.
+7. Khi reviewer xác nhận phần sửa, CI xanh trên SHA cuối và không còn yêu cầu sửa chưa xử lý thì **merge bằng merge commit**, kiểm CI trên `main`. Nếu còn chờ review thì báo đúng trạng thái, chưa merge.
+
+**Không làm:** Không viết giao diện F7 trong lượt này, không xử lý PR khác, không sửa test của Yến/Hằng hoặc checker, không thêm dependency và không viết lại lịch sử Git. Ghi rõ lỗi strict ảnh nhị phân đã biết; không che lỗi mới.
+
+Nếu việc ghép nhánh buộc phải đổi nghiệp vụ ngoài lỗi đã nêu thì dừng, báo rõ trước khi sửa.
+
+**Báo cuối:** SHA đã kiểm, kết quả test fail trước/pass sau, các gate, trạng thái review, merge SHA và CI sau merge nếu đã merge, kèm bản nháp AI-LOG.
+
