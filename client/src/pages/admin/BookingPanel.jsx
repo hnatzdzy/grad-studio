@@ -20,6 +20,8 @@ export default function BookingPanel({ thread, pending, run, apply }) {
   const [fields, setFields] = useState({});
   const [error, setError] = useState('');
   const offer = thread.currentProposal;
+  const request = thread.messages.findLast((m) => m.kind === 'bookingRequest')?.request;
+  const shoot = offer?.items.find((item) => item.resources.some((r) => r.startsWith('room:')));
   const reason = lockReason(thread);
   async function submit(event) {
     event.preventDefault();
@@ -53,13 +55,46 @@ export default function BookingPanel({ thread, pending, run, apply }) {
   return (
     <section className="a1-booking" aria-label="Booking mới">
       <p className="a1-label">Booking mới</p>
-      <h2>{offer?.package ?? 'Thông tin booking'}</h2>
+      <h2>
+        {request?.shootType
+          ? 'Chụp ảnh ' + request.shootType.toLocaleLowerCase('vi')
+          : 'Thông tin booking'}
+      </h2>
+      <p className="a1-caption">Liên kết với cuộc trò chuyện của {thread.customerName}.</p>
       {offer && (
         <dl className="a1-facts">
           <div>
             <dt>Khách hàng</dt>
             <dd>{thread.customerName}</dd>
           </div>
+          {request?.shootType && (
+            <div>
+              <dt>Loại buổi chụp</dt>
+              <dd>{request.shootType}</dd>
+            </div>
+          )}
+          <div className="a1-wide">
+            <dt>Gói</dt>
+            <dd>{offer.package}</dd>
+          </div>
+          {shoot && (
+            <>
+              <div>
+                <dt>Ngày chụp</dt>
+                <dd>{shoot.start.slice(0, 10).split('-').reverse().join('/')}</dd>
+              </div>
+              <div>
+                <dt>Giờ bắt đầu chụp</dt>
+                <dd>{shoot.start.slice(11, 16)}</dd>
+              </div>
+            </>
+          )}
+          {offer.extras.length > 0 && (
+            <div className="a1-wide">
+              <dt>Dịch vụ thêm</dt>
+              <dd>{offer.extras.join(', ')}</dd>
+            </div>
+          )}
           <div>
             <dt>Giá gói</dt>
             <dd>

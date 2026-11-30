@@ -95,7 +95,7 @@ Put new code where this layout says. Do not create new top-level folders. This r
 - Mobile first. Usable at **360, 768 and 1280 px** with no horizontal scroll. No fixed widths on layout boxes; images get `max-width: 100%`. Never hide overflow on `html`, `body` or a wrapper to fake it.
 - Breakpoints: `48rem` (768 px) and `80rem` (1280 px), `min-width` media queries only.
 - Spacing only from the scale in `client/src/styles/tokens.css` (`--space-1` … `--space-8`). No magic numbers, no `!important`.
-- Body text ≥ 16 px. Text and buttons ≥ 4.5:1 contrast. Stand-alone buttons and links ≥ 44 px tall.
+- Type follows the Figma file. The team sets no minimum text size. Text must stay easy to read, never cut off or overlapping, and every screen must still work when the browser text is enlarged to 200 %. Text and buttons ≥ 4.5:1 contrast. Stand-alone buttons and links ≥ 44 px tall. (Vy's decision of 29/11/2026, which replaces the earlier 16 px rule of the team; recorded in `AI-LOG.md`.)
 - Semantics: `header`, `nav`, `main`, `footer` landmarks; exactly one `<h1>` per screen; no skipped heading levels; `<button>` for actions, router `<Link>` for navigation; every input has a visible `<label>`; every `<img>` has `alt`. No `div` with `onClick`.
 - No link to `#`, no demo controls (`Màn 1/2/3`, `Đặt lại demo`, `Mô phỏng…`), no photos of real people without a named licence.
 - Never join pieces of text on one line with a middle dot (`·`) or a similar separator (`•`, `|`, `/`, `–`), e.g. `Kỷ yếu · 2026`, `Makeup · 2 giờ chụp · 30 ảnh chỉnh`, `Thảo · Admin`. Use one of:
