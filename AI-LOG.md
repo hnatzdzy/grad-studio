@@ -2597,6 +2597,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Open, reported to Yến and not changed:** the 200 % fault; payment filter matching any attempt; attempts shown without order or time; the *Đã chụp, đang xử lý ảnh* tile counting by date (it counted GS-1024, whose shoot job is `Chưa bắt đầu`), against the contract's use of job states; no reason shown for GS-1023, and no field in the booking object carries the clash; with the filter block closed, the narrow screen does not show that a filter is applied; the differences from the Figma export.
 - **Not checked:** by any person; screen reader; DevTools Accessibility pane by hand; real phone and other browsers; A3, whose route is still a placeholder.
 
+### 2026-12-01 — Yến — Fix the A2 text at 200 percent
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a2-danh-sach-booking`. Local only; nothing pushed.
+- **Request:** [Prompt](brief.md#2026-12-01--yến--fix-the-a2-text-at-200-percent), `8ba2622`.
+- **Changed:** `55ac1b0`: in `bookings.css` a container query on the list (at most 16rem wide) puts the summary tiles and booking rows in one column with smaller insets, hides the search icon and narrows the date and search insets; time ranges get `white-space: nowrap`. In `BookingListPage.jsx` the time range has its own `span`, and the search placeholder changes from *Tìm theo mã, tên khách* to *Mã, tên khách* at all sizes, because the old one cannot fit at 360 px / 200 %. That wording differs from the Figma export and waits for Yến's acceptance. `77daea4` screenshots, `23f66ba` checks, `7f01f97` `FRONTEND.md`. No shared stylesheet, `docs/api/` or `mock/` change.
+- **Went wrong → caught by → told it:** The first version of the fix left the last letter of the date field against the calendar button, and the new measurement said nothing, because it cannot see inside a native date field; a time range also still broke at its dash, in separate text nodes the word check did not join. Both caught in zoomed screenshots; the filter inset was reduced, the range kept whole, and the check extended to ranges.
+- **Checks (assistant):** `npm run check` before each commit; `npm test` 128/128. Fresh mock, built preview: split words, text outside its box, page width and placeholder fit at browser text 16–32 px and 320/360/768/1280 px (all 360, 768 and 1280 cases pass); empty and filled date fields and both dropdowns viewed at 360 px / 200 %; pixel comparison at 100 % with the earlier screenshots differs only inside the search box; the 199 browser checks rerun, all pass; local Nu checker on the new rendered documents, no message.
+- **Not checked / open:** by any person; screen reader, real phone, other browsers (their date fields differ). At 320 px with 200 % text, outside the required widths, the group day and the placeholder still do not fit. `main` moved to `2c5a5cb` (PR #22) during this day; it conflicts with the branch in `FRONTEND.md`, `App.jsx` and `Layout.jsx` and is not merged. The open business points and Figma differences of the entry above are unchanged.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
