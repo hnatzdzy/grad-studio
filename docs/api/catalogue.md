@@ -287,11 +287,10 @@ Content-Type: application/json
 
 ## Changes
 
-- 2026-11-29: Documented includesMakeup scheduling metadata and its confirmed seed values for PO 32; public catalogue response unchanged.
-
 - 2026-11-27: first version, two endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: clarified that bookings use the agreed proposal's package and total-price snapshot, and removed unrequested sample-photo exclusivity and highlights/sample-count caps after review. Endpoint paths and HTTP examples are unchanged.
 - 2026-11-27: the mock answers both endpoints from `mock/catalogue.mjs`, reading `studio.json` only, and serves the photo URLs `/catalogue/<name>.jpg` from `mock/public/catalogue/` (Vite forwards `/catalogue/` to the mock). Endpoints, fields and examples are unchanged. Until the shared seed has the catalogue fields, `GET /api/catalogue` and a known package answer `500 INTERNAL`. No front-end code calls them yet.
 - 2026-11-27: `mock/data/studio.json` now holds the catalogue seed (three packages, `services`, `extras`, `reviews`, photo URLs), so the mock answers both endpoints on the branch's own data. Endpoints, fields and examples are unchanged. No front-end code calls them yet.
 - 2026-11-27: the proposal and booking snapshot now names `editedPhotos` with the package name and total (Yến's confirmed design, not implemented yet); *Seed data and the response* describes the seed as it is on the branch, and the points for Yến say which are done in her merged code. Schema, prices, metadata, endpoints and examples unchanged.
 - 2026-11-28: the `extras` of a package detail is described as the list shown with the package, not a further limit on a booking request, and *Extra* says that a booking request checks the shared `extras` list and Thảo settles the extras in the proposal, as [conversations-customer.md](conversations-customer.md) (`462d846`) and the mock already do. Wording only: schema, data, order, prices, snapshot, endpoints and examples unchanged. No front-end code calls them yet.
+- 2026-11-29: Documented includesMakeup scheduling metadata and its confirmed seed values for PO 32; public catalogue response unchanged.

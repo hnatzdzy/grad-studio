@@ -82,6 +82,5 @@ Content-Type: application/json
 
 ## Changes
 
-- 2026-11-29: Clarified earliest actual milestone timing for bookings without makeup under PO 32.
-
 - 2026-11-29: The example of `GET /api/reminders` lists the sent `GS-1020` reminder first, as the API orders by `sendAt` since `GS-1020` was seeded (PR #16).
+- 2026-11-29: Clarified earliest actual milestone timing for bookings without makeup under PO 32.
