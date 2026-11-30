@@ -2829,3 +2829,10 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Build scratch và kiểm hẹp 360/768/1280, chữ thường/200% với thanh cuộn thật, thêm một viewport thấp và resize cao trở lại. Ghi cách đặt Chrome font 32px và số đo vùng ảnh trước/sau. Tại 360/32px/800px thanh phải cuộn bình thường, người dùng click/chạm được nút chuyển lưới/từng ảnh và các ảnh sau khi cuộn, Tab vẫn tới nút lưu/tiến độ, lỗi và lý do khóa vẫn đọc đủ. Trạng thái ít/có lựa chọn, lỗi lưu và locked không làm mất control hoặc che focus. Ở 100% thông thường sticky/layout giữ như trước; màn lớn vẫn dùng panel như đã thiết kế. Chạy npm run check, diff-check; không lặp npm test/contract-check/84 luồng browser/W3C vì chỉ đổi cách bố trí thanh. Không đụng preview phiên khác, xác nhận strictPort/build đúng rồi bàn giao URL sớm.
 >
 > AI-LOG ghi đúng quyết định này, công việc Claude thật/tool/model và kiểm mới, không dùng 264 PASS hay 84/84 cũ làm kết quả lượt mới. Cập nhật FRONTEND và ../PA-3/f9-ui-handoff/PR-DRAFT-F9.md để bỏ ghi chú “left for Hằng to decide” khi đã thực hiện, giữ lỗi/giới hạn lịch sử và phần F7 chưa nghiệm thu. Báo diff, cơ chế/ngưỡng nếu có, bằng chứng trước/sau và stage tách client → hồ sơ; để chưa commit cho tôi review. Chưa push/Ready/merge #36 hoặc đóng #24.
+
+
+### 2026-11-30 — Vy — Review and conditionally merge PR #18
+
+> check PR#18 cuả Yến, nếu k có gì sai merge nhen
+
+Review the latest PR head, its contract, shared booking serialization, preview metadata and tests. Run the relevant tests, all mock tests, formatting/lint and both contract-check modes on fresh mocks. Submit the review on the checked SHA. Merge with a merge commit only if there are no blocking findings, no unresolved change requests and CI is green on the final head. Keep the existing main working tree untouched. Record the review separately; do not push review records without a further request.
