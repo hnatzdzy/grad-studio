@@ -2481,3 +2481,12 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
+
+### 2026-11-30 — Yến — Review customer bookings PR #38
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.2-astra).
+- **Request and changes:** Matching PA#3 prompt in brief.md, a7ffe5e. Reviewed detached head 41bc81adc01fcf1994bdc6b791e0592ebaa45dc3. The records diff adds the prompt and this entry. Contract 7eb1219 preceded mock 7f4f85b and tests 5899128.
+- **Review:** [Requested changes on PR #38](https://github.com/NhatVy177/grad-studio/pull/38#pullrequestreview-6106218598). Verified the head immediately before submission and read back the review SHA and state. A three-space JSON body on either customer GET returns 200 instead of the contracted 400 because mock/server.mjs line 594 skips parsing whitespace. Other mixed-input probes matched auth, role, validation, lookup and ownership order. The nested gallery GET returned the gallery envelope.
+- **Checks:** Fresh mock runs passed 124/124 tests (8 customer booking tests), 136/136 contract examples and 135/136 strict (gallery.md:416 binary preview only). HTTP probes verified PO 33's consultation clash and alternative, accepted GS-1024 milestones and amounts, and the validation issue. Tests verified ownership, Admin equality, historical snapshot, payment retry and retained deposit, reminders and selection/receipt. npm run check passed before each records commit.
+- **Rejected:** No implementation changes during review. Shared serializer export has identical logic at this head. PR #18 would also expose resourceDetails and progress to the customer, based on its serializer diff.
+- **Not checked:** Combined runtime with #18, customer portal/payment gateway in the browser, responsive layout and human acceptance. Customer routes in this checkout still need the F7 screens.
