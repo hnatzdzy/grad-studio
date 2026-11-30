@@ -6,6 +6,8 @@ A reminder is created when a deposit succeeds and the booking becomes `Đã đ�
 
 This file only **lists** the reminders. The API sends the real e-mail in PA#4, by `npm run reminders`; in PA#3 the mock answers with fixed data. The list is what the customer sees in their account: when each reminder goes out, through which channels, and what the e-mail status is.
 
+For a booking without makeup (PO 32), no makeup milestone is invented: the earliest actual shoot is used for the reminder. Existing reminders and historical timestamps are unchanged.
+
 ## GET /api/reminders
 
 Who may call it: `customer` only, and the answer has only that customer's own reminders. `admin`, `staff` and `superadmin` get `403`.
@@ -81,3 +83,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-29: The example of `GET /api/reminders` lists the sent `GS-1020` reminder first, as the API orders by `sendAt` since `GS-1020` was seeded (PR #16).
+- 2026-11-29: Clarified earliest actual milestone timing for bookings without makeup under PO 32.

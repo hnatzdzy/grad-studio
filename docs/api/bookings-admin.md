@@ -13,7 +13,7 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `headcount`, `extras` | For a per-person class package, copy the accepted integer headcount from 1 to 100. Total = catalogue `price` × headcount for `pricing: "perPerson"`; the accepted proposal already holds that total. Omit headcount for fixed-price packages. Extras are the agreed names from the request, as an array, with no surcharge. |
 | `editedPhotos` | Positive integer photo limit for the whole booking, copied from the current accepted offer. The loader preserves the stored booking limit across restarts. Gallery uses this snapshot. Handling a missing booking limit (500 INTERNAL without saving a selection) belongs to Hằng. |
 | `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
-| `assignments` | Object with staff account IDs in `makeup`, `shoot` and `edit`, as selected by Thảo on creation. The staff view reads the resulting jobs when the booking becomes confirmed. |
+| `assignments` | Staff IDs: shoot and edit are required; makeup is required only when the accepted makeupRequired snapshot is true and refused when false. The staff view reads resulting jobs after confirmation. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
 | `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
 | `resourceDetails` | Array of `{id, name}` for the distinct milestone resource keys. `id` matches `items[].resources[]`; `name` is the shared availability resource display name, or `null` for legacy resources without a label. A2 shows the names, never the IDs. |
@@ -42,9 +42,15 @@ The contract run uses one fresh mock. For the conversation with ID `conv-linh-10
 
 Linh also owns historical GS-1020 (17/10, CV, 690,000 đồng, deposit 207,000, remaining 483,000). Its reminder has already been sent. Filter by booking code when checking GS-1024. Three further bookings belong to a separate fixture customer. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose createdAt is reset to mock startup and whose expiresAt is 15 minutes later. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
 
+## Make-up-free bookings (PO 32)
+
+The server copies boolean makeupRequired from the accepted proposal, never from the client or current catalogue. It is exposed on the booking object. Historical booking seeds preserve this snapshot (or their historical proposal snapshot), so catalogue changes cannot add or remove their makeup. A missing/nonboolean accepted snapshot is 500 INTERNAL without creating or linking a booking.
+
+When true, all three assignments and the agreed makeup milestone remain required. When false, assignments contains exactly shoot and edit; an extra makeup key returns 400 with details.fields.assignments.makeup = Booking này không có trang điểm. No makeup-only resource may appear in the agreed items, and no makeup staff is looked up or checked for clashes. Confirmation creates exactly the two assigned jobs. Reminder timing uses the earliest actual milestone, the shoot for a shoot-only schedule. Existing GS-1024 and historical makeup bookings remain unchanged.
+
 ## POST /api/admin/bookings
 
-Send `conversationId` (nonempty string, up to 100 characters) and `assignments` with exactly three required staff account IDs, `makeup`, `shoot`, `edit`. A1 selects people and rooms from Vy’s planned `GET /api/availability/resources` list (ID, name and role). Resolve the schedule keys to staff accounts, e.g. `staff:mai` to `u-mai`. Makeup and shoot assignees must match the accepted milestones. Edit can be assigned to the photographer. Store all three choices now and create their jobs once the booking becomes `Đã đặt lịch`.
+Send `conversationId` (nonempty string, up to 100 characters) and `assignments` with the required staff account IDs for the accepted makeupRequired snapshot, as defined above. A1 selects people and rooms from Vy’s planned `GET /api/availability/resources` list (ID, name and role). Resolve the schedule keys to staff accounts, e.g. `staff:mai` to `u-mai`. Makeup and shoot assignees must match the accepted milestones. Edit can be assigned to the photographer. Store those choices now and create one job per assignment once the booking becomes `Đã đặt lịch`.
 
 The server resolves the customer and the current accepted proposal under the same write as booking creation. It reads that proposal’s package, price, editedPhotos, applicable headcount, extras and milestones. The client cannot set any of those fields or a booking status. A missing or invalid accepted photo limit returns `500 INTERNAL` without creating or linking a booking. Recheck each [start, end) against the current weekday/weekend opening hours in [admin.md](admin.md) and against busy people/rooms. Past dates and same-day bookings are allowed. Reject an out-of-hours interval with `409 INVALID_STATUS` and a Vietnamese reason naming the interval and applicable hours. Insert the booking and link the conversation atomically, including for concurrent requests. Return `201 { "booking": ... }` with the fields above. Initial status is `Chờ cọc 30%` and the slot is still free. The conversation stays `Đã chốt lịch`.
 
@@ -100,7 +106,7 @@ Content-Type: application/json
     "package": "Gói Tốt nghiệp Premium",
     "packageId": "pkg-tot-nghiep-premium",
     "price": 1800000,
-    "editedPhotos": 30,
+    "editedPhotos": 30, "makeupRequired": true,
     "deposit": 540000,
     "remaining": 1260000,
     "extras": ["Trang điểm"],
@@ -370,6 +376,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-29: Added accepted makeupRequired snapshots and conditional makeup assignments/jobs under PO 32; existing makeup examples remain true.
 
 - 2026-11-29: Preserve the agreed photo limit on creation and the stored historical limit on restart (GS-1020: 10, GS-1021/1022/1023: 30, GS-1024 on creation: 30).
 

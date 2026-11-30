@@ -2852,6 +2852,95 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-booking-display`
 
 > Trong D:\Temp\gs-booking-display trên yen/admin-booking-display, kiểm HEAD là e86fc4d, worktree sạch và đã chứa origin/main mới nhất. Nếu main đổi sau 66b0ceb thì ghép main bằng merge commit, xử lý xung đột thật và ghi lại. Ghi nguyên văn prompt này vào brief.md mục PA#3 trên nhánh, commit brief trước khi làm. Chạy npm run check, npm test và contract-check trên bản cuối. Rà lại diff so với main: chỉ còn contract, mock, test và hồ sơ của #18. Đối chiếu với #38 vì cả hai sửa mock/bookings-admin.mjs; ghi rõ cách gỡ nếu #38 merge trước. Tôi đồng ý cho push: ghi AI-LOG.md cùng ngày, commit, push thường (không force) lên yen/admin-booking-display, chuyển #18 sang ready for review, mời @NhatVy177. Viết thêm comment trên #18 bằng tiếng Việt nêu SHA, các xung đột đã gỡ, kết quả check/test, ví dụ response cho A2 và điều Hằng cần biết về progress. Xác minh trên GitHub #18 không còn draft, mergeable và CI chạy đúng SHA. Gửi tôi link PR, SHA và kết quả CI.
 
+### 2026-11-29 — Vy — Merge PO decisions, implement F7 mock and support bookings without make-up
+
+Member: Nguyễn Nhật Vy. Tool: Codex (gpt-6.1-sol).
+
+**Việc cần làm:** Merge PR #37, rồi làm hai việc: mock cho F7 và sửa booking không makeup theo quyết định PO mới.
+
+**Đọc trước:** `AGENTS.md`, PR #37, các quyết định PO liên quan, rubric G7–G8, contract booking, payments, reminders, staff và cấu trúc mock/test hiện tại.
+
+**Làm theo thứ tự:**
+
+**1. Merge PR #37**
+
+- Xác nhận Hằng đã approve đúng SHA cuối, CI xanh và không còn yêu cầu sửa chưa xử lý.
+- Nếu đạt thì merge vào `main` bằng **merge commit**, báo merge SHA và kiểm CI sau merge.
+- Nếu trạng thái khác báo cáo thì báo lại, chưa merge.
+
+**2. Làm mock F7**
+
+- Tạo nhánh `vy/f7-bookings-mock` từ `origin/main` sau khi #37 merge.
+- Kiểm tra contract hiện có, bổ sung phần còn thiếu để khách xem danh sách booking, chi tiết lịch hẹn, trạng thái, gói, các mốc giờ, giá, cọc và phần còn lại; xem nhắc lịch cùng trạng thái e-mail.
+- Viết và commit contract trước code. Mỗi endpoint đủ quyền truy cập, request, response, lỗi và ví dụ `http`; cập nhật bảng endpoint nếu cần.
+- Dữ liệu phải lấy từ booking, payment và reminder dùng chung. Dùng lại các endpoint thanh toán hiện có, giữ `redirectUrl` và cơ chế kết quả thanh toán thử; không tạo luồng thanh toán hoặc kho dữ liệu thứ hai.
+- Khách chỉ đọc được dữ liệu của mình; kiểm đủ đăng nhập, role, ownership, mã không tồn tại và mock mode.
+- Viết test kiểm dữ liệu trả về, quyền truy cập và trạng thái sau thanh toán thành công/thất bại. Giữ đúng quy tắc cọc chưa trả không giữ chỗ, cọc thành công phải kiểm lại tài nguyên.
+- Phần này chỉ làm contract và mock, chưa viết màn React hoặc trang gateway.
+
+**3. Sửa booking không makeup**
+
+- Tạo nhánh riêng `vy/booking-without-makeup` từ `origin/main` mới nhất, làm lần lượt sau việc trên; không chạy hai trợ lý cùng lúc.
+- Đối chiếu PO dòng 32: gói không bao gồm makeup và khách không chọn thêm thì booking chỉ có việc chụp và chỉnh ảnh, không phân công hay kiểm trùng nhân sự makeup. Nhắc lịch tính từ mốc sớm nhất thực tế, trường hợp này là giờ chụp.
+- Xác định rõ dữ liệu nào thể hiện makeup được bao gồm hoặc đã chọn. **Không nhầm danh sách extras gói hỗ trợ với extras khách thực sự chọn.** Nếu dữ liệu chưa đủ để quyết định thì báo trước khi thiết kế thêm.
+- Cập nhật contract trước, rồi sửa việc kiểm assignment, lịch và tạo job ở các luồng liên quan. Báo Yến/Hằng trước khi sửa file họ phụ trách.
+- Có test cho booking không makeup và booking có makeup; kiểm cả job, tài nguyên và thời điểm nhắc. Giữ nguyên câu chuyện GS-1024 có makeup 13:00–14:00 và chụp 14:00–16:00.
+
+**Giới hạn:** Chỉ sửa contract, mock, test và brief/AI-LOG liên quan. Không làm báo cáo tự đánh giá, PR tài liệu chung, P2 của #20 hoặc giao diện trong lượt này. Không thêm dependency, sửa rubric/checker hoặc viết lại lịch sử Git.
+
+Mỗi việc ghi brief trước, tách commit contract → mock → test, AI-LOG cuối. Tạo file test riêng cho phần mới; không tự sửa test người khác để chạy qua.
+
+Chạy `npm run check`, toàn bộ test và contract-check thường/strict trên mock mới. Ghi đúng giới hạn strict-values của response ảnh nhị phân đã biết; không che lỗi đó và không để phát sinh lỗi mới.
+
+Mở **hai PR riêng** vào `main`, gửi branch/SHA, kết quả kiểm tra và nhờ người phụ trách liên quan review. **Chỉ PR #37 được phép merge trong chỉ dẫn này; chưa tự merge hai PR triển khai mới.**
+
+bạn thực hiện luôn giúp mình nhé, khi thực hiện thì viết brief trước xong r thực hiện và gửi ai-log nhé
+
+### 2026-11-29 — Vy — Confirm the make-up source and snapshots
+
+Question: Để sửa booking không makeup đúng PO 32, mình đề xuất thêm `includesMakeup` vào dữ liệu/contract gói: Premium = true, Chân dung CV và Kỷ yếu = false. Nhu cầu makeup của lịch đã chốt sẽ được lưu trong proposal và booking, tính từ gói bao gồm makeup hoặc extras khách đã chọn, để không đổi theo catalogue về sau. Bạn đồng ý cách này không?
+
+Vy's answer: Đồng ý bổ sung dữ liệu và snapshot như đề xuất.
+
+### 2026-11-30 — Vy — Update and conditionally merge PR #39
+
+User request, recorded verbatim before integration:
+
+```text
+**Việc cần làm:** Cập nhật PR #39 theo `main` mới nhất, kiểm lại và merge nếu đạt, để Yến tiếp tục sửa form Admin cho booking không makeup.
+
+
+
+**Đọc trước:** `AGENTS.md`, mô tả và review mới nhất của PR #39, PO dòng 32, contract và test liên quan. Đọc thêm thay đổi PR #18 đã merge để giữ đúng dữ liệu tiến độ booking.
+
+
+
+**Nhánh:** Làm tiếp trên `vy/booking-without-makeup`, dùng chung PR #39. Được push thường và merge theo điều kiện dưới đây.
+
+
+
+**Làm theo thứ tự:**
+
+1. Kiểm trạng thái GitHub và working tree trước. Ghi nguyên văn prompt vào `brief.md`, chạy `npm run check` rồi commit brief trước khi làm.
+2. Fetch và merge `origin/main` vào nhánh bằng merge commit. Gỡ xung đột, giữ đủ nội dung hai phía trong brief/AI-LOG và giữ các thay đổi đã vào `main`.
+3. Giữ nguyên nghiệp vụ đã được Yến/Hằng duyệt: booking không makeup chỉ có shoot/edit, không kiểm nhân sự makeup, nhắc theo giờ chụp; snapshot không đổi theo catalogue; GS-1020 và câu chuyện GS-1024 được giữ nguyên. Giữ `resourceDetails` và `progress` của #18.
+4. Chạy suite không makeup, toàn bộ `npm test`, `npm run check` và contract-check thường/strict, mỗi lượt contract dùng mock mới. Lỗi strict ảnh nhị phân đã biết phải ghi rõ; không sửa checker hoặc bỏ qua lỗi mới.
+5. Cập nhật AI-LOG theo việc thực sự đã làm, commit riêng, push và chờ CI trên SHA cuối.
+6. Nếu nội dung đã duyệt được giữ nguyên, không còn yêu cầu sửa và CI xanh thì **merge #39 bằng merge commit**, kiểm CI trên `main`. Bình luận báo Yến/Hằng merge SHA để Yến làm tiếp BookingPanel.
+
+**Không làm:** Không sửa giao diện Admin, không xử lý PR khác, không thêm dependency, không viết lại lịch sử Git hay sửa các entry lịch sử.
+
+
+
+Nếu gỡ xung đột buộc phải đổi nghiệp vụ ngoài nội dung đã duyệt, dừng và báo rõ phần cần đổi trước khi sửa.
+
+
+
+Báo cuối: SHA đã kiểm, kết quả kiểm tra, merge SHA, CI sau merge và bản nháp AI-LOG.
+
+2:50 PM
+```
+
 ### 2026-11-30 — Yến — Reflow the shared header with enlarged browser text
 
 Kiểm riêng tab A1 bị bẻ chữ ở 360 px/chữ 200% mà #32 đã ghi; đối chiếu prototype và ghi nhận chỗ còn cần sửa. Tái hiện lỗi khung chung mà Vy báo trên #22: 360 px, cỡ chữ gốc 200%, trang Khách và Admin trên main có #17, đối chiếu với số đo 534/345 của Vy. Nếu xác nhận, sửa trong phạm vi header dùng chung trên nhánh code của Yến, không sửa nhánh F11 của Vy. Phối hợp với prop superadminLinks ở #22 và adminLinks của A2. Kiểm 360/768/1280, chữ thường và 200%, menu, điều hướng bàn phím, đăng xuất và footer. Không che tràn bằng overflow. Bàn giao local cho tôi kiểm; #30 là việc riêng.
