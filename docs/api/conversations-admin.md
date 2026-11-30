@@ -76,7 +76,7 @@ Content-Type: application/json
   "conversationId": "conv-linh-1024", "customerId": "u-linh", "customerName": "Nguyễn Thùy Linh",
   "status": "Đã chốt lịch", "bookingCode": "GS-1024",
   "currentProposal": { "proposalId": "prop-linh-afternoon", "status": "accepted", "packageId": "pkg-tot-nghiep-premium",
-    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "editedPhotos": 30, "extras": ["Trang điểm"], "items": [
+    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "editedPhotos": 30, "makeupRequired": true, "extras": ["Trang điểm"], "items": [
   {
     "label": "Trang điểm",
     "resources": [
@@ -147,6 +147,12 @@ Content-Type: application/json
   "messages": [{…}, { "messageId": "…", "senderId": "u-thao", "sentAt": "…", "kind": "text", "text": "Studio sẽ kiểm tra lịch cho bạn." }], … } }
 ```
 
+## Make-up snapshot (PO 32)
+
+Each proposal message and currentProposal includes server-owned makeupRequired, a boolean saved when the proposal is sent: package includesMakeup OR the selected request extras contain Trang điểm. The package extras menu alone never selects makeup. Known selected makeup is sufficient even for a legacy package without includesMakeup; if no makeup was selected and the package metadata is missing/invalid, return 500 INTERNAL without appending a proposal. New seed packages all carry the metadata. Later catalogue or request changes do not change the current proposal snapshot; only a new proposal does.
+
+For a proposal without makeup, items must not contain a makeup-only staff resource; refuse it with 400 VALIDATION_FAILED and details.fields.items = Booking này không có trang điểm, không thêm nhân sự trang điểm. A proposal requiring makeup must include a resource eligible for makeup; otherwise 400 with details.fields.items = Thêm mốc trang điểm và nhân sự phù hợp. These checks precede opening-hour and clash checks. No client makeupRequired field is accepted. Existing generic item validation still applies.
+
 ## POST /api/admin/conversations/{conversationId}/proposals
 
 Send `packageId` (a nonempty catalogue ID) and `items`. For a per-person class package also send `headcount`, an integer from 1 to 100 inclusive. Omit it for a fixed-price package. The server looks up the package by `packageId` in the shared catalogue. For `pricing: "perPerson"`, catalogue `price` is the unit price and the proposal snapshots `price * headcount` as its total. For `pricing: "fixed"`, it snapshots catalogue `price` unchanged and refuses `headcount`. It snapshots the selected request extras at no charge. The proposal and resulting booking retain this agreed total when catalogue prices later change. Premium uses `pkg-tot-nghiep-premium`. Hằng’s catalogue seed prices the class package at 350,000 đồng per person for 240 minutes and 60 edited photos per booking. The standalone PR #16 class seed only has unitPrice and lacks pricing, price, durationMinutes and editedPhotos. Until the catalogue seed lands, this offer returns 500 INTERNAL and creates no message. Missing, non-integer or out-of-range counts, or any count on a fixed-price offer, return 400 with `details.fields.headcount`. A request can suggest a different package from the final offer. A1 obtains staff and rooms from Vy’s planned `GET /api/availability/resources` (ID, name and role); schedule items use the resource keys from availability. Supply 1–10 chronological milestones. Each takes a trimmed `label` (1–100 characters) and the resource IDs and time fields from [availability.md](availability.md#post-apiavailabilitycheck). A1 uses that check to show clashes and suggested times. On send, validate each half-open interval against the superadmin’s current weekday/weekend opening hours at +07:00; past dates and same-day appointments are allowed. An out-of-hours interval returns `409 INVALID_STATUS` and a Vietnamese reason naming the hours. Recheck the items against the current schedule, append a proposal message with the new ID and schedule, and set `currentProposal` to the new pending offer. Sending a proposal reserves no slot.
@@ -190,7 +196,7 @@ Content-Type: application/json
 
 { "conversation": { "conversationId": "conv-reschedule-offer", "status": "Đang tư vấn", "bookingCode": null,
   "currentProposal": { "proposalId": "…", "status": "pending", "packageId": "pkg-tot-nghiep-premium",
-    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "editedPhotos": 30, "extras": ["Trang điểm"], "items": [
+    "package": "Gói Tốt nghiệp Premium", "price": 1800000, "editedPhotos": 30, "makeupRequired": true, "extras": ["Trang điểm"], "items": [
   {
     "label": "Trang điểm",
     "resources": [
@@ -218,14 +224,14 @@ POST /api/admin/conversations/conv-offer-accepted/proposals HTTP/1.1
 Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
-{"packageId":"pkg-tot-nghiep-premium","items":[{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-26T06:00:00+07:00","end":"2026-10-26T08:00:00+07:00"}]}
+{"packageId":"pkg-tot-nghiep-premium","items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-26T05:00:00+07:00","end":"2026-10-26T06:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-26T06:00:00+07:00","end":"2026-10-26T08:00:00+07:00"}]}
 ```
 
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{ "error": { "code": "INVALID_STATUS", "message": "Lịch 06:00–08:00 ngày 26/10/2026 nằm ngoài giờ mở cửa 08:00–20:00." } }
+{ "error": { "code": "INVALID_STATUS", "message": "Lịch 05:00–06:00 ngày 26/10/2026 nằm ngoài giờ mở cửa 08:00–20:00." } }
 ```
 
 ```http
@@ -246,6 +252,8 @@ Content-Type: application/json
 For example, a customer request can contain `{"shootType":"Chân dung CV","preferredStart":"2026-10-17T09:00:00+07:00","extras":["Trang điểm"],"packageId":"pkg-chan-dung-cv","package":"Chân dung CV"}`. When undecided, send `"packageId":null,"package":null`. Thảo explicitly confirms the count on the proposal even when the request included one.
 
 ## Changes
+
+- 2026-11-29: Added the server-owned makeupRequired snapshot and schedule validation for optional makeup under PO 32; existing seeded proposals require makeup.
 
 - 2026-11-29: Snapshot the catalogue photo limit on each offer and align customer message routing with b8d2773.
 

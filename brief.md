@@ -1847,6 +1847,600 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 >
 > Chạy npm run check và git diff --check. Rà diff để xác nhận phần code/test chỉ đổi comment và ví dụ HTTP giữ nguyên; nếu đúng thì không cần chạy lại npm test hoặc contract-check, phải ghi rõ chưa chạy lại thay vì dùng kết quả cũ làm kết quả lượt này. Cuối lượt báo diff theo file, câu dẫn RFC đã sửa và kiểm tra thực tế. Tôi tự stage/commit/push.
 
+
+### 2026-11-28 — Hằng — Audit F1 catalogue screens and prototype sources
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution for `hang/f1-catalogue`, to be created by Hằng from `hang/customer-staff-mock` at `70020e9`.
+
+> Chuẩn bị WG-16 F1: rà nguồn giao diện trang chủ, danh mục và chi tiết gói trước khi triển khai. Lượt này khảo sát và lập phương án cụ thể, chưa sửa code giao diện.
+>
+> Kiểm tra AGENTS.md, branch, HEAD và working tree. Nhánh dự kiến hang/f1-catalogue do Hằng tự tạo từ hang/customer-staff-mock tại 70020e9, mang theo catalogue contract/mock và lịch sử WG-13. Đây là nhánh phụ thuộc; không tự chuyển gốc về main, tạo/chuyển nhánh, merge, stash/reset, stage, commit hoặc push. Nếu nhánh thực tế khác thì báo lại trước khi sửa hồ sơ. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc FRONTEND.md, docs/team/KE-HOACH.md, yêu cầu F1 và hướng dẫn frontend của repo; docs/api/catalogue.md, API README; client/src/App.jsx, pages/public/PublicHome.jsx, layout, tokens/styles, API client, useApi và AsyncView. Đọc mock/catalogue.mjs, metadata catalogue và nguồn ảnh hiện có để biết dữ liệu thật API trả.
+>
+> Rà nguồn prototype trong ../figma-make/ và docs/design/: xác định file thực tế của K1 Dịch vụ/trang chủ, K2 danh mục gói, K3 chi tiết gói, component/style và ảnh liên quan. Bản Figma gộp là nguồn tham khảo thiết kế, nhưng local có thể cũ hoặc thiếu ảnh; ghi rõ file nào thực sự đọc được, file nào chỉ có ghi chú. Không coi chuỗi ảnh rỗng, tên file hoặc ảnh screenshot là bằng chứng đã có asset dùng được. Không tự truy cập/sửa Figma hoặc tải thêm thư viện, ảnh/font từ bên ngoài.
+>
+> Báo phương án triển khai F1 gồm:
+> 1. Hiện trạng app và route thực tế; phần tái sử dụng từ khung React 19/Vite/BrowserRouter hiện tại và phần cần thêm. Đề xuất route công khai cho danh mục/chi tiết gói, phân biệt route đã tồn tại với route mới đề xuất; khách vãng lai phải xem được.
+> 2. Bảng ánh xạ từng khối UI K1/K2/K3 sang dữ liệu GET /api/catalogue hoặc GET /api/catalogue/packages/{packageId}. Bao gồm services, packages, extras, reviews, highlights, samples, giá fixed/perPerson và headcountLimits. Giá/metadata lấy từ API; không mang dữ liệu nghiệp vụ hard-code từ prototype sang. Extras của chi tiết gói là danh sách hiển thị theo quyết định đã chốt, không tự dựng luật đặt lịch mới.
+> 3. Danh sách file dự kiến sửa/thêm, component dùng chung vừa đủ, CSS theo token hiện có. Prototype chỉ tham khảo bố cục/trải nghiệm; không mang nguyên dependency, router hoặc state giả vào repo.
+> 4. Kiểm kê asset/font: đường dẫn thật, khả năng dùng offline, nguồn/quyền sử dụng và nội dung còn thiếu. Ảnh catalogue phải dùng URL API cung cấp; không dùng ảnh private preview GS-1020 làm ảnh public. Không dùng ảnh AI gắn danh tính khách đánh giá như ảnh thật.
+> 5. CTA của F1: đối chiếu route chat/yêu cầu/đăng nhập đang có, nêu rõ đích nào chưa triển khai và cách bàn giao sang F3. Không đề xuất href="#", nút giả thành công hoặc route tưởng tượng như đã tồn tại. Phụ thuộc CTA chưa có không đồng nghĩa phải chờ editedPhotos hoặc helper thanh toán mới làm được nội dung catalogue.
+> 6. Kế hoạch kiểm tra khi triển khai: loading/error/Retry/empty và package không tồn tại; normal/slow/error/empty; API request không lặp vô ích; direct route/reload/Back; mobile 360/768/1280 không tràn; keyboard, focus, heading/landmark/alt, vùng bấm, reduced-motion; build và preview offline với mock vẫn chạy; W3C trên HTML render thực tế. Liệt kê rõ phần chỉ là kế hoạch, chưa được kiểm.
+>
+> Phạm vi F1 là trang chủ/dịch vụ, danh mục và chi tiết gói. Không triển khai chat, booking, gallery, payment, staff, Admin A7 hoặc các màn ngoài phân công. editedPhotos của proposal/booking, readyForRemaining và selection GS-1022 vẫn là các việc WG-13 đang chờ; không tự sửa để mở rộng lượt này.
+>
+> Chỉ được thêm entry AI-LOG cho công việc khảo sát thực tế của Claude, đúng tool/model phiên này, dẫn prompt, ghi file đã đọc, kết luận và kiểm tra thực sự đã chạy. Không sửa client, mock, seed/assets, contract, workflow, brief hoặc tài liệu đồng đội. Không ghi trao đổi/hoạt động Codex. Nếu cập nhật AI-LOG thì chạy npm run check và git diff --check; không gọi build/browser/test là đã pass nếu chưa chạy. Cuối lượt báo phương án, những quyết định cần Hằng chốt, phần thiếu bằng chứng và diff AI-LOG. Tôi review rồi tự commit checkpoint trước khi giao triển khai.
+
+
+### 2026-11-28 — Hằng — Reassess F1 against the full prototype export
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/f1-catalogue`, after audit checkpoint `4076757`.
+
+> Rà bổ sung phương án WG-16 F1 trên bản prototype full mới, sau checkpoint khảo sát 4076757. Kiểm tra AGENTS.md và Git, dùng tiếp hang/f1-catalogue; giữ thay đổi có sẵn, không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng. Lượt này chưa triển khai màn.
+>
+> Nguồn tham khảo chính: ../figma-make-full-20261128/, giải nén từ figma-make-full.zip do Hằng tải. Đọc src/app/routes.tsx, src/pages/customer/ServicesPage.tsx, PackagesPage.tsx, PackageDetailPage.tsx, các component/hooks/data customer được import, src/index.css, src/styles/theme.css, guidelines và package.json. Không sửa bản export. Các hướng dẫn Tailwind/hash router/dependency của prototype chỉ thuộc prototype, không thay quy tắc React/Vite/BrowserRouter/plain CSS của grad-studio.
+>
+> Đọc lại báo cáo/entry khảo sát trước và đối chiếu client, catalogue contract/mock hiện tại. Bản full có các component trước đó thiếu (HashLink, Reveal, Process, YearbookGravity, FacesGrid, Testimonials, ChatSection, HeroSlideshow), CSS/theme và ảnh nhúng thật. Kiểm nội dung và import thực tế; không mặc định mọi ảnh/module đều dùng được chỉ vì có file. Bản figma-make cũ chỉ dùng khi cần so lịch sử, không tiếp tục lấy thiếu sót của nó làm kết luận về bản full.
+>
+> Đầu ra:
+> 1. Bảng cập nhật kết luận khảo sát cũ: điều nào giữ, điều nào đã được nguồn full giải quyết, điều nào còn thiếu. Giữ báo cáo cũ như lịch sử, không viết lại thành đã đọc bản full từ trước.
+> 2. Rà từng khối K1/K2/K3, xác định bố cục, component, tương tác và asset thật; lập bảng ánh xạ sang API catalogue. Phân biệt dữ liệu nghiệp vụ (dịch vụ, gói, giá, extras, đánh giá, ảnh catalogue từ API) với nội dung/asset trang trí tĩnh được phép theo quy tắc repo. Không mặc định bỏ banner ảnh, Gallery, FacesGrid hoặc hiệu ứng chỉ vì API không có trường trùng tên. Nếu một khối cần metadata/ảnh mới hoặc endpoint chưa có, báo cụ thể phương án và phạm vi contract/mock riêng; chưa tự sửa.
+> 3. Đề xuất giữ thiết kế phù hợp trong stack hiện có: font/token, responsive, motion và reduced-motion. Không mang Tailwind, matter-js, lucide-react, hash router hoặc dependency khác sang repo theo bản export. Với hiệu ứng cần thư viện, đề xuất cách đơn giản bằng công cụ hiện có hoặc đánh dấu cần quyết định, không tự thêm dependency.
+> 4. Kiểm kê ảnh nhúng và font liên quan F1: nguồn file/module, dữ liệu thật hay rỗng, nội dung và thông tin nguồn có thể xác minh, cách xuất thành asset offline ở lượt triển khai được duyệt. Không coi ảnh AI có mặt là ảnh khách thật hoặc dùng làm avatar đánh giá. Không tái sử dụng preview riêng tư GS-1020 làm ảnh public. Không tự kết luận mọi ảnh Gemini đều bị cấm vì thiếu file licence cạnh ảnh; ghi đúng bằng chứng và điều chưa biết.
+> 5. Cập nhật phương án route /, /goi, /goi/:packageId, xử lý loading/error/Retry/empty/404 và đổi packageId. Đây vẫn là phương án để duyệt, chưa coi route mới đã có. Đánh giá tác động Layout/nav dùng chung và file cần phối hợp; không tự sửa phần đồng đội.
+> 6. Rà CTA theo khả năng thực tế. Không dùng nhãn Đăng nhập để hỏi studio nếu đăng nhập xong chỉ quay về chi tiết gói mà chưa hỏi được. Đề xuất CTA có đích hoạt động ở F1 và phần cần nối F3 sau, không route tưởng tượng/nút giả. Khi nói về gửi bookingRequest, ghi chính xác packageId nằm trong request.packageId của POST /api/conversations/messages, không ở top-level.
+> 7. Báo danh sách file dự kiến sửa/thêm cho implementation, thay đổi contract/mock/asset nào cần tách checkpoint trước client, các quyết định thực sự cần Hằng chốt và kế hoạch kiểm tra. Không bắt Hằng chốt lại quyết định nghiệp vụ đã có; không đưa cả tám câu hỏi cũ nếu nguồn full đã giải quyết. F1 độc lập với snapshot booking và helper payment đang chờ Yến/Vy.
+>
+> Chỉ thêm entry AI-LOG cho công việc khảo sát bổ sung thực tế của Claude, dẫn prompt, đúng tool/model phiên này và kết quả đã kiểm; giữ entry khảo sát cũ. Không sửa client, mock, seed/assets, contract, workflow, brief, tài liệu đồng đội hoặc nguồn prototype. Không ghi trao đổi/hoạt động Codex. Không cài dependency hay chạy script của export trong lượt này. Phân biệt đọc source với đã render/kiểm trình duyệt.
+>
+> Chạy npm run check và git diff --check sau cập nhật AI-LOG. Cuối lượt đưa phương án cập nhật, các điểm cần quyết định, diff AI-LOG và phần chưa kiểm. Tôi review, tự commit checkpoint rồi mới giao triển khai.
+
+
+### 2026-11-28 — Hằng — Prepare F1 assets while preserving prototype interactions
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/f1-catalogue`, after reassessment checkpoint `72ae20c`.
+
+> Chuẩn bị asset và phương án chuyển F1 sang app thật sau checkpoint khảo sát 72ae20c. Dùng tiếp hang/f1-catalogue; kiểm Git, AGENTS.md và brief trước khi sửa. Giữ thay đổi có sẵn, không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Yêu cầu thiết kế Hằng chốt: giữ nguyên giao diện, hiệu ứng và tương tác F1 của prototype full. Không tự bỏ khối, giảm tương tác hoặc thay hiệu ứng bằng bản tĩnh. Đặc biệt YearbookGravity phải giữ kéo thả, rơi và va chạm; không thay bằng polaroid xếp tĩnh. Giữ slideshow/chấm chọn, parallax, Reveal/MaskHeading/FocusReveal, tương tác Gallery/FacesGrid và các hành vi F1 khác thực sự có trong source. Đây là yêu cầu về kết quả tương tác, không phải cho phép chép cả stack prototype vào repo.
+>
+> Nguồn thiết kế: ../figma-make-full-20261128/, tập trung K1/K2/K3 và các import customer liên quan. Không dùng bản figma-make cũ làm nguồn chính. Giữ bản export nguyên trạng. Đối chiếu catalogue contract/mock và client framework hiện có. Bản prototype là chuẩn về giao diện/tương tác; contract là chuẩn dữ liệu và nghiệp vụ: ba gói, giá fixed/perPerson, extras không cộng giá, request.packageId, lịch chỉ giữ sau cọc hợp lệ. Không giữ dữ liệu giả hoặc câu trả lời chat tự sinh để giả làm chức năng thật.
+>
+> Lượt này làm phần chuẩn bị cụ thể, chưa sửa màn:
+> 1. Chuẩn bị asset trang trí F1 trong client/src/assets/home/ từ data URI thật của export, giữ bố cục/crop/chất lượng phù hợp và dấu nhận diện AI hiện có; không tạo lại ảnh bằng AI, không tự tải ảnh khác. Bao gồm các ảnh hero, Gallery, FacesGrid và ảnh polaroid cần cho các khối đã chốt giữ. Ảnh AI có mặt được phép dùng làm minh họa có ghi chú, không gắn danh tính khách thật hoặc dùng như avatar người viết đánh giá. Không lấy ảnh đang làm preview riêng tư GS-1020 hoặc bộ linh-* cho trang public. Nếu khối đang dùng các ảnh đó, chọn ảnh minh họa public phù hợp từ export và báo mapping thay ảnh; giữ nguyên khối và tương tác.
+> 2. Chỉ xuất asset thực sự dùng hoặc cần cho phương án F1, không chép toàn bộ 180 ảnh vào client. Lập README nguồn theo từng file: module/key gốc, AI hay Commons, tác giả/giấy phép có bằng chứng, khối dự kiến sử dụng, kích thước/dung lượng và biến đổi đã làm. Không gán giấy phép CC0 cho ảnh Gemini, không bịa quyền sử dụng. Giữ nguồn/chú thích Commons nếu dùng. Kiểm file decode được, xem contact sheet của toàn bộ ảnh được chọn và kiểm các ảnh nghi ngờ riêng; ghi rõ ảnh nào chưa xem.
+> 3. Ảnh bìa dịch vụ/gói/samples vẫn phải lấy URL từ API. Với ảnh catalogue muốn thay để sát prototype, lập mapping đề xuất tới ba service/packageId hiện có, gồm cover/samples/alt và nguồn ảnh; chưa sửa mock/public/catalogue, studio.json hoặc contract trong lượt này. Không nhúng ảnh catalogue trực tiếp trong component để vượt API. Đề xuất checkpoint seed/asset riêng nếu cần.
+> 4. Lập bảng giữ hiệu ứng/tương tác: component nguồn, hành vi cụ thể, dependency đang dùng, cách chuyển sang React/plain CSS của repo và cách kiểm tương đương. Với YearbookGravity, nêu rõ matter-js đang đảm nhiệm kéo thả/vật lý và phạm vi cần dùng. Nếu giữ hiệu ứng cần dependency mới, đề xuất package/version, mục đích, giấy phép, tác động bundle và phương án tích hợp riêng để Hằng quyết định theo quy tắc repo; chưa cài dependency, chưa sửa package.json/lockfile. Không coi chưa duyệt dependency là lý do tự làm bản tĩnh hoặc cắt tính năng.
+> 5. Giữ bố cục full-width trang chủ. Đề xuất thay đổi Layout giới hạn ở route public/F1, giữ container/hành vi các màn khác; liệt kê phạm vi cần thông báo Vy/Yến. Không sửa Layout trong lượt này. Giữ font local hiện có; nếu cần Playfair Italic thì xác minh file và OFL trong docs/pa2, nêu đường dẫn và checkpoint bổ sung, chưa tự sửa font/CSS.
+> 6. Các bổ sung accessibility phải giữ trải nghiệm mặc định: nút tạm dừng slideshow, keyboard/focus và chế độ giảm chuyển động khi người dùng bật prefers-reduced-motion. Không tắt hiệu ứng cho mọi người để đạt kiểm tra. Với kéo thả, đề xuất thao tác bàn phím tương đương và cách tránh cản cuộn trên mobile.
+> 7. ChatSection và CTA: giữ ý đồ giao diện, nhưng không mang timer trả lời giả sang app. Nêu phần cần nối F3/API và đích hoạt động thực tế trong F1; không tự xóa thiết kế hoặc tạo nút giả. FacesGrid là minh họa riêng, đánh giá đọc reviews từ API; không gán ảnh chân dung AI vào tên người đánh giá.
+>
+> Phạm vi file được sửa/thêm: asset ảnh và README nguồn trong client/src/assets/home/, AI-LOG.md. Có thể ghi các bảng mapping/phương án chuẩn bị trong README này để lượt implementation dùng lại. Không sửa màn/component/hooks/styles, App/Layout, dependency/lockfile, mock/seed/contract, workflow, brief, tài liệu đồng đội hoặc prototype. Không triển khai gallery/payment/staff hay mở rộng ngoài F1.
+>
+> Chạy npm run check và git diff --check; kiểm dung lượng, khả năng decode và nguồn của asset được xuất. Không dùng git add -N/reset để kiểm file mới, không thay đổi index. Ghi rõ không chạy build/browser nếu chưa chạy; đọc source hoặc contact sheet không chứng minh hiệu ứng đã hoạt động trong app.
+>
+> Thêm entry AI-LOG cho công việc Claude thực tế, đúng tool/model phiên này, dẫn prompt, file/asset đã chuẩn bị, biến đổi ảnh và kiểm tra thật, các dependency còn chờ. Không ghi trao đổi/hoạt động Codex hoặc hash chưa có. Cuối lượt báo mapping asset, bảng giữ hiệu ứng, các quyết định dependency/seed/Layout thực sự cần chốt và diff. Không hỏi lại có muốn giữ kéo thả hay không: Hằng đã chốt giữ. Tôi review rồi tự commit checkpoint trước khi giao phần tiếp theo.
+
+
+### 2026-11-28 — Hằng — Add the approved physics dependency and local italic font for F1
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/f1-catalogue`, after assets `3628f5d` and record `b6b47e1`.
+
+> Chuẩn bị dependency vật lý và font Italic cho F1 sau checkpoint asset 3628f5d và hồ sơ b6b47e1. Kiểm tra AGENTS.md, branch, HEAD, working tree; dùng tiếp hang/f1-catalogue, giữ thay đổi có sẵn. Không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Thêm matter-js 0.20.0 để giữ nguyên kéo thả, rơi, va chạm của YearbookGravity và bổ sung Playfair Display Italic từ nguồn local. Đây là lượt chuẩn bị riêng trước code màn; không thay hiệu ứng bằng bản tĩnh. Bố cục public full-width đã được tôi đồng ý về hướng thiết kế, nhưng chưa sửa Layout trong lượt này.
+>
+> 1. Thêm matter-js phiên bản chính xác 0.20.0 vào dependencies của client/package.json bằng package manager/lockfile hiện có. Cập nhật client/package-lock.json tương ứng. Không cài vào root, không thêm @types hoặc package khác, không nâng cấp các dependency không liên quan, không dùng npm audit fix. Kiểm metadata/license của đúng phiên bản và dependency tree thực tế; nếu lockfile có thay đổi ngoài phạm vi, giải thích và giữ diff tối thiểu. Tôi duyệt dependency này theo AGENTS.md §2; không cần hỏi lại việc giữ vật lý.
+> 2. Chép nguyên bytes docs/pa2/assets/fonts/PlayfairDisplay-Italic.ttf sang client/src/assets/fonts/. Kiểm font thực tế và giấy phép OFL hiện có, không sửa tài liệu PA#2. Thêm @font-face vào client/src/styles/tokens.css với font-family Playfair Display, font-style italic, font-weight 400 900, font-display swap và URL local. Giữ nguyên token/màu/khoảng cách/font-face khác. Cập nhật README font với nguồn và giấy phép đúng, không dùng Google Fonts/CDN.
+> 3. Cập nhật FRONTEND.md mục Libraries để ghi matter-js đã thêm cho YearbookGravity, chưa có component sử dụng; giữ hướng dẫn và phân công khác. Trong client/src/assets/home/README.md, cập nhật trạng thái hai đề xuất dependency/font thành đã được tôi duyệt và đã chuẩn bị theo kết quả thực tế. Không ghi hiệu ứng đã chạy hoặc hứa kết quả giống prototype chỉ vì cài cùng thư viện. Việc lazy-load engine khi khối vào viewport và kiểm tương tác thuộc lượt implementation sau.
+>
+> Chỉ sửa client/package.json, client/package-lock.json, file font mới, client/src/assets/fonts/README.md, phần @font-face cần thêm trong client/src/styles/tokens.css, FRONTEND.md mục Libraries, trạng thái dependency/font trong client/src/assets/home/README.md và AI-LOG.md. Không sửa màn, component, route, Layout, mock, seed, contract, workflow, ảnh hoặc bản export. Không thêm code demo để ép matter-js vào bundle.
+>
+> Kiểm tra:
+> - Xác nhận phiên bản matter-js được resolve là 0.20.0 và đọc được package từ client; kiểm engine tối thiểu trong tiến trình kiểm tra riêng nếu cần, không tạo tính năng.
+> - So hash font nguồn/đích, kiểm @font-face và giấy phép.
+> - Chạy npm run check, git diff --check ở root repo; npm run build trong client. Kiểm build output và chỉ báo size engine nếu thực sự được bundle; chưa import trong app thì không dùng kích thước build hiện tại làm size của matter-js.
+> - Không commit node_modules hoặc build output ngoài phạm vi. Nếu build thay artifact đã track, báo rõ, không tự reset/stash hoặc stage chúng.
+> - Chưa chạy browser/drag/physics/font render thì ghi chưa kiểm; build pass không thay thế kiểm giao diện. Không cần chạy mock HTTP tests hoặc contract-check khi không đổi các phần đó.
+>
+> Thêm entry AI-LOG cho công việc thực tế bạn thực hiện: đúng tool/model, dẫn prompt, sự đồng ý của tôi, file thay đổi, kiểm tra đã chạy và phần chưa tích hợp; không ghi trao đổi/hoạt động Codex hoặc hash chưa có. Báo diff tách phần dependency và font để tôi tự chia commit phù hợp, dependency riêng trước feature. Tôi review rồi tự stage/commit/push.
+
+### 2026-11-28 — Hằng — Prepare catalogue photos from the full F1 prototype
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared before execution on `hang/f1-catalogue`, after checkpoint `bccab6d`.
+
+> Chuẩn bị ảnh catalogue cho F1 trên hang/f1-catalogue sau checkpoint dependency/font 720c743, a318ff4 và hồ sơ bccab6d. Đọc AGENTS.md, brief, contract catalogue, mock/catalogue.mjs và các test liên quan; kiểm branch, HEAD, working tree thực tế trước khi sửa. Giữ thay đổi có sẵn, kể cả client/dist/ chưa track; không xóa, stage hoặc đưa build output vào phạm vi. Không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Tôi đồng ý dùng mapping ảnh catalogue từ prototype full đã đề xuất trong client/src/assets/home/README.md. Đây là checkpoint asset/seed trước implementation F1. Tôi vẫn yêu cầu giữ giao diện, hiệu ứng và tương tác prototype, gồm kéo thả/vật lý polaroid; lượt này chỉ chuẩn bị ảnh, không triển khai hoặc giản lược hiệu ứng.
+>
+> Nguồn: ../figma-make-full-20261128/src/data/customer/ và các component/trang customer thực sự dùng ảnh. Đọc bảng Catalogue photos trong README, đối chiếu module và key để tránh trùng tên giữa các module. Không sửa export hoặc docs/pa2/. Xuất JPEG nguyên byte từ data URI, không tải ảnh thay thế, không dùng ảnh riêng tư linh-* hoặc xem-truoc-* của GS-1020. Kiểm trực quan mọi ảnh sẽ đưa vào catalogue, đặc biệt gallery-ky-yeu-1 và gallery-chan-dung-3 chưa được xem ở lượt trước; nếu ảnh không phù hợp, báo đúng ảnh và lý do, không tự đổi sang ảnh không liên quan.
+>
+> Mapping giữ đúng thứ tự:
+> - Service cover: svc-ky-yeu-lop → dich-vu-ky-yeu; svc-tot-nghiep → dich-vu-tot-nghiep; svc-chan-dung → dich-vu-chan-dung.
+> - pkg-ky-yeu: cover photosK3.ts key ky-yeu-co-ban; samples ky-yeu-outdoor-2, ky-yeu-stair-1, ky-yeu-class-2, ky-yeu-stair-4, gallery-ky-yeu-1, mau-ky-yeu-1.
+> - pkg-tot-nghiep-premium: cover photosK3.ts key tot-nghiep-premium; samples grad-creative-4, grad-family-3, grad-ceremony-3, grad-creative-1, grad-family-2, mau-tot-nghiep-1.
+> - pkg-chan-dung-cv: cover photosK3.ts key chan-dung-cv; samples portrait-m-1, mat-11, portrait-f-4, mat-13, gallery-chan-dung-3, mat-5.
+>
+> Đặt file trong mock/public/catalogue/, tên rõ nghĩa khớp regex hiện có của static handler. Một file có thể được tham chiếu nhiều lần nếu cùng ảnh; ghi mapping source module/key → file → service/package/field, kích thước, dung lượng và SHA-256. Giữ các ảnh catalogue cũ vì test hoặc nguồn khác có thể còn dùng; không ghi đè byte ảnh cũ dưới tên cũ để che thay đổi mapping.
+>
+> Trong mock/data/studio.json, chỉ thay services[].cover và packages[].cover/samples theo mapping trên, với Photo vẫn chỉ có url và alt. URL /catalogue/... trỏ tới file mới; alt tiếng Việt mô tả đúng nội dung, dựa trên source và ảnh thật đã xem. Không đổi ID, thứ tự service/package, giá, pricing, headcountLimits, durationMinutes, editedPhotos, highlights, extras, reviews, description hoặc bất kỳ dữ liệu nghiệp vụ/snapshot nào khác. Không gán chân dung AI làm avatar hoặc danh tính của người đánh giá.
+>
+> Ghi nguồn ảnh Gemini là ảnh minh họa do AI tạo theo bằng chứng export; không tự gán CC0 hoặc tên tác giả thật. Cập nhật mock/public/catalogue/README.md để tách rõ nguồn/licence các ảnh cũ với ảnh mới, bỏ khẳng định bao trùm rằng tất cả ảnh không có gương mặt hoặc chỉ là CC0/public domain. Tôi chọn hiển thị chú thích nhìn thấy được “Ảnh minh họa, tạo bằng AI” cho nhóm ảnh AI khi triển khai F1; alt không thay cho chú thích này. Lượt này ghi yêu cầu đó trong README để implementation nối tiếp, chưa sửa UI. Không thêm aiGenerated hoặc field contract chỉ để phục vụ chú thích; không coi ảnh minh họa là ảnh khách hàng thật.
+>
+> Cập nhật riêng mục Catalogue photos trong client/src/assets/home/README.md từ proposal sang kết quả thực tế: mapping, file đã xuất, seed đã nối và yêu cầu chú thích nhìn thấy được ở F1. Sửa nhận định cũ rằng chỉ có hai cách là thêm field contract hoặc ghi trong alt. Giữ nguyên asset trang trí và các mục hiệu ứng/Layout/font/CTA khác.
+>
+> Phạm vi chỉ gồm ảnh mới và README trong mock/public/catalogue/, các trường ảnh nêu trên của mock/data/studio.json, mục Catalogue photos trong client/src/assets/home/README.md và AI-LOG.md. Không sửa handler, test, transport/store, contract/ví dụ HTTP, client code/styles/routes/Layout, dependency, workflow, brief hoặc tài liệu đồng đội. Nếu phát hiện cần đổi schema/endpoint hay file ngoài phạm vi, báo bằng chứng và phần cần tách lượt, không tự mở rộng.
+>
+> Kiểm tra:
+> - So byte/hash ảnh nguồn và đích, decode JPEG, thống kê số file duy nhất và tổng dung lượng. Xem ảnh/contact sheet, phân biệt rõ đã xem ảnh với đã kiểm màn trong trình duyệt.
+> - So studio.json trước/sau bằng dữ liệu parse: chỉ các trường ảnh được phép khác; mọi giá trị còn lại giữ nguyên.
+> - Trên mock riêng mới khởi động, GET /api/catalogue và chi tiết cả ba package: đúng mapping/thứ tự, mỗi package đủ sáu samples, metadata nghiệp vụ giữ nguyên. Fetch mọi URL ảnh mới không token: 200, Content-Type image/jpeg, byte response khớp file và độ dài đúng. Giữ cách chặn path traversal hiện có.
+> - Chạy npm test, npm run check và git diff --check. Không sửa test hoặc giảm assertion để pass.
+> - Chạy contract-check thường và --strict-values trước/sau trên mock mới riêng cho mỗi lượt, theo thứ tự checker thật. Catalogue phải giữ PASS; so từng PASS/FAIL ngoài catalogue với baseline, báo rõ lỗi có sẵn và lỗi mới nếu có. Không bỏ ví dụ, đổi checker hoặc tắt CI. Dừng đúng tiến trình mock bạn tạo, không tắt server của người khác.
+> - Chưa triển khai màn nên không coi asset/HTTP pass là đã kiểm responsive, font, kéo thả, physics, browser hoặc W3C.
+>
+> Thêm entry AI-LOG cho công việc thực tế bạn làm, dẫn prompt, đúng tool/model phiên này, file thay đổi, kiểm tra đã chạy và phần chưa kiểm. Không ghi trao đổi/hoạt động Codex, không đoán hash commit tương lai. Cuối lượt báo diff theo file, mapping ảnh, số file/dung lượng, kết quả kiểm trước/sau và phần còn lại để triển khai F1. Tôi review rồi tự stage/commit trước khi giao làm màn.
+
+### 2026-11-28 — Hằng — Implement F1 screens with the full prototype interactions
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f1-catalogue` after checkpoint `a580b47`.
+
+> Triển khai F1 để tôi mở trình duyệt review đủ ba màn: trang chủ /, danh sách gói /goi và chi tiết /goi/:packageId. Dùng tiếp hang/f1-catalogue sau checkpoint ảnh 4b45c15 và hồ sơ a580b47. Đọc AGENTS.md, kiểm branch/HEAD/working tree thực tế; giữ thay đổi có sẵn và client/dist/. Không chuyển nhánh, stash/reset, merge, stage, commit hoặc push. Prompt đã có trong brief, không ghi trùng.
+>
+> Nguồn thiết kế là ../figma-make-full-20261128/: ServicesPage, PackagesPage, PackageDetailPage và toàn bộ component/hooks/CSS customer được dùng. Đọc client/src/assets/home/README.md, README font, README ảnh catalogue và docs/api/catalogue.md. Bảng phương án trong README phải được đối chiếu với yêu cầu dưới đây; không coi đề xuất cũ là lý do bỏ tương tác. Dùng React 19, BrowserRouter, plain CSS và token của repo, API client/useApi/AsyncView hiện có; không mang Tailwind/hash router hoặc thêm dependency.
+>
+> Tôi yêu cầu giữ bố cục, hình ảnh, typography, hiệu ứng và tương tác của prototype. Đã duyệt matter-js 0.20.0 và Playfair Display Italic local. Triển khai hoàn chỉnh:
+> - Hero đủ năm slide, cross-fade/zoom, dots/progress, parallax; FocusReveal, MaskHeading, Reveal, hiệu ứng card và Process theo source.
+> - Gallery trang trí đủ nhóm ảnh/filter, chuyển ảnh, mở rộng slice, hover/tap/focus và hiệu ứng con trỏ. Đây là gallery trang trí, không phải luồng chọn ảnh booking. Giữ FacesGrid phóng to/đẩy ô và dialog ảnh; tách khỏi danh tính người đánh giá, không gán mặt AI vào tên review.
+> - YearbookGravity đủ 18 polaroid theo danh sách đã chuẩn bị: rơi, nảy, va chạm, xếp chồng, kéo bằng chuột/cảm ứng, đưa thẻ đang kéo lên trên, Thả lại và xử lý resize. Không thay bằng polaroid tĩnh ở chế độ mặc định. Lazy-load matter-js khi khối cần hiển thị, chạy mô phỏng khi nhìn thấy, dọn engine/listener/rAF/observer khi unmount; tránh tạo hai engine dưới StrictMode. Kiểm kéo cả hai hướng trên touch và cuộn trang; không coi chỉ đặt touch-action: pan-y là đã giải quyết.
+> - Giữ chuyển động mặc định. Chế độ prefers-reduced-motion có thể tắt autoplay/parallax và bố trí polaroid ổn định; vẫn dùng được nội dung và điều khiển. Thêm pause/play cho chuyển động tự chạy, thao tác bàn phím tương đương, focus rõ, dialog quản lý focus/Escape/trả focus đúng. Không dùng bổ sung accessibility để cắt hiệu ứng cho mọi người.
+>
+> Dữ liệu dịch vụ, gói, giá, extras, reviews, cover/samples lấy từ catalogue API qua client/src/api/. Trang chủ/danh sách dùng GET /api/catalogue; chi tiết dùng GET /api/catalogue/packages/{packageId}. Không hard-code tên/ID/giá gói để thay dữ liệu API, không lấy dữ liệu booking hoặc ảnh riêng tư. Ảnh trang trí dùng asset local đã chuẩn bị. Hiện chú thích nhìn thấy được “Ảnh minh họa, tạo bằng AI” cạnh nhóm ảnh AI; không chỉ ghi trong alt, không gọi đó là khách hàng thật. Các nhóm gia đình/cặp đôi trong Gallery chỉ là nội dung trang trí, không biến thành dịch vụ đặt lịch mới.
+>
+> K2 có link chi tiết cho từng gói; K3 hiển thị đúng tên, dịch vụ, giá/đơn vị, thời lượng, số ảnh chỉnh, mô tả/highlights, extras, ảnh mẫu và reviews. Giá perPerson phải rõ theo người, editedPhotos là số ảnh của booking, extras không tự cộng giá. Giữ tương tác ảnh của K3 theo source. API là nguồn duy nhất, không tính lại hoặc bịa dữ liệu thiếu.
+>
+> Tôi đã duyệt bố cục public full-width. Được sửa App.jsx và Layout.jsx tối thiểu để ba route public có bố cục phù hợp và nav có Gói chụp cho khách chưa đăng nhập/customer; giữ auth, điều hướng vai trò, đăng xuất và màn khác hoạt động. Scope CSS F1 để không làm lệch login/Admin/role homes. Báo rõ diff phần dùng chung để tôi thông báo Vy/Yến. Không tự gửi tin cho đồng đội. Chuyển trang có scroll đúng; anchor trên trang chủ phải tới section thật, không bị scroll-to-top ghi đè. Chi tiết gói đổi packageId không hiện dữ liệu cũ do response đến muộn; direct URL/reload hoạt động.
+>
+> Mỗi phần tải API có loading, error và Thử lại, empty qua cơ chế chung; không làm biến mất toàn bộ thiết kế trang chủ chỉ vì một list rỗng. Không request lặp trong lúc chờ; Retry không reload trang. K3 ID không tồn tại có thông báo và đường quay lại. Mỗi màn/trạng thái có đúng một h1, heading đúng cấp.
+>
+> CTA trong F1 phải có đích hoạt động: hero tới section dịch vụ hoặc /goi; card tới chi tiết gói lấy từ API; các CTA chat chưa có route dùng lời mời xem gói phù hợp. Giữ thiết kế ChatSection với lời chào tĩnh và link /goi, chưa có form gửi/timer trả lời giả. F3 sẽ nối chat và bookingRequest sau. Không tạo route /chat, /yeu-cau hoặc đăng ký giả, không hứa đăng nhập xong chat được. Với nút Xem toàn bộ thư viện đang disabled trong prototype, không tạo link # hoặc thư viện giả; dùng lời chú thích không tương tác nếu chưa có đích, giữ bố cục khối. Đây không phải lý do bỏ tương tác Gallery/FacesGrid.
+>
+> Phạm vi: client/src/pages/public/ cho F1; component/hook/style F1 mới trong cấu trúc client/src/; module catalogue trong client/src/api/; App.jsx, Layout.jsx và CSS dùng chung chỉ phần tối thiểu cần cho public layout/nav. Có thể sửa cơ chế chung useApi/AsyncView nếu thực sự cần, giải thích và kiểm hồi quy màn đang dùng. Dùng ảnh/font/dependency đã có. Cập nhật trạng thái implementation và nhận định cũ “candidates” trong client/src/assets/home/README.md, hướng dẫn route/chạy F1 liên quan trong FRONTEND.md, AI-LOG.md; screenshot/check artifact trong thư mục quy định nếu tạo. Không đổi mock, seed, docs/api, test mock, dependency/lockfile, workflow, tài liệu PA#2 hoặc export. Không triển khai F3/gallery booking/payment/staff/Admin. Nếu thiếu endpoint/dữ liệu thật, báo cụ thể để tách task, không sửa server trong lượt màn.
+>
+> Kiểm tra và bàn giao:
+> - npm run check, npm test, npm run build trong client và git diff --check. Build output client/dist/ có thể được tạo lại nhưng không stage; báo trạng thái. Không bỏ assertion/ví dụ hay sửa CI để xanh.
+> - Chạy mock và vite preview riêng, mở trực tiếp /, /goi, chi tiết cả ba gói, ID sai và URL không tồn tại; thử reload và chuyển nhanh giữa gói. Kiểm 360/768/1280, không cuộn ngang, không dùng overflow hidden ở trang để che lỗi. Dùng breakpoint/token repo, ảnh không vỡ, giá/đơn vị đúng, sticky card phù hợp màn rộng.
+> - Kiểm slow/error/empty, Retry về normal, request log; chặn mạng ngoài nhưng vẫn cho localhost để kiểm ảnh/font offline. Kiểm sơ bộ login, đăng xuất, role home và Admin conversation sau thay Layout.
+> - Trong browser kiểm từng hiệu ứng, chuột/bàn phím/touch, slideshow pause, Gallery filter/slice, FacesGrid dialog, polaroid kéo/thả/va chạm/reset/resize, rời và quay lại route, reduced-motion. Phân biệt touch giả lập với điện thoại thật. Đo chunk matter-js sau import thực tế, không lấy size build trước làm kết luận.
+> - Kiểm landmarks/heading/label/alt/focus, tương phản, vùng bấm; W3C trên HTML đã render. Chụp màn F1 ở ba chiều rộng vào screenshots/ và ghi đúng trạng thái đã kiểm. Nếu môi trường không có browser/validator, báo rõ hạn chế và checklist tôi cần kiểm, không ghi đã pass.
+> - Báo diff theo file, kết quả kiểm thực tế, điểm khác prototype và lý do, phần còn thiếu. Không đánh dấu F1/WG-16 hoàn tất chỉ vì build pass. Đưa lệnh chạy mock/client và URL cụ thể để tôi mở review.
+> - Thêm AI-LOG đúng công việc của bạn, tool/model phiên thực tế, dẫn prompt, kiểm tự chạy và phần tôi chưa kiểm; không ghi hoạt động Codex hoặc hash chưa có. Tôi tự review, stage/commit/push.
+
+### 2026-11-28 — Hằng — Plan the preview store and gallery handoff for payment integration
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after F1 checkpoint `df24f2d`.
+
+> Rà soát để chuẩn bị nhánh/PR bàn giao store ảnh và gallery cho Vy theo nội dung Issue #24 tôi đã cung cấp. Lượt này khảo sát, chưa triển khai hoặc chuyển nhánh. F1 đã có checkpoint dbe2e9e và hồ sơ df24f2d trên hang/f1-catalogue; còn các lỗi review riêng, chưa coi F1 hoàn tất. Kiểm AGENTS.md, Git thực tế, giữ client/dist/ chưa track. Không stage, commit, push, merge, cherry-pick, reset/stash, tạo/chuyển nhánh hoặc worktree. Prompt đã có trong brief, không ghi trùng.
+>
+> Yêu cầu phối hợp: Vy muốn readyForRemaining trong mock/payment-rules.mjs dùng hasSavedSelection(booking) thay booking.photosChosen. Vy nhận sửa payment và test của phần đó sau khi store/phụ thuộc vào main. Tôi cần bàn giao store hợp lệ, hoàn thiện API gallery cần thiết và seed selection cho GS-1022. Chưa tự sửa payment của Vy hoặc xóa photosChosen trong dữ liệu/phần của Yến.
+>
+> Đọc lịch sử và diff của hang/customer-staff-mock, hang/f1-catalogue và origin/main. Kiểm SHA remote bằng thao tác chỉ đọc nếu truy cập được; phân biệt main local, origin/main cache và HEAD thật trên remote. Không lấy main local đang cũ làm nền. Nếu cần fetch để có object mới, báo lệnh chính xác để tôi chạy trước khi chốt phương án; không tự cập nhật ref. Không khẳng định 4076757 là commit triển khai store: kiểm commit thêm mock/previews.mjs (đã thấy 1e3979b), các sửa multipart/filename sau đó và checkpoint nhánh mock 70020e9.
+>
+> Đầu ra cụ thể:
+> 1. Bảng nhánh/SHA, mức độ mới của ref và chênh lệch với main; xác nhận F1 đã có checkpoint, không cần kéo client F1 vào bàn giao.
+> 2. Đồ thị phụ thuộc thực tế của mock/previews.mjs: import, loader/data, ảnh byte, schema booking/jobs/payment được đọc, helper được staff/gallery dùng. Liệt kê file/commit cần lấy, nội dung nào đã ở main, nội dung nào còn thiếu và vì sao. Không chỉ sao chép một file để import chạy; không tự gom toàn bộ 93 commit theo báo cáo cũ.
+> 3. Đề xuất một phương án nhánh riêng từ main mới nhất, tên nhánh và danh sách thao tác/commit có thứ tự để tôi review và tự chạy. So sánh ngắn với PR từ nhánh mock hiện có; chọn phương án ít kéo phần không liên quan nhưng vẫn đủ phụ thuộc, giữ truy vết lịch sử/hồ sơ. Chỉ đề xuất cherry-pick nếu đã xem diff commit và phụ thuộc; không khuyên rebase/squash hoặc sửa lịch sử cũ. Nếu chưa đủ object mới thì kết luận có điều kiện, không đưa chuỗi lệnh tích hợp đoán.
+> 4. Rà docs/api/gallery.md và handler hiện có: endpoint nào còn thiếu, điều kiện validate/lưu selection, quyền đọc byte, liên hệ staff selectedPhotos, editedPhotos proposal/booking đang chờ Yến. Phân biệt store đã có với API lưu lựa chọn chưa có. Chỉ ra phần nào có thể bàn giao trước cho Vy import, phần nào cần xong để Vy test chọn ảnh qua API; không gộp hai mốc thành một.
+> 5. GS-1022: đối chiếu booking, payment, jobs, ảnh preview và selection thực tế. Đề xuất seed nhất quán với timeline và contract, ID ảnh thật thuộc đúng booking, số lượng trong giới hạn; không lấy ảnh GS-1020 gắn lại booking khác hoặc tự tạo selection ID giả. Nếu thiếu nguồn ảnh/editedPhotos hoặc quyết định, nêu đúng dữ liệu cần phối hợp; không suy ra đã được Yến bàn giao chỉ vì thiết kế đã chốt.
+> 6. Kế hoạch kiểm trên nhánh bàn giao: startup từ seed, HTTP store/gallery/staff liên quan, restart, quyền truy cập, selection hợp lệ/không hợp lệ và dữ liệu GS-1022; npm test/check, contract-check theo baseline của main mới. Xác định lỗi nào có sẵn, lỗi nào thuộc PR, tránh làm xanh bằng giảm assertion hoặc tắt CI.
+> 7. Soạn bản trả lời ngắn cho Issue #24 để tôi tự gửi: nhánh/SHA đã xác minh, phạm vi dự kiến, phần còn thiếu, thứ tự bàn giao. Không tự gửi comment, mở PR hoặc hứa đã merge.
+>
+> Chỉ được thêm entry AI-LOG cho công việc khảo sát thực tế của bạn, đúng tool/model, dẫn prompt, bằng chứng Git/code và phần chưa kiểm. Không sửa code, seed, ảnh, contract, client F1, workflow, brief hoặc tài liệu đồng đội. Không ghi hoạt động Codex. Chạy npm run check và git diff --check sau khi ghi log. Cuối lượt báo phương án có thể thực hiện, các bước tôi cần chạy và diff AI-LOG; chưa yêu cầu tôi duyệt lại quyết định đã chốt. Tôi review rồi tự commit checkpoint khảo sát, sau đó mới tạo nhánh và giao triển khai theo phạm vi đã xác định.
+
+### 2026-11-28 — Hằng — Restore the prototype public header and footer and correct F1 review issues
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoint `464c98a`.
+
+> Sửa F1 theo review giao diện của tôi trên hang/f1-catalogue, sau checkpoint F1 dbe2e9e/df24f2d và khảo sát bàn giao 464c98a. Kiểm AGENTS.md, branch/HEAD/working tree thực tế; giữ client/dist/ chưa track. Không chuyển nhánh, stage, commit, push, merge hoặc stash/reset. Prompt đã có trong brief, không ghi trùng. Lượt này sửa F1, không làm phần bàn giao store/gallery cho Vy.
+>
+> Tôi muốn giao diện giữ đúng prototype, đặc biệt:
+> 1. Bỏ nút nổi “Dừng” trên hero mà bản F1 đã thêm. Giữ đủ slideshow năm ảnh, dots/progress, cross-fade, zoom và parallax; không tắt autoplay mặc định hoặc thay bằng ảnh tĩnh. Giữ reduced-motion và dừng khi focus tương tác. Nếu cần điều khiển pause bằng bàn phím, có thể dùng điều khiển chỉ hiện khi focus, tên truy cập rõ, không để nút pill nổi thường trực như cũ. Báo chính xác cơ chế còn lại và giới hạn accessibility, không tự tuyên bố đạt chỉ vì ẩn nút. Yêu cầu này chỉ nhắm nút hero, không tự xóa nút Thả lại hay điều khiển khác.
+> 2. Header public phải theo ../figma-make-full-20261128/src/components/customer/Header.tsx và ảnh prototype tôi đã gửi: logo Grad + Studio italic, nav “Dịch vụ”, “Gói chụp” giữa, tài khoản bên phải; active underline thay nền pill. Trang chủ header phủ lên hero, trong suốt khi ở đầu, chuyển nền kem khi cuộn qua ngưỡng 40px của source. K2/K3 có nền/header phù hợp theo source. Giữ responsive/menu mobile, mở/đóng, Escape và focus; đọc toàn bộ source thay vì chỉ dựng theo ảnh chụp desktop.
+> 3. Footer public theo Footer.tsx của export: nền kem, logo/mô tả studio, cột Dịch vụ, Tài khoản, Liên hệ và dòng bản quyền. Khôi phục tỷ lệ, spacing, font và đường phân cách, không giữ footer một dòng. Dịch vụ lấy từ catalogue API hiện có, tận dụng dữ liệu đã tải nếu phù hợp, không tạo request trùng do render. Thông tin liên hệ/giới thiệu studio tĩnh có thể dùng đúng nội dung prototype như nội dung demo, không invent thông tin mới. Link tài khoản phải đúng khả năng hiện có.
+> 4. Chỉ áp dụng header/footer mới cho ba route F1 public; không làm lệch layout Admin/staff/superadmin/login. Dùng auth thật hiện có, giữ đăng xuất và điều hướng vai trò. Chưa có route đăng ký, lịch chụp/chat thì không tạo nút/link giả để giống ảnh. Giữ bố cục thiết kế và ghi rõ các mục chưa thể nối; dùng nhãn/đích thật, ví dụ Trang của tôi thay Lịch chụp của tôi nếu chỉ có role home. Đăng nhập từ chi tiết gói phải giữ next đúng. Không triển khai chức năng mới ngoài F1.
+>
+> Đồng thời sửa các lỗi review kỹ thuật:
+> - useApi.js: reload gọi run nhưng bỏ cleanup; request Retry A còn sống khi chuyển loader B, nếu A về sau B nó ghi đè state làm màn B loading mãi. Tái hiện bằng response trì hoãn có kiểm soát rồi sửa để chỉ request hiện hành được cập nhật state, kể cả Retry, đổi loader và unmount. Không chỉ che dữ liệu cũ ở render. Kiểm cả màn Hội thoại Admin đang dùng hook.
+> - ScrollManager.jsx: decodeURIComponent(hash) có thể throw với /#% hoặc chuỗi mã hóa sai. Xử lý an toàn; hash không hợp lệ không làm crash app. Kiểm lại anchor thật, đổi route/query, Back/Forward.
+> - FacesGrid: nâng tương phản chữ viết tắt ở trạng thái nghỉ và tương tác theo yêu cầu repo, giữ hiệu ứng phóng to/đẩy ô/ảnh/dialog. Không chuyển cả khối thành tĩnh. Đổi “Khách đã ghé / Những gương mặt đã ghé GradStudio” thành lời giới thiệu ảnh minh họa phù hợp, không khẳng định người AI là khách thật. Giữ đánh giá thật từ API riêng với chân dung AI.
+>
+> Đọc implementation hiện tại, Header/Footer/CustomerLayout, ServicesPage và theme của export để đối chiếu. Giữ React/plain CSS/token/breakpoint repo, font và matter-js đã duyệt. Không thêm dependency. Các hiệu ứng Gallery, FacesGrid và vật lý/kéo thả polaroid đã có phải giữ nguyên ngoài sửa cần thiết.
+>
+> Phạm vi được sửa: client/src/components/Layout.jsx, component header/footer public mới nếu cần, ScrollManager.jsx, api/useApi.js, HomeHero.jsx, FacesGrid.jsx và CSS F1 liên quan; App.jsx, trang F1 hoặc cách chia sẻ dữ liệu catalogue chỉ nếu cần nối layout/footer. Giữ API/contract hiện có; không sửa mock, seed, docs/api, dependency/lockfile, workflow hoặc export. Không đụng logic Admin ngoài kiểm hồi quy hook chung. Cập nhật đúng phần liên quan trong client/src/assets/home/README.md, FRONTEND.md, AI-LOG.md, screenshot/check artifact. Không thêm test runner; có thể dùng công cụ kiểm browser sẵn có và ghi cách tái hiện.
+>
+> Kiểm tra:
+> - npm run check, npm test, build client, git diff --check. Báo diff phần dùng chung; không stage dist.
+> - Preview + mock ở 360/768/1280: header đầu trang/trạng thái cuộn/menu mobile, footer đủ cột, font/logo, không cuộn ngang, không che tiêu đề/anchor. So song song với source/prototype, ghi điểm khác có lý do. Kiểm route trực tiếp/reload K1/K2/K3, đăng nhập/next/đăng xuất, màn Admin.
+> - Hero không còn nút Dừng nổi mặc định; slide/dots/zoom/parallax vẫn chạy, reduced-motion đúng. Kiểm bàn phím và cơ chế pause còn lại; không dùng aria-hidden để che một nút vẫn focus được.
+> - Tái hiện race Retry A → B → B trả trước → A trả sau, màn vẫn giữ B; thử Retry liên tiếp/unmount. Hash sai không throw; hash thật vẫn cuộn.
+> - Đo lại tương phản FacesGrid ở trạng thái nghỉ/focus/dialog; axe và HTML validator nếu công cụ có sẵn. Kiểm nhanh Gallery/FacesGrid/polaroid chuột, bàn phím, touch giả lập để bảo đảm hiệu ứng còn nguyên.
+> - Ghi rõ tự kiểm gì, chưa kiểm gì; không lấy build pass làm browser pass. Cập nhật screenshot bị thay đổi, kết quả W3C/axe đúng phiên bản và trạng thái thật. Dừng chỉ các tiến trình bạn tự tạo.
+>
+> Thêm AI-LOG cho công việc thực tế của bạn, tool/model thực tế, dẫn prompt, quyết định bỏ nút hero của tôi, lỗi đã tái hiện và kết quả kiểm. Không ghi hoạt động Codex, không tạo hash commit tương lai. Cuối lượt báo diff, ảnh so sánh header/footer, kiểm tra đã chạy và lệnh/URL tôi mở review. Tôi tự review rồi stage/commit; chưa đánh dấu F1/WG-16 xong.
+
+
+### 2026-11-28 — Hằng — Correct F1 footer retry, typography, touch overflow and scroll restoration
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoints `6fd751c` and `14770d3`.
+
+> Tiếp tục sửa F1 trên hang/f1-catalogue sau checkpoint code 6fd751c và hồ sơ 14770d3. Đọc AGENTS.md, prompt P13b và entry AI-LOG tương ứng; kiểm branch/HEAD/working tree thực tế trước khi làm. Prompt này đã có trong brief, không ghi trùng. Không stage, commit, push, merge, stash/reset hoặc tạo/chuyển nhánh. Giữ client/dist/ chưa track; tôi tự review và commit.
+>
+> Lượt này xử lý bốn điểm:
+> 1. Footer khi catalogue lỗi: PublicFooter.jsx hiện chỉ báo “Chưa tải được danh sách dịch vụ.” Trên K3 request chi tiết gói độc lập nên Retry của gói không tải lại catalogue footer. Thêm hành động Thử lại truy cập được bằng bàn phím, dùng reload của catalogue hiện có, giữ loading/error/empty rõ ràng. Retry footer chỉ tải catalogue, không reload trang hoặc tải lại chi tiết gói; khi đang tải không gửi trùng. K1/K2 tiếp tục dùng chung state catalogue với footer, không thêm request tự động trùng. Kiểm cả catalogue lỗi nhưng gói thành công và ngược lại.
+> 2. Chữ header/footer: tăng chữ nội dung và điều hướng đang 14px lên ít nhất 16px theo repo, dùng token phù hợp. Giữ logo Grad + Studio italic, tỷ lệ/cấu trúc prototype, nền beige footer và header trong suốt ở đầu trang chủ, ngưỡng 40px, underline active. Kiểm lại 360/768/1280, đặc biệt header 768px sau đăng nhập với tên dài và các vai trò: không tràn, chồng hoặc mất nút/menu. Không đổi breakpoint ngoài 48rem/80rem.
+> 3. FacesGrid touch 360px: tái hiện chạm ô → mở dialog → đóng → focus trả về khiến ô vẫn lớn, đẩy ô bên cạnh ra ngoài khoảng 16px. Sửa nguyên nhân hoặc giới hạn hình học của tương tác để trang không cuộn ngang sau mở/đóng nhiều lần, đổi ô và resize. Giữ phóng to/đẩy ô/dialog, focus trả đúng ô và bàn phím arrow keys; không biến lưới thành tĩnh, không xóa tương tác, không dùng overflow hidden/clip trên html/body/wrapper trang để che lỗi. Kiểm cả chế độ reduced-motion. Báo cách xử lý focus cho touch so với bàn phím và bằng chứng đo document.scrollWidth/clientWidth.
+> 4. Back/Forward: tái hiện K2 cuộn xuống → mở K3 → Back K2 không về vị trí cũ. Bổ sung phục hồi cuộn theo từng history entry, chờ nội dung cần thiết sẵn sàng nếu cần. Giữ URL/direct reload hoạt động, path mới bắt đầu đầu trang, query-only của inbox Admin giữ cuộn, anchor thật dừng dưới header và hash sai không throw. Kiểm Back/Forward qua nhiều gói và nhiều vị trí cùng path; tránh một vị trí dùng chung cho mọi entry, tránh khôi phục sớm rồi bị chiều cao nội dung kẹp về đầu. Nếu quản lý history.scrollRestoration thì có cleanup phù hợp. Không thêm dependency hoặc thay BrowserRouter.
+>
+> Giữ nguyên slideshow/dots/progress/cross-fade/zoom/parallax, Reveal/MaskHeading/FocusReveal, Gallery filter/slice, FacesGrid và vật lý/kéo thả/reset polaroid. Giữ nút hero chỉ hiện khi focus như quyết định trước, autoplay mặc định và reduced-motion riêng. Không tự thêm lại pill Dừng thường trực. Ghi giới hạn pause chuột/touch chính xác, không kết luận toàn bộ WCAG đạt từ axe 0 vi phạm.
+>
+> Phạm vi: client F1/public, ScrollManager và phần chia sẻ state/scroll cần thiết; sửa nhỏ nhất đủ giải quyết. Không sửa mock/seed/contract, dependency/lockfile, CI, export, chức năng chat/gallery/payment hoặc logic Admin. Nếu phát hiện cần đổi contract hay logic đồng đội thì báo riêng. Không chạy assistant khác cùng sửa repo.
+>
+> Kiểm tra thực tế: npm run check, npm test, build client, git diff --check. Preview + mock ở 360/768/1280; direct/reload K1/K2/K3, unknown package, slow/error/empty và Retry; request log cho footer; Back/Forward/anchor/hash sai; menu, đăng nhập next/đăng xuất và hồi quy inbox Admin. Kiểm chuột/bàn phím/touch giả lập, reduced-motion và không cuộn ngang cả sau tương tác, không chỉ lúc tải trang. Tái kiểm nhanh race Retry A → loader B → B trả trước → A trả sau. Không bỏ assertion/ví dụ hoặc chỉnh checker để xanh.
+>
+> Cập nhật README asset, FRONTEND, screenshot/check artifact liên quan theo kết quả thật; W3C/axe nếu công cụ có sẵn, ghi rõ giới hạn và công cụ/phiên bản. Giữ log kiểm lịch sử, phân biệt kết quả mới. AI-LOG chỉ ghi công việc thực tế của bạn, tool/model phiên thực tế, dẫn prompt, lỗi đã tái hiện và kết quả tự kiểm; không ghi hoạt động Codex, không tạo hash tương lai. Cuối lượt báo diff theo file, cách tái hiện trước/sau bốn điểm, kiểm đã chạy/chưa chạy và lệnh/URL mở review. Dừng chỉ tiến trình bạn tự tạo. Không đánh dấu F1/WG-16 hoàn tất chỉ vì các gate qua.
+
+
+### 2026-11-28 — Hằng — Align Gallery and polaroid visuals and preserve catalogue return position
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoints `0da0d7b` and `bce53cf`.
+
+> Tiếp tục tinh chỉnh F1 trên hang/f1-catalogue sau checkpoint code 0da0d7b và hồ sơ bce53cf. Đọc AGENTS.md, brief gần nhất, entry AI-LOG và Git thực tế. Không stage, commit, push, merge, stash/reset, tạo/chuyển nhánh hoặc worktree. Giữ client/dist/ chưa track. Prompt đã ghi trong brief, không ghi trùng; tôi tự review rồi commit. Lượt trước là P13c trong kế hoạch, dù báo cáo gọi nhầm P13b.
+>
+> Tôi đã review giao diện và chốt các yêu cầu sau:
+>
+> 1. Gallery: chỉ đường trắng dọc ở giữa (f1-gallery-line, chạy xuyên phần tiêu đề và vùng ảnh) phải ẩn khi rê chuột vào vùng ảnh, hiện lại khi rời vùng ảnh. Giữ viền trắng quanh ảnh mở rộng, focus indicator, nút Xem và hiệu ứng mở rộng slice/filter/autoplay/pause. Di chuyển qua các slice không làm đường nháy lại; rê lên vùng tiêu đề thì đường hiện lại. Touch/bàn phím không để trạng thái kẹt hoặc mất focus indicator.
+>
+> 2. Khối polaroid: xóa toàn bộ phần hướng dẫn nhìn thấy “Kéo thả ảnh thử xem … Trên điện thoại … Bàn phím …” và nút “Thả lại”, dọn khoảng trống của hàng đó. Đây là quyết định mới thay yêu cầu trước giữ nút reset. Giữ rơi/nảy/va chạm/xếp chồng/kéo thả, thao tác bàn phím và reduced-motion. Có thể giữ hướng dẫn truy cập dạng visually hidden gắn với vùng tương tác nếu cần, không tự dựng hàng hướng dẫn/nút reset nhìn thấy khác để thay thế.
+>
+> 3. Sửa hình thức polaroid giống prototype: các thẻ có cùng kích thước và tỷ lệ tại cùng viewport (có thể đổi kích thước đồng bộ theo responsive). Ảnh nằm gọn trong khung trắng, có viền trên/hai bên và phần trắng dưới dày hơn, bóng đổ giống source. Ảnh hiện tại có tấm tràn khỏi khung, mất viền hoặc lệch so với nền trắng và nhìn không đều; phải tìm nguyên nhân từ DOM/CSS/transform thay vì chỉ đoán. Đọc YearbookGravity.tsx và component/CSS/asset nó import trong ../figma-make-full-20261128/, so với YearbookGravity.jsx/catalogue.css hiện tại. Khung và ảnh là một thẻ thống nhất khi xoay/rơi/kéo, không xoay hoặc di chuyển ảnh riêng khỏi khung. Ảnh được crop nhất quán, không méo; kích thước body vật lý và hộp DOM khớp để không va chạm theo hộp khác kích thước. Giữ hiệu ứng vật lý mặc định, không chuyển thành lưới tĩnh; reduced-motion riêng vẫn hợp lệ. Không mang Tailwind/dependency/router của export vào repo.
+>
+> 4. Header thiếu Đăng ký: tôi muốn có “Đăng ký” cạnh “Đăng nhập” như prototype, cả desktop và menu mobile khi chưa đăng nhập. Trước tiên kiểm route/contract/API và phần F2 của Vy thực sự có sẵn, kể cả bằng chứng ở các ref local liên quan nếu có; phân biệt code trên nhánh khác với code hiện hành. Nếu đã có chức năng hợp lệ trong app thì nối đúng đích, không tạo request trùng hay thay auth. Nếu route/API chưa có như checkpoint hiện tại, báo rõ blocker, file/SHA đã kiểm và phần bàn giao cần Vy cung cấp; không invent endpoint, dựng form giả thành công, link tới route 404 hoặc nút trông bấm được nhưng không làm gì. Không tự merge/cherry-pick nhánh khác hay triển khai F2 thay Vy. Tiếp tục hoàn thành các mục độc lập, không dừng cả lượt vì phụ thuộc này. Kiểm header 360/768/1280, trạng thái auth, các vai trò/tên dài khi có thể nối; giữ 16px, ngưỡng 40px, underline và logo italic.
+>
+> 5. Quay về danh sách đúng chỗ vừa xem: từ /goi cuộn tới một thẻ → mở chi tiết → bấm “Tất cả gói” hoặc “Xem các gói khác” phải trở về vị trí danh sách đã rời, có thẻ gói vừa xem trong ngữ cảnh, không về đầu trang. Áp dụng cả Back của trình duyệt. Hai Link hiện nay tới /goi tạo điều hướng mới nên chỉ phục hồi POP chưa đủ. Lưu nguồn/vị trí cần thiết khi mở chi tiết; nếu mở trực tiếp chi tiết, chưa có nguồn/vị trí danh sách, thì trở về thẻ gói tương ứng trong /goi, dưới header, không đặt scroll theo số pixel đoán. Giữ Link/router semantics; không gọi navigate(-1) mù vì có thể về trang ngoài app. Kiểm mở nhiều gói liên tiếp, nhiều entry /goi ở vị trí khác nhau, reload K3, Back/Forward và gói sai ID; nếu không tìm thấy thẻ thì có fallback hợp lý. Dùng lại state/logic cuộn chung vừa đủ, không tạo hai cơ chế tranh nhau kéo màn.
+>
+> Hoàn thiện thêm hai giới hạn của ScrollManager trong cùng phạm vi mục 5:
+> - Entry mở trực tiếp có key default hiện bị loại khỏi sessionStorage nên cuộn rồi reload không giữ vị trí. Cần nhận diện đúng entry để lưu/khôi phục qua reload mà không dùng chung key default cho URL/entry khác hoặc kéo URL mới tới vị trí cũ không liên quan.
+> - Restore hiện dừng sau 3 giây. Với request trả thành công sau hơn 3 giây, màn có thể bị giữ ở vị trí skeleton ngắn. Phối hợp với trạng thái render/tải nội dung để khôi phục khi nội dung sẵn sàng; không chỉ tăng timeout tùy ý hoặc polling vô hạn. Loading/error/empty phải kết thúc hợp lý, hủy khi unmount/đổi route và ưu tiên người dùng nếu họ đã chủ động cuộn/tương tác.
+> Giữ path mới thông thường ở đầu trang (trừ luồng quay lại danh sách đã chốt), query-only inbox Admin giữ cuộn, anchor dưới header, hash sai không throw, history.scrollRestoration có cleanup. Không thay BrowserRouter hoặc thêm dependency.
+>
+> Giữ các phần đã chốt: hero slideshow/dots/progress/zoom/parallax/cross-fade và nút pause chỉ hiện khi focus; Gallery, Reveal/MaskHeading/FocusReveal, FacesGrid tương phản và chống tràn sau touch. Không tự thêm lại pill Dừng hero thường trực hoặc biến hiệu ứng mặc định thành tĩnh. Không sửa mock/seed/docs/api, dependency/lockfile, CI, export, payment/gallery nghiệp vụ hay logic Admin. Không chạy hai assistant cùng sửa repo.
+>
+> Kiểm tra:
+> - npm run check, npm test, build client, git diff --check; không bỏ assertion/ví dụ hoặc sửa checker để xanh.
+> - Preview + mock: 360/768/1280, direct/reload K1/K2/K3; normal/slow/error/empty, Retry footer và gói độc lập. Request log không lặp.
+> - Gallery line trước/trong/sau hover, chuyển slice/filter; polaroid khi nghỉ/rơi/xếp chồng/kéo thả/resize/reduced-motion: đo kích thước thẻ, viền ảnh và body, chụp cận cảnh đối chiếu source. Kiểm chuột, bàn phím, touch giả lập, focus/dialog và không tràn ngang sau tương tác.
+> - Mục 5: đo vị trí ngay trước điều hướng thực tế, tránh kết luận sai vì Playwright click tự cuộn link vào tầm nhìn; phân biệt vị trí lúc scrollTo với lúc thực sự rời trang. Kiểm nút trong trang lẫn Back/Forward, direct K3 và reload, nội dung trễ hơn 3s, người dùng cuộn trong lúc chờ, lỗi/empty. Hồi quy inbox Admin và race Retry A → B → B trả trước → A trả sau.
+> - axe/W3C trên HTML render nếu công cụ có sẵn, ghi phiên bản/kết quả/giới hạn thật; không suy ra toàn bộ WCAG đạt từ axe 0.
+>
+> Cập nhật phần liên quan trong README asset, FRONTEND, screenshot/check artifact và AI-LOG, đúng tool/model phiên thực tế. Sửa nhãn P13b bị gọi nhầm ở hồ sơ lượt 31ea4e2 thành P13c hoặc đính chính rõ mà giữ nguyên kết quả lịch sử; không đổi các mục P13b thật về header/footer. Giữ lịch sử đính chính phép đo Back của lượt trước. Chỉ ghi công việc thực tế của bạn, không ghi hoạt động Codex hoặc hash tương lai. Báo diff theo file, trước/sau từng mục, phần đăng ký còn chờ nếu có, kiểm tự chạy/chưa kiểm và URL/lệnh mở review. Dừng chỉ tiến trình bạn tự tạo. Chưa đánh dấu F1/WG-16 hoàn tất.
+
+
+### 2026-11-28 — Hằng — Survey customer chat and booking request implementation
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoints `a191adf` and `859943d`.
+
+> Chuẩn bị WG-16 F3: khảo sát chat khách và yêu cầu đặt lịch để chốt phương án triển khai. Lượt này đọc code/prototype/API và báo phương án; chưa triển khai giao diện. Sau checkpoint P13d code a191adf và hồ sơ 859943d trên hang/f1-catalogue. Kiểm AGENTS.md, branch/HEAD/working tree thực tế; giữ client/dist/ chưa track. Không stage, commit, push, merge, stash/reset, tạo/chuyển nhánh hoặc worktree. Prompt đã có trong brief, không ghi trùng. Tôi tự thực hiện các thao tác Git.
+>
+> Đọc nguồn mới nhất tôi đã cung cấp ở ../figma-make-full-20261128/: pages/customer/ChatPage.tsx, BookingRequestPage.tsx, ServicesPage.tsx, PackageDetailPage.tsx, Header/Footer/CustomerLayout, các component/data/style/hook được import. Đọc đầy đủ phần liên quan, không dùng thiếu sót của bản figma-make partial làm kết luận về bản full. Đối chiếu repo: App, PublicLayout, Layout, RequireRole/auth/roles, ScrollManager, AsyncView/useApi, client API, các CTA catalogue và ChatSection; docs/api/conversations-customer.md, conversations-admin.md, catalogue.md, auth.md, README; mock/conversations-customer.mjs, handler Admin, server và test tương ứng. Giữ React/plain CSS/BrowserRouter/token/font; không bê store giả, timer trả lời hoặc dependency của export sang app.
+>
+> Báo phương án cụ thể:
+> 1. Bảng route F3: /chat và URL mở trực tiếp một hội thoại (chọn một quy ước path hoặc query thống nhất), /yeu-cau và ngữ cảnh gói chọn từ K3. Xác định link/guard/next khi chưa đăng nhập, wrong role và 404; cách xử lý không có conversationId. Query UI không tự động đưa nguyên vào API vì contract từ chối query ngoài mode. Đề xuất shell khách tái sử dụng để F1, chat và form nhất quán mà không làm đổi login/Admin/staff/superadmin. Nêu route nào đã có, route nào dự kiến.
+> 2. Ánh xạ từng khối UI và thao tác sang GET list/detail, POST messages, catalogue. Danh sách hội thoại, message text/bookingRequest/proposal hiển thị từ API, trạng thái, timestamp và snapshot; không dùng catalogue hiện tại ghi đè giá/gói của proposal. F3 chỉ hiển thị proposal, hành động đồng ý/từ chối để P15 riêng; không tạo booking từ tin “em đồng ý”. Thiếu editedPhotos không chặn chat/form; không bịa snapshot hay fallback catalogue cho dữ liệu booking/gallery.
+> 3. Phân tích gửi text và bookingRequest: conversationId có thể bị server đổi, phải chuyển URL/workspace theo response và cập nhật list; thread Hoàn thành giữ chỉ đọc nhưng thao tác gửi yêu cầu/tin tiếp phải đúng nhánh routing của contract. Phân biệt text từ trang dịch vụ, text trong thread có booking và bookingRequest từ thread có booking. Không tự chọn thread bằng heuristic trái server. Không polling, dùng Tải tin mới theo contract; tránh request lặp, race khi đổi hội thoại/Retry và mất draft không cần thiết.
+> 4. Form: packageId null hoặc gói thật, shootType chỉ gửi khi chưa chọn gói, extras từ catalogue, headcount theo pricing/headcountLimits; preferredStart là mong muốn ISO +07:00, không cấm quá khứ/hôm nay hoặc tự đặt giờ mở cửa. Validation theo contract, details.fields, giữ dữ liệu khi lỗi, chống gửi đôi. Nêu schema payload chính xác và cách xử lý CTA từ gói không tồn tại/đã ngừng. Không tự tính giá chốt hay tạo slot giữ chỗ.
+> 5. CTA F1: liệt kê nơi cần nối Chat với studio/Yêu cầu đặt lịch từ hero, gói, banner, khối chat, header/footer; phân biệt thay link có route thật và thay nội dung ChatSection bằng dữ liệu API. Đề xuất phạm vi triển khai vừa đủ, không tự dựng chat giả trên trang chủ. Giữ mọi hiệu ứng F1 và các quyết định P13d (không đường dọc Gallery, không hàng hướng dẫn/nút Thả lại, polaroid khung trắng). Đăng ký vẫn chờ F2 của Vy; không triển khai ngoài phạm vi.
+> 6. Nhánh: kiểm lịch sử/ref local xem hang/f3-customer-chat đã tồn tại chưa, base nào có đủ contract/mock/catalogue/auth/F1 hiện tại. Phân biệt main local, origin/main cache và remote thật; nếu chưa xác minh remote thì ghi rõ. Đề xuất SHA nền và quan hệ PR phụ thuộc, kể cả phương án nối tiếp checkpoint F1 nếu cần, nhưng chưa coi tôi đã chốt base và không tự tạo/chuyển nhánh. Không đưa lệnh có thể ghi đè nhánh đã tồn tại. Không mang kế hoạch bàn giao store/gallery chưa chốt thành việc đã tích hợp.
+> 7. Kế hoạch triển khai theo phần API helper, screen/form, shell/CTA, bằng chứng; liệt kê file dự kiến và thứ tự checkpoint phù hợp. Kiểm GET/POST tối thiểu trên mock riêng mới khởi động để chứng minh F3 sẵn sàng nếu môi trường cho phép: khách gửi text/request → Admin đọc đúng hội thoại, quyền/ownership, routing sang conversationId đích. Không làm đổi instance người dùng đang demo. Có thể kiểm trên cổng riêng, không sửa seed/code chỉ để test xanh. Báo lỗi/phụ thuộc chính xác; không sửa contract/mock trong lượt khảo sát.
+> 8. Kế hoạch kiểm khi triển khai: normal/slow/error/empty, Retry, form errors, rapid switch/race, direct/reload/Back, 360/768/1280, keyboard/touch/focus/landmarks/heading/contrast, W3C HTML render, network ngoài bị chặn; thử Linh gửi → Thảo đọc và trả lời → Linh Tải tin mới, không reload trang. Phân biệt kết quả tự chạy với checklist tương lai; không ghi browser pass nếu chưa triển khai.
+>
+> Chỉ được thêm entry AI-LOG cho công việc khảo sát thực tế của bạn, tool/model phiên thực tế, dẫn prompt, file/SHA đã đọc, phương án và kiểm đã chạy/chưa chạy. Không ghi hoạt động Codex. Không sửa client/mock/seed/contract, dependency/lockfile, brief, screenshot của F1 hoặc tài liệu đồng đội. Sau ghi log chạy npm run check và git diff --check. Không cần build/browser lại F1 chỉ vì khảo sát này. Dừng chỉ tiến trình bạn tạo. Cuối lượt báo route/API/component map, khoảng trống thật, nhánh đề xuất và danh sách file dự kiến, diff AI-LOG. Tôi review/commit khảo sát rồi chốt nhánh và brief triển khai; chưa đánh dấu F3 hay WG-16 hoàn tất.
+
+
+### 2026-11-28 — Hằng — Implement customer chat and booking request screens
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after survey checkpoint `dcf7b0b`. Intended branch: `hang/f3-customer-chat`, created by Hằng from that checkpoint before committing this brief.
+
+> Triển khai WG-16 F3: chat khách và form yêu cầu đặt lịch theo khảo sát đã commit dcf7b0b. Tôi tự tạo nhánh hang/f3-customer-chat từ checkpoint đó và commit brief này trước khi gửi bạn. Kiểm branch/HEAD/working tree thực tế; nếu chưa ở nhánh F3 thì báo lại, không tự chuyển. Đây là nhánh phụ thuộc F1, mang theo contract/mock/F1 chưa merge; không coi đã có trên main. Không stage, commit, push, merge, stash/reset, tạo/chuyển nhánh hoặc worktree. Giữ client/dist/ chưa track. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc AGENTS.md, khảo sát F3 trong AI-LOG, docs/api/conversations-customer.md và các contract Admin/catalogue/auth liên quan, client API/auth/shared components, mock và test khách. Đọc FRONTEND.md §9 Screen conventions tại ref origin/main đã kiểm trong khảo sát (a463ecb); không chép đè hồ sơ nhánh này. Dùng bản full ../figma-make-full-20261128/src/pages/customer/ChatPage.tsx, BookingRequestPage.tsx và component/CSS được import để chuyển đúng bố cục, font, màu và tương tác phù hợp. Không bê store/timer giả, hash router, Tailwind hoặc dependency của export.
+>
+> Route và shell đã chốt:
+> - /chat: danh sách hội thoại và composer Nhắn studio, gửi text không kèm conversationId để server chọn thread.
+> - /chat?conversationId=<id>: mở thread cụ thể, direct/reload hoạt động. Query rỗng coi như chưa chọn thread; ID không hợp lệ/404/403 báo trong workspace, không hiện dữ liệu thread cũ. Chỉ dựng path/body API từ query đã đọc, không chuyển location.search nguyên sang API.
+> - /yeu-cau với packageId và conversationId tùy chọn. Cả hai màn dùng RequireRole customer, next giữ đúng path/query qua đăng nhập; wrong role không gửi request API hội thoại. Catalogue public của shell có thể tải như hiện có.
+> - Tái sử dụng PublicLayout/header/footer của Hằng; login/Admin/staff/superadmin giữ layout hiện hành. Không sửa Layout.jsx, auth/roles.js hoặc logic auth của Vy chỉ để thêm nav khách.
+> - Mobile: /chat hiện danh sách và composer mới; khi chọn thread hiện workspace cùng nút về danh sách. Desktop có danh sách cạnh workspace theo prototype. Giữ draft khi chuyển thread/Back, focus hợp lý khi đổi màn, không dùng overflow trang để che lỗi.
+>
+> API và dữ liệu:
+> Tạo helper client/src/api/conversations.js dùng client API hiện có. Dùng GET list/detail và POST /api/conversations/messages; chưa gọi proposal-answers (P15 riêng), chưa tạo booking. List chỉ hiện field thật trong summary, không tự tạo lastMessage/time. Message dùng snapshot chính message; proposal so proposalId với currentProposal để phân biệt hiện hành/đã thay và trạng thái pending/accepted/declined. Không đè package/price snapshot bằng catalogue. editedPhotos thiếu thì không bịa số. resources là key chưa có endpoint tra tên thì không dựng tên Mai/Phòng B. Tin ngoài loại hiển thị chuyên biệt dùng text an toàn, không render HTML raw.
+>
+> Tải tin mới là hành động rõ ràng GET detail, không polling. Chỉ một request cho dữ liệu cần tải; loading/error/Retry/empty qua AsyncView. Cache chỉ phục vụ tránh GET trùng sau POST và điều hướng response, không giữ detail cũ mãi: khi người dùng mở lại thread phải revalidate phù hợp và luôn có Tải tin mới. Phản hồi trễ từ thread A không ghi đè B; điều phối GET và POST để GET cũ không xóa message vừa gửi. Tách draft theo thread/ngữ cảnh mới, không giữ dữ liệu user trước khi sign-out/đổi tài khoản.
+>
+> Gửi text đúng contract: text trim 1–2000; conversationId bỏ hẳn khi gửi mới, không null; thread đang mở gửi ID của thread đó. Thread Hoàn thành giữ lịch sử chỉ đọc, composer đặt rõ ngữ cảnh tiếp tục tư vấn sang hội thoại khác, không khiến người dùng tưởng đang ghi vào thread đã hoàn thành. Server quyết định thread đích. Sau 201 cập nhật detail/list bằng response, không GET lại ngay để thay response. Khi server đổi ID, chuyển URL bằng replace và thông báo role=status; nội dung thông báo phải đúng cả trường hợp thread đang mở lẫn thread mới. Nếu người dùng đã chuyển thread khi request gửi còn chờ, chỉ cập nhật cache/list phù hợp, không kéo họ về. Chống gửi đôi và không làm mất draft mới gõ trong lúc gửi; chỉ xóa draft đã gửi thành công.
+>
+> Form yêu cầu:
+> - Dùng catalogue của PublicLayout. packageId thật hoặc null, shootType chỉ gửi khi null; extras là tên theo catalogue, không giá extra. headcount bắt buộc theo headcountLimits với perPerson, optional 1–100 nếu null, không gửi với fixed.
+> - Ngày/giờ là mong muốn, ghép ISO +07:00 đúng contract, không cấm hôm nay/quá khứ hoặc giới hạn giờ tự đặt. Bỏ đại diện, tạm tính, tối thiểu 20 và danh sách loại chụp hard-code của prototype. Có thể hiện giá tham khảo đúng fixed/perPerson, không tính giá chốt/giữ slot.
+> - Lời nhắn bắt buộc theo contract, có label/hint rõ; sau lần submit đầu validate từng field, giữ dữ liệu khi lỗi. details.fields.text hiện cạnh ô lời nhắn; request.* cạnh control tương ứng; conversationId hoặc lỗi không có control phù hợp ở thông báo chung. aria-describedby, focus lỗi hợp lý, disabled và guard chống gửi đôi.
+> - Gói từ query không còn trong catalogue: thông báo rõ, cho chọn lại hoặc Chưa chọn gói; không âm thầm gửi ID sai. Gói bị gỡ khi submit thì xử lý 400 field và cho tải lại catalogue.
+> - Thành công chuyển /chat?conversationId=<id response>, hiển thị response thật, xử lý mode empty trả messages=[] trung thực; không tự thêm message giả để che empty.
+>
+> Component form: Field/Select của PR #17/#22 chưa có trên base. Không tự merge/cherry-pick hay tạo bản trùng dùng chung. Lượt này được dùng markup .field có label cho input/textarea, checkbox cho extras và nhóm radio có fieldset/legend cho danh sách gói nhỏ từ catalogue, chỉ trong F3; không dùng bare select trái quy ước §9. Nếu component chính thức đã được tích hợp vào nhánh thực tế thì dùng nó sau khi đọc API. CSS mới đặt trong components/customer/customer.css với scope riêng, không đổi tokens/styles dùng chung/AsyncView. Phần cần shared mới hoặc thay code đồng đội ngoài phạm vi thì báo cụ thể, tiếp tục phần độc lập.
+>
+> CTA:
+> - K3 thêm Gửi yêu cầu đặt lịch tới /yeu-cau?packageId=… và Chat với studio tới /chat. Nhãn chat dùng chung, không hứa mang ngữ cảnh gói khi URL chưa mang ngữ cảnh. Form giữ packageId qua next.
+> - Header/footer thêm Tin nhắn cho customer; không thêm đăng ký/lịch chụp/thông báo chưa có route.
+> - ChatSection giữ lời chào giới thiệu tĩnh, đổi CTA sang Chat với studio cho khách hoặc người chưa đăng nhập; vai trò khác giữ đường xem gói. Không dựng hội thoại giả. Testimonials band nối /chat phù hợp role.
+> - Hero và Yearbook giữ CTA hiện tại. Giữ đầy đủ hiệu ứng F1, không đường dọc Gallery, không hàng hướng dẫn/nút Thả lại, polaroid khung trắng và hành vi quay lại danh sách. Đăng ký tiếp tục chờ F2.
+>
+> Phạm vi file dự kiến: client API conversations, pages/customer/ChatPage.jsx và BookingRequestPage.jsx, components/customer và CSS riêng, App.jsx, PublicHeader/PublicFooter/PublicLayout nếu cần, ChatSection/Testimonials/PackageDetailPage cho CTA. Không sửa mock/seed/contract, dependency/lockfile, CI, export hoặc logic Admin. Không thêm runner/dependency. Nếu API thật trái contract thì báo bằng request/response, không tự sửa server trong task màn.
+>
+> Kiểm và bàn giao:
+> - npm run check, npm test, build client, git diff --check; đọc diff docs/api mock để xác nhận không đổi ngoài phạm vi.
+> - Mock riêng cho kiểm, không dùng instance đang demo làm seed sạch. Linh gửi text/request → Thảo đọc/trả lời → Linh Tải tin mới thấy response không reload. BookingRequest từ thread có booking đi đúng ID server trả. Thread Hoàn thành có thể kiểm bằng harness riêng theo test hiện có, không sửa seed chính; ghi rõ đây là fixture kiểm, chưa phải luồng Nhận ảnh thật.
+> - normal/slow/error/empty, Retry; field errors và giữ draft, gửi đôi, đổi A→B khi GET/POST đang chờ, quay lại thread lấy tin mới; ownership/wrong role/401; direct/reload/Back, next; không giữ dữ liệu sau đổi tài khoản.
+> - 360/768/1280: mobile list/workspace, header sau thêm Tin nhắn, form radio/checkbox/tên dài không tràn. Keyboard/touch giả lập, focus, landmarks/h1/heading/alt/label, body >=16px, tap >=44px, contrast. W3C HTML render và axe nếu công cụ sẵn có; ghi rõ giới hạn, không kết luận WCAG đầy đủ từ axe 0. Chặn mạng ngoài vẫn dùng mock/local asset. Hồi quy F1 return-position, footer Retry, menu và Admin.
+> - Cập nhật FRONTEND routes/walkthrough/Not done, screenshots/chat-* và yeu-cau-* ở ba chiều rộng, checks/validator-f3.txt và AI-LOG đúng tool/model thực tế, dẫn prompt, diff và kiểm tự chạy/chưa chạy. Không ghi hoạt động Codex hoặc hash tương lai, không đánh dấu F3/WG-16 hoàn tất nếu chưa kiểm.
+> - Cuối lượt báo diff theo phần API helper/chat/form/shell-CTA/hồ sơ để tôi tự chia commit, khác prototype và lý do, phụ thuộc còn thiếu, lệnh/URL để tôi review. Dừng chỉ tiến trình bạn tạo. Không chạy hai assistant cùng sửa repo.
+
+
+### 2026-11-28 — Hằng — Fix F3 late responses and match the prototype hero text
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoints `9cfce05`, `65e1236` and `e81d9f1`.
+
+> Sửa các lỗi review F3 và hai chi tiết hero tôi đã chốt trên hang/f3-customer-chat, sau checkpoint API 9cfce05, màn 65e1236, hồ sơ e81d9f1. Kiểm AGENTS.md, branch/HEAD/working tree thực tế; giữ client/dist/ chưa track. Không stage, commit, push, merge, stash/reset hoặc tạo/chuyển nhánh/worktree. Prompt đã có trong brief, không ghi trùng. Tôi tự review và commit. F1 đã nằm trong lịch sử nhánh F3 nên sửa hero tại đây, không tự quay về nhánh F1.
+>
+> 1. Race GET/POST khi server chuyển tin sang thread khác:
+> Đọc ChatPage.send/live.current.apply và ThreadWorkspace.load/registerLive. Tình huống: gửi text từ thread A đã Hoàn thành, POST còn chờ → người dùng mở thread B đang nhận GET → server định tuyến POST vào B → POST response được live.apply vào B trước → GET B cũ trả sau vẫn setState bằng snapshot chưa có tin vừa gửi. busy.current không đánh dấu initial GET và load chỉ kiểm alive nên không loại response cũ khi live.apply thay dữ liệu. Có thể tái hiện bằng snapshot GET B chụp trước lúc tin được lưu, giữ response rồi thả sau POST.
+> Tái hiện trước khi sửa, rồi điều phối phiên bản/request của workspace để mọi nguồn cập nhật (initial GET, Retry, Tải tin mới, gửi tại chỗ, response POST từ workspace khác) không ghi đè dữ liệu mới bằng response cũ. Không chỉ khóa composer hoặc che message ở render. Phải kiểm cả hai thứ tự GET trước POST và POST trước GET; nếu đang refresh thì có chính sách rõ, không âm thầm bỏ mất response mới. Cập nhật summary/list nhất quán, không thêm GET trùng để giải quyết bằng may rủi; không dựng tin nhắn giả ngoài response API. Giữ không polling và revalidate khi mở lại thread.
+>
+> 2. Response muộn sau khi rời form hoặc đổi phiên:
+> BookingRequestPage.handleSubmit hiện luôn handOff rồi navigate sau await. Gửi yêu cầu với response trì hoãn → rời /yeu-cau sang /goi hoặc thread khác → response trả về kéo người dùng sang chat. Nếu đăng xuất/đổi tài khoản lúc request đang chờ, callback cũng có thể handoff/điều hướng từ phiên cũ.
+> Tái hiện và sửa để response chỉ điều hướng/thông báo/ghi state cho đúng trang, đúng ngữ cảnh gửi và đúng phiên còn hiện hành. Rời trang hoặc đổi phiên thì không kéo người dùng về, không lộ/đưa response người trước vào trang người sau, không để một lần đăng nhập lại cùng user vô tình kích hoạt callback phiên cũ. Nếu POST đã được server nhận thì không giả vờ hủy nghiệp vụ; khi mở lại phải đọc trạng thái thật. Giữ draft lúc lỗi và chống gửi đôi.
+> Rà cùng rủi ro trong ChatPage.send/sendNew và handoff memory: rời chat/đăng xuất khi POST text còn chờ không được điều hướng trở lại hay prime dữ liệu phiên cũ. Chỉ sửa những nhánh cùng nguyên nhân, không viết lại auth của Vy. Với query thay đổi trong cùng component form, response phải gắn với lần gửi/ngữ cảnh gốc; không dùng alive boolean đơn giản nếu nó cho callback cũ sống lại sau mount/effect kế tiếp.
+>
+> 3. Hero trang chủ: prototype trên desktop có đúng ba dòng “Lưu lại ngày” / “ra trường” italic / “theo cách của bạn”. Hiện chữ “bạn” bị rớt riêng thành dòng thứ tư. Đối chiếu HomeHero/MaskHeading/catalogue.css với ServicesPage và CSS/component của ../figma-make-full-20261128/ ở cùng viewport/font thực tế; chỉnh độ rộng khối chữ/cỡ chữ responsive vừa đủ để dòng cuối liền trên desktop tương ứng prototype. Giữ font Playfair local, italic và chuyển động; không ép nowrap toàn bộ trên mobile gây tràn, không overflow hidden trên wrapper trang để che. Kiểm 360/768/1280 và desktop rộng như ảnh review; mobile được xuống dòng phù hợp. Báo số dòng trước/sau khi font tải xong, không lấy ảnh chụp ở hai viewport khác nhau làm bằng chứng khớp.
+>
+> 4. Đổi nguyên văn đoạn mô tả nhỏ bên dưới hero thành:
+> “Kỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.”
+> Đây là câu tôi chủ động chốt, gồm dấu em dash, thay câu hiện dùng dấu hai chấm và “xem gói và giá”. Giữ nguyên dấu câu và nội dung này dù quy ước cũ tránh dấu nối; ghi quyết định thực tế này trong AI-LOG của lượt sửa. Không tự thay CTA Hero/Yearbook, không đổi yêu cầu Đăng ký đang chờ Vy.
+>
+> Phạm vi: ChatPage, ThreadWorkspace, BookingRequestPage, chatHandoff và helper F3 liên quan nếu cần; HomeHero/catalogue.css/heading liên quan chỉ để sửa hai mục hero. Giữ thiết kế chat/form, payload/routing theo contract, field validation, draft và guards; không triển khai F6 proposal-answers, gallery, payment hoặc store. Không sửa mock/seed/docs/api, dependency/lockfile, CI, export, logic Admin/auth của đồng đội; nếu cần thay shared component cho hero thì kiểm mọi nơi sử dụng và chỉ sửa nhỏ nhất. Không chạy assistant thứ hai cùng sửa repo.
+>
+> Kiểm và bàn giao:
+> - npm run check, npm test, build client, git diff --check. Không bỏ assertion/ví dụ hoặc chỉnh checker/CI để xanh.
+> - Browser preview + mock riêng: điều khiển response tái hiện rõ hai lỗi trước/sau; bảo đảm dữ liệu GET cũ và POST mới thật sự khác nhau. Thread Hoàn thành dùng fixture kiểm riêng giống test hiện có, không sửa seed chính và không nói là luồng Nhận ảnh thật.
+> - Race: A→B khi GET/POST chờ, POST đích B tới trước GET cũ, refresh B đang chờ; draft mới gõ trong khi gửi vẫn giữ, gửi đôi chỉ một POST, không GET trùng sau POST; lỗi/Retry và normal/slow/error/empty trung thực.
+> - Gửi request/text rồi rời trang, Back/Forward, đổi query, đăng xuất/đăng nhập khác user và đăng nhập lại cùng user khi response còn chờ; màn hiện tại không bị kéo đi, response cũ không prime phiên mới.
+> - Hồi quy Linh gửi → Thảo đọc/trả lời → Linh Tải tin mới; form fixed/perPerson/null và lỗi theo field; next/wrong role, footer Retry, menu/header 768px, F1 quay lại danh sách gói và hiệu ứng Gallery/FacesGrid/polaroid.
+> - Hero 360/768/1280 và desktop rộng: ba dòng desktop, không tràn ngang, mô tả đúng nguyên văn; autoplay/dots/parallax/zoom, focus-only pause và reduced-motion vẫn đúng. Kiểm bàn phím/touch giả lập phù hợp, axe/W3C phần bị đổi nếu công cụ sẵn có; ghi rõ tự kiểm/chưa kiểm và giới hạn.
+> Cập nhật FRONTEND/README asset đúng phần thay đổi, screenshot/check artifact liên quan và AI-LOG công việc thực tế của bạn, tool/model thực tế, dẫn prompt, lỗi đã tái hiện và cách kiểm. Giữ kết quả lịch sử và ghi đính chính nếu phát hiện phép kiểm trước thiếu ca; không bịa hash, không ghi hoạt động Codex. Cuối lượt báo diff theo phần sửa F3, hero và hồ sơ để tôi chia checkpoint, kết quả trước/sau, phần chưa kiểm, lệnh/URL mở review. Chưa đánh dấu F3/WG-16 hoàn tất. Dừng chỉ tiến trình bạn tạo.
+### 2026-11-28 — Hằng — Survey customer photo selection and delivery
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoint `88b1c42`. F3 review is deferred while F9 is surveyed.
+
+> Chuyển ưu tiên sang WG-16 F9: chọn ảnh và nhận ảnh. Lượt này chỉ khảo sát và đề xuất phương án, chưa triển khai mock hoặc giao diện. Tôi review F3 sau; không sửa chat, hero hoặc coi F3 đã hoàn tất. Đọc AGENTS.md; kiểm branch/HEAD/working tree thực tế. Mốc chuẩn bị là hang/f3-customer-chat tại 88b1c42; client/dist/ chưa track. Không stage/commit/push/merge, stash/reset, tạo/chuyển nhánh hoặc worktree. Tôi tự làm Git. Prompt đã có trong brief, không ghi trùng.
+>
+> Đọc đầy đủ phần liên quan trong ../figma-make-full-20261128/src/pages/customer/ChoosePhotosPage.tsx, ReceivePhotosPage.tsx, BookingDetailPage.tsx, PaymentPage.tsx và component/layout/style/data được import. Đối chiếu App, PublicLayout, RequireRole, API client, AsyncView/useApi và cách bảo vệ ảnh riêng tư. Giữ React/plain CSS và font/token hiện có; không bê dữ liệu giả, timer, store, dependency hoặc giới hạn 30 ảnh cố định của prototype vào app.
+>
+> Đọc docs/api/gallery.md, staff-jobs.md, payments.md, bookings-admin.md, conversations-admin.md, auth.md, README; PO-DECISIONS và phân công mới nhất. Đối chiếu mock/server.mjs, previews.mjs, payment-rules.mjs, booking/proposal/staff handlers, seed/loader và test. Báo bảng contract → handler/store/seed → client cho GET gallery, PUT selection, POST receive và GET byte preview; ghi rõ đã có/chưa có, không suy ra endpoint đã chạy chỉ vì có contract hoặc helper.
+>
+> Phụ thuộc cần kiểm chứng:
+> - editedPhotos phải đi từ catalogue vào proposal snapshot rồi booking snapshot, gồm booking lịch sử; gallery không lấy giới hạn từ catalogue hiện tại và không tự fallback khi thiếu snapshot. Xác minh nhánh/SHA bàn giao thực tế của Yến và cách xử lý booking thiếu field đã được chốt hay chưa.
+> - readyForRemaining là helper chung của Vy; kiểm việc chuyển photosChosen sang hasSavedSelection, nơi khóa lựa chọn lúc payment thành công, quyền upload/đổi trạng thái shoot trong lúc pending. Không viết điều kiện thanh toán thứ hai.
+> - Kiểm GS-1020 có 12 preview, giới hạn 10, chưa lưu lựa chọn; GS-1022 đã trả 70% phải có lựa chọn seed thật và khóa đúng. Đối chiếu dữ liệu thực tế, không đổi seed/ownership để khớp dự kiến hoặc chiếm mã GS-1024.
+> - Tôi đã quyết định để Yến làm phần phối hợp rồi bàn giao Vy ở Issue #24. Lượt này chỉ đọc tình trạng, không nhận làm thay, không đăng comment, nhắn đồng đội hay mở PR. Tại lúc chuẩn bị, Issue #24 chưa có comment và PR #16 vẫn mở ở bbd5445; đây không phải bằng chứng code đã tích hợp. Nếu có quyền truy cập, kiểm read-only trạng thái remote mới nhất, ghi SHA và nội dung liên quan; nếu không thì nói rõ chỉ kiểm local/cache. Không tự fetch/merge hay sửa ref.
+>
+> Đề xuất UI/API cụ thể cho hai route /lich-chup/:code/chon-anh và /lich-chup/:code/nhan-anh (route dự kiến, phải đối chiếu quy ước F7 của Vy):
+> 1. Map từng khối prototype sang field API; shell/header, đường đi từ chi tiết booking của Vy, customer guard/next, direct/reload, code sai, 403/404 và booking hủy/hoàn thành. Liệt kê phần thiếu route của Vy để chờ tích hợp, không tạo link giả hoặc sửa màn đồng đội.
+> 2. Grid ảnh và xem lớn: ảnh private lấy qua API với bearer bằng cách nào, loading/error/retry riêng ảnh, thu hồi object URL, tránh request lặp và rò ảnh khi đổi booking/user/đăng xuất. Keyboard, checkbox/label, dialog/focus và thao tác mobile.
+> 3. Tách lựa chọn đang chỉnh khỏi bản đã lưu; giới hạn từ photoLimit, đếm ảnh, validation theo field, giữ draft khi save lỗi, chống gửi đôi. Sau save dùng gallery response; reload đọc lại bản lưu. Báo phương án khi đổi booking, GET cũ tới sau PUT, save còn chờ khi rời trang hoặc đổi phiên. Không áp dụng quy tắc số ảnh/tin chỉ tăng để bác bỏ dữ liệu mới sau restart mock hoặc empty mode.
+> 4. Thanh toán 70% dùng flow/API của Vy và cờ/notice của gallery, không dựng payment UI mới hay tự đánh dấu đã trả. Nêu xử lý draft chưa lưu, payment pending/thất bại/hết hạn/thành công, quay về gallery, cập nhật khóa selection từ server; phân biệt chưa lưu với đã lưu rồi sửa draft.
+> 5. Nhận ảnh: hiển thị editStatus, finalFileUrl và canReceive/receiveNotice; POST receive chỉ khi đúng điều kiện contract, cập nhật từ response. Phân biệt mở/tải link với xác nhận nhận; đối chiếu tác động booking và conversation Hoàn thành. Không tự tạo final link hoặc thành công giả.
+>
+> Báo phương án triển khai theo thứ tự contract đã chốt → mock + test → UI + kiểm; tách phần độc lập khỏi phần chờ Yến/Vy. Nêu file dự kiến, test quyền/ownership, giới hạn 1/N/N+1, trùng/ảnh ngoài booking, khóa sau trả đủ, nhận sai điều kiện, restart, normal/slow/error/empty và hồi quy payment/staff/Admin. Khi triển khai màn phải kiểm 360/768/1280, direct/reload, keyboard/focus, W3C HTML render và ảnh offline; đây là kế hoạch, không ghi như đã pass.
+>
+> Kiểm nhánh hang/f9-gallery đã tồn tại chưa và đề xuất base SHA/PR phụ thuộc từ lịch sử thực tế; phân biệt main local, origin/main cache và remote thật. Không mặc định main đã có store hoặc tự tạo nhánh. Có thể kiểm endpoint hiện có trên mock riêng nếu cần, không sửa code/seed và không dùng instance người dùng đang demo. Chỉ dừng tiến trình tự tạo.
+>
+> Chỉ thêm entry AI-LOG cho khảo sát thực tế, tool/model thật, dẫn prompt và nguồn/SHA đã đọc, kiểm đã chạy/chưa chạy; không ghi hoạt động Codex. Không sửa client/mock/seed/contract, brief, dependency/lockfile, screenshot hoặc tài liệu đồng đội. Chạy npm run check và git diff --check sau ghi log. Cuối lượt báo map UI/API, khoảng trống/phụ thuộc có bằng chứng, phần có thể bắt đầu ngay, nhánh đề xuất và diff AI-LOG. Tôi review kết quả rồi chốt brief triển khai; chưa đánh dấu F9/WG-16 hoàn tất.
+
+### 2026-11-28 — Hằng — Port the F9 prototype presentation components
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after survey checkpoint `cd1c784`.
+
+> Tôi chốt chuyển giao diện F9 từ prototype Figma sang dự án trước, trong lúc chờ API và dữ liệu dùng chung. Triển khai các component trình bày thật bằng React/CSS, không khảo sát lại toàn bộ và không tự nhận triển khai backend thay Yến/Vy. Đọc AGENTS.md, entry khảo sát F9 ở brief/AI-LOG, kiểm branch/HEAD/status. Checkpoint đã kiểm là hang/f3-customer-chat tại cd1c784; tôi tự tạo/chuyển nhánh hang/f9-gallery từ checkpoint có brief này trước khi gửi bạn. Nếu nhánh thực tế khác thì báo rõ. Không stage/commit/push/merge, fetch, stash/reset hoặc tạo/chuyển nhánh/worktree. Giữ client/dist/ chưa track.
+>
+> Đọc đầy đủ ../figma-make-full-20261128/src/pages/customer/ChoosePhotosPage.tsx và ReceivePhotosPage.tsx cùng component, CSS, asset, layout được import; đối chiếu BookingDetailPage/PaymentPage chỉ để hiểu ngữ cảnh. Chuyển thiết kế từ bản full này: bố cục, thứ bậc chữ, màu, khoảng cách, thẻ ảnh, bộ lọc/chế độ xem, vùng đếm/chọn/lưu/thanh toán, tiến trình nhận ảnh và vùng link cuối. Giữ cảm giác thị giác của prototype, kể cả cách xem ảnh dạng lưới/xòe và chuyển động nếu có thể chuyển bằng React/CSS thuần; không tự thay bằng thiết kế tối giản khác. Chụp so sánh ở cùng viewport. Sai khác bắt buộc do contract/accessibility phải liệt kê rõ. Không bê Tailwind, router, dependency, font mạng hoặc store giả của export vào app. Dùng font local, token và nền phong cách .cu hiện có; CSS riêng của F9 được scope, tránh đổi F1/F3 hoặc màn đồng đội.
+>
+> Ranh giới lượt này là component nhận props/callback, chưa nối thành màn nghiệp vụ. Dự kiến đặt ở client/src/components/customer/gallery/ với stylesheet riêng; chọn tên/file theo cấu trúc thực tế. Hai view chọn ảnh và nhận ảnh phải tái sử dụng được khi có page container sau này. Không thêm route F9 vào App, CTA vào màn booking, client API gallery hoặc request gọi ba endpoint chưa có handler. Không đưa fixture, booking mẫu, ảnh riêng tư hay công tắc demo vào production component. Không tạo route preview/demo trong app nộp bài. props do container tương lai cung cấp; thiếu dữ liệu thì trạng thái loading/empty/unavailable rõ ràng, không fallback số ảnh/giá/trạng thái/link từ prototype. Không tự giả lập lưu, trả tiền, nhận ảnh hoặc chuyển booking Hoàn thành.
+>
+> Chọn ảnh: component nhận gallery theo docs/api/gallery.md, draft photoIds, trạng thái đang lưu/lỗi và callback thay đổi/lưu/thanh toán. Giới hạn từ photoLimit; dùng photoId thay chỉ số ảnh. Tách draft và bản đã lưu, hiện số ảnh chọn và thay đổi chưa lưu. Khóa thao tác thay đổi lựa chọn trong lúc lưu để response sau này không xóa draft mới; khóa theo trạng thái booking và selection.locked, kèm lý do. Có trạng thái vượt giới hạn, lỗi field/422, lưu thất bại giữ draft; không tự gọi saveSelection hoặc ghi localStorage. Chưa có callback nghiệp vụ thì không để nút báo thành công. Nút thanh toán phản ánh canPayRemaining/notice và draft chưa lưu; integration sau này dùng POST /api/payments với cả bookingCode và type remaining, theo flow Vy, không dựng payment flow thứ hai.
+>
+> Ảnh: component nhận trạng thái ảnh và object URL từ bên ngoài, cùng callback Retry; không gán trực tiếp preview.url vào img vì endpoint cần bearer, không đưa token lên URL. Chưa viết transport/cache ảnh trong lượt này. Có giao diện đang tải, ảnh lỗi và thử lại riêng từng ảnh, ảnh lớn, checkbox/label, lọc Tất cả/Đã chọn và đếm đúng. Container tích hợp sau chịu trách nhiệm fetch bearer, hủy request và revokeObjectURL theo booking/phiên đăng nhập. Preview test có thể cấp object URL thật từ fixture riêng qua harness; không đóng gói private preview thành asset public.
+>
+> Nhận ảnh: hiển thị editStatus, trạng thái booking, finalFileUrl, canReceive/receiveNotice và trạng thái submit qua props. Tiến trình chỉ suy ra từ field có trong contract; bỏ số ảnh đã chỉnh, ngày dự kiến và phần trăm giả. Phân biệt mở link cuối với callback xác nhận nhận ảnh, không thay status tại client khi bấm. Không chuyển phần đánh giá F11 hoặc store/timer/preset ?state= của prototype. Chuyển động trang trí nếu giữ phải có reduced-motion, không dùng hiệu ứng làm bằng chứng nghiệp vụ thành công.
+>
+> Ngữ nghĩa/accessibility: heading levels phù hợp một h1 khi lắp page, chữ cần đọc >=16px, target >=44px, tương phản >=4.5:1; 360/768/1280 không tràn ngang, không che overflow wrapper để giấu lỗi. Checkbox thật có label; nút xem ảnh riêng, không lồng button vào label hoặc input tương tác khác. Loading/error/empty theo cách dùng AsyncView hiện có; thông báo khóa/lỗi gắn aria-describedby. Phím Tab/Esc/mũi tên, focus trả đúng chỗ và touch phải hoạt động. Modal của PR #22 chưa có trong nhánh hiện tại: kiểm component dùng lại hợp lệ có sẵn trước, không import file từ ref chưa tích hợp hoặc sao chép một Modal shared thứ hai. Nếu chưa có cách xem lớn dùng lại phù hợp thì giữ component ảnh lớn inline ở lượt này, ghi rõ dialog chờ tích hợp. Không tự sửa shared API/auth/token/style hoặc phần Vy/Yến.
+>
+> Để tôi review hình thức ngay, tạo harness preview cô lập ngoài repo tại ../PA-3/f9-ui-preview/, dùng component thật vừa viết với fixture tổng hợp chỉ cho kiểm giao diện. Dùng tooling đã cài, không thêm dependency/lockfile hoặc chỉnh Vite config/App để phục vụ harness. Harness không phải màn F9 tích hợp; hiện nhãn bên ngoài component rằng đây là preview giao diện với dữ liệu kiểm thử. Không dùng instance preview/mock tôi đang chạy và chỉ dừng tiến trình bạn tự tạo; bàn giao lệnh chạy/URL preview để tôi mở lại. Fixture chỉ ở harness: loading, error/Retry, empty, có ảnh, có draft, đang lưu, lỗi lưu, trả đủ/khóa, đang chỉnh, có link và hoàn thành. Nếu tooling hiện tại không hỗ trợ harness an toàn thì báo giới hạn và bàn giao component, không tạo demo route trong app để lách.
+>
+> Kiểm npm run check, npm test, build client và git diff --check. Dùng harness đo/chụp 360/768/1280 và so prototype cùng kích thước, keyboard/touch, reduced-motion, các trạng thái trên. Kiểm axe/W3C HTML render khi công cụ sẵn có, ghi kết quả thật và giới hạn; dữ liệu fixture không chứng minh API, quyền ảnh, race hay payment đã pass. Không ghi direct/reload route F9, bốn mock mode hoặc luồng nghiệp vụ đã đạt khi chưa tích hợp. Không thêm test chỉ soi lại markup; ưu tiên kiểm trực quan và tương tác có bằng chứng.
+>
+> Chỉ cập nhật AI-LOG cho công việc Claude thực tế (tool/model thật, dẫn prompt, file, kiểm và phần chờ); FRONTEND ghi gọn component đã chuyển và chưa có route/API nếu cần. Không sửa brief, contract/mock/seed, payment/auth/Admin, dependency/lockfile, CI, prototype hoặc xử lý Issue #24. Không sửa F3. Cuối lượt báo file/diff theo component, CSS, hồ sơ; preview URL/lệnh, ảnh so sánh, khác biệt với Figma, kiểm đã chạy/chưa chạy và chỗ nối API sau. Chưa đánh dấu F9/WG-16 hoàn tất. Tôi tự review và chia commit; không bịa hash tương lai hoặc ghi hoạt động Codex vào hồ sơ.
+
+### 2026-11-28 — Hằng — Refine F9 photo interactions and delivery states
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after component checkpoint `7669686` and records checkpoint `ef1b219`.
+
+> Trong lúc tôi chỉnh prototype chat để duyệt lại bố cục, sửa ba điểm F9 dưới đây trên hang/f9-gallery. Đọc AGENTS.md, kiểm HEAD/status thực tế; mốc chuẩn bị ef1b219. Không sửa F3, không khảo sát lại toàn bộ F9. Tôi tự stage/commit/push/tạo hoặc chuyển nhánh; không thực hiện Git mutation, fetch, stash/reset hoặc mở PR. Giữ client/dist/ chưa track. Prompt đã có trong brief, không ghi trùng.
+>
+> 1. Chế độ Từng ảnh: nhấp/chạm trực tiếp ảnh trên cùng phải chọn hoặc bỏ chọn như ChoosePhotosPage.tsx trong ../figma-make-full-20261128/. PhotoStack hiện chỉ cho chọn bằng checkbox phía dưới. Giữ checkbox/nút chọn phía dưới cho bàn phím và đồng bộ một nguồn draft: mỗi nhấp chỉ đổi một lần, vòng tròn/dấu chọn/bộ đếm/lưới cùng cập nhật. Dùng semantics phù hợp, không thêm div onClick hoặc lồng control tương tác. Phân biệt click/tap với drag/swipe bằng độ dịch chuyển trong cả gesture; kéo rồi quay về gần điểm đầu vẫn không được vô tình chọn. Pointer cancel/lost capture không chọn và không coi là swipe hoàn tất. Chặn click phát sinh sau drag; chỉ xử lý primary pointer, không để multi-touch gây chọn nhầm. Ảnh phía sau chỉ trang trí. Đang lưu, đã trả đủ, booking không cho sửa hoặc thiếu photoLimit thì không đổi lựa chọn; vẫn xem/chuyển ảnh được. Giữ giới hạn ảnh và báo lỗi, filter Đã chọn, mũi tên, Esc/focus, reduced-motion. Kiểm bỏ chọn ảnh cuối trong filter Đã chọn, đổi ảnh khi animation còn chờ và vuốt thật bằng touch giả lập; không chỉ kiểm mouse drag.
+>
+> 2. K12: galleryModel.receiveStage đang gom mọi booking trả đủ nhưng chưa có finalFileUrl vào editing, ReceivePhotosView luôn ghi “Studio đang chỉnh ảnh”. Phải phản ánh editStatus: Chưa bắt đầu → chờ studio chỉnh ảnh; Đang làm → đang chỉnh; Hoàn thành nhưng chưa có link → đã chỉnh xong, chờ link cuối. editStatus null không được nói đang chỉnh. Thanh tiến trình và nội dung phải nhất quán, không đánh dấu công đoạn đã xong chỉ vì trả đủ. Hiện receiveNotice từ server khi chưa thể nhận ảnh. Giữ các trạng thái chưa trả, hủy, có link, đã nhận; nhận ảnh vẫn chỉ callback và chỉ cập nhật thành công từ props server. Không tạo số ảnh đã chỉnh, ngày dự kiến hoặc phần trăm giả. Bổ sung fixture ba trạng thái chỉnh cùng ca null; tái hiện trước/sau bằng component thật trong harness.
+>
+> 3. PreviewFrame: kiểm và xử lý trường hợp image.status ready có object URL nhưng img giải mã/tải thất bại. Hiện thông báo và Thử lại cho đúng ảnh trong cả lưới và stack; giữ selection. Retry gọi callback container, không tự fetch/token/cache trong view. Lỗi gắn với đúng photoId/src hiện tại; src mới hoặc đổi ảnh có thể hồi phục, lỗi/load muộn của src cũ không đánh hỏng ảnh mới. Không tự retry vô hạn hoặc lặp callback khi render/remount. Cấp blob ảnh hỏng có chủ đích trong harness rồi thay bằng blob hợp lệ để kiểm đường lỗi/retry; giữ ảnh lỗi do transport đang có. Không rò object URL trong harness.
+>
+> Phạm vi: component/helper/CSS F9 liên quan, harness ../PA-3/f9-ui-preview/, hồ sơ FRONTEND và AI-LOG đúng phần thực tế. Giữ bố cục đã chuyển, chưa nối App/route/API/mock/seed/contract/thanh toán. Không sửa shared component, phần Vy/Yến, dependency/lockfile, CI hoặc export Figma; Issue #24 vẫn theo phân công đã chốt. Harness chỉ dùng fixture tổng hợp, không chứng minh luồng nghiệp vụ. Dùng instance riêng khi kiểm tự động, không dừng preview người dùng đang review; chỉ dừng tiến trình tự tạo.
+>
+> Chạy npm run check, npm test, build client, build harness và git diff --check. Browser kiểm 360/768/1280: nhấp/tap chọn và bỏ chọn đúng một lần; drag/swipe/cancel không đổi lựa chọn; bàn phím, focus, khóa/đang lưu/giới hạn, filter; các trạng thái K12 và ảnh decode lỗi/retry. Kiểm axe/W3C phần đổi khi công cụ có sẵn; phân biệt kiểm tự chạy với chưa kiểm. Cập nhật bằng chứng harness và AI-LOG tool/model thực tế, dẫn prompt, lỗi trước/sau; không ghi hoạt động Codex hoặc hash tương lai. FRONTEND đính chính việc trước đây chỉ chọn bằng checkbox dưới stack. Báo diff theo phần code/hồ sơ, kiểm đã chạy/chưa chạy, URL/lệnh mở review. Chưa đánh dấu F9 hoàn tất.
+
+### 2026-11-28 — Hằng — Match the prototype photo stack controls
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after checkpoints `fd92ae7` and `2aeab07`.
+
+> Chốt chỉnh F9 thêm đúng phần điều khiển dưới ảnh ở chế độ Từng ảnh cho giống prototype, rồi dừng lượt chỉnh giao diện này. Đọc AGENTS.md, kiểm branch/HEAD/status; mốc hiện tại hang/f9-gallery tại 2aeab07. Đối chiếu SwipeStack trong ../figma-make-full-20261128/src/pages/customer/ChoosePhotosPage.tsx và ảnh review: hai nút mũi tên hai bên, nút giữa gọn, dòng số ảnh rồi một câu hướng dẫn bên dưới.
+>
+> Nút giữa chưa chọn ghi “Chọn ảnh”, đã chọn ghi “Bỏ chọn”; giữ kiểu filled/outline theo prototype. Bỏ vòng tròn checkbox và số ảnh khỏi phần nhìn thấy của nút. Giữ checkbox thật, liên kết label trên ảnh và thao tác bàn phím đang hoạt động; có thể ẩn checkbox bằng cách visually hidden hợp lệ, không display:none, và giữ focus indicator rõ trên control nhìn thấy. Accessible name vẫn nhận diện được ảnh đang chọn. Căn kích thước/khoảng cách/bo góc theo prototype bằng token, target >=44px. Giữ dòng “Ảnh 004 (4/36)” với số thực tế từ dữ liệu, không dùng cố định 120. Hướng dẫn nguyên văn: “Kéo ảnh sang bên hoặc dùng phím mũi tên để xem ảnh tiếp. Chạm vào ảnh để chọn.” Không hiện thêm câu Esc thành dòng riêng; Esc vẫn hoạt động. Trạng thái khóa chỉ hướng dẫn xem/chuyển ảnh, không mời chọn khi không được phép. Mobile được xuống dòng tự nhiên, không ép nowrap hoặc che tràn để giống ảnh desktop.
+>
+> Phạm vi PhotoStack.jsx và CSS F9 liên quan, hồ sơ Claude thực tế; không mở rộng các phần khác. Giữ nhấp/chạm ảnh chọn/bỏ chọn đúng một lần, phân biệt drag/swipe/cancel/multi-touch, giới hạn, trạng thái đang lưu/khóa, filter và focus/keyboard/reduced-motion vừa sửa. Không đổi K12, ảnh lỗi, API/mock/seed/contract/App, F3, shared component, dependency/lockfile, CI hoặc prototype. Lỗi focus của lưới Đã chọn đã ghi nhận vẫn để lượt hoàn thiện F9 sau. Không stage/commit/push/chuyển nhánh hoặc thao tác Git mutation; giữ client/dist/ chưa track.
+>
+> Làm xong trọn phần này rồi kiểm một lượt: npm run check, git diff --check, build client và harness; browser 360/768/1280 so phần điều khiển với prototype, nhấp ảnh và control giữa, Tab/Space, focus, kéo không chọn, đang lưu/khóa, Esc về lưới. Chỉ kiểm accessibility/HTML phần đổi nếu công cụ sẵn có; không lặp toàn bộ ma trận fixture/K12/ảnh lỗi hoặc full browser audit sau mỗi chỉnh CSS nhỏ. Nếu sửa tiếp sau kiểm thì chạy lại phần bị tác động và gate cuối trước bàn giao, tuân thủ check trước commit. Không thêm test soi markup. Dùng harness fixture ngoài repo, không dừng preview của tôi, chỉ dừng tiến trình tự tạo. Ghi AI-LOG tool/model và kiểm thực tế; FRONTEND chỉ sửa nếu mô tả hiện tại không còn đúng. Báo diff, ảnh trước/sau và lệnh/URL review. Chưa đánh dấu luồng F9 hoàn tất.
+
+### 2026-11-29 — Hằng — Connect the F9 presentation views to the gallery API
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Request prepared on `hang/f9-gallery` at `80ae982`.
+
+> Tôi chuyển sang nối F9 thật với API vừa hoàn thành. Giữ thiết kế ChoosePhotosView/ReceivePhotosView và tương tác đã chốt theo prototype full; không thiết kế lại, không lấy fixture từ harness vào production. Đọc AGENTS.md, contract gallery/payments, view props, API/auth/router hiện có và FRONTEND. Kiểm branch/HEAD/status; client/dist/ giữ nguyên. Không chạy thêm agent.
+>
+> Trước tiên tích hợp checkpoint hang/customer-staff-mock b0d7673 (contract 68fe5de, handler 6bc5734, test c0ed807, đã có helper #29 qua 442a640). Xác minh SHA/ancestry và các commit mới thực tế, không lấy một bản mock cũ hoặc chép đè UI bằng toàn bộ nhánh khác. Riêng tích hợp nền, tôi cho phép fetch, merge bằng merge commit, giải conflict, stage đúng file và commit sau check/test đạt; không đổi nhánh, stash/reset/rebase/amend, push hoặc mở PR. Giữ UI F9 và lịch sử brief/AI-LOG hai phía, các thay đổi catalogue/chat đang có; nếu có thay đổi ngoài phạm vi chưa commit thì giữ nguyên và báo. Rà phần auto-merge và ghi AI-LOG quyền tích hợp, nguồn SHA, kiểm thực tế. Không commit sửa client trong merge nền. Sau nền ổn, triển khai client dưới đây, để chưa commit cho tôi review.
+>
+> Thêm API module và page container cho K11/K12, route bảo vệ customer có booking code trong URL, mở trực tiếp/reload được. Dùng RequireRole/AuthContext/API client hiện có, giữ đăng nhập quay lại next và màn sai quyền. Chọn đường dẫn phù hợp với route F7 thực tế đã có, ghi rõ trong FRONTEND; không bịa link booking/payment chưa tồn tại. Container đọc GET gallery, truyền đúng props vào view; loading/error/Retry/empty dùng cơ chế chung, không lấp empty bằng ảnh giả. Dữ liệu gói, tiền, giới hạn, selection và trạng thái đều từ API. Khi chuyển booking, đăng xuất hoặc request cũ trả muộn, không để dữ liệu/ảnh của booking trước xuất hiện hoặc ghi đè booking mới.
+>
+> Tải byte ảnh bằng Bearer header rồi tạo object URL, không đặt token trong URL hoặc gọi img src trực tiếp vào ảnh private thiếu header. Tái sử dụng ảnh đã tải theo ID/booking, hủy request và revoke URL khi không còn dùng hoặc đổi tài khoản; không tải lại mọi ảnh do mỗi lần tick chọn. Giữ loading/lỗi ảnh và Retry, ảnh lớn/stack/grid, bàn phím và reduced-motion của view. Rà lỗi focus của lưới Đã chọn đã ghi nhận nếu nối dữ liệu thật làm mất focus khi bỏ chọn ảnh. Chỉ sửa component/CSS F9 khi cần để nối hành vi, không mở lại chỉnh giao diện F1/F3 hoặc prototype.
+>
+> Phân biệt draft với selection đã lưu. Khởi tạo draft từ API, PUT thay cả photoIds; thành công dùng gallery response, thất bại giữ draft và hiển thị lỗi field/limit/locked theo contract. Không ghi “đã lưu” trước response, không gửi hai lần khi đang chờ. Khi refresh dữ liệu do payment hoặc Retry, xử lý draft còn thay đổi rõ ràng, không âm thầm mất lựa chọn. API trả locked/read-only thì cập nhật ngay và giải thích; không dùng số ảnh tick trên màn để suy ra đã đủ điều kiện thanh toán.
+>
+> Thanh toán dùng POST /api/payments type remaining và redirectUrl đúng contract/cổng test của Vy, không tạo flow thứ hai. Kiểm route/cổng và màn quay về thực tế trước khi bật CTA hoặc tạo payment. Nếu F7 chưa có trên nền tích hợp, vẫn hoàn thiện gallery độc lập, ghi rõ phần chờ, không điều hướng 404 hoặc giả thanh toán thành công. Khi có cổng, tiền/điều kiện lấy từ API; sau quay lại đọc lại gallery/payment, không tin query success trên URL. Không tự sửa helper/payment mock của Vy. Nhận ảnh gọi POST receive, cập nhật response rồi mới hiển thị Hoàn thành/chạy hiệu ứng; lỗi giữ trạng thái thật và cho thử lại. Link ảnh cuối lấy từ API, không nhận đã tải thành công chỉ vì URL mẫu mở được tab.
+>
+> Chỉ sửa client API/container/router/F9 component cần thiết và FRONTEND/AI-LOG. Không sửa contract/mock/seed cho vừa UI; thiếu endpoint/field thật thì báo phụ thuộc cụ thể. Ưu tiên preview sớm trên cổng riêng, không dùng/dừng instance người dùng. Kiểm nhanh trong lúc làm rồi gom một lượt cuối: npm run check, client build, diff-check; browser trên build 360/768/1280 với direct route/reload, login next/sai role/khác chủ/không tồn tại, normal/slow/error/empty và Retry; chọn/lưu/reload, lỗi lưu giữ draft, khóa sau trả tiền, K12 chờ chỉnh/link/nhận ảnh và lỗi, chuyển booking khi request còn chờ, tải ảnh có quyền và cleanup. Smoke keyboard/focus/label/không tràn phần F9; ghi rõ ca payment/F7 chưa chạy vì thiếu nền, không coi harness là nghiệm thu API. Test mock nền chạy một lần sau tích hợp; không lặp full mock/contract/browser matrix sau mỗi sửa CSS nhỏ, không thêm test soi markup.
+>
+> Cập nhật FRONTEND đúng route/cách chạy/fixture/giới hạn thực tế. AI-LOG chỉ ghi việc Claude thực sự làm, tool/model và kiểm có thật; thay mô tả F9 “chỉ view/chưa API/snapshot/helper” theo code hiện có, giữ lịch sử cũ có nhãn. Cuối lượt báo merge nền SHA, diff client, URL preview, bằng chứng kiểm và phần chờ; đưa lệnh stage theo nhóm client → hồ sơ. Tôi tự commit phần client sau review, chưa push/mở PR/đóng Issue #24 hoặc nhận F9 hoàn tất nếu payment chưa được kiểm xuyên luồng.
+
+### 2026-11-28 — Hằng — Match customer chat to the approved prototype
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Làm trọn giao diện chat khách theo prototype mới tôi đã duyệt, gồm lịch sử, khung chat, Chi tiết, mobile và Đồng ý/Từ chối đề xuất bằng API hiện có. Đọc AGENTS.md và kiểm branch/HEAD/status. Thực hiện trên hang/f3-customer-chat sau khi tôi chuyển nhánh và commit brief này. Không tự stage/commit/push/merge, fetch, stash/reset hoặc đổi nhánh/worktree. Không sửa F9. Giữ client/dist/ chưa track. Không chạy assistant thứ hai; không ghi lại prompt đã có.
+>
+> CHUẨN THIẾT KẾ: ../figma-make-full-20261128/src/pages/customer/ChatPage.tsx bản mới có danh sách nhiều hội thoại, thu gọn sidebar, drawer Chi tiết và hai màn danh sách/chat trên điện thoại. Đọc toàn bộ file, component/style/data nó import. Đây là thiết kế tôi đã chốt, không phải nguồn cảm hứng để bạn tự thiết kế lại. Bám đúng bố cục, tỷ lệ chiều rộng, padding/gap, kích thước và kiểu chữ, màu nền, bo góc, bubble, thẻ đề xuất/booking, trạng thái đang chọn, vị trí nút và hành vi responsive. So prototype với app cùng viewport, cùng font và cùng trạng thái; điều chỉnh tới khi khớp phần có dữ liệu tương đương. Không tự đổi thành ba cột, thẻ lịch sử to, tiêu đề/khối giải thích khác hoặc nút/nhãn mới chỉ vì thấy hợp lý hơn. Không làm lại hero, header/footer, form yêu cầu hay màn khác. Giữ React/plain CSS, BrowserRouter, font local và token; không mang Tailwind/dependency/store giả của export sang app.
+>
+> Khác biệt chỉ khi nghiệp vụ/API hoặc accessibility bắt buộc, và phải giữ cách trình bày gần prototype nhất. Ghi rõ nguồn ràng buộc, phần khác và ảnh so sánh; không tự coi sở thích thiết kế của bạn là ngoại lệ. Chữ cần đọc >=16px, target >=44px, đúng breakpoint 48/80rem, không che overflow trang để giấu tràn. Không giảm dữ liệu thật hoặc tạo dữ liệu giả để làm ảnh giống mẫu.
+>
+> Bố cục phải hoàn thành trong lượt này: danh sách lịch sử gọn bên trái, nhóm Đang mở/Đã hoàn thành, nhận diện cuộc đang xem, nút thu/mở lại; chat rộng bên phải, header gọn, nội dung cuộn, ô soạn ở đáy; Chi tiết chỉ mở theo yêu cầu, đóng bằng nút/Esc và trả focus. Trên mobile danh sách và thread là hai màn dễ quay lại, drawer không tràn và bàn phím nhập không che thao tác. Đo cả viewport thấp, tin dài, danh sách dài; tránh phải cuộn cả trang mới tìm thấy composer. Giữ footer/PublicLayout phù hợp, không sửa global layout để riêng chat đẹp. Drawer phải có semantics/focus phù hợp với phạm vi overlay, không để bàn phím tương tác phần nền bị che.
+>
+> Dùng dữ liệu thật từ client/src/api/conversations.js và docs/api/conversations-customer.md, conversations-admin.md. Đối chiếu ThreadList, ThreadWorkspace, MessageItem, Composer, ChatPage, chatHandoff, useViewToken và freshness trước khi sửa. Giữ /chat, /chat?conversationId=... và /yeu-cau?packageId=...&conversationId=...; không bê query hoi-thoai/moi/state của prototype. Giữ customer guard/next, direct/reload/Back/Forward, sai role/403/404 và URL sai. Danh sách hiện tại không có đủ trường như preview tin cuối/thời gian/tư vấn viên của prototype thì dùng field thật đã có, giữ cấu trúc thị giác; không GET chi tiết mọi thread để lấp trường, không bịa Thảo luôn là người tư vấn. Đếm và nhóm theo response, không hard-code bốn hội thoại/gói nhóm/thuê áo từ export. Có loading/error/Retry/empty của list và thread, không request trùng/polling. Giữ Tải tin mới ở vị trí gọn phù hợp header: đây là khác biệt cần thiết vì app không realtime.
+>
+> + Mới mở ngữ cảnh soạn phù hợp; server quyết định hội thoại đích khi gửi, không tự sinh conversationId hay ép tạo mới. Gửi text/bookingRequest, yêu cầu từ thread có booking hoặc Hoàn thành phải theo routing contract và điều hướng theo response. Thread Hoàn thành chỉ xem lại; thao tác tiếp tục không ghi vào thread cũ. Không sao chép mẫu “Thảo đánh dấu hoàn thành” hoặc tự đóng hội thoại. Nối Gửi yêu cầu đặt lịch vào form hiện có, giữ context; không làm lại form. Text dài giữ xuống dòng; Enter gửi, Shift+Enter xuống dòng như mẫu, không gửi khi IME đang composition; giữ draft khi lỗi, chống gửi đôi. Đang đọc tin cũ thì không tự kéo xuống khi refresh; lần gửi của mình và mở thread có hành vi cuộn rõ, không nhảy khi ảnh/font/nội dung đổi.
+>
+> Hoàn thiện Đồng ý/Từ chối ngay trong thẻ đề xuất (phần F6 khách): endpoint POST /api/conversations/{conversationId}/proposal-answers đã có contract và handler, kiểm lại trước khi nối. Payload đúng proposalId và decision accepted/declined. Chỉ currentProposal pending, chưa booking, chưa Hoàn thành mới thao tác; disable cả hai khi chờ, lỗi hiện tại chỗ, 409 đề xuất thay thế/đã trả lời phải đọc lại đúng thread và phản ánh trạng thái thật. Cập nhật từ response, không timer/tin giả/auto-reply. Thẻ hiển thị đủ snapshot gói, tổng giá, headcount khi có, lịch/nguồn lực và lý do; không tính lại bằng catalogue. Đồng ý chưa tạo booking hay giữ lịch. Chỉ hiển thị booking khi response có bằng chứng; không suy giá cọc/tình trạng thanh toán từ proposal. Nếu route/API F7 của Vy chưa có, ghi rõ phần chờ và không dựng CTA tới 404 hoặc payment flow mới. Giữ tên/giá snapshot, không nhập dữ liệu demo prototype vào mock.
+>
+> Giữ và hoàn thiện an toàn async trong cùng lượt: GET cũ không ghi đè kết quả gửi/đồng ý/từ chối mới; chuyển A→B, Retry, rời trang hoặc đổi phiên thì callback cũ không kéo về/prime dữ liệu người trước. Đăng nhập lại cùng user vẫn là phiên mới. Sửa giới hạn đã biết của freshness.js: số messages lớn hơn không được dùng làm chân lý khiến dữ liệu mới sau restart mock/empty bị từ chối. Phân biệt lần đọc hiện hành và mutation đang chạy bằng thứ tự/generation hợp lý; không chỉ bỏ bảo vệ GET/POST hoặc tăng timeout. Khi thay đổi phiên/ngữ cảnh, draft và handoff không rò sang người khác. Không sửa auth của Vy.
+>
+> Làm xong trọn phần chat rồi chạy một lượt nghiệm thu. Trong lúc làm chỉ smoke check phần đang sửa; không lặp bộ browser/axe/W3C sau từng thay đổi nhỏ. Cuối lượt npm run check, npm test, build client, git diff --check; browser preview + mock riêng ở 360/768/1280 và desktop cùng kích thước mẫu: so sánh hình ảnh, sidebar/drawer/mobile/composer, bàn phím/focus/IME, loading/error/empty/slow và Retry, direct/reload/auth/Back. Kiểm gửi Linh→Thảo→Linh Tải tin mới, request đổi thread, proposal accept/decline/replaced/already answered, race GET/POST và rời trang/đổi phiên, restart/empty ít tin hơn. Fixture test riêng cho Hoàn thành nếu API Nhận ảnh còn thiếu; không sửa seed chính hoặc nói đã nghiệm thu F9. Kiểm axe/W3C HTML render các trạng thái đại diện đã đổi khi công cụ sẵn có; ghi giới hạn thật. Nếu sửa sau kiểm, chỉ chạy lại ca bị ảnh hưởng và gate cuối; không thêm test soi markup. Hồi quy ngắn form yêu cầu/F1/guard/shared style do vùng CSS thay đổi có thể tác động. Không thay checker/CI hoặc bỏ assertion cho xanh.
+>
+> Phạm vi client F3 và API wrapper proposal-answers, helper liên quan cùng hồ sơ/bằng chứng. Không sửa contract/mock/seed, phần Admin/auth/payment của đồng đội, dependency/lockfile hoặc prototype. Nếu phát hiện API chưa đáp ứng, báo bằng chứng và hoàn thành phần độc lập, không tự sửa backend. Cập nhật FRONTEND và AI-LOG công việc Claude thực tế, đúng tool/model, dẫn brief; không ghi chat/review Codex, không bịa hash hoặc pass. Báo diff, ảnh prototype/app cùng viewport, từng khác biệt bắt buộc, kiểm tự chạy/chưa chạy, phần phụ thuộc và lệnh/URL review. Chỉ dừng tiến trình tự tạo; không đụng instance người dùng. Chưa đánh dấu toàn F3/F6/WG-16 hoàn tất nếu còn phụ thuộc hoặc ca chưa kiểm.
+
+### 2026-11-28 — Hằng — Align chat colours, details and header for visual review
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after code `1028961` and records `fc76979`.
+
+> Sửa nhanh trọn các điểm dưới đây trên hang/f3-customer-chat, rồi mở preview để tôi tự review hình thức ngay. Đọc AGENTS.md và kiểm HEAD/status, mốc chuẩn bị fc76979. Không khảo sát lại toàn dự án hoặc tự thiết kế lại. Chuẩn là ChatPage.tsx, Header/layout và styles/theme.css cùng các import liên quan trong ../figma-make-full-20261128/. So cùng viewport và cùng trạng thái; ảnh khác booking/chưa booking không phải lý do bịa dữ liệu. Tôi muốn giống prototype, không chỉ “tương đương do đã dùng token”.
+>
+> 1. Màu chat hiện quá chìm: lấy đúng màu source prototype cho nền trắng của khung lịch sử/chat/drawer/thẻ trên nền trang kem, bubble studio beige, bubble khách và nút chính màu nâu, viền/chữ phụ/status/selected row. Đối chiếu computed style khi cần; đừng tự pha màu gần giống. Nếu token hiện tại khác source, dùng biến có phạm vi chat cho đúng màu, không đổi giá trị token toàn app gây tác động màn đồng đội. Hằng cho phép bổ sung màu riêng của chat theo prototype trong lượt này; ghi rõ quyết định thực tế trong AI-LOG, vẫn giữ ngưỡng tương phản và chữ >=16px.
+>
+> 2. Chi tiết desktop phải là panel liền cạnh phải khung chat, cao suốt khung, sát trên/phải/dưới, không phải hộp nổi thấp hơn khung với bóng đổ lớn và góc bo dưới riêng như hiện tại. Nền trắng, chiều rộng/padding/gap theo source. Tiêu đề gọn; dấu × không nền tròn thường trực, vẫn đủ target/focus. Các hàng nhãn trái/giá trị phải như mẫu, “Mong muốn” không tự tách thành hai hàng toàn chiều rộng trên desktop. Lớp phủ chỉ che vùng chat, lịch sử bên trái vẫn rõ. Mobile giữ sheet và cách đóng/focus phù hợp. Giữ semantics dialog/inert/Esc, không hy sinh bàn phím để giống ảnh. Khối booking/đặt cọc chỉ hiện dữ liệu và CTA khi API/route thật hỗ trợ; không lấy proposal suy cọc hoặc thêm link 404.
+>
+> 3. Header public: đối chiếu Header của prototype ở cùng viewport, khớp chiều cao, khối nội dung, logo italic, khoảng cách menu và cụm avatar/tên/đăng xuất. Được sửa phần public header/CSS liên quan tối thiểu trong lượt này; giữ đúng menu mobile, underline active, font local và auth/role. Prototype có “Lịch chụp của tôi” và chuông: kiểm route/F7 thực tế trước khi nối. Nếu chưa có chức năng thì ghi phần chờ, giữ đích đang hoạt động với nhãn đúng chức năng; không đổi “Trang của tôi” sang lịch chụp khi vẫn dẫn tới trang placeholder, không tạo chuông giả. Không mở rộng F2/F7 hoặc sửa auth/header Admin/staff.
+>
+> 4. Sửa ba điểm nghiệp vụ cùng lượt: (a) phục hồi Gửi yêu cầu đặt lịch từ thread đã có booking, truyền conversationId/context vào form hiện có rồi để server quyết định đích theo response; hiện composer và Chi tiết đều ẩn mất lối này. (b) continueTo từ thread Hoàn thành phải là thread chưa booking và chưa Hoàn thành; seed có nhiều thread phù hợp thì tôn trọng thứ tự API, không tự chuyển sang thread đã booking. Không có đích phù hợp thì dùng hành động gửi theo nhánh routing từ hội thoại Hoàn thành của contract, không lách qua gửi text không conversationId vì nhánh đó có fallback khác. (c) sửa giải thích ở Nhắn studio: text không conversationId ưu tiên thread mở, nếu không có còn có thể vào thread chưa Hoàn thành đã booking rồi mới tạo mới; dùng lời ngắn đúng contract, không hứa luôn mở mới. Giữ response conversationId là nguồn quyết định, không tự tạo hội thoại ở client.
+>
+> Giữ toàn bộ phần F6, snapshot, draft, freshness mới, chống gửi đôi/IME và guards. Không sửa mock/seed/contract, F9, payment/auth/Admin, dependency/lockfile, CI hoặc export. Tôi tự stage/commit/push/chuyển nhánh; không Git mutation. client/dist/ vẫn untracked. Không sửa hoặc ghi đè công việc khác đang chạy.
+>
+> Lượt này tôi yêu cầu bàn giao nhanh để tôi tự xem giao diện: kiểm trong lúc làm chỉ phần vừa sửa. Cuối lượt chạy npm run check, build client và git diff --check một lần; mở preview kiểm nhanh desktop/mobile, màu/panel/header, đóng/mở drawer, link yêu cầu từ booked và đích tiếp tục từ completed. Smoke hồi quy header ở trang chủ và form yêu cầu. Không chạy lại full 91 ca, npm test toàn bộ, ma trận mock mode/race, full axe/W3C hoặc chụp hàng chục ảnh cho lượt sửa này; đây là kiểm có phạm vi hẹp theo yêu cầu của tôi, chưa phải nghiệm thu cuối theo AGENTS §10. Nếu phát hiện vấn đề thực sự mới thì kiểm đúng ca đó. Hai ảnh desktop app/prototype cùng viewport là đủ cho review hình thức, thêm mobile khi cần. Không bịa pass cho phần đã bỏ qua.
+>
+> Bàn giao sớm URL app/prototype còn chạy và tài khoản/lệnh mở để tôi xem. Kiểm tiến trình thực tế trước khi nói đang chạy, giữ instance tôi đang dùng; chỉ dừng tiến trình tự tạo nếu không cần bàn giao. Cập nhật FRONTEND phần khác biệt còn thật, AI-LOG công việc Claude thực tế với tool/model, dẫn brief, kiểm đã chạy/chưa chạy và quyết định giảm phạm vi kiểm của Hằng. Không ghi hoạt động Codex hoặc hash tương lai. Báo diff theo UI/logic/hồ sơ; chưa đánh dấu F3/F6/WG-16 hoàn tất.
+
+### 2026-11-28 — Hằng — Match the conversation list typography and content hierarchy
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Supplemental request for the ongoing chat visual review.
+
+> Bổ sung vào cùng lượt sửa màu/Chi tiết/header: danh sách cuộc trò chuyện cũng phải giống prototype mới trong ../figma-make-full-20261128/src/pages/customer/ChatPage.tsx. Nhìn ảnh review: prototype có tên gói vừa phải, dòng phụ gọn, status/chip bên dưới và khoảng cách cân đối; app đang chữ lớn/dày hơn và mọi dòng đều lặp “Đề xuất lịch: Thứ Bảy, 24/10/202...” khiến danh sách rối. Đối chiếu font-family, size, weight, line-height, padding/gap, độ cao hàng, nhóm Đang mở/Đã hoàn thành và selected row với source ở cùng viewport. Giữ chữ cần đọc >=16px và target >=44px; không phóng các cỡ lên đồng loạt, không tự đổi hierarchy. Tên gói là chính, dòng phụ và trạng thái nhẹ hơn như mẫu.
+>
+> Nội dung dòng phụ phải theo ngữ cảnh bằng dữ liệu thật: có booking → “Booking GS-xxxx đã được tạo”; pending → “Đang chờ bạn trả lời đề xuất”; accepted chưa booking → “Bạn đã đồng ý đề xuất”; declined → “Bạn đã từ chối đề xuất”; không đề xuất thì một câu ngắn phù hợp như “Chưa có đề xuất lịch”, thread Hoàn thành thể hiện đã hoàn thành. Không mặc định nhồi thứ/ngày/tháng/năm đầy đủ vào mọi hàng rồi ellipsis. Nếu ngày đề xuất thật sự cần xuất hiện thì rút gọn dd/MM, không nối thêm cả trạng thái thành câu dài, ngày đầy đủ vẫn ở Chi tiết/thẻ đề xuất. Ellipsis dành cho nội dung dài bất thường, không dùng để che một câu ngày tháng thừa được lặp có chủ đích. Prototype có tin cuối và giờ ở góc phải, nhưng summary API chưa có: không bịa timestamp/unread/tin cuối, không lấy ngày đề xuất giả làm thời gian tin cuối, không GET chi tiết từng hội thoại để lấp dữ liệu. Giữ vị trí/nhịp trình bày gần mẫu bằng thông tin sẵn có.
+>
+> Chỉ sửa ThreadList/helper liên quan và CSS scope chat, giữ thứ tự API/routing, grouping, keyboard/focus. Không đụng các file khác đang sửa ngoài phần cần thiết; tiếp tục cùng lượt và bàn giao preview sớm, không mở thêm một vòng kiểm đầy đủ. Chỉ smoke danh sách desktop/mobile, tên dài, booked/pending/accepted/completed và gate cuối đã giao trong brief trước. Ghi phần khác prototype còn do API trong FRONTEND và AI-LOG công việc Claude thực tế, không bịa dữ liệu hoặc kết quả kiểm; tôi tự Git, không tự stage/commit.
+
+### 2026-11-28 — Hằng — Refine the chat composer, badges and details typography
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after list code `3c010d0` and records `85daf88`.
+
+> Gom sửa nhanh phần review F3 còn lại theo prototype full trong ../figma-make-full-20261128/, không tự thiết kế lại. Đọc AGENTS.md và kiểm branch/HEAD/status, mốc chuẩn bị hang/f3-customer-chat tại 85daf88. Danh sách vừa sửa đã commit; không giao lại hoặc ghi đè lịch sử. Tôi tự Git; không stage/commit/push/chuyển nhánh, không sửa F9/mock/seed/contract/phần đồng đội hoặc prototype trong lượt UI này. Chưa cần gửi/paste ảnh vào chat.
+>
+> 1. Cả khối soạn tin giống phần form dưới ChatPage.tsx prototype: bỏ nhãn nhìn thấy “Tin nhắn cho studio”, giữ label visually hidden có liên kết thật với textarea; placeholder “Nhắn cho studio…”. Ô nhập/nút Gửi cùng hàng, chiều cao, bo góc, padding/gap và nền/viền theo mẫu. Giảm chiều cao tổng thể và khoảng trống thừa, hàng dưới link “+ Gửi yêu cầu đặt lịch” trái, hướng dẫn Enter/Shift+Enter phải, đúng cỡ chữ/độ đậm và khoảng cách mẫu. Mobile được xuống dòng tự nhiên. Vòng focus dùng bàn phím vẫn rõ nhưng hài hòa, không tắt focus indicator; phân biệt ảnh prototype chưa focus với app đang focus khi so. Giữ text/draft, Enter/Shift+Enter/IME, chống gửi đôi, validation/error và autosize. Quyết định trực tiếp của Hằng thay yêu cầu label nhìn thấy của brief/AGENTS §5 riêng composer chat; không áp dụng việc ẩn label sang form khác.
+>
+> 2. Giảm tag trạng thái và mã booking theo prototype: font 14px cho nhãn phụ này, line-height, padding, chiều cao, radius và chấm tròn đúng source, không ép badge thành chữ body 16px hoặc target 44px vì badge không tương tác. Áp dụng nhất quán badge trong danh sách/header chat/thẻ đề xuất/Chi tiết qua CSS scope chat; không đổi tag toàn app. Hằng chủ động cho phép badge 14px theo mẫu, thay quy tắc >=16px riêng nhãn phụ này, ghi quyết định thật trong AI-LOG. Body/ô nhập vẫn giữ >=16px, control tương tác vẫn >=44px. Không tự thu nhỏ toàn bộ chữ hoặc nội dung quan trọng để mọi thứ vừa.
+>
+> 3. Chi tiết: căn đều hai lề các đoạn giải thích dài (khối chưa có booking và ghi chú cuối panel) bằng text-align:justify; dòng cuối căn trái tự nhiên. Giữ hàng nhãn trái/giá trị phải, không justify tiêu đề, badge, nút, URL hoặc tất cả text toàn chat. Giữ panel desktop liền cạnh phải/cao hết khung, sheet mobile và focus/Esc đã sửa.
+>
+> 4. Viền thẻ: ảnh Hằng gửi có BookingCard viền nâu đậm hơn ProposalCard hiện tại. Đọc và đối chiếu riêng ProposalCard (border-line) với BookingCard (border-caramel) trong prototype trước, không kết luận chúng dùng cùng viền. Tôi muốn thẻ đề xuất hiện tại nổi rõ hơn một chút như cảm giác thẻ mẫu: dùng màu nâu prototype cho viền ngoài thẻ đề xuất, ưu tiên độ dày source, chỉ tăng nhẹ nếu so cùng viewport còn nhạt; báo giá trị trước/sau. Đây là tinh chỉnh Hằng yêu cầu, không tăng viền toàn màn hoặc đường phân cách bên trong. Không thêm thẻ booking giả hoặc suy cọc vì API/F7 chưa có.
+>
+> 5. Tôi chốt không cần thời gian góc phải danh sách vì summary API chưa có timestamp tin cuối. Bỏ yêu cầu khảo sát/bổ sung contract, mock và vị trí chờ cho tính năng này. Giữ dòng phụ gọn theo trạng thái đã commit, không thêm ngày đề xuất thay giờ tin cuối, dữ liệu giả hoặc GET chi tiết từng thread. Đây là khác biệt với prototype tôi chấp nhận; thời gian tin nhắn và ngày trong thẻ đề xuất/Chi tiết vẫn giữ như hiện có.
+>
+> Kiểm gọn để tôi xem ngay: sau khi sửa xong chạy npm run check, build client, git diff --check một lượt; smoke desktop/mobile khối soạn, nhấp Gửi/Enter/IME, label/focus, tag, justify/viền và không tràn ngang. Không full npm test, 91 ca, race/mock modes, axe/W3C hoặc hàng chục ảnh cho lượt này; ghi rõ chưa phải nghiệm thu cuối. So cặp ảnh cùng viewport và cùng trạng thái, báo khác biệt API còn thật. Bàn giao URL preview đang chạy/lệnh mở sớm, không dừng instance của tôi. FRONTEND và AI-LOG chỉ cập nhật việc Claude thực tế, tool/model thật, nguồn prompt, ngoại lệ nhãn ẩn/badge 14px, kiểm đã chạy/chưa chạy; không ghi hoạt động Codex hoặc hash tương lai. Chưa đánh dấu F3/F6/WG-16 hoàn tất.
+
+### 2026-11-29 — Hằng — Add hover and press feedback to the booking request link
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared after code `512666c` and records `9f02831`.
+
+> Chỉnh thêm đúng link “+ Gửi yêu cầu đặt lịch” dưới ô soạn chat trên hang/f3-customer-chat, rồi bàn giao preview để tôi xem. Đọc AGENTS.md, kiểm HEAD/status; mốc chuẩn bị 9f02831. Link hiện mới đổi màu khi hover. Thêm hover chữ đậm màu hơn theo màu nâu prototype, gạch chân hiện nhẹ; press dịch xuống 1px, thả ra trở lại. Transition khoảng 150ms, không làm đổi kích thước hoặc đẩy các phần xung quanh. Hover chỉ trên thiết bị hỗ trợ hover; mobile chạm có phản hồi press, không kẹt trạng thái hover. Focus-visible rõ bằng bàn phím; prefers-reduced-motion bỏ chuyển động dịch/transition nhưng vẫn có phản hồi màu/gạch chân. Giữ Link/router, URL/context và target >=44px.
+>
+> Chỉ CSS scope composer chat và class nhỏ trên Link nếu cần, không áp hiệu ứng hàng loạt sang link khác. Giữ khối soạn/badge/Chi tiết/viền vừa chốt, nút Gửi và hướng dẫn vẫn 16px; không tự đổi về 14px vì chưa được tôi chốt. Không thêm thời gian danh sách/gửi ảnh, không sửa API/mock/contract, F9, header, dependency/CI hoặc prototype. Tôi tự stage/commit/push/chuyển nhánh; không Git mutation, giữ client/dist/ chưa track.
+>
+> Kiểm nhanh một lượt: npm run check, build client, git diff --check; browser hover/press/release, Tab/Enter mở đúng form với context, mobile tap và reduced-motion, không lệch layout. Không chạy full npm test, 91 ca, axe/W3C hoặc ma trận mock/race cho thay đổi này. Cập nhật AI-LOG công việc Claude thật/tool/model/kiểm đã chạy và chưa chạy, không ghi hoạt động Codex/hash tương lai; FRONTEND chỉ sửa nếu mô tả không còn đúng. Bàn giao URL preview đang chạy và diff ngắn, không dừng instance người dùng. Chưa đánh dấu nghiệm thu cuối F3/F6/WG-16.
+
+### 2026-11-29 — Hằng — Integrate the F1 review checkpoint and prepare the F3 and F6 customer PR
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f3-customer-chat` at `8adda3c`.
+
+> Tôi chuẩn bị PR chat và phản hồi đề xuất phía khách (F3/F6), giữ UI đã duyệt theo prototype full. Kiểm AGENTS.md, branch/HEAD/status và diff thật trước; không khảo sát lại toàn dự án hoặc chạy thêm agent. Nguồn nền: hang/f1-catalogue ở 80d8eb0, gồm merge mock 7c1163c, hero 6753cdb và fix tương phản số bước 79a70c2. Nhánh mock b0d7673 đã có contract/API gallery và helper #29. #31 mock và #33 F1 đang chờ review; xác minh trạng thái thực tế khi làm, không nói đã vào main nếu chưa merge.
+>
+> Tôi cho phép fetch và merge nền bằng merge commit, tự giải conflict, stage đúng file và commit tích hợp sau khi check/test đạt. Giữ nhánh hang/f3-customer-chat; không stash/reset/rebase/amend, đổi nhánh, push/mở PR hoặc merge PR trên GitHub. Nếu #31/#33 còn chờ, tích hợp checkpoint F1 đã xác minh làm nền, chuẩn bị PR F3 phụ thuộc F1; nếu đã vào main thì dùng main chứa đủ checkpoint. Không merge F9 hoặc PR typography #32 chưa merge để mở rộng phạm vi. client/dist/ để nguyên, build vào scratch; không dùng/dừng preview người dùng hoặc các preview F1/F9 trước.
+>
+> Khi giải conflict, giữ cả lịch sử brief/AI-LOG và FRONTEND hai phía. Giữ CTA /chat, /yeu-cau và context package/conversation của F3 trong ChatSection, Testimonials, PackageDetailPage và public header/footer; giữ customerAccess và route guards. Đồng thời giữ hero mới và fix tương phản quy trình của F1, không lấy nguyên catalogue.css một phía. Header public của F3 giữ breakpoint drawer 80rem đã chốt với prototype; Layout dùng StudioHeader chung của Yến. Không sửa component chung để khôi phục link Gói chụp trên màn đăng nhập/role home. Body, nút Gửi, hướng dẫn và form khách giữ 16px; ngoại lệ badge/status/mã booking 14px không mở rộng sang toàn bộ form.
+>
+> Rà chat/F6 trên nền mock mới: các route /chat, /yeu-cau, lịch sử nhiều hội thoại, sidebar/drawer Chi tiết, gửi tin và yêu cầu, đồng ý/từ chối proposal. Dữ liệu và routing dùng contract thật: response conversationId quyết định thread đích, hội thoại Hoàn thành giữ nguyên/chỉ đọc và nội dung mới nối thread đang mở chưa có booking hoặc tạo mới theo contract. Không dùng ID proposal cũ để mở khóa booking, không tự tạo booking ở phía khách. Giữ bảo vệ async/session và draft khi lỗi, gửi một lần khi double click; không thêm gửi ảnh/timestamp summary hoặc link lịch/chuông/payment giả. Nếu gặp lệch contract hoặc lỗi mock/Admin thì báo diff và bằng chứng trước, không sửa phần đồng đội cho vừa UI.
+>
+> Sau tích hợp kiểm một lượt phù hợp: check, npm test nền và diff-check trước merge commit; client build scratch. Browser trên build 360/768/1280 cho chat/request: direct/reload/login next/sai role/khác chủ/không tồn tại, loading/error/empty/Retry, gửi tin/yêu cầu rồi Admin đọc, Admin gửi proposal rồi khách đồng ý/từ chối và Admin đọc lại; request từ thread đã booking/Hoàn thành, đổi thread khi request còn chờ, lỗi giữ input và chặn gửi kép. Smoke keyboard/focus/composer/sidebar/drawer, reduced-motion/không tràn; so phần UI đã chốt cùng viewport. Ưu tiên URL preview sớm, không lặp toàn bộ test sau mỗi sửa nhỏ hoặc kiểm F9/payment không thuộc lượt này. Ghi rõ test thật, dữ liệu mô phỏng và phần chưa kiểm; nghiệm thu cuối W3C/Accessibility còn thiếu phải ghi đúng.
+>
+> Chỉ sửa phần UI F3/F6 hoặc chỗ tích hợp bắt buộc, FRONTEND và AI-LOG công việc Claude thực tế. Commit nền riêng, giữ sửa UI mới chưa commit cho tôi review; nếu không có sửa UI cần thiết thì không tạo diff giả. Chuẩn bị ../PA-3/f3-ui-handoff/PR-DRAFT-F3.md với title/body tiếng Anh, base theo phụ thuộc F1 thực tế, diff so với base và phần chờ F7. Nêu các sửa F1 đã có trên nền, không nhận chúng là tính năng F3 mới. Cuối lượt báo merge SHA, conflict/cách giải, kiểm và URL preview, file mới sửa và lệnh stage nhóm client → hồ sơ. Dừng để tôi review, chưa push/mở PR hoặc đánh dấu toàn bộ F3/F6 hoàn tất khi chưa đủ kiểm.
+
+### 2026-11-29 — Hằng — Prepare the F1 catalogue branch for review without importing F3 or F9
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f1-catalogue` at `dcf7b0b`.
+
+> Tôi chuẩn bị PR giao diện F1 trong lúc PR contract/mock đang chờ review. Dùng hang/f1-catalogue, kiểm HEAD/status và AGENTS.md trước. Nguồn đối chiếu UI mới là hang/f9-gallery tại 2fb8dad và hang/f3-customer-chat tại 8adda3c; không merge/cherry-pick nguyên hai nhánh đó vào F1. Không chạy thêm agent. Giữ client/dist/ untracked, không đụng instance người dùng. Prompt này tôi commit trước khi giao bạn.
+>
+> Phân loại diff thật trước khi sửa: nhiều khác biệt ở ChatSection, Testimonials, PackageDetailPage và PublicHeader/Footer là nối CTA /chat, /yeu-cau của F3, không phải UI F1 bị mất. Giữ chúng để PR F3, không thêm link tới route chưa có hoặc kéo customerAccess/chat/request page vào F1 chỉ để giống nhánh mới. Chỉ đưa sang các chỉnh F1 độc lập đã chốt, ví dụ câu hero của prototype được tôi duyệt ngày 28/11 và CSS/asset documentation thực sự tương ứng. Giữ hiệu ứng, khung polaroid, Gallery và hành vi quay lại danh sách gói đã duyệt; không tự mở lượt thiết kế lại. Báo rõ những diff để F3 tiếp nhận sau khi F1 thay đổi.
+>
+> Tích hợp nền cần thiết từ checkpoint mock hang/customer-staff-mock b0d7673 và main mới, kiểm remote/ref thực tế trước. Tôi cho phép fetch, merge nền bằng merge commit, tự giải conflict, stage đúng file và commit tích hợp khi check/test đạt; không đổi nhánh, stash/reset/rebase/amend, push/mở PR/merge PR từ xa. Nếu PR mock đã merge, ưu tiên main chứa checkpoint đó; nếu còn mở, có thể merge b0d7673 làm nền và chuẩn bị PR F1 phụ thuộc nhánh mock, chưa ghi rằng mock đã vào main. Giữ đủ lịch sử brief/AI-LOG, UI F1 và các cập nhật shared header/layout của Yến; không sửa component chung để khôi phục link ngoài F1. Không gộp sửa UI F1 mới vào merge commit nền. Nếu có thay đổi chưa commit ngoài prompt thì giữ lại và báo trước khi tích hợp.
+>
+> Sau tích hợp, kiểm F1 trên mock thật: trang chủ, /goi và chi tiết ba gói, dữ liệu/ảnh từ catalogue API, fixed/perPerson và 60 ảnh Kỷ yếu đúng contract, back/scroll restore của danh sách gói. Không sửa mock/seed/contract cho vừa UI. Chỉ sửa phần F1 độc lập cần thiết, FRONTEND và AI-LOG công việc thực tế; mọi sửa client để tôi review/commit. Nếu không có chỉnh độc lập nào cần làm thì báo đúng như vậy, không tạo diff cho có.
+>
+> Chạy npm run check, diff-check, client build vào thư mục scratch ngoài repo để không thay client/dist/. Test nền một lần sau merge nếu cần kiểm tích hợp; không lặp full mock test/contract-check vì đổi câu chữ UI. Preview cổng riêng, bàn giao URL sớm. Smoke F1 ở 360/768/1280: direct/reload, catalogue loading/error/empty và Retry, ảnh offline, bàn phím/focus/không tràn và quay lại danh sách gói; kiểm đúng phần thay đổi, không kéo ma trận F3/F9 vào lượt này. Phân biệt kết quả mới với bằng chứng F1 lịch sử, không bịa nghiệm thu toàn bộ.
+>
+> Chuẩn bị ngoài repo tại ../PA-3/f1-ui-handoff/ bản nháp PR tiếng Anh: base theo trạng thái mock thực tế, chỉ mô tả F1, nguồn/phụ thuộc, diff so với base dự kiến, kiểm và phần chờ F3/F7. Nếu mock chưa merge thì ghi draft/phụ thuộc rõ, không mở PR sai base để kéo lại cả mock. AI-LOG ghi tool/model thật và nguồn SHA; không ghi hoạt động Codex, không bịa commit UI tương lai. Cuối lượt báo merge SHA, diff F1 đã chuyển/để lại, URL preview và lệnh stage nhóm client → hồ sơ. Dừng để tôi review và tự commit phần UI; chưa push hoặc sửa các nhánh F3/F9.
+
 ### 2026-11-29 — Hằng — Prepare the preview store handoff for Issue 24
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Verified remote main base: `a463ecb4ffb169a848e282576e4b4a1096b1e4fc`.
@@ -2100,6 +2694,163 @@ Follow-up message (2026-11-29, before acting; it holds the text of the answer th
 > mình đa merge luôn nhánh 31 rồi nhen
 
 
+### 2026-11-29 — Hằng — Keep process step numbers readable throughout their colour change
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session.
+
+> Tôi đã commit hero ở 6753cdb. Sửa gọn lỗi tương phản đã phát hiện trong F1 trước khi chốt PR: .f1-step-number đang nội suy đồng thời màu chữ và nền trong 0,4 giây, nên axe bắt lỗi ở trạng thái giữa dù đầu/cuối đạt. Không coi chờ animation xong rồi chạy lại là bằng chứng lỗi đã hết.
+>
+> Chọn cách sửa nhỏ nhất để số bước luôn đọc được và đạt tương phản ít nhất 4.5:1 theo quy ước repo trong cả quá trình đổi trạng thái. Giữ animation đường tiến trình, thứ tự delay từng bước, màu/trạng thái đầu và cuối cùng bố cục/typography đã duyệt; không bắt buộc giữ nội suy đồng thời hai màu nếu nó tạo tương phản thấp. Không tắt toàn bộ animation F1, không đổi token/shared styles, không sửa hero vừa chốt. Chỉ sửa catalogue.css và Process.jsx nếu thật sự cần, cùng ghi nhận AI-LOG công việc Claude thực tế. Không Git mutation hoặc chạy thêm agent; client/dist/ giữ nguyên.
+>
+> Tái hiện trước khi sửa rồi kiểm trạng thái đầu, các thời điểm giữa và cuối chuyển màu ở 360/768/1280, cả reduced-motion. Dùng kiểm màu computed hoặc animation được dừng ở các mốc xác định để có bằng chứng, không chỉ axe sau 3 giây. Smoke riêng khối quy trình và hero để chắc không đổi phần đã chốt; chạy npm run check, diff-check và build scratch ngoài repo. Không cần npm test, contract-check, W3C hoặc lặp toàn bộ ma trận F1. Cập nhật bản nháp ../PA-3/f1-ui-handoff/PR-DRAFT-F1.md: giữ kết quả 113 PASS/2 FAIL là lịch sử, ghi kết quả sửa mới riêng, không gọi lượt cũ axe 0 lỗi toàn bộ. Báo diff, bằng chứng trước/sau và URL preview; để chưa commit cho tôi review.
+
+### 2026-11-29 — Hằng — Update F1 against main after PR 31 and check the shared typography
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f1-catalogue` at `80d8eb0`.
+
+> PR #31 đã được Vy approve và merge vào main ở 720d82c. Tôi đã đổi base PR F1 #33 sang main, vẫn giữ Draft. Bạn cập nhật hang/f1-catalogue với main mới và kiểm F1 trước khi tôi đưa PR sang review. Đọc AGENTS.md mới sau tích hợp, kiểm Git và trạng thái PR/ref thực tế; không chạy thêm agent. Giữ UI F1 đã duyệt, hero 6753cdb và fix tương phản số bước 79a70c2.
+>
+> Tôi cho phép fetch origin, merge origin/main bằng merge commit, tự giải conflict, stage đúng file và commit tích hợp sau khi check và kiểm liên quan đạt. Không đổi nhánh, stash/reset/rebase/amend, push/mở PR, tự đổi trạng thái/merge PR từ xa. Tôi commit prompt này trước khi giao bạn. Nếu có merge dở thì tiếp tục đúng checkpoint; thay đổi ngoài phạm vi chưa commit phải giữ lại và báo. client/dist/ để nguyên untracked; build ra scratch, không dùng/dừng instance người dùng hoặc preview phiên khác.
+>
+> Rà diff main thực tế, giữ đầy đủ brief/AI-LOG/FRONTEND hai phía và correction AI-LOG e76ff92: dòng catalogue đúng nguồn, SHA gallery đúng heading, không khôi phục bản sai khi giải conflict. Giữ typography/shared component đã merge qua #32/#34 và các cập nhật main mới; không lấy nguyên ours/theirs để bỏ chúng. Không kéo code/CTA F3/F9 từ các nhánh draft vào F1. Giữ PublicLayout F1 và StudioHeader/Layout chung của Yến, không tự khôi phục link Gói chụp trên login/role home bằng cách sửa component chung.
+>
+> Kiểm ảnh hưởng typography mới tới F1 và các màn dùng layout chung đang có, không thiết kế lại: /, /goi, ba chi tiết gói, đăng nhập và 404 ở 360/768/1280. So font-weight/line-height/cỡ chữ computed với rule mới và CSS F1 đã chốt; tiêu đề hero giữ ngắt dòng và process giữ step-start, delay/đường tiến trình. Smoke không tràn ngang, zoom chữ 200% ở phần bị ảnh hưởng, Tab/focus/menu, đăng nhập và next. Rà dữ liệu catalogue và ảnh có tải, back/scroll restore và loading/error/empty/Retry bằng một lượt đại diện; không lặp toàn bộ ma trận các luồng F3/F9 hoặc audit lớn chỉ vì merge CSS. Nếu không cần sửa UI thì không tạo diff cho có; lỗi tích hợp thật thì sửa tối thiểu trong F1, để sửa UI mới chưa commit cho tôi review, không đổi token/shared styles hoặc phần đồng đội để che lỗi.
+>
+> Trước commit merge chạy npm run check, diff-check working tree/index, kiểm không còn conflict marker/unmerged entry và build scratch. Test mock/contract chỉ chạy lại nếu diff main làm thay logic/seed/contract kể từ nền F1, không dùng kết quả 116/116 cũ làm kiểm mới; nếu chỉ CSS/hồ sơ thì ghi rõ không chạy lại. Đối chiếu cảnh báo whitespace nền nếu có, không bỏ qua lỗi mới. Ghi AI-LOG công việc thực tế, tool/model, quyền Git, main SHA nguồn và kiểm; không bịa SHA của chính merge commit. Preview dùng strictPort và xác nhận build/API thật, đưa URL sớm.
+>
+> Cập nhật ../PA-3/f1-ui-handoff/PR-DRAFT-F1.md: base main, bỏ chỉ dẫn “chờ #31/đổi base”, ghi #31 đã merge, các checkpoint thật, diff so với main và bằng chứng mới tách khỏi lịch sử 113 PASS/2 FAIL cùng lượt sửa contrast. Rà mô tả hồ sơ còn lỗi thời; không sửa contract/mock ngoài phạm vi (hai ghi chú snapshot cũ Vy nêu ở review #31 để follow-up riêng). Cuối lượt báo merge SHA/cha, conflict/cách giải, diff thực tế so với main, ảnh hưởng typography và các kiểm/giới hạn, URL preview và lệnh stage hồ sơ/UI nếu có. Dừng để tôi review trước push và Ready for review #33; chưa sửa #35/#36 hoặc merge PR F1.
+
+### 2026-11-29 — Hằng — Fix F1 catalogue overflow with enlarged text
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. After the integration merge `659c4bb`.
+
+> Tôi duyệt checkpoint merge 659c4bb, nhưng trước khi đưa #33 sang review hãy sửa lỗi chữ 200% thuộc F1: ở 360px, /goi tràn khoảng 115px và chi tiết gói tràn 66–230px ở tiêu đề/giá. Lỗi có trước merge vẫn là lỗi cần sửa của F1; không đổi typography chung về bản cũ để né lỗi. Giữ nhánh hiện tại, không Git mutation hoặc chạy thêm agent. client/dist/ giữ nguyên. Tôi commit prompt trước khi giao bạn.
+>
+> Tái hiện và tìm đúng phần tử gây tràn. Sửa tối thiểu trong catalogue.css và markup F1 nếu thật sự cần để thẻ, tiêu đề, giá và nút xuống dòng/co giãn phù hợp. Không giảm mức phóng chữ, đặt trần font-size để vô hiệu hóa 200%, cắt/mất nội dung hoặc dùng overflow hidden trên trang/wrapper che lỗi. Giữ layout, hiệu ứng và hero/step-start đã duyệt ở 100%, màu/font/token hiện tại; không sửa base.css/layout.css, mock/contract hoặc header chung của Yến. Kiểm thêm trang chủ ở 200% vì lượt trước chưa kiểm; lỗi F1 cùng nguyên nhân thì sửa trong scope, phần ngoài scope báo rõ.
+>
+> Với drawer PublicHeader của F1, xác minh Tab/Shift+Tab qua đầu/cuối có thực sự làm mất focus thao tác hay chỉ phản ánh focus nội bộ dialog của trình duyệt. Nếu là lỗi thật thì sửa tối thiểu PublicHeader.jsx/public.css để focus ở control hợp lệ, Esc đóng và trả về menu; không tự thêm focus trap trùng lặp chỉ dựa vào một lần activeElement là body. Header StudioHeader trên đăng nhập/404 tràn 33px thuộc phần chung của Yến: chỉ ghi bước tái hiện và phần tử gây lỗi để tôi phối hợp, không sửa nó trong lượt này. Favicon chưa thuộc phạm vi.
+>
+> Chạy npm run check, diff-check, client build scratch và smoke phần đổi ở 360/768/1280, chữ 100% và 200%. Ghi chính xác cách phóng chữ (text zoom trình duyệt hay fixture tăng root font), không gọi fixture là kiểm tay trình duyệt. Kiểm không cuộn ngang/mất nội dung của F1, menu và focus, các giá fixed/perPerson, hero và số bước ở 100% không bị đổi. Không cần npm test/contract-check hoặc lặp đầy đủ ma trận mock/ảnh/screenshot cho sửa responsive nhỏ. Preview riêng, không dừng process khác; đưa URL sớm. Cập nhật AI-LOG công việc Claude thật và bản nháp PR F1 với kết quả mới, giữ lỗi cũ như lịch sử. Để UI/hồ sơ chưa commit cho tôi review; báo file và lệnh stage tách client → hồ sơ, chưa push hoặc Ready for review #33.
+
+### 2026-11-29 — Hằng — Resolve the F1 PR conflicts after PO documentation merge
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f1-catalogue` at `c9e1de6`.
+
+> Tôi đã commit sửa chữ 200% ở 0c58400 và hồ sơ c9e1de6. Main có thêm PR #37 (merge 558814f: brief, AI-LOG và PO-DECISIONS), nên cập nhật nền lần cuối để #33 hết conflict. Bạn tự fetch origin, kiểm main mới nhất và merge origin/main bằng merge commit vào hang/f1-catalogue. Tôi cho phép giải conflict, stage đúng file và commit tích hợp khi kiểm đạt; chưa push, đổi nhánh, stash/reset/rebase/amend, gửi comment hoặc đổi trạng thái/merge PR trên GitHub. Không chạy thêm agent. Tôi commit prompt này trước khi giao bạn. Kiểm working tree/merge dở trước, không đụng thay đổi ngoài phạm vi hoặc client/dist/.
+>
+> Giữ nguyên văn các entry của cả hai phía trong brief/AI-LOG, giữ correction e76ff92 đúng heading và toàn bộ hồ sơ F1, không thay nhầm dòng Changed của entry khác. Main mang các PO decision mới thì giữ tài liệu đó; không tự triển khai hoặc đổi logic để thực hiện PO trong lượt giải conflict tài liệu này. Giữ hero 6753cdb, step contrast 79a70c2 và responsive 0c58400, typography/shared layout đã tích hợp ở 659c4bb. Không kéo F3/F9 hoặc sửa header chung đang chờ Yến. Rà phần auto-merge và báo nếu main mới có code ngoài phạm vi #37, không mặc định chỉ hai file conflict.
+>
+> Nếu diff nền thực sự chỉ tài liệu thì chạy npm run check, diff-check working tree/index, kiểm không còn unmerged entry/conflict marker; đối chiếu file client/mock/contract với trước merge để xác nhận không đổi, không chạy lại build/browser/npm test/contract-check. Nếu có code mới thì kiểm hồi quy đúng phần ảnh hưởng và báo rõ. Không lấy kết quả 34/34 trước đó làm kiểm mới. AI-LOG ghi công việc tích hợp Claude thực tế, tool/model, quyền Git, main SHA và bằng chứng giữ đủ lịch sử; không bịa SHA của chính merge commit. Stage file cụ thể và commit dưới tên Git hiện có của tôi, không Co-Authored-By.
+>
+> Cập nhật ../PA-3/f1-ui-handoff/PR-DRAFT-F1.md theo base main và checkpoint thật: responsive 0c58400, hồ sơ c9e1de6 và merge mới; giữ các lượt kiểm riêng, bỏ ghi chú pending đã hết, không nói CI HEAD mới xanh trước push. Cuối lượt báo merge SHA/cha, conflict/cách giải, diff so với main và bằng chứng client không đổi, kiểm thực tế, git status và lệnh push để tôi cập nhật #33. Dừng review trước push; chưa Ready for review hoặc sửa #35/#36.
+
+### 2026-11-29 — Hằng — Update the F3 and F6 PR after F1 merged into main
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f3-customer-chat` at `74f5a92`.
+
+> #33 đã merge vào main ở cb127fb, sau #31; tôi chuyển sang chuẩn bị #35 F3/F6 để review trên base main. Kiểm AGENTS.md, Git và trạng thái/base PR thực tế trước khi sửa. Dùng hang/f3-customer-chat, giữ UI chat đã duyệt (checkpoint 8adda3c, sau tích hợp F1 67053f7). Không chạy thêm agent. Tôi commit prompt trước khi giao bạn.
+>
+> Tôi cho phép fetch origin, merge origin/main bằng merge commit, tự giải conflict, stage đúng file và commit tích hợp sau kiểm đạt. Không đổi nhánh, stash/reset/rebase/amend, push, gửi comment hoặc đổi trạng thái/merge PR từ xa. Kiểm merge dở và thay đổi ngoài phạm vi trước; giữ nguyên client/dist/ untracked, build scratch, không dừng process người dùng/phiên khác. Lấy main mới chứa cb127fb, xác minh thay đổi thật thay vì giả định chỉ conflict hồ sơ.
+>
+> Giữ đủ brief/AI-LOG/FRONTEND hai phía, correction e76ff92 đúng heading và các entry F1 mới. Giữ shared typography/quy định #32/#34 và PO #37 đã merge, không tự triển khai thêm nghiệp vụ ngoài contract F3 hiện có. Trong code, giữ CTA /chat, /yeu-cau, context package/conversation, customerAccess, route guards và drawer public header 80rem của F3; đồng thời giữ hero, step contrast và responsive chữ 200% F1 ở 0c58400, đặc biệt điểm ngắt giá trong PackageDetailPage và reflow catalogue.css. Không chọn nguyên file một phía làm mất CTA hoặc fix F1. Không kéo F9 từ #36 hoặc sửa shared header của Yến.
+>
+> Rà ảnh hưởng typography lên form/chat sau merge: giữ body, label/hint/error form khách, nút Gửi và hướng dẫn 16px theo UI đã chốt; 14px chỉ badge/status/mã booking. Nếu cần giữ ngoại lệ thì dùng CSS scope F3, không đổi shared tokens/base/layout. Sửa UI mới ngoài giải conflict phải có bằng chứng lỗi, giữ chưa commit cho tôi review; không thiết kế lại hoặc thêm link lịch/chuông/payment chưa tồn tại. Nếu PO mới làm lộ lệch contract thì báo riêng, không sửa mock/contract/Admin để né trong lượt này.
+>
+> Kiểm một lượt theo diff ảnh hưởng: npm run check, diff-check working tree/index, không còn unmerged entry/marker, client build scratch; npm test nếu main thực sự đổi logic mock/seed, không lặp test mock vì chỉ CSS/hồ sơ. Browser build 360/768/1280: direct /chat và /yeu-cau, login next/sai role, list/thread/Chi tiết và focus/Esc, gửi tin/request rồi Admin đọc qua API, phản hồi proposal đúng hiện hành và 409 với proposal cũ, đổi thread khi request chậm. Đo computed font và smoke chữ 200% vùng form/chat bị ảnh hưởng, không tràn/mất nội dung; smoke thẻ gói có cả CTA F3 và fix ngắt giá F1. Dùng mock/preview riêng strictPort, xác nhận build/cổng thật để tránh lặp lỗi dùng nhầm preview 5494. Không lặp toàn bộ ma trận F1/F9; ghi rõ fixture/API, browser và phần chưa kiểm.
+>
+> AI-LOG ghi công việc Claude thật, tool/model, quyền Git, main SHA và kết quả mới; không bịa SHA merge trong chính commit đó hoặc coi kiểm cũ là kiểm mới. Cập nhật ../PA-3/f3-ui-handoff/PR-DRAFT-F3.md: base main, #31/#33 đã merge, correction đã tích hợp, checkpoint và diff F3 thực tế, giữ kiểm lịch sử và phần chờ F7. Cuối lượt báo merge SHA/cha, conflict/cách giải, ảnh hưởng typography, diff so với main, URL preview, kiểm/giới hạn và file còn chưa commit cùng lệnh stage nếu có. Dừng để tôi review trước push và Ready for review #35; chưa sửa #36 hoặc merge PR.
+
+### 2026-11-29 — Hằng — Let the customer chat and request form reflow with enlarged text
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. After integration `794d901`.
+
+> Tôi đồng ý sửa tối thiểu lỗi chữ 200% của F3 trước khi đưa #35 sang review: /yeu-cau tràn 50px, chọn Kỷ yếu tràn 219px, thread chat tràn 292px ở 360px. Giữ ba file đang sửa (customer.css, FRONTEND, AI-LOG), đặc biệt rule scoped giữ label/error 16/24 đã đúng UI tôi duyệt; gom phần reflow vào cùng checkpoint UI rồi tôi review/commit. Tôi commit riêng prompt này trước khi giao bạn. Không Git mutation, chạy thêm agent hoặc thay code ngoài phạm vi.
+>
+> Tái hiện trên build, đo đúng phần tử gây tràn và sửa trong customer.css cùng markup F3 nếu thật sự cần: track một cột của cu-request-grid/cu-when co theo khung, composer và control được xuống dòng khi thiếu chỗ, nhãn/giá trị thẻ yêu cầu không ép chiều rộng vượt panel. Rà cả danh sách/thread/Chi tiết và các trạng thái form gói cố định/Kỷ yếu. Giữ kiểu chữ và bố cục 100% đã chốt; chỉ đổi cách reflow khi thiếu không gian. Không cắt/mất nội dung, giảm mức phóng chữ, dùng trần cỡ chữ hoặc overflow hidden trên wrapper để che lỗi; không tắt hiệu ứng toàn màn hoặc đổi token/shared styles/header. Lỗi shared header của Yến vẫn ghi riêng, không sửa trong lượt này. Không sửa mock/API/contract, F1/F9 hoặc thêm link F7.
+>
+> Kiểm 360/768/1280 ở 100% và 200%, nêu rõ cách phóng chữ. Ưu tiên setting cỡ chữ Chrome 32px trong profile tạm như lượt F1; nếu dùng fixture khác phải ghi đúng giới hạn, không gọi là kiểm tay. Xác nhận không cuộn ngang/mất label, lỗi, nội dung tin, đề xuất và nút thao tác; composer vẫn gửi đúng, label/error/input/nút giữ cỡ đã chốt, badge 14px chỉ đúng scope. Ở 100% so lại list/thread/Chi tiết/form, spacing và các tương tác focus/Tab/Esc/Enter không bị đổi ngoài phần sửa cần thiết. Dùng nội dung thật đang có và một tin dài để kiểm wrap; không đổi seed chung.
+>
+> Chạy npm run check, diff-check và build scratch ngoài repo; smoke các phần UI bị ảnh hưởng, không lặp toàn bộ mock test/contract-check/browser matrix. client/dist/ giữ nguyên, chỉ dùng/dừng preview/mock do bạn tạo, xác minh cổng/build đúng trước kiểm. Cập nhật FRONTEND nếu cần mô tả reflow và AI-LOG công việc Claude thực tế, tool/model, lỗi trước/sau, kiểm mới tách khỏi 67 PASS cũ; cập nhật bản nháp PR F3 ngoài repo. Để client/hồ sơ chưa commit, báo diff và URL preview để tôi xem, rồi đưa stage tách client → hồ sơ. Chưa push, Ready for review hoặc merge #35.
+
+### 2026-11-29 — Hằng — Fix the chat list heading overflow reported on PR 35
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Review target: `bb0a16b`, PR #35.
+
+> Vy yêu cầu sửa một lỗi P2 trên #35: mở /chat của Linh ở viewport 360px, Chrome defaultFontSize=32 (html computed 32px), danh sách hội thoại có clientWidth 345 nhưng scrollWidth 353; cạnh phải nút “+ Mới” tới x=353,27. Hàng .cu-side-head / .cu-side-tools trong customer.css khoảng dòng 695–719 vẫn flex một hàng nên tiêu đề và nút không cùng vừa. Bạn tái hiện đúng trạng thái danh sách /chat không có conversationId trước khi sửa, không chỉ kiểm thread như lượt trước.
+>
+> Sửa nhỏ nhất để tiêu đề và nhóm nút được xuống dòng/bố trí lại khi thiếu chỗ, giữ đầy đủ chữ và control, vùng bấm/focus. Không giấu overflow, cắt nút, giảm cỡ chữ hoặc thay setting 200% để né lỗi. Giữ UI chữ 100%, typography scoped 16px, badge 14px và các sửa reflow form/thread đã chốt. Chỉ sửa CSS scope .cu-side-head/.cu-side-tools và markup của hàng này nếu thật sự cần; không đổi mock/contract, dependency, token/shared header, F1/F9 hoặc logic chat. Dùng đúng hang/f3-customer-chat, kiểm Git trước, không Git mutation/chạy thêm agent; client/dist/ giữ nguyên.
+>
+> Kiểm trước/sau trên build với Chrome riêng --blink-settings=defaultFontSize=32 như Vy, xác nhận html computed 32px, viewport 360px, ghi clientWidth/scrollWidth và bounding box nút “+ Mới” so với vùng hiển thị thực. Rà thêm bằng profile font preference nếu cách này cho kết quả khác. Kiểm lại danh sách /chat ở chữ thường/200% và 360/768/1280, header list khi có đủ nút, thread /chat?conversationId=… và /yeu-cau bằng smoke hẹp. Không lấy 92 PASS cũ làm bằng chứng danh sách đã hết tràn; thêm ca hồi quy cụ thể vào script kiểm ngoài repo, không thêm test soi CSS. Kiểm Tab/Enter vào “+ Mới” vẫn đúng hành vi và không thiếu control khi xuống dòng. Chạy npm run check, diff-check và build scratch ngoài repo; không cần npm test/contract-check hoặc lặp toàn bộ 31 luồng Vy đã kiểm đạt. Dùng preview/mock riêng strictPort, không dừng process phiên khác.
+>
+> AI-LOG ghi công việc Claude thực tế, tool/model, review Vy trên bb0a16b, lỗi trước/sau và kiểm; giữ số 67/92 như lịch sử, ghi rõ lượt trước đã bỏ sót trạng thái danh sách này. Cập nhật bản nháp PR F3 ngoài repo với kết quả mới và chuẩn bị draft trả lời review cho tôi tự đăng, chưa tự gửi/resolve thread hoặc yêu cầu review. Để CSS/client và hồ sơ chưa commit cho tôi review, báo diff, URL preview và lệnh stage tách client → hồ sơ; chưa push hoặc merge #35.
+
+### 2026-11-29 — Hằng — Integrate the reviewed F3 foundation and prepare the F9 UI pull request
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f9-gallery` at `2fb8dad`.
+
+> Tôi chuẩn bị PR F9 sau khi đã duyệt UI và commit client 024fda2, hồ sơ 2fb8dad. Kiểm AGENTS.md, Git và code thật, giữ đúng nhánh hang/f9-gallery và giao diện chọn/nhận ảnh đã duyệt. Không thiết kế lại, không mở tính năng mới hoặc chạy thêm agent. Nền F3 mới là hang/f3-customer-chat 74f5a92 (merge F1 67053f7); F1 có hero 6753cdb và fix tương phản 79a70c2. PR #35 F3 đang draft dựa trên #33 F1, #33 dựa trên #31 mock. #31 hiện ở e76ff92, đã sửa AI-LOG catalogue/gallery; không để bản sửa này bị mất khi ghép. Xác minh trạng thái/ref mới nhất lúc chạy thay vì dùng snapshot này như hiện trạng bất biến.
+>
+> Tôi cho phép fetch, merge nền bằng merge commit, tự giải conflict, stage đúng file và commit tích hợp sau khi kiểm đạt; không đổi nhánh, stash/reset/rebase/amend, push/mở PR/merge PR từ xa. Nếu chuỗi phụ thuộc đã merge thì dùng main chứa đủ checkpoint; nếu còn mở, tích hợp F3 đã review và phần correction mock e76ff92 cần thiết, giữ lịch sử bằng merge, không cherry-pick hoặc chép nguyên file nhánh khác đè F9. Giữ mọi entry brief/AI-LOG/FRONTEND hai phía, xác minh riêng dòng catalogue đã khôi phục và SHA gallery đúng heading. Nếu có thay đổi chưa commit ngoài prompt thì giữ lại và báo trước khi làm. client/dist/ không build/add/xóa/ignore.
+>
+> Giữ toàn bộ route /chon-anh/:code, /nhan-anh/:code, API module, hooks draft/session và ảnh Bearer/object URL của F9. Giữ CTA/route chat/request, drawer header 80rem và UI chat mới của F3, không phục hồi bản chat cũ từ checkpoint F9. Giữ hero/contrast fix F1 và shared StudioHeader/Layout của Yến; không sửa component chung hoặc typography ngoài phạm vi. F9 đã được tôi xem và chốt, nên nếu tích hợp không đòi đổi client thì không tạo diff mới. Chỉ sửa lỗi tích hợp tái hiện được và giữ sửa UI mới chưa commit để tôi review, tách khỏi merge nền.
+>
+> Kiểm F7 thực tế trên nền: nếu vẫn chưa có cổng /thanh-toan-thu/:id và màn quay về thì giữ CTA trả 70% bị khóa có giải thích, không tạo payment rồi điều hướng 404, không giả thành công hoặc viết flow thứ hai. Chỉ ghi rõ phần chờ và route/API cần Vy bàn giao, chưa nhận F9 hoàn tất. Nếu F7 mới xuất hiện, báo branch/SHA/route và kế hoạch nối riêng trước khi mở rộng lượt này. Không tự xóa photosChosen, sửa payment/Admin/mock/contract cho vừa UI. Các bước sau thanh toán dựng qua endpoint để smoke phải ghi rõ là fixture, không phải kiểm qua cổng.
+>
+> Kiểm tích hợp một lượt phù hợp: npm run check, npm test nền, diff-check trước merge commit; client build scratch ngoài repo. Mở preview riêng bằng strictPort, xác nhận process/cổng/build thật trước khi dùng để so sánh; các cổng 5491–5495 và 3491–3493 từng có preview/mock khác, không coi HTTP 200 là đúng bản, không dừng process người dùng hoặc phiên khác. Bàn giao URL sớm. Smoke F9 ở 360/768/1280: direct/reload/login next/sai role/khác chủ, chọn/lưu/reload, lỗi lưu giữ draft, khóa/read-only, K12 chờ chỉnh/link/nhận ảnh và Retry, đổi booking/phiên khi request chậm, ảnh private/cleanup; kiểm keyboard/focus/không tràn/reduced-motion. Kiểm chat có đúng UI mới bằng một smoke thread/drawer; không lặp toàn bộ ma trận F1/F3 hoặc browser audit cho lượt chỉ tích hợp. Phân biệt kiểm thật, response giả lập và bằng chứng cũ; ghi giới hạn chưa chạy, nhất là payment/F7 và W3C.
+>
+> Cập nhật FRONTEND chỉ nơi nền làm mô tả lỗi thời và AI-LOG công việc Claude thực tế, đúng tool/model/nguồn SHA/quyền Git; không ghi hoạt động Codex. Chuẩn bị ../PA-3/f9-ui-handoff/PR-DRAFT-F9.md với title/body tiếng Anh: base hang/f3-customer-chat nếu #35 còn chờ, draft phụ thuộc #35 → #33 → #31; nếu đã merge hết thì base main sau kiểm diff. Nêu F9 client mới, ảnh Bearer/draft/receive và giới hạn thanh toán; không liệt kê F1/F3/mock nền là tính năng F9 mới. Cuối lượt báo merge SHA, conflict/cách giải, diff so với base dự kiến, kết quả kiểm, URL preview và lệnh stage nhóm client nếu có → hồ sơ. Dừng để tôi review và tự commit phần ngoài merge; chưa push/mở PR hoặc đóng Issue #24.
+
+### 2026-11-29 — Hằng — Update the F9 PR after the customer chat merged into main
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. Prepared on `hang/f9-gallery` at `796bbc2`.
+
+> #35 đã được Vy approve và merge vào main ở 3815877, sau #31/#33. Tôi tiếp tục chuẩn bị #36 F9 để review trên base main. Kiểm Git, AGENTS.md và trạng thái/base PR thực tế trước; dùng hang/f9-gallery, giữ UI F9 tôi đã duyệt (client 024fda2), không thiết kế lại hoặc chạy thêm agent. Tôi commit prompt trước khi giao bạn.
+>
+> Tôi cho phép fetch origin, merge origin/main bằng merge commit, tự giải conflict, stage đúng file và commit tích hợp sau kiểm đạt. Không đổi nhánh, stash/reset/rebase/amend, push, gửi comment hoặc đổi trạng thái/merge PR từ xa. Kiểm merge dở và thay đổi ngoài phạm vi trước, giữ nguyên client/dist/ untracked; build scratch, không dùng/dừng instance người dùng hoặc preview phiên khác. Xác minh main mới có 3815877 và diff thực tế, không mặc định chỉ tài liệu thay đổi.
+>
+> Giữ đầy đủ brief/AI-LOG/FRONTEND hai phía, correction e76ff92 đúng heading và các hồ sơ mới. Giữ routes/API/hooks/draft/session/ảnh private và toàn bộ component F9; đồng thời giữ shared typography/quy định mới của main, F1 hero/contrast/reflow 0c58400, F3 form/chat reflow và label/error 16px ở 10bb3fa, fix tiêu đề danh sách cc53358. customer.css là phần dùng chung cho F3/F9: không lấy bản F9 cũ ghi đè các sửa F3 mới. Giữ CTA chat/request và F9 trong App/PublicLayout, Layout/StudioHeader của Yến theo main. Chỉ giải đúng chỗ chồng lấn; không sửa shared header hoặc triển khai thêm PO ngoài contract hiện có.
+>
+> Kiểm F7 thực tế trên main mới: nếu cổng /thanh-toan-thu/:id và màn quay về vẫn chưa có thì giữ nút 70% khóa có giải thích, ghi phần chờ, không tạo payment rồi điều hướng 404 hoặc mô phỏng thành công. Nếu F7 mới có, báo SHA/route và đề xuất lượt nối riêng trước khi mở rộng. Không sửa helper/payment/Admin/mock/contract cho vừa UI, không xóa photosChosen. Trạng thái đã trả tiền dùng để smoke K12 chỉ dựng bằng API fixture và phải ghi rõ không phải nghiệm thu cổng.
+>
+> Kiểm theo diff ảnh hưởng: npm run check, diff-check working tree/index, không còn conflict marker/unmerged entry, build scratch; npm test/contract-check chỉ chạy lại khi main thực sự đổi logic mock/seed/contract kể từ nền hiện tại. Browser build 360/768/1280: direct/reload/login next/sai role/khác chủ, grid/stack ảnh Bearer, chọn/lưu/reload, lỗi lưu giữ draft, khóa/read-only, K12 chờ chỉnh/link/nhận ảnh và Retry; smoke đổi booking/phiên khi request chậm và cleanup object URL. Rà F9 ở chữ 100%/200% do CSS chung vừa thay, ghi cách phóng chữ thật, giữ thanh cuộn để đo clientWidth/scrollWidth và bounding box control so với panel, không chỉ so mép cửa sổ. Một smoke /chat danh sách và thread/Chi tiết để chắc main mới còn nguyên. Giữ UI 100%; lỗi tích hợp hoặc reflow riêng F9 tái hiện được thì sửa tối thiểu scope F9 và để sửa client mới chưa commit cho tôi review, không giấu overflow hay giảm cỡ chữ. Không lặp toàn bộ ma trận F1/F3 hoặc audit lớn nếu không đổi phần đó.
+>
+> Dùng mock/preview riêng strictPort, xác nhận build/cổng/API thật, bàn giao URL sớm. AI-LOG chỉ ghi công việc Claude thực tế, tool/model, quyền Git, main SHA và kiểm mới tách khỏi 84 smoke cũ; không bịa SHA chính merge trong nội dung nó. Cập nhật FRONTEND nếu mô tả đã lỗi thời và ../PA-3/f9-ui-handoff/PR-DRAFT-F9.md: base main, #31/#33/#35 đã merge, checkpoint/diff chỉ F9, giới hạn payment/F7 và các kiểm chưa chạy. Cuối lượt báo merge SHA/cha, conflict/cách giải, diff so với main, ảnh hưởng CSS chung/200%, kiểm và URL preview, file pending cùng stage tách client nếu có → hồ sơ. Dừng để tôi review trước push và Ready for review #36; chưa merge PR hoặc đóng Issue #24.
+
+### 2026-11-29 — Hằng — Let the F9 action bar scroll normally when it takes too much screen space
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be recorded from the actual session. After reflow `2e1901e` and record `e07d0ed`.
+
+> Tôi chốt xử lý riêng thanh dính đáy K11: ở 360px, chữ Chrome 32px và cửa sổ cao 800px, thanh cao 491px cộng header 129px chỉ còn khoảng 180px xem ảnh; việc kiểm trước phải dùng bàn phím vì có phần bị che khi click. Khi không đủ chiều cao sử dụng, cho thanh cuộn cùng trang ở vị trí hiện tại thay vì tiếp tục bám đáy. Ở chữ 100% và viewport thông thường, giữ sticky và thiết kế đã duyệt. Đây là điều chỉnh reflow có chủ đích, không sửa cỡ chữ hoặc nội dung.
+>
+> Đọc ChoosePhotosView/gallery.css và tái hiện trước. Chọn cách tối thiểu, dựa vào không gian thực của viewport/header/thanh, không dựa user-agent, token đăng nhập hoặc cờ “200%”. Nếu dùng ngưỡng thì nêu lý do và số đo, đừng tạo nhiều breakpoint đoán mò. Ưu tiên CSS nếu đủ; nếu cần đo bằng hook/ResizeObserver thì scope F9, cleanup observer/listener, không vòng lặp layout hoặc polling. Rà resize, đổi draft/save error/locked và thay đổi nội dung thanh để hành vi cập nhật ổn định, không nhấp nháy hoặc tự kéo scroll khi trạng thái đổi. Thanh không được tạo vùng cuộn lồng, che/cắt text, giấu nút hoặc giảm vùng bấm. Giữ đúng một bản control đang thao tác, focus và aria-describedby còn hợp lệ, không nhân đôi action trong vùng hiển thị.
+>
+> Chỉ sửa gallery.css, ChoosePhotosView và hook F9 nhỏ nếu thực sự cần, FRONTEND/AI-LOG cùng bản nháp PR ngoài repo. Không đổi component chung, API/mock/contract, F1/F3, logic lưu/nhận ảnh hoặc nút payment đang chờ F7. Giữ fix reflow 2e1901e. Kiểm Git trước, không Git mutation/chạy thêm agent; client/dist/ giữ nguyên.
+>
+> Build scratch và kiểm hẹp 360/768/1280, chữ thường/200% với thanh cuộn thật, thêm một viewport thấp và resize cao trở lại. Ghi cách đặt Chrome font 32px và số đo vùng ảnh trước/sau. Tại 360/32px/800px thanh phải cuộn bình thường, người dùng click/chạm được nút chuyển lưới/từng ảnh và các ảnh sau khi cuộn, Tab vẫn tới nút lưu/tiến độ, lỗi và lý do khóa vẫn đọc đủ. Trạng thái ít/có lựa chọn, lỗi lưu và locked không làm mất control hoặc che focus. Ở 100% thông thường sticky/layout giữ như trước; màn lớn vẫn dùng panel như đã thiết kế. Chạy npm run check, diff-check; không lặp npm test/contract-check/84 luồng browser/W3C vì chỉ đổi cách bố trí thanh. Không đụng preview phiên khác, xác nhận strictPort/build đúng rồi bàn giao URL sớm.
+>
+> AI-LOG ghi đúng quyết định này, công việc Claude thật/tool/model và kiểm mới, không dùng 264 PASS hay 84/84 cũ làm kết quả lượt mới. Cập nhật FRONTEND và ../PA-3/f9-ui-handoff/PR-DRAFT-F9.md để bỏ ghi chú “left for Hằng to decide” khi đã thực hiện, giữ lỗi/giới hạn lịch sử và phần F7 chưa nghiệm thu. Báo diff, cơ chế/ngưỡng nếu có, bằng chứng trước/sau và stage tách client → hồ sơ; để chưa commit cho tôi review. Chưa push/Ready/merge #36 hoặc đóng #24.
+
+### 2026-11-27 — Yến — Supply names and progress to the Admin booking list
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/admin-booking-display`
+
+> - Khi có booking trong cùng nhóm ngày, việc nhóm lại giao diện bị rời rạc ra (ảnh 1). Xem ảnh 3 là prototype để làm lại cho đúng, xem code xem cách nhóm (nhưng k cần cái thanh nâu đầu item như prototype)
+> - Đang lỗi hiển thị dữ liệu lên, đang hiện staff:tuan, pay-demo-completed,... tùm lùm hết
+> - Ở dưới thẻ trạng thái của từng item booking, phải hiện rõ subtitle trạng thái chi tiết như prototype (Đã chụp, Chưa chụp, Đã chỉnh,...), xem ảnh 2 3
+
+> Mở phần contract/mock riêng để bổ sung tên và tiến độ, rồi nối A2
+
+The last line is Yến’s answer to the session question about authorizing a separate contract/mock task.
+
+### 2026-11-30 — Yến — Integrate booking display with main
+
+> Khi #16 đã merge, cập nhật yen/admin-booking-display bằng main mới, xử lý xung đột thật ở contract, seed booking, loader/test và hồ sơ nhóm. Đối chiếu publicBooking dùng chung với F7 #38 và makeupRequired ở #39 trên đúng phiên bản đã ghép; bảo toàn hai job ở ca không makeup khi nền đã hỗ trợ. Kiểm resourceDetails và progress đúng cho list/detail/write, phân biệt số ảnh đã chỉnh với số ảnh được chọn, giữ null khi chưa biết; giữ snapshot, giá, jobId, lịch sử GS-1020, GS-1022 và các thay đổi #16. Chạy test và contract-check trên kết quả ghép. Gửi tôi diff riêng của #18 và ví dụ response cho A2, nêu việc Hằng cần cập nhật khi có ảnh/tiến độ mới. Đợi tôi xác nhận trước khi push và chuyển ready for review cho Vy.
+
+### 2026-11-30 — Yến — Publish the booking display integration for review
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-booking-display`
+
+> Trong D:\Temp\gs-booking-display trên yen/admin-booking-display, kiểm HEAD là e86fc4d, worktree sạch và đã chứa origin/main mới nhất. Nếu main đổi sau 66b0ceb thì ghép main bằng merge commit, xử lý xung đột thật và ghi lại. Ghi nguyên văn prompt này vào brief.md mục PA#3 trên nhánh, commit brief trước khi làm. Chạy npm run check, npm test và contract-check trên bản cuối. Rà lại diff so với main: chỉ còn contract, mock, test và hồ sơ của #18. Đối chiếu với #38 vì cả hai sửa mock/bookings-admin.mjs; ghi rõ cách gỡ nếu #38 merge trước. Tôi đồng ý cho push: ghi AI-LOG.md cùng ngày, commit, push thường (không force) lên yen/admin-booking-display, chuyển #18 sang ready for review, mời @NhatVy177. Viết thêm comment trên #18 bằng tiếng Việt nêu SHA, các xung đột đã gỡ, kết quả check/test, ví dụ response cho A2 và điều Hằng cần biết về progress. Xác minh trên GitHub #18 không còn draft, mergeable và CI chạy đúng SHA. Gửi tôi link PR, SHA và kết quả CI.
 ### 2026-11-29 — Vy — Merge PO decisions, implement F7 mock and support bookings without make-up
 
 Member: Nguyễn Nhật Vy. Tool: Codex (gpt-6.1-sol).
@@ -2144,6 +2895,88 @@ Mở **hai PR riêng** vào `main`, gửi branch/SHA, kết quả kiểm tra và
 
 bạn thực hiện luôn giúp mình nhé, khi thực hiện thì viết brief trước xong r thực hiện và gửi ai-log nhé
 
+### 2026-11-29 — Vy — Confirm the make-up source and snapshots
+
+Question: Để sửa booking không makeup đúng PO 32, mình đề xuất thêm `includesMakeup` vào dữ liệu/contract gói: Premium = true, Chân dung CV và Kỷ yếu = false. Nhu cầu makeup của lịch đã chốt sẽ được lưu trong proposal và booking, tính từ gói bao gồm makeup hoặc extras khách đã chọn, để không đổi theo catalogue về sau. Bạn đồng ý cách này không?
+
+Vy's answer: Đồng ý bổ sung dữ liệu và snapshot như đề xuất.
+
+### 2026-11-30 — Vy — Update and conditionally merge PR #39
+
+User request, recorded verbatim before integration:
+
+```text
+**Việc cần làm:** Cập nhật PR #39 theo `main` mới nhất, kiểm lại và merge nếu đạt, để Yến tiếp tục sửa form Admin cho booking không makeup.
+
+
+
+**Đọc trước:** `AGENTS.md`, mô tả và review mới nhất của PR #39, PO dòng 32, contract và test liên quan. Đọc thêm thay đổi PR #18 đã merge để giữ đúng dữ liệu tiến độ booking.
+
+
+
+**Nhánh:** Làm tiếp trên `vy/booking-without-makeup`, dùng chung PR #39. Được push thường và merge theo điều kiện dưới đây.
+
+
+
+**Làm theo thứ tự:**
+
+1. Kiểm trạng thái GitHub và working tree trước. Ghi nguyên văn prompt vào `brief.md`, chạy `npm run check` rồi commit brief trước khi làm.
+2. Fetch và merge `origin/main` vào nhánh bằng merge commit. Gỡ xung đột, giữ đủ nội dung hai phía trong brief/AI-LOG và giữ các thay đổi đã vào `main`.
+3. Giữ nguyên nghiệp vụ đã được Yến/Hằng duyệt: booking không makeup chỉ có shoot/edit, không kiểm nhân sự makeup, nhắc theo giờ chụp; snapshot không đổi theo catalogue; GS-1020 và câu chuyện GS-1024 được giữ nguyên. Giữ `resourceDetails` và `progress` của #18.
+4. Chạy suite không makeup, toàn bộ `npm test`, `npm run check` và contract-check thường/strict, mỗi lượt contract dùng mock mới. Lỗi strict ảnh nhị phân đã biết phải ghi rõ; không sửa checker hoặc bỏ qua lỗi mới.
+5. Cập nhật AI-LOG theo việc thực sự đã làm, commit riêng, push và chờ CI trên SHA cuối.
+6. Nếu nội dung đã duyệt được giữ nguyên, không còn yêu cầu sửa và CI xanh thì **merge #39 bằng merge commit**, kiểm CI trên `main`. Bình luận báo Yến/Hằng merge SHA để Yến làm tiếp BookingPanel.
+
+**Không làm:** Không sửa giao diện Admin, không xử lý PR khác, không thêm dependency, không viết lại lịch sử Git hay sửa các entry lịch sử.
+
+
+
+Nếu gỡ xung đột buộc phải đổi nghiệp vụ ngoài nội dung đã duyệt, dừng và báo rõ phần cần đổi trước khi sửa.
+
+
+
+Báo cuối: SHA đã kiểm, kết quả kiểm tra, merge SHA, CI sau merge và bản nháp AI-LOG.
+
+2:50 PM
+```
+
+### 2026-11-30 — Yến — Reflow the shared header with enlarged browser text
+
+Kiểm riêng tab A1 bị bẻ chữ ở 360 px/chữ 200% mà #32 đã ghi; đối chiếu prototype và ghi nhận chỗ còn cần sửa. Tái hiện lỗi khung chung mà Vy báo trên #22: 360 px, cỡ chữ gốc 200%, trang Khách và Admin trên main có #17, đối chiếu với số đo 534/345 của Vy. Nếu xác nhận, sửa trong phạm vi header dùng chung trên nhánh code của Yến, không sửa nhánh F11 của Vy. Phối hợp với prop superadminLinks ở #22 và adminLinks của A2. Kiểm 360/768/1280, chữ thường và 200%, menu, điều hướng bàn phím, đăng xuất và footer. Không che tràn bằng overflow. Bàn giao local cho tôi kiểm; #30 là việc riêng.
+
+### 2026-11-30 — Yến — Open the shared header pull request and clean up merged worktrees
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow`
+
+> Tôi đã kiểm bản G1 trên yen/shared-header-reflow (9d39343) và đồng ý mở PR. Làm tuần tự hai việc, không dùng subagent.
+>
+> Việc 1, mở PR G1: trong thư mục repo chính, giữ nguyên client/dist/ untracked, không commit nó. Kiểm nhánh đã chứa origin/main mới nhất; nếu main đổi thì ghép bằng merge commit. Rà diff so với main: chỉ còn studio-chrome.css, ảnh đo và hồ sơ G1. Ghi nguyên văn prompt này vào brief.md mục PA#3, chạy npm run check, ghi AI-LOG.md, commit rồi push lên origin với upstream yen/shared-header-reflow. Mở PR vào main, chọn Vy review. Trong PR ghi số đo trước/sau ở 360 px/200%, cách thử, liên hệ với #22 (superadminLinks) và A2 (adminLinks), và việc tab A1 bẻ chữ được tách thành việc riêng sau khi PR này merge. Xác minh CI chạy đúng SHA.
+>
+> Việc 2, dọn máy (không đổi GitHub, không ghi brief/AI-LOG): với từng worktree D:\Temp\gs-a1-final, D:\Temp\gs-expiry, D:\Temp\gradstudio-design-handoff-pr, xác minh nhánh đã nằm trong origin/main và không có commit chưa push. Trong D:\Temp\gs-shared, đưa main lên origin/main bằng fast-forward. Liệt kê file chưa commit (kể cả client/dist/) và các nhánh local của Yến đã merge, rồi dừng chờ tôi đồng ý. Sau khi tôi đồng ý mới gỡ worktree sạch bằng git worktree remove (không --force), chạy git worktree prune và xóa nhánh đã duyệt bằng git branch -d. Không xóa nhánh của Vy/Hằng; không động vào repo chính, gs-booking-display và gs-records38. Báo lại git worktree list trước/sau.
+>
+> Gửi tôi link PR G1, SHA, kết quả CI và danh sách đã dọn.
+
+### 2026-11-30 — Yến — Merge main into the shared header branch
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow`
+
+> Về [NhatVy177/grad-studio#40 · Let the shared header reflow…](https://github.com/NhatVy177/grad-studio/pull/40): đúng như dự đoán, sau khi #18 merge thì [#40](https://github.com/NhatVy177/grad-studio/pull/40) đã bị xung đột. Cần ghép main vào nhánh yen/shared-header-reflow, gỡ xung đột rồi push, sau đó lead mới merge được. Đây là việc riêng, không chặn prompt trên.
+> Hỗ trợ tôi giải quyết việc này
+
+> Phiên kia đã xong, ghép đi
+
+The second message answers the assistant's report that another session was still running on the repository.
+
+### 2026-11-30 — Yến — Push the merged shared header branch
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow`
+
+> Push đi
+
+> Phiên kia đã xong, push đi
+
+The second message answers the assistant's report that another session was running on the repository.
+
 ### 2026-11-30 · Vy · Sửa validation và cập nhật PR #38
 tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
 
@@ -2168,4 +3001,3 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this se
 Nếu việc ghép nhánh buộc phải đổi nghiệp vụ ngoài lỗi đã nêu thì dừng, báo rõ trước khi sửa.
 
 **Báo cuối:** SHA đã kiểm, kết quả test fail trước/pass sau, các gate, trạng thái review, merge SHA và CI sau merge nếu đã merge, kèm bản nháp AI-LOG.
-
