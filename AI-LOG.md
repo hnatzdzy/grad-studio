@@ -2551,6 +2551,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks:** assistant ran `npm run check` before each commit (passed) and read on GitHub that both CI runs of a56fb02 (push 46418451111 and pull request 46418461856) completed with success. Yến reported the CI as OK.
 - **Not checked yet:** the CI run of the commit that adds this entry; pull request #41 shows it.
 
+### 2026-11-30 — Yến — Add the issue #30 prompts to the brief
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5)
+- **Request:** Add the issue #30 entry to `brief.md`; then push the branch and finalize the pull request.
+- **Changed:** `brief.md`: four sections with the prompts for the contract, the mock, the bell and pull request, and the publication of the test results · commit 9609684. This entry in its own commit; ordinary push of `yen/admin-notifications`; the description of pull request #41.
+- **Rejected:** a note the assistant suggested adding to those sections.
+- **Went wrong → caught by → told it:** The branch had no `brief.md` entry although `AGENTS.md` §10 asks for it → the assistant's review of pull request #41 → Yến asked for it to be added.
+- **Checks:** assistant ran `npm run check` (passed) before each commit and `git diff --check` (clean).
+- **Not checked yet:** None.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
