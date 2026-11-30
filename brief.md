@@ -2977,3 +2977,9 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow
 > Phiên kia đã xong, push đi
 
 The second message answers the assistant's report that another session was running on the repository.
+
+### 2026-11-30 — Yến — Reflow the A1 tabs with enlarged browser text
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-tab-reflow`, from main `e490d44`
+
+> Sau khi PR G1 đã merge, tạo yen/a1-tab-reflow từ main mới. Ghi nguyên văn prompt này vào brief.md mục PA#3 và commit trước khi sửa. Tái hiện tab A1 bị bẻ chữ ở 360 px, cỡ chữ 200%, theo số đo đã ghi ở G1 (650bce5) và #32; đối chiếu InboxPage.tsx của Figma. Sửa trong phạm vi A1, không che bằng overflow, không đổi header dùng chung. Kiểm 360/768/1280 ở chữ thường và 200%, bàn phím, tên truy cập của tab. Lưu ảnh trước/sau vào screenshots/, ghi AI-LOG, chạy check. Bàn giao local cho tôi kiểm rồi mới push/mở PR.
