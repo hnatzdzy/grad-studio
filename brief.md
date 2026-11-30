@@ -2845,3 +2845,14 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow
 > Việc 2, dọn máy (không đổi GitHub, không ghi brief/AI-LOG): với từng worktree D:\Temp\gs-a1-final, D:\Temp\gs-expiry, D:\Temp\gradstudio-design-handoff-pr, xác minh nhánh đã nằm trong origin/main và không có commit chưa push. Trong D:\Temp\gs-shared, đưa main lên origin/main bằng fast-forward. Liệt kê file chưa commit (kể cả client/dist/) và các nhánh local của Yến đã merge, rồi dừng chờ tôi đồng ý. Sau khi tôi đồng ý mới gỡ worktree sạch bằng git worktree remove (không --force), chạy git worktree prune và xóa nhánh đã duyệt bằng git branch -d. Không xóa nhánh của Vy/Hằng; không động vào repo chính, gs-booking-display và gs-records38. Báo lại git worktree list trước/sau.
 >
 > Gửi tôi link PR G1, SHA, kết quả CI và danh sách đã dọn.
+
+### 2026-11-30 — Yến — Merge main into the shared header branch
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow`
+
+> Về [NhatVy177/grad-studio#40 · Let the shared header reflow…](https://github.com/NhatVy177/grad-studio/pull/40): đúng như dự đoán, sau khi #18 merge thì [#40](https://github.com/NhatVy177/grad-studio/pull/40) đã bị xung đột. Cần ghép main vào nhánh yen/shared-header-reflow, gỡ xung đột rồi push, sau đó lead mới merge được. Đây là việc riêng, không chặn prompt trên.
+> Hỗ trợ tôi giải quyết việc này
+
+> Phiên kia đã xong, ghép đi
+
+The second message answers the assistant's report that another session was still running on the repository.
