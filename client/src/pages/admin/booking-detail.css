@@ -1,0 +1,448 @@
+/* A3, booking detail. Colours follow the Figma theme, like the A2 list. */
+.a3 {
+  --line: #e2d3bf;
+  --border: var(--border-width) solid var(--line);
+  --surface: #fff;
+  --brand: #8e6126;
+  --brand-dark: #7d5420;
+  --muted: #6b5e52;
+  --success: #4f6b3a;
+  --success-bg: #e7ede0;
+  --danger: #a8432f;
+  --danger-bg: #f6e3de;
+  --warn: #7a5410;
+  --warn-bg: #f8ebcf;
+  container: a3 / inline-size;
+  min-width: 0;
+}
+.site-main:has(.a3) {
+  padding-block: var(--space-6);
+}
+.a3 :is(h1, h2, h3, .a3-money, .a3-time) {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+}
+.a3 h1 {
+  margin-bottom: var(--space-3);
+}
+.a3 p {
+  margin: 0;
+}
+.a3 small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.a3 > h1 {
+  margin-bottom: var(--space-5);
+}
+
+.a3-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.a3-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-size);
+}
+.a3-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  min-width: var(--tap-size);
+  text-underline-offset: var(--space-1);
+}
+.a3-breadcrumb li[aria-current='page'] {
+  font-weight: 500;
+}
+.a3-breadcrumb svg {
+  color: var(--muted);
+}
+
+.a3-head {
+  margin-bottom: var(--space-5);
+}
+.a3-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+.a3-day {
+  color: var(--muted);
+}
+.a3-day::first-letter {
+  text-transform: uppercase;
+}
+.a3-meta .a3-day {
+  display: inline-block;
+}
+.a3-chat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  font-weight: 600;
+  text-underline-offset: var(--space-1);
+}
+
+.a3-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.a3-main {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+.a3-card {
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--space-4);
+  background: var(--surface);
+}
+.a3 .a3-label {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+}
+.a3 h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.a3-caption {
+  color: var(--muted);
+}
+.a3-strong {
+  font-weight: 500;
+}
+.a3 .a3-money {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+.a3-price {
+  font-size: var(--text-xl);
+}
+
+.a3-facts {
+  margin: 0;
+}
+.a3-facts > div {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+}
+.a3-facts > div + div {
+  border-top: var(--border);
+}
+.a3-facts > div:first-child {
+  padding-top: 0;
+}
+.a3-facts > div:last-child {
+  padding-bottom: 0;
+}
+.a3-facts dt {
+  color: var(--muted);
+}
+.a3-facts dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.a3-milestones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a3-milestones > li {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+}
+.a3-milestones > li + li {
+  border-top: var(--border);
+}
+.a3-milestones > li:first-child {
+  padding-top: 0;
+}
+.a3-milestones > li:last-child {
+  padding-bottom: 0;
+}
+.a3 .a3-time {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: calc(4 / 3);
+  white-space: nowrap;
+}
+
+.a3-total,
+.a3 .a3-payment h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+.a3-total {
+  padding-bottom: var(--space-4);
+  color: var(--muted);
+}
+.a3-total .a3-money {
+  color: var(--ink);
+  font-size: var(--text-xl);
+}
+.a3-payment {
+  padding-block: var(--space-4);
+  border-top: var(--border);
+}
+.a3-payment:last-child {
+  padding-bottom: 0;
+}
+.a3 .a3-payment h3 {
+  margin-bottom: var(--space-2);
+  font-weight: 500;
+}
+.a3-payment h3 .a3-money {
+  font-size: var(--text-lg);
+}
+.a3-payment ol {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a3-payment li {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+.a3-warning {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.a3 .a3-warning {
+  margin-bottom: var(--space-4);
+}
+
+.a3-badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 100vmax;
+  background: var(--sand);
+  color: var(--brand-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.a3-badge:is([data-state='Đã thanh toán'], [data-state='Đã đặt lịch']) {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.a3-badge:is([data-state='Chờ thanh toán'], [data-state='Chờ cọc 30%']) {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.a3-badge:is([data-state='Thất bại'], [data-state='Đã hủy']) {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.a3-customer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.a3-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand-dark);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+}
+
+.a3-progress {
+  width: 100%;
+  height: var(--space-2);
+  margin-top: var(--space-3);
+  border: 0;
+  border-radius: 100vmax;
+  background: var(--sand);
+  overflow: hidden;
+  appearance: none;
+}
+.a3-progress::-webkit-progress-bar {
+  background: var(--sand);
+}
+.a3-progress::-webkit-progress-value {
+  background: var(--brand);
+}
+.a3-progress::-moz-progress-bar {
+  background: var(--brand);
+}
+.a3-delivery {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--border);
+}
+.a3-saved {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--success-bg);
+  color: var(--success);
+}
+.a3-saved a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.a3 .field {
+  min-width: 0;
+}
+.a3 .field input {
+  min-width: 0;
+  border-color: var(--muted);
+}
+.a3 .field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.a3 .field input:disabled {
+  border-color: var(--line);
+  background: var(--sand);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.a3 .form-error {
+  margin-bottom: var(--space-4);
+}
+.a3-lock {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.a3-lock ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+}
+.a3-submit {
+  width: 100%;
+}
+.a3 .form-success {
+  margin-top: var(--space-3);
+}
+
+.a3-missing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.a3-loading {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--muted);
+}
+.a3-loading > div {
+  height: calc(2 * var(--space-8));
+  border: var(--border);
+  border-radius: var(--space-4);
+  background: var(--sand);
+}
+
+@media (min-width: 48rem) {
+  .a3-card {
+    padding: var(--space-5);
+  }
+  .a3-facts > div {
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .a3-milestones > li {
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 80rem) {
+  .site-main:has(.a3) {
+    max-width: none;
+    padding-inline: var(--space-5);
+  }
+  .a3 {
+    max-width: 77rem;
+    margin-inline: auto;
+  }
+  .a3-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 23.75rem);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+  }
+  .a3-main {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .a3-payments {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .a3-columns > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .a3-photos {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* A narrow screen with enlarged text (360 px at 200 % browser text leaves about 9rem):
+   smaller insets so words stay whole inside their card. Measured on the page's own
+   width in the browser's text size, so the normal layouts are not affected. */
+@container a3 (max-width: 16rem) {
+  .a3-card {
+    padding: var(--space-3) var(--space-2);
+  }
+  .a3 .a3-time {
+    font-size: var(--text-lg);
+  }
+  .a3-card .field input {
+    padding-inline: var(--space-1);
+  }
+  .a3-lock ul {
+    padding-left: var(--space-4);
+  }
+  .a3-submit {
+    padding-inline: var(--space-2);
+  }
+}

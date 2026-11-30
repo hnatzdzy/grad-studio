@@ -1,28 +1,20 @@
 import UiIcon from '../../components/UiIcon.jsx';
 import Select from '../../components/Select.jsx';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link } from 'react-router';
 import { useApi } from '../../api/useApi.js';
 import { listBookings } from '../../api/studio.js';
 import AsyncView from '../../components/AsyncView.jsx';
+import {
+  bookingProgress,
+  dateLabel,
+  dayOf,
+  money,
+  resourceNames,
+  shootOf,
+} from './bookingFormat.js';
 import './bookings.css';
 
-const money = (amount) =>
-  new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
-const shootOf = (booking) =>
-  booking.items.find((item) => item.resources.some((r) => r.startsWith('room:'))) ??
-  booking.items.at(-1);
-const dayOf = (booking) => shootOf(booking)?.start.slice(0, 10) ?? '';
-const dateLabel = (day) =>
-  day
-    ? new Intl.DateTimeFormat('vi-VN', {
-        weekday: 'long',
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        timeZone: 'Asia/Ho_Chi_Minh',
-      }).format(new Date(day + 'T12:00:00+07:00'))
-    : 'Chưa có lịch chụp';
 const statuses = ['Chờ cọc 30%', 'Đã đặt lịch', 'Hoàn thành', 'Đã hủy'];
 const paymentStatuses = ['Chờ thanh toán', 'Đã thanh toán', 'Thất bại'];
 
@@ -47,22 +39,6 @@ function PaymentPart({ booking, type, label, amount }) {
       )}
     </div>
   );
-}
-function bookingProgress(booking) {
-  if (booking.status === 'Đã hủy') return '—';
-  const progress = booking.progress;
-  if (progress?.editing) return 'Đã chỉnh ' + progress.editing.done + '/' + progress.editing.total;
-  if (progress?.shootStatus === 'Đang làm') return 'Đang chụp';
-  if (progress?.shootStatus === 'Chưa bắt đầu') return 'Chưa chụp';
-  if (progress?.shootStatus === 'Hoàn thành') {
-    if (progress.previewsUploaded === false) return 'Chưa đăng ảnh xem trước';
-    if (progress.editStatus === 'Đang làm') return 'Đang chỉnh ảnh';
-    if (progress.editStatus === 'Hoàn thành') return 'Đã chỉnh ảnh';
-    return 'Đã chụp';
-  }
-  if (booking.status === 'Hoàn thành') return 'Đã hoàn tất và bàn giao ảnh';
-  if (booking.status === 'Chờ cọc 30%') return 'Chưa chụp';
-  return 'Tiến độ đang chờ cập nhật';
 }
 // The accessible name of a row link: the code, the customer, the shoot day with every
 // milestone, and the booking status. A milestone on another day says its own day.
@@ -108,13 +84,8 @@ function BookingRow({ booking }) {
         </div>
         <div className="a2-resources">
           {booking.items.map((item, index) => {
-            const names = (type) =>
-              item.resources
-                .filter((id) => id.startsWith(type + ':'))
-                .map((id) => booking.resourceDetails?.find((resource) => resource.id === id)?.name)
-                .filter(Boolean);
-            const staff = names('staff');
-            const rooms = names('room');
+            const staff = resourceNames(booking, item, 'staff');
+            const rooms = resourceNames(booking, item, 'room');
             return (
               <div key={index}>
                 <span>
@@ -359,18 +330,6 @@ export default function BookingListPage() {
       >
         {state.data && <BookingList bookings={state.data.bookings} />}
       </AsyncView>
-    </section>
-  );
-}
-export function BookingDetailPending() {
-  const { code } = useParams();
-  return (
-    <section>
-      <h1>Booking {code}</h1>
-      <p>Màn chi tiết A3 đang chờ triển khai và ghép vào đường dẫn này.</p>
-      <Link className="button button-secondary" to="/admin/booking">
-        Quay lại danh sách booking
-      </Link>
     </section>
   );
 }
