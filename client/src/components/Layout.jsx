@@ -25,6 +25,7 @@ export default function Layout() {
           ['/admin/hoi-thoai', 'Hội thoại'],
           ['/admin/booking', 'Booking'],
         ]}
+        superadminLinks={[['/he-thong/cai-dat', 'Cài đặt']]}
       />
       <main className="container site-main">
         <Outlet />

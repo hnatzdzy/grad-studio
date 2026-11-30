@@ -1,8 +1,10 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
 import BookingListPage, { BookingDetailPending } from './pages/admin/BookingListPage.jsx';
+import AdminAccountsPage from './pages/superadmin/AdminAccountsPage.jsx';
+import SettingsPage from './pages/superadmin/SettingsPage.jsx';
 import Layout from './components/Layout.jsx';
 import PublicLayout from './components/public/PublicLayout.jsx';
 import ScrollManager from './components/ScrollManager.jsx';
@@ -122,11 +124,20 @@ export default function App() {
                 </RequireRole>
               }
             />
+            <Route path="he-thong" element={<Navigate to="/he-thong/tai-khoan" replace />} />
             <Route
-              path="he-thong"
+              path="he-thong/tai-khoan"
               element={
                 <RequireRole roles={['superadmin']}>
-                  <RoleHome title="Quản trị hệ thống" />
+                  <AdminAccountsPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="he-thong/cai-dat"
+              element={
+                <RequireRole roles={['superadmin']}>
+                  <SettingsPage />
                 </RequireRole>
               }
             />
