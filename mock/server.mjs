@@ -150,7 +150,9 @@ function suggestionFor(items, clashes) {
     start: instantOf(start),
     end: instantOf(end),
   }));
-  return findClashes(suggested).length ? null : entry.suggestion;
+  return findClashes(suggested).length || outsideOpeningHours(suggested).length
+    ? null
+    : entry.suggestion;
 }
 
 routes.push({
