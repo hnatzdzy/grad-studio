@@ -2406,6 +2406,17 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Left as the threshold gives it:** locked at 360 × 800 and 200 %, the bar (count and *Xem tiến độ*, 291 px) fits in the half (336 px) and keeps sticking, leaving 380 px for the photos; clicks and Tab pass there. A smaller share (one third) would release it too, and also the bar at 768 × 800 and 200 %; not done without Hằng's word.
 - **Not run:** `npm test`, contract-check, the 84 browser flows, W3C, axe (only the bar's placement changed); a real phone, Safari, Firefox, a screen reader; the payment through the F7 gateway, which is still not in the app.
 
+### 2026-11-30 — Vy — Review and merge PR #18
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; the exact model variant is not exposed in this session).
+- **Request:** See the same-day review request in brief.md, commit d857a6a; the user authorized merging PR #18 if the review found no blocking issues.
+- **Changed:** Reviewed Yến's unchanged head d51ce3784f54070bbd6e1b634031c223d2678272 against main 66b0ceb718b857d4c707fbca099b2af0f2584729. Submitted approval review 6108382488 and merged with merge commit 229392405588466cf22c90e47dec23f01b807e44. No feature code, tests or contracts were changed during review. This local review branch contains only its brief and log and is not pushed.
+- **Rejected:** None recorded for this review.
+- **Went wrong → caught by → corrected:** Preliminary inspection commands referred to nonexistent mock/data.mjs, mock/staff-route.mjs and mock/gallery-route.mjs, and used an unsupported Windows wildcard path with rg → file-not-found messages from the shell → inspected the actual filenames and the existing schedule.mjs, staff-jobs.mjs and gallery.mjs instead. No application file changed.
+- **Checks:** npm run check passed on the reviewed head; npm test passed 118/118, including 15 Admin tests. A separate fresh-mock HTTP probe passed 58/58 assertions for real demo-account authentication and role checks, list/detail/write display metadata, GS-1024 creation and deposit confirmation, live staff-job progress, invalid and valid preview uploads, unchanged editing counts after gallery selection, cancellation and final-link responses, and normal/slow/error/empty modes. Contract-check normal passed 127/127 and README endpoint coverage 35/35. Strict passed 126/127 with only gallery.md:416's binary preview value mismatch; a separate fresh mock of baseline main 66b0ceb reproduced the same strict failure. CI push 46346281349 and pull_request 46346282583 succeeded on d51ce37. Verified the merge has main and the reviewed head as its two parents and that its tree matches the reviewed head. The original working tree still has its pre-existing client/package-lock.json modification and untracked client/dist/.
+- **Post-merge CI:** Main push run 46375408851 succeeded on merge commit 229392405588466cf22c90e47dec23f01b807e44.
+- **Not checked yet:** The A2 screen, the combined runtime with open PRs #38/#39 and human acceptance were not checked in this task. No browser UI check is claimed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
