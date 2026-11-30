@@ -2845,3 +2845,9 @@ The last line is Yến’s answer to the session question about authorizing a se
 ### 2026-11-30 — Yến — Integrate booking display with main
 
 > Khi #16 đã merge, cập nhật yen/admin-booking-display bằng main mới, xử lý xung đột thật ở contract, seed booking, loader/test và hồ sơ nhóm. Đối chiếu publicBooking dùng chung với F7 #38 và makeupRequired ở #39 trên đúng phiên bản đã ghép; bảo toàn hai job ở ca không makeup khi nền đã hỗ trợ. Kiểm resourceDetails và progress đúng cho list/detail/write, phân biệt số ảnh đã chỉnh với số ảnh được chọn, giữ null khi chưa biết; giữ snapshot, giá, jobId, lịch sử GS-1020, GS-1022 và các thay đổi #16. Chạy test và contract-check trên kết quả ghép. Gửi tôi diff riêng của #18 và ví dụ response cho A2, nêu việc Hằng cần cập nhật khi có ảnh/tiến độ mới. Đợi tôi xác nhận trước khi push và chuyển ready for review cho Vy.
+
+### 2026-11-30 — Yến — Publish the booking display integration for review
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-booking-display`
+
+> Trong D:\Temp\gs-booking-display trên yen/admin-booking-display, kiểm HEAD là e86fc4d, worktree sạch và đã chứa origin/main mới nhất. Nếu main đổi sau 66b0ceb thì ghép main bằng merge commit, xử lý xung đột thật và ghi lại. Ghi nguyên văn prompt này vào brief.md mục PA#3 trên nhánh, commit brief trước khi làm. Chạy npm run check, npm test và contract-check trên bản cuối. Rà lại diff so với main: chỉ còn contract, mock, test và hồ sơ của #18. Đối chiếu với #38 vì cả hai sửa mock/bookings-admin.mjs; ghi rõ cách gỡ nếu #38 merge trước. Tôi đồng ý cho push: ghi AI-LOG.md cùng ngày, commit, push thường (không force) lên yen/admin-booking-display, chuyển #18 sang ready for review, mời @NhatVy177. Viết thêm comment trên #18 bằng tiếng Việt nêu SHA, các xung đột đã gỡ, kết quả check/test, ví dụ response cho A2 và điều Hằng cần biết về progress. Xác minh trên GitHub #18 không còn draft, mergeable và CI chạy đúng SHA. Gửi tôi link PR, SHA và kết quả CI.
