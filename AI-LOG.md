@@ -2743,6 +2743,14 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** `npm run check` before each commit; `npm test` 128/128. Fresh mock, built preview: split words, text outside its box, page width and placeholder fit at browser text 16–32 px and 320/360/768/1280 px (all 360, 768 and 1280 cases pass); empty and filled date fields and both dropdowns viewed at 360 px / 200 %; pixel comparison at 100 % with the earlier screenshots differs only inside the search box; the 199 browser checks rerun, all pass; local Nu checker on the new rendered documents, no message.
 - **Not checked / open:** by any person; screen reader, real phone, other browsers (their date fields differ). At 320 px with 200 % text, outside the required widths, the group day and the placeholder still do not fit. `main` moved to `2c5a5cb` (PR #22) during this day; it conflicts with the branch in `FRONTEND.md`, `App.jsx` and `Layout.jsx` and is not merged. The open business points and Figma differences of the entry above are unchanged.
 
+### 2026-12-01 — Yến — Merge main with the Superadmin screens into A2
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a2-danh-sach-booking`. Local only; nothing pushed.
+- **Request:** [Prompt](brief.md#2026-12-01--yến--merge-main-with-the-superadmin-screens-into-a2), `b1c2ebe`.
+- **Changed:** Merge `6db9bf4` brings `origin/main` `2c5a5cb` (PR #22) without a rebase. Conflicts: in `App.jsx` both sets of imports are kept; `Layout.jsx` has the Admin Booking link and main's `superadminLinks`; in `FRONTEND.md` the two A2 route rows and the three Superadmin rows are kept. PR #38 reached `main` while the checks ran, so merge `21be414` brings `76567c1` too; only `brief.md` and `AI-LOG.md` conflicted, main's entries first in that block. `1d37256` updates `checks/a2/`. No A2 source file, `docs/api/` or `mock/` file differs from what `main` and the branch already had.
+- **Checks (assistant):** For both merges no line of either side of the record files was lost, except main's older sentence about the shared Select after `6db9bf4`, replaced by the branch's wording. On `6db9bf4`: `npm run check`, `npm test` 128/128, contract check 127/127, client build; the 199 browser checks pass; text measurement as before (all 360, 768 and 1280 px cases, 100 % to 200 %); 32 header and access cases for the Admin and the superadmin; A2 screens at 100 % identical to the committed screenshots; local Nu checker, no message. On `21be414`: `npm run check`, `npm test` 141/141, contract check 136/136, client build; its script and style files are byte for byte those of the `6db9bf4` build, so the browser checks were not repeated.
+- **Not checked:** by any person; CI, because nothing is pushed. The open business points, the Figma differences, the shorter search placeholder and the 320 px / 200 % case still wait.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
