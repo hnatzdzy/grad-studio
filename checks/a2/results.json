@@ -1010,7 +1010,7 @@
     "name": "slow 1280px font 16",
     "ok": true,
     "detail": {
-      "seconds": 2.9,
+      "seconds": 3.0,
       "requests": 1
     }
   },

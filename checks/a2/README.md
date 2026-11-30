@@ -1,6 +1,6 @@
 # A2 booking list: checks of 1 December 2026
 
-Run by the assistant (Claude Code) on `yen/a2-danh-sach-booking` at code commit `55ac1b0` (the 200 % text fix), which contains `origin/main` `e490d44`; `main` has since moved with PR #22, not merged here. The first run, at `cf244be`, found the fault below. No person has repeated the checks yet.
+Run by the assistant (Claude Code) on `yen/a2-danh-sach-booking` at merge commit `6db9bf4`, which contains the 200 % text fix `55ac1b0` and `origin/main` `2c5a5cb` (with PR #22). Earlier runs: at `cf244be`, which found the fault below, and at `55ac1b0`. No person has repeated the checks yet.
 
 ## Setup
 
@@ -11,7 +11,7 @@ Run by the assistant (Claude Code) on `yen/a2-danh-sach-booking` at code commit 
 
 ## Results
 
-`results.json` holds 199 checks and 5 recorded data states, rerun after the fix. All 199 pass. They did not catch the text fault below; that one has its own measurement.
+`results.json` holds 199 checks and 5 recorded data states, rerun after the merge. All 199 pass. They did not catch the text fault below; that one has its own measurement.
 
 | Group | Count | What was checked |
 | --- | --- | --- |
@@ -34,6 +34,10 @@ Fix: when the list itself is at most 16rem wide it uses one column with smaller 
 After (`text-sizes-after-fix.json`, `screenshots/a2/fixed-360-200-*.png`): browser text 16, 20, 24, 28 and 32 px at 320, 360, 768 and 1280 px, filters open, plus the no-match state. In all cases at 360, 768 and 1280 px no word or time range is split, no text leaves its box, the page does not scroll sideways and the placeholder fits. The script cannot see inside the native date fields; at 360 px / 200 % they were checked in screenshots, empty and filled, and are whole. The two dropdown menus stay inside the window there. At 100 % the 360, 768 and 1280 px screens differ from the screenshots taken before the fix only inside the search box (pixel comparison).
 
 **Still failing, outside the three required widths:** at 320 px with 200 % text the day in each group heading runs past its box and the search placeholder is cut.
+
+## After the merge of PR #22
+
+The merge adds the Superadmin screens and links; no A2 file changed in it. `roles-after-pr22.json`: 32 cases at 360/768/1280 (and 360 at 200 %): Thảo's header keeps *Trang quản trị*, *Hội thoại*, *Booking*; the superadmin's has *Tài khoản Admin* and *Cài đặt* and no Booking link; each gets the no-access screen on the other's route, with no request for the other's data; no horizontal overflow. The text measurement was repeated with the same result, and the A2 screens at 360, 768 and 1280 px are pixel for pixel those in `screenshots/a2/`.
 
 ## W3C
 
