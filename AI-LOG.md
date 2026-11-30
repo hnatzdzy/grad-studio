@@ -1272,6 +1272,21 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Went wrong → caught by → corrected:** Main first lacked its installed matter-js dependency because dependencies still came from the PR checkout. Build failed, npm ci --offline found it uncached, then normal npm ci installed the locked dependency and main built successfully. One test route callback accidentally received Request as its default mode argument; corrected the callback and reran the browser checks. Initial card visibility was read before data loaded; separate explicit data-ready measurements above fill that evidence gap. These were harness/setup issues.
 - **Not checked yet:** A new W3C run, manual DevTools Accessibility inspection, screen reader, full contrast audit, physical devices and a hypothetical merge with other open PRs. The previous review's old measurements were quoted from its published text, not presented as measurements rerun today. Detailed local results and screenshots are in D:/Temp/r22-review-20261130.
 
+### 2026-11-30 — Yến — Re-review the whitespace fix on PR #38
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (claude-opus-5-5).
+- **Request:** See brief.md “Re-review the whitespace fix on PR #38”, committed before the review in `b787308`. The records branch was clean and equal to remote `d788749` before recording.
+- **Changed:** Review records only on `yen/pa3-review-records`. Checked detached PR #38 head `14fc5790c7ccab3f182cfd04ce01e0cbda09ae3a` (CI `gates` green on push and pull_request, MERGEABLE) against the earlier Request changes at `41bc81a`. Vy's fix `cf81f19` changes one line in the shared body reader (`mock/server.mjs` line 594, `raw.bytes.length > 0`). `dd58597` adds the whitespace tests. Merge `937f334` leaves `bookings-admin.mjs` equal to main `e490d44`, so customers use main's `publicBooking`.
+- **Result:** The P3 finding is fixed; the verdict is Approve. Over `node:http` with Linh's token, three spaces on `GET /api/bookings` and `GET /api/bookings/GS-1020` now return 400 `VALIDATION_FAILED` “Nội dung gửi lên không phải JSON hợp lệ.” Newline, NBSP and BOM bodies also return 400. A zero-byte body equals no body (200). ` {} ` and ` null ` return the field error on `body`. With a whitespace body: no token 401, Thảo 403, GS-9999 and Linh's request for GS-1021 both 400 before 404/owner 403. `?mode=error` 500, `?mode=empty` 400 with whitespace and an empty list without. The nested gallery GET still returns the gallery.
+- **Regression proof:** Reverting only `cf81f19` on the head made exactly the four new whitespace tests fail (9/13). Restoring it passed 13/13.
+- **Checks:** On the reviewed head, `npm run check` passed, `npm test` 141/141 (F7 13/13). Contract-check on fresh mocks: 136/136, README table 37/37; strict 135/136, only the old `gallery.md:416` binary preview.
+- **Note (not blocking):** The body reader is shared, so a whitespace-only body now gets 400 on every JSON endpoint. For example, Thảo's `GET /api/admin/bookings` with two spaces now returns 400; before the fix such a body was trimmed and ignored. This matches the “body is not valid JSON” rule in the other contracts. The client sends a body only when it has data (`client/src/api/client.js` line 37). The full suite stays green.
+- **Review:** Draft Approve with the cases above and file/line links. Posting it to PR #38 through `gh api` was refused by the session's auto-mode permission check, so **no review has been posted yet**. Yến must publish it or allow posting.
+- **Rejected:** No change to Vy's branch. No new review branch or PR.
+- **Went wrong → caught by → corrected:** The first probe script stopped the mock with a blanket `node.exe` kill. The permission check refused it. The script now starts and stops its own mock child process.
+- **Not checked:** F7 customer screens and the payment gateway in the browser (not in this PR), layout, and human acceptance.
+- **Records note:** In this file, the earlier entry “Review customer bookings PR #38” sits under `## PA#5`, and a broken `## PA#4` heading follows it. Both were already there; neither was moved in this commit.
+
 
 ## PA#4 — Express back end
 
