@@ -2459,6 +2459,16 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Follow-up:** The A1 tab labels that break mid-word at 360 px with 200 % text are a separate change, to be published after this pull request merges. A fix already exists on the local branch `yen/a1-tab-reflow` (`43d0931`), not pushed.
 - **Checks (assistant):** `npm run check` passed before each commit. The browser, test and W3C results quoted in the pull request are those of the preceding entry and were not rerun. The CI result for the pushed commit is reported on the pull request.
 
+### 2026-11-30 — Yến — Merge main into the shared header branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/shared-header-reflow`, in a separate worktree `D:/Temp/gs-header40`.
+- **Request:** [Prompt](brief.md#2026-11-30--yến--merge-main-into-the-shared-header-branch), `ed345fc`. Before this, the assistant stopped because a second session was running on the repository (`AGENTS.md` §9); work started after the session list showed none running.
+- **Changed:** Merge `a54794a` brings `origin/main` `2293924` (PR #18) into the branch. Only `brief.md` and `AI-LOG.md` conflicted; each side's entries were kept, main's three first, then the header entries. No code was edited by hand. Compared with main, the only source file that differs is `client/src/components/studio-chrome.css`, unchanged by the merge.
+- **Went wrong → caught by → told it:** The first header measurement reported 15 problem cases: it counted panels inside closed popovers and opened `/superadmin`, which does not exist. The failure list showed hidden panel classes and the not-found flag; the assistant filtered with `checkVisibility()`, used `/he-thong` and reran.
+- **Checks (assistant):** The records were compared line by line: no line of main or of the branch was removed. `npm run check` passed; `npm test` 118/118; contract check on a fresh mock 127/127; client build passed (output outside the repository). Headless Chrome with real scrollbars on that build, browser font 16 and 32 px, 360/768/1280, signed-out login and the Customer, Admin (two routes), Staff and Superadmin screens: 36 cases and 72 popover checks, no page overflow, no visible header element outside the viewport, popovers open inside it and close with Escape. At 360 px / 32 px: scrollWidth 345 = clientWidth 345.
+- **Not checked:** The earlier 274-assertion run, the keyboard paths, the Nu validation and the A2 and #22 overlay checks were not repeated on this base. No human check of the merged build. CI on the pushed commit has not run yet.
+- **Noticed, not changed:** On `main`, two 29/11 entries about issue #15 sit below the `## PA#5` heading in `AI-LOG.md`.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
