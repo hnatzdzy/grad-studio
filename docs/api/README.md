@@ -122,6 +122,8 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PATCH | `/api/admin/bookings/{code}/schedule` | admin | [bookings-admin.md](bookings-admin.md) |
 | POST | `/api/admin/bookings/{code}/cancel` | admin | [bookings-admin.md](bookings-admin.md) |
 | PUT | `/api/admin/bookings/{code}/final-link` | admin | [bookings-admin.md](bookings-admin.md) |
+| GET | `/api/bookings` | customer | [bookings-customer.md](bookings-customer.md) |
+| GET | `/api/bookings/{code}` | customer | [bookings-customer.md](bookings-customer.md) |
 | GET | `/api/catalogue` | public | [catalogue.md](catalogue.md) |
 | GET | `/api/catalogue/packages/{packageId}` | public | [catalogue.md](catalogue.md) |
 | GET | `/api/admin/conversations` | admin | [conversations-admin.md](conversations-admin.md) |
@@ -174,6 +176,7 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 
 ## Changes
 
+- 2026-11-29: Added the two customer booking read endpoints for F7 to the endpoint table, before mock code. Existing payment and reminder endpoints are reused.
 - 2026-11-21: port 3001 instead of 4000, the `{{token:…}}` and `…` conventions, the example order, the endpoint table, the rubric's definitions of the four mock modes; demo accounts moved to `FRONTEND.md`. No front-end code calls the API yet.
 - 2026-11-22: added the request preceding the failed sign-in response so every example has a request/response pair in execution order. No endpoint implementation exists yet.
 - 2026-11-25: the owner of `admin.md` moved from Yến to Vy, who now also builds the superadmin screens. No front-end code calls the API yet.
