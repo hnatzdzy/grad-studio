@@ -45,6 +45,10 @@
   white-space: nowrap;
 }
 
+.async-loading {
+  display: contents;
+}
+
 .async-status,
 .async-empty {
   color: var(--muted);
