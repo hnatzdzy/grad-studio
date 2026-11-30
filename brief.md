@@ -3039,3 +3039,7 @@ Cuối lượt gửi Yến **link review mới trên #22**, **SHA hồ sơ đã 
 ### 2026-12-01 — Yến — Merge main into the PA3 review records
 
 > Merge main
+
+### 2026-12-01 — Yến — Re-review PR #20 at the head after b3bb93c
+
+> Kiểm trước xem #20 đã có head mới sau b3bb93c chưa. Nếu chưa thì báo còn chờ. Nếu đã có, đối chiếu review vòng đầu: tái hiện cuối tuần 07:30–12:00, kiểm suggestion không vượt giờ đóng cửa, nhận diện trùng và ngoài giờ, giữ ca giải pháp hợp lệ, kiểm contract và xung đột với main. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Ghi AI-LOG.md cùng nhánh với model, SHA, kết quả thật, phần chưa kiểm và link review. Chạy npm run check trước mỗi commit, push các commit hồ sơ lên đúng yen/pa3-review-records để cập nhật PR #27. Không tạo nhánh/PR review mới. Kiểm head lần cuối, đăng trực tiếp review chi tiết trên PR đang được review: nêu SHA, phạm vi, ca thử, mong đợi/thực tế và file/dòng của từng lỗi; chọn Approve hoặc Request changes theo kết quả. Gửi tôi link review và SHA hồ sơ sau khi push.
