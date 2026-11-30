@@ -247,7 +247,7 @@ function BookingList({ bookings }) {
         >
           Bộ lọc
         </button>
-        <div id="a2-filter-options">
+        <div id="a2-filter-options" className="a2-filter-options">
           <p id="a2-status-label" className="a2-filter-label">
             Trạng thái booking
           </p>

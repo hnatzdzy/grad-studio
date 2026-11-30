@@ -211,9 +211,21 @@
   grid-column: 2;
   grid-row: 1;
 }
+/* Below 48rem the status, payment and date filters open from the "Bộ lọc" button.
+   A closed block is hidden, so it is also out of the Tab order and the accessibility
+   tree. From 48rem it is always shown and the button is not. */
+.a2-filter-options {
+  display: none;
+}
+.a2-filters.is-open .a2-filter-options {
+  display: block;
+}
 @media (min-width: 48rem) {
   .a2 .a2-filter-toggle {
     display: none;
+  }
+  .a2-filter-options {
+    display: block;
   }
   .a2-row {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.5fr);
