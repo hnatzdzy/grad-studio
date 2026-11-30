@@ -937,3 +937,29 @@ Tool: Claude Code (Claude Opus 5.5)
 > Chỉ sửa: Không sửa file trong lần review này. Phạm vi được phép là đọc, chạy kiểm tra, đăng kết quả review trên PR #16 và merge khi đủ điều kiện. Cuối báo cáo gửi bản nháp AI-LOG để mình ghi nhận.
 >
 > Nhánh: Review nhánh yen/admin-shared-data của PR #16, đối chiếu với main mới nhất. Không đụng vào thay đổi đang làm trên vy/payments-contracts. Có thể dùng worktree riêng để kiểm tra. Không push commit lên nhánh của Yến.
+
+### 2026-11-30 · Vy · Sửa gợi ý ngoài giờ và cập nhật PR #20
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+**Việc cần làm:** Sửa lỗi gợi ý lịch ngoài giờ mở cửa trong PR #20, cập nhật theo `main` mới nhất và merge khi đạt, để Yến nối resources và lý do ngoài giờ vào A1.
+
+**Đọc trước:** `AGENTS.md`, mô tả và review mới nhất của #20, PO 22, `docs/api/availability.md`, `suggestionFor()` trong `mock/server.mjs`, helper `outsideOpeningHours()` và test availability hiện có.
+
+**Nhánh:** Làm tiếp trên `vy/availability`, dùng chung PR #20. Được push thường và merge theo điều kiện dưới đây.
+
+**Làm theo thứ tự:**
+
+1. Kiểm trạng thái GitHub và working tree. Ghi nguyên văn prompt vào `brief.md` theo mẫu đã chốt: tiêu đề ngày · Vy · tên việc, dòng `tool:` đúng công cụ/model thực tế, rồi nội dung prompt. Chạy `npm run check` và commit brief trước khi làm.
+2. Merge `origin/main` mới nhất vào nhánh bằng merge commit. Gỡ xung đột, giữ đủ hồ sơ hai phía và các thay đổi đã vào `main`.
+3. Thêm test hồi quy qua HTTP theo ca Yến báo: Superadmin đặt giờ cuối tuần **07:30–12:00**; Admin kiểm lịch ngày **24/10/2026**, Mai makeup **08:00–09:00**, Tuấn và Phòng B chụp **09:00–11:00**. Kết quả phải giữ lý do Mai bận và trả **`suggestion: null`**, vì phương án chiều 13:00–16:00 nằm ngoài giờ mở cửa. Chạy trước khi sửa mock để thấy test fail đúng lỗi.
+4. Sửa `suggestionFor()` để chỉ trả phương án khi **không trùng tài nguyên và không ngoài giờ mở cửa hiện tại**, dùng lại helper có sẵn. Giữ cấu trúc response, lý do trùng/ngoài giờ và các quy tắc ngày trong quá khứ, khoảng thời gian nửa mở.
+5. Kiểm thêm ca mở tới **20:00**: phương án chiều vẫn được trả. Gửi chính `suggestion.items` đi kiểm lại phải nhận `available: true`, hai mảng lý do rỗng. Giữ kiểm tra kết thúc đúng giờ đóng cửa vẫn hợp lệ.
+6. Chạy test availability, toàn bộ `npm test`, `npm run check` và contract-check thường/strict trên các mock mới. Nếu cần làm rõ contract thì commit contract trước mock; tách commit mock và test, AI-LOG cuối.
+7. Push, cập nhật mô tả PR và trả lời review của Yến bằng SHA cùng kết quả trước/sau. **Ưu tiên nhờ Hằng review bản sửa**, đồng thời báo Yến kết quả để tiếp tục tích hợp A1.
+8. Khi reviewer xác nhận phần sửa, nhận xét cũ đã được xử lý và CI xanh trên SHA cuối thì **merge bằng merge commit**, kiểm CI trên `main`. Nếu còn chờ review thì báo đúng trạng thái, chưa merge.
+
+**Không làm:** Không sửa giao diện Planner/BookingPanel hoặc tự làm phần tích hợp của Yến. Không xử lý PR khác, thêm dependency, sửa test người khác, checker hoặc viết lại lịch sử Git. Ghi rõ lỗi strict ảnh nhị phân đã biết; không che lỗi mới.
+
+Nếu gỡ xung đột buộc phải đổi nghiệp vụ ngoài phạm vi trên thì dừng, báo rõ trước khi sửa.
+
+**Báo cuối:** SHA đã kiểm, test fail trước/pass sau, các gate, trạng thái review, merge SHA và CI sau merge nếu đã merge, kèm bản nháp AI-LOG.
