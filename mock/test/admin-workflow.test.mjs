@@ -614,6 +614,29 @@ test('the list and detail expose display names and persisted photo progress on a
   });
   const { bookings } = await call('GET', bookingPath);
   assert.deepEqual(bookings.find((b) => b.code === booking.code).progress, booking.progress);
+  const cv = bookings.find((b) => b.code === 'GS-1020');
+  assert.equal(cv.progress.previewsUploaded, true);
+  assert.equal(cv.progress.editing, null);
+  await call('PUT', '/bookings/GS-1020/selection', { photoIds: ['ph-GS-1020-001'] }, 'linh');
+  const afterSelection = (await call('GET', bookingPath + '/GS-1020')).booking;
+  assert.deepEqual(afterSelection.progress, cv.progress);
+  const { booking: created } = await call(
+    'POST',
+    bookingPath,
+    createBody('conv-linh-1024'),
+    'thao',
+    201,
+  );
+  const { booking: cancelled } = await call('POST', bookingPath + '/' + created.code + '/cancel');
+  for (const result of [created, cancelled]) {
+    assert.deepEqual(result.resourceDetails, booking.resourceDetails);
+    assert.deepEqual(result.progress, {
+      shootStatus: null,
+      editStatus: null,
+      previewsUploaded: null,
+      editing: null,
+    });
+  }
   const waiting = bookings.find((b) => b.code === 'GS-1021');
   assert.deepEqual(waiting.progress, {
     shootStatus: null,
