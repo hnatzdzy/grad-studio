@@ -252,10 +252,14 @@
   flex-wrap: wrap;
   margin-block: var(--space-3) var(--space-4);
 }
+/* A tab label stays whole: a tab that no longer fits moves to the next row (enlarged text).
+   The radius is half of a one-row strip, so one row is a pill and two rows a rounded box. */
 .a1-tabs {
+  flex-wrap: wrap;
+  overflow-wrap: normal;
   background: var(--surface);
   border: var(--border);
-  border-radius: 100vmax;
+  border-radius: calc(var(--tap-size) / 2 + var(--space-1) + var(--border-width));
   padding: var(--space-1);
   margin-bottom: var(--space-5);
 }
