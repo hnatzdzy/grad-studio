@@ -2421,6 +2421,15 @@ Entries 01–07 above were written for the earlier draft (files `scheduling.html
 - **Not checked yet:** Yến's local acceptance, full screen-reader/contrast/device audit and a real merge of A2/#22. The tab-strip correction remains open. Commits stay local as requested.
 
 
+### 2026-11-30 — Yến — Open the shared header pull request
+
+- **Who / Tool:** Trần Kim Yến, Claude Code (Claude Sonnet 5.5), `yen/shared-header-reflow`.
+- **Request:** [Prompt](brief.md#2026-11-30--yến--open-the-shared-header-pull-request-and-clean-up-merged-worktrees), `fea519c`. Its second part is local clean-up of merged worktrees and is not recorded here, as the prompt asks.
+- **Acceptance:** Yến states in the request that she checked the local build of `9d39343` and agrees to open the pull request.
+- **Compared:** `origin/main` is still `66b0ceb` and is already contained in the branch, so no merge was made. The diff against main is `client/src/components/studio-chrome.css`, the screenshots in `screenshots/shared-header-reflow`, the measurements in `checks/shared-header-reflow`, and Yến's `brief.md` and `AI-LOG.md` entries. `client/dist/` stays untracked.
+- **Follow-up:** The A1 tab labels that break mid-word at 360 px with 200 % text are a separate change, to be published after this pull request merges. A fix already exists on the local branch `yen/a1-tab-reflow` (`43d0931`), not pushed.
+- **Checks (assistant):** `npm run check` passed before each commit. The browser, test and W3C results quoted in the pull request are those of the preceding entry and were not rerun. The CI result for the pushed commit is reported on the pull request.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
