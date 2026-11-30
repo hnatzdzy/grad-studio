@@ -1,0 +1,56 @@
+2026-11-28 — F1, /, /goi, /goi/:packageId
+Nu HTML Checker (vnu-jar 24.10.17, local; the machine has Java 11 only, and vnu-jar 26.11.28 needs Java 17).
+Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front) captured from Chrome
+on vite preview + mock, after scrolling through each page:
+- /, /goi, /goi/pkg-tot-nghiep-premium, /goi/pkg-khong-co (404) at 360, 768 and 1280 px;
+- at 1280 px: / with the FacesGrid dialog open; / in mock error and empty; /goi in slow (loading),
+  error and empty; /goi/pkg-ky-yeu in slow, error and empty (states through the mock's ?mode=).
+21 documents.
+First run: 3 errors, the same one at each width: the closed <dialog> had aria-labelledby pointing to a
+title that only exists while it is open. Fixed in FacesGrid.jsx (the attribute is set only when a
+picture is open), then everything was captured and checked again.
+Output: {"messages":[]}
+Exit: 0
+
+2026-11-28 — F1 correction (public header/footer, hero pause, FacesGrid, useApi, ScrollManager)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front) captured from Chrome
+(Playwright) on vite preview + mock, reduced motion, after scrolling through each page:
+- /, /goi, /goi/pkg-tot-nghiep-premium, /goi/pkg-khong-co (404) at 360, 768 and 1280 px;
+- at 1280 px: / scrolled past 40 px (cream header), / with the focused hero pause button, / with the
+  FacesGrid dialog open, / and /goi signed in as Linh, the three routes in mock slow, error and empty
+  (through the mock's ?mode=);
+- at 360 px: /goi with the menu drawer open, / signed in with the drawer open.
+28 documents. The first run also flagged the axe-core script that the assistant's audit script had
+injected before capturing (not app markup); it was removed from the captures and the checker run again.
+Output: {"messages":[]}
+Exit: 0
+
+2026-11-28 — F1 follow-up P13c, first recorded as P13b (footer retry, 16 px header/footer text, FacesGrid geometry, scroll restoration)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+Same capture method as the run above (Chrome through Playwright on vite preview + mock, reduced motion,
+after scrolling through each page; the assistant's own axe-core script tags removed from the captures):
+- /, /goi, /goi/pkg-tot-nghiep-premium, /goi/pkg-khong-co (404) at 360, 768 and 1280 px;
+- at 1280 px: / scrolled past 40 px, / with the focused hero pause button, / with the FacesGrid dialog
+  open, /goi and / signed in as Linh, the three routes in mock slow, error and empty, and
+  /goi/pkg-tot-nghiep-premium with the package loaded and GET /api/catalogue failing (footer Thử lại);
+- at 360 px: /goi with the menu drawer open, / signed in with the drawer open.
+29 documents.
+Output: {"messages":[]}
+Exit: 0
+
+2026-11-28 — F1 follow-up P13d (Gallery line removed, polaroid frame, hint and reset removed, return to the list, scroll restoration)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+Same capture method and the same 29 page states as the P13c run above (the assistant's own axe-core script tags
+removed from the captures).
+Output: {"messages":[]}
+Exit: 0
+
+2026-11-28 — Hero text after F3 (tracking, leading and block width of the heading, the export's lead sentence), on hang/f3-customer-chat
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+Rendered HTML of / signed out at 360, 768, 1280 and 1520 px, captured the same way as above (Chrome 158
+through Playwright-core 1.65.1 on vite preview of client/dist + a mock started for the check, reduced
+motion, after scrolling through the page). Checked together with the 35 F3 documents of
+checks/validator-f3.txt (39 documents in one run).
+Output: {"messages":[]}
+Exit: 0

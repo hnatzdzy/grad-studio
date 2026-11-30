@@ -4,6 +4,10 @@ import StudioHeader from './StudioHeader.jsx';
 import StudioFooter from './StudioFooter.jsx';
 import './studio-chrome.css';
 
+// The layout of sign-in, the role homes, Admin and the not-found screen: the shared
+// StudioHeader with the navigation of the signed-in role, the main landmark, and the
+// StudioFooter. The F1 catalogue pages (/, /goi, /goi/:packageId) use
+// components/public/PublicLayout.jsx instead.
 export default function Layout() {
   const { signOut } = useAuth();
   const navigate = useNavigate();

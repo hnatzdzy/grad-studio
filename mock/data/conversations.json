@@ -32,7 +32,8 @@
           "shootType": "Tốt nghiệp cá nhân",
           "preferredStart": "2026-10-24T09:00:00+07:00",
           "extras": ["Trang điểm"],
-          "package": "Gói Tốt nghiệp Premium"
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium"
         }
       },
       {
@@ -45,6 +46,7 @@
         "package": "Gói Tốt nghiệp Premium",
         "packageId": "pkg-tot-nghiep-premium",
         "price": 1800000,
+        "editedPhotos": 30,
         "extras": ["Trang điểm"],
         "items": [
           {
@@ -59,7 +61,8 @@
             "start": "2026-10-24T14:00:00+07:00",
             "end": "2026-10-24T16:00:00+07:00"
           }
-        ]
+        ],
+        "makeupRequired": true
       },
       {
         "messageId": "msg-linh-1024-3",
@@ -89,7 +92,8 @@
           "shootType": "Tốt nghiệp cá nhân",
           "preferredStart": "2026-10-24T09:00:00+07:00",
           "extras": ["Trang điểm"],
-          "package": "Gói Tốt nghiệp Premium"
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium"
         }
       },
       {
@@ -102,6 +106,7 @@
         "package": "Gói Tốt nghiệp Premium",
         "packageId": "pkg-tot-nghiep-premium",
         "price": 1800000,
+        "editedPhotos": 30,
         "extras": ["Trang điểm"],
         "items": [
           {
@@ -116,7 +121,8 @@
             "start": "2026-10-24T14:00:00+07:00",
             "end": "2026-10-24T16:00:00+07:00"
           }
-        ]
+        ],
+        "makeupRequired": true
       }
     ]
   },
@@ -137,7 +143,8 @@
           "shootType": "Tốt nghiệp cá nhân",
           "preferredStart": "2026-10-26T09:00:00+07:00",
           "extras": ["Trang điểm"],
-          "package": "Gói Tốt nghiệp Premium"
+          "package": null,
+          "packageId": null
         }
       },
       {
@@ -150,6 +157,7 @@
         "package": "Gói Tốt nghiệp Premium",
         "packageId": "pkg-tot-nghiep-premium",
         "price": 1800000,
+        "editedPhotos": 30,
         "extras": ["Trang điểm"],
         "items": [
           {
@@ -164,7 +172,8 @@
             "start": "2026-10-26T14:00:00+07:00",
             "end": "2026-10-26T16:00:00+07:00"
           }
-        ]
+        ],
+        "makeupRequired": true
       },
       {
         "messageId": "msg-offer-accepted-3",
@@ -194,7 +203,8 @@
           "shootType": "Tốt nghiệp cá nhân",
           "preferredStart": "2026-10-26T09:00:00+07:00",
           "extras": ["Trang điểm"],
-          "package": "Gói Tốt nghiệp Premium"
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium"
         }
       },
       {
@@ -207,6 +217,7 @@
         "package": "Gói Tốt nghiệp Premium",
         "packageId": "pkg-tot-nghiep-premium",
         "price": 1800000,
+        "editedPhotos": 30,
         "extras": ["Trang điểm"],
         "items": [
           {
@@ -221,7 +232,8 @@
             "start": "2026-10-26T14:00:00+07:00",
             "end": "2026-10-26T16:00:00+07:00"
           }
-        ]
+        ],
+        "makeupRequired": true
       },
       {
         "messageId": "msg-reschedule-offer-3",
@@ -251,7 +263,8 @@
           "shootType": "Tốt nghiệp cá nhân",
           "preferredStart": "2026-10-21T09:00:00+07:00",
           "extras": ["Trang điểm"],
-          "package": "Gói Tốt nghiệp Premium"
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium"
         }
       },
       {
@@ -264,6 +277,7 @@
         "package": "Gói Tốt nghiệp Premium",
         "packageId": "pkg-tot-nghiep-premium",
         "price": 1800000,
+        "editedPhotos": 30,
         "extras": ["Trang điểm"],
         "items": [
           {
@@ -278,7 +292,8 @@
             "start": "2026-10-21T14:00:00+07:00",
             "end": "2026-10-21T16:00:00+07:00"
           }
-        ]
+        ],
+        "makeupRequired": true
       },
       {
         "messageId": "msg-studio-1021-3",
@@ -308,7 +323,8 @@
           "shootType": "Tốt nghiệp cá nhân",
           "preferredStart": "2026-10-22T09:00:00+07:00",
           "extras": ["Trang điểm"],
-          "package": "Gói Tốt nghiệp Premium"
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium"
         }
       },
       {
@@ -321,6 +337,7 @@
         "package": "Gói Tốt nghiệp Premium",
         "packageId": "pkg-tot-nghiep-premium",
         "price": 1800000,
+        "editedPhotos": 30,
         "extras": ["Trang điểm"],
         "items": [
           {
@@ -335,7 +352,8 @@
             "start": "2026-10-22T14:00:00+07:00",
             "end": "2026-10-22T16:00:00+07:00"
           }
-        ]
+        ],
+        "makeupRequired": true
       },
       {
         "messageId": "msg-studio-1022-3",
@@ -365,7 +383,8 @@
           "shootType": "Tốt nghiệp cá nhân",
           "preferredStart": "2026-10-23T09:00:00+07:00",
           "extras": ["Trang điểm"],
-          "package": "Gói Tốt nghiệp Premium"
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium"
         }
       },
       {
@@ -378,6 +397,7 @@
         "package": "Gói Tốt nghiệp Premium",
         "packageId": "pkg-tot-nghiep-premium",
         "price": 1800000,
+        "editedPhotos": 30,
         "extras": ["Trang điểm"],
         "items": [
           {
@@ -392,7 +412,8 @@
             "start": "2026-10-23T14:00:00+07:00",
             "end": "2026-10-23T16:00:00+07:00"
           }
-        ]
+        ],
+        "makeupRequired": true
       },
       {
         "messageId": "msg-studio-1023-3",
@@ -401,6 +422,66 @@
         "kind": "proposalAnswer",
         "text": "Dạ em chốt lịch 14:00 ạ.",
         "proposalId": "prop-studio-1023",
+        "decision": "accepted"
+      }
+    ]
+  },
+  {
+    "conversationId": "conv-linh-1020",
+    "customerId": "u-linh",
+    "customerName": "Nguyễn Thùy Linh",
+    "status": "Đã chốt lịch",
+    "bookingCode": "GS-1020",
+    "messages": [
+      {
+        "messageId": "msg-linh-1020-1",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-15T08:00:00+07:00",
+        "kind": "bookingRequest",
+        "text": "Em muốn chụp ảnh CV lúc 09:00 ngày 17/10.",
+        "request": {
+          "shootType": "Chân dung CV",
+          "preferredStart": "2026-10-17T09:00:00+07:00",
+          "extras": ["Trang điểm"],
+          "package": "Chân dung CV",
+          "packageId": "pkg-chan-dung-cv"
+        }
+      },
+      {
+        "messageId": "msg-linh-1020-2",
+        "senderId": "u-thao",
+        "sentAt": "2026-10-15T08:01:00+07:00",
+        "kind": "proposal",
+        "text": "Studio đề xuất trang điểm 08:30 và chụp ảnh CV lúc 09:00 ngày 17/10.",
+        "proposalId": "prop-linh-1020",
+        "package": "Chân dung CV",
+        "packageId": "pkg-chan-dung-cv",
+        "price": 690000,
+        "editedPhotos": 10,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "label": "Trang điểm",
+            "resources": ["staff:mai"],
+            "start": "2026-10-17T08:30:00+07:00",
+            "end": "2026-10-17T09:00:00+07:00"
+          },
+          {
+            "label": "Chụp ảnh",
+            "resources": ["staff:tuan", "room:phong-b"],
+            "start": "2026-10-17T09:00:00+07:00",
+            "end": "2026-10-17T10:00:00+07:00"
+          }
+        ],
+        "makeupRequired": true
+      },
+      {
+        "messageId": "msg-linh-1020-3",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-15T08:02:00+07:00",
+        "kind": "proposalAnswer",
+        "text": "Dạ em đồng ý lịch chụp CV lúc 09:00.",
+        "proposalId": "prop-linh-1020",
         "decision": "accepted"
       }
     ]

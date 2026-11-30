@@ -15,20 +15,27 @@ body {
   line-height: var(--leading);
 }
 
+/* The Figma headings are Playfair at weight 400 (Tailwind resets the weight of a heading to
+   its parent's). The size and the line height depend on the heading's role, not on its level:
+   h1 and h2 take the page and section title of Figma (32/40 and 24/32), h3 keeps its size and
+   line height, and a screen that needs another look sets its own. */
 h1,
 h2,
 h3 {
   font-family: var(--font-heading);
+  font-weight: 400;
   line-height: 1.2;
   margin: 0 0 var(--space-4);
 }
 
 h1 {
   font-size: var(--text-2xl);
+  line-height: 1.25;
 }
 
 h2 {
   font-size: var(--text-xl);
+  line-height: calc(4 / 3);
 }
 
 p {

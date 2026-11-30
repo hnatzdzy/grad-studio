@@ -14,6 +14,7 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | 2026-11-23 | 453cc83 | §5: never join pieces of text on one line with "·" or a similar separator; use two lines, "Label: value", chips or a sentence instead (Hằng) | Hằng already used this rule in the customer Figma Make guidelines, and added it so that assistants keep it when the screens are coded in React (AI-LOG entry 12) |
 | 2026-11-25 | 1d2a970 | §7: the pull request reviewer is picked by whoever opens the pull request; the pointer moves from KE-HOACH §2 to §6 | The Review column was removed from the owner table in KE-HOACH on 25/11 (KE-HOACH §8, point 3), so §2 no longer named reviewers |
 | 2026-11-26 | d0085a5 | §8: new AI-LOG entries are headed `### <YYYY-MM-DD> — <name> — <task>`, with no number; entries merged into `main` keep their numbers; an entry still only on an unmerged branch takes the new heading before the merge; entries are pointed to by date and task or by commit id | Yến's PR #9 (branch `yen/admin-api`) numbers its entries 23 to 28, and Vy's branch `vy/payments-contracts` already has an entry 23: two branches written at the same time took the same running number |
+| 2026-11-27 | 551f123 | §1: the scored features F1–F11 point to the table *The features of GradStudio you must implement* in the course [milestones file](<docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md>); `docs/team/YEU-CAU.md` §2 is named as a Vietnamese summary (README.md changed the same way in e8b6953) | The milestones page asks for the documents in English, and the English table from the course is the source of F1–F11; the rules file pointed only to the team's Vietnamese summary |
 
 ## 2. Gates
 
@@ -23,7 +24,7 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | Linter | `npm run lint` (ESLint) | locally, CI | 2026-11-21 | a lint error, e.g. unused variable, hooks rule |
 | CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | Workflow committed 2026-11-21; first run pending | any step above fails |
 | Contract check | `contract-check` (PA#3 assignment) | CI | 2026-11-26 | an example in `docs/api/` is malformed or the mock answers differently |
-| Server tests | `npm test` (`node:test`) | CI | <date added> | a contract example or a rule's failure case fails |
+| Server tests | `npm test` (`node:test`) | CI | 2026-11-27 (the mock tests in `mock/test/`; the tests of `server/` join in PA#4) | a contract example or a rule's failure case fails |
 | Client build | `npm run build` in `client/` | CI | <date added> | the build breaks |
 
 Final run on the `final` tag: `checks/gates-final.txt`. CI history: `checks/ci-runs.png`.

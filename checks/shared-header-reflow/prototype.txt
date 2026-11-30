@@ -1,0 +1,2 @@
+16 16px [{'text': 'Chat', 'width': 101, 'height': 44, 'font': '14px', 'wrap': 'normal'}, {'text': 'Lịch', 'width': 101, 'height': 44, 'font': '14px', 'wrap': 'normal'}, {'text': 'Booking', 'width': 101, 'height': 44, 'font': '14px', 'wrap': 'normal'}]
+32 32px [{'text': 'Chat', 'width': 87.65625, 'height': 88, 'font': '28px', 'wrap': 'normal'}, {'text': 'Lịch', 'width': 87.671875, 'height': 88, 'font': '28px', 'wrap': 'normal'}, {'text': 'Booking', 'width': 87.65625, 'height': 88, 'font': '28px', 'wrap': 'normal'}]
