@@ -166,3 +166,80 @@ test('24/10/2026 is checked like any day, and clashes and opening hours are both
   );
   assert.equal(both.suggestion, null);
 });
+
+const morningRequest = () => [
+  item(['staff:mai'], 24, '08:00', '09:00'),
+  item(['staff:tuan', 'room:phong-b'], 24, '09:00', '11:00'),
+];
+
+async function setWeekendClosing(call, close) {
+  const answer = await call(
+    'PUT',
+    '/admin/settings',
+    {
+      openingHours: {
+        weekday: { open: '08:00', close: '20:00' },
+        weekend: { open: '07:30', close },
+      },
+      reminderLeadHours: 24,
+    },
+    'superadmin',
+  );
+  assert.equal(answer.status, 200, JSON.stringify(answer.json));
+}
+
+test('suggestion hours: omit a free afternoon outside the current weekend hours', async (t) => {
+  const { call } = await startMock(t);
+  await setWeekendClosing(call, '12:00');
+  const answer = await check(call, morningRequest());
+  assert.equal(answer.available, false);
+  assert.deepEqual(answer.outsideHours, []);
+  assert.deepEqual(
+    answer.clashes.map(({ itemIndex, resource, message }) => ({ itemIndex, resource, message })),
+    [
+      {
+        itemIndex: 0,
+        resource: 'staff:mai',
+        message: 'Mai bận 08:00–12:00 ngày 24/10/2026.',
+      },
+    ],
+  );
+  assert.equal(answer.suggestion, null);
+  const atClosing = await check(call, [item(['room:phong-b'], 24, '11:00', '12:00')]);
+  assert.deepEqual(atClosing, { available: true, clashes: [], outsideHours: [], suggestion: null });
+});
+
+test('suggestion hours: the afternoon becomes usable when settings reopen until 20:00', async (t) => {
+  const { call } = await startMock(t);
+  await setWeekendClosing(call, '12:00');
+  await setWeekendClosing(call, '20:00');
+  const answer = await check(call, morningRequest());
+  assert.equal(answer.available, false);
+  assert.deepEqual(answer.outsideHours, []);
+  assert.ok(answer.suggestion);
+  assert.equal(typeof answer.suggestion.note, 'string');
+  assert.deepEqual(answer.suggestion.items, [
+    item(['staff:mai'], 24, '13:00', '14:00'),
+    item(['staff:tuan', 'room:phong-b'], 24, '14:00', '16:00'),
+  ]);
+  assert.deepEqual(await check(call, answer.suggestion.items), {
+    available: true,
+    clashes: [],
+    outsideHours: [],
+    suggestion: null,
+  });
+});
+
+test('suggestion hours: an alternative ending exactly at closing time remains valid', async (t) => {
+  const { call } = await startMock(t);
+  await setWeekendClosing(call, '16:00');
+  const answer = await check(call, morningRequest());
+  assert.ok(answer.suggestion);
+  assert.equal(answer.suggestion.items.at(-1).end, at(24, '16:00'));
+  assert.deepEqual(await check(call, answer.suggestion.items), {
+    available: true,
+    clashes: [],
+    outsideHours: [],
+    suggestion: null,
+  });
+});
