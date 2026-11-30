@@ -170,8 +170,9 @@
   margin: 0;
   padding: 0;
 }
+/* The rows cancel the inbox padding, which is --space-4 until 48rem. */
 .a1-thread-list {
-  margin-inline: calc(-1 * var(--inbox-inset));
+  margin-inline: calc(-1 * var(--space-4));
 }
 .a1-thread-list button {
   display: flex;
@@ -639,6 +640,9 @@
   .a1-inbox {
     padding: var(--space-3) var(--inset);
     border-bottom: var(--border);
+  }
+  .a1-thread-list {
+    margin-inline: calc(-1 * var(--inbox-inset));
   }
   .a1-assign {
     display: grid;
