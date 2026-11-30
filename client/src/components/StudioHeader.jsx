@@ -10,7 +10,7 @@ const roleNames = {
   staff: 'Nhân viên',
   superadmin: 'Quản trị hệ thống',
 };
-export default function StudioHeader({ onSignOut, adminLinks = [] }) {
+export default function StudioHeader({ onSignOut, adminLinks = [], superadminLinks = [] }) {
   const header = useRef(null);
   useEffect(() => {
     function closeMenus(event) {
@@ -36,6 +36,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
     ? [
         [ROLE_HOME[user.role], ROLE_HOME_LABEL[user.role]],
         ...(user.role === 'admin' ? adminLinks : []),
+        ...(user.role === 'superadmin' ? superadminLinks : []),
       ]
     : [
         ['/', 'Trang chủ'],
