@@ -5,7 +5,7 @@ import { ROLE_HOME, ROLE_HOME_LABEL } from '../../auth/roles.js';
 import Logo from './Logo.jsx';
 
 // The header of the export (components/customer/Header.tsx) on the F1 pages.
-// - Logo left, Dịch vụ and Gói chụp in the middle, the account right; the current page
+// - Logo left, Trang chủ (/) and Gói chụp in the middle, the account right; the current page
 //   is underlined, not filled.
 // - On / the header floats over the hero: transparent at the top, cream once the page
 //   has scrolled more than 40 px (the export's threshold). On /goi and /goi/:id it sticks
@@ -14,15 +14,17 @@ import Logo from './Logo.jsx';
 //   Escape and Đóng menu close it, focus goes back to the menu button), closed again on
 //   every navigation. The export keeps its menu button below 1024 px; 80rem is the app's
 //   breakpoint that matches it at 360, 768 and 1280.
-// Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3) as in the
-// export; the export's Đăng ký, Lịch chụp của tôi and the Thông báo bell have no route yet
-// (F2, F7), so they are left out, and a signed-in user gets the home of their role (Trang
-// của tôi for a customer) instead, under that name.
+// Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3), which is
+// also where they land after sign-in; there is no customer home page, and the booking
+// request (/yeu-cau) is reached from the chat and the package pages, not from the menu.
+// The export's Đăng ký, Lịch chụp của tôi and the Thông báo bell have no route yet (F2,
+// F7), so they are left out. Chọn ảnh and Nhận ảnh belong to one booking and are not in
+// the menu. Any other signed-in role gets the home of their role, under its name.
 const SCROLL_THRESHOLD = 40;
 const DESKTOP = '(min-width: 80rem)';
 
 const NAV = [
-  { to: '/', label: 'Dịch vụ', end: true },
+  { to: '/', label: 'Trang chủ', end: true },
   { to: '/goi', label: 'Gói chụp', end: false },
 ];
 
@@ -65,13 +67,11 @@ export default function PublicHeader() {
   const clear = home && !scrolled;
   // From K2 and K3, signing in comes back to the same page (LoginPage reads ?next=).
   const loginTo = home ? '/dang-nhap' : `/dang-nhap?next=${encodeURIComponent(pathname + search)}`;
-  const links = signedIn
-    ? [
-        ...NAV,
-        ...(user.role === 'customer' ? [CHAT] : []),
-        { to: ROLE_HOME[user.role], label: ROLE_HOME_LABEL[user.role], end: true },
-      ]
-    : NAV;
+  const links = !signedIn
+    ? NAV
+    : user.role === 'customer'
+      ? [...NAV, CHAT]
+      : [...NAV, { to: ROLE_HOME[user.role], label: ROLE_HOME_LABEL[user.role], end: true }];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);

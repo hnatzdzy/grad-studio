@@ -1,5 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
+import { ROLE_HOME } from './auth/roles.js';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
 import Layout from './components/Layout.jsx';
@@ -73,11 +74,13 @@ export default function App() {
           </Route>
           <Route element={<Layout />}>
             <Route path="dang-nhap" element={<LoginPage />} />
+            {/* The customer's former placeholder home: still guarded, then replaced by
+                Tin nhắn (/chat), so an old link or ?next=/khach-hang still lands. */}
             <Route
               path="khach-hang"
               element={
                 <RequireRole roles={['customer']}>
-                  <RoleHome title="Trang của tôi" />
+                  <Navigate to={ROLE_HOME.customer} replace />
                 </RequireRole>
               }
             />
