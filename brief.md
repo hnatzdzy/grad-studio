@@ -2887,3 +2887,7 @@ Cuối lượt gửi Yến **link review mới trên #22**, **SHA hồ sơ đã 
 > > Lỗi sắp xếp trong AI-LOG vẫn chưa sửa: entry review #38 lần trước nằm nhầm dưới ## PA#5, ngay sau đó là một heading ## PA#4 bị hỏng.
 >
 > Hãy sửa lỗi đó
+
+### 2026-12-01 — Yến — Merge main into the PA3 review records
+
+> Merge main
