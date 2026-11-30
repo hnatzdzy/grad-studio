@@ -2503,6 +2503,14 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Not checked:** The earlier 274-assertion run, the keyboard paths, the Nu validation and the A2 and #22 overlay checks were not repeated on this base. No human check of the merged build. CI on the pushed commit has not run yet.
 - **Noticed, not changed:** On `main`, two 29/11 entries about issue #15 sit below the `## PA#5` heading in `AI-LOG.md`.
 
+### 2026-11-30 — Yến — Push the merged shared header branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/shared-header-reflow`.
+- **Request:** [Prompt](brief.md#2026-11-30--yến--push-the-merged-shared-header-branch).
+- **Changed:** Records only; then an ordinary push of the branch to `origin` for PR #40. On the first request the assistant did not push, because another session was running on the repository (`AGENTS.md` §9); it pushed after the session list showed none running.
+- **Checks (assistant):** Before the records commit, `origin/main` was still `a7d1414`, contained in the branch, with no conflict; `npm run check` passed.
+- **Not checked yet:** The CI result and the merge state for the pushed commit are reported on PR #40. No human check of the merged build.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
