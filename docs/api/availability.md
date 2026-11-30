@@ -116,12 +116,14 @@ Success `200`:
 | `outsideHours[].open`, `outsideHours[].close` | string | The opening hours of that day, `HH:MM` on a 24-hour clock, from the current setting (`weekday` or `weekend`) |
 | `outsideHours[].message` | string | Vietnamese, says the item's time and the opening hours in words, for example `Lịch 06:00–07:00 ngày 24/10/2026 nằm ngoài giờ mở cửa 07:30–20:00.` |
 | `suggestion` | object or `null` | A free alternative, see below |
-| `suggestion.items` | array | Same shape as the request's `items`, at times when every resource is free. Item *n* keeps the `resources` and the length (`end` − `start`) of request item *n*, in the same order; only `start` and `end` move |
+| `suggestion.items` | array | Same shape as the request's `items`, at times when every resource is free and every item lies within that day's current opening hours. Item *n* keeps the `resources` and the length (`end` − `start`) of request item *n*, in the same order; only `start` and `end` move |
 | `suggestion.note` | string | Vietnamese, says the free times in words |
 
 An item lies inside the opening hours when it starts at or after `open` and ends at or before `close` on the day it starts, in Vietnam time: the end is half-open too, so an item ending exactly at `close` is inside. Whether the day is `weekday` or `weekend` is decided by the day the item starts. An item that ends on a later day is outside. The current setting is read at each check, so a change by the superadmin applies to the next check.
 
 `suggestion` is `null` when nothing clashes, and also `null` when something clashes but no free alternative was found, or when an item lies outside the opening hours. When every clash is between items of the request (`otherItemIndex` is not `null`), `suggestion` is `null` too: the request contradicts itself, and the admin chooses which item to move. A clash is still answered with `200` and `available: false`: this is a question, not a write. `409 SLOT_CLASH` belongs to the endpoints that write, such as creating a booking.
+
+Check the alternative against both resource occupancy and the current opening hours before returning it. If no alternative satisfies both, return `suggestion: null` and preserve the original request's `clashes` and `outsideHours`. For example, if Saturday closes at 12:00, the GS-1024 morning clash must not offer the usual 13:00–16:00 alternative. Ending exactly at closing time remains valid.
 
 Errors:
 
@@ -324,5 +326,7 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-11-30: Clarified that suggested alternatives must satisfy current opening hours as well as resource availability (PO 22); an invalid alternative is omitted without changing the original reasons or response shape.
 
 - 2026-11-27: `GET /api/availability/resources` (people with their kinds of job, rooms, names to show). The check also answers `outsideHours` when an item lies outside the current opening hours (PO decision 22); `available` is `true` only when `clashes` and `outsideHours` are both empty; the four existing success examples carry `"outsideHours": []`.

@@ -1,0 +1,48 @@
+2026-11-28 — F3, /chat, /chat?conversationId=…, /yeu-cau
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11; vnu-jar 26.11.28 needs Java 17), run on the working
+tree of hang/f3-customer-chat before Hằng's commit.
+Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front) captured from Chrome
+158 (Playwright-core 1.65.1, scratchpad only) on `vite preview` of client/dist + a mock started for the
+check (port 3102, fresh mock/data seed), signed in as Linh, reduced motion, after scrolling through each
+page and before the assistant's axe-core script was injected:
+- at 360, 768 and 1280 px: /chat (list and the "Nhắn studio" box), /chat?conversationId=conv-linh-pending,
+  /yeu-cau?packageId=pkg-ky-yeu, /yeu-cau with "Chưa chọn gói" and the field errors of an empty submit;
+- at 360 and 1280 px: the list in mock error and empty, a thread in mock error and slow (loading), an
+  unknown thread (conv-khong-co), the booked thread conv-linh-1020, /yeu-cau with the catalogue in mock
+  error and empty, /yeu-cau with an unknown packageId and a conversationId, /yeu-cau with a catalogue
+  whose package name is very long, a thread with a 400-character unbroken message (the last two are
+  answers given by the test harness, not by the mock: mock modes through the mock's ?mode=, added by the
+  test's request routing);
+- at 1280 px: /chat signed in as Thảo (no access).
+35 documents.
+First run: 0 errors, 6 info warnings, the same one on each /yeu-cau page with a headcount field:
+"The inputmode attribute is not supported in all browsers" on <input type="number" inputmode="numeric">.
+inputMode was removed (type="number" already asks for a number keypad), the client rebuilt, everything
+captured and checked again.
+Output: {"messages":[]}
+Exit: 0
+
+2026-11-28 — F3 late answers (versioned thread updates, answers tied to the view and session they were sent from)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11), run on the working tree before Hằng's commit.
+The same 35 documents as above captured again from the new build (same states, widths and method),
+checked together with 4 renderings of / (checks/validator-f1.txt). 39 documents.
+Output: {"messages":[]}
+Exit: 0
+
+2026-11-28 — F3 chat matched to the approved prototype, with Đồng ý/Từ chối (customer side of F6)
+Nu HTML Checker (vnu-jar 24.10.17, local, Java 11; --errors-only), run on the working tree before
+Hằng's commit. Rendered HTML (document.documentElement.outerHTML with <!DOCTYPE html> in front)
+captured from Chrome (Playwright-core, scratchpad only) on `vite preview` of client/dist with /api sent
+to a mock started for this turn on 3101, signed in as Linh, before axe was injected into the page.
+10 documents:
+- 1280 px: /chat?conversationId=conv-linh-pending (pending proposal), the same with Chi tiết open,
+  /chat (Nhắn studio), /chat?conversationId=conv-linh-1020 with the list collapsed,
+  /chat?conversationId=conv-khong-co (404), /yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending;
+- 768 px: /chat?conversationId=conv-linh-1020 answered as Hoàn thành by the test's request routing
+  (a fixture: no Nhận ảnh endpoint yet);
+- 360 px: /chat (list), /chat?conversationId=conv-linh-pending with Chi tiết open (bottom sheet),
+  /chat with GET /api/conversations answered in mock empty mode.
+First run: 3 errors per document, "Forbidden code point U+0001/U+0002" on line 20: the axe-core
+script the check itself had injected before capturing. The capture was moved before the injection.
+Output: no error on the 10 documents
+Exit: 0
