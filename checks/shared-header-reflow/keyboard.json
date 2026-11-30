@@ -1,0 +1,254 @@
+[
+  {
+    "w": 360,
+    "font": 16,
+    "stops": [
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Menu",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Grad\nStudio\nT\n☰\nTrang quản trị\n\nXin chào, Thảo.\n\nGrad\nStudio\n\nStudio ảnh tốt nghiệp\n\n© 2026 GradStudio",
+        "tag": "BODY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "w": 768,
+    "font": 16,
+    "stops": [
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Menu",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Grad\nStudio\nStudio\nT\nThảo\nQuản lý studio\n☰\nTrang quản trị\n\nXin chào, Thảo.\n\nGrad\nStudio\n\nStudio ảnh tốt nghiệp\n\n© 2026 GradStudio",
+        "tag": "BODY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "w": 1280,
+    "font": 16,
+    "stops": [
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Trang quản trị",
+        "tag": "A"
+      },
+      {
+        "name": "Hội thoại",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Grad\nStudio\nStudio\nTrang quản trị\nHội thoại\nT\nThảo\nQuản lý studio\nTrang quản trị\n\nXin chào, Thảo.\n\nGrad\nStudio\n\nStudio ảnh tốt nghiệp\n\n© 2026 GradStudio",
+        "tag": "BODY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Trang quản trị",
+        "tag": "A"
+      }
+    ]
+  },
+  {
+    "w": 360,
+    "font": 32,
+    "stops": [
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Menu",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Grad\nStudio\nT\n☰\nTrang quản trị\n\nXin chào, Thảo.\n\nGrad\nStudio\n\nStudio ảnh tốt nghiệp\n\n© 2026 GradStudio",
+        "tag": "BODY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "w": 768,
+    "font": 32,
+    "stops": [
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Menu",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Grad\nStudio\nT\n☰\nTrang quản trị\n\nXin chào, Thảo.\n\nGrad\nStudio\n\nStudio ảnh tốt nghiệp\n\n© 2026 GradStudio",
+        "tag": "BODY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "w": 1280,
+    "font": 32,
+    "stops": [
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Menu",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Grad\nStudio\nT\n☰\nTrang quản trị\n\nXin chào, Thảo.\n\nGrad\nStudio\n\nStudio ảnh tốt nghiệp\n\n© 2026 GradStudio",
+        "tag": "BODY"
+      },
+      {
+        "name": "Grad\nStudio",
+        "tag": "A"
+      },
+      {
+        "name": "Thông báo",
+        "tag": "SUMMARY"
+      },
+      {
+        "name": "Tài khoản Thảo",
+        "tag": "SUMMARY"
+      }
+    ]
+  }
+]

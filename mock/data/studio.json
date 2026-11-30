@@ -75,7 +75,8 @@
           "url": "/catalogue/mau-tot-nghiep-1.jpg",
           "alt": "Tân cử nhân được bố mẹ ôm trước cổng trường"
         }
-      ]
+      ],
+      "includesMakeup": true
     },
     {
       "packageId": "pkg-chan-dung-cv",
@@ -119,7 +120,8 @@
           "url": "/catalogue/mat-5.jpg",
           "alt": "Ảnh chân dung làm hồ sơ, chàng trai mặc vest xanh"
         }
-      ]
+      ],
+      "includesMakeup": false
     },
     {
       "packageId": "pkg-ky-yeu",
@@ -170,7 +172,8 @@
           "url": "/catalogue/mau-ky-yeu-1.jpg",
           "alt": "Cả lớp mặc áo thun kem giơ tay reo hò trên bãi cỏ"
         }
-      ]
+      ],
+      "includesMakeup": false
     }
   ],
   "extras": [
