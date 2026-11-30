@@ -23,16 +23,20 @@ export default function BookingPanel({ thread, pending, run, apply }) {
   const request = thread.messages.findLast((m) => m.kind === 'bookingRequest')?.request;
   const shoot = offer?.items.find((item) => item.resources.some((r) => r.startsWith('room:')));
   const reason = lockReason(thread);
+  // PO 32: only the proposal's saved snapshot drops make-up, never its list of extras.
+  const keys = Object.keys(duties).filter((k) => k !== 'makeup' || offer?.makeupRequired !== false);
+  // API messages for anything without an input on screen are read out with the form error.
+  const otherErrors = Object.entries(fields)
+    .filter(([name, message]) => message && !keys.some((k) => name === 'assignments.' + k))
+    .map(([, message]) => message);
   async function submit(event) {
     event.preventDefault();
     if (reason) return;
     await run('booking', async () => {
       setError('');
-      const assignments = Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, v.trim()]));
+      const assignments = Object.fromEntries(keys.map((k) => [k, ids[k].trim()]));
       const invalid = Object.fromEntries(
-        Object.keys(duties)
-          .filter((k) => !assignments[k])
-          .map((k) => ['assignments.' + k, 'Nhập ID tài khoản.']),
+        keys.filter((k) => !assignments[k]).map((k) => ['assignments.' + k, 'Nhập ID tài khoản.']),
       );
       setFields(invalid);
       if (Object.keys(invalid).length) return;
@@ -42,7 +46,8 @@ export default function BookingPanel({ thread, pending, run, apply }) {
       } catch (err) {
         setError(err.message);
         setFields(err.fields ?? {});
-        if (err.status === 409) {
+        // A make-up error can mean a newer agreed proposal replaced the one on screen.
+        if (err.status === 409 || err.fields?.['assignments.makeup']) {
           try {
             apply((await getConversation(thread.conversationId)).conversation);
           } catch (refreshError) {
@@ -114,9 +119,9 @@ export default function BookingPanel({ thread, pending, run, apply }) {
           {offer?.status === 'accepted' && (
             <fieldset className="a1-assign">
               <legend>Phân công theo ID tài khoản</legend>
-              {Object.entries(duties).map(([key, label]) => (
+              {keys.map((key) => (
                 <div className="field" key={key}>
-                  <label htmlFor={'a1-' + key}>{label}</label>
+                  <label htmlFor={'a1-' + key}>{duties[key]}</label>
                   <input
                     id={'a1-' + key}
                     value={ids[key]}
@@ -140,7 +145,7 @@ export default function BookingPanel({ thread, pending, run, apply }) {
           )}
           {error && (
             <p role="alert" className="form-error">
-              {error}
+              {[error, ...otherErrors].join(' ')}
             </p>
           )}
           {reason && <p id="a1-booking-reason">{reason}</p>}
