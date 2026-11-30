@@ -2284,3 +2284,20 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: to be re
 > Chạy npm run check và diff-check working tree/index, xác nhận không còn unmerged entry hoặc conflict marker. Nếu main mới chỉ thêm hồ sơ, không cần lặp npm test/contract-check/build/browser; nếu thay code/mock/contract nền thì chạy test hồi quy phù hợp, npm test khi ảnh hưởng mock chung, contract-check khi contract/mock thay đổi. Ghi rõ kiểm đã chạy, không dùng kết quả CI cũ làm kiểm mới. Các lỗi khoảng trắng có sẵn từ main chỉ được để nguyên nếu đối chiếu chứng minh cùng nội dung/vị trí nguồn và ghi rõ; không bỏ qua lỗi mới do giải conflict. Không commit khi check/test liên quan còn lỗi mới chưa xử lý. Chỉ dùng/dừng mock riêng nếu phải chạy.
 >
 > Thêm entry AI-LOG cho công việc tích hợp thực tế, đúng tool/model, dẫn prompt và quyền Git; ghi SHA main nguồn và cách giữ lịch sử/correction. Không bịa SHA của chính merge commit trong nội dung nó. Stage danh sách file cụ thể, không git add ., hoàn tất merge commit dưới tên Git hiện có của tôi, không Co-Authored-By. Cuối lượt báo SHA merge/cha, conflict và diff so với main, bằng chứng không mất entry/correction, kiểm thực tế, git status và lệnh push đúng nhánh để tôi tự cập nhật #31. Dừng để tôi review trước push; chưa cập nhật các nhánh/PR phụ thuộc #33/#35/#36, chưa nhận CI xanh trên HEAD mới khi chưa push.
+
+### 2026-11-30 · Vy · Cập nhật và kiểm lại F11 trong PR #22
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+Cập nhật PR #22 trên `vy/f11-superadmin` theo `main` mới nhất, kiểm lại F11 và merge nếu đạt.
+
+Đọc `AGENTS.md`, review mới nhất của #22, thay đổi header #40 và contract `admin.md`. Lấy head PR trên GitHub làm điểm xuất phát; giữ nguyên thay đổi local chưa commit, dùng worktree riêng nếu cần.
+
+Ghi prompt nguyên văn vào brief theo mẫu đã chốt, commit trước khi làm. Merge `main` bằng merge commit, giữ đủ hồ sơ hai phía, header #40 và các sửa F11 đã được Yến approve.
+
+Build mới và kiểm ở **360/768/1280 px, chữ thường và 200%**: đúng hai link Superadmin, S1/S2 dùng được, dialog không tràn, thanh lưu không che nội dung/focus/footer và gỡ vùng chừa khi rời S2. Kiểm tạo Admin, lưu cài đặt, phân quyền, bàn phím và các mock mode.
+
+Chạy `npm run check`, `npm test`, build và contract-check thường/strict trên mock mới; ghi rõ lỗi ảnh nhị phân đã biết. Commit phần sửa riêng, AI-LOG cuối rồi push.
+
+Nếu giữ nguyên logic đã duyệt, kiểm tra đạt và CI xanh trên SHA cuối thì **merge bằng merge commit**, kiểm CI trên `main`. Nếu phát sinh sửa logic mới, ưu tiên nhờ **Hằng review** trước.
+
+Không sửa API/mock, token hoặc PR khác; không thêm dependency hay viết lại lịch sử. Báo SHA, kết quả kiểm, trạng thái merge và bản nháp AI-LOG.
