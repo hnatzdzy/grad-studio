@@ -161,7 +161,9 @@ data.bookings.bookings = data.bookings.bookings.map((seed) => {
   const booking = bookingFromProposal(seed.code, thread, seed.assignments, seed.createdBy);
   booking.editedPhotos = seed.editedPhotos;
   booking.photosChosen = seed.photosChosen;
-  const hasPreviews = data.previews.previews.some((photo) => photo.bookingCode === seed.code);
+  const photos = data.previews?.previews;
+  const hasPreviews =
+    Array.isArray(photos) && photos.some((photo) => photo?.bookingCode === seed.code);
   booking.previewsUploaded = hasPreviews ? true : (seed.previewsUploaded ?? null);
   booking.editing = seed.editing ?? null;
   if (seed.status === BOOKED) {
