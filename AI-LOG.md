@@ -2643,6 +2643,14 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Not changed:** This branch is behind `origin/main`: it lacks 83 log lines from #18, #39 and #40, which are merged on main. Merging main into the records branch is a separate step.
 
 
+### 2026-12-01 — Yến — Merge main into the PA3 review records
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (claude-opus-5-5).
+- **Request:** See brief.md “Merge main into the PA3 review records”, committed before the merge.
+- **Changed:** Merge `98567f0` brings `origin/main` `e490d44` (#18, #39 and #40) into `yen/pa3-review-records` for PR #27. `brief.md` and `AI-LOG.md` each had one conflict at the end of PA#3. Each was resolved by keeping main's block first and then Yến's review records, in the same order as before. Main's trailing `## PA#4` heading was dropped from the conflict, so `## PA#4` and `## PA#5` remain the last two headings, once each. The issue #15 entries stay in PA#3, where the earlier synchronization moved them. Other files from main were merged without conflict.
+- **Checks:** For both files, the non-blank lines equal the base plus both sides' additions, with nothing missing or extra. brief.md has 2832 base, 2894 ours and 2980 main lines, giving 3042. AI-LOG.md has 2431 base, 2544 ours and 2536 main lines, giving 2649 before this entry. No `###` heading is duplicated, and no conflict markers remain. The diff from main adds only lines in both files, apart from the moved PA#4/PA#5 headings. `npm run check` passed and `npm test` passed 128/128.
+- **Not checked yet:** GitHub mergeability and CI for PR #27 after the push.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
