@@ -166,6 +166,7 @@ export function addPreview(bookingCode, bytes, type) {
     bytes: Buffer.from(bytes),
   };
   previews.push(preview);
+  bookingOf(bookingCode).previewsUploaded = true;
   return preview;
 }
 

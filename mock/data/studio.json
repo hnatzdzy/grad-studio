@@ -5,8 +5,8 @@
       "name": "Kỷ yếu lớp",
       "description": "Một người đại diện đặt lịch và quản lý booking cho cả lớp.",
       "cover": {
-        "url": "/catalogue/khuon-vien-truong.jpg",
-        "alt": "Sân cỏ rộng của một trường đại học cổ, có tháp đồng hồ dưới trời xanh"
+        "url": "/catalogue/dich-vu-ky-yeu.jpg",
+        "alt": "Cả lớp mặc áo dài trắng và sơ mi trắng khoác vai nhau trên bậc thềm trường, nhìn từ sau"
       }
     },
     {
@@ -14,8 +14,8 @@
       "name": "Tốt nghiệp",
       "description": "Chụp tốt nghiệp cá nhân, có trang điểm và thuê áo cử nhân.",
       "cover": {
-        "url": "/catalogue/mu-tot-nghiep.jpg",
-        "alt": "Mũ tốt nghiệp màu đen có tua, đặt trên nền trắng"
+        "url": "/catalogue/dich-vu-tot-nghiep.jpg",
+        "alt": "Tân cử nhân nhìn từ sau lưng đi trên lối đi rợp cây trong trường, tay cầm mũ"
       }
     },
     {
@@ -23,8 +23,8 @@
       "name": "Chân dung",
       "description": "Buổi chụp ngắn cho ảnh hồ sơ xin việc hoặc ảnh cá nhân.",
       "cover": {
-        "url": "/catalogue/may-anh.jpg",
-        "alt": "Máy ảnh nhỏ màu đen có dây đeo, đặt trên nền tối"
+        "url": "/catalogue/dich-vu-chan-dung.jpg",
+        "alt": "Hậu trường buổi chụp chân dung: tay thợ ảnh cầm máy, người mẫu ngồi ghế gỗ trước phông kem"
       }
     }
   ],
@@ -40,8 +40,8 @@
       "durationMinutes": 120,
       "editedPhotos": 30,
       "cover": {
-        "url": "/catalogue/mu-tot-nghiep.jpg",
-        "alt": "Mũ tốt nghiệp màu đen có tua, đặt trên nền trắng"
+        "url": "/catalogue/bia-tot-nghiep-premium.jpg",
+        "alt": "Tân cử nhân đội mũ, cười, cầm bằng cuộn buộc nơ đỏ trên lối đi rợp cây trong trường"
       },
       "description": "Buổi chụp tốt nghiệp cá nhân 2 giờ tại studio, có trang điểm trước giờ chụp. Sau buổi chụp, bạn chọn 30 ảnh cần chỉnh ngay trong tài khoản.",
       "highlights": [
@@ -52,16 +52,28 @@
       "extras": ["Trang điểm", "Thuê áo cử nhân"],
       "samples": [
         {
-          "url": "/catalogue/studio.jpg",
-          "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
+          "url": "/catalogue/grad-creative-4.jpg",
+          "alt": "Tân cử nhân cầm máy ảnh lấy liền che mắt, cười"
         },
         {
-          "url": "/catalogue/mu-tot-nghiep.jpg",
-          "alt": "Mũ tốt nghiệp màu đen có tua, đặt trên nền trắng"
+          "url": "/catalogue/grad-family-3.jpg",
+          "alt": "Hai bàn tay bố mẹ đặt mũ tốt nghiệp lên đầu con gái"
         },
         {
-          "url": "/catalogue/bo-hoa.jpg",
-          "alt": "Bó hoa hồng nhạt và trắng được cầm trên tay"
+          "url": "/catalogue/grad-ceremony-3.jpg",
+          "alt": "Cô gái mặc áo cử nhân ngồi một mình trong hội trường, ôm bó hoa"
+        },
+        {
+          "url": "/catalogue/grad-creative-1.jpg",
+          "alt": "Cô gái mặc áo cử nhân ngồi trên bậc thang, giấy tờ rơi quanh"
+        },
+        {
+          "url": "/catalogue/grad-family-2.jpg",
+          "alt": "Bố bế bổng con trai mặc áo cử nhân, mẹ cầm hoa hướng dương cười"
+        },
+        {
+          "url": "/catalogue/mau-tot-nghiep-1.jpg",
+          "alt": "Tân cử nhân được bố mẹ ôm trước cổng trường"
         }
       ],
       "includesMakeup": true
@@ -77,20 +89,36 @@
       "durationMinutes": 60,
       "editedPhotos": 10,
       "cover": {
-        "url": "/catalogue/may-anh.jpg",
-        "alt": "Máy ảnh nhỏ màu đen có dây đeo, đặt trên nền tối"
+        "url": "/catalogue/bia-chan-dung-cv.jpg",
+        "alt": "Chàng trai mặc vest xám, cà vạt đen ngồi ghế gỗ trước phông kem trong studio"
       },
       "description": "Buổi chụp chân dung 1 giờ với phông nền trơn, phù hợp làm ảnh hồ sơ xin việc.",
       "highlights": ["Phông nền trơn", "Hướng dẫn tạo dáng trước khi chụp", "10 ảnh chỉnh"],
       "extras": ["Trang điểm"],
       "samples": [
         {
-          "url": "/catalogue/may-anh.jpg",
-          "alt": "Máy ảnh nhỏ màu đen có dây đeo, đặt trên nền tối"
+          "url": "/catalogue/portrait-m-1.jpg",
+          "alt": "Ảnh chân dung chàng trai mặc vest đen, cà vạt, nền xám"
         },
         {
-          "url": "/catalogue/studio.jpg",
-          "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
+          "url": "/catalogue/mat-11.jpg",
+          "alt": "Người phụ nữ mặc sơ mi kem ngồi bên bàn làm việc, ảnh chân dung hồ sơ"
+        },
+        {
+          "url": "/catalogue/portrait-f-4.jpg",
+          "alt": "Cô gái tóc mái bằng đeo tai nghe trắng, mặc blazer và cà vạt, nền xanh"
+        },
+        {
+          "url": "/catalogue/mat-13.jpg",
+          "alt": "Chân dung chàng trai mặc sơ mi trắng cười, nền kem"
+        },
+        {
+          "url": "/catalogue/gallery-chan-dung-3.jpg",
+          "alt": "Góc chụp ảnh hồ sơ còn trống: phông trắng, ghế đẩu gỗ và đèn softbox"
+        },
+        {
+          "url": "/catalogue/mat-5.jpg",
+          "alt": "Ảnh chân dung làm hồ sơ, chàng trai mặc vest xanh"
         }
       ],
       "includesMakeup": false
@@ -109,8 +137,8 @@
       "durationMinutes": 240,
       "editedPhotos": 60,
       "cover": {
-        "url": "/catalogue/khuon-vien-truong.jpg",
-        "alt": "Sân cỏ rộng của một trường đại học cổ, có tháp đồng hồ dưới trời xanh"
+        "url": "/catalogue/bia-ky-yeu-co-ban.jpg",
+        "alt": "Cả lớp áo dài trắng và sơ mi trắng ngồi cười nói trên bậc thềm trường, cô giáo mặc áo dài đứng bên cạnh"
       },
       "description": "Buổi chụp 4 giờ cho cả lớp tại trường hoặc tại studio. Một người đại diện đặt lịch và chọn 60 ảnh chỉnh cho cả lớp.",
       "highlights": [
@@ -121,12 +149,28 @@
       "extras": ["Trang điểm", "Thuê áo dài"],
       "samples": [
         {
-          "url": "/catalogue/khuon-vien-truong.jpg",
-          "alt": "Sân cỏ rộng của một trường đại học cổ, có tháp đồng hồ dưới trời xanh"
+          "url": "/catalogue/ky-yeu-outdoor-2.jpg",
+          "alt": "Cả lớp áo trắng tạo dáng dưới cây phượng đỏ ở sân trường"
         },
         {
-          "url": "/catalogue/studio.jpg",
-          "alt": "Phòng chụp có phông trắng, hai đèn tản sáng lớn và dàn đèn treo trên trần"
+          "url": "/catalogue/ky-yeu-stair-1.jpg",
+          "alt": "Cả lớp áo trắng ngồi kín bậc cầu thang trường, nhìn từ trên xuống"
+        },
+        {
+          "url": "/catalogue/ky-yeu-class-2.jpg",
+          "alt": "Nhóm bạn quây quanh bàn học cười đùa, một bạn gục đầu ngủ"
+        },
+        {
+          "url": "/catalogue/ky-yeu-stair-4.jpg",
+          "alt": "Năm bạn áo trắng khoác vai nhau đi dọc hành lang trường"
+        },
+        {
+          "url": "/catalogue/gallery-ky-yeu-1.jpg",
+          "alt": "Nữ sinh áo dài trắng đeo ba lô đi nối hàng dọc hành lang trường tường vàng, nhìn từ sau"
+        },
+        {
+          "url": "/catalogue/mau-ky-yeu-1.jpg",
+          "alt": "Cả lớp mặc áo thun kem giơ tay reo hò trên bãi cỏ"
         }
       ],
       "includesMakeup": false
