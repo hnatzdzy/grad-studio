@@ -3083,7 +3083,6 @@ The last line is Yến’s answer to the session question about authorizing a se
 Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-booking-display`
 
 > Trong D:\Temp\gs-booking-display trên yen/admin-booking-display, kiểm HEAD là e86fc4d, worktree sạch và đã chứa origin/main mới nhất. Nếu main đổi sau 66b0ceb thì ghép main bằng merge commit, xử lý xung đột thật và ghi lại. Ghi nguyên văn prompt này vào brief.md mục PA#3 trên nhánh, commit brief trước khi làm. Chạy npm run check, npm test và contract-check trên bản cuối. Rà lại diff so với main: chỉ còn contract, mock, test và hồ sơ của #18. Đối chiếu với #38 vì cả hai sửa mock/bookings-admin.mjs; ghi rõ cách gỡ nếu #38 merge trước. Tôi đồng ý cho push: ghi AI-LOG.md cùng ngày, commit, push thường (không force) lên yen/admin-booking-display, chuyển #18 sang ready for review, mời @NhatVy177. Viết thêm comment trên #18 bằng tiếng Việt nêu SHA, các xung đột đã gỡ, kết quả check/test, ví dụ response cho A2 và điều Hằng cần biết về progress. Xác minh trên GitHub #18 không còn draft, mergeable và CI chạy đúng SHA. Gửi tôi link PR, SHA và kết quả CI.
-
 ### 2026-11-29 — Vy — Merge PO decisions, implement F7 mock and support bookings without make-up
 
 Member: Nguyễn Nhật Vy. Tool: Codex (gpt-6.1-sol).
@@ -3209,6 +3208,44 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow
 > Phiên kia đã xong, push đi
 
 The second message answers the assistant's report that another session was running on the repository.
+
+### 2026-11-30 · Vy · Sửa validation và cập nhật PR #38
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+**Việc cần làm:** Sửa lỗi validation của PR #38, cập nhật theo `main` mới nhất và merge khi đạt để mở đường cho giao diện F7.
+
+**Đọc trước:** `AGENTS.md`, mô tả và review mới nhất của #38, `docs/api/bookings-customer.md`, bộ đọc body trong `mock/server.mjs`, handler booking khách và test liên quan.
+
+**Nhánh:** Làm tiếp trên `vy/f7-bookings-mock`, dùng chung PR #38. Được push thường; merge theo điều kiện bên dưới.
+
+**Làm theo thứ tự:**
+
+1. Kiểm trạng thái GitHub và working tree. Ghi nguyên văn prompt vào `brief.md` theo khung đã chốt: tiêu đề ngày · Vy · tên việc, dòng `tool:` đúng công cụ/model thực tế, rồi nội dung prompt. Chạy `npm run check` và commit brief trước khi làm.
+2. Merge `origin/main` mới nhất vào nhánh bằng merge commit. Giữ đầy đủ nội dung hai phía khi gỡ xung đột, đặc biệt serializer có `resourceDetails`/\`progress\` của #18 và snapshot `makeupRequired` của #39.
+3. Thêm test hồi quy cho cả `GET /api/bookings` và `GET /api/bookings/{code}`: body chỉ chứa dấu cách hoặc tab/xuống dòng phải trả **400 `VALIDATION_FAILED`**, message **“Nội dung gửi lên không phải JSON hợp lệ.”** Dùng `node:http` để gửi GET có body thật. Chạy test trước khi sửa để xác nhận fail đúng lỗi.
+4. Sửa bộ đọc body để phân biệt **0 byte** với **body có nội dung nhưng không phải JSON hợp lệ**. GET không có body vẫn hoạt động; thiếu token vẫn 401, sai role vẫn 403 trước validation. Giữ nguyên cách từ chối GET có body JSON và các hành vi đã được contract quy định.
+5. Chạy lại test hồi quy, toàn bộ `npm test`, `npm run check` và contract-check thường/strict trên các mock mới. Kiểm dữ liệu và quyền sở hữu booking; không làm mất tên tài nguyên, tiến độ, snapshot makeup hoặc lịch sử thanh toán.
+6. Tách commit sửa mock và test; AI-LOG ghi cuối theo kết quả thực tế. Push, cập nhật mô tả PR và trả lời review của Yến bằng SHA cùng kết quả kiểm tra, nhờ Yến kiểm lại.
+7. Khi reviewer xác nhận phần sửa, CI xanh trên SHA cuối và không còn yêu cầu sửa chưa xử lý thì **merge bằng merge commit**, kiểm CI trên `main`. Nếu còn chờ review thì báo đúng trạng thái, chưa merge.
+
+**Không làm:** Không viết giao diện F7 trong lượt này, không xử lý PR khác, không sửa test của Yến/Hằng hoặc checker, không thêm dependency và không viết lại lịch sử Git. Ghi rõ lỗi strict ảnh nhị phân đã biết; không che lỗi mới.
+
+Nếu việc ghép nhánh buộc phải đổi nghiệp vụ ngoài lỗi đã nêu thì dừng, báo rõ trước khi sửa.
+
+**Báo cuối:** SHA đã kiểm, kết quả test fail trước/pass sau, các gate, trạng thái review, merge SHA và CI sau merge nếu đã merge, kèm bản nháp AI-LOG.
+
+### 2026-12-01 · Vy · Cập nhật và merge Mock F7 trong PR #38
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+Cập nhật PR #38 trên `vy/f7-bookings-mock` theo `main` mới nhất rồi merge nếu đạt. Yến đã approve SHA `14fc579`, lỗi GET có body khoảng trắng đã sửa xong.
+Đọc `AGENTS.md`, review mới nhất của #38 và contract booking khách. Lấy head PR trên GitHub làm điểm xuất phát; giữ nguyên thay đổi local, dùng worktree riêng nếu cần.
+Ghi prompt nguyên văn vào `brief.md` theo mẫu đã chốt, commit trước khi làm. Merge `origin/main` bằng **merge commit**, giữ đủ hồ sơ hai phía, `resourceDetails`, `progress` của #18 và snapshot `makeupRequired` của #39. Giữ nguyên logic đã được duyệt.
+Chạy test F7, toàn bộ `npm test`, `npm run check` và contract-check thường/strict, mỗi lượt dùng mock mới. Kiểm lại body khoảng trắng trả 400 trên cả hai GET; body 0 byte vẫn hợp lệ, token/role được kiểm trước validation. Ghi rõ lỗi strict ảnh nhị phân đã biết.
+
+Cập nhật mô tả PR: bộ đọc body dùng chung nên thay đổi validation áp dụng cho mọi endpoint JSON. Ghi AI-LOG cuối, commit rồi push.
+Nếu không đổi logic đã duyệt, các kiểm tra đạt, CI xanh trên SHA cuối và không có yêu cầu sửa mới thì **merge #38 bằng merge commit**, kiểm CI trên `main`. Nếu cần sửa logic mới, ưu tiên nhờ Hằng review trước.
+Không làm giao diện F7, sửa test người khác, checker, thêm dependency hoặc viết lại lịch sử. Báo SHA đã kiểm, kết quả, merge SHA, CI sau merge và bản nháp AI-LOG.
 
 ### 2026-11-27 — Yến — Build the A2 booking list
 
