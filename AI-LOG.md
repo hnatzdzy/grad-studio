@@ -2862,6 +2862,25 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Noticed, not changed:** the FRONTEND.md note on the notification bell from #41 says the app has no booking detail route; that route arrives with A3.
 - **Not checked yet:** the screens in a browser after the merge, by the assistant or by Yến; CI, since nothing is pushed.
 
+### 2026-12-02 — Yến — Review A2 against eleven steps
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a2-danh-sach-booking` at `4162cd5`, worktree `D:\Temp\gs-a2`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--review-a2-against-eleven-steps), recorded afterwards in `62f4364`.
+- **Changed:** nothing during the review. The record is in `checks/a2/`.
+- **Went wrong → caught by → told it:** one step 3 click missed at 768 px in the assistant's script, after a full-page capture had changed the layout for a moment. Reproduced 18 times without and with the capture, the script restores the viewport, step rerun.
+- **Checks (assistant):** built preview, fresh mocks, 360/768/1280. Steps 1–3 and 5–10 passed; step 4 failed with combined filters; step 11 failed against the Figma export. Also found: the search missed names starting with Đ; the processing tile counts by date; sorted by code the rows show no date; `FRONTEND.md` still says there is no customer payment screen.
+- **Not checked:** by any person; screen reader; real devices; other browsers.
+
+### 2026-12-02 — Yến — Fix the status counts and the search for names starting with Đ
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a2-danh-sach-booking`. Local only; nothing pushed.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--fix-the-status-counts-and-the-search-for-names-starting-with-đ), `62f4364`.
+- **Changed:** `BookingListPage.jsx`: `403f067` lower-cases the text before NFD folding and the đ replacement; `3682b28` filters by search, payment and dates first, and counts and shows the status buttons from that list. Screenshots and `checks/a2/` in the two following commits.
+- **Went wrong → caught by → told it:** the assistant's scripted edit for the search failed, but the commit command after it still ran: `5a0d5eb` contains only a comment while its message states the fix. Caught in the printed diff; the code change followed in `403f067`. The commit was not rewritten.
+- **Concurrency:** before starting, the assistant stopped twice because other sessions were running on the repository (`AGENTS.md` §9). It started after Yến said they were finished; one session still showed as running, waiting on a question to Yến with no activity since 00:42.
+- **Checks (assistant):** `npm run check` before the commits; `npm test` 153/153. Built preview, 360/768/1280: status counts equal rows under ten filter combinations (33/33); the Đ searches on a name altered in the browser (24/24); steps 1 and 3–10 of the review rerun and pass.
+- **Not checked:** by any person; step 2 (no payment code changed); the earlier 199 browser checks and the W3C check on this commit. Step 11 and the other findings are open. `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich` do not contain these commits yet.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
