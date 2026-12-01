@@ -175,8 +175,7 @@ export function PhotoWorkList({ jobs }) {
                 {job.type === 'shoot' ? 'Ảnh xem trước' : 'Chỉnh ảnh'} ({job.bookingCode})
               </strong>
               <span className="staff-small">
-                {job.customerName} ·{' '}
-                {job.bookingStatus === 'Đã hủy' ? 'Booking đã hủy' : job.status}
+                {job.customerName}, {job.bookingStatus === 'Đã hủy' ? 'Booking đã hủy' : job.status}
               </span>
             </span>
             <span aria-hidden="true">›</span>
@@ -187,7 +186,7 @@ export function PhotoWorkList({ jobs }) {
   );
 }
 
-function PhotoTile({ photo, image, need, retry, index }) {
+function PhotoTile({ photo, image, need, retry, index, renderControls }) {
   const [broken, setBroken] = useState(null);
   const failed = image?.status === 'error' || (image?.src && broken === image.src);
   return (
@@ -198,7 +197,7 @@ function PhotoTile({ photo, image, need, retry, index }) {
         onNeed={need}
         onBroken={(_id, src) => setBroken(src)}
       />
-      <p className="staff-small">
+      <p className="staff-small" id={'staff-photo-label-' + photo.photoId}>
         {index + 1}. {photo.photoId}
       </p>
       {failed ? (
@@ -216,11 +215,12 @@ function PhotoTile({ photo, image, need, retry, index }) {
           </a>
         )
       )}
+      {renderControls?.(photo, index)}
     </li>
   );
 }
 
-export function StaffPhotos({ jobId, photos, emptyMessage }) {
+export function StaffPhotos({ jobId, photos, emptyMessage, renderControls }) {
   const { user } = useAuth();
   const image = usePreviewImages(galleryScope(user, jobId));
   if (!photos.length) return <p className="async-empty">{emptyMessage}</p>;
@@ -234,6 +234,7 @@ export function StaffPhotos({ jobId, photos, emptyMessage }) {
           image={image.images[p.photoId]}
           need={image.need}
           retry={image.retry}
+          renderControls={renderControls}
         />
       ))}
     </ul>
