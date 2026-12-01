@@ -1,0 +1,40 @@
+[
+  {
+    "POST /proposals (conv-linh-pending)": {
+      "packageId": "pkg-tot-nghiep-premium",
+      "items": [
+        {
+          "resources": ["staff:mai"],
+          "start": "2026-10-24T13:00:00+07:00",
+          "end": "2026-10-24T14:00:00+07:00",
+          "label": "Trang điểm"
+        },
+        {
+          "resources": ["staff:tuan", "room:phong-b"],
+          "start": "2026-10-24T14:00:00+07:00",
+          "end": "2026-10-24T16:00:00+07:00",
+          "label": "Chụp ảnh"
+        }
+      ]
+    }
+  },
+  {
+    "POST /api/admin/bookings": {
+      "conversationId": "conv-linh-1024",
+      "assignments": {
+        "makeup": "u-mai",
+        "shoot": "u-tuan",
+        "edit": "u-tuan"
+      }
+    }
+  },
+  {
+    "POST /api/admin/bookings (no make-up)": {
+      "conversationId": "conv-linh-pending",
+      "assignments": {
+        "shoot": "u-tuan",
+        "edit": "u-tuan"
+      }
+    }
+  }
+]
