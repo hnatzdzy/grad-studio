@@ -15,9 +15,8 @@ import Logo from './Logo.jsx';
 //   every navigation. The export keeps its menu button below 1024 px; 80rem is the app's
 //   breakpoint that matches it at 360, 768 and 1280.
 // Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3) as in the
-// export; the export's Đăng ký, Lịch chụp của tôi and the Thông báo bell have no route yet
-// (F2, F7), so they are left out, and a signed-in user gets the home of their role (Trang
-// của tôi for a customer) instead, under that name.
+// export. F7 adds the customer's real schedule and reminders; registration remains out
+// of scope. Other roles still get only their own home.
 const SCROLL_THRESHOLD = 40;
 const DESKTOP = '(min-width: 80rem)';
 
@@ -29,6 +28,7 @@ const NAV = [
 // F3: the customer's chat. Only a customer sees it; the guard of /chat would show any
 // other role "no access".
 const CHAT = { to: '/chat', label: 'Tin nhắn', end: false };
+const REMINDERS = { to: '/thong-bao', label: 'Thông báo', end: false };
 
 const firstLetter = (name) => (name.trim().split(/\s+/).pop() ?? '').charAt(0).toUpperCase();
 const shortName = (name) => name.trim().split(/\s+/).pop() ?? name;
@@ -69,7 +69,12 @@ export default function PublicHeader() {
     ? [
         ...NAV,
         ...(user.role === 'customer' ? [CHAT] : []),
-        { to: ROLE_HOME[user.role], label: ROLE_HOME_LABEL[user.role], end: true },
+        {
+          to: ROLE_HOME[user.role],
+          label: ROLE_HOME_LABEL[user.role],
+          end: user.role !== 'customer',
+        },
+        ...(user.role === 'customer' ? [REMINDERS] : []),
       ]
     : NAV;
 
