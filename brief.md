@@ -3530,3 +3530,28 @@ After the hand-off the assistant asked: "Bạn có muốn mình merge `origin/ma
 ```text
 Có, merge và kiểm lại
 ```
+
+### 2026-11-30 — Yến — Reflow the A1 tabs with enlarged browser text
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-tab-reflow`, from main `e490d44`
+
+> Sau khi PR G1 đã merge, tạo yen/a1-tab-reflow từ main mới. Ghi nguyên văn prompt này vào brief.md mục PA#3 và commit trước khi sửa. Tái hiện tab A1 bị bẻ chữ ở 360 px, cỡ chữ 200%, theo số đo đã ghi ở G1 (650bce5) và #32; đối chiếu InboxPage.tsx của Figma. Sửa trong phạm vi A1, không che bằng overflow, không đổi header dùng chung. Kiểm 360/768/1280 ở chữ thường và 200%, bàn phím, tên truy cập của tab. Lưu ảnh trước/sau vào screenshots/, ghi AI-LOG, chạy check. Bàn giao local cho tôi kiểm rồi mới push/mở PR.
+
+### 2026-11-30 — Yến — Keep A1 words whole with enlarged browser text
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-word-reflow`, on top of `yen/a1-tab-reflow` (`b7ced25`)
+
+> Do this task here: “Sửa chữ A1 còn bị bẻ giữa từ ở 200%”
+
+The message refers to a task card the assistant proposed at the end of the tab task. The card's text was written by the assistant, not by Yến:
+
+> Fix the remaining mid-word text breaks on A1 with enlarged browser text. Start from the latest `origin/main` once the `yen/a1-tab-reflow` pull request is merged (if it is not merged yet, say so and ask Yến before continuing), on a new branch `yen/a1-word-reflow`. Record the received prompt verbatim in `brief.md` under PA#3 task prompts and commit it before editing.
+>
+> Reproduce at 360 × 800 with Chrome's own default font size set to 32 px, signed in as the demo admin. Seen so far: dates, “nghiệp”, “Studio” and “Phòng” in chat bubbles, the proposal badge and time ranges in the chat view, `phong` in a schedule lane, a date and the word “booking” on a button in the booking view. Likely cause: `.a1-desk { overflow-wrap: anywhere }` in `client/src/pages/admin/conversations.css`.
+>
+> Keep the change inside A1, do not hide overflow, do not change the shared header or shared styles. Check 360/768/1280 px at normal and 200% text, that no page scrolls horizontally, long unbroken strings still fit, and normal-size layout is unchanged. Save before/after screenshots under `screenshots/`, add an `AI-LOG.md` entry, run `npm run check` before each commit, and hand over locally; push or open a pull request only after Yến approves.
+
+The pull request was not merged, so the assistant asked. Yến chose these answers, written by the assistant as options:
+
+- When to start, with another session running on the repository: “Phiên kia xong rồi làm (Recommended)”.
+- Base of the new branch: “Chồng lên nhánh tab (Recommended)”.

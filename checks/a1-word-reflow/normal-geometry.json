@@ -1,0 +1,217 @@
+{
+  "1280-booking": {
+    "elements": [230, 230],
+    "docBefore": [1265, 1265],
+    "docAfter": [1265, 1265],
+    "changed": 0,
+    "examples": []
+  },
+  "1280-booking-errors": {
+    "elements": [233, 233],
+    "docBefore": [1265, 1265],
+    "docAfter": [1265, 1265],
+    "changed": 0,
+    "examples": []
+  },
+  "1280-chat": {
+    "elements": [212, 212],
+    "docBefore": [1265, 1265],
+    "docAfter": [1265, 1265],
+    "changed": 0,
+    "examples": []
+  },
+  "1280-checked": {
+    "elements": [237, 237],
+    "docBefore": [1265, 1265],
+    "docAfter": [1265, 1265],
+    "changed": 0,
+    "examples": []
+  },
+  "1280-schedule": {
+    "elements": [212, 212],
+    "docBefore": [1265, 1265],
+    "docAfter": [1265, 1265],
+    "changed": 0,
+    "examples": []
+  },
+  "1280-template-menu": {
+    "elements": [143, 143],
+    "docBefore": [1265, 1265],
+    "docAfter": [1265, 1265],
+    "changed": 0,
+    "examples": []
+  },
+  "320-booking": {
+    "elements": [51, 51],
+    "docBefore": [305, 305],
+    "docAfter": [305, 305],
+    "changed": 0,
+    "examples": []
+  },
+  "320-booking-errors": {
+    "elements": [54, 54],
+    "docBefore": [305, 305],
+    "docAfter": [305, 305],
+    "changed": 0,
+    "examples": []
+  },
+  "320-chat": {
+    "elements": [61, 61],
+    "docBefore": [305, 305],
+    "docAfter": [305, 305],
+    "changed": 0,
+    "examples": []
+  },
+  "320-checked": {
+    "elements": [84, 84],
+    "docBefore": [305, 305],
+    "docAfter": [305, 305],
+    "changed": 0,
+    "examples": []
+  },
+  "320-inbox-open": {
+    "elements": [141, 141],
+    "docBefore": [309, 305],
+    "docAfter": [305, 305],
+    "changed": 63,
+    "examples": [
+      [
+        ["UL.a1-thread-list", -4, 509.5, 313, 903.5, "0px", "16px", "block"],
+        ["UL.a1-thread-list", 0, 509.5, 305, 903.5, "0px", "16px", "block"]
+      ],
+      [
+        ["LI.", -4, 509.5, 313, 79.5, "0px", "16px", "list-item"],
+        ["LI.", 0, 509.5, 305, 79.5, "0px", "16px", "list-item"]
+      ],
+      [
+        ["BUTTON.", -4, 509.5, 313, 79.5, "16px 20px", "16px", "flex"],
+        ["BUTTON.", 0, 509.5, 305, 79.5, "16px 20px", "16px", "flex"]
+      ]
+    ]
+  },
+  "320-schedule": {
+    "elements": [59, 59],
+    "docBefore": [305, 305],
+    "docAfter": [305, 305],
+    "changed": 0,
+    "examples": []
+  },
+  "320-template-menu": {
+    "elements": [40, 40],
+    "docBefore": [320, 320],
+    "docAfter": [320, 320],
+    "changed": 0,
+    "examples": []
+  },
+  "360-booking": {
+    "elements": [51, 51],
+    "docBefore": [345, 345],
+    "docAfter": [345, 345],
+    "changed": 0,
+    "examples": []
+  },
+  "360-booking-errors": {
+    "elements": [54, 54],
+    "docBefore": [345, 345],
+    "docAfter": [345, 345],
+    "changed": 0,
+    "examples": []
+  },
+  "360-chat": {
+    "elements": [61, 61],
+    "docBefore": [345, 345],
+    "docAfter": [345, 345],
+    "changed": 0,
+    "examples": []
+  },
+  "360-checked": {
+    "elements": [84, 84],
+    "docBefore": [345, 345],
+    "docAfter": [345, 345],
+    "changed": 0,
+    "examples": []
+  },
+  "360-inbox-open": {
+    "elements": [141, 141],
+    "docBefore": [349, 345],
+    "docAfter": [345, 345],
+    "changed": 63,
+    "examples": [
+      [
+        ["UL.a1-thread-list", -4, 449.5, 353, 903.5, "0px", "16px", "block"],
+        ["UL.a1-thread-list", 0, 449.5, 345, 903.5, "0px", "16px", "block"]
+      ],
+      [
+        ["LI.", -4, 449.5, 353, 79.5, "0px", "16px", "list-item"],
+        ["LI.", 0, 449.5, 345, 79.5, "0px", "16px", "list-item"]
+      ],
+      [
+        ["BUTTON.", -4, 449.5, 353, 79.5, "16px 20px", "16px", "flex"],
+        ["BUTTON.", 0, 449.5, 345, 79.5, "16px 20px", "16px", "flex"]
+      ]
+    ]
+  },
+  "360-schedule": {
+    "elements": [59, 59],
+    "docBefore": [345, 345],
+    "docAfter": [345, 345],
+    "changed": 0,
+    "examples": []
+  },
+  "360-template-menu": {
+    "elements": [40, 40],
+    "docBefore": [360, 360],
+    "docAfter": [360, 360],
+    "changed": 0,
+    "examples": []
+  },
+  "768-booking": {
+    "elements": [152, 152],
+    "docBefore": [753, 753],
+    "docAfter": [753, 753],
+    "changed": 0,
+    "examples": []
+  },
+  "768-booking-errors": {
+    "elements": [155, 155],
+    "docBefore": [753, 753],
+    "docAfter": [753, 753],
+    "changed": 0,
+    "examples": []
+  },
+  "768-chat": {
+    "elements": [134, 134],
+    "docBefore": [753, 753],
+    "docAfter": [753, 753],
+    "changed": 0,
+    "examples": []
+  },
+  "768-checked": {
+    "elements": [159, 159],
+    "docBefore": [753, 753],
+    "docAfter": [753, 753],
+    "changed": 0,
+    "examples": []
+  },
+  "768-inbox-open": {
+    "elements": [214, 214],
+    "docBefore": [753, 753],
+    "docAfter": [753, 753],
+    "changed": 0,
+    "examples": []
+  },
+  "768-schedule": {
+    "elements": [134, 134],
+    "docBefore": [753, 753],
+    "docAfter": [753, 753],
+    "changed": 0,
+    "examples": []
+  },
+  "768-template-menu": {
+    "elements": [65, 65],
+    "docBefore": [753, 753],
+    "docAfter": [753, 753],
+    "changed": 0,
+    "examples": []
+  }
+}

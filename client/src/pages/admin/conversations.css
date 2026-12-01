@@ -170,8 +170,9 @@
   margin: 0;
   padding: 0;
 }
+/* The rows cancel the inbox padding, which is --space-4 until 48rem. */
 .a1-thread-list {
-  margin-inline: calc(-1 * var(--inbox-inset));
+  margin-inline: calc(-1 * var(--space-4));
 }
 .a1-thread-list button {
   display: flex;
@@ -252,10 +253,14 @@
   flex-wrap: wrap;
   margin-block: var(--space-3) var(--space-4);
 }
+/* A tab label stays whole: a tab that no longer fits moves to the next row (enlarged text).
+   The radius is half of a one-row strip, so one row is a pill and two rows a rounded box. */
 .a1-tabs {
+  flex-wrap: wrap;
+  overflow-wrap: normal;
   background: var(--surface);
   border: var(--border);
-  border-radius: 100vmax;
+  border-radius: calc(var(--tap-size) / 2 + var(--space-1) + var(--border-width));
   padding: var(--space-1);
   margin-bottom: var(--space-5);
 }
@@ -656,6 +661,9 @@
     padding: var(--space-3) var(--inset);
     border-bottom: var(--border);
   }
+  .a1-thread-list {
+    margin-inline: calc(-1 * var(--inbox-inset));
+  }
   .a1-assign {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
@@ -834,5 +842,92 @@
 @media (min-width: 80rem) {
   .a1-profile {
     display: block;
+  }
+}
+
+/* A phone with enlarged text leaves A1 less than 16rem: up to about 520 px at a 32 px font,
+   and never at 16 px on a screen of 280 px or more. The nested paddings then leave a line
+   narrower than a word, so A1 spends less on spacing and stacks what sat side by side. */
+.a1 {
+  container: a1 / inline-size;
+}
+@container a1 (max-width: 16rem) {
+  .a1-desk {
+    --inset: var(--space-2);
+    --inbox-inset: var(--space-2);
+  }
+  .a1-workspace,
+  .a1-inbox {
+    padding-inline: var(--space-2);
+  }
+  .a1-thread-list {
+    margin-inline: calc(-1 * var(--space-2));
+  }
+  .a1 .field input,
+  .a1 textarea,
+  .a1 .button,
+  .a1-badge,
+  .a1-package,
+  .a1-facts dd {
+    padding-inline: var(--space-2);
+  }
+  .a1 .studio-select > button,
+  .a1 .studio-select-menu [role='option'] {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+  .a1-history {
+    padding-inline: var(--space-1);
+  }
+  .a1-incoming,
+  .a1-outgoing {
+    max-width: 100%;
+  }
+  .a1-clash,
+  .a1-success,
+  .a1-suggestion,
+  .a1-agreed {
+    padding-inline: var(--space-2);
+  }
+  .a1-date {
+    justify-content: center;
+    text-align: center;
+  }
+  .a1-date::before,
+  .a1-date::after {
+    content: none;
+  }
+  .a1-times li,
+  .a1-pair,
+  .a1-lane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a1-step-icon {
+    grid-row: auto;
+  }
+  .a1-reply > div {
+    flex-wrap: wrap;
+  }
+  .a1-reply .button {
+    margin-left: auto;
+  }
+  /* A search field keeps room for its clear button, so its placeholder takes the form text size. */
+  .a1-inbox input[type='search']::placeholder {
+    font-size: 0.875rem;
+  }
+  /* Room for the placeholder on two lines. */
+  .a1 .a1-reply textarea {
+    min-height: calc(2lh + 2 * var(--space-2) + 2 * var(--border-width));
+  }
+  /* The lanes take the full width, every other hour keeps the axis labels apart, and the
+     inset keeps the first label inside the panel. */
+  .a1-timeline {
+    padding-inline: var(--space-2);
+  }
+  .a1-axis {
+    margin-left: 0;
+  }
+  .a1-axis span:nth-child(even) {
+    display: none;
   }
 }
