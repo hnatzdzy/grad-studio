@@ -3525,3 +3525,11 @@ Nhân viên chỉ thấy việc được giao và thao tác mà API cho phép. H
 Kiểm bằng tài khoản Mai và Tuấn; booking không makeup không được xuất hiện việc makeup giả. Đủ loading/lỗi/Thử lại/rỗng, phân quyền, khóa nút khi gửi và đường dẫn mở trực tiếp.
 
 Kiểm 360/768/1280 px, chữ thường/200%, bàn phím, accessibility và mock mode; chạy check, test, build. Cập nhật FRONTEND, commit từng phần và AI-LOG cuối. Không sửa contract/mock, token hay thêm dependency; thiếu API thì dừng báo. Push, mở PR ưu tiên nhờ Hằng review, chưa tự merge
+### 2026-12-01 · Vy · Address Kim Yến's review of F8 PR 43
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+yến đã review #43 trên git, bạn kiểm tra rồi thực hiện sửa với yêu cầu mới từ bạn nhen
+
+Review source: Kim Yến's CHANGES_REQUESTED review of `d737c90`, https://github.com/NhatVy177/grad-studio/pull/43#pullrequestreview-6126902429. The following scope is the assistant's reading of that published review, not a second verbatim user prompt: remove the blank line splitting FRONTEND §5's PO table; prefer the nearest upcoming unfinished assigned appointment on N1 (keep past mock work reachable when no future appointment exists); clarify that upload completion is a server save, not manual studio approval. Preserve the shared Retry requirement in AGENTS §5 and add clear navigation from a foreign-job 403 instead of changing AsyncView globally. Work on the existing branch/PR, keep local changes and the running manual mock, record checks and AI-LOG, push and request Yến's review again. No merge is authorized by this follow-up.
+
