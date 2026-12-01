@@ -2968,3 +2968,9 @@ Yến's choice after the three options, recorded verbatim before the code change
 ```text
 Chọn phương án A
 ```
+
+After the hand-off the assistant asked: "Bạn có muốn mình merge `origin/main` và `yen/a1-word-reflow` vào nhánh này rồi kiểm lại chữ 200% không?" Yến's answer, recorded verbatim before the merge:
+
+```text
+Có, merge và kiểm lại
+```
