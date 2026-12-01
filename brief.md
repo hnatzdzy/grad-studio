@@ -3594,3 +3594,19 @@ Member: Nguyễn Nhật Vy. Tool: Codex (GPT-6; exact runtime model variant unav
 > review #36 giúp hằng nhé
 
 Review the latest exact PR SHA against gallery.md and the author's review request: authorization, private preview bytes and lifetime, selection/save/reload and failed-save drafts, paid selection locks, receive transitions, stale answers across bookings and sign-ins, responsive layout and adaptive action bar. Run relevant gates and independent browser checks. Report findings directly to Hằng in the PR. This request authorizes review, not product edits or merge. Keep review records local; preserve the original dirty working tree and other tasks.
+### 2026-11-30 — Vy — Confirm the PR #39 log and review PR #40
+
+```text
+oke chốt ai-log nhen
+sau đó review tiếp pr 40 nhen
+```
+
+Record Vy's approved post-merge update for PR #39, then review the latest PR #40 head. Inspect the shared-header CSS, browser behavior at 360/768/1280 with normal and enlarged default text, keyboard/menu behavior and relevant gates. Submit the review on the checked SHA. Do not merge PR #40 under this request. Keep review records local and do not alter the existing F11 working tree.
+
+### 2026-11-30 — Vy — Merge PR #40 after the approved review
+
+```text
+nếu k thấy lỗi ở pr40 thì bạn giúp mình merge nhé
+```
+
+Vy now authorizes merging PR #40 if its latest state still satisfies the completed review. Verify the reviewed SHA, green CI and absence of unresolved change requests; merge with a merge commit, then check CI on main. Do not change Yến's feature source. Keep local review records unpushed.
