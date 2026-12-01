@@ -25,7 +25,8 @@ function savedMessage(before, after) {
 }
 
 // The PATCH names the first busy resource only. After a clash the availability check of
-// docs/api/availability.md is asked for a free time; without one the refusal stands alone.
+// docs/api/availability.md is asked for a free time; without one the refusal says to
+// choose another day or time.
 async function sendSchedule(code, items) {
   try {
     return await changeSchedule(code, items);
@@ -272,6 +273,9 @@ export default function RescheduleDialog({ booking, returnFocus, onChange, onSav
             ))}
             {/* A refused write changes nothing; without an answer the screen cannot know. */}
             {error.status > 0 && <p>Lịch cũ vẫn được giữ nguyên.</p>}
+            {error.code === 'SLOT_CLASH' && !error.suggestion && (
+              <p>Chưa tìm được giờ trống gợi ý. Hãy chọn ngày hoặc giờ khác.</p>
+            )}
             {failure.refresh && <p>{failure.refresh}</p>}
           </div>
         )}
