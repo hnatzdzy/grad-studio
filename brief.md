@@ -3605,3 +3605,9 @@ Follow-up after the local resolution was reported in the chat:
 ### 2026-12-02 — Yến — Re-review PR #43 and review PR #45
 
 > Hãy review lại PR43 và review PR45 của Vy, trả lời kết quả review trực tiếp, ghi brief và log này trong nhánh yen/pa3-review-records
+
+Follow-ups during the review:
+
+> Sau khi review xong, đăng và push giúp tui, nếu cái nào approve thì merge luôn nhé
+
+> Nếu chỉ bị ở brief và AI-LOG thì bạn resolve luôn đi
