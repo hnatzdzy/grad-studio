@@ -17,6 +17,12 @@ export default function ServiceCard({ service, number, firstPackage, delay = 0 }
   }, []);
 
   const shown = seen || late;
+  // "350.000đ/người" has no break opportunity, and with enlarged browser text it is wider
+  // than a 360 px card. <wbr> after the slash lets "người" go to the next line only when
+  // it must; CSS alone could only break inside a word.
+  const [amount, unit] = formatPrice(service.fromPrice.amount, service.fromPrice.pricing).split(
+    '/',
+  );
   return (
     <article ref={ref} className="f1-service">
       <div
@@ -33,7 +39,13 @@ export default function ServiceCard({ service, number, firstPackage, delay = 0 }
         <h3 className="f1-service-title">{service.name}</h3>
         <p className="f1-service-text">{service.description}</p>
         <p className="f1-service-price">
-          Từ {formatPrice(service.fromPrice.amount, service.fromPrice.pricing)}
+          Từ {amount}
+          {unit && (
+            <>
+              /<wbr />
+              {unit}
+            </>
+          )}
         </p>
         {firstPackage && (
           <div className="f1-service-foot">
