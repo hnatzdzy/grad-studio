@@ -491,6 +491,23 @@
   grid-template-columns: minmax(0, 1fr);
   margin: var(--space-5) 0;
 }
+/* A one-column pair keeps the whole date, year included, beside the calendar button. */
+.a1-notice:empty {
+  display: none;
+}
+.a1-notice {
+  margin: var(--space-3) var(--inset, var(--space-4));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--space-4);
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 600;
+}
+@media (min-width: 48rem) {
+  .a1-notice {
+    display: none;
+  }
+}
 .a1-wide {
   grid-column: 1/-1;
 }

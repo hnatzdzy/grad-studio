@@ -238,7 +238,7 @@ function Heading({ thread, at }) {
   );
 }
 
-function ProposalForm({ thread, packages, offers, pending, run, apply, lookup }) {
+function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, onSent }) {
   const [from] = useState(() => startingPoint(thread));
   const current = thread.currentProposal;
   const [packageId, setPackageId] = useState(() =>
@@ -394,6 +394,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup })
         if (perPerson) input.headcount = Number(headcount);
         const { conversation } = await sendProposal(thread.conversationId, input);
         apply(conversation);
+        onSent?.();
       } catch (e) {
         const onField = {};
         const others = [];

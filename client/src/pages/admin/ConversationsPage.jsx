@@ -242,6 +242,7 @@ function Workspace({ loaded, templates, resources, onChange }) {
   const [view, setView] = useState('chat');
   const [pending, setPending] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const busy = useRef(false);
   function apply(next) {
     setThread(next);
@@ -262,7 +263,13 @@ function Workspace({ loaded, templates, resources, onChange }) {
     }
   }
   const lookup = lookupFrom(resources);
-  const actions = { thread, pending, run, apply, lookup, resources };
+  // With the chat and the schedule on two tabs, a sent offer shows where it went.
+  function sent() {
+    if (!window.matchMedia('(max-width: 47.99rem)').matches) return;
+    setView('chat');
+    setNotice('Đã gửi đề xuất vào chat.');
+  }
+  const actions = { thread, pending, run, apply, lookup, resources, onSent: sent };
   function refresh() {
     run('refresh', async () => apply((await getConversation(thread.conversationId)).conversation));
   }
@@ -275,7 +282,10 @@ function Workspace({ loaded, templates, resources, onChange }) {
               type="button"
               aria-pressed={view === value}
               key={value}
-              onClick={() => setView(value)}
+              onClick={() => {
+                setView(value);
+                setNotice('');
+              }}
             >
               {label}
             </button>
@@ -287,6 +297,9 @@ function Workspace({ loaded, templates, resources, onChange }) {
           {error}
         </p>
       )}
+      <p role="status" className="a1-notice">
+        {notice}
+      </p>
       <div className="a1-center">
         <Chat {...actions} onRefresh={refresh} />
         <BookingPanel {...actions} />
