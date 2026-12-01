@@ -39,6 +39,39 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.staff-drop-zone {
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) dashed var(--line);
+  border-radius: var(--space-4);
+  background: var(--surface);
+  text-align: center;
+}
+.staff-drop-zone .field {
+  text-align: left;
+}
+.staff-upload-layout > aside .button {
+  width: 100%;
+  margin-top: var(--space-5);
+}
+.staff-upload-gallery .staff-photos {
+  gap: var(--space-3);
+}
+.staff-upload-gallery .staff-photo .staff-small {
+  font-size: 0.75rem;
+}
+@media (min-width: 48rem) {
+  .staff-upload-gallery .staff-photos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 80rem) {
+  .staff-columns.staff-upload-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+  .staff-upload-gallery .staff-photos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
 .staff-ui h1 {
   font-size: var(--text-2xl);
   line-height: 1.25;

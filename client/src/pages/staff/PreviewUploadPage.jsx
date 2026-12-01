@@ -9,7 +9,7 @@ import { useStaffAction, useStaffJob } from '../../components/staff/useStaffData
 import {
   ForeignJobHelp,
   jobLink,
-  JobFacts,
+  formatDay,
   MissingJob,
   StaffFrame,
   StaffPhotos,
@@ -95,8 +95,12 @@ export default function PreviewUploadPage() {
   return (
     <StaffFrame
       back
-      title="Đăng ảnh xem trước"
-      description="Ảnh được lưu vào booking để khách chọn ảnh cần chỉnh."
+      title={'Đăng ảnh xem trước' + (job ? ' ' + job.bookingCode : '')}
+      description={
+        job
+          ? `${job.customerName}, ${job.package}${job.start ? ', chụp ' + formatDay(job.start) : ''}.`
+          : 'Ảnh xem trước của booking được giao.'
+      }
     >
       <ForeignJobHelp error={state.error} />
       {action.error && (
@@ -121,28 +125,34 @@ export default function PreviewUploadPage() {
         >
           {job && (
             <>
-              <div className="staff-row">
-                <h2>{job.bookingCode}</h2>
-                <StaffStatus>{job.status}</StaffStatus>
-              </div>
-              <Link className="staff-back" to={jobLink(jobId)}>
-                ← Chi tiết công việc
-              </Link>
               {job.type !== 'shoot' ? (
                 <p className="staff-notice">
                   Chỉ người được giao việc chụp ảnh mới đăng được ảnh xem trước. Việc này không phải
                   việc chụp ảnh.
                 </p>
               ) : (
-                <div className="staff-columns">
+                <div className="staff-columns staff-upload-layout">
                   <div className="staff-stack">
-                    <section className="staff-card">
-                      <h2>Chọn ảnh</h2>
+                    <section className="staff-stack" aria-label="Đăng ảnh">
                       <p id="staff-upload-permission" className="staff-notice">
                         {job.previews.notice ||
-                          'Mỗi lần đăng một ảnh thật từ máy của bạn. Ảnh hiện trong danh sách khi tải lên thành công.'}
+                          'Chỉ đăng ảnh xem trước JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh.'}
                       </p>
-                      <form className="staff-stack" noValidate onSubmit={submit}>
+                      <form
+                        id="staff-upload-form"
+                        className="staff-stack staff-drop-zone"
+                        noValidate
+                        onSubmit={submit}
+                        onDragOver={(event) => {
+                          if (canUpload && !busy) event.preventDefault();
+                        }}
+                        onDrop={(event) => {
+                          event.preventDefault();
+                          if (canUpload && !busy)
+                            choose({ target: { files: event.dataTransfer.files } });
+                        }}
+                      >
+                        <h2>Kéo ảnh vào đây hoặc chọn từ máy</h2>
                         <Field
                           ref={input}
                           id="staff-upload-photo"
@@ -150,7 +160,7 @@ export default function PreviewUploadPage() {
                           type="file"
                           className="staff-upload-input"
                           accept="image/jpeg,image/png,.jpg,.jpeg,.png"
-                          hint="JPEG hoặc PNG, tối đa 2 MiB (2.097.152 byte). Hệ thống kiểm loại ảnh theo nội dung tệp."
+                          hint="Mỗi lần đăng một ảnh JPEG hoặc PNG, tối đa 2 MiB."
                           error={problem}
                           disabled={busy || !canUpload}
                           onChange={choose}
@@ -162,21 +172,13 @@ export default function PreviewUploadPage() {
                           </p>
                         )}
                         {current?.checking && <p role="status">Đang kiểm tra ảnh…</p>}
-                        <button
-                          className="button"
-                          type="submit"
-                          disabled={busy || !canUpload}
-                          aria-describedby="staff-upload-permission"
-                        >
-                          {action.busy ? 'Đang đăng ảnh…' : 'Đăng ảnh'}
-                        </button>
                         {action.busy && (
                           <p role="status">Đang gửi ảnh, vui lòng chờ kết quả từ studio…</p>
                         )}
                       </form>
                     </section>
-                    <section className="staff-card">
-                      <h2>Ảnh đã đăng ({job.previews.photos.length})</h2>
+                    <section className="staff-stack staff-upload-gallery">
+                      <h2 className="staff-label">Ảnh xem trước ({job.previews.photos.length})</h2>
                       <StaffPhotos
                         jobId={jobId}
                         photos={job.previews.photos}
@@ -185,14 +187,22 @@ export default function PreviewUploadPage() {
                     </section>
                   </div>
                   <aside className="staff-card">
-                    <h2 className="staff-label">Booking của ảnh</h2>
-                    <p>{job.customerName}</p>
-                    <p>{job.package}</p>
-                    <JobFacts job={job} />
-                    <p className="staff-small">
-                      Ảnh xem trước chỉ dành cho khách sở hữu booking và nhân viên được giao việc
-                      chụp hoặc chỉnh ảnh. Trang này không thay đổi trạng thái công việc.
-                    </p>
+                    <h2 className="staff-label">Tóm tắt</h2>
+                    <p className="staff-time">{job.previews.photos.length} ảnh xem trước</p>
+                    <StaffStatus>{job.status}</StaffStatus>
+                    <button
+                      className="button"
+                      type="submit"
+                      form="staff-upload-form"
+                      disabled={busy || !canUpload}
+                      aria-describedby="staff-upload-permission"
+                    >
+                      {action.busy ? 'Đang đăng ảnh…' : 'Đăng ảnh'}
+                    </button>
+                    <p className="staff-small">Ảnh đăng thành công sẽ hiện để khách chọn.</p>
+                    <Link className="staff-back" to={jobLink(jobId)}>
+                      Chi tiết công việc →
+                    </Link>
                   </aside>
                 </div>
               )}
