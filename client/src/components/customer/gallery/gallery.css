@@ -1117,3 +1117,22 @@
     transition: none;
   }
 }
+.cu-g-photo-notes {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--space-4);
+  min-width: 0;
+  background: var(--surface);
+}
+.cu-g-photo-notes .field,
+.cu-g-photo-notes textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.cu-g-photo-notes textarea {
+  width: 100%;
+  font: inherit;
+}
