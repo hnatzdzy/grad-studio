@@ -3630,3 +3630,11 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > oke giúp mình làm ngoại lệ với 46 nhen, kiểm tra và tự merge, ghi rõ brief cũng như ai-log, minh chứng nhé. Nhớ kiểm tra **CI xanh trên SHA cuối**.   và các điều kiện cần thiết nhen
 
 Vy explicitly overrides only the “another member reviews” condition of AGENTS.md §7 for PR #46. This is a one-off lead decision for the documentation/evidence consolidation, not a permanent policy change and not approval to merge PR #43 or #45. Keep all other conditions: inspect the final diff and source-commit preservation, retain unrelated local files, run npm run check before each commit, require successful CI on the exact final pushed head, recheck PR state/reviews and head/base before merging, use a merge commit with an expected-head guard, then verify main CI. Record actual evidence and do not invent another member’s approval. Evidence prepared before the final push belongs in this branch; final-head run IDs and merge outcome are recorded in the PR after they exist, so adding proof does not change the already-checked head.
+
+### 2026-12-02 · Vy · Review Yến’s open pull requests and merge only the passing ones
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> đọc các pull request mới của Yến, có mục nào cần mình review và kiểm tra thì check nhen. Nếu đều thỏa mãn hết thì merge giúp mình
+
+Read current GitHub state, review PRs 27/47/48/49/50 and their dependencies, independently inspect and check each relevant flow, and merge only eligible passing PRs with successful CI on the final reviewed head. Preserve original worktrees and uncommitted files; do not rewrite history. Integration/retargeting of stacked PRs must preserve approved source content and be announced in the affected PR. Do not edit Yến’s feature logic to hide findings; report actual blockers. Review records are kept on this branch during the batch and may be integrated into the documentation PR 27 before its final check, rather than opening a redundant records PR. The earlier self-merge exception applies only to PR46, not this task.
