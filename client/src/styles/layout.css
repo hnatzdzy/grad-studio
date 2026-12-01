@@ -138,6 +138,13 @@
   color: var(--danger);
 }
 
+.form-success {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
 @media (min-width: 48rem) {
   .account {
     margin-left: auto;

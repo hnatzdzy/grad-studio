@@ -22,6 +22,7 @@ export default function Layout() {
         key={pathname}
         onSignOut={handleSignOut}
         adminLinks={[['/admin/hoi-thoai', 'Hội thoại']]}
+        superadminLinks={[['/he-thong/cai-dat', 'Cài đặt']]}
       />
       <main className="container site-main">
         <Outlet />

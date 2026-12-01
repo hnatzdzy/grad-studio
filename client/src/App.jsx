@@ -1,7 +1,9 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
+import AdminAccountsPage from './pages/superadmin/AdminAccountsPage.jsx';
+import SettingsPage from './pages/superadmin/SettingsPage.jsx';
 import Layout from './components/Layout.jsx';
 import PublicLayout from './components/public/PublicLayout.jsx';
 import ScrollManager from './components/ScrollManager.jsx';
@@ -14,7 +16,19 @@ import ChatPage from './pages/customer/ChatPage.jsx';
 import BookingRequestPage from './pages/customer/BookingRequestPage.jsx';
 import ChoosePhotosPage from './pages/customer/ChoosePhotosPage.jsx';
 import ReceivePhotosPage from './pages/customer/ReceivePhotosPage.jsx';
+import MyBookingsPage from './pages/customer/MyBookingsPage.jsx';
+import BookingDetailPage from './pages/customer/BookingDetailPage.jsx';
+import RemindersPage from './pages/customer/RemindersPage.jsx';
+import TestPaymentPage, { PaymentResultPage } from './pages/customer/TestPaymentPage.jsx';
 import NotFound from './pages/NotFound.jsx';
+
+function CustomerF7({ children }) {
+  return (
+    <div className="cu f7">
+      <RequireRole roles={['customer']}>{children}</RequireRole>
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -30,6 +44,46 @@ export default function App() {
             <Route index element={<PublicHome />} />
             <Route path="goi" element={<PackagesPage />} />
             <Route path="goi/:packageId" element={<PackageDetailPage />} />
+            <Route
+              path="lich-chup"
+              element={
+                <CustomerF7>
+                  <MyBookingsPage />
+                </CustomerF7>
+              }
+            />
+            <Route
+              path="lich-chup/:code"
+              element={
+                <CustomerF7>
+                  <BookingDetailPage />
+                </CustomerF7>
+              }
+            />
+            <Route
+              path="thong-bao"
+              element={
+                <CustomerF7>
+                  <RemindersPage />
+                </CustomerF7>
+              }
+            />
+            <Route
+              path="thanh-toan-thu/:id?"
+              element={
+                <CustomerF7>
+                  <TestPaymentPage />
+                </CustomerF7>
+              }
+            />
+            <Route
+              path="ket-qua-thanh-toan/:id?"
+              element={
+                <CustomerF7>
+                  <PaymentResultPage />
+                </CustomerF7>
+              }
+            />
             <Route
               path="chat"
               element={
@@ -77,7 +131,7 @@ export default function App() {
               path="khach-hang"
               element={
                 <RequireRole roles={['customer']}>
-                  <RoleHome title="Trang của tôi" />
+                  <Navigate to="/lich-chup" replace />
                 </RequireRole>
               }
             />
@@ -105,11 +159,20 @@ export default function App() {
                 </RequireRole>
               }
             />
+            <Route path="he-thong" element={<Navigate to="/he-thong/tai-khoan" replace />} />
             <Route
-              path="he-thong"
+              path="he-thong/tai-khoan"
               element={
                 <RequireRole roles={['superadmin']}>
-                  <RoleHome title="Quản trị hệ thống" />
+                  <AdminAccountsPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="he-thong/cai-dat"
+              element={
+                <RequireRole roles={['superadmin']}>
+                  <SettingsPage />
                 </RequireRole>
               }
             />
