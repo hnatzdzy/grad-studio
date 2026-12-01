@@ -1,0 +1,491 @@
+{
+  "passed": 97,
+  "failed": 0,
+  "results": [
+    {
+      "name": "seed, machine date today, 360: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date today, 360: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date today, 360: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date today, 360: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date today, 360: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date today, 768: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date today, 768: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date today, 768: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date today, 768: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date today, 768: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date today, 1280: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date today, 1280: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date today, 1280: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date today, 1280: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date today, 1280: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date before the shoots, 360: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date before the shoots, 360: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 360: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 360: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 360: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date before the shoots, 768: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date before the shoots, 768: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 768: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 768: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 768: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date before the shoots, 1280: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date before the shoots, 1280: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 1280: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 1280: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date before the shoots, 1280: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date long after, 360: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date long after, 360: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 360: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 360: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 360: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date long after, 768: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date long after, 768: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 768: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 768: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 768: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "seed, machine date long after, 1280: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 0, 'waiting': 2, 'processing': 2}, {'upcoming': [], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "seed, machine date long after, 1280: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "([], [], '0 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 1280: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 1280: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "seed, machine date long after, 1280: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "GS-1024 created",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "deposit paid",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "GS-1024 is upcoming in the data, not shot",
+      "ok": true,
+      "detail": "{'upcoming': ['GS-1024'], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']}"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 360: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 1, 'waiting': 2, 'processing': 2}, {'upcoming': ['GS-1024'], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 360: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1024'], ['GS-1024'], '1 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 360: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 360: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 360: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 1280: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 1, 'waiting': 2, 'processing': 2}, {'upcoming': ['GS-1024'], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 1280: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1024'], ['GS-1024'], '1 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 1280: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 1280: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date today, 1280: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 360: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 1, 'waiting': 2, 'processing': 2}, {'upcoming': ['GS-1024'], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 360: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1024'], ['GS-1024'], '1 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 360: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 360: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 360: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 1280: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 1, 'waiting': 2, 'processing': 2}, {'upcoming': ['GS-1024'], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 1280: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1024'], ['GS-1024'], '1 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 1280: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 1280: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date before the shoots, 1280: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 360: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 1, 'waiting': 2, 'processing': 2}, {'upcoming': ['GS-1024'], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 360: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1024'], ['GS-1024'], '1 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 360: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 360: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 360: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 1280: tile numbers follow the API data",
+      "ok": true,
+      "detail": "({'upcoming': 1, 'waiting': 2, 'processing': 2}, {'upcoming': ['GS-1024'], 'waiting': ['GS-1021', 'GS-1023'], 'processing': ['GS-1020', 'GS-1022']})"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 1280: the upcoming tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1024'], ['GS-1024'], '1 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 1280: the waiting tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1021', 'GS-1023'], ['GS-1021', 'GS-1023'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 1280: the processing tile shows the rows it counts",
+      "ok": true,
+      "detail": "(['GS-1020', 'GS-1022'], ['GS-1020', 'GS-1022'], '2 booking')"
+    },
+    {
+      "name": "GS-1024 booked, machine date long after, 1280: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "bell 360: every notice that names only a booking is a link to it",
+      "ok": true,
+      "detail": "(['/admin/booking/GS-1024', '/admin/booking/GS-1023', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/hoi-thoai?conversationId=conv-linh-1024', '/admin/hoi-thoai?conversationId=conv-offer-accepted', '/admin/hoi-thoai?conversationId=conv-reschedule-offer', '/admin/hoi-thoai?conversationId=conv-studio-1021', '/admin/hoi-thoai?conversationId=conv-studio-1022', '/"
+    },
+    {
+      "name": "bell 360: a notice with a conversation still opens the conversation",
+      "ok": true,
+      "detail": "['/admin/booking/GS-1024', '/admin/booking/GS-1023', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/hoi-thoai?conversationId=conv-linh-1024', '/admin/hoi-thoai?conversationId=conv-offer-accepted', '/admin/hoi-thoai?conversationId=conv-reschedule-offer', '/admin/hoi-thoai?conversationId=conv-studio-1021', '/admin/hoi-thoai?conversationId=conv-studio-1022', '/a"
+    },
+    {
+      "name": "bell 360: the detail opens with its booking",
+      "ok": true,
+      "detail": "http://localhost:4291/admin/booking/GS-1024"
+    },
+    {
+      "name": "bell 1280: every notice that names only a booking is a link to it",
+      "ok": true,
+      "detail": "(['/admin/booking/GS-1024', '/admin/booking/GS-1023', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/hoi-thoai?conversationId=conv-linh-1024', '/admin/hoi-thoai?conversationId=conv-offer-accepted', '/admin/hoi-thoai?conversationId=conv-reschedule-offer', '/admin/hoi-thoai?conversationId=conv-studio-1021', '/admin/hoi-thoai?conversationId=conv-studio-1022', '/"
+    },
+    {
+      "name": "bell 1280: a notice with a conversation still opens the conversation",
+      "ok": true,
+      "detail": "['/admin/booking/GS-1024', '/admin/booking/GS-1023', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/booking/GS-1022', '/admin/hoi-thoai?conversationId=conv-linh-1024', '/admin/hoi-thoai?conversationId=conv-offer-accepted', '/admin/hoi-thoai?conversationId=conv-reschedule-offer', '/admin/hoi-thoai?conversationId=conv-studio-1021', '/admin/hoi-thoai?conversationId=conv-studio-1022', '/a"
+    },
+    {
+      "name": "bell 1280: the detail opens with its booking",
+      "ok": true,
+      "detail": "http://localhost:4291/admin/booking/GS-1024"
+    },
+    {
+      "name": "mode slow: loading text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mode slow: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "mode error: retry button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mode error: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "mode empty: empty text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mode empty: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "mode normal: the list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mode normal: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "200 %: tile numbers follow the API data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "200 %: the processing tile shows its rows",
+      "ok": true,
+      "detail": "['GS-1020', 'GS-1022']"
+    },
+    {
+      "name": "200 %: no horizontal scroll",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no uncaught page error",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no request left localhost",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

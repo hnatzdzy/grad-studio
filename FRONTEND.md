@@ -175,7 +175,7 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
   - The right-hand drawer: the list stays in the popover of the shared header.
   - A title with a detail line under it: a notification has one sentence (`message`); the line under it is its time (`at`).
   - A notice for a booking request with its package and wished time, and one for a staff member's leave leading to *Tài nguyên*: the contract has no such kinds, the data has no leave and the app has no `/admin/tai-nguyen` route. A new request shows as an unanswered conversation only while its thread is `Chưa trả lời`.
-  - A link to the booking (`/admin/booking/:code`): the app has no booking detail route yet, so a notification that only names a booking (payments, previews) is text. One about a proposed time opens its conversation, also when the booking exists.
+  - A link to the booking: a notification that names only a booking (a payment, the previews, a time to change; `conversationId` is `null`) opens `/admin/booking/<code>`, the A3 detail (since 2 December 2026). One about a proposed time opens its conversation, also when the booking exists. A notification with neither stays text.
 - *Đăng ký* waits for F2 (Vy).
 - The column headings of the public footer (*Dịch vụ*, *Tài khoản*, *Liên hệ*) are 14 px uppercase labels from F1; F3 did not change them.
 
@@ -310,4 +310,4 @@ A2 currently supplies the same Layout with one additional Admin link, /admin/boo
 
 ## A2 booking display data
 
-A2 reads `resourceDetails` and `progress` from the Admin booking contract (`docs/api/bookings-admin.md`). Resource names resolve by the keys of each milestone; the line under the booking status uses the shoot and edit job states and `editing.done`/`editing.total`, and the appointment date does not mark a job as done. The summary tile *Đã chụp, đang xử lý ảnh* still counts by date; this is an open point. Photo metadata can be `null`. The future staff and photo handlers must keep these fields in step with their own records.
+A2 reads `resourceDetails` and `progress` from the Admin booking contract (`docs/api/bookings-admin.md`). Resource names resolve by the keys of each milestone; the line under the booking status uses the shoot and edit job states and `editing.done`/`editing.total`, and the appointment date does not mark a job as done. The summary tiles count by the API's data, never by the date of the appointment or of the machine: *Sắp chụp* is a `Đã đặt lịch` booking whose `progress.shootStatus` is not `Hoàn thành`, *Đã chụp, đang xử lý ảnh* is a `Đã đặt lịch` booking whose `progress.shootStatus` is `Hoàn thành`, and *Chờ cọc 30%* is that status. Pressing a tile applies the same rule (`client/src/pages/admin/bookingTiles.js`) with the other filters cleared, so the number and the rows agree; `mock/test/booking-tiles.test.mjs` covers it. Photo metadata can be `null`. The future staff and photo handlers must keep these fields in step with their own records.

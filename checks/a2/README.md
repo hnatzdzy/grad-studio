@@ -73,4 +73,4 @@ Steps 1 to 3 and 5 to 10 passed: seed rows, a real 15 minute payment expiry (GS-
 
 ## Still open
 
-Step 11. Sorted by code, the rows show no shoot date and the heading is capitalised word by word. The tile *Đã chụp, đang xử lý ảnh* counts by date. The detail route is the A3 placeholder on this branch. The 199 checks above were not rerun on this commit, and the W3C check was not repeated.
+Step 11. Sorted by code, the rows show no shoot date and the heading is capitalised word by word. The tile *Đã chụp, đang xử lý ảnh* counted by date when this run was made; since 2/12/2026 it counts by `progress.shootStatus` (see `FRONTEND.md`). The detail route is the A3 placeholder on this branch. The 199 checks above were not rerun on this commit, and the W3C check was not repeated.

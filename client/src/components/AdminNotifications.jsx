@@ -17,8 +17,8 @@ function Time({ at }) {
   );
 }
 
-// A notification about a conversation opens it. The app has no booking detail route yet,
-// so a notification that only names a booking is text, not a link.
+// A notification about a conversation opens it. One that names only a booking (a payment,
+// the previews, a time to change) opens the booking detail, which A3 serves.
 function Notice({ notice, onFollow }) {
   const text = (
     <span className="studio-notice-copy">
@@ -26,13 +26,14 @@ function Notice({ notice, onFollow }) {
       <Time at={notice.at} />
     </span>
   );
-  if (!notice.conversationId) return <div className="studio-notice">{text}</div>;
+  const to = notice.conversationId
+    ? '/admin/hoi-thoai?conversationId=' + encodeURIComponent(notice.conversationId)
+    : notice.bookingCode
+      ? '/admin/booking/' + encodeURIComponent(notice.bookingCode)
+      : null;
+  if (!to) return <div className="studio-notice">{text}</div>;
   return (
-    <Link
-      className="studio-notice"
-      to={'/admin/hoi-thoai?conversationId=' + encodeURIComponent(notice.conversationId)}
-      onClick={onFollow}
-    >
+    <Link className="studio-notice" to={to} onClick={onFollow}>
       {text}
       <span aria-hidden="true">›</span>
     </Link>
