@@ -3578,3 +3578,15 @@ The hand-over ended with the assistant's question: “Mình sửa tiêu đề ng
 ```text
 Sửa tiêu đề ngày
 ```
+
+After the screens were finished, the assistant asked: “Để agent đưa main vào nhánh A1 và nhánh A4 ngay bây giờ nhé?” Yến's answer, recorded verbatim:
+
+```text
+Đồng ý, làm đi
+```
+
+Yến interrupted that turn before anything was done and then asked, recorded verbatim before the merge:
+
+```text
+Hãy đưa nhánh main vào các nhánh A1-A4 để gỡ conflict (ghi brief và log lại)
+```
