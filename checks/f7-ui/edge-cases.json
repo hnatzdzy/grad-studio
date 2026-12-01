@@ -1,0 +1,105 @@
+{
+  "passed": 19,
+  "total": 19,
+  "failed": [],
+  "results": [
+    {
+      "name": "create GS1024 through real Admin API",
+      "ok": true
+    },
+    {
+      "name": "resource taken before deposit",
+      "ok": true
+    },
+    {
+      "name": "payment action has visible keyboard focus",
+      "ok": true
+    },
+    {
+      "name": "F7 gateway text contrast at least 4.5:1",
+      "ok": true
+    },
+    {
+      "name": "SLOT_CLASH result does not claim confirmation",
+      "ok": true
+    },
+    {
+      "name": "clash deposit stored once",
+      "ok": true
+    },
+    {
+      "name": "retained deposit detail offers no second deposit",
+      "ok": true
+    },
+    {
+      "name": "other attempt cannot pay same part",
+      "ok": true
+    },
+    {
+      "name": "admin can cancel after retained deposit",
+      "ok": true
+    },
+    {
+      "name": "paid cancelled result keeps cancellation and refund notice",
+      "ok": true
+    },
+    {
+      "name": "cancelled duplicate stays pending without settlement buttons",
+      "ok": true
+    },
+    {
+      "name": "pending attempt unchanged",
+      "ok": true
+    },
+    {
+      "name": "SLOT_CLASH/cancelled gateway no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "SLOT_CLASH/cancelled gateway F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "SLOT_CLASH/cancelled gateway one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "SLOT_CLASH/cancelled gateway standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "SLOT_CLASH/cancelled gateway AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "SLOT_CLASH/cancelled gateway AX navigation",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true
+    }
+  ],
+  "measurements": [
+    {
+      "label": "SLOT_CLASH/cancelled gateway",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem lịch sử booking",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    }
+  ],
+  "uncaughtExceptions": []
+}
