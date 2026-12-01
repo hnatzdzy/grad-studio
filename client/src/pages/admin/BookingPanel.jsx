@@ -168,9 +168,21 @@ export default function BookingPanel({ thread, pending, run, apply, resources })
       )}
       {thread.bookingCode ? (
         <>
-          <p className="a1-success" role="status">
-            Mã booking <strong>{thread.bookingCode}</strong>
-          </p>
+          {error ? (
+            // A second creation was refused: say so and name the booking that already exists.
+            <>
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+              <p>
+                Booking hiện có: <strong>{thread.bookingCode}</strong>
+              </p>
+            </>
+          ) : (
+            <p className="a1-success" role="status">
+              Mã booking <strong>{thread.bookingCode}</strong>
+            </p>
+          )}
           <Link className="button button-secondary" to={'/admin/booking/' + thread.bookingCode}>
             Xem booking
           </Link>
