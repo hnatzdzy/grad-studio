@@ -43,7 +43,7 @@ In the six saved states: `banner`, `navigation`, `main`, `contentinfo`; exactly 
 
 ## Prototype comparison
 
-`screenshots/a1-availability/compare/` puts the built screen (left) next to the published Figma Make prototype (right) for seven states at 360, 768 and 1280 px. The remaining differences are listed in `FRONTEND.md` §7. The pictures are kept uncommitted until the screen is final (`AGENTS.md` §3 and `screenshots/README.md`).
+`screenshots/a1-availability/compare/` puts the built screen (left) next to the published Figma Make prototype (right) for seven states at 360, 768 and 1280 px. The remaining differences are listed in `FRONTEND.md` §7. The pictures were kept uncommitted until the screen was final (`AGENTS.md` §3 and `screenshots/README.md`) and were committed on 2 December 2026 at Yến's request. They were taken on 1 December, before `main` with PR #42 was merged into the branch.
 
 ## Found and fixed during the checks
 
