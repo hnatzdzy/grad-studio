@@ -3598,3 +3598,17 @@ oke thui thêm thông báo cũng được, h mình chốt theo phạm vi mà b�
 
 This approves the business proposal recorded in the preceding planning entry and chat: per-photo states and atomic batch changes, internal editor notes, optional editor-entered due date without an automatic overdue lock, actual completion/report timestamps and computed Admin-bell notification, shared saved-selection reconciliation, payment/cancellation/final-link locks, version checks, PO26-compatible direct/reverse whole-job transitions and report invalidation on reopening. Notify Hằng/Yến before editing their listed files. Continue the previously requested sequence: contract committed first, mock, tests, UI, evidence and AI-LOG last. Only local code commits; no code push, new review request or merge until Vy accepts the completed local result. The explicit authorization to notify both teammates is limited to this scope announcement.
 
+### 2026-12-02 · Vy · Correct customer-note meaning and match the editing cards to Figma
+tool: OpenAI Codex (exact runtime model identifier is not exposed in this turn).
+
+ủa phần đang chỉnh là khi nào sẽ có trạng thái đó
+với lại mục ghi chú là lấy từ bên khách qua mà, bạn làm hiển thị như bên figma luôn chớ, nút tròn để tick chọn ũng làm nhỏ lại thoi
+làm giống nhất có thể giúp mình.
+
+Visual reference: the editing-card screenshot attached to this request, with compact circular selectors, photo-ID overlay, customer note with a comment icon, and distinct pending/in-progress/done buttons. The separately attached older upload screenshot is contextual, not a request to replace the editing screen with the upload screen.
+
+Implementation reading, not a second verbatim prompt: explain the existing API-backed photo-status cycle; correct the earlier internal-note interpretation; improve editing cards and selector appearance while preserving keyboard focus, real interactions and usable targets. Continue local commits only. Read-only inspection of the current branch and freshly fetched main finds no customer-note field or write API in the gallery. The assistant asked whether to add the customer-note contract/mock/customer entry flow or keep this round staff-only pending Hằng's upstream support; dependent API/customer work awaits that answer. Independent visual changes can proceed without inventing a customer note.
+
+Supplemental question: “Mình đã kiểm cả main mới nhất: gallery hiện chỉ lưu mã ảnh khách chọn, chưa có trường/API lưu ghi chú của khách. Bạn muốn mình bổ sung luồng ghi chú từng ảnh từ phía Khách qua contract → mock → giao diện Khách/Nhân viên, hay giữ phạm vi Nhân viên và để phần ghi chú chờ Hằng bổ sung?”
+Vy answered: “Bổ sung luồng ghi chú của khách luôn”. This supersedes the earlier staff-only limit for the customer-note entry flow. Notify Hằng/Yến about the additional gallery files before editing; this is scope coordination, not a review request. Keep the existing selection quota, ownership and paid-remaining lock; notes are optional and belong to selected photo IDs. The staff card must read the customer's saved note and cannot edit it. Continue contract → mock → tests → UI → evidence → AI-LOG, with local commits only.
+
