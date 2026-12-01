@@ -205,6 +205,38 @@ function Refusal({ items, clashes, outsideHours }) {
   );
 }
 
+const DAY_NAME = new Intl.DateTimeFormat('vi-VN', {
+  weekday: 'long',
+  day: '2-digit',
+  month: '2-digit',
+  timeZone: 'Asia/Ho_Chi_Minh',
+});
+
+// The top of the panel. `at` is a time on the day being looked at, if there is one.
+function Heading({ thread, at }) {
+  const current = thread.currentProposal;
+  const time = Date.parse(at);
+  return (
+    <>
+      <p className="a1-label">Lịch tài nguyên</p>
+      <h2>
+        {Number.isFinite(time) ? DAY_NAME.format(time) : 'Xếp lịch cho ' + thread.customerName}
+      </h2>
+      {current && (current.status !== 'accepted' || thread.bookingCode) && (
+        <p className="a1-badge" data-state={current.status} role="status">
+          {
+            {
+              pending: 'Đang chờ khách xác nhận',
+              accepted: 'Khách đã đồng ý',
+              declined: 'Khách đã từ chối',
+            }[current.status]
+          }
+        </p>
+      )}
+    </>
+  );
+}
+
 function ProposalForm({ thread, packages, offers, pending, run, apply }) {
   const [from] = useState(() => startingPoint(thread));
   const current = thread.currentProposal;
@@ -373,14 +405,15 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
       }
     });
   }
+  // Until something is changed, the offer on the table stays on the timeline.
+  const shown =
+    checked?.requested ?? (!edited && !from.newRequest && current ? current.items : (draft ?? []));
   return (
     <>
+      {/* The day of the timeline; without a timeline, the day typed in the form. */}
+      <Heading thread={thread} at={shown[0]?.start ?? (day && day + 'T00:00:00+07:00')} />
       <ResourceTimeline
-        // Until something is changed, the offer on the table stays on the timeline.
-        items={
-          checked?.requested ??
-          (!edited && !from.newRequest && current ? current.items : (draft ?? []))
-        }
+        items={shown}
         clashes={checked?.clashes}
         customerName={thread.customerName}
       />
@@ -580,54 +613,43 @@ function Composer({ thread, ...props }) {
   // A newer request or offer starts the form again; a refresh without one keeps what was typed.
   const request = thread.messages.findLast((m) => m.kind === 'bookingRequest');
   return (
-    <AsyncView
-      {...catalogue}
-      onRetry={catalogue.reload}
-      isEmpty={!catalogue.data?.packages.length}
-      loadingMessage="Đang tải gói chụp…"
-      emptyMessage="Studio chưa có gói chụp nào."
-    >
-      {catalogue.data && (
-        <ProposalForm
-          key={request?.messageId + ' ' + thread.currentProposal?.proposalId}
-          thread={thread}
-          packages={catalogue.data.packages}
-          {...props}
-        />
+    <>
+      {/* The form names the day it examines. Until it is there, the offer's day is named. */}
+      {!catalogue.data?.packages.length && (
+        <Heading thread={thread} at={thread.currentProposal?.items[0]?.start} />
       )}
-    </AsyncView>
+      <AsyncView
+        {...catalogue}
+        onRetry={catalogue.reload}
+        isEmpty={!catalogue.data?.packages.length}
+        loadingMessage="Đang tải gói chụp…"
+        emptyMessage="Studio chưa có gói chụp nào."
+      >
+        {catalogue.data && (
+          <ProposalForm
+            key={request?.messageId + ' ' + thread.currentProposal?.proposalId}
+            thread={thread}
+            packages={catalogue.data.packages}
+            {...props}
+          />
+        )}
+      </AsyncView>
+    </>
   );
 }
 
 export default function Planner({ thread, templates, ...actions }) {
   const current = thread.currentProposal;
+  const composing = !thread.bookingCode && thread.status !== 'Hoàn thành';
   return (
     <section className="a1-planner">
-      <p className="a1-label">Lịch tài nguyên</p>
-      <h2>
-        {current?.items[0]
-          ? new Intl.DateTimeFormat('vi-VN', {
-              weekday: 'long',
-              day: '2-digit',
-              month: '2-digit',
-              timeZone: 'Asia/Ho_Chi_Minh',
-            }).format(new Date(current.items[0].start))
-          : 'Xếp lịch cho ' + thread.customerName}
-      </h2>
-      {current && (current.status !== 'accepted' || thread.bookingCode) && (
-        <p className="a1-badge" data-state={current.status} role="status">
-          {
-            {
-              pending: 'Đang chờ khách xác nhận',
-              accepted: 'Khách đã đồng ý',
-              declined: 'Khách đã từ chối',
-            }[current.status]
-          }
-        </p>
-      )}
-      {thread.bookingCode && current && <Milestones items={current.items} />}
-      {!thread.bookingCode && thread.status !== 'Hoàn thành' && (
+      {composing ? (
         <Composer thread={thread} offers={templates} {...actions} />
+      ) : (
+        <>
+          <Heading thread={thread} at={current?.items[0]?.start} />
+          {thread.bookingCode && current && <Milestones items={current.items} />}
+        </>
       )}
     </section>
   );
