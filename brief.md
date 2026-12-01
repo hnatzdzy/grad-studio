@@ -3533,3 +3533,17 @@ Kiểm đăng ký rồi đăng nhập bằng tài khoản vừa tạo; e-mail tr
 Không thêm dependency, đổi token giao diện hoặc sửa màn khác ngoài phần nối xác thực cần thiết. **Chỉ commit local, chưa push hoặc nhờ review.** Làm xong khởi động bản local, gửi đường dẫn để mình thử trước. Bạn có thể xem thêm hình ảnh mình đã gửi trong chat để thực hiện cho giống nhé
 
 References supplied with the request: `D:/dky.png` and `D:/dangnhap.png`. The Figma source is in the sibling prototype directory. The existing API has login/me only; the proposed registration endpoint is awaiting Vy’s explicit decision before any contract or mock change.
+
+### 2026-12-02 · Vy · Approve the customer registration API
+
+tool: OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in this session).
+
+Question sent to Vy:
+
+> API hiện có chỉ hỗ trợ đăng nhập và kiểm tra phiên, chưa có đăng ký. Mình đề xuất thêm POST /api/auth/register: họ tên, e-mail, số điện thoại Việt Nam 10 số, mật khẩu 8–100 ký tự có chữ và số; chỉ tạo Khách, e-mail trùng báo lỗi cạnh ô, tạo xong chuyển sang đăng nhập với thông báo thành công. Nhập lại mật khẩu chỉ kiểm ở trình duyệt. Bạn chốt cách này để mình viết contract → mock → test trước màn đăng ký nhé?
+
+Vy’s answer, verbatim:
+
+> Đồng ý bổ sung như đề xuất
+
+This authorizes the registration contract and mock addition required by the screen task. Login and session verification remain on the existing endpoints/context. No e-mail activation or password-recovery endpoint was approved; neither is simulated.
