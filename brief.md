@@ -3082,3 +3082,17 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this se
 Nếu gỡ xung đột buộc phải đổi nghiệp vụ ngoài phạm vi trên thì dừng, báo rõ trước khi sửa.
 
 **Báo cuối:** SHA đã kiểm, test fail trước/pass sau, các gate, trạng thái review, merge SHA và CI sau merge nếu đã merge, kèm bản nháp AI-LOG.
+
+### 2026-12-01 · Vy · Cập nhật và merge Availability trong PR #20
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+Cập nhật PR #20 trên `vy/availability` theo `main` mới nhất rồi merge nếu đạt. Yến và Hằng đã approve `c257080`.
+
+Đọc `AGENTS.md`, contract availability và review mới nhất của hai bạn. Lấy head GitHub làm điểm xuất phát, giữ nguyên thay đổi local bằng worktree riêng.
+
+Ghi prompt nguyên văn vào brief theo mẫu đã chốt và commit trước. Merge `origin/main` bằng merge commit, giữ đủ hồ sơ hai phía, route F7 của #38 và thông báo Admin của #41. Giữ nguyên logic availability đã duyệt.
+
+Chạy test availability, toàn bộ `npm test`, `npm run check` và contract-check thường/strict trên mock mới. Ghi rõ lỗi ảnh nhị phân đã biết. AI-LOG cuối, push và cập nhật mô tả PR.
+
+Nếu logic giữ nguyên, kiểm tra đạt và CI xanh trên SHA cuối thì merge bằng merge commit, kiểm CI trên `main`. Nếu phải đổi logic mới thì ưu tiên nhờ Hằng review trước. Không sửa giao diện A1 hoặc PR khác. Báo SHA, kết quả và bản nháp AI-LOG.
