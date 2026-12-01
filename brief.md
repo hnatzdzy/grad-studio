@@ -3378,3 +3378,9 @@ Sau khi các PR khác merge, PR41 bị conflict, hỗ trợ tôi gỡ conflict
 ```text
 Có, commit và push
 ```
+
+### 2026-12-01 · Vy · Review PR #41 — Admin notifications
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+check PR #41, nếu k có lỗi gì merge nhen
