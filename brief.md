@@ -3555,3 +3555,20 @@ The pull request was not merged, so the assistant asked. Yến chose these answe
 
 - When to start, with another session running on the repository: “Phiên kia xong rồi làm (Recommended)”.
 - Base of the new branch: “Chồng lên nhánh tab (Recommended)”.
+
+### 2026-12-01 — Yến — Connect A1 to the availability reasons and resources (PR #20)
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-availability`, from the A1 branch `yen/a1-planner-no-makeup` (`36fdd07`, which contains `origin/main` `6eae555` with PR #20)
+
+```text
+Từ main có contract #20 và bản A1 đã duyệt, làm nhánh riêng nối Planner với outsideHours[].message và clashes: tiêu đề/lý do đúng khi chỉ ngoài giờ, chỉ trùng hoặc cả hai. Form booking lấy danh sách nhân viên/phòng và userId/jobs từ GET /api/availability/resources, thay các ô nhập ID thủ công bằng lựa chọn đúng vai trò, gửi userId theo contract. Kiểm loading/error/empty và retry, ca kết thúc đúng giờ đóng cửa, tạo GS-1024 với người hợp lệ. Với phần helper mock Yến đã nhận trên #20, giữ thứ tự kiểm resource/ngoài giờ theo từng mốc rồi mới kiểm trùng, giữ excludeCode khi đổi lịch; tách commit và kiểm 404/409 theo review. Gửi ảnh và diff local cho tôi kiểm.
+
+So InboxPage.tsx, ResourcePanel.tsx và BookingPanel.tsx trong ../figma-reference/src/pages/admin/hoi-thoai/. Kiểm conv-linh-pending còn khóa tạo booking; conv-linh-1024 đã chốt, tạo đúng một lần. Ca 09:00 giải thích Mai bận 08:00–12:00; chỉ cho gửi phương án hợp lệ. Trên bản build chạy bằng vite preview, dùng Thảo kiểm mở thẳng, reload, đăng xuất/đăng nhập trở lại đúng route và sai vai. Kiểm mock normal/slow/error/empty, Thử lại, nhãn và lỗi từng trường, giữ dữ liệu sau lỗi, chặn gửi đôi. So ảnh cùng trạng thái với Figma ở 360/768/1280 px; kiểm bàn phím, Accessibility và W3C trên HTML đã render. Lưu ảnh vào screenshots/, kết quả vào checks/, ghi route và tài khoản vào FRONTEND.md. Đưa tôi route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA và phần còn cần kiểm tay. Nếu thiếu contract, nêu endpoint và trường thiếu để tách sang việc API. Dừng local cho tôi nghiệm thu; sửa góp ý trên cùng nhánh, chờ tôi xác nhận bản cuối của màn rồi mới push/mở PR.
+```
+
+Before starting, the assistant asked two questions, because the A1 branch was not on `main` and another session was still running on it. The options were written by the assistant; Yến's answers, recorded verbatim:
+
+- Which approved A1 to branch from (the A1 branch or `origin/main`): “Theo cái mới nhất đi”.
+- When to start, with the session “A1 Planner không trang điểm” running: “đã xong”.
+
+The assistant then checked that the session had stopped and branched from its last commit, `36fdd07`.
