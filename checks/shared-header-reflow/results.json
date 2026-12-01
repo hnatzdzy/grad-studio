@@ -1,0 +1,4164 @@
+{
+  "checks": [
+    {
+      "name": "customer-360-16 header",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 232,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 112,
+          "height": 44,
+          "client": 112,
+          "scroll": 112
+        }
+      }
+    },
+    {
+      "name": "customer-360-16 document",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 232,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 112,
+          "height": 44,
+          "client": 112,
+          "scroll": 112
+        }
+      }
+    },
+    {
+      "name": "customer-360-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 56,
+        "y": 68,
+        "right": 344,
+        "bottom": 178,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "customer-360-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 120,
+        "y": 68,
+        "right": 344,
+        "bottom": 138,
+        "width": 224,
+        "height": 70,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "customer-360-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 header",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 180,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 164,
+          "height": 44,
+          "client": 164,
+          "scroll": 164
+        }
+      }
+    },
+    {
+      "name": "admin-360-16 document",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 180,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 164,
+          "height": 44,
+          "client": 164,
+          "scroll": 164
+        }
+      }
+    },
+    {
+      "name": "admin-360-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 56,
+        "y": 68,
+        "right": 344,
+        "bottom": 178,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "admin-360-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 120,
+        "y": 68,
+        "right": 344,
+        "bottom": 182,
+        "width": 224,
+        "height": 114,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "admin-360-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 bell panel",
+      "pass": true,
+      "detail": {
+        "x": 43.6875,
+        "y": 68,
+        "right": 344,
+        "bottom": 150,
+        "width": 300.3125,
+        "height": 82,
+        "client": 298,
+        "scroll": 298
+      }
+    },
+    {
+      "name": "admin-360-16 bell Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 navigate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-16 header",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 232,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 112,
+          "height": 44,
+          "client": 112,
+          "scroll": 112
+        }
+      }
+    },
+    {
+      "name": "staff-360-16 document",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 232,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 112,
+          "height": 44,
+          "client": 112,
+          "scroll": 112
+        }
+      }
+    },
+    {
+      "name": "staff-360-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 56,
+        "y": 68,
+        "right": 344,
+        "bottom": 178,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "staff-360-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 120,
+        "y": 68,
+        "right": 344,
+        "bottom": 138,
+        "width": 224,
+        "height": 70,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "staff-360-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-16 header",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 232,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 112,
+          "height": 44,
+          "client": 112,
+          "scroll": 112
+        }
+      }
+    },
+    {
+      "name": "superadmin-360-16 document",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 232,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 112,
+          "height": 44,
+          "client": 112,
+          "scroll": 112
+        }
+      }
+    },
+    {
+      "name": "superadmin-360-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 29.1875,
+        "y": 68,
+        "right": 344,
+        "bottom": 178,
+        "width": 314.8125,
+        "height": 110,
+        "client": 313,
+        "scroll": 313
+      }
+    },
+    {
+      "name": "superadmin-360-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 120,
+        "y": 68,
+        "right": 344,
+        "bottom": 138,
+        "width": 224,
+        "height": 70,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "superadmin-360-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "guest-360-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-header-360-16",
+      "pass": true,
+      "detail": {
+        "client": 360,
+        "scroll": 360,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 360,
+          "bottom": 61,
+          "width": 360,
+          "height": 61,
+          "client": 360,
+          "scroll": 360
+        },
+        "actions": {
+          "x": 232,
+          "y": 8,
+          "right": 344,
+          "bottom": 52,
+          "width": 112,
+          "height": 44,
+          "client": 112,
+          "scroll": 112
+        }
+      }
+    },
+    {
+      "name": "PR22-links-360-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-active-360-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-16 header",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 501.21875,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 242.78125,
+          "height": 44,
+          "client": 243,
+          "scroll": 243
+        }
+      }
+    },
+    {
+      "name": "customer-768-16 document",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 501.21875,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 242.78125,
+          "height": 44,
+          "client": 243,
+          "scroll": 243
+        }
+      }
+    },
+    {
+      "name": "customer-768-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 464,
+        "y": 68,
+        "right": 752,
+        "bottom": 178,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "customer-768-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 528,
+        "y": 68,
+        "right": 752,
+        "bottom": 138,
+        "width": 224,
+        "height": 70,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "customer-768-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 header",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 474.53125,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 269.46875,
+          "height": 44,
+          "client": 269,
+          "scroll": 269
+        }
+      }
+    },
+    {
+      "name": "admin-768-16 document",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 474.53125,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 269.46875,
+          "height": 44,
+          "client": 269,
+          "scroll": 269
+        }
+      }
+    },
+    {
+      "name": "admin-768-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 464,
+        "y": 68,
+        "right": 752,
+        "bottom": 178,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "admin-768-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 528,
+        "y": 68,
+        "right": 752,
+        "bottom": 182,
+        "width": 224,
+        "height": 114,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "admin-768-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 bell panel",
+      "pass": true,
+      "detail": {
+        "x": 451.6875,
+        "y": 68,
+        "right": 752,
+        "bottom": 150,
+        "width": 300.3125,
+        "height": 82,
+        "client": 298,
+        "scroll": 298
+      }
+    },
+    {
+      "name": "admin-768-16 bell Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 navigate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-16 header",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 556.890625,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 187.109375,
+          "height": 44,
+          "client": 187,
+          "scroll": 187
+        }
+      }
+    },
+    {
+      "name": "staff-768-16 document",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 556.890625,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 187.109375,
+          "height": 44,
+          "client": 187,
+          "scroll": 187
+        }
+      }
+    },
+    {
+      "name": "staff-768-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 464,
+        "y": 68,
+        "right": 752,
+        "bottom": 178,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "staff-768-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 528,
+        "y": 68,
+        "right": 752,
+        "bottom": 138,
+        "width": 224,
+        "height": 70,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "staff-768-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-16 header",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 503.015625,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 240.984375,
+          "height": 44,
+          "client": 241,
+          "scroll": 241
+        }
+      }
+    },
+    {
+      "name": "superadmin-768-16 document",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 503.015625,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 240.984375,
+          "height": 44,
+          "client": 241,
+          "scroll": 241
+        }
+      }
+    },
+    {
+      "name": "superadmin-768-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 437.1875,
+        "y": 68,
+        "right": 752,
+        "bottom": 178,
+        "width": 314.8125,
+        "height": 110,
+        "client": 313,
+        "scroll": 313
+      }
+    },
+    {
+      "name": "superadmin-768-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-16 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 528,
+        "y": 68,
+        "right": 752,
+        "bottom": 138,
+        "width": 224,
+        "height": 70,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "superadmin-768-16 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "guest-768-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-header-768-16",
+      "pass": true,
+      "detail": {
+        "client": 768,
+        "scroll": 768,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 768,
+          "bottom": 61,
+          "width": 768,
+          "height": 61,
+          "client": 768,
+          "scroll": 768
+        },
+        "actions": {
+          "x": 503.015625,
+          "y": 8,
+          "right": 744,
+          "bottom": 52,
+          "width": 240.984375,
+          "height": 44,
+          "client": 241,
+          "scroll": 241
+        }
+      }
+    },
+    {
+      "name": "PR22-links-768-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-active-768-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-16 header",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1065.21875,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 190.78125,
+          "height": 44,
+          "client": 191,
+          "scroll": 191
+        }
+      }
+    },
+    {
+      "name": "customer-1280-16 document",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1065.21875,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 190.78125,
+          "height": 44,
+          "client": 191,
+          "scroll": 191
+        }
+      }
+    },
+    {
+      "name": "customer-1280-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 968,
+        "y": 60,
+        "right": 1256,
+        "bottom": 170,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "customer-1280-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-16 header",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1038.53125,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 217.46875,
+          "height": 44,
+          "client": 217,
+          "scroll": 217
+        }
+      }
+    },
+    {
+      "name": "admin-1280-16 document",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1038.53125,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 217.46875,
+          "height": 44,
+          "client": 217,
+          "scroll": 217
+        }
+      }
+    },
+    {
+      "name": "admin-1280-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 968,
+        "y": 60,
+        "right": 1256,
+        "bottom": 170,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "admin-1280-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-16 bell panel",
+      "pass": true,
+      "detail": {
+        "x": 858.53125,
+        "y": 60,
+        "right": 1082.53125,
+        "bottom": 166,
+        "width": 224,
+        "height": 106,
+        "client": 222,
+        "scroll": 222
+      }
+    },
+    {
+      "name": "admin-1280-16 bell Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-16 navigate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-16 header",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1120.890625,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 135.109375,
+          "height": 44,
+          "client": 135,
+          "scroll": 135
+        }
+      }
+    },
+    {
+      "name": "staff-1280-16 document",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1120.890625,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 135.109375,
+          "height": 44,
+          "client": 135,
+          "scroll": 135
+        }
+      }
+    },
+    {
+      "name": "staff-1280-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 968,
+        "y": 60,
+        "right": 1256,
+        "bottom": 170,
+        "width": 288,
+        "height": 110,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "staff-1280-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-16 header",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1067.015625,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 188.984375,
+          "height": 44,
+          "client": 189,
+          "scroll": 189
+        }
+      }
+    },
+    {
+      "name": "superadmin-1280-16 document",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1067.015625,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 188.984375,
+          "height": 44,
+          "client": 189,
+          "scroll": 189
+        }
+      }
+    },
+    {
+      "name": "superadmin-1280-16 account panel",
+      "pass": true,
+      "detail": {
+        "x": 968,
+        "y": 60,
+        "right": 1256,
+        "bottom": 191,
+        "width": 288,
+        "height": 131,
+        "client": 286,
+        "scroll": 286
+      }
+    },
+    {
+      "name": "superadmin-1280-16 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-16 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-16 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-16 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-16 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "guest-1280-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-header-1280-16",
+      "pass": true,
+      "detail": {
+        "client": 1280,
+        "scroll": 1280,
+        "root": "16px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1280,
+          "bottom": 61,
+          "width": 1280,
+          "height": 61,
+          "client": 1280,
+          "scroll": 1280
+        },
+        "actions": {
+          "x": 1067.015625,
+          "y": 8,
+          "right": 1256,
+          "bottom": 52,
+          "width": 188.984375,
+          "height": 44,
+          "client": 189,
+          "scroll": 189
+        }
+      }
+    },
+    {
+      "name": "PR22-links-1280-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-active-1280-16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-32 header",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 129,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 184,
+          "height": 88,
+          "client": 184,
+          "scroll": 184
+        }
+      }
+    },
+    {
+      "name": "customer-360-32 document",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 129,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 184,
+          "height": 88,
+          "client": 184,
+          "scroll": 184
+        }
+      }
+    },
+    {
+      "name": "customer-360-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 564,
+        "width": 296,
+        "height": 308,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "customer-360-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 434,
+        "width": 296,
+        "height": 178,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "customer-360-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-360-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 header",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 33,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 280,
+          "height": 88,
+          "client": 280,
+          "scroll": 280
+        }
+      }
+    },
+    {
+      "name": "admin-360-32 document",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 33,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 280,
+          "height": 88,
+          "client": 280,
+          "scroll": 280
+        }
+      }
+    },
+    {
+      "name": "admin-360-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 516,
+        "width": 296,
+        "height": 260,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "admin-360-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 522,
+        "width": 296,
+        "height": 266,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "admin-360-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 bell panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 514,
+        "width": 296,
+        "height": 258,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "admin-360-32 bell Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 navigate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-360-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-32 header",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 129,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 184,
+          "height": 88,
+          "client": 184,
+          "scroll": 184
+        }
+      }
+    },
+    {
+      "name": "staff-360-32 document",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 129,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 184,
+          "height": 88,
+          "client": 184,
+          "scroll": 184
+        }
+      }
+    },
+    {
+      "name": "staff-360-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 516,
+        "width": 296,
+        "height": 260,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "staff-360-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 394,
+        "width": 296,
+        "height": 138,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "staff-360-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-360-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-32 header",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 129,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 184,
+          "height": 88,
+          "client": 184,
+          "scroll": 184
+        }
+      }
+    },
+    {
+      "name": "superadmin-360-32 document",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 129,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 184,
+          "height": 88,
+          "client": 184,
+          "scroll": 184
+        }
+      }
+    },
+    {
+      "name": "superadmin-360-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 564,
+        "width": 296,
+        "height": 308,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "superadmin-360-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 17,
+        "y": 256,
+        "right": 313,
+        "bottom": 434,
+        "width": 296,
+        "height": 178,
+        "client": 294,
+        "scroll": 294
+      }
+    },
+    {
+      "name": "superadmin-360-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-360-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "guest-360-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-header-360-32",
+      "pass": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 345,
+          "bottom": 241,
+          "width": 345,
+          "height": 241,
+          "client": 345,
+          "scroll": 345
+        },
+        "actions": {
+          "x": 129,
+          "y": 136,
+          "right": 313,
+          "bottom": 224,
+          "width": 184,
+          "height": 88,
+          "client": 184,
+          "scroll": 184
+        }
+      }
+    },
+    {
+      "name": "PR22-links-360-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-active-360-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-32 header",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 497,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "customer-768-32 document",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 497,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "customer-768-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 145,
+        "y": 136,
+        "right": 721,
+        "bottom": 354,
+        "width": 576,
+        "height": 218,
+        "client": 574,
+        "scroll": 574
+      }
+    },
+    {
+      "name": "customer-768-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 273,
+        "y": 136,
+        "right": 721,
+        "bottom": 274,
+        "width": 448,
+        "height": 138,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "customer-768-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-768-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 header",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 393,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 328,
+          "height": 88,
+          "client": 328,
+          "scroll": 328
+        }
+      }
+    },
+    {
+      "name": "admin-768-32 document",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 393,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 328,
+          "height": 88,
+          "client": 328,
+          "scroll": 328
+        }
+      }
+    },
+    {
+      "name": "admin-768-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 145,
+        "y": 136,
+        "right": 721,
+        "bottom": 354,
+        "width": 576,
+        "height": 218,
+        "client": 574,
+        "scroll": 574
+      }
+    },
+    {
+      "name": "admin-768-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 273,
+        "y": 136,
+        "right": 721,
+        "bottom": 362,
+        "width": 448,
+        "height": 226,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "admin-768-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 bell panel",
+      "pass": true,
+      "detail": {
+        "x": 122.390625,
+        "y": 136,
+        "right": 721,
+        "bottom": 298,
+        "width": 598.609375,
+        "height": 162,
+        "client": 597,
+        "scroll": 597
+      }
+    },
+    {
+      "name": "admin-768-32 bell Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 navigate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-768-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-32 header",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 497,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "staff-768-32 document",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 497,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "staff-768-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 145,
+        "y": 136,
+        "right": 721,
+        "bottom": 354,
+        "width": 576,
+        "height": 218,
+        "client": 574,
+        "scroll": 574
+      }
+    },
+    {
+      "name": "staff-768-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 273,
+        "y": 136,
+        "right": 721,
+        "bottom": 274,
+        "width": 448,
+        "height": 138,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "staff-768-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-768-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-32 header",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 497,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "superadmin-768-32 document",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 497,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "superadmin-768-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 93.40625,
+        "y": 136,
+        "right": 721,
+        "bottom": 354,
+        "width": 627.59375,
+        "height": 218,
+        "client": 626,
+        "scroll": 626
+      }
+    },
+    {
+      "name": "superadmin-768-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 273,
+        "y": 136,
+        "right": 721,
+        "bottom": 274,
+        "width": 448,
+        "height": 138,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "superadmin-768-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-768-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "guest-768-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-header-768-32",
+      "pass": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 753,
+          "bottom": 121,
+          "width": 753,
+          "height": 121,
+          "client": 753,
+          "scroll": 753
+        },
+        "actions": {
+          "x": 497,
+          "y": 16,
+          "right": 721,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "PR22-links-768-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-active-768-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-32 header",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 1009,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "customer-1280-32 document",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 1009,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "customer-1280-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 657,
+        "y": 136,
+        "right": 1233,
+        "bottom": 354,
+        "width": 576,
+        "height": 218,
+        "client": 574,
+        "scroll": 574
+      }
+    },
+    {
+      "name": "customer-1280-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 785,
+        "y": 136,
+        "right": 1233,
+        "bottom": 274,
+        "width": 448,
+        "height": 138,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "customer-1280-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "customer-1280-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 header",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 905,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 328,
+          "height": 88,
+          "client": 328,
+          "scroll": 328
+        }
+      }
+    },
+    {
+      "name": "admin-1280-32 document",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 905,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 328,
+          "height": 88,
+          "client": 328,
+          "scroll": 328
+        }
+      }
+    },
+    {
+      "name": "admin-1280-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 657,
+        "y": 136,
+        "right": 1233,
+        "bottom": 354,
+        "width": 576,
+        "height": 218,
+        "client": 574,
+        "scroll": 574
+      }
+    },
+    {
+      "name": "admin-1280-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 785,
+        "y": 136,
+        "right": 1233,
+        "bottom": 362,
+        "width": 448,
+        "height": 226,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "admin-1280-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 bell panel",
+      "pass": true,
+      "detail": {
+        "x": 634.390625,
+        "y": 136,
+        "right": 1233,
+        "bottom": 298,
+        "width": 598.609375,
+        "height": 162,
+        "client": 597,
+        "scroll": 597
+      }
+    },
+    {
+      "name": "admin-1280-32 bell Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 navigate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "admin-1280-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-32 header",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 1009,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "staff-1280-32 document",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 1009,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "staff-1280-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 657,
+        "y": 136,
+        "right": 1233,
+        "bottom": 354,
+        "width": 576,
+        "height": 218,
+        "client": 574,
+        "scroll": 574
+      }
+    },
+    {
+      "name": "staff-1280-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 785,
+        "y": 136,
+        "right": 1233,
+        "bottom": 274,
+        "width": 448,
+        "height": 138,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "staff-1280-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "staff-1280-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-32 header",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 1009,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "superadmin-1280-32 document",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 1009,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "superadmin-1280-32 account panel",
+      "pass": true,
+      "detail": {
+        "x": 605.40625,
+        "y": 136,
+        "right": 1233,
+        "bottom": 354,
+        "width": 627.59375,
+        "height": 218,
+        "client": 626,
+        "scroll": 626
+      }
+    },
+    {
+      "name": "superadmin-1280-32 account Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-32 menu panel",
+      "pass": true,
+      "detail": {
+        "x": 785,
+        "y": 136,
+        "right": 1233,
+        "bottom": 274,
+        "width": 448,
+        "height": 138,
+        "client": 446,
+        "scroll": 446
+      }
+    },
+    {
+      "name": "superadmin-1280-32 menu Escape",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-32 links",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-32 active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-32 footer",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "superadmin-1280-32 logout",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "guest-1280-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-header-1280-32",
+      "pass": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "root": "32px",
+        "header": {
+          "x": 0,
+          "y": 0,
+          "right": 1265,
+          "bottom": 121,
+          "width": 1265,
+          "height": 121,
+          "client": 1265,
+          "scroll": 1265
+        },
+        "actions": {
+          "x": 1009,
+          "y": 16,
+          "right": 1233,
+          "bottom": 104,
+          "width": 224,
+          "height": 88,
+          "client": 224,
+          "scroll": 224
+        }
+      }
+    },
+    {
+      "name": "PR22-links-1280-32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PR22-active-1280-32",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "matrix": [
+    {
+      "stage": "before",
+      "font": 16,
+      "role": "customer",
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 232,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 112,
+        "height": 44,
+        "client": 112,
+        "scroll": 112
+      }
+    },
+    {
+      "stage": "before",
+      "font": 16,
+      "role": "admin",
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 180,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 164,
+        "height": 44,
+        "client": 164,
+        "scroll": 164
+      }
+    },
+    {
+      "stage": "after",
+      "font": 16,
+      "role": "customer",
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 232,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 112,
+        "height": 44,
+        "client": 112,
+        "scroll": 112
+      }
+    },
+    {
+      "stage": "after",
+      "font": 16,
+      "role": "admin",
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 180,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 164,
+        "height": 44,
+        "client": 164,
+        "scroll": 164
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "customer",
+      "viewport": 360,
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 232,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 112,
+        "height": 44,
+        "client": 112,
+        "scroll": 112
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "admin",
+      "viewport": 360,
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 180,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 164,
+        "height": 44,
+        "client": 164,
+        "scroll": 164
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "staff",
+      "viewport": 360,
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 232,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 112,
+        "height": 44,
+        "client": 112,
+        "scroll": 112
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "superadmin",
+      "viewport": 360,
+      "client": 360,
+      "scroll": 360,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 360,
+        "bottom": 61,
+        "width": 360,
+        "height": 61,
+        "client": 360,
+        "scroll": 360
+      },
+      "actions": {
+        "x": 232,
+        "y": 8,
+        "right": 344,
+        "bottom": 52,
+        "width": 112,
+        "height": 44,
+        "client": 112,
+        "scroll": 112
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "customer",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 61,
+        "width": 768,
+        "height": 61,
+        "client": 768,
+        "scroll": 768
+      },
+      "actions": {
+        "x": 501.21875,
+        "y": 8,
+        "right": 744,
+        "bottom": 52,
+        "width": 242.78125,
+        "height": 44,
+        "client": 243,
+        "scroll": 243
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "admin",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 61,
+        "width": 768,
+        "height": 61,
+        "client": 768,
+        "scroll": 768
+      },
+      "actions": {
+        "x": 474.53125,
+        "y": 8,
+        "right": 744,
+        "bottom": 52,
+        "width": 269.46875,
+        "height": 44,
+        "client": 269,
+        "scroll": 269
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "staff",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 61,
+        "width": 768,
+        "height": 61,
+        "client": 768,
+        "scroll": 768
+      },
+      "actions": {
+        "x": 556.890625,
+        "y": 8,
+        "right": 744,
+        "bottom": 52,
+        "width": 187.109375,
+        "height": 44,
+        "client": 187,
+        "scroll": 187
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "superadmin",
+      "viewport": 768,
+      "client": 768,
+      "scroll": 768,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 61,
+        "width": 768,
+        "height": 61,
+        "client": 768,
+        "scroll": 768
+      },
+      "actions": {
+        "x": 503.015625,
+        "y": 8,
+        "right": 744,
+        "bottom": 52,
+        "width": 240.984375,
+        "height": 44,
+        "client": 241,
+        "scroll": 241
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "customer",
+      "viewport": 1280,
+      "client": 1280,
+      "scroll": 1280,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1280,
+        "bottom": 61,
+        "width": 1280,
+        "height": 61,
+        "client": 1280,
+        "scroll": 1280
+      },
+      "actions": {
+        "x": 1065.21875,
+        "y": 8,
+        "right": 1256,
+        "bottom": 52,
+        "width": 190.78125,
+        "height": 44,
+        "client": 191,
+        "scroll": 191
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "admin",
+      "viewport": 1280,
+      "client": 1280,
+      "scroll": 1280,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1280,
+        "bottom": 61,
+        "width": 1280,
+        "height": 61,
+        "client": 1280,
+        "scroll": 1280
+      },
+      "actions": {
+        "x": 1038.53125,
+        "y": 8,
+        "right": 1256,
+        "bottom": 52,
+        "width": 217.46875,
+        "height": 44,
+        "client": 217,
+        "scroll": 217
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "staff",
+      "viewport": 1280,
+      "client": 1280,
+      "scroll": 1280,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1280,
+        "bottom": 61,
+        "width": 1280,
+        "height": 61,
+        "client": 1280,
+        "scroll": 1280
+      },
+      "actions": {
+        "x": 1120.890625,
+        "y": 8,
+        "right": 1256,
+        "bottom": 52,
+        "width": 135.109375,
+        "height": 44,
+        "client": 135,
+        "scroll": 135
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 16,
+      "role": "superadmin",
+      "viewport": 1280,
+      "client": 1280,
+      "scroll": 1280,
+      "root": "16px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1280,
+        "bottom": 61,
+        "width": 1280,
+        "height": 61,
+        "client": 1280,
+        "scroll": 1280
+      },
+      "actions": {
+        "x": 1067.015625,
+        "y": 8,
+        "right": 1256,
+        "bottom": 52,
+        "width": 188.984375,
+        "height": 44,
+        "client": 189,
+        "scroll": 189
+      }
+    },
+    {
+      "stage": "before",
+      "font": 32,
+      "role": "customer",
+      "client": 345,
+      "scroll": 529,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 121,
+        "width": 345,
+        "height": 121,
+        "client": 345,
+        "scroll": 529
+      },
+      "actions": {
+        "x": 304.78125,
+        "y": 16,
+        "right": 528.78125,
+        "bottom": 104,
+        "width": 224,
+        "height": 88,
+        "client": 224,
+        "scroll": 224
+      }
+    },
+    {
+      "stage": "before",
+      "font": 32,
+      "role": "admin",
+      "client": 345,
+      "scroll": 633,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 121,
+        "width": 345,
+        "height": 121,
+        "client": 345,
+        "scroll": 633
+      },
+      "actions": {
+        "x": 304.78125,
+        "y": 16,
+        "right": 632.78125,
+        "bottom": 104,
+        "width": 328,
+        "height": 88,
+        "client": 328,
+        "scroll": 328
+      }
+    },
+    {
+      "stage": "after",
+      "font": 32,
+      "role": "customer",
+      "client": 345,
+      "scroll": 345,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 241,
+        "width": 345,
+        "height": 241,
+        "client": 345,
+        "scroll": 345
+      },
+      "actions": {
+        "x": 129,
+        "y": 136,
+        "right": 313,
+        "bottom": 224,
+        "width": 184,
+        "height": 88,
+        "client": 184,
+        "scroll": 184
+      }
+    },
+    {
+      "stage": "after",
+      "font": 32,
+      "role": "admin",
+      "client": 345,
+      "scroll": 345,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 241,
+        "width": 345,
+        "height": 241,
+        "client": 345,
+        "scroll": 345
+      },
+      "actions": {
+        "x": 33,
+        "y": 136,
+        "right": 313,
+        "bottom": 224,
+        "width": 280,
+        "height": 88,
+        "client": 280,
+        "scroll": 280
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "customer",
+      "viewport": 360,
+      "client": 345,
+      "scroll": 345,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 241,
+        "width": 345,
+        "height": 241,
+        "client": 345,
+        "scroll": 345
+      },
+      "actions": {
+        "x": 129,
+        "y": 136,
+        "right": 313,
+        "bottom": 224,
+        "width": 184,
+        "height": 88,
+        "client": 184,
+        "scroll": 184
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "admin",
+      "viewport": 360,
+      "client": 345,
+      "scroll": 345,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 241,
+        "width": 345,
+        "height": 241,
+        "client": 345,
+        "scroll": 345
+      },
+      "actions": {
+        "x": 33,
+        "y": 136,
+        "right": 313,
+        "bottom": 224,
+        "width": 280,
+        "height": 88,
+        "client": 280,
+        "scroll": 280
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "staff",
+      "viewport": 360,
+      "client": 345,
+      "scroll": 345,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 241,
+        "width": 345,
+        "height": 241,
+        "client": 345,
+        "scroll": 345
+      },
+      "actions": {
+        "x": 129,
+        "y": 136,
+        "right": 313,
+        "bottom": 224,
+        "width": 184,
+        "height": 88,
+        "client": 184,
+        "scroll": 184
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "superadmin",
+      "viewport": 360,
+      "client": 345,
+      "scroll": 345,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 345,
+        "bottom": 241,
+        "width": 345,
+        "height": 241,
+        "client": 345,
+        "scroll": 345
+      },
+      "actions": {
+        "x": 129,
+        "y": 136,
+        "right": 313,
+        "bottom": 224,
+        "width": 184,
+        "height": 88,
+        "client": 184,
+        "scroll": 184
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "customer",
+      "viewport": 768,
+      "client": 753,
+      "scroll": 753,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 753,
+        "bottom": 121,
+        "width": 753,
+        "height": 121,
+        "client": 753,
+        "scroll": 753
+      },
+      "actions": {
+        "x": 497,
+        "y": 16,
+        "right": 721,
+        "bottom": 104,
+        "width": 224,
+        "height": 88,
+        "client": 224,
+        "scroll": 224
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "admin",
+      "viewport": 768,
+      "client": 753,
+      "scroll": 753,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 753,
+        "bottom": 121,
+        "width": 753,
+        "height": 121,
+        "client": 753,
+        "scroll": 753
+      },
+      "actions": {
+        "x": 393,
+        "y": 16,
+        "right": 721,
+        "bottom": 104,
+        "width": 328,
+        "height": 88,
+        "client": 328,
+        "scroll": 328
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "staff",
+      "viewport": 768,
+      "client": 753,
+      "scroll": 753,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 753,
+        "bottom": 121,
+        "width": 753,
+        "height": 121,
+        "client": 753,
+        "scroll": 753
+      },
+      "actions": {
+        "x": 497,
+        "y": 16,
+        "right": 721,
+        "bottom": 104,
+        "width": 224,
+        "height": 88,
+        "client": 224,
+        "scroll": 224
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "superadmin",
+      "viewport": 768,
+      "client": 753,
+      "scroll": 753,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 753,
+        "bottom": 121,
+        "width": 753,
+        "height": 121,
+        "client": 753,
+        "scroll": 753
+      },
+      "actions": {
+        "x": 497,
+        "y": 16,
+        "right": 721,
+        "bottom": 104,
+        "width": 224,
+        "height": 88,
+        "client": 224,
+        "scroll": 224
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "customer",
+      "viewport": 1280,
+      "client": 1265,
+      "scroll": 1265,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1265,
+        "bottom": 121,
+        "width": 1265,
+        "height": 121,
+        "client": 1265,
+        "scroll": 1265
+      },
+      "actions": {
+        "x": 1009,
+        "y": 16,
+        "right": 1233,
+        "bottom": 104,
+        "width": 224,
+        "height": 88,
+        "client": 224,
+        "scroll": 224
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "admin",
+      "viewport": 1280,
+      "client": 1265,
+      "scroll": 1265,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1265,
+        "bottom": 121,
+        "width": 1265,
+        "height": 121,
+        "client": 1265,
+        "scroll": 1265
+      },
+      "actions": {
+        "x": 905,
+        "y": 16,
+        "right": 1233,
+        "bottom": 104,
+        "width": 328,
+        "height": 88,
+        "client": 328,
+        "scroll": 328
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "staff",
+      "viewport": 1280,
+      "client": 1265,
+      "scroll": 1265,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1265,
+        "bottom": 121,
+        "width": 1265,
+        "height": 121,
+        "client": 1265,
+        "scroll": 1265
+      },
+      "actions": {
+        "x": 1009,
+        "y": 16,
+        "right": 1233,
+        "bottom": 104,
+        "width": 224,
+        "height": 88,
+        "client": 224,
+        "scroll": 224
+      }
+    },
+    {
+      "stage": "after-matrix",
+      "font": 32,
+      "role": "superadmin",
+      "viewport": 1280,
+      "client": 1265,
+      "scroll": 1265,
+      "root": "32px",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "right": 1265,
+        "bottom": 121,
+        "width": 1265,
+        "height": 121,
+        "client": 1265,
+        "scroll": 1265
+      },
+      "actions": {
+        "x": 1009,
+        "y": 16,
+        "right": 1233,
+        "bottom": 104,
+        "width": 224,
+        "height": 88,
+        "client": 224,
+        "scroll": 224
+      }
+    }
+  ],
+  "tabs": [
+    {
+      "stage": "before",
+      "font": 16,
+      "tabs": [
+        {
+          "label": "Chat",
+          "width": 98.328125,
+          "height": 44,
+          "font": "16px",
+          "wrap": "anywhere",
+          "lines": 1
+        },
+        {
+          "label": "Lịch",
+          "width": 98.34375,
+          "height": 44,
+          "font": "16px",
+          "wrap": "anywhere",
+          "lines": 1
+        },
+        {
+          "label": "Booking",
+          "width": 98.328125,
+          "height": 44,
+          "font": "16px",
+          "wrap": "anywhere",
+          "lines": 1
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "font": 16,
+      "tabs": [
+        {
+          "label": "Chat",
+          "width": 98.328125,
+          "height": 44,
+          "font": "16px",
+          "wrap": "anywhere",
+          "lines": 1
+        },
+        {
+          "label": "Lịch",
+          "width": 98.34375,
+          "height": 44,
+          "font": "16px",
+          "wrap": "anywhere",
+          "lines": 1
+        },
+        {
+          "label": "Booking",
+          "width": 98.328125,
+          "height": 44,
+          "font": "16px",
+          "wrap": "anywhere",
+          "lines": 1
+        }
+      ]
+    },
+    {
+      "stage": "before",
+      "font": 32,
+      "tabs": [
+        {
+          "label": "Chat",
+          "width": 82.328125,
+          "height": 288,
+          "font": "32px",
+          "wrap": "anywhere",
+          "lines": 3
+        },
+        {
+          "label": "Lịch",
+          "width": 82.34375,
+          "height": 288,
+          "font": "32px",
+          "wrap": "anywhere",
+          "lines": 3
+        },
+        {
+          "label": "Booking",
+          "width": 82.328125,
+          "height": 288,
+          "font": "32px",
+          "wrap": "anywhere",
+          "lines": 6
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "font": 32,
+      "tabs": [
+        {
+          "label": "Chat",
+          "width": 82.328125,
+          "height": 288,
+          "font": "32px",
+          "wrap": "anywhere",
+          "lines": 3
+        },
+        {
+          "label": "Lịch",
+          "width": 82.34375,
+          "height": 288,
+          "font": "32px",
+          "wrap": "anywhere",
+          "lines": 3
+        },
+        {
+          "label": "Booking",
+          "width": 82.328125,
+          "height": 288,
+          "font": "32px",
+          "wrap": "anywhere",
+          "lines": 6
+        }
+      ]
+    }
+  ]
+}

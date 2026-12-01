@@ -1,0 +1,336 @@
+/* F11: the Superadmin screens (S1 Admin accounts, S2 settings). Spacing from the scale
+   only; mobile first, wider screens change the layout at 48rem and 80rem. */
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.page-head > div {
+  flex: 1 1 0;
+  min-width: min(100%, var(--form-max));
+}
+
+.page-head h1 {
+  margin-bottom: var(--space-2);
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand-dark);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.identity p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.identity-name {
+  font-weight: 600;
+}
+
+.identity-email {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* The accounts: cards on a phone, a table from 48rem. */
+.account-table-wrap {
+  display: none;
+}
+
+/* One column that may be narrower than its card's content: with large text a bare `grid` column
+   grows to the widest card and the whole list leaves the window. */
+.account-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-card {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.account-card dl {
+  margin: 0;
+}
+
+.account-card dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.account-card dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.account-card dd {
+  margin: 0;
+}
+
+.account-table {
+  width: 100%;
+  border: var(--border);
+  border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  text-align: left;
+}
+
+.account-table th {
+  padding: var(--space-3) var(--space-4);
+  background: var(--sand);
+  color: var(--brand-dark);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.account-table th:first-child {
+  border-top-left-radius: var(--radius);
+}
+
+.account-table th:last-child {
+  border-top-right-radius: var(--radius);
+}
+
+.account-table td {
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border);
+  vertical-align: middle;
+}
+
+/* The dialog that creates an Admin. */
+.modal {
+  width: 100%;
+  max-width: min(var(--form-max), calc(100% - var(--space-5)));
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+}
+
+/* The Tạo Admin dialog is as wide as in Figma (560 px) but never wider than the screen
+   less a margin, so it fits at 360 px. Only this dialog: the shared .modal keeps its width. */
+.admin-dialog .modal {
+  max-width: min(35rem, calc(100% - var(--space-5)));
+}
+
+.modal::backdrop {
+  background: var(--overlay);
+}
+
+/* With large text the title and Đóng do not fit on one line: Đóng goes under the title. */
+.modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.modal-head h2 {
+  min-width: 0;
+  margin-bottom: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* A button is never wider than the dialog: its label wraps instead of reaching past the edge. */
+.modal-head .button,
+.modal-actions .button {
+  max-width: 100%;
+}
+
+.modal-description {
+  color: var(--muted);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* S2: two cards, and a bar to save or drop the changes. */
+.settings-grid {
+  container: settings-page / inline-size;
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.settings-card {
+  container: settings-card / inline-size;
+  min-width: 0;
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card-label {
+  margin-bottom: var(--space-4);
+  color: var(--brand-dark);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hours-item {
+  min-inline-size: 0;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+}
+
+.hours-item legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.hours-note {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* The two time fields of a day sit one under the other, and side by side only when the
+   card is wide enough for both: a time field cannot be narrower than its own value, about
+   9 rem, and it grows with the text size. The queries read the width of the card and of the
+   page area in rem, so they follow the text size and not only the width of the window. */
+.hours-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+@container settings-card (min-width: 18.5rem) {
+  .hours-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* When the page area is hardly wider than one time field (a narrow window with large
+   text), the card and the field give up part of their padding so the value is not cut. */
+@container settings-page (max-width: 12rem) {
+  .settings-card {
+    padding: var(--space-2);
+  }
+
+  .hours-row .field input {
+    padding-inline: var(--space-2);
+  }
+}
+
+.card-note {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+/* The save bar is fixed to the bottom of the window, as wide as the window, with a line on
+   top only (as in Figma). SettingsPage measures the bar and sets --save-bar-height on <html>
+   while the bar is shown, so the page keeps that much room below the footer and a field
+   that gets focus is scrolled clear of the bar, whatever height the bar has. */
+html {
+  scroll-padding-bottom: var(--save-bar-height, 0);
+}
+
+body {
+  padding-bottom: var(--save-bar-height, 0);
+}
+
+.save-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  padding-block: var(--space-3);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  border-top: var(--border);
+  background: var(--surface);
+}
+
+.save-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.save-bar-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.save-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .account-table-wrap {
+    display: block;
+  }
+
+  .account-cards {
+    display: none;
+  }
+}
+
+@media (min-width: 80rem) {
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
