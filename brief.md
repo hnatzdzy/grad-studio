@@ -3051,3 +3051,7 @@ Cuối lượt gửi Yến **link review mới trên #22**, **SHA hồ sơ đã 
 Follow-up after the result was given in the chat:
 
 > Đăng và push
+
+### 2026-12-01 — Yến — Review PR #43 (F8 staff jobs, job detail and preview upload screens)
+
+> Tui nhắn nhầm, Hãy review PR43 của Vy, trả lời kết quả review trực tiếp, ghi brief và log trong nhánh yen/pa3-review-records
