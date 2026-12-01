@@ -156,7 +156,7 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
   - The right-hand drawer: the list stays in the popover of the shared header.
   - A title with a detail line under it: a notification has one sentence (`message`); the line under it is its time (`at`).
   - A notice for a booking request with its package and wished time, and one for a staff member's leave leading to *Tài nguyên*: the contract has no such kinds, the data has no leave and the app has no `/admin/tai-nguyen` route. A new request shows as an unanswered conversation only while its thread is `Chưa trả lời`.
-  - A link to the booking (`/admin/booking/:code`): the app has no booking detail route yet, so a notification that only names a booking (payments, previews) is text. One about a proposed time opens its conversation, also when the booking exists.
+  - A link to the booking: a notification that names only a booking (a payment, the previews, a time to change; `conversationId` is `null`) opens `/admin/booking/<code>`, the A3 detail (since 2 December 2026). One about a proposed time opens its conversation, also when the booking exists. A notification with neither stays text.
 - *Đăng ký* waits for F2 (Vy).
 - The column headings of the public footer (*Dịch vụ*, *Tài khoản*, *Liên hệ*) are 14 px uppercase labels from F1; F3 did not change them.
 
