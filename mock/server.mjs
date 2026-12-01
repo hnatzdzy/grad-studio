@@ -90,7 +90,7 @@ const publicUser = ({ id, name, role }) => ({ id, name, role });
 
 // Registration shares the same user store, login and token lookup as seeded accounts.
 function registrationFields(input) {
-  const fields = {};
+  const fields = Object.create(null);
   const text = (key) => (typeof input[key] === 'string' ? input[key].trim() : '');
   const name = text('name');
   const email = text('email');
