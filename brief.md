@@ -3568,3 +3568,9 @@ Publish the completed customer registration/sign-in work and unpublished review 
 Tool: Claude Code (Claude Sonnet 5.5)
 
 > bạn review PR #33 của Hằng giúp mình
+
+### 2026-11-30 — Vy — Review and conditionally merge PR #18
+
+> check PR#18 cuả Yến, nếu k có gì sai merge nhen
+
+Review the latest PR head, its contract, shared booking serialization, preview metadata and tests. Run the relevant tests, all mock tests, formatting/lint and both contract-check modes on fresh mocks. Submit the review on the checked SHA. Merge with a merge commit only if there are no blocking findings, no unresolved change requests and CI is green on the final head. Keep the existing main working tree untouched. Record the review separately; do not push review records without a further request.
