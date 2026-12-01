@@ -222,6 +222,7 @@
 .staff-photo-work {
   display: grid;
   gap: var(--space-3);
+  container: staff-photo-work / inline-size;
 }
 .staff-ui .staff-photo-work-link {
   display: flex;
@@ -258,6 +259,19 @@
 }
 .staff-photo-work-link:hover strong {
   text-decoration: underline;
+}
+/* Give the text its own row instead of squeezing words between icons at 200%. */
+@container staff-photo-work (max-width: 18rem) {
+  .staff-ui .staff-photo-work-link {
+    flex-wrap: wrap;
+  }
+  .staff-photo-work-copy {
+    flex-basis: 100%;
+    order: 1;
+  }
+  .staff-photo-work-link > span:last-child {
+    margin-left: auto;
+  }
 }
 .staff-link-text {
   display: inline-flex;
