@@ -1,0 +1,50 @@
+{
+  "passed": 11,
+  "total": 11,
+  "results": [
+    {
+      "name": "unfinished upcoming beats completed history",
+      "ok": true
+    },
+    {
+      "name": "nearest upcoming wins regardless of input order",
+      "ok": true
+    },
+    {
+      "name": "today stays reachable",
+      "ok": true
+    },
+    {
+      "name": "cancelled and completed bookings are not upcoming work",
+      "ok": true
+    },
+    {
+      "name": "completed future job does not hide pending historical demo work",
+      "ok": true
+    },
+    {
+      "name": "past demo opens latest unfinished day rather than an old completed shoot",
+      "ok": true
+    },
+    {
+      "name": "history fallback excludes cancelled bookings when possible",
+      "ok": true
+    },
+    {
+      "name": "cancelled-only history is still reachable",
+      "ok": true
+    },
+    {
+      "name": "undated editing defaults calendar to today",
+      "ok": true
+    },
+    {
+      "name": "empty list defaults calendar to today",
+      "ok": true
+    },
+    {
+      "name": "calendar today uses Vietnam date across the UTC boundary",
+      "ok": true
+    }
+  ]
+}

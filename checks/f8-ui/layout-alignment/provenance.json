@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-01",
+  "applicationCommit": "f8906e6",
+  "browser": {
+    "passed": 814,
+    "total": 814
+  },
+  "actions": {
+    "passed": 80,
+    "total": 80
+  },
+  "renderedHtml": 42,
+  "referenceUrl": "https://zebra-snail-31177136.figma.site/#/staff/viec-cua-toi",
+  "referenceIsNotAppVerification": true,
+  "screenshots": [
+    {
+      "file": "screenshots/f8-layout-work-360-16.png",
+      "sha256": "f64ea2f4f70bd243493265b5d3ba00c3db554e152eada19aa8322cf05a55ad50"
+    },
+    {
+      "file": "screenshots/f8-layout-photos-360-16.png",
+      "sha256": "b602df2a0bd9138d767240d4b00ff4facab165366c3c183e1b5f7b50a8dbec8e"
+    },
+    {
+      "file": "screenshots/f8-layout-work-768-16.png",
+      "sha256": "4764c9023ba8eae3449956908b8ef2ce321846daaefce89e8c9d3d47d0fdd462"
+    },
+    {
+      "file": "screenshots/f8-layout-photos-768-16.png",
+      "sha256": "725b70f7925169218a22df32e075b91d50cece7a878527ad0a69370195030d37"
+    },
+    {
+      "file": "screenshots/f8-layout-work-1280-16.png",
+      "sha256": "de631c2546a25780def18777f90629831f85b77f2768dc67cd4f18f161b1035b"
+    },
+    {
+      "file": "screenshots/f8-layout-photos-1280-16.png",
+      "sha256": "ea1323cdf30374a32003aae09ab0cdb1ece613e92b24da192f5c277d86d2e413"
+    },
+    {
+      "file": "screenshots/f8-layout-work-360-32.png",
+      "sha256": "32208fdea10721bc089b14efd24614bc74ccf4d2aa5bca61229fec28cf192096"
+    },
+    {
+      "file": "screenshots/f8-layout-photos-360-32.png",
+      "sha256": "221274fc3ea54d965890b79c21e347116221b0487d44048d62188524f1ed0254"
+    },
+    {
+      "file": "screenshots/f8-layout-work-768-32.png",
+      "sha256": "9c4d31d36df4e38e7de347d57a9ca82913cfc6f9f8780f8ed6969e7f6ea277ce"
+    },
+    {
+      "file": "screenshots/f8-layout-photos-768-32.png",
+      "sha256": "5344b95797534fbfd172ec11a9edb632724701f87a41673e8b2d1a0763ce4c87"
+    },
+    {
+      "file": "screenshots/f8-layout-work-1280-32.png",
+      "sha256": "a8025f9fafa1b3b4488d51da5fc5e8cb7dfd32afea0bc6a8fc2f49b1dd81b355"
+    },
+    {
+      "file": "screenshots/f8-layout-photos-1280-32.png",
+      "sha256": "e22b4af46b64500407917d9baf25c5b171239b42295a863bdb4df97f0db19c04"
+    }
+  ]
+}

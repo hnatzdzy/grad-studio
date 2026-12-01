@@ -152,6 +152,8 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |
 | GET | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
 | PATCH | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
+| PATCH | `/api/staff/jobs/{jobId}/editing` | staff | [staff-jobs.md](staff-jobs.md) |
+| POST | `/api/staff/jobs/{jobId}/editing/report` | staff | [staff-jobs.md](staff-jobs.md) |
 | POST | `/api/staff/jobs/{jobId}/photos` | staff | [staff-jobs.md](staff-jobs.md) |
 
 ## Resources
@@ -179,6 +181,8 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-02: add the versioned detailed-editing and completion-report endpoints approved by Vy; existing error codes and ownership rules apply.
 
 - 2026-11-29: Added the two customer booking read endpoints for F7 to the endpoint table, before mock code. Existing payment and reminder endpoints are reused.
 - 2026-11-21: port 3001 instead of 4000, the `{{token:…}}` and `…` conventions, the example order, the endpoint table, the rubric's definitions of the four mock modes; demo accounts moved to `FRONTEND.md`. No front-end code calls the API yet.

@@ -32,6 +32,8 @@ Each notification:
 
 ### Kinds
 
+Approved addition, 2 December 2026: `editingCompleted` is computed from a stored edit-job completion report in [staff-jobs.md](staff-jobs.md). It has stable ID `ntf-editing-<jobId>`, `at` equal to the actual report time, the booking code, `conversationId: null` and message `<staff> đã chỉnh xong <n> ảnh cho booking <code>.`. There is one current notification per job, with no duplicate on repeated report. Reopening detailed work clears the report and removes this current completion notice. A final link locks further editing, while cancellation keeps its existing history. No email, unread flag, realtime push or second notification store is added. Job changes without a completion report do not generate this kind; legacy seed completions have no invented report timestamp.
+
 Only events that the data of the existing contracts can show, with a time. `<name>` is the customer's display name (`customerName` of the conversation or booking), `<staff>` the display name of the staff account; amounts are written in đồng with dots, `540.000đ`; dates as `24/10/2026`.
 
 | `kind` | One per | Comes from | `at` | `bookingCode` | `conversationId` | `message` |
@@ -53,7 +55,7 @@ Rules that follow from the table:
 - `previewsUploaded` is one notification per booking, not per photo: `<n>` is the number of previews the booking has now and `at` moves forward with each new upload. Only the `shoot` assignee can upload ([staff-jobs.md](staff-jobs.md)), so `<staff>` is that person.
 - Records of cancelled bookings keep their notifications: they are part of the history the Admin may need.
 
-Not notifications in PA#3, because the existing data has no time for them or no contract says they need the Admin: a job status change of a staff member (jobs keep no change time), the customer's photo choice, `Nhận ảnh`, a new customer message in a thread that is no longer `Chưa trả lời`, and reminder e-mails.
+Not notifications in PA#3, because the existing data has no time for them or no contract says they need the Admin: an ordinary job status change without the completion report described above, the customer's photo choice, `Nhận ảnh`, a new customer message in a thread that is no longer `Chưa trả lời`, and reminder e-mails.
 
 Errors, checked in this order:
 
@@ -119,3 +121,5 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-02: Vy approved a computed `editingCompleted` notification from the staff editing report; idempotent reports retain one notification, reopening removes it. The existing GET endpoint and sorting/error conventions remain.
