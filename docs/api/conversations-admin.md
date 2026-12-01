@@ -12,6 +12,7 @@ The list returns summaries. Detail and both writes return a summary plus the cha
 | `status` | One of the four conversation states in the transition table below. |
 | `currentProposal` | `null` before the first offer. Otherwise an object with `proposalId`, `status`, `packageId`, `package`, `price`, `editedPhotos`, `extras`, `items` and, for a per-person class package, `headcount`. Package name, total price in đồng and any agreed extras are a snapshot taken when the offer is issued. The schedule is an ordered array of milestones with `label`, `resources`, `start` and `end`, as in [bookings-admin.md](bookings-admin.md). |
 | `currentProposal.status` | `pending` while the customer is considering this offer, `declined` after refusal, `accepted` after agreement. Only the customer who owns the conversation can answer the current pending offer. |
+| `currentProposal.resourceDetails` | Array of `{id, name}` for the distinct resource keys in `items[].resources[]`, in first-use order. `id` matches the key; `name` is the shared availability resource display name, or `null` for a legacy resource without a label. Same meaning as `resourceDetails` in [bookings-admin.md](bookings-admin.md). The same field is on every `proposal` message in `messages[]`. A1 shows these names and never the keys. |
 | `bookingCode` | `null` until booking creation succeeds, then the linked booking's code. It stays populated after a cancellation or completion. |
 
 Detail adds `messages[]`, oldest first in insertion order. Every entry has `messageId`, `senderId` (from the token), `sentAt` (ISO time at +07:00), `kind` and `text` (visible Vietnamese content). Each `kind` adds the following data:
@@ -94,7 +95,7 @@ Content-Type: application/json
     "start": "2026-10-24T14:00:00+07:00",
     "end": "2026-10-24T16:00:00+07:00"
   }
-] },
+], "resourceDetails": [{ "id": "staff:mai", "name": "Mai" }, { "id": "staff:tuan", "name": "Tuấn" }, { "id": "room:phong-b", "name": "Phòng B" }] },
   "messages": [ … ]
 } }
 ```
@@ -252,6 +253,8 @@ Content-Type: application/json
 For example, a customer request can contain `{"shootType":"Chân dung CV","preferredStart":"2026-10-17T09:00:00+07:00","extras":["Trang điểm"],"packageId":"pkg-chan-dung-cv","package":"Chân dung CV"}`. When undecided, send `"packageId":null,"package":null`. Thảo explicitly confirms the count on the proposal even when the request included one.
 
 ## Changes
+
+- 2026-12-02: Added `resourceDetails` (`[{id, name}]`) to `currentProposal` and to each `proposal` message in the Admin detail and list responses, so A1 never shows resource keys such as `staff:mai`. Additive; the customer contract in conversations-customer.md is unchanged.
 
 - 2026-11-29: Added the server-owned makeupRequired snapshot and schedule validation for optional makeup under PO 32; existing seeded proposals require makeup.
 
