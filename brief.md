@@ -3590,3 +3590,11 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record t
 > Build scratch và preview riêng strictPort, không đụng process khác. Kiểm trực tiếp/reload các route F7 mới, đăng nhập khách không next vào /lich-chup và có next quay lại đúng trang/query; /khach-hang không vòng lặp, sai role vẫn chặn. Menu/footer/active link/focus/Esc ở 360/768/1280, font thường và Chrome defaultFontSize32 có thanh cuộn thật; smoke trang chủ animation giữ hết lỗi tràn đã sửa. Kiểm một luồng thanh toán 70% thực qua UI cổng F7: booking đủ điều kiện nhưng chưa lưu lựa chọn bị chặn, lưu qua gallery rồi thanh toán, kết quả và quay về booking/gallery đúng, lựa chọn khóa sau trả thành công; một ca cổng báo thất bại cho phép thử lại đúng main. Phân biệt thao tác UI thật với API fixture; không ghi đạt xuyên suốt nếu chỉ dựng trạng thái bằng API. Không sửa seed để làm demo qua. Chạy npm run check, npm test, diff-check và contract-check thường/strict trên mock riêng mới vì lần này tích hợp F7/payment; ghi đúng mọi FAIL, không yếu hóa checker hoặc nhận strict xanh nếu còn lỗi ví dụ ảnh nhị phân.
 >
 > Ghi AI-LOG đúng công việc/tool/model, quyền Git, nguồn merge, conflict và kết quả mới. Cập nhật FRONTEND/assets README nếu ghi đích /chat hoặc “chưa có F7” đã hết hạn; giữ lịch sử kiểm cũ. Chuẩn bị bản mô tả PR ngoài repo theo diff cuối so với main (điều hướng đồng bộ F7, nhãn Trang chủ, sửa tràn), không tiếp tục quảng bá đăng nhập vào chat. Chuẩn bị ghi chú cho Vy/Yến để tôi tự gửi, không gửi thay. Báo merge SHA, diff còn lại, URL preview và kết quả; entry tích hợp có thể nằm trong merge commit, sửa riêng phát sinh cần giữ thành diff review và nêu lệnh commit. Chưa push, mở PR hoặc đóng Issue #24; không tự nhận F9 hoàn tất chỉ vì F7 đã vào main.
+
+### 2026-12-02 · Vy · Publish the completed authentication work
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
+
+The same authorization was first recorded in a749c22 before this integration. Reproduced here for the publication branch. Publish and request review; do not treat the self-merge question as approval to merge.

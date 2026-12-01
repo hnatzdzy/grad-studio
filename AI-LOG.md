@@ -2801,6 +2801,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** The first navigation run hung on the 32 px pass with its output held by a pipe; the stuck headless Chrome of that run was stopped, each CDP call got a 20 s limit and the runs wrote to files. A desktop Tab check began inside the page; it now starts on the logo. The first payment run reported 24/27: two link checks returned a DOM node instead of a boolean, and one expected the *unsaved* reason while the screen correctly shows the server's reason first; the script was corrected and the whole flow rerun on a new mock (first run's three failures are recorded here, not hidden).
 - **Not checked yet:** Hằng's own review of the preview; W3C/Nu on the merged pages; mock modes `slow`, `error`, `empty` on F7 screens (main's F7 entry covers them); a real phone. F9 is not declared complete by this integration; issue #24 stays open.
 
+### 2026-12-02 — Vy — Publish authentication after integrating the latest main
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+- **Request:** Vy asked to push completed local work before submission. The verbatim request was first committed before integration in `a749c22` on `vy/publish-local-records`, and is reproduced in this branch's brief below. The self-merge question did not authorize a review-rule exception.
+- **Changed:** Merge `d0c4a0b` brings main `4b171cd` (PR #44) into `vy/auth-ui` without rebasing, amending or editing feature logic. New main code is limited to the reviewed home-label/wrapping changes. Registration/login mock, contracts, context, auth screens/helpers and tokens are byte-identical to their pre-merge versions. Both parents' brief/log additions are retained without newly duplicated entry headings. No dependencies or original checkout files changed. This publication record is the last task commit on this branch.
+- **Rejected:** None recorded for publication.
+- **Went wrong → caught by → told it:** No implementation errors recorded during this integration.
+- **Checks:** `npm run check` passes before the merge/record commits; full `npm test` after integration 159/159; production build passes. The earlier 148/148 browser run, 25 rendered HTML documents and contract normal 148/148/strict 147/148 remain historical implementation evidence and were not rerun for this documentation/F1 integration; auth/API files are unchanged. The known strict binary-preview failure is not concealed.
+- **Publication / limits:** Normal push and a PR for Kim Yến follow this entry; final-head CI and actual publication status are recorded in that PR. No merge, invented approval, human acceptance or new browser check is claimed. Existing preview on port 5177 remains running.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
