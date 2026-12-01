@@ -3542,3 +3542,12 @@ với có tab Ảnh nữa, vì sao bên mình làm k có tab ảnh
 
 Inputs: the two screenshots attached to this request (Figma N1 and the current application), the local Figma Make staff sources and existing staff/gallery contracts. Implementation interpretation, not additional verbatim user text: keep PR #43, match N1's greeting/summary and right-aligned day/week switch, compact week strip/timeline/photo-work cards and staff content width; add staff-only Photos navigation leading to the caller's assigned photo work and its existing N2/N3 routes. Tell Yến/Hằng before editing shared Layout/header files. Keep API ownership/permissions, the reviewed date-selection policy, actual data and accessible enlarged-text behavior; do not invent the prototype's deadlines, other staff's appointments or editing percentages. Keep the running manual mock/data, brief first, implementation in separate commits, AI-LOG last, push and ask Yến to re-review; no merge.
 
+
+### 2026-12-01 · Vy · Align preview upload with Figma and show photos in the Photos tab
+tool: OpenAI Codex (GPT-6.1-sol).
+
+ủa sao nhấn tab Ảnh k hiện gì hết, bạn k có dữ liệu khi nhấn tab Ảnh à
+hình 1 là giao diện hiện có, hình 2 là giao diện figma, có một số chỗ bố cục, thông tin đang bị khác, bạn chỉnh sửa giúp mình. Nếu việc bạn cố ý khác liên quan đến rubic chấm thì báo lại mình nhé.
+
+Inputs: the two attached application/Figma N3 screenshots. Continue PR #43. Inspect Photos navigation and display real assigned preview data, align N3 title/metadata, upload area, compact gallery and summary. Preserve the contract's real upload permissions, 2 MiB limit and immediate visibility after success. Explain unsupported prototype actions and distinguish contract choices from rubric requirements. Keep the running manual mock/data. Brief first, separate implementation commits, checks, AI-LOG last, same PR and Yến review, no merge.
+
