@@ -27,9 +27,14 @@ export default function ReceivePhotosPage() {
       receive={gallery.receive}
       onReceive={gallery.onReceive}
       chooseLink={
-        <Link to={`/chon-anh/${code}`} className="cu-button">
-          Chọn ảnh cần chỉnh
-        </Link>
+        <>
+          <Link to={`/chon-anh/${code}`} className="cu-button">
+            Chọn ảnh cần chỉnh
+          </Link>
+          <Link to={`/lich-chup/${code}`} className="cu-button cu-button-outline">
+            Xem chi tiết booking
+          </Link>
+        </>
       }
     />
   );

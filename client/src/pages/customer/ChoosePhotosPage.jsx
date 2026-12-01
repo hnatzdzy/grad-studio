@@ -5,6 +5,7 @@ import ChoosePhotosView from '../../components/customer/gallery/ChoosePhotosView
 import { galleryScope } from '../../components/customer/gallery/sessionScope.js';
 import { useGallery } from '../../components/customer/gallery/useGallery.js';
 import { usePreviewImages } from '../../components/customer/gallery/usePreviewImages.js';
+import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
 import BookingCodeNotFound from './BookingCodeNotFound.jsx';
 
 // K11, F9: /chon-anh/:code. Reads GET /api/bookings/{code}/gallery, keeps the draft next
@@ -12,10 +13,8 @@ import BookingCodeNotFound from './BookingCodeNotFound.jsx';
 // with the Bearer header when its frame comes near the screen (usePreviewImages). A code
 // the contract refuses sends no request.
 //
-// Thanh toán 70%: the contract's flow is POST /api/payments with type remaining, then the
-// redirectUrl /thanh-toan-thu/<payment id> of Vy's test gateway (F7). That route is not in
-// this app yet, so no payment is created and the button explains why (onPayRemaining is
-// not passed). The button still follows canPayRemaining and payRemainingNotice.
+// F7 handles payment creation/redirect; the existing view still requires the API's
+// canPayRemaining and a saved draft before it enables the callback.
 export default function ChoosePhotosPage() {
   const { code = '' } = useParams();
   const { user } = useAuth();
@@ -23,6 +22,7 @@ export default function ChoosePhotosPage() {
   const scope = galleryScope(user, code);
   const gallery = useGallery(valid ? code : null, scope);
   const photos = usePreviewImages(scope);
+  const payment = usePaymentStart(valid ? code : null);
 
   if (!valid) return <BookingCodeNotFound code={code} />;
 
@@ -36,14 +36,21 @@ export default function ChoosePhotosPage() {
       onDraftChange={gallery.setDraft}
       save={gallery.save}
       onSave={gallery.onSave}
+      pay={payment}
+      onPayRemaining={() => payment.start('remaining')}
       notice={gallery.notice}
       images={photos.images}
       onNeedPhoto={photos.need}
       onRetryPhoto={photos.retry}
       progressLink={
-        <Link to={`/nhan-anh/${code}`} className="cu-button cu-button-outline cu-button-block">
-          Xem tiến độ nhận ảnh
-        </Link>
+        <>
+          <Link to={`/nhan-anh/${code}`} className="cu-button cu-button-outline cu-button-block">
+            Xem tiến độ nhận ảnh
+          </Link>
+          <Link to={`/lich-chup/${code}`} className="cu-button cu-button-outline cu-button-block">
+            Xem chi tiết booking
+          </Link>
+        </>
       }
     />
   );
