@@ -34,6 +34,8 @@ export default function ChoosePhotosPage() {
       gallery={gallery.gallery}
       draft={gallery.draft}
       onDraftChange={gallery.setDraft}
+      draftNotes={gallery.draftNotes}
+      onNoteChange={gallery.setNote}
       save={gallery.save}
       onSave={gallery.onSave}
       pay={payment}

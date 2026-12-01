@@ -1,0 +1,1658 @@
+{
+  "passed": 80,
+  "total": 80,
+  "failed": [],
+  "results": [
+    {
+      "name": "Admin creates real GS1024",
+      "ok": true
+    },
+    {
+      "name": "real deposit confirms GS1024",
+      "ok": true
+    },
+    {
+      "name": "new CV booking request",
+      "ok": true
+    },
+    {
+      "name": "CV proposal has no makeup",
+      "ok": true,
+      "detail": {
+        "conversation": {
+          "conversationId": "conv-linh-pending",
+          "customerId": "u-linh",
+          "customerName": "Nguyễn Thùy Linh",
+          "status": "Đang tư vấn",
+          "bookingCode": null,
+          "currentProposal": {
+            "proposalId": "prop-4aef409e-a31f-49bc-8ade-5264e73bb1aa",
+            "status": "pending",
+            "packageId": "pkg-chan-dung-cv",
+            "package": "Gói Chân dung CV",
+            "price": 690000,
+            "editedPhotos": 10,
+            "makeupRequired": false,
+            "extras": [],
+            "items": [
+              {
+                "label": "Chụp ảnh",
+                "resources": ["staff:tuan", "room:phong-b"],
+                "start": "2026-10-24T09:00:00+07:00",
+                "end": "2026-10-24T10:00:00+07:00"
+              }
+            ]
+          },
+          "messages": [
+            {
+              "messageId": "msg-linh-pending-1",
+              "senderId": "u-linh",
+              "sentAt": "2026-10-18T09:00:00+07:00",
+              "kind": "bookingRequest",
+              "text": "Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 24/10.",
+              "request": {
+                "shootType": "Tốt nghiệp cá nhân",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": ["Trang điểm"],
+                "package": "Gói Tốt nghiệp Premium",
+                "packageId": "pkg-tot-nghiep-premium"
+              }
+            },
+            {
+              "messageId": "msg-linh-pending-2",
+              "senderId": "u-thao",
+              "sentAt": "2026-10-18T09:01:00+07:00",
+              "kind": "proposal",
+              "text": "Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B.",
+              "proposalId": "prop-linh-pending",
+              "package": "Gói Tốt nghiệp Premium",
+              "packageId": "pkg-tot-nghiep-premium",
+              "price": 1800000,
+              "editedPhotos": 30,
+              "extras": ["Trang điểm"],
+              "items": [
+                {
+                  "label": "Trang điểm",
+                  "resources": ["staff:mai"],
+                  "start": "2026-10-24T13:00:00+07:00",
+                  "end": "2026-10-24T14:00:00+07:00"
+                },
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T14:00:00+07:00",
+                  "end": "2026-10-24T16:00:00+07:00"
+                }
+              ],
+              "makeupRequired": true
+            },
+            {
+              "messageId": "msg-2416417a-88bc-4c37-91d6-d414b2052216",
+              "senderId": "u-linh",
+              "sentAt": "2026-12-01T15:46:52+07:00",
+              "kind": "bookingRequest",
+              "text": "Kiểm booking không trang điểm.",
+              "request": {
+                "packageId": "pkg-chan-dung-cv",
+                "package": "Gói Chân dung CV",
+                "shootType": "Chân dung CV",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": []
+              }
+            },
+            {
+              "messageId": "msg-ba614faa-a1ca-4855-9b09-b488086a4f94",
+              "senderId": "u-thao",
+              "sentAt": "2026-12-01T15:46:52+07:00",
+              "kind": "proposal",
+              "proposalId": "prop-4aef409e-a31f-49bc-8ade-5264e73bb1aa",
+              "packageId": "pkg-chan-dung-cv",
+              "package": "Gói Chân dung CV",
+              "editedPhotos": 10,
+              "makeupRequired": false,
+              "price": 690000,
+              "extras": [],
+              "items": [
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T09:00:00+07:00",
+                  "end": "2026-10-24T10:00:00+07:00"
+                }
+              ],
+              "text": "Studio đề xuất Gói Chân dung CV ngày 24/10/2026, bắt đầu lúc 09:00."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "CV booking snapshot false",
+      "ok": true
+    },
+    {
+      "name": "Mai sees no fake makeup for CV",
+      "ok": true
+    },
+    {
+      "name": "Tuấn has exactly CV shoot/edit",
+      "ok": true
+    },
+    {
+      "name": "Mai list links an actual assigned job",
+      "ok": true
+    },
+    {
+      "name": "list opens detail without typing URL",
+      "ok": true
+    },
+    {
+      "name": "empty status rejected beside combobox",
+      "ok": true
+    },
+    {
+      "name": "invalid status sends no PATCH",
+      "ok": true
+    },
+    {
+      "name": "status in flight locks controls",
+      "ok": true
+    },
+    {
+      "name": "double status click sends one PATCH",
+      "ok": true
+    },
+    {
+      "name": "Mai completion read from API",
+      "ok": true
+    },
+    {
+      "name": "shoot detail opens upload without URL",
+      "ok": true
+    },
+    {
+      "name": "missing file labelled validation",
+      "ok": true
+    },
+    {
+      "name": "empty file submit sends nothing",
+      "ok": true
+    },
+    {
+      "name": "browser rejects empty.jpg",
+      "ok": true
+    },
+    {
+      "name": "invalid file no POST empty.jpg",
+      "ok": true
+    },
+    {
+      "name": "browser rejects fake.jpg",
+      "ok": true
+    },
+    {
+      "name": "invalid file no POST fake.jpg",
+      "ok": true
+    },
+    {
+      "name": "browser rejects too-big.jpg",
+      "ok": true
+    },
+    {
+      "name": "invalid file no POST too-big.jpg",
+      "ok": true
+    },
+    {
+      "name": "upload disables file and submit",
+      "ok": true
+    },
+    {
+      "name": "double upload sends one multipart POST",
+      "ok": true
+    },
+    {
+      "name": "UI reloads uploaded photo list",
+      "ok": true
+    },
+    {
+      "name": "real upload bytes unchanged",
+      "ok": true
+    },
+    {
+      "name": "private uploaded image decodes",
+      "ok": true
+    },
+    {
+      "name": "PNG accepted by bytes despite jpg name",
+      "ok": true
+    },
+    {
+      "name": "PNG POST once",
+      "ok": true
+    },
+    {
+      "name": "exact 2 MiB accepted",
+      "ok": true
+    },
+    {
+      "name": "live remaining blocks shoot rollback",
+      "ok": true
+    },
+    {
+      "name": "pending remaining still allows upload",
+      "ok": true
+    },
+    {
+      "name": "409 API lock message visible with refreshed permissions",
+      "ok": true
+    },
+    {
+      "name": "failed upload adds no photo",
+      "ok": true
+    },
+    {
+      "name": "file retained after API error",
+      "ok": true
+    },
+    {
+      "name": "paid remaining locks shoot",
+      "ok": true
+    },
+    {
+      "name": "editor sees actual saved selection",
+      "ok": true
+    },
+    {
+      "name": "editor completion from API",
+      "ok": true
+    },
+    {
+      "name": "staff completion does not complete booking",
+      "ok": true
+    },
+    {
+      "name": "final link locks edit status",
+      "ok": true
+    },
+    {
+      "name": "cancelled CV job remains readable and locked",
+      "ok": true
+    },
+    {
+      "name": "cancelled booking upload disabled",
+      "ok": true
+    },
+    {
+      "name": "long filename 360/200% no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "← Chi tiết công việc",
+            "h": 96
+          },
+          {
+            "text": "",
+            "h": 122
+          },
+          {
+            "text": "Đăng ảnh",
+            "h": 130
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "long filename 360/200% content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "long filename 360/200% targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ]
+    },
+    {
+      "name": "long filename 360/200% one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "long filename 360/200% field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "long filename 360/200% AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "long filename 360/200% AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "oversize field error 360/200% no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "← Chi tiết công việc",
+            "h": 96
+          },
+          {
+            "text": "",
+            "h": 122
+          },
+          {
+            "text": "Đăng ảnh",
+            "h": 130
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "oversize field error 360/200% content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "oversize field error 360/200% targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ]
+    },
+    {
+      "name": "oversize field error 360/200% one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "oversize field error 360/200% field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "oversize field error 360/200% AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "oversize field error 360/200% AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "oversize error tied to file input",
+      "ok": true
+    },
+    {
+      "name": "list visible text contrast >=4.5:1",
+      "ok": true,
+      "detail": [
+        {
+          "text": "Chào Mai",
+          "ratio": 14.627735186639228
+        },
+        {
+          "text": "Ngày 24/10/2026: 0 buổi chụp và 0 việc ảnh đư",
+          "ratio": 5.651419216023383
+        },
+        {
+          "text": "‹",
+          "ratio": 7.334290288996309
+        },
+        {
+          "text": "›",
+          "ratio": 7.334290288996309
+        },
+        {
+          "text": "Ngày",
+          "ratio": 6.297502256419091
+        },
+        {
+          "text": "Tuần",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "T2",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "19",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "T3",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "20",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "T4",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "21",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "T5",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "22",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "T6",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "23",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "T7",
+          "ratio": 6.297502256419091
+        },
+        {
+          "text": "24",
+          "ratio": 6.297502256419091
+        },
+        {
+          "text": "CN",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "25",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Thứ Bảy, 24 tháng 10, 2026",
+          "ratio": 6.916848133018293
+        },
+        {
+          "text": "13:00–14:00",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Trang điểm",
+          "ratio": 6.14056592932634
+        },
+        {
+          "text": "Hoàn thành",
+          "ratio": 6.575916004219737
+        },
+        {
+          "text": "Trang điểm Nguyễn Thùy Linh (GS-1024)",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Gói Tốt nghiệp Premium",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Mở công việc →",
+          "ratio": 7.334290288996309
+        },
+        {
+          "text": "Việc ảnh",
+          "ratio": 6.916848133018293
+        },
+        {
+          "text": "Bạn không có việc chụp hoặc chỉnh ảnh được gi",
+          "ratio": 5.651419216023383
+        }
+      ]
+    },
+    {
+      "name": "list actual Tab focus rings",
+      "ok": true,
+      "detail": [
+        {
+          "label": "‹",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "›",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Ngày",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Tuần",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T219",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T320",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T421",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T522",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T623",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T724",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "CN25",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "13:00–14:00Trang điểmHoàn thànhTrang điể",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "‹",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "›",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Ngày",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Tuần",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T219",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T320",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T421",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T522",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T623",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "T724",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "CN25",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "13:00–14:00Trang điểmHoàn thànhTrang điể",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "‹",
+          "style": "solid",
+          "width": 3
+        }
+      ]
+    },
+    {
+      "name": "detail visible text contrast >=4.5:1",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "ratio": 6.916848133018293
+        },
+        {
+          "text": "Chi tiết công việc",
+          "ratio": 14.627735186639228
+        },
+        {
+          "text": "Lịch, yêu cầu và thao tác dành cho việc bạn đ",
+          "ratio": 5.651419216023383
+        },
+        {
+          "text": "Chụp ảnh GS-1024",
+          "ratio": 14.627735186639228
+        },
+        {
+          "text": "Hoàn thành",
+          "ratio": 6.575916004219737
+        },
+        {
+          "text": "Chưa bắt đầu",
+          "ratio": 5.651419216023383
+        },
+        {
+          "text": "Đang làm",
+          "ratio": 5.651419216023383
+        },
+        {
+          "text": "Hoàn thành, hiện tại",
+          "ratio": 6.14056592932634
+        },
+        {
+          "text": "Việc của bạn",
+          "ratio": 7.334290288996309
+        },
+        {
+          "text": "Booking",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "GS-1024",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Loại việc",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Chụp ảnh",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Ngày",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Thứ Bảy, 24 tháng 10, 2026",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Giờ",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "14:00–16:00",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Phòng",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Phòng B",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Booking hiện tại",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Đã đặt lịch",
+          "ratio": 6.14056592932634
+        },
+        {
+          "text": "Khách và yêu cầu",
+          "ratio": 7.334290288996309
+        },
+        {
+          "text": "Nguyễn Thùy Linh",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Tốt nghiệp cá nhân",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Gói Tốt nghiệp Premium",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Dịch vụ thêm: Trang điểm",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Cập nhật trạng thái",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Khách đã trả đủ 70%, việc này đã khóa.",
+          "ratio": 6.14056592932634
+        },
+        {
+          "text": "Trạng thái mới",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "ratio": 7.334290288996309
+        }
+      ]
+    },
+    {
+      "name": "detail actual Tab focus rings",
+      "ok": true,
+      "detail": [
+        {
+          "label": "Ảnh xem trước →",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Việc của tôi",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Ảnh xem trước →",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Việc của tôi",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Ảnh xem trước →",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Việc của tôi",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Ảnh xem trước →",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Việc của tôi",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Ảnh xem trước →",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Việc của tôi",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Ảnh xem trước →",
+          "style": "solid",
+          "width": 3
+        }
+      ]
+    },
+    {
+      "name": "upload visible text contrast >=4.5:1",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "ratio": 6.916848133018293
+        },
+        {
+          "text": "Đăng ảnh xem trước",
+          "ratio": 14.627735186639228
+        },
+        {
+          "text": "Ảnh được lưu vào booking để khách chọn ảnh cầ",
+          "ratio": 5.651419216023383
+        },
+        {
+          "text": "GS-1020",
+          "ratio": 14.627735186639228
+        },
+        {
+          "text": "Hoàn thành",
+          "ratio": 6.575916004219737
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "ratio": 6.916848133018293
+        },
+        {
+          "text": "Chọn ảnh",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Mỗi lần đăng một ảnh thật từ máy của bạn. Ảnh",
+          "ratio": 6.14056592932634
+        },
+        {
+          "text": "Ảnh xem trước",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "JPEG hoặc PNG, tối đa 2 MiB (2.097.152 byte).",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Đăng ảnh",
+          "ratio": 6.297502256419091
+        },
+        {
+          "text": "Ảnh đã đăng (12)",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "1. ph-GS-1020-001",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "2. ph-GS-1020-002",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "3. ph-GS-1020-003",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "4. ph-GS-1020-004",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "5. ph-GS-1020-005",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "6. ph-GS-1020-006",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "7. ph-GS-1020-007",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "8. ph-GS-1020-008",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "9. ph-GS-1020-009",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "10. ph-GS-1020-010",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "11. ph-GS-1020-011",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "12. ph-GS-1020-012",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Booking của ảnh",
+          "ratio": 7.334290288996309
+        },
+        {
+          "text": "Nguyễn Thùy Linh",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Chân dung CV",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Booking",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "GS-1020",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Loại việc",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Chụp ảnh",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Ngày",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Thứ Bảy, 17 tháng 10, 2026",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Giờ",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "09:00–10:00",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Phòng",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Phòng B",
+          "ratio": 15.510540938038831
+        },
+        {
+          "text": "Booking hiện tại",
+          "ratio": 5.992490839471465
+        },
+        {
+          "text": "Đã đặt lịch",
+          "ratio": 6.14056592932634
+        },
+        {
+          "text": "Ảnh xem trước chỉ dành cho khách sở hữu booki",
+          "ratio": 5.992490839471465
+        }
+      ]
+    },
+    {
+      "name": "upload actual Tab focus rings",
+      "ok": true,
+      "detail": [
+        {
+          "label": "← Chi tiết công việc",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "staff-upload-photo",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Đăng ảnh",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Việc của tôi",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Chi tiết công việc",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "staff-upload-photo",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Đăng ảnh",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 1",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 2",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 3",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 4",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 5",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 6",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 7",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 8",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 9",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 10",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Việc của tôi",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "← Chi tiết công việc",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "staff-upload-photo",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Đăng ảnh",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 1",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 2",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 3",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 4",
+          "style": "solid",
+          "width": 3
+        },
+        {
+          "label": "Mở ảnh 5",
+          "style": "solid",
+          "width": 3
+        }
+      ]
+    },
+    {
+      "name": "long filename 360/200% final no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "← Chi tiết công việc",
+            "h": 96
+          },
+          {
+            "text": "",
+            "h": 122
+          },
+          {
+            "text": "Đăng ảnh",
+            "h": 130
+          },
+          {
+            "text": "Mở ảnh 6",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 7",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 9",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 10",
+            "h": 144
+          },
+          {
+            "text": "Mở ảnh 11",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 12",
+            "h": 144
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "long filename 360/200% final content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "long filename 360/200% final targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        },
+        {
+          "text": "Mở ảnh 6",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 7",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 9",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 10",
+          "h": 144
+        },
+        {
+          "text": "Mở ảnh 11",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 12",
+          "h": 144
+        }
+      ]
+    },
+    {
+      "name": "long filename 360/200% final one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "long filename 360/200% final field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "long filename 360/200% final AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "long filename 360/200% final AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "file error 360/200% final no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "← Chi tiết công việc",
+            "h": 96
+          },
+          {
+            "text": "",
+            "h": 122
+          },
+          {
+            "text": "Đăng ảnh",
+            "h": 130
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 5",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 6",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 7",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 8",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 9",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 10",
+            "h": 144
+          },
+          {
+            "text": "Mở ảnh 11",
+            "h": 96
+          },
+          {
+            "text": "Mở ảnh 12",
+            "h": 144
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "file error 360/200% final content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "file error 360/200% final targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 5",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 6",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 7",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 8",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 9",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 10",
+          "h": 144
+        },
+        {
+          "text": "Mở ảnh 11",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 12",
+          "h": 144
+        }
+      ]
+    },
+    {
+      "name": "file error 360/200% final one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "file error 360/200% final field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "file error 360/200% final AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "file error 360/200% final AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "late upload does not write success into another page",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measurements": [
+    {
+      "label": "long filename 360/200%",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "oversize field error 360/200%",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "long filename 360/200% final",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        },
+        {
+          "text": "Mở ảnh 6",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 7",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 9",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 10",
+          "h": 144
+        },
+        {
+          "text": "Mở ảnh 11",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 12",
+          "h": 144
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "file error 360/200% final",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 5",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 6",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 7",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 8",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 9",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 10",
+          "h": 144
+        },
+        {
+          "text": "Mở ảnh 11",
+          "h": 96
+        },
+        {
+          "text": "Mở ảnh 12",
+          "h": 144
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "cvCode": "GS-1025"
+}

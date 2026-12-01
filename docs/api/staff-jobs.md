@@ -274,7 +274,7 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-shoot", "bookingCode": "GS-1024", "type": "shoot", "status": "Chưa bắt đầu", "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "Nguyễn Thùy Linh", "shootType": "Tốt nghiệp cá nhân", "package": "Gói Tốt nghiệp Premium", "extras": ["Trang điểm"], "readOnly": false, "notice": null, "allowedStatuses": ["Đang làm", "Hoàn thành"], "previews": { "canUpload": true, "notice": null, "photos": [] }, "selection": null, "selectedPhotos": null } }
+{ "job": { "jobId": "job-GS-1024-shoot", "bookingCode": "GS-1024", "type": "shoot", "status": "Chưa bắt đầu", "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "Nguyễn Thùy Linh", "shootType": "Tốt nghiệp cá nhân", "package": "Gói Tốt nghiệp Premium", "extras": ["Trang điểm"], "readOnly": false, "notice": null, "allowedStatuses": ["Đang làm", "Hoàn thành"], "previews": { "canUpload": true, "notice": null, "photos": [] }, "selection": null, "selectedPhotos": null, "editing": null } }
 ```
 
 Mai's make-up job is not Tuấn's:
@@ -670,12 +670,138 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "job": { "jobId": "job-GS-1020-edit", "bookingCode": "GS-1020", "type": "edit", "status": "Chưa bắt đầu", "start": null, "end": null, "rooms": [], "bookingStatus": "Đã đặt lịch", "readOnly": false, "notice": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.", "allowedStatuses": [], "previews": null,
-  "selection": { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "savedAt": "…", "locked": false },
+  "selection": { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "savedAt": "…", "locked": false, "notes": { "ph-GS-1020-012": "Làm mịn da nhẹ, giữ tông tự nhiên." } },
   "selectedPhotos": [
     { "photoId": "ph-GS-1020-012", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-012", "alt": "…", "uploadedAt": "…" },
     { "photoId": "ph-GS-1020-004", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-004", "alt": "…", "uploadedAt": "…" },
     { "photoId": "ph-GS-1020-007", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-007", "alt": "…", "uploadedAt": "…" }
   ], … } }
+```
+
+## Detailed photo editing (approved by Vy, 2 December 2026)
+
+These additions implement the approved Figma editing workspace. The shared customer's saved selection remains authoritative. Vy's 2 December correction adds customer-entered notes through the existing gallery selection API; staff only read them.
+
+An edit job detail adds `editing`; other job types answer `editing: null`:
+
+| Field of `editing` | Type and meaning |
+| --- | --- |
+| `version` | Positive integer, changes when the saved selection or editing data changes. Send the displayed version with mutations. |
+| `photos` | Saved-order list of `{ photoId, status, note }` for current selected IDs only. `status` is `Chưa chỉnh`, `Đang chỉnh` or `Đã xong`; `note` is the customer's saved editing request from `selection.notes`, a read-only string or empty when absent. Staff cannot create/change it. Photo bytes still use `selectedPhotos` and the existing protected preview endpoint. |
+| `counts` | `{ total, pending, inProgress, done }`, derived from the current selected photos. No package-sized placeholder photos. |
+| `dueDate` | Optional internal date entered by the assigned editor, `YYYY-MM-DD` or `null`. Initially `null`; overdue dates warn without locking work. Historical dates are allowed. |
+| `reportedAt`, `reportedBy` | Server time in ISO 8601 `+07:00` and staff user ID, or `null`. Legacy completed seed jobs have completed photo states, without an invented report time. |
+| `canUpdate`, `updateNotice` | Boolean and Vietnamese reason or `null`. Updating requires the owning edit assignee, booked status, a saved selection and paid 70%, with no final link. A cancelled/completed booking or final link locks mutations. |
+| `canReport`, `reportNotice` | Report is available when updating is allowed, at least one selected photo exists and every selected photo is `Đã xong`; reason or `null`. |
+| `photoLimit`, `shootStart` | Booking's edited-photo snapshot (integer or `null`) and the shoot job's start (ISO string or `null`), read from the shared booking. Neither is an editable deadline or the number of previews staff may upload. |
+
+Selection changes reconcile by ID. Retained photos retain their detail, newly selected photos start `Chưa chỉnh`, removed photos are excluded from progress. A changed selection invalidates its previous completion report and increments the version. Before the selection is locked by payment, the editor can read it but cannot mutate editing data. Empty mock mode clears photo lists while preserving scalar metadata and counts computed from real data, matching the existing response-only empty-mode convention.
+
+Successful detailed mutations and actual PO26 job transitions also synchronize the shared booking's existing `progress.editing` counts to `{ done, total }` from these selected photos. Admin reads the same counts, including after reopening; reading an untouched legacy job alone does not replace its existing historical count snapshot.
+
+### PATCH /api/staff/jobs/{jobId}/editing
+
+Role: assigned `staff`, edit job only. JSON body has exactly `version` and at least one of `changes` or `dueDate`. `changes` is a nonempty array of distinct `{ photoId, status }`. Only current selected photo IDs are accepted. `note` is not writable by staff and is an unknown-field error. No partial batch writes: validate the entire body, ownership, eligibility, version and all IDs before changing any record. An unknown field is a 400 field error. A no-op succeeds without changing version.
+
+Success `200 { "job": { … } }` is the canonical detail. Changing a photo's status after reporting clears the report and reopens the job as `Đang làm`; starting detailed work from `Chưa bắt đầu` sets the job to `Đang làm`. All photos done does not itself report or complete the job. Editing only the due date keeps a valid report.
+
+Common JSON errors use `{ "error": { "code": "…", "message": "…", "details": { … } } }`:
+
+| HTTP/code | Condition and message |
+| --- | --- |
+| 400 `VALIDATION_FAILED` | Missing/invalid version, fields, date, status, duplicate IDs or nonselected photo. A submitted note is an unsupported field. `Dữ liệu chưa hợp lệ.`, with `details.fields` keyed by body field. Date validation rejects impossible dates. |
+| 401 `UNAUTHENTICATED` | Missing/bad token, `Bạn cần đăng nhập.` |
+| 403 `FORBIDDEN` | Wrong role/assignee, `Bạn không có quyền thực hiện thao tác này.` |
+| 404 `NOT_FOUND` | Unknown job, `Không tìm thấy việc này.` |
+| 409 `INVALID_STATUS` | Wrong job type, `Chỉ cập nhật tiến độ ảnh của việc chỉnh ảnh.`; otherwise the existing cancellation/final-link/payment notice. |
+| 409 `INVALID_STATUS` | Version conflict, `Tiến độ đã thay đổi. Vui lòng tải lại trước khi lưu.` No record changes. |
+| 500 `INTERNAL` | Unexpected failure or mock error mode, `Có lỗi xảy ra, vui lòng thử lại.` |
+
+### POST /api/staff/jobs/{jobId}/editing/report
+
+Role: assigned `staff`, edit job only. Body is exactly `{ "version": <integer> }`. The same locks and errors above apply. A valid current version with unfinished/no selected photos returns `409 INVALID_STATUS`, `Còn ảnh chưa chỉnh xong.`.
+
+On success, atomically set the job `Hoàn thành` and record server `reportedAt`/`reportedBy`, increment version and answer `200 { "job": { … } }`. Repeating a report of the same unchanged completion returns the same report/time, without another version or notification. A retry carrying the immediately preceding report's input version also succeeds if no later mutation occurred. Other stale versions return the conflict above.
+
+PO26 compatibility for existing `PATCH /api/staff/jobs/{jobId}`: transitions remain valid in any order. A real transition to `Hoàn thành` marks all current selected photos `Đã xong` and records the completion report atomically. Moving to `Chưa bắt đầu` resets photo states and clears the report; moving to `Đang làm` preserves photo states and clears the report. Existing same-status no-ops remain unchanged. Reporting does not lock editing; the existing final-link/cancellation locks do. The Admin adds the final file link through the existing Admin API, after normal eligibility checks.
+
+### Executable editing examples
+
+These follow this file's existing examples. The shared earlier examples have saved three GS-1020 photos and created `pay-1`/`pay-2`. Its new remaining attempt is `pay-3`. This setup uses existing APIs on the same fresh mock; tests also exercise each endpoint independently with IDs read from answers.
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1020", "type": "remaining" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "payment": { "id": "pay-3", "type": "remaining", "amount": 483000, … }, … }
+```
+
+```http
+POST /api/payments/pay-3/result HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "outcome": "success" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "payment": { "id": "pay-3", "status": "Đã thanh toán", … }, … }
+```
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-edit/editing HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 1, "dueDate": "2026-10-28", "changes": [ { "photoId": "ph-GS-1020-012", "status": "Đã xong" }, { "photoId": "ph-GS-1020-004", "status": "Đã xong" }, { "photoId": "ph-GS-1020-007", "status": "Đã xong" } ] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "status": "Đang làm", "editing": { "version": 2, "counts": { "total": 3, "pending": 0, "inProgress": 0, "done": 3 }, "canReport": true, "dueDate": "2026-10-28", … }, … } }
+```
+
+```http
+POST /api/staff/jobs/job-GS-1020-edit/editing/report HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 2 }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "status": "Hoàn thành", "editing": { "version": 3, "reportedAt": "…", "reportedBy": "u-tuan", … }, … } }
+```
+
+```http
+POST /api/staff/jobs/job-GS-1020-edit/editing/report HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 2 }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "status": "Hoàn thành", "editing": { "version": 3, "reportedAt": "…", "reportedBy": "u-tuan", … }, … } }
 ```
 
 ## Decisions and what is still to implement
@@ -692,6 +818,8 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
 ## Changes
+
+- 2026-12-02: Vy approved detailed photo states/internal notes/optional editor deadline, atomic versioned batch changes and real Admin completion reports. Add the editing detail and two endpoints; preserve PO26 transitions and shared customer selection. Contract committed before mock/client implementation.
 
 - 2026-11-27: first version, four endpoints, and `413 FILE_TOO_LARGE` for the upload. No mock handler or front-end code calls them yet.
 - 2026-11-27: review with `gallery.md`. The edit job's detail adds the customer's saved choice (`selection`, `selectedPhotos`, proposed); preview bytes point to the one endpoint and access table of `gallery.md`; a request naming the current status still goes through token, role, owner, body, cancellation and the whole-job locks, and only then answers `200` unchanged, with `readOnly` and `allowedStatuses` redefined to match and two examples added; rule 7 reads `expiresAt` from `payments.md`; the job ID format is credited to Vy and the `jobId` field marked as pending Yến. Endpoints unchanged. No mock handler or front-end code calls them yet.

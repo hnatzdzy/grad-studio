@@ -3650,6 +3650,114 @@ Before changing anything, the assistant stopped: `client/dist/` (build output, 9
 Đồng ý, làm tiếp
 ```
 
+### 2026-12-01 · Vy · F8 assigned staff jobs, detail and preview upload screens
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+Làm ba màn F8: Việc của tôi, chi tiết việc và đăng ảnh xem trước, theo Figma và contract `staff-jobs.md` của Hằng.
+
+Đọc `AGENTS.md`, FRONTEND, thiết kế N1–N3, contract staff jobs/gallery và component dùng chung. Tạo nhánh `vy/f8-staff-ui` từ `origin/main` mới nhất, giữ thay đổi local; ghi brief và commit trước.
+
+Nhân viên chỉ thấy việc được giao và thao tác mà API cho phép. Hiện rõ booking, lịch, loại việc và trạng thái. Luồng upload kiểm loại/kích thước ở trình duyệt theo contract, gửi file thật, hiện lỗi và cập nhật danh sách từ API. Không tự tạo trạng thái thành công hoặc tính tiến độ từ dữ liệu không có.
+
+Kiểm bằng tài khoản Mai và Tuấn; booking không makeup không được xuất hiện việc makeup giả. Đủ loading/lỗi/Thử lại/rỗng, phân quyền, khóa nút khi gửi và đường dẫn mở trực tiếp.
+
+Kiểm 360/768/1280 px, chữ thường/200%, bàn phím, accessibility và mock mode; chạy check, test, build. Cập nhật FRONTEND, commit từng phần và AI-LOG cuối. Không sửa contract/mock, token hay thêm dependency; thiếu API thì dừng báo. Push, mở PR ưu tiên nhờ Hằng review, chưa tự merge
+### 2026-12-01 · Vy · Address Kim Yến's review of F8 PR 43
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+yến đã review #43 trên git, bạn kiểm tra rồi thực hiện sửa với yêu cầu mới từ bạn nhen
+
+Review source: Kim Yến's CHANGES_REQUESTED review of `d737c90`, https://github.com/NhatVy177/grad-studio/pull/43#pullrequestreview-6126902429. The following scope is the assistant's reading of that published review, not a second verbatim user prompt: remove the blank line splitting FRONTEND §5's PO table; prefer the nearest upcoming unfinished assigned appointment on N1 (keep past mock work reachable when no future appointment exists); clarify that upload completion is a server save, not manual studio approval. Preserve the shared Retry requirement in AGENTS §5 and add clear navigation from a foreign-job 403 instead of changing AsyncView globally. Work on the existing branch/PR, keep local changes and the running manual mock, record checks and AI-LOG, push and request Yến's review again. No merge is authorized by this follow-up.
+
+### 2026-12-01 · Vy · Match the F8 work layout to Figma and add the Photos tab
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+hình 2 là giao diện bạn làm, màn 1 là giao diện figma, mình muốn cấu trúc, bố cục như bên figma nhen
+với có tab Ảnh nữa, vì sao bên mình làm k có tab ảnh
+
+Inputs: the two screenshots attached to this request (Figma N1 and the current application), the local Figma Make staff sources and existing staff/gallery contracts. Implementation interpretation, not additional verbatim user text: keep PR #43, match N1's greeting/summary and right-aligned day/week switch, compact week strip/timeline/photo-work cards and staff content width; add staff-only Photos navigation leading to the caller's assigned photo work and its existing N2/N3 routes. Tell Yến/Hằng before editing shared Layout/header files. Keep API ownership/permissions, the reviewed date-selection policy, actual data and accessible enlarged-text behavior; do not invent the prototype's deadlines, other staff's appointments or editing percentages. Keep the running manual mock/data, brief first, implementation in separate commits, AI-LOG last, push and ask Yến to re-review; no merge.
+
+
+### 2026-12-01 · Vy · Align preview upload with Figma and show photos in the Photos tab
+tool: OpenAI Codex (GPT-6.1-sol).
+
+ủa sao nhấn tab Ảnh k hiện gì hết, bạn k có dữ liệu khi nhấn tab Ảnh à
+hình 1 là giao diện hiện có, hình 2 là giao diện figma, có một số chỗ bố cục, thông tin đang bị khác, bạn chỉnh sửa giúp mình. Nếu việc bạn cố ý khác liên quan đến rubic chấm thì báo lại mình nhé.
+
+Inputs: the two attached application/Figma N3 screenshots. Continue PR #43. Inspect Photos navigation and display real assigned preview data, align N3 title/metadata, upload area, compact gallery and summary. Preserve the contract's real upload permissions, 2 MiB limit and immediate visibility after success. Explain unsupported prototype actions and distinguish contract choices from rubric requirements. Keep the running manual mock/data. Brief first, separate implementation commits, checks, AI-LOG last, same PR and Yến review, no merge.
+
+
+### 2026-12-01 · Vy · Select multiple preview photos and send them after review
+tool: OpenAI Codex (GPT-6.1-sol).
+
+ở tab ảnh có các chức năng là chọn nhiều ảnh và gửi cho khách xem, bạn nhớ check lại file PO_DECISION.md để xem quy định gửi bao nhiêu ảnh cho từng loại booking (nếu có) nhen
+ý là tải ảnh từ máy lên xong rồi hiện đầy đủ các ảnh đã tải lên ở mục xem trước, xong nhấn gửi cho khách á bạn
+
+Read PO-DECISIONS rows 9, 14, 27 and existing staff/gallery contracts. Interpret the requested flow as a local multi-file preview queue with removal before an explicit send confirmation, then real existing per-file upload calls. Show accepted and failed outcomes accurately and preserve server locks. Do not invent a separate publish/email endpoint or a studio preview quota from the customer's edited-photo allowance. Continue PR #43 with brief first, separate implementation/evidence commits and AI-LOG last, request Yến review, no merge.
+
+
+### 2026-12-01 · Vy · Align the staff editing job with the Figma photo workspace
+tool: OpenAI Codex (GPT-6.1-sol).
+
+h khoan sửa phần Khách, giúp mình chỉnh giao diện bên Nhân viên ở trường hợp công việc là chỉnh ảnh nhen
+ở tab Ảnh nhé. Nma cách để vào là nhân viên ở tab "Việc của tôi", bên phải có "Chỉnh ảnh". Nhân viên nhấn vào, thì giao diện như hình 2 nhen
+mình muốn bố cục, hình ảnh tương tự như bên figma nhen
+
+Input: chinh_anh_figma.png and the current N1 screenshot. Continue PR #43. Keep the existing assigned-job route/API; show an edit-specific title and selected-photo cards with a right-hand summary/status form, active Photos navigation and the link from N1. Reuse the API's saved selection, private image access, allowedStatuses/readOnly/notice and real PATCH action. Do not invent per-photo edit status, notes, completion percentages or deadlines absent from the contract. Announce the shared staff-navigation adjustment before editing. Brief first, separate screen/docs/evidence commits, AI-LOG last, Yến review, no merge; customer screens stay outside scope.
+
+
+### 2026-12-01 · Vy · Plan the complete Figma staff editing workflow before changing its contract
+tool: OpenAI Codex (GPT-6.1-sol).
+
+Việc cần làm: Hoàn thiện màn **Chỉnh ảnh của nhân viên** theo `chinh_anh_figma.png`, gồm bố cục, ảnh khách chọn, trạng thái từng ảnh, bộ lọc, chọn nhiều ảnh, tóm tắt tiến độ và báo hoàn thành cho Admin.
+
+Đọc trước `AGENTS.md`, `FRONTEND.md`, PO-DECISIONS, rubric PA#3, contract staff jobs/gallery và code liên quan. Làm tiếp trên `vy/f8-staff-ui`, giữ nguyên thay đổi local.
+
+Ghi brief theo mẫu đã chốt và commit trước khi làm. Sau đó thực hiện theo thứ tự:
+
+1. Đối chiếu từng chức năng trong Figma với PO và API hiện có. Báo rõ phần đã có, phần cần bổ sung và phần có thể mâu thuẫn nghiệp vụ. Không tự lấy số liệu mẫu trong Figma làm quy định.
+2. Với phần thiếu, đề xuất cách lưu trạng thái từng ảnh, ghi chú, hạn hoàn thiện và thao tác báo Admin. Làm rõ quan hệ giữa trạng thái từng ảnh với trạng thái công việc, cùng quy tắc khi khách đổi lựa chọn. **Chờ mình chốt nghiệp vụ trước khi sửa contract.**
+3. Sau khi chốt, viết và commit contract trước, rồi làm mock, test và giao diện; mỗi phần một commit. Dùng dữ liệu chung, kiểm quyền nhân viên được giao, các khóa thanh toán và lựa chọn ảnh. Không dựng trạng thái hoặc thông báo thành công chỉ ở giao diện.
+4. Nối đường đi **Việc của tôi → Chỉnh ảnh → tab Ảnh**. Giao diện bám Figma, đủ loading, lỗi/Thử lại, rỗng; thao tác thật và khóa nút khi gửi.
+5. Kiểm ở 360/768/1280 px, chữ thường/200%, bàn phím và mock mode. Chạy check, test, build và contract-check thường/strict trên mock mới; ghi rõ giới hạn đã biết. Cập nhật FRONTEND và AI-LOG cuối.
+
+Không sửa màn Khách hoặc thêm dependency. Nếu cần sửa file Hằng/Yến phụ trách, liệt kê trước để mình chốt cách phối hợp.
+
+**Trong đợt này chỉ commit local, chưa push, chưa đăng bình luận hoặc nhờ Yến review.** Làm xong chạy bản local để mình xem và sửa tiếp; khi mình xác nhận hoàn thiện rồi mới push và báo Yến.
+
+
+### 2026-12-01 · Vy · Implement the approved detailed editing workflow and Admin completion notice
+tool: OpenAI Codex (GPT-6.1-sol).
+
+oke thui thêm thông báo cũng được, h mình chốt theo phạm vi mà bạn đẫ đề xuất nhé, báo cho 2 bạn biết về việc mình sửa đụng đến file các bạn nhé
+
+This approves the business proposal recorded in the preceding planning entry and chat: per-photo states and atomic batch changes, internal editor notes, optional editor-entered due date without an automatic overdue lock, actual completion/report timestamps and computed Admin-bell notification, shared saved-selection reconciliation, payment/cancellation/final-link locks, version checks, PO26-compatible direct/reverse whole-job transitions and report invalidation on reopening. Notify Hằng/Yến before editing their listed files. Continue the previously requested sequence: contract committed first, mock, tests, UI, evidence and AI-LOG last. Only local code commits; no code push, new review request or merge until Vy accepts the completed local result. The explicit authorization to notify both teammates is limited to this scope announcement.
+
+### 2026-12-02 · Vy · Correct customer-note meaning and match the editing cards to Figma
+tool: OpenAI Codex (exact runtime model identifier is not exposed in this turn).
+
+ủa phần đang chỉnh là khi nào sẽ có trạng thái đó
+với lại mục ghi chú là lấy từ bên khách qua mà, bạn làm hiển thị như bên figma luôn chớ, nút tròn để tick chọn ũng làm nhỏ lại thoi
+làm giống nhất có thể giúp mình.
+
+Visual reference: the editing-card screenshot attached to this request, with compact circular selectors, photo-ID overlay, customer note with a comment icon, and distinct pending/in-progress/done buttons. The separately attached older upload screenshot is contextual, not a request to replace the editing screen with the upload screen.
+
+Implementation reading, not a second verbatim prompt: explain the existing API-backed photo-status cycle; correct the earlier internal-note interpretation; improve editing cards and selector appearance while preserving keyboard focus, real interactions and usable targets. Continue local commits only. Read-only inspection of the current branch and freshly fetched main finds no customer-note field or write API in the gallery. The assistant asked whether to add the customer-note contract/mock/customer entry flow or keep this round staff-only pending Hằng's upstream support; dependent API/customer work awaits that answer. Independent visual changes can proceed without inventing a customer note.
+
+Supplemental question: “Mình đã kiểm cả main mới nhất: gallery hiện chỉ lưu mã ảnh khách chọn, chưa có trường/API lưu ghi chú của khách. Bạn muốn mình bổ sung luồng ghi chú từng ảnh từ phía Khách qua contract → mock → giao diện Khách/Nhân viên, hay giữ phạm vi Nhân viên và để phần ghi chú chờ Hằng bổ sung?”
+Vy answered: “Bổ sung luồng ghi chú của khách luôn”. This supersedes the earlier staff-only limit for the customer-note entry flow. Notify Hằng/Yến about the additional gallery files before editing; this is scope coordination, not a review request. Keep the existing selection quota, ownership and paid-remaining lock; notes are optional and belong to selected photo IDs. The staff card must read the customer's saved note and cannot edit it. Continue contract → mock → tests → UI → evidence → AI-LOG, with local commits only.
+
+### 2026-12-02 · Vy · Publish completed F8 changes for Kim Yến to review and list remaining work
+tool: OpenAI Codex (exact runtime model identifier is not exposed in this turn).
+
+tạm thời z đi sợ sửa h k kịp, còn những gì phần mình mà ch làm k m
+à push cái đó lên nhờ Yến review giúp mình luôn nhé
+
+Implementation reading, not a second verbatim prompt: keep the current approved behavior, without adding a final-file submission prerequisite. This explicitly authorizes publishing the existing local F8/editing/customer-note commits and requesting Kim Yến's review on the existing open PR #43. Check the remote head and preserve local unrelated files; push normally, with no history rewrite or merge. Update the PR description to the actual scope and verification. Inspect current repository/PR/review/task records to report remaining Vy work in priority order; do not implement unrelated tasks during this publication request.
+
 ### 2026-11-30 — Hằng — Add customer navigation and open chat after sign-in
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record the actual session. Branch: `hang/customer-home-links`.
@@ -3768,3 +3876,11 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > oke giúp mình làm ngoại lệ với 46 nhen, kiểm tra và tự merge, ghi rõ brief cũng như ai-log, minh chứng nhé. Nhớ kiểm tra **CI xanh trên SHA cuối**.   và các điều kiện cần thiết nhen
 
 Vy explicitly overrides only the “another member reviews” condition of AGENTS.md §7 for PR #46. This is a one-off lead decision for the documentation/evidence consolidation, not a permanent policy change and not approval to merge PR #43 or #45. Keep all other conditions: inspect the final diff and source-commit preservation, retain unrelated local files, run npm run check before each commit, require successful CI on the exact final pushed head, recheck PR state/reviews and head/base before merging, use a merge commit with an expected-head guard, then verify main CI. Record actual evidence and do not invent another member’s approval. Evidence prepared before the final push belongs in this branch; final-head run IDs and merge outcome are recorded in the PR after they exist, so adding proof does not change the already-checked head.
+
+### 2026-12-02 · Vy · Integrate main and republish F8 for Kim Yến
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
+
+The same authorization was first recorded in a749c22 before this integration. Reproduced for this branch. Keep F8 logic, publish and request re-review; no merge-rule exception was approved.

@@ -1,0 +1,27 @@
+{
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "name": "new manual preview shows three saved cards",
+      "ok": true
+    },
+    {
+      "name": "new preview has real customer note",
+      "ok": true
+    },
+    {
+      "name": "new preview demonstrates three stored states",
+      "ok": true
+    },
+    {
+      "name": "unpaid manual booking permits real customer selection",
+      "ok": true
+    },
+    {
+      "name": "no browser exception on either preview role",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

@@ -1,0 +1,2450 @@
+{
+  "passed": 260,
+  "total": 260,
+  "expectedRegressionFailures": false,
+  "failed": [],
+  "results": [
+    {
+      "name": "Admin creates real GS1024",
+      "ok": true
+    },
+    {
+      "name": "real deposit confirms GS1024",
+      "ok": true
+    },
+    {
+      "name": "new CV booking request",
+      "ok": true
+    },
+    {
+      "name": "CV proposal has no makeup",
+      "ok": true
+    },
+    {
+      "name": "CV booking snapshot false",
+      "ok": true
+    },
+    {
+      "name": "Mai sees no fake makeup for CV",
+      "ok": true
+    },
+    {
+      "name": "Tuấn has exactly CV shoot/edit",
+      "ok": true
+    },
+    {
+      "name": "initial N1 opens pending GS1024 day instead of completed GS1020",
+      "ok": true,
+      "detail": "Thứ Bảy, 24 tháng 10, 2026"
+    },
+    {
+      "name": "initial calendar directly shows GS1024 shoot",
+      "ok": true
+    },
+    {
+      "name": "real future GS1024 schedule accepted",
+      "ok": true
+    },
+    {
+      "name": "real nearer CV schedule accepted",
+      "ok": true
+    },
+    {
+      "name": "N1 prefers nearest future assignment",
+      "ok": true
+    },
+    {
+      "name": "completed nearer shoot does not hide next unfinished appointment",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload wording 360/16",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload wording 768/16",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "upload wording 1280/16",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "16 403 recovery opens owned jobs",
+      "ok": true
+    },
+    {
+      "name": "16 500 does not claim foreign assignment",
+      "ok": true
+    },
+    {
+      "name": "16 500 Retry still recovers",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-mai 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload wording 360/32",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-mai 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload wording 768/32",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-tuan 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list-mai 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-detail 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 keeps API error and Retry",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 useful assigned-list recovery",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "foreign-upload 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload wording 1280/32",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload-copy 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "32 403 recovery opens owned jobs",
+      "ok": true
+    },
+    {
+      "name": "32 500 does not claim foreign assignment",
+      "ok": true
+    },
+    {
+      "name": "32 500 Retry still recovers",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true
+    }
+  ],
+  "measurements": [
+    {
+      "label": "list-tuan 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2300 việc",
+          "h": 109
+        },
+        {
+          "text": "T310 việc",
+          "h": 109
+        },
+        {
+          "text": "T421 việc",
+          "h": 109
+        },
+        {
+          "text": "T530 việc",
+          "h": 109
+        },
+        {
+          "text": "T641 việc",
+          "h": 109
+        },
+        {
+          "text": "T750 việc",
+          "h": 109
+        },
+        {
+          "text": "CN60 việc",
+          "h": 109
+        },
+        {
+          "text": "14:00–16:00Chưa bắt đầuChụp ảnh cho Nguyễn Thùy Li",
+          "h": 278
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-mai 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2300 việc",
+          "h": 109
+        },
+        {
+          "text": "T310 việc",
+          "h": 109
+        },
+        {
+          "text": "T420 việc",
+          "h": 109
+        },
+        {
+          "text": "T530 việc",
+          "h": 109
+        },
+        {
+          "text": "T641 việc",
+          "h": 109
+        },
+        {
+          "text": "T750 việc",
+          "h": 109
+        },
+        {
+          "text": "CN60 việc",
+          "h": 109
+        },
+        {
+          "text": "13:00–14:00Chưa bắt đầuTrang điểm cho Nguyễn Thùy ",
+          "h": 270
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-detail 360/16",
+      "client": 360,
+      "scroll": 360,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 44
+        },
+        {
+          "text": "Thử lại",
+          "h": 44
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-upload 360/16",
+      "client": 360,
+      "scroll": 360,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 44
+        },
+        {
+          "text": "Thử lại",
+          "h": 44
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload-copy 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-tuan 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2300 việc",
+          "h": 89
+        },
+        {
+          "text": "T310 việc",
+          "h": 89
+        },
+        {
+          "text": "T421 việc",
+          "h": 89
+        },
+        {
+          "text": "T530 việc",
+          "h": 89
+        },
+        {
+          "text": "T641 việc",
+          "h": 89
+        },
+        {
+          "text": "T750 việc",
+          "h": 89
+        },
+        {
+          "text": "CN60 việc",
+          "h": 89
+        },
+        {
+          "text": "14:00–16:00Chưa bắt đầuChụp ảnh cho Nguyễn Thùy Li",
+          "h": 274
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-mai 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2300 việc",
+          "h": 89
+        },
+        {
+          "text": "T310 việc",
+          "h": 89
+        },
+        {
+          "text": "T420 việc",
+          "h": 89
+        },
+        {
+          "text": "T530 việc",
+          "h": 89
+        },
+        {
+          "text": "T641 việc",
+          "h": 89
+        },
+        {
+          "text": "T750 việc",
+          "h": 89
+        },
+        {
+          "text": "CN60 việc",
+          "h": 89
+        },
+        {
+          "text": "13:00–14:00Chưa bắt đầuTrang điểm cho Nguyễn Thùy ",
+          "h": 242
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-detail 768/16",
+      "client": 768,
+      "scroll": 768,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 44
+        },
+        {
+          "text": "Thử lại",
+          "h": 44
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-upload 768/16",
+      "client": 768,
+      "scroll": 768,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 44
+        },
+        {
+          "text": "Thử lại",
+          "h": 44
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload-copy 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-tuan 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2300 việc",
+          "h": 89
+        },
+        {
+          "text": "T310 việc",
+          "h": 89
+        },
+        {
+          "text": "T421 việc",
+          "h": 89
+        },
+        {
+          "text": "T530 việc",
+          "h": 89
+        },
+        {
+          "text": "T641 việc",
+          "h": 89
+        },
+        {
+          "text": "T750 việc",
+          "h": 89
+        },
+        {
+          "text": "CN60 việc",
+          "h": 89
+        },
+        {
+          "text": "14:00–16:00Chưa bắt đầuChụp ảnh cho Nguyễn Thùy Li",
+          "h": 274
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-mai 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2300 việc",
+          "h": 89
+        },
+        {
+          "text": "T310 việc",
+          "h": 89
+        },
+        {
+          "text": "T420 việc",
+          "h": 89
+        },
+        {
+          "text": "T530 việc",
+          "h": 89
+        },
+        {
+          "text": "T641 việc",
+          "h": 89
+        },
+        {
+          "text": "T750 việc",
+          "h": 89
+        },
+        {
+          "text": "CN60 việc",
+          "h": 89
+        },
+        {
+          "text": "13:00–14:00Chưa bắt đầuTrang điểm cho Nguyễn Thùy ",
+          "h": 242
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-detail 1280/16",
+      "client": 1280,
+      "scroll": 1280,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 44
+        },
+        {
+          "text": "Thử lại",
+          "h": 44
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-upload 1280/16",
+      "client": 1280,
+      "scroll": 1280,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 44
+        },
+        {
+          "text": "Thử lại",
+          "h": 44
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload-copy 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-tuan 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 130
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2300 việc",
+          "h": 218
+        },
+        {
+          "text": "T310 việc",
+          "h": 218
+        },
+        {
+          "text": "T421 việc",
+          "h": 218
+        },
+        {
+          "text": "T530 việc",
+          "h": 218
+        },
+        {
+          "text": "T641 việc",
+          "h": 218
+        },
+        {
+          "text": "T750 việc",
+          "h": 218
+        },
+        {
+          "text": "CN60 việc",
+          "h": 178
+        },
+        {
+          "text": "14:00–16:00Chưa bắt đầuChụp ảnh cho Nguyễn Thùy Li",
+          "h": 962
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-mai 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 130
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2300 việc",
+          "h": 218
+        },
+        {
+          "text": "T310 việc",
+          "h": 218
+        },
+        {
+          "text": "T420 việc",
+          "h": 218
+        },
+        {
+          "text": "T530 việc",
+          "h": 218
+        },
+        {
+          "text": "T641 việc",
+          "h": 218
+        },
+        {
+          "text": "T750 việc",
+          "h": 218
+        },
+        {
+          "text": "CN60 việc",
+          "h": 178
+        },
+        {
+          "text": "13:00–14:00Chưa bắt đầuTrang điểm cho Nguyễn Thùy ",
+          "h": 898
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-detail 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 96
+        },
+        {
+          "text": "Thử lại",
+          "h": 88
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-upload 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 96
+        },
+        {
+          "text": "Thử lại",
+          "h": 88
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload-copy 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-tuan 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2300 việc",
+          "h": 218
+        },
+        {
+          "text": "T310 việc",
+          "h": 218
+        },
+        {
+          "text": "T421 việc",
+          "h": 218
+        },
+        {
+          "text": "T530 việc",
+          "h": 218
+        },
+        {
+          "text": "T641 việc",
+          "h": 218
+        },
+        {
+          "text": "T750 việc",
+          "h": 218
+        },
+        {
+          "text": "CN60 việc",
+          "h": 218
+        },
+        {
+          "text": "14:00–16:00Chưa bắt đầuChụp ảnh cho Nguyễn Thùy Li",
+          "h": 554
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-mai 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2300 việc",
+          "h": 218
+        },
+        {
+          "text": "T310 việc",
+          "h": 218
+        },
+        {
+          "text": "T420 việc",
+          "h": 218
+        },
+        {
+          "text": "T530 việc",
+          "h": 218
+        },
+        {
+          "text": "T641 việc",
+          "h": 218
+        },
+        {
+          "text": "T750 việc",
+          "h": 218
+        },
+        {
+          "text": "CN60 việc",
+          "h": 218
+        },
+        {
+          "text": "13:00–14:00Chưa bắt đầuTrang điểm cho Nguyễn Thùy ",
+          "h": 490
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-detail 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 88
+        },
+        {
+          "text": "Thử lại",
+          "h": 88
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-upload 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 88
+        },
+        {
+          "text": "Thử lại",
+          "h": 88
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload-copy 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-tuan 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2300 việc",
+          "h": 178
+        },
+        {
+          "text": "T310 việc",
+          "h": 178
+        },
+        {
+          "text": "T421 việc",
+          "h": 178
+        },
+        {
+          "text": "T530 việc",
+          "h": 178
+        },
+        {
+          "text": "T641 việc",
+          "h": 178
+        },
+        {
+          "text": "T750 việc",
+          "h": 178
+        },
+        {
+          "text": "CN60 việc",
+          "h": 178
+        },
+        {
+          "text": "14:00–16:00Chưa bắt đầuChụp ảnh cho Nguyễn Thùy Li",
+          "h": 514
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "list-mai 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2300 việc",
+          "h": 178
+        },
+        {
+          "text": "T310 việc",
+          "h": 178
+        },
+        {
+          "text": "T420 việc",
+          "h": 178
+        },
+        {
+          "text": "T530 việc",
+          "h": 178
+        },
+        {
+          "text": "T641 việc",
+          "h": 178
+        },
+        {
+          "text": "T750 việc",
+          "h": 178
+        },
+        {
+          "text": "CN60 việc",
+          "h": 178
+        },
+        {
+          "text": "13:00–14:00Chưa bắt đầuTrang điểm cho Nguyễn Thùy ",
+          "h": 450
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-detail 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 88
+        },
+        {
+          "text": "Thử lại",
+          "h": 88
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "foreign-upload 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở Việc của tôi →",
+          "h": 88
+        },
+        {
+          "text": "Thử lại",
+          "h": 88
+        }
+      ],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload-copy 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    }
+  ],
+  "uncaughtExceptions": []
+}

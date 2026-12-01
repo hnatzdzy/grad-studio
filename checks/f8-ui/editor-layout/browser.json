@@ -1,0 +1,1105 @@
+{
+  "passed": 92,
+  "total": 92,
+  "failed": [],
+  "results": [
+    {
+      "name": "Admin creates real GS1024",
+      "ok": true
+    },
+    {
+      "name": "real deposit confirms GS1024",
+      "ok": true
+    },
+    {
+      "name": "new CV booking request",
+      "ok": true
+    },
+    {
+      "name": "CV proposal has no makeup",
+      "ok": true,
+      "detail": {
+        "conversation": {
+          "conversationId": "conv-linh-pending",
+          "customerId": "u-linh",
+          "customerName": "Nguyễn Thùy Linh",
+          "status": "Đang tư vấn",
+          "bookingCode": null,
+          "currentProposal": {
+            "proposalId": "prop-6d267c4a-4dbf-4c4f-afec-94dc2a34c1a0",
+            "status": "pending",
+            "packageId": "pkg-chan-dung-cv",
+            "package": "Gói Chân dung CV",
+            "price": 690000,
+            "editedPhotos": 10,
+            "makeupRequired": false,
+            "extras": [],
+            "items": [
+              {
+                "label": "Chụp ảnh",
+                "resources": ["staff:tuan", "room:phong-b"],
+                "start": "2026-10-24T09:00:00+07:00",
+                "end": "2026-10-24T10:00:00+07:00"
+              }
+            ]
+          },
+          "messages": [
+            {
+              "messageId": "msg-linh-pending-1",
+              "senderId": "u-linh",
+              "sentAt": "2026-10-18T09:00:00+07:00",
+              "kind": "bookingRequest",
+              "text": "Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 24/10.",
+              "request": {
+                "shootType": "Tốt nghiệp cá nhân",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": ["Trang điểm"],
+                "package": "Gói Tốt nghiệp Premium",
+                "packageId": "pkg-tot-nghiep-premium"
+              }
+            },
+            {
+              "messageId": "msg-linh-pending-2",
+              "senderId": "u-thao",
+              "sentAt": "2026-10-18T09:01:00+07:00",
+              "kind": "proposal",
+              "text": "Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B.",
+              "proposalId": "prop-linh-pending",
+              "package": "Gói Tốt nghiệp Premium",
+              "packageId": "pkg-tot-nghiep-premium",
+              "price": 1800000,
+              "editedPhotos": 30,
+              "extras": ["Trang điểm"],
+              "items": [
+                {
+                  "label": "Trang điểm",
+                  "resources": ["staff:mai"],
+                  "start": "2026-10-24T13:00:00+07:00",
+                  "end": "2026-10-24T14:00:00+07:00"
+                },
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T14:00:00+07:00",
+                  "end": "2026-10-24T16:00:00+07:00"
+                }
+              ],
+              "makeupRequired": true
+            },
+            {
+              "messageId": "msg-6f4a9aba-33f9-49da-bc10-2ebde0b7c6b6",
+              "senderId": "u-linh",
+              "sentAt": "2026-12-01T23:42:41+07:00",
+              "kind": "bookingRequest",
+              "text": "Kiểm booking không trang điểm.",
+              "request": {
+                "packageId": "pkg-chan-dung-cv",
+                "package": "Gói Chân dung CV",
+                "shootType": "Chân dung CV",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": []
+              }
+            },
+            {
+              "messageId": "msg-95757aaa-4619-4790-a8f5-6513abf7e4b6",
+              "senderId": "u-thao",
+              "sentAt": "2026-12-01T23:42:41+07:00",
+              "kind": "proposal",
+              "proposalId": "prop-6d267c4a-4dbf-4c4f-afec-94dc2a34c1a0",
+              "packageId": "pkg-chan-dung-cv",
+              "package": "Gói Chân dung CV",
+              "editedPhotos": 10,
+              "makeupRequired": false,
+              "price": 690000,
+              "extras": [],
+              "items": [
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T09:00:00+07:00",
+                  "end": "2026-10-24T10:00:00+07:00"
+                }
+              ],
+              "text": "Studio đề xuất Gói Chân dung CV ngày 24/10/2026, bắt đầu lúc 09:00."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "CV booking snapshot false",
+      "ok": true
+    },
+    {
+      "name": "Mai sees no fake makeup for CV",
+      "ok": true
+    },
+    {
+      "name": "Tuấn has exactly CV shoot/edit",
+      "ok": true
+    },
+    {
+      "name": "N1 editing card opens actual edit job",
+      "ok": true
+    },
+    {
+      "name": "editing job activates Photos",
+      "ok": true
+    },
+    {
+      "name": "saved photo order rendered from API",
+      "ok": true
+    },
+    {
+      "name": "paid completed seed selection remains readable",
+      "ok": true
+    },
+    {
+      "name": "unselected booking has empty gallery",
+      "ok": true
+    },
+    {
+      "name": "cannot complete without saved choice/payment",
+      "ok": true
+    },
+    {
+      "name": "real customer saves photo choice",
+      "ok": true
+    },
+    {
+      "name": "unpaid saved choice is readable",
+      "ok": true
+    },
+    {
+      "name": "remaining payment created",
+      "ok": true,
+      "detail": {
+        "payment": {
+          "id": "pay-3",
+          "bookingCode": "GS-1020",
+          "type": "remaining",
+          "amount": 483000,
+          "status": "Chờ thanh toán",
+          "createdAt": "2026-12-01T23:42:46+07:00",
+          "expiresAt": "2026-12-01T23:57:46+07:00",
+          "settledAt": null
+        },
+        "redirectUrl": "/thanh-toan-thu/pay-3"
+      }
+    },
+    {
+      "name": "status validation still works",
+      "ok": true
+    },
+    {
+      "name": "missing status sends no PATCH",
+      "ok": true
+    },
+    {
+      "name": "start editing is canonical",
+      "ok": true
+    },
+    {
+      "name": "completion shortcut sends once",
+      "ok": true
+    },
+    {
+      "name": "completion is stored",
+      "ok": true
+    },
+    {
+      "name": "PO26 allows reversal before final link",
+      "ok": true
+    },
+    {
+      "name": "private editor image decodes 360/16",
+      "ok": true
+    },
+    {
+      "name": "editor 360/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "Chọn trạng thái",
+            "h": 44
+          },
+          {
+            "text": "Lưu trạng thái",
+            "h": 44
+          },
+          {
+            "text": "Đánh dấu đã hoàn thành",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "editor 360/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "editor 360/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "editor 360/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "editor 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "editor 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "editor 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "Photos tab active 360/16",
+      "ok": true
+    },
+    {
+      "name": "private editor image decodes 768/16",
+      "ok": true
+    },
+    {
+      "name": "editor 768/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "Chọn trạng thái",
+            "h": 44
+          },
+          {
+            "text": "Lưu trạng thái",
+            "h": 44
+          },
+          {
+            "text": "Đánh dấu đã hoàn thành",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "editor 768/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "editor 768/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "editor 768/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "editor 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "editor 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "editor 768/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "Photos tab active 768/16",
+      "ok": true
+    },
+    {
+      "name": "private editor image decodes 1280/16",
+      "ok": true
+    },
+    {
+      "name": "editor 1280/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "Chọn trạng thái",
+            "h": 44
+          },
+          {
+            "text": "Lưu trạng thái",
+            "h": 44
+          },
+          {
+            "text": "Đánh dấu đã hoàn thành",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "editor 1280/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "editor 1280/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "editor 1280/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "editor 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "editor 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "editor 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "Photos tab active 1280/16",
+      "ok": true
+    },
+    {
+      "name": "editor loading 16",
+      "ok": true
+    },
+    {
+      "name": "editor retry recovers 16",
+      "ok": true
+    },
+    {
+      "name": "editor empty 16",
+      "ok": true
+    },
+    {
+      "name": "private editor image decodes 360/32",
+      "ok": true
+    },
+    {
+      "name": "editor 360/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 144
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 144
+          },
+          {
+            "text": "Chọn trạng thái",
+            "h": 178
+          },
+          {
+            "text": "Lưu trạng thái",
+            "h": 178
+          },
+          {
+            "text": "Đánh dấu đã hoàn thành",
+            "h": 226
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "editor 360/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "editor 360/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 144
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 144
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 226
+        }
+      ]
+    },
+    {
+      "name": "editor 360/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "editor 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "editor 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "editor 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "Photos tab active 360/32",
+      "ok": true
+    },
+    {
+      "name": "private editor image decodes 768/32",
+      "ok": true
+    },
+    {
+      "name": "editor 768/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 88
+          },
+          {
+            "text": "Chọn trạng thái",
+            "h": 88
+          },
+          {
+            "text": "Lưu trạng thái",
+            "h": 88
+          },
+          {
+            "text": "Đánh dấu đã hoàn thành",
+            "h": 88
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "editor 768/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "editor 768/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 88
+        }
+      ]
+    },
+    {
+      "name": "editor 768/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "editor 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "editor 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "editor 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "Photos tab active 768/32",
+      "ok": true
+    },
+    {
+      "name": "private editor image decodes 1280/32",
+      "ok": true
+    },
+    {
+      "name": "editor 1280/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 88
+          },
+          {
+            "text": "Chọn trạng thái",
+            "h": 88
+          },
+          {
+            "text": "Lưu trạng thái",
+            "h": 88
+          },
+          {
+            "text": "Đánh dấu đã hoàn thành",
+            "h": 88
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "editor 1280/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "editor 1280/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 88
+        }
+      ]
+    },
+    {
+      "name": "editor 1280/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "editor 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "editor 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "editor 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "Photos tab active 1280/32",
+      "ok": true
+    },
+    {
+      "name": "editor loading 32",
+      "ok": true
+    },
+    {
+      "name": "editor retry recovers 32",
+      "ok": true
+    },
+    {
+      "name": "editor empty 32",
+      "ok": true
+    },
+    {
+      "name": "Admin attaches final link through real API",
+      "ok": true
+    },
+    {
+      "name": "final link locks editing controls",
+      "ok": true
+    },
+    {
+      "name": "locked editor still sees saved photos",
+      "ok": true
+    },
+    {
+      "name": "foreign editing job refused",
+      "ok": true
+    },
+    {
+      "name": "wrong role blocked linh",
+      "ok": true
+    },
+    {
+      "name": "wrong role blocked thao",
+      "ok": true
+    },
+    {
+      "name": "wrong role blocked superadmin",
+      "ok": true
+    },
+    {
+      "name": "shoot still activates Work",
+      "ok": true
+    },
+    {
+      "name": "shoot detail preserved",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measurements": [
+    {
+      "label": "editor 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "editor 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "editor 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "editor 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 144
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 144
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 226
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "editor 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "editor 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Đánh dấu đã hoàn thành",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    }
+  ],
+  "errors": []
+}

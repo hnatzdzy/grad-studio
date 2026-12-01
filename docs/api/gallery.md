@@ -100,7 +100,11 @@ Success `200`: `{ "gallery": { … } }`.
 
 Who may call it: `customer`, owner of the booking.
 
-Request body (JSON), exactly `{ "photoIds": [ … ] }`. It **replaces** the saved choice as a whole (PO 9). The customer may save again as often as she likes until a remaining payment succeeds.
+Request body (JSON): `{ "photoIds": [ … ], "notes"?: { "<selected photoId>": "<customer request>" } }`. It **replaces** the saved choice as a whole (PO 9). The customer may save again as often as she likes until a remaining payment succeeds. Only these two fields are accepted.
+
+`notes` is optional, belongs to this saved customer selection, and maps selected photo IDs to strings of at most 500 characters. Notes are trimmed; blank notes are removed. When omitted, retain existing notes only for retained photo IDs. When supplied, it replaces all notes; `{}` clears them. A note for a nonselected/foreign ID or a wrong type fails the entire save with `400 VALIDATION_FAILED`; no selection or note is changed. `details.fields` uses `notes` (`Ghi chú chưa hợp lệ.`) or `notes.<photoId>` (`Chỉ ghi chú cho ảnh đang chọn.` or `Ghi chú tối đa 500 ký tự.`). The same ownership, booking-status and paid-remaining lock applies to notes. Do not add a note endpoint that bypasses that lock.
+
+The gallery and assigned staff detail return `selection.notes` only when at least one nonblank note is saved; otherwise the optional field is absent, preserving old responses. It is a copy of the customer's saved notes, not staff-editable metadata. The staff editing detail exposes each selected photo's note as read-only `editing.photos[].note`. No sample note is seeded or invented.
 
 Checked in this order; the first failure answers and nothing is saved:
 
@@ -508,7 +512,28 @@ Decided by Hằng for this contract on 27/11/2026; not PO decisions and not team
 
 The `editedPhotos` snapshot itself is not one of these: it is Yến's confirmed design (*The money and the limit*). Decision 8 is how this file handles its absence, the part [bookings-admin.md](bookings-admin.md) leaves to it.
 
+## Customer editing notes example
+
+Save a request on one of the same three selected photos. No staff-created note is sent to the customer.
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer token-u-linh
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "notes": { "ph-GS-1020-012": "Làm mịn da nhẹ, giữ tông tự nhiên." } }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "selection": { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "notes": { "ph-GS-1020-012": "Làm mịn da nhẹ, giữ tông tự nhiên." }, … }, … } }
+```
+
 ## Changes
+
+- 2026-12-02: Vy corrected the Figma note meaning to the customer's editing request. Add optional per-selected-photo notes to the existing selection save/read flow, shared with the assigned editor and locked with the paid selection. Staff cannot edit customer notes.
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: review with `staff-jobs.md`. The photo limit read from the catalogue is marked as an unsettled draft with its risk for old and locked bookings, and an `editedPhotos` snapshot is proposed to Yến; the preview access table says the check is per assignment and job type and points the editor to the edit job's detail in `staff-jobs.md`; `expiresAt` dropped from the list of what Vy still has to add, now that `payments.md` has it. Endpoints and examples unchanged. No mock handler or front-end code calls them yet.
