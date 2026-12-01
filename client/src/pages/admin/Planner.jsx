@@ -22,9 +22,9 @@ const FIELD_IDS = {
 const vnTime = (ms) => new Date(ms + 7 * 3600000).toISOString().slice(0, 19) + '+07:00';
 const hasRoom = (item) => item.resources.some((r) => r.startsWith('room:'));
 
-// No endpoint of this branch lists people and rooms, and a milestone has no kind. Both are
-// borrowed from offers already sent: a milestone with a room is a shoot, and one without a
-// room in an offer that needs make-up is the make-up, together with its length.
+// The offer form borrows people, rooms and the make-up length from offers already sent, since
+// a milestone has no kind: one with a room is a shoot, and one without a room in an offer that
+// needs make-up is the make-up, together with its length.
 function borrow(offers, wanted, keyOf) {
   const found = new Map();
   for (const offer of offers) {
@@ -172,6 +172,35 @@ function FieldError({ name, message }) {
     <p className="field-error" id={FIELD_IDS[name] + '-error'}>
       {message}
     </p>
+  );
+}
+
+// Why the checked times cannot be used, one block per milestone. itemIndex points into the
+// request, so a milestone shows its clashes and its opening-hours reason together.
+function Refusal({ items, clashes, outsideHours }) {
+  const reasons = [...clashes, ...outsideHours];
+  let title = 'Giờ này chưa dùng được';
+  if (clashes.length && outsideHours.length) title = 'Trùng lịch và ngoài giờ mở cửa';
+  else if (clashes.length) title = 'Trùng lịch tài nguyên';
+  else if (outsideHours.length) title = 'Ngoài giờ mở cửa';
+  return (
+    <div className="a1-clash">
+      <strong>{title}</strong>
+      <ul>
+        {items.map((item, n) => {
+          const own = reasons.filter((reason) => reason.itemIndex === n);
+          if (!own.length) return null;
+          return (
+            <li key={n}>
+              <span>Mốc {item.label.toLocaleLowerCase('vi')}</span>
+              {own.map((reason, i) => (
+                <p key={i}>{reason.message}</p>
+              ))}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -513,30 +542,34 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
           {error}
         </p>
       )}
-      {checked && (
-        <div aria-live="polite">
-          {checked.available ? (
-            <p className="a1-success">Người và phòng đều trống ở giờ đã chọn.</p>
-          ) : (
-            <div className="a1-clash">
-              <strong>Trùng lịch tài nguyên</strong>
-              {checked.clashes.map((c, i) => (
-                <p key={i}>{c.message}</p>
-              ))}
-            </div>
-          )}
-          {!!checked.items?.length && (
-            <section className="a1-suggestion">
-              <h3>{checked.available ? 'Lịch có thể gửi' : 'Gợi ý giờ trống'}</h3>
-              {checked.suggestion?.note && <p>{checked.suggestion.note}</p>}
-              <Milestones items={checked.items} />
-              <button type="button" className="button" disabled={!!pending} onClick={send}>
-                {pending === 'proposal' ? 'Đang gửi…' : 'Gửi đề xuất vào chat'}
-              </button>
-            </section>
-          )}
-        </div>
-      )}
+      {/* Always in the page, so a screen reader announces the result put into it. */}
+      <div aria-live="polite">
+        {checked && (
+          <>
+            {checked.available ? (
+              <p className="a1-success">Người và phòng đều trống ở giờ đã chọn.</p>
+            ) : (
+              <Refusal
+                items={checked.requested}
+                clashes={checked.clashes}
+                outsideHours={checked.outsideHours}
+              />
+            )}
+            {checked.items?.length ? (
+              <section className="a1-suggestion">
+                <h3>{checked.available ? 'Lịch có thể gửi' : 'Gợi ý giờ trống'}</h3>
+                {checked.suggestion?.note && <p>{checked.suggestion.note}</p>}
+                <Milestones items={checked.items} />
+                <button type="button" className="button" disabled={!!pending} onClick={send}>
+                  {pending === 'proposal' ? 'Đang gửi…' : 'Gửi đề xuất vào chat'}
+                </button>
+              </section>
+            ) : (
+              <p>Chưa có giờ trống để gợi ý. Đổi ngày hoặc giờ rồi kiểm tra lại.</p>
+            )}
+          </>
+        )}
+      </div>
     </>
   );
 }

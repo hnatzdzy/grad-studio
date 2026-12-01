@@ -556,6 +556,19 @@
 .a1-suggestion .button {
   margin: var(--space-2) 0 0;
 }
+.a1-clash ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.a1-clash li {
+  margin-top: var(--space-3);
+}
+.a1-clash li > span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
 .a1-success {
   background: var(--success-bg);
   color: var(--success);
