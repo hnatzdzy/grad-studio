@@ -1,0 +1,1022 @@
+{
+  "passed": 203,
+  "failed": 0,
+  "blockedExternalRequests": [],
+  "results": [
+    {
+      "name": "360: signed out, direct open goes to sign-in with next",
+      "ok": true,
+      "detail": "/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-linh-1024"
+    },
+    {
+      "name": "360: sign-in returns to the same path and query",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "360: reload keeps the route and its conversation",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "360: after reload the agreed booking form is back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360: sign-out goes to sign-in without next",
+      "ok": true,
+      "detail": "/dang-nhap"
+    },
+    {
+      "name": "360: signing in again after sign-out lands on the Admin home",
+      "ok": true,
+      "detail": "/quan-tri"
+    },
+    {
+      "name": "360: the header link opens A1",
+      "ok": true,
+      "detail": "/admin/hoi-thoai"
+    },
+    {
+      "name": "360: a lost session signs in back to the exact route",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-pending"
+    },
+    {
+      "name": "360: linh gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "360: linh sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "360: linh sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: wrong-role at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "360: mai gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "360: mai sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "360: mai sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360: superadmin gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "360: superadmin sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "360: superadmin sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768: signed out, direct open goes to sign-in with next",
+      "ok": true,
+      "detail": "/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-linh-1024"
+    },
+    {
+      "name": "768: sign-in returns to the same path and query",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "768: reload keeps the route and its conversation",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "768: after reload the agreed booking form is back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768: sign-out goes to sign-in without next",
+      "ok": true,
+      "detail": "/dang-nhap"
+    },
+    {
+      "name": "768: signing in again after sign-out lands on the Admin home",
+      "ok": true,
+      "detail": "/quan-tri"
+    },
+    {
+      "name": "768: the header link opens A1",
+      "ok": true,
+      "detail": "/admin/hoi-thoai"
+    },
+    {
+      "name": "768: a lost session signs in back to the exact route",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-pending"
+    },
+    {
+      "name": "768: linh gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "768: linh sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768: linh sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: wrong-role at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "768: mai gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "768: mai sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768: mai sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "768: superadmin gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "768: superadmin sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768: superadmin sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1280: signed out, direct open goes to sign-in with next",
+      "ok": true,
+      "detail": "/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-linh-1024"
+    },
+    {
+      "name": "1280: sign-in returns to the same path and query",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "1280: reload keeps the route and its conversation",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "1280: after reload the agreed booking form is back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1280: sign-out goes to sign-in without next",
+      "ok": true,
+      "detail": "/dang-nhap"
+    },
+    {
+      "name": "1280: signing in again after sign-out lands on the Admin home",
+      "ok": true,
+      "detail": "/quan-tri"
+    },
+    {
+      "name": "1280: the header link opens A1",
+      "ok": true,
+      "detail": "/admin/hoi-thoai"
+    },
+    {
+      "name": "1280: a lost session signs in back to the exact route",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-pending"
+    },
+    {
+      "name": "1280: linh gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "1280: linh sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1280: linh sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: wrong-role at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "1280: mai gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "1280: mai sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1280: mai sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1280: superadmin gets the no-access screen",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "1280: superadmin sends no Admin conversation or availability request",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1280: superadmin sees no horizontal scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pending: Tạo booking is disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pending: the reason is said",
+      "ok": true,
+      "detail": "Khách chưa đồng ý giờ đề xuất."
+    },
+    {
+      "name": "pending: the button points at the reason",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pending: no assignment controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pending: no resources request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pending: a forced click sends no booking",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: pending-locked at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: pending-locked at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: pending-locked at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "09:00: title says resource clash",
+      "ok": true,
+      "detail": "Trùng lịch tài nguyên"
+    },
+    {
+      "name": "09:00: Mai's busy block is on the make-up milestone",
+      "ok": true,
+      "detail": "[('Mốc trang điểm', ['Mai bận 08:00–12:00 ngày 24/10/2026.'])]"
+    },
+    {
+      "name": "09:00: answer has no closed hour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "09:00: suggestion is 13:00–14:00 and 14:00–16:00",
+      "ok": true,
+      "detail": "['13:00–14:00', '14:00–16:00']"
+    },
+    {
+      "name": "09:00: exactly one send button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: clash-only at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: clash-only at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: clash-only at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "outside only: title says opening hours",
+      "ok": true,
+      "detail": "Ngoài giờ mở cửa"
+    },
+    {
+      "name": "outside only: each early milestone has its own reason",
+      "ok": true,
+      "detail": "[('Mốc trang điểm', ['Lịch 06:00–07:00 ngày 25/10/2026 nằm ngoài giờ mở cửa 07:30–20:00.']), ('Mốc chụp ảnh', ['Lịch 07:00–09:00 ngày 25/10/2026 nằm ngoài giờ mở cửa 07:30–20:00.'])]"
+    },
+    {
+      "name": "outside only: no clash in the answer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "outside only: nothing can be sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "outside only: says there is no free time to offer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: outside-only at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: outside-only at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: outside-only at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "both on one milestone: title names both",
+      "ok": true,
+      "detail": "Trùng lịch và ngoài giờ mở cửa"
+    },
+    {
+      "name": "both on one milestone: clash then closed hour",
+      "ok": true,
+      "detail": "[('Mốc trang điểm', ['Mai bận 08:00–12:00 ngày 24/10/2026.', 'Lịch 07:15–08:15 ngày 24/10/2026 nằm ngoài giờ mở cửa 07:30–20:00.'])]"
+    },
+    {
+      "name": "both on one milestone: nothing can be sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: both-one-milestone at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: both-one-milestone at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: both-one-milestone at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "both on two milestones: title names both",
+      "ok": true,
+      "detail": "Trùng lịch và ngoài giờ mở cửa"
+    },
+    {
+      "name": "both on two milestones: each reason on its milestone",
+      "ok": true,
+      "detail": "[('Mốc trang điểm', ['Mai bận 08:00–12:00 ngày 24/10/2026.']), ('Mốc chụp ảnh', ['Lịch 09:00–11:00 ngày 24/10/2026 nằm ngoài giờ mở cửa 07:30–10:00.'])]"
+    },
+    {
+      "name": "both on two milestones: nothing can be sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: both-two-milestones at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: both-two-milestones at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "closing 12:00: clash only",
+      "ok": true,
+      "detail": "[('Mốc trang điểm', ['Mai bận 08:00–12:00 ngày 24/10/2026.'])]"
+    },
+    {
+      "name": "closing 12:00: no suggestion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closing 12:00: nothing can be sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: clash-no-suggestion at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "check error: message shown, day and time kept",
+      "ok": true,
+      "detail": "Có lỗi xảy ra, vui lòng thử lại."
+    },
+    {
+      "name": "check error: nothing can be sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "check in empty mode: neutral title, nothing to send",
+      "ok": true,
+      "detail": "Giờ này chưa dùng được"
+    },
+    {
+      "name": "18:01: one minute past closing is outside",
+      "ok": true,
+      "detail": "[('Mốc chụp ảnh', ['Lịch 18:01–20:01 ngày 25/10/2026 nằm ngoài giờ mở cửa 07:30–20:00.'])]"
+    },
+    {
+      "name": "18:01: nothing can be sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closing time: 18:00–20:00 is available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: closing-time at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: closing-time at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: closing-time at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "send after hours change: 409 INVALID_STATUS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "send after hours change: reason shown, input kept, send removed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "send: the button waits while the request is out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "send: two quick clicks send one proposal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "send: the suggested afternoon went out",
+      "ok": true,
+      "detail": "[('13:00', '14:00'), ('14:00', '16:00')]"
+    },
+    {
+      "name": "pending stays locked after the new offer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resources loading: button disabled with a reason",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: resources-loading at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: resources-loading at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: resources-loading at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "resources error: server message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resources error: button disabled with a reason",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: resources-error at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: resources-error at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: resources-error at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "resources retry: recovers without a page reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resources retry: exactly one new request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resources offline: connection message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resources offline: retry recovers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resources empty: no controls, button disabled with a reason",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: resources-empty at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: resources-empty at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: resources-empty at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "resources: one request per load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "accepted: button enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "accepted: no ID text inputs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "accepted: room name from the list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "accepted: choices follow the job and the agreed milestones",
+      "ok": true,
+      "detail": "{'makeup': ['Chọn người', 'Mai'], 'shoot': ['Chọn người', 'Tuấn'], 'edit': ['Chọn người', 'Tuấn']}"
+    },
+    {
+      "name": "no horizontal scroll: agreed-form at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: agreed-form at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: agreed-form at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "empty submit: one message per field",
+      "ok": true,
+      "detail": "{'makeup': 'Chọn người trang điểm.', 'shoot': 'Chọn người chụp ảnh.', 'edit': 'Chọn người chỉnh ảnh.'}"
+    },
+    {
+      "name": "empty submit: messages tied to their controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty submit: focus on the first field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty submit: nothing sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: field-errors at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: field-errors at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: field-errors at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "choosing clears only that field's message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: list-open at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "500: message shown and choices kept",
+      "ok": true,
+      "detail": "Có lỗi xảy ra, vui lòng thử lại."
+    },
+    {
+      "name": "no horizontal scroll: booking-error at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: booking-error at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: booking-error at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "offline: message shown and choices kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "400: the server's field message is on its control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "400: that control takes focus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "400: choices kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: server-field-error at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "404: unknown account said, choices kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "409: closed hour said in words",
+      "ok": true,
+      "detail": "Lịch 13:00–14:00 ngày 24/10/2026 nằm ngoài giờ mở cửa 07:30–12:00."
+    },
+    {
+      "name": "409: conversation read again, choices kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: booking-409 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: booking-409 at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: booking-409 at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "create: button and controls wait",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: creating at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "create: three quick submits send one request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "create: userId sent per contract",
+      "ok": true,
+      "detail": "{'conversationId': 'conv-linh-1024', 'assignments': {'makeup': 'u-mai', 'shoot': 'u-tuan', 'edit': 'u-tuan'}}"
+    },
+    {
+      "name": "create: GS-1024 is 1.800.000đ, deposit 540.000đ, waiting for it",
+      "ok": true,
+      "detail": "(1800000, 540000, 1260000, 'Chờ cọc 30%')"
+    },
+    {
+      "name": "create: the button is gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: created at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: created at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: created at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "create: reload still shows GS-1024 and no button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "create: a repeat is refused",
+      "ok": true,
+      "detail": "{'error': {'code': 'INVALID_STATUS', 'message': 'Hội thoại này đã có booking.'}}"
+    },
+    {
+      "name": "create: exactly one GS-1024, no GS-1025",
+      "ok": true,
+      "detail": "['GS-1024', 'GS-1023', 'GS-1022', 'GS-1021', 'GS-1020']"
+    },
+    {
+      "name": "no make-up: two controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no make-up: assignments carry shoot and edit only",
+      "ok": true,
+      "detail": "{'conversationId': 'conv-linh-pending', 'assignments': {'shoot': 'u-tuan', 'edit': 'u-tuan'}}"
+    },
+    {
+      "name": "slow: the page says it is loading",
+      "ok": true,
+      "detail": "Đang tải…"
+    },
+    {
+      "name": "no horizontal scroll: page-loading at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: page-loading at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: page-loading at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "slow: conversation, planner and people arrive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "error: message and Thử lại",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: page-error at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: page-error at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: page-error at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "error: retry in error mode shows the error again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "error: retry recovers in normal without reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "error: a failed session check recovers on the same route",
+      "ok": true,
+      "detail": "/admin/hoi-thoai?conversationId=conv-linh-1024"
+    },
+    {
+      "name": "empty: the page says there is no conversation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty: no resources request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal scroll: page-empty at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: page-empty at 768",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: page-empty at 1280",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "keyboard: Tab runs makeup, shoot, edit, create",
+      "ok": true,
+      "detail": "['Gửi', 'a1-makeup', 'a1-shoot', 'a1-edit', 'Tạo booking']"
+    },
+    {
+      "name": "keyboard: every stop shows a focus ring",
+      "ok": true,
+      "detail": "[('Gửi', True), ('a1-makeup', True), ('a1-shoot', True), ('a1-edit', True), ('Tạo booking', True)]"
+    },
+    {
+      "name": "keyboard: Enter submits; focus moves to the first error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: the focused control is marked invalid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Escape closes without choosing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: arrows and Enter choose Mai",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Space and End choose Tuấn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: typing finds Tuấn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: GS-1024 created without a pointer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Enter in the time field checks the schedule",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: next stop after the check is send",
+      "ok": true,
+      "detail": "Gửi đề xuất vào chat"
+    },
+    {
+      "name": "keyboard: Enter sends the suggestion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard 360: the Booking tab opens with Enter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page error",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

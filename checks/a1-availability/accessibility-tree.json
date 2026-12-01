@@ -1,0 +1,3217 @@
+{
+  "clash-only": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio"
+    },
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "heading",
+      "name": "Hội thoại & xếp lịch",
+      "level": 1
+    },
+    {
+      "role": "region",
+      "name": "Booking mới"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Nguyễn Thùy Linh",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Cập nhật phản hồi",
+      "description": "Cập nhật phản hồi"
+    },
+    {
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "live": "polite"
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp cá nhân",
+      "level": 2
+    },
+    {
+      "role": "DescriptionList",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Thứ Bảy, 24/10",
+      "level": 2
+    },
+    {
+      "role": "status",
+      "name": "",
+      "live": "polite"
+    },
+    {
+      "role": "figure",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "Khách đang chờ",
+      "level": 2
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "searchbox",
+      "name": "Tìm khách hàng"
+    },
+    {
+      "role": "group",
+      "name": "Lọc theo trạng thái"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Trả lời khách"
+    },
+    {
+      "role": "button",
+      "name": "Gửi"
+    },
+    {
+      "role": "term",
+      "name": "Khách hàng"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Ngày chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giờ bắt đầu chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Tạo booking",
+      "description": "Khách chưa đồng ý giờ đề xuất.",
+      "disabled": true
+    },
+    {
+      "role": "Figcaption",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Soạn đề xuất"
+    },
+    {
+      "role": "group",
+      "name": "Kiểm tra người và phòng"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Tất cả 9"
+    },
+    {
+      "role": "button",
+      "name": "Chưa trả lời 1"
+    },
+    {
+      "role": "button",
+      "name": "Đang tư vấn 2"
+    },
+    {
+      "role": "button",
+      "name": "Đã chốt lịch 6"
+    },
+    {
+      "role": "button",
+      "name": "Hoàn thành 0"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "value": "2026-10-24"
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu",
+      "value": "09:00"
+    },
+    {
+      "role": "button",
+      "name": "Kiểm tra lịch"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "heading",
+      "name": "Gợi ý giờ trống",
+      "level": 3
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Gửi đề xuất vào chat"
+    },
+    {
+      "role": "button",
+      "name": "Bảo Chưa trả lời"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1020"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "Hoa Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Phúc Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1021"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1022"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1023"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "combobox",
+      "name": "Gói chụp",
+      "value": "Gói Tốt nghiệp Premium"
+    },
+    {
+      "role": "checkbox",
+      "name": "Có mốc trang điểm"
+    },
+    {
+      "role": "combobox",
+      "name": "Người trang điểm và thời lượng",
+      "value": "staff:mai, 1 giờ"
+    },
+    {
+      "role": "combobox",
+      "name": "Người chụp và phòng",
+      "value": "staff:tuan, room:phong-b"
+    },
+    {
+      "role": "combobox",
+      "name": "Mốc tính giờ",
+      "value": "Chụp ảnh"
+    },
+    {
+      "role": "button",
+      "name": "Show date picker Show date picker"
+    },
+    {
+      "role": "button",
+      "name": "Show time picker Show time picker"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "spinbutton",
+      "name": "Month Month",
+      "value": 10
+    },
+    {
+      "role": "spinbutton",
+      "name": "Day Day",
+      "value": 24
+    },
+    {
+      "role": "spinbutton",
+      "name": "Year Year",
+      "value": 2026
+    },
+    {
+      "role": "spinbutton",
+      "name": "Hours Hours",
+      "value": 9
+    },
+    {
+      "role": "spinbutton",
+      "name": "Minutes Minutes",
+      "value": 0
+    },
+    {
+      "role": "spinbutton",
+      "name": "AM/PM AM/PM",
+      "value": 1
+    }
+  ],
+  "outside-only": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio"
+    },
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "heading",
+      "name": "Hội thoại & xếp lịch",
+      "level": 1
+    },
+    {
+      "role": "region",
+      "name": "Booking mới"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Nguyễn Thùy Linh",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Cập nhật phản hồi",
+      "description": "Cập nhật phản hồi"
+    },
+    {
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "live": "polite"
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp cá nhân",
+      "level": 2
+    },
+    {
+      "role": "DescriptionList",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Thứ Bảy, 24/10",
+      "level": 2
+    },
+    {
+      "role": "status",
+      "name": "",
+      "live": "polite"
+    },
+    {
+      "role": "figure",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "Khách đang chờ",
+      "level": 2
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "searchbox",
+      "name": "Tìm khách hàng"
+    },
+    {
+      "role": "group",
+      "name": "Lọc theo trạng thái"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Trả lời khách"
+    },
+    {
+      "role": "button",
+      "name": "Gửi"
+    },
+    {
+      "role": "term",
+      "name": "Khách hàng"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Ngày chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giờ bắt đầu chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Tạo booking",
+      "description": "Khách chưa đồng ý giờ đề xuất.",
+      "disabled": true
+    },
+    {
+      "role": "Figcaption",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Soạn đề xuất"
+    },
+    {
+      "role": "group",
+      "name": "Kiểm tra người và phòng"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Tất cả 9"
+    },
+    {
+      "role": "button",
+      "name": "Chưa trả lời 1"
+    },
+    {
+      "role": "button",
+      "name": "Đang tư vấn 2"
+    },
+    {
+      "role": "button",
+      "name": "Đã chốt lịch 6"
+    },
+    {
+      "role": "button",
+      "name": "Hoàn thành 0"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "value": "2026-10-25"
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu",
+      "value": "06:00"
+    },
+    {
+      "role": "button",
+      "name": "Kiểm tra lịch"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "button",
+      "name": "Bảo Chưa trả lời"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1020"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "Hoa Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Phúc Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1021"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1022"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1023"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "combobox",
+      "name": "Gói chụp",
+      "value": "Gói Tốt nghiệp Premium"
+    },
+    {
+      "role": "checkbox",
+      "name": "Có mốc trang điểm"
+    },
+    {
+      "role": "combobox",
+      "name": "Người trang điểm và thời lượng",
+      "value": "staff:mai, 1 giờ"
+    },
+    {
+      "role": "combobox",
+      "name": "Người chụp và phòng",
+      "value": "staff:tuan, room:phong-b"
+    },
+    {
+      "role": "combobox",
+      "name": "Mốc tính giờ",
+      "value": "Trang điểm"
+    },
+    {
+      "role": "button",
+      "name": "Show date picker Show date picker"
+    },
+    {
+      "role": "button",
+      "name": "Show time picker Show time picker"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "spinbutton",
+      "name": "Month Month",
+      "value": 10
+    },
+    {
+      "role": "spinbutton",
+      "name": "Day Day",
+      "value": 25
+    },
+    {
+      "role": "spinbutton",
+      "name": "Year Year",
+      "value": 2026
+    },
+    {
+      "role": "spinbutton",
+      "name": "Hours Hours",
+      "value": 6
+    },
+    {
+      "role": "spinbutton",
+      "name": "Minutes Minutes",
+      "value": 0
+    },
+    {
+      "role": "spinbutton",
+      "name": "AM/PM AM/PM",
+      "value": 1
+    }
+  ],
+  "resources-error": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio"
+    },
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "heading",
+      "name": "Hội thoại & xếp lịch",
+      "level": 1
+    },
+    {
+      "role": "region",
+      "name": "Booking mới"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Nguyễn Thùy Linh",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Cập nhật phản hồi",
+      "description": "Cập nhật phản hồi"
+    },
+    {
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "live": "polite"
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp cá nhân",
+      "level": 2
+    },
+    {
+      "role": "DescriptionList",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Thứ Bảy, 24/10",
+      "level": 2
+    },
+    {
+      "role": "figure",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "Khách đang chờ",
+      "level": 2
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "searchbox",
+      "name": "Tìm khách hàng"
+    },
+    {
+      "role": "group",
+      "name": "Lọc theo trạng thái"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Trả lời khách"
+    },
+    {
+      "role": "button",
+      "name": "Gửi"
+    },
+    {
+      "role": "term",
+      "name": "Khách hàng"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Ngày chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giờ bắt đầu chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Phân công"
+    },
+    {
+      "role": "button",
+      "name": "Tạo booking",
+      "description": "Cần tải được danh sách nhân viên để tạo booking.",
+      "disabled": true
+    },
+    {
+      "role": "Figcaption",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Soạn đề xuất"
+    },
+    {
+      "role": "group",
+      "name": "Kiểm tra người và phòng"
+    },
+    {
+      "role": "button",
+      "name": "Tất cả 9"
+    },
+    {
+      "role": "button",
+      "name": "Chưa trả lời 1"
+    },
+    {
+      "role": "button",
+      "name": "Đang tư vấn 2"
+    },
+    {
+      "role": "button",
+      "name": "Đã chốt lịch 6"
+    },
+    {
+      "role": "button",
+      "name": "Hoàn thành 0"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "alert",
+      "name": "",
+      "live": "assertive"
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "value": "2026-10-24"
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu",
+      "value": "14:00"
+    },
+    {
+      "role": "button",
+      "name": "Kiểm tra lịch"
+    },
+    {
+      "role": "button",
+      "name": "Bảo Chưa trả lời"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1020"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "Hoa Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Phúc Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1021"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1022"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1023"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Thử lại"
+    },
+    {
+      "role": "combobox",
+      "name": "Gói chụp",
+      "value": "Gói Tốt nghiệp Premium"
+    },
+    {
+      "role": "checkbox",
+      "name": "Có mốc trang điểm"
+    },
+    {
+      "role": "combobox",
+      "name": "Người trang điểm và thời lượng",
+      "value": "staff:mai, 1 giờ"
+    },
+    {
+      "role": "combobox",
+      "name": "Người chụp và phòng",
+      "value": "staff:tuan, room:phong-b"
+    },
+    {
+      "role": "combobox",
+      "name": "Mốc tính giờ",
+      "value": "Chụp ảnh"
+    },
+    {
+      "role": "button",
+      "name": "Show date picker Show date picker"
+    },
+    {
+      "role": "button",
+      "name": "Show time picker Show time picker"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "spinbutton",
+      "name": "Month Month",
+      "value": 10
+    },
+    {
+      "role": "spinbutton",
+      "name": "Day Day",
+      "value": 24
+    },
+    {
+      "role": "spinbutton",
+      "name": "Year Year",
+      "value": 2026
+    },
+    {
+      "role": "spinbutton",
+      "name": "Hours Hours",
+      "value": 2
+    },
+    {
+      "role": "spinbutton",
+      "name": "Minutes Minutes",
+      "value": 0
+    },
+    {
+      "role": "spinbutton",
+      "name": "AM/PM AM/PM",
+      "value": 2
+    }
+  ],
+  "agreed-form": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio"
+    },
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "heading",
+      "name": "Hội thoại & xếp lịch",
+      "level": 1
+    },
+    {
+      "role": "region",
+      "name": "Booking mới"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Nguyễn Thùy Linh",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Cập nhật phản hồi",
+      "description": "Cập nhật phản hồi"
+    },
+    {
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "live": "polite"
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp cá nhân",
+      "level": 2
+    },
+    {
+      "role": "DescriptionList",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Thứ Bảy, 24/10",
+      "level": 2
+    },
+    {
+      "role": "figure",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "Khách đang chờ",
+      "level": 2
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "searchbox",
+      "name": "Tìm khách hàng"
+    },
+    {
+      "role": "group",
+      "name": "Lọc theo trạng thái"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Trả lời khách"
+    },
+    {
+      "role": "button",
+      "name": "Gửi"
+    },
+    {
+      "role": "term",
+      "name": "Khách hàng"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Ngày chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giờ bắt đầu chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Phân công"
+    },
+    {
+      "role": "button",
+      "name": "Tạo booking"
+    },
+    {
+      "role": "Figcaption",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Soạn đề xuất"
+    },
+    {
+      "role": "group",
+      "name": "Kiểm tra người và phòng"
+    },
+    {
+      "role": "button",
+      "name": "Tất cả 9"
+    },
+    {
+      "role": "button",
+      "name": "Chưa trả lời 1"
+    },
+    {
+      "role": "button",
+      "name": "Đang tư vấn 2"
+    },
+    {
+      "role": "button",
+      "name": "Đã chốt lịch 6"
+    },
+    {
+      "role": "button",
+      "name": "Hoàn thành 0"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "value": "2026-10-24"
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu",
+      "value": "14:00"
+    },
+    {
+      "role": "button",
+      "name": "Kiểm tra lịch"
+    },
+    {
+      "role": "button",
+      "name": "Bảo Chưa trả lời"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1020"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "Hoa Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Phúc Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1021"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1022"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1023"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "combobox",
+      "name": "Trang điểm",
+      "value": "Chọn người",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Chụp ảnh",
+      "value": "Chọn người",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Chỉnh ảnh",
+      "value": "Chọn người",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Gói chụp",
+      "value": "Gói Tốt nghiệp Premium"
+    },
+    {
+      "role": "checkbox",
+      "name": "Có mốc trang điểm"
+    },
+    {
+      "role": "combobox",
+      "name": "Người trang điểm và thời lượng",
+      "value": "staff:mai, 1 giờ"
+    },
+    {
+      "role": "combobox",
+      "name": "Người chụp và phòng",
+      "value": "staff:tuan, room:phong-b"
+    },
+    {
+      "role": "combobox",
+      "name": "Mốc tính giờ",
+      "value": "Chụp ảnh"
+    },
+    {
+      "role": "button",
+      "name": "Show date picker Show date picker"
+    },
+    {
+      "role": "button",
+      "name": "Show time picker Show time picker"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "spinbutton",
+      "name": "Month Month",
+      "value": 10
+    },
+    {
+      "role": "spinbutton",
+      "name": "Day Day",
+      "value": 24
+    },
+    {
+      "role": "spinbutton",
+      "name": "Year Year",
+      "value": 2026
+    },
+    {
+      "role": "spinbutton",
+      "name": "Hours Hours",
+      "value": 2
+    },
+    {
+      "role": "spinbutton",
+      "name": "Minutes Minutes",
+      "value": 0
+    },
+    {
+      "role": "spinbutton",
+      "name": "AM/PM AM/PM",
+      "value": 2
+    }
+  ],
+  "field-errors": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio"
+    },
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "heading",
+      "name": "Hội thoại & xếp lịch",
+      "level": 1
+    },
+    {
+      "role": "region",
+      "name": "Booking mới"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Nguyễn Thùy Linh",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Cập nhật phản hồi",
+      "description": "Cập nhật phản hồi"
+    },
+    {
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "live": "polite"
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp cá nhân",
+      "level": 2
+    },
+    {
+      "role": "DescriptionList",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Thứ Bảy, 24/10",
+      "level": 2
+    },
+    {
+      "role": "figure",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "Khách đang chờ",
+      "level": 2
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "searchbox",
+      "name": "Tìm khách hàng"
+    },
+    {
+      "role": "group",
+      "name": "Lọc theo trạng thái"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Trả lời khách"
+    },
+    {
+      "role": "button",
+      "name": "Gửi"
+    },
+    {
+      "role": "term",
+      "name": "Khách hàng"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Ngày chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giờ bắt đầu chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Phân công"
+    },
+    {
+      "role": "button",
+      "name": "Tạo booking"
+    },
+    {
+      "role": "Figcaption",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": "Soạn đề xuất"
+    },
+    {
+      "role": "group",
+      "name": "Kiểm tra người và phòng"
+    },
+    {
+      "role": "button",
+      "name": "Tất cả 9"
+    },
+    {
+      "role": "button",
+      "name": "Chưa trả lời 1"
+    },
+    {
+      "role": "button",
+      "name": "Đang tư vấn 2"
+    },
+    {
+      "role": "button",
+      "name": "Đã chốt lịch 6"
+    },
+    {
+      "role": "button",
+      "name": "Hoàn thành 0"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Legend",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "value": "2026-10-24"
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu",
+      "value": "14:00"
+    },
+    {
+      "role": "button",
+      "name": "Kiểm tra lịch"
+    },
+    {
+      "role": "button",
+      "name": "Bảo Chưa trả lời"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1020"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "Hoa Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Phúc Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1021"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1022"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1023"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "combobox",
+      "name": "Trang điểm",
+      "description": "Chọn người trang điểm.",
+      "value": "Chọn người",
+      "invalid": "true",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Chụp ảnh",
+      "description": "Chọn người chụp ảnh.",
+      "value": "Chọn người",
+      "invalid": "true",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Chỉnh ảnh",
+      "description": "Chọn người chỉnh ảnh.",
+      "value": "Chọn người",
+      "invalid": "true",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Gói chụp",
+      "value": "Gói Tốt nghiệp Premium"
+    },
+    {
+      "role": "checkbox",
+      "name": "Có mốc trang điểm"
+    },
+    {
+      "role": "combobox",
+      "name": "Người trang điểm và thời lượng",
+      "value": "staff:mai, 1 giờ"
+    },
+    {
+      "role": "combobox",
+      "name": "Người chụp và phòng",
+      "value": "staff:tuan, room:phong-b"
+    },
+    {
+      "role": "combobox",
+      "name": "Mốc tính giờ",
+      "value": "Chụp ảnh"
+    },
+    {
+      "role": "button",
+      "name": "Show date picker Show date picker"
+    },
+    {
+      "role": "button",
+      "name": "Show time picker Show time picker"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "spinbutton",
+      "name": "Month Month",
+      "value": 10
+    },
+    {
+      "role": "spinbutton",
+      "name": "Day Day",
+      "value": 24
+    },
+    {
+      "role": "spinbutton",
+      "name": "Year Year",
+      "value": 2026
+    },
+    {
+      "role": "spinbutton",
+      "name": "Hours Hours",
+      "value": 2
+    },
+    {
+      "role": "spinbutton",
+      "name": "Minutes Minutes",
+      "value": 0
+    },
+    {
+      "role": "spinbutton",
+      "name": "AM/PM AM/PM",
+      "value": 2
+    }
+  ],
+  "created": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio"
+    },
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "heading",
+      "name": "Hội thoại & xếp lịch",
+      "level": 1
+    },
+    {
+      "role": "region",
+      "name": "Booking mới"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Nguyễn Thùy Linh",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Cập nhật phản hồi",
+      "description": "Cập nhật phản hồi"
+    },
+    {
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "live": "polite"
+    },
+    {
+      "role": "form",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp cá nhân",
+      "level": 2
+    },
+    {
+      "role": "DescriptionList",
+      "name": ""
+    },
+    {
+      "role": "status",
+      "name": "",
+      "live": "polite"
+    },
+    {
+      "role": "heading",
+      "name": "Thứ Bảy, 24/10",
+      "level": 2
+    },
+    {
+      "role": "status",
+      "name": "",
+      "live": "polite"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "Khách đang chờ",
+      "level": 2
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "searchbox",
+      "name": "Tìm khách hàng"
+    },
+    {
+      "role": "group",
+      "name": "Lọc theo trạng thái"
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "list",
+      "name": ""
+    },
+    {
+      "role": "LabelText",
+      "name": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Trả lời khách"
+    },
+    {
+      "role": "button",
+      "name": "Gửi"
+    },
+    {
+      "role": "term",
+      "name": "Khách hàng"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Ngày chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giờ bắt đầu chụp"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá gói"
+    },
+    {
+      "role": "definition",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "button",
+      "name": "Tất cả 9"
+    },
+    {
+      "role": "button",
+      "name": "Chưa trả lời 1"
+    },
+    {
+      "role": "button",
+      "name": "Đang tư vấn 2"
+    },
+    {
+      "role": "button",
+      "name": "Đã chốt lịch 6"
+    },
+    {
+      "role": "button",
+      "name": "Hoàn thành 0"
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "time",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Bảo Chưa trả lời"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1020"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1024"
+    },
+    {
+      "role": "button",
+      "name": "Nguyễn Thùy Linh Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "Hoa Đã chốt lịch"
+    },
+    {
+      "role": "button",
+      "name": "Phúc Đang tư vấn"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1021"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1022"
+    },
+    {
+      "role": "button",
+      "name": "An Đã chốt lịch GS-1023"
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    },
+    {
+      "role": "strong",
+      "name": ""
+    }
+  ]
+}
