@@ -2831,7 +2831,7 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 ### 2026-12-01 — Yến — Merge main into the A1 availability branch
 
 - **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
-- **Request:** See brief.md, the end of “A1 with the availability reasons and resources”, commit e4cdfc2.
+- **Request:** See brief.md, the end of “Connect A1 to the availability reasons and resources (PR #20)”, commit e4cdfc2.
 - **Changed:** merge commit 1c8ac53 brings `origin/main` 11bb8be (pull request #42, F7 customer booking screens) into `yen/a1-availability`. Conflicts only in AI-LOG.md and brief.md, where both sides had added entries at the same place; the entries of both sides were kept, this branch's first. No line under `client/`, `mock/`, `server/` or `docs/api/` was resolved by hand; `docs/api/`, `server/` and the package files are the same as on `origin/main`, and `mock/` differs only by this branch's own `admin-route.mjs` and `admin-schedule.test.mjs`.
 - **Rejected:** Nothing proposed was turned down.
 - **Checks (assistant):** this file has 153 dated entries after the merge, 145 of the merge base + 7 from this branch + 1 from `main`; `npm run check` passed; `npm test` 161/161; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size). On that build with `vite preview` and a fresh mock on ports of their own, headless Edge at 1280 px, as Thảo: `/admin/hoi-thoai?conversationId=conv-linh-1024` shows the A1 heading and the *Trang điểm*, *Chụp ảnh*, *Chỉnh ảnh* assignment lists, no sideways scroll; in `conv-linh-pending` **Tạo booking** is disabled; no answer of 400 or more.
