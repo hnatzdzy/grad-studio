@@ -7,6 +7,10 @@ export const MAX_PHOTO_BYTES = 2097152;
 const jobPath = (id) => '/api/staff/jobs/' + encodeURIComponent(id);
 export const listStaffJobs = (signal) => request('/api/staff/jobs', { signal });
 export const getStaffJob = (id, signal) => request(jobPath(id), { signal });
+export const updatePhotoEditing = (id, body, signal) =>
+  request(jobPath(id) + '/editing', { method: 'PATCH', body, signal });
+export const reportPhotoEditing = (id, version, signal) =>
+  request(jobPath(id) + '/editing/report', { method: 'POST', body: { version }, signal });
 export const setStaffJobStatus = (id, status, signal) =>
   request(jobPath(id), { method: 'PATCH', body: { status }, signal });
 
