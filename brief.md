@@ -3563,3 +3563,8 @@ tool: OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in thi
 > rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
 
 Publish the completed customer registration/sign-in work and unpublished review records. Preserve existing commits/SHAs and uncommitted files. Consolidate completed review records for PRs 18/33/35/36/40/41/44 on this documentation branch; keep the abandoned PR35 repair local, following Vy’s earlier stop instruction. Bring current main into the authentication/F8 branches as needed to publish conflict-free proposals, preserving feature logic. The question about self-merging is not authorization to bypass the team review rule or merge pending feature PRs. PA#3 does not itself mandate another member’s approval; AGENTS.md §7 does. No exception is recorded as approved in this task. Open reviewable PRs, preserve the role of human reviewers, and do not merge pending PRs.
+### 2026-11-29 — Vy — Review PR #33 (F1 public catalogue screens)
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> bạn review PR #33 của Hằng giúp mình
