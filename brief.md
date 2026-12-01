@@ -3572,3 +3572,9 @@ Before starting, the assistant asked two questions, because the A1 branch was no
 - When to start, with the session “A1 Planner không trang điểm” running: “đã xong”.
 
 The assistant then checked that the session had stopped and branched from its last commit, `36fdd07`.
+
+The hand-over ended with the assistant's question: “Mình sửa tiêu đề ngày của Lịch tài nguyên cho khớp ngày đang kiểm, ngay trên nhánh này nhé?” (the heading kept 24/10 while 25/10 was being checked). Yến's answer, recorded verbatim before the change:
+
+```text
+Sửa tiêu đề ngày
+```
