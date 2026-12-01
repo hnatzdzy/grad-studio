@@ -17,6 +17,7 @@ export default function StudioHeader({
   staffLinks = [],
 }) {
   const { pathname } = useLocation();
+  const editingPhotos = pathname.startsWith('/staff/cong-viec/') && pathname.endsWith('-edit');
   const header = useRef(null);
   useEffect(() => {
     function closeMenus(event) {
@@ -57,8 +58,8 @@ export default function StudioHeader({
           aria-current={
             (
               to === '/staff/anh'
-                ? pathname === to || pathname.startsWith('/staff/anh-xem-truoc/')
-                : pathname === to || pathname.startsWith('/staff/cong-viec/')
+                ? pathname === to || pathname.startsWith('/staff/anh-xem-truoc/') || editingPhotos
+                : pathname === to || (pathname.startsWith('/staff/cong-viec/') && !editingPhotos)
             )
               ? 'page'
               : undefined

@@ -49,6 +49,23 @@
 .container.staff-main:has(.staff-upload-layout) {
   max-width: none;
 }
+.container.staff-main:has(.staff-editor-layout) {
+  max-width: none;
+}
+.staff-editor-gallery .staff-photo {
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--space-4);
+  background: var(--surface);
+}
+.staff-editor-gallery .staff-photos {
+  gap: var(--space-4);
+}
+@media (min-width: 80rem) {
+  .staff-columns.staff-editor-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+}
 .staff-drop-zone .field {
   text-align: left;
 }
