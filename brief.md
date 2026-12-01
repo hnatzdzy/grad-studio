@@ -3788,3 +3788,78 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record t
 > Build scratch và preview riêng strictPort, không đụng process khác. Kiểm trực tiếp/reload các route F7 mới, đăng nhập khách không next vào /lich-chup và có next quay lại đúng trang/query; /khach-hang không vòng lặp, sai role vẫn chặn. Menu/footer/active link/focus/Esc ở 360/768/1280, font thường và Chrome defaultFontSize32 có thanh cuộn thật; smoke trang chủ animation giữ hết lỗi tràn đã sửa. Kiểm một luồng thanh toán 70% thực qua UI cổng F7: booking đủ điều kiện nhưng chưa lưu lựa chọn bị chặn, lưu qua gallery rồi thanh toán, kết quả và quay về booking/gallery đúng, lựa chọn khóa sau trả thành công; một ca cổng báo thất bại cho phép thử lại đúng main. Phân biệt thao tác UI thật với API fixture; không ghi đạt xuyên suốt nếu chỉ dựng trạng thái bằng API. Không sửa seed để làm demo qua. Chạy npm run check, npm test, diff-check và contract-check thường/strict trên mock riêng mới vì lần này tích hợp F7/payment; ghi đúng mọi FAIL, không yếu hóa checker hoặc nhận strict xanh nếu còn lỗi ví dụ ảnh nhị phân.
 >
 > Ghi AI-LOG đúng công việc/tool/model, quyền Git, nguồn merge, conflict và kết quả mới. Cập nhật FRONTEND/assets README nếu ghi đích /chat hoặc “chưa có F7” đã hết hạn; giữ lịch sử kiểm cũ. Chuẩn bị bản mô tả PR ngoài repo theo diff cuối so với main (điều hướng đồng bộ F7, nhãn Trang chủ, sửa tràn), không tiếp tục quảng bá đăng nhập vào chat. Chuẩn bị ghi chú cho Vy/Yến để tôi tự gửi, không gửi thay. Báo merge SHA, diff còn lại, URL preview và kết quả; entry tích hợp có thể nằm trong merge commit, sửa riêng phát sinh cần giữ thành diff review và nêu lệnh commit. Chưa push, mở PR hoặc đóng Issue #24; không tự nhận F9 hoàn tất chỉ vì F7 đã vào main.
+
+### 2026-12-02 · Vy · Publish completed local work and clarify the review rule before submission
+
+tool: OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in this session).
+
+> rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
+
+Publish the completed customer registration/sign-in work and unpublished review records. Preserve existing commits/SHAs and uncommitted files. Consolidate completed review records for PRs 18/33/35/36/40/41/44 on this documentation branch; keep the abandoned PR35 repair local, following Vy’s earlier stop instruction. Bring current main into the authentication/F8 branches as needed to publish conflict-free proposals, preserving feature logic. The question about self-merging is not authorization to bypass the team review rule or merge pending feature PRs. PA#3 does not itself mandate another member’s approval; AGENTS.md §7 does. No exception is recorded as approved in this task. Open reviewable PRs, preserve the role of human reviewers, and do not merge pending PRs.
+### 2026-11-29 — Vy — Review PR #33 (F1 public catalogue screens)
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> bạn review PR #33 của Hằng giúp mình
+
+### 2026-11-30 — Vy — Review and conditionally merge PR #18
+
+> check PR#18 cuả Yến, nếu k có gì sai merge nhen
+
+Review the latest PR head, its contract, shared booking serialization, preview metadata and tests. Run the relevant tests, all mock tests, formatting/lint and both contract-check modes on fresh mocks. Submit the review on the checked SHA. Merge with a merge commit only if there are no blocking findings, no unresolved change requests and CI is green on the final head. Keep the existing main working tree untouched. Record the review separately; do not push review records without a further request.
+### 2026-11-29 — Vy — Review and conditionally merge Hằng's PR 35
+
+Member: Nguyễn Nhật Vy. Tool: Codex (GPT-6; the exact runtime model variant is not exposed).
+
+> review #35 của Hằng giúp mình nhé, nếu k xung đột gì thì merge giúp mình
+
+Review the actual final PR SHA, inspect the customer chat/request/proposal flows against the contract, run relevant gates and independent browser checks, and merge with a merge commit only if there is no conflict or blocking defect and CI is green on that SHA. Preserve Hằng's implementation and the original working tree. Record actual results and any limitations in AI-LOG; do not infer that green CI alone proves the user flows work.
+
+### 2026-11-29 — Vy — Recheck Hằng's repair and merge PR 35
+
+> mà lỗi nặng k thì mình sửa giúp r merge cũng đv
+
+Vy authorized repairing the small defect and merging after checks. A local duplicate repair was prepared on vy/pr35-reviewer-repair-local, but the push was rejected because Hằng had already pushed her own correction. Do not push or merge that duplicate. Recheck Hằng's actual fd50a0a head (CSS cc53358), update the review and merge commit only after final-head CI passes. Keep these review records local as previously requested; no pushed history rewrite or edit to Hằng's correction.
+### 2026-11-29 — Vy — Review Hằng's F9 client PR 36
+
+Member: Nguyễn Nhật Vy. Tool: Codex (GPT-6; exact runtime model variant unavailable).
+
+> review #36 giúp hằng nhé
+
+Review the latest exact PR SHA against gallery.md and the author's review request: authorization, private preview bytes and lifetime, selection/save/reload and failed-save drafts, paid selection locks, receive transitions, stale answers across bookings and sign-ins, responsive layout and adaptive action bar. Run relevant gates and independent browser checks. Report findings directly to Hằng in the PR. This request authorizes review, not product edits or merge. Keep review records local; preserve the original dirty working tree and other tasks.
+### 2026-11-30 — Vy — Confirm the PR #39 log and review PR #40
+
+```text
+oke chốt ai-log nhen
+sau đó review tiếp pr 40 nhen
+```
+
+Record Vy's approved post-merge update for PR #39, then review the latest PR #40 head. Inspect the shared-header CSS, browser behavior at 360/768/1280 with normal and enlarged default text, keyboard/menu behavior and relevant gates. Submit the review on the checked SHA. Do not merge PR #40 under this request. Keep review records local and do not alter the existing F11 working tree.
+
+### 2026-11-30 — Vy — Merge PR #40 after the approved review
+
+```text
+nếu k thấy lỗi ở pr40 thì bạn giúp mình merge nhé
+```
+
+Vy now authorizes merging PR #40 if its latest state still satisfies the completed review. Verify the reviewed SHA, green CI and absence of unresolved change requests; merge with a merge commit, then check CI on main. Do not change Yến's feature source. Keep local review records unpushed.
+### 2026-12-01 · Vy · Review PR #41 — Admin notifications
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+check PR #41, nếu k có lỗi gì merge nhen
+### 2026-12-02 · Vy · Review Hằng’s PR 44 and merge only if it passes
+
+tool: OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in this session).
+
+> ê hằng có đăng pull request 44 á m check xem thử bạn đăng về nội dung gì, kiểm tra có lỗi không, nếu không merge giúp mình
+
+The user authorizes reading and independently checking PR #44, reviewing it and merging by merge commit only if no blocking issue remains and CI passes on the final SHA. This review record is on a separate local branch; do not mix it into Hằng’s code, publish other branches, change her feature, or alter the existing auth/F8 previews and dirty original checkout. Record the actual reviewed/merge SHAs and tests afterwards.
+
+### 2026-12-02 · Vy · Approve a one-off self-merge exception for documentation PR 46
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> oke giúp mình làm ngoại lệ với 46 nhen, kiểm tra và tự merge, ghi rõ brief cũng như ai-log, minh chứng nhé. Nhớ kiểm tra **CI xanh trên SHA cuối**.   và các điều kiện cần thiết nhen
+
+Vy explicitly overrides only the “another member reviews” condition of AGENTS.md §7 for PR #46. This is a one-off lead decision for the documentation/evidence consolidation, not a permanent policy change and not approval to merge PR #43 or #45. Keep all other conditions: inspect the final diff and source-commit preservation, retain unrelated local files, run npm run check before each commit, require successful CI on the exact final pushed head, recheck PR state/reviews and head/base before merging, use a merge commit with an expected-head guard, then verify main CI. Record actual evidence and do not invent another member’s approval. Evidence prepared before the final push belongs in this branch; final-head run IDs and merge outcome are recorded in the PR after they exist, so adding proof does not change the already-checked head.
