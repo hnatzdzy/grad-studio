@@ -591,6 +591,7 @@
   margin: var(--space-2) 0 var(--space-4);
 }
 .a1-timeline {
+  container-type: inline-size;
   margin: var(--space-4) 0 var(--space-5);
 }
 .a1-timeline figcaption {
@@ -950,6 +951,16 @@
   .a1-axis {
     margin-left: 0;
   }
+  .a1-axis span:nth-child(even) {
+    display: none;
+  }
+}
+
+/* Two-hour labels collide in a narrow timeline, and in any timeline of a long range. */
+.a1-axis.is-long span:nth-child(even) {
+  display: none;
+}
+@container (max-width: 20rem) {
   .a1-axis span:nth-child(even) {
     display: none;
   }

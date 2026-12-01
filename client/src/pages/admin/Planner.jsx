@@ -115,7 +115,8 @@ function ResourceTimeline({ items, clashes = [], customerName }) {
         <span>Giờ đang xét</span>
         <span className="busy">Trùng lịch</span>
       </div>
-      <div className="a1-axis">
+      {/* A range longer than the usual day packs the hours closer: label every other one. */}
+      <div className={'a1-axis' + (end - start > 11 * 3600000 ? ' is-long' : '')}>
         {ticks.map((hour) => {
           const label = String(hour).padStart(2, '0') + ':00';
           const left =
