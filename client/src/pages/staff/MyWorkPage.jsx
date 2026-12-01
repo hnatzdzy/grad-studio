@@ -4,6 +4,7 @@ import { useAuth } from '../../auth/useAuth.js';
 import { listStaffJobs } from '../../api/staffJobs.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useStaffData } from '../../components/staff/useStaffData.js';
+import { initialWorkDay } from '../../components/staff/staffSchedule.js';
 import {
   addDays,
   dateOf,
@@ -18,10 +19,7 @@ import {
 } from '../../components/staff/StaffParts.jsx';
 
 function WorkSchedule({ jobs }) {
-  const first =
-    dayKey(jobs.find((j) => j.start)?.start) ||
-    new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
-  const [selected, setSelected] = useState(first);
+  const [selected, setSelected] = useState(() => initialWorkDay(jobs));
   const [view, setView] = useState('day');
   const start = monday(selected);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
