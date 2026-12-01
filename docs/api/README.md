@@ -114,6 +114,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | Method | Path | Roles | File |
 | --- | --- | --- | --- |
 | POST | `/api/auth/login` | public | [auth.md](auth.md) |
+| POST | `/api/auth/register` | public (creates customer only) | [auth.md](auth.md) |
 | GET | `/api/auth/me` | customer, staff, admin, superadmin | [auth.md](auth.md) |
 | GET | `/api/availability/resources` | admin | [availability.md](availability.md) |
 | POST | `/api/availability/check` | admin | [availability.md](availability.md) |
