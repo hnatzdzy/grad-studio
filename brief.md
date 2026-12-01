@@ -3209,6 +3209,126 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow
 
 The second message answers the assistant's report that another session was running on the repository.
 
+### 2026-11-30 — Yến — Admin notifications contract (issue #30)
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-notifications`
+
+```text
+Issue #30 (https://github.com/NhatVy177/grad-studio/issues/30): Admin notification bell has no real notifications yet. Nhóm chọn hướng viết contract rồi nối API thật. Lượt này: tạo nhánh và viết contract.
+
+Bước 0, nhánh:
+- Chạy git status. Nếu còn thay đổi chưa commit (ngoài client/dist/ chưa được theo dõi) thì dừng lại và báo tôi.
+- git fetch origin, rồi git switch -c yen/admin-notifications origin/main. Nếu nhánh đã có thì switch sang nhánh đó và báo tôi. Không rebase, không force push.
+
+Bước 1, contract. Chỉ sửa docs/api/, không đụng client/ hay mock/.
+Tạo docs/api/notifications-admin.md (Owner: Yến), đúng quy ước trong docs/api/README.md và AGENTS.md §4:
+- GET /api/admin/notifications, chỉ role admin gọi được. customer, staff, superadmin nhận 403 FORBIDDEN; thiếu token hoặc token sai nhận 401 UNAUTHENTICATED; lỗi khác 500 INTERNAL. Message tiếng Việt giống hệt các file khác.
+- Không có tham số. Trả 200 { "notifications": [ … ] }, mới nhất trước.
+- Thông báo được TÍNH từ dữ liệu hiện có (hội thoại, booking, thanh toán, việc của nhân viên), không lưu riêng. PA#3 không có đã đọc/chưa đọc, không realtime, không đếm số chưa đọc. Ghi rõ điều này trong file.
+- Mỗi phần tử: id, kind (một danh sách giá trị cố định, chỉ gồm những việc Admin cần làm hoặc cần biết và suy ra được từ dữ liệu đã có trong contract, ví dụ hội thoại Chưa trả lời, khách đồng ý hoặc từ chối giờ đề xuất, cọc thành công, thanh toán thất bại, nhân viên đã đăng ảnh xem trước), message (một câu tiếng Việt, không nối chữ bằng ·, •, |, /), at (ISO 8601 +07:00), bookingCode (chuỗi hoặc null), conversationId (chuỗi hoặc null). Viết bảng trường như reminders.md.
+- Trước khi chọn kind, đọc docs/api/ và mock/data/ để chỉ dùng dữ liệu thật sự có. Không tạo kind mà dữ liệu không suy ra được. Nếu thấy thiếu thì dừng lại và hỏi tôi.
+- Ví dụ ```http: một 200 với {{token:thao}} theo câu chuyện GS-1024, đúng với trạng thái mock SAU KHI các file trước nó theo thứ tự bảng chữ cái đã chạy (README, admin, auth, availability, bookings-admin, catalogue, conversations-admin, conversations-customer, gallery), dùng … cho phần thay đổi; một 403 với {{token:linh}}; một 401 không token. Mode empty trả notifications [].
+- Thêm dòng vào bảng Endpoints và bảng Resources của docs/api/README.md. Cuối file có mục "## Changes" để trống.
+
+Không commit. Khi xong: báo đang ở nhánh nào; liệt kê các kind đã chọn kèm nguồn dữ liệu của từng kind; đề xuất commit message tiếng Anh (ví dụ "Add the admin notifications endpoint to the contract"); cuối câu trả lời viết bản nháp AI-LOG theo AGENTS.md §8, ghi rõ là làm cho issue #30.
+```
+
+```text
+Giữ cả 8 kind, kể cả depositPaidSlotTaken. Giữ dòng Changes trong docs/api/README.md.
+
+Ghi entry AI-LOG này vào AI-LOG.md dưới ## PA#3, đúng mẫu và heading của AGENTS.md §8:
+- Rejected: không có, tôi giữ nguyên 8 kind và dòng Changes.
+- Checks, phần người kiểm tra: Yến đã đọc diff của docs/api (notifications-admin.md và README.md).
+- Ghi thêm ở Checks: ví dụ 200 phụ thuộc thời gian (pay-9004 hết hạn sau 15 phút), nên phải kiểm trên mock vừa khởi động.
+
+Sau đó chạy npm run check, rồi commit hai phần dưới tên git của tôi, không thêm Co-Authored-By:
+1. "Add the admin notifications endpoint to the contract" gồm docs/api/notifications-admin.md và docs/api/README.md
+2. "Log the admin notifications contract" gồm AI-LOG.md
+
+Bạn tự viết  bằng tiếng Anh giúp tôi
+```
+
+### 2026-11-30 — Yến — Admin notifications mock (issue #30)
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-notifications`
+
+```text
+Issue #30, lượt mock. Contract docs/api/notifications-admin.md đã được commit trên nhánh yen/admin-notifications.
+
+Trước hết kiểm tra đang ở nhánh yen/admin-notifications và git status sạch (trừ client/dist/). Nếu không thì dừng lại và báo tôi.
+
+Chỉ sửa mock/, không đụng docs/api/ hay client/.
+Thêm GET /api/admin/notifications vào mock theo đúng contract, cùng kiểu với các route admin hiện có (xem mock/server.mjs, admin-route.mjs). Chỉ dùng module có sẵn của Node. Thông báo tính từ trạng thái hiện tại trong bộ nhớ, không thêm file data mới nếu không cần. Phải tuân theo 4 mode normal/slow/error/empty. Viết hoặc cập nhật test trong mock/test cho ví dụ 200, 403, 401 và mode empty.
+
+Chạy contract-check (lệnh trong package.json/HARNESS.md) trên mock vừa khởi động, rồi chạy npm run check. Báo kết quả thật, không bịa. Nếu ví dụ trong contract không khớp với mock thì dừng lại và báo tôi, không tự sửa contract.
+
+Không commit. Đề xuất commit message tiếng Anh. Cuối câu trả lời viết bản nháp AI-LOG, ghi rõ là làm cho issue #30.
+```
+
+```text
+Giữ nguyên cách làm, kể cả việc không dùng adminRoute(). Rejected: không có.
+
+1. Sửa entry AI-LOG rồi ghi vào AI-LOG.md dưới ## PA#3:
+   - Who / Tool: Trần Kim Yến · Claude Code (Claude <đúng model đã dùng>)
+   - Checks, phần của Yến: Yến đã đọc git diff -- mock.
+   - Giữ nguyên các phần còn lại.
+2. Chạy npm run check, rồi commit dưới tên git của tôi, không thêm Co-Authored-By:
+   - "Add the admin notifications endpoint to the mock" gồm mock/notifications-admin.mjs, mock/server.mjs, mock/test/notifications-admin.test.mjs
+   - "Log the admin notifications mock" gồm AI-LOG.md
+3. git fetch origin, rồi git merge origin/main (merge, không rebase). main vừa có PR #18, sửa mock/data/bookings.json, mock/bookings-admin.mjs, mock/previews.mjs và docs/api/bookings-admin.md. Nếu có xung đột ở AI-LOG.md hoặc brief.md thì giữ cả hai phần. Nếu có xung đột ở chỗ khác thì dừng lại và báo tôi.
+4. Sau khi merge, chạy lại npm test, contract-check trên mock vừa khởi động (mặc định) và npm run check. Nếu ví dụ trong notifications-admin.md không còn khớp thì dừng lại và báo tôi chỗ lệch, không tự sửa contract hay mock.
+5. Không push. Báo lại các commit id, commit merge và kết quả chạy lại.
+```
+
+### 2026-11-30 — Yến — Admin notification bell and pull request (issue #30)
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/admin-notifications`
+
+```text
+Issue #30, lượt giao diện. Contract và mock của GET /api/admin/notifications đã được commit trên nhánh yen/admin-notifications.
+
+Bước 0, nhánh:
+- Kiểm tra đang ở yen/admin-notifications và git status sạch (trừ client/dist/). Nếu không thì dừng lại và báo tôi.
+- git fetch origin. Nếu origin/main có commit mà nhánh chưa có thì chạy git merge origin/main (merge, không rebase). Nếu có xung đột ở AI-LOG.md hoặc brief.md thì giữ cả hai phần. Nếu có xung đột ở chỗ khác thì dừng lại và báo tôi. Sau khi merge, chạy npm test và contract-check (mặc định) trên mock vừa khởi động. Nếu ví dụ của notifications-admin.md không còn khớp thì dừng lại và báo tôi.
+- Ghi lại PR #40 (yen/shared-header-reflow) đã nằm trong main hay chưa.
+
+Bước 1, giao diện. Không sửa docs/api/ hay mock/.
+- Thêm hàm gọi API trong client/src/api/ (theo kiểu studio.js và useApi.js).
+- Trong client/src/components/StudioHeader.jsx, popover Thông báo của Admin: bỏ câu "Dữ liệu thông báo đang chờ kết nối.". Chỉ tải khi mở popover, mỗi lần mở gửi một request, không gửi lặp khi đang chờ. Hiện ba trạng thái qua component dùng chung (AsyncView): đang tải, lỗi kèm nút Thử lại (tải lại không reload trang), rỗng. Mỗi thông báo là một <Link> tới đúng màn đã có (hội thoại: /admin/hoi-thoai?conversationId=…; booking: route chi tiết booking hiện có, kiểm tra trong App.jsx). Không có Link nếu route chưa tồn tại. Không có số đếm chưa đọc giả.
+- Nếu PR #40 chưa nằm trong main thì đặt CSS mới thành một khối riêng ở cuối client/src/components/studio-chrome.css, không sửa các quy tắc có sẵn, để tránh xung đột.
+- Đúng AGENTS.md §5: không nối chữ bằng ·, vùng bấm ≥ 44px, tương phản ≥ 4.5:1, Esc đóng popover và trả focus về nút chuông, không cuộn ngang ở 360/768/1280, chữ phóng 200% vẫn dùng được, panel không tràn khỏi màn hình 360px.
+- Cập nhật FRONTEND.md: ghi lại những gì Figma có mà màn không làm (ví dụ đã đọc/chưa đọc, realtime) vào §7 Not done, kèm lý do.
+
+Bước 2, kiểm tra. Chạy npm run check, npm run build. Kiểm tra bằng npx vite preview với mock ở mode normal/slow/error/empty, tài khoản thao, ở 360/768/1280. Ghi rõ việc nào bạn đã chạy và việc nào còn chờ người kiểm tra bằng mắt hoặc bằng Accessibility pane và W3C. Nếu npm run check, npm run build hoặc npm test lỗi thì dừng lại và báo tôi, không commit.
+
+Bước 3, commit, push và mở PR. Bạn tự làm hết bước này:
+- Commit dưới tên git của tôi (git config user.name), không thêm Co-Authored-By hay bất kỳ dòng ghi công AI nào, message là câu tiếng Anh:
+  1. commit giao diện (client/ và FRONTEND.md);
+  2. commit "Log the admin notification bell" chỉ gồm AI-LOG.md: entry AI-LOG theo AGENTS.md §8, ghi rõ là làm cho issue #30, Who / Tool ghi đúng model bạn đang chạy. […] Không bịa việc người kiểm tra.
+- git push -u origin yen/admin-notifications. Không force push.
+- Mở PR bằng gh pr create --base main --head yen/admin-notifications --reviewer NhatVy177 --assignee liberosis121, tiêu đề tiếng Anh, nội dung tiếng Anh viết vào một file tạm trong thư mục scratch rồi truyền bằng --body-file:
+  - dòng đầu là "Closes #30";
+  - tóm tắt ba phần (contract, mock, giao diện) kèm commit id và các commit merge main;
+  - ghi #40 đã nằm trong main hay chưa;
+  - danh sách kiểm tra theo FRONTEND.md §9.6, tách rõ phần assistant đã chạy và phần còn chờ người kiểm tra;
+  - không viết @tên nào trong nội dung.
+- Không merge PR, không bật auto-merge.
+
+Cuối câu trả lời báo: link PR, các commit id, reviewer và assignee đã gán, và danh sách những việc tôi cần tự kiểm tra trước khi Vy review.
+```
+
+### 2026-11-30 — Yến — Publish the admin notification bell test results (issue #30)
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/admin-notifications`
+
+```text
+Đã test hết, ok, hãy push nhánh lên, tạo commit mới cho log khớp commit
+```
+
+```text
+- **Not checked yet:** the CI result for a56fb02. Tôi check rồi, CI ok, hãy khớp lại các log và cập nhật mô tả PR
+```
+
 ### 2026-11-30 · Vy · Sửa validation và cập nhật PR #38
 tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
 
@@ -3247,3 +3367,14 @@ Cập nhật mô tả PR: bộ đọc body dùng chung nên thay đổi validati
 Nếu không đổi logic đã duyệt, các kiểm tra đạt, CI xanh trên SHA cuối và không có yêu cầu sửa mới thì **merge #38 bằng merge commit**, kiểm CI trên `main`. Nếu cần sửa logic mới, ưu tiên nhờ Hằng review trước.
 Không làm giao diện F7, sửa test người khác, checker, thêm dependency hoặc viết lại lịch sử. Báo SHA đã kiểm, kết quả, merge SHA, CI sau merge và bản nháp AI-LOG.
 
+### 2026-12-01 — Yến — Resolve the pull request #41 conflicts with main (issue #30)
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-notifications`
+
+```text
+Sau khi các PR khác merge, PR41 bị conflict, hỗ trợ tôi gỡ conflict
+```
+
+```text
+Có, commit và push
+```

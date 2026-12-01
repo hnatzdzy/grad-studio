@@ -27,6 +27,7 @@ import {
 import { readyForRemaining } from './payment-rules.mjs';
 import { staffRoutes } from './staff-jobs.mjs';
 import { galleryRoutes } from './gallery.mjs';
+import { notificationRoutes } from './notifications-admin.mjs';
 import { customerBookingRoutes } from './bookings-customer.mjs';
 import { MAX_PHOTO_BYTES } from './previews.mjs';
 
@@ -76,6 +77,7 @@ const routes = [
   ...catalogueRoutes,
   ...staffRoutes,
   ...galleryRoutes,
+  ...notificationRoutes,
   ...customerBookingRoutes,
 ];
 
