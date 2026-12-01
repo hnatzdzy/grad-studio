@@ -3366,3 +3366,15 @@ Chạy test F7, toàn bộ `npm test`, `npm run check` và contract-check thư�
 Cập nhật mô tả PR: bộ đọc body dùng chung nên thay đổi validation áp dụng cho mọi endpoint JSON. Ghi AI-LOG cuối, commit rồi push.
 Nếu không đổi logic đã duyệt, các kiểm tra đạt, CI xanh trên SHA cuối và không có yêu cầu sửa mới thì **merge #38 bằng merge commit**, kiểm CI trên `main`. Nếu cần sửa logic mới, ưu tiên nhờ Hằng review trước.
 Không làm giao diện F7, sửa test người khác, checker, thêm dependency hoặc viết lại lịch sử. Báo SHA đã kiểm, kết quả, merge SHA, CI sau merge và bản nháp AI-LOG.
+
+### 2026-12-01 — Yến — Resolve the pull request #41 conflicts with main (issue #30)
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-notifications`
+
+```text
+Sau khi các PR khác merge, PR41 bị conflict, hỗ trợ tôi gỡ conflict
+```
+
+```text
+Có, commit và push
+```

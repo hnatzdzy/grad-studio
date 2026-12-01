@@ -2698,6 +2698,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks:** Before the mock change, the selected regression run had 4 failed whitespace cases (list/detail, spaces and tab/newline bodies) and 1 passing control test. Afterward the full customer-booking suite passed 13/13 and npm test passed 141/141, including existing payment, reminder, gallery, ownership and no-makeup cases. The customer detail/list match the Admin public snapshot, with persisted photo progress, resource labels, historical makeupRequired and payment history intact. Missing/unknown tokens stay 401 and Admin/Staff/Superadmin stay 403 before malformed-body parsing; zero-byte bodies still succeed and explicit JSON GET bodies still return their original field-validation error. npm run check and git diff --check passed before the preceding commits and are rerun before this log commit. Contract-check used separate fresh mocks: normal 136/136, README endpoint coverage 37/37; strict 135/136, with only the known binary-preview example at gallery.md:416. No new strict failure and no checker change.
 - **Not checked yet:** Final-head GitHub CI and Yến's re-review are requested after publishing. The branch must remain unmerged until the reviewer confirms the fix and no changes request remains. No F7 React screen, test-gateway page or human UI acceptance is claimed.
 
+### 2026-12-01 — Yến — Resolve the pull request #41 conflicts with main (issue #30)
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5)
+- **Request:** After other pull requests were merged, pull request #41 conflicted with `main`: resolve the conflicts, then commit and push.
+- **Changed:** merge commit 4e97ec4 brings `origin/main` 76567c1 (pull request #38, customer booking mock for F7, and pull request #22, F11 Superadmin) into `yen/admin-notifications`. Three files conflicted and both sides were kept: `mock/server.mjs` (imports and registers both `notificationRoutes` and `customerBookingRoutes`), `AI-LOG.md` and `brief.md` (the issue #30 entries first, then Vy's entries, text unchanged, blank lines between entries). Every other file merged without conflict. This entry and the `brief.md` section in their own commit; ordinary push of `yen/admin-notifications`.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** nothing went wrong.
+- **Checks:** on the merged tree, before the merge commit, assistant ran `npm test` 146/146, `npm run check`, the client build and contract-check on a freshly started mock (139/139, 0 FAIL, endpoint table 38/38, the `notifications-admin.md` examples included); `git diff --check` clean on the three files.
+- **Not checked yet:** the CI run of the pushed commits; the bell in a browser after the merge.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
