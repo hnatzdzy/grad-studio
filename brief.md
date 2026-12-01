@@ -3496,3 +3496,17 @@ Sau khi các PR khác merge, PR41 bị conflict, hỗ trợ tôi gỡ conflict
 ```text
 Có, commit và push
 ```
+### 2026-12-01 · Vy · F8 assigned staff jobs, detail and preview upload screens
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+Làm ba màn F8: Việc của tôi, chi tiết việc và đăng ảnh xem trước, theo Figma và contract `staff-jobs.md` của Hằng.
+
+Đọc `AGENTS.md`, FRONTEND, thiết kế N1–N3, contract staff jobs/gallery và component dùng chung. Tạo nhánh `vy/f8-staff-ui` từ `origin/main` mới nhất, giữ thay đổi local; ghi brief và commit trước.
+
+Nhân viên chỉ thấy việc được giao và thao tác mà API cho phép. Hiện rõ booking, lịch, loại việc và trạng thái. Luồng upload kiểm loại/kích thước ở trình duyệt theo contract, gửi file thật, hiện lỗi và cập nhật danh sách từ API. Không tự tạo trạng thái thành công hoặc tính tiến độ từ dữ liệu không có.
+
+Kiểm bằng tài khoản Mai và Tuấn; booking không makeup không được xuất hiện việc makeup giả. Đủ loading/lỗi/Thử lại/rỗng, phân quyền, khóa nút khi gửi và đường dẫn mở trực tiếp.
+
+Kiểm 360/768/1280 px, chữ thường/200%, bàn phím, accessibility và mock mode; chạy check, test, build. Cập nhật FRONTEND, commit từng phần và AI-LOG cuối. Không sửa contract/mock, token hay thêm dependency; thiếu API thì dừng báo. Push, mở PR ưu tiên nhờ Hằng review, chưa tự merge
+
