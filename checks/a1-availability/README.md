@@ -12,7 +12,7 @@ Route: `/admin/hoi-thoai` (optional `?conversationId=…`), account Thảo (`FRO
 
 | Check | Result | File |
 | --- | --- | --- |
-| Browser checks at 360, 768 and 1280 px | 203 passed, 0 failed | `results.json` |
+| Browser checks at 360, 768 and 1280 px | 214 passed, 0 failed, run again after `02b6c8f` | `results.json` |
 | Edge default text size 32 px (200 %) at 360 px | 8 passed, 0 failed | `results-200.json` |
 | `npm test` | 161 passed (153 before, 8 new in `mock/test/admin-schedule.test.mjs`) | |
 | `contract-check`, fresh mock | 144/144 | `contract.txt` |
@@ -29,6 +29,7 @@ Route: `/admin/hoi-thoai` (optional `?conversationId=…`), account Thảo (`FRO
 - **Routes and roles** (each width): signed-out direct open goes to `/dang-nhap?next=…` and returns to the same path and query; reload; *Đăng xuất* goes to `/dang-nhap` without `next` and the next sign-in lands on `/quan-tri` (the app's design), from where **Hội thoại** opens A1; a removed token signs back in to the exact route; Linh, Mai and the Superadmin get the no-access screen and send no Admin conversation, booking or availability request.
 - **Lock**: `conv-linh-pending` keeps **Tạo booking** disabled with its reason, reads no resources, and a forced click sends nothing.
 - **Reasons**: clash only (09:00, *Mai bận 08:00–12:00*), outside hours only, both on one milestone, both on two milestones, a clash whose alternative falls after closing (no suggestion), a failed check, a check in `empty` mode, 18:00–20:00 (valid) and 18:01 (outside). A send button exists only when the answer is available or has a suggestion. A `409` at send time keeps the input. Two quick clicks send one proposal.
+- **Panel heading**: the day of the current offer at the start, the checked or typed day (25/10, 26/10), *Xếp lịch cho …* when the day field is empty, the day of the offer just sent, while the catalogue loads or fails, and on a booked thread.
 - **People list**: loading, `500`, offline and empty, *Thử lại* by keyboard without a page reload, one request per load, choices by job and agreed milestone, the room name.
 - **Booking form**: empty submit (one message per field, tied by `aria-describedby`, focus on the first), `500`, offline, `400` field message, `404`, `409`; choices kept after each; three quick submits send one request; GS-1024 with `u-mai`, `u-tuan`, `u-tuan`, 1.800.000đ, deposit 540.000đ; one booking only, a repeat answers `409`; a booking without make-up sends `shoot` and `edit` only.
 - **Mock modes**: `slow`, `error` and `empty` for the whole mock; *Thử lại* recovers after the mock restarts in `normal`; a failed session check recovers on the same route.
@@ -48,12 +49,12 @@ In the six saved states: `banner`, `navigation`, `main`, `contentinfo`; exactly 
 
 - Hour labels of the timeline overlapped at 360 px (already so before this branch) and more with a range reaching 06:00 or 20:00: `abf85fe`.
 - Loading, error and empty texts of the page touched the screen edge (already so before this branch): `59ee4ee`.
+- The heading of the resource panel kept the day of the current offer while another day was being checked (already so before this branch; fixed at Yến's request): `02b6c8f`.
 
 ## Known limits, not fixed here
 
 - Timeline bars cut the customer name to *L…* or *Li…* when a milestone is short or the screen narrow (as before this branch).
 - The timeline, offer cards and offer form still show keys such as `staff:mai`.
-- The heading of the resource panel keeps the day of the current offer (*Thứ Bảy, 24/10*) while another day is being checked, for example 25/10 in `outside-only-*.png` and `closing-time-*.png` (as before this branch). The reasons name the checked day.
 
 ## Not checked
 

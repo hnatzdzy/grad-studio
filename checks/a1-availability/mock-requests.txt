@@ -97,6 +97,14 @@ PUT /api/admin/settings 200
 POST /api/admin/conversations/conv-linh-pending/proposals 409
 PUT /api/admin/settings 200
 POST /api/availability/check 200
+GET /api/auth/me 200
+GET /api/admin/conversations 200
+GET /api/admin/conversations/conv-linh-pending 200
+GET /api/auth/me 200
+POST /api/admin/conversations/conv-linh-pending/proposals 201
+GET /api/admin/conversations 200
+GET /api/admin/conversations/conv-linh-pending 200
+GET /api/catalogue 500
 --- start MOCK_MODE=normal
 GradStudio mock on http://localhost:3001 (mode normal)
 POST /api/auth/login 200
@@ -199,21 +207,6 @@ GET /api/admin/conversations 200
 GET /api/admin/conversations/conv-linh-1024 200
 GET /api/availability/resources 500
 GET /api/catalogue 200
---- start MOCK_MODE=normal
-GradStudio mock on http://localhost:3001 (mode normal)
-POST /api/auth/login 200
-GET /api/admin/conversations 200
-GET /api/admin/conversations/conv-linh-pending 200
-GET /api/catalogue 200
-POST /api/availability/check 200
-POST /api/availability/check 200
-POST /api/availability/check 200
-POST /api/availability/check 200
-POST /api/availability/check 200
-POST /api/availability/check 200
-POST /api/availability/check 200
-POST /api/availability/check 200
-POST /api/availability/check 200
 --- start MOCK_MODE=slow
 GradStudio mock on http://localhost:3001 (mode slow)
 POST /api/auth/login 200

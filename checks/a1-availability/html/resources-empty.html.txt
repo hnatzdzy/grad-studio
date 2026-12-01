@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="GradStudio: đặt lịch chụp ảnh tốt nghiệp, từ lúc hỏi đến lúc nhận ảnh.">
     <title>GradStudio</title>
-    <script type="module" crossorigin="" src="/assets/index-egLU1gZX.js"></script>
+    <script type="module" crossorigin="" src="/assets/index-B26taIwV.js"></script>
     <link rel="stylesheet" crossorigin="" href="/assets/index-uZpBBSO3.css">
   </head>
   <body>

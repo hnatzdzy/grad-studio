@@ -1,5 +1,5 @@
 {
-  "passed": 203,
+  "passed": 214,
   "failed": 0,
   "blockedExternalRequests": [],
   "results": [
@@ -299,6 +299,11 @@
       "detail": ""
     },
     {
+      "name": "heading: starts on the day of the current offer",
+      "ok": true,
+      "detail": "Thứ Bảy, 24/10"
+    },
+    {
       "name": "pending: a forced click sends no booking",
       "ok": true,
       "detail": ""
@@ -374,6 +379,11 @@
       "detail": ""
     },
     {
+      "name": "heading: names the checked Sunday",
+      "ok": true,
+      "detail": "Chủ Nhật, 25/10"
+    },
+    {
       "name": "outside only: nothing can be sent",
       "ok": true,
       "detail": ""
@@ -412,6 +422,11 @@
       "name": "both on one milestone: nothing can be sent",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "heading: goes back to the checked Saturday",
+      "ok": true,
+      "detail": "Thứ Bảy, 24/10"
     },
     {
       "name": "no horizontal scroll: both-one-milestone at 360",
@@ -504,6 +519,11 @@
       "detail": ""
     },
     {
+      "name": "heading: names the day of a valid time",
+      "ok": true,
+      "detail": "Chủ Nhật, 25/10"
+    },
+    {
       "name": "no horizontal scroll: closing-time at 360",
       "ok": true,
       "detail": "0"
@@ -529,6 +549,21 @@
       "detail": ""
     },
     {
+      "name": "heading: stays on the day after a refused send",
+      "ok": true,
+      "detail": "Chủ Nhật, 25/10"
+    },
+    {
+      "name": "heading: follows the day field before any check",
+      "ok": true,
+      "detail": "Thứ Hai, 26/10"
+    },
+    {
+      "name": "heading: names no day when the field is empty",
+      "ok": true,
+      "detail": "Xếp lịch cho Nguyễn Thùy Linh"
+    },
+    {
       "name": "send: the button waits while the request is out",
       "ok": true,
       "detail": ""
@@ -547,6 +582,21 @@
       "name": "pending stays locked after the new offer",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "heading: names the day of the offer just sent",
+      "ok": true,
+      "detail": "Thứ Bảy, 24/10"
+    },
+    {
+      "name": "heading: is there while the catalogue is in slow",
+      "ok": true,
+      "detail": "Thứ Bảy, 24/10"
+    },
+    {
+      "name": "heading: is there while the catalogue is in error",
+      "ok": true,
+      "detail": "Thứ Bảy, 24/10"
     },
     {
       "name": "resources loading: button disabled with a reason",
@@ -822,6 +872,11 @@
       "name": "create: the button is gone",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "heading: keeps the day of a booked thread",
+      "ok": true,
+      "detail": "Thứ Bảy, 24/10"
     },
     {
       "name": "no horizontal scroll: created at 360",
