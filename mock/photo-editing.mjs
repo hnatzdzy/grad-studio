@@ -11,12 +11,15 @@ const invalid = (message) => apiError(409, 'INVALID_STATUS', message);
 const freshPhoto = (photoId, complete = false) => ({
   photoId,
   status: complete ? 'Đã xong' : 'Chưa chỉnh',
-  note: '',
 });
 
 function progressOf(booking, job) {
   const selection = selectionOf(booking);
-  const stamp = JSON.stringify({ photoIds: selection.photoIds, savedAt: selection.savedAt });
+  const stamp = JSON.stringify({
+    photoIds: selection.photoIds,
+    savedAt: selection.savedAt,
+    notes: selection.notes ?? {},
+  });
   if (!job.editing) {
     job.editing = {
       version: 1,
@@ -58,7 +61,10 @@ export function editingDetail(booking, job) {
     notice || (counts.total && counts.done === counts.total ? null : 'Còn ảnh chưa chỉnh xong.');
   return {
     version: progress.version,
-    photos: progress.photos.map((photo) => ({ ...photo })),
+    photos: progress.photos.map((photo) => ({
+      ...photo,
+      note: selectionOf(booking).notes?.[photo.photoId] ?? '',
+    })),
     counts,
     dueDate: progress.dueDate,
     reportedAt: progress.report?.at ?? null,
@@ -104,17 +110,12 @@ export function editingFields(body, report = false) {
           return;
         }
         for (const field of Object.keys(row))
-          if (!['photoId', 'status', 'note'].includes(field))
-            fields[`${prefix}.${field}`] = UNKNOWN_FIELD;
+          if (!['photoId', 'status'].includes(field)) fields[`${prefix}.${field}`] = UNKNOWN_FIELD;
         if (typeof row.photoId !== 'string' || ids.has(row.photoId))
           fields[`${prefix}.photoId`] = 'Mỗi ảnh chỉ cập nhật một lần.';
         ids.add(row.photoId);
-        if (!('status' in row) && !('note' in row))
-          fields[prefix] = 'Chọn trạng thái hoặc ghi chú cần lưu.';
-        if ('status' in row && !PHOTO_STATUSES.includes(row.status))
+        if (!PHOTO_STATUSES.includes(row.status))
           fields[`${prefix}.status`] = 'Chọn trạng thái chỉnh ảnh hợp lệ.';
-        if ('note' in row && (typeof row.note !== 'string' || row.note.length > 500))
-          fields[`${prefix}.note`] = 'Ghi chú tối đa 500 ký tự.';
       });
     }
   }
@@ -170,7 +171,7 @@ export function updateEditing(booking, job, input) {
   const nextRows = new Map(next.map((photo) => [photo.photoId, photo]));
   for (const change of input.changes ?? []) {
     const photo = nextRows.get(change.photoId);
-    for (const field of ['status', 'note']) {
+    for (const field of ['status']) {
       if (field in change && photo[field] !== change[field]) {
         photo[field] = change[field];
         changedPhotos = true;
