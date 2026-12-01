@@ -3560,3 +3560,13 @@ tool: OpenAI Codex (GPT-6.1-sol).
 
 Read PO-DECISIONS rows 9, 14, 27 and existing staff/gallery contracts. Interpret the requested flow as a local multi-file preview queue with removal before an explicit send confirmation, then real existing per-file upload calls. Show accepted and failed outcomes accurately and preserve server locks. Do not invent a separate publish/email endpoint or a studio preview quota from the customer's edited-photo allowance. Continue PR #43 with brief first, separate implementation/evidence commits and AI-LOG last, request Yến review, no merge.
 
+
+### 2026-12-01 · Vy · Align the staff editing job with the Figma photo workspace
+tool: OpenAI Codex (GPT-6.1-sol).
+
+h khoan sửa phần Khách, giúp mình chỉnh giao diện bên Nhân viên ở trường hợp công việc là chỉnh ảnh nhen
+ở tab Ảnh nhé. Nma cách để vào là nhân viên ở tab "Việc của tôi", bên phải có "Chỉnh ảnh". Nhân viên nhấn vào, thì giao diện như hình 2 nhen
+mình muốn bố cục, hình ảnh tương tự như bên figma nhen
+
+Input: chinh_anh_figma.png and the current N1 screenshot. Continue PR #43. Keep the existing assigned-job route/API; show an edit-specific title and selected-photo cards with a right-hand summary/status form, active Photos navigation and the link from N1. Reuse the API's saved selection, private image access, allowedStatuses/readOnly/notice and real PATCH action. Do not invent per-photo edit status, notes, completion percentages or deadlines absent from the contract. Announce the shared staff-navigation adjustment before editing. Brief first, separate screen/docs/evidence commits, AI-LOG last, Yến review, no merge; customer screens stay outside scope.
+
