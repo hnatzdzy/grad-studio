@@ -270,3 +270,57 @@
   font-weight: 400;
   color: var(--muted);
 }
+
+/* The Admin notification bell (AdminNotifications.jsx). The list scrolls inside the panel. */
+.studio-notifications .studio-popover-panel {
+  width: min(24rem, calc(100% - var(--space-6)));
+  max-height: 60vh;
+  overflow-y: auto;
+  /* Room for the focus ring of a row that the keyboard scrolls into view. */
+  scroll-padding-block: var(--space-3);
+  overflow-wrap: break-word;
+}
+.studio-notifications .studio-popover-panel > :not(strong) {
+  margin-top: var(--space-2);
+}
+.studio-notifications li + li {
+  border-top: var(--border);
+}
+.studio-notifications .studio-popover-panel .studio-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  padding: var(--space-2);
+  color: var(--ink);
+}
+.studio-notice-copy {
+  min-width: 0;
+}
+.studio-notice-copy > * {
+  display: block;
+}
+.studio-notifications a.studio-notice:hover small {
+  color: var(--ink);
+}
+.studio-notifications .async-error {
+  padding: var(--space-3);
+}
+.studio-notifications .studio-popover-panel .async-error button {
+  justify-content: center;
+  border: var(--border-width) solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.studio-notifications .studio-popover-panel .async-error button:hover {
+  border-color: var(--brand-dark);
+  background: var(--brand-dark);
+}
+@media (min-width: 80rem) {
+  /* Here the panel hangs from the bell itself, which is only as wide as its icon. */
+  .studio-notifications .studio-popover-panel {
+    width: 24rem;
+  }
+}

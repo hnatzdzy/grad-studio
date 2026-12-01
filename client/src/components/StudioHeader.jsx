@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
-import UiIcon from './UiIcon.jsx';
+import AdminNotifications from './AdminNotifications.jsx';
 
 const roleNames = {
   admin: 'Quản lý studio',
@@ -10,7 +10,7 @@ const roleNames = {
   staff: 'Nhân viên',
   superadmin: 'Quản trị hệ thống',
 };
-export default function StudioHeader({ onSignOut, adminLinks = [] }) {
+export default function StudioHeader({ onSignOut, adminLinks = [], superadminLinks = [] }) {
   const header = useRef(null);
   useEffect(() => {
     function closeMenus(event) {
@@ -36,6 +36,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
     ? [
         [ROLE_HOME[user.role], ROLE_HOME_LABEL[user.role]],
         ...(user.role === 'admin' ? adminLinks : []),
+        ...(user.role === 'superadmin' ? superadminLinks : []),
       ]
     : [
         ['/', 'Trang chủ'],
@@ -63,17 +64,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [] }) {
         <div className="studio-header-actions">
           {signedIn && (
             <>
-              {user.role === 'admin' && (
-                <details name="studio-header-menu" className="studio-popover">
-                  <summary className="studio-icon-button" aria-label="Thông báo">
-                    <UiIcon name="bell" />
-                  </summary>
-                  <div className="studio-popover-panel">
-                    <strong>Thông báo</strong>
-                    <p>Dữ liệu thông báo đang chờ kết nối.</p>
-                  </div>
-                </details>
-              )}
+              {user.role === 'admin' && <AdminNotifications />}
               <details name="studio-header-menu" className="studio-popover studio-account">
                 <summary aria-label={'Tài khoản ' + user.name}>
                   <span className="studio-avatar" aria-hidden="true">

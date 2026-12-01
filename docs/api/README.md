@@ -123,6 +123,8 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PATCH | `/api/admin/bookings/{code}/schedule` | admin | [bookings-admin.md](bookings-admin.md) |
 | POST | `/api/admin/bookings/{code}/cancel` | admin | [bookings-admin.md](bookings-admin.md) |
 | PUT | `/api/admin/bookings/{code}/final-link` | admin | [bookings-admin.md](bookings-admin.md) |
+| GET | `/api/bookings` | customer | [bookings-customer.md](bookings-customer.md) |
+| GET | `/api/bookings/{code}` | customer | [bookings-customer.md](bookings-customer.md) |
 | GET | `/api/catalogue` | public | [catalogue.md](catalogue.md) |
 | GET | `/api/catalogue/packages/{packageId}` | public | [catalogue.md](catalogue.md) |
 | GET | `/api/admin/conversations` | admin | [conversations-admin.md](conversations-admin.md) |
@@ -141,6 +143,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PUT | `/api/bookings/{code}/selection` | customer | [gallery.md](gallery.md) |
 | POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
 | GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
+| GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/{id}/result` | customer | [payments.md](payments.md) |
@@ -165,6 +168,7 @@ One owner per file, so two people never edit the same file. The files are listed
 | `conversations-admin.md` | conversation list with status, reply, time proposals | Yến |
 | `conversations-customer.md` | a customer's own conversation: messages, booking requests, the answer to a proposed time | Hằng |
 | `gallery.md` | previews, photo choice, `Nhận ảnh` | Hằng |
+| `notifications-admin.md` | the Admin notification bell, computed from conversations, bookings, payments and previews | Yến |
 | `payments.md` | deposit 30%, remaining 70%, test gateway result | Vy |
 | `reminders.md` | reminders and their e-mail status | Vy |
 | `staff-jobs.md` | a staff member's assigned work, its status and the preview upload | Hằng |
@@ -175,6 +179,7 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 
 ## Changes
 
+- 2026-11-29: Added the two customer booking read endpoints for F7 to the endpoint table, before mock code. Existing payment and reminder endpoints are reused.
 - 2026-11-21: port 3001 instead of 4000, the `{{token:…}}` and `…` conventions, the example order, the endpoint table, the rubric's definitions of the four mock modes; demo accounts moved to `FRONTEND.md`. No front-end code calls the API yet.
 - 2026-11-22: added the request preceding the failed sign-in response so every example has a request/response pair in execution order. No endpoint implementation exists yet.
 - 2026-11-25: the owner of `admin.md` moved from Yến to Vy, who now also builds the superadmin screens. No front-end code calls the API yet.
@@ -184,3 +189,4 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 - 2026-11-27: added the four staff job endpoints of `staff-jobs.md` to the endpoint table. No front-end code or mock handler calls them yet.
 - 2026-11-27: added the four gallery endpoints of `gallery.md` to the endpoint table. No front-end code or mock handler calls them yet.
 - 2026-11-27: *Base* names both non-JSON exceptions, the multipart preview upload and the binary answer of `GET /api/previews/{photoId}`, and that the catalogue photos are static files outside `/api`; *Example format* says how a binary answer is written; `PHOTO_LIMIT_EXCEEDED` refers to the booking's `editedPhotos` snapshot; the `staff-jobs.md` row mentions the upload. Endpoints, roles and codes unchanged. No front-end code or mock handler calls these endpoints yet.
+- 2026-11-30: added `GET /api/admin/notifications` of `notifications-admin.md` (issue #30) to the endpoint and resource tables. No front-end code or mock handler calls it yet.
