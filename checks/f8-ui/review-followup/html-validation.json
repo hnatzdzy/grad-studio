@@ -1,0 +1,131 @@
+{
+  "checker": {
+    "source": "https://github.com/validator/validator/releases/download/latest/vnu.jar",
+    "version": "26.11.28 (a0cdb41)",
+    "sha256": "b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4"
+  },
+  "exitCode": 0,
+  "messages": [],
+  "renderedDocuments": [
+    {
+      "name": "foreign-detail-1280-16.html",
+      "sha256": "9867911d19b0293a2487174129aebae1151a4e9b0af03417bf937259f255710c"
+    },
+    {
+      "name": "foreign-detail-1280-32.html",
+      "sha256": "9867911d19b0293a2487174129aebae1151a4e9b0af03417bf937259f255710c"
+    },
+    {
+      "name": "foreign-detail-360-16.html",
+      "sha256": "9867911d19b0293a2487174129aebae1151a4e9b0af03417bf937259f255710c"
+    },
+    {
+      "name": "foreign-detail-360-32.html",
+      "sha256": "9867911d19b0293a2487174129aebae1151a4e9b0af03417bf937259f255710c"
+    },
+    {
+      "name": "foreign-detail-768-16.html",
+      "sha256": "9867911d19b0293a2487174129aebae1151a4e9b0af03417bf937259f255710c"
+    },
+    {
+      "name": "foreign-detail-768-32.html",
+      "sha256": "9867911d19b0293a2487174129aebae1151a4e9b0af03417bf937259f255710c"
+    },
+    {
+      "name": "foreign-upload-1280-16.html",
+      "sha256": "ad9ce58060afa6852dd580b47fd73b6eb58b85735200919989e08c919324a215"
+    },
+    {
+      "name": "foreign-upload-1280-32.html",
+      "sha256": "ad9ce58060afa6852dd580b47fd73b6eb58b85735200919989e08c919324a215"
+    },
+    {
+      "name": "foreign-upload-360-16.html",
+      "sha256": "ad9ce58060afa6852dd580b47fd73b6eb58b85735200919989e08c919324a215"
+    },
+    {
+      "name": "foreign-upload-360-32.html",
+      "sha256": "ad9ce58060afa6852dd580b47fd73b6eb58b85735200919989e08c919324a215"
+    },
+    {
+      "name": "foreign-upload-768-16.html",
+      "sha256": "ad9ce58060afa6852dd580b47fd73b6eb58b85735200919989e08c919324a215"
+    },
+    {
+      "name": "foreign-upload-768-32.html",
+      "sha256": "ad9ce58060afa6852dd580b47fd73b6eb58b85735200919989e08c919324a215"
+    },
+    {
+      "name": "list-mai-1280-16.html",
+      "sha256": "3e0828af1b8a241293a5e5d85022a9a3eef7f0049ac52d08d75025c092a198f5"
+    },
+    {
+      "name": "list-mai-1280-32.html",
+      "sha256": "3e0828af1b8a241293a5e5d85022a9a3eef7f0049ac52d08d75025c092a198f5"
+    },
+    {
+      "name": "list-mai-360-16.html",
+      "sha256": "3e0828af1b8a241293a5e5d85022a9a3eef7f0049ac52d08d75025c092a198f5"
+    },
+    {
+      "name": "list-mai-360-32.html",
+      "sha256": "3e0828af1b8a241293a5e5d85022a9a3eef7f0049ac52d08d75025c092a198f5"
+    },
+    {
+      "name": "list-mai-768-16.html",
+      "sha256": "3e0828af1b8a241293a5e5d85022a9a3eef7f0049ac52d08d75025c092a198f5"
+    },
+    {
+      "name": "list-mai-768-32.html",
+      "sha256": "3e0828af1b8a241293a5e5d85022a9a3eef7f0049ac52d08d75025c092a198f5"
+    },
+    {
+      "name": "list-tuan-1280-16.html",
+      "sha256": "c9be0248f2fa9d5ea40bd25082c0f693e30dbe2c0eb1f36d349c06d78a6208db"
+    },
+    {
+      "name": "list-tuan-1280-32.html",
+      "sha256": "c9be0248f2fa9d5ea40bd25082c0f693e30dbe2c0eb1f36d349c06d78a6208db"
+    },
+    {
+      "name": "list-tuan-360-16.html",
+      "sha256": "c9be0248f2fa9d5ea40bd25082c0f693e30dbe2c0eb1f36d349c06d78a6208db"
+    },
+    {
+      "name": "list-tuan-360-32.html",
+      "sha256": "c9be0248f2fa9d5ea40bd25082c0f693e30dbe2c0eb1f36d349c06d78a6208db"
+    },
+    {
+      "name": "list-tuan-768-16.html",
+      "sha256": "c9be0248f2fa9d5ea40bd25082c0f693e30dbe2c0eb1f36d349c06d78a6208db"
+    },
+    {
+      "name": "list-tuan-768-32.html",
+      "sha256": "c9be0248f2fa9d5ea40bd25082c0f693e30dbe2c0eb1f36d349c06d78a6208db"
+    },
+    {
+      "name": "upload-copy-1280-16.html",
+      "sha256": "5b14511580c0b9224048646437643ba0bcbe723897665126a355962bb53535fb"
+    },
+    {
+      "name": "upload-copy-1280-32.html",
+      "sha256": "79e3017d32df159354e4877d80a2e57cc252250b8169f85e983452a19d46e453"
+    },
+    {
+      "name": "upload-copy-360-16.html",
+      "sha256": "c34b1bace2b0070880f6bdc3c0f67142fd672e2cf8229ddceef9feff15f62052"
+    },
+    {
+      "name": "upload-copy-360-32.html",
+      "sha256": "79e3017d32df159354e4877d80a2e57cc252250b8169f85e983452a19d46e453"
+    },
+    {
+      "name": "upload-copy-768-16.html",
+      "sha256": "4728964f562107328d5bdf55602481847a1d524c21e376ec02231724f25a5d4a"
+    },
+    {
+      "name": "upload-copy-768-32.html",
+      "sha256": "79e3017d32df159354e4877d80a2e57cc252250b8169f85e983452a19d46e453"
+    }
+  ]
+}
