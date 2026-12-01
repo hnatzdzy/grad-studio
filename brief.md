@@ -3059,3 +3059,11 @@ Follow-up after the result was given in the chat:
 Follow-up after the result was given in the chat:
 
 > Đăng review và push
+
+### 2026-12-02 — Yến — Resolve the PR #27 conflicts with main
+
+> Giải quyết giúp tôi conflict trên PR#27
+
+Follow-up after the local resolution was reported in the chat:
+
+> CI đã xanh, tôi đã check, phần ai-log ghi lại, rồi commit và push
