@@ -2948,3 +2948,17 @@ User request, recorded verbatim before the change:
 ```text
 Khi #39 đã merge, trên nhánh code riêng của Yến sửa BookingPanel theo makeupRequired của proposal đã đồng ý. Khi false, bỏ yêu cầu chọn makeup và bỏ hẳn thuộc tính makeup trong assignments; không gửi chuỗi rỗng. Khi true, bắt buộc chọn đủ người theo contract. Không suy từ danh sách extras có thể mua. Thử bằng Thảo từ A1: CV/Kỷ yếu không makeup tạo thành công, Premium hoặc chọn thêm makeup vẫn kiểm đúng phân công, GS-1024 không hồi quy. Kiểm cả validate, lỗi API và chống gửi trùng. Không đợi endpoint resources của #20 mới sửa phần điều kiện. Bàn giao local với diff, SHA, màn hình và dữ liệu thử để tôi duyệt.
 ```
+
+### 2026-12-01 — Yến — A1 proposal without make-up (PO 32)
+
+User request, recorded verbatim before the change:
+
+```text
+Trên A1, Thảo chưa soạn được đề xuất CV hoặc Kỷ yếu không trang điểm theo PO 32. client/src/pages/admin/Planner.jsx chỉ dùng lại gói và các mốc của đề xuất hiện tại hoặc một đề xuất mẫu. Trên mock mới, mẫu CV duy nhất (17/10) có staff:mai, nên gửi đề xuất bị trả 400 details.fields.items = "Booking này không có trang điểm, không thêm nhân sự trang điểm."; không có mẫu Kỷ yếu; hội thoại đã có đề xuất thì không đổi được gói. Tái hiện trước bằng Thảo trên bản build chạy vite preview với mock mới.
+
+Tạo nhánh yen/a1-planner-no-makeup từ yen/a1-booking-makeup (hoặc từ main nếu nhánh đó đã merge). Ghi nguyên văn prompt này vào brief.md mục PA#3 và commit brief trước khi sửa.
+
+Bước 1, chưa sửa code: đọc docs/api/conversations-admin.md, catalogue.md, availability.md, conversations-customer.md, PO 32 trong docs/team/PO-DECISIONS.md, Planner.jsx và source Figma ../figma-reference/src/pages/admin/hoi-thoai/. Kiểm trạng thái PR #20 (GET /api/availability/resources). Trình tôi tối đa ba phương án nhỏ nhất làm được, mỗi phương án nêu endpoint và trường dùng, file sửa, rủi ro và phần phải chờ contract. Chỉ dùng endpoint và trường đã có trong docs/api. Không đọc includesMakeup từ client vì response catalogue công khai không có trường này. Không suy nhu cầu makeup từ danh sách extras gói có thể bán. Không sửa docs/api hay mock; nếu thiếu contract thì dừng và nêu rõ endpoint, trường cần thêm. Dừng chờ tôi chọn.
+
+Sau khi tôi chọn: sửa đúng phạm vi đã chọn, tách commit theo từng phần, chạy npm run check trước mỗi commit. Xong khi, trên bản build với mock mới, Thảo đi trọn từ A1: gửi đề xuất CV và Kỷ yếu không makeup (chỉ mốc chụp), khách đồng ý, tạo booking chỉ có shoot và edit; Premium và CV có chọn Trang điểm vẫn có mốc trang điểm và đủ ba người; GS-1024 không hồi quy (Mai bận 08:00–12:00, gợi ý 13:00–14:00 và 14:00–16:00, 1.800.000đ, cọc 540.000đ); conv-linh-pending vẫn khóa. Kiểm lỗi API, giữ dữ liệu đã nhập, chặn gửi trùng, không cuộn ngang ở 360/768/1280 và chữ 200%. Ghi AI-LOG.md trong mục PA#3 cùng ngày với model thực tế, SHA, phần đã kiểm và phần chưa kiểm. Giữ local; bàn giao diff, SHA, ảnh, dữ liệu thử và cách thử để tôi duyệt.
+```
