@@ -2852,6 +2852,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** For both merges no line of either side of the record files was lost, except main's older sentence about the shared Select after `6db9bf4`, replaced by the branch's wording. On `6db9bf4`: `npm run check`, `npm test` 128/128, contract check 127/127, client build; the 199 browser checks pass; text measurement as before (all 360, 768 and 1280 px cases, 100 % to 200 %); 32 header and access cases for the Admin and the superadmin; A2 screens at 100 % identical to the committed screenshots; local Nu checker, no message. On `21be414`: `npm run check`, `npm test` 141/141, contract check 136/136, client build; its script and style files are byte for byte those of the `6db9bf4` build, so the browser checks were not repeated.
 - **Not checked:** by any person; CI, because nothing is pushed. The open business points, the Figma differences, the shorter search placeholder and the 320 px / 200 % case still wait.
 
+### 2026-12-01 — Yến — Merge main into the booking list branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md, “Merge main into the A1 to A4 branches”, commit adade8b.
+- **Changed:** merge commit d9b4e56 brings `origin/main` 11bb8be (pull requests #20 availability resources, #41 Admin notification bell, #42 F7 customer booking screens) into `yen/a2-danh-sach-booking`. Conflicts only in AI-LOG.md, brief.md and FRONTEND.md, all three where both sides had added lines at the same place; the lines of both sides were kept, `main`'s first. No line under `client/`, `mock/`, `server/` or `docs/api/` was resolved by hand; `docs/api/`, `mock/`, `server/` and the package files are the same as on `origin/main`.
+- **Rejected:** Nothing proposed was turned down.
+- **Checks (assistant):** this file has 157 dated entries after the merge, the 135 of the merge base plus 11 from each side; `npm run check` passed; `npm test` 153/153; contract check on a fresh mock 144/144; client build passed (the existing warning that the script file is over 500 kB).
+- **Noticed, not changed:** the FRONTEND.md note on the notification bell from #41 says the app has no booking detail route; that route arrives with A3.
+- **Not checked yet:** the screens in a browser after the merge, by the assistant or by Yến; CI, since nothing is pushed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
