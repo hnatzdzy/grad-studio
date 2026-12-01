@@ -125,6 +125,13 @@ function storeReport(progress, actor) {
   progress.report = { at: vnParts(Date.now()).iso, by: actor.id, sourceVersion: progress.version };
 }
 
+function syncBookingCounts(booking, progress) {
+  booking.editing = {
+    done: progress.photos.filter((photo) => photo.status === 'Đã xong').length,
+    total: progress.photos.length,
+  };
+}
+
 export function reportEditing(booking, job, version, actor) {
   if (job.type !== 'edit') return invalid('Chỉ cập nhật tiến độ ảnh của việc chỉnh ảnh.');
   const detail = editingDetail(booking, job);
@@ -139,6 +146,7 @@ export function reportEditing(booking, job, version, actor) {
   if (version !== progress.version) return conflict();
   if (!detail.canReport) return invalid(detail.reportNotice);
   storeReport(progress, actor);
+  syncBookingCounts(booking, progress);
   progress.version += 1;
   job.status = 'Hoàn thành';
   return null;
@@ -177,6 +185,7 @@ export function updateEditing(booking, job, input) {
     progress.report = null;
     job.status = 'Đang làm';
   }
+  syncBookingCounts(booking, progress);
   progress.version += 1;
   return null;
 }
@@ -193,6 +202,7 @@ export function setEditingJobStatus(booking, job, target, actor) {
     if (target === 'Chưa bắt đầu')
       progress.photos = progress.photos.map((photo) => ({ ...photo, status: 'Chưa chỉnh' }));
   }
+  syncBookingCounts(booking, progress);
   progress.version += 1;
   job.status = target;
 }
