@@ -2784,6 +2784,17 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Not checked yet:** No check by Yến. No screen reader, real phone, Safari or Firefox; W3C not rerun (markup unchanged); mock `slow`, `error` and `empty` not rerun.
 - **Noticed, not changed:** Conversation list names and timeline bar labels still end in “…”, and two placeholders are still cut at extra widths; listed in `checks/a1-word-reflow/README.md`.
 
+### 2026-12-01 — Yến — Merge main and the A1 word reflow into the A1 planner branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5).
+- **Request:** See brief.md, “A1 proposal without make-up (PO 32)”, the answer “Có, merge và kiểm lại”, commit fee0936. It answers the assistant's question whether to merge `origin/main` and `yen/a1-word-reflow` and check 200 % text again.
+- **Changed:** merge commit 84dd281 brings `origin/main` 6eae555 (pull requests #40 shared header reflow, #22 F11 Superadmin, #38 F7 booking mock, #41 Admin notification bell, #20 availability resources) into `yen/a1-planner-no-makeup`. Merge commit f18e601 brings `yen/a1-word-reflow` 5d50875, which holds `yen/a1-tab-reflow` (b938dc0, 3a8ce16, 2237c43 and their records). Both merges conflicted only in brief.md and this file, and the entries of both sides were kept. No line under `client/`, `mock/` or `docs/` was resolved by hand; `docs/api` and `mock` are the same as on `origin/main`.
+- **Rejected:** Nothing proposed was turned down. #20 puts `GET /api/availability/resources` on `main`; the form keeps option A, because the request was to merge and check again.
+- **Went wrong → caught by → corrected:** Both in the assistant's own checking scripts, outside the repository. (1) The script that compares the merged logs stopped on a console encoding error before it had read this file in the second merge → seen in its output → rerun as UTF-8 before the merge commit. (2) The flow script expected three columns at 1280 px, and timed out with 200 % text, where A1 shows tabs → timeout → the script now opens the tab that holds each control.
+- **Checks:** `npm run check` before the commits; `npm test` 153/153 on each merged tree; client build on f18e601. On that build with `vite preview` and a fresh mock, in Edge: the A1 flow 117/117 with normal text and 118/118 with 200 % text, with no sideways page scroll in the pictured states at 360, 768 and 1280 px; API errors and states 28/28; the make-up default refused once and accepted after unticking; the planner measured at 100 % and 200 % showed no sideways page scroll, nothing outside its panel and date and time inputs 139 px wide or more; all three A1 tabs of 12 conversations at three widths and both text sizes, 216 measurements, no sideways scroll.
+- **Still seen:** At 360 px with 200 % text, `room:phong-b` in the new people and room choice wraps before its last letter, and time ranges in the clash and suggestion texts wrap after the dash. Timeline bar labels can be cut short, as the word reflow entry notes. The timeline is 6–8 px wider than its box with normal text and 14 px at 768 px with 200 %, without page scroll.
+- **Not checked yet:** Yến's own acceptance; W3C; the Accessibility pane and a screen reader; the preview with the network off; browsers other than Edge and a real phone; contract-check; the screens that came with `main` in a browser; CI, since nothing is pushed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
