@@ -1,0 +1,184 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
+import { useAuth } from '../../auth/useAuth.js';
+import PreviewFrame from '../customer/gallery/PreviewFrame.jsx';
+import { usePreviewImages } from '../customer/gallery/usePreviewImages.js';
+import { galleryScope } from '../customer/gallery/sessionScope.js';
+import './staff.css';
+
+export const JOB_TYPES = { makeup: 'Trang điểm', shoot: 'Chụp ảnh', edit: 'Chỉnh ảnh' };
+export const JOB_STATUSES = ['Chưa bắt đầu', 'Đang làm', 'Hoàn thành'];
+export const jobLink = (id) => '/staff/cong-viec/' + encodeURIComponent(id);
+export const uploadLink = (id) => '/staff/anh-xem-truoc/' + encodeURIComponent(id);
+export const dayKey = (iso) => iso?.slice(0, 10) ?? '';
+export const dateOf = (day) => new Date(day + 'T12:00:00+07:00');
+export const addDays = (day, n) =>
+  new Date(dateOf(day).getTime() + n * 86400000).toISOString().slice(0, 10);
+export const monday = (day) => addDays(day, -((dateOf(day).getUTCDay() + 6) % 7));
+export const formatDay = (iso) =>
+  iso
+    ? new Intl.DateTimeFormat('vi-VN', { dateStyle: 'full', timeZone: 'Asia/Ho_Chi_Minh' }).format(
+        new Date(iso.length === 10 ? iso + 'T12:00:00+07:00' : iso),
+      )
+    : 'Không có lịch hẹn';
+const clock = (iso) =>
+  new Intl.DateTimeFormat('vi-VN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(new Date(iso));
+export const timeRange = (job) =>
+  job.start && job.end ? `${clock(job.start)}–${clock(job.end)}` : 'Không có giờ hẹn';
+
+export function StaffFrame({ title, description, back, children }) {
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  useEffect(() => ref.current?.focus({ preventScroll: true }), [pathname]);
+  return (
+    <div className="staff-ui">
+      {back && (
+        <Link className="staff-back" to="/staff/viec-cua-toi">
+          ← Việc của tôi
+        </Link>
+      )}
+      <div className="staff-heading">
+        <h1 ref={ref} tabIndex={-1}>
+          {title}
+        </h1>
+        {description && <p>{description}</p>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function StaffStatus({ children }) {
+  const tone = children === 'Hoàn thành' ? 'is-success' : children === 'Đã hủy' ? 'is-danger' : '';
+  return <span className={`staff-status ${tone}`}>{children}</span>;
+}
+
+export function MissingJob() {
+  return (
+    <p className="staff-notice">
+      Không tìm thấy việc này. Mở Việc của tôi và chọn một việc được giao.
+    </p>
+  );
+}
+
+export function JobFacts({ job }) {
+  return (
+    <dl className="staff-facts">
+      <div>
+        <dt>Booking</dt>
+        <dd>{job.bookingCode}</dd>
+      </div>
+      <div>
+        <dt>Loại việc</dt>
+        <dd>{JOB_TYPES[job.type] ?? job.type}</dd>
+      </div>
+      <div>
+        <dt>Ngày</dt>
+        <dd>{formatDay(job.start)}</dd>
+      </div>
+      <div>
+        <dt>Giờ</dt>
+        <dd>{timeRange(job)}</dd>
+      </div>
+      <div>
+        <dt>Phòng</dt>
+        <dd>
+          {job.rooms.length
+            ? job.rooms.map((r) => r.name).join(', ')
+            : 'Không có phòng được ghi cho việc này'}
+        </dd>
+      </div>
+      <div>
+        <dt>Booking hiện tại</dt>
+        <dd>
+          <StaffStatus>{job.bookingStatus}</StaffStatus>
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
+export function JobCard({ job }) {
+  return (
+    <li className="staff-job">
+      <Link className="staff-card staff-job-link" to={jobLink(job.jobId)}>
+        <div className="staff-row">
+          <p className="staff-time">{timeRange(job)}</p>
+          <StaffStatus>{job.status}</StaffStatus>
+        </div>
+        <h3>
+          {JOB_TYPES[job.type]} cho {job.customerName}
+        </h3>
+        <p>{job.bookingCode}</p>
+        <p className="staff-small">
+          {job.shootType}, {job.package}
+        </p>
+        {job.rooms.length > 0 && (
+          <p className="staff-small">{job.rooms.map((r) => r.name).join(', ')}</p>
+        )}
+        {job.bookingStatus === 'Đã hủy' && (
+          <p className="staff-notice is-danger">Booking đã hủy. Công việc chỉ để xem lại.</p>
+        )}
+        <span className="staff-link-text">Mở công việc →</span>
+      </Link>
+    </li>
+  );
+}
+
+function PhotoTile({ photo, image, need, retry, index }) {
+  const [broken, setBroken] = useState(null);
+  const failed = image?.status === 'error' || (image?.src && broken === image.src);
+  return (
+    <li className="staff-photo">
+      <PreviewFrame
+        preview={photo}
+        image={failed ? { status: 'error' } : image}
+        onNeed={need}
+        onBroken={(_id, src) => setBroken(src)}
+      />
+      <p className="staff-small">
+        {index + 1}. {photo.photoId}
+      </p>
+      {failed ? (
+        <button
+          className="button button-secondary"
+          type="button"
+          onClick={() => retry(photo.photoId)}
+        >
+          Thử lại ảnh {index + 1}
+        </button>
+      ) : (
+        image?.status === 'ready' && (
+          <a className="staff-back" href={image.src} target="_blank" rel="noopener noreferrer">
+            Mở ảnh {index + 1}
+          </a>
+        )
+      )}
+    </li>
+  );
+}
+
+export function StaffPhotos({ jobId, photos, emptyMessage }) {
+  const { user } = useAuth();
+  const image = usePreviewImages(galleryScope(user, jobId));
+  if (!photos.length) return <p className="async-empty">{emptyMessage}</p>;
+  return (
+    <ul className="staff-photos">
+      {photos.map((p, i) => (
+        <PhotoTile
+          key={p.photoId}
+          photo={p}
+          index={i}
+          image={image.images[p.photoId]}
+          need={image.need}
+          retry={image.retry}
+        />
+      ))}
+    </ul>
+  );
+}
