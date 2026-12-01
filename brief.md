@@ -3511,3 +3511,11 @@ Dùng dữ liệu API qua `client/src/api/`, giữ đúng `redirectUrl` và lị
 Đủ loading, lỗi có Thử lại, rỗng; kiểm phân quyền, ownership, khóa gửi khi đang chờ và thông báo API. Kiểm ở 360/768/1280 px, chữ thường/200%, bàn phím và các mock mode. Chạy check, test, build; cập nhật route và PO trong FRONTEND.
 
 Không sửa API/mock, token hoặc thêm dependency. Nếu thiếu endpoint hoặc thiếu nguồn Figma cần thiết thì báo rõ trước khi tự thiết kế thêm. Commit từng phần, AI-LOG cuối, push và mở PR nhờ Hằng review; chưa tự merge. Báo phần đã làm, kiểm tra và giới hạn còn lại.
+
+### 2026-12-02 · Vy · Review Hằng’s PR 44 and merge only if it passes
+
+tool: OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in this session).
+
+> ê hằng có đăng pull request 44 á m check xem thử bạn đăng về nội dung gì, kiểm tra có lỗi không, nếu không merge giúp mình
+
+The user authorizes reading and independently checking PR #44, reviewing it and merging by merge commit only if no blocking issue remains and CI passes on the final SHA. This review record is on a separate local branch; do not mix it into Hằng’s code, publish other branches, change her feature, or alter the existing auth/F8 previews and dirty original checkout. Record the actual reviewed/merge SHAs and tests afterwards.
