@@ -1,4 +1,38 @@
 /* N1–N3: scoped page content, existing shared shell, fonts and tokens. */
+.container.staff-main {
+  max-width: 80rem;
+  padding: var(--space-5) var(--space-4);
+}
+.staff-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.staff-heading-copy {
+  min-width: 0;
+}
+.staff-view-controls,
+.staff-week-nav,
+.staff-job-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.staff-view-controls {
+  margin-left: auto;
+}
+.staff-week-nav button {
+  min-width: var(--tap-size);
+  min-height: var(--tap-size);
+  border: var(--border);
+  border-radius: 100vmax;
+  background: var(--surface);
+  color: var(--brand-dark);
+  cursor: pointer;
+}
 .staff-ui {
   display: grid;
   gap: var(--space-5);
@@ -139,12 +173,23 @@
   display: grid;
   gap: var(--space-4);
   list-style: none;
-  padding: 0 0 0 var(--space-4);
+  padding: 0 0 0 var(--space-5);
   margin: 0;
   border-left: var(--border);
 }
 .staff-job {
   min-width: 0;
+  position: relative;
+}
+.staff-job::before {
+  content: '';
+  position: absolute;
+  top: var(--space-5);
+  left: calc(-1 * (var(--space-5) + var(--space-1)));
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: var(--brand);
 }
 .staff-job-link {
   display: block;
@@ -153,6 +198,66 @@
 }
 .staff-job-link:hover {
   border-color: var(--brand);
+}
+.staff-ui .staff-job-link {
+  padding: var(--space-4);
+}
+.staff-ui .staff-job-link > * + * {
+  margin-top: var(--space-1);
+}
+.staff-ui .staff-job-link h3 {
+  font-size: 0.875rem;
+}
+.staff-job-link .staff-status,
+.staff-type {
+  padding: 0 var(--space-2);
+  border-radius: 100vmax;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+}
+.staff-type {
+  color: var(--brand-dark);
+  background: var(--sand);
+}
+.staff-photo-work {
+  display: grid;
+  gap: var(--space-3);
+}
+.staff-ui .staff-photo-work-link {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-4);
+  color: var(--ink);
+  text-decoration: none;
+}
+.staff-ui .staff-photo-work-link > * + * {
+  margin: 0;
+}
+.staff-photo-work-icon {
+  display: flex;
+  flex: 0 0 var(--tap-size);
+  min-height: var(--tap-size);
+  align-items: center;
+  justify-content: center;
+  background: var(--sand);
+  border-radius: 50%;
+  color: var(--brand-dark);
+}
+.staff-photo-work-icon svg {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+.staff-photo-work-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-1);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+}
+.staff-photo-work-link:hover strong {
+  text-decoration: underline;
 }
 .staff-link-text {
   display: inline-flex;
@@ -167,7 +272,7 @@
   flex-wrap: wrap;
   padding: var(--space-1);
   border: var(--border);
-  border-radius: var(--space-6);
+  border-radius: 100vmax;
   gap: var(--space-1);
 }
 .staff-switch button,
@@ -182,8 +287,20 @@
 }
 .staff-switch [aria-pressed='true'],
 .staff-days [aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.staff-switch button {
+  border-radius: 100vmax;
+}
+.staff-day-dot {
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: 50%;
+  justify-self: center;
+}
+.staff-day-dot.has-work {
+  background: currentColor;
 }
 .staff-days {
   display: flex;
@@ -313,6 +430,9 @@
   align-items: center;
 }
 @media (min-width: 48rem) {
+  .container.staff-main {
+    padding: var(--space-6) var(--space-5);
+  }
   .staff-card {
     padding: var(--space-5);
   }
@@ -322,6 +442,6 @@
 }
 @media (min-width: 80rem) {
   .staff-columns {
-    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }

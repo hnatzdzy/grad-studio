@@ -31,7 +31,7 @@ const clock = (iso) =>
 export const timeRange = (job) =>
   job.start && job.end ? `${clock(job.start)}–${clock(job.end)}` : 'Không có giờ hẹn';
 
-export function StaffFrame({ title, description, back, children }) {
+export function StaffFrame({ title, description, actions, back, children }) {
   const ref = useRef(null);
   const { pathname } = useLocation();
   useEffect(() => ref.current?.focus({ preventScroll: true }), [pathname]);
@@ -43,10 +43,13 @@ export function StaffFrame({ title, description, back, children }) {
         </Link>
       )}
       <div className="staff-heading">
-        <h1 ref={ref} tabIndex={-1}>
-          {title}
-        </h1>
-        {description && <p>{description}</p>}
+        <div className="staff-heading-copy">
+          <h1 ref={ref} tabIndex={-1}>
+            {title}
+          </h1>
+          {description && <p>{description}</p>}
+        </div>
+        {actions}
       </div>
       {children}
     </div>
@@ -121,24 +124,66 @@ export function JobCard({ job }) {
       <Link className="staff-card staff-job-link" to={jobLink(job.jobId)}>
         <div className="staff-row">
           <p className="staff-time">{timeRange(job)}</p>
-          <StaffStatus>{job.status}</StaffStatus>
+          <div className="staff-job-badges">
+            <span className="staff-type">{JOB_TYPES[job.type]}</span>
+            <StaffStatus>{job.status}</StaffStatus>
+          </div>
         </div>
         <h3>
-          {JOB_TYPES[job.type]} cho {job.customerName}
+          {JOB_TYPES[job.type]} {job.customerName} ({job.bookingCode})
         </h3>
-        <p>{job.bookingCode}</p>
-        <p className="staff-small">
-          {job.shootType}, {job.package}
-        </p>
         {job.rooms.length > 0 && (
           <p className="staff-small">{job.rooms.map((r) => r.name).join(', ')}</p>
         )}
+        <p className="staff-small">{job.package}</p>
         {job.bookingStatus === 'Đã hủy' && (
           <p className="staff-notice is-danger">Booking đã hủy. Công việc chỉ để xem lại.</p>
         )}
         <span className="staff-link-text">Mở công việc →</span>
       </Link>
     </li>
+  );
+}
+
+export function PhotoWorkList({ jobs }) {
+  const photos = jobs.filter((job) => job.type === 'shoot' || job.type === 'edit');
+  if (!photos.length)
+    return <p className="async-empty">Bạn không có việc chụp hoặc chỉnh ảnh được giao.</p>;
+  return (
+    <ul className="staff-list staff-photo-work">
+      {photos.map((job) => (
+        <li key={job.jobId}>
+          <Link
+            className="staff-card staff-photo-work-link"
+            to={job.type === 'shoot' ? uploadLink(job.jobId) : jobLink(job.jobId)}
+          >
+            <span className="staff-photo-work-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                {job.type === 'shoot' ? (
+                  <>
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="m4 19 6-6 4 4 3-3 4 4" />
+                  </>
+                ) : (
+                  <path d="m5 19 2-6L17 3l4 4-10 10-6 2Zm2-6 4 4M14 6l4 4" />
+                )}
+              </svg>
+            </span>
+            <span className="staff-photo-work-copy">
+              <strong>
+                {job.type === 'shoot' ? 'Ảnh xem trước' : 'Chỉnh ảnh'} ({job.bookingCode})
+              </strong>
+              <span className="staff-small">
+                {job.customerName} ·{' '}
+                {job.bookingStatus === 'Đã hủy' ? 'Booking đã hủy' : job.status}
+              </span>
+            </span>
+            <span aria-hidden="true">›</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
