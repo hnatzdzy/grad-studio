@@ -2894,6 +2894,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** The first navigation run hung on the 32 px pass with its output held by a pipe; the stuck headless Chrome of that run was stopped, each CDP call got a 20 s limit and the runs wrote to files. A desktop Tab check began inside the page; it now starts on the logo. The first payment run reported 24/27: two link checks returned a DOM node instead of a boolean, and one expected the *unsaved* reason while the screen correctly shows the server's reason first; the script was corrected and the whole flow rerun on a new mock (first run's three failures are recorded here, not hidden).
 - **Not checked yet:** Hằng's own review of the preview; W3C/Nu on the merged pages; mock modes `slow`, `error`, `empty` on F7 screens (main's F7 entry covers them); a real phone. F9 is not declared complete by this integration; issue #24 stays open.
 
+### 2026-12-02 — Vy — Integrate main and republish F8 for Kim Yến
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+- **Request:** Vy asked to publish completed local work before submission; verbatim authorization was committed in `a749c22` before integration and reproduced in this branch's brief. Preserve the stopped PR35 repair and uncommitted files; the question about self-merging is not merge authorization.
+- **Changed:** Merge `4fd792c` brings main `4b171cd` (PR #44) into the existing PR #43 branch, keeping staff/gallery/payment contracts and mock, staff/customer feature code and previous fixes unchanged. Only main's reviewed F1 home-label/wrapping changes and combined records enter the branch. Both sides' brief/log additions are preserved without newly duplicated headings. No teammate feature repair, dependency, seed, checker or history rewrite. This is the branch's final publication-record commit.
+- **Rejected:** None recorded for publication.
+- **Went wrong → caught by → told it:** No implementation errors recorded during this integration.
+- **Checks:** `npm run check` before merge/record commits, full `npm test` after integration 164/164 and production build pass. Earlier 98/98 browser checks, 18 rendered Nu documents, contract normal 150/150 and strict 149/150 (known binary preview only) are retained as earlier implementation evidence, not claimed rerun now. Staff/gallery/API files are byte-identical to the pre-integration head.
+- **Publication / limits:** Normal push updates PR #43, whose final SHA, CI and re-review status are reported in the PR. Kim Yến's old change-request review remains until she re-reviews. No new approval, human acceptance, merge or review-rule exception is invented. The existing local previews remain available.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
