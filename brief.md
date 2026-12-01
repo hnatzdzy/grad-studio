@@ -3403,3 +3403,11 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a3-chi-tiet-booking`
 The prompt writes the route as `/admin/booking/` followed by a code; `<code>` marks that place. It was sent on 30/11 while another assistant session was working in the repository, so the assistant read the sources only and asked. Yến answered on 1/12:
 
 > Các phiên khác đã xong, làm tiếp A3
+
+### 2026-12-01 — Yến — Change and cancel a booking from A3 (A4)
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a4-doi-huy-lich`
+
+> Làm A4 trên yen/a4-doi-huy-lich khi A3 đã có điểm vào. Đọc ../figma-reference/src/pages/admin/booking/ChangeModals.tsx, chỗ gọi trong BookingDetailPage.tsx, các component và theme.css. Mở thao tác từ đúng booking. Đổi giờ phải kiểm lại người/phòng và giờ mở cửa. Nếu trùng (409), giữ dữ liệu nhập, hiện rõ ai bận lúc nào và bảo toàn lịch cũ. Thử khoản Chờ thanh toán còn hạn/đúng lúc hết hạn theo #15/#26 và việc chụp đã Đang làm/Hoàn thành. Khi thành công, đọc trạng thái từ response, kể cả trường hợp đã cọc nhưng phải kiểm lại tài nguyên mới xác nhận lịch. Kiểm phân công, nhắc chưa gửi được thay; nhắc đã gửi còn lịch sử và có nhắc mới theo giờ đổi.
+>
+> Hộp xác nhận hủy phải hiện đúng mã và giờ; thử cả đóng hộp thoại và xác nhận hủy. Booking hủy hiện Đã hủy, giữ cọc theo contract, hội thoại giữ Đã chốt lịch, nhả tài nguyên và giữ việc nhân viên có nhãn hủy/khóa cập nhật. Booking Hoàn thành bị từ chối hủy. Quay lại A2/A3 rồi reload để kiểm hai màn cùng phản ánh kết quả. Trên bản build chạy bằng vite preview, dùng Thảo kiểm mở thẳng, reload, đăng xuất/đăng nhập trở lại đúng route và sai vai. Kiểm mock normal/slow/error/empty, Thử lại, nhãn và lỗi từng trường, giữ dữ liệu sau lỗi, chặn gửi đôi. So ảnh cùng trạng thái với Figma ở 360/768/1280 px; kiểm bàn phím, Accessibility và W3C trên HTML đã render. Lưu ảnh vào screenshots/, kết quả vào checks/, ghi route và tài khoản vào FRONTEND.md. Đưa tôi route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA và phần còn cần kiểm tay. Nếu thiếu contract, nêu endpoint và trường thiếu để tách sang việc API. Dừng local cho tôi nghiệm thu; sửa góp ý trên cùng nhánh, chờ tôi xác nhận bản cuối của màn rồi mới push/mở PR.
