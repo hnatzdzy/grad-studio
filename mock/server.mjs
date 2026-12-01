@@ -11,6 +11,7 @@ import {
   instantOf,
   vnParts,
   findClashes,
+  outsideOpeningHours,
 } from './schedule.mjs';
 import { conversationRoutes } from './conversations-admin.mjs';
 import { customerConversationRoutes } from './conversations-customer.mjs';
@@ -27,6 +28,7 @@ import {
 import { readyForRemaining } from './payment-rules.mjs';
 import { staffRoutes } from './staff-jobs.mjs';
 import { galleryRoutes } from './gallery.mjs';
+import { notificationRoutes } from './notifications-admin.mjs';
 import { customerBookingRoutes } from './bookings-customer.mjs';
 import { MAX_PHOTO_BYTES } from './previews.mjs';
 
@@ -76,6 +78,7 @@ const routes = [
   ...catalogueRoutes,
   ...staffRoutes,
   ...galleryRoutes,
+  ...notificationRoutes,
   ...customerBookingRoutes,
 ];
 
@@ -151,7 +154,9 @@ function suggestionFor(items, clashes) {
     start: instantOf(start),
     end: instantOf(end),
   }));
-  return findClashes(suggested).length ? null : entry.suggestion;
+  return findClashes(suggested).length || outsideOpeningHours(suggested).length
+    ? null
+    : entry.suggestion;
 }
 
 routes.push({
@@ -175,10 +180,39 @@ routes.push({
       }
     }
     const clashes = findClashes(items);
+    const outsideHours = outsideOpeningHours(items);
     return {
       status: 200,
-      body: { available: clashes.length === 0, clashes, suggestion: suggestionFor(items, clashes) },
+      body: {
+        available: clashes.length === 0 && outsideHours.length === 0,
+        clashes,
+        outsideHours,
+        suggestion: outsideHours.length ? null : suggestionFor(items, clashes),
+      },
     };
+  },
+});
+
+// The people and rooms the Admin can schedule, named as in clash messages (data.busy.resources).
+routes.push({
+  method: 'GET',
+  path: '/api/availability/resources',
+  roles: ['admin'],
+  handler({ url }) {
+    const fields = {};
+    for (const key of url.searchParams.keys()) if (key !== 'mode') fields[key] = UNKNOWN_FIELD;
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+    const names = data.busy?.resources || {};
+    const staff = (data.studio?.staff || []).map(({ resource, userId, jobs }) => ({
+      resource,
+      name: names[resource],
+      userId,
+      jobs,
+    }));
+    const rooms = Object.keys(names)
+      .filter((resource) => resource.startsWith('room:'))
+      .map((resource) => ({ resource, name: names[resource] }));
+    return { status: 200, body: { staff, rooms } };
   },
 });
 
