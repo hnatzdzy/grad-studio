@@ -3590,3 +3590,18 @@ Yến interrupted that turn before anything was done and then asked, recorded ve
 ```text
 Hãy đưa nhánh main vào các nhánh A1-A4 để gỡ conflict (ghi brief và log lại)
 ```
+
+### 2026-12-01 · Vy · F7 customer bookings, payments and reminders screens
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+mình chốt bản AI-LOG nhen
+xong r thực hện tiếp việc Làm giao diện F7 để khách xem lịch, chi tiết booking, trả cọc/70% qua cổng thử, xem kết quả thanh toán và nhắc lịch. Nối luồng với chat và gallery hiện có để không phải nhập URL thủ công.
+
+Đọc `AGENTS.md`, `FRONTEND.md`, các frame Figma K7–K10, contract booking khách, payments, reminders và gallery. Tạo nhánh `vy/f7-bookings-ui` từ `origin/main` mới nhất; giữ thay đổi local, ghi brief và commit trước khi code.
+
+Dùng dữ liệu API qua `client/src/api/`, giữ đúng `redirectUrl` và lịch sử các lần thanh toán. Cọc thành công phải lấy kết quả kiểm lại tài nguyên từ API; không tự chuyển booking sang đã đặt lịch. Sau kết quả thanh toán, tải lại booking, nhắc lịch và trạng thái gallery liên quan. Cổng thử phải ghi rõ là thanh toán thử, có thành công/thất bại; mở trực tiếp hoặc gặp mã không tồn tại phải có thông báo phù hợp.
+
+Đủ loading, lỗi có Thử lại, rỗng; kiểm phân quyền, ownership, khóa gửi khi đang chờ và thông báo API. Kiểm ở 360/768/1280 px, chữ thường/200%, bàn phím và các mock mode. Chạy check, test, build; cập nhật route và PO trong FRONTEND.
+
+Không sửa API/mock, token hoặc thêm dependency. Nếu thiếu endpoint hoặc thiếu nguồn Figma cần thiết thì báo rõ trước khi tự thiết kế thêm. Commit từng phần, AI-LOG cuối, push và mở PR nhờ Hằng review; chưa tự merge. Báo phần đã làm, kiểm tra và giới hạn còn lại.
