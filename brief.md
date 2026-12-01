@@ -3666,3 +3666,37 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`,
 The answer to the assistant’s question whether to merge the newest `main` into the A1 and A4 branches before Yến checks the screens by hand. Yến interrupted that turn before anything was done and then asked:
 
 > Hãy đưa nhánh main vào các nhánh A1-A4 để gỡ conflict (ghi brief và log lại)
+
+### 2026-12-02 — Yến — Review A2 against eleven steps
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+Recorded after the review, which asked for no code change and for which nothing was committed at the time.
+
+> Tôi là Yến. Trên nhánh yen/a2-danh-sach-booking (worktree D:\Temp\gs-a2), rà lại màn A2 /admin/booking theo đủ 11 bước dưới đây để tìm bước nào chưa đạt hoặc chưa kiểm được. Mỗi bước chạy trên build hiện tại của nhánh với mock mới (trừ khi bước cần dữ liệu từ bước trước), đăng nhập Thảo, ở 360/768/1280:
+>
+> 1. Dữ liệu mẫu: mới nhất trước; GS-1023 An 23/10 Chờ cọc 30% (cọc Đã thanh toán); GS-1022 Đã đặt lịch, "Đã chỉnh 30/30"; GS-1021 cọc Chờ thanh toán; GS-1020 Nguyễn Thùy Linh 17/10 Đã đặt lịch.
+> 2. Mock chạy thật quá 15 phút (không sửa mock hay giờ hệ thống), tải lại: cọc GS-1021 thành Thất bại.
+> 3. Tìm "1022", "An", một chuỗi không có: lọc đúng; không khớp thì báo không có kết quả và có nút xóa lọc.
+> 4. Nút trạng thái, lọc thanh toán, lọc ngày, sắp xếp: danh sách đổi theo, số trên nút khớp số dòng.
+> 5. Ở 360, nút Bộ lọc mở rồi đóng khối lọc đúng theo aria-expanded.
+> 6. Ở 360 với chữ trình duyệt 32 px: một cột, không chữ tràn ô, không từ bị tách, placeholder "Mã, tên khách" không bị cắt.
+> 7. Bấm một dòng, và Tab tới dòng khác rồi Enter: mở đúng /admin/booking/<mã>.
+> 8. Tạo GS-1024 từ /admin/hoi-thoai?conversationId=conv-linh-1024 (u-mai, u-tuan, u-tuan): danh sách có GS-1024 với "Chưa có giao dịch".
+> 9. Linh vào /lich-chup/GS-1024 thanh toán cọc thất bại rồi thành công qua màn thanh toán thử: dòng GS-1024 có lần Thất bại rồi Đã thanh toán, booking Đã đặt lịch.
+> 10. Chế độ slow, error, empty: đang tải; lỗi có Thử lại phục hồi không tải lại trang; trống.
+> 11. So với ảnh Figma trong screenshots/a2: bố cục giống, khác chỉ ở phần hợp đồng không có (lọc Nguồn, số điện thoại, phân trang).
+>
+> Mock và preview chạy ở cổng riêng (3001 và 4173 có thể đang bị tiến trình cũ chiếm, không tắt chúng). Chưa sửa code: báo tôi bảng 11 bước với Đạt / Không đạt / Không kiểm được, kèm bằng chứng (ảnh, request API, đo đạc) cho mỗi bước không đạt, nguyên nhân dự đoán và cách sửa đề xuất. Không push, không mở PR.
+
+### 2026-12-02 — Yến — Fix the status counts and the search for names starting with Đ
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Sửa lọc, chữ Đ
+
+> Chờ xong rồi sửa
+
+> Đã xong, sửa đi
+
+The first message answers the assistant’s question after the review, whether to fix the status counts of step 4 and the search for names starting with Đ. The assistant then stopped because other sessions were running on the repository; the other two messages answer that report.
