@@ -2906,6 +2906,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** this file has 159 dated entries after the merge, 146 + 1 from this branch + 12 from the A2 side; `npm run check` passed; `npm test` 153/153; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size).
 - **Not checked yet:** the screens in a browser on this branch (the routes were opened on the A4 merge, see that entry); Yến's own check; CI, since nothing is pushed.
 
+### 2026-12-01 — Yến — Merge main into the change and cancel branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md, “Merge main into the A1 to A4 branches”, commit adade8b.
+- **Changed:** merge commit 542a34d brings `yen/a3-chi-tiet-booking` 5f7af21 (A2, A3 and `origin/main` 11bb8be, with the `AdminBookingDetailPage` rename) into `yen/a4-doi-huy-lich`; merge commit 8bdeaae brings the A3 log entry f459d8d. Text conflicts only in AI-LOG.md, brief.md and FRONTEND.md in the first merge; the lines of both sides were kept, this branch's first, and in FRONTEND.md the A4 branch's wording of the A3 line was kept (the A3 side had not changed it). `client/src/App.jsx` merged without conflict and keeps the rename. `docs/api/`, `mock/`, `server/` and the package files are the same as on `origin/main`.
+- **Rejected:** Nothing proposed was turned down.
+- **Checks (assistant):** this file has 160 dated entries after 542a34d, 147 + 1 from this branch + 12 from the A3 side; `npm run check` passed; `npm test` 153/153; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size). On that build with `vite preview` and a fresh mock on ports of their own, headless Edge at 1280 px: Thảo opens `/admin/booking/GS-1022` (the A3 screen with *Đổi lịch*, *Hủy lịch*, *Gắn link*), `/admin/booking` and `/admin/hoi-thoai`; Linh opens `/lich-chup/GS-1020` (the F7 customer detail, *Booking GS-1020*) and `/lich-chup`; no sideways scroll. The first run logged one 404 in Thảo's session; a second run that recorded every answer of 400 or more saw none, so its address is not known.
+- **Not checked yet:** the A2 to A4 checks of `checks/a2/` to `checks/a4/` were not run again after the merge; 360 and 768 px, 200 % text and the mock modes; Yến's own check; CI, since nothing is pushed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
