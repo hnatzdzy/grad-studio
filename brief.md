@@ -3590,3 +3590,11 @@ Không sửa màn Khách hoặc thêm dependency. Nếu cần sửa file Hằng/
 
 **Trong đợt này chỉ commit local, chưa push, chưa đăng bình luận hoặc nhờ Yến review.** Làm xong chạy bản local để mình xem và sửa tiếp; khi mình xác nhận hoàn thiện rồi mới push và báo Yến.
 
+
+### 2026-12-01 · Vy · Implement the approved detailed editing workflow and Admin completion notice
+tool: OpenAI Codex (GPT-6.1-sol).
+
+oke thui thêm thông báo cũng được, h mình chốt theo phạm vi mà bạn đẫ đề xuất nhé, báo cho 2 bạn biết về việc mình sửa đụng đến file các bạn nhé
+
+This approves the business proposal recorded in the preceding planning entry and chat: per-photo states and atomic batch changes, internal editor notes, optional editor-entered due date without an automatic overdue lock, actual completion/report timestamps and computed Admin-bell notification, shared saved-selection reconciliation, payment/cancellation/final-link locks, version checks, PO26-compatible direct/reverse whole-job transitions and report invalidation on reopening. Notify Hằng/Yến before editing their listed files. Continue the previously requested sequence: contract committed first, mock, tests, UI, evidence and AI-LOG last. Only local code commits; no code push, new review request or merge until Vy accepts the completed local result. The explicit authorization to notify both teammates is limited to this scope announcement.
+
