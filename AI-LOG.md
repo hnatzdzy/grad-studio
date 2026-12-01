@@ -2896,6 +2896,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Noticed, not changed:** the FRONTEND.md note on the notification bell from #41 says the app has no booking detail route; that route arrives with A3.
 - **Not checked yet:** the screens in a browser after the merge, by the assistant or by Yến; CI, since nothing is pushed.
 
+### 2026-12-01 — Yến — Merge main into the booking detail branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md, “Merge main into the A1 to A4 branches”, commit adade8b.
+- **Changed:** merge commit 5f7af21 brings `yen/a2-danh-sach-booking` 4162cd5, which holds `origin/main` 11bb8be (merge d9b4e56), into `yen/a3-chi-tiet-booking`. Text conflicts in AI-LOG.md, brief.md and FRONTEND.md; the lines of both sides were kept, this branch's first, and in FRONTEND.md the A3 branch's wording of the A2 line was kept (it drops “The detail screen (A3) is not built.”). One conflict in code that Git did not mark: #42 imports the customer `pages/customer/BookingDetailPage.jsx` into `client/src/App.jsx` under the same name as the A3 screen, so lint and the build stopped on a duplicate identifier. In the merge commit the A3 import is renamed `AdminBookingDetailPage` and used in the `admin/booking/:code` route; nothing else in `App.jsx` changed. `docs/api/`, `mock/`, `server/` and the package files are the same as on `origin/main`.
+- **Rejected:** Nothing proposed was turned down.
+- **Went wrong → caught by → corrected:** the duplicate import above → `npm run check` (ESLint parsing error) and the client build → the rename, before the merge commit.
+- **Checks (assistant):** this file has 159 dated entries after the merge, 146 + 1 from this branch + 12 from the A2 side; `npm run check` passed; `npm test` 153/153; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size).
+- **Not checked yet:** the screens in a browser on this branch (the routes were opened on the A4 merge, see that entry); Yến's own check; CI, since nothing is pushed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
