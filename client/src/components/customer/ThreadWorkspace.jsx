@@ -29,8 +29,8 @@ import { isNewer, versionOf } from './freshness.js';
 //   Nothing is ever written into the finished thread.
 // - Gửi yêu cầu đặt lịch opens the existing form with this thread's ID, also for a booked
 //   thread: the server sends that request to the open thread and the form follows the answer.
-// - Booking: only `bookingCode` is known here. The customer booking and payment screens
-//   (F7) do not exist yet, so no link to them is drawn and no deposit is derived.
+// - Booking: only `bookingCode` is known here. Links open the F7 detail, which reads its
+//   actual schedule and payments; no amount or booking status is derived from the chat.
 
 const DESKTOP = '(min-width: 80rem)';
 const PINNED_SLACK = 48;
@@ -242,6 +242,9 @@ function Details({ open, onClose, conversation, messages, topic, packageId, trig
         <div className="cu-details-booking">
           <p className="cu-details-booking-title">Booking {bookingCode}</p>
           <p className="cu-muted">Studio đã tạo booking này từ lịch bạn đồng ý.</p>
+          <Link className="cu-button cu-button-outline" to={`/lich-chup/${bookingCode}`}>
+            Xem chi tiết booking
+          </Link>
         </div>
       ) : (
         <p className="cu-dashed cu-details-gap cu-justify">
@@ -531,7 +534,18 @@ export default function ThreadWorkspace({
             <h2 id="cu-thread-title" ref={headingRef} tabIndex={-1}>
               {threadTitle(conversation)}
             </h2>
-            <p>{booked ? `Booking: ${conversation.bookingCode}` : 'Studio GradStudio'}</p>
+            <p>
+              {booked ? (
+                <>
+                  Booking:{' '}
+                  <Link to={`/lich-chup/${conversation.bookingCode}`}>
+                    {conversation.bookingCode}
+                  </Link>
+                </>
+              ) : (
+                'Studio GradStudio'
+              )}
+            </p>
           </div>
           <span className="cu-pane-status">
             <StatusChip status={conversation.status} />

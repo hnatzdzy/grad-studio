@@ -1,0 +1,30 @@
+[
+  {
+    "name": "list",
+    "errors": [],
+    "warnings": [
+      "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles.",
+      "Article lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all articles."
+    ]
+  },
+  {
+    "name": "detail",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "reminders",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "gateway",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "result",
+    "errors": [],
+    "warnings": []
+  }
+]
