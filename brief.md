@@ -3391,3 +3391,13 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking
 > Ghép main
 
 The answer to the assistant’s question whether to merge the new `main` (PR #22) into the A2 branch.
+
+### 2026-12-01 — Yến — Merge main into the A1 to A4 branches
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`, then `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich`
+
+> Đồng ý, làm đi
+
+The answer to the assistant’s question whether to merge the newest `main` into the A1 and A4 branches before Yến checks the screens by hand. Yến interrupted that turn before anything was done and then asked:
+
+> Hãy đưa nhánh main vào các nhánh A1-A4 để gỡ conflict (ghi brief và log lại)
