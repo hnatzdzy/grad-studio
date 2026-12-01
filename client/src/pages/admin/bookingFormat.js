@@ -27,6 +27,14 @@ export const dateLabel = (day) =>
 export const stamp = (iso) =>
   `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)} lúc ${iso.slice(11, 16)}`;
 
+// '2026-10-24' -> '24/10/2026'
+export const shortDate = (day) => `${day.slice(8, 10)}/${day.slice(5, 7)}/${day.slice(0, 4)}`;
+
+export const timeRange = (item) => `${item.start.slice(11, 16)}–${item.end.slice(11, 16)}`;
+
+// An instant written the way the API writes it: ISO 8601 at +07:00.
+export const isoAt = (ms) => new Date(ms + 7 * 3600000).toISOString().slice(0, 19) + '+07:00';
+
 // Names of the people ('staff') or rooms ('room') of one milestone, from resourceDetails.
 // The screens never show the resource keys.
 export const resourceNames = (booking, item, type) =>
