@@ -2,6 +2,8 @@
 
 Assistant evidence on branch `vy/auth-ui`, based on main `11bb8be`. This is not a claim of human acceptance, another member's review or CI. No push/PR was authorized.
 
+PowerShell test/validation outputs were converted to UTF-8. The known binary-image diagnostic contains NUL bytes; these are rendered as literal `\u0000` in the contract logs so Git displays them as text. Results are unchanged; raw temporary logs remain outside the repo.
+
 | Check | Result |
 | --- | --- |
 | New `auth-registration.test.mjs` HTTP suite | 6/6 |
