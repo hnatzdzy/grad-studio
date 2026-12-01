@@ -3,6 +3,7 @@
 import { data, vnParts } from './schedule.mjs';
 import { bookingPayments } from './bookings-admin.mjs';
 import { previewsOf } from './previews.mjs';
+import { editingCompletion } from './photo-editing.mjs';
 
 const WAITING = 'Chờ cọc 30%';
 const UNANSWERED = 'Chưa trả lời';
@@ -77,6 +78,16 @@ function fromBooking(booking) {
     .map((payment) => paymentNotice(booking, payment))
     .filter(Boolean);
   const previews = previewsOf(booking.code);
+  const completion = editingCompletion(booking);
+  if (completion)
+    found.push({
+      id: 'ntf-editing-' + completion.jobId,
+      kind: 'editingCompleted',
+      message: `${staffName(completion.by)} đã chỉnh xong ${completion.total} ảnh cho booking ${booking.code}.`,
+      at: completion.at,
+      bookingCode: booking.code,
+      conversationId: null,
+    });
   if (previews.length) {
     const latest = previews.reduce((a, b) =>
       Date.parse(b.uploadedAt) > Date.parse(a.uploadedAt) ? b : a,
