@@ -3686,3 +3686,21 @@ Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`,
 The answer to the assistant’s question whether to merge the newest `main` into the A1 and A4 branches before Yến checks the screens by hand. Yến interrupted that turn before anything was done and then asked:
 
 > Hãy đưa nhánh main vào các nhánh A1-A4 để gỡ conflict (ghi brief và log lại)
+
+### 2026-12-02 — Yến — Keep focus inside the dialogs and guide a clash without a free time (A4)
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a4-doi-huy-lich`
+
+> Tôi là Yến. Sửa A4 trên nhánh yen/a4-doi-huy-lich (worktree D:\HK7\WAD\PA - GradStudio\gs-a4), giữ local, chưa push.
+>
+> Khi kiểm tay ngày 2/12 có 2 việc:
+>
+> 1. Focus thoát khỏi hộp thoại: mở GS-1023 → Đổi lịch, nhấn Tab liên tục thì focus nhảy ra thanh địa chỉ Chrome trong khi hộp thoại vẫn mở. Hộp thoại dùng component chung client/src/components/Modal.jsx (của Vy, native <dialog> + showModal). Sửa ở Modal.jsx để Tab ở phần tử cuối quay về phần tử đầu và Shift+Tab ở phần tử đầu về phần tử cuối, bỏ qua phần tử disabled/ẩn, giữ nguyên Esc và quy tắc busy. Commit riêng phần này. Vì Modal là của Vy và dùng cả ở hộp Tạo Admin (S1), kiểm lại cả S1 và ghi rõ trong AI-LOG rằng thay đổi chạm vào component chung của Vy.
+>
+> 2. Khi đổi lịch bị trùng mà POST /api/availability/check không trả suggestion (ví dụ GS-1024 đã được tạo và đặt cọc nên chiếm 13:00–16:00 ngày 24/10), màn hình chỉ hiện lời từ chối. Thêm một câu hướng dẫn ngắn bằng tiếng Việt dưới lời từ chối: chưa tìm được giờ trống gợi ý, Admin cần chọn ngày hoặc giờ khác. Chỉ sửa client; không sửa docs/api hay mock. Khi có suggestion thì giữ nguyên hành vi cũ (nút Điền giờ gợi ý).
+>
+> Kiểm: npm run check trước mỗi commit, npm test, contract check trên mock mới, build; chạy lại bộ kiểm A4 (luồng, giao diện, bố cục 360/768/1280 và chữ 200 %, W3C), thêm kiểm Tab/Shift+Tab vòng trong hai hộp thoại A4 và hộp Tạo Admin. Kiểm cả hai trường hợp: mock mới (có gợi ý) và sau khi tạo + đặt cọc GS-1024 (không gợi ý, hiện câu mới). Mock và preview ở cổng riêng (3001/4173 có thể đang bận, không tắt tiến trình cũ). Ghi brief.md và AI-LOG.md theo quy ước. Xong thì báo tôi diff, SHA và kết quả; chưa push, chưa mở PR.
+
+Another assistant session (“A2”, in the worktree `D:\Temp\gs-a2`) showed as running, so before changing anything the assistant asked how to proceed under `AGENTS.md` §9. Yến answered:
+
+> A2 đã xong, làm tiếp
