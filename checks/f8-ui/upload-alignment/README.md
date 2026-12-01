@@ -4,7 +4,7 @@ Vy supplied two N3 screenshots and asked why Photos showed no pictures, then req
 
 Photos previously listed assignments and required opening a job to see images. It now reads each assigned shoot job through the existing staff detail API and renders up to six authenticated preview thumbnails with a link to all photos. Each booking has loading/error/Retry/empty states. Edit links and the empty makeup-only case remain available. No images or customer identity are invented.
 
-N3 now has the booking code in its title, actual customer/package/date, a one-file drop/picker area, a compact grid and a summary with the actual form submit action. Its wide-screen frame follows the supplied reference. The user's manual mock remains running with its data.
+N3 now has the booking code in its title, actual customer/package/date, a one-file drop/picker area, a compact grid and a summary with the actual form submit action. Its wide-screen frame follows the supplied reference. The manual preview and mock had stopped by final handoff after interruptions. They were restarted from seed; earlier in-memory changes were unavailable.
 
 The course's G8 requirement is assigned work, status updates and adding previews. The 2 MiB limit, single-file multipart action and immediate availability after upload come from the staff contract. That response supplies no package photo quota, suggested selection deadline or 80-photo limit, and has no separate publish/delete/rotate endpoint. These explain the remaining differences with the prototype. They are not presented as rubric restrictions on visual layout.
 
