@@ -5,7 +5,7 @@ import { ROLE_HOME, ROLE_HOME_LABEL } from '../../auth/roles.js';
 import Logo from './Logo.jsx';
 
 // The header of the export (components/customer/Header.tsx) on the F1 pages.
-// - Logo left, Dịch vụ and Gói chụp in the middle, the account right; the current page
+// - Logo left, Trang chủ (/) and Gói chụp in the middle, the account right; the current page
 //   is underlined, not filled.
 // - On / the header floats over the hero: transparent at the top, cream once the page
 //   has scrolled more than 40 px (the export's threshold). On /goi and /goi/:id it sticks
@@ -16,12 +16,14 @@ import Logo from './Logo.jsx';
 //   breakpoint that matches it at 360, 768 and 1280.
 // Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3) as in the
 // export. F7 adds the customer's real schedule and reminders; registration remains out
-// of scope. Other roles still get only their own home.
+// of scope. Other roles still get only their own home. The booking request (/yeu-cau) is
+// reached from the chat and the package pages, not from the menu; Chọn ảnh and Nhận ảnh
+// belong to one booking and are reached from it.
 const SCROLL_THRESHOLD = 40;
 const DESKTOP = '(min-width: 80rem)';
 
 const NAV = [
-  { to: '/', label: 'Dịch vụ', end: true },
+  { to: '/', label: 'Trang chủ', end: true },
   { to: '/goi', label: 'Gói chụp', end: false },
 ];
 
