@@ -338,8 +338,8 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
         setRefused(onField);
         toFocus.current = FIELD_IDS[Object.keys(onField)[0]] ?? '';
         setError([e.message, ...others].join(' '));
-        // A clash or a closed hour means the checked times no longer hold.
-        if (e.status === 409) setChecked(null);
+        // After a clash, a closed hour or a make-up refusal, these milestones cannot be sent.
+        if (e.status === 409 || onField.makeup) setChecked(null);
       }
     });
   }
