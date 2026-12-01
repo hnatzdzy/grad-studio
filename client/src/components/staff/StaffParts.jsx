@@ -66,6 +66,18 @@ export function MissingJob() {
   );
 }
 
+export function ForeignJobHelp({ error }) {
+  if (error?.status !== 403) return null;
+  return (
+    <div className="staff-notice">
+      <p>Việc này không thuộc phân công của bạn. Hãy chọn một việc trong danh sách của mình.</p>
+      <Link className="staff-back" to="/staff/viec-cua-toi">
+        Mở Việc của tôi →
+      </Link>
+    </div>
+  );
+}
+
 export function JobFacts({ job }) {
   return (
     <dl className="staff-facts">

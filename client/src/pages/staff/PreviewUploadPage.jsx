@@ -7,6 +7,7 @@ import Field from '../../components/Field.jsx';
 import { useViewToken } from '../../components/customer/useViewToken.js';
 import { useStaffAction, useStaffJob } from '../../components/staff/useStaffData.js';
 import {
+  ForeignJobHelp,
   jobLink,
   JobFacts,
   MissingJob,
@@ -97,6 +98,7 @@ export default function PreviewUploadPage() {
       title="Đăng ảnh xem trước"
       description="Ảnh được lưu vào booking để khách chọn ảnh cần chỉnh."
     >
+      <ForeignJobHelp error={state.error} />
       {action.error && (
         <p className="staff-notice is-danger" role="alert">
           {action.error.message}
@@ -138,7 +140,7 @@ export default function PreviewUploadPage() {
                       <h2>Chọn ảnh</h2>
                       <p id="staff-upload-permission" className="staff-notice">
                         {job.previews.notice ||
-                          'Mỗi lần đăng một ảnh thật từ máy của bạn. Ảnh chỉ hiện trong danh sách sau khi studio xác nhận.'}
+                          'Mỗi lần đăng một ảnh thật từ máy của bạn. Ảnh hiện trong danh sách khi tải lên thành công.'}
                       </p>
                       <form className="staff-stack" noValidate onSubmit={submit}>
                         <Field

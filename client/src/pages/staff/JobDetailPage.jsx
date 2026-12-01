@@ -7,6 +7,7 @@ import Select from '../../components/Select.jsx';
 import { useStaffAction, useStaffJob } from '../../components/staff/useStaffData.js';
 import {
   formatDay,
+  ForeignJobHelp,
   JobFacts,
   JOB_STATUSES,
   JOB_TYPES,
@@ -57,6 +58,7 @@ export default function JobDetailPage() {
       title="Chi tiết công việc"
       description="Lịch, yêu cầu và thao tác dành cho việc bạn được giao."
     >
+      <ForeignJobHelp error={state.error} />
       {action.error && (
         <p className="staff-notice is-danger" role="alert" id="staff-status-api-error">
           {action.error.message}
