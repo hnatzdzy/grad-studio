@@ -208,8 +208,8 @@
   color: var(--paper);
 }
 .auth-input-wrap input::placeholder {
-  color: var(--sand);
-  opacity: 0.8;
+  color: var(--paper);
+  opacity: 1;
 }
 .auth-input-wrap:has(input[aria-invalid='true']) {
   border-color: var(--danger-bg);
