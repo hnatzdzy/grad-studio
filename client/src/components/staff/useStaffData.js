@@ -56,5 +56,8 @@ export function useStaffAction(id) {
     }
   }
   const current = action?.key === key && action?.user === user && action?.id === id ? action : null;
-  return { busy: current?.busy ?? false, error: current?.error ?? null, run };
+  function clearError() {
+    if (!pending.current) setAction(null);
+  }
+  return { busy: current?.busy ?? false, error: current?.error ?? null, run, clearError };
 }

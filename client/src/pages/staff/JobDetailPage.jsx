@@ -150,7 +150,10 @@ export default function JobDetailPage() {
                         ]
                           .filter(Boolean)
                           .join(' ')}
-                        onChange={(e) => setDraft({ id: jobId, user, value: e.target.value })}
+                        onChange={(e) => {
+                          action.clearError();
+                          setDraft({ id: jobId, user, value: e.target.value });
+                        }}
                       >
                         <option value="">Chọn trạng thái</option>
                         {job.allowedStatuses.map((s) => (

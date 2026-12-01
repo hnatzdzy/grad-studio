@@ -37,7 +37,12 @@ export default function PreviewUploadPage() {
   const apiFieldError =
     action.error?.fields?.photo ??
     (action.error?.details?.field === 'photo' ? action.error.message : null);
-  const problem = current?.problem || (apiFieldError && `${action.error.message} ${apiFieldError}`);
+  const problem =
+    current?.problem ||
+    (apiFieldError &&
+      (apiFieldError === action.error.message
+        ? apiFieldError
+        : `${action.error.message} ${apiFieldError}`));
   const busy = action.busy || current?.checking;
   const canUpload = job?.type === 'shoot' && job.previews?.canUpload;
   useEffect(() => {
@@ -45,6 +50,7 @@ export default function PreviewUploadPage() {
   }, [current?.saved, state.status]);
 
   async function choose(event) {
+    action.clearError();
     const files = [...event.target.files];
     const file = files[0] ?? null;
     const ticket = ++validation.current;
