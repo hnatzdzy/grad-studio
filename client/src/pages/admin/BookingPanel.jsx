@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import AsyncView from '../../components/AsyncView.jsx';
 import Select from '../../components/Select.jsx';
 import { createBooking, getConversation } from '../../api/studio.js';
@@ -166,9 +167,14 @@ export default function BookingPanel({ thread, pending, run, apply, resources })
         </dl>
       )}
       {thread.bookingCode ? (
-        <p className="a1-success" role="status">
-          Mã booking <strong>{thread.bookingCode}</strong>
-        </p>
+        <>
+          <p className="a1-success" role="status">
+            Mã booking <strong>{thread.bookingCode}</strong>
+          </p>
+          <Link className="button button-secondary" to={'/admin/booking/' + thread.bookingCode}>
+            Xem booking
+          </Link>
+        </>
       ) : (
         <form onSubmit={submit} noValidate>
           {assigning && (
