@@ -159,7 +159,7 @@ test('batches validate all fields and IDs before writing; deadlines are optional
   const updated = await call('PATCH', root + '/editing', {
     version,
     dueDate: '2020-01-01',
-    changes: [{ photoId: ids[0], status: 'Đang chỉnh', note: 'x'.repeat(500) }],
+    changes: [{ photoId: ids[0], status: 'Đang chỉnh' }],
   });
   assert.equal(updated.status, 200);
   assert.equal(updated.body.job.editing.canUpdate, true);
@@ -179,20 +179,20 @@ test('same-version concurrent changes admit one atomic writer and no lost update
   await pay();
   const version = (await detail()).editing.version;
   const results = await Promise.all(
-    ['first', 'second'].map((note) =>
+    ['Đang chỉnh', 'Đã xong'].map((status) =>
       call('PATCH', root + '/editing', {
         version,
-        changes: ids.map((photoId) => ({ photoId, note })),
+        changes: ids.map((photoId) => ({ photoId, status })),
       }),
     ),
   );
   assert.deepEqual(results.map((r) => r.status).sort(), [200, 409]);
   const editing = (await detail()).editing;
   assert.equal(editing.version, version + 1);
-  assert.equal(editing.photos[0].note, editing.photos[1].note);
+  assert.equal(editing.photos[0].status, editing.photos[1].status);
   const r = await call('PATCH', root + '/editing', {
     version: editing.version,
-    changes: [{ photoId: ids[0], note: editing.photos[0].note }],
+    changes: [{ photoId: ids[0], status: editing.photos[0].status }],
   });
   assert.equal(r.body.job.editing.version, editing.version, 'no-op keeps version');
 });
