@@ -3149,6 +3149,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Telling Vy and Hằng:** right after the pull request is opened, a comment on it tells them that `d2443ba` changes Vy's shared `Modal.jsx` (`FRONTEND.md` §9) and asks Vy to look at the S1 overflow at 360 px with 200 % text. The comment did not exist when this entry was committed, so its link is not here; it is in the conversation of the pull request.
 - **Not checked yet:** no screen was opened in a browser in this task; the suites of `checks/a4/` last ran at `76dd8df`, before the merges of the A2 fixes and of `main`; the 15-minute payment expiry and the prototype captures since the fix; a date or time field first or last in a dialog is left in one Tab; browsers other than Chrome, a screen reader, a real phone; the whole GS-1024 flow on a build that joins A1 to A4; Vy's review.
 
+### 2026-12-02 — Yến — Bring the A2 and A3 fixes into A4 and run its checks again
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a4-doi-huy-lich`, worktree `D:\HK7\WAD\PA - GradStudio\gs-a4`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--fix-the-l1l7-findings-from-the-gs-1024-integration-run), the part about A4: merge the new A3, no finding of its own.
+- **Changed:** `3724fde` merges `yen/a3-chi-tiet-booking` (`ca0ebcc`), which brings the A2 tile fix (`58df3a2`, answer to the review of PR #48) and the bell link to the booking detail (`2135722`). No file of A4 itself changed in this merge, with no conflict. The records `checks/a4/` are refreshed by the rerun (bundle names in the rendered pages and `w3c.json`) and the new `rerun-2026-12-02.json`, `results-2026-12-02-fixes.json` and `w3c-2026-12-02-fixes.json` are added. The untracked pictures of 1 December in this worktree and the three changed `pending-refused-*` pictures were left out of the commits, as asked.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** nothing went wrong.
+- **Checks (assistant):** `npm run check`; `npm test` 157/157; build; contract check on this branch's fresh mock 144/144. The A4 scripts of 1 December, unchanged, on a built preview with their own mock ports: business flows 214/214, interface 151/151, layout at 360, 768 and 1280 px and 200 % text 434/434, W3C 41 pages and 19 documents with 0 messages. The new script of the fixes: 97/97 (tiles by API data under three machine dates, bell links, four mock modes, 200 % text, W3C on the list and on the detail reached from the bell).
+- **Not checked yet:** by any person; the keyboard and expiry scripts of A4 were not rerun (A4 did not change); the Figma comparison of 1 December was not repeated.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
