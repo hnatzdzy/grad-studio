@@ -2837,6 +2837,18 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** this file has 153 dated entries after the merge, 145 of the merge base + 7 from this branch + 1 from `main`; `npm run check` passed; `npm test` 161/161; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size). On that build with `vite preview` and a fresh mock on ports of their own, headless Edge at 1280 px, as Thảo: `/admin/hoi-thoai?conversationId=conv-linh-1024` shows the A1 heading and the *Trang điểm*, *Chụp ảnh*, *Chỉnh ảnh* assignment lists, no sideways scroll; in `conv-linh-pending` **Tạo booking** is disabled; no answer of 400 or more.
 - **Not checked yet:** the checks of `checks/a1-availability/` were not run again after the merge; 360 and 768 px, 200 % text and the mock modes; Yến's own check; CI, since nothing is pushed. The comparison pictures in `screenshots/a1-availability/` are still uncommitted, waiting for Yến.
 
+### 2026-12-02 — Yến — Open the pull request for A1
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a1-availability`, worktree `gs-a1-availability`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--open-the-pull-requests-for-a1-to-a4), `c1eeabc`.
+- **Changed:** `origin/main` was still `11bb8be` after the fetch and already in the branch, so nothing was merged. `6b1e381` adds `screenshots/a1-availability/` (105 pictures: 63 of screen states, 21 comparisons and 21 of the Figma prototype, taken on 1 December before the merge of `main`; named by state in the branch's own folder) and one sentence about them in `checks/a1-availability/README.md`. Then this entry. No file under `client/`, `mock/`, `server/` or `docs/api/` changed.
+- **Rejected:** Nothing proposed was turned down.
+- **Went wrong → caught by → corrected:** nothing in this task. Before the first change the assistant stopped because `client/dist/` was untracked in ten worktrees; Yến agreed to leave those folders alone, and the builds of this task went to a temporary folder.
+- **Checks (assistant), at `6b1e381`:** `npm run check`; `npm test` 161/161; contract check on a fresh mock 144/144, and 143/144 with `--strict-values` (the binary preview example `gallery.md:416`); client build (existing warning on the script file size); `vite preview` of that build with a fresh mock on ports of their own: `/`, `/admin/hoi-thoai`, `/admin/booking` and `/admin/booking/GS-1020` answered 200 with the app page, and `GET /api/auth/me` as Thảo went through the preview to the mock.
+- **Hand test of 2 December:** A1 17 of 17 steps passed, on a packaged build of this branch's code as of the evening of 1 December; no file under `client/` or `mock/` changed after it.
+- **Push and CI:** `6b1e381` pushed as a new remote branch; [its CI run](https://github.com/NhatVy177/grad-studio/actions/runs/46721170741) succeeded. This entry is pushed next and the pull request into `main`, with Vy as reviewer, is opened on that push: [pull request of this branch](https://github.com/NhatVy177/grad-studio/pulls?q=is%3Apr+head%3Ayen%2Fa1-availability). Its number and the CI result of the final head did not exist when this was committed; the pull request shows them.
+- **Not checked yet:** no screen was opened in a browser in this task; the browser, W3C and accessibility-tree checks of `checks/a1-availability/` were not run again after the merge of `main`; the whole GS-1024 flow on a build that joins A1 to A4; Vy's review.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
