@@ -16,6 +16,9 @@ import ChatPage from './pages/customer/ChatPage.jsx';
 import BookingRequestPage from './pages/customer/BookingRequestPage.jsx';
 import ChoosePhotosPage from './pages/customer/ChoosePhotosPage.jsx';
 import ReceivePhotosPage from './pages/customer/ReceivePhotosPage.jsx';
+import MyWorkPage from './pages/staff/MyWorkPage.jsx';
+import JobDetailPage from './pages/staff/JobDetailPage.jsx';
+import PreviewUploadPage from './pages/staff/PreviewUploadPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -103,7 +106,31 @@ export default function App() {
               path="nhan-vien"
               element={
                 <RequireRole roles={['staff']}>
-                  <RoleHome title="Việc của tôi" />
+                  <Navigate to="/staff/viec-cua-toi" replace />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/viec-cua-toi"
+              element={
+                <RequireRole roles={['staff']}>
+                  <MyWorkPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/cong-viec/:jobId"
+              element={
+                <RequireRole roles={['staff']}>
+                  <JobDetailPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/anh-xem-truoc/:jobId"
+              element={
+                <RequireRole roles={['staff']}>
+                  <PreviewUploadPage />
                 </RequireRole>
               }
             />
