@@ -213,6 +213,10 @@ test('report is explicit, versioned, idempotent and visible once in the Admin be
   assert.equal(job.status, 'Đang làm');
   assert.equal(job.editing.reportedAt, null);
   assert.equal(job.editing.canReport, true);
+  assert.deepEqual(
+    (await call('GET', '/admin/bookings/GS-1020', undefined, 'thao')).body.booking.progress.editing,
+    { done: ids.length, total: ids.length },
+  );
   assert.equal(
     (await call('GET', '/admin/notifications', undefined, 'thao')).body.notifications.filter(
       (n) => n.kind === 'editingCompleted',
@@ -244,6 +248,10 @@ test('report is explicit, versioned, idempotent and visible once in the Admin be
   assert.equal(r.status, 200);
   assert.equal(r.body.job.status, 'Đang làm');
   assert.equal(r.body.job.editing.reportedAt, null);
+  assert.deepEqual(
+    (await call('GET', '/admin/bookings/GS-1020', undefined, 'thao')).body.booking.progress.editing,
+    { done: ids.length - 1, total: ids.length },
+  );
   notices = (
     await call('GET', '/admin/notifications', undefined, 'thao')
   ).body.notifications.filter((n) => n.kind === 'editingCompleted');
@@ -293,6 +301,32 @@ test('PO26 whole-job jumps synchronize photos, reopen reports, and final links l
   );
   assert.equal((await call('PATCH', root, { status: 'Đang làm' })).status, 409);
   assert.equal((await detail()).selectedPhotos.length, ids.length);
+});
+
+test('cancellation preserves saved photos and blocks every editing mutation', async (t) => {
+  const { call, detail, select, pay } = await start(t);
+  await select();
+  await pay();
+  const before = await detail();
+  assert.equal(
+    (await call('POST', '/admin/bookings/GS-1020/cancel', undefined, 'thao')).status,
+    200,
+  );
+  const cancelled = await detail();
+  assert.equal(cancelled.editing.canUpdate, false);
+  assert.equal(cancelled.editing.canReport, false);
+  assert.deepEqual(cancelled.editing.photos, before.editing.photos);
+  for (const [method, suffix, body] of [
+    ['PATCH', '/editing', { version: before.editing.version, dueDate: '2026-10-30' }],
+    ['POST', '/editing/report', { version: before.editing.version }],
+    ['PATCH', '', { status: 'Hoàn thành' }],
+  ]) {
+    const response = await call(method, root + suffix, body);
+    assert.equal(response.status, 409);
+    assert.equal(response.body.error.message, 'Booking đã hủy, không cập nhật được việc này.');
+  }
+  assert.deepEqual((await detail()).editing, cancelled.editing);
+  assert.deepEqual((await detail()).selectedPhotos, before.selectedPhotos);
 });
 
 test('authentication, ownership, job types, error/empty modes and legacy seed timestamps', async (t) => {
