@@ -22,6 +22,7 @@ import RemindersPage from './pages/customer/RemindersPage.jsx';
 import TestPaymentPage, { PaymentResultPage } from './pages/customer/TestPaymentPage.jsx';
 
 import MyWorkPage from './pages/staff/MyWorkPage.jsx';
+import PhotoWorkPage from './pages/staff/PhotoWorkPage.jsx';
 import JobDetailPage from './pages/staff/JobDetailPage.jsx';
 import PreviewUploadPage from './pages/staff/PreviewUploadPage.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -176,6 +177,14 @@ export default function App() {
               element={
                 <RequireRole roles={['staff']}>
                   <JobDetailPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/anh"
+              element={
+                <RequireRole roles={['staff']}>
+                  <PhotoWorkPage />
                 </RequireRole>
               }
             />
