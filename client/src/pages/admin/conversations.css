@@ -511,6 +511,26 @@
   margin-bottom: var(--space-3);
   font-weight: 600;
 }
+.a1-controls .field-hint {
+  margin-bottom: var(--space-2);
+}
+.a1-option {
+  margin-bottom: var(--space-4);
+}
+.a1-option label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+  font-weight: 500;
+  cursor: pointer;
+}
+.a1-option input {
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+  accent-color: var(--brand);
+}
 .a1-booking form > .button {
   display: flex;
   margin-left: auto;
