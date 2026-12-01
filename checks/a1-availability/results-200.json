@@ -1,0 +1,47 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "blockedExternalRequests": [],
+  "results": [
+    {
+      "name": "200%: root text is 32px",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "name": "no horizontal scroll: both-two-milestones-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: both-one-milestone-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: agreed-form-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: field-errors-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: list-open-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no horizontal scroll: resources-error-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no uncaught page error",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

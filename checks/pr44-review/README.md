@@ -1,0 +1,15 @@
+# Independent review of PR #44 — 2026-12-02
+
+Reviewed Hằng's `hang/customer-home-links` at `3fa6c77a52e3553e1ce799cd52672966846815ec` against main `11bb8be215558dd05b7ea519648c3864588dd28c`. No teammate code was changed or pushed. Review 6138288908 approved that exact SHA; the authorized merge used a merge commit, `4b171cd1fea061505b18d2a1685eff96e951a5cd`. A local diff confirms that the merged tree is identical to the tested PR head. CI after merge is reported in the same-day AI-LOG entry and PR conversation.
+
+The final feature diff is limited to the home-link label in `PublicHeader.jsx`, wrapping gallery buttons and review author rows in `catalogue.css`, a word-break opportunity in the per-person service price in `ServiceCard.jsx`, and records. App/routes, role homes, login, footer, API contracts and mock match main. Earlier `/chat` landing commits were superseded by Hằng's F7 merge and are not the final behavior.
+
+Independent checks on the reviewed head:
+
+- `npm run check`, `npm test` 153/153, production build and diff whitespace check pass.
+- Contract-check, one fresh mock per run: normal 144/144; strict 143/144, only the known binary preview `gallery.md:416`. No checker edits. Raw gate/contract outputs are outside the repo in Windows temporary files `pr44-{check,tests,build}.log` and `pr44-contract-{normal,strict}.log`.
+- Chrome/CDP, production build and isolated mock, off-origin requests blocked: 52/52 in `browser.json`. The page was scrolled while effects ran, with default browser fonts 16/32px and motion/reduced motion at 360/768/1280 CSS px. Main baseline and candidate were built separately from the same dependency installation. Before at 360/32: scrollWidth 351/clientWidth 345; candidate 345/345. All candidate combinations fit, and the affected blocks retain their normal-text positions/sizes at all three widths.
+- Checks also cover five demo users/four role destinations, `next` retaining its query, `/khach-hang` redirect/reload to `/lich-chup`, customer menu paths/labels, drawer focus/Escape/close after navigation, active home link, price units, sign-out, catalogue modes and Retry. No uncaught browser exceptions. No full independent payment/gallery matrix is claimed for this small UI-only diff; existing tests and the author's separate evidence are distinct.
+- Nu Validator 26.11.28 on six rendered home HTML documents: exit 0, no errors or warnings; see `html-validation.json`.
+
+Temporary script and captures: `pr44-browser.mjs`, `pr44-browser-body.txt`, `pr44-browser/` under the Windows temporary directory. An initial script-generation attempt evaluated an inner template variable too early and failed before launching any check; it was corrected by storing the body literally. The 52-check run is the completed corrected script, not a claim of a first-attempt pass. Existing auth/F8 previews, local branches and dirty files in the original checkout were preserved. This is an assistant review, not a human phone, graphical Accessibility-pane or screen-reader check.
