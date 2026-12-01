@@ -72,7 +72,7 @@ function WorkSchedule({ jobs }) {
               >
                 <span>
                   {new Intl.DateTimeFormat('vi-VN', {
-                    weekday: 'short',
+                    weekday: 'narrow',
                     timeZone: 'Asia/Ho_Chi_Minh',
                   }).format(dateOf(d))}
                 </span>
