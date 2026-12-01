@@ -15,6 +15,7 @@ import {
 
 const statuses = ['Chưa chỉnh', 'Đang chỉnh', 'Đã xong'];
 const emptyCounts = { total: 0, pending: 0, inProgress: 0, done: 0 };
+const dateText = (value) => value?.split('-').reverse().join('/') ?? '';
 
 export default function PhotoEditingWorkspace({ jobId, state, action }) {
   const { user } = useAuth();
@@ -26,7 +27,6 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
   const [feedback, setFeedback] = useState(null);
   const returnFocus = useRef(null);
   const success = useRef(null);
-  const dateInput = useRef(null);
   const current = (value) => value?.jobId === jobId && value?.user === user && value?.key === key;
   const scoped = (value) => ({ ...value, jobId, user, key });
   const job = current(answer) && answer.source === source ? answer.job : source;
@@ -68,19 +68,14 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
         selected.includes(id) ? selected.filter((value) => value !== id) : [...selected, id],
       );
   }
-  function openMetadata(kind, event, photoId) {
+  function openMetadata(event) {
     if (!editable) return;
     returnFocus.current = event.currentTarget;
     action.clearError();
     setDraft(
       scoped({
-        kind,
-        photoId,
         version: editing.version,
-        value:
-          kind === 'due'
-            ? (editing.dueDate ?? '')
-            : (rows.find((row) => row.photoId === photoId)?.note ?? ''),
+        value: dateText(editing.dueDate),
         problem: null,
       }),
     );
@@ -92,21 +87,16 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
       scoped({
         ...metadata,
         version: editing.version,
-        value:
-          metadata.kind === 'due'
-            ? (editing.dueDate ?? '')
-            : (rows.find((row) => row.photoId === metadata.photoId)?.note ?? ''),
+        value: dateText(editing.dueDate),
         problem: null,
       }),
     );
   }
   function closeMetadata() {
     if (busy) return;
-    const openerId =
-      metadata?.kind === 'due' ? 'staff-edit-due-button' : 'staff-edit-note-' + metadata?.photoId;
     setDraft(null);
     // A conflict reload replaces the old opener while the dialog remains mounted.
-    requestAnimationFrame(() => document.getElementById(openerId)?.focus());
+    requestAnimationFrame(() => document.getElementById('staff-edit-due-button')?.focus());
   }
   function accepted(updated, text) {
     setAnswer(scoped({ source, job: updated }));
@@ -149,22 +139,21 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
     event.preventDefault();
     if (!metadata || !editable) return;
     let problem = null;
-    if (metadata.kind === 'note' && metadata.value.length > 500)
-      problem = 'Ghi chú tối đa 500 ký tự.';
-    if (metadata.kind === 'due' && dateInput.current?.validity.badInput)
-      problem = 'Nhập ngày hợp lệ hoặc để trống.';
+    const isoDate = metadata.value.split('/').reverse().join('-');
+    const parsed = new Date(isoDate + 'T12:00:00Z');
+    if (
+      metadata.value &&
+      (!/^\d{2}\/\d{2}\/\d{4}$/.test(metadata.value) ||
+        !Number.isFinite(parsed.getTime()) ||
+        parsed.toISOString().slice(0, 10) !== isoDate)
+    )
+      problem = 'Nhập ngày hợp lệ theo dạng dd/mm/yyyy hoặc để trống.';
     if (problem) {
       setDraft(scoped({ ...metadata, problem }));
       return;
     }
-    const body =
-      metadata.kind === 'due'
-        ? { version: metadata.version, dueDate: metadata.value || null }
-        : {
-            version: metadata.version,
-            changes: [{ photoId: metadata.photoId, note: metadata.value }],
-          };
-    mutate(body, metadata.kind === 'due' ? 'Đã lưu hạn hoàn thiện.' : 'Đã lưu ghi chú.');
+    const body = { version: metadata.version, dueDate: metadata.value ? isoDate : null };
+    mutate(body, 'Đã lưu hạn hoàn thiện.');
   }
   function report() {
     if (!editable || !editing.canReport || editing.reportedAt) return;
@@ -176,9 +165,7 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
       reloadEditing,
     );
   }
-  const metadataError =
-    metadata?.problem ||
-    action.error?.fields?.[metadata?.kind === 'due' ? 'dueDate' : 'changes[0].note'];
+  const metadataError = metadata?.problem || action.error?.fields?.dueDate;
   const tabs = [
     ['all', 'Tất cả', counts.total],
     ['Chưa chỉnh', 'Chưa chỉnh', counts.pending],
@@ -209,12 +196,8 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
       )}
       {metadata && (
         <Modal
-          title={metadata.kind === 'due' ? 'Hạn hoàn thiện' : 'Ghi chú nội bộ'}
-          description={
-            metadata.kind === 'note'
-              ? metadata.photoId
-              : 'Hạn nội bộ của công việc, có thể để trống.'
-          }
+          title="Hạn hoàn thiện"
+          description="Hạn nội bộ của công việc, có thể để trống."
           busy={busy}
           returnFocus={returnFocus}
           onClose={closeMetadata}
@@ -226,36 +209,26 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
           )}
           <form className="staff-stack" noValidate onSubmit={saveMetadata}>
             <div className="field">
-              <label htmlFor="staff-edit-metadata">
-                {metadata.kind === 'due' ? 'Ngày hoàn thiện' : 'Ghi chú'}
-              </label>
-              {metadata.kind === 'due' ? (
-                <input
-                  id="staff-edit-metadata"
-                  ref={dateInput}
-                  type="date"
-                  value={metadata.value}
-                  disabled={busy}
-                  aria-invalid={metadataError ? 'true' : undefined}
-                  aria-describedby={metadataError ? 'staff-edit-metadata-error' : undefined}
-                  onChange={(event) =>
-                    setDraft(scoped({ ...metadata, value: event.target.value, problem: null }))
-                  }
-                />
-              ) : (
-                <textarea
-                  id="staff-edit-metadata"
-                  rows={4}
-                  maxLength={500}
-                  value={metadata.value}
-                  disabled={busy}
-                  aria-invalid={metadataError ? 'true' : undefined}
-                  aria-describedby={metadataError ? 'staff-edit-metadata-error' : undefined}
-                  onChange={(event) =>
-                    setDraft(scoped({ ...metadata, value: event.target.value, problem: null }))
-                  }
-                />
-              )}
+              <label htmlFor="staff-edit-metadata">Ngày hoàn thiện</label>
+              <input
+                id="staff-edit-metadata"
+                type="text"
+                inputMode="numeric"
+                placeholder="dd/mm/yyyy"
+                maxLength={10}
+                value={metadata.value}
+                disabled={busy}
+                aria-invalid={metadataError ? 'true' : undefined}
+                aria-describedby={
+                  'staff-edit-date-hint' + (metadataError ? ' staff-edit-metadata-error' : '')
+                }
+                onChange={(event) =>
+                  setDraft(scoped({ ...metadata, value: event.target.value, problem: null }))
+                }
+              />
+              <p className="field-hint" id="staff-edit-date-hint">
+                Ngày/tháng/năm, ví dụ 28/10/2026.
+              </p>
               {metadataError && (
                 <p className="field-error" id="staff-edit-metadata-error">
                   {metadataError}
@@ -324,7 +297,7 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
                       <p className="staff-small">
                         {selected.length
                           ? `Đã chọn ${selected.length} ảnh`
-                          : 'Bấm trạng thái trên ảnh để cập nhật, hoặc chọn nhiều ảnh.'}
+                          : 'Bấm nút trên ảnh để đổi Chưa chỉnh → Đang chỉnh → Đã xong, hoặc chọn nhiều ảnh.'}
                       </p>
                       <div className="staff-actions">
                         {selected.length ? (
@@ -392,18 +365,23 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
                               disabled={!editable}
                               onChange={() => toggle(photo.photoId)}
                             />
+                            <span className="staff-edit-check" aria-hidden="true" />
                             <span className="cu-visually-hidden">Chọn {photo.photoId}</span>
                           </label>
-                          {row.note && <p className="staff-edit-note">{row.note}</p>}
-                          <button
-                            id={'staff-edit-note-' + photo.photoId}
-                            className="staff-back staff-edit-note-button"
-                            type="button"
-                            disabled={!editable}
-                            onClick={(event) => openMetadata('note', event, photo.photoId)}
-                          >
-                            {row.note ? 'Sửa ghi chú' : 'Thêm ghi chú'}
-                          </button>
+                          {row.note && (
+                            <p className="staff-edit-note" aria-label="Ghi chú của khách">
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                aria-hidden="true"
+                              >
+                                <path d="M4 4h16v12H9l-5 4V4Zm4 4h8M8 12h6" />
+                              </svg>
+                              <span>{row.note}</span>
+                            </p>
+                          )}
                           <button
                             className="button button-secondary staff-edit-status"
                             data-photo-status={row.status}
@@ -413,6 +391,7 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
                             aria-describedby={!editing.canUpdate ? 'staff-edit-lock' : undefined}
                             onClick={() => cycle(row)}
                           >
+                            <span aria-hidden="true">{row.status === 'Đã xong' ? '✓' : '●'}</span>{' '}
                             {row.status}
                           </button>
                         </div>
@@ -485,7 +464,7 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
                   type="button"
                   className="staff-back staff-edit-note-button"
                   disabled={!editable}
-                  onClick={(event) => openMetadata('due', event)}
+                  onClick={openMetadata}
                 >
                   {editing.dueDate ? 'Sửa hạn hoàn thiện' : 'Đặt hạn hoàn thiện'}
                 </button>

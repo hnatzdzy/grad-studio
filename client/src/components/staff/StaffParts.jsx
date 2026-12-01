@@ -189,17 +189,42 @@ export function PhotoWorkList({ jobs }) {
 function PhotoTile({ photo, image, need, retry, index, renderControls }) {
   const [broken, setBroken] = useState(null);
   const failed = image?.status === 'error' || (image?.src && broken === image.src);
+  const frame = (
+    <PreviewFrame
+      preview={photo}
+      image={failed ? { status: 'error' } : image}
+      onNeed={need}
+      onBroken={(_id, src) => setBroken(src)}
+    />
+  );
   return (
-    <li className="staff-photo">
-      <PreviewFrame
-        preview={photo}
-        image={failed ? { status: 'error' } : image}
-        onNeed={need}
-        onBroken={(_id, src) => setBroken(src)}
-      />
-      <p className="staff-small" id={'staff-photo-label-' + photo.photoId}>
-        {index + 1}. {photo.photoId}
-      </p>
+    <li className={'staff-photo' + (renderControls ? ' staff-edit-photo' : '')}>
+      {renderControls ? (
+        <div className="staff-edit-image">
+          {image?.status === 'ready' && !failed ? (
+            <a
+              href={image.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={'Mở ảnh ' + photo.photoId}
+            >
+              {frame}
+            </a>
+          ) : (
+            frame
+          )}
+          <p className="staff-edit-photo-id" id={'staff-photo-label-' + photo.photoId}>
+            {photo.photoId}
+          </p>
+        </div>
+      ) : (
+        <>
+          {frame}
+          <p className="staff-small" id={'staff-photo-label-' + photo.photoId}>
+            {index + 1}. {photo.photoId}
+          </p>
+        </>
+      )}
       {failed ? (
         <button
           className="button button-secondary"
@@ -209,7 +234,8 @@ function PhotoTile({ photo, image, need, retry, index, renderControls }) {
           Thử lại ảnh {index + 1}
         </button>
       ) : (
-        image?.status === 'ready' && (
+        image?.status === 'ready' &&
+        !renderControls && (
           <a className="staff-back" href={image.src} target="_blank" rel="noopener noreferrer">
             Mở ảnh {index + 1}
           </a>
