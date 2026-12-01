@@ -3612,3 +3612,11 @@ Implementation reading, not a second verbatim prompt: explain the existing API-b
 Supplemental question: “Mình đã kiểm cả main mới nhất: gallery hiện chỉ lưu mã ảnh khách chọn, chưa có trường/API lưu ghi chú của khách. Bạn muốn mình bổ sung luồng ghi chú từng ảnh từ phía Khách qua contract → mock → giao diện Khách/Nhân viên, hay giữ phạm vi Nhân viên và để phần ghi chú chờ Hằng bổ sung?”
 Vy answered: “Bổ sung luồng ghi chú của khách luôn”. This supersedes the earlier staff-only limit for the customer-note entry flow. Notify Hằng/Yến about the additional gallery files before editing; this is scope coordination, not a review request. Keep the existing selection quota, ownership and paid-remaining lock; notes are optional and belong to selected photo IDs. The staff card must read the customer's saved note and cannot edit it. Continue contract → mock → tests → UI → evidence → AI-LOG, with local commits only.
 
+### 2026-12-02 · Vy · Publish completed F8 changes for Kim Yến to review and list remaining work
+tool: OpenAI Codex (exact runtime model identifier is not exposed in this turn).
+
+tạm thời z đi sợ sửa h k kịp, còn những gì phần mình mà ch làm k m
+à push cái đó lên nhờ Yến review giúp mình luôn nhé
+
+Implementation reading, not a second verbatim prompt: keep the current approved behavior, without adding a final-file submission prerequisite. This explicitly authorizes publishing the existing local F8/editing/customer-note commits and requesting Kim Yến's review on the existing open PR #43. Check the remote head and preserve local unrelated files; push normally, with no history rewrite or merge. Update the PR description to the actual scope and verification. Inspect current repository/PR/review/task records to report remaining Vy work in priority order; do not implement unrelated tasks during this publication request.
+
