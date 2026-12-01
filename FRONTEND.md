@@ -91,7 +91,6 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
 | The remaining payment waits for the gallery's saved selection and server eligibility; receipt completes the booking only after the server accepts it (PO 29). | [PO-DECISIONS.md, row 29](docs/team/PO-DECISIONS.md) |
 | Show actual reminder times and e-mail states, including send errors; no invented unread or resend feature (PO 30–31). | [PO-DECISIONS.md, rows 30–31](docs/team/PO-DECISIONS.md) |
 | Use the booking's agreed milestones and makeup snapshot, including shoot-only bookings. The old 09:00 clash need not be repeated on the appointment; chat retains the discussion (PO 32–33). | [PO-DECISIONS.md, rows 32–33](docs/team/PO-DECISIONS.md) |
-
 | Staff see their assigned jobs; a job's status is separate from booking status. The UI never marks the booking complete after a job PATCH (PO 2–3). | [PO-DECISIONS.md, rows 2–3](docs/team/PO-DECISIONS.md) |
 | Statuses may jump or move back when the API allows it. Cancelled bookings remain visible but locked; makeup/shoot lock after the 70%, and editing locks after the final link. A live remaining payment can temporarily block shoot rollback (PO 26 and the confirmed staff contract). | [PO-DECISIONS.md, row 26](docs/team/PO-DECISIONS.md), [staff-jobs.md](docs/api/staff-jobs.md) |
 | Edit work reads the customer's actual saved choice and may start only when the API allows it after the remaining payment; photos and locks come from the shared record (PO 28–29). | [PO-DECISIONS.md, rows 28–29](docs/team/PO-DECISIONS.md) |
