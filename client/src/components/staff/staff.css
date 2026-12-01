@@ -46,6 +46,9 @@
   background: var(--surface);
   text-align: center;
 }
+.container.staff-main:has(.staff-upload-layout) {
+  max-width: none;
+}
 .staff-drop-zone .field {
   text-align: left;
 }
