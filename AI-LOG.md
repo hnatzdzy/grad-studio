@@ -3081,6 +3081,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** `npm run check`; `npm test` 157/157; build; contract check on this branch's own fresh mock 144/144. `checks/a2/results-2026-12-02-fixes.json` (91/91 on a fresh mock and a built preview, headless Edge): tile numbers equal the counts computed from `GET /api/admin/bookings`, and each tile shows exactly its rows, at 360, 768 and 1280 px under machine dates 2026-12-02, 2026-10-01 and 2027-06-01, then again after GS-1024 was created and its deposit paid (the repro of PR #48: upcoming +1, processing unchanged); at 360 px with the browser text at 200 %; no horizontal scroll; the four mock modes of the list; no request left localhost. W3C (Nu 26.11.26) on the rendered list: 0 messages (`checks/a2/w3c-2026-12-02-fixes.json`).
 - **Not checked yet:** by any person; the detail and change screens of A3 and A4 (see their entries); the earlier 199 browser checks were not rerun in full; the rendered list at 768 px was not given to the W3C checker.
 
+### 2026-12-02 — Yến — Open the booking from the bell (L2, A3 side)
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a3-chi-tiet-booking`, worktree `D:\Temp\gs-a3`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--fix-the-l1l7-findings-from-the-gs-1024-integration-run), item 7, recorded in `d20e28a` on the A2 branch and brought here by the merges.
+- **Changed:** `16db6b0` merges the A2 branch with the tile fix (one conflict in `BookingListPage.jsx`: the imports of `bookingFormat.js` and `bookingTiles.js` both kept; `AI-LOG.md` entries of both sides kept). `2135722`: `client/src/components/AdminNotifications.jsx` opens `/admin/booking/<code>` for a notification that has a `bookingCode` and no `conversationId` (payments, previews, a time to change); one with a conversation still opens the conversation; `FRONTEND.md` no longer says the app has no booking detail route. The contract `notifications-admin.md` is unchanged. The later merge of the A2 log entry is the last commit before this entry.
+- **Rejected:** opening the booking for every notification that has a code: a notification about a proposed time belongs to the conversation, as the contract table says.
+- **Went wrong → caught by → told it:** nothing went wrong in this change.
+- **Checks (assistant):** `npm run check`; `npm test` 157/157; build; contract check on this branch's own fresh mock 144/144. `checks/a3/results-2026-12-02-fixes.json` (97/97, headless Edge on a built preview): the A2 tile checks again on this branch (three machine dates, 360/768/1280, 200 % text), and at 360 and 1280 px every notification that names only a booking is a link to its booking, one with a conversation still opens the conversation, and following the link opens the detail of that code. The four mock modes of the list. W3C (Nu 26.11.26) on the rendered list and on the detail reached from the bell: `checks/a3/w3c-2026-12-02-fixes.json`.
+- **Not checked yet:** by any person; the 1,217 checks of `checks/a3/` of 1 December were not rerun in full; the detail screen itself was not changed.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
