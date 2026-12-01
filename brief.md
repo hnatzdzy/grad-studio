@@ -3209,6 +3209,124 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/shared-header-reflow
 
 The second message answers the assistant's report that another session was running on the repository.
 
+### 2026-11-27 — Vy — Availability resources and opening hours
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> **Việc cần làm:** Bổ sung danh sách nhân sự, phòng và kiểm tra giờ mở cửa cho availability. Ưu tiên phần này vì Yến và Hằng đang chờ để làm tiếp.
+>
+> **Đọc trước:** `AGENTS.md`, `docs/api/availability.md`, `docs/api/admin.md`, `docs/api/README.md`, `mock/server.mjs`, dữ liệu cài đặt Superadmin và các test hiện có của Yến.
+>
+> **Chỉ sửa:** Contract availability, mock và một file test mới của bạn. Cập nhật `brief.md` trước khi làm, `AI-LOG.md` sau cùng; chỉ sửa danh mục lỗi trong `docs/api/README.md` nếu cần bổ sung mã lỗi.
+>
+> **Nhánh:** Làm trên nhánh riêng của Vy cho availability, không làm lẫn vào nhánh payments hoặc nhánh của Yến, Hằng.
+>
+> **Làm theo thứ tự, mỗi phần một commit:**
+>
+> 1. **Contract — `docs/api/availability.md`:**
+>    - Thêm `GET /api/availability/resources`, chỉ role `admin` được gọi. Trả danh sách nhân sự theo loại việc trang điểm, chụp, chỉnh ảnh và danh sách phòng; mỗi mục có mã và tên hiển thị, dùng quy ước dữ liệu đang có.
+>    - Ghi đủ quyền truy cập, request, response thành công, lỗi 401/403 và ví dụ request/response trong khối `http`.
+>    - Bổ sung hành vi ngoài giờ mở cửa cho `POST /api/availability/check` (PO 22). Có lý do bằng chữ, tương tự cách giải thích trùng lịch; giữ đúng cấu trúc response hiện có.
+>    - Giờ kiểm tra lấy từ cài đặt hiện tại của Superadmin, phân biệt ngày thường và cuối tuần. Khoảng giờ nửa mở: kết thúc đúng giờ đóng cửa vẫn hợp lệ.
+>    - Commit contract trước khi sửa mock.
+>
+> 2. **Mock — `mock/server.mjs`:**
+>    - Cài endpoint resources, kiểm tra đăng nhập và đúng role Admin; lấy dữ liệu từ nguồn dùng chung, không tạo danh sách riêng bị lệch với dữ liệu hiện có.
+>    - Tạo một hàm dùng chung kiểm tra giờ mở cửa, rồi dùng trong availability check. Hàm phải đủ để Yến dùng tiếp khi đề xuất giờ, tạo booking và đổi giờ.
+>    - Đọc cài đặt hiện tại khi kiểm tra, không hard-code giờ mẫu. Cài đặt mẫu là ngày thường 08:00–20:00, cuối tuần 07:30–20:00.
+>    - Không thêm điều kiện chặn ngày quá khứ. GS-1024 ngày 24/10/2026, các mốc trong khoảng 09:00–16:00 vẫn kiểm được.
+>    - Giữ nguyên quy tắc trùng lịch và các mock mode đang có. Không tự sửa luồng hoặc file của Yến.
+>
+> 3. **Test — file mới trong `mock/test/`:**
+>    - Dùng `node:test` và cách khởi động mock trên cổng `0` như test hiện có.
+>    - Kiểm tra resources: chưa đăng nhập bị 401, sai role bị 403, Admin nhận đúng danh sách và đủ mã, tên, loại việc.
+>    - Kiểm tra ngoài giờ mở cửa có lý do rõ ràng; kiểm cả trước giờ mở cửa và sau giờ đóng cửa.
+>    - Có ca kết thúc đúng 20:00 hợp lệ, ca phân biệt ngày thường/cuối tuần và ca đổi cài đặt để chứng minh mock dùng giờ hiện tại.
+>    - Có ca ngày 24/10/2026 để xác nhận không bị chặn vì là ngày quá khứ. Chọn tài nguyên không trùng lịch để kiểm riêng quy tắc giờ mở cửa.
+>    - Không sửa file test của Yến.
+>
+> **Kiểm tra:** Chạy contract-check thường và `--strict-values`, mỗi lần trên mock mới; chạy test của Yến và test mới; chạy `npm run check` trước mỗi commit. Ghi kết quả thực tế, không điền trước số test đạt.
+>
+> **Không làm:** Không thêm dependency, sửa tính năng ngoài phạm vi, ghi đè thay đổi của người khác hoặc sửa entry lịch sử cũ. Không tự thêm quy tắc cấm ngày quá khứ hay coi Superadmin là người xử lý booking.
+>
+> **Nếu** contract hiện tại, cách phân loại nhân sự hoặc cấu trúc cài đặt có mâu thuẫn khiến phải đổi ngoài phạm vi thì dừng lại báo mình trước.
+>
+> Khi xong, báo các commit, kết quả kiểm tra và tên hàm dùng chung, vị trí, tham số, kết quả trả về để Yến dùng tiếp. Cuối báo cáo kèm bản nháp AI-LOG đúng những việc đã làm.
+
+Follow-up, after the assistant stopped to ask about the README endpoint table and the shape of the opening-hours answer:
+
+> Cho phép sửa bảng endpoint trong docs/api/README.md. Thêm đúng dòng cho GET /api/availability/resources, role admin, liên kết tới availability.md. Đưa vào cùng commit contract; không cần thêm mã lỗi nếu dùng các mã hiện có.
+>
+> Chọn phương án (a): thêm outsideHours.
+> - Giữ nguyên cấu trúc và ý nghĩa của clashes[].
+> - outsideHours luôn có mặt, rỗng khi không có lỗi giờ mở cửa.
+> - Mỗi phần tử gồm itemIndex, open, close, message. Contract phải nói rõ cách đánh số itemIndex và định dạng giờ.
+> - available chỉ là true khi cả clashes và outsideHours đều rỗng.
+> - Cập nhật bốn ví dụ cũ và thêm ví dụ ngoài giờ mở cửa, đủ để contract-check kiểm tra.
+>
+> Cho phép tạo mock/schedule.mjs để chứa hàm dùng chung. Tham khảo logic và cách viết message trong checkSchedule() của Yến, nhưng không sửa mock/admin-route.mjs. Báo lại tên hàm, tham số và kết quả trả về để Yến tích hợp sau.
+>
+> Giờ trong ví dụ phải theo trạng thái thực tế khi chạy contract-check. Nếu ví dụ trước đã đổi giờ cuối tuần thành 20:30 thì dùng 07:30–20:30. Test trên mock mới vẫn phải kiểm cài đặt mẫu đóng cửa 20:00, kết thúc đúng giờ đóng cửa hợp lệ, và việc đổi cài đặt có hiệu lực.
+>
+> Kiểm tra thêm cách A1 đọc response. Thêm trường mới không đồng nghĩa giao diện đã hiển thị được lý do ngoài giờ. Chỉ đọc để xác nhận; nếu A1 chưa xử lý outsideHours, báo rõ phần Yến cần tích hợp, không tự sửa file của Yến.
+>
+> Thêm nguyên văn chỉ dẫn bổ sung này vào brief.md bằng commit mới, giữ nguyên prompt ban đầu. Sau đó tiếp tục thứ tự contract → mock → test, cập nhật AI-LOG sau cùng. Chạy các kiểm tra đã yêu cầu và npm run check trước mỗi commit.
+
+### 2026-11-27 — Vy — Review PR #16 (Admin package prices and the GS-1020 fixture)
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Việc cần làm: Review PR #16 của Yến (yen/admin-shared-data) về giá gói Admin, fixture GS-1020 của Linh và test liên quan. Kiểm tra kỹ thay đổi trong reminders.md; nếu đạt yêu cầu và CI xanh trên commit mới nhất thì merge vào main bằng merge commit.
+>
+> Đọc trước:
+> - AGENTS.md, brief.md, AI-LOG.md.
+> - Mô tả, toàn bộ diff, review và kết quả CI của PR #16.
+> - Các contract, mock, fixture và test liên quan đến giá gói Admin, GS-1020 và reminders.
+> - docs/api/reminders.md và code tạo, sắp xếp danh sách nhắc lịch.
+> - Cấu hình kiểm tra trong package.json và .github/workflows/ci.yml.
+> Chỉ sửa: Không sửa file trong lần review này. Phạm vi được phép là đọc, chạy kiểm tra, đăng kết quả review trên PR #16 và merge khi đủ điều kiện. Cuối báo cáo gửi bản nháp AI-LOG để mình ghi nhận.
+>
+> Nhánh: Review nhánh yen/admin-shared-data của PR #16, đối chiếu với main mới nhất. Không đụng vào thay đổi đang làm trên vy/payments-contracts. Có thể dùng worktree riêng để kiểm tra. Không push commit lên nhánh của Yến.
+
+### 2026-11-30 · Vy · Sửa gợi ý ngoài giờ và cập nhật PR #20
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+**Việc cần làm:** Sửa lỗi gợi ý lịch ngoài giờ mở cửa trong PR #20, cập nhật theo `main` mới nhất và merge khi đạt, để Yến nối resources và lý do ngoài giờ vào A1.
+
+**Đọc trước:** `AGENTS.md`, mô tả và review mới nhất của #20, PO 22, `docs/api/availability.md`, `suggestionFor()` trong `mock/server.mjs`, helper `outsideOpeningHours()` và test availability hiện có.
+
+**Nhánh:** Làm tiếp trên `vy/availability`, dùng chung PR #20. Được push thường và merge theo điều kiện dưới đây.
+
+**Làm theo thứ tự:**
+
+1. Kiểm trạng thái GitHub và working tree. Ghi nguyên văn prompt vào `brief.md` theo mẫu đã chốt: tiêu đề ngày · Vy · tên việc, dòng `tool:` đúng công cụ/model thực tế, rồi nội dung prompt. Chạy `npm run check` và commit brief trước khi làm.
+2. Merge `origin/main` mới nhất vào nhánh bằng merge commit. Gỡ xung đột, giữ đủ hồ sơ hai phía và các thay đổi đã vào `main`.
+3. Thêm test hồi quy qua HTTP theo ca Yến báo: Superadmin đặt giờ cuối tuần **07:30–12:00**; Admin kiểm lịch ngày **24/10/2026**, Mai makeup **08:00–09:00**, Tuấn và Phòng B chụp **09:00–11:00**. Kết quả phải giữ lý do Mai bận và trả **`suggestion: null`**, vì phương án chiều 13:00–16:00 nằm ngoài giờ mở cửa. Chạy trước khi sửa mock để thấy test fail đúng lỗi.
+4. Sửa `suggestionFor()` để chỉ trả phương án khi **không trùng tài nguyên và không ngoài giờ mở cửa hiện tại**, dùng lại helper có sẵn. Giữ cấu trúc response, lý do trùng/ngoài giờ và các quy tắc ngày trong quá khứ, khoảng thời gian nửa mở.
+5. Kiểm thêm ca mở tới **20:00**: phương án chiều vẫn được trả. Gửi chính `suggestion.items` đi kiểm lại phải nhận `available: true`, hai mảng lý do rỗng. Giữ kiểm tra kết thúc đúng giờ đóng cửa vẫn hợp lệ.
+6. Chạy test availability, toàn bộ `npm test`, `npm run check` và contract-check thường/strict trên các mock mới. Nếu cần làm rõ contract thì commit contract trước mock; tách commit mock và test, AI-LOG cuối.
+7. Push, cập nhật mô tả PR và trả lời review của Yến bằng SHA cùng kết quả trước/sau. **Ưu tiên nhờ Hằng review bản sửa**, đồng thời báo Yến kết quả để tiếp tục tích hợp A1.
+8. Khi reviewer xác nhận phần sửa, nhận xét cũ đã được xử lý và CI xanh trên SHA cuối thì **merge bằng merge commit**, kiểm CI trên `main`. Nếu còn chờ review thì báo đúng trạng thái, chưa merge.
+
+**Không làm:** Không sửa giao diện Planner/BookingPanel hoặc tự làm phần tích hợp của Yến. Không xử lý PR khác, thêm dependency, sửa test người khác, checker hoặc viết lại lịch sử Git. Ghi rõ lỗi strict ảnh nhị phân đã biết; không che lỗi mới.
+
+Nếu gỡ xung đột buộc phải đổi nghiệp vụ ngoài phạm vi trên thì dừng, báo rõ trước khi sửa.
+
+**Báo cuối:** SHA đã kiểm, test fail trước/pass sau, các gate, trạng thái review, merge SHA và CI sau merge nếu đã merge, kèm bản nháp AI-LOG.
+
+### 2026-12-01 · Vy · Cập nhật và merge Availability trong PR #20
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+Cập nhật PR #20 trên `vy/availability` theo `main` mới nhất rồi merge nếu đạt. Yến và Hằng đã approve `c257080`.
+
+Đọc `AGENTS.md`, contract availability và review mới nhất của hai bạn. Lấy head GitHub làm điểm xuất phát, giữ nguyên thay đổi local bằng worktree riêng.
+
+Ghi prompt nguyên văn vào brief theo mẫu đã chốt và commit trước. Merge `origin/main` bằng merge commit, giữ đủ hồ sơ hai phía, route F7 của #38 và thông báo Admin của #41. Giữ nguyên logic availability đã duyệt.
+
+Chạy test availability, toàn bộ `npm test`, `npm run check` và contract-check thường/strict trên mock mới. Ghi rõ lỗi ảnh nhị phân đã biết. AI-LOG cuối, push và cập nhật mô tả PR.
+
+Nếu logic giữ nguyên, kiểm tra đạt và CI xanh trên SHA cuối thì merge bằng merge commit, kiểm CI trên `main`. Nếu phải đổi logic mới thì ưu tiên nhờ Hằng review trước. Không sửa giao diện A1 hoặc PR khác. Báo SHA, kết quả và bản nháp AI-LOG.
 ### 2026-11-30 — Yến — Admin notifications contract (issue #30)
 
 Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/admin-notifications`
