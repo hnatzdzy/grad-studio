@@ -464,12 +464,12 @@
     {
       "role": "combobox",
       "name": "Người trang điểm và thời lượng",
-      "value": "staff:mai, 1 giờ"
+      "value": "Mai, 1 giờ"
     },
     {
       "role": "combobox",
       "name": "Người chụp và phòng",
-      "value": "staff:tuan, room:phong-b"
+      "value": "Tuấn, Phòng B"
     },
     {
       "role": "combobox",
@@ -1026,12 +1026,12 @@
     {
       "role": "combobox",
       "name": "Người trang điểm và thời lượng",
-      "value": "staff:mai, 1 giờ"
+      "value": "Mai, 1 giờ"
     },
     {
       "role": "combobox",
       "name": "Người chụp và phòng",
-      "value": "staff:tuan, room:phong-b"
+      "value": "Tuấn, Phòng B"
     },
     {
       "role": "combobox",
@@ -1572,12 +1572,12 @@
     {
       "role": "combobox",
       "name": "Người trang điểm và thời lượng",
-      "value": "staff:mai, 1 giờ"
+      "value": "Nhân viên chưa rõ tên, 1 giờ"
     },
     {
       "role": "combobox",
       "name": "Người chụp và phòng",
-      "value": "staff:tuan, room:phong-b"
+      "value": "Nhân viên chưa rõ tên, Phòng chưa rõ tên"
     },
     {
       "role": "combobox",
@@ -2137,12 +2137,12 @@
     {
       "role": "combobox",
       "name": "Người trang điểm và thời lượng",
-      "value": "staff:mai, 1 giờ"
+      "value": "Mai, 1 giờ"
     },
     {
       "role": "combobox",
       "name": "Người chụp và phòng",
-      "value": "staff:tuan, room:phong-b"
+      "value": "Tuấn, Phòng B"
     },
     {
       "role": "combobox",
@@ -2708,12 +2708,12 @@
     {
       "role": "combobox",
       "name": "Người trang điểm và thời lượng",
-      "value": "staff:mai, 1 giờ"
+      "value": "Mai, 1 giờ"
     },
     {
       "role": "combobox",
       "name": "Người chụp và phòng",
-      "value": "staff:tuan, room:phong-b"
+      "value": "Tuấn, Phòng B"
     },
     {
       "role": "combobox",
@@ -2900,6 +2900,10 @@
       "role": "status",
       "name": "",
       "live": "polite"
+    },
+    {
+      "role": "link",
+      "name": "Xem booking"
     },
     {
       "role": "heading",

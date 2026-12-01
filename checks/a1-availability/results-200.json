@@ -1,5 +1,5 @@
 {
-  "passed": 8,
+  "passed": 27,
   "failed": 0,
   "blockedExternalRequests": [],
   "results": [
@@ -35,6 +35,101 @@
     },
     {
       "name": "no horizontal scroll: resources-error-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no resource key on screen: pending thread, 360",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L6 360: date and time are stacked in one column",
+      "ok": true,
+      "detail": "({'x': 33, 'y': 3281, 'width': 294, 'height': 88}, {'x': 33, 'y': 3481, 'width': 294, 'height': 88})"
+    },
+    {
+      "name": "L6 360: the date field shows its whole value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "L6 360: the year is in the field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no resource key on screen: clash and suggestion, 360",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "names in the pickers, 360",
+      "ok": true,
+      "detail": "['Tuấn, Phòng B', 'Mai, 1 giờ', 'Mai, 30 phút']"
+    },
+    {
+      "name": "no resource key on screen: offer that can be sent, 360",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L5 360: the Chat tab opens after sending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "L5 360: a status says the offer was sent",
+      "ok": true,
+      "detail": "Đã gửi đề xuất vào chat."
+    },
+    {
+      "name": "no resource key on screen: after sending, 360",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "offer card names, 360",
+      "ok": true,
+      "detail": "ĐỀ XUẤT LỊCH\nĐang chờ khách trả lời\nThứ Bảy, 24/10/2026\n13:00–14:00\nTrang điểm\nMai\n14:00–16:00\nChụp ảnh\nTuấn, Phòng B"
+    },
+    {
+      "name": "no horizontal scroll: fixes-pending-200 at 360",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no resource key on screen: the resource list failed",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "neutral words when the list failed",
+      "ok": true,
+      "detail": "LỊCH TÀI NGUYÊN\n\nThứ Bảy, 24/10\n\nĐang chờ khách xác nhận\n\nLịch đang xét ngày 24/10/2026\nGiờ đang xét\nTrùng lịch\n08:00\n10:00\n12:00\n14:00\n16:00\n18:00\nMai\nTrang điểm\nLinh\nTuấn\nChụp ảnh\nLinh\nPhòng B\nPhòng"
+    },
+    {
+      "name": "no resource key on screen: agreed thread with the assignment form",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L2: the link opens /admin/booking/GS-1024",
+      "ok": true,
+      "detail": "/admin/booking/GS-1024"
+    },
+    {
+      "name": "L4: the refusal is said",
+      "ok": true,
+      "detail": "Hội thoại này đã có booking."
+    },
+    {
+      "name": "L4: the existing code is named and nothing says it was just created",
+      "ok": true,
+      "detail": "BOOKING MỚI\n\nChụp ảnh tốt nghiệp cá nhân\n\nLiên kết với cuộc trò chuyện của Nguyễn Thùy Linh.\n\nKhách hàng\nNguyễn Thùy Linh\nLoại buổi chụp\nTốt nghiệp cá nhân\nGói\nGói Tốt nghiệp Premium\nNgày chụp\n24/10/2026\nGiờ bắt đầu chụp\n14:00\nDịch vụ thêm\nTrang điểm\nGiá gói\n1.800.000 ₫\n\nHội thoại này đã có booking.\n\nBooking hiện có: GS-1024\n\nXem booking"
+    },
+    {
+      "name": "no horizontal scroll: fixes-second-create-200 at 360",
       "ok": true,
       "detail": "0"
     },
