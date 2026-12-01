@@ -121,6 +121,12 @@
   display: grid;
   overflow-wrap: anywhere;
 }
+/* A1 fills the route without padding, so its loading, error and empty states keep clear of
+   the screen edge themselves. */
+.a1 > :is(.async-status, .async-error, .async-empty),
+.a1-desk > :is(.async-status, .async-error, .async-empty) {
+  margin: var(--space-4);
+}
 .a1-workspace,
 .a1-center,
 .a1-chat,
