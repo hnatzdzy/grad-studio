@@ -473,7 +473,7 @@
     {
       "role": "InputTime",
       "name": "Giờ bắt đầu trang điểm",
-      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên.",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên. Chưa tìm được giờ trống gợi ý. Hãy chọn ngày hoặc giờ khác.",
       "invalid": "true"
     },
     {
@@ -490,7 +490,7 @@
     {
       "role": "button",
       "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
-      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên."
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên. Chưa tìm được giờ trống gợi ý. Hãy chọn ngày hoặc giờ khác."
     },
     {
       "role": "button",
@@ -1506,7 +1506,7 @@
     {
       "role": "InputTime",
       "name": "Giờ bắt đầu trang điểm",
-      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên.",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên. Chưa tìm được giờ trống gợi ý. Hãy chọn ngày hoặc giờ khác.",
       "invalid": "true"
     },
     {
@@ -1533,7 +1533,7 @@
     {
       "role": "button",
       "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
-      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên."
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên. Chưa tìm được giờ trống gợi ý. Hãy chọn ngày hoặc giờ khác."
     },
     {
       "role": "button",

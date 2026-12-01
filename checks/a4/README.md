@@ -55,3 +55,30 @@ Also: `npm run check` passed before each commit; `npm test` 141/141; contract ch
 ## Not checked
 
 A screen reader, the Chrome DevTools Accessibility pane by a person, a real phone and its date and time pickers, other browsers, the web form of the W3C checker, CI (nothing is pushed), a booking without make-up or priced per person, milestones on two different days.
+
+## Checks of 2 December 2026: dialog focus and a clash without a free time
+
+Run by the assistant (Claude Code) on `yen/a4-doi-huy-lich` at `76dd8df`, which holds `origin/main` `11bb8be` and the two fixes `d2443ba` (shared `Modal.jsx`) and `76dd8df`. No person has repeated them yet. Same setup as above, with ports of their own (3111–3127 and 4121–4195).
+
+**Correction of the 1 December record.** Its keyboard check counted focus on `<body>` as inside the dialog, so it passed while Tab could leave an open dialog. Yến's hand test found the fault. The check now requires focus on a control inside the dialog.
+
+| File or group | Result | What was checked |
+| --- | --- | --- |
+| `tab` | 342/342 | The two A4 dialogs and S1's *Tạo Admin* at 360, 768 and 1280 px and 360 px with 200 % text: 40 presses of Tab and of Shift+Tab never leave the dialog, wrap from the last control to the first and back, reach every control; disabled, hidden, inert and `tabindex="-1"` controls added by the check are passed over; Tab after a click on plain text; Esc closes and returns focus; once closed, Tab on the page is untouched; while saving; a submit button locked by the answer (`tab-trails.json`) |
+| the same checks on the old `Modal.jsx` | 170 of 342 fail | Shows that the checks catch the fault |
+| `flows` | 235/235 | The flows of 1 December again; the new group `no-suggestion` (GS-1024 booked and paid, then GS-1023 to 24/10 08:00 and 13:00: refusal, the new sentence under it, no button, one check request, values and booking kept, another day saves); no sentence when a free time is offered or after an opening-hours refusal |
+| `ui` | 151/151 | Forms, double send, mock modes, access and keyboard again, with the stricter keyboard check |
+| `layout` | 434/434 | The same states and sizes, 16 and 32 px text |
+| `s1` | 114/115 | *Tạo Admin*: focus on the first field, *Đóng*, *Hủy*, Esc, focus back, field errors, duplicate e-mail, 500, one request while saving, keyboard only, Admin gets no access; layout at six sizes. **Fails:** at 360 px with 200 % text the page after creating an account scrolls sideways (484 px in 345), because the success message does not break the long e-mail address. The same result on the build with the old `Modal.jsx`, and the page is the same as on `main`: not changed here |
+| `w3c.json` | 56 pages, 24 documents | No message, the *Tạo Admin* states included |
+
+`results-2026-12-02.json` holds every check. `layout.json`, `accessibility-tree.json`, `keyboard.json`, `w3c.json` and the rendered documents were written again by this run; `results.json` stays the run of 1 December.
+
+Also: `npm run check` before each commit; `npm test` 153/153; contract check on a fresh mock 144/144; client build (the script file is 529 kB, over the 500 kB warning); `docs/api/`, `mock/`, `server/` and the package files unchanged by these fixes.
+
+One full run of `ui` before the reported one failed one check, because the slow answer arrived while the check was taking a picture; the check now reads the saving state first, passed three times alone and then in the full run.
+
+Limit of the focus fix: a date or time field counts as one control. Where it is the first or last control of a dialog (in A4 only while saving, when it is read only), Shift+Tab or Tab leaves it in one step instead of going through its parts.
+
+Not run again: the 15-minute payment expiry and the prototype captures (the payment code and the prototype did not change). Not checked: a person, other browsers (Chrome only here), a screen reader, a real phone, CI.
+
