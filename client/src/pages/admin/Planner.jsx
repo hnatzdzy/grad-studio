@@ -11,10 +11,10 @@ const SHOOT = 'Chụp ảnh';
 const WHOLE = /^\d+$/;
 // The control each message of the proposal form is shown next to.
 const FIELD_IDS = {
-  packageId: 'a1-package',
-  headcount: 'a1-headcount',
-  makeup: 'a1-makeup',
-  shoot: 'a1-shoot',
+  packageId: 'a1-offer-package',
+  headcount: 'a1-offer-headcount',
+  makeup: 'a1-offer-makeup',
+  shoot: 'a1-offer-shoot',
   day: 'a1-day',
   time: 'a1-time',
 };
@@ -368,9 +368,9 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
         <fieldset disabled={!!pending} className="a1-controls">
           <legend>Soạn đề xuất</legend>
           <div className="field">
-            <label htmlFor="a1-package">Gói chụp</label>
+            <label htmlFor="a1-offer-package">Gói chụp</label>
             <Select
-              id="a1-package"
+              id="a1-offer-package"
               value={packageId}
               {...invalid('packageId')}
               onChange={(e) => {
@@ -393,9 +393,9 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
           </div>
           {perPerson && (
             <div className="field">
-              <label htmlFor="a1-headcount">Số người</label>
+              <label htmlFor="a1-offer-headcount">Số người</label>
               <input
-                id="a1-headcount"
+                id="a1-offer-headcount"
                 inputMode="numeric"
                 value={headcount}
                 {...invalid('headcount')}
@@ -410,10 +410,10 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
             </div>
           )}
           <div className="a1-option">
-            <label htmlFor="a1-makeup">
+            <label htmlFor="a1-offer-makeup">
               <input
                 type="checkbox"
-                id="a1-makeup"
+                id="a1-offer-makeup"
                 checked={makeup}
                 {...invalid('makeup')}
                 onChange={(e) => {
@@ -428,9 +428,9 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
           </div>
           {makeup && artist && (
             <div className="field">
-              <label htmlFor="a1-artist">Người trang điểm và thời lượng</label>
+              <label htmlFor="a1-offer-artist">Người trang điểm và thời lượng</label>
               <Select
-                id="a1-artist"
+                id="a1-offer-artist"
                 value={artist.value}
                 onChange={(e) => change(setSource, { ...source, artist: e.target.value })}
               >
@@ -444,9 +444,9 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
           )}
           {shoot ? (
             <div className="field">
-              <label htmlFor="a1-shoot">Người chụp và phòng</label>
+              <label htmlFor="a1-offer-shoot">Người chụp và phòng</label>
               <Select
-                id="a1-shoot"
+                id="a1-offer-shoot"
                 value={shoot.value}
                 onChange={(e) => change(setSource, { ...source, shoot: e.target.value })}
               >
