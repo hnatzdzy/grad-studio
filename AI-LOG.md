@@ -2764,6 +2764,27 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Observed, shared code, not changed:** Signing out by hand goes to `/dang-nhap` without `next`.
 - **Not checked yet:** Yến's acceptance; a screen reader, a real phone and other browsers; a booking in `Hoàn thành`, without make-up or priced per person; CI (nothing is pushed).
 
+### 2026-12-01 — Yến — Change and cancel a booking from A3 (A4)
+
+- **Who / Tool:** Trần Kim Yến, Claude Code (Claude Sonnet 5.5), `yen/a4-doi-huy-lich` in the worktree `gs-a4` beside the main checkout. Local only; nothing pushed.
+- **Request:** [Prompt](brief.md#2026-12-01--yến--change-and-cancel-a-booking-from-a3-a4), `0f2f631`.
+- **Base:** `yen/a3-chi-tiet-booking` `42c0e80`. A2 and A3 are not merged, so this branch's diff against main includes them.
+- **Changed:** `5506e90` adds *Đổi lịch* and *Hủy lịch* to the head of A3 (`BookingActions.jsx`), the two dialogs (`RescheduleDialog.jsx`, `CancelDialog.jsx`, `ChangeParts.jsx`, `bookingChange.js`, `booking-change.css`), the two calls in `api/studio.js` and three helpers in `bookingFormat.js`. After a `SLOT_CLASH` the screen also calls the existing `POST /api/availability/check` and offers its free time, which only fills the form; the team rule asks a clash to come with a free time and the export has *Gợi ý giờ trống*. `c898ebd` and `f6dc2ae` fix spacing and focus. `27dab11`, `d8dda61` and `6915dd4` hold the pictures, the check records and `FRONTEND.md`. No file under `docs/api/`, `mock/` or `server/`, no package file and no shared component changed.
+- **Missing from the contract (for a separate API task):** `POST /api/availability/check` has no field to leave out the booking being moved (for example `excludeBookingCode`), so a booked booking clashes with itself and the screen cannot check before sending; PR #20 as read today adds resources and opening hours but no such field. No endpoint gives an Admin the opening hours (`GET /api/admin/settings` is for the superadmin). The `409 SLOT_CLASH` of `PATCH …/schedule` names one resource, no `itemIndex` and no free time. `POST …/cancel` takes no requester, reason or note, and the booking object has no cancellation record and no reminder. There is no endpoint to propose a new time to the customer; PO 5 does not require her agreement.
+- **Rejected:** The export's proposal-and-wait flow, live resource table, requester, reason, note, deposit policy and the tick *Tôi đã trao đổi với khách* (nothing to store them or a rule the PO did not give); showing e-mail or reminder promises the API does not return; a change to the shared `Modal.jsx`.
+- **Went wrong → caught by → corrected:**
+  1. One command that wrote every file was too long for Windows and wrote nothing → the error → the files were written one by one.
+  2. At 1280 px *Thao tác khác* showed beside the two buttons, because the shared `.button` display outweighed the new class → the built page in the browser → a stronger selector.
+  3. The date input sat lower and taller than the time inputs when hints had different lengths → the same screenshot → fields align to the top.
+  4. At 360 px with 200 % text the booking code broke at its hyphen → the layout check, 8 failures → the code is kept whole in titles and messages.
+  5. A second Esc closed a dialog while its request was out → the double-send check reported it → the key is stopped while a write is pending.
+  6. After a refusal that removed or locked the opening button, focus fell to the top of the page; the assistant's check for it could never fail → rereading the check → `f6dc2ae`, and the check now looks for the title.
+  7. The legend of *Lịch mới* got a double gap → the screenshots → `c898ebd`.
+  8. Errors of the check scripts, not of the screen: GS-1024 created after its slot was taken, a wrong preview ID field, a heading compared without its upper-case style, and a wrong capital in an empty-mode sentence. Each was corrected in the script and the group rerun.
+- **Checks (assistant):** `npm run check` before each commit; `npm run build`; `npm test` 141/141; contract check on a fresh mock 136/136. Built preview in headless Chrome against fresh mocks: 810/810 (business flows 214, forms, double send, mock modes, access and keyboard 151, layout and contrast at 360, 768 and 1280 px with 16 and 32 px text 434, a real 15-minute payment expiry 11). The expiry run was on `5506e90`; the rest on `f6dc2ae`. The case of a sent reminder used a copy of the mock outside the repository with one job status changed. Nu 26.11.26 on the rendered documents, no message. The assistant compared the pictures with the published prototype and read the accessibility tree of the main states. Details in `checks/a4/README.md`.
+- **Observed, not changed:** the shared `Modal` closes on a second Esc; the build warns that the script file passed 500 kB; native date and time fields follow the browser's language.
+- **Not checked yet:** Yến's acceptance; a screen reader, the DevTools Accessibility pane by hand, a real phone and other browsers; a booking without make-up or priced per person; milestones on different days; CI (nothing is pushed).
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
