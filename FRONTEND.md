@@ -40,6 +40,8 @@ One row per route, as the browser shows it (`BrowserRouter`). Ids are ones the m
 
 | Path | Role | Steps | Endpoints it calls |
 | --- | --- | --- | --- |
+| `/dang-nhap` (optional safe `?next=…`) | anyone; signed-in users go to their role home or valid return path | F2, G2 (K4) | `POST /api/auth/login`, existing context's `GET /api/auth/me` when restoring a session |
+| `/dang-ky` (keeps safe `?next=…` through sign-in) | anyone; creates customer only | F2, G2 (K4 registration) | `POST /api/auth/register`, existing session context |
 | `/` | anyone | G1 (K1) | `GET /api/catalogue` (services, packages for the card links, reviews); the rest of the page is decoration from `client/src/assets/home/` |
 | `/goi` | anyone | G1 (K2) | `GET /api/catalogue` |
 | `/goi/:packageId` (for example `/goi/pkg-tot-nghiep-premium`; an unknown ID shows *Không tìm thấy gói*) | anyone | G1 (K3) | `GET /api/catalogue/packages/{packageId}` |
@@ -75,6 +77,8 @@ One row per route, as the browser shows it (`BrowserRouter`). Ids are ones the m
 
 ## 5. Product owner decisions
 
+**F2 implementation clarification, approved by Vy on 2 December (not a new PO ruling):** self-registration creates only customers. Staff, Admin and Superadmin cannot be selected in the form or injected into the request. Registration opens sign-in only after the real API success; login and session restoration keep the existing shared context and role guards. The approval is recorded verbatim in `brief.md` under *Approve the customer registration API*. Existing PO decisions below are unchanged.
+
 Decisions posted under *"GradStudio — questions for the product owners"* (#WAD2431) that the front end relies on; full log in `docs/team/PO-DECISIONS.md`.
 
 | Decision | Link |
@@ -98,6 +102,10 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
 | matter-js 0.20.0 (MIT) | 2D physics for the F1 home block *Cả lớp, một khung hình* (`YearbookGravity` in the prototype): falling, colliding and dragged polaroids. Approved by Hằng on 2026-11-28 under `AGENTS.md` §2 and added on its own. Used by `components/catalogue/YearbookGravity.jsx`, imported lazily into its own chunk |
 
 ## 7. Not done
+
+- F2 K4 sign-in/registration: the camera, beam, frosted card, typography, field icons, password reveals and links follow the supplied `dky.png`/`dangnhap.png` and the local Figma `AuthScene.tsx`. At narrow widths the camera sits above the card; at enlarged text the camera is constrained and the card's padding reduces with its own width. A compact footer provides the required landmark. Only decorative light is clipped; content is never hidden to conceal horizontal overflow. Auth pages have their own shell and reuse the existing context, token store, role homes and API client.
+  - No fake *Quên mật khẩu*, activation or resend-email link: there is no contract/API for them. Registration has no e-mail activation step, as approved by Vy; its success notice comes from a `201`, and *Bạn đã đăng xuất* appears only when the shared context records a sign-out. No URL `?state=` presets, timed success, flash or hard-coded demo-account autofill was copied from Figma. Demo accounts remain documented in §3.
+  - Register with name, e-mail, a 10-digit phone beginning with 0, a password of 8–100 characters containing a letter and digit, and matching browser-only confirmation. The API checks uniqueness across roles and rejects unknown fields. Then sign in using that account. The mock keeps accounts only until restart. Both pages retain field values on error, focus the first invalid field, expose API field messages and prevent a second submit while waiting. Registration aborts its client wait when leaving the route. An expired token returns to sign-in; a failed session check keeps the token and offers *Thử lại*.
 
 - **F11, S1:** the Figma file also shows status badges, job title and phone number, last sign-in, search and filters, paging, edit, lock, a reset-password link, and an invitation by e-mail instead of a password. None of it is in `docs/api/admin.md`, and PO decision 1 says there is no edit and no delete and that locking is optional and not graded. S1 shows the name, the e-mail and the creation date, and creates an Admin with a password, as the contract says.
 - **F11, S2:** the Figma file also sets opening hours for each day of the week, a time window and the channels of the reminder, picks the lead time from a list, shows an example reminder for GS-1024 and who last changed the settings. The contract has one pair of times for weekdays, one for the weekend, and one lead time of 1 to 168 hours (PO decisions 22 and 31). The example would need booking data, which the Superadmin cannot read.
@@ -140,7 +148,7 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
   - A title with a detail line under it: a notification has one sentence (`message`); the line under it is its time (`at`).
   - A notice for a booking request with its package and wished time, and one for a staff member's leave leading to *Tài nguyên*: the contract has no such kinds, the data has no leave and the app has no `/admin/tai-nguyen` route. A new request shows as an unanswered conversation only while its thread is `Chưa trả lời`.
   - A link to the booking (`/admin/booking/:code`): the app has no booking detail route yet, so a notification that only names a booking (payments, previews) is text. One about a proposed time opens its conversation, also when the booking exists.
-- *Đăng ký* waits for F2 (Vy).
+- *Đăng ký* is now available through the sign-in screen at `/dang-ky` (F2, Vy).
 - The column headings of the public footer (*Dịch vụ*, *Tài khoản*, *Liên hệ*) are 14 px uppercase labels from F1; F3 did not change them.
 
 - F7 (K7–K10): follows the local prototype source for typography, status filters, calendar/timeline, booking/payment cards and reminder layout. Reuses existing tokens and fonts; no new dependencies. The running Figma prototype was not compared side by side in this task.
