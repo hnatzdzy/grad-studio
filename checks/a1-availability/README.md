@@ -26,7 +26,7 @@ Route: `/admin/hoi-thoai` (optional `?conversationId=…`), account Thảo (`FRO
 
 ## Fixes of 2 December 2026 (branch `yen/a1-integration-fixes`)
 
-The group `fixes` of the script (45 checks, 3 widths; at 360 px with 200 % text too) covers the findings L2 to L6 of the integration run, and adds one check that no resource key appears on screen:
+The group `fixes` of the script (41 checks, 3 widths; at 360 px with 200 % text too) covers the findings L2 to L6 of the integration run, and adds one check that no resource key appears on screen:
 
 - **L3**: no `staff:` or `room:` in the text, titles or labels (hidden tabs included) of the pending thread, the clash and its suggestion, the offer that can be sent, after sending, the agreed thread with the assignment form, and with the resource list failing. The pickers and the suggestion read names from the resources list, the offer cards and the timeline from `resourceDetails`, and a missing name shows *Nhân viên chưa rõ tên* or *Phòng chưa rõ tên*.
 - **L2**: after creating, the link *Xem booking* points at `/admin/booking/GS-1024`. The route comes with the A3 pull request, so the link works once A2 and A3 are merged.
