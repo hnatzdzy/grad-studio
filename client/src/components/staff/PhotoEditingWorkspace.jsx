@@ -369,7 +369,11 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
                             <span className="cu-visually-hidden">Chọn {photo.photoId}</span>
                           </label>
                           {row.note && (
-                            <p className="staff-edit-note" aria-label="Ghi chú của khách">
+                            <p
+                              className="staff-edit-note"
+                              role="note"
+                              aria-label="Ghi chú của khách"
+                            >
                               <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
