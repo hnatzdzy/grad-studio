@@ -220,7 +220,7 @@ export function PaymentResultPage() {
   const heading = retained
     ? 'Đã nhận cọc, lịch chưa được giữ'
     : cancelled
-      ? 'Khoản tiền được ghi nhận sau khi hủy'
+      ? 'Booking đã hủy, khoản tiền đã được ghi nhận'
       : success
         ? 'Thanh toán thành công'
         : p?.status === 'Thất bại'
