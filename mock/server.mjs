@@ -1,6 +1,7 @@
 // GradStudio mock API for PA#3. Node built-in modules only (AGENTS.md §2).
 // Every endpoint here is written in docs/api/ first; the examples there are the spec.
 import http from 'node:http';
+import { randomUUID } from 'node:crypto';
 import {
   apiError,
   data,
@@ -86,6 +87,60 @@ const routes = [
 const ALL_ROLES = ['customer', 'staff', 'admin', 'superadmin'];
 const EMAIL_FORM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const publicUser = ({ id, name, role }) => ({ id, name, role });
+
+// Registration shares the same user store, login and token lookup as seeded accounts.
+function registrationFields(input) {
+  const fields = {};
+  const text = (key) => (typeof input[key] === 'string' ? input[key].trim() : '');
+  const name = text('name');
+  const email = text('email');
+  const phone = text('phone');
+  const password = input.password;
+  if (!name) fields.name = 'Nhập họ và tên.';
+  else if (name.length > 100) fields.name = 'Họ và tên tối đa 100 ký tự.';
+  if (!email) fields.email = 'Nhập e-mail.';
+  else if (email.length > 254) fields.email = 'E-mail tối đa 254 ký tự.';
+  else if (!EMAIL_FORM.test(email)) fields.email = 'E-mail không đúng định dạng.';
+  else if (data.users.users.some((user) => user.email.toLowerCase() === email.toLowerCase())) {
+    fields.email = 'E-mail này đã được dùng.';
+  }
+  if (!phone) fields.phone = 'Nhập số điện thoại.';
+  else if (!/^0[0-9]{9}$/.test(phone)) {
+    fields.phone = 'Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.';
+  }
+  if (typeof password !== 'string' || !password) fields.password = 'Nhập mật khẩu.';
+  else if (password.length < 8 || password.length > 100) {
+    fields.password = 'Mật khẩu phải từ 8 đến 100 ký tự.';
+  } else if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
+    fields.password = 'Mật khẩu cần có cả chữ và số.';
+  }
+  for (const key of Object.keys(input)) {
+    if (!['name', 'email', 'phone', 'password'].includes(key)) fields[key] = UNKNOWN_FIELD;
+  }
+  return fields;
+}
+
+routes.push({
+  method: 'POST',
+  path: '/api/auth/register',
+  roles: null,
+  handler({ body }) {
+    const input = isObject(body) ? body : {};
+    const fields = registrationFields(input);
+    if (Object.keys(fields).length) return validationFailed(fields);
+    const account = {
+      id: `u-customer-${randomUUID()}`,
+      name: input.name.trim(),
+      email: input.email.trim().toLowerCase(),
+      phone: input.phone.trim(),
+      password: input.password,
+      role: 'customer',
+      createdAt: vnParts(Date.now()).iso,
+    };
+    data.users.users.push(account);
+    return { status: 201, body: { user: publicUser(account) } };
+  },
+});
 
 // A field that is missing, empty or not a string counts as missing.
 function loginFields(body) {
