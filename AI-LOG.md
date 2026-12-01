@@ -2929,6 +2929,51 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Left in the worktree, not committed:** the pictures that an earlier run of the layout script wrote on 1 December after the merge of `main`, and its three changed pictures.
 - **Not checked yet:** Yến's second hand test; Vy's review of the shared dialog; browsers other than Chrome, a screen reader, a real phone; the 15-minute expiry was not run again; CI.
 
+### 2026-12-02 — Yến — Review A2 against eleven steps
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a2-danh-sach-booking` at `4162cd5`, worktree `D:\Temp\gs-a2`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--review-a2-against-eleven-steps), recorded afterwards in `62f4364`.
+- **Changed:** nothing during the review. The record is in `checks/a2/`.
+- **Went wrong → caught by → told it:** one step 3 click missed at 768 px in the assistant's script, after a full-page capture had changed the layout for a moment. Reproduced 18 times without and with the capture, the script restores the viewport, step rerun.
+- **Checks (assistant):** built preview, fresh mocks, 360/768/1280. Steps 1–3 and 5–10 passed; step 4 failed with combined filters; step 11 failed against the Figma export. Also found: the search missed names starting with Đ; the processing tile counts by date; sorted by code the rows show no date; `FRONTEND.md` still says there is no customer payment screen.
+- **Not checked:** by any person; screen reader; real devices; other browsers.
+
+### 2026-12-02 — Yến — Fix the status counts and the search for names starting with Đ
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a2-danh-sach-booking`. Local only; nothing pushed.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--fix-the-status-counts-and-the-search-for-names-starting-with-đ), `62f4364`.
+- **Changed:** `BookingListPage.jsx`: `403f067` lower-cases the text before NFD folding and the đ replacement; `3682b28` filters by search, payment and dates first, and counts and shows the status buttons from that list. Screenshots and `checks/a2/` in the two following commits.
+- **Went wrong → caught by → told it:** the assistant's scripted edit for the search failed, but the commit command after it still ran: `5a0d5eb` contains only a comment while its message states the fix. Caught in the printed diff; the code change followed in `403f067`. The commit was not rewritten.
+- **Concurrency:** before starting, the assistant stopped twice because other sessions were running on the repository (`AGENTS.md` §9). It started after Yến said they were finished; one session still showed as running, waiting on a question to Yến with no activity since 00:42.
+- **Checks (assistant):** `npm run check` before the commits; `npm test` 153/153. Built preview, 360/768/1280: status counts equal rows under ten filter combinations (33/33); the Đ searches on a name altered in the browser (24/24); steps 1 and 3–10 of the review rerun and pass.
+- **Not checked:** by any person; step 2 (no payment code changed); the earlier 199 browser checks and the W3C check on this commit. Step 11 and the other findings are open. `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich` do not contain these commits yet.
+
+### 2026-12-02 — Yến — Open the pull request for A2
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a2-danh-sach-booking`, worktree `D:\Temp\gs-a2`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--open-the-pull-requests-for-a1-to-a4), `1d215ea`.
+- **Changed:** `origin/main` was still `11bb8be` after the fetch and already in the branch, so nothing was merged. `7565f57` replaces the sentence of the A2 walkthrough in `FRONTEND.md` that said there is no customer payment screen (F7 merged in PR #42) with the steps on that screen. Then this entry. No code, `mock/` or `docs/api/` change.
+- **Rejected:** Nothing proposed was turned down.
+- **Went wrong → caught by → corrected:** nothing in this task.
+- **Checks (assistant), at `7565f57`:** `npm run check`; `npm test` 153/153; contract check on a fresh mock 144/144, and 143/144 with `--strict-values` (the binary preview example `gallery.md:416`); client build (existing warning on the script file size); `vite preview` of that build with a fresh mock on ports of their own: `/`, `/admin/hoi-thoai`, `/admin/booking` and `/admin/booking/GS-1020` answered 200 with the app page, and `GET /api/auth/me` as Thảo went through the preview to the mock. The button names in the new walkthrough were read from the F7 screens; the same failed and then successful deposit through those screens is step 9 of the review of 2 December, run again after the two fixes, not in this task.
+- **Hand test of 2 December:** A2 10 of 11 steps passed and 1 was not done (the result does not name it); the shared steps 7 of 7. It ran on a packaged build of 1 December, before the fixes `403f067` and `3682b28`.
+- **Push and CI:** `7565f57` pushed as a new remote branch; [its CI run](https://github.com/NhatVy177/grad-studio/actions/runs/46721197648) succeeded. This entry is merged into `yen/a3-chi-tiet-booking`, pushed, and the pull request into `main`, with Vy as reviewer, is opened on that push: [pull request of this branch](https://github.com/NhatVy177/grad-studio/pulls?q=is%3Apr+head%3Ayen%2Fa2-danh-sach-booking). Its number and the CI result of the final head did not exist when this was committed; the pull request shows them.
+- **Still open:** the comparison with Figma (review step 11) has not passed; sorted by code the rows show no shoot date; the tile *Đã chụp, đang xử lý ảnh* still counts by date; at 320 px with 200 % text the date overflows the group heading (outside the three required widths).
+- **Not checked yet:** no screen was opened in a browser in this task; the 199 browser checks and the W3C check of 1 December were not run again after `403f067` and `3682b28`; the whole GS-1024 flow on a build that joins A1 to A4; Vy's review.
+
+### 2026-12-02 — Yến — Open the pull request for A3
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a3-chi-tiet-booking`, worktree `D:\Temp\gs-a3`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--open-the-pull-requests-for-a1-to-a4), recorded on the A2 branch in `1d215ea` and brought here by the merge.
+- **Changed:** `origin/main` was still `11bb8be`. Merge commit `edcc444` brings `yen/a2-danh-sach-booking` `4f4dc97` into this branch: the two fixes `403f067` (search for names starting with Đ) and `3682b28` (counts on the status buttons) with their records, the walkthrough sentence `7565f57`, the brief entry and the A2 log entries. Conflict only in `AI-LOG.md`; the entries of both sides were kept, this branch's first. `client/src/App.jsx` still imports the Admin detail screen as `AdminBookingDetailPage`. Then this entry.
+- **`BookingListPage.jsx`:** the prompt said to keep the A2 version. Git merged the file without conflict and the assistant kept that result: it has both A2 fixes and differs from the A2 file only by what `0a05d04` did on this branch, moving shared helpers into `bookingFormat.js` and removing the placeholder detail screen. Copying the A2 file over it would have undone that move, which `checks/a3/README.md` records.
+- **Rejected:** nothing recorded.
+- **Went wrong → caught by → corrected:** nothing in this task.
+- **Checks (assistant), at `edcc444`:** `npm run check`; `npm test` 153/153; contract check on a fresh mock 144/144, and 143/144 with `--strict-values` (the binary preview example `gallery.md:416`); client build (existing warning on the script file size); `vite preview` of that build with a fresh mock on ports of their own: `/`, `/admin/hoi-thoai`, `/admin/booking` and `/admin/booking/GS-1020` answered 200 with the app page, and `GET /api/auth/me` as Thảo went through the preview to the mock.
+- **Hand test of 2 December:** A3 9 of 9 steps passed, on a packaged build of 1 December, before the two A2 fixes reached this branch.
+- **Push and CI:** `edcc444` pushed as a new remote branch; [its CI run](https://github.com/NhatVy177/grad-studio/actions/runs/46723106710) succeeded. This entry is merged into `yen/a4-doi-huy-lich`, pushed, and the pull request into `yen/a2-danh-sach-booking`, to be merged after the A2 pull request, is opened on that push with Vy as reviewer: [pull request of this branch](https://github.com/NhatVy177/grad-studio/pulls?q=is%3Apr+head%3Ayen%2Fa3-chi-tiet-booking). CI runs only for pull requests into `main`, so the push run is the one to cite. Its number did not exist when this was committed.
+- **Not checked yet:** no screen was opened in a browser in this task; the 1,217 browser checks of `checks/a3/` were last run at `d281007`, before the merges of `main` and of the A2 fixes; the whole GS-1024 flow on a build that joins A1 to A4; Vy's review.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier

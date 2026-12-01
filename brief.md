@@ -3704,3 +3704,81 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a4-doi-huy-lich`
 Another assistant session (“A2”, in the worktree `D:\Temp\gs-a2`) showed as running, so before changing anything the assistant asked how to proceed under `AGENTS.md` §9. Yến answered:
 
 > A2 đã xong, làm tiếp
+
+### 2026-12-02 — Yến — Review A2 against eleven steps
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+Recorded after the review, which asked for no code change and for which nothing was committed at the time.
+
+> Tôi là Yến. Trên nhánh yen/a2-danh-sach-booking (worktree D:\Temp\gs-a2), rà lại màn A2 /admin/booking theo đủ 11 bước dưới đây để tìm bước nào chưa đạt hoặc chưa kiểm được. Mỗi bước chạy trên build hiện tại của nhánh với mock mới (trừ khi bước cần dữ liệu từ bước trước), đăng nhập Thảo, ở 360/768/1280:
+>
+> 1. Dữ liệu mẫu: mới nhất trước; GS-1023 An 23/10 Chờ cọc 30% (cọc Đã thanh toán); GS-1022 Đã đặt lịch, "Đã chỉnh 30/30"; GS-1021 cọc Chờ thanh toán; GS-1020 Nguyễn Thùy Linh 17/10 Đã đặt lịch.
+> 2. Mock chạy thật quá 15 phút (không sửa mock hay giờ hệ thống), tải lại: cọc GS-1021 thành Thất bại.
+> 3. Tìm "1022", "An", một chuỗi không có: lọc đúng; không khớp thì báo không có kết quả và có nút xóa lọc.
+> 4. Nút trạng thái, lọc thanh toán, lọc ngày, sắp xếp: danh sách đổi theo, số trên nút khớp số dòng.
+> 5. Ở 360, nút Bộ lọc mở rồi đóng khối lọc đúng theo aria-expanded.
+> 6. Ở 360 với chữ trình duyệt 32 px: một cột, không chữ tràn ô, không từ bị tách, placeholder "Mã, tên khách" không bị cắt.
+> 7. Bấm một dòng, và Tab tới dòng khác rồi Enter: mở đúng /admin/booking/<mã>.
+> 8. Tạo GS-1024 từ /admin/hoi-thoai?conversationId=conv-linh-1024 (u-mai, u-tuan, u-tuan): danh sách có GS-1024 với "Chưa có giao dịch".
+> 9. Linh vào /lich-chup/GS-1024 thanh toán cọc thất bại rồi thành công qua màn thanh toán thử: dòng GS-1024 có lần Thất bại rồi Đã thanh toán, booking Đã đặt lịch.
+> 10. Chế độ slow, error, empty: đang tải; lỗi có Thử lại phục hồi không tải lại trang; trống.
+> 11. So với ảnh Figma trong screenshots/a2: bố cục giống, khác chỉ ở phần hợp đồng không có (lọc Nguồn, số điện thoại, phân trang).
+>
+> Mock và preview chạy ở cổng riêng (3001 và 4173 có thể đang bị tiến trình cũ chiếm, không tắt chúng). Chưa sửa code: báo tôi bảng 11 bước với Đạt / Không đạt / Không kiểm được, kèm bằng chứng (ảnh, request API, đo đạc) cho mỗi bước không đạt, nguyên nhân dự đoán và cách sửa đề xuất. Không push, không mở PR.
+
+### 2026-12-02 — Yến — Fix the status counts and the search for names starting with Đ
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Sửa lọc, chữ Đ
+
+> Chờ xong rồi sửa
+
+> Đã xong, sửa đi
+
+The first message answers the assistant’s question after the review, whether to fix the status counts of step 4 and the search for names starting with Đ. The assistant then stopped because other sessions were running on the repository; the other two messages answer that report.
+
+### 2026-12-02 — Yến — Open the pull requests for A1 to A4
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-availability` and `yen/a2-danh-sach-booking`, then `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich` through merges
+
+User request, recorded verbatim before any change:
+
+```text
+Tôi là Yến. A4 đã là bản cuối (HEAD 96f92a3). Mở PR cho 4 nhánh A1–A4. Không push hay chạm yen/a1-tab-reflow-old-66b0ceb. Trong worktree gs-a4 còn ảnh chưa commit và 3 ảnh pending-refused đã đổi, do lượt chạy script bố cục ngày 1/12: để nguyên, không commit, không xóa. Ngoài các file đó, nếu worktree nào còn file chưa commit thì dừng hỏi tôi.
+
+Chuẩn bị:
+1. Fetch origin. Nếu origin/main có commit mới sau 11bb8be thì merge main vào yen/a1-availability và yen/a2-danh-sach-booking (merge commit, không rebase), giữ đủ cả hai phía ở AI-LOG, brief, FRONTEND.
+2. Merge yen/a2-danh-sach-booking (head 40d4ac3, có 2 bản sửa: số trên nút trạng thái, tìm tên bắt đầu bằng Đ) vào yen/a3-chi-tiet-booking, rồi yen/a3-chi-tiet-booking vào yen/a4-doi-huy-lich. Giữ BookingListPage.jsx theo bản A2; App.jsx vẫn import màn chi tiết Admin tên AdminBookingDetailPage; Modal.jsx và RescheduleDialog.jsx giữ bản A4.
+3. Trên yen/a1-availability, commit thư mục screenshots/a1-availability/ theo quy ước screenshots/README.md.
+4. Trên yen/a2-danh-sach-booking, sửa câu trong FRONTEND.md còn nói chưa có màn thanh toán phía khách (F7 đã merge ở #42), commit riêng, rồi đưa sang A3, A4 như bước 2.
+5. Trên mỗi nhánh sau khi merge: npm run check, npm test, contract check trên mock mới, build. Mock và preview ở cổng riêng (3001, 4173 có thể đang bận, không tắt tiến trình cũ).
+
+Mở PR (push thường, không force):
+- A1: yen/a1-availability → main.
+- A2: yen/a2-danh-sach-booking → main.
+- A3: yen/a3-chi-tiet-booking → yen/a2-danh-sach-booking; ghi rõ merge sau PR A2.
+- A4: yen/a4-doi-huy-lich → yen/a3-chi-tiet-booking; ghi rõ merge sau PR A3.
+CI chỉ chạy cho PR vào main, nên PR A3 và A4 dẫn kết quả CI của lần push nhánh.
+
+Mỗi PR: tiêu đề và mô tả tiếng Anh gồm phạm vi, route, cách thử theo FRONTEND.md, khác Figma, kết quả kiểm tự động (lấy từ checks/ và AI-LOG của nhánh, không tự đặt số), kiểm tay ngày 2/12. Ghi phần còn mở:
+- Tất cả: chưa chạy thử trọn luồng GS-1024 trên bản ghép A1–A4, sẽ làm sau.
+- A1: thanh dải thời gian cắt tên khi mốc ngắn; dải thời gian và thẻ đề xuất còn hiện khóa như staff:mai.
+- A2: bước so với Figma chưa đạt (ở 360 px dòng booking cao 362 px so với 162 px, khối lọc 260 px so với 78 px, nút "Bộ lọc" so với "Lọc", cách viết tiền); khi sắp xếp theo mã các dòng không hiện ngày chụp; ô "Đã chụp, đang xử lý ảnh" còn đếm theo ngày; ở 320 px chữ 200 % ngày tràn ô tiêu đề nhóm (ngoài 3 độ rộng bắt buộc).
+- A4: ca hết hạn thanh toán 15 phút và so ảnh Figma chưa chạy lại sau bản sửa; ô ngày/giờ đứng đầu hoặc cuối hộp thoại bị rời trong một lần Tab; mới thử trên Chrome.
+
+Riêng PR A4, sau khi mở, đăng một comment tiếng Việt gắn @NhatVy177 và @TrucHang676:
+- Báo commit d2443ba sửa component chung client/src/components/Modal.jsx (theo FRONTEND.md §9): Tab ở phần tử cuối về đầu, Shift+Tab ở đầu về cuối, bỏ qua phần tử disabled/ẩn, giữ Esc và quy tắc busy; ảnh hưởng cả hộp Tạo Admin (S1); đã kiểm Tab/Shift+Tab ở hai hộp A4 và hộp Tạo Admin.
+- Nhờ Vy xem lỗi S1 có sẵn trên main, không do bản sửa này: ở 360 px với chữ trình duyệt 200 %, thông báo tạo Admin thành công không ngắt dòng email nên trang /he-thong/tai-khoan cuộn ngang; nêu cách tái hiện và số đo từ kết quả kiểm S1 của nhánh A4.
+
+Reviewer Vy. Không thêm dòng ghi công AI trong commit, mô tả PR hay comment. Không merge, không bật auto-merge, không viết lại lịch sử đã push. Ghi AI-LOG.md trong ngày trên từng nhánh. Xong gửi tôi link 4 PR, link comment ở PR A4, SHA đầu mỗi nhánh và trạng thái CI.
+
+Ghi hồ sơ: trước khi sửa gì, ghi nguyên văn prompt này vào brief.md mục PA#3 và commit trên yen/a1-availability và trên yen/a2-danh-sach-booking (làm trên A2 trước bước merge A2 → A3 → A4 để A3, A4 nhận qua merge, không ghi lặp). AI-LOG.md: mỗi nhánh một entry trong ngày cho việc của chính nhánh đó (merge, commit, kết quả kiểm, push, link PR, trạng thái CI); entry của A4 ghi thêm link comment báo Vy và Hằng. Commit AI-LOG cuối cùng phải nằm trong lần push mở PR.
+```
+
+Before changing anything, the assistant stopped: `client/dist/` (build output, 99 untracked files in each) was present in ten worktrees. It proposed to leave all ten folders as they are, neither committed nor deleted, and to build into a temporary folder with `--outDir` for step 5 so that the old builds are not overwritten. It asked: “Bạn đồng ý để nguyên `client/dist/` và cho tôi làm tiếp theo cách này không?” Yến's answer, recorded verbatim:
+
+```text
+Đồng ý, làm tiếp
+```
