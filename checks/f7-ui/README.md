@@ -23,7 +23,7 @@ npm test
 npm run build --prefix client
 ```
 
-Results: check and build pass; 153/153 server tests pass. `mock-tests.txt` retains the test output. For each contract-check run, start a new normal mock, run the assignment checker with its base URL, then stop that mock. Normal: 144/144. Strict: 143/144; the only failure is the already-known binary image example `gallery.md:416`, `GET /api/previews/ph-GS-1020-001`. The two `contract-*.txt` files retain the actual output. No checker, contract or mock was changed.
+Results: check and build pass; 153/153 server tests pass. `mock-tests.txt` retains the test output, converted from PowerShell's UTF-16 to UTF-8 for review. For each contract-check run, start a new normal mock, run the assignment checker with its base URL, then stop that mock. Normal: 144/144. Strict: 143/144; the only failure is the already-known binary image example `gallery.md:416`, `GET /api/previews/ph-GS-1020-001`. The two `contract-*.txt` files retain the output with binary-image NUL bytes rendered as literal `\u0000` so GitHub can display the text. No result was changed. No checker, contract or mock was changed.
 
 ## HTML validation and remaining checks
 
