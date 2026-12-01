@@ -697,6 +697,8 @@ An edit job detail adds `editing`; other job types answer `editing: null`:
 
 Selection changes reconcile by ID. Retained photos retain their detail, newly selected photos start `Chưa chỉnh`, removed photos are excluded from progress. A changed selection invalidates its previous completion report and increments the version. Before the selection is locked by payment, the editor can read it but cannot mutate editing data. Empty mock mode clears photo lists while preserving scalar metadata and counts computed from real data, matching the existing response-only empty-mode convention.
 
+Successful detailed mutations and actual PO26 job transitions also synchronize the shared booking's existing `progress.editing` counts to `{ done, total }` from these selected photos. Admin reads the same counts, including after reopening; reading an untouched legacy job alone does not replace its existing historical count snapshot.
+
 ### PATCH /api/staff/jobs/{jobId}/editing
 
 Role: assigned `staff`, edit job only. JSON body has exactly `version` and at least one of `changes` or `dueDate`. `changes` is a nonempty array of distinct `{ photoId, status?, note? }`, with at least one editable field per row. Only current selected photo IDs are accepted. No partial batch writes: validate the entire body, ownership, eligibility, version and all IDs before changing any record. An unknown field is a 400 field error. A no-op succeeds without changing version.
