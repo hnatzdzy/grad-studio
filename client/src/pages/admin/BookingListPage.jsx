@@ -155,10 +155,10 @@ function BookingList({ bookings }) {
   // Lower case first, so that a capital Đ is folded to d like đ.
   const normalize = (s) =>
     s
+      .toLocaleLowerCase('vi')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd')
-      .toLocaleLowerCase('vi');
+      .replace(/đ/g, 'd');
   const shown = bookings
     .filter(
       (b) =>
