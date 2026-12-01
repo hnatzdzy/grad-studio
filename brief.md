@@ -3551,3 +3551,12 @@ hình 1 là giao diện hiện có, hình 2 là giao diện figma, có một s�
 
 Inputs: the two attached application/Figma N3 screenshots. Continue PR #43. Inspect Photos navigation and display real assigned preview data, align N3 title/metadata, upload area, compact gallery and summary. Preserve the contract's real upload permissions, 2 MiB limit and immediate visibility after success. Explain unsupported prototype actions and distinguish contract choices from rubric requirements. Keep the running manual mock/data. Brief first, separate implementation commits, checks, AI-LOG last, same PR and Yến review, no merge.
 
+
+### 2026-12-01 · Vy · Select multiple preview photos and send them after review
+tool: OpenAI Codex (GPT-6.1-sol).
+
+ở tab ảnh có các chức năng là chọn nhiều ảnh và gửi cho khách xem, bạn nhớ check lại file PO_DECISION.md để xem quy định gửi bao nhiêu ảnh cho từng loại booking (nếu có) nhen
+ý là tải ảnh từ máy lên xong rồi hiện đầy đủ các ảnh đã tải lên ở mục xem trước, xong nhấn gửi cho khách á bạn
+
+Read PO-DECISIONS rows 9, 14, 27 and existing staff/gallery contracts. Interpret the requested flow as a local multi-file preview queue with removal before an explicit send confirmation, then real existing per-file upload calls. Show accepted and failed outcomes accurately and preserve server locks. Do not invent a separate publish/email endpoint or a studio preview quota from the customer's edited-photo allowance. Continue PR #43 with brief first, separate implementation/evidence commits and AI-LOG last, request Yến review, no merge.
+
