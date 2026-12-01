@@ -3570,3 +3570,23 @@ mình muốn bố cục, hình ảnh tương tự như bên figma nhen
 
 Input: chinh_anh_figma.png and the current N1 screenshot. Continue PR #43. Keep the existing assigned-job route/API; show an edit-specific title and selected-photo cards with a right-hand summary/status form, active Photos navigation and the link from N1. Reuse the API's saved selection, private image access, allowedStatuses/readOnly/notice and real PATCH action. Do not invent per-photo edit status, notes, completion percentages or deadlines absent from the contract. Announce the shared staff-navigation adjustment before editing. Brief first, separate screen/docs/evidence commits, AI-LOG last, Yến review, no merge; customer screens stay outside scope.
 
+
+### 2026-12-01 · Vy · Plan the complete Figma staff editing workflow before changing its contract
+tool: OpenAI Codex (GPT-6.1-sol).
+
+Việc cần làm: Hoàn thiện màn **Chỉnh ảnh của nhân viên** theo `chinh_anh_figma.png`, gồm bố cục, ảnh khách chọn, trạng thái từng ảnh, bộ lọc, chọn nhiều ảnh, tóm tắt tiến độ và báo hoàn thành cho Admin.
+
+Đọc trước `AGENTS.md`, `FRONTEND.md`, PO-DECISIONS, rubric PA#3, contract staff jobs/gallery và code liên quan. Làm tiếp trên `vy/f8-staff-ui`, giữ nguyên thay đổi local.
+
+Ghi brief theo mẫu đã chốt và commit trước khi làm. Sau đó thực hiện theo thứ tự:
+
+1. Đối chiếu từng chức năng trong Figma với PO và API hiện có. Báo rõ phần đã có, phần cần bổ sung và phần có thể mâu thuẫn nghiệp vụ. Không tự lấy số liệu mẫu trong Figma làm quy định.
+2. Với phần thiếu, đề xuất cách lưu trạng thái từng ảnh, ghi chú, hạn hoàn thiện và thao tác báo Admin. Làm rõ quan hệ giữa trạng thái từng ảnh với trạng thái công việc, cùng quy tắc khi khách đổi lựa chọn. **Chờ mình chốt nghiệp vụ trước khi sửa contract.**
+3. Sau khi chốt, viết và commit contract trước, rồi làm mock, test và giao diện; mỗi phần một commit. Dùng dữ liệu chung, kiểm quyền nhân viên được giao, các khóa thanh toán và lựa chọn ảnh. Không dựng trạng thái hoặc thông báo thành công chỉ ở giao diện.
+4. Nối đường đi **Việc của tôi → Chỉnh ảnh → tab Ảnh**. Giao diện bám Figma, đủ loading, lỗi/Thử lại, rỗng; thao tác thật và khóa nút khi gửi.
+5. Kiểm ở 360/768/1280 px, chữ thường/200%, bàn phím và mock mode. Chạy check, test, build và contract-check thường/strict trên mock mới; ghi rõ giới hạn đã biết. Cập nhật FRONTEND và AI-LOG cuối.
+
+Không sửa màn Khách hoặc thêm dependency. Nếu cần sửa file Hằng/Yến phụ trách, liệt kê trước để mình chốt cách phối hợp.
+
+**Trong đợt này chỉ commit local, chưa push, chưa đăng bình luận hoặc nhờ Yến review.** Làm xong chạy bản local để mình xem và sửa tiếp; khi mình xác nhận hoàn thiện rồi mới push và báo Yến.
+
