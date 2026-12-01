@@ -3611,3 +3611,7 @@ Follow-ups during the review:
 > Sau khi review xong, đăng và push giúp tui, nếu cái nào approve thì merge luôn nhé
 
 > Nếu chỉ bị ở brief và AI-LOG thì bạn resolve luôn đi
+
+Follow-up after the FRONTEND.md conflicts were reported in the chat:
+
+> Gỡ và merge cả hai
