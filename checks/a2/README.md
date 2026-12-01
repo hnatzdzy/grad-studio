@@ -54,3 +54,23 @@ The first run reported 17 failures that came from the script: a heading read bef
 ## Not checked
 
 A screen reader, the Chrome DevTools Accessibility pane by a person, a real phone, other browsers, the web form of the W3C checker, and anything on the A3 screen.
+
+# A2 booking list: review and fixes of 2 December 2026
+
+Run by the assistant on the built preview with its own mock (ports 3101 and 4201; step 2 on 3102 and 4202), signed in as Thảo through the sign-in screen, at 360, 768 and 1280 px. Data: `review-2026-12-02.json`. No person has repeated it.
+
+## Eleven steps at `4162cd5`
+
+Steps 1 to 3 and 5 to 10 passed: seed rows, a real 15 minute payment expiry (GS-1021 `Chờ thanh toán` at 00:45, `Thất bại` at 00:51, settled 00:50:56), search, the filter button, 200 % text at 360 px, click and Enter, creating GS-1024 in A1, a failed then paid deposit through Linh's screens, and the `slow`, `error` and `empty` modes. Step 4 failed when filters were combined: the status buttons counted the whole list. Step 11 failed: the screen differs from the Figma export beyond what the contract lacks. A search for a name starting with Đ, outside the listed strings, found nothing (the seed has no such name, so the answer was altered in the browser).
+
+## After the fixes, at `3682b28`
+
+- `403f067` lower-cases before folding đ. `5a0d5eb`, the commit before it, added only the comment.
+- `3682b28` counts the status buttons within the search, payment and date filters.
+- 33 checks: under ten filter combinations at each width, every status button's number equals the rows it shows (`screenshots/a2/fixed-counts-*.png`).
+- 24 checks: *Đỗ*, *đỗ*, *Do*, *DO*, *do quynh*, *đỗ quỳnh*, *Quỳnh* and the code find the altered name (`screenshots/a2/fixed-search-d-1280.png`).
+- Steps 1, 3 to 10 rerun and pass. Step 2 was not rerun (no payment code changed). `npm run check` and `npm test` (153/153) passed.
+
+## Still open
+
+Step 11. Sorted by code, the rows show no shoot date and the heading is capitalised word by word. The tile *Đã chụp, đang xử lý ảnh* counts by date. The detail route is the A3 placeholder on this branch. The 199 checks above were not rerun on this commit, and the W3C check was not repeated.
