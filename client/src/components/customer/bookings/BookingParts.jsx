@@ -1,4 +1,5 @@
-import { Link, NavLink } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router';
 import '../customer.css';
 import './f7.css';
 
@@ -28,23 +29,23 @@ export const paid = (booking, type) =>
   booking.payments?.some((p) => p.type === type && p.status === 'Đã thanh toán');
 
 export function F7Frame({ title, description, back, children }) {
+  const heading = useRef(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [pathname]);
   return (
     <>
       {back && (
-        <Link className="cu-back" to="/lich-chup">
+        <Link className="cu-back cu-back-always" to="/lich-chup">
           ← Lịch chụp của tôi
         </Link>
       )}
-      <h1>{title}</h1>
+      <h1 ref={heading} tabIndex={-1}>
+        {title}
+      </h1>
       {description && <p className="f7-lead">{description}</p>}
-      <nav className="f7-nav" aria-label="Lịch và nhắc lịch">
-        <NavLink end to="/lich-chup">
-          Lịch chụp của tôi
-        </NavLink>
-        <NavLink to="/thong-bao">Thông báo nhắc lịch</NavLink>
-        <Link to="/chat">Tin nhắn</Link>
-      </nav>
-      {children}
+      <div className="f7-content">{children}</div>
     </>
   );
 }
@@ -174,7 +175,7 @@ export function ReminderList({ reminders, code }) {
               .map((c) => (c === 'email' ? 'E-mail' : c === 'account' ? 'Trong tài khoản' : c))
               .join(', ')}
           </p>
-          <Link className="cu-back" to={`/lich-chup/${r.bookingCode}`}>
+          <Link className="cu-back cu-back-always" to={`/lich-chup/${r.bookingCode}`}>
             Xem booking {r.bookingCode} →
           </Link>
         </li>

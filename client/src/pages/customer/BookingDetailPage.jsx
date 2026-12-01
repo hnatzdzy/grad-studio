@@ -109,7 +109,7 @@ function PaymentHistory({ booking }) {
                       <p className="f7-small">Ghi nhận kết quả {when(p.settledAt)}</p>
                     )}
                     <Link
-                      className="cu-back"
+                      className="cu-back cu-back-always"
                       to={
                         p.status === 'Chờ thanh toán'
                           ? `/thanh-toan-thu/${p.id}`
@@ -183,7 +183,7 @@ export default function BookingDetailPage() {
                       </div>
                     </dl>
                     <Link
-                      className="cu-back"
+                      className="cu-back cu-back-always"
                       to={`/chat?conversationId=${encodeURIComponent(b.conversationId)}`}
                     >
                       Xem lại tư vấn hoặc nhắn studio →
