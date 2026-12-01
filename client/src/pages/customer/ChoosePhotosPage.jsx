@@ -42,15 +42,15 @@ export default function ChoosePhotosPage() {
       images={photos.images}
       onNeedPhoto={photos.need}
       onRetryPhoto={photos.retry}
+      backLink={
+        <Link to={`/lich-chup/${code}`} className="cu-back cu-back-always">
+          ← Xem chi tiết booking
+        </Link>
+      }
       progressLink={
-        <>
-          <Link to={`/nhan-anh/${code}`} className="cu-button cu-button-outline cu-button-block">
-            Xem tiến độ nhận ảnh
-          </Link>
-          <Link to={`/lich-chup/${code}`} className="cu-button cu-button-outline cu-button-block">
-            Xem chi tiết booking
-          </Link>
-        </>
+        <Link to={`/nhan-anh/${code}`} className="cu-button cu-button-outline cu-button-block">
+          Xem tiến độ nhận ảnh
+        </Link>
       }
     />
   );
