@@ -2962,3 +2962,9 @@ Bước 1, chưa sửa code: đọc docs/api/conversations-admin.md, catalogue.m
 
 Sau khi tôi chọn: sửa đúng phạm vi đã chọn, tách commit theo từng phần, chạy npm run check trước mỗi commit. Xong khi, trên bản build với mock mới, Thảo đi trọn từ A1: gửi đề xuất CV và Kỷ yếu không makeup (chỉ mốc chụp), khách đồng ý, tạo booking chỉ có shoot và edit; Premium và CV có chọn Trang điểm vẫn có mốc trang điểm và đủ ba người; GS-1024 không hồi quy (Mai bận 08:00–12:00, gợi ý 13:00–14:00 và 14:00–16:00, 1.800.000đ, cọc 540.000đ); conv-linh-pending vẫn khóa. Kiểm lỗi API, giữ dữ liệu đã nhập, chặn gửi trùng, không cuộn ngang ở 360/768/1280 và chữ 200%. Ghi AI-LOG.md trong mục PA#3 cùng ngày với model thực tế, SHA, phần đã kiểm và phần chưa kiểm. Giữ local; bàn giao diff, SHA, ảnh, dữ liệu thử và cách thử để tôi duyệt.
 ```
+
+Yến's choice after the three options, recorded verbatim before the code change:
+
+```text
+Chọn phương án A
+```
