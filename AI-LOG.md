@@ -2828,6 +2828,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **HTML validation:** Live Nu validation of an earlier rendered snapshot had zero errors on all five pages and two list article-heading warnings; the outer wrapper was subsequently changed to a named group. Final-snapshot validation and its retry returned HTTP 403. Earlier results are preserved as `checks/f7-ui/w3c-before-final.json`, not represented as final validation.
 - **Not checked yet:** Final rendered HTML validation; a human run by Vy/reviewer; the actual browser Accessibility pane, a human screen reader, Firefox/Safari and a complete contrast audit. Figma K7–K10 local source was read, but no live side-by-side prototype comparison was performed. Client `dist/` remains local build output. Push/final-head CI and Hằng's review follow this last task commit; PR #42 records their actual status without rewriting this entry. Do not merge under this task.
 
+### 2026-12-01 — Yến — Merge main into the A1 availability branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md, the end of “A1 with the availability reasons and resources”, commit e4cdfc2.
+- **Changed:** merge commit 1c8ac53 brings `origin/main` 11bb8be (pull request #42, F7 customer booking screens) into `yen/a1-availability`. Conflicts only in AI-LOG.md and brief.md, where both sides had added entries at the same place; the entries of both sides were kept, this branch's first. No line under `client/`, `mock/`, `server/` or `docs/api/` was resolved by hand; `docs/api/`, `server/` and the package files are the same as on `origin/main`, and `mock/` differs only by this branch's own `admin-route.mjs` and `admin-schedule.test.mjs`.
+- **Rejected:** Nothing proposed was turned down.
+- **Checks (assistant):** this file has 153 dated entries after the merge, 145 of the merge base + 7 from this branch + 1 from `main`; `npm run check` passed; `npm test` 161/161; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size). On that build with `vite preview` and a fresh mock on ports of their own, headless Edge at 1280 px, as Thảo: `/admin/hoi-thoai?conversationId=conv-linh-1024` shows the A1 heading and the *Trang điểm*, *Chụp ảnh*, *Chỉnh ảnh* assignment lists, no sideways scroll; in `conv-linh-pending` **Tạo booking** is disabled; no answer of 400 or more.
+- **Not checked yet:** the checks of `checks/a1-availability/` were not run again after the merge; 360 and 768 px, 200 % text and the mock modes; Yến's own check; CI, since nothing is pushed. The comparison pictures in `screenshots/a1-availability/` are still uncommitted, waiting for Yến.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
