@@ -145,10 +145,12 @@
   padding: 0;
   border: 0;
 }
-/* A floated legend leaves the fieldset's border box and can sit above the grid. */
-.a4-fields > legend {
+/* A floated legend is laid out as the first grid row, instead of on the fieldset's border;
+   the grid gap is its only space below. */
+.a3 .a4-fields > legend {
   float: left;
   grid-column: 1 / -1;
+  margin: 0;
 }
 /* Fields on one row keep their inputs level when one hint takes more lines. */
 .a3 .a4-fields .field {
