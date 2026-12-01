@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import AsyncView from '../../components/AsyncView.jsx';
 import Select from '../../components/Select.jsx';
-import { createBooking, getConversation, getResources } from '../../api/studio.js';
-import { useApi } from '../../api/useApi.js';
+import { createBooking, getConversation } from '../../api/studio.js';
+import { lookupFrom, makeName } from './resourceNames.js';
 
 const duties = { makeup: 'Trang điểm', shoot: 'Chụp ảnh', edit: 'Chỉnh ảnh' };
 
@@ -33,9 +33,7 @@ function candidates(staff, offer, duty) {
   );
 }
 
-const noResources = () => Promise.resolve(null);
-
-export default function BookingPanel({ thread, pending, run, apply }) {
+export default function BookingPanel({ thread, pending, run, apply, resources }) {
   // The chosen account (userId) of each duty. Kept through errors and reloads of the list.
   const [ids, setIds] = useState({ makeup: '', shoot: '', edit: '' });
   const [fields, setFields] = useState({});
@@ -48,7 +46,6 @@ export default function BookingPanel({ thread, pending, run, apply }) {
   const keys = Object.keys(duties).filter((k) => k !== 'makeup' || offer?.makeupRequired !== false);
   // People are chosen only for an agreed offer without a booking, so only then are they read.
   const assigning = !thread.bookingCode && offer?.status === 'accepted';
-  const resources = useApi(assigning ? getResources : noResources);
   const list = assigning ? resources.data : null;
   const choices = Object.fromEntries(
     keys.map((k) => [k, list ? candidates(list.staff, offer, k) : []]),
@@ -59,7 +56,7 @@ export default function BookingPanel({ thread, pending, run, apply }) {
   );
   const rooms = [...new Set(offer?.items.flatMap((item) => item.resources) ?? [])]
     .filter((key) => key.startsWith('room:'))
-    .map((key) => list?.rooms.find((room) => room.resource === key)?.name ?? key);
+    .map(makeName(offer?.resourceDetails, lookupFrom(resources)));
   const locked = reason || (assigning ? listReason(resources) : '');
   const controls = !!list?.staff.length;
   // API messages for anything without a control on screen are read out with the form error.

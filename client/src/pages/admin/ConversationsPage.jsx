@@ -2,9 +2,10 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useApi } from '../../api/useApi.js';
-import { getConversation, listConversations, reply } from '../../api/studio.js';
+import { getConversation, getResources, listConversations, reply } from '../../api/studio.js';
 import BookingPanel from './BookingPanel.jsx';
 import Planner, { Milestones } from './Planner.jsx';
+import { lookupFrom, makeName } from './resourceNames.js';
 import './conversations.css';
 
 const initial = (name) => name.trim().split(/\s+/).at(-1)?.[0];
@@ -100,7 +101,7 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
   );
 }
 
-function Chat({ thread, onRefresh, run, pending, apply }) {
+function Chat({ thread, onRefresh, run, pending, apply, lookup }) {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const historyRef = useRef(null);
@@ -188,7 +189,7 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
                     )}
                   </div>
                   {m.items.length > 0 && <strong>{prettyDate(m.items[0].start)}</strong>}
-                  <Milestones items={m.items} />
+                  <Milestones items={m.items} name={makeName(m.resourceDetails, lookup)} />
                 </div>
               ) : (
                 <div className="a1-bubble">{m.text}</div>
@@ -236,7 +237,7 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
   );
 }
 
-function Workspace({ loaded, templates, onChange }) {
+function Workspace({ loaded, templates, resources, onChange }) {
   const [thread, setThread] = useState(loaded);
   const [view, setView] = useState('chat');
   const [pending, setPending] = useState('');
@@ -260,7 +261,8 @@ function Workspace({ loaded, templates, onChange }) {
       setPending('');
     }
   }
-  const actions = { thread, pending, run, apply };
+  const lookup = lookupFrom(resources);
+  const actions = { thread, pending, run, apply, lookup, resources };
   function refresh() {
     run('refresh', async () => apply((await getConversation(thread.conversationId)).conversation));
   }
@@ -313,6 +315,8 @@ function Desk({ data }) {
   const [params, setParams] = useSearchParams();
   const [changes, setChanges] = useState({});
   const [open, setOpen] = useState(false);
+  // Read once for each load of the screen: it names resources and lists the staff to assign.
+  const resources = useApi(getResources);
   const threads = data.conversations.map((t) => changes[t.conversationId] ?? t);
   const [defaultId] = useState(
     () =>
@@ -339,6 +343,7 @@ function Desk({ data }) {
         key={selected}
         id={selected}
         templates={templates}
+        resources={resources}
         onChange={(next) => setChanges((prev) => ({ ...prev, [next.conversationId]: next }))}
       />
     </div>

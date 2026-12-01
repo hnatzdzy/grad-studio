@@ -5,6 +5,7 @@ import { checkAvailability, sendProposal } from '../../api/studio.js';
 import { getCatalogue } from '../../api/catalogue.js';
 import { useApi } from '../../api/useApi.js';
 import { formatDuration } from '../../components/catalogue/format.js';
+import { makeName } from './resourceNames.js';
 
 const MAKEUP = 'Trang điểm';
 const SHOOT = 'Chụp ảnh';
@@ -54,7 +55,7 @@ function startingPoint({ messages, currentProposal: current }) {
   };
 }
 
-export function Milestones({ items }) {
+export function Milestones({ items, name }) {
   return (
     <ul className="a1-times">
       {items.map((item, n) => (
@@ -82,7 +83,7 @@ export function Milestones({ items }) {
           </span>
           <div>
             <strong>{item.label}</strong>
-            <small>{item.resources.join(', ')}</small>
+            <small>{item.resources.map(name).join(', ')}</small>
           </div>
         </li>
       ))}
@@ -90,7 +91,7 @@ export function Milestones({ items }) {
   );
 }
 
-function ResourceTimeline({ items, clashes = [], customerName }) {
+function ResourceTimeline({ items, clashes = [], customerName, name }) {
   const intervals = items.flatMap((item) =>
     item.resources.map((resource) => ({ resource, start: item.start, end: item.end })),
   );
@@ -131,7 +132,7 @@ function ResourceTimeline({ items, clashes = [], customerName }) {
       {[...new Set(intervals.map((i) => i.resource))].map((resource) => (
         <div className="a1-lane" key={resource}>
           <span>
-            {resource}
+            {name(resource)}
             <small>
               {resource.startsWith('room:')
                 ? 'Phòng chụp'
@@ -237,7 +238,7 @@ function Heading({ thread, at }) {
   );
 }
 
-function ProposalForm({ thread, packages, offers, pending, run, apply }) {
+function ProposalForm({ thread, packages, offers, pending, run, apply, lookup }) {
   const [from] = useState(() => startingPoint(thread));
   const current = thread.currentProposal;
   const [packageId, setPackageId] = useState(() =>
@@ -273,6 +274,12 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
   // This thread's offer first, then offers of the same package, then the others.
   const rank = (offer) => (offer === current ? 0 : offer.packageId === packageId ? 1 : 2);
   const known = [...(current ? [current] : []), ...offers].sort((a, b) => rank(a) - rank(b));
+  const nameIn = makeName(
+    known.flatMap((offer) => offer.resourceDetails ?? []),
+    lookup,
+  );
+  // The pickers and the suggestion read the names of GET /api/availability/resources.
+  const nameList = makeName(null, lookup);
   const shoots = borrow(
     known,
     (_, item) => hasRoom(item),
@@ -416,6 +423,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
         items={shown}
         clashes={checked?.clashes}
         customerName={thread.customerName}
+        name={nameIn}
       />
       {current?.status === 'accepted' && (
         <div className="a1-agreed">
@@ -499,7 +507,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
               >
                 {artists.map((o) => (
                   <option key={o.value} value={o.value}>
-                    {o.resources.join(', ') + ', ' + formatDuration(o.minutes)}
+                    {o.resources.map(nameList).join(', ') + ', ' + formatDuration(o.minutes)}
                   </option>
                 ))}
               </Select>
@@ -515,7 +523,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
               >
                 {shoots.map((o) => (
                   <option key={o.value} value={o.value}>
-                    {o.value}
+                    {o.resources.map(nameList).join(', ')}
                   </option>
                 ))}
               </Select>
@@ -593,7 +601,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply }) {
               <section className="a1-suggestion">
                 <h3>{checked.available ? 'Lịch có thể gửi' : 'Gợi ý giờ trống'}</h3>
                 {checked.suggestion?.note && <p>{checked.suggestion.note}</p>}
-                <Milestones items={checked.items} />
+                <Milestones items={checked.items} name={nameList} />
                 <button type="button" className="button" disabled={!!pending} onClick={send}>
                   {pending === 'proposal' ? 'Đang gửi…' : 'Gửi đề xuất vào chat'}
                 </button>
@@ -639,6 +647,7 @@ function Composer({ thread, ...props }) {
 }
 
 export default function Planner({ thread, templates, ...actions }) {
+  const name = makeName(thread.currentProposal?.resourceDetails, actions.lookup);
   const current = thread.currentProposal;
   const composing = !thread.bookingCode && thread.status !== 'Hoàn thành';
   return (
@@ -648,7 +657,7 @@ export default function Planner({ thread, templates, ...actions }) {
       ) : (
         <>
           <Heading thread={thread} at={current?.items[0]?.start} />
-          {thread.bookingCode && current && <Milestones items={current.items} />}
+          {thread.bookingCode && current && <Milestones items={current.items} name={name} />}
         </>
       )}
     </section>
