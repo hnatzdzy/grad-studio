@@ -215,7 +215,7 @@ Content-Type: application/json
     "start": "2026-10-26T14:00:00+07:00",
     "end": "2026-10-26T16:00:00+07:00"
   }
-] }, "messages": […], … } }
+], "resourceDetails": [{ "id": "staff:mai", "name": "Mai" }, { "id": "staff:tuan", "name": "Tuấn" }, { "id": "room:phong-b", "name": "Phòng B" }] }, "messages": […], … } }
 ```
 
 A clash at creation can leave an accepted offer without a booking. On the separate `conv-offer-accepted` fixture, the following attempts first keep the old agreement and then replace it with a pending offer:
