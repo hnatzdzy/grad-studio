@@ -3587,3 +3587,10 @@ Review the actual final PR SHA, inspect the customer chat/request/proposal flows
 > mà lỗi nặng k thì mình sửa giúp r merge cũng đv
 
 Vy authorized repairing the small defect and merging after checks. A local duplicate repair was prepared on vy/pr35-reviewer-repair-local, but the push was rejected because Hằng had already pushed her own correction. Do not push or merge that duplicate. Recheck Hằng's actual fd50a0a head (CSS cc53358), update the review and merge commit only after final-head CI passes. Keep these review records local as previously requested; no pushed history rewrite or edit to Hằng's correction.
+### 2026-11-29 — Vy — Review Hằng's F9 client PR 36
+
+Member: Nguyễn Nhật Vy. Tool: Codex (GPT-6; exact runtime model variant unavailable).
+
+> review #36 giúp hằng nhé
+
+Review the latest exact PR SHA against gallery.md and the author's review request: authorization, private preview bytes and lifetime, selection/save/reload and failed-save drafts, paid selection locks, receive transitions, stale answers across bookings and sign-ins, responsive layout and adaptive action bar. Run relevant gates and independent browser checks. Report findings directly to Hằng in the PR. This request authorizes review, not product edits or merge. Keep review records local; preserve the original dirty working tree and other tasks.
