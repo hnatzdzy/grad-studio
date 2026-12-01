@@ -1,0 +1,2138 @@
+{
+  "passed": 103,
+  "total": 103,
+  "failed": [],
+  "results": [
+    {
+      "name": "Admin creates real GS1024",
+      "ok": true
+    },
+    {
+      "name": "real deposit confirms GS1024",
+      "ok": true
+    },
+    {
+      "name": "new CV booking request",
+      "ok": true
+    },
+    {
+      "name": "CV proposal has no makeup",
+      "ok": true,
+      "detail": {
+        "conversation": {
+          "conversationId": "conv-linh-pending",
+          "customerId": "u-linh",
+          "customerName": "Nguyễn Thùy Linh",
+          "status": "Đang tư vấn",
+          "bookingCode": null,
+          "currentProposal": {
+            "proposalId": "prop-30406f71-fb20-456c-95c8-a86650563edf",
+            "status": "pending",
+            "packageId": "pkg-chan-dung-cv",
+            "package": "Gói Chân dung CV",
+            "price": 690000,
+            "editedPhotos": 10,
+            "makeupRequired": false,
+            "extras": [],
+            "items": [
+              {
+                "label": "Chụp ảnh",
+                "resources": ["staff:tuan", "room:phong-b"],
+                "start": "2026-10-24T09:00:00+07:00",
+                "end": "2026-10-24T10:00:00+07:00"
+              }
+            ]
+          },
+          "messages": [
+            {
+              "messageId": "msg-linh-pending-1",
+              "senderId": "u-linh",
+              "sentAt": "2026-10-18T09:00:00+07:00",
+              "kind": "bookingRequest",
+              "text": "Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 24/10.",
+              "request": {
+                "shootType": "Tốt nghiệp cá nhân",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": ["Trang điểm"],
+                "package": "Gói Tốt nghiệp Premium",
+                "packageId": "pkg-tot-nghiep-premium"
+              }
+            },
+            {
+              "messageId": "msg-linh-pending-2",
+              "senderId": "u-thao",
+              "sentAt": "2026-10-18T09:01:00+07:00",
+              "kind": "proposal",
+              "text": "Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B.",
+              "proposalId": "prop-linh-pending",
+              "package": "Gói Tốt nghiệp Premium",
+              "packageId": "pkg-tot-nghiep-premium",
+              "price": 1800000,
+              "editedPhotos": 30,
+              "extras": ["Trang điểm"],
+              "items": [
+                {
+                  "label": "Trang điểm",
+                  "resources": ["staff:mai"],
+                  "start": "2026-10-24T13:00:00+07:00",
+                  "end": "2026-10-24T14:00:00+07:00"
+                },
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T14:00:00+07:00",
+                  "end": "2026-10-24T16:00:00+07:00"
+                }
+              ],
+              "makeupRequired": true
+            },
+            {
+              "messageId": "msg-59ed192e-e381-4371-941f-c96d0521c7b9",
+              "senderId": "u-linh",
+              "sentAt": "2026-12-02T00:31:49+07:00",
+              "kind": "bookingRequest",
+              "text": "Kiểm booking không trang điểm.",
+              "request": {
+                "packageId": "pkg-chan-dung-cv",
+                "package": "Gói Chân dung CV",
+                "shootType": "Chân dung CV",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": []
+              }
+            },
+            {
+              "messageId": "msg-c2789bd3-b5f3-4491-9d69-73553a5c6ab2",
+              "senderId": "u-thao",
+              "sentAt": "2026-12-02T00:31:49+07:00",
+              "kind": "proposal",
+              "proposalId": "prop-30406f71-fb20-456c-95c8-a86650563edf",
+              "packageId": "pkg-chan-dung-cv",
+              "package": "Gói Chân dung CV",
+              "editedPhotos": 10,
+              "makeupRequired": false,
+              "price": 690000,
+              "extras": [],
+              "items": [
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T09:00:00+07:00",
+                  "end": "2026-10-24T10:00:00+07:00"
+                }
+              ],
+              "text": "Studio đề xuất Gói Chân dung CV ngày 24/10/2026, bắt đầu lúc 09:00."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "CV booking snapshot false",
+      "ok": true
+    },
+    {
+      "name": "Mai sees no fake makeup for CV",
+      "ok": true
+    },
+    {
+      "name": "Tuấn has exactly CV shoot/edit",
+      "ok": true
+    },
+    {
+      "name": "empty selection has useful state",
+      "ok": true
+    },
+    {
+      "name": "unpaid editing disabled",
+      "ok": true
+    },
+    {
+      "name": "customer saves actual selection",
+      "ok": true
+    },
+    {
+      "name": "remaining payment created",
+      "ok": true
+    },
+    {
+      "name": "N1 actual link opens editing workspace",
+      "ok": true
+    },
+    {
+      "name": "all three photos shown",
+      "ok": true
+    },
+    {
+      "name": "API snapshot quota shown",
+      "ok": true
+    },
+    {
+      "name": "per-photo change stored",
+      "ok": true
+    },
+    {
+      "name": "filter uses actual stored state",
+      "ok": true
+    },
+    {
+      "name": "note browser validation",
+      "ok": true
+    },
+    {
+      "name": "invalid note sends nothing",
+      "ok": true
+    },
+    {
+      "name": "note persisted",
+      "ok": true
+    },
+    {
+      "name": "internal note not exposed through customer gallery",
+      "ok": true
+    },
+    {
+      "name": "filter survives successful canonical answer",
+      "ok": true
+    },
+    {
+      "name": "deadline stored",
+      "ok": true
+    },
+    {
+      "name": "overdue warns without lock",
+      "ok": true
+    },
+    {
+      "name": "optional deadline clears",
+      "ok": true
+    },
+    {
+      "name": "batch selection shows three",
+      "ok": true
+    },
+    {
+      "name": "batch sends once",
+      "ok": true
+    },
+    {
+      "name": "batch completion canonical",
+      "ok": true
+    },
+    {
+      "name": "batch does not report automatically",
+      "ok": true
+    },
+    {
+      "name": "selection cleared after update",
+      "ok": true
+    },
+    {
+      "name": "report sends once",
+      "ok": true
+    },
+    {
+      "name": "actual report stored",
+      "ok": true
+    },
+    {
+      "name": "report does not prematurely lock photos",
+      "ok": true
+    },
+    {
+      "name": "one actual Admin notice",
+      "ok": true
+    },
+    {
+      "name": "reopening removes completion notice",
+      "ok": true
+    },
+    {
+      "name": "reopening job status is actual",
+      "ok": true
+    },
+    {
+      "name": "conflict retains draft text",
+      "ok": true
+    },
+    {
+      "name": "explicit refresh reads current note",
+      "ok": true
+    },
+    {
+      "name": "conflict cancel restores note opener",
+      "ok": true
+    },
+    {
+      "name": "resolved conflict saves once",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 360/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "Tất cả (3)",
+            "h": 44
+          },
+          {
+            "text": "Chưa chỉnh (1)",
+            "h": 44
+          },
+          {
+            "text": "Đang chỉnh (0)",
+            "h": 44
+          },
+          {
+            "text": "Đã xong (2)",
+            "h": 44
+          },
+          {
+            "text": "Chọn 1 ảnh chưa xong",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Sửa ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Chưa chỉnh",
+            "h": 66
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Đã xong",
+            "h": 66
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Đã xong",
+            "h": 66
+          },
+          {
+            "text": "Đặt hạn hoàn thiện",
+            "h": 44
+          },
+          {
+            "text": "Báo Admin đã chỉnh xong",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "detailed editor 360/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "detailed editor 360/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 44
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 44
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 44
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 66
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 66
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 66
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 44
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "detailed editor 360/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "detailed editor 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "note modal fits 360/16",
+      "ok": true,
+      "detail": {
+        "left": 12,
+        "right": 333,
+        "client": 345,
+        "scroll": 319,
+        "width": 319
+      }
+    },
+    {
+      "name": "detailed editor 768/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "Tất cả (3)",
+            "h": 44
+          },
+          {
+            "text": "Chưa chỉnh (1)",
+            "h": 44
+          },
+          {
+            "text": "Đang chỉnh (0)",
+            "h": 44
+          },
+          {
+            "text": "Đã xong (2)",
+            "h": 44
+          },
+          {
+            "text": "Chọn 1 ảnh chưa xong",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Sửa ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Chưa chỉnh",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Đã xong",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Đã xong",
+            "h": 44
+          },
+          {
+            "text": "Đặt hạn hoàn thiện",
+            "h": 44
+          },
+          {
+            "text": "Báo Admin đã chỉnh xong",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "detailed editor 768/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "detailed editor 768/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 44
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 44
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 44
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 44
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "detailed editor 768/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "detailed editor 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 768/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "note modal fits 768/16",
+      "ok": true,
+      "detail": {
+        "left": 152.5,
+        "right": 600.5,
+        "client": 753,
+        "scroll": 446,
+        "width": 446
+      }
+    },
+    {
+      "name": "detailed editor 1280/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "Tất cả (3)",
+            "h": 44
+          },
+          {
+            "text": "Chưa chỉnh (1)",
+            "h": 44
+          },
+          {
+            "text": "Đang chỉnh (0)",
+            "h": 44
+          },
+          {
+            "text": "Đã xong (2)",
+            "h": 44
+          },
+          {
+            "text": "Chọn 1 ảnh chưa xong",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Sửa ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Chưa chỉnh",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Đã xong",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 44
+          },
+          {
+            "text": "Đã xong",
+            "h": 44
+          },
+          {
+            "text": "Đặt hạn hoàn thiện",
+            "h": 44
+          },
+          {
+            "text": "Báo Admin đã chỉnh xong",
+            "h": 66
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "detailed editor 1280/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "detailed editor 1280/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 44
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 44
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 44
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 44
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 66
+        }
+      ]
+    },
+    {
+      "name": "detailed editor 1280/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "detailed editor 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "note modal fits 1280/16",
+      "ok": true,
+      "detail": {
+        "left": 408.5,
+        "right": 856.5,
+        "client": 1265,
+        "scroll": 446,
+        "width": 446
+      }
+    },
+    {
+      "name": "loading 16",
+      "ok": true
+    },
+    {
+      "name": "Retry works 16",
+      "ok": true
+    },
+    {
+      "name": "empty state 16",
+      "ok": true
+    },
+    {
+      "name": "empty cannot mutate 16",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 360/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "Tất cả (3)",
+            "h": 88
+          },
+          {
+            "text": "Chưa chỉnh (1)",
+            "h": 130
+          },
+          {
+            "text": "Đang chỉnh (0)",
+            "h": 130
+          },
+          {
+            "text": "Đã xong (2)",
+            "h": 88
+          },
+          {
+            "text": "Chọn 1 ảnh chưa xong",
+            "h": 226
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 144
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Sửa ghi chú",
+            "h": 96
+          },
+          {
+            "text": "Chưa chỉnh",
+            "h": 466
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 144
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 96
+          },
+          {
+            "text": "Đã xong",
+            "h": 322
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 96
+          },
+          {
+            "text": "Đã xong",
+            "h": 322
+          },
+          {
+            "text": "Đặt hạn hoàn thiện",
+            "h": 96
+          },
+          {
+            "text": "Báo Admin đã chỉnh xong",
+            "h": 274
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "detailed editor 360/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "detailed editor 360/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 130
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 130
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 88
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 226
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 144
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 96
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 466
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 144
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 96
+        },
+        {
+          "text": "Đã xong",
+          "h": 322
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 96
+        },
+        {
+          "text": "Đã xong",
+          "h": 322
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 96
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 274
+        }
+      ]
+    },
+    {
+      "name": "detailed editor 360/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "detailed editor 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "note modal fits 360/32",
+      "ok": true,
+      "detail": {
+        "left": 24,
+        "right": 321,
+        "client": 345,
+        "scroll": 280,
+        "width": 280
+      }
+    },
+    {
+      "name": "detailed editor 768/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "Tất cả (3)",
+            "h": 88
+          },
+          {
+            "text": "Chưa chỉnh (1)",
+            "h": 88
+          },
+          {
+            "text": "Đang chỉnh (0)",
+            "h": 88
+          },
+          {
+            "text": "Đã xong (2)",
+            "h": 88
+          },
+          {
+            "text": "Chọn 1 ảnh chưa xong",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Sửa ghi chú",
+            "h": 88
+          },
+          {
+            "text": "Chưa chỉnh",
+            "h": 130
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 88
+          },
+          {
+            "text": "Đã xong",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 88
+          },
+          {
+            "text": "Đã xong",
+            "h": 88
+          },
+          {
+            "text": "Đặt hạn hoàn thiện",
+            "h": 88
+          },
+          {
+            "text": "Báo Admin đã chỉnh xong",
+            "h": 88
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "detailed editor 768/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "detailed editor 768/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 88
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 88
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 88
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 130
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 88
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 88
+        }
+      ]
+    },
+    {
+      "name": "detailed editor 768/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "detailed editor 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "note modal fits 768/32",
+      "ok": true,
+      "detail": {
+        "left": 24,
+        "right": 729,
+        "client": 753,
+        "scroll": 703,
+        "width": 703
+      }
+    },
+    {
+      "name": "detailed editor 1280/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "Tất cả (3)",
+            "h": 88
+          },
+          {
+            "text": "Chưa chỉnh (1)",
+            "h": 88
+          },
+          {
+            "text": "Đang chỉnh (0)",
+            "h": 88
+          },
+          {
+            "text": "Đã xong (2)",
+            "h": 88
+          },
+          {
+            "text": "Chọn 1 ảnh chưa xong",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Sửa ghi chú",
+            "h": 88
+          },
+          {
+            "text": "Chưa chỉnh",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 88
+          },
+          {
+            "text": "Đã xong",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Thêm ghi chú",
+            "h": 88
+          },
+          {
+            "text": "Đã xong",
+            "h": 88
+          },
+          {
+            "text": "Đặt hạn hoàn thiện",
+            "h": 88
+          },
+          {
+            "text": "Báo Admin đã chỉnh xong",
+            "h": 88
+          }
+        ],
+        "levels": [1, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "detailed editor 1280/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "detailed editor 1280/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 88
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 88
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 88
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 88
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 88
+        }
+      ]
+    },
+    {
+      "name": "detailed editor 1280/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2]
+    },
+    {
+      "name": "detailed editor 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detailed editor 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "note modal fits 1280/32",
+      "ok": true,
+      "detail": {
+        "left": 184.5,
+        "right": 1080.5,
+        "client": 1265,
+        "scroll": 894,
+        "width": 894
+      }
+    },
+    {
+      "name": "loading 32",
+      "ok": true
+    },
+    {
+      "name": "Retry works 32",
+      "ok": true
+    },
+    {
+      "name": "empty state 32",
+      "ok": true
+    },
+    {
+      "name": "empty cannot mutate 32",
+      "ok": true
+    },
+    {
+      "name": "Admin bell actually shows completion",
+      "ok": true
+    },
+    {
+      "name": "stale open page refreshes final-link lock",
+      "ok": true
+    },
+    {
+      "name": "wrong role sends no staff read linh",
+      "ok": true
+    },
+    {
+      "name": "wrong role sends no staff read thao",
+      "ok": true
+    },
+    {
+      "name": "wrong role sends no staff read superadmin",
+      "ok": true
+    },
+    {
+      "name": "foreign assignment rejected",
+      "ok": true
+    },
+    {
+      "name": "ordinary shoot detail retained",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measurements": [
+    {
+      "label": "detailed editor 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 44
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 44
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 44
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 66
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 66
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 66
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 44
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "detailed editor 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 44
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 44
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 44
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 44
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "detailed editor 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 44
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 44
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 44
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 44
+        },
+        {
+          "text": "Đã xong",
+          "h": 44
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 44
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 66
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "detailed editor 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 130
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 130
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 88
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 226
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 144
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 96
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 466
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 144
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 96
+        },
+        {
+          "text": "Đã xong",
+          "h": 322
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 96
+        },
+        {
+          "text": "Đã xong",
+          "h": 322
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 96
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 274
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "detailed editor 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 88
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 88
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 88
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 130
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 88
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "detailed editor 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Tất cả (3)",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh (1)",
+          "h": 88
+        },
+        {
+          "text": "Đang chỉnh (0)",
+          "h": 88
+        },
+        {
+          "text": "Đã xong (2)",
+          "h": 88
+        },
+        {
+          "text": "Chọn 1 ảnh chưa xong",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Sửa ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Chưa chỉnh",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Thêm ghi chú",
+          "h": 88
+        },
+        {
+          "text": "Đã xong",
+          "h": 88
+        },
+        {
+          "text": "Đặt hạn hoàn thiện",
+          "h": 88
+        },
+        {
+          "text": "Báo Admin đã chỉnh xong",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2],
+      "labels": true,
+      "alt": true
+    }
+  ],
+  "errors": []
+}

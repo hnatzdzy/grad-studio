@@ -1,0 +1,56 @@
+{
+  "exitCode": 0,
+  "version": "26.11.28 (a0cdb41)",
+  "checkerSha256": "b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4",
+  "documents": [
+    {
+      "name": "editing-1280-16.html",
+      "sha256": "c129dc754705af530dc413790daf213fe332079b5d7e3e01ac315d3bc046185f"
+    },
+    {
+      "name": "editing-1280-32.html",
+      "sha256": "390a9f0e330e09964ff7a9ed32182d40f555fed12d3c10df6df2252b5d5bffb9"
+    },
+    {
+      "name": "editing-360-16.html",
+      "sha256": "0c960e5a02cabef57a253924f277eb5fe4551ce688b10a48361820f13b96a4f4"
+    },
+    {
+      "name": "editing-360-32.html",
+      "sha256": "707265eb38ed16216d7d17cf33b31f74d0b82d32a1657e80301153f22388537c"
+    },
+    {
+      "name": "editing-768-16.html",
+      "sha256": "4f382c8a52296b30d133c1aa7361695da54560d98caa02bec89a8f71ac8033ce"
+    },
+    {
+      "name": "editing-768-32.html",
+      "sha256": "e8b1f20831acfdeda5fc4c1a02e395b34290f15fd0f7bdf662c1d55ddb2c7199"
+    },
+    {
+      "name": "note-1280-16.html",
+      "sha256": "0ffacb74ee920ab051f753624cb7585cc1432b4b2f5df0c90d6ec89428040055"
+    },
+    {
+      "name": "note-1280-32.html",
+      "sha256": "7bbbb8dbfe4ff9c54262eaf941ebd32da99d61e08e0e7a7bd10d40eb0ec930e5"
+    },
+    {
+      "name": "note-360-16.html",
+      "sha256": "3645c213a2dfb4bbd9b809c64808d3d88f9f26edea2558231cb8c300eb0a7a7b"
+    },
+    {
+      "name": "note-360-32.html",
+      "sha256": "1af5b4ae0027a788a73a8d365ab58d35a4ac5683382df51f2d991c2f93bdc450"
+    },
+    {
+      "name": "note-768-16.html",
+      "sha256": "1feaa06f44c5b427dc8768a5b859696bc59185b5f1b049f9b49d0e4187db80cd"
+    },
+    {
+      "name": "note-768-32.html",
+      "sha256": "3dfe15dd4dac76df0ba203deec970be79b23ac33593c0194778fe5bc949d6ef9"
+    }
+  ],
+  "messages": []
+}
