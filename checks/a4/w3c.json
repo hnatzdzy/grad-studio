@@ -1,0 +1,233 @@
+{
+  "validator": "Nu Html Checker, local jar",
+  "version": "26.11.26 (faec138)",
+  "pages": [
+    {
+      "page": "actions-1280",
+      "sha256": "2f38490bba4a050dc43226fb773bc25d661206d2a325618851f3543d8d494b8d",
+      "messages": []
+    },
+    {
+      "page": "actions-360",
+      "sha256": "2f38490bba4a050dc43226fb773bc25d661206d2a325618851f3543d8d494b8d",
+      "sameDocumentAs": "actions-1280",
+      "messages": []
+    },
+    {
+      "page": "actions-768",
+      "sha256": "2f38490bba4a050dc43226fb773bc25d661206d2a325618851f3543d8d494b8d",
+      "sameDocumentAs": "actions-1280",
+      "messages": []
+    },
+    {
+      "page": "cancel-1280",
+      "sha256": "c166704e0531a203a3673a2ab3e1ab66772dc59602d4df65c05853da66dad583",
+      "messages": []
+    },
+    {
+      "page": "cancel-360",
+      "sha256": "c166704e0531a203a3673a2ab3e1ab66772dc59602d4df65c05853da66dad583",
+      "sameDocumentAs": "cancel-1280",
+      "messages": []
+    },
+    {
+      "page": "cancel-768",
+      "sha256": "c166704e0531a203a3673a2ab3e1ab66772dc59602d4df65c05853da66dad583",
+      "sameDocumentAs": "cancel-1280",
+      "messages": []
+    },
+    {
+      "page": "cancel-error-1280",
+      "sha256": "23c6345279910141a0394d28e8a6a4ac52ed1b6fcc3ec0df67785ce640a43898",
+      "messages": []
+    },
+    {
+      "page": "cancel-error-360",
+      "sha256": "23c6345279910141a0394d28e8a6a4ac52ed1b6fcc3ec0df67785ce640a43898",
+      "sameDocumentAs": "cancel-error-1280",
+      "messages": []
+    },
+    {
+      "page": "cancel-error-768",
+      "sha256": "23c6345279910141a0394d28e8a6a4ac52ed1b6fcc3ec0df67785ce640a43898",
+      "sameDocumentAs": "cancel-error-1280",
+      "messages": []
+    },
+    {
+      "page": "cancelled-1280",
+      "sha256": "93dea7d043fd8ada302cbe6146134e7650fae6d2eafd21681f852d84dbf0969b",
+      "messages": []
+    },
+    {
+      "page": "cancelled-360",
+      "sha256": "93dea7d043fd8ada302cbe6146134e7650fae6d2eafd21681f852d84dbf0969b",
+      "sameDocumentAs": "cancelled-1280",
+      "messages": []
+    },
+    {
+      "page": "cancelled-768",
+      "sha256": "93dea7d043fd8ada302cbe6146134e7650fae6d2eafd21681f852d84dbf0969b",
+      "sameDocumentAs": "cancelled-1280",
+      "messages": []
+    },
+    {
+      "page": "locked-1280",
+      "sha256": "274ec92c4c6de15e02715cd1b09bace6e10eda70b9d6783ec3e5aa65d8b696e1",
+      "messages": []
+    },
+    {
+      "page": "locked-360",
+      "sha256": "471da880c6b69d374a524fd9ad0db38ba0cabb6f55da7e383f453d0c4dca579f",
+      "messages": []
+    },
+    {
+      "page": "locked-768",
+      "sha256": "274ec92c4c6de15e02715cd1b09bace6e10eda70b9d6783ec3e5aa65d8b696e1",
+      "sameDocumentAs": "locked-1280",
+      "messages": []
+    },
+    {
+      "page": "menu-360",
+      "sha256": "432dfaceecb632f1339a90a2602187e853760df751fedd7e56842b6cdf8867f0",
+      "messages": []
+    },
+    {
+      "page": "mode-empty-360",
+      "sha256": "543e606601e1bca1209449dec07700ab586c2fa917b884f747d6c9c87bce95a0",
+      "messages": []
+    },
+    {
+      "page": "mode-empty-cancel-360",
+      "sha256": "e7b52ad126f28e53abf06915f387acc842c77fd84008d9836ec30d4c7a802ac1",
+      "messages": []
+    },
+    {
+      "page": "mode-error-360",
+      "sha256": "aaf254f6a37a1a308f0539850734ff0a3312811a8d7b509867bc555de846b873",
+      "messages": []
+    },
+    {
+      "page": "mode-slow-360",
+      "sha256": "422cefd6b6d3edd4c41ccffb322d7350ad73d7eb37d4a2a1b0a1113a72653134",
+      "messages": []
+    },
+    {
+      "page": "pending-refused-1280",
+      "sha256": "552941781c63f060e5c812efa1e0318e27b22d1d43cd03ab29279a29a1a7844a",
+      "messages": []
+    },
+    {
+      "page": "pending-refused-360",
+      "sha256": "9779c71923816df364ac608e061a80c227a640c2a8844dac416b752a00664aef",
+      "messages": []
+    },
+    {
+      "page": "pending-refused-768",
+      "sha256": "552941781c63f060e5c812efa1e0318e27b22d1d43cd03ab29279a29a1a7844a",
+      "sameDocumentAs": "pending-refused-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-1280",
+      "sha256": "4a5de0b165ead5d24ab977263a363d4fd6f85ee532ea5e96e9d85dbfd1e14547",
+      "messages": []
+    },
+    {
+      "page": "reschedule-360",
+      "sha256": "4a5de0b165ead5d24ab977263a363d4fd6f85ee532ea5e96e9d85dbfd1e14547",
+      "sameDocumentAs": "reschedule-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-768",
+      "sha256": "4a5de0b165ead5d24ab977263a363d4fd6f85ee532ea5e96e9d85dbfd1e14547",
+      "sameDocumentAs": "reschedule-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-clash-1280",
+      "sha256": "db63853fa9dd5fb5ecb4f63e8c2c229c788bfaf6a5a198e576874020a4d2fbf0",
+      "messages": []
+    },
+    {
+      "page": "reschedule-clash-360",
+      "sha256": "db63853fa9dd5fb5ecb4f63e8c2c229c788bfaf6a5a198e576874020a4d2fbf0",
+      "sameDocumentAs": "reschedule-clash-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-clash-768",
+      "sha256": "db63853fa9dd5fb5ecb4f63e8c2c229c788bfaf6a5a198e576874020a4d2fbf0",
+      "sameDocumentAs": "reschedule-clash-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-field-1280",
+      "sha256": "10c2d72b7626699eb18b278f476c054991d73be7a1c9dd35afdd77100aa1d321",
+      "messages": []
+    },
+    {
+      "page": "reschedule-field-360",
+      "sha256": "10c2d72b7626699eb18b278f476c054991d73be7a1c9dd35afdd77100aa1d321",
+      "sameDocumentAs": "reschedule-field-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-field-768",
+      "sha256": "10c2d72b7626699eb18b278f476c054991d73be7a1c9dd35afdd77100aa1d321",
+      "sameDocumentAs": "reschedule-field-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-saving-1280",
+      "sha256": "8c12b7ad395eb901c861496c40e8f4c9d8beb46c2aab8603f10789b6af8e0c70",
+      "messages": []
+    },
+    {
+      "page": "reschedule-saving-360",
+      "sha256": "8c12b7ad395eb901c861496c40e8f4c9d8beb46c2aab8603f10789b6af8e0c70",
+      "sameDocumentAs": "reschedule-saving-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-saving-768",
+      "sha256": "8c12b7ad395eb901c861496c40e8f4c9d8beb46c2aab8603f10789b6af8e0c70",
+      "sameDocumentAs": "reschedule-saving-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-suggestion-1280",
+      "sha256": "90eaac8268e175337337d9c95d8b23c9a04a2e0aebe55bea0300a3593d5f529e",
+      "messages": []
+    },
+    {
+      "page": "reschedule-suggestion-360",
+      "sha256": "90eaac8268e175337337d9c95d8b23c9a04a2e0aebe55bea0300a3593d5f529e",
+      "sameDocumentAs": "reschedule-suggestion-1280",
+      "messages": []
+    },
+    {
+      "page": "reschedule-suggestion-768",
+      "sha256": "90eaac8268e175337337d9c95d8b23c9a04a2e0aebe55bea0300a3593d5f529e",
+      "sameDocumentAs": "reschedule-suggestion-1280",
+      "messages": []
+    },
+    {
+      "page": "rescheduled-1280",
+      "sha256": "542997985971ba6a149869fc5e3adb7849f33f353cae5daeb201be2b3f037249",
+      "messages": []
+    },
+    {
+      "page": "rescheduled-360",
+      "sha256": "542997985971ba6a149869fc5e3adb7849f33f353cae5daeb201be2b3f037249",
+      "sameDocumentAs": "rescheduled-1280",
+      "messages": []
+    },
+    {
+      "page": "rescheduled-768",
+      "sha256": "542997985971ba6a149869fc5e3adb7849f33f353cae5daeb201be2b3f037249",
+      "sameDocumentAs": "rescheduled-1280",
+      "messages": []
+    }
+  ]
+}

@@ -1,0 +1,2246 @@
+{
+  "actions-360": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "button",
+      "name": "Thao tác khác",
+      "invalid": "false",
+      "expanded": false
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Chưa gắn được link: Booking chưa ở trạng thái Đã đặt lịch. Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "description": "Chưa gắn được link: Booking chưa ở trạng thái Đã đặt lịch. Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "menu-360": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "button",
+      "name": "Thao tác khác",
+      "invalid": "false",
+      "expanded": true
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Chưa gắn được link: Booking chưa ở trạng thái Đã đặt lịch. Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "description": "Chưa gắn được link: Booking chưa ở trạng thái Đã đặt lịch. Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "reschedule-360": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Sáu, 23/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Giờ mới 13:00–14:00, thời lượng 1 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Sáu, 23/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 13:00–14:00, thời lượng 1 giờ"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-field-360": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Sáu, 23/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Chọn giờ bắt đầu trang điểm.",
+      "invalid": "true"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Sáu, 23/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Chọn giờ bắt đầu trang điểm."
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-clash-360": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Bảy, 24/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên.",
+      "invalid": "true"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 10:00–12:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Bảy, 24/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên."
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 10:00–12:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-suggestion-360": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Bảy, 24/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 08:00–09:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên.",
+      "invalid": "true"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 09:00–11:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "GỢI Ý GIỜ TRỐNG",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Điền giờ gợi ý",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Bảy, 24/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 08:00–09:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên."
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 09:00–11:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-saving-360": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Đang đổi lịch…",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Bảy, 24/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Giờ mới 13:00–14:00, thời lượng 1 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ",
+      "invalid": "false"
+    }
+  ],
+  "rescheduled-360": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "button",
+      "name": "Thao tác khác",
+      "invalid": "false",
+      "expanded": false
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "cancel-360": [
+    {
+      "role": "dialog",
+      "name": "Hủy lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Hủy lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI HỦY",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH SẼ HỦY",
+      "level": 3
+    }
+  ],
+  "cancel-error-360": [
+    {
+      "role": "dialog",
+      "name": "Hủy lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Hủy lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI HỦY",
+      "level": 3
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH SẼ HỦY",
+      "level": 3
+    }
+  ],
+  "cancelled-360": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Chưa gắn được link: Booking đã hủy.",
+      "disabled": true,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "description": "Chưa gắn được link: Booking đã hủy.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "locked-360": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "button",
+      "name": "Thao tác khác",
+      "invalid": "false",
+      "expanded": true
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đổi lịch",
+      "description": "Việc chụp ảnh đã hoàn thành nên không đổi lịch được.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Dán địa chỉ bắt đầu bằng https://",
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "pending-refused-360": [
+    {
+      "role": "dialog",
+      "name": "Hủy lịch GS-1021",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Hủy lịch GS-1021",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI HỦY",
+      "level": 3
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH SẼ HỦY",
+      "level": 3
+    }
+  ],
+  "actions-1280": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "button",
+      "name": "Đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Chưa gắn được link: Booking chưa ở trạng thái Đã đặt lịch. Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "description": "Chưa gắn được link: Booking chưa ở trạng thái Đã đặt lịch. Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "reschedule-1280": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Sáu, 23/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Giờ mới 13:00–14:00, thời lượng 1 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Sáu, 23/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 13:00–14:00, thời lượng 1 giờ"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-field-1280": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Sáu, 23/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Chọn giờ bắt đầu trang điểm.",
+      "invalid": "true"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Sáu, 23/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Chọn giờ bắt đầu trang điểm."
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-clash-1280": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Bảy, 24/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên.",
+      "invalid": "true"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 10:00–12:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Bảy, 24/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 09:00–10:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên."
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 10:00–12:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-suggestion-1280": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Bảy, 24/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 08:00–09:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên.",
+      "invalid": "true"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 09:00–11:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "GỢI Ý GIỜ TRỐNG",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Điền giờ gợi ý",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Xác nhận đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn ngày Hiển thị bộ chọn ngày",
+      "description": "Thứ Bảy, 24/10/2026"
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Chưa đổi được lịch. Mai bận 08:00–12:00 ngày 24/10/2026. Mốc bị trùng: trang điểm 08:00–09:00 ngày 24/10/2026. Lịch cũ vẫn được giữ nguyên."
+    },
+    {
+      "role": "button",
+      "name": "Hiển thị bộ chọn giờ Hiển thị bộ chọn giờ",
+      "description": "Giờ mới 09:00–11:00, thời lượng 2 giờ"
+    }
+  ],
+  "reschedule-saving-1280": [
+    {
+      "role": "dialog",
+      "name": "Đổi lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Đổi lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "group",
+      "name": "LỊCH MỚI",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI XÁC NHẬN",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH HIỆN TẠI",
+      "level": 3
+    },
+    {
+      "role": "Date",
+      "name": "Ngày chụp",
+      "description": "Thứ Bảy, 24/10/2026",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu trang điểm",
+      "description": "Giờ mới 13:00–14:00, thời lượng 1 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "InputTime",
+      "name": "Giờ bắt đầu chụp ảnh",
+      "description": "Giờ mới 14:00–16:00, thời lượng 2 giờ",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch cũ",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Đang đổi lịch…",
+      "disabled": true,
+      "invalid": "false"
+    }
+  ],
+  "rescheduled-1280": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "button",
+      "name": "Đổi lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "cancel-1280": [
+    {
+      "role": "dialog",
+      "name": "Hủy lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Hủy lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI HỦY",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH SẼ HỦY",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    }
+  ],
+  "cancel-error-1280": [
+    {
+      "role": "dialog",
+      "name": "Hủy lịch GS-1023",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Hủy lịch GS-1023",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI HỦY",
+      "level": 3
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH SẼ HỦY",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    }
+  ],
+  "cancelled-1280": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Chưa gắn được link: Booking đã hủy.",
+      "disabled": true,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "description": "Chưa gắn được link: Booking đã hủy.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "locked-1280": [
+    {
+      "role": "banner",
+      "name": ""
+    },
+    {
+      "role": "main",
+      "name": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính"
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "group",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại"
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị"
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại"
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "button",
+      "name": "Đổi lịch",
+      "description": "Việc chụp ảnh đã hoàn thành nên không đổi lịch được.",
+      "disabled": true,
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "description": "Dán địa chỉ bắt đầu bằng https://",
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "invalid": "false"
+    },
+    {
+      "role": "status",
+      "name": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking"
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3
+    }
+  ],
+  "pending-refused-1280": [
+    {
+      "role": "dialog",
+      "name": "Hủy lịch GS-1021",
+      "modal": true
+    },
+    {
+      "role": "heading",
+      "name": "Hủy lịch GS-1021",
+      "level": 2
+    },
+    {
+      "role": "button",
+      "name": "Đóng",
+      "invalid": "false"
+    },
+    {
+      "role": "heading",
+      "name": "KHI HỦY",
+      "level": 3
+    },
+    {
+      "role": "alert",
+      "name": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH SẼ HỦY",
+      "level": 3
+    },
+    {
+      "role": "button",
+      "name": "Giữ lịch",
+      "invalid": "false"
+    },
+    {
+      "role": "button",
+      "name": "Hủy lịch",
+      "invalid": "false"
+    }
+  ]
+}
