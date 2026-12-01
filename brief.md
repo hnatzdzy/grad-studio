@@ -3610,3 +3610,8 @@ nếu k thấy lỗi ở pr40 thì bạn giúp mình merge nhé
 ```
 
 Vy now authorizes merging PR #40 if its latest state still satisfies the completed review. Verify the reviewed SHA, green CI and absence of unresolved change requests; merge with a merge commit, then check CI on main. Do not change Yến's feature source. Keep local review records unpushed.
+### 2026-12-01 · Vy · Review PR #41 — Admin notifications
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+check PR #41, nếu k có lỗi gì merge nhen
