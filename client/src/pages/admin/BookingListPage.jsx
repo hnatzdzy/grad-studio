@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router';
 import { useApi } from '../../api/useApi.js';
 import { listBookings } from '../../api/studio.js';
 import AsyncView from '../../components/AsyncView.jsx';
+import { tileRules } from './bookingTiles.js';
 import './bookings.css';
 
 const money = (amount) =>
@@ -152,6 +153,7 @@ function BookingList({ bookings }) {
   const [payment, setPayment] = useState('');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const [tile, setTile] = useState('');
   // Lower case first, so that a capital Đ is folded to d like đ.
   const normalize = (s) =>
     s
@@ -159,14 +161,15 @@ function BookingList({ bookings }) {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd');
-  // What the search box, the payment filter and the dates leave. The status buttons
+  // What the search box, the payment filter, the dates and a pressed tile leave. The status buttons
   // count within it, so each number is the number of rows its button shows.
   const found = bookings.filter(
     (b) =>
       normalize(b.code + ' ' + b.customerName).includes(normalize(q.trim())) &&
       (!payment || b.payments.some((p) => p.status === payment)) &&
       (!from || dayOf(b) >= from) &&
-      (!to || dayOf(b) <= to),
+      (!to || dayOf(b) <= to) &&
+      (!tile || tileRules[tile](b)),
   );
   const shown = found
     .filter((b) => !status || b.status === status)
@@ -178,38 +181,30 @@ function BookingList({ bookings }) {
         (shootOf(a)?.start ?? '').localeCompare(shootOf(b)?.start ?? ''),
     );
   const groups = sort === 'code' ? new Map([['', shown]]) : Map.groupBy(shown, dayOf);
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(
-    new Date(),
-  );
   const tiles = [
     {
       key: 'upcoming',
       icon: 'calendar',
       label: 'Sắp chụp',
-      hint: 'Đã đặt lịch, từ hôm nay',
-      matches: (b) => b.status === 'Đã đặt lịch' && dayOf(b) >= today,
+      hint: 'Đã đặt lịch, chưa chụp xong',
     },
     {
       key: 'waiting',
       icon: 'wallet',
       label: 'Chờ cọc 30%',
       hint: 'Chưa chặn người, phòng',
-      matches: (b) => b.status === 'Chờ cọc 30%',
     },
     {
       key: 'processing',
       icon: 'hourglass',
       label: 'Đã chụp, đang xử lý ảnh',
-      hint: 'Chưa hoàn thành',
-      matches: (b) => b.status === 'Đã đặt lịch' && dayOf(b) < today,
+      hint: 'Đã chụp, chưa hoàn thành',
     },
   ];
-  function selectTile(tile) {
+  // A tile shows exactly the rows it counts: the same rule, with every other filter cleared.
+  function selectTile(key) {
     clear();
-    setStatus(tile.key === 'waiting' ? 'Chờ cọc 30%' : 'Đã đặt lịch');
-    if (tile.key === 'upcoming') setFrom(today);
-    if (tile.key === 'processing')
-      setTo(new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10));
+    setTile(key);
   }
   function clear() {
     setQ('');
@@ -217,19 +212,20 @@ function BookingList({ bookings }) {
     setPayment('');
     setFrom('');
     setTo('');
+    setTile('');
   }
   return (
     <>
       <div className="a2-summary">
-        {tiles.map((tile) => (
-          <button key={tile.key} onClick={() => selectTile(tile)}>
+        {tiles.map((t) => (
+          <button key={t.key} aria-pressed={tile === t.key} onClick={() => selectTile(t.key)}>
             <span className="a2-summary-icon">
-              <UiIcon name={tile.icon} />
+              <UiIcon name={t.icon} />
             </span>
             <span>
-              <span className="a2-time">{bookings.filter(tile.matches).length}</span>
-              <span className="a2-summary-label">{tile.label}</span>
-              <small>{tile.hint}</small>
+              <span className="a2-time">{bookings.filter(tileRules[t.key]).length}</span>
+              <span className="a2-summary-label">{t.label}</span>
+              <small>{t.hint}</small>
             </span>
           </button>
         ))}
@@ -275,7 +271,14 @@ function BookingList({ bookings }) {
           </p>
           <div role="group" aria-labelledby="a2-status-label" className="a2-statuses">
             {['', ...statuses].map((s) => (
-              <button key={s} aria-pressed={status === s} onClick={() => setStatus(s)}>
+              <button
+                key={s}
+                aria-pressed={status === s}
+                onClick={() => {
+                  setStatus(s);
+                  setTile('');
+                }}
+              >
                 {s || 'Tất cả'}{' '}
                 <span className="a2-status-count">
                   {s ? found.filter((b) => b.status === s).length : found.length}
