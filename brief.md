@@ -3768,3 +3768,55 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > oke giúp mình làm ngoại lệ với 46 nhen, kiểm tra và tự merge, ghi rõ brief cũng như ai-log, minh chứng nhé. Nhớ kiểm tra **CI xanh trên SHA cuối**.   và các điều kiện cần thiết nhen
 
 Vy explicitly overrides only the “another member reviews” condition of AGENTS.md §7 for PR #46. This is a one-off lead decision for the documentation/evidence consolidation, not a permanent policy change and not approval to merge PR #43 or #45. Keep all other conditions: inspect the final diff and source-commit preservation, retain unrelated local files, run npm run check before each commit, require successful CI on the exact final pushed head, recheck PR state/reviews and head/base before merging, use a merge commit with an expected-head guard, then verify main CI. Record actual evidence and do not invent another member’s approval. Evidence prepared before the final push belongs in this branch; final-head run IDs and merge outcome are recorded in the PR after they exist, so adding proof does not change the already-checked head.
+
+### 2026-12-02 — Yến — Fix the L1–L7 findings from the GS-1024 integration run
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-availability` and `yen/a2-danh-sach-booking`, then `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich` through merges
+
+User request, recorded verbatim before any change:
+
+```text
+Tôi là Yến. Sửa các lỗi tìm được khi chạy thử trọn luồng GS-1024 trên bản ghép A1–A4 (chi tiết, cách tái hiện và ảnh ở D:\HK7\WAD\PA - GradStudio\review-integration-2026-12-02\KET-QUA.md, mục "Lỗi" L1–L7), rồi cập nhật 4 PR.
+
+Bước 0, điều kiện:
+- Kiểm không còn phiên trợ lý nào khác đang chạy trên repo. Fetch origin.
+- Xác nhận đã có 4 PR đang mở: yen/a1-availability → main, yen/a2-danh-sach-booking → main, yen/a3-chi-tiet-booking → yen/a2-danh-sach-booking, yen/a4-doi-huy-lich → yen/a3-chi-tiet-booking. Nếu thiếu PR nào thì dừng báo tôi, không tự mở.
+- Xác nhận nhánh local trùng nhánh trên origin. Nếu origin/main có commit mới thì merge vào A1 và A2 (merge commit, không rebase), giữ đủ cả hai phía ở AI-LOG, brief, FRONTEND.
+- Không commit client/dist/ và các ảnh còn sót trong gs-a4 từ ngày 1/12. Mock và preview chạy ở cổng riêng, không tắt tiến trình người khác.
+- Ghi nguyên văn prompt này vào brief.md mục PA#3 và commit trước khi sửa, trên yen/a1-availability và trên yen/a2-danh-sach-booking (A3, A4 nhận qua merge).
+
+Phần A1, nhánh yen/a1-availability (worktree D:\HK7\WAD\PA - GradStudio\gs-a1-availability):
+
+1. L3, không bao giờ hiện mã tài nguyên (staff:mai, staff:tuan, room:phong-b) trên màn A1. Hiện đang lộ ở: thẻ đề xuất trong chat, các hàng của Lịch tài nguyên, hai ô chọn của Soạn đề xuất ("staff:mai, 1 giờ"), thẻ gợi ý giờ (Planner.jsx khoảng dòng 85, 134, 502). Làm theo đúng cách booking đã sửa lỗi này (commit e15939c, e66d13e, b1163aa; bookings-admin.md mục resourceDetails; mock/bookings-admin.mjs dòng resourceDetails dùng data.busy.resources):
+   a. Contract trước, commit riêng: trong docs/api/conversations-admin.md (contract của tôi), thêm resourceDetails dạng [{id, name}] cho mỗi đề xuất trong response chi tiết hội thoại Admin, cùng nghĩa như bookings-admin.md (id khớp items[].resources[], name là tên hiển thị của availability resource hoặc null), có ví dụ ```http. Không đổi contract phía khách của Hằng.
+   b. Mock, commit riêng: điền resourceDetails bằng cùng nguồn nhãn data.busy.resources như bookings-admin.mjs, không viết cứng tên. Thêm test trong mock/test cho trường mới. Contract check phải đạt.
+   c. Client: thẻ đề xuất và hàng Lịch tài nguyên lấy tên từ resourceDetails; ô chọn của Soạn đề xuất và thẻ gợi ý giờ (response của POST /api/availability/check không có tên) lấy tên từ GET /api/availability/resources (đã có trong contract, A1 đã gọi ở Phân công), đọc một lần cho mỗi lần tải. Tên trong dữ liệu là null hoặc danh sách tài nguyên lỗi thì hiện chữ trung tính tiếng Việt, không hiện mã. Request gửi đi vẫn dùng mã như cũ.
+   d. Bỏ dòng "keys such as staff:mai" khỏi phần lỗi đã biết trong FRONTEND.md và checks/a1-availability/README.md; ghi cách mới.
+2. L2: sau khi tạo booking, ngoài mã còn có liên kết "Xem booking" mở /admin/booking/<mã> (Figma hoi-thoai/BookingPanel.tsx khoảng dòng 292). Route này đến từ PR A3, nên ghi rõ trong PR A1 là liên kết hoạt động khi A2/A3 đã merge.
+3. L4: khi tạo lần hai bị 409 ("Hội thoại này đã có booking."), vẫn hiện câu từ chối (role="alert") cùng mã booking hiện có, không trông như vừa tạo thành công (BookingPanel.jsx khoảng 103–114 và 236–240).
+4. L5: ở màn hẹp (dưới 768 px, khi chat và lịch là hai tab), sau khi "Gửi đề xuất vào chat" thành công phải có phản hồi: chuyển sang tab Chat hoặc hiện thông báo role="status" rằng đã gửi (Planner.jsx khoảng 388–389, ConversationsPage.jsx khoảng 241). Ở 1280 giữ như cũ.
+5. L6: ô Ngày chụp ở 360 px không bị biểu tượng lịch che năm (.a1-pair trong conversations.css khoảng 485–488): xếp một cột khi hẹp, không dùng overflow để che. Kiểm cả chữ trình duyệt 200 %.
+
+Phần A2, nhánh yen/a2-danh-sach-booking (worktree D:\Temp\gs-a2):
+
+6. L1: thẻ "Sắp chụp" và "Đã chụp, đang xử lý ảnh" (BookingListPage.jsx khoảng dòng 161, 175) đang so ngày chụp với đồng hồ máy, nên GS-1024 vừa đặt cọc, chưa chụp, lại bị tính là đã chụp. Đếm theo dữ liệu API: trạng thái booking và progress của việc chụp/chỉnh trong bookings-admin.md, không dùng ngày của máy. Booking chưa chụp không bao giờ nằm trong "Đã chụp". Sửa luôn ghi chú "still counts by date; this is an open point" trong FRONTEND.md.
+
+Phần A3, nhánh yen/a3-chi-tiet-booking (worktree D:\Temp\gs-a3), sau khi merge A2 mới vào:
+
+7. L2 phía chuông thông báo: thông báo chỉ nêu một booking (thanh toán, ảnh xem trước, việc cần đổi giờ) giờ mở /admin/booking/<mã> thay vì chỉ là chữ hoặc mở hội thoại; cập nhật ghi chú trong FRONTEND.md đang nói app chưa có route chi tiết booking. Chuông là của tôi (#41), không đổi contract notifications-admin.md.
+
+Phần A4: merge A3 mới vào yen/a4-doi-huy-lich (worktree D:\HK7\WAD\PA - GradStudio\gs-a4). Không có lỗi riêng của A4.
+
+8. L7, không sửa: /lich-chup/GS-1024 và thẻ ở /lich-chup sau khi booking Đã hủy vẫn còn "Chọn ảnh cần chỉnh", "Xem tiến độ nhận ảnh" và "Còn lại 70% … Trả sau khi chọn ảnh" (customer/BookingDetailPage.jsx khoảng 69–74, BookingParts.jsx khoảng 149). Code này là F7 của Vy trên main. Mở một issue tiếng Việt gán @NhatVy177, nêu cách tái hiện (tạo GS-1024, Linh đặt cọc, Thảo hủy, Linh mở /lich-chup/GS-1024), mong đợi/thực tế và file/dòng; không sửa file của Vy.
+
+Thứ tự và kiểm:
+- Mỗi lỗi một commit, message tiếng Anh nói rõ thay đổi. Contract rồi mock rồi client. npm run check trước mỗi commit.
+- Trên mỗi nhánh: npm test, contract check trên mock mới, build, rồi chạy lại bộ kiểm của màn đó (A1: checks/a1-availability; A2: checks/a2; A3: checks/a3; A4: checks/a4) ở 360/768/1280 và chữ 200 %, 4 chế độ mock, W3C. Thêm phép kiểm: không có chuỗi "staff:" hay "room:" nào hiện ra trên màn A1 ở mọi trạng thái; số trên các thẻ tóm tắt A2 khớp dữ liệu API khi đổi ngày của máy.
+- Cuối cùng dựng lại bản ghép tạm D:\Temp\gs-integration (nhánh local yen/tmp-integration, không push) từ A4 mới + A1 mới, chạy lại các bước 1, 2, 3, 4 và 8 của luồng GS-1024 ở 1280 và 360, xác nhận L1–L6 đã hết và không có lỗi mới. Ghi thêm kết quả vào cuối KET-QUA.md.
+
+Ghi hồ sơ và cập nhật PR:
+- AI-LOG.md trong ngày trên từng nhánh có thay đổi, ghi rõ contract conversations-admin.md đổi (trường mới) và lỗi nào sửa ở commit nào.
+- Push thường (không force) A1, A2, A3, A4 để cập nhật 4 PR; sửa mô tả PR cho đúng (bỏ khỏi phần còn mở những gì đã sửa, thêm trường resourceDetails mới ở PR A1). Trên mỗi PR đăng một comment tiếng Việt ngắn: lỗi đã sửa, SHA, kết quả kiểm.
+- Reviewer Vy. Không ghi công AI trong commit, PR, comment hay issue. Không merge, không bật auto-merge, không viết lại lịch sử đã push.
+- Xong gửi tôi: SHA đầu mỗi nhánh, link 4 PR và các comment, link issue L7, trạng thái CI, kết quả kiểm và bản chạy ghép tạm để tôi xem.
+```
