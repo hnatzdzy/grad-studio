@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
-import { useAuth } from '../../auth/useAuth.js';
-import { uploadStaffPreview, validatePreview } from '../../api/staffJobs.js';
+import { useEffect, useRef } from 'react';
+import { Link, useParams } from 'react-router';
 import AsyncView from '../../components/AsyncView.jsx';
 import Field from '../../components/Field.jsx';
-import { useViewToken } from '../../components/customer/useViewToken.js';
-import { useStaffAction, useStaffJob } from '../../components/staff/useStaffData.js';
+import Modal from '../../components/Modal.jsx';
+import { usePreviewQueue } from '../../components/staff/usePreviewQueue.js';
+import { useStaffJob } from '../../components/staff/useStaffData.js';
 import {
   ForeignJobHelp,
   jobLink,
@@ -18,78 +17,27 @@ import {
 
 export default function PreviewUploadPage() {
   const { jobId = '' } = useParams();
-  const { user } = useAuth();
-  const { key } = useLocation();
-  const view = useViewToken(key + jobId);
   const state = useStaffJob(jobId);
-  const action = useStaffAction(jobId);
+  const queue = usePreviewQueue(jobId, state.reload);
   const job = state.data?.job;
-  const [draft, setDraft] = useState(null);
   const input = useRef(null);
   const success = useRef(null);
-  const validation = useRef(0);
-  useEffect(
-    () => () => {
-      validation.current += 1;
-    },
-    [jobId, key, user],
-  );
-  const current = draft?.id === jobId && draft?.user === user && draft?.key === key ? draft : null;
-  const apiFieldError =
-    action.error?.fields?.photo ??
-    (action.error?.details?.field === 'photo' ? action.error.message : null);
-  const problem =
-    current?.problem ||
-    (apiFieldError &&
-      (apiFieldError === action.error.message
-        ? apiFieldError
-        : `${action.error.message} ${apiFieldError}`));
-  const busy = action.busy || current?.checking;
+  const sendButton = useRef(null);
+  const busy = queue.busy;
+  const problem = queue.problem;
+  const current = { saved: queue.saved, checking: queue.checking };
+  const action = { error: queue.error, busy };
   const canUpload = job?.type === 'shoot' && job.previews?.canUpload;
   useEffect(() => {
-    if (current?.saved && state.status === 'ready') success.current?.focus({ preventScroll: true });
-  }, [current?.saved, state.status]);
-
-  async function choose(event) {
-    action.clearError();
-    const files = [...event.target.files];
-    const file = files[0] ?? null;
-    const ticket = ++validation.current;
-    const claim = view.capture();
-    setDraft({ id: jobId, user, key, file, checking: true });
-    let message;
-    try {
-      message = files.length > 1 ? 'Mỗi lần chỉ đăng một ảnh.' : await validatePreview(file);
-    } catch {
-      message = 'Không đọc được ảnh. Vui lòng chọn lại tệp.';
-    }
-    if (validation.current === ticket && view.isCurrent(claim))
-      setDraft({ id: jobId, user, key, file, problem: message, checking: false });
+    if (queue.saved && state.status === 'ready') success.current?.focus({ preventScroll: true });
+  }, [queue.saved, state.status]);
+  function choose(event) {
+    queue.choose([...event.target.files]);
+    if (input.current) input.current.value = '';
   }
-
   function submit(event) {
     event.preventDefault();
-    if (busy || !canUpload) return;
-    if (!current?.file || current.problem) {
-      setDraft({
-        id: jobId,
-        user,
-        key,
-        file: current?.file,
-        problem: current?.problem || 'Chọn một ảnh JPEG hoặc PNG.',
-      });
-      input.current?.focus();
-      return;
-    }
-    action.run(
-      (signal) => uploadStaffPreview(jobId, current.file, signal),
-      ({ photo }) => {
-        setDraft({ id: jobId, user, key, file: null, saved: `Đã đăng ảnh ${photo.photoId}.` });
-        if (input.current) input.current.value = '';
-        state.reload();
-      },
-      state.reload,
-    );
+    if (!busy && canUpload && !queue.confirm()) input.current?.focus();
   }
 
   return (
@@ -102,6 +50,36 @@ export default function PreviewUploadPage() {
           : 'Ảnh xem trước của booking được giao.'
       }
     >
+      {queue.confirming && (
+        <Modal
+          title="Gửi ảnh cho khách chọn?"
+          description={`${queue.items.length} ảnh mới sẽ được gửi cho booking ${job?.bookingCode}.`}
+          busy={busy}
+          returnFocus={sendButton}
+          onClose={queue.close}
+        >
+          <p>Khách sẽ xem được ảnh sau khi gửi thành công.</p>
+          {busy && <p role="status">Đã gửi {queue.sent} ảnh, đang gửi tiếp…</p>}
+          <div className="staff-actions">
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={busy}
+              onClick={queue.close}
+            >
+              Chưa gửi
+            </button>
+            <button
+              type="button"
+              className="button"
+              disabled={busy || !canUpload}
+              onClick={queue.send}
+            >
+              {busy ? 'Đang gửi ảnh…' : 'Gửi cho khách'}
+            </button>
+          </div>
+        </Modal>
+      )}
       <ForeignJobHelp error={state.error} />
       {action.error && (
         <p className="staff-notice is-danger" role="alert">
@@ -111,6 +89,11 @@ export default function PreviewUploadPage() {
       {current?.saved && (
         <p className="staff-notice is-success" role="status" tabIndex={-1} ref={success}>
           {current.saved}
+        </p>
+      )}
+      {queue.sent > 0 && !busy && !queue.saved && (
+        <p className="staff-notice" role="status">
+          Đã gửi thành công {queue.sent} ảnh. Kiểm tra các ảnh còn lại trước khi gửi tiếp.
         </p>
       )}
       {!state.valid ? (
@@ -158,27 +141,64 @@ export default function PreviewUploadPage() {
                           id="staff-upload-photo"
                           label="Ảnh xem trước"
                           type="file"
+                          multiple
                           className="staff-upload-input"
                           accept="image/jpeg,image/png,.jpg,.jpeg,.png"
-                          hint="Mỗi lần đăng một ảnh JPEG hoặc PNG, tối đa 2 MiB."
+                          hint="Chọn nhiều ảnh JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh. Xem lại ảnh bên dưới trước khi gửi."
                           error={problem}
                           disabled={busy || !canUpload}
                           onChange={choose}
                         />
-                        {current?.file && (
-                          <p className="staff-small staff-file-name">
-                            Ảnh đã chọn: {current.file.name},{' '}
-                            {new Intl.NumberFormat('vi-VN').format(current.file.size)} byte.
-                          </p>
-                        )}
                         {current?.checking && <p role="status">Đang kiểm tra ảnh…</p>}
                         {action.busy && (
                           <p role="status">Đang gửi ảnh, vui lòng chờ kết quả từ studio…</p>
                         )}
                       </form>
                     </section>
+                    {queue.items.length > 0 && (
+                      <section className="staff-stack staff-upload-gallery">
+                        <div className="staff-row">
+                          <h2 className="staff-label">Ảnh mới chưa gửi ({queue.items.length})</h2>
+                          <button
+                            className="button button-secondary"
+                            type="button"
+                            disabled={busy || !queue.items.some((item) => item.selected)}
+                            onClick={queue.removeSelected}
+                          >
+                            Bỏ ảnh đã chọn
+                          </button>
+                        </div>
+                        <ul className="staff-photos staff-draft-photos">
+                          {queue.items.map((item) => (
+                            <li key={item.id} className="staff-photo">
+                              <label className="staff-draft-tile" htmlFor={'draft-' + item.id}>
+                                <input
+                                  id={'draft-' + item.id}
+                                  type="checkbox"
+                                  checked={item.selected}
+                                  disabled={busy}
+                                  onChange={() => queue.toggle(item.id)}
+                                  aria-label={'Chọn ' + item.file.name + ' để bỏ'}
+                                />
+                                {item.src && (
+                                  <img src={item.src} alt={'Xem trước ' + item.file.name} />
+                                )}
+                                <span className="staff-small staff-file-name">
+                                  {item.file.name}
+                                </span>
+                              </label>
+                              {item.problem && (
+                                <p className="field-error" role="alert">
+                                  {item.problem}
+                                </p>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
                     <section className="staff-stack staff-upload-gallery">
-                      <h2 className="staff-label">Ảnh xem trước ({job.previews.photos.length})</h2>
+                      <h2 className="staff-label">Ảnh đã gửi ({job.previews.photos.length})</h2>
                       <StaffPhotos
                         jobId={jobId}
                         photos={job.previews.photos}
@@ -189,17 +209,19 @@ export default function PreviewUploadPage() {
                   <aside className="staff-card">
                     <h2 className="staff-label">Tóm tắt</h2>
                     <p className="staff-time">{job.previews.photos.length} ảnh xem trước</p>
+                    <p>{queue.items.length} ảnh mới chờ gửi</p>
                     <StaffStatus>{job.status}</StaffStatus>
                     <button
                       className="button"
                       type="submit"
+                      ref={sendButton}
                       form="staff-upload-form"
                       disabled={busy || !canUpload}
                       aria-describedby="staff-upload-permission"
                     >
-                      {action.busy ? 'Đang đăng ảnh…' : 'Đăng ảnh'}
+                      {action.busy ? 'Đang gửi ảnh…' : 'Gửi cho khách chọn'}
                     </button>
-                    <p className="staff-small">Ảnh đăng thành công sẽ hiện để khách chọn.</p>
+                    <p className="staff-small">Ảnh mới chỉ được tải lên khi bạn xác nhận gửi.</p>
                     <Link className="staff-back" to={jobLink(jobId)}>
                       Chi tiết công việc →
                     </Link>
