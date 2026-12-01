@@ -664,3 +664,42 @@ test('editing counts and job states reflect stored work rather than the appointm
     booking.jobs = before.jobs;
   }
 });
+
+test('Admin conversations name the resources of every proposal and the customer view stays unchanged', async (t) => {
+  const { call } = await startMock(t);
+  const names = [
+    { id: 'staff:mai', name: 'Mai' },
+    { id: 'staff:tuan', name: 'Tuấn' },
+    { id: 'room:phong-b', name: 'Phòng B' },
+  ];
+  const { conversation } = await call('GET', threadPath + '/conv-linh-1024');
+  assert.deepEqual(conversation.currentProposal.resourceDetails, names);
+  const offers = conversation.messages.filter((m) => m.kind === 'proposal');
+  assert.ok(offers.length > 0);
+  for (const offer of offers) {
+    const keys = [...new Set(offer.items.flatMap((item) => item.resources))];
+    assert.deepEqual(
+      offer.resourceDetails.map((r) => r.id),
+      keys,
+    );
+  }
+  const { conversations } = await call('GET', threadPath);
+  const listed = conversations.find((c) => c.conversationId === 'conv-linh-1024');
+  assert.deepEqual(listed.currentProposal.resourceDetails, names);
+  const fresh = await call(
+    'POST',
+    threadPath + '/conv-reschedule-offer/proposals',
+    {
+      packageId: 'pkg-tot-nghiep-premium',
+      items: changeDay(conversation.currentProposal.items, '2026-10-26').map((item, i) => ({
+        ...item,
+        label: ['Trang điểm', 'Chụp ảnh'][i],
+      })),
+    },
+    'thao',
+    201,
+  );
+  assert.deepEqual(fresh.conversation.currentProposal.resourceDetails, names);
+  const customer = await call('GET', '/conversations/conv-linh-1024', undefined, 'linh');
+  assert.equal('resourceDetails' in customer.conversation.currentProposal, false);
+});
