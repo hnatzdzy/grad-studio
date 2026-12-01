@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-02",
+  "purpose": "One-off documentation-only self-merge exception explicitly authorized by Vy for PR46; no other PR or permanent policy change.",
+  "base": "4b171cd1fea061505b18d2a1685eff96e951a5cd",
+  "preFinalAuditCommit": "f26cdfbd9ac9cccd6ae2b0e5d3a530ab5803045e",
+  "finalBinding": "Repeat the scope/ancestry audit against the final pushed SHA and record that SHA plus successful GitHub CI run IDs in PR46 before merging. This pre-publication manifest cannot contain its own future commit hash.",
+  "changedFiles": [
+    "AI-LOG.md",
+    "brief.md",
+    "checks/pr44-review/README.md",
+    "checks/pr44-review/browser.json",
+    "checks/pr44-review/html-validation.json"
+  ],
+  "scopeAllowed": true,
+  "protectedTrees": [
+    {
+      "path": "client",
+      "baseObject": "da7d20c700f73a5add8a38b8b8dfab1ab1af7f02",
+      "candidateObject": "da7d20c700f73a5add8a38b8b8dfab1ab1af7f02"
+    },
+    {
+      "path": "mock",
+      "baseObject": "79ed64952a3c533768df84425602ac58dec74706",
+      "candidateObject": "79ed64952a3c533768df84425602ac58dec74706"
+    },
+    {
+      "path": "docs/api",
+      "baseObject": "3bd7d1168e9bbe7f699eca5946050780c866c5f5",
+      "candidateObject": "3bd7d1168e9bbe7f699eca5946050780c866c5f5"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "baseObject": "a4f2d7247cdf1d9f803d3c06eb6c03be10acd6be",
+      "candidateObject": "a4f2d7247cdf1d9f803d3c06eb6c03be10acd6be"
+    },
+    {
+      "path": "package.json",
+      "baseObject": "a24c6d077f94c6544c3b5c2f0be5c91daf878c41",
+      "candidateObject": "a24c6d077f94c6544c3b5c2f0be5c91daf878c41"
+    },
+    {
+      "path": "package-lock.json",
+      "baseObject": "c8d1c8c73ba8eb97f4ed441437aea326911b750e",
+      "candidateObject": "c8d1c8c73ba8eb97f4ed441437aea326911b750e"
+    },
+    {
+      "path": "AGENTS.md",
+      "baseObject": "a98390d7a0f38ae7ce599f69f99fa5d6345b5d17",
+      "candidateObject": "a98390d7a0f38ae7ce599f69f99fa5d6345b5d17"
+    }
+  ],
+  "sourceTips": [
+    {
+      "label": "PR33",
+      "sha": "4247d7ece9ff2013fc1e5e7ede9b4b3358e63de8",
+      "preserved": true
+    },
+    {
+      "label": "PR18",
+      "sha": "54b46f8203bc3c7e71367e289357749ccec8b6d1",
+      "preserved": true
+    },
+    {
+      "label": "PR35",
+      "sha": "c507c552032ea4205b09b350718e097b9ac12245",
+      "preserved": true
+    },
+    {
+      "label": "PR36",
+      "sha": "9c769c21d00227f0abf44bf1c0ead7b3e35e14dd",
+      "preserved": true
+    },
+    {
+      "label": "PR40",
+      "sha": "cd358819dd379f9f85c82bf0f08ef54aab22d595",
+      "preserved": true
+    },
+    {
+      "label": "PR41",
+      "sha": "4f07ae7b2e649ce378f2d7aa330c05175fb90f38",
+      "preserved": true
+    },
+    {
+      "label": "PR44",
+      "sha": "bae6d78d116fab4c09e22755f3d650322e1f920d",
+      "preserved": true
+    }
+  ],
+  "recordMergeAudits": [
+    {
+      "merge": "472ab30",
+      "file": "brief.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "472ab30",
+      "file": "AI-LOG.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "2187db8",
+      "file": "brief.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "2187db8",
+      "file": "AI-LOG.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "9ddac0d",
+      "file": "brief.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "9ddac0d",
+      "file": "AI-LOG.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "79970d4",
+      "file": "brief.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "79970d4",
+      "file": "AI-LOG.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "566d130",
+      "file": "brief.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "566d130",
+      "file": "AI-LOG.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "52dca62",
+      "file": "brief.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "52dca62",
+      "file": "AI-LOG.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "b6af367",
+      "file": "brief.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    },
+    {
+      "merge": "b6af367",
+      "file": "AI-LOG.md",
+      "missingCurrent": [],
+      "missingIncoming": [],
+      "duplicateHeadings": []
+    }
+  ],
+  "stoppedRepair": "be98d84ec2c6e05e57ea0fc698c7a40d7bd4de3d",
+  "stoppedRepairExcluded": true,
+  "conflictMarkers": [],
+  "exceptionBriefCommit": "f26cdfbd9ac9cccd6ae2b0e5d3a530ab5803045e",
+  "checks": {
+    "sourceTipsPreserved": true,
+    "noFeatureOrRuleChanges": true,
+    "incomingRecordsRetained": true,
+    "noConflictMarkers": true
+  }
+}
