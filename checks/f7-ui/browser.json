@@ -1,0 +1,4028 @@
+{
+  "passed": 540,
+  "total": 540,
+  "failed": [],
+  "results": [
+    {
+      "name": "create GS1024 through real Admin API",
+      "ok": true
+    },
+    {
+      "name": "list 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 360/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 360/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 360/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 360/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 360/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "detail 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 360/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 360/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 360/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 360/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 360/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "result 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 360/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 360/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 360/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 360/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 360/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "list 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 768/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 768/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 768/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 768/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 768/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "detail 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 768/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 768/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 768/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 768/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 768/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "result 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 768/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 768/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 768/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 768/16 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 768/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "list 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 1280/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 1280/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 1280/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "list 1280/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "result 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 1280/16 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 1280/16 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 1280/16 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "result 1280/16 browser font",
+      "ok": true
+    },
+    {
+      "name": "list 16 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "list 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 16 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 16 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 16 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 16 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 16 API error visible",
+      "ok": true
+    },
+    {
+      "name": "list 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "list 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 16 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 16 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 16 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 16 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 16 empty correct",
+      "ok": true
+    },
+    {
+      "name": "list 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 16 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 16 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 16 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 16 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 16 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "detail 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 16 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 16 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 16 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 16 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 16 API error visible",
+      "ok": true
+    },
+    {
+      "name": "detail 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "detail 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 16 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 16 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 16 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 16 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 16 empty correct",
+      "ok": true
+    },
+    {
+      "name": "detail 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 16 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 16 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 16 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 16 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 API error visible",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 empty correct",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 16 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 API error visible",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 empty correct",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 16 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 16 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "result 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 16 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 16 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 16 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 16 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 16 API error visible",
+      "ok": true
+    },
+    {
+      "name": "result 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "result 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 16 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 16 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 16 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 16 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 16 empty correct",
+      "ok": true
+    },
+    {
+      "name": "result 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 16 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 16 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 16 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 16 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "16 thao denied /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "16 thao no F7 data /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "16 thao denied /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "16 thao no F7 data /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "16 thao denied /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "16 thao no F7 data /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "16 thao denied /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 thao no F7 data /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 thao denied /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 thao no F7 data /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 mai denied /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "16 mai no F7 data /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "16 mai denied /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "16 mai no F7 data /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "16 mai denied /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "16 mai no F7 data /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "16 mai denied /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 mai no F7 data /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 mai denied /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 mai no F7 data /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin denied /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin no F7 data /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin denied /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin no F7 data /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin denied /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin no F7 data /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin denied /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin no F7 data /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin denied /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 superadmin no F7 data /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path has useful message /lich-chup/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path no F7 data /lich-chup/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path has useful message /thanh-toan-thu",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path no F7 data /thanh-toan-thu",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path has useful message /thanh-toan-thu/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path no F7 data /thanh-toan-thu/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path has useful message /ket-qua-thanh-toan",
+      "ok": true
+    },
+    {
+      "name": "16 invalid path no F7 data /ket-qua-thanh-toan",
+      "ok": true
+    },
+    {
+      "name": "16 unknown/foreign has API error /lich-chup/GS-9999",
+      "ok": true
+    },
+    {
+      "name": "16 unknown/foreign has API error /thanh-toan-thu/pay-99999",
+      "ok": true
+    },
+    {
+      "name": "16 unknown/foreign has API error /lich-chup/GS-1022",
+      "ok": true
+    },
+    {
+      "name": "16 unknown/foreign has API error /thanh-toan-thu/pay-9002",
+      "ok": true
+    },
+    {
+      "name": "16 legacy customer home goes to schedule",
+      "ok": true
+    },
+    {
+      "name": "16 signed-out keeps next",
+      "ok": true
+    },
+    {
+      "name": "16 real sign in returns detail",
+      "ok": true
+    },
+    {
+      "name": "list 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 360/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 360/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 360/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 360/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 360/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "detail 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 360/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 360/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 360/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 360/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 360/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 360/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 360/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "result 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 360/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 360/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 360/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 360/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 360/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "list 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 768/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 768/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 768/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 768/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 768/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "detail 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 768/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 768/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 768/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 768/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 768/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 768/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 768/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "result 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 768/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 768/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 768/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 768/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 768/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "list 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 1280/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 1280/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 1280/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 1280/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 1280/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 1280/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 1280/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 1280/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "result 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 1280/32 F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 1280/32 one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 1280/32 standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 1280/32 AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 1280/32 browser font",
+      "ok": true
+    },
+    {
+      "name": "list 32 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "list 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 32 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 32 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 32 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 32 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 32 API error visible",
+      "ok": true
+    },
+    {
+      "name": "list 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "list 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 32 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 32 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 32 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 32 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "list 32 empty correct",
+      "ok": true
+    },
+    {
+      "name": "list 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "list 32 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "list 32 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "list 32 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "list 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "list 32 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 32 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "detail 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 32 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 32 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 32 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 32 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 32 API error visible",
+      "ok": true
+    },
+    {
+      "name": "detail 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "detail 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 32 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 32 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 32 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 32 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "detail 32 empty correct",
+      "ok": true
+    },
+    {
+      "name": "detail 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "detail 32 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "detail 32 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "detail 32 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "detail 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "detail 32 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 API error visible",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 empty correct",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "reminders 32 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 API error visible",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 empty correct",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "gateway 32 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 32 slow loading visible",
+      "ok": true
+    },
+    {
+      "name": "result 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 32 slow F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 32 slow one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 32 slow standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 32 slow AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 32 API error visible",
+      "ok": true
+    },
+    {
+      "name": "result 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "result 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 32 error F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 32 error one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 32 error standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 32 error AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "result 32 empty correct",
+      "ok": true
+    },
+    {
+      "name": "result 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "result 32 empty F7 contents inside viewport",
+      "ok": true
+    },
+    {
+      "name": "result 32 empty one h1 and heading order",
+      "ok": true
+    },
+    {
+      "name": "result 32 empty standalone targets >=44px",
+      "ok": true
+    },
+    {
+      "name": "result 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "result 32 empty AX navigation in modal menu",
+      "ok": true
+    },
+    {
+      "name": "32 thao denied /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "32 thao no F7 data /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "32 thao denied /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "32 thao no F7 data /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "32 thao denied /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "32 thao no F7 data /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "32 thao denied /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 thao no F7 data /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 thao denied /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 thao no F7 data /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 mai denied /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "32 mai no F7 data /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "32 mai denied /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "32 mai no F7 data /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "32 mai denied /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "32 mai no F7 data /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "32 mai denied /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 mai no F7 data /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 mai denied /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 mai no F7 data /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin denied /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin no F7 data /lich-chup",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin denied /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin no F7 data /lich-chup/GS-1024",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin denied /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin no F7 data /thong-bao",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin denied /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin no F7 data /thanh-toan-thu/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin denied /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 superadmin no F7 data /ket-qua-thanh-toan/pay-1",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path has useful message /lich-chup/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path no F7 data /lich-chup/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path has useful message /thanh-toan-thu",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path no F7 data /thanh-toan-thu",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path has useful message /thanh-toan-thu/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path no F7 data /thanh-toan-thu/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path has useful message /ket-qua-thanh-toan",
+      "ok": true
+    },
+    {
+      "name": "32 invalid path no F7 data /ket-qua-thanh-toan",
+      "ok": true
+    },
+    {
+      "name": "32 unknown/foreign has API error /lich-chup/GS-9999",
+      "ok": true
+    },
+    {
+      "name": "32 unknown/foreign has API error /thanh-toan-thu/pay-99999",
+      "ok": true
+    },
+    {
+      "name": "32 unknown/foreign has API error /lich-chup/GS-1022",
+      "ok": true
+    },
+    {
+      "name": "32 unknown/foreign has API error /thanh-toan-thu/pay-9002",
+      "ok": true
+    },
+    {
+      "name": "32 legacy customer home goes to schedule",
+      "ok": true
+    },
+    {
+      "name": "32 signed-out keeps next",
+      "ok": true
+    },
+    {
+      "name": "32 real sign in returns detail",
+      "ok": true
+    },
+    {
+      "name": "chat opens real booking without typed URL",
+      "ok": true
+    },
+    {
+      "name": "pending result locks both buttons",
+      "ok": true
+    },
+    {
+      "name": "double outcome posts once",
+      "ok": true
+    },
+    {
+      "name": "failure shows stored failed status",
+      "ok": true
+    },
+    {
+      "name": "result reload never posts again",
+      "ok": true
+    },
+    {
+      "name": "creation pending disabled",
+      "ok": true
+    },
+    {
+      "name": "double create posts once",
+      "ok": true
+    },
+    {
+      "name": "success shows confirmed booking from server",
+      "ok": true
+    },
+    {
+      "name": "history preserves failed then paid deposit",
+      "ok": true
+    },
+    {
+      "name": "deposit reminder appears after outcome",
+      "ok": true
+    },
+    {
+      "name": "makeup completes",
+      "ok": true
+    },
+    {
+      "name": "shoot completes",
+      "ok": true
+    },
+    {
+      "name": "real preview uploaded via API",
+      "ok": true
+    },
+    {
+      "name": "gallery starts remaining at real redirect",
+      "ok": true
+    },
+    {
+      "name": "remaining outcome retains booking until receipt",
+      "ok": true
+    },
+    {
+      "name": "fresh result read gallery locks selection",
+      "ok": true
+    },
+    {
+      "name": "receipt returns to completed F7 detail",
+      "ok": true
+    },
+    {
+      "name": "list reflects completed booking",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true
+    }
+  ],
+  "measurements": [
+    {
+      "label": "list 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 44
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 44
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 44
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 44
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "detail 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 66
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 44
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 44
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 44
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 44
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "detail 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 44
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 44
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 44
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 44
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "detail 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 44
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 44
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 44
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 44
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 44
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 44
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 44
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 44
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 16 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (0)",
+          "height": 44
+        },
+        {
+          "text": "Chờ cọc 30% (0)",
+          "height": 44
+        },
+        {
+          "text": "Đã đặt lịch (0)",
+          "height": 44
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 44
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 44
+        },
+        {
+          "text": "Nhắn studio",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2]
+    },
+    {
+      "label": "detail 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 66
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "detail 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 66
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "detail 16 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán cọc 30% (540.000đ)",
+          "height": 66
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "reminders 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "reminders 16 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 16 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 44
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 16 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 44
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 44
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 44
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 44
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 44
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 88
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 88
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 88
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 88
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 274
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 130
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "detail 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 192
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 322
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 226
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 144
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 96
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 226
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 226
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 274
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 130
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 88
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 88
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 88
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 88
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 88
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 88
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 88
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 88
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "detail 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 88
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 88
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 88
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 88
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 88
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 88
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 88
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 88
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 88
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 88
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 88
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 88
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 88
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 88
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 88
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 88
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 88
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 88
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "detail 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 88
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 88
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 88
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 88
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 88
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 88
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 88
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 88
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 88
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 88
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 88
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 88
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 88
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 88
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 274
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 130
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (2)",
+          "height": 88
+        },
+        {
+          "text": "Chờ cọc 30% (1)",
+          "height": 88
+        },
+        {
+          "text": "Đã đặt lịch (1)",
+          "height": 88
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 88
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 88
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán",
+          "height": 274
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 130
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "list 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Tất cả (0)",
+          "height": 88
+        },
+        {
+          "text": "Chờ cọc 30% (0)",
+          "height": 88
+        },
+        {
+          "text": "Đã đặt lịch (0)",
+          "height": 88
+        },
+        {
+          "text": "Hoàn thành (0)",
+          "height": 88
+        },
+        {
+          "text": "Đã hủy (0)",
+          "height": 88
+        },
+        {
+          "text": "Nhắn studio",
+          "height": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2]
+    },
+    {
+      "label": "detail 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 192
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 322
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 226
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 144
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "detail 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 192
+        },
+        {
+          "text": "Tiếp tục khoản thanh toán pay-1",
+          "height": 322
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 226
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        },
+        {
+          "text": "Mở khoản thanh toán →",
+          "height": 144
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "detail 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem lại tư vấn hoặc nhắn studio →",
+          "height": 192
+        },
+        {
+          "text": "Thanh toán cọc 30% (540.000đ)",
+          "height": 322
+        },
+        {
+          "text": "Chọn ảnh cần chỉnh",
+          "height": 226
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2]
+    },
+    {
+      "label": "reminders 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 96
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "reminders 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Xem booking GS-1020 →",
+          "height": 96
+        }
+      ],
+      "levels": [1, 2, 3, 2, 2, 2, 2]
+    },
+    {
+      "label": "reminders 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 226
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 226
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "gateway 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Thanh toán thành công",
+          "height": 226
+        },
+        {
+          "text": "Thanh toán thất bại",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 226
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 274
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 130
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 226
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 274
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 130
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "label": "result 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Lịch chụp của tôi",
+          "height": 96
+        },
+        {
+          "text": "Xem chi tiết booking",
+          "height": 226
+        },
+        {
+          "text": "Tiếp tục thanh toán",
+          "height": 226
+        },
+        {
+          "text": "Xem thông báo nhắc lịch",
+          "height": 274
+        },
+        {
+          "text": "Chọn ảnh",
+          "height": 130
+        },
+        {
+          "text": "Xem tiến độ nhận ảnh",
+          "height": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2, 2]
+    }
+  ],
+  "uncaughtExceptions": []
+}

@@ -141,6 +141,35 @@ function findClashes(items, excludeCode) {
   return clashes;
 }
 
+// availability.md and PO decision 22: an interval must start at or after the opening time and
+// end at or before the closing time of the day it starts, in Vietnam time, using the current
+// setting (weekday Monday–Friday, weekend Saturday–Sunday). Past dates are not refused.
+// Takes items like findClashes ({ start, end } in ms; other fields are ignored) and returns one
+// entry per item outside the hours, in item order: { itemIndex, open, close, message }.
+function outsideOpeningHours(items) {
+  const outside = [];
+  items.forEach(({ start, end }, itemIndex) => {
+    const from = vnParts(start);
+    const to = vnParts(end);
+    const day = from.iso.slice(0, 10);
+    const weekday = new Date(day + 'T00:00:00Z').getUTCDay();
+    const { open, close } =
+      data.settings.openingHours[weekday === 0 || weekday === 6 ? 'weekend' : 'weekday'];
+    if (
+      start < Date.parse(day + 'T' + open + ':00+07:00') ||
+      end > Date.parse(day + 'T' + close + ':00+07:00')
+    ) {
+      outside.push({
+        itemIndex,
+        open,
+        close,
+        message: `Lịch ${from.time}–${to.time} ngày ${from.date} nằm ngoài giờ mở cửa ${open}–${close}.`,
+      });
+    }
+  });
+  return outside;
+}
+
 export {
   data,
   apiError,
@@ -151,5 +180,6 @@ export {
   instantOf,
   checkFields,
   findClashes,
+  outsideOpeningHours,
   range,
 };

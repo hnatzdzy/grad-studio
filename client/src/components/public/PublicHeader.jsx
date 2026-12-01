@@ -14,12 +14,11 @@ import Logo from './Logo.jsx';
 //   Escape and Đóng menu close it, focus goes back to the menu button), closed again on
 //   every navigation. The export keeps its menu button below 1024 px; 80rem is the app's
 //   breakpoint that matches it at 360, 768 and 1280.
-// Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3), which is
-// also where they land after sign-in; there is no customer home page, and the booking
-// request (/yeu-cau) is reached from the chat and the package pages, not from the menu.
-// The export's Đăng ký, Lịch chụp của tôi and the Thông báo bell have no route yet (F2,
-// F7), so they are left out. Chọn ảnh and Nhận ảnh belong to one booking and are not in
-// the menu. Any other signed-in role gets the home of their role, under its name.
+// Only what exists is linked. A signed-in customer gets Tin nhắn (/chat, F3) as in the
+// export. F7 adds the customer's real schedule and reminders; registration remains out
+// of scope. Other roles still get only their own home. The booking request (/yeu-cau) is
+// reached from the chat and the package pages, not from the menu; Chọn ảnh and Nhận ảnh
+// belong to one booking and are reached from it.
 const SCROLL_THRESHOLD = 40;
 const DESKTOP = '(min-width: 80rem)';
 
@@ -31,6 +30,7 @@ const NAV = [
 // F3: the customer's chat. Only a customer sees it; the guard of /chat would show any
 // other role "no access".
 const CHAT = { to: '/chat', label: 'Tin nhắn', end: false };
+const REMINDERS = { to: '/thong-bao', label: 'Thông báo', end: false };
 
 const firstLetter = (name) => (name.trim().split(/\s+/).pop() ?? '').charAt(0).toUpperCase();
 const shortName = (name) => name.trim().split(/\s+/).pop() ?? name;
@@ -67,11 +67,18 @@ export default function PublicHeader() {
   const clear = home && !scrolled;
   // From K2 and K3, signing in comes back to the same page (LoginPage reads ?next=).
   const loginTo = home ? '/dang-nhap' : `/dang-nhap?next=${encodeURIComponent(pathname + search)}`;
-  const links = !signedIn
-    ? NAV
-    : user.role === 'customer'
-      ? [...NAV, CHAT]
-      : [...NAV, { to: ROLE_HOME[user.role], label: ROLE_HOME_LABEL[user.role], end: true }];
+  const links = signedIn
+    ? [
+        ...NAV,
+        ...(user.role === 'customer' ? [CHAT] : []),
+        {
+          to: ROLE_HOME[user.role],
+          label: ROLE_HOME_LABEL[user.role],
+          end: user.role !== 'customer',
+        },
+        ...(user.role === 'customer' ? [REMINDERS] : []),
+      ]
+    : NAV;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
