@@ -159,15 +159,17 @@ function BookingList({ bookings }) {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd');
-  const shown = bookings
-    .filter(
-      (b) =>
-        normalize(b.code + ' ' + b.customerName).includes(normalize(q.trim())) &&
-        (!status || b.status === status) &&
-        (!payment || b.payments.some((p) => p.status === payment)) &&
-        (!from || dayOf(b) >= from) &&
-        (!to || dayOf(b) <= to),
-    )
+  // What the search box, the payment filter and the dates leave. The status buttons
+  // count within it, so each number is the number of rows its button shows.
+  const found = bookings.filter(
+    (b) =>
+      normalize(b.code + ' ' + b.customerName).includes(normalize(q.trim())) &&
+      (!payment || b.payments.some((p) => p.status === payment)) &&
+      (!from || dayOf(b) >= from) &&
+      (!to || dayOf(b) <= to),
+  );
+  const shown = found
+    .filter((b) => !status || b.status === status)
     .sort(
       (a, b) =>
         (sort === 'code'
@@ -276,7 +278,7 @@ function BookingList({ bookings }) {
               <button key={s} aria-pressed={status === s} onClick={() => setStatus(s)}>
                 {s || 'Tất cả'}{' '}
                 <span className="a2-status-count">
-                  {s ? bookings.filter((b) => b.status === s).length : bookings.length}
+                  {s ? found.filter((b) => b.status === s).length : found.length}
                 </span>
               </button>
             ))}
