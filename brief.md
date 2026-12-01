@@ -3533,3 +3533,12 @@ yến đã review #43 trên git, bạn kiểm tra rồi thực hiện sửa vớ
 
 Review source: Kim Yến's CHANGES_REQUESTED review of `d737c90`, https://github.com/NhatVy177/grad-studio/pull/43#pullrequestreview-6126902429. The following scope is the assistant's reading of that published review, not a second verbatim user prompt: remove the blank line splitting FRONTEND §5's PO table; prefer the nearest upcoming unfinished assigned appointment on N1 (keep past mock work reachable when no future appointment exists); clarify that upload completion is a server save, not manual studio approval. Preserve the shared Retry requirement in AGENTS §5 and add clear navigation from a foreign-job 403 instead of changing AsyncView globally. Work on the existing branch/PR, keep local changes and the running manual mock, record checks and AI-LOG, push and request Yến's review again. No merge is authorized by this follow-up.
 
+### 2026-12-01 · Vy · Match the F8 work layout to Figma and add the Photos tab
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
+
+hình 2 là giao diện bạn làm, màn 1 là giao diện figma, mình muốn cấu trúc, bố cục như bên figma nhen
+với có tab Ảnh nữa, vì sao bên mình làm k có tab ảnh
+
+Inputs: the two screenshots attached to this request (Figma N1 and the current application), the local Figma Make staff sources and existing staff/gallery contracts. Implementation interpretation, not additional verbatim user text: keep PR #43, match N1's greeting/summary and right-aligned day/week switch, compact week strip/timeline/photo-work cards and staff content width; add staff-only Photos navigation leading to the caller's assigned photo work and its existing N2/N3 routes. Tell Yến/Hằng before editing shared Layout/header files. Keep API ownership/permissions, the reviewed date-selection policy, actual data and accessible enlarged-text behavior; do not invent the prototype's deadlines, other staff's appointments or editing percentages. Keep the running manual mock/data, brief first, implementation in separate commits, AI-LOG last, push and ask Yến to re-review; no merge.
+
