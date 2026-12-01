@@ -53,6 +53,7 @@ In the six saved states: `banner`, `navigation`, `main`, `contentinfo`; exactly 
 
 - Timeline bars cut the customer name to *L…* or *Li…* when a milestone is short or the screen narrow (as before this branch).
 - The timeline, offer cards and offer form still show keys such as `staff:mai`.
+- The heading of the resource panel keeps the day of the current offer (*Thứ Bảy, 24/10*) while another day is being checked, for example 25/10 in `outside-only-*.png` and `closing-time-*.png` (as before this branch). The reasons name the checked day.
 
 ## Not checked
 
