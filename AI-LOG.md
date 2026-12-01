@@ -2806,6 +2806,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks:** assistant ran `npm run check` before each commit; `npm test` 161/161; `contract-check` 144/144 and strict 143/144 (`gallery.md:416`); on the build under `vite preview` with a real mock in headless Edge, 203/203 checks at 360/768/1280 px and 8/8 at 200 % text; local Nu checker, 0 messages on 11 rendered documents; accessibility trees of 6 states; comparison pictures with the Figma Make prototype. Details in `checks/a1-availability/README.md`.
 - **Not checked yet:** Yến's own trial; DevTools Accessibility pane by a person, screen reader, contrast measurement, other browsers, a real phone, network off, CI. Screenshots stay uncommitted until Yến confirms the final screen. Nothing pushed, no pull request.
 
+### 2026-12-01 — Yến — Name the checked day in the A1 panel heading
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5)
+- **Request:** “Sửa tiêu đề ngày”, answering the assistant's question after the hand-over; see `brief.md`, committed before the change in `e353aba`.
+- **Changed:** `02b6c8f`, `client/src/pages/admin/Planner.jsx`: the heading, its label and the offer badge moved into one `Heading`. While an offer is being composed the form renders it with the day of the timeline, or the typed day when there is no timeline; before the catalogue arrives, and on a booked or finished thread, it names the offer's day as before. A new offer or request now renders the badge anew together with the form. Then `checks/a1-availability/` and this entry. No change to `mock/`, `docs/api/` or styles.
+- **Rejected:** nothing recorded.
+- **Went wrong → caught by → told it:** The new catalogue check matched two elements with *Thử lại* → the browser run (213 passed, 1 failed) → the script's selector was made exact and everything was run again.
+- **Checks:** assistant ran `npm run check` before each commit; 214/214 browser checks, 11 of them new heading assertions, and 8/8 at 200 % text on the rebuilt preview; local Nu checker, 0 messages on 11 documents. `npm test` and `contract-check` were not run again, as `mock/` and `docs/api/` did not change.
+- **Not checked yet:** Yến's own trial; whether a screen reader still announces the badge after a new offer; the items listed as unchecked in `checks/a1-availability/README.md`.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
