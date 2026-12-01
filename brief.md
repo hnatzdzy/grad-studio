@@ -3758,6 +3758,41 @@ tạm thời z đi sợ sửa h k kịp, còn những gì phần mình mà ch l�
 
 Implementation reading, not a second verbatim prompt: keep the current approved behavior, without adding a final-file submission prerequisite. This explicitly authorizes publishing the existing local F8/editing/customer-note commits and requesting Kim Yến's review on the existing open PR #43. Check the remote head and preserve local unrelated files; push normally, with no history rewrite or merge. Update the PR description to the actual scope and verification. Inspect current repository/PR/review/task records to report remaining Vy work in priority order; do not implement unrelated tasks during this publication request.
 
+### 2026-12-02 · Vy · Build the registration and sign-in screens from Figma
+
+tool: OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in this session).
+
+Làm màn **Đăng ký và Đăng nhập** theo Figma, nối với API thật của dự án để dùng được với các màn đã có.
+
+Đọc `AGENTS.md`, `FRONTEND.md`, thiết kế Figma, contract xác thực và code đăng nhập hiện tại. Kiểm phần nào đã có để dùng lại, tránh tạo hai luồng xác thực.
+
+Tạo nhánh `vy/auth-ui` từ `origin/main` mới nhất, giữ nguyên thay đổi local. Ghi brief theo mẫu ngày · Vy · tên việc, dòng `tool:`, rồi prompt nguyên văn; commit trước khi làm.
+
+- **Đăng ký:** dùng đúng trường và quy tắc của contract; người dùng chỉ được tự đăng ký tài khoản Khách, không tự chọn quyền Admin/Nhân viên/Superadmin.
+- **Đăng nhập:** dùng được với cả bốn vai trò, về đúng trang theo quyền. Nếu được chuyển tới từ trang cần đăng nhập thì quay lại đúng đường dẫn hợp lệ sau khi đăng nhập.
+- Bố cục, kiểu chữ, khoảng cách và thông báo bám Figma. Có liên kết qua lại giữa Đăng ký và Đăng nhập.
+- Kiểm lỗi ở trình duyệt, hiển thị `message` của API cạnh đúng ô; khóa nút khi gửi, có trạng thái đang xử lý và cách thử lại khi lỗi. Không giả lập đăng ký/đăng nhập thành công.
+- Nếu thiếu hoặc phải đổi API, báo rõ đề xuất để mình chốt; sau đó viết và commit contract trước mock, test và giao diện.
+
+Kiểm đăng ký rồi đăng nhập bằng tài khoản vừa tạo; e-mail trùng, dữ liệu sai, sai mật khẩu, hết phiên và phân quyền. Kiểm **360/768/1280 px, chữ thường/200%, bàn phím và mock mode**. Chạy check, test, build; contract-check nếu thay API. Cập nhật route và PO trong FRONTEND và AI-LOG cuối.
+
+Không thêm dependency, đổi token giao diện hoặc sửa màn khác ngoài phần nối xác thực cần thiết. **Chỉ commit local, chưa push hoặc nhờ review.** Làm xong khởi động bản local, gửi đường dẫn để mình thử trước. Bạn có thể xem thêm hình ảnh mình đã gửi trong chat để thực hiện cho giống nhé
+
+References supplied with the request: `D:/dky.png` and `D:/dangnhap.png`. The Figma source is in the sibling prototype directory. The existing API has login/me only; the proposed registration endpoint is awaiting Vy’s explicit decision before any contract or mock change.
+
+### 2026-12-02 · Vy · Approve the customer registration API
+
+tool: OpenAI Codex (GPT-6; the exact runtime model variant is not exposed in this session).
+
+Question sent to Vy:
+
+> API hiện có chỉ hỗ trợ đăng nhập và kiểm tra phiên, chưa có đăng ký. Mình đề xuất thêm POST /api/auth/register: họ tên, e-mail, số điện thoại Việt Nam 10 số, mật khẩu 8–100 ký tự có chữ và số; chỉ tạo Khách, e-mail trùng báo lỗi cạnh ô, tạo xong chuyển sang đăng nhập với thông báo thành công. Nhập lại mật khẩu chỉ kiểm ở trình duyệt. Bạn chốt cách này để mình viết contract → mock → test trước màn đăng ký nhé?
+
+Vy’s answer, verbatim:
+
+> Đồng ý bổ sung như đề xuất
+
+This authorizes the registration contract and mock addition required by the screen task. Login and session verification remain on the existing endpoints/context. No e-mail activation or password-recovery endpoint was approved; neither is simulated.
 ### 2026-11-30 — Hằng — Add customer navigation and open chat after sign-in
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record the actual session. Branch: `hang/customer-home-links`.
@@ -3884,3 +3919,11 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
 
 The same authorization was first recorded in a749c22 before this integration. Reproduced for this branch. Keep F8 logic, publish and request re-review; no merge-rule exception was approved.
+
+### 2026-12-02 · Vy · Publish the completed authentication work
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
+
+The same authorization was first recorded in a749c22 before this integration. Reproduced here for the publication branch. Publish and request review; do not treat the self-merge question as approval to merge.

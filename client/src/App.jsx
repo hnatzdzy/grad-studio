@@ -12,6 +12,7 @@ import PublicHome from './pages/public/PublicHome.jsx';
 import PackagesPage from './pages/public/PackagesPage.jsx';
 import PackageDetailPage from './pages/public/PackageDetailPage.jsx';
 import LoginPage from './pages/public/LoginPage.jsx';
+import RegisterPage from './pages/public/RegisterPage.jsx';
 import ChatPage from './pages/customer/ChatPage.jsx';
 import BookingRequestPage from './pages/customer/BookingRequestPage.jsx';
 import ChoosePhotosPage from './pages/customer/ChoosePhotosPage.jsx';
@@ -41,6 +42,8 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
         <Routes>
+          <Route path="dang-nhap" element={<LoginPage />} />
+          <Route path="dang-ky" element={<RegisterPage />} />
           {/* F1 catalogue pages, the F3 customer chat and booking request, and the F9
               photo choice and delivery of one booking: the prototype's header and footer
               (PublicLayout). /chat, /yeu-cau, /chon-anh/:code and /nhan-anh/:code are for a
@@ -131,7 +134,6 @@ export default function App() {
             />
           </Route>
           <Route element={<Layout />}>
-            <Route path="dang-nhap" element={<LoginPage />} />
             <Route
               path="khach-hang"
               element={
