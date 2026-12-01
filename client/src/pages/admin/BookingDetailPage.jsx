@@ -216,14 +216,17 @@ function Detail({ loaded }) {
   const [notice, setNotice] = useState('');
   const opener = useRef(null);
   const noticeBox = useRef(null);
+  const title = useRef(null);
   const day = dayOf(booking);
 
-  // The button that opened the dialog can be gone or locked after the change (a
-  // cancelled booking has none): focus then goes to the message, not the top of the page.
+  // The button that opened the dialog can be gone or locked once the dialog closes (a
+  // cancelled booking has none): focus then goes to the message, or to the screen title
+  // after a refusal, not to the top of the page.
   useEffect(() => {
-    if (notice && (!opener.current?.isConnected || opener.current.disabled))
-      noticeBox.current?.focus();
-  }, [notice]);
+    const button = opener.current;
+    if (dialog || !button || (button.isConnected && !button.disabled)) return;
+    (notice ? noticeBox : title).current?.focus();
+  }, [dialog, notice]);
 
   const change = {
     booking,
@@ -240,7 +243,7 @@ function Detail({ loaded }) {
     <>
       <header className="a3-head">
         <div className="a3-title">
-          <h1>
+          <h1 ref={title} tabIndex={-1}>
             {shootTitles[booking.shootType] ?? booking.shootType} của {booking.customerName}
           </h1>
           <div className="a3-meta">
