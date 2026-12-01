@@ -2976,6 +2976,18 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** Port 3001 was held by another session's mock, and the five-server preview limit was reached. A small static server with an API proxy served the build. Its first mock port, 3011, was already used by the A1 planner review's mock (`review-a1-planner-2026-12-01/mock-3011.mjs`). The new mock exited with EADDRINUSE, which was seen only after the seed script had already run against that mock. That mock now holds a GS-1024 and a paid deposit it did not have before. The checks were rerun on a mock of this head at port 3043. Yến was told about the other mock.
 - **Not checked:** Contract-check, mock `slow`/`error`/`empty` modes and browser text at 200% (in Vy's 504 + 80 run). The 409 for a remaining payment paid during upload, Mai's makeup flow, Firefox/Safari, a screen reader, the real OS file picker and a side-by-side check with the Figma prototype. No human acceptance.
 
+### 2026-12-02 — Yến — Resolve the PR #27 conflicts with main
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/pa3-review-records`, in the separate worktree `D:/Temp/gs-records38`.
+- **Request:** See brief.md “Resolve the PR #27 conflicts with main”, `226f7ac`.
+- **Changed:** Merge `8c23124` brings `origin/main` `11bb8be` into `ed831e1` plus the request record, for PR #27. Only `brief.md` and `AI-LOG.md` conflicted. Both sides were kept, main’s entries first and then Yến’s review records. On main, Vy’s three integration entries of 01/12 and the two issue #15 entries stood after the PA#4 and PA#5 headings; they are now under PA#3, moved without text changes, and `## PA#4` and `## PA#5` are the last two headings, once each. No code was edited by hand.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → corrected:** The assistant started the first, uncommitted merge before the request was recorded in brief.md (`AGENTS.md` §7) → the assistant, comparing with the earlier merge records → it aborted that merge, committed the request as `226f7ac`, then merged and resolved again.
+- **Second session:** The assistant reported that the sessions A2 and A4 were running (`AGENTS.md` §9) before any commit. Yến then asked to commit and push. At the check before these commits A2 had stopped and A4 was still listed as running.
+- **Checks (assistant):** In both files the non-blank lines equal the merge base plus both sides’ additions, with nothing missing or extra; no conflict markers and no duplicate `###` headings. Compared with main, only these two files differ. `npm run check` passed before each commit and `npm test` passed 153/153 on the merged tree.
+- **Checks (human):** Yến states in the follow-up that CI is green and that Yến has checked; the message does not list what was checked. The GitHub runs found at that time were successful for `ed831e1` and for main `11bb8be`; the merged commit had not been pushed yet.
+- **Not checked yet:** The client build; CI and the merge state of the pushed commits, which are reported on PR #27.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
