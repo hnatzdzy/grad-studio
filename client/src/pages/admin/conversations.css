@@ -536,6 +536,16 @@
   height: var(--space-5);
   accent-color: var(--brand);
 }
+/* The room line and the list's loading, error and empty states take the whole row. */
+.a1-assign > :is(.a1-rooms, .async-status, .async-error, .async-empty) {
+  grid-column: 1/-1;
+}
+.a1-rooms {
+  margin: 0 0 var(--space-3);
+}
+.a1-assign .field {
+  align-content: start;
+}
 .a1-booking form > .button {
   display: flex;
   margin-left: auto;
