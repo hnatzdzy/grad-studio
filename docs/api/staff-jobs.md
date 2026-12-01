@@ -680,14 +680,14 @@ Content-Type: application/json
 
 ## Detailed photo editing (approved by Vy, 2 December 2026)
 
-These additions implement the approved Figma editing workspace. The shared customer's saved selection remains authoritative. No customer screen or gallery endpoint changes.
+These additions implement the approved Figma editing workspace. The shared customer's saved selection remains authoritative. Vy's 2 December correction adds customer-entered notes through the existing gallery selection API; staff only read them.
 
 An edit job detail adds `editing`; other job types answer `editing: null`:
 
 | Field of `editing` | Type and meaning |
 | --- | --- |
 | `version` | Positive integer, changes when the saved selection or editing data changes. Send the displayed version with mutations. |
-| `photos` | Saved-order list of `{ photoId, status, note }` for current selected IDs only. `status` is `Chưa chỉnh`, `Đang chỉnh` or `Đã xong`; `note` is an internal editor note, a string of at most 500 characters, initially empty. Photo bytes still use `selectedPhotos` and the existing protected preview endpoint. |
+| `photos` | Saved-order list of `{ photoId, status, note }` for current selected IDs only. `status` is `Chưa chỉnh`, `Đang chỉnh` or `Đã xong`; `note` is the customer's saved editing request from `selection.notes`, a read-only string or empty when absent. Staff cannot create/change it. Photo bytes still use `selectedPhotos` and the existing protected preview endpoint. |
 | `counts` | `{ total, pending, inProgress, done }`, derived from the current selected photos. No package-sized placeholder photos. |
 | `dueDate` | Optional internal date entered by the assigned editor, `YYYY-MM-DD` or `null`. Initially `null`; overdue dates warn without locking work. Historical dates are allowed. |
 | `reportedAt`, `reportedBy` | Server time in ISO 8601 `+07:00` and staff user ID, or `null`. Legacy completed seed jobs have completed photo states, without an invented report time. |
@@ -701,15 +701,15 @@ Successful detailed mutations and actual PO26 job transitions also synchronize t
 
 ### PATCH /api/staff/jobs/{jobId}/editing
 
-Role: assigned `staff`, edit job only. JSON body has exactly `version` and at least one of `changes` or `dueDate`. `changes` is a nonempty array of distinct `{ photoId, status?, note? }`, with at least one editable field per row. Only current selected photo IDs are accepted. No partial batch writes: validate the entire body, ownership, eligibility, version and all IDs before changing any record. An unknown field is a 400 field error. A no-op succeeds without changing version.
+Role: assigned `staff`, edit job only. JSON body has exactly `version` and at least one of `changes` or `dueDate`. `changes` is a nonempty array of distinct `{ photoId, status }`. Only current selected photo IDs are accepted. `note` is not writable by staff and is an unknown-field error. No partial batch writes: validate the entire body, ownership, eligibility, version and all IDs before changing any record. An unknown field is a 400 field error. A no-op succeeds without changing version.
 
-Success `200 { "job": { … } }` is the canonical detail. Changing a photo's status or note after reporting clears the report and reopens the job as `Đang làm`; starting detailed work from `Chưa bắt đầu` sets the job to `Đang làm`. All photos done does not itself report or complete the job. Editing only the due date keeps a valid report.
+Success `200 { "job": { … } }` is the canonical detail. Changing a photo's status after reporting clears the report and reopens the job as `Đang làm`; starting detailed work from `Chưa bắt đầu` sets the job to `Đang làm`. All photos done does not itself report or complete the job. Editing only the due date keeps a valid report.
 
 Common JSON errors use `{ "error": { "code": "…", "message": "…", "details": { … } } }`:
 
 | HTTP/code | Condition and message |
 | --- | --- |
-| 400 `VALIDATION_FAILED` | Missing/invalid version, fields, date, status, duplicate IDs, note over 500 characters or nonselected photo. `Dữ liệu chưa hợp lệ.`, with `details.fields` keyed by body field. Date validation rejects impossible dates. |
+| 400 `VALIDATION_FAILED` | Missing/invalid version, fields, date, status, duplicate IDs or nonselected photo. A submitted note is an unsupported field. `Dữ liệu chưa hợp lệ.`, with `details.fields` keyed by body field. Date validation rejects impossible dates. |
 | 401 `UNAUTHENTICATED` | Missing/bad token, `Bạn cần đăng nhập.` |
 | 403 `FORBIDDEN` | Wrong role/assignee, `Bạn không có quyền thực hiện thao tác này.` |
 | 404 `NOT_FOUND` | Unknown job, `Không tìm thấy việc này.` |
@@ -764,7 +764,7 @@ PATCH /api/staff/jobs/job-GS-1020-edit/editing HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{ "version": 1, "dueDate": "2026-10-28", "changes": [ { "photoId": "ph-GS-1020-012", "status": "Đã xong", "note": "Tông ấm hơn" }, { "photoId": "ph-GS-1020-004", "status": "Đã xong" }, { "photoId": "ph-GS-1020-007", "status": "Đã xong" } ] }
+{ "version": 1, "dueDate": "2026-10-28", "changes": [ { "photoId": "ph-GS-1020-012", "status": "Đã xong" }, { "photoId": "ph-GS-1020-004", "status": "Đã xong" }, { "photoId": "ph-GS-1020-007", "status": "Đã xong" } ] }
 ```
 
 ```http
