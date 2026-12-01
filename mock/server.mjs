@@ -28,6 +28,7 @@ import { readyForRemaining } from './payment-rules.mjs';
 import { staffRoutes } from './staff-jobs.mjs';
 import { galleryRoutes } from './gallery.mjs';
 import { notificationRoutes } from './notifications-admin.mjs';
+import { customerBookingRoutes } from './bookings-customer.mjs';
 import { MAX_PHOTO_BYTES } from './previews.mjs';
 
 const PORT = process.env.PORT === '0' ? 0 : Number(process.env.PORT) || 3001;
@@ -77,6 +78,7 @@ const routes = [
   ...staffRoutes,
   ...galleryRoutes,
   ...notificationRoutes,
+  ...customerBookingRoutes,
 ];
 
 /// auth.md: sign in and the current user.
@@ -591,7 +593,7 @@ function respond(req, url, mode, raw, found) {
     return apiError(400, 'VALIDATION_FAILED', 'Nội dung gửi lên quá lớn.');
   }
   const text = raw.bytes.toString('utf8');
-  if (text.trim() !== '') {
+  if (raw.bytes.length > 0) {
     try {
       body = JSON.parse(text);
     } catch {
