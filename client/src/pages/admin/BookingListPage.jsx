@@ -152,6 +152,7 @@ function BookingList({ bookings }) {
   const [payment, setPayment] = useState('');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  // Lower case first, so that a capital Đ is folded to d like đ.
   const normalize = (s) =>
     s
       .normalize('NFD')
