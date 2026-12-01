@@ -54,7 +54,6 @@ In the six saved states: `banner`, `navigation`, `main`, `contentinfo`; exactly 
 ## Known limits, not fixed here
 
 - Timeline bars cut the customer name to *L…* or *Li…* when a milestone is short or the screen narrow (as before this branch).
-- The timeline, offer cards and offer form still show keys such as `staff:mai`.
 
 ## Not checked
 
