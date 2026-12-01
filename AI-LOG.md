@@ -2917,6 +2917,19 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Still open:** the comparison with Figma (review step 11) has not passed; sorted by code the rows show no shoot date; the tile *Đã chụp, đang xử lý ảnh* still counts by date; at 320 px with 200 % text the date overflows the group heading (outside the three required widths).
 - **Not checked yet:** no screen was opened in a browser in this task; the 199 browser checks and the W3C check of 1 December were not run again after `403f067` and `3682b28`; the whole GS-1024 flow on a build that joins A1 to A4; Vy's review.
 
+### 2026-12-02 — Yến — Open the pull request for A3
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a3-chi-tiet-booking`, worktree `D:\Temp\gs-a3`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--open-the-pull-requests-for-a1-to-a4), recorded on the A2 branch in `1d215ea` and brought here by the merge.
+- **Changed:** `origin/main` was still `11bb8be`. Merge commit `edcc444` brings `yen/a2-danh-sach-booking` `4f4dc97` into this branch: the two fixes `403f067` (search for names starting with Đ) and `3682b28` (counts on the status buttons) with their records, the walkthrough sentence `7565f57`, the brief entry and the A2 log entries. Conflict only in `AI-LOG.md`; the entries of both sides were kept, this branch's first. `client/src/App.jsx` still imports the Admin detail screen as `AdminBookingDetailPage`. Then this entry.
+- **`BookingListPage.jsx`:** the prompt said to keep the A2 version. Git merged the file without conflict and the assistant kept that result: it has both A2 fixes and differs from the A2 file only by what `0a05d04` did on this branch, moving shared helpers into `bookingFormat.js` and removing the placeholder detail screen. Copying the A2 file over it would have undone that move, which `checks/a3/README.md` records.
+- **Rejected:** nothing recorded.
+- **Went wrong → caught by → corrected:** nothing in this task.
+- **Checks (assistant), at `edcc444`:** `npm run check`; `npm test` 153/153; contract check on a fresh mock 144/144, and 143/144 with `--strict-values` (the binary preview example `gallery.md:416`); client build (existing warning on the script file size); `vite preview` of that build with a fresh mock on ports of their own: `/`, `/admin/hoi-thoai`, `/admin/booking` and `/admin/booking/GS-1020` answered 200 with the app page, and `GET /api/auth/me` as Thảo went through the preview to the mock.
+- **Hand test of 2 December:** A3 9 of 9 steps passed, on a packaged build of 1 December, before the two A2 fixes reached this branch.
+- **Push and CI:** `edcc444` pushed as a new remote branch; [its CI run](https://github.com/NhatVy177/grad-studio/actions/runs/46723106710) succeeded. This entry is merged into `yen/a4-doi-huy-lich`, pushed, and the pull request into `yen/a2-danh-sach-booking`, to be merged after the A2 pull request, is opened on that push with Vy as reviewer: [pull request of this branch](https://github.com/NhatVy177/grad-studio/pulls?q=is%3Apr+head%3Ayen%2Fa3-chi-tiet-booking). CI runs only for pull requests into `main`, so the push run is the one to cite. Its number did not exist when this was committed.
+- **Not checked yet:** no screen was opened in a browser in this task; the 1,217 browser checks of `checks/a3/` were last run at `d281007`, before the merges of `main` and of the A2 fixes; the whole GS-1024 flow on a build that joins A1 to A4; Vy's review.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
