@@ -1,6 +1,6 @@
 # F8 staff screen checks — 1 December 2026
 
-Later approved per-photo editing, real Admin reports and current verification are documented in [detailed-editing](detailed-editing/README.md). The results below describe the original implementation, not the latest editing extension.
+Current customer-authored photo notes and Figma card corrections are documented in [customer-notes](customer-notes/README.md). The earlier per-photo editing/report extension is in [detailed-editing](detailed-editing/README.md). The results below describe the original implementation, not those later extensions.
 
 These are assistant-run checks, not manual acceptance by Vy, Hằng or Yến. The browser checks use a production build and independent normal mocks on port 0. No client test runner or application dependency was added. The original dirty checkout was kept on F11; implementation uses the separate `vy/f8-staff-ui` worktree.
 
