@@ -4558,6 +4558,20 @@ tool: OpenAI Codex (GPT-6)
 
 > Sửa bảng Routes cho mọi dòng có path mở được trên mock mới: `/lich-chup/GS-1020`, `/thanh-toan-thu/:id` **after G7** (mở sớm thì hiện thông điệp), `/ket-qua-thanh-toan/:id` after G7, `/staff/cong-viec/job-GS-1020-edit`, `/staff/anh-xem-truoc/job-GS-1020-shoot`; xóa dòng `/admin/hoi-thoai` lặp
 
+### 2026-12-02 · Vy · Add the missing authentication SVG gradient offsets
+
+tool: OpenAI Codex (GPT-6)
+
+> Sửa B2 để W3C hết báo lỗi thiếu `offset` trên màn Đăng nhập và Đăng ký.
+>
+> Tạo nhánh `vy/auth-svg-offset` từ `origin/main`. Ghi brief theo mẫu đã chốt và commit trước khi sửa.
+>
+> Trong `client/src/components/auth/AuthScene.jsx`, thêm `offset="0"` cho đúng hai thẻ `<stop>` đầu gradient đang thiếu thuộc tính này. Giữ nguyên màu và bố cục.
+>
+> Chạy `npm run check`, `npm test` và build. Dùng Nu HTML Checker kiểm **HTML đã render** của `/dang-nhap` và `/dang-ky`, xác nhận hai lỗi thiếu `offset` đã hết. Nếu còn lỗi khác thì ghi rõ.
+>
+> Commit bản sửa riêng, ghi AI-LOG cuối và báo SHA cùng kết quả. Chỉ commit local, chưa push.
+
 ### 2026-12-02 · Vy · Link A1 availability validation to the start-time field
 
 tool: OpenAI Codex (GPT-6)
