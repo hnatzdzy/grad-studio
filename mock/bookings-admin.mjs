@@ -198,10 +198,10 @@ export function publicBooking(booking) {
 }
 
 // Keep the editor's candidate out of publicBooking, which also serves customers.
-const adminBooking = (booking) => ({
-  ...publicBooking(booking),
-  editingHandoff: booking.jobs.find((job) => job.type === 'edit')?.editing?.handoff ?? null,
-});
+const adminBooking = (booking) => {
+  const handoff = booking.jobs.find((job) => job.type === 'edit')?.editing?.handoff;
+  return { ...publicBooking(booking), ...(handoff ? { editingHandoff: handoff } : {}) };
+};
 const detail = (booking, status = 200) => ({ status, body: { booking: adminBooking(booking) } });
 
 function create({ body, user }) {
