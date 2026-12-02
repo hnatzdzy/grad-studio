@@ -4484,3 +4484,15 @@ Sau khi sửa, những dòng trùng nhau sẽ có thêm một dòng nhỏ ngay b
 Đây là mã có sẵn của từng cuộc trò chuyện. Thảo sẽ thấy ngay trong danh sách, giống mã hiện ở đầu hội thoại khi mở ra.
 
 sửa z nha
+
+### 2026-12-02 · Vy · Verify the PA#3 routing checklist
+tool: OpenAI Codex (gpt-6.2-sol)
+
+Làm trên bản build mới nhất, có cả hai bản sửa vừa rồi, với mock riêng:
+
+1. **Kiểm từng route trong `FRONTEND.md`.** Đăng nhập đúng vai trò, dán URL để mở trực tiếp, tải lại, bấm link trong app để sang màn kế tiếp, rồi bấm **Back**. Ghi lại URL và dữ liệu sau mỗi bước. Ví dụ mở `/lich-chup/GS-1020`, đi sang **Chọn ảnh**, rồi Back phải về đúng booking GS-1020.
+2. **Kiểm đăng nhập và phân quyền.** Khi chưa đăng nhập, mở `/lich-chup/GS-1020` rồi đăng nhập Linh, app phải đưa về đúng booking. Linh mở `/admin/booking` thì phải thấy màn không có quyền. Kiểm tương tự với các vai trò còn lại, rồi đăng xuất và xác nhận trang bảo vệ yêu cầu đăng nhập lại.
+3. **Kiểm route đặc biệt và dữ liệu sau thao tác.** URL lạ phải hiện trang không tìm thấy. Trang thanh toán mở khi chưa có mã phải hiện thông báo rõ. Sau khi gửi tin hoặc tạo booking, dữ liệu mới phải hiện ngay trên màn hình.
+4. **Lưu bảng kết quả.** Mỗi dòng ghi **route, vai trò, mở trực tiếp, reload, Back và kết quả**. Nếu phát hiện lỗi, ghi bước tái hiện rồi sửa đúng chỗ đó và chạy lại.
+
+Nếu kiểm đủ và đều đạt, mình có thể nâng điểm nháp lên **10/10 bằng minh chứng kiểm thử**, kể cả khi phần routing hiện tại đã chạy tốt và không cần sửa code.
