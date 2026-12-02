@@ -9,7 +9,6 @@ import SettingsPage from './pages/superadmin/SettingsPage.jsx';
 import Layout from './components/Layout.jsx';
 import PublicLayout from './components/public/PublicLayout.jsx';
 import ScrollManager from './components/ScrollManager.jsx';
-import RoleHome from './components/RoleHome.jsx';
 import PublicHome from './pages/public/PublicHome.jsx';
 import PackagesPage from './pages/public/PackagesPage.jsx';
 import PackageDetailPage from './pages/public/PackageDetailPage.jsx';
@@ -172,7 +171,7 @@ export default function App() {
               path="quan-tri"
               element={
                 <RequireRole roles={['admin']}>
-                  <RoleHome title="Trang quản trị" />
+                  <Navigate to="/admin/hoi-thoai" replace />
                 </RequireRole>
               }
             />

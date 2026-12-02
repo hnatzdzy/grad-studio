@@ -21,10 +21,7 @@ export default function Layout() {
       <StudioHeader
         key={pathname}
         onSignOut={handleSignOut}
-        adminLinks={[
-          ['/admin/hoi-thoai', 'Hội thoại'],
-          ['/admin/booking', 'Booking'],
-        ]}
+        adminLinks={[['/admin/booking', 'Booking']]}
         superadminLinks={[['/he-thong/cai-dat', 'Cài đặt']]}
         staffLinks={[['/staff/anh', 'Ảnh']]}
       />
