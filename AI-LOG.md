@@ -3519,6 +3519,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The first probes used the wrong wording and response status for duplicate e-mail, and read a button's own disabled property without allowing for a disabled fieldset or `aria-disabled`. Comparing the rendered controls and request statuses caught the probe errors. The assistant corrected the probes and reran the affected scenarios. The first log insertion matched an inline heading reference. The commit diff caught the placement error, and the assistant restored the historical line and moved the entry.
 - **Checks:** Assistant-run Chrome passed 111/112 assertions across 20 scenarios on a production build with isolated mocks. Both composers passed the 360/768/1280 px checks at 16 px and 32 px browser text. The wrong-type and 2,097,153-byte files caused no upload requests. The Admin clash planner shows a contract-shaped `items[0].start` API error in a general alert, with no association to the date or time field. Build and `npm run check` passed, and `npm test` passed 209/209. The demo on port 5179 was untouched. No independent human check was recorded.
 
+### 2026-12-02 — Vy — Apply Hằng's review to the chat composer
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** In `brief.md` (`9fde80e`). Apply the prior chat label request with [Hằng's confirmation and feedback](https://github.com/NhatVy177/grad-studio/pull/35#issuecomment-7343061833).
+- **Changed:** Moved the general API alert beneath the message row in the shared composer, so both views show field and general errors below the textarea. Updated the F3 documentation (`eaf3202)). Recorded baseline and browser checks in `checks/pa3-chat-review/` (`13f9074`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The baseline measured the 500 alert above the textarea in all six width/view pairs. The assistant moved the alert. A probe for enlarged text also forced scroll-to-center before every click, which made its focus check unreliable in the sticky thread layout. The assistant reran the send and actual focus-return checks with targeted controls and keyboard input, and measured the visible button's pointer hit target separately.
+- **Checks:** The isolated production browser runs passed 78/78 at each text size across 360/768/1280 px, plus 15/15 in the 360 px pointer probe. Both 400 and 500 errors show below the textbox, preserve the draft, restore deliberately moved focus and prevent a duplicate write. A successful retry clears the sent draft. Client build, `npm run check` and 209/209 mock tests passed. No independent human check was recorded.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
