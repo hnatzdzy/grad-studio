@@ -1,0 +1,139 @@
+{
+  "group": "flow",
+  "font": 32,
+  "cases": [
+    {
+      "width": 360,
+      "font": 32,
+      "view": "existing thread",
+      "checks": [
+        {
+          "name": "Real label visible above the associated textarea",
+          "ok": true,
+          "detail": {
+            "label": "Tin nhắn cho studio",
+            "forMatches": true,
+            "labelHeight": 96,
+            "labelVisible": true,
+            "labelAbove": true,
+            "extraComposerHeight": 104,
+            "gap": 8,
+            "viewport": 345,
+            "width": 345
+          }
+        },
+        {
+          "name": "Only the label and one existing gap added, with no horizontal scrolling",
+          "ok": true
+        },
+        {
+          "name": "Chrome exposes the label on the textbox",
+          "ok": true
+        },
+        {
+          "name": "400 button hit testing",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "hit": "cu-button",
+            "y": 676
+          }
+        },
+        {
+          "name": "400 pending button disabled",
+          "ok": true
+        },
+        {
+          "name": "400 feedback beneath textarea and attached to it",
+          "ok": true,
+          "detail": {
+            "below": true,
+            "linked": true,
+            "text": "Máy chủ từ chối nội dung kiểm thử."
+          }
+        },
+        {
+          "name": "400 draft kept and focus returned",
+          "ok": true,
+          "detail": {
+            "retained": true,
+            "focusWasElsewhere": true,
+            "focused": true
+          }
+        },
+        {
+          "name": "400 only one request despite click and Enter",
+          "ok": true,
+          "detail": 1
+        },
+        {
+          "name": "500 button hit testing",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "hit": "cu-button",
+            "y": 676
+          }
+        },
+        {
+          "name": "500 pending button disabled",
+          "ok": true
+        },
+        {
+          "name": "500 feedback beneath textarea and attached to it",
+          "ok": true,
+          "detail": {
+            "below": true,
+            "linked": true,
+            "text": "Có lỗi xảy ra, vui lòng thử lại."
+          }
+        },
+        {
+          "name": "500 draft kept and focus returned",
+          "ok": true,
+          "detail": {
+            "retained": true,
+            "focusWasElsewhere": true,
+            "focused": true
+          }
+        },
+        {
+          "name": "500 only one request despite click and Enter",
+          "ok": true,
+          "detail": 1
+        },
+        {
+          "name": "Retry sends exactly one message",
+          "ok": true
+        },
+        {
+          "name": "Only a successful send clears the draft",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "path": "/api/conversations/messages",
+          "method": "POST",
+          "source": "controlled field error",
+          "atMs": 2707,
+          "status": 400
+        },
+        {
+          "path": "/api/conversations/messages",
+          "method": "POST",
+          "source": "mock error mode",
+          "atMs": 3923,
+          "status": 500
+        },
+        {
+          "path": "/api/conversations/messages",
+          "method": "POST",
+          "source": "mock",
+          "atMs": 5297,
+          "status": 201
+        }
+      ]
+    }
+  ]
+}
