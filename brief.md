@@ -4572,6 +4572,30 @@ tool: OpenAI Codex (GPT-6)
 >
 > Commit bản sửa riêng, ghi AI-LOG cuối và báo SHA cùng kết quả. Chỉ commit local, chưa push.
 
+### 2026-12-02 · Yến · Fix the remaining W3C reports on the shared select and header menus
+
+tool: Claude Code (Claude Opus 5.5)
+
+> B1: `aria-controls` chỉ đặt khi listbox đã render (`client/src/components/Select.jsx:111`); kiểm Nu trên outerHTML `/admin/hoi-thoai`, `/admin/booking`: hết lỗi aria-controls. B3: chạy checker W3C bản mới cho `details[name]` và `button[role=combobox]`; còn báo thì đổi markup (`StudioHeader.jsx`, `Select.jsx`), 0 lỗi.
+
+Follow-up, after the assistant asked whether to download the newest checker (`vnu.jar` 26.11.28, 32.5 MB, from the `validator/validator` GitHub release):
+
+> Có, tải và chạy
+
+### 2026-12-02 · Yến · Review and merge Vy's PR #59 for plan item A1
+
+tool: Claude Code (Claude Opus 5.5)
+
+> Vy có gửi tôi plan này, Vy đã xong A1, check và duyệt PR liên quan, merge nêu thỏa. Sau đó tiến hành tự động hoàn thành tiếp các phần task của tôi giúp tôi
+
+The plan pasted with this request is Vy's PA#3 hand-in plan; its A1 row is quoted in Vy's entry *Document fresh-mock route examples for PA#3* above. This brief was written after the review and merge, not before.
+
+### 2026-12-02 · Yến · Resolve the PR #61 conflicts with main and move its review to Hằng
+
+tool: Claude Code (Claude Opus 5.5)
+
+> Resolve conflict trên #61, chuyển reviewers sang hằng
+
 ### 2026-12-02 · Vy · Link A1 availability validation to the start-time field
 
 tool: OpenAI Codex (GPT-6)
