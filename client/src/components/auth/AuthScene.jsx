@@ -10,11 +10,11 @@ function Camera() {
       <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="auth-camera-body" x2="0" y2="1">
-            <stop stopColor="var(--muted)" />
+            <stop offset="0" stopColor="var(--muted)" />
             <stop offset="1" stopColor="var(--ink)" />
           </linearGradient>
           <radialGradient id="auth-camera-glass" cx=".35" cy=".35" r=".8">
-            <stop stopColor="var(--paper)" />
+            <stop offset="0" stopColor="var(--paper)" />
             <stop offset=".35" stopColor="var(--brand)" />
             <stop offset="1" stopColor="var(--ink)" />
           </radialGradient>
