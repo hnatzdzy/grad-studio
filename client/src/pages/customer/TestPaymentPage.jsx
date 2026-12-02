@@ -26,7 +26,9 @@ function PaymentInfo({ payment, booking }) {
         <div>
           <dt>Booking</dt>
           <dd>
-            <Link to={`/lich-chup/${booking.code}`}>{booking.code}</Link>
+            <Link className="f7-booking-link" to={`/lich-chup/${booking.code}`}>
+              {booking.code}
+            </Link>
           </dd>
         </div>
         <div>
