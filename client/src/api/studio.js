@@ -16,3 +16,7 @@ export const createBooking = (conversationId, assignments) =>
   request('/api/admin/bookings', { method: 'POST', body: { conversationId, assignments } });
 
 export const listBookings = () => request('/api/admin/bookings');
+const bookingPath = (code) => '/api/admin/bookings/' + encodeURIComponent(code);
+export const getBooking = (code) => request(bookingPath(code));
+export const setFinalLink = (code, finalFileUrl) =>
+  request(bookingPath(code) + '/final-link', { method: 'PUT', body: { finalFileUrl } });

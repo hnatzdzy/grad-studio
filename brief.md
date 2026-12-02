@@ -3751,6 +3751,18 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking
 
 The answer to the assistant’s question whether to merge the new `main` (PR #22) into the A2 branch.
 
+### 2026-12-01 — Yến — Booking detail screen A3 and the final file link
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a3-chi-tiet-booking`
+
+> Làm A3 trên yen/a3-chi-tiet-booking sau lượt việc nhóm, dựa vào contract đã ghép của #18. Đọc ../figma-reference/src/pages/admin/booking/BookingDetailPage.tsx, DetailAside.tsx, component liên quan và ../figma-reference/src/styles/theme.css. Mở từ hàng A2, dán trực tiếp /admin/booking/<code> rồi reload: hiển thị đúng khách, gói, mốc makeup/chụp, người/phòng, tiến độ, cọc và phần còn lại cùng trạng thái từng khoản theo API. Dùng GS-1022 để Vy mở thẳng; thử GS-1024 cả trước/sau tạo và mã không tồn tại (404).
+>
+> Cho Thảo gắn link file cuối đúng điều kiện của bookings-admin.md. Thử đủ điều kiện, thiếu điều kiện, URL sai và API từ chối; giữ giá trị người dùng đã nhập và hiện lỗi cạnh trường. Sau thành công, kiểm lại dữ liệu khi reload. Trên bản build chạy bằng vite preview, dùng Thảo kiểm mở thẳng, reload, đăng xuất/đăng nhập trở lại đúng route và sai vai. Kiểm mock normal/slow/error/empty, Thử lại, nhãn và lỗi từng trường, giữ dữ liệu sau lỗi, chặn gửi đôi. So ảnh cùng trạng thái với Figma ở 360/768/1280 px; kiểm bàn phím, Accessibility và W3C trên HTML đã render. Lưu ảnh vào screenshots/, kết quả vào checks/, ghi route và tài khoản vào FRONTEND.md. Đưa tôi route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA và phần còn cần kiểm tay. Nếu thiếu contract, nêu endpoint và trường thiếu để tách sang việc API. Dừng local cho tôi nghiệm thu; sửa góp ý trên cùng nhánh, chờ tôi xác nhận bản cuối của màn rồi mới push/mở PR.
+
+The prompt writes the route as `/admin/booking/` followed by a code; `<code>` marks that place. It was sent on 30/11 while another assistant session was working in the repository, so the assistant read the sources only and asked. Yến answered on 1/12:
+
+> Các phiên khác đã xong, làm tiếp A3
+
 ### 2026-12-01 — Yến — Merge main into the A1 to A4 branches
 
 Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`, then `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich`

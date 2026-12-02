@@ -2,7 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import RequireRole from './auth/RequireRole.jsx';
 import ConversationsPage from './pages/admin/ConversationsPage.jsx';
-import BookingListPage, { BookingDetailPending } from './pages/admin/BookingListPage.jsx';
+import BookingListPage from './pages/admin/BookingListPage.jsx';
+import AdminBookingDetailPage from './pages/admin/BookingDetailPage.jsx';
 import AdminAccountsPage from './pages/superadmin/AdminAccountsPage.jsx';
 import SettingsPage from './pages/superadmin/SettingsPage.jsx';
 import Layout from './components/Layout.jsx';
@@ -163,7 +164,7 @@ export default function App() {
               path="admin/booking/:code"
               element={
                 <RequireRole roles={['admin']}>
-                  <BookingDetailPending />
+                  <AdminBookingDetailPage />
                 </RequireRole>
               }
             />
