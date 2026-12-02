@@ -4435,3 +4435,10 @@ tool: OpenAI Codex (GPT-6). Committed before implementation.
 References: the attached Admin-accounts screenshot, reminder-card crop and seven-day settings screenshot. Earlier clarification excluding the invited state remains in force.
 
 Clarifications before the contract: Vy chose "Bổ sung khung giờ gửi, giữ cả hai kênh" and then "Lùi về giờ hợp lệ gần nhất". The reminder window uses Vietnam time; a nominal time before the opening moves to the preceding day's window end, and one after the end moves to that day's end. Both boundaries are allowed, and overnight windows are not supported. Both email and account channels remain mandatory. These are Vy's implementation decisions, not a newly posted PO answer. Contract first, then mock, own regressions and UI; keep existing reminders and historical timestamps unchanged. A new PR is for Hằng to review/merge after final-head CI, without self-merge.
+
+### 2026-12-02 · Vy · Place the Superadmin footer at the bottom of a short page
+tool: OpenAI Codex (GPT-6). Committed before the follow-up.
+
+> bạn đưa cái này xuống cuối trang giúp mình nhé
+
+Reference: the attached footer screenshot. Keep the footer in normal flow: at the viewport bottom on a short Superadmin screen, after the content on a long screen. Preserve the measured S2 save-bar space. Continue in PR #57 without changing other roles, endpoints or the shared footer component.
