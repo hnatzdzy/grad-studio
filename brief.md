@@ -4402,3 +4402,17 @@ tool: OpenAI Codex (GPT-6). Committed before updating the review workflow.
 > ê thoi sợ quá đổ lại thành Hằng review merge giúp mình nhé, 3 cái nớ mình ch merge
 
 The earlier self-merge exception is withdrawn for these three changes. Keep their combined PR #54 open for Hằng to review and merge with a merge commit only after the final-head CI succeeds and review findings are resolved. Update the PR description and send Hằng the review request. Preserve the historical request and records, adding a dated correction rather than deleting them. PR #55 contains only the Admin-home subset already included in #54; point to #54 without merging either PR.
+
+
+### 2026-12-02 · Vy · Align Superadmin screens with Figma and add the reminder sending window
+tool: OpenAI Codex (GPT-6). Committed before implementation.
+
+> mình cần giao diện như trên figma mình gửi nhé
+> khung chữ sát bên trái, cac trạng thái nằm thẳng hằng với ô tìm kiếm
+> có dòng chữ mờ trong ô textbox, sửa như hình ảnh mình đã đính kèm
+> thời điểm nhắc sao k thể làm giống bên figma á. mình có để hình 2 đính kèm, bạn check giúp mình.
+> icon nút mở của mình đang bị to quá, cách bố cục cũng khác. Mình đã đính kèm cả 3 ảnh prototype trên figma, bạn tinh chỉnh cho đúng nhen. À làm pull request sao cho Hằng tiện merge nhất nhé
+
+References: the attached Admin-accounts screenshot, reminder-card crop and seven-day settings screenshot. Earlier clarification excluding the invited state remains in force.
+
+Clarifications before the contract: Vy chose "Bổ sung khung giờ gửi, giữ cả hai kênh" and then "Lùi về giờ hợp lệ gần nhất". The reminder window uses Vietnam time; a nominal time before the opening moves to the preceding day's window end, and one after the end moves to that day's end. Both boundaries are allowed, and overnight windows are not supported. Both email and account channels remain mandatory. These are Vy's implementation decisions, not a newly posted PO answer. Contract first, then mock, own regressions and UI; keep existing reminders and historical timestamps unchanged. A new PR is for Hằng to review/merge after final-head CI, without self-merge.
