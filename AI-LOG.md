@@ -3528,6 +3528,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The baseline measured the 500 alert above the textarea in all six width/view pairs. The assistant moved the alert. A probe for enlarged text also forced scroll-to-center before every click, which made its focus check unreliable in the sticky thread layout. The assistant reran the send and actual focus-return checks with targeted controls and keyboard input, and measured the visible button's pointer hit target separately.
 - **Checks:** The isolated production browser runs passed 78/78 at each text size across 360/768/1280 px, plus 15/15 in the 360 px pointer probe. Both 400 and 500 errors show below the textbox, preserve the draft, restore deliberately moved focus and prevent a duplicate write. A successful retry clears the sent draft. Client build, `npm run check` and 209/209 mock tests passed. No independent human check was recorded.
 
+### 2026-12-02 — Vy — Verify and repair responsive open states for PA#3
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** In `brief.md` (`d7cdbcd`). Verify and repair open dialogs, navigation, filters and subtabs at 360/768/1280 px. Measure clipping and tap targets and verify keyboard focus and rendered HTML. Vy explicitly authorized fixing Hằng's two modal focus issues without prior notification (`9a8c569`).
+- **Changed:** Increased the shared F7 booking-code link from 24 to 44 px at 360 px (`651bde9)). Kept Tab and Shift+Tab inside the native modal public drawer and chat details sheet by wrapping at the focus boundaries (`1dfea82`). Added browser measurements and rendered-HTML checker evidence in `checks/pa3-responsive-html/` (`985b8f0`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The first 360 px Admin dialog probe looked for direct action buttons before opening the mobile overflow menu. The rendered actions exposed that test assumption. The assistant opened the menu first and checked focus returns to its button on closing the dialog. Two saved rendered HTML samples also contained a whitespace-only line. The diff check flagged it, and the normalized samples still passed Nu.
+- **Checks:** Assistant ran Chromium at 360/768/1280 px. All 124 normal-text and 39 enlarged-text customer cases fit horizontally and had one visible H1 with no skipped levels. The 24 modal cases wrapped keyboard focus in both directions and returned it with Escape. The F7 links both opened GS-1020 with Enter. Nu Html Checker 26.11.28 reported zero errors or warnings on 53 rendered documents. Client build, `npm run check` and 209/209 mock tests passed. No human check was recorded.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
