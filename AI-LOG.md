@@ -3925,6 +3925,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** A formatter command bypassed the Markdown ignore rules, changing layout outside the change logs. The diff showed the churn. The assistant restored the original files and reapplied only the new entries before committing.
 - **Checks:** Assistant verified the 87 commit references and the additive-only diff. Before and after, separate fresh mocks gave 158/158 in normal mode and 157/158 in strict mode. The sole strict difference was the documented 200 JPEG body from the preview endpoint. `npm run check`, `git diff --check` and `npm test` (209/209) passed. No human check was required.
 
+### 2026-12-02 — Vy — Publish the combined PA#3 fixes for Hằng's review
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See `brief.md`, “Publish the combined PA#3 fixes for Hằng's review” (`1ca62d6`).
+- **Changed:** Merged `vy/pa3-contract-changes` at `e0446a6` into `vy/pa3-ai-log-sections` (`5911f1e`). Resolved `brief.md` and `AI-LOG.md` by preserving both sides' text and placing the contract audit under PA#3. The merge adds the contract and mock change-history entries and their evidence to the existing fixes. Verified `SELF_ASSESSMENT_REPORT.md` has no diff from `main`.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** Nothing went wrong.
+- **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and `npm run build --prefix client`. Contract-check on separate fresh mocks passed 158/158 in normal mode and 157/158 in strict mode. The strict failure is the known JPEG response at `GET /api/previews/ph-GS-1020-001`, whose example omits the binary body. The assistant also checked the staged merge for whitespace errors and verified the milestone headings and the contract branch ancestry.
+- **Not checked yet:** GitHub CI and Hằng's review were pending at the time of this commit.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
