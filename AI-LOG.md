@@ -3955,6 +3955,17 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** `npm run check` passed (exit 0) and `git diff --check` was clean. Production build into a scratch folder (not `client/dist/`), `vite preview --port 4191 --strictPort`, fresh copy of `mock/` on port 3001, headless Chromium. Signed in as Tuấn through `/dang-nhap?next=%2Fstaff%2Fanh`; at 360, 768 and 1280 px `/staff/anh` has one `<h1>` *Ảnh*, `<h2>` *GS-1020* with *Nguyễn Thùy Linh* below and *GS-1022* with *An* below, matching `GET /api/staff/jobs`; no `·` in `<main>`, no horizontal scroll, the sub-line is 14 px, each *Mở ảnh booking →* link is 44 px tall. At 360 and 1280 px both links open their own N3 job (`/staff/anh-xem-truoc/job-GS-1020-shoot`, `…/job-GS-1022-shoot`). 200 % text was not re-checked because no CSS changed. `npm test` and contract-check were not run: presentation-only change, as the brief allows.
 - **Not checked yet:** Hằng's own look at the screen and review of the diff; CI; merge before Vy's final build of `client/dist/` (A2) and packaging (A4).
 
+### 2026-12-02 — Hằng — Publish the B4 staff Photos fix for Vy's review
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** See “Publish the B4 staff Photos fix and request Vy's review” in `brief.md` (`3e5936a`).
+- **Changed:** `git diff --check origin/main...HEAD` first failed with `brief.md:4589: new blank line at EOF` (the brief commit `3e5936a` ended in `\n\r\n`). With Hằng's permission the assistant added `b46ce1d`, which only removes that line; `3e5936a` was not amended. Its escaped `<code>` in Yến's 30/11 A3 prompt and the formatting-correction note stay, as Hằng decided, and the PR body asks Vy to review them. Pushed `hang/pa3-audit-fixes` normally (`cefe065..b46ce1d`). Opened PR #64 (https://github.com/NhatVy177/grad-studio/pull/64) into `main`, ready for review, with head `b46ce1d`. Requested review from `NhatVy177`, whom the GitHub profile and the repository's collaborators list show as Nguyễn Nhật Vy (admin); the request succeeded. Posted one Vietnamese handoff comment tagging Vy (https://github.com/NhatVy177/grad-studio/pull/64#issuecomment-7348995831). No code change, no build, no merge.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** The trailing blank line in `brief.md` was caught by `git diff --check`. The assistant stopped before pushing and asked Hằng, who allowed a separate commit for that fix.
+- **Checks:** Before pushing, after `git fetch`: `main` (`d6df00a`) still has the `·` line, and the branch's diff against it touches only `PhotoWorkPage.jsx`, `brief.md` and `AI-LOG.md`. On `b46ce1d`, `npm run check` passed and `git diff --check origin/main...HEAD` was clean. A test merge (`git merge-tree`) with `d6df00a` conflicts in `AI-LOG.md` and `brief.md`. GitHub reports PR #64 as `CONFLICTING`; the assistant did not resolve the conflict. No build, browser run or `npm test` was repeated because the code has not changed since `e266e6a`.
+- **CI:** On `cefe065` the push run passed. The push run on `b46ce1d` (`46905567619`) was still in progress when this entry was written; Hằng asked not to wait for it. CI for this record commit is also pending.
+- **Not checked yet:** Vy's review; CI results; the `AI-LOG.md` and `brief.md` conflicts; merge before Vy's A2 build and A4 packaging.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
