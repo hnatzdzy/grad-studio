@@ -24,6 +24,8 @@ const paths = {
       <path d="M3 7V4h14M20 11h-6v5h6M17 13.5h.1" />
     </>
   ),
+  chevron: <path d="m9 6 6 6-6 6" />,
+  chat: <path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5" />,
   hourglass: (
     <>
       <path d="M5 3h14M5 21h14M7 3v3c0 3 5 4 5 6s-5 3-5 6v3M17 3v3c0 3-5 4-5 6s5 3 5 6v3" />

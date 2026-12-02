@@ -1,0 +1,2411 @@
+{
+  "branch": "yen/a2-danh-sach-booking",
+  "afterFix": {
+    "commit": "3682b28",
+    "steps": {
+      "4c": [
+        {
+          "name": "360: none: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [2, 2],
+            "shown": [4, 2, 2, 0, 0],
+            "Đã đặt lịch": [2, 2],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [4, 4]
+          }
+        },
+        {
+          "name": "360: payment Chờ thanh toán: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [1, 1, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [1, 1]
+          }
+        },
+        {
+          "name": "360: payment Đã thanh toán: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [3, 1, 2, 0, 0],
+            "Đã đặt lịch": [2, 2],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [3, 3]
+          }
+        },
+        {
+          "name": "360: payment Thất bại: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [0, 0, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [0, 0]
+          }
+        },
+        {
+          "name": "360: from 22/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "360: to 21/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "360: search An: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [2, 2],
+            "shown": [3, 2, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [3, 3]
+          }
+        },
+        {
+          "name": "360: search thuy: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [1, 0, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [1, 1]
+          }
+        },
+        {
+          "name": "360: search nothing: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [0, 0, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [0, 0]
+          }
+        },
+        {
+          "name": "360: search An, paid, from 22/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "360: Xóa lọc brings back all numbers",
+          "ok": true,
+          "detail": ["4", "2", "2", "0", "0"]
+        },
+        {
+          "name": "768: none: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [2, 2],
+            "shown": [4, 2, 2, 0, 0],
+            "Đã đặt lịch": [2, 2],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [4, 4]
+          }
+        },
+        {
+          "name": "768: payment Chờ thanh toán: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [1, 1, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [1, 1]
+          }
+        },
+        {
+          "name": "768: payment Đã thanh toán: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [3, 1, 2, 0, 0],
+            "Đã đặt lịch": [2, 2],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [3, 3]
+          }
+        },
+        {
+          "name": "768: payment Thất bại: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [0, 0, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [0, 0]
+          }
+        },
+        {
+          "name": "768: from 22/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "768: to 21/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "768: search An: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [2, 2],
+            "shown": [3, 2, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [3, 3]
+          }
+        },
+        {
+          "name": "768: search thuy: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [1, 0, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [1, 1]
+          }
+        },
+        {
+          "name": "768: search nothing: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [0, 0, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [0, 0]
+          }
+        },
+        {
+          "name": "768: search An, paid, from 22/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "768: Xóa lọc brings back all numbers",
+          "ok": true,
+          "detail": ["4", "2", "2", "0", "0"]
+        },
+        {
+          "name": "1280: none: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [2, 2],
+            "shown": [4, 2, 2, 0, 0],
+            "Đã đặt lịch": [2, 2],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [4, 4]
+          }
+        },
+        {
+          "name": "1280: payment Chờ thanh toán: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [1, 1, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [1, 1]
+          }
+        },
+        {
+          "name": "1280: payment Đã thanh toán: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [3, 1, 2, 0, 0],
+            "Đã đặt lịch": [2, 2],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [3, 3]
+          }
+        },
+        {
+          "name": "1280: payment Thất bại: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [0, 0, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [0, 0]
+          }
+        },
+        {
+          "name": "1280: from 22/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "1280: to 21/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "1280: search An: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [2, 2],
+            "shown": [3, 2, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [3, 3]
+          }
+        },
+        {
+          "name": "1280: search thuy: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [1, 0, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [1, 1]
+          }
+        },
+        {
+          "name": "1280: search nothing: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [0, 0],
+            "shown": [0, 0, 0, 0, 0],
+            "Đã đặt lịch": [0, 0],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [0, 0]
+          }
+        },
+        {
+          "name": "1280: search An, paid, from 22/10: numbers equal rows",
+          "ok": true,
+          "detail": {
+            "Chờ cọc 30%": [1, 1],
+            "shown": [2, 1, 1, 0, 0],
+            "Đã đặt lịch": [1, 1],
+            "Hoàn thành": [0, 0],
+            "Đã hủy": [0, 0],
+            "Tất cả": [2, 2]
+          }
+        },
+        {
+          "name": "1280: Xóa lọc brings back all numbers",
+          "ok": true,
+          "detail": ["4", "2", "2", "0", "0"]
+        }
+      ],
+      "3d": [
+        {
+          "name": "360: \"Đỗ\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"đỗ\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"Do\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"DO\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"do quynh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"đỗ quỳnh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"Quỳnh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"gs-1020\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"Đỗ\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"đỗ\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"Do\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"DO\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"do quynh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"đỗ quỳnh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"Quỳnh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"gs-1020\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"Đỗ\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"đỗ\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"Do\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"DO\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"do quynh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"đỗ quỳnh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"Quỳnh\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"gs-1020\" finds Đỗ Quỳnh Anh only",
+          "ok": true,
+          "detail": ["GS-1020"]
+        }
+      ],
+      "1": [
+        {
+          "name": "360: newest first",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "360: GS-1023",
+          "ok": true,
+          "detail": {
+            "code": "GS-1023",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Sáu, 23/10/2026",
+            "status": "Chờ cọc 30%",
+            "progress": "Chưa chụp",
+            "deposit": ["Đã thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "360: GS-1022",
+          "ok": true,
+          "detail": {
+            "code": "GS-1022",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Năm, 22/10/2026",
+            "status": "Đã đặt lịch",
+            "progress": "Đã chỉnh 30/30",
+            "deposit": ["Đã thanh toán"],
+            "remaining": ["Đã thanh toán"],
+            "notes": [],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "360: GS-1021",
+          "ok": true,
+          "detail": {
+            "code": "GS-1021",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Tư, 21/10/2026",
+            "status": "Chờ cọc 30%",
+            "progress": "Chưa chụp",
+            "deposit": ["Chờ thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "360: GS-1020",
+          "ok": true,
+          "detail": {
+            "code": "GS-1020",
+            "time": "09:00",
+            "customer": "Nguyễn Thùy Linh",
+            "day": "Thứ Bảy, 17/10/2026",
+            "status": "Đã đặt lịch",
+            "progress": "Đã chụp",
+            "deposit": ["Đã thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 207.000 ₫", "Còn lại 483.000 ₫"]
+          }
+        },
+        {
+          "name": "360: one list request",
+          "ok": true,
+          "detail": [
+            "POST /api/auth/login 200",
+            "GET /api/auth/me 200",
+            "GET /api/admin/bookings 200"
+          ]
+        },
+        {
+          "name": "768: newest first",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "768: GS-1023",
+          "ok": true,
+          "detail": {
+            "code": "GS-1023",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Sáu, 23/10/2026",
+            "status": "Chờ cọc 30%",
+            "progress": "Chưa chụp",
+            "deposit": ["Đã thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "768: GS-1022",
+          "ok": true,
+          "detail": {
+            "code": "GS-1022",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Năm, 22/10/2026",
+            "status": "Đã đặt lịch",
+            "progress": "Đã chỉnh 30/30",
+            "deposit": ["Đã thanh toán"],
+            "remaining": ["Đã thanh toán"],
+            "notes": [],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "768: GS-1021",
+          "ok": true,
+          "detail": {
+            "code": "GS-1021",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Tư, 21/10/2026",
+            "status": "Chờ cọc 30%",
+            "progress": "Chưa chụp",
+            "deposit": ["Chờ thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "768: GS-1020",
+          "ok": true,
+          "detail": {
+            "code": "GS-1020",
+            "time": "09:00",
+            "customer": "Nguyễn Thùy Linh",
+            "day": "Thứ Bảy, 17/10/2026",
+            "status": "Đã đặt lịch",
+            "progress": "Đã chụp",
+            "deposit": ["Đã thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 207.000 ₫", "Còn lại 483.000 ₫"]
+          }
+        },
+        {
+          "name": "768: one list request",
+          "ok": true,
+          "detail": [
+            "POST /api/auth/login 200",
+            "GET /api/auth/me 200",
+            "GET /api/admin/bookings 200"
+          ]
+        },
+        {
+          "name": "1280: newest first",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "1280: GS-1023",
+          "ok": true,
+          "detail": {
+            "code": "GS-1023",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Sáu, 23/10/2026",
+            "status": "Chờ cọc 30%",
+            "progress": "Chưa chụp",
+            "deposit": ["Đã thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "1280: GS-1022",
+          "ok": true,
+          "detail": {
+            "code": "GS-1022",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Năm, 22/10/2026",
+            "status": "Đã đặt lịch",
+            "progress": "Đã chỉnh 30/30",
+            "deposit": ["Đã thanh toán"],
+            "remaining": ["Đã thanh toán"],
+            "notes": [],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "1280: GS-1021",
+          "ok": true,
+          "detail": {
+            "code": "GS-1021",
+            "time": "14:00",
+            "customer": "An",
+            "day": "Thứ Tư, 21/10/2026",
+            "status": "Chờ cọc 30%",
+            "progress": "Chưa chụp",
+            "deposit": ["Chờ thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+          }
+        },
+        {
+          "name": "1280: GS-1020",
+          "ok": true,
+          "detail": {
+            "code": "GS-1020",
+            "time": "09:00",
+            "customer": "Nguyễn Thùy Linh",
+            "day": "Thứ Bảy, 17/10/2026",
+            "status": "Đã đặt lịch",
+            "progress": "Đã chụp",
+            "deposit": ["Đã thanh toán"],
+            "remaining": [],
+            "notes": ["Chưa có giao dịch"],
+            "amounts": ["Cọc 207.000 ₫", "Còn lại 483.000 ₫"]
+          }
+        },
+        {
+          "name": "1280: one list request",
+          "ok": true,
+          "detail": [
+            "POST /api/auth/login 200",
+            "GET /api/auth/me 200",
+            "GET /api/admin/bookings 200"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "name": "360: \"1022\"",
+          "ok": true,
+          "detail": ["GS-1022"]
+        },
+        {
+          "name": "360: \"An\"",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021"]
+        },
+        {
+          "name": "360: \"an\"",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021"]
+        },
+        {
+          "name": "360: \"Thùy Linh\"",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"thuy linh\"",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "360: \"gs-1021\"",
+          "ok": true,
+          "detail": ["GS-1021"]
+        },
+        {
+          "name": "360: no match says so and offers Xóa lọc",
+          "ok": true,
+          "detail": [
+            [],
+            "Không có booking khớp bộ lọc\n\nThử bỏ bớt điều kiện hoặc tìm bằng từ khóa khác.\n\nXóa lọc"
+          ]
+        },
+        {
+          "name": "360: Xóa lọc restores the list and empties the box",
+          "ok": true,
+          "detail": [["GS-1023", "GS-1022", "GS-1021", "GS-1020"], ""]
+        },
+        {
+          "name": "768: \"1022\"",
+          "ok": true,
+          "detail": ["GS-1022"]
+        },
+        {
+          "name": "768: \"An\"",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021"]
+        },
+        {
+          "name": "768: \"an\"",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021"]
+        },
+        {
+          "name": "768: \"Thùy Linh\"",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"thuy linh\"",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "768: \"gs-1021\"",
+          "ok": true,
+          "detail": ["GS-1021"]
+        },
+        {
+          "name": "768: no match says so and offers Xóa lọc",
+          "ok": true,
+          "detail": [
+            [],
+            "Không có booking khớp bộ lọc\n\nThử bỏ bớt điều kiện hoặc tìm bằng từ khóa khác.\n\nXóa lọc"
+          ]
+        },
+        {
+          "name": "768: Xóa lọc restores the list and empties the box",
+          "ok": true,
+          "detail": [["GS-1023", "GS-1022", "GS-1021", "GS-1020"], ""]
+        },
+        {
+          "name": "1280: \"1022\"",
+          "ok": true,
+          "detail": ["GS-1022"]
+        },
+        {
+          "name": "1280: \"An\"",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021"]
+        },
+        {
+          "name": "1280: \"an\"",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021"]
+        },
+        {
+          "name": "1280: \"Thùy Linh\"",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"thuy linh\"",
+          "ok": true,
+          "detail": ["GS-1020"]
+        },
+        {
+          "name": "1280: \"gs-1021\"",
+          "ok": true,
+          "detail": ["GS-1021"]
+        },
+        {
+          "name": "1280: no match says so and offers Xóa lọc",
+          "ok": true,
+          "detail": [
+            [],
+            "Không có booking khớp bộ lọc\n\nThử bỏ bớt điều kiện hoặc tìm bằng từ khóa khác.\n\nXóa lọc"
+          ]
+        },
+        {
+          "name": "1280: Xóa lọc restores the list and empties the box",
+          "ok": true,
+          "detail": [["GS-1023", "GS-1022", "GS-1021", "GS-1020"], ""]
+        }
+      ],
+      "3x": [
+        {
+          "name": "altered answer: a name starting with Đ is found by Đỗ/đỗ/Do",
+          "ok": true,
+          "detail": {
+            "Đỗ": ["GS-1020"],
+            "đỗ": ["GS-1020"],
+            "Do": ["GS-1020"],
+            "do quynh": ["GS-1020"],
+            "đỗ quỳnh": ["GS-1020"],
+            "Quỳnh": ["GS-1020"]
+          }
+        }
+      ],
+      "4": [
+        {
+          "name": "360: status \"Tất cả\" count 4 = 4 rows",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "360: status \"Chờ cọc 30%\" count 2 = 2 rows",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1021"]
+        },
+        {
+          "name": "360: status \"Đã đặt lịch\" count 2 = 2 rows",
+          "ok": true,
+          "detail": ["GS-1022", "GS-1020"]
+        },
+        {
+          "name": "360: status \"Hoàn thành\" count 0 = 0 rows",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "360: status \"Đã hủy\" count 0 = 0 rows",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "360: payment \"Chờ thanh toán\"",
+          "ok": true,
+          "detail": [["GS-1021"], ["GS-1021"]]
+        },
+        {
+          "name": "360: payment \"Đã thanh toán\"",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1020"],
+            ["GS-1023", "GS-1022", "GS-1020"]
+          ]
+        },
+        {
+          "name": "360: payment \"Thất bại\"",
+          "ok": true,
+          "detail": [[], []]
+        },
+        {
+          "name": "360: payment \"Tất cả\"",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "360: dates 2026-10-22 to -",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022"]
+        },
+        {
+          "name": "360: dates - to 2026-10-21",
+          "ok": true,
+          "detail": ["GS-1021", "GS-1020"]
+        },
+        {
+          "name": "360: dates 2026-10-22 to 2026-10-22",
+          "ok": true,
+          "detail": ["GS-1022"]
+        },
+        {
+          "name": "360: dates 2026-10-23 to 2026-10-17",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "360: Xóa lọc restores",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "360: sort on the seed (both orders coincide)",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"],
+            ["Mã Booking, Mới Nhất Trước"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "360: sort after GS-1023 moves to 16/10",
+          "ok": true,
+          "detail": [
+            200,
+            ["GS-1022", "GS-1021", "GS-1020", "GS-1023"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "768: status \"Tất cả\" count 4 = 4 rows",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "768: status \"Chờ cọc 30%\" count 2 = 2 rows",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1021"]
+        },
+        {
+          "name": "768: status \"Đã đặt lịch\" count 2 = 2 rows",
+          "ok": true,
+          "detail": ["GS-1022", "GS-1020"]
+        },
+        {
+          "name": "768: status \"Hoàn thành\" count 0 = 0 rows",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "768: status \"Đã hủy\" count 0 = 0 rows",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "768: payment \"Chờ thanh toán\"",
+          "ok": true,
+          "detail": [["GS-1021"], ["GS-1021"]]
+        },
+        {
+          "name": "768: payment \"Đã thanh toán\"",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1020"],
+            ["GS-1023", "GS-1022", "GS-1020"]
+          ]
+        },
+        {
+          "name": "768: payment \"Thất bại\"",
+          "ok": true,
+          "detail": [[], []]
+        },
+        {
+          "name": "768: payment \"Tất cả\"",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "768: dates 2026-10-22 to -",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022"]
+        },
+        {
+          "name": "768: dates - to 2026-10-21",
+          "ok": true,
+          "detail": ["GS-1021", "GS-1020"]
+        },
+        {
+          "name": "768: dates 2026-10-22 to 2026-10-22",
+          "ok": true,
+          "detail": ["GS-1022"]
+        },
+        {
+          "name": "768: dates 2026-10-23 to 2026-10-17",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "768: Xóa lọc restores",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "768: sort on the seed (both orders coincide)",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"],
+            ["Mã Booking, Mới Nhất Trước"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "768: sort after GS-1023 moves to 16/10",
+          "ok": true,
+          "detail": [
+            200,
+            ["GS-1022", "GS-1021", "GS-1020", "GS-1023"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "1280: status \"Tất cả\" count 4 = 4 rows",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "1280: status \"Chờ cọc 30%\" count 2 = 2 rows",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1021"]
+        },
+        {
+          "name": "1280: status \"Đã đặt lịch\" count 2 = 2 rows",
+          "ok": true,
+          "detail": ["GS-1022", "GS-1020"]
+        },
+        {
+          "name": "1280: status \"Hoàn thành\" count 0 = 0 rows",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "1280: status \"Đã hủy\" count 0 = 0 rows",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "1280: payment \"Chờ thanh toán\"",
+          "ok": true,
+          "detail": [["GS-1021"], ["GS-1021"]]
+        },
+        {
+          "name": "1280: payment \"Đã thanh toán\"",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1020"],
+            ["GS-1023", "GS-1022", "GS-1020"]
+          ]
+        },
+        {
+          "name": "1280: payment \"Thất bại\"",
+          "ok": true,
+          "detail": [[], []]
+        },
+        {
+          "name": "1280: payment \"Tất cả\"",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "1280: dates 2026-10-22 to -",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022"]
+        },
+        {
+          "name": "1280: dates - to 2026-10-21",
+          "ok": true,
+          "detail": ["GS-1021", "GS-1020"]
+        },
+        {
+          "name": "1280: dates 2026-10-22 to 2026-10-22",
+          "ok": true,
+          "detail": ["GS-1022"]
+        },
+        {
+          "name": "1280: dates 2026-10-23 to 2026-10-17",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "1280: Xóa lọc restores",
+          "ok": true,
+          "detail": ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+        },
+        {
+          "name": "1280: sort on the seed (both orders coincide)",
+          "ok": true,
+          "detail": [
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"],
+            ["Mã Booking, Mới Nhất Trước"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        },
+        {
+          "name": "1280: sort after GS-1023 moves to 16/10",
+          "ok": true,
+          "detail": [
+            200,
+            ["GS-1022", "GS-1021", "GS-1020", "GS-1023"],
+            ["GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+          ]
+        }
+      ],
+      "4x": [
+        {
+          "name": "360: with payment filter on, \"Tất cả\" count equals rows",
+          "ok": true,
+          "detail": {
+            "buttons": ["Tất cả 1", "Chờ cọc 30% 1", "Đã đặt lịch 0", "Hoàn thành 0", "Đã hủy 0"],
+            "rows": ["GS-1021"]
+          }
+        },
+        {
+          "name": "360: sorted by code, a row still shows its shoot date",
+          "ok": false,
+          "detail": {
+            "heading": ["Mã Booking, Mới Nhất Trước"],
+            "firstRow": [
+              "14:00",
+              "GS-1023",
+              "An",
+              "Tốt nghiệp cá nhân",
+              "Gói Tốt nghiệp Premium",
+              "Trang điểm 13:00–14:00",
+              "Chụp ảnh 14:00–16:00",
+              "Cọc 540.000 ₫",
+              "Đã thanh toán",
+              "Còn lại 1.260.000 ₫",
+              "Chưa có giao dịch",
+              "Đã đặt lịch",
+              "Chưa chụp"
+            ]
+          }
+        },
+        {
+          "name": "768: with payment filter on, \"Tất cả\" count equals rows",
+          "ok": true,
+          "detail": {
+            "buttons": ["Tất cả 1", "Chờ cọc 30% 1", "Đã đặt lịch 0", "Hoàn thành 0", "Đã hủy 0"],
+            "rows": ["GS-1021"]
+          }
+        },
+        {
+          "name": "768: sorted by code, a row still shows its shoot date",
+          "ok": false,
+          "detail": {
+            "heading": ["Mã Booking, Mới Nhất Trước"],
+            "firstRow": [
+              "14:00",
+              "GS-1023",
+              "An",
+              "Tốt nghiệp cá nhân",
+              "Gói Tốt nghiệp Premium",
+              "Trang điểm 13:00–14:00",
+              "Chụp ảnh 14:00–16:00",
+              "Cọc 540.000 ₫",
+              "Đã thanh toán",
+              "Còn lại 1.260.000 ₫",
+              "Chưa có giao dịch",
+              "Đã đặt lịch",
+              "Chưa chụp"
+            ]
+          }
+        },
+        {
+          "name": "1280: with payment filter on, \"Tất cả\" count equals rows",
+          "ok": true,
+          "detail": {
+            "buttons": ["Tất cả 1", "Chờ cọc 30% 1", "Đã đặt lịch 0", "Hoàn thành 0", "Đã hủy 0"],
+            "rows": ["GS-1021"]
+          }
+        },
+        {
+          "name": "1280: sorted by code, a row still shows its shoot date",
+          "ok": false,
+          "detail": {
+            "heading": ["Mã Booking, Mới Nhất Trước"],
+            "firstRow": [
+              "14:00",
+              "GS-1023",
+              "An",
+              "Tốt nghiệp cá nhân",
+              "Gói Tốt nghiệp Premium",
+              "Trang điểm 13:00–14:00",
+              "Chụp ảnh 14:00–16:00",
+              "Trang điểm: Mai",
+              "Chụp ảnh: Tuấn",
+              "Phòng B",
+              "Cọc 540.000 ₫",
+              "Đã thanh toán",
+              "Còn lại 1.260.000 ₫",
+              "Chưa có giao dịch",
+              "Đã đặt lịch",
+              "Chưa chụp"
+            ]
+          }
+        }
+      ],
+      "5": [
+        {
+          "name": "360: click, click, Enter, Space",
+          "ok": true,
+          "detail": [
+            {
+              "button": true,
+              "expanded": "false",
+              "block": false
+            },
+            {
+              "button": true,
+              "expanded": "true",
+              "block": true
+            },
+            {
+              "button": true,
+              "expanded": "false",
+              "block": false
+            },
+            {
+              "button": true,
+              "expanded": "true",
+              "block": true
+            },
+            {
+              "button": true,
+              "expanded": "false",
+              "block": false
+            }
+          ]
+        },
+        {
+          "name": "768: no button, block shown",
+          "ok": true,
+          "detail": {
+            "button": false,
+            "expanded": "false",
+            "block": true
+          }
+        },
+        {
+          "name": "1280: no button, block shown",
+          "ok": true,
+          "detail": {
+            "button": false,
+            "expanded": "false",
+            "block": true
+          }
+        }
+      ],
+      "6": [
+        {
+          "name": "360 / 32px / closed",
+          "ok": true,
+          "detail": {
+            "cw": 345,
+            "sw": 345,
+            "font": "32px",
+            "rowColumns": 1,
+            "tileColumns": 1,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 245,
+            "split": [],
+            "outside": []
+          }
+        },
+        {
+          "name": "360 / 32px / open",
+          "ok": true,
+          "detail": {
+            "cw": 345,
+            "sw": 345,
+            "font": "32px",
+            "rowColumns": 1,
+            "tileColumns": 1,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 245,
+            "split": [],
+            "outside": []
+          }
+        },
+        {
+          "name": "360 / 32px / nomatch",
+          "ok": true,
+          "detail": {
+            "cw": 345,
+            "sw": 345,
+            "font": "32px",
+            "rowColumns": null,
+            "tileColumns": 1,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 245,
+            "split": [],
+            "outside": []
+          }
+        }
+      ],
+      "6x": [
+        {
+          "name": "768 / 32px / closed",
+          "ok": true,
+          "detail": {
+            "cw": 753,
+            "sw": 753,
+            "font": "32px",
+            "rowColumns": 2,
+            "tileColumns": 3,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 513,
+            "split": [],
+            "outside": []
+          }
+        },
+        {
+          "name": "768 / 32px / open",
+          "ok": true,
+          "detail": {
+            "cw": 753,
+            "sw": 753,
+            "font": "32px",
+            "rowColumns": 2,
+            "tileColumns": 3,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 513,
+            "split": [],
+            "outside": []
+          }
+        },
+        {
+          "name": "768 / 32px / nomatch",
+          "ok": true,
+          "detail": {
+            "cw": 753,
+            "sw": 753,
+            "font": "32px",
+            "rowColumns": null,
+            "tileColumns": 3,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 513,
+            "split": [],
+            "outside": []
+          }
+        },
+        {
+          "name": "1280 / 32px / closed",
+          "ok": true,
+          "detail": {
+            "cw": 1265,
+            "sw": 1265,
+            "font": "32px",
+            "rowColumns": 2,
+            "tileColumns": 3,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 1025,
+            "split": [],
+            "outside": []
+          }
+        },
+        {
+          "name": "1280 / 32px / open",
+          "ok": true,
+          "detail": {
+            "cw": 1265,
+            "sw": 1265,
+            "font": "32px",
+            "rowColumns": 2,
+            "tileColumns": 3,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 1025,
+            "split": [],
+            "outside": []
+          }
+        },
+        {
+          "name": "1280 / 32px / nomatch",
+          "ok": true,
+          "detail": {
+            "cw": 1265,
+            "sw": 1265,
+            "font": "32px",
+            "rowColumns": null,
+            "tileColumns": 3,
+            "placeholder": "Mã, tên khách",
+            "placeholderNeeds": 220,
+            "inputWidth": 1025,
+            "split": [],
+            "outside": []
+          }
+        }
+      ],
+      "7": [
+        {
+          "name": "360: click GS-1023",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1023"
+        },
+        {
+          "name": "360: click GS-1022",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1022"
+        },
+        {
+          "name": "360: click GS-1021",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1021"
+        },
+        {
+          "name": "360: click GS-1020",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1020"
+        },
+        {
+          "name": "360: Tab (3) then Enter GS-1023",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1023", "solid"]
+        },
+        {
+          "name": "360: Tab (4) then Enter GS-1022",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1022", "solid"]
+        },
+        {
+          "name": "360: Tab (5) then Enter GS-1021",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1021", "solid"]
+        },
+        {
+          "name": "360: Tab (6) then Enter GS-1020",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1020", "solid"]
+        },
+        {
+          "name": "768: click GS-1023",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1023"
+        },
+        {
+          "name": "768: click GS-1022",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1022"
+        },
+        {
+          "name": "768: click GS-1021",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1021"
+        },
+        {
+          "name": "768: click GS-1020",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1020"
+        },
+        {
+          "name": "768: Tab (17) then Enter GS-1023",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1023", "solid"]
+        },
+        {
+          "name": "768: Tab (18) then Enter GS-1022",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1022", "solid"]
+        },
+        {
+          "name": "768: Tab (19) then Enter GS-1021",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1021", "solid"]
+        },
+        {
+          "name": "768: Tab (20) then Enter GS-1020",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1020", "solid"]
+        },
+        {
+          "name": "1280: click GS-1023",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1023"
+        },
+        {
+          "name": "1280: click GS-1022",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1022"
+        },
+        {
+          "name": "1280: click GS-1021",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1021"
+        },
+        {
+          "name": "1280: click GS-1020",
+          "ok": true,
+          "detail": "http://localhost:4201/admin/booking/GS-1020"
+        },
+        {
+          "name": "1280: Tab (17) then Enter GS-1023",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1023", "solid"]
+        },
+        {
+          "name": "1280: Tab (18) then Enter GS-1022",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1022", "solid"]
+        },
+        {
+          "name": "1280: Tab (19) then Enter GS-1021",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1021", "solid"]
+        },
+        {
+          "name": "1280: Tab (20) then Enter GS-1020",
+          "ok": true,
+          "detail": ["http://localhost:4201/admin/booking/GS-1020", "solid"]
+        }
+      ],
+      "7x": [
+        {
+          "name": "360: the detail screen is real (not the A3 placeholder)",
+          "ok": false,
+          "detail": "Booking GS-1020\n\nMàn chi tiết A3 đang chờ triển khai và ghép vào đường dẫn này.\n\nQuay lại danh sách booking"
+        },
+        {
+          "name": "768: the detail screen is real (not the A3 placeholder)",
+          "ok": false,
+          "detail": "Booking GS-1020\n\nMàn chi tiết A3 đang chờ triển khai và ghép vào đường dẫn này.\n\nQuay lại danh sách booking"
+        },
+        {
+          "name": "1280: the detail screen is real (not the A3 placeholder)",
+          "ok": false,
+          "detail": "Booking GS-1020\n\nMàn chi tiết A3 đang chờ triển khai và ghép vào đường dẫn này.\n\nQuay lại danh sách booking"
+        }
+      ],
+      "8": [
+        {
+          "name": "360: GS-1024 created in A1 and listed with no attempt",
+          "ok": true,
+          "detail": {
+            "requests": ["POST /api/admin/bookings 201"],
+            "row": {
+              "code": "GS-1024",
+              "time": "14:00",
+              "customer": "Nguyễn Thùy Linh",
+              "day": "Thứ Bảy, 24/10/2026",
+              "status": "Chờ cọc 30%",
+              "progress": "Chưa chụp",
+              "deposit": [],
+              "remaining": [],
+              "notes": ["Chưa có giao dịch", "Chưa có giao dịch"],
+              "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+            }
+          }
+        },
+        {
+          "name": "768: GS-1024 created in A1 and listed with no attempt",
+          "ok": true,
+          "detail": {
+            "requests": ["POST /api/admin/bookings 201"],
+            "row": {
+              "code": "GS-1024",
+              "time": "14:00",
+              "customer": "Nguyễn Thùy Linh",
+              "day": "Thứ Bảy, 24/10/2026",
+              "status": "Chờ cọc 30%",
+              "progress": "Chưa chụp",
+              "deposit": [],
+              "remaining": [],
+              "notes": ["Chưa có giao dịch", "Chưa có giao dịch"],
+              "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+            }
+          }
+        },
+        {
+          "name": "1280: GS-1024 created in A1 and listed with no attempt",
+          "ok": true,
+          "detail": {
+            "requests": ["POST /api/admin/bookings 201"],
+            "row": {
+              "code": "GS-1024",
+              "time": "14:00",
+              "customer": "Nguyễn Thùy Linh",
+              "day": "Thứ Bảy, 24/10/2026",
+              "status": "Chờ cọc 30%",
+              "progress": "Chưa chụp",
+              "deposit": [],
+              "remaining": [],
+              "notes": ["Chưa có giao dịch", "Chưa có giao dịch"],
+              "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+            }
+          }
+        }
+      ],
+      "9": [
+        {
+          "name": "360: failed then paid through the screens",
+          "ok": true,
+          "detail": {
+            "results": [
+              ["/ket-qua-thanh-toan/pay-1", "Kết quả thanh toán"],
+              ["/ket-qua-thanh-toan/pay-2", "Kết quả thanh toán"]
+            ],
+            "requests": [
+              "POST /api/payments 201",
+              "POST /api/payments/pay-1/result 402",
+              "POST /api/payments 201",
+              "POST /api/payments/pay-2/result 200"
+            ],
+            "row": {
+              "code": "GS-1024",
+              "time": "14:00",
+              "customer": "Nguyễn Thùy Linh",
+              "day": "Thứ Bảy, 24/10/2026",
+              "status": "Đã đặt lịch",
+              "progress": "Chưa chụp",
+              "deposit": ["Thất bại", "Đã thanh toán"],
+              "remaining": [],
+              "notes": ["Chưa có giao dịch"],
+              "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+            },
+            "api": [
+              "Đã đặt lịch",
+              [
+                ["pay-1", "Thất bại"],
+                ["pay-2", "Đã thanh toán"]
+              ]
+            ]
+          }
+        },
+        {
+          "name": "768: failed then paid through the screens",
+          "ok": true,
+          "detail": {
+            "results": [
+              ["/ket-qua-thanh-toan/pay-1", "Kết quả thanh toán"],
+              ["/ket-qua-thanh-toan/pay-2", "Kết quả thanh toán"]
+            ],
+            "requests": [
+              "POST /api/payments 201",
+              "POST /api/payments/pay-1/result 402",
+              "POST /api/payments 201",
+              "POST /api/payments/pay-2/result 200"
+            ],
+            "row": {
+              "code": "GS-1024",
+              "time": "14:00",
+              "customer": "Nguyễn Thùy Linh",
+              "day": "Thứ Bảy, 24/10/2026",
+              "status": "Đã đặt lịch",
+              "progress": "Chưa chụp",
+              "deposit": ["Thất bại", "Đã thanh toán"],
+              "remaining": [],
+              "notes": ["Chưa có giao dịch"],
+              "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+            },
+            "api": [
+              "Đã đặt lịch",
+              [
+                ["pay-1", "Thất bại"],
+                ["pay-2", "Đã thanh toán"]
+              ]
+            ]
+          }
+        },
+        {
+          "name": "1280: failed then paid through the screens",
+          "ok": true,
+          "detail": {
+            "results": [
+              ["/ket-qua-thanh-toan/pay-1", "Kết quả thanh toán"],
+              ["/ket-qua-thanh-toan/pay-2", "Kết quả thanh toán"]
+            ],
+            "requests": [
+              "POST /api/payments 201",
+              "POST /api/payments/pay-1/result 402",
+              "POST /api/payments 201",
+              "POST /api/payments/pay-2/result 200"
+            ],
+            "row": {
+              "code": "GS-1024",
+              "time": "14:00",
+              "customer": "Nguyễn Thùy Linh",
+              "day": "Thứ Bảy, 24/10/2026",
+              "status": "Đã đặt lịch",
+              "progress": "Chưa chụp",
+              "deposit": ["Thất bại", "Đã thanh toán"],
+              "remaining": [],
+              "notes": ["Chưa có giao dịch"],
+              "amounts": ["Cọc 540.000 ₫", "Còn lại 1.260.000 ₫"]
+            },
+            "api": [
+              "Đã đặt lịch",
+              [
+                ["pay-1", "Thất bại"],
+                ["pay-2", "Đã thanh toán"]
+              ]
+            ]
+          }
+        }
+      ],
+      "10": [
+        {
+          "name": "360: slow shows loading then the list",
+          "ok": true,
+          "detail": {
+            "seconds": 2.3,
+            "requests": ["GET /api/auth/me 200", "GET /api/admin/bookings?mode=slow 200"]
+          }
+        },
+        {
+          "name": "360: error, Thử lại recovers without reload",
+          "ok": true,
+          "detail": {
+            "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+            "requests": [
+              "GET /api/admin/bookings?mode=error 500",
+              "GET /api/admin/bookings?mode=normal 200"
+            ],
+            "samePage": true
+          }
+        },
+        {
+          "name": "360: empty message",
+          "ok": true,
+          "detail": ["GET /api/auth/me 200", "GET /api/admin/bookings?mode=empty 200"]
+        },
+        {
+          "name": "360: MOCK_MODE=slow",
+          "ok": true,
+          "detail": [
+            "Đang kiểm tra đăng nhập\n\nVui lòng chờ trong giây lát…",
+            ["GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+          ]
+        },
+        {
+          "name": "360: MOCK_MODE=error then normal, Thử lại",
+          "ok": true,
+          "detail": [
+            "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+            ["GET /api/auth/me 500", "GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+          ]
+        },
+        {
+          "name": "360: MOCK_MODE=empty",
+          "ok": true,
+          "detail": ["GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+        },
+        {
+          "name": "768: slow shows loading then the list",
+          "ok": true,
+          "detail": {
+            "seconds": 2.3,
+            "requests": ["GET /api/auth/me 200", "GET /api/admin/bookings?mode=slow 200"]
+          }
+        },
+        {
+          "name": "768: error, Thử lại recovers without reload",
+          "ok": true,
+          "detail": {
+            "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+            "requests": [
+              "GET /api/admin/bookings?mode=error 500",
+              "GET /api/admin/bookings?mode=normal 200"
+            ],
+            "samePage": true
+          }
+        },
+        {
+          "name": "768: empty message",
+          "ok": true,
+          "detail": ["GET /api/auth/me 200", "GET /api/admin/bookings?mode=empty 200"]
+        },
+        {
+          "name": "768: MOCK_MODE=slow",
+          "ok": true,
+          "detail": [
+            "Đang kiểm tra đăng nhập\n\nVui lòng chờ trong giây lát…",
+            ["GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+          ]
+        },
+        {
+          "name": "768: MOCK_MODE=error then normal, Thử lại",
+          "ok": true,
+          "detail": [
+            "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+            ["GET /api/auth/me 500", "GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+          ]
+        },
+        {
+          "name": "768: MOCK_MODE=empty",
+          "ok": true,
+          "detail": ["GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+        },
+        {
+          "name": "1280: slow shows loading then the list",
+          "ok": true,
+          "detail": {
+            "seconds": 2.3,
+            "requests": ["GET /api/auth/me 200", "GET /api/admin/bookings?mode=slow 200"]
+          }
+        },
+        {
+          "name": "1280: error, Thử lại recovers without reload",
+          "ok": true,
+          "detail": {
+            "shown": "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+            "requests": [
+              "GET /api/admin/bookings?mode=error 500",
+              "GET /api/admin/bookings?mode=normal 200"
+            ],
+            "samePage": true
+          }
+        },
+        {
+          "name": "1280: empty message",
+          "ok": true,
+          "detail": ["GET /api/auth/me 200", "GET /api/admin/bookings?mode=empty 200"]
+        },
+        {
+          "name": "1280: MOCK_MODE=slow",
+          "ok": true,
+          "detail": [
+            "Đang kiểm tra đăng nhập\n\nVui lòng chờ trong giây lát…",
+            ["GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+          ]
+        },
+        {
+          "name": "1280: MOCK_MODE=error then normal, Thử lại",
+          "ok": true,
+          "detail": [
+            "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+            ["GET /api/auth/me 500", "GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+          ]
+        },
+        {
+          "name": "1280: MOCK_MODE=empty",
+          "ok": true,
+          "detail": ["GET /api/auth/me 200", "GET /api/admin/bookings 200"]
+        }
+      ]
+    }
+  },
+  "step2": {
+    "commit": "4162cd5",
+    "note": "real mock on port 3102 started 00:35:56 +07:00, not changed",
+    "observations": [
+      {
+        "at": "00:45:12",
+        "tag": "before",
+        "w": 360,
+        "screen": ["Chờ thanh toán"],
+        "booking": "Chờ cọc 30%",
+        "api": [
+          {
+            "id": "pay-9004",
+            "bookingCode": "GS-1021",
+            "type": "deposit",
+            "amount": 540000,
+            "status": "Chờ thanh toán",
+            "createdAt": "2026-12-02T00:35:56+07:00",
+            "expiresAt": "2026-12-02T00:50:56+07:00",
+            "settledAt": null
+          }
+        ],
+        "requests": [
+          "GET http://localhost:4202/api/auth/me 200",
+          "GET http://localhost:4202/api/admin/bookings 200"
+        ]
+      },
+      {
+        "at": "00:45:13",
+        "tag": "before",
+        "w": 768,
+        "screen": ["Chờ thanh toán"],
+        "booking": "Chờ cọc 30%",
+        "api": [
+          {
+            "id": "pay-9004",
+            "bookingCode": "GS-1021",
+            "type": "deposit",
+            "amount": 540000,
+            "status": "Chờ thanh toán",
+            "createdAt": "2026-12-02T00:35:56+07:00",
+            "expiresAt": "2026-12-02T00:50:56+07:00",
+            "settledAt": null
+          }
+        ],
+        "requests": [
+          "GET http://localhost:4202/api/auth/me 200",
+          "GET http://localhost:4202/api/admin/bookings 200"
+        ]
+      },
+      {
+        "at": "00:45:14",
+        "tag": "before",
+        "w": 1280,
+        "screen": ["Chờ thanh toán"],
+        "booking": "Chờ cọc 30%",
+        "api": [
+          {
+            "id": "pay-9004",
+            "bookingCode": "GS-1021",
+            "type": "deposit",
+            "amount": 540000,
+            "status": "Chờ thanh toán",
+            "createdAt": "2026-12-02T00:35:56+07:00",
+            "expiresAt": "2026-12-02T00:50:56+07:00",
+            "settledAt": null
+          }
+        ],
+        "requests": [
+          "GET http://localhost:4202/api/auth/me 200",
+          "GET http://localhost:4202/api/admin/bookings 200"
+        ]
+      },
+      {
+        "at": "00:51:17",
+        "tag": "after",
+        "w": 360,
+        "screen": ["Thất bại"],
+        "booking": "Chờ cọc 30%",
+        "api": [
+          {
+            "id": "pay-9004",
+            "bookingCode": "GS-1021",
+            "type": "deposit",
+            "amount": 540000,
+            "status": "Thất bại",
+            "createdAt": "2026-12-02T00:35:56+07:00",
+            "expiresAt": "2026-12-02T00:50:56+07:00",
+            "settledAt": "2026-12-02T00:50:56+07:00"
+          }
+        ],
+        "requests": [
+          "GET http://localhost:4202/api/auth/me 200",
+          "GET http://localhost:4202/api/admin/bookings 200"
+        ]
+      },
+      {
+        "at": "00:51:18",
+        "tag": "after",
+        "w": 768,
+        "screen": ["Thất bại"],
+        "booking": "Chờ cọc 30%",
+        "api": [
+          {
+            "id": "pay-9004",
+            "bookingCode": "GS-1021",
+            "type": "deposit",
+            "amount": 540000,
+            "status": "Thất bại",
+            "createdAt": "2026-12-02T00:35:56+07:00",
+            "expiresAt": "2026-12-02T00:50:56+07:00",
+            "settledAt": "2026-12-02T00:50:56+07:00"
+          }
+        ],
+        "requests": [
+          "GET http://localhost:4202/api/auth/me 200",
+          "GET http://localhost:4202/api/admin/bookings 200"
+        ]
+      },
+      {
+        "at": "00:51:19",
+        "tag": "after",
+        "w": 1280,
+        "screen": ["Thất bại"],
+        "booking": "Chờ cọc 30%",
+        "api": [
+          {
+            "id": "pay-9004",
+            "bookingCode": "GS-1021",
+            "type": "deposit",
+            "amount": 540000,
+            "status": "Thất bại",
+            "createdAt": "2026-12-02T00:35:56+07:00",
+            "expiresAt": "2026-12-02T00:50:56+07:00",
+            "settledAt": "2026-12-02T00:50:56+07:00"
+          }
+        ],
+        "requests": [
+          "GET http://localhost:4202/api/auth/me 200",
+          "GET http://localhost:4202/api/admin/bookings 200"
+        ]
+      }
+    ]
+  },
+  "step11": {
+    "commit": "4162cd5",
+    "measurements": {
+      "app360": {
+        "row": {
+          "size": "16px",
+          "weight": "400",
+          "h": 362,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "14:00GS-1023AnTốt nghiệp cá nhânGói Tốt nghiệp PremiumTrang "
+        },
+        "name": {
+          "size": "16px",
+          "weight": "700",
+          "h": 20,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "An"
+        },
+        "badgeWaiting": {
+          "size": "14px",
+          "weight": "400",
+          "h": 29,
+          "bg": "rgb(241, 232, 220)",
+          "color": "rgb(116, 77, 27)",
+          "text": "Chờ cọc 30%"
+        },
+        "badgeBooked": {
+          "size": "14px",
+          "weight": "400",
+          "h": 29,
+          "bg": "rgb(233, 239, 223)",
+          "color": "rgb(54, 91, 60)",
+          "text": "Đã đặt lịch"
+        },
+        "money": {
+          "size": "16px",
+          "weight": "500",
+          "h": 20,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Cọc 540.000 ₫"
+        },
+        "pill": null,
+        "tile": {
+          "size": "16px",
+          "weight": "400",
+          "h": 133,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "0Sắp chụpĐã đặt lịch, từ hôm nay"
+        },
+        "groupHeader": {
+          "size": "24px",
+          "weight": "400",
+          "h": 32,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Thứ Sáu, 23/10/2026"
+        },
+        "toggle": {
+          "size": "16px",
+          "weight": "600",
+          "h": 44,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(116, 77, 27)",
+          "text": "Bộ lọc"
+        },
+        "filters": {
+          "size": "16px",
+          "weight": "400",
+          "h": 260,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Tìm bookingSắp xếp theoNgày chụpBộ lọcTrạng thái bookingTất "
+        }
+      },
+      "proto360": {
+        "row": {
+          "size": "16px",
+          "weight": "400",
+          "h": 162,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "GS-1022Đã đặt lịchĐỗ Quỳnh AnhThứ Bảy 24/10/2026Makeup 10:00"
+        },
+        "toggle": {
+          "size": "16px",
+          "weight": "600",
+          "h": 44,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Lọc"
+        },
+        "filters": {
+          "size": "16px",
+          "weight": "400",
+          "h": 78,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Tìm bookingSắp xếp theoNgày chụpNgày tạoLọcTrạng thái bookin"
+        },
+        "money": {
+          "size": "14px",
+          "weight": "400",
+          "h": 18,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Cọc 240.000đ ✓, còn 560.000đ"
+        }
+      },
+      "app768": {
+        "row": {
+          "size": "16px",
+          "weight": "400",
+          "h": 147,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "14:00GS-1023AnTốt nghiệp cá nhânGói Tốt nghiệp PremiumTrang "
+        },
+        "name": {
+          "size": "16px",
+          "weight": "700",
+          "h": 20,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "An"
+        },
+        "badgeWaiting": {
+          "size": "14px",
+          "weight": "400",
+          "h": 29,
+          "bg": "rgb(241, 232, 220)",
+          "color": "rgb(116, 77, 27)",
+          "text": "Chờ cọc 30%"
+        },
+        "badgeBooked": {
+          "size": "14px",
+          "weight": "400",
+          "h": 29,
+          "bg": "rgb(233, 239, 223)",
+          "color": "rgb(54, 91, 60)",
+          "text": "Đã đặt lịch"
+        },
+        "money": {
+          "size": "16px",
+          "weight": "500",
+          "h": 20,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Cọc 540.000 ₫"
+        },
+        "pill": {
+          "size": "16px",
+          "weight": "400",
+          "h": 44,
+          "bg": "rgb(142, 97, 38)",
+          "color": "rgb(255, 255, 255)",
+          "text": "Tất cả 4"
+        },
+        "tile": {
+          "size": "16px",
+          "weight": "400",
+          "h": 138,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "0Sắp chụpĐã đặt lịch, từ hôm nay"
+        },
+        "groupHeader": {
+          "size": "24px",
+          "weight": "400",
+          "h": 32,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Thứ Sáu, 23/10/2026"
+        },
+        "toggle": null,
+        "filters": {
+          "size": "16px",
+          "weight": "400",
+          "h": 364,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Tìm bookingSắp xếp theoNgày chụpBộ lọcTrạng thái bookingTất "
+        }
+      },
+      "proto768": {
+        "row": {
+          "size": "16px",
+          "weight": "400",
+          "h": 97,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "10:00GS-1022Đỗ Quỳnh AnhMakeup lẻ, Makeup dự lễ0933 456 789M"
+        },
+        "name": {
+          "size": "16px",
+          "weight": "500",
+          "h": 24,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Đỗ Quỳnh Anh"
+        },
+        "money": {
+          "size": "16px",
+          "weight": "400",
+          "h": 44,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Cọc 240.000đ ✓, còn 560.000đ"
+        },
+        "groupHeader": {
+          "size": "24px",
+          "weight": "400",
+          "h": 32,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Thứ Bảy 24/10/2026"
+        }
+      },
+      "app1280": {
+        "row": {
+          "size": "16px",
+          "weight": "400",
+          "h": 147,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "14:00GS-1023AnTốt nghiệp cá nhânGói Tốt nghiệp PremiumTrang "
+        },
+        "name": {
+          "size": "16px",
+          "weight": "700",
+          "h": 20,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "An"
+        },
+        "badgeWaiting": {
+          "size": "14px",
+          "weight": "400",
+          "h": 29,
+          "bg": "rgb(241, 232, 220)",
+          "color": "rgb(116, 77, 27)",
+          "text": "Chờ cọc 30%"
+        },
+        "badgeBooked": {
+          "size": "14px",
+          "weight": "400",
+          "h": 29,
+          "bg": "rgb(233, 239, 223)",
+          "color": "rgb(54, 91, 60)",
+          "text": "Đã đặt lịch"
+        },
+        "money": {
+          "size": "16px",
+          "weight": "500",
+          "h": 20,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Cọc 540.000 ₫"
+        },
+        "pill": {
+          "size": "16px",
+          "weight": "400",
+          "h": 44,
+          "bg": "rgb(142, 97, 38)",
+          "color": "rgb(255, 255, 255)",
+          "text": "Tất cả 4"
+        },
+        "tile": {
+          "size": "16px",
+          "weight": "400",
+          "h": 114,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "0Sắp chụpĐã đặt lịch, từ hôm nay"
+        },
+        "groupHeader": {
+          "size": "24px",
+          "weight": "400",
+          "h": 32,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Thứ Sáu, 23/10/2026"
+        },
+        "toggle": null,
+        "filters": {
+          "size": "16px",
+          "weight": "400",
+          "h": 312,
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Tìm bookingSắp xếp theoNgày chụpBộ lọcTrạng thái bookingTất "
+        }
+      },
+      "proto1280": {
+        "row": {
+          "size": "16px",
+          "weight": "400",
+          "h": 97,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "10:00GS-1022Đỗ Quỳnh AnhMakeup lẻ, Makeup dự lễ0933 456 789M"
+        },
+        "name": {
+          "size": "16px",
+          "weight": "500",
+          "h": 24,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Đỗ Quỳnh Anh"
+        },
+        "badgeBooked": {
+          "size": "14px",
+          "weight": "500",
+          "h": 24,
+          "bg": "rgb(231, 237, 224)",
+          "color": "rgb(79, 107, 58)",
+          "text": "Đã đặt lịch"
+        },
+        "badgeCancel": {
+          "size": "14px",
+          "weight": "500",
+          "h": 24,
+          "bg": "rgb(246, 227, 222)",
+          "color": "rgb(168, 67, 47)",
+          "text": "Đã hủy"
+        },
+        "money": {
+          "size": "16px",
+          "weight": "400",
+          "h": 44,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Cọc 240.000đ ✓, còn 560.000đ"
+        },
+        "pill": {
+          "size": "14px",
+          "weight": "500",
+          "h": 44,
+          "bg": "rgb(142, 97, 38)",
+          "color": "rgb(255, 255, 255)",
+          "text": "Tất cả10"
+        },
+        "groupHeader": {
+          "size": "24px",
+          "weight": "400",
+          "h": 32,
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(43, 33, 24)",
+          "text": "Thứ Bảy 24/10/2026"
+        }
+      }
+    }
+  }
+}

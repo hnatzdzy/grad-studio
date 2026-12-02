@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "branch": "yen/a4-doi-huy-lich",
+  "note": "The A4 scripts of 1 December rerun unchanged on the head that contains the A2 tile fix and the A3 bell link. Details of each check stay in the files of 1 December; these are the totals.",
+  "groups": {
+    "flows": {
+      "checks": 214,
+      "failed": 0
+    },
+    "ui": {
+      "checks": 151,
+      "failed": 0
+    },
+    "layout": {
+      "checks": 434,
+      "failed": 0
+    },
+    "w3c": {
+      "pages": 41,
+      "documents": 19,
+      "withMessages": 0
+    }
+  }
+}

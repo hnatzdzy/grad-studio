@@ -3606,6 +3606,336 @@ Dùng dữ liệu API qua `client/src/api/`, giữ đúng `redirectUrl` và lị
 
 Không sửa API/mock, token hoặc thêm dependency. Nếu thiếu endpoint hoặc thiếu nguồn Figma cần thiết thì báo rõ trước khi tự thiết kế thêm. Commit từng phần, AI-LOG cuối, push và mở PR nhờ Hằng review; chưa tự merge. Báo phần đã làm, kiểm tra và giới hạn còn lại.
 
+### 2026-11-27 — Yến — Build the A2 booking list
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Làm A2 trên nhánh yen/a2-danh-sach-booking. Khi Thảo mở danh sách, tôi muốn nhìn một hàng là biết của khách nào, lịch nào, booking đang ở trạng thái gì, tiền cọc và phần còn lại ra sao. Dùng ba nhãn của nhóm cho từng khoản: Chờ thanh toán, Đã thanh toán, Thất bại. Số tiền và trạng thái lấy từ response.
+> 
+> Trước khi code, đọc source Figma Make đã giải nén ở ../figma-reference/src/pages/admin/booking/, cụ thể là BookingListPage.tsx và BookingList.tsx. Lần theo component được import, xem layout và token trong ../figma-reference/src/styles/theme.css. Đối chiếu bố cục, font, khoảng cách và trạng thái responsive với màn React khi chạy. Dữ liệu và thao tác dùng API theo contract của nhóm.
+> 
+> Bám thiết kế A2, dùng mã booking thật khi mở chi tiết. Thử danh sách có dữ liệu, trống, tải chậm và lỗi rồi bấm Thử lại. Nếu A3 đang ở PR khác, ghi rõ phụ thuộc khi bàn giao và xác nhận lại đường dẫn sau khi ghép.
+> 
+> Khi A2 chạy được, gửi tôi đường dẫn local và một booking mẫu để tôi xem bố cục, trạng thái thanh toán và thử mở chi tiết. Dừng trên nhánh A2 cho tôi kiểm. Nếu tôi góp ý, sửa rồi cho tôi xem lại. Chỉ mở PR khi tôi xác nhận bản cuối của A2.
+
+### 2026-11-27 — Yến — Inset A2 select arrows after A1
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Checkout qua A1, chụp hình update lại A1 cái đã đi, hiện ảnh trong screenshot vẫn cũ và tuy nhiên sửa 1 lỗi như ảnh nữa cho tôi: Ở combo box, nút mũi tên số xuống đang sát méo box quá, điều chỉnh lại. Ở màn A2 cũng mắc lỗi này, sau khi sửa A1 xong check sửa A2 lại
+
+Attachment: A1 anchor select with its arrow highlighted at the right border.
+
+### 2026-11-27 — Yến — Style dropdown menus with a shared Select
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> Ngoài ra, combo box còn lỗi như ảnh này nữa, Các list trong box sổ xuống đang style mặc định, chỉnh A1 và A2 lại cho chỉnh thành style cho khớp với combo, chỉnh components lại luôn để về sau không dính lỗi này nữa
+
+Attachment: the native A1 option list with a blue selected row.
+
+### 2026-11-27 — Yến — Share Select across all screens
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> Dùng chung cho mọi màn, không chỉ A1 A2
+
+### 2026-11-27 — Yến — Refine shared chrome and A2 prototype details
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> Sửa tiếp một số lỗi sau:
+> 
+> - Header không giống prototype (xem ảnh 1 và 2). Các phần chuyển trang căn giữa, font chữ nhỏ lại. Chưa có chuông thông báo, chưa có logo chữ cái chữ đầu tên, chưa hiện role người dùng dưới tên, nút đăng xuất không tách riêng như hiện tại mà khi ấn vào logo/tên mới hiện ra nút đăng xuất như prototype. (Sửa cả A1 A2)
+> - Khi ở trạng thái lọc Không có booking, font chữ vẫn đang lỗi font cũ, chưa khớp với các font của web như chữ GradStudio. (ảnh 3, A2)
+> - Màn A2: Các thẻ KPI (hay thẻ tổng hợp số lượng đầu trang, thiếu các icon, các subtitle như prototype. Thiếu icon kính lúp trong Thanh tìm kiếm, combo box Sắp xếp theo. Các pill lọc phần số đang bằng chữ tiêu chí lọc, cho phần số của số lượng nhỏ lại, các số này cũng phải font khác với chữ tiêu đề của pill lọc (xem code prototype). Ở các pill lọc này thiếu tiêu đề "Trạng thái booking" nằm trên. (Xem ảnh 4 5)
+> - Các booking khi hold vào thì phải đổi màu, con trỏ đổi thành bàn tay, để khi bấm vào chuyển sáng chi tiết booking của màn A3
+> - Footer ở các trang đang rất xấu, figma quên chưa thiết kế chỗ này, bạn tự thiết kế và code footer component chung cho đẹp, áp dụng cho các trang luôn.
+> - Sau khi làm xong nhớ last check lại xem có khớp code figma chưa
+> - Có 1 ngoại lệ là các combo box màn A2 á, ở đây bạn làm 3 combo: Thanh toán, Từ ngày, Đến ngày với nút xóa bộ lọc, tuy khác prototype nhưng tôi đồng ý làm vậy
+
+Attachments: five screenshots comparing the header, empty state, summary tiles and filters with the prototype.
+
+### 2026-11-27 — Yến — Correct search spacing and account popovers
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> - Kính lúp đang đè lên chữ trong Thanh tìm kiếm (ảnh 1)
+> - Footer bỏ nút về trang quản trị (ảnh 2)
+> - Chỗ bấm vào avt/tên người dùng thì phải có đổi màu. Box hiện ra bố cục lại, cho chữ thành 1 dòng Thảo, Quản lý studio. Chữ nút đang xuất và chữ tên role người dùng phải căn lề cho đều nhau. Ngoài ra, khi bấm 1 nút, nếu bấm nút khác thì nút cũ phải tự tắt, chứ như hiện tại hiện chi tiết 2 nút cùng lúc (ảnh 3)
+
+Attachments: search overlap, footer link and simultaneously open header menus.
+
+### 2026-11-27 — Yến — Differentiate the account role typography
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · yen/a2-danh-sach-booking
+
+> Thảo, Quản lý studio thì cái chữ Quản lý studio phải nhỏ hơn, và không được in đậm như chữ Thảo
+
+### 2026-11-27 — Yến — Preview a temporary completed booking
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Thử tạo thêm 1 data mock booking 23/10, trạng thái hoàn thành cho tôi xem thử giao diện như nào, sau khi tôi coi giao diện xong thì xóa
+
+### 2026-11-27 — Yến — Join booking rows and clarify list data
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> - Khi có booking trong cùng nhóm ngày, việc nhóm lại giao diện bị rời rạc ra (ảnh 1). Xem ảnh 3 là prototype để làm lại cho đúng, xem code xem cách nhóm (nhưng k cần cái thanh nâu đầu item như prototype)
+> - Đang lỗi hiển thị dữ liệu lên, đang hiện staff:tuan, pay-demo-completed,... tùm lùm hết
+> - Ở dưới thẻ trạng thái của từng item booking, phải hiện rõ subtitle trạng thái chi tiết như prototype (Đã chụp, Chưa chụp, Đã chỉnh,...), xem ảnh 2 3
+
+Attachments: the split same-day group and two prototype booking-list examples.
+
+### 2026-11-27 — Yến — Connect A2 to the separate display contract
+
+Trần Kim Yến · OpenAI Codex (gpt-6.1-sol) · `yen/a2-danh-sach-booking`
+
+> Mở phần contract/mock riêng để bổ sung tên và tiến độ, rồi nối A2
+
+Answer to the session question about supplying resource names and actual photo progress through a separate API task.
+
+### 2026-11-27 — Yến — Independent review of A2 before publishing
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`
+
+> Tôi vừa làm xong A2 – Danh sách booking của Admin trong WG-18. Nhánh này chưa publish và tôi muốn bạn review độc lập trước khi tôi quyết định push và mở PR cho Vy. Lượt này bạn kiểm tra và báo lại để tôi xem; giữ nguyên code để tôi tự quyết định phần cần sửa.
+>
+> Trước tiên đọc AGENTS.md, kiểm tra đang ở đúng nhánh yen/a2-danh-sach-booking và xem git status. Đọc diff so với main, kể cả phần thay đổi local chưa commit nếu có. Đây là lượt review chính thức: ghi nguyên văn prompt vào brief.md trước khi review, rồi ghi kết quả thực tế vào AI-LOG.md theo rule của nhóm. Nếu commit tài liệu, chỉ stage đúng file của lượt review, tránh gom code A2 đang làm vào commit ghi chép.
+>
+> Tôi muốn bạn chạy giao diện bằng tài khoản Thảo và so trực tiếp với prototype. Source Figma Make đã giải nén ở ../figma-reference/. Đọc src/pages/admin/booking/BookingListPage.tsx, BookingList.tsx, các component liên quan và src/styles/theme.css trong đó. So A2 ở cùng kích thước và trạng thái, chú ý bố cục từng hàng booking, font tiếng Việt thực tế, badge trạng thái và cách danh sách hiển thị trên điện thoại. Cho tôi xem ảnh đối chiếu ở những chỗ lệch đáng kể để tôi quyết định chỉnh gì.
+>
+> Về nghiệp vụ, đọc docs/api/bookings-admin.md và đối chiếu response thật của mock với nội dung hiện trên một vài hàng. Thảo có nhìn ra đúng khách, mã booking, lịch chụp, trạng thái booking, tiền cọc và phần còn lại không? Chú ý ca chưa có giao dịch hoặc đã thanh toán thất bại rồi thử lại. Kiểm tra bấm vào một hàng có dẫn tới đúng mã booking không. Nếu màn A3 chưa ghép, ghi rõ phần nào của đường dẫn A2 đã kiểm được và phần nào còn chờ A3.
+>
+> Chạy các bước kiểm của repo trên bản build: mở thẳng route và reload, thử quyền truy cập, các chế độ mock normal, slow, error, empty và nút Thử lại. Kiểm ở 360, 768 và 1280 px, nhất là tràn ngang, nhãn khó đọc và thao tác bằng bàn phím. Ghi rõ lệnh đã chạy, ca nào đạt, ca nào lỗi và ca nào chưa kiểm được.
+>
+> Cuối lượt, trả lời thẳng: A2 đã sẵn sàng để tôi publish nhánh và mở PR chưa? Với lỗi cần sửa trước PR, ghi bước tái hiện, kết quả mong đợi, kết quả thực tế và file liên quan. Tách các góp ý thẩm mỹ nhỏ để tôi cân nhắc riêng. Dừng sau khi báo kết quả, chờ tôi xem và xác nhận bản cuối. Chưa push, chưa mở PR và chưa chuyển sang A3.
+
+### 2026-12-01 — Yến — Fix A2 after the review and merge main
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Làm A2 trên nhánh yen/a2-danh-sach-booking. Đọc AGENTS.md (bản trên origin/main), review e925f2d và ảnh ở ../review-a2-2026-11-27/. Kiểm git status trước: nếu thư mục đang có thay đổi chưa commit hoặc trợ lý khác đang làm thì dừng và báo tôi. Ghi nguyên văn prompt này vào brief.md trước khi sửa, ghi AI-LOG.md sau; mỗi phần một commit, npm run check đạt trước mỗi commit. Không sửa docs/api, mock; thiếu contract thì nêu endpoint và trường thiếu để tách việc API.
+>
+> 1. Trước khi ghép, chụp "trước" ở 360 px và tái hiện lỗi Bộ lọc.
+> 2. git fetch, merge origin/main (đã có #18), không rebase. Giữ cả hai phía của brief.md, AI-LOG.md, FRONTEND.md; Layout.jsx theo main và thêm link Booking. Cho tôi thấy git diff origin/main...HEAD chỉ còn phần A2, docs/api và mock không đổi.
+> 3. Sửa nút Bộ lọc: ở 360 px thật sự ẩn/hiện khối lọc; aria-expanded và thứ tự Tab khớp phần đang thấy. Ở 768/1280 khối lọc luôn hiện.
+> 4. Sửa tên truy cập của liên kết hàng để trình đọc màn hình nghe được khách, lịch, mã và trạng thái.
+> 5. Chỉ báo cáo, chưa sửa: lọc theo mọi lần hay lần thanh toán mới nhất; thứ tự các lần thử; ô "Đã chụp, đang xử lý ảnh" đang đếm theo ngày; lý do GS-1023 đã cọc mà chưa xác nhận lịch. Nêu contract/PO nói gì, trường nào thiếu và các lựa chọn cho tôi.
+> 6. So BookingListPage.tsx, BookingList.tsx, component liên quan và theme.css trong ../figma-reference/. Liệt kê chỗ lệch kèm ảnh, chờ tôi chọn rồi mới sửa.
+> 7. Kiểm trên bản build bằng vite preview, tài khoản Thảo, ở 360/768/1280 và chữ phóng 200%:
+>    - Từng hàng khớp response: khách, lịch, mã, trạng thái, từng lần thanh toán cọc và còn lại, số tiền; gồm ca chưa giao dịch và thất bại rồi thử lại.
+>    - Click và Enter mở đúng mã. A3 chưa ghép thì ghi rõ là placeholder.
+>    - Mở thẳng, reload; chưa đăng nhập mà vào route thì đăng nhập xong quay lại đúng route; tự đăng xuất thì giữ hành vi chung hiện tại; sai vai.
+>    - Mock normal/slow/error/empty, Thử lại, mỗi lần tải một request.
+>    - Bàn phím, accessibility tree, W3C trên HTML đã render (được phép gửi HTML chứa dữ liệu demo lên validator.w3.org/nu).
+>    - Nếu header chung còn tràn ngang ở 200% vì #40 chưa merge, ghi rõ, không sửa trong A2.
+>    Ảnh lưu vào screenshots/, kết quả vào checks/, route và tài khoản ghi vào FRONTEND.md.
+>
+> Cuối lượt đưa tôi: trước/sau 360 px, ảnh 768/1280, route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA, phần cần kiểm tay. Dừng ở local. Chưa push, chưa mở PR, chưa làm A3 cho tới khi tôi xác nhận bản cuối.
+
+### 2026-12-01 — Yến — Fix the A2 text at 200 percent
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Sửa lỗi 200%
+
+The answer to the assistant’s question, after its report of the broken text at 360 px with 200 % browser text, whether to fix it on this branch.
+
+### 2026-12-01 — Yến — Merge main with the Superadmin screens into A2
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Ghép main
+
+The answer to the assistant’s question whether to merge the new `main` (PR #22) into the A2 branch.
+
+### 2026-12-01 — Yến — Booking detail screen A3 and the final file link
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a3-chi-tiet-booking`
+
+> Làm A3 trên yen/a3-chi-tiet-booking sau lượt việc nhóm, dựa vào contract đã ghép của #18. Đọc ../figma-reference/src/pages/admin/booking/BookingDetailPage.tsx, DetailAside.tsx, component liên quan và ../figma-reference/src/styles/theme.css. Mở từ hàng A2, dán trực tiếp /admin/booking/<code> rồi reload: hiển thị đúng khách, gói, mốc makeup/chụp, người/phòng, tiến độ, cọc và phần còn lại cùng trạng thái từng khoản theo API. Dùng GS-1022 để Vy mở thẳng; thử GS-1024 cả trước/sau tạo và mã không tồn tại (404).
+>
+> Cho Thảo gắn link file cuối đúng điều kiện của bookings-admin.md. Thử đủ điều kiện, thiếu điều kiện, URL sai và API từ chối; giữ giá trị người dùng đã nhập và hiện lỗi cạnh trường. Sau thành công, kiểm lại dữ liệu khi reload. Trên bản build chạy bằng vite preview, dùng Thảo kiểm mở thẳng, reload, đăng xuất/đăng nhập trở lại đúng route và sai vai. Kiểm mock normal/slow/error/empty, Thử lại, nhãn và lỗi từng trường, giữ dữ liệu sau lỗi, chặn gửi đôi. So ảnh cùng trạng thái với Figma ở 360/768/1280 px; kiểm bàn phím, Accessibility và W3C trên HTML đã render. Lưu ảnh vào screenshots/, kết quả vào checks/, ghi route và tài khoản vào FRONTEND.md. Đưa tôi route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA và phần còn cần kiểm tay. Nếu thiếu contract, nêu endpoint và trường thiếu để tách sang việc API. Dừng local cho tôi nghiệm thu; sửa góp ý trên cùng nhánh, chờ tôi xác nhận bản cuối của màn rồi mới push/mở PR.
+
+The prompt writes the route as `/admin/booking/` followed by a code; `<code>` marks that place. It was sent on 30/11 while another assistant session was working in the repository, so the assistant read the sources only and asked. Yến answered on 1/12:
+
+> Các phiên khác đã xong, làm tiếp A3
+
+### 2026-12-01 — Yến — Change and cancel a booking from A3 (A4)
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a4-doi-huy-lich`
+
+> Làm A4 trên yen/a4-doi-huy-lich khi A3 đã có điểm vào. Đọc ../figma-reference/src/pages/admin/booking/ChangeModals.tsx, chỗ gọi trong BookingDetailPage.tsx, các component và theme.css. Mở thao tác từ đúng booking. Đổi giờ phải kiểm lại người/phòng và giờ mở cửa. Nếu trùng (409), giữ dữ liệu nhập, hiện rõ ai bận lúc nào và bảo toàn lịch cũ. Thử khoản Chờ thanh toán còn hạn/đúng lúc hết hạn theo #15/#26 và việc chụp đã Đang làm/Hoàn thành. Khi thành công, đọc trạng thái từ response, kể cả trường hợp đã cọc nhưng phải kiểm lại tài nguyên mới xác nhận lịch. Kiểm phân công, nhắc chưa gửi được thay; nhắc đã gửi còn lịch sử và có nhắc mới theo giờ đổi.
+>
+> Hộp xác nhận hủy phải hiện đúng mã và giờ; thử cả đóng hộp thoại và xác nhận hủy. Booking hủy hiện Đã hủy, giữ cọc theo contract, hội thoại giữ Đã chốt lịch, nhả tài nguyên và giữ việc nhân viên có nhãn hủy/khóa cập nhật. Booking Hoàn thành bị từ chối hủy. Quay lại A2/A3 rồi reload để kiểm hai màn cùng phản ánh kết quả. Trên bản build chạy bằng vite preview, dùng Thảo kiểm mở thẳng, reload, đăng xuất/đăng nhập trở lại đúng route và sai vai. Kiểm mock normal/slow/error/empty, Thử lại, nhãn và lỗi từng trường, giữ dữ liệu sau lỗi, chặn gửi đôi. So ảnh cùng trạng thái với Figma ở 360/768/1280 px; kiểm bàn phím, Accessibility và W3C trên HTML đã render. Lưu ảnh vào screenshots/, kết quả vào checks/, ghi route và tài khoản vào FRONTEND.md. Đưa tôi route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA và phần còn cần kiểm tay. Nếu thiếu contract, nêu endpoint và trường thiếu để tách sang việc API. Dừng local cho tôi nghiệm thu; sửa góp ý trên cùng nhánh, chờ tôi xác nhận bản cuối của màn rồi mới push/mở PR.
+
+### 2026-12-01 — Yến — Merge main into the A1 to A4 branches
+
+Trần Kim Yến · Claude Code (Claude Opus 5.5) · `yen/a2-danh-sach-booking`, then `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich`
+
+> Đồng ý, làm đi
+
+The answer to the assistant’s question whether to merge the newest `main` into the A1 and A4 branches before Yến checks the screens by hand. Yến interrupted that turn before anything was done and then asked:
+
+> Hãy đưa nhánh main vào các nhánh A1-A4 để gỡ conflict (ghi brief và log lại)
+
+### 2026-12-02 — Yến — Keep focus inside the dialogs and guide a clash without a free time (A4)
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a4-doi-huy-lich`
+
+> Tôi là Yến. Sửa A4 trên nhánh yen/a4-doi-huy-lich (worktree D:\HK7\WAD\PA - GradStudio\gs-a4), giữ local, chưa push.
+>
+> Khi kiểm tay ngày 2/12 có 2 việc:
+>
+> 1. Focus thoát khỏi hộp thoại: mở GS-1023 → Đổi lịch, nhấn Tab liên tục thì focus nhảy ra thanh địa chỉ Chrome trong khi hộp thoại vẫn mở. Hộp thoại dùng component chung client/src/components/Modal.jsx (của Vy, native <dialog> + showModal). Sửa ở Modal.jsx để Tab ở phần tử cuối quay về phần tử đầu và Shift+Tab ở phần tử đầu về phần tử cuối, bỏ qua phần tử disabled/ẩn, giữ nguyên Esc và quy tắc busy. Commit riêng phần này. Vì Modal là của Vy và dùng cả ở hộp Tạo Admin (S1), kiểm lại cả S1 và ghi rõ trong AI-LOG rằng thay đổi chạm vào component chung của Vy.
+>
+> 2. Khi đổi lịch bị trùng mà POST /api/availability/check không trả suggestion (ví dụ GS-1024 đã được tạo và đặt cọc nên chiếm 13:00–16:00 ngày 24/10), màn hình chỉ hiện lời từ chối. Thêm một câu hướng dẫn ngắn bằng tiếng Việt dưới lời từ chối: chưa tìm được giờ trống gợi ý, Admin cần chọn ngày hoặc giờ khác. Chỉ sửa client; không sửa docs/api hay mock. Khi có suggestion thì giữ nguyên hành vi cũ (nút Điền giờ gợi ý).
+>
+> Kiểm: npm run check trước mỗi commit, npm test, contract check trên mock mới, build; chạy lại bộ kiểm A4 (luồng, giao diện, bố cục 360/768/1280 và chữ 200 %, W3C), thêm kiểm Tab/Shift+Tab vòng trong hai hộp thoại A4 và hộp Tạo Admin. Kiểm cả hai trường hợp: mock mới (có gợi ý) và sau khi tạo + đặt cọc GS-1024 (không gợi ý, hiện câu mới). Mock và preview ở cổng riêng (3001/4173 có thể đang bận, không tắt tiến trình cũ). Ghi brief.md và AI-LOG.md theo quy ước. Xong thì báo tôi diff, SHA và kết quả; chưa push, chưa mở PR.
+
+Another assistant session (“A2”, in the worktree `D:\Temp\gs-a2`) showed as running, so before changing anything the assistant asked how to proceed under `AGENTS.md` §9. Yến answered:
+
+> A2 đã xong, làm tiếp
+
+### 2026-12-02 — Yến — Review A2 against eleven steps
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+Recorded after the review, which asked for no code change and for which nothing was committed at the time.
+
+> Tôi là Yến. Trên nhánh yen/a2-danh-sach-booking (worktree D:\Temp\gs-a2), rà lại màn A2 /admin/booking theo đủ 11 bước dưới đây để tìm bước nào chưa đạt hoặc chưa kiểm được. Mỗi bước chạy trên build hiện tại của nhánh với mock mới (trừ khi bước cần dữ liệu từ bước trước), đăng nhập Thảo, ở 360/768/1280:
+>
+> 1. Dữ liệu mẫu: mới nhất trước; GS-1023 An 23/10 Chờ cọc 30% (cọc Đã thanh toán); GS-1022 Đã đặt lịch, "Đã chỉnh 30/30"; GS-1021 cọc Chờ thanh toán; GS-1020 Nguyễn Thùy Linh 17/10 Đã đặt lịch.
+> 2. Mock chạy thật quá 15 phút (không sửa mock hay giờ hệ thống), tải lại: cọc GS-1021 thành Thất bại.
+> 3. Tìm "1022", "An", một chuỗi không có: lọc đúng; không khớp thì báo không có kết quả và có nút xóa lọc.
+> 4. Nút trạng thái, lọc thanh toán, lọc ngày, sắp xếp: danh sách đổi theo, số trên nút khớp số dòng.
+> 5. Ở 360, nút Bộ lọc mở rồi đóng khối lọc đúng theo aria-expanded.
+> 6. Ở 360 với chữ trình duyệt 32 px: một cột, không chữ tràn ô, không từ bị tách, placeholder "Mã, tên khách" không bị cắt.
+> 7. Bấm một dòng, và Tab tới dòng khác rồi Enter: mở đúng /admin/booking/<mã>.
+> 8. Tạo GS-1024 từ /admin/hoi-thoai?conversationId=conv-linh-1024 (u-mai, u-tuan, u-tuan): danh sách có GS-1024 với "Chưa có giao dịch".
+> 9. Linh vào /lich-chup/GS-1024 thanh toán cọc thất bại rồi thành công qua màn thanh toán thử: dòng GS-1024 có lần Thất bại rồi Đã thanh toán, booking Đã đặt lịch.
+> 10. Chế độ slow, error, empty: đang tải; lỗi có Thử lại phục hồi không tải lại trang; trống.
+> 11. So với ảnh Figma trong screenshots/a2: bố cục giống, khác chỉ ở phần hợp đồng không có (lọc Nguồn, số điện thoại, phân trang).
+>
+> Mock và preview chạy ở cổng riêng (3001 và 4173 có thể đang bị tiến trình cũ chiếm, không tắt chúng). Chưa sửa code: báo tôi bảng 11 bước với Đạt / Không đạt / Không kiểm được, kèm bằng chứng (ảnh, request API, đo đạc) cho mỗi bước không đạt, nguyên nhân dự đoán và cách sửa đề xuất. Không push, không mở PR.
+
+### 2026-12-02 — Yến — Fix the status counts and the search for names starting with Đ
+
+Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking`
+
+> Sửa lọc, chữ Đ
+
+> Chờ xong rồi sửa
+
+> Đã xong, sửa đi
+
+The first message answers the assistant’s question after the review, whether to fix the status counts of step 4 and the search for names starting with Đ. The assistant then stopped because other sessions were running on the repository; the other two messages answer that report.
+
+### 2026-11-29 — Yến — Review availability PR #20
+
+> Review PR #20 của Vy tại head mới nhất bằng checkout riêng. Đọc ba câu hỏi trong mô tả PR. Kiểm quyền Admin, staff/rooms, userId và jobs từ resources, ngày thường/cuối tuần, kết thúc đúng giờ đóng cửa, chỉ ngoài giờ, chỉ trùng và cả hai; kiểm available và message. Đối chiếu Planner, form booking và checkSchedule ở main/#17, đánh giá việc dùng chung outsideOpeningHours mà vẫn giữ lỗi Admin hiện hành. Báo finding theo mức độ kèm file/dòng, kết quả chạy, phần Vy cần xử lý do xung đột và phần Yến sẽ nối sau merge. Soạn nhận xét cho Vy, dừng trước khi gửi review.
+
+### 2026-11-29 — Yến — Publish the full review on PR #20
+
+> Ghi đầy đủ kết quả review, chi tiết lên PR20 đi, không chỉ ghi tóm tắt thôi, trả lời chi tiết review trên github, không thông qua nhắn tin hay gửi gì riêng.
+
+### 2026-11-29 — Yến — Review PR #22 before integration with #17
+
+> Review PR #22 tại head mới nhất và đối chiếu #17 ở Layout.jsx, auth/roles.js và StudioHeader. Kiểm đăng nhập Superadmin, route mặc định /he-thong/tai-khoan, hai mục menu, quyền sai vai, tạo Admin, lỗi trùng email, sửa giờ và lưu rồi reload. Thử bản build ở 360/768/1280, chữ 200%, bàn phím, modal, thanh lưu và hai ô giờ S2; kiểm scroll-padding/padding trên html/body khi vào rồi rời S2 và tương phản. Phân biệt lỗi cản merge với phần giao diện chung nhóm B dành cho PR riêng. Soạn review kèm bằng chứng, chốt đề xuất #17 trước rồi Vy cập nhật #22 và Yến kiểm lại đúng head sau tích hợp. Dừng trước khi gửi.
+
+### 2026-11-29 — Yến — Publish the full review on PR #22
+
+> Ghi đầy đủ kết quả review, chi tiết lên PR22 đi, không chỉ ghi tóm tắt thôi, trả lời chi tiết review trên github, không thông qua nhắn tin hay gửi gì riêng. Xóa branch tạm luôn, sau này review trực tiếp trên PR, không tạo branch hay worktree.
+
+### 2026-11-30 — Yến — Synchronize the PA3 review records with main
+
+> Xử lý PR #27 trên đúng nhánh remote hiện có yen/pa3-review-records. Kiểm worktree, đồng bộ chính xác với remote trước khi sửa; nếu máy chưa có local tracking ref, dùng đúng tên và lịch sử của nhánh remote đó. Ghi brief/log của việc này trên chính nhánh đó. Merge main mới vào nhánh, giữ đủ prompt và log của mọi người đúng thứ tự và mục PA#3, kiểm các link review cũ, kiểm diff so với main chỉ còn hồ sơ đúng phạm vi. Chạy check, push lại cùng nhánh, xác minh trạng thái #27. Không tạo nhánh tính năng hay PR mới, không tự merge PR. Có thể tiếp tục ghi review vào cùng nhánh khi #27 còn mở.
+
+### 2026-11-30 — Yến — Review customer bookings PR #38
+
+> Review PR #38 trên head mới nhất (41bc81a lúc lập kế hoạch). Đối chiếu PO 33: lý do trùng ghi ở bước kiểm lịch/tư vấn; lịch hẹn của khách hiện lịch đã chốt, gói, trạng thái, tiền cọc và còn lại. Kiểm GET /api/bookings và detail đúng chủ, 401/403/400/404 đúng thứ tự, không bắt nhầm route gallery, phản ánh các lần thanh toán và nhắc đúng contract. Kiểm export publicBooking giữ nguyên response Admin, rà dữ liệu #18 có thể xuất hiện bên khách, kiểm contract và test liên quan trên mock mới. Báo riêng kết quả API và phần cổng F7 còn thiếu. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Ghi AI-LOG.md cùng nhánh với model, SHA, kết quả thật, phần chưa kiểm và link review. Chạy npm run check trước mỗi commit, push các commit hồ sơ lên đúng yen/pa3-review-records để cập nhật PR #27. Không tạo nhánh/PR review mới. Kiểm head lần cuối, đăng trực tiếp review chi tiết trên PR đang được review: nêu SHA, phạm vi, ca thử, mong đợi/thực tế và file/dòng của từng lỗi; chọn Approve hoặc Request changes theo kết quả. Gửi tôi link review và SHA hồ sơ sau khi push.
+
+### 2026-11-30 — Yến — Review optional makeup on PR #39
+
+> Review PR #39 tại head mới nhất (lúc lập kế hoạch 651041b). Đối chiếu PO 32 với contract rồi chạy regression HTTP: CV/Kỷ yếu khi không chọn makeup chỉ có shoot/edit, không kiểm trùng nhân viên makeup; có chọn thêm hoặc Premium đã bao gồm thì phải phân công đủ. Kiểm snapshot proposal → booking bất biến khi catalogue/extras thay đổi, lịch sử GS-1020, GS-1024, nhắc theo mốc sớm nhất thực tế sau đổi/hủy. Xác nhận tác động BookingPanel hiện tại; tách việc UI của Yến ra khỏi kết luận về mock của Vy. Kiểm diff và CI trên SHA review, ghi rõ xung đột. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Chạy npm run check trước mỗi commit.
+>
+> Tôi giao bạn đăng kết quả trực tiếp lên #39 thay tôi. Trước khi gửi, đối chiếu lại head và các review đã đăng để tránh lặp. Gửi một GitHub review cho @NhatVy177 bằng tiếng Việt, ghi SHA đã kiểm, ca thử và kết quả thực tế, file/dòng cho từng phát hiện, phần chưa kiểm và trạng thái CI/xung đột. Chọn Approve hoặc Request changes theo bằng chứng. Trong chính nội dung review đó, trả lời ý 2 của @TrucHang676: “Hằng ơi, Yến nhận sửa BookingPanel phía Admin trước demo 1/12. Sau khi #39 merge, nếu proposal đã chốt không cần makeup thì form sẽ bỏ hẳn assignments.makeup, chỉ gửi người chụp và chỉnh ảnh. Nếu gói đã gồm makeup hoặc khách chọn thêm thì vẫn yêu cầu người trang điểm. Yến sẽ thử CV/Kỷ yếu và kiểm lại GS-1024.” Đây là cam kết cho task A1-32 sau merge; chỉ báo đã sửa khi thực sự có kết quả.
+>
+> Tự gửi review ngay khi kiểm xong, xác minh trên GitHub review đã đăng đúng SHA và có cả phần trả lời Hằng. Sau đó ghi AI-LOG.md trên yen/pa3-review-records với model thực tế, SHA, kết quả và permalink review, chạy check rồi commit và push hồ sơ lên chính nhánh này của #27. Giữ nguyên nhánh code của Vy. Gửi tôi permalink review đã đăng và SHA hồ sơ đã push; tôi không cần gửi bình luận riêng hay duyệt bản nháp.
+
+### 2026-11-30 — Yến — Re-review F11 at the integrated PR head
+
+Review lại PR #22. Vy nhờ kiểm head 8363906, đã gồm typography mới và tích hợp #31; xác minh head mới nhất và so với review ở 8b5dc8b. Trên bản build 360 px với cỡ chữ trình duyệt 200%, đo riêng thẻ/hàng Ngày tạo và hộp thoại S1 (nút Đóng). Kiểm hai link Superadmin, desktop/mobile, route mặc định, active, logout, quyền Admin, S2 thanh lưu và padding khi rời trang. Tách nguyên nhân tràn trang do StudioHeader: đối chiếu cùng viewport với main sau #17 và trang Khách, ghi số đo và phần tử gây tràn. Kết luận rõ lỗi nào Vy đã sửa, lỗi nào còn cản #22 và phần khung chung Yến nhận theo dõi. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Ghi AI-LOG.md cùng nhánh với model, SHA, kết quả thật, phần chưa kiểm và link review. Chạy npm run check trước mỗi commit, push các commit hồ sơ lên đúng yen/pa3-review-records để cập nhật PR #27. Không tạo nhánh/PR review mới. Kiểm head lần cuối, đăng trực tiếp review chi tiết trên PR đang được review: nêu SHA, phạm vi, ca thử, mong đợi/thực tế và file/dòng của từng lỗi; chọn Approve hoặc Request changes theo kết quả. Gửi tôi link review và SHA hồ sơ sau khi push.
+
+### 2026-11-30 — Yến — Resume the integrated F11 review
+
+Tiếp tục R22 từ chỗ đang dừng nhé. Review #38 đã đăng và hồ sơ đã push. Yến giao phiên này dùng tiếp worktree `D:\Temp\gs-records38` trên nhánh `yen/pa3-review-records`. Việc worktree vẫn mở là bình thường. Kiểm tra nhanh status và HEAD; nếu sạch và khớp remote thì tiếp tục ngay, không cần hỏi lại. Giữ nguyên hồ sơ #38/#39, kiểm tra phần R22 đã ghi để tránh lặp.
+
+Hoàn tất các ca kiểm trong prompt R22 đã giao trên head mới nhất của #22 (hiện là `8363906`). Phân biệt hai lỗi S1 của F11 với lỗi tràn `StudioHeader` trên main. Khi kiểm xong, **đăng trực tiếp review chi tiết lên PR #22**, chọn Approve hoặc Request changes theo kết quả thực tế. Ghi permalink và SHA đã kiểm vào AI-LOG, chạy check rồi commit và push hồ sơ lên đúng `yen/pa3-review-records`.
+
+Cuối lượt gửi Yến **link review mới trên #22**, **SHA hồ sơ đã push**, và kết luận **có cần giao G1 sửa header không**, kèm số đo làm căn cứ.
+
+### 2026-11-30 — Yến — Re-review the whitespace fix on PR #38
+
+> Hiện Vy giải quyết #38 rồi, xem và review lại giúp tôi, trả lời kết quả review trực tiếp, ghi brief và log trong nhánh yen/pa3-review-records
+
+### 2026-12-01 — Yến — Publish the PR #38 re-review
+
+> Đăng review
+
+### 2026-12-01 — Yến — Repair the PA#3 log structure
+
+> > Lỗi sắp xếp trong AI-LOG vẫn chưa sửa: entry review #38 lần trước nằm nhầm dưới ## PA#5, ngay sau đó là một heading ## PA#4 bị hỏng.
+>
+> Hãy sửa lỗi đó
+
+### 2026-12-01 — Yến — Merge main into the PA3 review records
+
+> Merge main
+
+### 2026-12-01 — Yến — Re-review PR #20 at the head after b3bb93c
+
+> Kiểm trước xem #20 đã có head mới sau b3bb93c chưa. Nếu chưa thì báo còn chờ. Nếu đã có, đối chiếu review vòng đầu: tái hiện cuối tuần 07:30–12:00, kiểm suggestion không vượt giờ đóng cửa, nhận diện trùng và ngoài giờ, giữ ca giải pháp hợp lệ, kiểm contract và xung đột với main. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Ghi AI-LOG.md cùng nhánh với model, SHA, kết quả thật, phần chưa kiểm và link review. Chạy npm run check trước mỗi commit, push các commit hồ sơ lên đúng yen/pa3-review-records để cập nhật PR #27. Không tạo nhánh/PR review mới. Kiểm head lần cuối, đăng trực tiếp review chi tiết trên PR đang được review: nêu SHA, phạm vi, ca thử, mong đợi/thực tế và file/dòng của từng lỗi; chọn Approve hoặc Request changes theo kết quả. Gửi tôi link review và SHA hồ sơ sau khi push.
+
+### 2026-12-01 — Yến — Review PR #42 (F7 customer booking, payment and reminder screens)
+
+> Hãy review PR42 của Vy, trả lời kết quả review trực tiếp, ghi brief và log trong nhánh yen/pa3-review-records
+
+Follow-up after the result was given in the chat:
+
+> Đăng và push
+
+### 2026-12-01 — Yến — Review PR #43 (F8 staff jobs, job detail and preview upload screens)
+
+> Tui nhắn nhầm, Hãy review PR43 của Vy, trả lời kết quả review trực tiếp, ghi brief và log trong nhánh yen/pa3-review-records
+
+Follow-up after the result was given in the chat:
+
+> Đăng review và push
+
+### 2026-12-02 — Yến — Resolve the PR #27 conflicts with main
+
+> Giải quyết giúp tôi conflict trên PR#27
+
+Follow-up after the local resolution was reported in the chat:
+
+> CI đã xanh, tôi đã check, phần ai-log ghi lại, rồi commit và push
+
+### 2026-12-02 — Yến — Re-review PR #43 and review PR #45
+
+> Hãy review lại PR43 và review PR45 của Vy, trả lời kết quả review trực tiếp, ghi brief và log này trong nhánh yen/pa3-review-records
+
+Follow-ups during the review:
+
+> Sau khi review xong, đăng và push giúp tui, nếu cái nào approve thì merge luôn nhé
+
+> Nếu chỉ bị ở brief và AI-LOG thì bạn resolve luôn đi
+
+Follow-up after the FRONTEND.md conflicts were reported in the chat:
+
+> Gỡ và merge cả hai
 ### 2026-12-02 — Yến — Open the pull requests for A1 to A4
 
 Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-availability` and `yen/a2-danh-sach-booking`, then `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich` through merges
@@ -3979,3 +4309,35 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
 
 The same authorization was first recorded in a749c22 before this integration. Reproduced here for the publication branch. Publish and request review; do not treat the self-merge question as approval to merge.
+### 2026-12-02 · Vy · Correct the A2 status counts and integrate the dependent Admin pull requests
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> ừi bảo yến mình sẽ sửa giúp và merge r thực hiện
+> Sửa lỗi số đếm bộ lọc trong PR #48 trên `yen/a2-danh-sach-booking`, dùng chung PR hiện tại.
+>
+> Đọc `AGENTS.md`, review mới nhất của #48, `BookingListPage.jsx`, `bookingTiles.js` và test liên quan. Giữ nguyên thay đổi local; ghi brief theo mẫu đã chốt và commit trước khi sửa.
+>
+> Tái hiện: chọn **“Đã chụp, đang xử lý ảnh”**, nút **“Chờ cọc 30%”** ghi **0** nhưng bấm lại hiện **2 booking**; “Tất cả” cũng có thể ghi 2 nhưng hiện 5. Sửa để **số trên nút luôn bằng số hàng sẽ hiện sau khi bấm**, thống nhất cách kết hợp thẻ tổng hợp với các bộ lọc. Giữ bản sửa dùng `progress.shootStatus`, không suy ra tiến độ từ ngày hẹn.
+>
+> Thêm kiểm tra hồi quy, chạy trước để thấy lỗi rồi sau sửa phải qua. Kiểm chuyển qua lại giữa ba thẻ, các nút trạng thái, tìm kiếm, thanh toán, ngày và Xóa lọc; thử ở 360/768/1280 px, chữ thường/200%.
+>
+> Nếu kiểm tra đạt, CI xanh trên SHA cuối và nhận xét đã được xử lý thì **merge #48 bằng merge commit**, kiểm CI trên `main`. Nếu k có sai gì liên kết thì merge luôn #49/#50/#52 trong lượt này
+
+Vy authorizes helping Yến with this targeted correction and conditionally merging PR48 and the dependent PR49/50/52 in the same run. Yến was notified in PR48 comment 7334130017 before feature edits. Keep selecting a status as a way to leave a summary tile; compute its count for exactly that resulting state while retaining search, payment and date filters. Preserve progress-based tile rules. Record regression failure before the correction, separate code and test commits, and run the relevant gates. Merge main without rewriting history, retain both sets of records, and integrate the children into main in dependency order with CI on every final reviewed head. Do not wait for another review of this expressly authorized targeted correction; record this lead instruction in AI-LOG.md. No unrelated local edits, dependencies, API changes or checker changes.
+
+### 2026-12-02 · Vy · Review Yến’s open pull requests and merge only the passing ones
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> đọc các pull request mới của Yến, có mục nào cần mình review và kiểm tra thì check nhen. Nếu đều thỏa mãn hết thì merge giúp mình
+
+Read current GitHub state, review PRs 27/47/48/49/50 and their dependencies, independently inspect and check each relevant flow, and merge only eligible passing PRs with successful CI on the final reviewed head. Preserve original worktrees and uncommitted files; do not rewrite history. Integration/retargeting of stacked PRs must preserve approved source content and be announced in the affected PR. Do not edit Yến’s feature logic to hide findings; report actual blockers. Review records are kept on this branch during the batch and may be integrated into the documentation PR 27 before its final check, rather than opening a redundant records PR. The earlier self-merge exception applies only to PR46, not this task.
+
+### 2026-12-02 · Vy · Recheck Kim Yến’s updated pull requests
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> đọc lại các pull request của Kim Yến, reivew và check lỗi. Nếu không có lỗi gì, mọi test đều đạt thì merge giúp mình nhé
+
+Continue the same review batch using the latest remote heads. PR47 was already approved and merged in the previous run; confirm its main CI. Recheck the A2 correction, the dependent A3/A4 changes, new A1 follow-up PR52, and the documentation PR27. Preserve the original workspace and all unpublished local records; do not overwrite newer commits Yến pushed during the interruption. Merge only passing PRs into main in dependency order with successful CI on the final reviewed SHA, using merge commits. Keep real findings and test limitations explicit.

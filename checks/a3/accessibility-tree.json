@@ -1,0 +1,2968 @@
+{
+  "GS-1022-360": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio",
+      "description": ""
+    },
+    {
+      "role": "banner",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "main",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Menu",
+      "description": "☰"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn",
+      "description": ""
+    },
+    {
+      "role": "sectionheader",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THANH TOÁN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THÔNG TIN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "TIẾN ĐỘ",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "KHÁCH HÀNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "progressbar",
+      "name": "Tiến độ chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "form",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá chốt",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chụp ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh xem trước",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Số ảnh đã chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "File cuối",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "LabelText",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "invalid": "true",
+      "description": "Hãy dán link thư mục ảnh hoàn thiện."
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "invalid": "false",
+      "description": ""
+    },
+    {
+      "role": "status",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    }
+  ],
+  "GS-1020-360": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio",
+      "description": ""
+    },
+    {
+      "role": "banner",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "main",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Menu",
+      "description": "☰"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn",
+      "description": ""
+    },
+    {
+      "role": "sectionheader",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THANH TOÁN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THÔNG TIN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "TIẾN ĐỘ",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "KHÁCH HÀNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp chân dung CV của Nguyễn Thùy Linh",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 207.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 483.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "form",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá chốt",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chụp ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh xem trước",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Số ảnh đã chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "File cuối",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "LabelText",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "disabled": true,
+      "invalid": "false",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành."
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "disabled": true,
+      "invalid": "false",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành."
+    },
+    {
+      "role": "status",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "ListMarker",
+      "name": "• ",
+      "description": ""
+    },
+    {
+      "role": "ListMarker",
+      "name": "• ",
+      "description": ""
+    }
+  ],
+  "GS-1022-768": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio",
+      "description": ""
+    },
+    {
+      "role": "banner",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "main",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Menu",
+      "description": "☰"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn",
+      "description": ""
+    },
+    {
+      "role": "sectionheader",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THANH TOÁN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THÔNG TIN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "TIẾN ĐỘ",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "KHÁCH HÀNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "progressbar",
+      "name": "Tiến độ chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "form",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá chốt",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chụp ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh xem trước",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Số ảnh đã chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "File cuối",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "LabelText",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "invalid": "true",
+      "description": "Hãy dán link thư mục ảnh hoàn thiện."
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "invalid": "false",
+      "description": ""
+    },
+    {
+      "role": "status",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    }
+  ],
+  "GS-1020-768": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio",
+      "description": ""
+    },
+    {
+      "role": "banner",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "main",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Menu",
+      "description": "☰"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn",
+      "description": ""
+    },
+    {
+      "role": "sectionheader",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THANH TOÁN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THÔNG TIN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "TIẾN ĐỘ",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "KHÁCH HÀNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp chân dung CV của Nguyễn Thùy Linh",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 207.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 483.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "form",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá chốt",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chụp ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh xem trước",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Số ảnh đã chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "File cuối",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "LabelText",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "disabled": true,
+      "invalid": "false",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành."
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "disabled": true,
+      "invalid": "false",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành."
+    },
+    {
+      "role": "status",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "ListMarker",
+      "name": "• ",
+      "description": ""
+    },
+    {
+      "role": "ListMarker",
+      "name": "• ",
+      "description": ""
+    }
+  ],
+  "GS-1022-1280": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio",
+      "description": ""
+    },
+    {
+      "role": "banner",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "main",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn",
+      "description": ""
+    },
+    {
+      "role": "sectionheader",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THANH TOÁN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THÔNG TIN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "TIẾN ĐỘ",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "KHÁCH HÀNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh tốt nghiệp của An",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 540.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 1.260.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "progressbar",
+      "name": "Tiến độ chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "form",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá chốt",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chụp ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh xem trước",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Số ảnh đã chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "File cuối",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "LabelText",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "invalid": "true",
+      "description": "Hãy dán link thư mục ảnh hoàn thiện."
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "invalid": "false",
+      "description": ""
+    },
+    {
+      "role": "status",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    }
+  ],
+  "GS-1020-1280": [
+    {
+      "role": "RootWebArea",
+      "name": "GradStudio",
+      "description": ""
+    },
+    {
+      "role": "banner",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "main",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "contentinfo",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "navigation",
+      "name": "Điều hướng chính",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "group",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Grad Studio",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Thông báo",
+      "description": ""
+    },
+    {
+      "role": "DisclosureTriangleGrouped",
+      "name": "Tài khoản Thảo",
+      "description": "Thảo Quản lý studio"
+    },
+    {
+      "role": "navigation",
+      "name": "Đường dẫn",
+      "description": ""
+    },
+    {
+      "role": "sectionheader",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THANH TOÁN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "THÔNG TIN",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "TIẾN ĐỘ",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "KHÁCH HÀNG",
+      "description": ""
+    },
+    {
+      "role": "region",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp chân dung CV của Nguyễn Thùy Linh",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Mở hội thoại",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THANH TOÁN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Cọc 30% 207.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Còn lại 483.000 ₫",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "THÔNG TIN",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "LỊCH VÀ PHÂN CÔNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "TIẾN ĐỘ",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "KHÁCH HÀNG",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "strong",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "ẢNH VÀ FILE CUỐI",
+      "level": 2,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "form",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Trang quản trị",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Hội thoại",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Loại buổi chụp",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Gói",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Dịch vụ thêm",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Giá chốt",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chụp ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Ảnh xem trước",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Chỉnh ảnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Số ảnh đã chỉnh",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "File cuối",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "LabelText",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "textbox",
+      "name": "Link thư mục ảnh hoàn thiện",
+      "disabled": true,
+      "invalid": "false",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành."
+    },
+    {
+      "role": "button",
+      "name": "Gắn link",
+      "disabled": true,
+      "invalid": "false",
+      "description": "Chưa gắn được link: Khách chưa thanh toán phần còn lại. Việc chỉnh ảnh chưa hoàn thành."
+    },
+    {
+      "role": "status",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "link",
+      "name": "Booking",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Trang điểm",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "heading",
+      "name": "Chụp ảnh",
+      "level": 3,
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "DescriptionList",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "paragraph",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "list",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Người phụ trách",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "term",
+      "name": "Phòng",
+      "description": ""
+    },
+    {
+      "role": "definition",
+      "name": "",
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "listitem",
+      "name": "",
+      "level": 1,
+      "description": ""
+    },
+    {
+      "role": "ListMarker",
+      "name": "• ",
+      "description": ""
+    },
+    {
+      "role": "ListMarker",
+      "name": "• ",
+      "description": ""
+    }
+  ]
+}
