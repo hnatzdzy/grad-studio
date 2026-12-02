@@ -24,7 +24,7 @@ function PaymentActions({ booking, gallery, onRefresh }) {
   const depositPaid = paid(booking, 'deposit');
   const canDeposit = booking.status === 'Chờ cọc 30%' && !depositPaid;
   const type = canDeposit ? 'deposit' : 'remaining';
-  const canPay = canDeposit || gallery.canPayRemaining;
+  const canPay = booking.status !== 'Đã hủy' && (canDeposit || gallery.canPayRemaining);
   const pending = canPay
     ? booking.payments.findLast((p) => p.type === type && p.status === 'Chờ thanh toán')
     : null;
@@ -66,14 +66,18 @@ function PaymentActions({ booking, gallery, onRefresh }) {
             Tải lại trạng thái
           </button>
         )}
-        <Link className="cu-button cu-button-outline" to={`/chon-anh/${booking.code}`}>
-          Chọn ảnh cần chỉnh
-        </Link>
-        <Link className="cu-button cu-button-outline" to={`/nhan-anh/${booking.code}`}>
-          Xem tiến độ nhận ảnh
-        </Link>
+        {booking.status !== 'Đã hủy' && (
+          <>
+            <Link className="cu-button cu-button-outline" to={`/chon-anh/${booking.code}`}>
+              Chọn ảnh cần chỉnh
+            </Link>
+            <Link className="cu-button cu-button-outline" to={`/nhan-anh/${booking.code}`}>
+              Xem tiến độ nhận ảnh
+            </Link>
+          </>
+        )}
       </div>
-      {!canDeposit && !gallery.canPayRemaining && (
+      {booking.status !== 'Đã hủy' && !canDeposit && !gallery.canPayRemaining && (
         <p className="f7-small">{gallery.payRemainingNotice}</p>
       )}
     </>
@@ -108,16 +112,22 @@ function PaymentHistory({ booking }) {
                     {p.settledAt && (
                       <p className="f7-small">Ghi nhận kết quả {when(p.settledAt)}</p>
                     )}
-                    <Link
-                      className="cu-back cu-back-always"
-                      to={
-                        p.status === 'Chờ thanh toán'
-                          ? `/thanh-toan-thu/${p.id}`
-                          : `/ket-qua-thanh-toan/${p.id}`
-                      }
-                    >
-                      {p.status === 'Chờ thanh toán' ? 'Mở khoản thanh toán' : 'Xem kết quả'} →
-                    </Link>
+                    {booking.status === 'Đã hủy' && p.status === 'Chờ thanh toán' ? (
+                      <p className="f7-small">
+                        Booking đã hủy; không tiếp tục khoản thanh toán này.
+                      </p>
+                    ) : (
+                      <Link
+                        className="cu-back cu-back-always"
+                        to={
+                          p.status === 'Chờ thanh toán'
+                            ? `/thanh-toan-thu/${p.id}`
+                            : `/ket-qua-thanh-toan/${p.id}`
+                        }
+                      >
+                        {p.status === 'Chờ thanh toán' ? 'Mở khoản thanh toán' : 'Xem kết quả'} →
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ol>
