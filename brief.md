@@ -4341,3 +4341,12 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > đọc lại các pull request của Kim Yến, reivew và check lỗi. Nếu không có lỗi gì, mọi test đều đạt thì merge giúp mình nhé
 
 Continue the same review batch using the latest remote heads. PR47 was already approved and merged in the previous run; confirm its main CI. Recheck the A2 correction, the dependent A3/A4 changes, new A1 follow-up PR52, and the documentation PR27. Preserve the original workspace and all unpublished local records; do not overwrite newer commits Yến pushed during the interruption. Merge only passing PRs into main in dependency order with successful CI on the final reviewed SHA, using merge commits. Keep real findings and test limitations explicit.
+
+
+### 2026-12-02 · Vy · Superadmin account statuses and daily opening hours
+tool: OpenAI Codex (GPT-6). Committed before implementation. References: the two Figma screenshots attached with this request, screencapture-zebra-snail-31177136-figma-site-2026-12-02-13_19_09.png and screencapture-zebra-snail-31177136-figma-site-2026-12-02-13_20_18.png.
+
+> chỉnh tranng superadmin như hình giúp mình nhen
+> minh muốn với tài khoản thì superadmin có thể xem đầy đủ các trạng thái như trong hình 1 (prototype figma)
+> ở mục cài đặt chia thành từng ngày thay vì gộp từ t2-t6 nhen
+> nếu cần đụng gì đến contract, mock thì phải viết contract trước, thực hiện theo thứ tự như đã quy định nhé
