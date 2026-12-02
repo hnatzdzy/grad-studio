@@ -327,6 +327,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-02: use the selected day's seven-day setting when saved, otherwise the legacy weekday/weekend range. A closed day returns `available: false`, no suggestion and an `outsideHours` entry with the retained open/close times and message `Studio đóng cửa ngày <dd/mm/yyyy>. Vui lòng chọn ngày khác.`. Existing response fields, half-open ranges and past-date access remain unchanged.
+
 - 2026-11-30: Clarified that suggested alternatives must satisfy current opening hours as well as resource availability (PO 22); an invalid alternative is omitted without changing the original reasons or response shape.
 
 - 2026-11-27: `GET /api/availability/resources` (people with their kinds of job, rooms, names to show). The check also answers `outsideHours` when an item lies outside the current opening hours (PO decision 22); `available` is `true` only when `clashes` and `outsideHours` are both empty; the four existing success examples carry `"outsideHours": []`.

@@ -272,5 +272,7 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-02: Admin accounts in `locked` status are refused by sign-in with the existing 401 invalid-credentials response, and their tokens are not authenticated (401). Successful Admin sign-in records `lastLoginAt` for the Superadmin list. No token/user response shape or password rule changes.
+
 - 2026-12-02: Add customer-only registration approved by Vy for the Figma screen; reuse login/me without activation or recovery behavior.
 

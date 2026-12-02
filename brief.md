@@ -4350,3 +4350,5 @@ tool: OpenAI Codex (GPT-6). Committed before implementation. References: the two
 > minh muốn với tài khoản thì superadmin có thể xem đầy đủ các trạng thái như trong hình 1 (prototype figma)
 > ở mục cài đặt chia thành từng ngày thay vì gộp từ t2-t6 nhen
 > nếu cần đụng gì đến contract, mock thì phải viết contract trước, thực hiện theo thứ tự như đã quy định nhé
+
+User clarification before implementation: "Không có đã mời nhé, bỏ trạng thái Đã mời". Only active/locked status and filtering are in scope; no invitation workflow.
