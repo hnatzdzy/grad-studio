@@ -1,6 +1,6 @@
 # mock/public/catalogue/
 
-The catalogue photos of [`docs/api/catalogue.md`](../../../docs/api/catalogue.md). This is the only copy: the mock answers `GET /catalogue/<name>.jpg` from this folder (`mock/catalogue.mjs`), and Vite forwards `/catalogue` to the mock in `server.proxy` and `preview.proxy`, so the root-relative URL in a catalogue answer loads the same file in `npm run dev`, `npx vite preview` and directly on `http://localhost:3001`. Only names that match `^[a-z0-9-]+\.jpg$` and exist here are served.
+The catalogue photos of [`docs/api/catalogue.md`](../../../docs/api/catalogue.md). This is the source folder. The mock answers `GET /catalogue/<name>.jpg` from it, and Vite forwards this path to the mock in dev. The production build emits the JPEGs at the same paths in `client/dist/catalogue/`, so Vite preview and the PA#3 static host can serve them directly. Only files whose names match `^[a-z0-9-]+\.jpg$` are included.
 
 The folder holds two groups of photos with different sources. What is said about one group does not apply to the other.
 
