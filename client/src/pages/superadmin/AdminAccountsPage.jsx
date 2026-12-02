@@ -47,6 +47,17 @@ function Identity({ account }) {
 }
 
 // A table from 768 px, a list of cards below it.
+const STATUS_LABELS = { active: 'Hoạt động', locked: 'Đã khóa' };
+function AccountStatus({ status }) {
+  return (
+    <span className={'account-status' + (status === 'locked' ? ' is-locked' : '')}>
+      {STATUS_LABELS[status] ?? 'Chưa xác định'}
+    </span>
+  );
+}
+function loginTime(iso) {
+  return iso ? formatDate(iso) + ' ' + iso.slice(11, 16) : 'Chưa đăng nhập';
+}
 function AccountList({ accounts }) {
   return (
     <>
@@ -56,6 +67,9 @@ function AccountList({ accounts }) {
           <thead>
             <tr>
               <th scope="col">Họ tên và e-mail</th>
+              <th scope="col">Chức danh</th>
+              <th scope="col">Trạng thái</th>
+              <th scope="col">Đăng nhập gần nhất</th>
               <th scope="col">Ngày tạo</th>
             </tr>
           </thead>
@@ -65,6 +79,11 @@ function AccountList({ accounts }) {
                 <td>
                   <Identity account={account} />
                 </td>
+                <td>{account.jobTitle}</td>
+                <td>
+                  <AccountStatus status={account.status} />
+                </td>
+                <td>{loginTime(account.lastLoginAt)}</td>
                 <td>{formatDate(account.createdAt)}</td>
               </tr>
             ))}
@@ -76,6 +95,20 @@ function AccountList({ accounts }) {
           <li key={account.id} className="account-card">
             <Identity account={account} />
             <dl>
+              <div>
+                <dt>Chức danh</dt>
+                <dd>{account.jobTitle}</dd>
+              </div>
+              <div>
+                <dt>Trạng thái</dt>
+                <dd>
+                  <AccountStatus status={account.status} />
+                </dd>
+              </div>
+              <div>
+                <dt>Đăng nhập gần nhất</dt>
+                <dd>{loginTime(account.lastLoginAt)}</dd>
+              </div>
               <div>
                 <dt>Ngày tạo</dt>
                 <dd>{formatDate(account.createdAt)}</dd>
@@ -225,11 +258,21 @@ function CreateAdminDialog({ returnFocus, onClose, onCreated }) {
 export default function AdminAccountsPage() {
   const { status, data, error, reload } = useApi(listAdminAccounts);
   const [creating, setCreating] = useState(false);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('all');
+  const term = query.trim().toLocaleLowerCase('vi');
+  const accounts = (data?.accounts ?? []).filter(
+    (account) =>
+      (filter === 'all' || account.status === filter) &&
+      (account.name + ' ' + account.email).toLocaleLowerCase('vi').includes(term),
+  );
   const [created, setCreated] = useState('');
   const openButton = useRef(null);
 
   function handleCreated(account) {
     setCreating(false);
+    setQuery('');
+    setFilter('all');
     setCreated(`Đã tạo tài khoản Admin ${account.name} (${account.email}).`);
     reload();
   }
@@ -262,7 +305,36 @@ export default function AdminAccountsPage() {
         emptyMessage="Chưa có tài khoản Admin. Tạo Admin đầu tiên để studio bắt đầu nhận booking."
         loadingMessage="Đang tải tài khoản Admin…"
       >
-        <AccountList accounts={data?.accounts ?? []} />
+        <div className="account-tools">
+          <Field
+            id="admin-account-search"
+            type="search"
+            label="Tìm theo tên hoặc email"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <div className="account-filters" role="group" aria-label="Trạng thái tài khoản">
+            {[
+              ['all', 'Tất cả'],
+              ['active', 'Hoạt động'],
+              ['locked', 'Đã khóa'],
+            ].map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={filter === key}
+                onClick={() => setFilter(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {accounts.length ? (
+          <AccountList accounts={accounts} />
+        ) : (
+          <p role="status">Không có tài khoản phù hợp.</p>
+        )}
       </AsyncView>
       {creating && (
         <CreateAdminDialog

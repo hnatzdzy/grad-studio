@@ -33,6 +33,16 @@
       "createdAt": "2026-10-01T09:15:00+07:00"
     },
     {
+      "id": "u-khoi",
+      "email": "khoi@gradstudio.test",
+      "password": "demo1234",
+      "name": "Khôi",
+      "role": "admin",
+      "status": "locked",
+      "jobTitle": "Quản lý studio",
+      "createdAt": "2026-10-02T09:05:00+07:00"
+    },
+    {
       "id": "u-superadmin",
       "email": "superadmin@gradstudio.test",
       "password": "demo1234",

@@ -4377,6 +4377,16 @@ tool: OpenAI Codex (GPT-6). Committed before implementation.
 > - **Đã nhận link:** tự điền link thợ gửi vào ô, ghi rõ **“Link do nhân viên bàn giao”**; Admin mở kiểm tra rồi bấm **“Gắn link cho khách”**.
 > - **Chưa nhận link:** hiện **“Nhân viên chưa bàn giao link ảnh”**; vẫn cho Admin nhập thủ công nếu đã có link từ nguồn khác.
 
+### 2026-12-02 · Vy · Superadmin account statuses and daily opening hours
+tool: OpenAI Codex (GPT-6). Committed before implementation. References: the two Figma screenshots attached with this request, screencapture-zebra-snail-31177136-figma-site-2026-12-02-13_19_09.png and screencapture-zebra-snail-31177136-figma-site-2026-12-02-13_20_18.png.
+
+> chỉnh tranng superadmin như hình giúp mình nhen
+> minh muốn với tài khoản thì superadmin có thể xem đầy đủ các trạng thái như trong hình 1 (prototype figma)
+> ở mục cài đặt chia thành từng ngày thay vì gộp từ t2-t6 nhen
+> nếu cần đụng gì đến contract, mock thì phải viết contract trước, thực hiện theo thứ tự như đã quy định nhé
+
+User clarification before implementation: "Không có đã mời nhé, bỏ trạng thái Đã mời". Only active/locked status and filtering are in scope; no invitation workflow.
+
 ### 2026-12-02 · Vy · Publish completed local work for lead self-merge
 tool: OpenAI Codex (GPT-6). Committed before integration and publication.
 
