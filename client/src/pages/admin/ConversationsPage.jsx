@@ -23,6 +23,14 @@ const decisions = {
   declined: 'Khách đã từ chối',
 };
 
+function inboxSubtitle(thread) {
+  return thread.bookingCode ?? thread.currentProposal?.package ?? '';
+}
+
+function inboxRowKey(thread) {
+  return JSON.stringify([thread.customerName, inboxSubtitle(thread), thread.status]);
+}
+
 function Inbox({ threads, selected, onSelect, open, onToggle }) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('');
@@ -31,6 +39,12 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
       (!filter || t.status === filter) &&
       t.customerName.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi').trim()),
   );
+  // Add the unique code only when the visible labels would otherwise match.
+  const rowCounts = new Map();
+  for (const thread of shown) {
+    const key = inboxRowKey(thread);
+    rowCounts.set(key, (rowCounts.get(key) ?? 0) + 1);
+  }
   return (
     <aside className={'a1-inbox' + (open ? ' is-open' : '')}>
       <button
@@ -71,29 +85,33 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
           ))}
         </div>
         <ul className="a1-thread-list">
-          {shown.map((t) => (
-            <li key={t.conversationId}>
-              <button
-                type="button"
-                aria-label={
-                  t.customerName + ' ' + t.status + (t.bookingCode ? ' ' + t.bookingCode : '')
-                }
-                aria-current={selected === t.conversationId ? 'true' : undefined}
-                onClick={() => onSelect(t.conversationId)}
-              >
-                <span className="a1-avatar" aria-hidden="true">
-                  {initial(t.customerName)}
-                </span>
-                <span className="a1-row-copy">
-                  <strong>{t.customerName}</strong>
-                  <small>{t.bookingCode ?? t.currentProposal?.package}</small>
-                  <span className="a1-badge" data-state={t.status}>
-                    {t.status}
+          {shown.map((t) => {
+            const code =
+              rowCounts.get(inboxRowKey(t)) > 1 ? 'Mã hội thoại: ' + t.conversationId : '';
+            const label = [t.customerName, t.status, t.bookingCode, code].filter(Boolean).join(' ');
+            return (
+              <li key={t.conversationId}>
+                <button
+                  type="button"
+                  aria-label={label}
+                  aria-current={selected === t.conversationId ? 'true' : undefined}
+                  onClick={() => onSelect(t.conversationId)}
+                >
+                  <span className="a1-avatar" aria-hidden="true">
+                    {initial(t.customerName)}
                   </span>
-                </span>
-              </button>
-            </li>
-          ))}
+                  <span className="a1-row-copy">
+                    <strong>{t.customerName}</strong>
+                    <small>{inboxSubtitle(t)}</small>
+                    <span className="a1-badge" data-state={t.status}>
+                      {t.status}
+                    </span>
+                    {code && <small className="a1-thread-code">{code}</small>}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
         {!shown.length && <p>Không tìm thấy hội thoại phù hợp.</p>}
       </div>
