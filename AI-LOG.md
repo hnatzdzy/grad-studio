@@ -3952,6 +3952,31 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The first validator command expected six HTML snapshots. The browser script measures three widths but saves these two routes as HTML at 360 px. The assistant checked the script and validated the two saved documents.
 - **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and the client build. Chromium measurements matched before and after at 360, 768 and 1280 px on both routes, using isolated mocks. Nu 24.10.17 and 26.11.28 reported zero errors on both full rendered HTML documents after the change and also on the baseline. Checking the same rendered camera as standalone SVG in Nu 24.10.17 reproduced two missing-offset errors before the change and zero after. The standalone check still reports the existing `aria-hidden` attribute, which is used by the camera embedded in HTML. No human check was recorded.
 
+### 2026-12-02 — Yến — Review and merge Vy's PR #59 for plan item A1
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md *Review and merge Vy's PR #59 for plan item A1* (`16b6ef1`). The brief was written after the review and merge, not before.
+- **Changed:** Review only, no code or document edited. Read the PR #59 diff at head `fcc4e87` (FRONTEND.md §4 route rows, Vy's brief and AI-LOG entry). Posted [approve review 6152218595](https://github.com/NhatVy177/grad-studio/pull/59) pinned to `fcc4e87`, then merged with a merge commit, `5cb9da9`.
+- **Checks:** Started a fresh mock (`PORT=3459 node mock/server.mjs`) in a detached worktree of the PR head, signed in over HTTP as each role and called the API behind every new example row. All returned 200: `GET /api/catalogue/packages/pkg-tot-nghiep-premium`, `GET /api/bookings/GS-1020`, `GET /api/bookings/GS-1020/gallery` and `GET /api/payments/pay-9005` as linh; `GET /api/admin/bookings/GS-1022` and `GET /api/admin/conversations` as thao; `GET /api/staff/jobs/job-GS-1020-edit` and `GET /api/staff/jobs/job-GS-1020-shoot` as tuan; `GET /api/admin/settings` as superadmin. Confirmed `thanh-toan-thu/:id?` and `ket-qua-thanh-toan/:id?` in `client/src/App.jsx`, so the no-ID rows open a page, and that the duplicate `/admin/hoi-thoai` row is gone. Both `gates` runs on the PR were green.
+- **Rejected:** Nothing.
+- **Not checked:** The pages themselves were not opened in a browser for this review; Vy's entry records the browser run (40 cases). Contract-check was not rerun. PR #60 (B2) was not reviewed.
+
+### 2026-12-02 — Yến — Point the select's aria-controls at a rendered listbox and recheck header menus
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See the brief for plan items B1 and B3 in `brief.md` (`78b7fd6`).
+- **Changed:** `client/src/components/Select.jsx` (`490541e`) sets `aria-controls` only while the listbox is open, because the listbox is rendered only then. Before, every closed select pointed at an ID that was not in the document. No markup change for `details[name]` or `button[role=combobox]`. Results in `checks/pa3-select-aria/README.md`.
+- **Rejected:** Nothing.
+- **Checks:** The assistant ran Nu Html Checker 26.11.26 locally on the live DOM of `/admin/hoi-thoai`, `/admin/booking`, `/admin/booking/GS-1022`, `/he-thong/tai-khoan`, `/he-thong/cai-dat` and `/staff/cong-viec/job-GS-1020-edit`: closed, with the header menu open, and with a select open. Each returned 0 errors and 0 warnings. On `/admin/booking` it checked with the keyboard that ArrowDown opens the list, and Enter picks an option and keeps focus on the button. `npm run check` and `npm test` (209/209) passed. After Yến approved the download, the assistant reran the same pages and states with the newest release, Nu Html Checker 26.11.28 (a0cdb41): 0 messages for every document. The online checker returned a bot challenge and was not used. No human browser check yet.
+
+### 2026-12-02 — Yến — Resolve the PR #61 conflicts with main and move its review to Hằng
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md *Resolve the PR #61 conflicts with main and move its review to Hằng* (`ec35f8a`).
+- **Changed:** Merged `main@e5e894f` (with PR #60) into `yen/pa3-aria-w3c` as `934003f`. Conflicts were only in `brief.md` and `AI-LOG.md`, where both sides had added entries at the same place. Resolved by keeping both sides, main's *Add the missing authentication SVG gradient offsets* entry first, then this branch's entries. Changed the PR #61 review request from Vy to Hằng (`TrucHang676`).
+- **Rejected:** Nothing.
+- **Checks:** For both files, every non-blank line of each parent is in the merged file. `npm run check` passed and `npm test` passed (209/209) on the merge.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
