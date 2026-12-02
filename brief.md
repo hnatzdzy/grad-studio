@@ -4586,4 +4586,3 @@ Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record t
 > Sau khi PR có URL, request reviewer Vy và đăng một comment tiếng Việt: tag @NhatVy177, nhờ kiểm sửa nhỏ B4 trên /staff/anh, mã booking/tên khách tách dòng, link job giữ nguyên; đề nghị review sớm để Vy build bản nộp sau merge. Không đăng lặp nếu đã có comment cùng nội dung. Nếu quyền request reviewer bị từ chối thì báo rõ và vẫn tag trong comment được phép, không nhận là đã request thành công.
 >
 > AI-LOG ghi tool/model và việc xuất bản thực tế, PR URL/HEAD, reviewer/comment và trạng thái CI thực. Bạn được stage riêng AI-LOG và commit hồ sơ xuất bản dưới tên tôi sau khi check đạt, rồi push commit hồ sơ đó; không Co-Authored-By, không stage client/dist/. Đối chiếu CI trên HEAD cuối, nếu còn pending thì ghi pending. Kết thúc bằng URL PR/comment, SHA cuối, review request có thành công không, CI/conflict và việc còn chờ; chưa tự merge.
-
