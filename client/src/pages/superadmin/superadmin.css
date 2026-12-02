@@ -2,8 +2,20 @@
    only; mobile first, wider screens change the layout at 48rem and 80rem. */
 
 /* Full-width S1/S2 content like the prototype, without widening other roles' pages. */
+body:has(.superadmin-page) #root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
 .site-main:has(> .superadmin-page) {
   max-width: none;
+  flex: 1 0 auto;
+}
+
+body:has(.superadmin-page) .studio-header,
+body:has(.superadmin-page) .studio-footer {
+  flex-shrink: 0;
 }
 
 body:has(.superadmin-page) .studio-header-inner,
