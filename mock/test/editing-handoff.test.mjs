@@ -94,7 +94,7 @@ async function start(t) {
 test('handoff stays internal until Admin explicitly publishes the final link', async (t) => {
   const { call, prepare, report, admin } = await start(t);
   const ready = await prepare();
-  assert.equal((await admin()).editingHandoff, null);
+  assert.equal((await admin()).editingHandoff, undefined);
   const submitted = await report(ready.editing.version, '  ' + url + '  ');
   assert.equal(submitted.status, 200);
   const job = submitted.body.job;
@@ -209,7 +209,7 @@ test('invalid links and forbidden callers cannot write a handoff', async (t) => 
     404,
   );
   assert.equal((await detail()).editing.version, ready.editing.version);
-  assert.equal((await admin()).editingHandoff, null);
+  assert.equal((await admin()).editingHandoff, undefined);
 });
 
 test('payment and unfinished-photo rules still gate reporting', async (t) => {
@@ -232,7 +232,7 @@ test('payment and unfinished-photo rules still gate reporting', async (t) => {
   const unfinished = await report(job.editing.version);
   assert.equal(unfinished.status, 409);
   assert.match(unfinished.body.error.message, /chưa chỉnh xong/);
-  assert.equal((await admin()).editingHandoff, null);
+  assert.equal((await admin()).editingHandoff, undefined);
 });
 
 test('due-date changes retain the candidate; reopening removes it and the completion notification', async (t) => {
@@ -251,7 +251,7 @@ test('due-date changes retain the candidate; reopening removes it and the comple
   });
   assert.equal(changed.status, 200);
   assert.equal(changed.body.job.editing.handoff, null);
-  assert.equal((await admin()).editingHandoff, null);
+  assert.equal((await admin()).editingHandoff, undefined);
   assert.equal(
     (await call('GET', '/admin/notifications', undefined, 'thao')).body.notifications.some(
       (n) => n.kind === 'editingCompleted' && n.bookingCode === 'GS-1020',
