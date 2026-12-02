@@ -360,7 +360,8 @@ const WEEK_DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'satu
 function settingsFields(body) {
   const fields = {};
   for (const key of Object.keys(body)) {
-    if (key !== 'openingHours' && key !== 'reminderLeadHours') fields[key] = UNKNOWN_FIELD;
+    if (!['openingHours', 'reminderLeadHours', 'reminderSendWindow'].includes(key))
+      fields[key] = UNKNOWN_FIELD;
   }
   const hours = body.openingHours;
   if (!isObject(hours)) {
@@ -394,6 +395,21 @@ function settingsFields(body) {
   if (!Number.isInteger(lead) || lead < 1 || lead > 168) {
     fields.reminderLeadHours = 'Số giờ nhắc trước phải là số nguyên từ 1 đến 168.';
   }
+  if (Object.hasOwn(body, 'reminderSendWindow')) {
+    const window = body.reminderSendWindow;
+    if (!isObject(window)) fields.reminderSendWindow = 'Nhập khung giờ gửi nhắc.';
+    else {
+      for (const key of Object.keys(window)) {
+        if (!['start', 'end'].includes(key)) fields[`reminderSendWindow.${key}`] = UNKNOWN_FIELD;
+      }
+      const startOk = typeof window.start === 'string' && HOUR_FORM.test(window.start);
+      const endOk = typeof window.end === 'string' && HOUR_FORM.test(window.end);
+      if (!startOk) fields['reminderSendWindow.start'] = 'Giờ không đúng định dạng.';
+      if (!endOk) fields['reminderSendWindow.end'] = 'Giờ không đúng định dạng.';
+      else if (startOk && window.end <= window.start)
+        fields['reminderSendWindow.end'] = 'Giờ kết thúc phải sau giờ bắt đầu.';
+    }
+  }
   return fields;
 }
 
@@ -415,6 +431,13 @@ routes.push({
     data.settings = {
       openingHours: structuredClone(input.openingHours),
       reminderLeadHours: input.reminderLeadHours,
+      ...((input.reminderSendWindow ?? data.settings.reminderSendWindow)
+        ? {
+            reminderSendWindow: structuredClone(
+              input.reminderSendWindow ?? data.settings.reminderSendWindow,
+            ),
+          }
+        : {}),
     };
     return { status: 200, body: { settings: data.settings } };
   },

@@ -129,6 +129,15 @@ function assignJobs(booking) {
   scheduleJobs(booking);
 }
 
+function reminderTime(start) {
+  const nominal = start - data.settings.reminderLeadHours * 3600000;
+  const window = data.settings.reminderSendWindow ?? { start: '07:00', end: '21:00' };
+  const date = vnParts(nominal).iso.slice(0, 10);
+  const from = Date.parse(`${date}T${window.start}:00+07:00`);
+  const to = Date.parse(`${date}T${window.end}:00+07:00`);
+  return vnParts(nominal < from ? to - 86400000 : nominal > to ? to : nominal).iso;
+}
+
 function addReminder(booking, historical) {
   const first = booking.items[0];
   const start = Date.parse(first.start);
@@ -138,7 +147,7 @@ function addReminder(booking, historical) {
     customerId: booking.customerId,
     bookingCode: booking.code,
     milestone: `${first.label} ${time} ngày ${date}`,
-    sendAt: historical?.sendAt ?? vnParts(start - data.settings.reminderLeadHours * 3600000).iso,
+    sendAt: historical?.sendAt ?? reminderTime(start),
     channels: ['email', 'account'],
     emailStatus: historical?.emailStatus ?? 'Chưa gửi',
   });
