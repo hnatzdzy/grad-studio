@@ -1,0 +1,430 @@
+{
+  "group": "admin",
+  "baseFont": 16,
+  "method": "Chrome on local production build with isolated mock. Selected API writes receive a delayed contract-shaped rejection through a loopback proxy. Unselected writes forwarded to the mock. Records omit request bodies and credentials.",
+  "cases": [
+    {
+      "name": "Admin clash planner",
+      "checks": [
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": false
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": false,
+          "details": {
+            "#a1-day": false,
+            "#a1-time": false
+          }
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        },
+        {
+          "name": "Real clash is explained in words",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/availability/check",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 901
+        },
+        {
+          "method": "POST",
+          "path": "/api/availability/check",
+          "status": 200,
+          "source": "mock",
+          "elapsedMs": 163
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "Admin create booking",
+      "checks": [
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": {
+            "#a1-edit": true
+          }
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/admin/bookings",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 905
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Admin reschedule booking",
+      "checks": [
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": false
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": {
+            "#a4-time-0": true
+          }
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "PATCH",
+          "path": "/api/admin/bookings/GS-1023/schedule",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 904
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Admin final file link",
+      "checks": [
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": false
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": {
+            "#a3-link": true
+          }
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/admin/bookings/GS-1022/final-link",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 906
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "source": "mock",
+      "atMs": 1718,
+      "status": 200,
+      "elapsedMs": 171
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/conversations",
+      "source": "mock",
+      "atMs": 2007,
+      "status": 200,
+      "elapsedMs": 182
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 2145,
+      "status": 200,
+      "elapsedMs": 155
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/conversations",
+      "source": "mock",
+      "atMs": 2336,
+      "status": 200,
+      "elapsedMs": 169
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/conversations/conv-linh-pending",
+      "source": "mock",
+      "atMs": 2549,
+      "status": 200,
+      "elapsedMs": 155
+    },
+    {
+      "method": "GET",
+      "path": "/api/availability/resources",
+      "source": "mock",
+      "atMs": 2550,
+      "status": 200,
+      "elapsedMs": 156
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 2775,
+      "status": 200,
+      "elapsedMs": 166
+    },
+    {
+      "method": "POST",
+      "path": "/api/availability/check",
+      "source": "injected",
+      "atMs": 3309,
+      "status": 400,
+      "elapsedMs": 901
+    },
+    {
+      "method": "POST",
+      "path": "/api/availability/check",
+      "source": "mock",
+      "atMs": 4270,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 4565,
+      "status": 200,
+      "elapsedMs": 157
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/conversations",
+      "source": "mock",
+      "atMs": 4734,
+      "status": 200,
+      "elapsedMs": 166
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/conversations/conv-linh-1024",
+      "source": "mock",
+      "atMs": 4924,
+      "status": 200,
+      "elapsedMs": 167
+    },
+    {
+      "method": "GET",
+      "path": "/api/availability/resources",
+      "source": "mock",
+      "atMs": 4928,
+      "status": 200,
+      "elapsedMs": 165
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 5126,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/bookings",
+      "source": "injected",
+      "atMs": 5436,
+      "status": 400,
+      "elapsedMs": 905
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 6455,
+      "status": 200,
+      "elapsedMs": 153
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/bookings/GS-1023",
+      "source": "mock",
+      "atMs": 6621,
+      "status": 200,
+      "elapsedMs": 153
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/bookings/GS-1023/schedule",
+      "source": "injected",
+      "atMs": 7354,
+      "status": 400,
+      "elapsedMs": 904
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 8438,
+      "status": 200,
+      "elapsedMs": 172
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/bookings/GS-1022",
+      "source": "mock",
+      "atMs": 8631,
+      "status": 200,
+      "elapsedMs": 154
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/bookings/GS-1022/final-link",
+      "source": "injected",
+      "atMs": 9288,
+      "status": 400,
+      "elapsedMs": 906
+    }
+  ],
+  "exceptions": []
+}

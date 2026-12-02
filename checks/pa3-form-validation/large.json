@@ -1,0 +1,349 @@
+{
+  "group": "layout",
+  "baseFont": 32,
+  "method": "Chrome on local production build with isolated mock. Selected API writes receive a delayed contract-shaped rejection through a loopback proxy. Unselected writes forwarded to the mock. Records omit request bodies and credentials.",
+  "cases": [
+    {
+      "name": "Chat composer at 360px, text 32px",
+      "checks": [
+        {
+          "name": "Visible label names the field",
+          "ok": true,
+          "details": {
+            "text": "Tin nhắn cho studio",
+            "width": 231,
+            "height": 96,
+            "visible": true
+          }
+        },
+        {
+          "name": "Visible label sits above the field, without horizontal overflow",
+          "ok": true,
+          "details": {
+            "visible": true,
+            "above": true,
+            "client": 345,
+            "scroll": 345,
+            "font": "32px"
+          }
+        },
+        {
+          "name": "Visible label names the field",
+          "ok": true,
+          "details": {
+            "text": "Tin nhắn cho studio",
+            "width": 231,
+            "height": 96,
+            "visible": true
+          }
+        },
+        {
+          "name": "Visible label sits above the field, without horizontal overflow",
+          "ok": true,
+          "details": {
+            "visible": true,
+            "above": true,
+            "client": 345,
+            "scroll": 345,
+            "font": "32px"
+          }
+        }
+      ],
+      "requests": [],
+      "ok": true
+    },
+    {
+      "name": "Chat composer at 768px, text 32px",
+      "checks": [
+        {
+          "name": "Visible label names the field",
+          "ok": true,
+          "details": {
+            "text": "Tin nhắn cho studio",
+            "width": 639,
+            "height": 48,
+            "visible": true
+          }
+        },
+        {
+          "name": "Visible label sits above the field, without horizontal overflow",
+          "ok": true,
+          "details": {
+            "visible": true,
+            "above": true,
+            "client": 753,
+            "scroll": 753,
+            "font": "32px"
+          }
+        },
+        {
+          "name": "Visible label names the field",
+          "ok": true,
+          "details": {
+            "text": "Tin nhắn cho studio",
+            "width": 639,
+            "height": 48,
+            "visible": true
+          }
+        },
+        {
+          "name": "Visible label sits above the field, without horizontal overflow",
+          "ok": true,
+          "details": {
+            "visible": true,
+            "above": true,
+            "client": 753,
+            "scroll": 753,
+            "font": "32px"
+          }
+        }
+      ],
+      "requests": [],
+      "ok": true
+    },
+    {
+      "name": "Chat composer at 1280px, text 32px",
+      "checks": [
+        {
+          "name": "Visible label names the field",
+          "ok": true,
+          "details": {
+            "text": "Tin nhắn cho studio",
+            "width": 1151,
+            "height": 48,
+            "visible": true
+          }
+        },
+        {
+          "name": "Visible label sits above the field, without horizontal overflow",
+          "ok": true,
+          "details": {
+            "visible": true,
+            "above": true,
+            "client": 1265,
+            "scroll": 1265,
+            "font": "32px"
+          }
+        },
+        {
+          "name": "Visible label names the field",
+          "ok": true,
+          "details": {
+            "text": "Tin nhắn cho studio",
+            "width": 1151,
+            "height": 48,
+            "visible": true
+          }
+        },
+        {
+          "name": "Visible label sits above the field, without horizontal overflow",
+          "ok": true,
+          "details": {
+            "visible": true,
+            "above": true,
+            "client": 1265,
+            "scroll": 1265,
+            "font": "32px"
+          }
+        }
+      ],
+      "requests": [],
+      "ok": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "source": "mock",
+      "atMs": 2190,
+      "status": 200,
+      "elapsedMs": 165
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "source": "mock",
+      "atMs": 2397,
+      "status": 200,
+      "elapsedMs": 156
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 2398,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 2505,
+      "status": 200,
+      "elapsedMs": 153
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 2559,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-pending",
+      "source": "mock",
+      "atMs": 2679,
+      "status": 200,
+      "elapsedMs": 164
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "source": "mock",
+      "atMs": 2680,
+      "status": 200,
+      "elapsedMs": 164
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 3416,
+      "status": 200,
+      "elapsedMs": 168
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 3417,
+      "status": 200,
+      "elapsedMs": 168
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "source": "mock",
+      "atMs": 3599,
+      "status": 200,
+      "elapsedMs": 167
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 4071,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 4071,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-pending",
+      "source": "mock",
+      "atMs": 4248,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "source": "mock",
+      "atMs": 4249,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 4720,
+      "status": 200,
+      "elapsedMs": 240
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 4721,
+      "status": 200,
+      "elapsedMs": 240
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "source": "mock",
+      "atMs": 4972,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 5460,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 5461,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-pending",
+      "source": "mock",
+      "atMs": 5634,
+      "status": 200,
+      "elapsedMs": 153
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "source": "mock",
+      "atMs": 5634,
+      "status": 200,
+      "elapsedMs": 154
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 6094,
+      "status": 200,
+      "elapsedMs": 164
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 6095,
+      "status": 200,
+      "elapsedMs": 164
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "source": "mock",
+      "atMs": 6273,
+      "status": 200,
+      "elapsedMs": 167
+    }
+  ],
+  "exceptions": []
+}
