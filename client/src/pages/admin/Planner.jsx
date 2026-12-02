@@ -1,8 +1,59 @@
 import Select from '../../components/Select.jsx';
-import { useState } from 'react';
+import AsyncView from '../../components/AsyncView.jsx';
+import { useEffect, useRef, useState } from 'react';
 import { checkAvailability, sendProposal } from '../../api/studio.js';
+import { getCatalogue } from '../../api/catalogue.js';
+import { useApi } from '../../api/useApi.js';
+import { formatDuration } from '../../components/catalogue/format.js';
+
+const MAKEUP = 'Trang điểm';
+const SHOOT = 'Chụp ảnh';
+const WHOLE = /^\d+$/;
+// The control each message of the proposal form is shown next to.
+const FIELD_IDS = {
+  packageId: 'a1-offer-package',
+  headcount: 'a1-offer-headcount',
+  makeup: 'a1-offer-makeup',
+  shoot: 'a1-offer-shoot',
+  day: 'a1-day',
+  time: 'a1-time',
+};
 
 const vnTime = (ms) => new Date(ms + 7 * 3600000).toISOString().slice(0, 19) + '+07:00';
+const hasRoom = (item) => item.resources.some((r) => r.startsWith('room:'));
+
+// The offer form borrows people, rooms and the make-up length from offers already sent, since
+// a milestone has no kind: one with a room is a shoot, and one without a room in an offer that
+// needs make-up is the make-up, together with its length.
+function borrow(offers, wanted, keyOf) {
+  const found = new Map();
+  for (const offer of offers) {
+    for (const item of offer.items) {
+      if (!wanted(offer, item)) continue;
+      const minutes = (Date.parse(item.end) - Date.parse(item.start)) / 60000;
+      const value = keyOf(item.resources.join(', '), minutes);
+      if (!found.has(value)) found.set(value, { value, resources: item.resources, minutes });
+    }
+  }
+  return [...found.values()];
+}
+
+// What the form starts from: the newer of the customer's last request and the last offer.
+function startingPoint({ messages, currentProposal: current }) {
+  const requestAt = messages.findLastIndex((m) => m.kind === 'bookingRequest');
+  const request = messages[requestAt]?.request;
+  const newRequest = requestAt > messages.findLastIndex((m) => m.kind === 'proposal');
+  const shoot = current?.items.find(hasRoom) ?? current?.items[0];
+  const agreed = current?.status === 'accepted' && !newRequest;
+  return {
+    request,
+    newRequest,
+    packageId: (newRequest ? request.packageId : current?.packageId) ?? '',
+    headcount: (newRequest ? request.headcount : current?.headcount) ?? request?.headcount ?? '',
+    at: agreed ? shoot?.start : (request?.preferredStart ?? shoot?.start),
+  };
+}
+
 export function Milestones({ items }) {
   return (
     <ul className="a1-times">
@@ -17,7 +68,7 @@ export function Milestones({ items }) {
             strokeWidth="1.6"
             strokeLinejoin="round"
           >
-            {item.resources.some((r) => r.startsWith('room:')) ? (
+            {hasRoom(item) ? (
               <>
                 <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
                 <circle cx="12" cy="13" r="3.5" />
@@ -64,7 +115,8 @@ function ResourceTimeline({ items, clashes = [], customerName }) {
         <span>Giờ đang xét</span>
         <span className="busy">Trùng lịch</span>
       </div>
-      <div className="a1-axis">
+      {/* A range longer than the usual day packs the hours closer: label every other one. */}
+      <div className={'a1-axis' + (end - start > 11 * 3600000 ? ' is-long' : '')}>
         {ticks.map((hour) => {
           const label = String(hour).padStart(2, '0') + ':00';
           const left =
@@ -115,51 +167,209 @@ function ResourceTimeline({ items, clashes = [], customerName }) {
   );
 }
 
-function TimeForm({ thread, offer, pending, run, apply }) {
-  const request = thread.messages.findLast((m) => m.kind === 'bookingRequest')?.request;
-  const initialAnchor = Math.max(
-    0,
-    offer.items.findIndex((i) => i.resources.some((r) => r.startsWith('room:'))),
+function FieldError({ name, message }) {
+  if (!message) return null;
+  return (
+    <p className="field-error" id={FIELD_IDS[name] + '-error'}>
+      {message}
+    </p>
   );
-  const [anchor, setAnchor] = useState(initialAnchor);
-  const plannedStart = offer.items[initialAnchor].start;
-  const initial =
-    thread.currentProposal?.status === 'accepted'
-      ? plannedStart
-      : (request?.preferredStart ?? plannedStart);
-  const [day, setDay] = useState(initial.slice(0, 10));
-  const [time, setTime] = useState(initial.slice(11, 16));
+}
+
+// Why the checked times cannot be used, one block per milestone. itemIndex points into the
+// request, so a milestone shows its clashes and its opening-hours reason together.
+function Refusal({ items, clashes, outsideHours }) {
+  const reasons = [...clashes, ...outsideHours];
+  let title = 'Giờ này chưa dùng được';
+  if (clashes.length && outsideHours.length) title = 'Trùng lịch và ngoài giờ mở cửa';
+  else if (clashes.length) title = 'Trùng lịch tài nguyên';
+  else if (outsideHours.length) title = 'Ngoài giờ mở cửa';
+  return (
+    <div className="a1-clash">
+      <strong>{title}</strong>
+      <ul>
+        {items.map((item, n) => {
+          const own = reasons.filter((reason) => reason.itemIndex === n);
+          if (!own.length) return null;
+          return (
+            <li key={n}>
+              <span>Mốc {item.label.toLocaleLowerCase('vi')}</span>
+              {own.map((reason, i) => (
+                <p key={i}>{reason.message}</p>
+              ))}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+const DAY_NAME = new Intl.DateTimeFormat('vi-VN', {
+  weekday: 'long',
+  day: '2-digit',
+  month: '2-digit',
+  timeZone: 'Asia/Ho_Chi_Minh',
+});
+
+// The top of the panel. `at` is a time on the day being looked at, if there is one.
+function Heading({ thread, at }) {
+  const current = thread.currentProposal;
+  const time = Date.parse(at);
+  return (
+    <>
+      <p className="a1-label">Lịch tài nguyên</p>
+      <h2>
+        {Number.isFinite(time) ? DAY_NAME.format(time) : 'Xếp lịch cho ' + thread.customerName}
+      </h2>
+      {current && (current.status !== 'accepted' || thread.bookingCode) && (
+        <p className="a1-badge" data-state={current.status} role="status">
+          {
+            {
+              pending: 'Đang chờ khách xác nhận',
+              accepted: 'Khách đã đồng ý',
+              declined: 'Khách đã từ chối',
+            }[current.status]
+          }
+        </p>
+      )}
+    </>
+  );
+}
+
+function ProposalForm({ thread, packages, offers, pending, run, apply }) {
+  const [from] = useState(() => startingPoint(thread));
+  const current = thread.currentProposal;
+  const [packageId, setPackageId] = useState(() =>
+    packages.some((p) => p.packageId === from.packageId) ? from.packageId : '',
+  );
+  const [headcount, setHeadcount] = useState(String(from.headcount));
+  // null: the box follows its default for the chosen package.
+  const [makeupChoice, setMakeupChoice] = useState(null);
+  const [source, setSource] = useState({});
+  const [anchor, setAnchor] = useState('shoot');
+  const [day, setDay] = useState(from.at?.slice(0, 10) ?? '');
+  const [time, setTime] = useState(from.at?.slice(11, 16) ?? '');
+  const [edited, setEdited] = useState(false);
+  const [tried, setTried] = useState(false);
   const [checked, setChecked] = useState(null);
+  const [refused, setRefused] = useState({});
   const [error, setError] = useState('');
-  const fixed = thread.bookingCode || thread.status === 'Hoàn thành';
-  function change(set, value) {
-    set(value);
+  const toFocus = useRef('');
+  useEffect(() => {
+    // A refused field takes focus once the controls are enabled again.
+    if (pending || !toFocus.current) return;
+    document.getElementById(toFocus.current)?.focus();
+    toFocus.current = '';
+  }, [pending, refused]);
+
+  const pkg = packages.find((p) => p.packageId === packageId);
+  const perPerson = pkg?.pricing === 'perPerson';
+  const requested = !!from.request?.extras.includes(MAKEUP);
+  // PO 32: never taken from the package's menu of extras. The server has the last word.
+  const makeup =
+    makeupChoice ??
+    (requested || (current?.packageId === packageId && current.makeupRequired === true));
+  // This thread's offer first, then offers of the same package, then the others.
+  const rank = (offer) => (offer === current ? 0 : offer.packageId === packageId ? 1 : 2);
+  const known = [...(current ? [current] : []), ...offers].sort((a, b) => rank(a) - rank(b));
+  const shoots = borrow(
+    known,
+    (_, item) => hasRoom(item),
+    (names) => names,
+  );
+  const artists = borrow(
+    known,
+    (offer, item) => offer.makeupRequired === true && !hasRoom(item),
+    (names, minutes) => names + ' ' + minutes,
+  );
+  const shoot = shoots.find((o) => o.value === source.shoot) ?? shoots[0];
+  const artist = artists.find((o) => o.value === source.artist) ?? artists[0];
+
+  // The make-up ends when the shoot starts; the typed time belongs to the chosen milestone.
+  function milestones() {
+    const at = Date.parse(day + 'T' + time + ':00+07:00');
+    if (!pkg || !shoot || (makeup && !artist) || !Number.isFinite(at)) return null;
+    const lead = makeup ? artist.minutes * 60000 : 0;
+    const shootAt = anchor === 'makeup' ? at + lead : at;
+    const items = [
+      {
+        label: SHOOT,
+        resources: shoot.resources,
+        start: vnTime(shootAt),
+        end: vnTime(shootAt + pkg.durationMinutes * 60000),
+      },
+    ];
+    if (makeup)
+      items.unshift({
+        label: MAKEUP,
+        resources: artist.resources,
+        start: vnTime(shootAt - lead),
+        end: vnTime(shootAt),
+      });
+    return items;
+  }
+  const draft = milestones();
+
+  function problems() {
+    const found = {};
+    if (!pkg) found.packageId = 'Chọn gói chụp.';
+    if (perPerson) {
+      const { min, max } = pkg.headcountLimits;
+      const count = headcount.trim();
+      if (!WHOLE.test(count) || Number(count) < min || Number(count) > max)
+        found.headcount = `Nhập số người nguyên từ ${min} đến ${max}.`;
+    }
+    if (!shoot) found.shoot = 'Chưa có đề xuất nào để lấy người chụp và phòng.';
+    if (makeup && !artist) found.makeup = 'Chưa có đề xuất nào để lấy người trang điểm.';
+    if (!day) found.day = 'Chọn ngày chụp.';
+    if (!time) found.time = 'Chọn giờ bắt đầu.';
+    return found;
+  }
+  const missing = problems();
+  const messages = { ...(tried ? missing : {}), ...refused };
+  // A missing source cannot be typed in, so it is said before the first try.
+  if (!shoot) messages.shoot = missing.shoot;
+  if (makeup && !artist) messages.makeup = missing.makeup;
+  const invalid = (name) => ({
+    'aria-invalid': !!messages[name],
+    'aria-describedby': messages[name] ? FIELD_IDS[name] + '-error' : undefined,
+  });
+
+  function clearResult() {
     setChecked(null);
     setError('');
+    setRefused({});
+  }
+  function change(set, value) {
+    set(value);
+    setEdited(true);
+    clearResult();
+  }
+  function stopAtProblem() {
+    setTried(true);
+    const first = Object.keys(missing)[0];
+    if (first) document.getElementById(FIELD_IDS[first])?.focus();
+    return !!first;
   }
   async function check(event) {
     event.preventDefault();
+    clearResult();
+    if (stopAtProblem()) return;
+    if (!draft) {
+      setError('Chọn ngày và giờ hợp lệ.');
+      return;
+    }
     await run('check', async () => {
-      setChecked(null);
-      setError('');
-      const offset =
-        Date.parse(day + 'T' + time + ':00+07:00') - Date.parse(offer.items[anchor].start);
-      if (!Number.isFinite(offset)) {
-        setError('Chọn ngày và giờ hợp lệ.');
-        return;
-      }
-      const items = offer.items.map(({ resources, start, end }) => ({
-        resources,
-        start: vnTime(Date.parse(start) + offset),
-        end: vnTime(Date.parse(end) + offset),
-      }));
       try {
-        const result = await checkAvailability(items);
-        const candidate = result.available ? items : result.suggestion?.items;
+        const result = await checkAvailability(
+          draft.map(({ resources, start, end }) => ({ resources, start, end })),
+        );
+        const candidate = result.available ? draft : result.suggestion?.items;
         setChecked({
           ...result,
-          requested: items,
-          items: candidate?.map((item, n) => ({ ...item, label: offer.items[n].label })),
+          requested: draft,
+          items: candidate?.map((item, n) => ({ ...item, label: draft[n].label })),
         });
       } catch (e) {
         setError([e.message, ...Object.values(e.fields ?? {})].join(' '));
@@ -167,55 +377,169 @@ function TimeForm({ thread, offer, pending, run, apply }) {
     });
   }
   async function send() {
+    // The headcount may have changed since the check.
+    if (stopAtProblem()) return;
     await run('proposal', async () => {
       setError('');
+      setRefused({});
       try {
-        const input = { packageId: offer.packageId, items: checked.items };
-        if (offer.headcount !== undefined)
-          input.headcount = request?.headcount ?? thread.currentProposal?.headcount;
+        const input = { packageId, items: checked.items };
+        if (perPerson) input.headcount = Number(headcount);
         const { conversation } = await sendProposal(thread.conversationId, input);
         apply(conversation);
-        setChecked(null);
       } catch (e) {
-        setError([e.message, ...Object.values(e.fields ?? {})].join(' '));
-        setChecked(null);
+        const onField = {};
+        const others = [];
+        for (const [name, message] of Object.entries(e.fields ?? {})) {
+          // The make-up rules of the contract answer under items.
+          const field = name === 'items' ? 'makeup' : name;
+          if (field === 'packageId' || field === 'makeup' || (field === 'headcount' && perPerson))
+            onField[field] = message;
+          else others.push(message);
+        }
+        setRefused(onField);
+        toFocus.current = FIELD_IDS[Object.keys(onField)[0]] ?? '';
+        setError([e.message, ...others].join(' '));
+        // After a clash, a closed hour or a make-up refusal, these milestones cannot be sent.
+        if (e.status === 409 || onField.makeup) setChecked(null);
       }
     });
   }
+  // Until something is changed, the offer on the table stays on the timeline.
+  const shown =
+    checked?.requested ?? (!edited && !from.newRequest && current ? current.items : (draft ?? []));
   return (
     <>
+      {/* The day of the timeline; without a timeline, the day typed in the form. */}
+      <Heading thread={thread} at={shown[0]?.start ?? (day && day + 'T00:00:00+07:00')} />
       <ResourceTimeline
-        items={checked?.requested ?? offer.items}
+        items={shown}
         clashes={checked?.clashes}
         customerName={thread.customerName}
       />
-      {thread.currentProposal?.status === 'accepted' && (
+      {current?.status === 'accepted' && (
         <div className="a1-agreed">
           <strong>Khách đã đồng ý lịch này</strong>
-          {offer.items.map((item) => (
+          {current.items.map((item) => (
             <small key={item.start + item.label}>
               {item.label} {item.start.slice(11, 16)}–{item.end.slice(11, 16)}
             </small>
           ))}
         </div>
       )}
-      <form onSubmit={check}>
-        <fieldset disabled={!!pending || !!fixed} className="a1-controls">
-          <legend>Kiểm tra người và phòng</legend>
+      <form onSubmit={check} noValidate>
+        <fieldset disabled={!!pending} className="a1-controls">
+          <legend>Soạn đề xuất</legend>
           <div className="field">
-            <label htmlFor="a1-anchor">Mốc tính giờ</label>
+            <label htmlFor="a1-offer-package">Gói chụp</label>
             <Select
-              id="a1-anchor"
-              value={anchor}
-              onChange={(e) => change(setAnchor, Number(e.target.value))}
+              id="a1-offer-package"
+              value={packageId}
+              {...invalid('packageId')}
+              onChange={(e) => {
+                change(setPackageId, e.target.value);
+                setMakeupChoice(null);
+                setSource({});
+              }}
             >
-              {offer.items.map((item, n) => (
-                <option key={n} value={n}>
-                  {item.label}
+              <option value="">Chọn gói</option>
+              {packages.map((p) => (
+                <option key={p.packageId} value={p.packageId}>
+                  {p.name}
                 </option>
               ))}
             </Select>
+            {pkg && (
+              <p className="field-hint">Thời lượng chụp: {formatDuration(pkg.durationMinutes)}</p>
+            )}
+            <FieldError name="packageId" message={messages.packageId} />
           </div>
+          {perPerson && (
+            <div className="field">
+              <label htmlFor="a1-offer-headcount">Số người</label>
+              <input
+                id="a1-offer-headcount"
+                inputMode="numeric"
+                value={headcount}
+                {...invalid('headcount')}
+                onChange={(e) => {
+                  // The count leaves the checked times as they are.
+                  setHeadcount(e.target.value);
+                  setError('');
+                  setRefused({});
+                }}
+              />
+              <FieldError name="headcount" message={messages.headcount} />
+            </div>
+          )}
+          <div className="a1-option">
+            <label htmlFor="a1-offer-makeup">
+              <input
+                type="checkbox"
+                id="a1-offer-makeup"
+                checked={makeup}
+                {...invalid('makeup')}
+                onChange={(e) => {
+                  change(setMakeupChoice, e.target.checked);
+                  setAnchor('shoot');
+                }}
+              />
+              <span>Có mốc trang điểm</span>
+            </label>
+            {requested && <p className="field-hint">Khách có chọn Trang điểm khi gửi yêu cầu.</p>}
+            <FieldError name="makeup" message={messages.makeup} />
+          </div>
+          {makeup && artist && (
+            <div className="field">
+              <label htmlFor="a1-offer-artist">Người trang điểm và thời lượng</label>
+              <Select
+                id="a1-offer-artist"
+                value={artist.value}
+                onChange={(e) => change(setSource, { ...source, artist: e.target.value })}
+              >
+                {artists.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.resources.join(', ') + ', ' + formatDuration(o.minutes)}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          )}
+          {shoot ? (
+            <div className="field">
+              <label htmlFor="a1-offer-shoot">Người chụp và phòng</label>
+              <Select
+                id="a1-offer-shoot"
+                value={shoot.value}
+                onChange={(e) => change(setSource, { ...source, shoot: e.target.value })}
+              >
+                {shoots.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.value}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          ) : (
+            <FieldError name="shoot" message={messages.shoot} />
+          )}
+          <p className="field-hint">Người và phòng lấy từ các đề xuất đã gửi.</p>
+        </fieldset>
+        <fieldset disabled={!!pending} className="a1-controls">
+          <legend>Kiểm tra người và phòng</legend>
+          {makeup && (
+            <div className="field">
+              <label htmlFor="a1-anchor">Mốc tính giờ</label>
+              <Select
+                id="a1-anchor"
+                value={anchor}
+                onChange={(e) => change(setAnchor, e.target.value)}
+              >
+                <option value="makeup">{MAKEUP}</option>
+                <option value="shoot">{SHOOT}</option>
+              </Select>
+            </div>
+          )}
           <div className="a1-pair">
             <div className="field">
               <label htmlFor="a1-day">Ngày chụp</label>
@@ -224,8 +548,10 @@ function TimeForm({ thread, offer, pending, run, apply }) {
                 id="a1-day"
                 required
                 value={day}
+                {...invalid('day')}
                 onChange={(e) => change(setDay, e.target.value)}
               />
+              <FieldError name="day" message={messages.day} />
             </div>
             <div className="field">
               <label htmlFor="a1-time">Giờ bắt đầu</label>
@@ -234,8 +560,10 @@ function TimeForm({ thread, offer, pending, run, apply }) {
                 id="a1-time"
                 required
                 value={time}
+                {...invalid('time')}
                 onChange={(e) => change(setTime, e.target.value)}
               />
+              <FieldError name="time" message={messages.time} />
             </div>
           </div>
           <button className="button button-secondary">
@@ -248,86 +576,79 @@ function TimeForm({ thread, offer, pending, run, apply }) {
           {error}
         </p>
       )}
-      {checked && (
-        <div aria-live="polite">
-          {checked.available ? (
-            <p className="a1-success">Người và phòng đều trống ở giờ đã chọn.</p>
-          ) : (
-            <div className="a1-clash">
-              <strong>Trùng lịch tài nguyên</strong>
-              {checked.clashes.map((c, i) => (
-                <p key={i}>{c.message}</p>
-              ))}
-            </div>
-          )}
-          {!!checked.items?.length && (
-            <section className="a1-suggestion">
-              <h3>{checked.available ? 'Lịch có thể gửi' : 'Gợi ý giờ trống'}</h3>
-              {checked.suggestion?.note && <p>{checked.suggestion.note}</p>}
-              <Milestones items={checked.items} />
-              <button
-                type="button"
-                className="button"
-                disabled={!!pending || !!fixed}
-                onClick={send}
-              >
-                {pending === 'proposal' ? 'Đang gửi…' : 'Gửi đề xuất vào chat'}
-              </button>
-            </section>
-          )}
-        </div>
+      {/* Always in the page, so a screen reader announces the result put into it. */}
+      <div aria-live="polite">
+        {checked && (
+          <>
+            {checked.available ? (
+              <p className="a1-success">Người và phòng đều trống ở giờ đã chọn.</p>
+            ) : (
+              <Refusal
+                items={checked.requested}
+                clashes={checked.clashes}
+                outsideHours={checked.outsideHours}
+              />
+            )}
+            {checked.items?.length ? (
+              <section className="a1-suggestion">
+                <h3>{checked.available ? 'Lịch có thể gửi' : 'Gợi ý giờ trống'}</h3>
+                {checked.suggestion?.note && <p>{checked.suggestion.note}</p>}
+                <Milestones items={checked.items} />
+                <button type="button" className="button" disabled={!!pending} onClick={send}>
+                  {pending === 'proposal' ? 'Đang gửi…' : 'Gửi đề xuất vào chat'}
+                </button>
+              </section>
+            ) : (
+              <p>Chưa có giờ trống để gợi ý. Đổi ngày hoặc giờ rồi kiểm tra lại.</p>
+            )}
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Composer({ thread, ...props }) {
+  const catalogue = useApi(getCatalogue);
+  // A newer request or offer starts the form again; a refresh without one keeps what was typed.
+  const request = thread.messages.findLast((m) => m.kind === 'bookingRequest');
+  return (
+    <>
+      {/* The form names the day it examines. Until it is there, the offer's day is named. */}
+      {!catalogue.data?.packages.length && (
+        <Heading thread={thread} at={thread.currentProposal?.items[0]?.start} />
       )}
+      <AsyncView
+        {...catalogue}
+        onRetry={catalogue.reload}
+        isEmpty={!catalogue.data?.packages.length}
+        loadingMessage="Đang tải gói chụp…"
+        emptyMessage="Studio chưa có gói chụp nào."
+      >
+        {catalogue.data && (
+          <ProposalForm
+            key={request?.messageId + ' ' + thread.currentProposal?.proposalId}
+            thread={thread}
+            packages={catalogue.data.packages}
+            {...props}
+          />
+        )}
+      </AsyncView>
     </>
   );
 }
 
 export default function Planner({ thread, templates, ...actions }) {
-  const [selected, setSelected] = useState('');
   const current = thread.currentProposal;
-  const offer = current ?? templates.find((t) => t.proposalId === selected);
+  const composing = !thread.bookingCode && thread.status !== 'Hoàn thành';
   return (
     <section className="a1-planner">
-      <p className="a1-label">Lịch tài nguyên</p>
-      <h2>
-        {offer?.items[0]
-          ? new Intl.DateTimeFormat('vi-VN', {
-              weekday: 'long',
-              day: '2-digit',
-              month: '2-digit',
-              timeZone: 'Asia/Ho_Chi_Minh',
-            }).format(new Date(offer.items[0].start))
-          : 'Xếp lịch cho ' + thread.customerName}
-      </h2>
-      {!current && (
-        <div className="field">
-          <label htmlFor="a1-template">Dùng gói và các mốc lịch từ đề xuất có sẵn</label>
-          <Select id="a1-template" value={selected} onChange={(e) => setSelected(e.target.value)}>
-            <option value="">Chọn lịch mẫu</option>
-            {templates.map((t) => (
-              <option key={t.proposalId} value={t.proposalId}>
-                {t.package} ({t.items[0].start.slice(0, 10)}, {t.items[0].start.slice(11, 16)})
-              </option>
-            ))}
-          </Select>
-        </div>
-      )}
-      {offer && offer.items.length > 0 && (
+      {composing ? (
+        <Composer thread={thread} offers={templates} {...actions} />
+      ) : (
         <>
-          {current && (current.status !== 'accepted' || thread.bookingCode) && (
-            <p className="a1-badge" data-state={current.status} role="status">
-              {
-                {
-                  pending: 'Đang chờ khách xác nhận',
-                  accepted: 'Khách đã đồng ý',
-                  declined: 'Khách đã từ chối',
-                }[current.status]
-              }
-            </p>
-          )}
-          {thread.bookingCode && <Milestones items={offer.items} />}
-          {!thread.bookingCode && thread.status !== 'Hoàn thành' && (
-            <TimeForm key={offer.proposalId} thread={thread} offer={offer} {...actions} />
-          )}
+          <Heading thread={thread} at={current?.items[0]?.start} />
+          {thread.bookingCode && current && <Milestones items={current.items} />}
         </>
       )}
     </section>

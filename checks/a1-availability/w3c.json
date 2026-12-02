@@ -1,0 +1,18 @@
+{
+  "checker": "Nu HTML Checker (vnu.jar), run locally",
+  "version": "26.11.26 (faec138)",
+  "sha256": {
+    "agreed-form.html": "5339a6c54019127be3ca9a96e05f6b2cadc5b0c9b9aa40552f348cab962d5098",
+    "booking-409.html": "3ae2d169d8b9ecb750d3c2c2a56c8a2b7fe81b16e3bbb95d58831e2df729e1fe",
+    "booking-error.html": "a53b44c98e4b9d35f195d2995e77027b55fdad4d80e2d1eef0957307483179b7",
+    "clash-only.html": "2103db739c748482ca14be2684b9a8529f4d2bfe75efc1da7c23d4de5094685a",
+    "created.html": "5d86cbd18bbd00f23078f35663e9f086b12d3957eafd6a3f7f8ca9ede7e3810a",
+    "field-errors.html": "728257b4b234cdf7254686892ec7525a3925201105e69912cd910005e9e1f800",
+    "outside-only.html": "998fc08571ac594b5571242dd71750080eedacab37ef470f7984aaa6224f19bc",
+    "page-empty.html": "9e9ec298fcc5156430275ca2433bcbb6fa5244acf7a8b786c18f5eb2d4b0627f",
+    "page-error.html": "45c0e545330bb37c59316989768ad42aea1956ceda3a4fdd492c22b2a35fa28f",
+    "resources-empty.html": "3ce2892701132d96106b87ad7274c385bc05f93a1f5dadce0443e46646fc318a",
+    "resources-error.html": "adb15b47650211899300d9ec6a286da26cd750d2c183457b5d5864a5ca820125"
+  },
+  "messages": []
+}

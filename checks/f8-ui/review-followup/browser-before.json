@@ -1,0 +1,61 @@
+{
+  "passed": 8,
+  "total": 10,
+  "expectedRegressionFailures": true,
+  "failed": [
+    {
+      "name": "initial N1 opens pending GS1024 day instead of completed GS1020",
+      "ok": false,
+      "detail": "Thứ Bảy, 17 tháng 10, 2026"
+    },
+    {
+      "name": "initial calendar directly shows GS1024 shoot",
+      "ok": false
+    }
+  ],
+  "results": [
+    {
+      "name": "Admin creates real GS1024",
+      "ok": true
+    },
+    {
+      "name": "real deposit confirms GS1024",
+      "ok": true
+    },
+    {
+      "name": "new CV booking request",
+      "ok": true
+    },
+    {
+      "name": "CV proposal has no makeup",
+      "ok": true
+    },
+    {
+      "name": "CV booking snapshot false",
+      "ok": true
+    },
+    {
+      "name": "Mai sees no fake makeup for CV",
+      "ok": true
+    },
+    {
+      "name": "Tuấn has exactly CV shoot/edit",
+      "ok": true
+    },
+    {
+      "name": "initial N1 opens pending GS1024 day instead of completed GS1020",
+      "ok": false,
+      "detail": "Thứ Bảy, 17 tháng 10, 2026"
+    },
+    {
+      "name": "initial calendar directly shows GS1024 shoot",
+      "ok": false
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true
+    }
+  ],
+  "measurements": [],
+  "uncaughtExceptions": []
+}

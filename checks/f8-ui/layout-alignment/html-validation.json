@@ -1,0 +1,179 @@
+{
+  "checker": {
+    "source": "https://github.com/validator/validator/releases/download/latest/vnu.jar",
+    "version": "26.11.28 (a0cdb41)",
+    "sha256": "b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4"
+  },
+  "exitCode": 0,
+  "messages": [],
+  "renderedDocuments": [
+    {
+      "name": "edit-detail-1280-16.html",
+      "sha256": "2eb85d77f08109e7b0ec9950bcf4bc33f13688e0e9377ff5e79ca006c44af1cf"
+    },
+    {
+      "name": "edit-detail-1280-32.html",
+      "sha256": "2eb85d77f08109e7b0ec9950bcf4bc33f13688e0e9377ff5e79ca006c44af1cf"
+    },
+    {
+      "name": "edit-detail-360-16.html",
+      "sha256": "2eb85d77f08109e7b0ec9950bcf4bc33f13688e0e9377ff5e79ca006c44af1cf"
+    },
+    {
+      "name": "edit-detail-360-32.html",
+      "sha256": "2eb85d77f08109e7b0ec9950bcf4bc33f13688e0e9377ff5e79ca006c44af1cf"
+    },
+    {
+      "name": "edit-detail-768-16.html",
+      "sha256": "2eb85d77f08109e7b0ec9950bcf4bc33f13688e0e9377ff5e79ca006c44af1cf"
+    },
+    {
+      "name": "edit-detail-768-32.html",
+      "sha256": "2eb85d77f08109e7b0ec9950bcf4bc33f13688e0e9377ff5e79ca006c44af1cf"
+    },
+    {
+      "name": "mai-detail-1280-16.html",
+      "sha256": "dfeadb77a15991fd476e7ffe135b6ffb0d78b243b6ee11d0123f691e93fda975"
+    },
+    {
+      "name": "mai-detail-1280-32.html",
+      "sha256": "dfeadb77a15991fd476e7ffe135b6ffb0d78b243b6ee11d0123f691e93fda975"
+    },
+    {
+      "name": "mai-detail-360-16.html",
+      "sha256": "dfeadb77a15991fd476e7ffe135b6ffb0d78b243b6ee11d0123f691e93fda975"
+    },
+    {
+      "name": "mai-detail-360-32.html",
+      "sha256": "dfeadb77a15991fd476e7ffe135b6ffb0d78b243b6ee11d0123f691e93fda975"
+    },
+    {
+      "name": "mai-detail-768-16.html",
+      "sha256": "dfeadb77a15991fd476e7ffe135b6ffb0d78b243b6ee11d0123f691e93fda975"
+    },
+    {
+      "name": "mai-detail-768-32.html",
+      "sha256": "dfeadb77a15991fd476e7ffe135b6ffb0d78b243b6ee11d0123f691e93fda975"
+    },
+    {
+      "name": "mai-list-1280-16.html",
+      "sha256": "6cbca5a6ab548f165617defbbbd0206227ffb0f2be7d56727d589031aaf46db6"
+    },
+    {
+      "name": "mai-list-1280-32.html",
+      "sha256": "6cbca5a6ab548f165617defbbbd0206227ffb0f2be7d56727d589031aaf46db6"
+    },
+    {
+      "name": "mai-list-360-16.html",
+      "sha256": "6cbca5a6ab548f165617defbbbd0206227ffb0f2be7d56727d589031aaf46db6"
+    },
+    {
+      "name": "mai-list-360-32.html",
+      "sha256": "6cbca5a6ab548f165617defbbbd0206227ffb0f2be7d56727d589031aaf46db6"
+    },
+    {
+      "name": "mai-list-768-16.html",
+      "sha256": "6cbca5a6ab548f165617defbbbd0206227ffb0f2be7d56727d589031aaf46db6"
+    },
+    {
+      "name": "mai-list-768-32.html",
+      "sha256": "6cbca5a6ab548f165617defbbbd0206227ffb0f2be7d56727d589031aaf46db6"
+    },
+    {
+      "name": "photo-list-1280-16.html",
+      "sha256": "060cd5f5177c262c99c353166eef4a1e4242143281a0950e660da24905c0a418"
+    },
+    {
+      "name": "photo-list-1280-32.html",
+      "sha256": "060cd5f5177c262c99c353166eef4a1e4242143281a0950e660da24905c0a418"
+    },
+    {
+      "name": "photo-list-360-16.html",
+      "sha256": "060cd5f5177c262c99c353166eef4a1e4242143281a0950e660da24905c0a418"
+    },
+    {
+      "name": "photo-list-360-32.html",
+      "sha256": "060cd5f5177c262c99c353166eef4a1e4242143281a0950e660da24905c0a418"
+    },
+    {
+      "name": "photo-list-768-16.html",
+      "sha256": "060cd5f5177c262c99c353166eef4a1e4242143281a0950e660da24905c0a418"
+    },
+    {
+      "name": "photo-list-768-32.html",
+      "sha256": "060cd5f5177c262c99c353166eef4a1e4242143281a0950e660da24905c0a418"
+    },
+    {
+      "name": "shoot-detail-1280-16.html",
+      "sha256": "5a0e14969a1cf9ac4e541726e889ab0fa931c245b835d414dba82fbaf37c0b2e"
+    },
+    {
+      "name": "shoot-detail-1280-32.html",
+      "sha256": "5a0e14969a1cf9ac4e541726e889ab0fa931c245b835d414dba82fbaf37c0b2e"
+    },
+    {
+      "name": "shoot-detail-360-16.html",
+      "sha256": "5a0e14969a1cf9ac4e541726e889ab0fa931c245b835d414dba82fbaf37c0b2e"
+    },
+    {
+      "name": "shoot-detail-360-32.html",
+      "sha256": "5a0e14969a1cf9ac4e541726e889ab0fa931c245b835d414dba82fbaf37c0b2e"
+    },
+    {
+      "name": "shoot-detail-768-16.html",
+      "sha256": "5a0e14969a1cf9ac4e541726e889ab0fa931c245b835d414dba82fbaf37c0b2e"
+    },
+    {
+      "name": "shoot-detail-768-32.html",
+      "sha256": "5a0e14969a1cf9ac4e541726e889ab0fa931c245b835d414dba82fbaf37c0b2e"
+    },
+    {
+      "name": "tuan-list-1280-16.html",
+      "sha256": "e6a302a33faa517aaab039a4ab23ef30af9fd1d8fcd7919cdb7658267105d1b6"
+    },
+    {
+      "name": "tuan-list-1280-32.html",
+      "sha256": "e6a302a33faa517aaab039a4ab23ef30af9fd1d8fcd7919cdb7658267105d1b6"
+    },
+    {
+      "name": "tuan-list-360-16.html",
+      "sha256": "e6a302a33faa517aaab039a4ab23ef30af9fd1d8fcd7919cdb7658267105d1b6"
+    },
+    {
+      "name": "tuan-list-360-32.html",
+      "sha256": "e6a302a33faa517aaab039a4ab23ef30af9fd1d8fcd7919cdb7658267105d1b6"
+    },
+    {
+      "name": "tuan-list-768-16.html",
+      "sha256": "e6a302a33faa517aaab039a4ab23ef30af9fd1d8fcd7919cdb7658267105d1b6"
+    },
+    {
+      "name": "tuan-list-768-32.html",
+      "sha256": "e6a302a33faa517aaab039a4ab23ef30af9fd1d8fcd7919cdb7658267105d1b6"
+    },
+    {
+      "name": "upload-1280-16.html",
+      "sha256": "dfe1fb11847768598f28c3d02fc7f2cef8168021c448a77f1b2e1bf22a6f054f"
+    },
+    {
+      "name": "upload-1280-32.html",
+      "sha256": "0088cc54d7b4fa397b5282fc668275043b411f1658a56f862ccd4b20f16bc684"
+    },
+    {
+      "name": "upload-360-16.html",
+      "sha256": "f284108a97bbab90bdc8771fa0ed7eb4140ccd05eed6690103c68ce898c6150f"
+    },
+    {
+      "name": "upload-360-32.html",
+      "sha256": "0088cc54d7b4fa397b5282fc668275043b411f1658a56f862ccd4b20f16bc684"
+    },
+    {
+      "name": "upload-768-16.html",
+      "sha256": "d53551bba82d02f61d8de98301831aebce818d85ad833538a1d837ccc794575e"
+    },
+    {
+      "name": "upload-768-32.html",
+      "sha256": "0088cc54d7b4fa397b5282fc668275043b411f1658a56f862ccd4b20f16bc684"
+    }
+  ]
+}

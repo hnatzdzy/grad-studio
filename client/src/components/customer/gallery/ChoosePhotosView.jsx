@@ -5,6 +5,8 @@ import PhotoGrid from './PhotoGrid.jsx';
 import PhotoStack from './PhotoStack.jsx';
 import RollingNumber from './RollingNumber.jsx';
 import useBarSticks from './useBarSticks.js';
+import CustomerPhotoNotes from './CustomerPhotoNotes.jsx';
+import { notesChanged } from './selectionNotes.js';
 import {
   EMPTY_CHOICE_MESSAGE,
   formatDong,
@@ -57,6 +59,8 @@ export default function ChoosePhotosView({
   gallery,
   draft,
   onDraftChange,
+  draftNotes = {},
+  onNoteChange,
   save,
   onSave,
   pay,
@@ -98,7 +102,9 @@ export default function ChoosePhotosView({
   const saved = gallery?.selection?.photoIds ?? [];
   const limit = Number.isInteger(gallery?.photoLimit) ? gallery.photoLimit : null;
   const saving = save?.status === 'saving';
-  const dirty = ready && isDirty(ids, saved);
+  const dirty =
+    ready && (isDirty(ids, saved) || notesChanged(ids, draftNotes, gallery.selection?.notes));
+  const invalidNotes = ids.some((id) => (draftNotes[id] ?? '').length > 500);
   const locked = ready ? lockReason(gallery) : null;
   const unavailable =
     ready && limit === null ? 'Chưa có số ảnh chỉnh của gói, chưa chọn được ảnh.' : null;
@@ -215,6 +221,7 @@ export default function ChoosePhotosView({
   else if (blocked) saveWhy = blocked;
   else if (saving) saveWhy = 'Đang lưu lựa chọn…';
   else if (ids.length === 0) saveWhy = EMPTY_CHOICE_MESSAGE;
+  else if (invalidNotes) saveWhy = 'Ghi chú tối đa 500 ký tự.';
   else if (!dirty) saveWhy = 'Lựa chọn trên màn hình đã được lưu.';
   else if (limit !== null && ids.length > limit) saveWhy = overLimitMessage(limit);
   const canSave = saveWhy === null;
@@ -427,6 +434,16 @@ export default function ChoosePhotosView({
             />
           )}
 
+          {onNoteChange && (
+            <CustomerPhotoNotes
+              ids={ids}
+              notes={draftNotes}
+              onChange={onNoteChange}
+              locked={blocked}
+              saving={saving}
+              error={save?.error}
+            />
+          )}
           <div ref={setBar} className={`cu-g-bar${barSticks ? '' : ' is-static'}`}>
             {messages('bar')}
             <div className="cu-g-bar-row">

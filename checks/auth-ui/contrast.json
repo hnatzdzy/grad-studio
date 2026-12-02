@@ -1,0 +1,769 @@
+{
+  "method": "Computed text color and opacity against screenshot background, sampled beside block text and dominant inner-input background color to exclude icon/text pixels. Sampled normal states, not exhaustive hover/disabled coverage.",
+  "samples": 126,
+  "min": {
+    "page": "dang-ky-1280-32",
+    "text": "Dành cho khách đặt lịch chụp. Tài khoản Admin và n",
+    "ratio": 5.004,
+    "background": [106, 97, 87]
+  },
+  "below45": [],
+  "rows": [
+    {
+      "page": "dang-nhap-360-16",
+      "text": "Đăng nhập",
+      "ratio": 5.895,
+      "background": [103, 94, 85]
+    },
+    {
+      "page": "dang-nhap-360-16",
+      "text": "E-mail",
+      "ratio": 6.657,
+      "background": [96, 86, 75]
+    },
+    {
+      "page": "dang-nhap-360-16",
+      "text": "login-email",
+      "ratio": 5.617,
+      "background": [108, 97, 83]
+    },
+    {
+      "page": "dang-nhap-360-16",
+      "text": "Mật khẩu",
+      "ratio": 8.002,
+      "background": [85, 74, 63]
+    },
+    {
+      "page": "dang-nhap-360-16",
+      "text": "login-password",
+      "ratio": 6.133,
+      "background": [103, 91, 77]
+    },
+    {
+      "page": "dang-nhap-360-16",
+      "text": "Chưa có tài khoản? Đăng ký",
+      "ratio": 8.212,
+      "background": [75, 65, 54]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Tạo tài khoản",
+      "ratio": 5.464,
+      "background": [108, 99, 90]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Dành cho khách đặt lịch chụp. Tài khoản Admin và n",
+      "ratio": 5.319,
+      "background": [102, 93, 83]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Họ và tên",
+      "ratio": 6.755,
+      "background": [95, 85, 75]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "register-name",
+      "ratio": 5.445,
+      "background": [110, 99, 86]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "E-mail",
+      "ratio": 7.877,
+      "background": [86, 75, 64]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "register-email",
+      "ratio": 6.017,
+      "background": [105, 92, 78]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Dùng để đăng nhập và nhận nhắc lịch.",
+      "ratio": 7.558,
+      "background": [81, 70, 60]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Số điện thoại",
+      "ratio": 8.793,
+      "background": [79, 68, 57]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "register-phone",
+      "ratio": 6.429,
+      "background": [100, 88, 73]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Mật khẩu",
+      "ratio": 9.251,
+      "background": [75, 65, 54]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "register-password",
+      "ratio": 6.835,
+      "background": [96, 84, 70]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Ít nhất 8 ký tự, có cả chữ và số.",
+      "ratio": 8.739,
+      "background": [71, 61, 50]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Nhập lại mật khẩu",
+      "ratio": 9.997,
+      "background": [70, 60, 49]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "register-confirm",
+      "ratio": 7.411,
+      "background": [90, 79, 66]
+    },
+    {
+      "page": "dang-ky-360-16",
+      "text": "Đã có tài khoản? Đăng nhập",
+      "ratio": 10.466,
+      "background": [59, 49, 39]
+    },
+    {
+      "page": "dang-nhap-768-16",
+      "text": "Đăng nhập",
+      "ratio": 5.906,
+      "background": [103, 94, 83]
+    },
+    {
+      "page": "dang-nhap-768-16",
+      "text": "E-mail",
+      "ratio": 6.632,
+      "background": [97, 86, 75]
+    },
+    {
+      "page": "dang-nhap-768-16",
+      "text": "login-email",
+      "ratio": 6.04,
+      "background": [104, 92, 78]
+    },
+    {
+      "page": "dang-nhap-768-16",
+      "text": "Mật khẩu",
+      "ratio": 7.769,
+      "background": [87, 76, 63]
+    },
+    {
+      "page": "dang-nhap-768-16",
+      "text": "login-password",
+      "ratio": 6.246,
+      "background": [101, 90, 77]
+    },
+    {
+      "page": "dang-nhap-768-16",
+      "text": "Chưa có tài khoản? Đăng ký",
+      "ratio": 7.929,
+      "background": [78, 67, 56]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Tạo tài khoản",
+      "ratio": 5.469,
+      "background": [108, 99, 89]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Dành cho khách đặt lịch chụp. Tài khoản Admin và n",
+      "ratio": 5.319,
+      "background": [102, 93, 83]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Họ và tên",
+      "ratio": 6.454,
+      "background": [98, 88, 77]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "register-name",
+      "ratio": 5.948,
+      "background": [105, 93, 79]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "E-mail",
+      "ratio": 7.398,
+      "background": [90, 79, 68]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "register-email",
+      "ratio": 6.116,
+      "background": [104, 91, 76]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Dùng để đăng nhập và nhận nhắc lịch.",
+      "ratio": 7.195,
+      "background": [85, 73, 61]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Số điện thoại",
+      "ratio": 8.265,
+      "background": [83, 72, 60]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "register-phone",
+      "ratio": 6.399,
+      "background": [101, 88, 74]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Mật khẩu",
+      "ratio": 8.758,
+      "background": [80, 68, 57]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "register-password",
+      "ratio": 6.723,
+      "background": [97, 85, 72]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Ít nhất 8 ký tự, có cả chữ và số.",
+      "ratio": 8.061,
+      "background": [77, 66, 54]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Nhập lại mật khẩu",
+      "ratio": 9.36,
+      "background": [75, 64, 53]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "register-confirm",
+      "ratio": 7.176,
+      "background": [92, 81, 69]
+    },
+    {
+      "page": "dang-ky-768-16",
+      "text": "Đã có tài khoản? Đăng nhập",
+      "ratio": 9.25,
+      "background": [68, 57, 47]
+    },
+    {
+      "page": "dang-nhap-1280-16",
+      "text": "Đăng nhập",
+      "ratio": 8.403,
+      "background": [82, 71, 58]
+    },
+    {
+      "page": "dang-nhap-1280-16",
+      "text": "E-mail",
+      "ratio": 8.363,
+      "background": [83, 71, 59]
+    },
+    {
+      "page": "dang-nhap-1280-16",
+      "text": "login-email",
+      "ratio": 6.936,
+      "background": [95, 83, 70]
+    },
+    {
+      "page": "dang-nhap-1280-16",
+      "text": "Mật khẩu",
+      "ratio": 8.208,
+      "background": [85, 72, 59]
+    },
+    {
+      "page": "dang-nhap-1280-16",
+      "text": "login-password",
+      "ratio": 6.523,
+      "background": [99, 87, 73]
+    },
+    {
+      "page": "dang-nhap-1280-16",
+      "text": "Chưa có tài khoản? Đăng ký",
+      "ratio": 7.264,
+      "background": [86, 72, 58]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Tạo tài khoản",
+      "ratio": 8.388,
+      "background": [82, 71, 60]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Dành cho khách đặt lịch chụp. Tài khoản Admin và n",
+      "ratio": 7.337,
+      "background": [83, 72, 60]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Họ và tên",
+      "ratio": 8.201,
+      "background": [85, 72, 60]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "register-name",
+      "ratio": 6.936,
+      "background": [95, 83, 70]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "E-mail",
+      "ratio": 8.08,
+      "background": [86, 73, 60]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "register-email",
+      "ratio": 7.162,
+      "background": [93, 81, 67]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Dùng để đăng nhập và nhận nhắc lịch.",
+      "ratio": 7.18,
+      "background": [86, 73, 59]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Số điện thoại",
+      "ratio": 8.094,
+      "background": [86, 73, 58]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "register-phone",
+      "ratio": 6.709,
+      "background": [98, 85, 70]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Mật khẩu",
+      "ratio": 8.222,
+      "background": [85, 72, 57]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "register-password",
+      "ratio": 6.809,
+      "background": [97, 84, 70]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Ít nhất 8 ký tự, có cả chữ và số.",
+      "ratio": 7.526,
+      "background": [83, 70, 56]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Nhập lại mật khẩu",
+      "ratio": 8.739,
+      "background": [81, 68, 55]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "register-confirm",
+      "ratio": 6.936,
+      "background": [95, 83, 70]
+    },
+    {
+      "page": "dang-ky-1280-16",
+      "text": "Đã có tài khoản? Đăng nhập",
+      "ratio": 8.324,
+      "background": [75, 64, 51]
+    },
+    {
+      "page": "dang-nhap-360-32",
+      "text": "Đăng nhập",
+      "ratio": 6.156,
+      "background": [101, 91, 81]
+    },
+    {
+      "page": "dang-nhap-360-32",
+      "text": "E-mail",
+      "ratio": 7.791,
+      "background": [86, 76, 64]
+    },
+    {
+      "page": "dang-nhap-360-32",
+      "text": "login-email",
+      "ratio": 6.017,
+      "background": [105, 92, 78]
+    },
+    {
+      "page": "dang-nhap-360-32",
+      "text": "Mật khẩu",
+      "ratio": 8.758,
+      "background": [80, 68, 57]
+    },
+    {
+      "page": "dang-nhap-360-32",
+      "text": "login-password",
+      "ratio": 6.619,
+      "background": [98, 86, 73]
+    },
+    {
+      "page": "dang-nhap-360-32",
+      "text": "Chưa có tài khoản? Đăng ký",
+      "ratio": 9.293,
+      "background": [67, 57, 46]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Tạo tài khoản",
+      "ratio": 5.146,
+      "background": [112, 103, 94]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Dành cho khách đặt lịch chụp. Tài khoản Admin và n",
+      "ratio": 5.159,
+      "background": [104, 95, 85]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Họ và tên",
+      "ratio": 6.835,
+      "background": [95, 84, 74]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "register-name",
+      "ratio": 5.445,
+      "background": [110, 99, 86]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "E-mail",
+      "ratio": 7.762,
+      "background": [87, 76, 64]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "register-email",
+      "ratio": 5.948,
+      "background": [105, 93, 79]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Dùng để đăng nhập và nhận nhắc lịch.",
+      "ratio": 7.447,
+      "background": [82, 71, 60]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Số điện thoại",
+      "ratio": 8.793,
+      "background": [79, 68, 57]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "register-phone",
+      "ratio": 6.523,
+      "background": [99, 87, 73]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Mật khẩu",
+      "ratio": 9.259,
+      "background": [75, 65, 53]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "register-password",
+      "ratio": 6.962,
+      "background": [94, 83, 70]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Ít nhất 8 ký tự, có cả chữ và số.",
+      "ratio": 8.706,
+      "background": [72, 61, 50]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Nhập lại mật khẩu",
+      "ratio": 10.152,
+      "background": [69, 59, 48]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "register-confirm",
+      "ratio": 7.641,
+      "background": [88, 77, 65]
+    },
+    {
+      "page": "dang-ky-360-32",
+      "text": "Đã có tài khoản? Đăng nhập",
+      "ratio": 11.077,
+      "background": [55, 45, 36]
+    },
+    {
+      "page": "dang-nhap-768-32",
+      "text": "Đăng nhập",
+      "ratio": 6.441,
+      "background": [98, 88, 79]
+    },
+    {
+      "page": "dang-nhap-768-32",
+      "text": "E-mail",
+      "ratio": 7.543,
+      "background": [88, 78, 67]
+    },
+    {
+      "page": "dang-nhap-768-32",
+      "text": "login-email",
+      "ratio": 6.116,
+      "background": [104, 91, 76]
+    },
+    {
+      "page": "dang-nhap-768-32",
+      "text": "Mật khẩu",
+      "ratio": 8.656,
+      "background": [80, 69, 58]
+    },
+    {
+      "page": "dang-nhap-768-32",
+      "text": "login-password",
+      "ratio": 6.523,
+      "background": [99, 87, 73]
+    },
+    {
+      "page": "dang-nhap-768-32",
+      "text": "Chưa có tài khoản? Đăng ký",
+      "ratio": 9.005,
+      "background": [69, 59, 49]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Tạo tài khoản",
+      "ratio": 5.464,
+      "background": [108, 99, 90]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Dành cho khách đặt lịch chụp. Tài khoản Admin và n",
+      "ratio": 5.377,
+      "background": [102, 92, 83]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Họ và tên",
+      "ratio": 6.644,
+      "background": [96, 86, 77]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "register-name",
+      "ratio": 5.445,
+      "background": [110, 99, 86]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "E-mail",
+      "ratio": 7.663,
+      "background": [87, 77, 66]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "register-email",
+      "ratio": 6.017,
+      "background": [105, 92, 78]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Dùng để đăng nhập và nhận nhắc lịch.",
+      "ratio": 7.475,
+      "background": [81, 71, 60]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Số điện thoại",
+      "ratio": 8.656,
+      "background": [80, 69, 58]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "register-phone",
+      "ratio": 6.399,
+      "background": [101, 88, 74]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Mật khẩu",
+      "ratio": 9.107,
+      "background": [76, 66, 55]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "register-password",
+      "ratio": 6.729,
+      "background": [97, 85, 71]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Ít nhất 8 ký tự, có cả chữ và số.",
+      "ratio": 8.597,
+      "background": [72, 62, 52]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Nhập lại mật khẩu",
+      "ratio": 9.844,
+      "background": [71, 61, 50]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "register-confirm",
+      "ratio": 7.296,
+      "background": [91, 80, 67]
+    },
+    {
+      "page": "dang-ky-768-32",
+      "text": "Đã có tài khoản? Đăng nhập",
+      "ratio": 10.013,
+      "background": [62, 52, 42]
+    },
+    {
+      "page": "dang-nhap-1280-32",
+      "text": "Đăng nhập",
+      "ratio": 5.697,
+      "background": [106, 96, 87]
+    },
+    {
+      "page": "dang-nhap-1280-32",
+      "text": "E-mail",
+      "ratio": 6.548,
+      "background": [97, 87, 77]
+    },
+    {
+      "page": "dang-nhap-1280-32",
+      "text": "login-email",
+      "ratio": 6.307,
+      "background": [102, 89, 74]
+    },
+    {
+      "page": "dang-nhap-1280-32",
+      "text": "Mật khẩu",
+      "ratio": 7.884,
+      "background": [86, 75, 63]
+    },
+    {
+      "page": "dang-nhap-1280-32",
+      "text": "login-password",
+      "ratio": 6.337,
+      "background": [100, 89, 77]
+    },
+    {
+      "page": "dang-nhap-1280-32",
+      "text": "Chưa có tài khoản? Đăng ký",
+      "ratio": 8.212,
+      "background": [75, 65, 54]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Tạo tài khoản",
+      "ratio": 5.163,
+      "background": [111, 103, 94]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Dành cho khách đặt lịch chụp. Tài khoản Admin và n",
+      "ratio": 5.004,
+      "background": [106, 97, 87]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Họ và tên",
+      "ratio": 6.184,
+      "background": [100, 91, 80]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "register-name",
+      "ratio": 6.04,
+      "background": [104, 92, 78]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "E-mail",
+      "ratio": 7.085,
+      "background": [92, 82, 71]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "register-email",
+      "ratio": 6.04,
+      "background": [104, 92, 78]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Dùng để đăng nhập và nhận nhắc lịch.",
+      "ratio": 7.189,
+      "background": [85, 73, 62]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Số điện thoại",
+      "ratio": 8.265,
+      "background": [83, 72, 60]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "register-phone",
+      "ratio": 6.325,
+      "background": [101, 89, 75]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Mật khẩu",
+      "ratio": 8.758,
+      "background": [80, 68, 57]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "register-password",
+      "ratio": 6.729,
+      "background": [97, 85, 71]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Ít nhất 8 ký tự, có cả chữ và số.",
+      "ratio": 8.181,
+      "background": [76, 65, 54]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Nhập lại mật khẩu",
+      "ratio": 9.36,
+      "background": [75, 64, 53]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "register-confirm",
+      "ratio": 7.183,
+      "background": [92, 81, 68]
+    },
+    {
+      "page": "dang-ky-1280-32",
+      "text": "Đã có tài khoản? Đăng nhập",
+      "ratio": 9.285,
+      "background": [67, 57, 47]
+    }
+  ]
+}

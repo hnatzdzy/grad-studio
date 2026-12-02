@@ -1,0 +1,56 @@
+{
+  "before-360": [
+    ["message", ["TEXTAREA", "a1-message", true, true]],
+    ["Tab", ["BUTTON", "Gửi", true, true]],
+    ["Enter on Gửi shows the error", true],
+    ["select by keyboard", "Trang điểm", ["BUTTON", "a1-anchor", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]]
+  ],
+  "before-768": [
+    ["message", ["TEXTAREA", "a1-message", true, true]],
+    ["Tab", ["BUTTON", "Gửi", true, true]],
+    ["Enter on Gửi shows the error", true],
+    ["select by keyboard", "Trang điểm", ["BUTTON", "a1-anchor", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]]
+  ],
+  "before-1280": [
+    ["message", ["TEXTAREA", "a1-message", true, true]],
+    ["Tab", ["BUTTON", "Gửi", true, true]],
+    ["Enter on Gửi shows the error", true],
+    ["select by keyboard", "Trang điểm", ["BUTTON", "a1-anchor", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]]
+  ],
+  "after-360": [
+    ["message", ["TEXTAREA", "a1-message", true, true]],
+    ["Tab", ["BUTTON", "Gửi", true, true]],
+    ["Enter on Gửi shows the error", true],
+    ["select by keyboard", "Trang điểm", ["BUTTON", "a1-anchor", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]]
+  ],
+  "after-768": [
+    ["message", ["TEXTAREA", "a1-message", true, true]],
+    ["Tab", ["BUTTON", "Gửi", true, true]],
+    ["Enter on Gửi shows the error", true],
+    ["select by keyboard", "Trang điểm", ["BUTTON", "a1-anchor", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]]
+  ],
+  "after-1280": [
+    ["message", ["TEXTAREA", "a1-message", true, true]],
+    ["Tab", ["BUTTON", "Gửi", true, true]],
+    ["Enter on Gửi shows the error", true],
+    ["select by keyboard", "Trang điểm", ["BUTTON", "a1-anchor", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]],
+    ["Tab", ["INPUT", "a1-day", true, true]]
+  ]
+}

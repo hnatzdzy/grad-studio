@@ -15,6 +15,13 @@ import {
   selectionOf,
 } from './previews.mjs';
 import { boundaryOf, parseMultipart } from './multipart.mjs';
+import {
+  editingDetail,
+  editingFields,
+  reportEditing,
+  setEditingJobStatus,
+  updateEditing,
+} from './photo-editing.mjs';
 
 const BOOKED = 'Đã đặt lịch';
 const CANCELLED = 'Đã hủy';
@@ -156,6 +163,7 @@ function jobDetail(booking, job) {
     previews,
     selection: edit ? selectionOf(booking) : null,
     selectedPhotos: edit ? selectedPhotos(booking) : null,
+    editing: editingDetail(booking, job),
   };
 }
 
@@ -225,7 +233,8 @@ function patchJob({ user, url, params, body }) {
   const change = changeLock(booking, job, input.status);
   if (change) return invalidStatus(change);
   // A job's status never changes the booking's status (PO 2).
-  job.status = input.status;
+  if (job.type === 'edit') setEditingJobStatus(booking, job, input.status, user);
+  else job.status = input.status;
   return { status: 200, body: { job: jobDetail(booking, job) } };
 }
 
@@ -311,7 +320,31 @@ function previewBytes({ user, url, params }) {
   };
 }
 
+function mutatePhotoEditing({ user, url, params, body }, report = false) {
+  const fields = editingFields(body, report);
+  queryFields(url, fields);
+  if (Object.keys(fields).length) return validationFailed(fields);
+  const { error, booking, job } = ownJob(user, params.jobId);
+  if (error) return error;
+  const result = report
+    ? reportEditing(booking, job, body.version, user)
+    : updateEditing(booking, job, body);
+  return result ?? { status: 200, body: { job: jobDetail(booking, job) } };
+}
+
 export const staffRoutes = [
+  {
+    method: 'PATCH',
+    path: '/api/staff/jobs/:jobId/editing',
+    roles: ['staff'],
+    handler: (context) => mutatePhotoEditing(context),
+  },
+  {
+    method: 'POST',
+    path: '/api/staff/jobs/:jobId/editing/report',
+    roles: ['staff'],
+    handler: (context) => mutatePhotoEditing(context, true),
+  },
   { method: 'GET', path: '/api/staff/jobs', roles: ['staff'], handler: listJobs },
   { method: 'GET', path: '/api/staff/jobs/:jobId', roles: ['staff'], handler: getJob },
   { method: 'PATCH', path: '/api/staff/jobs/:jobId', roles: ['staff'], handler: patchJob },

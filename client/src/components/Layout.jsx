@@ -26,8 +26,9 @@ export default function Layout() {
           ['/admin/booking', 'Booking'],
         ]}
         superadminLinks={[['/he-thong/cai-dat', 'Cài đặt']]}
+        staffLinks={[['/staff/anh', 'Ảnh']]}
       />
-      <main className="container site-main">
+      <main className={`container site-main${pathname.startsWith('/staff/') ? ' staff-main' : ''}`}>
         <Outlet />
       </main>
       <StudioFooter />
