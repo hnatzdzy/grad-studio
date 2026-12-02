@@ -4402,3 +4402,23 @@ tool: OpenAI Codex (GPT-6). Committed before updating the review workflow.
 > ê thoi sợ quá đổ lại thành Hằng review merge giúp mình nhé, 3 cái nớ mình ch merge
 
 The earlier self-merge exception is withdrawn for these three changes. Keep their combined PR #54 open for Hằng to review and merge with a merge commit only after the final-head CI succeeds and review findings are resolved. Update the PR description and send Hằng the review request. Preserve the historical request and records, adding a dated correction rather than deleting them. PR #55 contains only the Admin-home subset already included in #54; point to #54 without merging either PR.
+
+
+### 2026-12-02 · Vy · Hide active booking actions after cancellation (Issue #51)
+tool: OpenAI Codex (GPT-6). Committed before implementation.
+
+> Sửa Issue #51: booking **Đã hủy** không còn nút chọn ảnh, xem tiến độ nhận ảnh hoặc lời nhắc trả 70% như booking đang hoạt động.
+>
+> Đọc `AGENTS.md`, nội dung Issue #51, contract booking khách và các component liên quan. Tạo nhánh `vy/cancelled-booking-ui` từ `origin/main` mới nhất, giữ thay đổi local. Ghi prompt nguyên văn vào brief theo mẫu đã chốt và commit trước khi sửa.
+>
+> Tái hiện lỗi rồi sửa cả **danh sách và chi tiết booking**:
+>
+> - Ẩn các nút tiếp tục chọn ảnh, nhận ảnh và thanh toán khi booking đã hủy.
+> - Thay câu “Trả sau khi chọn ảnh” bằng thông tin phù hợp với trạng thái hủy. Giữ nguyên số tiền, lịch sử thanh toán; không tự kết luận đã hoàn tiền.
+> - Giữ hành vi của booking đang hoạt động và đã hoàn thành. Không suy trạng thái từ ngày hẹn.
+>
+> Kiểm hồi quy trước/sau bằng dữ liệu API thật của mock, gồm booking hủy có và chưa có thanh toán. Kiểm ở 360/768/1280 px, chữ thường/200%; chạy `npm run check`, `npm test` và build. Không thêm dependency hoặc test runner.
+>
+> Chỉ sửa giao diện Khách và tài liệu liên quan; không đổi contract/mock hoặc màn người khác. Nếu API thiếu dữ liệu cần thiết thì báo trước.
+>
+> Commit từng phần, AI-LOG cuối; push, mở PR liên kết Issue #51 và **nhờ Hằng review, merge khi đạt**. Chưa tự merge hoặc đóng Issue trước khi bản sửa vào `main`. Báo kết quả tái hiện, SHA và các kiểm tra đã chạy.
