@@ -3943,6 +3943,18 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Rejected:** Nothing.
 - **Checks:** The assistant used Chromium on the production build with a fresh isolated mock. All 40 direct-open, reload, link and Back cases passed, including both payment pages with and without a seeded ID. No human browser check was recorded for this task.
 
+### 2026-12-02 — Hằng — Split the booking heading on the staff Photos tab (audit B4)
+
+- **Commit after review:** Hằng committed `client/src/pages/staff/PhotoWorkPage.jsx` in `e266e6a`. The original Changed description below records the work before that commit; this log is committed separately.
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** See “Fix the assigned PA3 audit finding and prepare route evidence” in `brief.md` (`b235ac1`). Source finding: B4 in `../PA-3/pa3-audit/FIX-PLAN.md` (audit of `beb78d6`); work started from `b235ac1` on `hang/pa3-audit-fixes`, whose base is `main` at `5cb9da9`.
+- **Changed:** `client/src/pages/staff/PhotoWorkPage.jsx`: each shoot-booking card on `/staff/anh` showed `{bookingCode} · {customerName}` in one `<h2>`. The `<h2>` now holds only the booking code, and the customer name from `GET /api/staff/jobs` is a muted `<p className="staff-small">` line below it, grouped in a `<div>` so the *Mở ảnh booking →* link keeps its place in `.staff-row`. No CSS, wording, data, upload logic, contract or mock change. Commit id: to be added when Hằng commits the client change. Outside the repository the assistant also wrote `../PA-3/pa3-audit/HANG-HANDOFF.md` (route and source evidence for Vy's A1/A3); it is not part of this repository.
+- **Rejected:** Nothing proposed was rejected. The assistant did not use another separator or a new CSS rule; the existing `staff-small` class already gives the two-line pattern from `AGENTS.md` §5.
+- **Went wrong → caught by → told it:** Nothing in the change. The first browser script read the N3 heading before the job had loaded; the assistant re-ran it waiting for the booking code.
+- **Checks (assistant):** `npm run check` passed (exit 0) and `git diff --check` was clean. Production build into a scratch folder (not `client/dist/`), `vite preview --port 4191 --strictPort`, fresh copy of `mock/` on port 3001, headless Chromium. Signed in as Tuấn through `/dang-nhap?next=%2Fstaff%2Fanh`; at 360, 768 and 1280 px `/staff/anh` has one `<h1>` *Ảnh*, `<h2>` *GS-1020* with *Nguyễn Thùy Linh* below and *GS-1022* with *An* below, matching `GET /api/staff/jobs`; no `·` in `<main>`, no horizontal scroll, the sub-line is 14 px, each *Mở ảnh booking →* link is 44 px tall. At 360 and 1280 px both links open their own N3 job (`/staff/anh-xem-truoc/job-GS-1020-shoot`, `…/job-GS-1022-shoot`). 200 % text was not re-checked because no CSS changed. `npm test` and contract-check were not run: presentation-only change, as the brief allows.
+- **Not checked yet:** Hằng's own look at the screen and review of the diff; CI; merge before Vy's final build of `client/dist/` (A2) and packaging (A4).
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
