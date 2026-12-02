@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-02",
+  "base": "fc5d54c37bc335636a424792710e1106afb017ff",
+  "screenCommit": "89044e9",
+  "tool": "OpenAI Codex (GPT-6)",
+  "before": {
+    "passed": 23,
+    "total": 34,
+    "failed": [
+      {
+        "name": "unpaid /lich-chup 1280/16 no future remaining-payment instruction",
+        "ok": false,
+        "detail": ["1.800.000đ", "540.000đChưa thanh toán", "1.260.000đTrả sau khi chọn ảnh"]
+      },
+      {
+        "name": "unpaid /lich-chup 1280/16 remaining badge preserves actual paid state",
+        "ok": false,
+        "detail": "1.260.000đTrả sau khi chọn ảnh"
+      },
+      {
+        "name": "unpaid /lich-chup/GS-1024 1280/16 no selection or receipt links",
+        "ok": false,
+        "detail": [
+          {
+            "href": "/lich-chup",
+            "text": "← Lịch chụp của tôi"
+          },
+          {
+            "href": "/chat?conversationId=conv-linh-1024",
+            "text": "Xem lại tư vấn hoặc nhắn studio →"
+          },
+          {
+            "href": "/chon-anh/GS-1024",
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "href": "/nhan-anh/GS-1024",
+            "text": "Xem tiến độ nhận ảnh"
+          }
+        ]
+      },
+      {
+        "name": "unpaid /lich-chup/GS-1024 1280/16 no future remaining-payment instruction",
+        "ok": false,
+        "detail": ["1.800.000đ", "540.000đChưa thanh toán", "1.260.000đTrả sau khi chọn ảnh"]
+      },
+      {
+        "name": "unpaid /lich-chup/GS-1024 1280/16 remaining badge preserves actual paid state",
+        "ok": false,
+        "detail": "1.260.000đTrả sau khi chọn ảnh"
+      },
+      {
+        "name": "paid-deposit /lich-chup 1280/16 no future remaining-payment instruction",
+        "ok": false,
+        "detail": ["1.800.000đ", "540.000đĐã thanh toán", "1.260.000đTrả sau khi chọn ảnh"]
+      },
+      {
+        "name": "paid-deposit /lich-chup 1280/16 remaining badge preserves actual paid state",
+        "ok": false,
+        "detail": "1.260.000đTrả sau khi chọn ảnh"
+      },
+      {
+        "name": "paid-deposit /lich-chup/GS-1024 1280/16 no selection or receipt links",
+        "ok": false,
+        "detail": [
+          {
+            "href": "/lich-chup",
+            "text": "← Lịch chụp của tôi"
+          },
+          {
+            "href": "/chat?conversationId=conv-linh-1024",
+            "text": "Xem lại tư vấn hoặc nhắn studio →"
+          },
+          {
+            "href": "/chon-anh/GS-1024",
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "href": "/nhan-anh/GS-1024",
+            "text": "Xem tiến độ nhận ảnh"
+          },
+          {
+            "href": "/thanh-toan-thu/pay-1",
+            "text": "Mở khoản thanh toán →"
+          },
+          {
+            "href": "/ket-qua-thanh-toan/pay-2",
+            "text": "Xem kết quả →"
+          }
+        ]
+      },
+      {
+        "name": "paid-deposit /lich-chup/GS-1024 1280/16 no gateway links or pay controls",
+        "ok": false,
+        "detail": [
+          {
+            "href": "/lich-chup",
+            "text": "← Lịch chụp của tôi"
+          },
+          {
+            "href": "/chat?conversationId=conv-linh-1024",
+            "text": "Xem lại tư vấn hoặc nhắn studio →"
+          },
+          {
+            "href": "/chon-anh/GS-1024",
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "href": "/nhan-anh/GS-1024",
+            "text": "Xem tiến độ nhận ảnh"
+          },
+          {
+            "href": "/thanh-toan-thu/pay-1",
+            "text": "Mở khoản thanh toán →"
+          },
+          {
+            "href": "/ket-qua-thanh-toan/pay-2",
+            "text": "Xem kết quả →"
+          }
+        ]
+      },
+      {
+        "name": "paid-deposit /lich-chup/GS-1024 1280/16 no future remaining-payment instruction",
+        "ok": false,
+        "detail": ["1.800.000đ", "540.000đĐã thanh toán", "1.260.000đTrả sau khi chọn ảnh"]
+      },
+      {
+        "name": "paid-deposit /lich-chup/GS-1024 1280/16 remaining badge preserves actual paid state",
+        "ok": false,
+        "detail": "1.260.000đTrả sau khi chọn ảnh"
+      }
+    ]
+  },
+  "sameRegressionAfter": {
+    "passed": 34,
+    "total": 34
+  },
+  "expandedBrowser": {
+    "passed": 518,
+    "total": 518,
+    "failed": []
+  },
+  "renderedHtml": {
+    "snapshots": 12,
+    "validatorVersion": "26.11.28 (a0cdb41)",
+    "messages": []
+  },
+  "serverTests": {
+    "passed": 201,
+    "total": 201
+  },
+  "limitations": [
+    "Browser/CDP scripts and raw screenshots are temporary local evidence, not part of CI.",
+    "Human acceptance and peer review are not claimed.",
+    "No new local contract run: docs/api and mock are unchanged. Final CI runs the existing contract gate."
+  ]
+}
