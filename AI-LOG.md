@@ -3969,6 +3969,14 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Rejected:** Nothing.
 - **Checks:** The assistant ran Nu Html Checker 26.11.26 locally on the live DOM of `/admin/hoi-thoai`, `/admin/booking`, `/admin/booking/GS-1022`, `/he-thong/tai-khoan`, `/he-thong/cai-dat` and `/staff/cong-viec/job-GS-1020-edit`: closed, with the header menu open, and with a select open. Each returned 0 errors and 0 warnings. On `/admin/booking` it checked with the keyboard that ArrowDown opens the list, and Enter picks an option and keeps focus on the button. `npm run check` and `npm test` (209/209) passed. After Yến approved the download, the assistant reran the same pages and states with the newest release, Nu Html Checker 26.11.28 (a0cdb41): 0 messages for every document. The online checker returned a bot challenge and was not used. No human browser check yet.
 
+### 2026-12-02 — Yến — Resolve the PR #61 conflicts with main and move its review to Hằng
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md *Resolve the PR #61 conflicts with main and move its review to Hằng* (`ec35f8a`).
+- **Changed:** Merged `main@e5e894f` (with PR #60) into `yen/pa3-aria-w3c` as `934003f`. Conflicts were only in `brief.md` and `AI-LOG.md`, where both sides had added entries at the same place. Resolved by keeping both sides, main's *Add the missing authentication SVG gradient offsets* entry first, then this branch's entries. Changed the PR #61 review request from Vy to Hằng (`TrucHang676`).
+- **Rejected:** Nothing.
+- **Checks:** For both files, every non-blank line of each parent is in the merged file. `npm run check` passed and `npm test` passed (209/209) on the merge.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
