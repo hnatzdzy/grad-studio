@@ -4540,3 +4540,8 @@ tool: OpenAI Codex (GPT-6)
 
 Rà các entry PA#3 nằm dưới heading PA#4/PA#5, chuyển nguyên văn về đúng mục bằng một commit mới. Giữ ngày, SHA và kết quả kiểm gốc.
 kiểm tra và thực hiện này giúp mình
+
+### 2026-12-02 · Vy · Publish the combined PA#3 fixes for Hằng's review
+tool: OpenAI Codex (GPT-6)
+
+oke làm giúp mình nhé, mở pull request r chờ Hằng merge
