@@ -1,0 +1,37 @@
+{
+  "source": "c60bc55",
+  "scenario": {
+    "name": "Guest booking request keeps its return path after in-app logout",
+    "ok": false,
+    "error": "After sign-out and package link, expected next=/yeu-cau?packageId=pkg-tot-nghiep-premium, got /dang-nhap",
+    "actual": "/dang-nhap",
+    "visible": "Đăng nhập\nBạn đã đăng xuất.\nE-mail\nMật khẩu\nHiện\nĐăng nhập\n\nChưa có tài khoản? Đăng ký",
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "bearer": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/bookings",
+        "bearer": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogue",
+        "bearer": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogue",
+        "bearer": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+        "bearer": false
+      }
+    ]
+  }
+}

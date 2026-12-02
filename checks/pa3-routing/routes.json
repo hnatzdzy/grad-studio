@@ -1,0 +1,3519 @@
+{
+  "source": "d938033",
+  "method": "Chromium against client/dist with an isolated normal mock. After opening a URL directly and reloading, a rendered app link was activated and Chromium history.back() was used. External requests were blocked. Bearer values intentionally do not appear in this report.",
+  "documentedPatterns": [
+    "/dang-nhap",
+    "/dang-ky",
+    "/",
+    "/goi",
+    "/goi/:packageId",
+    "/chat",
+    "/yeu-cau",
+    "/lich-chup",
+    "/lich-chup/:code",
+    "/thanh-toan-thu/:id?",
+    "/ket-qua-thanh-toan/:id?",
+    "/thong-bao",
+    "/chon-anh/:code",
+    "/nhan-anh/:code",
+    "/quan-tri",
+    "/admin/hoi-thoai",
+    "/admin/booking",
+    "/admin/booking/:code",
+    "/staff/viec-cua-toi",
+    "/staff/anh",
+    "/staff/cong-viec/:jobId",
+    "/staff/anh-xem-truoc/:jobId",
+    "/he-thong",
+    "/he-thong/tai-khoan",
+    "/he-thong/cai-dat"
+  ],
+  "bearer": {
+    "checked": 434,
+    "missing": []
+  },
+  "applicationExceptions": 0,
+  "routes": [
+    {
+      "who": "guest",
+      "path": "/dang-nhap",
+      "wanted": "/dang-nhap",
+      "expectedData": "Đăng nhập",
+      "direct": {
+        "url": "/dang-nhap",
+        "heading": "Đăng nhập",
+        "data": "Đăng nhập"
+      },
+      "reload": {
+        "url": "/dang-nhap",
+        "heading": "Đăng nhập",
+        "data": "Đăng nhập"
+      },
+      "link": {
+        "destination": "/dang-ky",
+        "label": "Đăng ký",
+        "href": "/dang-ky",
+        "url": "/dang-ky",
+        "heading": "Tạo tài khoản",
+        "data": "Tạo tài khoản",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/dang-nhap",
+        "heading": "Đăng nhập",
+        "data": "Đăng nhập"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/dang-ky",
+      "wanted": "/dang-ky",
+      "expectedData": "Tạo tài khoản",
+      "direct": {
+        "url": "/dang-ky",
+        "heading": "Tạo tài khoản",
+        "data": "Tạo tài khoản"
+      },
+      "reload": {
+        "url": "/dang-ky",
+        "heading": "Tạo tài khoản",
+        "data": "Tạo tài khoản"
+      },
+      "link": {
+        "destination": "/dang-nhap",
+        "label": "Đăng nhập",
+        "href": "/dang-nhap",
+        "url": "/dang-nhap",
+        "heading": "Đăng nhập",
+        "data": "Đăng nhập",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/dang-ky",
+        "heading": "Tạo tài khoản",
+        "data": "Tạo tài khoản"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/",
+      "wanted": "/",
+      "expectedData": "Kỷ yếu lớp",
+      "direct": {
+        "url": "/",
+        "heading": "Lưu lại ngày ra trường theo cách của bạn",
+        "data": "Kỷ yếu lớp"
+      },
+      "reload": {
+        "url": "/",
+        "heading": "Lưu lại ngày ra trường theo cách của bạn",
+        "data": "Kỷ yếu lớp"
+      },
+      "link": {
+        "destination": "/goi",
+        "label": "Gói chụp",
+        "href": "/goi",
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/",
+        "heading": "Lưu lại ngày ra trường theo cách của bạn",
+        "data": "Kỷ yếu lớp"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/goi",
+      "wanted": "/goi",
+      "expectedData": "Gói Tốt nghiệp Premium",
+      "direct": {
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "reload": {
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "link": {
+        "destination": "/goi/pkg-tot-nghiep-premium",
+        "label": "Xem chi tiết",
+        "href": "/goi/pkg-tot-nghiep-premium",
+        "url": "/goi/pkg-tot-nghiep-premium",
+        "heading": "Gói Tốt nghiệp Premium",
+        "data": "Gói Tốt nghiệp Premium",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/goi/pkg-tot-nghiep-premium",
+      "wanted": "/goi/pkg-tot-nghiep-premium",
+      "expectedData": "Gói Tốt nghiệp Premium",
+      "direct": {
+        "url": "/goi/pkg-tot-nghiep-premium",
+        "heading": "Gói Tốt nghiệp Premium",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "reload": {
+        "url": "/goi/pkg-tot-nghiep-premium",
+        "heading": "Gói Tốt nghiệp Premium",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "link": {
+        "destination": "/goi",
+        "label": "Gói chụp",
+        "href": "/goi",
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/goi/pkg-tot-nghiep-premium",
+        "heading": "Gói Tốt nghiệp Premium",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/goi/pkg-ky-yeu",
+      "wanted": "/goi/pkg-ky-yeu",
+      "expectedData": "Gói Kỷ yếu lớp",
+      "direct": {
+        "url": "/goi/pkg-ky-yeu",
+        "heading": "Gói Kỷ yếu lớp",
+        "data": "Gói Kỷ yếu lớp"
+      },
+      "reload": {
+        "url": "/goi/pkg-ky-yeu",
+        "heading": "Gói Kỷ yếu lớp",
+        "data": "Gói Kỷ yếu lớp"
+      },
+      "link": {
+        "destination": "/goi",
+        "label": "Gói chụp",
+        "href": "/goi",
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/goi/pkg-ky-yeu",
+        "heading": "Gói Kỷ yếu lớp",
+        "data": "Gói Kỷ yếu lớp"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/goi/pkg-chan-dung-cv",
+      "wanted": "/goi/pkg-chan-dung-cv",
+      "expectedData": "Gói Chân dung CV",
+      "direct": {
+        "url": "/goi/pkg-chan-dung-cv",
+        "heading": "Gói Chân dung CV",
+        "data": "Gói Chân dung CV"
+      },
+      "reload": {
+        "url": "/goi/pkg-chan-dung-cv",
+        "heading": "Gói Chân dung CV",
+        "data": "Gói Chân dung CV"
+      },
+      "link": {
+        "destination": "/goi",
+        "label": "Gói chụp",
+        "href": "/goi",
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/goi/pkg-chan-dung-cv",
+        "heading": "Gói Chân dung CV",
+        "data": "Gói Chân dung CV"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/goi/pkg-does-not-exist",
+      "wanted": "/goi/pkg-does-not-exist",
+      "expectedData": "Không tìm thấy gói",
+      "direct": {
+        "url": "/goi/pkg-does-not-exist",
+        "heading": "Không tìm thấy gói",
+        "data": "Không tìm thấy gói"
+      },
+      "reload": {
+        "url": "/goi/pkg-does-not-exist",
+        "heading": "Không tìm thấy gói",
+        "data": "Không tìm thấy gói"
+      },
+      "link": {
+        "destination": "/goi",
+        "label": "Gói chụp",
+        "href": "/goi",
+        "url": "/goi",
+        "heading": "Gói chụp",
+        "data": "Gói Tốt nghiệp Premium",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/goi/pkg-does-not-exist",
+        "heading": "Không tìm thấy gói",
+        "data": "Không tìm thấy gói"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "guest",
+      "path": "/routing-audit-unknown",
+      "wanted": "/routing-audit-unknown",
+      "expectedData": "Không tìm thấy trang",
+      "direct": {
+        "url": "/routing-audit-unknown",
+        "heading": "Không tìm thấy trang",
+        "data": "Không tìm thấy trang"
+      },
+      "reload": {
+        "url": "/routing-audit-unknown",
+        "heading": "Không tìm thấy trang",
+        "data": "Không tìm thấy trang"
+      },
+      "link": {
+        "destination": "/",
+        "label": "Grad\nStudio",
+        "href": "/",
+        "url": "/",
+        "heading": "Lưu lại ngày ra trường theo cách của bạn",
+        "data": "Kỷ yếu lớp",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/routing-audit-unknown",
+        "heading": "Không tìm thấy trang",
+        "data": "Không tìm thấy trang"
+      },
+      "ok": true,
+      "authenticatedRequests": []
+    },
+    {
+      "who": "linh",
+      "path": "/chat",
+      "wanted": "/chat",
+      "expectedData": "Trò chuyện",
+      "direct": {
+        "url": "/chat",
+        "heading": "Tin nhắn với studio",
+        "data": "trò chuyện"
+      },
+      "reload": {
+        "url": "/chat",
+        "heading": "Tin nhắn với studio",
+        "data": "trò chuyện"
+      },
+      "link": {
+        "destination": "/chat?conversationId=conv-linh-pending",
+        "label": "Gói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn",
+        "href": "/chat?conversationId=conv-linh-pending",
+        "url": "/chat?conversationId=conv-linh-pending",
+        "heading": "Tin nhắn với studio",
+        "data": "Em muốn chụp tốt nghiệp",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/chat",
+        "heading": "Tin nhắn với studio",
+        "data": "trò chuyện"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations/conv-linh-pending",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/chat?conversationId=",
+      "wanted": "/chat?conversationId=",
+      "expectedData": "Trò chuyện",
+      "direct": {
+        "url": "/chat?conversationId=",
+        "heading": "Tin nhắn với studio",
+        "data": "trò chuyện"
+      },
+      "reload": {
+        "url": "/chat?conversationId=",
+        "heading": "Tin nhắn với studio",
+        "data": "trò chuyện"
+      },
+      "link": {
+        "destination": "/chat?conversationId=conv-linh-pending",
+        "label": "Gói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn",
+        "href": "/chat?conversationId=conv-linh-pending",
+        "url": "/chat?conversationId=conv-linh-pending",
+        "heading": "Tin nhắn với studio",
+        "data": "Em muốn chụp tốt nghiệp",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/chat?conversationId=",
+        "heading": "Tin nhắn với studio",
+        "data": "trò chuyện"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations/conv-linh-pending",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/chat?conversationId=conv-linh-pending",
+      "wanted": "/chat?conversationId=conv-linh-pending",
+      "expectedData": "Em muốn chụp tốt nghiệp",
+      "direct": {
+        "url": "/chat?conversationId=conv-linh-pending",
+        "heading": "Tin nhắn với studio",
+        "data": "Em muốn chụp tốt nghiệp"
+      },
+      "reload": {
+        "url": "/chat?conversationId=conv-linh-pending",
+        "heading": "Tin nhắn với studio",
+        "data": "Em muốn chụp tốt nghiệp"
+      },
+      "link": {
+        "destination": "/lich-chup",
+        "label": "Lịch chụp của tôi",
+        "href": "/lich-chup",
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/chat?conversationId=conv-linh-pending",
+        "heading": "Tin nhắn với studio",
+        "data": "Em muốn chụp tốt nghiệp"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/yeu-cau",
+      "wanted": "/yeu-cau",
+      "expectedData": "Gửi yêu cầu đặt lịch",
+      "direct": {
+        "url": "/yeu-cau",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gửi yêu cầu đặt lịch"
+      },
+      "reload": {
+        "url": "/yeu-cau",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gửi yêu cầu đặt lịch"
+      },
+      "link": {
+        "destination": "/chat",
+        "label": "Tin nhắn",
+        "href": "/chat",
+        "url": "/chat",
+        "heading": "Tin nhắn với studio",
+        "data": "trò chuyện",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/yeu-cau",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gửi yêu cầu đặt lịch"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+      "wanted": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+      "expectedData": "Gói Tốt nghiệp Premium",
+      "direct": {
+        "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "reload": {
+        "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "link": {
+        "destination": "/goi/pkg-tot-nghiep-premium",
+        "label": "←\nVề trang gói",
+        "href": "/goi/pkg-tot-nghiep-premium",
+        "url": "/goi/pkg-tot-nghiep-premium",
+        "heading": "Gói Tốt nghiệp Premium",
+        "data": "Gói Tốt nghiệp Premium",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending",
+      "wanted": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending",
+      "expectedData": "Gói Tốt nghiệp Premium",
+      "direct": {
+        "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "reload": {
+        "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "link": {
+        "destination": "/chat?conversationId=conv-linh-pending",
+        "label": "←\nVề cuộc trò chuyện",
+        "href": "/chat?conversationId=conv-linh-pending",
+        "url": "/chat?conversationId=conv-linh-pending",
+        "heading": "Tin nhắn với studio",
+        "data": "Em muốn chụp tốt nghiệp",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending",
+        "heading": "Gửi yêu cầu đặt lịch",
+        "data": "Gói Tốt nghiệp Premium"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/lich-chup",
+      "wanted": "/lich-chup",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/lich-chup/GS-1020",
+        "label": "Xem chi tiết booking",
+        "href": "/lich-chup/GS-1020",
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/khach-hang",
+      "wanted": "/lich-chup",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/lich-chup/GS-1020",
+        "label": "Xem chi tiết booking",
+        "href": "/lich-chup/GS-1020",
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/lich-chup/GS-1020",
+      "wanted": "/lich-chup/GS-1020",
+      "expectedData": "Chân dung CV",
+      "direct": {
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV"
+      },
+      "reload": {
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV"
+      },
+      "link": {
+        "destination": "/chon-anh/GS-1020",
+        "label": "Chọn ảnh cần chỉnh",
+        "href": "/chon-anh/GS-1020",
+        "url": "/chon-anh/GS-1020",
+        "heading": "Chọn ảnh cần chỉnh",
+        "data": "Chọn ảnh cần chỉnh",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/thanh-toan-thu",
+      "wanted": "/thanh-toan-thu",
+      "expectedData": "khoản thanh toán",
+      "direct": {
+        "url": "/thanh-toan-thu",
+        "heading": "Thanh toán thử",
+        "data": "khoản thanh toán"
+      },
+      "reload": {
+        "url": "/thanh-toan-thu",
+        "heading": "Thanh toán thử",
+        "data": "khoản thanh toán"
+      },
+      "link": {
+        "destination": "/lich-chup",
+        "label": "Lịch chụp của tôi",
+        "href": "/lich-chup",
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/thanh-toan-thu",
+        "heading": "Thanh toán thử",
+        "data": "khoản thanh toán"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/thanh-toan-thu/pay-9005",
+      "wanted": "/thanh-toan-thu/pay-9005",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/thanh-toan-thu/pay-9005",
+        "heading": "Thanh toán thử",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/thanh-toan-thu/pay-9005",
+        "heading": "Thanh toán thử",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/ket-qua-thanh-toan/pay-9005",
+        "label": "Xem kết quả thanh toán",
+        "href": "/ket-qua-thanh-toan/pay-9005",
+        "url": "/ket-qua-thanh-toan/pay-9005",
+        "heading": "Kết quả thanh toán",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/thanh-toan-thu/pay-9005",
+        "heading": "Thanh toán thử",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/ket-qua-thanh-toan",
+      "wanted": "/ket-qua-thanh-toan",
+      "expectedData": "khoản thanh toán",
+      "direct": {
+        "url": "/ket-qua-thanh-toan",
+        "heading": "Kết quả thanh toán",
+        "data": "khoản thanh toán"
+      },
+      "reload": {
+        "url": "/ket-qua-thanh-toan",
+        "heading": "Kết quả thanh toán",
+        "data": "khoản thanh toán"
+      },
+      "link": {
+        "destination": "/lich-chup",
+        "label": "Lịch chụp của tôi",
+        "href": "/lich-chup",
+        "url": "/lich-chup",
+        "heading": "Lịch chụp của tôi",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/ket-qua-thanh-toan",
+        "heading": "Kết quả thanh toán",
+        "data": "khoản thanh toán"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/ket-qua-thanh-toan/pay-9005",
+      "wanted": "/ket-qua-thanh-toan/pay-9005",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/ket-qua-thanh-toan/pay-9005",
+        "heading": "Kết quả thanh toán",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/ket-qua-thanh-toan/pay-9005",
+        "heading": "Kết quả thanh toán",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/lich-chup/GS-1020",
+        "label": "GS-1020",
+        "href": "/lich-chup/GS-1020",
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/ket-qua-thanh-toan/pay-9005",
+        "heading": "Kết quả thanh toán",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/thong-bao",
+      "wanted": "/thong-bao",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/thong-bao",
+        "heading": "Thông báo",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/thong-bao",
+        "heading": "Thông báo",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/lich-chup/GS-1020",
+        "label": "Xem booking GS-1020 →",
+        "href": "/lich-chup/GS-1020",
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/thong-bao",
+        "heading": "Thông báo",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/chon-anh/GS-1020",
+      "wanted": "/chon-anh/GS-1020",
+      "expectedData": "Chọn ảnh cần chỉnh",
+      "direct": {
+        "url": "/chon-anh/GS-1020",
+        "heading": "Chọn ảnh cần chỉnh",
+        "data": "Chọn ảnh cần chỉnh"
+      },
+      "reload": {
+        "url": "/chon-anh/GS-1020",
+        "heading": "Chọn ảnh cần chỉnh",
+        "data": "Chọn ảnh cần chỉnh"
+      },
+      "link": {
+        "destination": "/lich-chup/GS-1020",
+        "label": "← Xem chi tiết booking",
+        "href": "/lich-chup/GS-1020",
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/chon-anh/GS-1020",
+        "heading": "Chọn ảnh cần chỉnh",
+        "data": "Chọn ảnh cần chỉnh"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "linh",
+      "path": "/nhan-anh/GS-1020",
+      "wanted": "/nhan-anh/GS-1020",
+      "expectedData": "Nhận ảnh",
+      "direct": {
+        "url": "/nhan-anh/GS-1020",
+        "heading": "Nhận ảnh",
+        "data": "Nhận ảnh"
+      },
+      "reload": {
+        "url": "/nhan-anh/GS-1020",
+        "heading": "Nhận ảnh",
+        "data": "Nhận ảnh"
+      },
+      "link": {
+        "destination": "/lich-chup/GS-1020",
+        "label": "← Xem chi tiết booking",
+        "href": "/lich-chup/GS-1020",
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/nhan-anh/GS-1020",
+        "heading": "Nhận ảnh",
+        "data": "Nhận ảnh"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "thao",
+      "path": "/quan-tri",
+      "wanted": "/admin/hoi-thoai",
+      "expectedData": "Khách đang chờ",
+      "direct": {
+        "url": "/admin/hoi-thoai",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Khách đang chờ"
+      },
+      "reload": {
+        "url": "/admin/hoi-thoai",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Khách đang chờ"
+      },
+      "link": {
+        "destination": "/admin/booking",
+        "label": "Booking",
+        "href": "/admin/booking",
+        "url": "/admin/booking",
+        "heading": "Booking",
+        "data": "GS-1022",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/admin/hoi-thoai",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Khách đang chờ"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "thao",
+      "path": "/admin/hoi-thoai",
+      "wanted": "/admin/hoi-thoai",
+      "expectedData": "Khách đang chờ",
+      "direct": {
+        "url": "/admin/hoi-thoai",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Khách đang chờ"
+      },
+      "reload": {
+        "url": "/admin/hoi-thoai",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Khách đang chờ"
+      },
+      "link": {
+        "destination": "/admin/booking",
+        "label": "Booking",
+        "href": "/admin/booking",
+        "url": "/admin/booking",
+        "heading": "Booking",
+        "data": "GS-1022",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/admin/hoi-thoai",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Khách đang chờ"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "thao",
+      "path": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "wanted": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "expectedData": "Mã hội thoại: conv-linh-pending",
+      "direct": {
+        "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Mã hội thoại: conv-linh-pending"
+      },
+      "reload": {
+        "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Mã hội thoại: conv-linh-pending"
+      },
+      "link": {
+        "destination": "/admin/booking",
+        "label": "Booking",
+        "href": "/admin/booking",
+        "url": "/admin/booking",
+        "heading": "Booking",
+        "data": "GS-1022",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Mã hội thoại: conv-linh-pending"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "thao",
+      "path": "/admin/booking",
+      "wanted": "/admin/booking",
+      "expectedData": "GS-1022",
+      "direct": {
+        "url": "/admin/booking",
+        "heading": "Booking",
+        "data": "GS-1022"
+      },
+      "reload": {
+        "url": "/admin/booking",
+        "heading": "Booking",
+        "data": "GS-1022"
+      },
+      "link": {
+        "destination": "/admin/booking/GS-1022",
+        "label": "14:00\nGS-1022\nAn\nTốt nghiệp cá nhân\nGói Tốt nghiệp Premium\nTrang điểm 13:00–14:00\nChụp ảnh 14:00–16:00\nTrang điểm: Mai\nChụp ảnh: Tuấn\nPhòng B\nCọc 540.000 ₫\nĐã thanh toán\nCòn lại 1.260.000 ₫\nĐã thanh toán\nĐã đặt lịch\nĐã chỉnh 30/30",
+        "href": "/admin/booking/GS-1022",
+        "url": "/admin/booking/GS-1022",
+        "heading": "Chụp ảnh tốt nghiệp của An",
+        "data": "GS-1022",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/admin/booking",
+        "heading": "Booking",
+        "data": "GS-1022"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings/GS-1022",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "thao",
+      "path": "/admin/booking/GS-1022",
+      "wanted": "/admin/booking/GS-1022",
+      "expectedData": "GS-1022",
+      "direct": {
+        "url": "/admin/booking/GS-1022",
+        "heading": "Chụp ảnh tốt nghiệp của An",
+        "data": "GS-1022"
+      },
+      "reload": {
+        "url": "/admin/booking/GS-1022",
+        "heading": "Chụp ảnh tốt nghiệp của An",
+        "data": "GS-1022"
+      },
+      "link": {
+        "destination": "/admin/booking",
+        "label": "Booking",
+        "href": "/admin/booking",
+        "url": "/admin/booking",
+        "heading": "Booking",
+        "data": "GS-1022",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/admin/booking/GS-1022",
+        "heading": "Chụp ảnh tốt nghiệp của An",
+        "data": "GS-1022"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings/GS-1022",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings/GS-1022",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings/GS-1022",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "tuan",
+      "path": "/staff/viec-cua-toi",
+      "wanted": "/staff/viec-cua-toi",
+      "expectedData": "Việc ảnh",
+      "direct": {
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Tuấn",
+        "data": "việc ảnh"
+      },
+      "reload": {
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Tuấn",
+        "data": "việc ảnh"
+      },
+      "link": {
+        "destination": "/staff/anh",
+        "label": "Ảnh",
+        "href": "/staff/anh",
+        "url": "/staff/anh",
+        "heading": "Ảnh",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Tuấn",
+        "data": "việc ảnh"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "tuan",
+      "path": "/nhan-vien",
+      "wanted": "/staff/viec-cua-toi",
+      "expectedData": "Việc ảnh",
+      "direct": {
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Tuấn",
+        "data": "việc ảnh"
+      },
+      "reload": {
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Tuấn",
+        "data": "việc ảnh"
+      },
+      "link": {
+        "destination": "/staff/anh",
+        "label": "Ảnh",
+        "href": "/staff/anh",
+        "url": "/staff/anh",
+        "heading": "Ảnh",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Tuấn",
+        "data": "việc ảnh"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "tuan",
+      "path": "/staff/anh",
+      "wanted": "/staff/anh",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/staff/anh",
+        "heading": "Ảnh",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/staff/anh",
+        "heading": "Ảnh",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "label": "Mở ảnh booking →",
+        "href": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "heading": "Đăng ảnh xem trước GS-1020",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/staff/anh",
+        "heading": "Ảnh",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-003",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "tuan",
+      "path": "/staff/cong-viec/job-GS-1020-shoot",
+      "wanted": "/staff/cong-viec/job-GS-1020-shoot",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/staff/cong-viec/job-GS-1020-shoot",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/staff/cong-viec/job-GS-1020-shoot",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "label": "Ảnh xem trước →",
+        "href": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "heading": "Đăng ảnh xem trước GS-1020",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/staff/cong-viec/job-GS-1020-shoot",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "tuan",
+      "path": "/staff/cong-viec/job-GS-1020-edit",
+      "wanted": "/staff/cong-viec/job-GS-1020-edit",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/staff/cong-viec/job-GS-1020-edit",
+        "heading": "Chỉnh ảnh GS-1020",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/staff/cong-viec/job-GS-1020-edit",
+        "heading": "Chỉnh ảnh GS-1020",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/staff/viec-cua-toi",
+        "label": "Grad\nStudio",
+        "href": "/staff/viec-cua-toi",
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Tuấn",
+        "data": "việc ảnh",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/staff/cong-viec/job-GS-1020-edit",
+        "heading": "Chỉnh ảnh GS-1020",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-edit",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-edit",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-edit",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "tuan",
+      "path": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "wanted": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "expectedData": "GS-1020",
+      "direct": {
+        "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "heading": "Đăng ảnh xem trước GS-1020",
+        "data": "GS-1020"
+      },
+      "reload": {
+        "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "heading": "Đăng ảnh xem trước GS-1020",
+        "data": "GS-1020"
+      },
+      "link": {
+        "destination": "/staff/cong-viec/job-GS-1020-shoot",
+        "label": "Chi tiết công việc →",
+        "href": "/staff/cong-viec/job-GS-1020-shoot",
+        "url": "/staff/cong-viec/job-GS-1020-shoot",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1020",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+        "heading": "Đăng ảnh xem trước GS-1020",
+        "data": "GS-1020"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "mai",
+      "path": "/staff/cong-viec/job-GS-1022-makeup",
+      "wanted": "/staff/cong-viec/job-GS-1022-makeup",
+      "expectedData": "GS-1022",
+      "direct": {
+        "url": "/staff/cong-viec/job-GS-1022-makeup",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1022"
+      },
+      "reload": {
+        "url": "/staff/cong-viec/job-GS-1022-makeup",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1022"
+      },
+      "link": {
+        "destination": "/staff/viec-cua-toi",
+        "label": "Grad\nStudio",
+        "href": "/staff/viec-cua-toi",
+        "url": "/staff/viec-cua-toi",
+        "heading": "Chào Mai",
+        "data": "việc ảnh",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/staff/cong-viec/job-GS-1022-makeup",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1022"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-makeup",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-makeup",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-makeup",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "superadmin",
+      "path": "/he-thong",
+      "wanted": "/he-thong/tai-khoan",
+      "expectedData": "Tài khoản Admin",
+      "direct": {
+        "url": "/he-thong/tai-khoan",
+        "heading": "Tài khoản Admin",
+        "data": "Tài khoản Admin"
+      },
+      "reload": {
+        "url": "/he-thong/tai-khoan",
+        "heading": "Tài khoản Admin",
+        "data": "Tài khoản Admin"
+      },
+      "link": {
+        "destination": "/he-thong/cai-dat",
+        "label": "Cài đặt",
+        "href": "/he-thong/cai-dat",
+        "url": "/he-thong/cai-dat",
+        "heading": "Cài đặt",
+        "data": "GIỜ MỞ CỬA",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/he-thong/tai-khoan",
+        "heading": "Tài khoản Admin",
+        "data": "Tài khoản Admin"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/settings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "superadmin",
+      "path": "/he-thong/tai-khoan",
+      "wanted": "/he-thong/tai-khoan",
+      "expectedData": "Thảo",
+      "direct": {
+        "url": "/he-thong/tai-khoan",
+        "heading": "Tài khoản Admin",
+        "data": "Thảo"
+      },
+      "reload": {
+        "url": "/he-thong/tai-khoan",
+        "heading": "Tài khoản Admin",
+        "data": "Thảo"
+      },
+      "link": {
+        "destination": "/he-thong/cai-dat",
+        "label": "Cài đặt",
+        "href": "/he-thong/cai-dat",
+        "url": "/he-thong/cai-dat",
+        "heading": "Cài đặt",
+        "data": "GIỜ MỞ CỬA",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/he-thong/tai-khoan",
+        "heading": "Tài khoản Admin",
+        "data": "Thảo"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/settings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "who": "superadmin",
+      "path": "/he-thong/cai-dat",
+      "wanted": "/he-thong/cai-dat",
+      "expectedData": "Giờ mở cửa",
+      "direct": {
+        "url": "/he-thong/cai-dat",
+        "heading": "Cài đặt",
+        "data": "GIỜ MỞ CỬA"
+      },
+      "reload": {
+        "url": "/he-thong/cai-dat",
+        "heading": "Cài đặt",
+        "data": "GIỜ MỞ CỬA"
+      },
+      "link": {
+        "destination": "/he-thong/tai-khoan",
+        "label": "Grad\nStudio",
+        "href": "/he-thong/tai-khoan",
+        "url": "/he-thong/tai-khoan",
+        "heading": "Tài khoản Admin",
+        "data": "Thảo",
+        "sameDocument": true
+      },
+      "back": {
+        "url": "/he-thong/cai-dat",
+        "heading": "Cài đặt",
+        "data": "GIỜ MỞ CỬA"
+      },
+      "ok": true,
+      "authenticatedRequests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/settings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/settings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/settings",
+          "bearer": true
+        }
+      ]
+    }
+  ]
+}
