@@ -3943,6 +3943,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Rejected:** Nothing.
 - **Checks:** The assistant used Chromium on the production build with a fresh isolated mock. All 40 direct-open, reload, link and Back cases passed, including both payment pages with and without a seeded ID. No human browser check was recorded for this task.
 
+### 2026-12-02 — Yến — Review and merge Vy's PR #59 for plan item A1
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md *Review and merge Vy's PR #59 for plan item A1* (`16b6ef1`). The brief was written after the review and merge, not before.
+- **Changed:** Review only, no code or document edited. Read the PR #59 diff at head `fcc4e87` (FRONTEND.md §4 route rows, Vy's brief and AI-LOG entry). Posted [approve review 6152218595](https://github.com/NhatVy177/grad-studio/pull/59) pinned to `fcc4e87`, then merged with a merge commit, `5cb9da9`.
+- **Checks:** Started a fresh mock (`PORT=3459 node mock/server.mjs`) in a detached worktree of the PR head, signed in over HTTP as each role and called the API behind every new example row. All returned 200: `GET /api/catalogue/packages/pkg-tot-nghiep-premium`, `GET /api/bookings/GS-1020`, `GET /api/bookings/GS-1020/gallery` and `GET /api/payments/pay-9005` as linh; `GET /api/admin/bookings/GS-1022` and `GET /api/admin/conversations` as thao; `GET /api/staff/jobs/job-GS-1020-edit` and `GET /api/staff/jobs/job-GS-1020-shoot` as tuan; `GET /api/admin/settings` as superadmin. Confirmed `thanh-toan-thu/:id?` and `ket-qua-thanh-toan/:id?` in `client/src/App.jsx`, so the no-ID rows open a page, and that the duplicate `/admin/hoi-thoai` row is gone. Both `gates` runs on the PR were green.
+- **Rejected:** Nothing.
+- **Not checked:** The pages themselves were not opened in a browser for this review; Vy's entry records the browser run (40 cases). Contract-check was not rerun. PR #60 (B2) was not reviewed.
+
 ### 2026-12-02 — Yến — Point the select's aria-controls at a rendered listbox and recheck header menus
 
 - **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
