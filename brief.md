@@ -4557,3 +4557,9 @@ rồi tiếp tục sửa với lỗi này giúp mình
 tool: OpenAI Codex (GPT-6)
 
 > Sửa bảng Routes cho mọi dòng có path mở được trên mock mới: `/lich-chup/GS-1020`, `/thanh-toan-thu/:id` **after G7** (mở sớm thì hiện thông điệp), `/ket-qua-thanh-toan/:id` after G7, `/staff/cong-viec/job-GS-1020-edit`, `/staff/anh-xem-truoc/job-GS-1020-shoot`; xóa dòng `/admin/hoi-thoai` lặp
+
+### 2026-12-02 · Yến · Fix the remaining W3C reports on the shared select and header menus
+
+tool: Claude Code (Claude Opus 5.5)
+
+> B1: `aria-controls` chỉ đặt khi listbox đã render (`client/src/components/Select.jsx:111`); kiểm Nu trên outerHTML `/admin/hoi-thoai`, `/admin/booking`: hết lỗi aria-controls. B3: chạy checker W3C bản mới cho `details[name]` và `button[role=combobox]`; còn báo thì đổi markup (`StudioHeader.jsx`, `Select.jsx`), 0 lỗi.
