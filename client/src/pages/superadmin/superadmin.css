@@ -109,6 +109,7 @@
 }
 
 .account-table {
+  table-layout: fixed;
   width: 100%;
   border: var(--border);
   border-radius: var(--radius);
@@ -138,9 +139,117 @@
 }
 
 .account-table td {
+  overflow-wrap: anywhere;
   padding: var(--space-3) var(--space-4);
   border-top: var(--border);
   vertical-align: middle;
+}
+
+.identity > div {
+  min-width: 0;
+}
+
+.account-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  margin-block: var(--space-5) var(--space-4);
+}
+
+.account-tools > .field {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.account-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.account-filters button {
+  min-height: var(--tap-size);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: 100vmax;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-filters [aria-pressed='true'] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.account-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 100vmax;
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.account-status.is-locked {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.hours-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.hours-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  cursor: pointer;
+}
+
+.hours-toggle input {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--tap-size) + var(--space-4));
+  height: var(--tap-size);
+  margin: 0;
+  border: var(--border);
+  border-radius: 100vmax;
+  background: var(--sand);
+  cursor: pointer;
+}
+
+.hours-toggle input::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--space-2);
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: 50%;
+  background: var(--surface);
+  transform: translateY(-50%);
+}
+
+.hours-toggle input:checked {
+  background: var(--brand);
+}
+
+.hours-toggle input:checked::before {
+  left: auto;
+  right: var(--space-2);
 }
 
 /* The dialog that creates an Admin. */
