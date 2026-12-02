@@ -26,6 +26,10 @@ Nu Html Checker **26.11.26** (local `vnu.jar`, service on 127.0.0.1). Input: the
 | `/he-thong/cai-dat` (superadmin) | 2 | 0 | 0 / 0 closed and menu open |
 | `/staff/cong-viec/job-GS-1020-edit` (tuan) | 2 | 0 | 0 / 0 closed and menu open |
 
-The newest release on GitHub is 26.11.28 (published 2026-11-28). Vy's run with 26.11.28 in [`../pa3-responsive-html/w3c.json`](../pa3-responsive-html/w3c.json) already covered the open Admin menu, the booking select menu and the A1 schedule tab with zero messages. 26.11.28 was not rerun on this commit. The online checker at validator.w3.org answered with a bot challenge, so it was not used.
+### Rerun with the newest checker
+
+Nu Html Checker **26.11.28 (a0cdb41)**, the newest GitHub release (published 2026-11-28; `vnu.jar` from `validator/validator`, downloaded with Yến's approval). The same six pages, accounts, input and states as the table above: every document returned **0 messages** (no errors, warnings or info). The same version also returned 0 messages for Vy's documents in [`../pa3-responsive-html/w3c.json`](../pa3-responsive-html/w3c.json).
+
+The online checker at validator.w3.org answered with a bot challenge, so it was not used.
 
 No markup change was needed for B3.
