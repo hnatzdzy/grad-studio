@@ -1,0 +1,56 @@
+{
+  "result": false,
+  "samples": [
+    {
+      "width": 360,
+      "rows": [
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch",
+          "height": 103
+        },
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch",
+          "height": 103
+        }
+      ],
+      "clientWidth": 345,
+      "scrollWidth": 345
+    },
+    {
+      "width": 768,
+      "rows": [
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch",
+          "height": 103
+        },
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch",
+          "height": 103
+        }
+      ],
+      "clientWidth": 753,
+      "scrollWidth": 753
+    },
+    {
+      "width": 1280,
+      "rows": [
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch",
+          "height": 103
+        },
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch",
+          "height": 103
+        }
+      ],
+      "clientWidth": 1265,
+      "scrollWidth": 1265
+    }
+  ]
+}

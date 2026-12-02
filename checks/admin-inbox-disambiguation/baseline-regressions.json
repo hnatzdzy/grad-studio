@@ -1,0 +1,38 @@
+{
+  "source": "1742f72",
+  "methodology": "Chromium through app controls on the production build with a fresh isolated mock",
+  "manualNavigation": [],
+  "checks": [
+    {
+      "action": "G10 Thảo cancels a separate booking through its details screen",
+      "route": "/admin/booking/GS-1022",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "booking": "GS-1022",
+        "status": "Đã hủy"
+      }
+    },
+    {
+      "action": "G10 Thảo sees the reschedule clash and saves a valid time",
+      "route": "/admin/booking/GS-1023",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "booking": "GS-1023",
+        "date": "2026-10-25"
+      }
+    },
+    {
+      "action": "G11 Superadmin creates an Admin account and updates reminder settings",
+      "route": "/he-thong/cai-dat",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "createdAccountVisible": true,
+        "reminderLeadHours": 25,
+        "windowStart": "08:00"
+      }
+    }
+  ]
+}
