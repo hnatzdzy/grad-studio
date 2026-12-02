@@ -4559,6 +4559,67 @@ rồi tiếp tục sửa với lỗi này giúp mình
 tool: OpenAI Codex (GPT-6)
 
 > Sửa bảng Routes cho mọi dòng có path mở được trên mock mới: `/lich-chup/GS-1020`, `/thanh-toan-thu/:id` **after G7** (mở sớm thì hiện thông điệp), `/ket-qua-thanh-toan/:id` after G7, `/staff/cong-viec/job-GS-1020-edit`, `/staff/anh-xem-truoc/job-GS-1020-shoot`; xóa dòng `/admin/hoi-thoai` lặp
+
+### 2026-12-02 · Vy · Add the missing authentication SVG gradient offsets
+
+tool: OpenAI Codex (GPT-6)
+
+> Sửa B2 để W3C hết báo lỗi thiếu `offset` trên màn Đăng nhập và Đăng ký.
+>
+> Tạo nhánh `vy/auth-svg-offset` từ `origin/main`. Ghi brief theo mẫu đã chốt và commit trước khi sửa.
+>
+> Trong `client/src/components/auth/AuthScene.jsx`, thêm `offset="0"` cho đúng hai thẻ `<stop>` đầu gradient đang thiếu thuộc tính này. Giữ nguyên màu và bố cục.
+>
+> Chạy `npm run check`, `npm test` và build. Dùng Nu HTML Checker kiểm **HTML đã render** của `/dang-nhap` và `/dang-ky`, xác nhận hai lỗi thiếu `offset` đã hết. Nếu còn lỗi khác thì ghi rõ.
+>
+> Commit bản sửa riêng, ghi AI-LOG cuối và báo SHA cùng kết quả. Chỉ commit local, chưa push.
+
+### 2026-12-02 · Yến · Fix the remaining W3C reports on the shared select and header menus
+
+tool: Claude Code (Claude Opus 5.5)
+
+> B1: `aria-controls` chỉ đặt khi listbox đã render (`client/src/components/Select.jsx:111`); kiểm Nu trên outerHTML `/admin/hoi-thoai`, `/admin/booking`: hết lỗi aria-controls. B3: chạy checker W3C bản mới cho `details[name]` và `button[role=combobox]`; còn báo thì đổi markup (`StudioHeader.jsx`, `Select.jsx`), 0 lỗi.
+
+Follow-up, after the assistant asked whether to download the newest checker (`vnu.jar` 26.11.28, 32.5 MB, from the `validator/validator` GitHub release):
+
+> Có, tải và chạy
+
+### 2026-12-02 · Yến · Review and merge Vy's PR #59 for plan item A1
+
+tool: Claude Code (Claude Opus 5.5)
+
+> Vy có gửi tôi plan này, Vy đã xong A1, check và duyệt PR liên quan, merge nêu thỏa. Sau đó tiến hành tự động hoàn thành tiếp các phần task của tôi giúp tôi
+
+The plan pasted with this request is Vy's PA#3 hand-in plan; its A1 row is quoted in Vy's entry *Document fresh-mock route examples for PA#3* above. This brief was written after the review and merge, not before.
+
+### 2026-12-02 · Yến · Resolve the PR #61 conflicts with main and move its review to Hằng
+
+tool: Claude Code (Claude Opus 5.5)
+
+> Resolve conflict trên #61, chuyển reviewers sang hằng
+
+### 2026-12-02 · Vy · Link A1 availability validation to the start-time field
+
+tool: OpenAI Codex (GPT-6)
+
+> . Forms**8/10**Ở A1, lỗi API của **Giờ bắt đầu** vẫn hiện trong thông báo chung. Rubric yêu cầu lỗi nằm cạnh và được liên kết với đúng ô. [Minh chứng](https://github.com/NhatVy177/grad-studio/blob/beb78d6/checks/pa3-form-validation/README.md#remaining-issue) &#x20;
+> sửa điểm chỗ này giúp mình
+
+### 2026-12-02 · Vy · Fix the A1 start-time API field error
+
+tool: OpenAI Codex (GPT-6)
+
+> **Việc cần làm:** Sửa lỗi API của ô **Giờ bắt đầu** trên màn Hội thoại Admin (A1) để lỗi hiện đúng ô thay vì dồn vào thông báo chung.
+>
+> Đọc `AGENTS.md`, `Planner.jsx`, `docs/api/availability.md` và `checks/pa3-form-validation/README.md`. Kiểm tra nhánh và PR Yến đang làm theo `FIX-PLAN`. Nếu có thay đổi chồng lên `Planner.jsx` hoặc phần xử lý lỗi A1 thì dừng và báo rõ. Nếu hai phần độc lập, báo Yến phạm vi sửa rồi làm tiếp trên `vy/a1-field-errors`, giữ nguyên thay đổi local. Ghi brief bổ sung theo mẫu đã chốt và commit trước khi sửa.
+>
+> - Khi `POST /api/availability/check` trả `400` với lỗi `items[n].start`, hiện nguyên thông báo dưới ô **Giờ bắt đầu**, gắn `aria-invalid` và `aria-describedby`, đưa focus về ô sau khi gửi xong và giữ nguyên ngày giờ đã nhập.
+> - Lỗi API không gắn được với ô nào vẫn hiện trong thông báo chung. Khi sửa giờ hoặc kiểm tra lại thành công, xóa lỗi cũ. Giữ nguyên lý do trùng lịch và giờ gợi ý.
+>
+> Dùng mock riêng để kiểm **trước sửa lỗi hiện chung → sau sửa lỗi hiện đúng ô → bấm Kiểm tra lịch lại và thấy kết quả từ API**. Kiểm ở 360/768/1280 px, chạy `npm run check`, `npm test` và build.
+>
+> Chỉ sửa giao diện A1 và ghi hồ sơ liên quan. Commit bản sửa riêng, AI-LOG cuối, báo SHA và kết quả kiểm. **Chỉ commit local, chưa push hoặc merge.**
+
 ### 2026-12-02 — Hằng — Fix the assigned PA3 audit finding and prepare route evidence
 
 Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record the actual session. Source: `../PA-3/pa3-audit/FIX-PLAN.md`, report audited `beb78d6`; preparation main checkpoint `5cb9da9`.

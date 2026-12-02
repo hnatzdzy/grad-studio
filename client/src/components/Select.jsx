@@ -108,7 +108,7 @@ export default function Select({
         disabled={disabled}
         aria-required={required || undefined}
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={open ? listId : undefined}
         aria-haspopup="listbox"
         aria-activedescendant={open && focused >= 0 ? listId + '-' + focused : undefined}
         onKeyDown={keyDown}
