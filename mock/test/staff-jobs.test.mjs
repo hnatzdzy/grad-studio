@@ -243,7 +243,7 @@ const SUMMARY_KEYS = [
   'status',
   'type',
 ];
-const DETAIL_KEYS = [...SUMMARY_KEYS, 'previews', 'selectedPhotos', 'selection'].sort();
+const DETAIL_KEYS = [...SUMMARY_KEYS, 'previews', 'selectedPhotos', 'selection', 'editing'].sort();
 
 describe('jobs: list and detail', () => {
   test('each staff member sees only their jobs, in the contract order, without contact or payment data', async (t) => {
@@ -300,6 +300,7 @@ describe('jobs: list and detail', () => {
     assert.equal(shoot.previews.canUpload, true);
     assert.equal(shoot.selection, null);
     assert.equal(shoot.selectedPhotos, null);
+    assert.equal(shoot.editing, null);
     const makeup = await api.job('job-GS-1020-makeup', 'u-mai');
     assert.deepEqual(
       [makeup.previews, makeup.selection, makeup.selectedPhotos],

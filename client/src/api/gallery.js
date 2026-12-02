@@ -15,8 +15,12 @@ const bookingPath = (code) => '/api/bookings/' + encodeURIComponent(code);
 export const getGallery = (code, signal) => request(bookingPath(code) + '/gallery', { signal });
 
 // Replaces the saved choice as a whole: { gallery } with the new selection.
-export const saveSelection = (code, photoIds, signal) =>
-  request(bookingPath(code) + '/selection', { method: 'PUT', body: { photoIds }, signal });
+export const saveSelection = (code, photoIds, signal, notes) =>
+  request(bookingPath(code) + '/selection', {
+    method: 'PUT',
+    body: { photoIds, ...(notes === undefined ? {} : { notes }) },
+    signal,
+  });
 
 // Nhận ảnh, no body: { gallery } with bookingStatus Hoàn thành.
 export const receivePhotos = (code, signal) =>
