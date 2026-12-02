@@ -8,3 +8,7 @@ export function login(email, password) {
 export function getCurrentUser() {
   return request('/api/auth/me');
 }
+
+export function register(values, signal) {
+  return request('/api/auth/register', { method: 'POST', body: values, signal });
+}

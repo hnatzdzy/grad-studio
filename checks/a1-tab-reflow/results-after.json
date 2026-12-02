@@ -1,0 +1,1923 @@
+{
+  "stage": "after",
+  "runs": [
+    {
+      "width": 360,
+      "font": 16,
+      "browser": "158.0.8127.88",
+      "initial": {
+        "rootFont": "16px",
+        "md": false,
+        "doc": {
+          "clientWidth": 345,
+          "scrollWidth": 345
+        },
+        "strip": {
+          "display": "flex",
+          "radius": "27px",
+          "overflow": "visible",
+          "x": 16,
+          "y": 153,
+          "w": 313,
+          "h": 54,
+          "scrollWidth": 311,
+          "clientWidth": 311
+        },
+        "tabs": [
+          {
+            "label": "Chat",
+            "x": 21,
+            "y": 158,
+            "w": 98.33,
+            "h": 44,
+            "lines": 1,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "true",
+            "scrollWidth": 98,
+            "clientWidth": 98,
+            "scrollHeight": 44,
+            "clientHeight": 44,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Lịch",
+            "x": 123.33,
+            "y": 158,
+            "w": 98.34,
+            "h": 44,
+            "lines": 1,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 98,
+            "clientWidth": 98,
+            "scrollHeight": 44,
+            "clientHeight": 44,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Booking",
+            "x": 225.67,
+            "y": 158,
+            "w": 98.33,
+            "h": 44,
+            "lines": 1,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 98,
+            "clientWidth": 98,
+            "scrollHeight": 44,
+            "clientHeight": 44,
+            "textInside": true,
+            "insideStrip": true
+          }
+        ],
+        "panels": {
+          "chat": true,
+          "schedule": false,
+          "booking": false
+        }
+      },
+      "accessibility": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "views": {
+        "Lịch": {
+          "doc": {
+            "clientWidth": 345,
+            "scrollWidth": 345
+          },
+          "panels": {
+            "chat": false,
+            "schedule": true,
+            "booking": false
+          },
+          "pressed": ["Lịch"]
+        },
+        "Booking": {
+          "doc": {
+            "clientWidth": 345,
+            "scrollWidth": 345
+          },
+          "panels": {
+            "chat": false,
+            "schedule": false,
+            "booking": true
+          },
+          "pressed": ["Booking"]
+        },
+        "Chat": {
+          "doc": {
+            "clientWidth": 345,
+            "scrollWidth": 345
+          },
+          "panels": {
+            "chat": true,
+            "schedule": false,
+            "booking": false
+          },
+          "pressed": ["Chat"]
+        }
+      },
+      "accessibilityAfterClicks": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "keyboard": {
+        "steps": [
+          {
+            "action": "Tab to the strip",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Enter",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab three times, leaving the strip",
+            "focus": {
+              "inTabs": false,
+              "tag": "BUTTON",
+              "text": "↻",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          }
+        ],
+        "tabsUntilFirst": 6
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 768,
+      "font": 16,
+      "browser": "158.0.8127.88",
+      "initial": {
+        "rootFont": "16px",
+        "md": true,
+        "doc": {
+          "clientWidth": 753,
+          "scrollWidth": 753
+        },
+        "strip": {
+          "display": "none",
+          "radius": "27px",
+          "overflow": "visible",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "tabs": [
+          {
+            "label": "Chat",
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "lines": 0,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "true",
+            "scrollWidth": 0,
+            "clientWidth": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Lịch",
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "lines": 0,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 0,
+            "clientWidth": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Booking",
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "lines": 0,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 0,
+            "clientWidth": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "textInside": true,
+            "insideStrip": true
+          }
+        ],
+        "panels": {
+          "chat": true,
+          "schedule": true,
+          "booking": true
+        }
+      },
+      "accessibility": [
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        },
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        },
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        },
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "font": 16,
+      "browser": "158.0.8127.88",
+      "initial": {
+        "rootFont": "16px",
+        "md": true,
+        "doc": {
+          "clientWidth": 1265,
+          "scrollWidth": 1265
+        },
+        "strip": {
+          "display": "none",
+          "radius": "27px",
+          "overflow": "visible",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "tabs": [
+          {
+            "label": "Chat",
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "lines": 0,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "true",
+            "scrollWidth": 0,
+            "clientWidth": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Lịch",
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "lines": 0,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 0,
+            "clientWidth": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Booking",
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "lines": 0,
+            "font": "16px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 0,
+            "clientWidth": 0,
+            "scrollHeight": 0,
+            "clientHeight": 0,
+            "textInside": true,
+            "insideStrip": true
+          }
+        ],
+        "panels": {
+          "chat": true,
+          "schedule": true,
+          "booking": true
+        }
+      },
+      "accessibility": [
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        },
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        },
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        },
+        {
+          "ignored": true,
+          "role": "none",
+          "name": null,
+          "pressed": null
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 360,
+      "font": 32,
+      "browser": "158.0.8127.88",
+      "initial": {
+        "rootFont": "32px",
+        "md": false,
+        "doc": {
+          "clientWidth": 345,
+          "scrollWidth": 345
+        },
+        "strip": {
+          "display": "flex",
+          "radius": "53px",
+          "overflow": "visible",
+          "x": 32,
+          "y": 515,
+          "w": 281,
+          "h": 202,
+          "scrollWidth": 279,
+          "clientWidth": 279
+        },
+        "tabs": [
+          {
+            "label": "Chat",
+            "x": 41,
+            "y": 524,
+            "w": 127.5,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "true",
+            "scrollWidth": 128,
+            "clientWidth": 128,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Lịch",
+            "x": 176.5,
+            "y": 524,
+            "w": 127.5,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 128,
+            "clientWidth": 128,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Booking",
+            "x": 41,
+            "y": 620,
+            "w": 263,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 263,
+            "clientWidth": 263,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          }
+        ],
+        "panels": {
+          "chat": true,
+          "schedule": false,
+          "booking": false
+        }
+      },
+      "accessibility": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "views": {
+        "Lịch": {
+          "doc": {
+            "clientWidth": 345,
+            "scrollWidth": 345
+          },
+          "panels": {
+            "chat": false,
+            "schedule": true,
+            "booking": false
+          },
+          "pressed": ["Lịch"]
+        },
+        "Booking": {
+          "doc": {
+            "clientWidth": 345,
+            "scrollWidth": 345
+          },
+          "panels": {
+            "chat": false,
+            "schedule": false,
+            "booking": true
+          },
+          "pressed": ["Booking"]
+        },
+        "Chat": {
+          "doc": {
+            "clientWidth": 345,
+            "scrollWidth": 345
+          },
+          "panels": {
+            "chat": true,
+            "schedule": false,
+            "booking": false
+          },
+          "pressed": ["Chat"]
+        }
+      },
+      "accessibilityAfterClicks": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "keyboard": {
+        "steps": [
+          {
+            "action": "Tab to the strip",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Enter",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab three times, leaving the strip",
+            "focus": {
+              "inTabs": false,
+              "tag": "BUTTON",
+              "text": "↻",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          }
+        ],
+        "tabsUntilFirst": 6
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 768,
+      "font": 32,
+      "browser": "158.0.8127.88",
+      "initial": {
+        "rootFont": "32px",
+        "md": false,
+        "doc": {
+          "clientWidth": 753,
+          "scrollWidth": 753
+        },
+        "strip": {
+          "display": "flex",
+          "radius": "53px",
+          "overflow": "visible",
+          "x": 32,
+          "y": 305,
+          "w": 689,
+          "h": 106,
+          "scrollWidth": 687,
+          "clientWidth": 687
+        },
+        "tabs": [
+          {
+            "label": "Chat",
+            "x": 41,
+            "y": 314,
+            "w": 218.33,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "true",
+            "scrollWidth": 218,
+            "clientWidth": 218,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Lịch",
+            "x": 267.33,
+            "y": 314,
+            "w": 218.34,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 218,
+            "clientWidth": 218,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Booking",
+            "x": 493.67,
+            "y": 314,
+            "w": 218.33,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 218,
+            "clientWidth": 218,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          }
+        ],
+        "panels": {
+          "chat": true,
+          "schedule": false,
+          "booking": false
+        }
+      },
+      "accessibility": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "views": {
+        "Lịch": {
+          "doc": {
+            "clientWidth": 753,
+            "scrollWidth": 753
+          },
+          "panels": {
+            "chat": false,
+            "schedule": true,
+            "booking": false
+          },
+          "pressed": ["Lịch"]
+        },
+        "Booking": {
+          "doc": {
+            "clientWidth": 753,
+            "scrollWidth": 753
+          },
+          "panels": {
+            "chat": false,
+            "schedule": false,
+            "booking": true
+          },
+          "pressed": ["Booking"]
+        },
+        "Chat": {
+          "doc": {
+            "clientWidth": 753,
+            "scrollWidth": 753
+          },
+          "panels": {
+            "chat": true,
+            "schedule": false,
+            "booking": false
+          },
+          "pressed": ["Chat"]
+        }
+      },
+      "accessibilityAfterClicks": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "keyboard": {
+        "steps": [
+          {
+            "action": "Tab to the strip",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Enter",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab three times, leaving the strip",
+            "focus": {
+              "inTabs": false,
+              "tag": "BUTTON",
+              "text": "↻",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          }
+        ],
+        "tabsUntilFirst": 6
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "font": 32,
+      "browser": "158.0.8127.88",
+      "initial": {
+        "rootFont": "32px",
+        "md": false,
+        "doc": {
+          "clientWidth": 1265,
+          "scrollWidth": 1265
+        },
+        "strip": {
+          "display": "flex",
+          "radius": "53px",
+          "overflow": "visible",
+          "x": 32,
+          "y": 305,
+          "w": 1201,
+          "h": 106,
+          "scrollWidth": 1199,
+          "clientWidth": 1199
+        },
+        "tabs": [
+          {
+            "label": "Chat",
+            "x": 41,
+            "y": 314,
+            "w": 389,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "true",
+            "scrollWidth": 389,
+            "clientWidth": 389,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Lịch",
+            "x": 438,
+            "y": 314,
+            "w": 389,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 389,
+            "clientWidth": 389,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Booking",
+            "x": 835,
+            "y": 314,
+            "w": 389,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 389,
+            "clientWidth": 389,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          }
+        ],
+        "panels": {
+          "chat": true,
+          "schedule": false,
+          "booking": false
+        }
+      },
+      "accessibility": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "views": {
+        "Lịch": {
+          "doc": {
+            "clientWidth": 1265,
+            "scrollWidth": 1265
+          },
+          "panels": {
+            "chat": false,
+            "schedule": true,
+            "booking": false
+          },
+          "pressed": ["Lịch"]
+        },
+        "Booking": {
+          "doc": {
+            "clientWidth": 1265,
+            "scrollWidth": 1265
+          },
+          "panels": {
+            "chat": false,
+            "schedule": false,
+            "booking": true
+          },
+          "pressed": ["Booking"]
+        },
+        "Chat": {
+          "doc": {
+            "clientWidth": 1265,
+            "scrollWidth": 1265
+          },
+          "panels": {
+            "chat": true,
+            "schedule": false,
+            "booking": false
+          },
+          "pressed": ["Chat"]
+        }
+      },
+      "accessibilityAfterClicks": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "keyboard": {
+        "steps": [
+          {
+            "action": "Tab to the strip",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Enter",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab three times, leaving the strip",
+            "focus": {
+              "inTabs": false,
+              "tag": "BUTTON",
+              "text": "↻",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          }
+        ],
+        "tabsUntilFirst": 6
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 320,
+      "font": 32,
+      "browser": "158.0.8127.88",
+      "initial": {
+        "rootFont": "32px",
+        "md": false,
+        "doc": {
+          "clientWidth": 305,
+          "scrollWidth": 305
+        },
+        "strip": {
+          "display": "flex",
+          "radius": "53px",
+          "overflow": "visible",
+          "x": 32,
+          "y": 611,
+          "w": 241,
+          "h": 298,
+          "scrollWidth": 239,
+          "clientWidth": 239
+        },
+        "tabs": [
+          {
+            "label": "Chat",
+            "x": 41,
+            "y": 620,
+            "w": 223,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "true",
+            "scrollWidth": 223,
+            "clientWidth": 223,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Lịch",
+            "x": 41,
+            "y": 716,
+            "w": 223,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 223,
+            "clientWidth": 223,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          },
+          {
+            "label": "Booking",
+            "x": 41,
+            "y": 812,
+            "w": 223,
+            "h": 88,
+            "lines": 1,
+            "font": "32px",
+            "wrap": "normal",
+            "pressed": "false",
+            "scrollWidth": 223,
+            "clientWidth": 223,
+            "scrollHeight": 88,
+            "clientHeight": 88,
+            "textInside": true,
+            "insideStrip": true
+          }
+        ],
+        "panels": {
+          "chat": true,
+          "schedule": false,
+          "booking": false
+        }
+      },
+      "accessibility": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "views": {
+        "Lịch": {
+          "doc": {
+            "clientWidth": 305,
+            "scrollWidth": 305
+          },
+          "panels": {
+            "chat": false,
+            "schedule": true,
+            "booking": false
+          },
+          "pressed": ["Lịch"]
+        },
+        "Booking": {
+          "doc": {
+            "clientWidth": 305,
+            "scrollWidth": 305
+          },
+          "panels": {
+            "chat": false,
+            "schedule": false,
+            "booking": true
+          },
+          "pressed": ["Booking"]
+        },
+        "Chat": {
+          "doc": {
+            "clientWidth": 305,
+            "scrollWidth": 305
+          },
+          "panels": {
+            "chat": true,
+            "schedule": false,
+            "booking": false
+          },
+          "pressed": ["Chat"]
+        }
+      },
+      "accessibilityAfterClicks": [
+        {
+          "ignored": false,
+          "role": "navigation",
+          "name": "Phần hội thoại",
+          "pressed": null
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Chat",
+          "pressed": "true"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Lịch",
+          "pressed": "false"
+        },
+        {
+          "ignored": false,
+          "role": "button",
+          "name": "Booking",
+          "pressed": "false"
+        }
+      ],
+      "keyboard": {
+        "steps": [
+          {
+            "action": "Tab to the strip",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Enter",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Lịch"],
+            "panels": {
+              "chat": false,
+              "schedule": true,
+              "booking": false
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Booking",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Lịch",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Shift+Tab",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Booking"],
+            "panels": {
+              "chat": false,
+              "schedule": false,
+              "booking": true
+            }
+          },
+          {
+            "action": "Space",
+            "focus": {
+              "inTabs": true,
+              "tag": "BUTTON",
+              "text": "Chat",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          },
+          {
+            "action": "Tab three times, leaving the strip",
+            "focus": {
+              "inTabs": false,
+              "tag": "BUTTON",
+              "text": "↻",
+              "focusVisible": true,
+              "outline": "solid 3px",
+              "onTop": true,
+              "inViewport": true
+            },
+            "pressed": ["Chat"],
+            "panels": {
+              "chat": true,
+              "schedule": false,
+              "booking": false
+            }
+          }
+        ],
+        "tabsUntilFirst": 6
+      },
+      "pageErrors": []
+    }
+  ]
+}

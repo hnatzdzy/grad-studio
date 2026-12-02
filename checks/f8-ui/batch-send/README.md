@@ -1,0 +1,17 @@
+# Multiple local previews and explicit send, 1 December 2026
+
+Vy clarified the desired flow with three Figma screenshots: select several files from the computer, see all local previews, remove unwanted drafts and then confirm sending to the customer. Brief `9af6a3e` precedes the implementation.
+
+The new preview queue retains File objects and temporary object URLs in the current page/session. Selecting and removing drafts sends no upload request. The confirmation dialog starts real sequential uploads through the existing one-file multipart endpoint. Each successful item leaves the queue, and the canonical server list is read again. A failed batch stops, retains unsent/failed rows and reports partial success. Already accepted photos are not resent. An ambiguous network/server outcome marks that file for inspection before explicitly choosing it again. Leaving the page aborts the action and releases local URLs; reloading/leaving loses unsent local drafts. Server-stored photos remain available.
+
+PO-DECISIONS rows 14 and 27 specify the customer's edited-photo allowance from the package; GS-1024 allows selecting 1–30. Rows 9/28 cover changes until the 70% succeeds. No listed PO decision sets a studio-preview count by booking type. Accordingly there is no invented 30-photo upload cap or fixed 80-photo cap. The contract still enforces JPEG/PNG, 2 MiB per file and existing ownership/payment locks. The UI does not claim a new email notification or separate publish operation.
+
+## Verification
+
+`browser.json` records **79/79** assertions against a production build and an independent mock with actual role logins, GS-1024 and a no-makeup CV booking created through HTTP. It verifies multiple local thumbnails, no POST before confirmation, no customer access to local drafts, modal cancellation/focus return, duplicate-click protection, actual customer visibility after successful uploads, invalid/empty/oversize files, removal of only selected drafts, exact 2 MiB acceptance, drop appending, and discarded drafts after leaving. A controlled 400 on the second upload checks partial success, stopping before the third file and avoiding a duplicate of the accepted first file when the remaining valid file is subsequently sent.
+
+The layout/dialog matrix runs at 360/768/1280 with real browser font 16/32 px. It checks viewport bounds, 44 px targets, labels/heading order and Chrome accessibility trees. The assistant inspected normal desktop preview and narrow text-200% dialog images; screenshots are `screenshots/f8-batch-*.png` and `screenshots/f8-confirm-*.png`. The test uses an actual JPEG and a generated valid PNG solely as upload fixtures on the independent mock.
+
+All 153 server tests and the production build pass. The existing bundle-size warning remains. `html-validation.json` records the official standalone Nu check of six rendered batch documents, exit 0 and zero messages. The existing gallery/ownership/server test suite is retained. Contract-check was not rerun locally because endpoints/mock/contracts did not change; final-head CI runs its normal contract gate. The existing strict binary-preview limitation remains documented in earlier evidence.
+
+No full prior 814/92 matrix rerun, human acceptance, graphical Accessibility pane/screen-reader, other-browser, OS picker or real email delivery check is claimed. The user's manual mock remains separate from test setup. Yến reviews PR #43; no merge is authorized by this follow-up.

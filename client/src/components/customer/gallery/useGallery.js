@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getGallery, receivePhotos, saveSelection } from '../../../api/gallery.js';
 import { isDirty, lockReason, previewIndex, sortByPreview } from './galleryModel.js';
+import { notesChanged, notesFor } from './selectionNotes.js';
 
 // The state behind K11 and K12 for one booking in one session (`scope`): the gallery as
 // the server last answered it, the customer's draft next to the saved choice, and the
@@ -26,6 +27,8 @@ const initial = (scope) => ({
   error: null,
   draft: null,
   saved: [],
+  draftNotes: {},
+  savedNotes: {},
   notice: null,
   save: IDLE,
   receive: IDLE,
@@ -37,9 +40,14 @@ function withGallery(prev, gallery, source) {
   const index = previewIndex(gallery);
   const saved = sortByPreview(gallery.selection?.photoIds ?? [], index);
   let draft = saved;
+  const savedNotes = gallery.selection?.notes ?? {};
+  let draftNotes = savedNotes;
   let notice = null;
   let saveState = prev.save;
-  const unsaved = prev.draft !== null && source !== 'save' && isDirty(prev.draft, prev.saved);
+  const unsaved =
+    prev.draft !== null &&
+    source !== 'save' &&
+    (isDirty(prev.draft, prev.saved) || notesChanged(prev.draft, prev.draftNotes, prev.savedNotes));
   if (unsaved) {
     const reason = lockReason(gallery);
     if (reason) {
@@ -50,13 +58,25 @@ function withGallery(prev, gallery, source) {
       // Previews are never deleted; an answer with no previews (mock empty mode) keeps all.
       const kept = index.size > 0 ? prev.draft.filter((id) => index.has(id)) : prev.draft;
       draft = sortByPreview(kept, index);
-      if (isDirty(prev.saved, saved)) {
+      draftNotes = notesFor(draft, prev.draftNotes);
+      if (isDirty(prev.saved, saved) || notesChanged(saved, prev.savedNotes, savedNotes)) {
         notice =
           'Lựa chọn đã lưu vừa thay đổi. Màn hình vẫn giữ các ảnh bạn đang chọn, chưa được lưu.';
       }
     }
   }
-  return { ...prev, status: 'ready', gallery, error: null, draft, saved, notice, save: saveState };
+  return {
+    ...prev,
+    status: 'ready',
+    gallery,
+    error: null,
+    draft,
+    saved,
+    draftNotes,
+    savedNotes,
+    notice,
+    save: saveState,
+  };
 }
 
 export function useGallery(code, scope) {
@@ -134,10 +154,29 @@ export function useGallery(code, scope) {
   // Sends the draft the screen shows now (the one this render passed to the view). The
   // controller in `store.save` is the guard: a second press while it is out sends nothing.
   const shownDraft = state.scope === scope && state.status === 'ready' ? state.draft : null;
+  const shownNotes = state.scope === scope ? state.draftNotes : null;
+  const setNote = useCallback(
+    (id, text) => {
+      const store = live.current;
+      if (!store || store.save) return;
+      update(store, (prev) =>
+        !prev.draft?.includes(id)
+          ? prev
+          : {
+              ...prev,
+              draftNotes: { ...prev.draftNotes, [id]: text },
+              notice: null,
+              save: prev.save.status === 'error' ? IDLE : prev.save,
+            },
+      );
+    },
+    [update],
+  );
   const save = useCallback(() => {
     const store = live.current;
     if (!store || store.save || store.receive || !shownDraft) return;
     const sent = shownDraft;
+    if (sent.some((id) => (shownNotes?.[id] ?? '').length > 500)) return;
     store.get?.abort();
     store.get = null;
     const controller = new AbortController();
@@ -147,7 +186,7 @@ export function useGallery(code, scope) {
       notice: null,
       save: { status: 'saving', error: null, sentIds: sent },
     }));
-    saveSelection(store.code, sent, controller.signal).then(
+    saveSelection(store.code, sent, controller.signal, notesFor(sent, shownNotes ?? {})).then(
       (data) => {
         if (store.save !== controller) return;
         store.save = null;
@@ -161,7 +200,7 @@ export function useGallery(code, scope) {
         if (error?.status === 409) load(store, true);
       },
     );
-  }, [shownDraft, load, update]);
+  }, [shownDraft, shownNotes, load, update]);
 
   const receive = useCallback(() => {
     const store = live.current;
@@ -190,5 +229,5 @@ export function useGallery(code, scope) {
   }, [load, update]);
 
   const current = state.scope === scope ? state : initial(scope);
-  return { ...current, reload, setDraft, onSave: save, onReceive: receive };
+  return { ...current, reload, setDraft, setNote, onSave: save, onReceive: receive };
 }

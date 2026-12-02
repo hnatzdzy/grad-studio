@@ -178,6 +178,7 @@ export function selectionOf(booking) {
     photoIds: saved ? [...saved.photoIds] : [],
     savedAt: saved ? saved.savedAt : null,
     locked: paid(booking, 'remaining'),
+    ...(saved?.notes && Object.keys(saved.notes).length ? { notes: { ...saved.notes } } : {}),
   };
 }
 
@@ -190,8 +191,14 @@ export const selectedPhotos = (booking) =>
 // Internal primitive: replaces the saved choice as a whole and stamps savedAt. It checks
 // nothing. A handler must first check the caller, the booking's status and payments, the
 // package photo limit and that every ID is a preview of this booking.
-export function saveSelection(booking, photoIds) {
-  const saved = { photoIds: [...photoIds], savedAt: vnParts(Date.now()).iso };
+export function saveSelection(booking, photoIds, notes) {
+  const previous = selections.get(booking.code)?.notes ?? {};
+  const keptNotes = Object.fromEntries(
+    Object.entries(notes ?? previous)
+      .filter(([id, text]) => photoIds.includes(id) && text.trim())
+      .map(([id, text]) => [id, text.trim()]),
+  );
+  const saved = { photoIds: [...photoIds], savedAt: vnParts(Date.now()).iso, notes: keptNotes };
   selections.set(booking.code, saved);
   return selectionOf(booking);
 }

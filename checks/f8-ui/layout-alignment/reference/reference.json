@@ -1,0 +1,47 @@
+[
+  {
+    "width": 360,
+    "h1": "Chào Tuấn",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "width": 360,
+      "height": 776,
+      "top": 61,
+      "right": 360,
+      "bottom": 837,
+      "left": 0
+    },
+    "font": ""
+  },
+  {
+    "width": 768,
+    "h1": "Chào Tuấn",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "width": 768,
+      "height": 514,
+      "top": 61,
+      "right": 768,
+      "bottom": 575,
+      "left": 0
+    },
+    "font": ""
+  },
+  {
+    "width": 1280,
+    "h1": "Chào Tuấn",
+    "main": {
+      "x": 0,
+      "y": 61,
+      "width": 1280,
+      "height": 394,
+      "top": 61,
+      "right": 1280,
+      "bottom": 455,
+      "left": 0
+    },
+    "font": ""
+  }
+]
