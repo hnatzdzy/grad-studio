@@ -6,6 +6,7 @@ import { useApi } from '../../api/useApi.js';
 import { listBookings } from '../../api/studio.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { tileRules } from './bookingTiles.js';
+import { bookingListState } from './bookingFilters.js';
 import './bookings.css';
 
 const money = (amount) =>
@@ -154,32 +155,21 @@ function BookingList({ bookings }) {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [tile, setTile] = useState('');
-  // Lower case first, so that a capital Đ is folded to d like đ.
-  const normalize = (s) =>
-    s
-      .toLocaleLowerCase('vi')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd');
-  // What the search box, the payment filter, the dates and a pressed tile leave. The status buttons
-  // count within it, so each number is the number of rows its button shows.
-  const found = bookings.filter(
-    (b) =>
-      normalize(b.code + ' ' + b.customerName).includes(normalize(q.trim())) &&
-      (!payment || b.payments.some((p) => p.status === payment)) &&
-      (!from || dayOf(b) >= from) &&
-      (!to || dayOf(b) <= to) &&
-      (!tile || tileRules[tile](b)),
+  const { rows, statusCounts } = bookingListState(bookings, {
+    q,
+    payment,
+    from,
+    to,
+    tile,
+    status,
+  });
+  const shown = rows.sort(
+    (a, b) =>
+      (sort === 'code'
+        ? b.code.localeCompare(a.code, undefined, { numeric: true })
+        : dayOf(b).localeCompare(dayOf(a))) ||
+      (shootOf(a)?.start ?? '').localeCompare(shootOf(b)?.start ?? ''),
   );
-  const shown = found
-    .filter((b) => !status || b.status === status)
-    .sort(
-      (a, b) =>
-        (sort === 'code'
-          ? b.code.localeCompare(a.code, undefined, { numeric: true })
-          : dayOf(b).localeCompare(dayOf(a))) ||
-        (shootOf(a)?.start ?? '').localeCompare(shootOf(b)?.start ?? ''),
-    );
   const groups = sort === 'code' ? new Map([['', shown]]) : Map.groupBy(shown, dayOf);
   const tiles = [
     {
@@ -279,10 +269,7 @@ function BookingList({ bookings }) {
                   setTile('');
                 }}
               >
-                {s || 'Tất cả'}{' '}
-                <span className="a2-status-count">
-                  {s ? found.filter((b) => b.status === s).length : found.length}
-                </span>
+                {s || 'Tất cả'} <span className="a2-status-count">{statusCounts[s] ?? 0}</span>
               </button>
             ))}
           </div>
