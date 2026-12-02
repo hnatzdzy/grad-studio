@@ -4516,3 +4516,9 @@ tool: OpenAI Codex (gpt-6.2-sol)
 
 **Form · 8/10**Hiện nhãn **“Tin nhắn cho studio”** ngay cạnh ô chat. Sau đó kiểm các form chính với dữ liệu thiếu hoặc sai, lỗi API, việc giữ nội dung sau lỗi và bấm gửi liên tiếp. Riêng upload, thử tệp sai định dạng và quá dung lượng rồi xác nhận trình duyệt chặn trước khi gửi.
 tiếp khắc phục lỗi này giúp mình. Nếu cần mình thực hiện tay thì báo
+
+### 2026-12-02 · Vy · Audit the PA#3 contract change logs
+tool: OpenAI Codex (GPT-6)
+
+Đối chiếu các commit sửa `docs/api/` và `mock/` với mục `## Changes`. Bổ sung dòng còn thiếu nếu tìm thấy, ghi đúng ngày, thay đổi và lý do. Chạy lại checker trên mock mới nếu có thay đổi. Giữ ghi chú về ca strict ảnh nhị phân.
+rồi tiếp tục sửa với lỗi này giúp mình
