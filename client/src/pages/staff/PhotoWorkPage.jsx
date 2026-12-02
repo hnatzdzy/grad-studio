@@ -15,9 +15,10 @@ function BookingPhotos({ assignment }) {
   return (
     <section className="staff-card staff-stack staff-upload-gallery">
       <div className="staff-row">
-        <h2>
-          {assignment.bookingCode} · {assignment.customerName}
-        </h2>
+        <div>
+          <h2>{assignment.bookingCode}</h2>
+          <p className="staff-small">{assignment.customerName}</p>
+        </div>
         <Link className="staff-back" to={uploadLink(assignment.jobId)}>
           Mở ảnh booking →
         </Link>

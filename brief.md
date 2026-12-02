@@ -3755,11 +3755,13 @@ The answer to the assistant’s question whether to merge the new `main` (PR #22
 
 Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a3-chi-tiet-booking`
 
-> Làm A3 trên yen/a3-chi-tiet-booking sau lượt việc nhóm, dựa vào contract đã ghép của #18. Đọc ../figma-reference/src/pages/admin/booking/BookingDetailPage.tsx, DetailAside.tsx, component liên quan và ../figma-reference/src/styles/theme.css. Mở từ hàng A2, dán trực tiếp /admin/booking/<code> rồi reload: hiển thị đúng khách, gói, mốc makeup/chụp, người/phòng, tiến độ, cọc và phần còn lại cùng trạng thái từng khoản theo API. Dùng GS-1022 để Vy mở thẳng; thử GS-1024 cả trước/sau tạo và mã không tồn tại (404).
+> Làm A3 trên yen/a3-chi-tiet-booking sau lượt việc nhóm, dựa vào contract đã ghép của #18. Đọc ../figma-reference/src/pages/admin/booking/BookingDetailPage.tsx, DetailAside.tsx, component liên quan và ../figma-reference/src/styles/theme.css. Mở từ hàng A2, dán trực tiếp /admin/booking/&lt;code&gt; rồi reload: hiển thị đúng khách, gói, mốc makeup/chụp, người/phòng, tiến độ, cọc và phần còn lại cùng trạng thái từng khoản theo API. Dùng GS-1022 để Vy mở thẳng; thử GS-1024 cả trước/sau tạo và mã không tồn tại (404).
 >
 > Cho Thảo gắn link file cuối đúng điều kiện của bookings-admin.md. Thử đủ điều kiện, thiếu điều kiện, URL sai và API từ chối; giữ giá trị người dùng đã nhập và hiện lỗi cạnh trường. Sau thành công, kiểm lại dữ liệu khi reload. Trên bản build chạy bằng vite preview, dùng Thảo kiểm mở thẳng, reload, đăng xuất/đăng nhập trở lại đúng route và sai vai. Kiểm mock normal/slow/error/empty, Thử lại, nhãn và lỗi từng trường, giữ dữ liệu sau lỗi, chặn gửi đôi. So ảnh cùng trạng thái với Figma ở 360/768/1280 px; kiểm bàn phím, Accessibility và W3C trên HTML đã render. Lưu ảnh vào screenshots/, kết quả vào checks/, ghi route và tài khoản vào FRONTEND.md. Đưa tôi route, dữ liệu mẫu, cách thử, diff (kể cả docs/api và mock), SHA và phần còn cần kiểm tay. Nếu thiếu contract, nêu endpoint và trường thiếu để tách sang việc API. Dừng local cho tôi nghiệm thu; sửa góp ý trên cùng nhánh, chờ tôi xác nhận bản cuối của màn rồi mới push/mở PR.
 
 The prompt writes the route as `/admin/booking/` followed by a code; `<code>` marks that place. It was sent on 30/11 while another assistant session was working in the repository, so the assistant read the sources only and asked. Yến answered on 1/12:
+
+Formatting correction on 02/12/2026: the literal `<code>` in the quoted route above was escaped as `&lt;code&gt;` so Markdown does not treat it as an unclosed HTML element. The wording and meaning of the original request are unchanged; this is a later display correction, not part of the original prompt.
 
 > Các phiên khác đã xong, làm tiếp A3
 
@@ -4617,3 +4619,37 @@ tool: OpenAI Codex (GPT-6)
 > Dùng mock riêng để kiểm **trước sửa lỗi hiện chung → sau sửa lỗi hiện đúng ô → bấm Kiểm tra lịch lại và thấy kết quả từ API**. Kiểm ở 360/768/1280 px, chạy `npm run check`, `npm test` và build.
 >
 > Chỉ sửa giao diện A1 và ghi hồ sơ liên quan. Commit bản sửa riêng, AI-LOG cuối, báo SHA và kết quả kiểm. **Chỉ commit local, chưa push hoặc merge.**
+
+### 2026-12-02 — Hằng — Fix the assigned PA3 audit finding and prepare route evidence
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record the actual session. Source: `../PA-3/pa3-audit/FIX-PLAN.md`, report audited `beb78d6`; preparation main checkpoint `5cb9da9`.
+
+> Tôi giao bạn làm phần của tôi trong FIX-PLAN, không sửa toàn bộ bài nhóm. Đọc FIX-PLAN, REPORT và EVIDENCE cùng AGENTS.md; kiểm branch/SHA/diff hiện tại vì main đã tiến sau bản audit. Tái hiện và sửa B4: tiêu đề booking ở `/staff/anh`, PhotoWorkPage.jsx hiện ghép bookingCode và customerName bằng dấu `·`. Dùng hai dòng: mã booking vẫn là heading, tên khách là dòng phụ có ngữ nghĩa phù hợp, giữ dữ liệu API và link “Mở ảnh booking”. Không thay bằng một dấu phân cách khác, không đổi wording/dữ liệu/logic upload hoặc thiết kế lại trang. Tôi cho phép sửa đúng phần trình bày này của màn staff theo phân công B4, không mở rộng sang phần F8 khác của Vy.
+>
+> Chỉ sửa PhotoWorkPage.jsx; dùng class hiện có nếu phù hợp, CSS scope hẹp nếu thật sự cần. Không sửa Select/StudioHeader/AuthScene, không làm B1–B3 của Yến/Vy. Không sửa seed/contract hoặc đánh giá mẫu F1 ở mục C. Không cập nhật bảng Routes hay SELF_ASSESSMENT_REPORT.md mà Vy đang gom; không build vào client/dist/, zip hoặc nộp bài (A2/A4 thuộc Vy). Không Git mutation hoặc thêm agent, không đụng process phiên khác. Nếu có thay đổi đang làm của người khác thì giữ nguyên và báo, không ghi đè.
+>
+> Kiểm hẹp bằng build scratch + preview strictPort/mock riêng: đăng nhập đúng staff, mở `/staff/anh` ở 360 và 1280, xác nhận mã booking/tên khách hiện đủ, heading đúng, không tràn ngang, link mở đúng job được giao. Kiểm thêm 360/font32 nếu dùng CSS mới; không lặp toàn bộ G1–G11 hoặc npm test/contract-check cho thay đổi trình bày này. Chạy npm run check, diff-check và build scratch; ghi đúng bằng chứng thực, không dùng số PASS audit cũ làm lượt mới.
+>
+> Phần phối hợp A1/A3: chuẩn bị `../PA-3/pa3-audit/HANG-HANDOFF.md` để tôi gửi Vy. Ghi route thuộc F1/F3/F6/F9 và nguồn contract/mock F8 của tôi, đối chiếu route/fixture hiện tại; đưa path cụ thể mở được trên mock sạch, tài khoản và điều kiện trước khi mở, nhất là route cần code/jobId và trạng thái booking. Chỉ xác nhận đã mở route nào nếu thực sự kiểm; phần còn lại ghi đối chiếu code hoặc chưa kiểm. Đưa bằng chứng file/route/SHA và hạn chế của phần tôi để Vy dùng cho A3, không tự chốt điểm cả nhóm hoặc nhận route của người khác là của tôi. Với ví dụ staff trong A1, ghi là phần phối hợp theo FIX-PLAN và nguồn API; Vy vẫn gom bảng cuối. Ghi rõ fix mới cần được merge trước lượt build/đóng gói cuối của Vy.
+>
+> Thêm entry AI-LOG cho công việc thực tế/tool/model, tham chiếu B4 và brief, code đổi, rejected nếu có, kết quả mới và chưa kiểm. Không sửa lại REPORT/EVIDENCE để biến lỗi lịch sử thành đã đạt; handoff ghi trạng thái sửa mới, pending commit/review. Không gửi tin thay tôi. Bàn giao diff, preview, lệnh stage tách client rồi AI-LOG, để chưa commit cho tôi review; không push/mở PR/merge. Nếu B4 đã được sửa trên checkpoint hiện tại thì xác minh, không tạo diff giả, chỉ báo bằng chứng và làm phần handoff còn cần.
+
+### 2026-12-02 — Hằng — Publish the B4 staff Photos fix and request Vy's review
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record the actual session. Branch: hang/pa3-audit-fixes. Code e266e6a, records cefe065.
+
+> Tôi đã commit và muốn bạn tạo PR cho B4 vào main, nhờ Vy review. Tôi cho phép fetch/read GitHub, push thường đúng nhánh hang/pa3-audit-fixes, tạo PR Ready for review hoặc cập nhật PR cùng nhánh nếu đã có, request review tài khoản Vy NhatVy177 (xác minh đúng người trên repo), và đăng một comment tag Vy để bàn giao. Đây là quyền gửi tin riêng cho PR này. Không merge PR, force-push/rebase/reset, đổi nhánh, sửa code hoặc build vào client/dist/. Giữ nguyên client/dist/ untracked và công việc phiên khác.
+>
+> Trước khi push kiểm branch/status và diff so với origin/main mới: chỉ có fix PhotoWorkPage.jsx cùng brief/AI-LOG của lượt này. Nếu main đã có fix thì báo bằng chứng, không tạo PR rỗng. Nếu có conflict, vẫn mở PR và báo file cần giải, không tự giải hoặc merge nền trong lượt xuất bản. Chạy npm run check và diff-check; không lặp build/browser/npm test vì không có code mới. Nếu check lỗi thì báo đúng lỗi, không nói CI xanh trước khi có kết quả trên HEAD đã push.
+>
+> Title tiếng Anh: “Show staff photo booking codes and customer names on separate lines”. Body viết cho reviewer: B4 bỏ dấu phân cách trong heading /staff/anh, h2 giữ mã booking và tên khách ở dòng phụ, dùng class cũ, link tới đúng job. Dẫn e266e6a và hồ sơ cefe065, ghi kiểm browser cũ đúng lượt: 360/768/1280, không tràn, link 44px, hai job mở đúng ở 360/1280; 200%, W3C và CI chưa chạy ở lượt sửa thì nói rõ. Kiểm mới lúc xuất bản ghi riêng. Nhắc phải merge trước A2 build/đóng gói của Vy; không dùng Closes #24 hoặc đóng issue không liên quan. Không chèn “created by agent”, chữ ký tự động hoặc Co-Authored-By.
+>
+> Sau khi PR có URL, request reviewer Vy và đăng một comment tiếng Việt: tag @NhatVy177, nhờ kiểm sửa nhỏ B4 trên /staff/anh, mã booking/tên khách tách dòng, link job giữ nguyên; đề nghị review sớm để Vy build bản nộp sau merge. Không đăng lặp nếu đã có comment cùng nội dung. Nếu quyền request reviewer bị từ chối thì báo rõ và vẫn tag trong comment được phép, không nhận là đã request thành công.
+>
+> AI-LOG ghi tool/model và việc xuất bản thực tế, PR URL/HEAD, reviewer/comment và trạng thái CI thực. Bạn được stage riêng AI-LOG và commit hồ sơ xuất bản dưới tên tôi sau khi check đạt, rồi push commit hồ sơ đó; không Co-Authored-By, không stage client/dist/. Đối chiếu CI trên HEAD cuối, nếu còn pending thì ghi pending. Kết thúc bằng URL PR/comment, SHA cuối, review request có thành công không, CI/conflict và việc còn chờ; chưa tự merge.
+
+### 2026-12-02 · Vy · Review and merge the B4 staff Photos fix
+
+tool: OpenAI Codex (GPT-6.1-sol)
+
+> kiểm tra pr 64, nếu k có lỗi thì merge nhen
