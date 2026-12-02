@@ -153,9 +153,17 @@ function outsideOpeningHours(items) {
     const to = vnParts(end);
     const day = from.iso.slice(0, 10);
     const weekday = new Date(day + 'T00:00:00Z').getUTCDay();
-    const { open, close } =
-      data.settings.openingHours[weekday === 0 || weekday === 6 ? 'weekend' : 'weekday'];
+    const key = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][
+      weekday
+    ];
+    const hours = data.settings.openingHours;
+    const {
+      open,
+      close,
+      closed = false,
+    } = hours[key] ?? hours[weekday === 0 || weekday === 6 ? 'weekend' : 'weekday'];
     if (
+      closed ||
       start < Date.parse(day + 'T' + open + ':00+07:00') ||
       end > Date.parse(day + 'T' + close + ':00+07:00')
     ) {
@@ -163,7 +171,9 @@ function outsideOpeningHours(items) {
         itemIndex,
         open,
         close,
-        message: `Lịch ${from.time}–${to.time} ngày ${from.date} nằm ngoài giờ mở cửa ${open}–${close}.`,
+        message: closed
+          ? `Studio đóng cửa ngày ${from.date}. Vui lòng chọn ngày khác.`
+          : `Lịch ${from.time}–${to.time} ngày ${from.date} nằm ngoài giờ mở cửa ${open}–${close}.`,
       });
     }
   });
