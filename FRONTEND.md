@@ -144,6 +144,8 @@ Decisions posted under *"GradStudio — questions for the product owners"* (#WAD
 | The Superadmin sets the opening hours for weekdays and for the weekend. Proposals, bookings and time changes outside them are refused, and existing bookings stay as they are when the hours change. S2 says so in the note of its first card (PO 22). | [PO-DECISIONS.md, row 22](docs/team/PO-DECISIONS.md) |
 | A change of the reminder lead time applies only to reminders created after it; reminders already created keep their time. S2 says so under the field (PO 31). | [PO-DECISIONS.md, row 31](docs/team/PO-DECISIONS.md) |
 
+**F11 sending-window update (2 December 2026).** S1/S2 now follow the attached Figma layout with full-width content, aligned search/filter controls, placeholders, smaller day switches and the Superadmin chip. S2 saves `reminderSendWindow` through the contracted settings API; the lead select retains every integer from 1 to 168. Both channels are checked and fixed. Vy chose the nearest earlier valid sending time instead of Figma's fixed 20:00 wording; pre-existing reminders remain unchanged. The explanatory example is an illustrative clock calculation, not a customer record. See [scope, reproduction and screenshots](checks/superadmin-figma-polish/README.md).
+
 ## 6. Libraries
 
 | Library | Why |

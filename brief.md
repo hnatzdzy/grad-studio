@@ -4422,3 +4422,23 @@ tool: OpenAI Codex (GPT-6). Committed before implementation.
 > Chỉ sửa giao diện Khách và tài liệu liên quan; không đổi contract/mock hoặc màn người khác. Nếu API thiếu dữ liệu cần thiết thì báo trước.
 >
 > Commit từng phần, AI-LOG cuối; push, mở PR liên kết Issue #51 và **nhờ Hằng review, merge khi đạt**. Chưa tự merge hoặc đóng Issue trước khi bản sửa vào `main`. Báo kết quả tái hiện, SHA và các kiểm tra đã chạy.
+
+### 2026-12-02 · Vy · Align Superadmin screens with Figma and add the reminder sending window
+tool: OpenAI Codex (GPT-6). Committed before implementation.
+
+> mình cần giao diện như trên figma mình gửi nhé
+> khung chữ sát bên trái, cac trạng thái nằm thẳng hằng với ô tìm kiếm
+> có dòng chữ mờ trong ô textbox, sửa như hình ảnh mình đã đính kèm
+> thời điểm nhắc sao k thể làm giống bên figma á. mình có để hình 2 đính kèm, bạn check giúp mình.
+> icon nút mở của mình đang bị to quá, cách bố cục cũng khác. Mình đã đính kèm cả 3 ảnh prototype trên figma, bạn tinh chỉnh cho đúng nhen. À làm pull request sao cho Hằng tiện merge nhất nhé
+
+References: the attached Admin-accounts screenshot, reminder-card crop and seven-day settings screenshot. Earlier clarification excluding the invited state remains in force.
+
+Clarifications before the contract: Vy chose "Bổ sung khung giờ gửi, giữ cả hai kênh" and then "Lùi về giờ hợp lệ gần nhất". The reminder window uses Vietnam time; a nominal time before the opening moves to the preceding day's window end, and one after the end moves to that day's end. Both boundaries are allowed, and overnight windows are not supported. Both email and account channels remain mandatory. These are Vy's implementation decisions, not a newly posted PO answer. Contract first, then mock, own regressions and UI; keep existing reminders and historical timestamps unchanged. A new PR is for Hằng to review/merge after final-head CI, without self-merge.
+
+### 2026-12-02 · Vy · Place the Superadmin footer at the bottom of a short page
+tool: OpenAI Codex (GPT-6). Committed before the follow-up.
+
+> bạn đưa cái này xuống cuối trang giúp mình nhé
+
+Reference: the attached footer screenshot. Keep the footer in normal flow: at the viewport bottom on a short Superadmin screen, after the content on a long screen. Preserve the measured S2 save-bar space. Continue in PR #57 without changing other roles, endpoints or the shared footer component.

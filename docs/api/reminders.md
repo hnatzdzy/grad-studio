@@ -8,6 +8,8 @@ This file only **lists** the reminders. The API sends the real e-mail in PA#4, b
 
 For a booking without makeup (PO 32), no makeup milestone is invented: the earliest actual shoot is used for the reminder. Existing reminders and historical timestamps are unchanged.
 
+The daily `reminderSendWindow` of [admin.md](admin.md) defaults to 07:00–21:00 in Vietnam time, with both boundaries inclusive. After subtracting the lead hours, keep a nominal time inside this window. Before its start, use the previous day's end; after its end, use the same day's end. This never delays the reminder beyond its nominal time. For example, with 24 hours and 07:00–21:00, a shoot at 06:00 on 24/10/2026 is reminded at 21:00 on 22/10/2026; a shoot at 22:00 on 24/10 is reminded at 21:00 on 23/10. GS-1024's nominal 13:00 remains 13:00 on 23/10. These are Vy's 2 December implementation decisions, not a new PO answer. Both `email` and `account` are retained. Changes only affect newly created/recalculated reminders (PO 31), not existing or historically seeded reminders.
+
 ## GET /api/reminders
 
 Who may call it: `customer` only, and the answer has only that customer's own reminders. `admin`, `staff` and `superadmin` get `403`.
@@ -21,7 +23,7 @@ Success `200`: `{ "reminders": [ … ] }`. Each reminder:
 | `id` | string | The reminder's id |
 | `bookingCode` | string | The booking it is about, for example `GS-1024` |
 | `milestone` | string | Vietnamese, the earliest milestone in words with its time, for example `Trang điểm 13:00 ngày 24/10/2026` |
-| `sendAt` | string | ISO 8601 with `+07:00`: the milestone's start minus `reminderLeadHours` |
+| `sendAt` | string | ISO 8601 with `+07:00`: the nominal milestone-minus-lead time, moved to the nearest earlier allowed sending time when outside the configured window |
 | `channels` | array of string | `email` and `account` |
 | `emailStatus` | string | `Chưa gửi`, `Đã gửi` or `Gửi lỗi` |
 
@@ -81,6 +83,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-02: specify the configurable daily sending window and nearest-earlier send time, keeping historical reminders, two mandatory channels and the GS-1024 story unchanged.
 
 - 2026-11-29: The example of `GET /api/reminders` lists the sent `GS-1020` reminder first, as the API orders by `sendAt` since `GS-1020` was seeded (PR #16).
 - 2026-11-29: Clarified earliest actual milestone timing for bookings without makeup under PO 32.

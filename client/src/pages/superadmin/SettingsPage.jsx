@@ -21,6 +21,8 @@ const DAYS = [
 const FIELD_ORDER = [
   ...DAYS.flatMap(({ key }) => [key + 'Closed', key + 'Open', key + 'Close']),
   'reminderLeadHours',
+  'windowStart',
+  'windowEnd',
 ];
 const API_FIELDS = Object.fromEntries([
   ...DAYS.flatMap(({ key }) =>
@@ -30,11 +32,18 @@ const API_FIELDS = Object.fromEntries([
     ]),
   ),
   ['reminderLeadHours', 'reminderLeadHours'],
+  ['reminderSendWindow', 'windowStart'],
+  ['reminderSendWindow.start', 'windowStart'],
+  ['reminderSendWindow.end', 'windowEnd'],
 ]);
 const LEAD_MESSAGE = 'Số giờ nhắc trước phải là số nguyên từ 1 đến 168.';
 
-function toValues({ openingHours, reminderLeadHours }) {
-  const values = { reminderLeadHours: String(reminderLeadHours) };
+function toValues({ openingHours, reminderLeadHours, reminderSendWindow }) {
+  const values = {
+    reminderLeadHours: String(reminderLeadHours),
+    windowStart: reminderSendWindow?.start ?? '07:00',
+    windowEnd: reminderSendWindow?.end ?? '21:00',
+  };
   DAYS.forEach(({ key }, index) => {
     const day = openingHours[key] ?? openingHours[index < 5 ? 'weekday' : 'weekend'];
     values[key + 'Open'] = day.open;
@@ -56,6 +65,7 @@ function toSettings(values) {
       ]),
     ),
     reminderLeadHours: Number(values.reminderLeadHours),
+    reminderSendWindow: { start: values.windowStart, end: values.windowEnd },
   };
 }
 function validate(values) {
@@ -71,7 +81,72 @@ function validate(values) {
   const hours = Number(values.reminderLeadHours);
   if (!values.reminderLeadHours.trim() || !Number.isInteger(hours) || hours < 1 || hours > 168)
     fields.reminderLeadHours = LEAD_MESSAGE;
+  if (!TIME_PATTERN.test(values.windowStart)) fields.windowStart = 'Giờ không đúng định dạng.';
+  if (!TIME_PATTERN.test(values.windowEnd)) fields.windowEnd = 'Giờ không đúng định dạng.';
+  else if (TIME_PATTERN.test(values.windowStart) && values.windowEnd <= values.windowStart)
+    fields.windowEnd = 'Giờ kết thúc phải sau giờ bắt đầu.';
   return fields;
+}
+
+function ReminderExample({ values }) {
+  if (Object.keys(validate(values)).length)
+    return <p className="reminder-example">Điền giờ hợp lệ để xem ví dụ cách tính nhắc.</p>;
+  // An illustrative milestone, not a booking record. The API computes the real reminders.
+  const nominal =
+    Date.parse('2026-10-24T13:00:00+07:00') - Number(values.reminderLeadHours) * 3600000;
+  const date = new Date(nominal + 7 * 3600000).toISOString().slice(0, 10);
+  const from = Date.parse(`${date}T${values.windowStart}:00+07:00`);
+  const to = Date.parse(`${date}T${values.windowEnd}:00+07:00`);
+  const at = new Date(nominal < from ? to - 86400000 : nominal > to ? to : nominal);
+  const time = new Intl.DateTimeFormat('vi-VN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(at);
+  const parts = new Intl.DateTimeFormat('vi-VN', {
+    day: '2-digit',
+    month: '2-digit',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).formatToParts(at);
+  const day = ['day', 'month']
+    .map((type) => parts.find((part) => part.type === type).value)
+    .join('/');
+  return (
+    <p className="reminder-example">
+      Ví dụ mốc 13:00 ngày 24/10/2026: nhắc gửi lúc {time} ngày {day}.
+    </p>
+  );
+}
+
+function SettingsIcon({ bell = false }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {bell ? (
+        <>
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+          <path d="M10 21h4M3 4l-1 4M21 4l1 4" />
+        </>
+      ) : (
+        <>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M7 3v4M17 3v4M3 11h18" />
+          <circle cx="15" cy="16" r="3" />
+          <path d="M15 14v2h2" />
+        </>
+      )}
+    </svg>
+  );
 }
 
 function SettingsForm({ settings }) {
@@ -209,6 +284,7 @@ function SettingsForm({ settings }) {
         <div className="settings-grid">
           <section className="settings-card" aria-labelledby="hours-title">
             <h2 id="hours-title" className="card-label">
+              <SettingsIcon />
               Giờ mở cửa
             </h2>
             {DAYS.map(({ key, title }) => (
@@ -227,6 +303,7 @@ function SettingsForm({ settings }) {
                         inputs.current[key + 'Closed'] = element;
                       }}
                     />
+                    <span className="hours-switch" aria-hidden="true" />
                     <span>{values[key + 'Closed'] ? 'Đóng cửa' : 'Mở'}</span>
                   </label>
                 </legend>
@@ -267,25 +344,80 @@ function SettingsForm({ settings }) {
           </section>
           <section className="settings-card" aria-labelledby="reminder-title">
             <h2 id="reminder-title" className="card-label">
+              <SettingsIcon bell />
               Thời điểm gửi nhắc
             </h2>
-            <Field
-              id="settings-lead-hours"
-              name="reminderLeadHours"
-              type="number"
-              inputMode="numeric"
-              min="1"
-              max="168"
-              step="1"
-              label="Nhắc trước mốc sớm nhất của buổi (giờ)"
-              hint="Từ 1 đến 168 giờ. Chỉ áp dụng cho các nhắc được tạo sau khi lưu."
-              value={values.reminderLeadHours}
-              onChange={handleChange}
-              error={fieldErrors.reminderLeadHours}
-              ref={(element) => {
-                inputs.current.reminderLeadHours = element;
-              }}
-            />
+            <div className="field">
+              <label htmlFor="settings-lead-hours">Nhắc trước mốc sớm nhất của buổi</label>
+              <select
+                id="settings-lead-hours"
+                name="reminderLeadHours"
+                value={values.reminderLeadHours}
+                onChange={handleChange}
+                aria-invalid={fieldErrors.reminderLeadHours ? 'true' : undefined}
+                aria-describedby={fieldErrors.reminderLeadHours ? 'settings-lead-error' : undefined}
+                ref={(element) => {
+                  inputs.current.reminderLeadHours = element;
+                }}
+              >
+                {Array.from({ length: 168 }, (_, i) => i + 1).map((hours) => (
+                  <option key={hours} value={hours}>
+                    {hours} giờ
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.reminderLeadHours && (
+                <p id="settings-lead-error" className="field-error">
+                  {fieldErrors.reminderLeadHours}
+                </p>
+              )}
+            </div>
+            <fieldset className="reminder-window">
+              <legend>Chỉ gửi trong khung giờ</legend>
+              <div className="hours-row">
+                <Field
+                  id="settings-window-start"
+                  name="windowStart"
+                  type="time"
+                  label="Giờ bắt đầu"
+                  value={values.windowStart}
+                  onChange={handleChange}
+                  error={fieldErrors.windowStart}
+                  ref={(element) => {
+                    inputs.current.windowStart = element;
+                  }}
+                />
+                <Field
+                  id="settings-window-end"
+                  name="windowEnd"
+                  type="time"
+                  label="Giờ kết thúc"
+                  value={values.windowEnd}
+                  onChange={handleChange}
+                  error={fieldErrors.windowEnd}
+                  ref={(element) => {
+                    inputs.current.windowEnd = element;
+                  }}
+                />
+              </div>
+            </fieldset>
+            <p className="card-note">
+              Ngoài khung: trước giờ bắt đầu thì gửi cuối khung hôm trước; sau giờ kết thúc thì gửi
+              cuối khung cùng ngày.
+            </p>
+            <fieldset className="reminder-channels">
+              <legend>Kênh gửi</legend>
+              <label>
+                <input type="checkbox" checked disabled /> Email
+              </label>
+              <label>
+                <input type="checkbox" checked disabled /> Trong tài khoản
+              </label>
+              <p className="card-note">
+                Luôn gửi qua cả hai kênh. Thay đổi chỉ áp dụng cho nhắc được tạo sau khi lưu.
+              </p>
+            </fieldset>
+            <ReminderExample values={values} />
           </section>
         </div>
       </form>
@@ -318,9 +450,13 @@ function SettingsForm({ settings }) {
 export default function SettingsPage() {
   const { status, data, error, reload } = useApi(getSettings);
   return (
-    <>
-      <h1>Cài đặt</h1>
-      <p>Cấu hình chung của studio. Thay đổi chỉ áp dụng cho booking và nhắc lịch mới.</p>
+    <div className="superadmin-page">
+      <div className="page-head">
+        <div>
+          <h1>Cài đặt</h1>
+          <p>Cấu hình chung của studio. Thay đổi chỉ áp dụng cho booking và nhắc lịch mới.</p>
+        </div>
+      </div>
       <AsyncView
         status={status}
         error={error}
@@ -331,6 +467,6 @@ export default function SettingsPage() {
       >
         <SettingsForm settings={data?.settings} />
       </AsyncView>
-    </>
+    </div>
   );
 }

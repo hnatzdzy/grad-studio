@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "tool": "OpenAI Codex (GPT-6)",
+  "base": "9dc8fd1",
+  "contract": "705dc76",
+  "mock": "07d78c5",
+  "tests": "7272763",
+  "ui": "61aede4",
+  "windowRegression": {
+    "before": {
+      "pass": 0,
+      "total": 8
+    },
+    "after": {
+      "pass": 8,
+      "total": 8
+    }
+  },
+  "suite": {
+    "pass": 209,
+    "total": 209
+  },
+  "contracts": {
+    "normal": {
+      "pass": 158,
+      "total": 158
+    },
+    "strict": {
+      "pass": 157,
+      "total": 158,
+      "knownFailure": "gallery.md:420 binary preview comparison"
+    }
+  },
+  "browser": {
+    "passed": 215,
+    "total": 215,
+    "failed": []
+  },
+  "html": {
+    "snapshots": 6,
+    "version": "26.11.28 (a0cdb41)",
+    "messages": []
+  },
+  "screenshots": ["s1-360", "s2-360", "s1-1920", "s2-1920", "s1-360-200", "s2-360-200"],
+  "browserBeforeFooter": {
+    "passed": 183,
+    "total": 183,
+    "failed": []
+  },
+  "footer": {
+    "brief": "1dded50",
+    "css": "1fa4bc4",
+    "normalFlow": true,
+    "scope": "Superadmin only",
+    "checks": "No blank below footer; footer follows main; save-bar space retained"
+  }
+}

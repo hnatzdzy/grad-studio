@@ -199,6 +199,7 @@ function CreateAdminDialog({ returnFocus, onClose, onCreated }) {
         <form noValidate onSubmit={handleSubmit}>
           <Field
             id="account-name"
+            placeholder="Nguyễn Minh An"
             name="name"
             label="Tên"
             autoComplete="off"
@@ -211,6 +212,7 @@ function CreateAdminDialog({ returnFocus, onClose, onCreated }) {
           />
           <Field
             id="account-email"
+            placeholder="ten@gradstudio.vn"
             name="email"
             type="email"
             label="E-mail đăng nhập"
@@ -224,6 +226,7 @@ function CreateAdminDialog({ returnFocus, onClose, onCreated }) {
           />
           <Field
             id="account-password"
+            placeholder="Nhập mật khẩu"
             name="password"
             type="password"
             label="Mật khẩu"
@@ -278,11 +281,11 @@ export default function AdminAccountsPage() {
   }
 
   return (
-    <>
+    <div className="superadmin-page">
       <div className="page-head">
         <div>
           <h1>Tài khoản Admin</h1>
-          <p>Superadmin tạo tài khoản quản lý studio; không xử lý booking.</p>
+          <p>Superadmin tạo và quản lý tài khoản quản lý studio; không xử lý booking.</p>
         </div>
         <button
           ref={openButton}
@@ -293,7 +296,7 @@ export default function AdminAccountsPage() {
             setCreating(true);
           }}
         >
-          Tạo Admin
+          <span aria-hidden="true">＋</span> Tạo Admin
         </button>
       </div>
       <div role="status">{created && <p className="form-success">{created}</p>}</div>
@@ -309,7 +312,8 @@ export default function AdminAccountsPage() {
           <Field
             id="admin-account-search"
             type="search"
-            label="Tìm theo tên hoặc email"
+            label="Tìm tài khoản"
+            placeholder="Tìm theo tên hoặc email"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -343,6 +347,6 @@ export default function AdminAccountsPage() {
           onCreated={handleCreated}
         />
       )}
-    </>
+    </div>
   );
 }
