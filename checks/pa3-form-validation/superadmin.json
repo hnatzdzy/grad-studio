@@ -1,0 +1,192 @@
+{
+  "group": "superadmin",
+  "baseFont": 16,
+  "method": "Chrome on local production build with isolated mock. Selected API writes receive a delayed contract-shaped rejection through a loopback proxy. Unselected writes forwarded to the mock. Records omit request bodies and credentials.",
+  "cases": [
+    {
+      "name": "Superadmin creates Admin",
+      "checks": [
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "E-mail này đã được dùng.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": {
+            "#account-email": true
+          }
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/admin/accounts",
+          "status": 400,
+          "source": "mock",
+          "elapsedMs": 1079
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Superadmin studio settings",
+      "checks": [
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": {
+            "#settings-window-end": true
+          }
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/admin/settings",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 906
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "source": "mock",
+      "atMs": 1718,
+      "status": 200,
+      "elapsedMs": 171
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/accounts",
+      "source": "mock",
+      "atMs": 1994
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 2143,
+      "status": 200,
+      "elapsedMs": 157
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/accounts",
+      "source": "mock",
+      "atMs": 2338,
+      "status": 200,
+      "elapsedMs": 167
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/accounts",
+      "source": "mock",
+      "atMs": 3010,
+      "status": 400,
+      "elapsedMs": 1079
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 4234,
+      "status": 200,
+      "elapsedMs": 155
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/settings",
+      "source": "mock",
+      "atMs": 4402,
+      "status": 200,
+      "elapsedMs": 152
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/settings",
+      "source": "injected",
+      "atMs": 5135,
+      "status": 400,
+      "elapsedMs": 906
+    }
+  ],
+  "exceptions": []
+}

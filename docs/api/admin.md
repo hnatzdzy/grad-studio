@@ -413,6 +413,9 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-02: Clarify that reads may return the initial/legacy weekday and weekend ranges or seven daily rows after a weekly save, so callers handle both supported response shapes. Align the example heading with account creation by Superadmin (`2db96ab`, `1e70452`).
+- 2026-11-25: Define Superadmin-only Admin account creation/listing and studio settings reads/writes for F11 (`2ea7fe0`).
+
 - 2026-12-02: add the optional, backward-compatible reminder sending window and nearest-earlier allowed send time, confirmed by Vy while aligning S2 with Figma. Keep both channels mandatory and existing reminders unchanged.
 
 - 2026-12-02: expose active/locked account status, display title and actual last sign-in for S1 search/filter. No invited status, invitation, account edit/delete or lock-management action is added. Extend settings with seven daily open/closed ranges while retaining the complete legacy body; scheduling uses the saved day in Vietnam time.

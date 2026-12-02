@@ -1,0 +1,314 @@
+{
+  "start": "/",
+  "method": "Browser controls on the built site, with a fresh isolated mock and only /api forwarded. The harness uses GET for read-only assertions.",
+  "journey": [
+    {
+      "action": "Sign in as linh",
+      "route": "/lich-chup",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G3 Linh sends a new 09:00 request from chat",
+      "route": "/chat?conversationId=conv-linh-pending",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "messageId": "msg-565c9e8a-1b3e-4eeb-9686-f0f911d243d0",
+        "requested": "2026-10-24T09:00:00+07:00",
+        "packageId": "pkg-tot-nghiep-premium"
+      }
+    },
+    {
+      "action": "Sign in as thao",
+      "route": "/admin/hoi-thoai",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G4–G6 Thảo opens the request, sees the create lock and explains the clash",
+      "route": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "proposalId": "prop-299a8ad4-163a-464d-a71f-1b547899ee88",
+        "milestones": [
+          ["Trang điểm", "13:00", "14:00"],
+          ["Chụp ảnh", "14:00", "16:00"]
+        ]
+      }
+    },
+    {
+      "action": "Sign in as linh",
+      "route": "/lich-chup",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G6 Linh accepts the new proposal",
+      "route": "/chat?conversationId=conv-linh-pending",
+      "ok": true,
+      "manualNavigation": 0
+    },
+    {
+      "action": "Sign in as thao",
+      "route": "/admin/hoi-thoai",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G6 Thảo creates GS-1024 from the accepted thread",
+      "route": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "code": "GS-1024",
+        "status": "Chờ cọc 30%",
+        "items": [
+          {
+            "resources": ["staff:mai"],
+            "start": "2026-10-24T13:00:00+07:00",
+            "end": "2026-10-24T14:00:00+07:00",
+            "label": "Trang điểm"
+          },
+          {
+            "resources": ["staff:tuan", "room:phong-b"],
+            "start": "2026-10-24T14:00:00+07:00",
+            "end": "2026-10-24T16:00:00+07:00",
+            "label": "Chụp ảnh"
+          }
+        ]
+      }
+    },
+    {
+      "action": "Sign in as linh",
+      "route": "/lich-chup",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G7 Linh fails a deposit and sees the retained booking status",
+      "route": "/ket-qua-thanh-toan/pay-1",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "bookingStatus": "Chờ cọc 30%",
+        "payments": [["pay-1", "Thất bại", 540000]]
+      }
+    },
+    {
+      "action": "G7 Linh follows the result page link and pays the deposit on retry",
+      "route": "/thong-bao",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "bookingStatus": "Đã đặt lịch",
+        "payments": [
+          ["pay-1", "Thất bại", 540000],
+          ["pay-2", "Đã thanh toán", 540000]
+        ]
+      }
+    },
+    {
+      "action": "Sign in as mai",
+      "route": "/staff/viec-cua-toi",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G8 mai opens the assigned makeup job from the staff schedule and completes it",
+      "route": "/staff/cong-viec/job-GS-1024-makeup",
+      "ok": true,
+      "manualNavigation": 0
+    },
+    {
+      "action": "Sign in as tuan",
+      "route": "/staff/viec-cua-toi",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G8 tuan opens the assigned shoot job from the staff schedule and completes it",
+      "route": "/staff/cong-viec/job-GS-1024-shoot",
+      "ok": true,
+      "manualNavigation": 0
+    },
+    {
+      "action": "G8 Tuấn opens the preview tool and sends a real image for selection",
+      "route": "/staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "action": "Sign in as linh",
+      "route": "/lich-chup",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G9 Linh chooses the uploaded photo and completes the remaining payment",
+      "route": "/ket-qua-thanh-toan/pay-3",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "selected": ["ph-GS-1024-001"],
+        "locked": true
+      }
+    },
+    {
+      "action": "Sign in as tuan",
+      "route": "/staff/viec-cua-toi",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G8 Tuấn opens the assigned editing job and sends the finished link privately",
+      "route": "/staff/cong-viec/job-GS-1024-edit",
+      "ok": true,
+      "manualNavigation": 0
+    },
+    {
+      "action": "Sign in as thao",
+      "route": "/admin/hoi-thoai",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G10 Thảo opens GS-1024 from the booking list and publishes the handed-off link",
+      "route": "/admin/booking/GS-1024",
+      "ok": true,
+      "manualNavigation": 0
+    },
+    {
+      "action": "Sign in as linh",
+      "route": "/lich-chup",
+      "method": "form and role redirect"
+    },
+    {
+      "action": "G9 Linh follows Nhận ảnh from the booking and completes GS-1024",
+      "route": "/nhan-anh/GS-1024",
+      "ok": true,
+      "manualNavigation": 0,
+      "detail": {
+        "code": "GS-1024",
+        "status": "Hoàn thành",
+        "payments": [
+          ["pay-1", "deposit", "Thất bại", 540000],
+          ["pay-2", "deposit", "Đã thanh toán", 540000],
+          ["pay-3", "remaining", "Đã thanh toán", 1260000]
+        ]
+      }
+    }
+  ],
+  "navigation": [
+    {
+      "from": "/",
+      "to": "/dang-nhap",
+      "via": "Đăng nhập"
+    },
+    {
+      "from": "/lich-chup",
+      "to": "/chat",
+      "via": "Tin nhắn"
+    },
+    {
+      "from": "/chat",
+      "to": "/chat?conversationId=conv-linh-pending",
+      "via": "Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang tư vấn"
+    },
+    {
+      "from": "/chat?conversationId=conv-linh-pending",
+      "to": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending",
+      "via": "+ Gửi yêu cầu đặt lịch"
+    },
+    {
+      "from": "/admin/hoi-thoai",
+      "to": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "via": "Nguyễn Thùy Linh Đang tư vấn",
+      "rowText": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐang tư vấn"
+    },
+    {
+      "from": "/lich-chup",
+      "to": "/chat",
+      "via": "Tin nhắn"
+    },
+    {
+      "from": "/chat",
+      "to": "/chat?conversationId=conv-linh-pending",
+      "via": "Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang tư vấn"
+    },
+    {
+      "from": "/admin/hoi-thoai",
+      "to": "/admin/hoi-thoai?conversationId=conv-linh-1024",
+      "via": "Nguyễn Thùy Linh Đã chốt lịch",
+      "rowText": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch"
+    },
+    {
+      "from": "/admin/hoi-thoai?conversationId=conv-linh-1024",
+      "to": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "via": "Nguyễn Thùy Linh Đã chốt lịch",
+      "rowText": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch"
+    },
+    {
+      "from": "/lich-chup",
+      "to": "/lich-chup/GS-1024",
+      "via": "Xem chi tiết booking"
+    },
+    {
+      "from": "/ket-qua-thanh-toan/pay-1",
+      "to": "/lich-chup/GS-1024",
+      "via": "GS-1024"
+    },
+    {
+      "from": "/ket-qua-thanh-toan/pay-2",
+      "to": "/thong-bao",
+      "via": "Xem thông báo nhắc lịch"
+    },
+    {
+      "from": "/staff/viec-cua-toi",
+      "to": "/staff/cong-viec/job-GS-1024-makeup",
+      "via": "13:00–14:00Trang điểmChưa bắt đầuTrang điểm Nguyễn Thùy Linh (GS-1024)Gói Tốt nghiệp PremiumMở công việc →"
+    },
+    {
+      "from": "/staff/viec-cua-toi",
+      "to": "/staff/cong-viec/job-GS-1024-shoot",
+      "via": "14:00–16:00Chụp ảnhChưa bắt đầuChụp ảnh Nguyễn Thùy Linh (GS-1024)Phòng BGói Tốt nghiệp PremiumMở công việc →"
+    },
+    {
+      "from": "/staff/cong-viec/job-GS-1024-shoot",
+      "to": "/staff/anh-xem-truoc/job-GS-1024-shoot",
+      "via": "Ảnh xem trước →"
+    },
+    {
+      "from": "/lich-chup",
+      "to": "/lich-chup/GS-1024",
+      "via": "Xem chi tiết booking"
+    },
+    {
+      "from": "/lich-chup/GS-1024",
+      "to": "/chon-anh/GS-1024",
+      "via": "Chọn ảnh cần chỉnh"
+    },
+    {
+      "from": "/staff/viec-cua-toi",
+      "to": "/staff/cong-viec/job-GS-1024-edit",
+      "via": "Chỉnh ảnh (GS-1024)Nguyễn Thùy Linh, Chưa bắt đầu›"
+    },
+    {
+      "from": "/admin/hoi-thoai",
+      "to": "/admin/booking",
+      "via": "Booking"
+    },
+    {
+      "from": "/admin/booking",
+      "to": "/admin/booking/GS-1024",
+      "via": "14:00GS-1024Nguyễn Thùy LinhTốt nghiệp cá nhânGói Tốt nghiệp PremiumTrang điểm 13:00–14:00Chụp ảnh 14:00–16:00Trang điểm: MaiChụp ảnh: TuấnPhòng BCọc 540.000 ₫Thất bạiĐã thanh toánCòn lại 1.260.000 ₫Đã thanh toánĐã đặt lịchĐã chỉnh 1/1"
+    },
+    {
+      "from": "/lich-chup",
+      "to": "/lich-chup/GS-1024",
+      "via": "Xem chi tiết booking"
+    },
+    {
+      "from": "/lich-chup/GS-1024",
+      "to": "/nhan-anh/GS-1024",
+      "via": "Xem tiến độ nhận ảnh"
+    }
+  ],
+  "manualNavigation": [],
+  "applicationExceptions": [],
+  "error": null
+}

@@ -220,6 +220,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.a1-row-copy > .a1-thread-code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .a1-row-copy strong,
 .a1 .a1-chat-head h2 {
   font: 600 0.9375rem/1.5rem var(--font-body);

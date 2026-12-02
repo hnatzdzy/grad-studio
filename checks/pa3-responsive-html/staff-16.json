@@ -1,0 +1,1561 @@
+{
+  "suite": "staff",
+  "font": 16,
+  "cases": [
+    {
+      "slug": "staff-work",
+      "url": "/staff/viec-cua-toi",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chào Tuấn"
+          },
+          {
+            "level": 2,
+            "text": "THỨ NĂM, 22 THÁNG 10, 2026"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh An (GS-1022)"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC ẢNH"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 20,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-photos",
+      "url": "/staff/anh",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Ảnh"
+          },
+          {
+            "level": 2,
+            "text": "GS-1020 · Nguyễn Thùy Linh"
+          },
+          {
+            "level": 2,
+            "text": "GS-1022 · An"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-job",
+      "url": "/staff/cong-viec/job-GS-1020-shoot",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chi tiết công việc"
+          },
+          {
+            "level": 2,
+            "text": "Chụp ảnh GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC CỦA BẠN"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH VÀ YÊU CẦU"
+          },
+          {
+            "level": 2,
+            "text": "Cập nhật trạng thái"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-edit",
+      "url": "/staff/cong-viec/job-GS-1020-edit",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chỉnh ảnh GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH KHÁCH CHỌN (0/0)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 5,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-upload",
+      "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Đăng ảnh xem trước GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Kéo ảnh vào đây hoặc chọn từ máy"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH ĐÃ GỬI (12)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 13,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-week-tab",
+      "url": "/staff/viec-cua-toi",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chào Tuấn"
+          },
+          {
+            "level": 2,
+            "text": "THỨ HAI, 19 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ BA, 20 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ TƯ, 21 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ NĂM, 22 THÁNG 10, 2026"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh An (GS-1022)"
+          },
+          {
+            "level": 2,
+            "text": "THỨ SÁU, 23 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ BẢY, 24 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "CHỦ NHẬT, 25 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC ẢNH"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 16,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Thứ Hai, 19 tháng 10, 2026, 0 việc",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "staff-edit-filter",
+      "url": "/staff/cong-viec/job-GS-1022-edit",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 16,
+          "right": 329,
+          "width": 313,
+          "scrollWidth": 313,
+          "clientWidth": 313
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chỉnh ảnh GS-1022"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH KHÁCH CHỌN (0/2)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 4,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đã xong (2)",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "upload-confirm",
+      "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 12,
+          "right": 333,
+          "width": 321,
+          "scrollWidth": 319,
+          "clientWidth": 319
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Đăng ảnh xem trước GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Gửi ảnh cho khách chọn?"
+          },
+          {
+            "level": 2,
+            "text": "Kéo ảnh vào đây hoặc chọn từ máy"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH MỚI CHƯA GỬI (1)"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH ĐÃ GỬI (12)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Chưa gửi",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "staff-work",
+      "url": "/staff/viec-cua-toi",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chào Tuấn"
+          },
+          {
+            "level": 2,
+            "text": "THỨ NĂM, 22 THÁNG 10, 2026"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh An (GS-1022)"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC ẢNH"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 21,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-photos",
+      "url": "/staff/anh",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Ảnh"
+          },
+          {
+            "level": 2,
+            "text": "GS-1020 · Nguyễn Thùy Linh"
+          },
+          {
+            "level": 2,
+            "text": "GS-1022 · An"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 10,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-job",
+      "url": "/staff/cong-viec/job-GS-1020-shoot",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chi tiết công việc"
+          },
+          {
+            "level": 2,
+            "text": "Chụp ảnh GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC CỦA BẠN"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH VÀ YÊU CẦU"
+          },
+          {
+            "level": 2,
+            "text": "Cập nhật trạng thái"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-edit",
+      "url": "/staff/cong-viec/job-GS-1020-edit",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chỉnh ảnh GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH KHÁCH CHỌN (0/0)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 6,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-upload",
+      "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Đăng ảnh xem trước GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Kéo ảnh vào đây hoặc chọn từ máy"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH ĐÃ GỬI (12)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-week-tab",
+      "url": "/staff/viec-cua-toi",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chào Tuấn"
+          },
+          {
+            "level": 2,
+            "text": "THỨ HAI, 19 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ BA, 20 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ TƯ, 21 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ NĂM, 22 THÁNG 10, 2026"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh An (GS-1022)"
+          },
+          {
+            "level": 2,
+            "text": "THỨ SÁU, 23 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ BẢY, 24 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "CHỦ NHẬT, 25 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC ẢNH"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 16,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Thứ Hai, 19 tháng 10, 2026, 0 việc",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "staff-edit-filter",
+      "url": "/staff/cong-viec/job-GS-1022-edit",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 24,
+          "right": 729,
+          "width": 705,
+          "scrollWidth": 705,
+          "clientWidth": 705
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chỉnh ảnh GS-1022"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH KHÁCH CHỌN (0/2)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 4,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đã xong (2)",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "upload-confirm",
+      "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 153,
+          "right": 601,
+          "width": 448,
+          "scrollWidth": 446,
+          "clientWidth": 446
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Đăng ảnh xem trước GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Gửi ảnh cho khách chọn?"
+          },
+          {
+            "level": 2,
+            "text": "Kéo ảnh vào đây hoặc chọn từ máy"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH MỚI CHƯA GỬI (1)"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH ĐÃ GỬI (12)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Chưa gửi",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "staff-work",
+      "url": "/staff/viec-cua-toi",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "panel": {
+          "x": 0,
+          "right": 1280,
+          "width": 1280,
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chào Tuấn"
+          },
+          {
+            "level": 2,
+            "text": "THỨ NĂM, 22 THÁNG 10, 2026"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh An (GS-1022)"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC ẢNH"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 21,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-photos",
+      "url": "/staff/anh",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Ảnh"
+          },
+          {
+            "level": 2,
+            "text": "GS-1020 · Nguyễn Thùy Linh"
+          },
+          {
+            "level": 2,
+            "text": "GS-1022 · An"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 10,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-job",
+      "url": "/staff/cong-viec/job-GS-1020-shoot",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chi tiết công việc"
+          },
+          {
+            "level": 2,
+            "text": "Chụp ảnh GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC CỦA BẠN"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH VÀ YÊU CẦU"
+          },
+          {
+            "level": 2,
+            "text": "Cập nhật trạng thái"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-edit",
+      "url": "/staff/cong-viec/job-GS-1020-edit",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chỉnh ảnh GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH KHÁCH CHỌN (0/0)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 6,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-upload",
+      "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Đăng ảnh xem trước GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Kéo ảnh vào đây hoặc chọn từ máy"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH ĐÃ GỬI (12)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "staff-week-tab",
+      "url": "/staff/viec-cua-toi",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chào Tuấn"
+          },
+          {
+            "level": 2,
+            "text": "THỨ HAI, 19 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ BA, 20 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ TƯ, 21 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ NĂM, 22 THÁNG 10, 2026"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh An (GS-1022)"
+          },
+          {
+            "level": 2,
+            "text": "THỨ SÁU, 23 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "THỨ BẢY, 24 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "CHỦ NHẬT, 25 THÁNG 10, 2026"
+          },
+          {
+            "level": 2,
+            "text": "VIỆC ẢNH"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 16,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Thứ Hai, 19 tháng 10, 2026, 0 việc",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "staff-edit-filter",
+      "url": "/staff/cong-viec/job-GS-1022-edit",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 24,
+          "right": 913,
+          "width": 889,
+          "scrollWidth": 889,
+          "clientWidth": 889
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chỉnh ảnh GS-1022"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH KHÁCH CHỌN (0/2)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 4,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đã xong (2)",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "upload-confirm",
+      "url": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 409,
+          "right": 857,
+          "width": 448,
+          "scrollWidth": 446,
+          "clientWidth": 446
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Đăng ảnh xem trước GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Gửi ảnh cho khách chọn?"
+          },
+          {
+            "level": 2,
+            "text": "Kéo ảnh vào đây hoặc chọn từ máy"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH MỚI CHƯA GỬI (1)"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH ĐÃ GỬI (12)"
+          },
+          {
+            "level": 2,
+            "text": "TÓM TẮT"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Chưa gửi",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Chưa gửi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Gửi cho khách",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    }
+  ],
+  "exceptions": []
+}

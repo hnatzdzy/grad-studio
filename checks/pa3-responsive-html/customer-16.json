@@ -1,0 +1,2648 @@
+{
+  "suite": "customer",
+  "font": 16,
+  "cases": [
+    {
+      "slug": "chat-list",
+      "url": "/chat",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Trò chuyện (3)"
+          },
+          {
+            "level": 3,
+            "text": "Đang mở"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 11,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "chat-thread",
+      "url": "/chat?conversationId=conv-linh-pending",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Gói Tốt nghiệp Premium"
+          },
+          {
+            "level": 3,
+            "text": "YÊU CẦU ĐẶT LỊCH"
+          },
+          {
+            "level": 3,
+            "text": "ĐỀ XUẤT LỊCH CHỤP"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": [
+          {
+            "tag": "H2",
+            "id": "cu-thread-title",
+            "class": "",
+            "text": "Gói Tốt nghiệp Premium",
+            "overflowX": 93,
+            "overflowY": 0,
+            "ellipsis": true
+          },
+          {
+            "tag": "P",
+            "class": "",
+            "text": "Studio GradStudio",
+            "overflowX": 62,
+            "overflowY": 0,
+            "ellipsis": true
+          }
+        ]
+      }
+    },
+    {
+      "slug": "booking-request",
+      "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Gửi yêu cầu đặt lịch"
+          },
+          {
+            "level": 2,
+            "text": "GIÁ THAM KHẢO"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-bookings",
+      "url": "/lich-chup",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Lịch chụp của tôi"
+          },
+          {
+            "level": 2,
+            "text": "tháng 10 năm 2026"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 15,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-booking",
+      "url": "/lich-chup/GS-1020",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "Lịch đã thống nhất"
+          },
+          {
+            "level": 2,
+            "text": "Tiến trình"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Lịch sử thanh toán"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30%"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 70%"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 13,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "reminders",
+      "url": "/thong-bao",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Thông báo"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch của bạn"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Cách studio nhắc lịch"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "gateway",
+      "url": "/thanh-toan-thu/pay-9005",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Thanh toán thử"
+          },
+          {
+            "level": 2,
+            "text": "Thông tin thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Chọn kết quả thanh toán thử"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 10,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "payment-result",
+      "url": "/ket-qua-thanh-toan/pay-9005",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Kết quả thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Thông tin thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch sau thanh toán"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Thanh toán thành công"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-photos",
+      "url": "/chon-anh/GS-1020",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "level": 2,
+            "text": "ĐÃ CHỌN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 24,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "receive",
+      "url": "/nhan-anh/GS-1020",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Nhận ảnh"
+          },
+          {
+            "level": 2,
+            "text": "Chưa tới bước nhận ảnh"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "chat-details",
+      "url": "/chat?conversationId=conv-linh-pending",
+      "width": 360,
+      "font": 16,
+      "trigger": "button[aria-controls=cu-details]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 343,
+          "clientWidth": 343
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Gói Tốt nghiệp Premium"
+          },
+          {
+            "level": 3,
+            "text": "YÊU CẦU ĐẶT LỊCH"
+          },
+          {
+            "level": 3,
+            "text": "ĐỀ XUẤT LỊCH CHỤP"
+          },
+          {
+            "level": 2,
+            "text": "CHI TIẾT CUỘC TRÒ CHUYỆN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng chi tiết",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "A",
+          "via": "Gửi yêu cầu đặt lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng chi tiết",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gửi yêu cầu đặt lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Xem gói này",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng chi tiết",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gửi yêu cầu đặt lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Xem gói này",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng chi tiết",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gửi yêu cầu đặt lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Xem gói này",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "customer-menu",
+      "url": "/lich-chup",
+      "width": 360,
+      "font": 16,
+      "trigger": ".pub-menu-button",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 72,
+          "right": 352,
+          "width": 280,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Lịch chụp của tôi"
+          },
+          {
+            "level": 2,
+            "text": "tháng 10 năm 2026"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "A",
+          "via": "Trang chủ",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Trang chủ",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gói chụp",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Tin nhắn",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Lịch chụp của tôi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Thông báo",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đăng xuất",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "L\nLịch chụp của tôi,\nLinh",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng menu",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "customer-photo-filter",
+      "url": "/chon-anh/GS-1020",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 16,
+          "right": 199,
+          "width": 183,
+          "scrollWidth": 183,
+          "clientWidth": 183
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "level": 2,
+            "text": "ĐÃ CHỌN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Lưới",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "chat-list",
+      "url": "/chat",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Trò chuyện (3)"
+          },
+          {
+            "level": 3,
+            "text": "Đang mở"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 11,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "chat-thread",
+      "url": "/chat?conversationId=conv-linh-pending",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Gói Tốt nghiệp Premium"
+          },
+          {
+            "level": 3,
+            "text": "YÊU CẦU ĐẶT LỊCH"
+          },
+          {
+            "level": 3,
+            "text": "ĐỀ XUẤT LỊCH CHỤP"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "booking-request",
+      "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Gửi yêu cầu đặt lịch"
+          },
+          {
+            "level": 2,
+            "text": "GIÁ THAM KHẢO"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-bookings",
+      "url": "/lich-chup",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Lịch chụp của tôi"
+          },
+          {
+            "level": 2,
+            "text": "tháng 10 năm 2026"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 15,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-booking",
+      "url": "/lich-chup/GS-1020",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "Lịch đã thống nhất"
+          },
+          {
+            "level": 2,
+            "text": "Tiến trình"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Lịch sử thanh toán"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30%"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 70%"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 13,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "reminders",
+      "url": "/thong-bao",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Thông báo"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch của bạn"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Cách studio nhắc lịch"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "gateway",
+      "url": "/thanh-toan-thu/pay-9005",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Thanh toán thử"
+          },
+          {
+            "level": 2,
+            "text": "Thông tin thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Chọn kết quả thanh toán thử"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 10,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "payment-result",
+      "url": "/ket-qua-thanh-toan/pay-9005",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Kết quả thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Thông tin thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch sau thanh toán"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Thanh toán thành công"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-photos",
+      "url": "/chon-anh/GS-1020",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "level": 2,
+            "text": "ĐÃ CHỌN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 24,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "receive",
+      "url": "/nhan-anh/GS-1020",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Nhận ảnh"
+          },
+          {
+            "level": 2,
+            "text": "Chưa tới bước nhận ảnh"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "chat-details",
+      "url": "/chat?conversationId=conv-linh-pending",
+      "width": 768,
+      "font": 16,
+      "trigger": "button[aria-controls=cu-details]",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 751,
+          "clientWidth": 751
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Gói Tốt nghiệp Premium"
+          },
+          {
+            "level": 3,
+            "text": "YÊU CẦU ĐẶT LỊCH"
+          },
+          {
+            "level": 3,
+            "text": "ĐỀ XUẤT LỊCH CHỤP"
+          },
+          {
+            "level": 2,
+            "text": "CHI TIẾT CUỘC TRÒ CHUYỆN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng chi tiết",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "A",
+          "via": "Gửi yêu cầu đặt lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng chi tiết",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gửi yêu cầu đặt lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Xem gói này",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng chi tiết",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gửi yêu cầu đặt lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Xem gói này",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng chi tiết",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gửi yêu cầu đặt lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Xem gói này",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "customer-menu",
+      "url": "/lich-chup",
+      "width": 768,
+      "font": 16,
+      "trigger": ".pub-menu-button",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 484,
+          "right": 764,
+          "width": 280,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Lịch chụp của tôi"
+          },
+          {
+            "level": 2,
+            "text": "tháng 10 năm 2026"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "A",
+          "via": "Trang chủ",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Trang chủ",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Gói chụp",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Tin nhắn",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Lịch chụp của tôi",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "Thông báo",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đăng xuất",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "A",
+            "via": "L\nLịch chụp của tôi,\nLinh",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng menu",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "customer-photo-filter",
+      "url": "/chon-anh/GS-1020",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 32,
+          "right": 215,
+          "width": 183,
+          "scrollWidth": 183,
+          "clientWidth": 183
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "level": 2,
+            "text": "ĐÃ CHỌN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Lưới",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "chat-list",
+      "url": "/chat",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Trò chuyện (3)"
+          },
+          {
+            "level": 3,
+            "text": "Đang mở"
+          },
+          {
+            "level": 2,
+            "text": "Nhắn studio"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 23,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "chat-thread",
+      "url": "/chat?conversationId=conv-linh-pending",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Trò chuyện (3)"
+          },
+          {
+            "level": 3,
+            "text": "Đang mở"
+          },
+          {
+            "level": 2,
+            "text": "Gói Tốt nghiệp Premium"
+          },
+          {
+            "level": 3,
+            "text": "YÊU CẦU ĐẶT LỊCH"
+          },
+          {
+            "level": 3,
+            "text": "ĐỀ XUẤT LỊCH CHỤP"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 24,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "booking-request",
+      "url": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Gửi yêu cầu đặt lịch"
+          },
+          {
+            "level": 2,
+            "text": "GIÁ THAM KHẢO"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 15,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-bookings",
+      "url": "/lich-chup",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Lịch chụp của tôi"
+          },
+          {
+            "level": 2,
+            "text": "tháng 10 năm 2026"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 21,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-booking",
+      "url": "/lich-chup/GS-1020",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Chân dung CV"
+          },
+          {
+            "level": 2,
+            "text": "Lịch đã thống nhất"
+          },
+          {
+            "level": 2,
+            "text": "Tiến trình"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Lịch sử thanh toán"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30%"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 70%"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 19,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "reminders",
+      "url": "/thong-bao",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "panel": {
+          "x": 0,
+          "right": 1280,
+          "width": 1280,
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Thông báo"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch của bạn"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Cách studio nhắc lịch"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "gateway",
+      "url": "/thanh-toan-thu/pay-9005",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Thanh toán thử"
+          },
+          {
+            "level": 2,
+            "text": "Thông tin thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Chọn kết quả thanh toán thử"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 16,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "payment-result",
+      "url": "/ket-qua-thanh-toan/pay-9005",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Kết quả thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Thông tin thanh toán"
+          },
+          {
+            "level": 2,
+            "text": "Nhắc lịch sau thanh toán"
+          },
+          {
+            "level": 3,
+            "text": "Nhắc lịch GS-1020"
+          },
+          {
+            "level": 2,
+            "text": "Thanh toán thành công"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 20,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "customer-photos",
+      "url": "/chon-anh/GS-1020",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "level": 2,
+            "text": "ĐÃ CHỌN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 30,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "receive",
+      "url": "/nhan-anh/GS-1020",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "panel": {
+          "x": 0,
+          "right": 1280,
+          "width": 1280,
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Nhận ảnh"
+          },
+          {
+            "level": 2,
+            "text": "Chưa tới bước nhận ảnh"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 15,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "chat-details",
+      "url": "/chat?conversationId=conv-linh-pending",
+      "width": 1280,
+      "font": 16,
+      "trigger": "button[aria-controls=cu-details]",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 882,
+          "right": 1242,
+          "width": 360,
+          "scrollWidth": 358,
+          "clientWidth": 358
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tin nhắn với studio"
+          },
+          {
+            "level": 2,
+            "text": "Trò chuyện (3)"
+          },
+          {
+            "level": 3,
+            "text": "Đang mở"
+          },
+          {
+            "level": 2,
+            "text": "CHI TIẾT CUỘC TRÒ CHUYỆN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "tab": {
+          "contained": true,
+          "tag": "A",
+          "via": "Gửi yêu cầu đặt lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "customer-menu",
+      "url": "/lich-chup",
+      "width": 1280,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "customer-photo-filter",
+      "url": "/chon-anh/GS-1020",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 65,
+          "right": 248,
+          "width": 183,
+          "scrollWidth": 183,
+          "clientWidth": 183
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chọn ảnh cần chỉnh"
+          },
+          {
+            "level": 2,
+            "text": "ĐÃ CHỌN"
+          },
+          {
+            "level": 2,
+            "text": "DỊCH VỤ"
+          },
+          {
+            "level": 2,
+            "text": "TÀI KHOẢN"
+          },
+          {
+            "level": 2,
+            "text": "LIÊN HỆ"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 1,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Lưới",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    }
+  ],
+  "exceptions": []
+}

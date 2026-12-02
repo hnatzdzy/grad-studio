@@ -1,0 +1,716 @@
+{
+  "source": "d938033",
+  "auth": [
+    {
+      "name": "Protected return and logout for customer",
+      "ok": true,
+      "role": "customer",
+      "guard": "/dang-nhap?next=%2Flich-chup%2FGS-1020",
+      "restored": {
+        "url": "/lich-chup/GS-1020",
+        "heading": "Booking GS-1020",
+        "data": "Chân dung CV"
+      },
+      "afterLogout": "/dang-nhap",
+      "tokenPresentAfterLogout": false,
+      "guardedAgain": "/dang-nhap?next=%2Flich-chup%2FGS-1020",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": false
+        }
+      ]
+    },
+    {
+      "name": "customer denied on admin route",
+      "ok": true,
+      "role": "customer",
+      "deniedPath": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "protectedRequests": 0,
+      "backToOwnHome": "/lich-chup",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "customer denied on staff route",
+      "ok": true,
+      "role": "customer",
+      "deniedPath": "/staff/cong-viec/job-GS-1020-shoot",
+      "protectedRequests": 0,
+      "backToOwnHome": "/lich-chup",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "customer denied on superadmin route",
+      "ok": true,
+      "role": "customer",
+      "deniedPath": "/he-thong/cai-dat",
+      "protectedRequests": 0,
+      "backToOwnHome": "/lich-chup",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Protected return and logout for admin",
+      "ok": true,
+      "role": "admin",
+      "guard": "/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-linh-pending",
+      "restored": {
+        "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+        "heading": "Hội thoại & xếp lịch",
+        "data": "Mã hội thoại: conv-linh-pending"
+      },
+      "afterLogout": "/dang-nhap",
+      "tokenPresentAfterLogout": false,
+      "guardedAgain": "/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-linh-pending",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "admin denied on customer route",
+      "ok": true,
+      "role": "admin",
+      "deniedPath": "/lich-chup/GS-1020",
+      "protectedRequests": 0,
+      "backToOwnHome": "/admin/hoi-thoai",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "admin denied on staff route",
+      "ok": true,
+      "role": "admin",
+      "deniedPath": "/staff/cong-viec/job-GS-1020-shoot",
+      "protectedRequests": 0,
+      "backToOwnHome": "/admin/hoi-thoai",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "admin denied on superadmin route",
+      "ok": true,
+      "role": "admin",
+      "deniedPath": "/he-thong/cai-dat",
+      "protectedRequests": 0,
+      "backToOwnHome": "/admin/hoi-thoai",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Protected return and logout for staff",
+      "ok": true,
+      "role": "staff",
+      "guard": "/dang-nhap?next=%2Fstaff%2Fcong-viec%2Fjob-GS-1020-shoot",
+      "restored": {
+        "url": "/staff/cong-viec/job-GS-1020-shoot",
+        "heading": "Chi tiết công việc",
+        "data": "GS-1020"
+      },
+      "afterLogout": "/dang-nhap",
+      "tokenPresentAfterLogout": false,
+      "guardedAgain": "/dang-nhap?next=%2Fstaff%2Fcong-viec%2Fjob-GS-1020-shoot",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "staff denied on customer route",
+      "ok": true,
+      "role": "staff",
+      "deniedPath": "/lich-chup/GS-1020",
+      "protectedRequests": 0,
+      "backToOwnHome": "/staff/viec-cua-toi",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "staff denied on admin route",
+      "ok": true,
+      "role": "staff",
+      "deniedPath": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "protectedRequests": 0,
+      "backToOwnHome": "/staff/viec-cua-toi",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "staff denied on superadmin route",
+      "ok": true,
+      "role": "staff",
+      "deniedPath": "/he-thong/cai-dat",
+      "protectedRequests": 0,
+      "backToOwnHome": "/staff/viec-cua-toi",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Protected return and logout for superadmin",
+      "ok": true,
+      "role": "superadmin",
+      "guard": "/dang-nhap?next=%2Fhe-thong%2Fcai-dat",
+      "restored": {
+        "url": "/he-thong/cai-dat",
+        "heading": "Cài đặt",
+        "data": "GIỜ MỞ CỬA"
+      },
+      "afterLogout": "/dang-nhap",
+      "tokenPresentAfterLogout": false,
+      "guardedAgain": "/dang-nhap?next=%2Fhe-thong%2Fcai-dat",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/settings",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "superadmin denied on customer route",
+      "ok": true,
+      "role": "superadmin",
+      "deniedPath": "/lich-chup/GS-1020",
+      "protectedRequests": 0,
+      "backToOwnHome": "/he-thong/tai-khoan",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "superadmin denied on admin route",
+      "ok": true,
+      "role": "superadmin",
+      "deniedPath": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "protectedRequests": 0,
+      "backToOwnHome": "/he-thong/tai-khoan",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "superadmin denied on staff route",
+      "ok": true,
+      "role": "superadmin",
+      "deniedPath": "/staff/cong-viec/job-GS-1020-shoot",
+      "protectedRequests": 0,
+      "backToOwnHome": "/he-thong/tai-khoan",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Off-origin next is rejected",
+      "ok": true,
+      "destination": "/lich-chup",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Guest booking request keeps its return path after in-app logout",
+      "ok": true,
+      "loginPath": "/dang-nhap?next=%2Fyeu-cau%3FpackageId%3Dpkg-tot-nghiep-premium",
+      "returned": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+      "selectedPackage": "pkg-tot-nghiep-premium",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+          "bearer": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "bearer": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        }
+      ]
+    }
+  ],
+  "special": [
+    {
+      "name": "No payment ID at /thanh-toan-thu",
+      "ok": true,
+      "page": {
+        "url": "/thanh-toan-thu",
+        "heading": "Thanh toán thử",
+        "data": "Không tìm thấy khoản thanh toán này hoặc đường dẫn chưa đầy đủ."
+      },
+      "paymentRequests": 0,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "No payment ID at /ket-qua-thanh-toan",
+      "ok": true,
+      "page": {
+        "url": "/ket-qua-thanh-toan",
+        "heading": "Kết quả thanh toán",
+        "data": "Không tìm thấy khoản thanh toán này hoặc đường dẫn chưa đầy đủ."
+      },
+      "paymentRequests": 0,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Payment result reload never writes",
+      "ok": true,
+      "page": {
+        "url": "/ket-qua-thanh-toan/pay-9005",
+        "heading": "Kết quả thanh toán",
+        "data": "GS-1020"
+      },
+      "methods": ["GET"],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/pay-9005",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Customer cannot read another customer’s gallery",
+      "ok": true,
+      "page": {
+        "url": "/chon-anh/GS-1022",
+        "heading": "Chọn ảnh cần chỉnh",
+        "data": "Bạn không có quyền thực hiện thao tác này"
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1022/gallery",
+          "bearer": true
+        }
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "name": "Sending a chat message renders the new data without a reload",
+      "ok": true,
+      "page": {
+        "url": "/chat?conversationId=conv-linh-pending",
+        "heading": "Tin nhắn với studio",
+        "data": "Kiểm tra routing PA#3: tin nhắn xuất hiện ngay khi gửi."
+      },
+      "sameDocument": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations/conv-linh-pending",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "bearer": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/conversations/messages",
+          "bearer": true
+        }
+      ]
+    },
+    {
+      "name": "Creating GS-1024 shows its booking link without a reload",
+      "ok": true,
+      "page": {
+        "url": "/admin/booking/GS-1024",
+        "heading": "Chụp ảnh tốt nghiệp của Nguyễn Thùy Linh",
+        "data": "Chờ cọc 30%"
+      },
+      "sameDocument": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-1024",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "bearer": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/bookings",
+          "bearer": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings/GS-1024",
+          "bearer": true
+        }
+      ]
+    }
+  ],
+  "applicationExceptions": 0
+}

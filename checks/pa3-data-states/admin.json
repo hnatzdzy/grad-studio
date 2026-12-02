@@ -1,0 +1,996 @@
+{
+  "group": "admin",
+  "method": "Isolated actual mock processes started in normal, slow, error and empty. Route tests forward auth to normal to let the data screens mount. The separate auth suite forwards auth to the selected mode. The UI Retry switches to the normal process on the same page.",
+  "idleMs": 3000,
+  "upstreams": [
+    {
+      "mode": "normal",
+      "pid": 6928,
+      "port": "51446"
+    },
+    {
+      "mode": "slow",
+      "pid": 2528,
+      "port": "51450"
+    },
+    {
+      "mode": "error",
+      "pid": 33604,
+      "port": "51453"
+    },
+    {
+      "mode": "empty",
+      "pid": 39080,
+      "port": "51449"
+    }
+  ],
+  "screens": [
+    {
+      "role": "Admin",
+      "account": "thao",
+      "name": "Admin inbox",
+      "path": "/admin/hoi-thoai",
+      "compartment": "whole screen",
+      "target": "/api/admin/conversations",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Pre",
+          "markers": ["Khách đang chờ", "Bảo"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3294,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3474,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3642,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3643,
+              "elapsedMs": 152
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3809,
+              "elapsedMs": 154
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải…"],
+          "data": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Pre",
+          "markers": ["Khách đang chờ", "Bảo"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 7435,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 7614,
+              "elapsedMs": 2026
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 9654,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 9655,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 11682,
+              "elapsedMs": 2008
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Hội thoại & xếp lịch\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐang tư vấn\nH\nHoa\nGói Tốt nghiệp Premium\nĐã chốt lịch\nP\nPhúc\nGói Tốt nghiệp",
+          "markers": ["Khách đang chờ", "Bảo"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 14166,
+              "elapsedMs": 152
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "error",
+              "status": 500,
+              "atMs": 14337,
+              "elapsedMs": 174
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 14932,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 15118,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 15120,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 15301,
+              "elapsedMs": 155
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Hội thoại & xếp lịch\n\nChưa có hội thoại nào.",
+          "markers": ["Chưa có hội thoại nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 16018,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 16198,
+              "elapsedMs": 174
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Admin",
+      "account": "thao",
+      "name": "Admin selected thread",
+      "path": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "compartment": "/api/admin/conversations/conv-linh-pending",
+      "target": "/api/admin/conversations/conv-linh-pending",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Pre",
+          "markers": ["Mã hội thoại: conv-linh-pending", "Em muốn chụp tốt nghiệp"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 16835,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 17000,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 17168,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 17168,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 17337,
+              "elapsedMs": 169
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải…"],
+          "data": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Pre",
+          "markers": ["Mã hội thoại: conv-linh-pending", "Em muốn chụp tốt nghiệp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 21007,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 21194,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 21387,
+              "elapsedMs": 2022
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 21392,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 23424,
+              "elapsedMs": 157
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐang tư vấn\nH\nHoa\nGói Tốt nghiệp Premium\nĐã chốt lịch\nP\nPhúc\nGói Tốt nghiệp Premium\nĐang tư vấn\nA\nAn\nGS-1021\nĐã chốt lịch\nA\nAn\nGS-1022\nĐã chốt lịch\nA\nAn\nGS-1023\nĐã chốt lịch\n\nCó lỗi xảy ra, vui l",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐang tư vấn\nH\nHoa\nGói Tốt nghiệp Premium\nĐã chốt lịch\nP\nPhúc\nGói Tốt nghiệp",
+          "markers": ["Mã hội thoại: conv-linh-pending", "Em muốn chụp tốt nghiệp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 24014,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 24193,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "error",
+              "status": 500,
+              "atMs": 24378,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 24379,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 24977,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 25156,
+              "elapsedMs": 156
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Hội thoại & xếp lịch\n\nHỘI THOẠI\n\nKhách đang chờ\nTìm khách hàng\nTất cả 9\nChưa trả lời 1\nĐang tư vấn 2\nĐã chốt lịch 6\nHoàn thành 0\nB\nBảo\nChưa trả lời\nL\nNguyễn Thùy Linh\nGS-1020\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nL\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐang tư vấn\nH\nHoa\nGói Tốt nghiệp Premium\nĐã chốt lịch\nP\nPhúc\nGói Tốt nghiệp Premium\nĐang tư vấn\nA\nAn\nGS-1021\nĐã chốt lịch\nA\nAn\nGS-1022\nĐã chốt lịch\nA\nAn\nGS-1023\nĐã chốt lịch\nL",
+          "markers": ["Mã hội thoại: conv-linh-pending", "Hội thoại chưa có tin nhắn."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 25740,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 25914,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-pending",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 26116,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 26117,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 26292,
+              "elapsedMs": 159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Admin",
+      "account": "thao",
+      "name": "Admin resource assignment",
+      "path": "/admin/hoi-thoai?conversationId=conv-linh-1024",
+      "compartment": "/api/availability/resources",
+      "target": "/api/availability/resources",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Phân công\n\nPhòng chụp: Phòng B\n\nTrang điểm\nChọn người\nChụp ảnh\nChọn người\nChỉnh ảnh\nChọn người",
+          "markers": ["Phân công", "Phòng chụp: Phòng B"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 26875,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27047,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-1024",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27224,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27225,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27397,
+              "elapsedMs": 168
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải danh sách nhân viên…"],
+          "data": "Phân công\n\nPhòng chụp: Phòng B\n\nTrang điểm\nChọn người\nChụp ảnh\nChọn người\nChỉnh ảnh\nChọn người",
+          "markers": ["Phân công", "Phòng chụp: Phòng B"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 31058,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 31230,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-1024",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 31402,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 31403,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 31581,
+              "elapsedMs": 165
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Phân công\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Phân công\n\nPhòng chụp: Phòng B\n\nTrang điểm\nChọn người\nChụp ảnh\nChọn người\nChỉnh ảnh\nChọn người",
+          "markers": ["Phân công", "Phòng chụp: Phòng B"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 33899,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 34078,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-1024",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 34244,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "error",
+              "status": 500,
+              "atMs": 34245,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 34415,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 34978,
+              "elapsedMs": 156
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Phân công\n\nStudio chưa có nhân viên nào để phân công.",
+          "markers": ["Studio chưa có nhân viên nào để phân công."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 35623,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 35802,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/conversations/conv-linh-1024",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 35979,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/availability/resources",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 35981,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 36160,
+              "elapsedMs": 159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Admin",
+      "account": "thao",
+      "name": "Admin booking list",
+      "path": "/admin/booking",
+      "compartment": "whole screen",
+      "target": "/api/admin/bookings",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Booking\n0\nSắp chụp\nĐã đặt lịch, chưa chụp xong\n2\nChờ cọc 30%\nChưa chặn người, phòng\n2\nĐã chụp, đang xử lý ảnh\nĐã chụp, chưa hoàn thành\nTìm booking\nSắp xếp theo\nNgày chụp\n\nTrạng thái booking\n\nTất cả 4\nChờ cọc 30% 2\nĐã đặt lịch 2\nHoàn thành 0\nĐã hủy 0\nThanh toán\nTất cả\nTừ ngày chụp",
+          "markers": ["GS-1022"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 36806,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 36983,
+              "elapsedMs": 169
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải danh sách booking…"],
+          "data": "Booking\n0\nSắp chụp\nĐã đặt lịch, chưa chụp xong\n2\nChờ cọc 30%\nChưa chặn người, phòng\n2\nĐã chụp, đang xử lý ảnh\nĐã chụp, chưa hoàn thành\nTìm booking\nSắp xếp theo\nNgày chụp\n\nTrạng thái booking\n\nTất cả 4\nChờ cọc 30% 2\nĐã đặt lịch 2\nHoàn thành 0\nĐã hủy 0\nThanh toán\nTất cả\nTừ ngày chụp",
+          "markers": ["GS-1022"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 40631,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 40801,
+              "elapsedMs": 2007
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Booking\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Booking\n0\nSắp chụp\nĐã đặt lịch, chưa chụp xong\n2\nChờ cọc 30%\nChưa chặn người, phòng\n2\nĐã chụp, đang xử lý ảnh\nĐã chụp, chưa hoàn thành\nTìm booking\nSắp xếp theo\nNgày chụp\n\nTrạng thái booking\n\nTất cả 4\nChờ cọc 30% 2\nĐã đặt lịch 2\nHoàn thành 0\nĐã hủy 0\nThanh toán\nTất cả\nTừ ngày chụp\nĐến ngày chụp\nXóa lọc\n\n4 booking\n\nThứ Sáu, 23/10/2026\n1 booking\n14:00\nGS-1023\nA",
+          "markers": ["GS-1022"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 43281,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings",
+              "mode": "error",
+              "status": 500,
+              "atMs": 43454,
+              "elapsedMs": 152
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 43969,
+              "elapsedMs": 155
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Booking\n\nChưa có booking nào.",
+          "markers": ["Chưa có booking nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 44684,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 44852,
+              "elapsedMs": 156
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Admin",
+      "account": "thao",
+      "name": "Admin booking detail",
+      "path": "/admin/booking/GS-1022",
+      "compartment": "whole screen",
+      "target": "/api/admin/bookings/GS-1022",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Booking\nGS-1022\nChụp ảnh tốt nghiệp của An\nĐã đặt lịch\nThứ Năm, 22/10/2026\nMở hội thoại\nĐổi lịch\nHủy lịch\n\nViệc chụp ảnh đã hoàn thành nên không đổi lịch được.\n\nTHANH TOÁN\n\nTổng\n1.800.000 ₫\n\nCọc 30%\n540.000 ₫\nĐã thanh toán\nTạo ngày 22/10/2026 lúc 08:00\nCó kết quả ngày 22/10/2026 ",
+          "markers": ["GS-1022", "Gói Tốt nghiệp Premium"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 45503,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings/GS-1022",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 45681,
+              "elapsedMs": 161
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải chi tiết booking…"],
+          "data": "Booking\nGS-1022\nChụp ảnh tốt nghiệp của An\nĐã đặt lịch\nThứ Năm, 22/10/2026\nMở hội thoại\nĐổi lịch\nHủy lịch\n\nViệc chụp ảnh đã hoàn thành nên không đổi lịch được.\n\nTHANH TOÁN\n\nTổng\n1.800.000 ₫\n\nCọc 30%\n540.000 ₫\nĐã thanh toán\nTạo ngày 22/10/2026 lúc 08:00\nCó kết quả ngày 22/10/2026 ",
+          "markers": ["GS-1022", "Gói Tốt nghiệp Premium"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 49334,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings/GS-1022",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 49512,
+              "elapsedMs": 2017
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Booking\nGS-1022\nBooking GS-1022\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Booking\nGS-1022\nChụp ảnh tốt nghiệp của An\nĐã đặt lịch\nThứ Năm, 22/10/2026\nMở hội thoại\nĐổi lịch\nHủy lịch\n\nViệc chụp ảnh đã hoàn thành nên không đổi lịch được.\n\nTHANH TOÁN\n\nTổng\n1.800.000 ₫\n\nCọc 30%\n540.000 ₫\nĐã thanh toán\nTạo ngày 22/10/2026 lúc 08:00\nCó kết quả ngày 22/10/2026 lúc 08:01\nCòn lại\n1.260.000 ₫\nĐã thanh toán\nTạo ngày 22/10/2026 lúc 18:00\nCó kết",
+          "markers": ["GS-1022", "Gói Tốt nghiệp Premium"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 51993,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings/GS-1022",
+              "mode": "error",
+              "status": 500,
+              "atMs": 52186,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings/GS-1022",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 52781,
+              "elapsedMs": 158
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Booking\nGS-1022\nChụp ảnh tốt nghiệp của An\nĐã đặt lịch\nChưa có lịch chụp\nMở hội thoại\nĐổi lịch\nHủy lịch\n\nViệc chụp ảnh đã hoàn thành nên không đổi lịch được.\n\nTHANH TOÁN\n\nTổng\n1.800.000 ₫\n\nCọc 30%\n540.000 ₫\n\nChưa có giao dịch nào.\n\nCòn lại\n1.260.000 ₫\n\nChưa có giao dịch nào.\n\nTHÔNG TIN\nLoại buổi chụp\nTốt nghiệp cá nhân\nGói\nGói Tốt nghiệp Premium\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm\nKhông có\nGiá chốt\n1.800.000 ₫\nLỊCH VÀ PHÂN CÔNG\n\nChưa có mốc lịch nào.\n\nTIẾN ĐỘ\nCh",
+          "markers": ["GS-1022", "Chưa có mốc lịch nào.", "Chưa có giao dịch nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 53452,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/bookings/GS-1022",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 53634,
+              "elapsedMs": 158
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Admin",
+      "account": "thao",
+      "name": "Admin notification popover",
+      "path": "/admin/booking",
+      "compartment": "/api/admin/notifications",
+      "target": "/api/admin/notifications",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Thông báo\nAn đã thanh toán cọc 540.000đ cho booking GS-1023 nhưng lịch đã có người đặt, cần đổi sang giờ trống.\n08:01 ngày 23/10/2026\n›\nAn đã thanh toán phần còn lại 1.260.000đ cho booking GS-1022.\n18:01 ngày 22/10/2026\n›\nTuấn đã đăng 3 ảnh xem trước cho booking GS-1022.\n16:32 ng",
+          "markers": ["Bảo"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/admin/notifications",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 55039,
+              "elapsedMs": 170
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải thông báo…"],
+          "data": "Thông báo\nAn đã thanh toán cọc 540.000đ cho booking GS-1023 nhưng lịch đã có người đặt, cần đổi sang giờ trống.\n08:01 ngày 23/10/2026\n›\nAn đã thanh toán phần còn lại 1.260.000đ cho booking GS-1022.\n18:01 ngày 22/10/2026\n›\nTuấn đã đăng 3 ảnh xem trước cho booking GS-1022.\n16:32 ng",
+          "markers": ["Bảo"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/admin/notifications",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 59460,
+              "elapsedMs": 2021
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Thông báo\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Thông báo\nAn đã thanh toán cọc 540.000đ cho booking GS-1023 nhưng lịch đã có người đặt, cần đổi sang giờ trống.\n08:01 ngày 23/10/2026\n›\nAn đã thanh toán phần còn lại 1.260.000đ cho booking GS-1022.\n18:01 ngày 22/10/2026\n›\nTuấn đã đăng 3 ảnh xem trước cho booking GS-1022.\n16:32 ngày 22/10/2026\n›\nAn đã thanh toán cọc 540.000đ cho booking GS-1022.\n08:01 ngày 22",
+          "markers": ["Bảo"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/admin/notifications",
+              "mode": "error",
+              "status": 500,
+              "atMs": 62749,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/notifications",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 63316,
+              "elapsedMs": 160
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Thông báo\n\nChưa có thông báo nào.",
+          "markers": ["Chưa có thông báo nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/admin/notifications",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 64772,
+              "elapsedMs": 159
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authentication": [],
+  "exceptions": [],
+  "fatal": null
+}

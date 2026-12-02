@@ -1,0 +1,184 @@
+{
+  "group": "auth",
+  "method": "Isolated actual mock processes started in normal, slow, error and empty. Route tests forward auth to normal to let the data screens mount. The separate auth suite forwards auth to the selected mode. The UI Retry switches to the normal process on the same page.",
+  "idleMs": 3000,
+  "upstreams": [
+    {
+      "mode": "normal",
+      "pid": 40752,
+      "port": "58986"
+    },
+    {
+      "mode": "slow",
+      "pid": 34164,
+      "port": "58992"
+    },
+    {
+      "mode": "error",
+      "pid": 14832,
+      "port": "58990"
+    },
+    {
+      "mode": "empty",
+      "pid": 30980,
+      "port": "58991"
+    }
+  ],
+  "screens": [],
+  "authentication": [
+    {
+      "role": "customer",
+      "account": "linh",
+      "path": "/lich-chup",
+      "error": "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "protectedRequestsBeforeRetry": 0,
+      "recovered": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nTất cả (1)\nChờ cọc 30% (0)\nĐã đặt lịch (1)\nHoàn thành (0)\nĐã hủy (0)\ntháng 10 năm 2026\nT2\n12\nT3\n13\nT4\n14\nT5\n15\nT6\n16\nT7\n17\nCN\n18\n\nThứ Bảy, 17 tháng 10, 2026\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00",
+      "sameDocument": true,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "error",
+          "status": 500,
+          "atMs": 3364,
+          "elapsedMs": 174
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "error",
+          "status": 500,
+          "atMs": 3365,
+          "elapsedMs": 175
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 3938,
+          "elapsedMs": 164
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 4113,
+          "elapsedMs": 155
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "account": "thao",
+      "path": "/admin/booking",
+      "error": "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "protectedRequestsBeforeRetry": 0,
+      "recovered": "Booking\n0\nSắp chụp\nĐã đặt lịch, chưa chụp xong\n2\nChờ cọc 30%\nChưa chặn người, phòng\n2\nĐã chụp, đang xử lý ảnh\nĐã chụp, chưa hoàn thành\nTìm booking\nSắp xếp theo\nNgày chụp\n\nTrạng thái booking\n\nTất cả 4\nChờ cọc 30% 2\nĐã đặt lịch 2\nHoàn thành 0\nĐã hủy 0\nThanh toán\nTất cả\nTừ ngày chụp\nĐến ngày chụp\nXóa lọc\n\n4 book",
+      "sameDocument": true,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "error",
+          "status": 500,
+          "atMs": 6161,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 6742,
+          "elapsedMs": 157
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 6911,
+          "elapsedMs": 156
+        }
+      ]
+    },
+    {
+      "role": "staff",
+      "account": "tuan",
+      "path": "/staff/viec-cua-toi",
+      "error": "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "protectedRequestsBeforeRetry": 0,
+      "recovered": "Chào Tuấn\n\nNgày 22/10/2026: 1 buổi chụp và 4 việc ảnh được giao.\n\n‹\n›\nNgày\nTuần\nT2\n19\nT3\n20\nT4\n21\nT5\n22\nT6\n23\nT7\n24\nCN\n25\nTHỨ NĂM, 22 THÁNG 10, 2026\n\n14:00–16:00\n\nChụp ảnh\nHoàn thành\nChụp ảnh An (GS-1022)\n\nPhòng B\n\nGói Tốt nghiệp Premium\n\nMở công việc →\nVIỆC ẢNH\nẢnh xem trước (GS-1020)\nNguyễn Thùy Linh, Hoàn ",
+      "sameDocument": true,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "error",
+          "status": 500,
+          "atMs": 8577,
+          "elapsedMs": 168
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 9141,
+          "elapsedMs": 162
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 9315,
+          "elapsedMs": 155
+        }
+      ]
+    },
+    {
+      "role": "superadmin",
+      "account": "superadmin",
+      "path": "/he-thong/tai-khoan",
+      "error": "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "protectedRequestsBeforeRetry": 0,
+      "recovered": "Tài khoản Admin\n\nSuperadmin tạo và quản lý tài khoản quản lý studio; không xử lý booking.\n\n＋\nTạo Admin\nTìm tài khoản\nTất cả\nHoạt động\nĐã khóa\nDanh sách tài khoản Admin\nHỌ TÊN VÀ E-MAIL\tCHỨC DANH\tTRẠNG THÁI\tĐĂNG NHẬP GẦN NHẤT\tNGÀY TẠO\n\nT\n\nThảo\n\nthao@gradstudio.test\n\n\tQuản lý studio\tHoạt động\t02/12/2026 17:34\t0",
+      "sameDocument": true,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "error",
+          "status": 500,
+          "atMs": 10945,
+          "elapsedMs": 158
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 11465,
+          "elapsedMs": 165
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 11643,
+          "elapsedMs": 153
+        }
+      ]
+    }
+  ],
+  "exceptions": [],
+  "fatal": null
+}

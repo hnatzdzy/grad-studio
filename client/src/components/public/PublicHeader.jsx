@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../../auth/roles.js';
+import { keepDialogTabFocus } from '../keepDialogTabFocus.js';
 import Logo from './Logo.jsx';
 
 // The header of the export (components/customer/Header.tsx) on the F1 pages.
@@ -181,6 +182,7 @@ export default function PublicHeader() {
         className="pub-drawer"
         aria-label="Menu"
         onClose={onDrawerClose}
+        onKeyDown={keepDialogTabFocus}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}

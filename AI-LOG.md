@@ -3474,9 +3474,68 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Publication:** Kept as a local commit in this follow-up; no push or new PR is part of this approval note.
 - **Publication follow-up (chat):** Vy subsequently requests publishing the completed work to main and starting current main for a full manual run. At Vy's express request, this follow-up is not copied into brief.md. The assistant interprets the publication request and the approved wording as permission to finish this limited documentation publication without waiting for a second member's review, an exception to AGENTS.md §7 for this approval note only; no independent reviewer approval is claimed. Use a normal push, successful CI on the exact final head, and a merge commit. Existing feature records already on main and unrelated local files are not republished as stale code. Publication and preview receipts are reported after they exist.
 
-## PA#4 — Express back end
+### 2026-12-02 — Vy — Package catalogue images and verify the GS-1024 journey
 
-## PA#5 — Harness and AI dossier
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** Verbatim in `brief.md` at `c2eda7e`, committed before the change. Make catalogue photos load on a static host that forwards `/api` only, then walk GS-1024 using the UI.
+- **Changed:** `client/vite.config.js` now emits the public catalogue JPEGs from the existing source folder under `dist/catalogue/`. The dev proxy still serves the source via the mock. Preview serves the emitted images directly. Updated the image source README in the same change (`4977519`). Added screenshots and recorded browser and HTTP results under `checks/catalogue-build-assets/` (86425f5).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** Early probes expected a fixed order for the booking-request query and omitted the required message. The rendered link and form error showed both assumptions. A later probe picked the other Linh inbox row because both rows had the same label after agreement. The assistant corrected the temporary probes, opened both matching rows through the UI and repeated the flow using a fresh mock.
+- **Checks:** `npm run check`, `npm test` (209/209) and build passed. Under the API-only proxy, 24/24 URLs returned HTML before and original JPEG bytes after. Real image rendering passed on three screens at 360/768/1280 px. Nu reported zero messages for the three rendered desktop catalogue pages. Package-list modes and Retry worked across isolated mock restarts. GS-1024 passed 13/13 business steps through app controls with zero manually opened URLs, including the failed deposit, successful retry and receipt. Checks were run by the assistant on the isolated worktree. The user demo on port 5179 stayed separate.
+
+### 2026-12-02 — Vy — Distinguish matching Admin inbox rows
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** Initial request in `brief.md` (`1742f72`), then Vy approved the exact labels and said to proceed directly (`240c366`). Work kept local on `vy/admin-inbox-disambiguation`.
+- **Changed:** `ConversationsPage.jsx` adds the existing conversation ID to each row whose visible name, subtitle and status match another row. It adds the same text to the button's accessible name. `conversations.css` wraps long IDs (`a998ef4`). Before evidence is in `cc58d1d`. After results and screenshots are in `ae872ac`.
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** A baseline browser probe tried the Superadmin reminder select while settings were still loading. A later mode probe returned a DOM element and failed Chrome's serialization. The rendered loading state and the DevTools error identified those probe mistakes. The assistant added a readiness wait and returned booleans, then reran both checks.
+- **Checks:** Assistant checks passed for `npm run check`, `npm test` (209/209) and build. Chromium reproduced identical rows before the change, then verified both labels and direct selection at 360/768/1280 px. At 32 px default text the codes wrapped and the document stayed within the viewport. Slow, error with Retry, and empty passed for the Admin list. Nu reported zero messages for rendered HTML. The final browser run passed 18/18 checkpoints, including receipt of GS-1024, booking cancellation and rescheduling, and Superadmin account creation and settings.
+
+### 2026-12-02 — Vy — Verify PA#3 routing and preserve the return path after sign-out
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** The routing checklist in `brief.md` (`c60bc55`), committed before testing. Use the local build that includes the catalogue packaging and inbox changes, with an isolated mock. Repair any reproduced route errors.
+- **Changed:** The login screen consumes the transient sign-out marker from `AuthContext.jsx` and preserves the logout notice for that visit. Clicking another protected page later in the same document now preserves its own `next` path and query (`d938033`). The route table, baseline reproduction and checks are in `checks/pa3-routing/` (`0e673c2`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The first browser probe expected a conditional field on the unfilled request form and guessed the no-payment-ID wording. Reading the rendered UI and component exposed those test assumptions, so the probe was corrected. The actual regression was a missing `next` when following a package's request link after sign-out. The baseline browser run captured the missing query, then the auth patch passed the same sequence with the selected package intact.
+- **Checks:** Assistant-run production browser matrix passed 40/40 cases for 25 documented route patterns, covering direct, reload, rendered links and browser Back. All 18 authentication and role checks, four special/ownership checks and two same-document action checks passed. All 434 authenticated requests sampled in the route matrix carried Bearer. The return notice and labels fit at 360/768/1280 px, and Nu reported zero messages on the rendered sign-in page. Build, format and lint, and 209/209 tests passed. The criterion 2 recommendation is a draft 10/10 for the tested build.
+
+### 2026-12-02 — Vy — Verify PA#3 data screens in all mock modes
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** In `brief.md` (`f8d425a`), recorded before testing. Verify loading, error and Retry, empty data and idle API traffic on the latest build. Check session errors separately from page data errors.
+- **Changed:** Recorded evidence for 28 screens and data panels, 450 observed API requests, 12 explicit list counts, four session-recovery cases and the process-restart sample under `checks/pa3-data-states/` (`b12ee82`). The source under test was `f0794b8`.
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The first browser probe treated the proposal's “Đang chờ khách trả lời” status as a loader and searched inside a sidebar the empty chat replaces with an onboarding card. The rendered selectors and source showed both assumptions. The assistant narrowed loader detection to loading markup, checked the empty card in the page, and reran the affected cases.
+- **Checks:** Build, format and lint, and `npm test` (209/209) passed. Chromium verified 112/112 mode cases and 12/12 empty lists. The initial request and three-second idle observations had no duplicates or idle API traffic. Session restore failed cleanly under the global error mode and recovered in the same document in all four roles. Separate real mock restarts also verified Retry on the guest packages and protected bookings pages. Assistant-run evidence supports a draft 10/10 for criterion 3.
+
+### 2026-12-02 — Vy — Show the chat composer label and verify PA#3 forms
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** In `brief.md` (`bc7449f`), recorded before the source change. Show *Tin nhắn cho studio* and verify local validation, API errors, retained values, repeated submission and invalid preview uploads. Vy asked to notify Hằng and she was tagged before the edit in [PR #35](https://github.com/NhatVy177/grad-studio/pull/35#issuecomment-7342935489).
+- **Changed:** Made the existing label visible above the field in both customer chat views, with its association intact (`3dabdcb`). Added the request traces and layout evidence to `checks/pa3-form-validation/` (`06d2889`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The first probes used the wrong wording and response status for duplicate e-mail, and read a button's own disabled property without allowing for a disabled fieldset or `aria-disabled`. Comparing the rendered controls and request statuses caught the probe errors. The assistant corrected the probes and reran the affected scenarios. The first log insertion matched an inline heading reference. The commit diff caught the placement error, and the assistant restored the historical line and moved the entry.
+- **Checks:** Assistant-run Chrome passed 111/112 assertions across 20 scenarios on a production build with isolated mocks. Both composers passed the 360/768/1280 px checks at 16 px and 32 px browser text. The wrong-type and 2,097,153-byte files caused no upload requests. The Admin clash planner shows a contract-shaped `items[0].start` API error in a general alert, with no association to the date or time field. Build and `npm run check` passed, and `npm test` passed 209/209. The demo on port 5179 was untouched. No independent human check was recorded.
+
+### 2026-12-02 — Vy — Apply Hằng's review to the chat composer
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** In `brief.md` (`9fde80e`). Apply the prior chat label request with [Hằng's confirmation and feedback](https://github.com/NhatVy177/grad-studio/pull/35#issuecomment-7343061833).
+- **Changed:** Moved the general API alert beneath the message row in the shared composer, so both views show field and general errors below the textarea. Updated the F3 documentation (`eaf3202)). Recorded baseline and browser checks in `checks/pa3-chat-review/` (`13f9074`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The baseline measured the 500 alert above the textarea in all six width/view pairs. The assistant moved the alert. A probe for enlarged text also forced scroll-to-center before every click, which made its focus check unreliable in the sticky thread layout. The assistant reran the send and actual focus-return checks with targeted controls and keyboard input, and measured the visible button's pointer hit target separately.
+- **Checks:** The isolated production browser runs passed 78/78 at each text size across 360/768/1280 px, plus 15/15 in the 360 px pointer probe. Both 400 and 500 errors show below the textbox, preserve the draft, restore deliberately moved focus and prevent a duplicate write. A successful retry clears the sent draft. Client build, `npm run check` and 209/209 mock tests passed. No independent human check was recorded.
+
+### 2026-12-02 — Vy — Verify and repair responsive open states for PA#3
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** In `brief.md` (`d7cdbcd`). Verify and repair open dialogs, navigation, filters and subtabs at 360/768/1280 px. Measure clipping and tap targets and verify keyboard focus and rendered HTML. Vy explicitly authorized fixing Hằng's two modal focus issues without prior notification (`9a8c569`).
+- **Changed:** Increased the shared F7 booking-code link from 24 to 44 px at 360 px (`651bde9)). Kept Tab and Shift+Tab inside the native modal public drawer and chat details sheet by wrapping at the focus boundaries (`1dfea82`). Added browser measurements and rendered-HTML checker evidence in `checks/pa3-responsive-html/` (`985b8f0`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The first 360 px Admin dialog probe looked for direct action buttons before opening the mobile overflow menu. The rendered actions exposed that test assumption. The assistant opened the menu first and checked focus returns to its button on closing the dialog. Two saved rendered HTML samples also contained a whitespace-only line. The diff check flagged it, and the normalized samples still passed Nu.
+- **Checks:** Assistant ran Chromium at 360/768/1280 px. All 124 normal-text and 39 enlarged-text customer cases fit horizontally and had one visible H1 with no skipped levels. The 24 modal cases wrapped keyboard focus in both directions and returned it with Escape. The F7 links both opened GS-1020 with Enter. Nu Html Checker 26.11.28 reported zero errors or warnings on 53 rendered documents. Client build, `npm run check` and 209/209 mock tests passed. No human check was recorded.
 
 ### 2026-11-29 — Yến — Sample payment expiry for issue #15
 
@@ -3732,9 +3791,6 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** The first registration duplicate check used `tuan@gradstudio.vn`, which is not a demo address, and was created as a new customer; the demo addresses in FRONTEND §3 end in `.test`, and the retry with `TUAN@GradStudio.test` gave the expected 400. That mock also holds a few test customers.
 - **Not checked:** Contract-check, mock `slow`/`empty` modes for the new endpoints, browser text at 200%, two tabs editing at once, password managers, Firefox/Safari, a screen reader, the OS file picker and a side-by-side check with Figma. No human acceptance.
 
-## PA#4 — Express back end
-
-## PA#5 — Harness and AI dossier
 ### 2026-12-01 — Vy — Review PR #41 Admin notifications
 
 - **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
@@ -3851,3 +3907,34 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** None recorded for this follow-up.
 - **Checks:** Rebuilt client successfully and ran the complete production-browser probe: 215/215, including no blank below the footer and footer-after-main at 360/768/1280/1920 with actual default text 16/32 px, plus existing controls, modes, roles, keyboard, accessibility and S2 save-bar/footer reserve. Six final rendered snapshots have zero Nu HTML validator messages; inspected the final S1 desktop screenshot. npm run check passed before the brief, CSS and evidence commits and is required before this log commit. Server, contract and dependency files are unchanged by this CSS follow-up, so their earlier 209/209 and 158/158 (strict 157/158, known binary preview) results are not represented as newly rerun. Rebuilt the running 5177 preview without restarting its mock or user-entered state.
 - **Publication / pending:** Keep all changes in PR #57 so Hằng reviews one branch. Final-head CI must rerun after the normal push; the earlier caf7b3d runs are not evidence for the new head. No approval, self-merge, human acceptance or merge is claimed. This log wording is a draft for Vy to correct.
+
+### 2026-12-02 — Vy — Restore PA#3 entries to their milestone section
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See “Move misplaced PA#3 AI-LOG entries” in `brief.md`.
+- **Changed:** Moved 31 existing PA#3 records, in their original order, from the two blocks below PA#5 into the end of PA#3. Kept one PA#4 heading and one PA#5 heading. This commit contains the move and its brief and log.
+- **Rejected:** None recorded.
+- **Checks:** Compared the full text of every old dated entry against the parent, including titles, dates, SHAs and check results. All moved entries are under PA#3 and the existing entries match exactly. `git diff --check`, `npm run check` and `npm test` passed. No human check was recorded.
+
+### 2026-12-02 — Vy — Audit and backfill PA#3 contract change history
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** Audit the changes to `docs/api/` and `mock/`, fill missing dated records from Git, rerun the checker on fresh mocks and keep the binary preview caveat. Recorded in `brief.md` before edits (`1cd02ce`).
+- **Changed:** Added 42 dated entries with source commit references to the `## Changes` sections in 12 API files and `mock/README.md` (`93d36d1`). Recorded the baseline and after-check results in `checks/pa3-contract-changes/README.md` (`d59bd90`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** A formatter command bypassed the Markdown ignore rules, changing layout outside the change logs. The diff showed the churn. The assistant restored the original files and reapplied only the new entries before committing.
+- **Checks:** Assistant verified the 87 commit references and the additive-only diff. Before and after, separate fresh mocks gave 158/158 in normal mode and 157/158 in strict mode. The sole strict difference was the documented 200 JPEG body from the preview endpoint. `npm run check`, `git diff --check` and `npm test` (209/209) passed. No human check was required.
+
+### 2026-12-02 — Vy — Publish the combined PA#3 fixes for Hằng's review
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See `brief.md`, “Publish the combined PA#3 fixes for Hằng's review” (`1ca62d6`).
+- **Changed:** Merged `vy/pa3-contract-changes` at `e0446a6` into `vy/pa3-ai-log-sections` (`5911f1e`). Resolved `brief.md` and `AI-LOG.md` by preserving both sides' text and placing the contract audit under PA#3. The merge adds the contract and mock change-history entries and their evidence to the existing fixes. Verified `SELF_ASSESSMENT_REPORT.md` has no diff from `main`.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** Nothing went wrong.
+- **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and `npm run build --prefix client`. Contract-check on separate fresh mocks passed 158/158 in normal mode and 157/158 in strict mode. The strict failure is the known JPEG response at `GET /api/previews/ph-GS-1020-001`, whose example omits the binary body. The assistant also checked the staged merge for whitespace errors and verified the milestone headings and the contract branch ancestry.
+- **Not checked yet:** GitHub CI and Hằng's review were pending at the time of this commit.
+
+## PA#4 — Express back end
+
+## PA#5 — Harness and AI dossier

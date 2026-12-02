@@ -1,0 +1,2844 @@
+{
+  "suite": "admin",
+  "font": 16,
+  "cases": [
+    {
+      "slug": "admin-chat",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Hội thoại & xếp lịch"
+          },
+          {
+            "level": 2,
+            "text": "Nguyễn Thùy Linh"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 11,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-bookings",
+      "url": "/admin/booking",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 14,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-booking",
+      "url": "/admin/booking/GS-1023",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-menu",
+      "url": "/admin/booking",
+      "width": 360,
+      "font": 16,
+      "trigger": ".studio-mobile-menu summary",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 105,
+          "right": 329,
+          "width": 224,
+          "scrollWidth": 222,
+          "clientWidth": 222
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "A",
+          "via": "Hội thoại",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "A",
+          "via": "Hội thoại",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-account",
+      "url": "/admin/booking",
+      "width": 360,
+      "font": 16,
+      "trigger": ".studio-account summary",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 41,
+          "right": 329,
+          "width": 288,
+          "scrollWidth": 286,
+          "clientWidth": 286
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 1,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Tài khoản Thảo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đăng xuất",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Tài khoản Thảo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đăng xuất",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-notifications",
+      "url": "/admin/booking",
+      "width": 360,
+      "font": 16,
+      "trigger": ".studio-notifications summary",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 16,
+          "right": 329,
+          "width": 313,
+          "scrollWidth": 311,
+          "clientWidth": 311
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 0,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "DIV",
+          "via": "Danh sách thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": true
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "DIV",
+          "via": "Danh sách thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": true
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "booking-filters",
+      "url": "/admin/booking",
+      "width": 360,
+      "font": 16,
+      "trigger": ".a2-filter-toggle",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 33,
+          "right": 312,
+          "width": 279,
+          "scrollWidth": 279,
+          "clientWidth": 279
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 7,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Tất cả 4",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "booking-select-menu",
+      "url": "/admin/booking",
+      "width": 360,
+      "font": 16,
+      "trigger": "#a2-sort",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 33,
+          "right": 312,
+          "width": 279,
+          "scrollWidth": 277,
+          "clientWidth": 277
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "select",
+        "optionMoves": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "chat-schedule-tab",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 16,
+          "right": 329,
+          "width": 313,
+          "scrollWidth": 311,
+          "clientWidth": 311
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Hội thoại & xếp lịch"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 24/10"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 5,
+        "shortTargets": [],
+        "clipped": [
+          {
+            "tag": "SPAN",
+            "class": "a1-bar",
+            "text": "Linh",
+            "overflowX": 17,
+            "overflowY": 0,
+            "ellipsis": true
+          }
+        ]
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Booking",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "chat-booking-tab",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 16,
+          "right": 329,
+          "width": 313,
+          "scrollWidth": 311,
+          "clientWidth": 311
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Hội thoại & xếp lịch"
+          },
+          {
+            "level": 2,
+            "text": "Chụp ảnh tốt nghiệp cá nhân"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 0,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": false,
+          "tag": "A",
+          "via": "Grad\nStudio",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "booking-action-menu",
+      "url": "/admin/booking/GS-1023",
+      "width": 360,
+      "font": 16,
+      "trigger": ".a4-more",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 16,
+          "right": 277,
+          "width": 261,
+          "scrollWidth": 259,
+          "clientWidth": 259
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "BUTTON",
+          "via": "Thao tác khác",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đổi lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "BUTTON",
+          "via": "Thao tác khác",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đổi lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "reschedule-dialog",
+      "url": "/admin/booking/GS-1023",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "Đổi lịch GS-1023"
+          },
+          {
+            "level": 3,
+            "text": "LỊCH HIỆN TẠI"
+          },
+          {
+            "level": 3,
+            "text": "KHI XÁC NHẬN"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "a4-day",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": false,
+            "outline": false,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": false,
+            "outline": false,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "cancel-dialog",
+      "url": "/admin/booking/GS-1023",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "Hủy lịch GS-1023"
+          },
+          {
+            "level": 3,
+            "text": "LỊCH SẼ HỦY"
+          },
+          {
+            "level": 3,
+            "text": "KHI HỦY"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Giữ lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-chat",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Hội thoại & xếp lịch"
+          },
+          {
+            "level": 2,
+            "text": "Nguyễn Thùy Linh"
+          },
+          {
+            "level": 2,
+            "text": "Chụp ảnh tốt nghiệp cá nhân"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 24/10"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-bookings",
+      "url": "/admin/booking",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 20,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-booking",
+      "url": "/admin/booking/GS-1023",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-menu",
+      "url": "/admin/booking",
+      "width": 768,
+      "font": 16,
+      "trigger": ".studio-mobile-menu summary",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 513,
+          "right": 737,
+          "width": 224,
+          "scrollWidth": 222,
+          "clientWidth": 222
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "A",
+          "via": "Hội thoại",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Menu",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "A",
+          "via": "Hội thoại",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-account",
+      "url": "/admin/booking",
+      "width": 768,
+      "font": 16,
+      "trigger": ".studio-account summary",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 449,
+          "right": 737,
+          "width": 288,
+          "scrollWidth": 286,
+          "clientWidth": 286
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 1,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Tài khoản Thảo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đăng xuất",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Tài khoản Thảo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đăng xuất",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-notifications",
+      "url": "/admin/booking",
+      "width": 768,
+      "font": 16,
+      "trigger": ".studio-notifications summary",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 353,
+          "right": 737,
+          "width": 384,
+          "scrollWidth": 382,
+          "clientWidth": 382
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 0,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "DIV",
+          "via": "Danh sách thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": true
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "DIV",
+          "via": "Danh sách thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": true
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "booking-filters",
+      "url": "/admin/booking",
+      "width": 768,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "booking-select-menu",
+      "url": "/admin/booking",
+      "width": 768,
+      "font": 16,
+      "trigger": "#a2-sort",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 488,
+          "right": 712,
+          "width": 224,
+          "scrollWidth": 222,
+          "clientWidth": 222
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "select",
+        "optionMoves": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "chat-schedule-tab",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 768,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "chat-booking-tab",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 768,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "booking-action-menu",
+      "url": "/admin/booking/GS-1023",
+      "width": 768,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "reschedule-dialog",
+      "url": "/admin/booking/GS-1023",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 24,
+          "right": 729,
+          "width": 705,
+          "scrollWidth": 703,
+          "clientWidth": 703
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "Đổi lịch GS-1023"
+          },
+          {
+            "level": 3,
+            "text": "LỊCH HIỆN TẠI"
+          },
+          {
+            "level": 3,
+            "text": "KHI XÁC NHẬN"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "a4-day",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": false,
+            "outline": false,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": false,
+            "outline": false,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "cancel-dialog",
+      "url": "/admin/booking/GS-1023",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 24,
+          "right": 729,
+          "width": 705,
+          "scrollWidth": 703,
+          "clientWidth": 703
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "Hủy lịch GS-1023"
+          },
+          {
+            "level": 3,
+            "text": "LỊCH SẼ HỦY"
+          },
+          {
+            "level": 3,
+            "text": "KHI HỦY"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Giữ lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-chat",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Hội thoại & xếp lịch"
+          },
+          {
+            "level": 2,
+            "text": "Khách đang chờ"
+          },
+          {
+            "level": 2,
+            "text": "Nguyễn Thùy Linh"
+          },
+          {
+            "level": 2,
+            "text": "Chụp ảnh tốt nghiệp cá nhân"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 24/10"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 22,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-bookings",
+      "url": "/admin/booking",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 21,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-booking",
+      "url": "/admin/booking/GS-1023",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 10,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "admin-menu",
+      "url": "/admin/booking",
+      "width": 1280,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "admin-account",
+      "url": "/admin/booking",
+      "width": 1280,
+      "font": 16,
+      "trigger": ".studio-account summary",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 953,
+          "right": 1241,
+          "width": 288,
+          "scrollWidth": 286,
+          "clientWidth": 286
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 1,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Tài khoản Thảo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đăng xuất",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Tài khoản Thảo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đăng xuất",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-notifications",
+      "url": "/admin/booking",
+      "width": 1280,
+      "font": 16,
+      "trigger": ".studio-notifications summary",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 684,
+          "right": 1068,
+          "width": 384,
+          "scrollWidth": 382,
+          "clientWidth": 382
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 0,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "menu",
+        "first": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "DIV",
+          "via": "Danh sách thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": true
+        },
+        "shiftTab": {
+          "contained": false,
+          "tag": "SUMMARY",
+          "via": "Thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "fromSummary": {
+          "contained": true,
+          "tag": "DIV",
+          "via": "Danh sách thông báo",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": true
+        },
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "booking-filters",
+      "url": "/admin/booking",
+      "width": 1280,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "booking-select-menu",
+      "url": "/admin/booking",
+      "width": 1280,
+      "font": 16,
+      "trigger": "#a2-sort",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 992,
+          "right": 1216,
+          "width": 224,
+          "scrollWidth": 222,
+          "clientWidth": 222
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Booking"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Sáu, 23/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Năm, 22/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Tư, 21/10/2026"
+          },
+          {
+            "level": 2,
+            "text": "Thứ Bảy, 17/10/2026"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 5,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 2,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "select",
+        "optionMoves": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "chat-schedule-tab",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 1280,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "chat-booking-tab",
+      "url": "/admin/hoi-thoai?conversationId=conv-linh-pending",
+      "width": 1280,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "booking-action-menu",
+      "url": "/admin/booking/GS-1023",
+      "width": 1280,
+      "font": 16,
+      "skip": "The corresponding control is not displayed at this breakpoint or in the seed"
+    },
+    {
+      "slug": "reschedule-dialog",
+      "url": "/admin/booking/GS-1023",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 253,
+          "right": 1013,
+          "width": 760,
+          "scrollWidth": 758,
+          "clientWidth": 758
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "Đổi lịch GS-1023"
+          },
+          {
+            "level": 3,
+            "text": "LỊCH HIỆN TẠI"
+          },
+          {
+            "level": 3,
+            "text": "KHI XÁC NHẬN"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "a4-day",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-day",
+            "focusVisible": false,
+            "outline": false,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "a4-time-0",
+            "focusVisible": false,
+            "outline": false,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "cancel-dialog",
+      "url": "/admin/booking/GS-1023",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 253,
+          "right": 1013,
+          "width": 760,
+          "scrollWidth": 758,
+          "clientWidth": 758
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chụp ảnh tốt nghiệp của An"
+          },
+          {
+            "level": 2,
+            "text": "Hủy lịch GS-1023"
+          },
+          {
+            "level": 3,
+            "text": "LỊCH SẼ HỦY"
+          },
+          {
+            "level": 3,
+            "text": "KHI HỦY"
+          },
+          {
+            "level": 2,
+            "text": "THANH TOÁN"
+          },
+          {
+            "level": 3,
+            "text": "Cọc 30% 540.000 ₫"
+          },
+          {
+            "level": 3,
+            "text": "Còn lại 1.260.000 ₫"
+          },
+          {
+            "level": 2,
+            "text": "THÔNG TIN"
+          },
+          {
+            "level": 2,
+            "text": "LỊCH VÀ PHÂN CÔNG"
+          },
+          {
+            "level": 3,
+            "text": "Trang điểm"
+          },
+          {
+            "level": 3,
+            "text": "Chụp ảnh"
+          },
+          {
+            "level": 2,
+            "text": "TIẾN ĐỘ"
+          },
+          {
+            "level": 2,
+            "text": "KHÁCH HÀNG"
+          },
+          {
+            "level": 2,
+            "text": "ẢNH VÀ FILE CUỐI"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 2,
+          "nav": 3,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Giữ lịch",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "BUTTON",
+          "via": "Đóng",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Giữ lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy lịch",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    }
+  ],
+  "exceptions": []
+}

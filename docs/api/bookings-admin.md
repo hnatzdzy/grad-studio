@@ -380,6 +380,10 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-02: Omit `editingHandoff` until a candidate exists so untouched bookings retain the existing response shape. Reflect that in the full creation example. A candidate remains Admin-only (`9d85b7b`, `42ad90a`).
+- 2026-11-30: Count stored and uploaded previews toward `progress.previewsUploaded`, preserving unknown photo progress and seed validation. This lets Admin and customer reads use current photo data from the shared booking (`1aebbbf`, `68e89f3`, `29f0df1`).
+- 2026-11-27: Ignore abandoned pending attempts in the Admin reschedule/cancel lock when the payment can no longer settle, including when another attempt has paid that part. Keep the valid payment deadline lock (`2547a55`).
+
 - 2026-12-02: expose the edit job's internal link candidate only to Admin and retain explicit final-link publication, so staff can hand off files without exposing an unapproved link to the customer.
 
 - 2026-11-29: Added accepted makeupRequired snapshots and conditional makeup assignments/jobs under PO 32; existing makeup examples remain true.

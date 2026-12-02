@@ -1,0 +1,488 @@
+{
+  "server": "Vite production preview with only /api forwarded, isolated mock, Chromium Fetch blocks external requests",
+  "http": [
+    {
+      "url": "/catalogue/bia-chan-dung-cv.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/bia-ky-yeu-co-ban.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/bia-tot-nghiep-premium.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/dich-vu-chan-dung.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/dich-vu-ky-yeu.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/dich-vu-tot-nghiep.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/gallery-chan-dung-3.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/gallery-ky-yeu-1.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/grad-ceremony-3.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/grad-creative-1.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/grad-creative-4.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/grad-family-2.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/grad-family-3.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/ky-yeu-class-2.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/ky-yeu-outdoor-2.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/ky-yeu-stair-1.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/ky-yeu-stair-4.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/mat-11.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/mat-13.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/mat-5.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/mau-ky-yeu-1.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/mau-tot-nghiep-1.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/portrait-f-4.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    },
+    {
+      "url": "/catalogue/portrait-m-1.jpg",
+      "status": 200,
+      "mime": "text/html",
+      "isJpeg": false,
+      "sourceMatch": false
+    }
+  ],
+  "pages": [
+    {
+      "name": "home",
+      "path": "/",
+      "width": 360,
+      "decoded": [
+        {
+          "src": "/catalogue/dich-vu-ky-yeu.jpg",
+          "width": 0,
+          "alt": "Cả lớp mặc áo dài trắng và sơ mi trắng khoác vai nhau trên bậc thềm trường, nhìn từ sau"
+        },
+        {
+          "src": "/catalogue/dich-vu-tot-nghiep.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân nhìn từ sau lưng đi trên lối đi rợp cây trong trường, tay cầm mũ"
+        },
+        {
+          "src": "/catalogue/dich-vu-chan-dung.jpg",
+          "width": 0,
+          "alt": "Hậu trường buổi chụp chân dung: tay thợ ảnh cầm máy, người mẫu ngồi ghế gỗ trước phông kem"
+        }
+      ],
+      "layout": {
+        "clientWidth": 345,
+        "scrollWidth": 345,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "name": "packages",
+      "path": "/goi",
+      "width": 360,
+      "decoded": [
+        {
+          "src": "/catalogue/bia-ky-yeu-co-ban.jpg",
+          "width": 0,
+          "alt": "Cả lớp áo dài trắng và sơ mi trắng ngồi cười nói trên bậc thềm trường, cô giáo mặc áo dài đứng bên cạnh"
+        },
+        {
+          "src": "/catalogue/bia-tot-nghiep-premium.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân đội mũ, cười, cầm bằng cuộn buộc nơ đỏ trên lối đi rợp cây trong trường"
+        },
+        {
+          "src": "/catalogue/bia-chan-dung-cv.jpg",
+          "width": 0,
+          "alt": "Chàng trai mặc vest xám, cà vạt đen ngồi ghế gỗ trước phông kem trong studio"
+        }
+      ],
+      "layout": {
+        "clientWidth": 345,
+        "scrollWidth": 345,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "name": "detail",
+      "path": "/goi/pkg-tot-nghiep-premium",
+      "width": 360,
+      "decoded": [
+        {
+          "src": "/catalogue/bia-tot-nghiep-premium.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân đội mũ, cười, cầm bằng cuộn buộc nơ đỏ trên lối đi rợp cây trong trường"
+        },
+        {
+          "src": "/catalogue/grad-creative-4.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân cầm máy ảnh lấy liền che mắt, cười"
+        },
+        {
+          "src": "/catalogue/grad-family-3.jpg",
+          "width": 0,
+          "alt": "Hai bàn tay bố mẹ đặt mũ tốt nghiệp lên đầu con gái"
+        },
+        {
+          "src": "/catalogue/grad-ceremony-3.jpg",
+          "width": 0,
+          "alt": "Cô gái mặc áo cử nhân ngồi một mình trong hội trường, ôm bó hoa"
+        },
+        {
+          "src": "/catalogue/grad-creative-1.jpg",
+          "width": 0,
+          "alt": "Cô gái mặc áo cử nhân ngồi trên bậc thang, giấy tờ rơi quanh"
+        },
+        {
+          "src": "/catalogue/grad-family-2.jpg",
+          "width": 0,
+          "alt": "Bố bế bổng con trai mặc áo cử nhân, mẹ cầm hoa hướng dương cười"
+        },
+        {
+          "src": "/catalogue/mau-tot-nghiep-1.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân được bố mẹ ôm trước cổng trường"
+        }
+      ],
+      "layout": {
+        "clientWidth": 345,
+        "scrollWidth": 345,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "name": "home",
+      "path": "/",
+      "width": 768,
+      "decoded": [
+        {
+          "src": "/catalogue/dich-vu-ky-yeu.jpg",
+          "width": 0,
+          "alt": "Cả lớp mặc áo dài trắng và sơ mi trắng khoác vai nhau trên bậc thềm trường, nhìn từ sau"
+        },
+        {
+          "src": "/catalogue/dich-vu-tot-nghiep.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân nhìn từ sau lưng đi trên lối đi rợp cây trong trường, tay cầm mũ"
+        },
+        {
+          "src": "/catalogue/dich-vu-chan-dung.jpg",
+          "width": 0,
+          "alt": "Hậu trường buổi chụp chân dung: tay thợ ảnh cầm máy, người mẫu ngồi ghế gỗ trước phông kem"
+        }
+      ],
+      "layout": {
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "name": "packages",
+      "path": "/goi",
+      "width": 768,
+      "decoded": [
+        {
+          "src": "/catalogue/bia-ky-yeu-co-ban.jpg",
+          "width": 0,
+          "alt": "Cả lớp áo dài trắng và sơ mi trắng ngồi cười nói trên bậc thềm trường, cô giáo mặc áo dài đứng bên cạnh"
+        },
+        {
+          "src": "/catalogue/bia-tot-nghiep-premium.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân đội mũ, cười, cầm bằng cuộn buộc nơ đỏ trên lối đi rợp cây trong trường"
+        },
+        {
+          "src": "/catalogue/bia-chan-dung-cv.jpg",
+          "width": 0,
+          "alt": "Chàng trai mặc vest xám, cà vạt đen ngồi ghế gỗ trước phông kem trong studio"
+        }
+      ],
+      "layout": {
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "name": "detail",
+      "path": "/goi/pkg-tot-nghiep-premium",
+      "width": 768,
+      "decoded": [
+        {
+          "src": "/catalogue/bia-tot-nghiep-premium.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân đội mũ, cười, cầm bằng cuộn buộc nơ đỏ trên lối đi rợp cây trong trường"
+        },
+        {
+          "src": "/catalogue/grad-creative-4.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân cầm máy ảnh lấy liền che mắt, cười"
+        },
+        {
+          "src": "/catalogue/grad-family-3.jpg",
+          "width": 0,
+          "alt": "Hai bàn tay bố mẹ đặt mũ tốt nghiệp lên đầu con gái"
+        },
+        {
+          "src": "/catalogue/grad-ceremony-3.jpg",
+          "width": 0,
+          "alt": "Cô gái mặc áo cử nhân ngồi một mình trong hội trường, ôm bó hoa"
+        },
+        {
+          "src": "/catalogue/grad-creative-1.jpg",
+          "width": 0,
+          "alt": "Cô gái mặc áo cử nhân ngồi trên bậc thang, giấy tờ rơi quanh"
+        },
+        {
+          "src": "/catalogue/grad-family-2.jpg",
+          "width": 0,
+          "alt": "Bố bế bổng con trai mặc áo cử nhân, mẹ cầm hoa hướng dương cười"
+        },
+        {
+          "src": "/catalogue/mau-tot-nghiep-1.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân được bố mẹ ôm trước cổng trường"
+        }
+      ],
+      "layout": {
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "name": "home",
+      "path": "/",
+      "width": 1280,
+      "decoded": [
+        {
+          "src": "/catalogue/dich-vu-ky-yeu.jpg",
+          "width": 0,
+          "alt": "Cả lớp mặc áo dài trắng và sơ mi trắng khoác vai nhau trên bậc thềm trường, nhìn từ sau"
+        },
+        {
+          "src": "/catalogue/dich-vu-tot-nghiep.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân nhìn từ sau lưng đi trên lối đi rợp cây trong trường, tay cầm mũ"
+        },
+        {
+          "src": "/catalogue/dich-vu-chan-dung.jpg",
+          "width": 0,
+          "alt": "Hậu trường buổi chụp chân dung: tay thợ ảnh cầm máy, người mẫu ngồi ghế gỗ trước phông kem"
+        }
+      ],
+      "layout": {
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "packages",
+      "path": "/goi",
+      "width": 1280,
+      "decoded": [
+        {
+          "src": "/catalogue/bia-ky-yeu-co-ban.jpg",
+          "width": 0,
+          "alt": "Cả lớp áo dài trắng và sơ mi trắng ngồi cười nói trên bậc thềm trường, cô giáo mặc áo dài đứng bên cạnh"
+        },
+        {
+          "src": "/catalogue/bia-tot-nghiep-premium.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân đội mũ, cười, cầm bằng cuộn buộc nơ đỏ trên lối đi rợp cây trong trường"
+        },
+        {
+          "src": "/catalogue/bia-chan-dung-cv.jpg",
+          "width": 0,
+          "alt": "Chàng trai mặc vest xám, cà vạt đen ngồi ghế gỗ trước phông kem trong studio"
+        }
+      ],
+      "layout": {
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "detail",
+      "path": "/goi/pkg-tot-nghiep-premium",
+      "width": 1280,
+      "decoded": [
+        {
+          "src": "/catalogue/bia-tot-nghiep-premium.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân đội mũ, cười, cầm bằng cuộn buộc nơ đỏ trên lối đi rợp cây trong trường"
+        },
+        {
+          "src": "/catalogue/grad-creative-4.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân cầm máy ảnh lấy liền che mắt, cười"
+        },
+        {
+          "src": "/catalogue/grad-family-3.jpg",
+          "width": 0,
+          "alt": "Hai bàn tay bố mẹ đặt mũ tốt nghiệp lên đầu con gái"
+        },
+        {
+          "src": "/catalogue/grad-ceremony-3.jpg",
+          "width": 0,
+          "alt": "Cô gái mặc áo cử nhân ngồi một mình trong hội trường, ôm bó hoa"
+        },
+        {
+          "src": "/catalogue/grad-creative-1.jpg",
+          "width": 0,
+          "alt": "Cô gái mặc áo cử nhân ngồi trên bậc thang, giấy tờ rơi quanh"
+        },
+        {
+          "src": "/catalogue/grad-family-2.jpg",
+          "width": 0,
+          "alt": "Bố bế bổng con trai mặc áo cử nhân, mẹ cầm hoa hướng dương cười"
+        },
+        {
+          "src": "/catalogue/mau-tot-nghiep-1.jpg",
+          "width": 0,
+          "alt": "Tân cử nhân được bố mẹ ôm trước cổng trường"
+        }
+      ],
+      "layout": {
+        "clientWidth": 1265,
+        "scrollWidth": 1265,
+        "headings": 1
+      },
+      "landmarks": ["banner", "main", "contentinfo", "navigation"]
+    }
+  ],
+  "applicationExceptions": 0
+}

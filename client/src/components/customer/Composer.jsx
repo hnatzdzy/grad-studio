@@ -5,12 +5,9 @@ import { Link } from 'react-router';
 // - One line that grows with the text up to about six lines, then scrolls inside.
 // - Enter sends, Shift+Enter adds a line. While an input method is composing (Vietnamese
 //   Telex/VNI, which commits on Enter) Enter is left to it and nothing is sent.
-// - The label is visually hidden, as in the export (sr-only), and stays a real <label> of
-//   the box. Hằng's decision of 28/11/2026 for this chat box only, in place of the visible
-//   label of AGENTS.md §5; other forms keep visible labels. The placeholder is the export's.
 // - Checks what the contract requires before sending: text trimmed, 1 to 2000 characters.
-//   After the first try the message follows each change; a 400's text message shows under
-//   the box, any other failure above it. Both are tied to the box with aria-describedby.
+//   After the first try the message follows each change. API failures show below the box
+//   and are tied to it with aria-describedby.
 // - The draft belongs to the page (value, onChange), so it survives a failure, a thread
 //   switch and Back; the page clears only the part that was sent, once the server took it.
 // - onSend(raw) resolves when the server answered, rejects with the ApiError, or resolves
@@ -130,14 +127,9 @@ export default function Composer({
         submit();
       }}
     >
-      <label htmlFor={id} className="cu-visually-hidden">
+      <label htmlFor={id} className="cu-composer-label">
         {label}
       </label>
-      {formError && (
-        <p id={formErrorId} className="form-error cu-form-error" role="alert">
-          {formError}
-        </p>
-      )}
       <div className="cu-composer-row">
         <textarea
           ref={inputRef}
@@ -158,6 +150,11 @@ export default function Composer({
       {fieldError && (
         <p id={errorId} className="field-error cu-field-error">
           {fieldError}
+        </p>
+      )}
+      {formError && (
+        <p id={formErrorId} className="form-error cu-form-error" role="alert">
+          {formError}
         </p>
       )}
       <div className="cu-composer-foot">

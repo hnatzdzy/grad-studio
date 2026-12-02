@@ -53,9 +53,15 @@ export function AuthProvider({ children }) {
     setState(SIGNED_OUT_BY_USER);
   }, []);
 
+  // The sign-in screen consumes the logout marker so a later protected link
+  // in this same browser session can keep its return path.
+  const completeSignOut = useCallback(() => {
+    setState((current) => (current.byUser ? SIGNED_OUT : current));
+  }, []);
+
   const value = useMemo(
-    () => ({ ...state, signIn, signOut, retry }),
-    [state, signIn, signOut, retry],
+    () => ({ ...state, signIn, signOut, completeSignOut, retry }),
+    [state, signIn, signOut, completeSignOut, retry],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

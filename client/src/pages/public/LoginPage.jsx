@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
 import { ROLE_HOME } from '../../auth/roles.js';
@@ -15,10 +15,11 @@ function validate(values) {
 }
 
 export default function LoginPage() {
-  const { status, user, signIn, retry, error, byUser } = useAuth();
+  const { status, user, signIn, retry, error, byUser, completeSignOut } = useAuth();
   const [params] = useSearchParams();
   const { state } = useLocation();
   const next = safeNext(params.get('next'));
+  const [showSignedOut] = useState(Boolean(byUser));
   const [values, setValues] = useState({ email: state?.registeredEmail ?? '', password: '' });
   const [fields, setFields] = useState({});
   const [failure, setFailure] = useState(null);
@@ -26,6 +27,10 @@ export default function LoginPage() {
   const [sending, setSending] = useState(false);
   const pending = useRef(false);
   const formRef = useRef(null);
+
+  useEffect(() => {
+    if (byUser) completeSignOut();
+  }, [byUser, completeSignOut]);
   if (status === 'signedIn') return <Navigate to={next ?? ROLE_HOME[user.role]} replace />;
 
   function change(event) {
@@ -78,10 +83,10 @@ export default function LoginPage() {
           {!submitted && state?.registeredEmail && (
             <AuthNotice>Đã tạo tài khoản. Đăng nhập để tiếp tục.</AuthNotice>
           )}
-          {!submitted && !state?.registeredEmail && byUser && (
+          {!submitted && !state?.registeredEmail && !next && showSignedOut && (
             <AuthNotice>Bạn đã đăng xuất.</AuthNotice>
           )}
-          {!submitted && !byUser && !state?.registeredEmail && next && (
+          {!submitted && !state?.registeredEmail && next && (
             <AuthNotice>Đăng nhập để tiếp tục. Xong bạn sẽ quay lại trang vừa mở.</AuthNotice>
           )}
           {failure && (

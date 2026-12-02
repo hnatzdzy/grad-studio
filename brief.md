@@ -4442,3 +4442,112 @@ tool: OpenAI Codex (GPT-6). Committed before the follow-up.
 > bạn đưa cái này xuống cuối trang giúp mình nhé
 
 Reference: the attached footer screenshot. Keep the footer in normal flow: at the viewport bottom on a short Superadmin screen, after the content on a long screen. Preserve the measured S2 save-bar space. Continue in PR #57 without changing other roles, endpoints or the shared footer component.
+
+### 2026-12-02 · Vy · Package catalogue images and verify the GS-1024 journey
+tool: OpenAI Codex (gpt-6.2-sol)
+
+**Việc cần làm:** Sửa ảnh catalogue bị lỗi trên bản build, rồi chạy lại luồng GS-1024 để lấy minh chứng cho tiêu chí 1 của PA#3.
+
+
+
+**Đọc trước:** `AGENTS.md`, rubric PA#3, `docs/api/catalogue.md`, cấu hình Vite, nguồn ảnh catalogue và minh chứng `catalogue-proxy.json` ở nhánh `vy/pa3-self-assessment`.
+
+
+
+**Nhánh:** Tạo `vy/catalogue-build-assets` từ `origin/main` mới nhất. Giữ các thay đổi local và bản demo ở cổng `5179`. Ghi prompt nguyên văn vào `brief.md` theo mẫu đã chốt và commit trước khi sửa.
+
+1. **Sửa ảnh catalogue.** Đưa ảnh vào `client/dist/` để máy chủ tĩnh phục vụ trực tiếp khi chỉ chuyển tiếp `/api` sang mock. Ưu tiên giữ nguyên URL ảnh. Kiểm bản build bằng máy chủ có SPA fallback và trình duyệt chặn kết nối ngoài localhost. Xác nhận ảnh trang chủ, danh sách gói và chi tiết gói **hiện thật trong trình duyệt** và URL ảnh trả về đúng nội dung ảnh.
+2. **Chạy lại GS-1024 từ đầu trên mock riêng.** Dùng nút và link trong app để đi từ Linh gửi yêu cầu → Thảo giải thích trùng ca và đề xuất giờ → Linh đồng ý → Thảo tạo booking → **cọc thất bại rồi thử lại thành công** → nhân viên cập nhật việc và đăng ảnh → Linh chọn ảnh và trả 70% → Admin gắn link cuối → Linh bấm **Nhận ảnh** và booking chuyển sang `Hoàn thành`. Nếu có bước thiếu đường dẫn, ghi rõ màn, thao tác và URL phải mở thủ công. Vẫn kiểm tiếp phần sau và đánh dấu rõ bước điều hướng thủ công trong kết quả.
+3. **Kiểm và bàn giao.** Chạy `npm run check`, `npm test` và build. Lưu minh chứng ảnh trước/sau và kết quả từng bước GS-1024 vào `checks/`. Commit phần sửa riêng, AI-LOG cuối. Báo SHA, kết quả và các điểm còn ảnh hưởng tiêu chí 1.
+
+**Giới hạn:** Giữ phạm vi ở ảnh catalogue và kiểm luồng. Dùng dependency hiện có, giữ nguyên rubric, checker và báo cáo tự chấm. **Chỉ commit local, chưa push hoặc mở PR.**
+
+### 2026-12-02 · Vy · Distinguish matching conversations in the Admin inbox
+tool: OpenAI Codex (gpt-6.2-sol)
+
+vậy giúp mình thực hiện việc sửa lỗi này: Sau khi Linh đồng ý, hai hội thoại của Linh trong danh sách Admin có cùng tên, gói và trạng thái. Phải mở từng dòng để nhận ra hội thoại đúng, nhưng cả hai đều mở được từ giao diện. Lượt này chưa chạy lại ca đổi/hủy booking và Superadmin.
+
+### 2026-12-02 · Vy · Confirm the Admin inbox row label
+tool: OpenAI Codex (gpt-6.2-sol)
+
+oke z thui sửa giúp mình, sửa luôn đi k cần bảo Yến sửa đâu
+
+sửa **cách hiển thị trong danh sách Hội thoại của Admin**. Hiện Thảo thấy hai dòng đều ghi **Nguyễn Thùy Linh · Gói Tốt nghiệp Premium · Đã chốt lịch**, nên phải mở từng dòng mới biết mình đang xem cuộc trò chuyện nào.
+
+
+
+Sau khi sửa, những dòng trùng nhau sẽ có thêm một dòng nhỏ ngay bên dưới:
+
+- Hội thoại thứ nhất hiện **Mã hội thoại: `conv-linh-1024`**.
+- Hội thoại thứ hai hiện **Mã hội thoại: `conv-linh-pending`**.
+
+Đây là mã có sẵn của từng cuộc trò chuyện. Thảo sẽ thấy ngay trong danh sách, giống mã hiện ở đầu hội thoại khi mở ra.
+
+sửa z nha
+
+### 2026-12-02 · Vy · Verify the PA#3 routing checklist
+tool: OpenAI Codex (gpt-6.2-sol)
+
+Làm trên bản build mới nhất, có cả hai bản sửa vừa rồi, với mock riêng:
+
+1. **Kiểm từng route trong `FRONTEND.md`.** Đăng nhập đúng vai trò, dán URL để mở trực tiếp, tải lại, bấm link trong app để sang màn kế tiếp, rồi bấm **Back**. Ghi lại URL và dữ liệu sau mỗi bước. Ví dụ mở `/lich-chup/GS-1020`, đi sang **Chọn ảnh**, rồi Back phải về đúng booking GS-1020.
+2. **Kiểm đăng nhập và phân quyền.** Khi chưa đăng nhập, mở `/lich-chup/GS-1020` rồi đăng nhập Linh, app phải đưa về đúng booking. Linh mở `/admin/booking` thì phải thấy màn không có quyền. Kiểm tương tự với các vai trò còn lại, rồi đăng xuất và xác nhận trang bảo vệ yêu cầu đăng nhập lại.
+3. **Kiểm route đặc biệt và dữ liệu sau thao tác.** URL lạ phải hiện trang không tìm thấy. Trang thanh toán mở khi chưa có mã phải hiện thông báo rõ. Sau khi gửi tin hoặc tạo booking, dữ liệu mới phải hiện ngay trên màn hình.
+4. **Lưu bảng kết quả.** Mỗi dòng ghi **route, vai trò, mở trực tiếp, reload, Back và kết quả**. Nếu phát hiện lỗi, ghi bước tái hiện rồi sửa đúng chỗ đó và chạy lại.
+
+Nếu kiểm đủ và đều đạt, mình có thể nâng điểm nháp lên **10/10 bằng minh chứng kiểm thử**, kể cả khi phần routing hiện tại đã chạy tốt và không cần sửa code.
+
+### 2026-12-02 · Vy · Verify PA#3 data screens and mock modes
+tool: OpenAI Codex (gpt-6.2-sol)
+
+hãy giúp mình
+
+dùng bản build mới nhất và mock riêng, rồi kiểm từng màn có dữ liệu:
+
+- **`slow`** — Có trạng thái đang tải, sau đó hiện đúng dữ liệu.
+- **`error`** — Có thông báo lỗi và nút **Thử lại**. Khi mock về `normal`, bấm thử lại phải tải được dữ liệu ngay trên màn hiện tại.
+- **`empty`** — Danh sách rỗng có thông báo rõ. Trang chi tiết vẫn hiển thị nếu API còn trả đối tượng.
+- **Để màn đứng yên** — Đọc log để xem request nào bị gọi lặp dù người dùng không thao tác.
+
+với màn cần đăng nhập, hãy kiểm cả lỗi ở bước xác thực và lỗi ngay trên màn dữ liệu. Kết quả sẽ lưu theo **màn, vai trò, mode và request thực tế** để có căn cứ nâng điểm nháp.
+
+### 2026-12-02 · Vy · Verify main forms and expose the chat field label
+tool: OpenAI Codex (gpt-6.2-sol)
+
+**Form · 8/10**Hiện nhãn **“Tin nhắn cho studio”** ngay cạnh ô chat. Sau đó kiểm các form chính với dữ liệu thiếu hoặc sai, lỗi API, việc giữ nội dung sau lỗi và bấm gửi liên tiếp. Riêng upload, thử tệp sai định dạng và quá dung lượng rồi xác nhận trình duyệt chặn trước khi gửi.
+tiếp khắc phục lỗi này giúp mình. Nếu cần mình thực hiện tay thì báo
+
+### 2026-12-02 · Vy · Apply Hằng’s review to the customer chat form
+tool: OpenAI Codex (GPT-6)
+
+đọc comment cfuar trúc hằng, trúc hằng cho phép sửa rồi, bạn cập nhật theo như những gì mình đã mô tả trước đó nhé
+
+Review reference: https://github.com/NhatVy177/grad-studio/pull/35#issuecomment-7343061833
+
+### 2026-12-02 · Vy · Verify PA#3 responsive open states and rendered HTML
+tool: OpenAI Codex (GPT-6)
+
+**Responsive và HTML · 4/5**Kiểm thêm các trạng thái đang mở ở **360/768/1280 px**, nhất là hộp thoại, menu, bộ lọc và tab phụ. Đo tràn ngang, chữ bị cắt, nút 44 px ở mobile, rồi kiểm Tab, focus và W3C trên HTML đã render của màn vừa sửa.
+tiếp tục sửa lỗi này giúp mình
+
+### 2026-12-02 · Vy · Approve the keyboard fixes in the public drawer and chat detail
+tool: OpenAI Codex (GPT-6)
+
+bạn cứ sửa lỗi luôn đi k cần nhắn Hằng đâu
+
+### 2026-12-02 · Vy · Move misplaced PA#3 AI-LOG entries
+tool: OpenAI Codex (GPT-6)
+
+Rà các entry PA#3 nằm dưới heading PA#4/PA#5, chuyển nguyên văn về đúng mục bằng một commit mới. Giữ ngày, SHA và kết quả kiểm gốc.
+kiểm tra và thực hiện này giúp mình
+
+### 2026-12-02 · Vy · Publish the combined PA#3 fixes for Hằng's review
+tool: OpenAI Codex (GPT-6)
+
+oke làm giúp mình nhé, mở pull request r chờ Hằng merge
+
+### 2026-12-02 · Vy · Audit the PA#3 contract change logs
+tool: OpenAI Codex (GPT-6)
+
+Đối chiếu các commit sửa `docs/api/` và `mock/` với mục `## Changes`. Bổ sung dòng còn thiếu nếu tìm thấy, ghi đúng ngày, thay đổi và lý do. Chạy lại checker trên mock mới nếu có thay đổi. Giữ ghi chú về ca strict ảnh nhị phân.
+rồi tiếp tục sửa với lỗi này giúp mình
