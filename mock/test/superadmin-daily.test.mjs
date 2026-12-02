@@ -224,7 +224,8 @@ test('closing a day keeps booked data but refuses rescheduling into that closed 
   const settings = weekly();
   settings.openingHours.saturday.closed = true;
   await save(settings);
-  const move = await call('PATCH', '/admin/bookings/GS-1024/schedule', { items: agreed }, 'thao');
+  const items = before.items.map(({ label: _label, ...range }) => range);
+  const move = await call('PATCH', '/admin/bookings/GS-1024/schedule', { items }, 'thao');
   assert.equal(move.status, 409);
   assert.match(move.body.error.message, /đóng cửa/);
   assert.deepEqual(
