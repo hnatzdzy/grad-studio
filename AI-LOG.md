@@ -3492,6 +3492,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** A baseline browser probe tried the Superadmin reminder select while settings were still loading. A later mode probe returned a DOM element and failed Chrome's serialization. The rendered loading state and the DevTools error identified those probe mistakes. The assistant added a readiness wait and returned booleans, then reran both checks.
 - **Checks:** Assistant checks passed for `npm run check`, `npm test` (209/209) and build. Chromium reproduced identical rows before the change, then verified both labels and direct selection at 360/768/1280 px. At 32 px default text the codes wrapped and the document stayed within the viewport. Slow, error with Retry, and empty passed for the Admin list. Nu reported zero messages for rendered HTML. The final browser run passed 18/18 checkpoints, including receipt of GS-1024, booking cancellation and rescheduling, and Superadmin account creation and settings.
 
+### 2026-12-02 — Vy — Verify PA#3 routing and preserve the return path after sign-out
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** The routing checklist in `brief.md` (`c60bc55`), committed before testing. Use the local build that includes the catalogue packaging and inbox changes, with an isolated mock. Repair any reproduced route errors.
+- **Changed:** The login screen consumes the transient sign-out marker from `AuthContext.jsx` and preserves the logout notice for that visit. Clicking another protected page later in the same document now preserves its own `next` path and query (`d938033`). The route table, baseline reproduction and checks are in `checks/pa3-routing/` (`0e673c2`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The first browser probe expected a conditional field on the unfilled request form and guessed the no-payment-ID wording. Reading the rendered UI and component exposed those test assumptions, so the probe was corrected. The actual regression was a missing `next` when following a package's request link after sign-out. The baseline browser run captured the missing query, then the auth patch passed the same sequence with the selected package intact.
+- **Checks:** Assistant-run production browser matrix passed 40/40 cases for 25 documented route patterns, covering direct, reload, rendered links and browser Back. All 18 authentication and role checks, four special/ownership checks and two same-document action checks passed. All 434 authenticated requests sampled in the route matrix carried Bearer. The return notice and labels fit at 360/768/1280 px, and Nu reported zero messages on the rendered sign-in page. Build, format and lint, and 209/209 tests passed. The criterion 2 recommendation is a draft 10/10 for the tested build.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
