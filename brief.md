@@ -4552,6 +4552,12 @@ tool: OpenAI Codex (GPT-6)
 Đối chiếu các commit sửa `docs/api/` và `mock/` với mục `## Changes`. Bổ sung dòng còn thiếu nếu tìm thấy, ghi đúng ngày, thay đổi và lý do. Chạy lại checker trên mock mới nếu có thay đổi. Giữ ghi chú về ca strict ảnh nhị phân.
 rồi tiếp tục sửa với lỗi này giúp mình
 
+### 2026-12-02 · Vy · Document fresh-mock route examples for PA#3
+
+tool: OpenAI Codex (GPT-6)
+
+> Sửa bảng Routes cho mọi dòng có path mở được trên mock mới: `/lich-chup/GS-1020`, `/thanh-toan-thu/:id` **after G7** (mở sớm thì hiện thông điệp), `/ket-qua-thanh-toan/:id` after G7, `/staff/cong-viec/job-GS-1020-edit`, `/staff/anh-xem-truoc/job-GS-1020-shoot`; xóa dòng `/admin/hoi-thoai` lặp
+
 ### 2026-12-02 · Vy · Link A1 availability validation to the start-time field
 
 tool: OpenAI Codex (GPT-6)
