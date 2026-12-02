@@ -1,0 +1,140 @@
+{
+  "360px font 16": {
+    "splitWords": [],
+    "outsideCard": [],
+    "inputs": [
+      {
+        "id": "a2-search",
+        "box": 213,
+        "placeholderNeeds": 183
+      },
+      {
+        "id": "a2-from",
+        "box": 277,
+        "placeholderNeeds": null
+      },
+      {
+        "id": "a2-to",
+        "box": 277,
+        "placeholderNeeds": null
+      }
+    ]
+  },
+  "768px font 16": {
+    "splitWords": [],
+    "outsideCard": [],
+    "inputs": [
+      {
+        "id": "a2-search",
+        "box": 369,
+        "placeholderNeeds": 183
+      },
+      {
+        "id": "a2-from",
+        "box": 157,
+        "placeholderNeeds": null
+      },
+      {
+        "id": "a2-to",
+        "box": 157,
+        "placeholderNeeds": null
+      }
+    ]
+  },
+  "1280px font 16": {
+    "splitWords": [],
+    "outsideCard": [],
+    "inputs": [
+      {
+        "id": "a2-search",
+        "box": 865,
+        "placeholderNeeds": 183
+      },
+      {
+        "id": "a2-from",
+        "box": 281,
+        "placeholderNeeds": null
+      },
+      {
+        "id": "a2-to",
+        "box": 281,
+        "placeholderNeeds": null
+      }
+    ]
+  },
+  "360px font 32": {
+    "splitWords": [
+      "14:00",
+      "GS-1023",
+      "Chờ",
+      "cọc",
+      "30%",
+      "GS-1022",
+      "đặt",
+      "lịch",
+      "GS-1021",
+      "09:00",
+      "GS-1020"
+    ],
+    "outsideCard": ["Sắp", "chụp", "Chờ", "cọc", "30%", "chụp,", "đang", "lý", "ảnh"],
+    "inputs": [
+      {
+        "id": "a2-search",
+        "box": 105,
+        "placeholderNeeds": 365
+      },
+      {
+        "id": "a2-from",
+        "box": 213,
+        "placeholderNeeds": null
+      },
+      {
+        "id": "a2-to",
+        "box": 213,
+        "placeholderNeeds": null
+      }
+    ]
+  },
+  "768px font 32": {
+    "splitWords": [],
+    "outsideCard": [],
+    "inputs": [
+      {
+        "id": "a2-search",
+        "box": 513,
+        "placeholderNeeds": 365
+      },
+      {
+        "id": "a2-from",
+        "box": 621,
+        "placeholderNeeds": null
+      },
+      {
+        "id": "a2-to",
+        "box": 621,
+        "placeholderNeeds": null
+      }
+    ]
+  },
+  "1280px font 32": {
+    "splitWords": [],
+    "outsideCard": [],
+    "inputs": [
+      {
+        "id": "a2-search",
+        "box": 1025,
+        "placeholderNeeds": 365
+      },
+      {
+        "id": "a2-from",
+        "box": 1133,
+        "placeholderNeeds": null
+      },
+      {
+        "id": "a2-to",
+        "box": 1133,
+        "placeholderNeeds": null
+      }
+    ]
+  }
+}

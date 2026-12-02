@@ -14,3 +14,5 @@ export const sendProposal = (id, proposal) =>
   request(threadPath(id) + '/proposals', { method: 'POST', body: proposal });
 export const createBooking = (conversationId, assignments) =>
   request('/api/admin/bookings', { method: 'POST', body: { conversationId, assignments } });
+
+export const listBookings = () => request('/api/admin/bookings');

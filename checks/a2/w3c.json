@@ -1,0 +1,46 @@
+{
+  "validator": "Nu Html Checker, local jar",
+  "pages": [
+    {
+      "page": "empty",
+      "sha256": "9c3f05734301eb43fbda19b71287ce94460c68dcc0c682651535ad4a7bf51ec6",
+      "messages": []
+    },
+    {
+      "page": "error",
+      "sha256": "8fb48ea2c8723ea700e5b0a206aa86886d3125ad87eaa0eac1df06920171fc81",
+      "messages": []
+    },
+    {
+      "page": "list-1280",
+      "sha256": "f199137c60f401796e207ac778dec7555f280147330e23f53404eae398482bb6",
+      "messages": []
+    },
+    {
+      "page": "list-360-filters-closed",
+      "sha256": "f199137c60f401796e207ac778dec7555f280147330e23f53404eae398482bb6",
+      "messages": []
+    },
+    {
+      "page": "list-360-filters-open",
+      "sha256": "cb1bfa05de4446df0fefbc114625995d7ca5374d064445ddb8d4903342f51208",
+      "messages": []
+    },
+    {
+      "page": "loading",
+      "sha256": "9f1fab9daf92b419ca5d6c0fd785bd91186423fa80d47422305d1dad6d9764e2",
+      "messages": []
+    },
+    {
+      "page": "no-match",
+      "sha256": "8f73f324224ebb83992afe9f73e720d763b2bbda06387ae22785e39c56df0ecc",
+      "messages": []
+    },
+    {
+      "page": "placeholder",
+      "sha256": "1d651a80fe52510fb7e0a3eb43d4dd9b9098c909655286f3c1ff0e61749602ab",
+      "messages": []
+    }
+  ],
+  "version": "26.11.26 (faec138)"
+}
