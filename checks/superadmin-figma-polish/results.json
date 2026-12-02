@@ -32,8 +32,8 @@
     }
   },
   "browser": {
-    "passed": 183,
-    "total": 183,
+    "passed": 215,
+    "total": 215,
     "failed": []
   },
   "html": {
@@ -41,5 +41,17 @@
     "version": "26.11.28 (a0cdb41)",
     "messages": []
   },
-  "screenshots": ["s1-360", "s2-360", "s1-1920", "s2-1920", "s1-360-200", "s2-360-200"]
+  "screenshots": ["s1-360", "s2-360", "s1-1920", "s2-1920", "s1-360-200", "s2-360-200"],
+  "browserBeforeFooter": {
+    "passed": 183,
+    "total": 183,
+    "failed": []
+  },
+  "footer": {
+    "brief": "1dded50",
+    "css": "1fa4bc4",
+    "normalFlow": true,
+    "scope": "Superadmin only",
+    "checks": "No blank below footer; footer follows main; save-bar space retained"
+  }
 }

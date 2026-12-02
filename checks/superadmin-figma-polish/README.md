@@ -24,10 +24,14 @@ Run npm test (including mock/test/reminder-window.test.mjs), npm run check, then
 - New regressions before mock implementation: 0/8 (expected rejection of the missing field); after: 8/8. Full suite: 209/209.
 - Fresh mock per contract run: normal 158/158, strict 157/158; only the disclosed existing binary preview comparison at gallery.md:420. No checker changes.
 - npm run check and client build passed, with the existing large-chunk advisory.
-- Final production browser probe: 183/183. External network requests blocked; fresh isolated mock/profile, not the user's live demo.
+- Final production browser probe after the footer follow-up: 215/215 (183/183 before this CSS-only follow-up). External network requests blocked; fresh isolated mock/profile, not the user's live demo.
 - Nu HTML validator 26.11.28 (a0cdb41): 6 rendered snapshots, zero messages. Desktop and phone screenshots inspected; linked below.
 - An initial external browser script stopped on malformed quoted JavaScript in its save-lock/wait assertions. Corrected the script, reran the complete suite, and reran after final visual refinements. No application logic was changed for the script fault.
 
 Screenshots: [S1 desktop](../../screenshots/superadmin-polish/s1-1920.png), [S2 desktop](../../screenshots/superadmin-polish/s2-1920.png), [S1 phone](../../screenshots/superadmin-polish/s1-360.png), [S2 phone](../../screenshots/superadmin-polish/s2-360.png), [S1 phone at 200% text](../../screenshots/superadmin-polish/s1-360-200.png), [S2 phone at 200% text](../../screenshots/superadmin-polish/s2-360-200.png).
 
 Compact results are committed in results.json; raw reports and temporary browser scripts are under Windows Temp, named superpolish-{window-before,window-after,tests,contract,browser-verified,build-final}-20261202. Browser scripts are not part of CI. CI, peer approval and human acceptance are reported separately; none is invented here.
+
+## Footer follow-up
+
+Vy requested the footer at the page bottom (brief 1dded50). CSS 1fa4bc4 makes only a Superadmin root a flex column with min-height 100svh and lets main grow in normal flow. On a short page the footer ends at the viewport bottom; on long pages it follows the content. It is not fixed and does not cover the form or the measured save bar. A complete rebuilt browser run passed 215/215, adding checks for no blank below the footer and for footer-after-main at every tested width/text size. Updated six screenshots and rendered HTML validation: zero messages. The running 5177 preview was rebuilt without restarting its mock. The server/contract results above remain valid because this follow-up edits only CSS and records.
