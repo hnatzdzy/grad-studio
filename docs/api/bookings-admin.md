@@ -138,7 +138,8 @@ Content-Type: application/json
     ],
     "progress": {"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},
     "payments": [],
-    "finalFileUrl": null
+    "finalFileUrl": null,
+    "editingHandoff": null
   }
 }
 ```
