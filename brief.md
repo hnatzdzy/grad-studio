@@ -4168,3 +4168,20 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > rùi có những mục nào mình đã làm mà chưa push bạn push giúp mình nhé. À mà sắp nộp r thì mình có thể tự merge luôn được k hay vẫn phải chờ người khác review, mình sợ k kịp
 
 The same authorization was first recorded in a749c22 before this integration. Reproduced here for the publication branch. Publish and request review; do not treat the self-merge question as approval to merge.
+### 2026-12-02 · Vy · Correct the A2 status counts and integrate the dependent Admin pull requests
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> ừi bảo yến mình sẽ sửa giúp và merge r thực hiện
+> Sửa lỗi số đếm bộ lọc trong PR #48 trên `yen/a2-danh-sach-booking`, dùng chung PR hiện tại.
+>
+> Đọc `AGENTS.md`, review mới nhất của #48, `BookingListPage.jsx`, `bookingTiles.js` và test liên quan. Giữ nguyên thay đổi local; ghi brief theo mẫu đã chốt và commit trước khi sửa.
+>
+> Tái hiện: chọn **“Đã chụp, đang xử lý ảnh”**, nút **“Chờ cọc 30%”** ghi **0** nhưng bấm lại hiện **2 booking**; “Tất cả” cũng có thể ghi 2 nhưng hiện 5. Sửa để **số trên nút luôn bằng số hàng sẽ hiện sau khi bấm**, thống nhất cách kết hợp thẻ tổng hợp với các bộ lọc. Giữ bản sửa dùng `progress.shootStatus`, không suy ra tiến độ từ ngày hẹn.
+>
+> Thêm kiểm tra hồi quy, chạy trước để thấy lỗi rồi sau sửa phải qua. Kiểm chuyển qua lại giữa ba thẻ, các nút trạng thái, tìm kiếm, thanh toán, ngày và Xóa lọc; thử ở 360/768/1280 px, chữ thường/200%.
+>
+> Nếu kiểm tra đạt, CI xanh trên SHA cuối và nhận xét đã được xử lý thì **merge #48 bằng merge commit**, kiểm CI trên `main`. Nếu k có sai gì liên kết thì merge luôn #49/#50/#52 trong lượt này
+
+Vy authorizes helping Yến with this targeted correction and conditionally merging PR48 and the dependent PR49/50/52 in the same run. Yến was notified in PR48 comment 7334130017 before feature edits. Keep selecting a status as a way to leave a summary tile; compute its count for exactly that resulting state while retaining search, payment and date filters. Preserve progress-based tile rules. Record regression failure before the correction, separate code and test commits, and run the relevant gates. Merge main without rewriting history, retain both sets of records, and integrate the children into main in dependency order with CI on every final reviewed head. Do not wait for another review of this expressly authorized targeted correction; record this lead instruction in AI-LOG.md. No unrelated local edits, dependencies, API changes or checker changes.
+
