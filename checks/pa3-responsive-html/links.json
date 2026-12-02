@@ -1,0 +1,41 @@
+{
+  "suite": "customer",
+  "font": 16,
+  "cases": [
+    {
+      "slug": "home pause after Tab",
+      "result": {
+        "focused": true,
+        "height": 44,
+        "focusVisible": true
+      }
+    },
+    {
+      "slug": "/thanh-toan-thu/pay-9005",
+      "height": 44,
+      "focusedLink": {
+        "contained": true,
+        "tag": "A",
+        "via": "GS-1020",
+        "focusVisible": true,
+        "outline": true,
+        "shadow": false
+      },
+      "routeAfterEnter": "/lich-chup/GS-1020"
+    },
+    {
+      "slug": "/ket-qua-thanh-toan/pay-9005",
+      "height": 44,
+      "focusedLink": {
+        "contained": true,
+        "tag": "A",
+        "via": "GS-1020",
+        "focusVisible": true,
+        "outline": true,
+        "shadow": false
+      },
+      "routeAfterEnter": "/lich-chup/GS-1020"
+    }
+  ],
+  "exceptions": []
+}
