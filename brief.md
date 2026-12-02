@@ -4442,3 +4442,22 @@ tool: OpenAI Codex (GPT-6). Committed before the follow-up.
 > bạn đưa cái này xuống cuối trang giúp mình nhé
 
 Reference: the attached footer screenshot. Keep the footer in normal flow: at the viewport bottom on a short Superadmin screen, after the content on a long screen. Preserve the measured S2 save-bar space. Continue in PR #57 without changing other roles, endpoints or the shared footer component.
+
+### 2026-12-02 · Vy · Package catalogue images and verify the GS-1024 journey
+tool: OpenAI Codex (gpt-6.2-sol)
+
+**Việc cần làm:** Sửa ảnh catalogue bị lỗi trên bản build, rồi chạy lại luồng GS-1024 để lấy minh chứng cho tiêu chí 1 của PA#3.
+
+
+
+**Đọc trước:** `AGENTS.md`, rubric PA#3, `docs/api/catalogue.md`, cấu hình Vite, nguồn ảnh catalogue và minh chứng `catalogue-proxy.json` ở nhánh `vy/pa3-self-assessment`.
+
+
+
+**Nhánh:** Tạo `vy/catalogue-build-assets` từ `origin/main` mới nhất. Giữ các thay đổi local và bản demo ở cổng `5179`. Ghi prompt nguyên văn vào `brief.md` theo mẫu đã chốt và commit trước khi sửa.
+
+1. **Sửa ảnh catalogue.** Đưa ảnh vào `client/dist/` để máy chủ tĩnh phục vụ trực tiếp khi chỉ chuyển tiếp `/api` sang mock. Ưu tiên giữ nguyên URL ảnh. Kiểm bản build bằng máy chủ có SPA fallback và trình duyệt chặn kết nối ngoài localhost. Xác nhận ảnh trang chủ, danh sách gói và chi tiết gói **hiện thật trong trình duyệt** và URL ảnh trả về đúng nội dung ảnh.
+2. **Chạy lại GS-1024 từ đầu trên mock riêng.** Dùng nút và link trong app để đi từ Linh gửi yêu cầu → Thảo giải thích trùng ca và đề xuất giờ → Linh đồng ý → Thảo tạo booking → **cọc thất bại rồi thử lại thành công** → nhân viên cập nhật việc và đăng ảnh → Linh chọn ảnh và trả 70% → Admin gắn link cuối → Linh bấm **Nhận ảnh** và booking chuyển sang `Hoàn thành`. Nếu có bước thiếu đường dẫn, ghi rõ màn, thao tác và URL phải mở thủ công. Vẫn kiểm tiếp phần sau và đánh dấu rõ bước điều hướng thủ công trong kết quả.
+3. **Kiểm và bàn giao.** Chạy `npm run check`, `npm test` và build. Lưu minh chứng ảnh trước/sau và kết quả từng bước GS-1024 vào `checks/`. Commit phần sửa riêng, AI-LOG cuối. Báo SHA, kết quả và các điểm còn ảnh hưởng tiêu chí 1.
+
+**Giới hạn:** Giữ phạm vi ở ảnh catalogue và kiểm luồng. Dùng dependency hiện có, giữ nguyên rubric, checker và báo cáo tự chấm. **Chỉ commit local, chưa push hoặc mở PR.**
