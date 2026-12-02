@@ -1255,6 +1255,10 @@
   background: var(--surface);
 }
 
+.cu-composer-label {
+  font-weight: 600;
+}
+
 /* Gửi moves under the box only when the box would be narrower than --cu-composer-min. */
 .cu-composer-row {
   display: flex;
