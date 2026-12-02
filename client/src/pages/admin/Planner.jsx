@@ -379,7 +379,22 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, o
           items: candidate?.map((item, n) => ({ ...item, label: draft[n].label })),
         });
       } catch (e) {
-        setError([e.message, ...Object.values(e.fields ?? {})].join(' '));
+        const startMessages = new Set();
+        const otherMessages = [];
+        for (const [field, message] of Object.entries(e.fields ?? {})) {
+          if (e.status === 400 && /^items\[\d+\]\.start$/.test(field)) {
+            startMessages.add(message);
+          } else {
+            otherMessages.push(message);
+          }
+        }
+        if (startMessages.size) {
+          setRefused({ time: [...startMessages].join(' ') });
+          toFocus.current = FIELD_IDS.time;
+        }
+        if (!startMessages.size || otherMessages.length) {
+          setError([e.message, ...otherMessages].join(' '));
+        }
       }
     });
   }

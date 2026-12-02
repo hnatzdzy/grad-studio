@@ -3952,6 +3952,71 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The first validator command expected six HTML snapshots. The browser script measures three widths but saves these two routes as HTML at 360 px. The assistant checked the script and validated the two saved documents.
 - **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and the client build. Chromium measurements matched before and after at 360, 768 and 1280 px on both routes, using isolated mocks. Nu 24.10.17 and 26.11.28 reported zero errors on both full rendered HTML documents after the change and also on the baseline. Checking the same rendered camera as standalone SVG in Nu 24.10.17 reproduced two missing-offset errors before the change and zero after. The standalone check still reports the existing `aria-hidden` attribute, which is used by the camera embedded in HTML. No human check was recorded.
 
+### 2026-12-02 — Yến — Review and merge Vy's PR #59 for plan item A1
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md *Review and merge Vy's PR #59 for plan item A1* (`16b6ef1`). The brief was written after the review and merge, not before.
+- **Changed:** Review only, no code or document edited. Read the PR #59 diff at head `fcc4e87` (FRONTEND.md §4 route rows, Vy's brief and AI-LOG entry). Posted [approve review 6152218595](https://github.com/NhatVy177/grad-studio/pull/59) pinned to `fcc4e87`, then merged with a merge commit, `5cb9da9`.
+- **Checks:** Started a fresh mock (`PORT=3459 node mock/server.mjs`) in a detached worktree of the PR head, signed in over HTTP as each role and called the API behind every new example row. All returned 200: `GET /api/catalogue/packages/pkg-tot-nghiep-premium`, `GET /api/bookings/GS-1020`, `GET /api/bookings/GS-1020/gallery` and `GET /api/payments/pay-9005` as linh; `GET /api/admin/bookings/GS-1022` and `GET /api/admin/conversations` as thao; `GET /api/staff/jobs/job-GS-1020-edit` and `GET /api/staff/jobs/job-GS-1020-shoot` as tuan; `GET /api/admin/settings` as superadmin. Confirmed `thanh-toan-thu/:id?` and `ket-qua-thanh-toan/:id?` in `client/src/App.jsx`, so the no-ID rows open a page, and that the duplicate `/admin/hoi-thoai` row is gone. Both `gates` runs on the PR were green.
+- **Rejected:** Nothing.
+- **Not checked:** The pages themselves were not opened in a browser for this review; Vy's entry records the browser run (40 cases). Contract-check was not rerun. PR #60 (B2) was not reviewed.
+
+### 2026-12-02 — Yến — Point the select's aria-controls at a rendered listbox and recheck header menus
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See the brief for plan items B1 and B3 in `brief.md` (`78b7fd6`).
+- **Changed:** `client/src/components/Select.jsx` (`490541e`) sets `aria-controls` only while the listbox is open, because the listbox is rendered only then. Before, every closed select pointed at an ID that was not in the document. No markup change for `details[name]` or `button[role=combobox]`. Results in `checks/pa3-select-aria/README.md`.
+- **Rejected:** Nothing.
+- **Checks:** The assistant ran Nu Html Checker 26.11.26 locally on the live DOM of `/admin/hoi-thoai`, `/admin/booking`, `/admin/booking/GS-1022`, `/he-thong/tai-khoan`, `/he-thong/cai-dat` and `/staff/cong-viec/job-GS-1020-edit`: closed, with the header menu open, and with a select open. Each returned 0 errors and 0 warnings. On `/admin/booking` it checked with the keyboard that ArrowDown opens the list, and Enter picks an option and keeps focus on the button. `npm run check` and `npm test` (209/209) passed. After Yến approved the download, the assistant reran the same pages and states with the newest release, Nu Html Checker 26.11.28 (a0cdb41): 0 messages for every document. The online checker returned a bot challenge and was not used. No human browser check yet.
+
+### 2026-12-02 — Yến — Resolve the PR #61 conflicts with main and move its review to Hằng
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md *Resolve the PR #61 conflicts with main and move its review to Hằng* (`ec35f8a`).
+- **Changed:** Merged `main@e5e894f` (with PR #60) into `yen/pa3-aria-w3c` as `934003f`. Conflicts were only in `brief.md` and `AI-LOG.md`, where both sides had added entries at the same place. Resolved by keeping both sides, main's *Add the missing authentication SVG gradient offsets* entry first, then this branch's entries. Changed the PR #61 review request from Vy to Hằng (`TrucHang676`).
+- **Rejected:** Nothing.
+- **Checks:** For both files, every non-blank line of each parent is in the merged file. `npm run check` passed and `npm test` passed (209/209) on the merge.
+
+### 2026-12-02 — Vy — Fix the A1 start-time API field error
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See `brief.md` (`21a57bb`).
+- **Changed:** `client/src/pages/admin/Planner.jsx` (`40da997`) displays availability `400` start-time messages through the existing time-field error and focus logic. Other errors still use the general alert. Yến was [notified on PR #52](https://github.com/NhatVy177/grad-studio/pull/52#issuecomment-7347725892) before the source edit. No overlapping Yến branch or open PR was visible in the shared repository at the time of the check.
+- **Rejected:** Nothing.
+- **Checks:** The assistant reproduced the missing association before the change. Afterward, the isolated browser suite passed 35/35 focused assertions at 360, 768 and 1280 px and 30/30 Admin form assertions, including a real mock retry with the written clash and time suggestion. `npm run check`, `npm test` (209/209), the client build, and Nu 26.11.28 on the rendered 360 px error state passed. No human browser check was recorded. See `checks/pa3-form-validation/README.md`.
+
+### 2026-12-02 — Hằng — Split the booking heading on the staff Photos tab (audit B4)
+
+- **Commit after review:** Hằng committed `client/src/pages/staff/PhotoWorkPage.jsx` in `e266e6a`. The original Changed description below records the work before that commit; this log is committed separately.
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** See “Fix the assigned PA3 audit finding and prepare route evidence” in `brief.md` (`b235ac1`). Source finding: B4 in `../PA-3/pa3-audit/FIX-PLAN.md` (audit of `beb78d6`); work started from `b235ac1` on `hang/pa3-audit-fixes`, whose base is `main` at `5cb9da9`.
+- **Changed:** `client/src/pages/staff/PhotoWorkPage.jsx`: each shoot-booking card on `/staff/anh` showed `{bookingCode} · {customerName}` in one `<h2>`. The `<h2>` now holds only the booking code, and the customer name from `GET /api/staff/jobs` is a muted `<p className="staff-small">` line below it, grouped in a `<div>` so the *Mở ảnh booking →* link keeps its place in `.staff-row`. No CSS, wording, data, upload logic, contract or mock change. Commit id: to be added when Hằng commits the client change. Outside the repository the assistant also wrote `../PA-3/pa3-audit/HANG-HANDOFF.md` (route and source evidence for Vy's A1/A3); it is not part of this repository.
+- **Rejected:** Nothing proposed was rejected. The assistant did not use another separator or a new CSS rule; the existing `staff-small` class already gives the two-line pattern from `AGENTS.md` §5.
+- **Went wrong → caught by → told it:** Nothing in the change. The first browser script read the N3 heading before the job had loaded; the assistant re-ran it waiting for the booking code.
+- **Checks (assistant):** `npm run check` passed (exit 0) and `git diff --check` was clean. Production build into a scratch folder (not `client/dist/`), `vite preview --port 4191 --strictPort`, fresh copy of `mock/` on port 3001, headless Chromium. Signed in as Tuấn through `/dang-nhap?next=%2Fstaff%2Fanh`; at 360, 768 and 1280 px `/staff/anh` has one `<h1>` *Ảnh*, `<h2>` *GS-1020* with *Nguyễn Thùy Linh* below and *GS-1022* with *An* below, matching `GET /api/staff/jobs`; no `·` in `<main>`, no horizontal scroll, the sub-line is 14 px, each *Mở ảnh booking →* link is 44 px tall. At 360 and 1280 px both links open their own N3 job (`/staff/anh-xem-truoc/job-GS-1020-shoot`, `…/job-GS-1022-shoot`). 200 % text was not re-checked because no CSS changed. `npm test` and contract-check were not run: presentation-only change, as the brief allows.
+- **Not checked yet:** Hằng's own look at the screen and review of the diff; CI; merge before Vy's final build of `client/dist/` (A2) and packaging (A4).
+
+### 2026-12-02 — Hằng — Publish the B4 staff Photos fix for Vy's review
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** See “Publish the B4 staff Photos fix and request Vy's review” in `brief.md` (`3e5936a`).
+- **Changed:** `git diff --check origin/main...HEAD` first failed with `brief.md:4589: new blank line at EOF` (the brief commit `3e5936a` ended in `\n\r\n`). With Hằng's permission the assistant added `b46ce1d`, which only removes that line; `3e5936a` was not amended. Its escaped `<code>` in Yến's 30/11 A3 prompt and the formatting-correction note stay, as Hằng decided, and the PR body asks Vy to review them. Pushed `hang/pa3-audit-fixes` normally (`cefe065..b46ce1d`). Opened PR #64 (https://github.com/NhatVy177/grad-studio/pull/64) into `main`, ready for review, with head `b46ce1d`. Requested review from `NhatVy177`, whom the GitHub profile and the repository's collaborators list show as Nguyễn Nhật Vy (admin); the request succeeded. Posted one Vietnamese handoff comment tagging Vy (https://github.com/NhatVy177/grad-studio/pull/64#issuecomment-7348995831). No code change, no build, no merge.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** The trailing blank line in `brief.md` was caught by `git diff --check`. The assistant stopped before pushing and asked Hằng, who allowed a separate commit for that fix.
+- **Checks:** Before pushing, after `git fetch`: `main` (`d6df00a`) still has the `·` line, and the branch's diff against it touches only `PhotoWorkPage.jsx`, `brief.md` and `AI-LOG.md`. On `b46ce1d`, `npm run check` passed and `git diff --check origin/main...HEAD` was clean. A test merge (`git merge-tree`) with `d6df00a` conflicts in `AI-LOG.md` and `brief.md`. GitHub reports PR #64 as `CONFLICTING`; the assistant did not resolve the conflict. No build, browser run or `npm test` was repeated because the code has not changed since `e266e6a`.
+- **CI:** On `cefe065` the push run passed. The push run on `b46ce1d` (`46905567619`) was still in progress when this entry was written; Hằng asked not to wait for it. CI for this record commit is also pending.
+- **Not checked yet:** Vy's review; CI results; the `AI-LOG.md` and `brief.md` conflicts; merge before Vy's A2 build and A4 packaging.
+
+### 2026-12-02 — Vy — Review PR #64 and integrate the B4 staff Photos fix
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6.1-sol).
+- **Request:** See the PR #64 review request in `brief.md` (`3101a86`).
+- **Changed:** Reviewed Hằng's `b46ce1d`, then merged `main` at `d6df00a` into the review checkout (`e9d1a07`). Both parents' brief and AI-LOG content were retained, including the documented Markdown escape of the earlier `<code>` placeholder. The staff presentation matches Hằng's original code. Final review and merge are conditional on CI passing.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** The preservation probe initially expected the old literal route placeholder and then exceeded Node's default output buffer on AI-LOG. The assistant allowed the documented equivalent Markdown escape, increased the buffer, and verified both parents' nonblank content before committing the merge.
+- **Checks:** Assistant ran the production build and `npm run check`. Chromium checked the Photos route at 360, 768 and 1280 px with default fonts 16 and 32 px, with matching API-backed names and job links, one H1, no heading jumps, no horizontal overflow and no short enabled stand-alone controls. Nu 26.11.28 reported zero messages on both rendered 360 px documents. The browser harness emitted connection-reset logs while shutting down its mock with preview images in flight. Whole-suite tests and final-head CI were still in progress when this entry was written. No human browser check was recorded.
+
 ### 2026-12-02 — Yến — Review PR #60
 
 - **Who / Tool:** Trần Kim Yến · Claude Code (claude-opus-5-5).
@@ -3964,6 +4029,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Rejected:** No code change to Vy's branch beyond the merge of main. No new review branch or PR.
 - **Went wrong → caught by → corrected:** The first attempt to add this entry looked for one `## PA#4` heading and stopped on the duplicate → the assistant, checking the headings → it merged main as described above, then added the entry.
 - **Not checked:** The Nu HTML Checker and the browser layout measurements were not rerun; Vy's results are in the branch's AI-LOG entry.
+
+### 2026-12-02 — Hằng — Resolve the PR #63 conflicts and merge it
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5).
+- **Request:** See “Resolve the PR #63 conflicts and merge it” in `brief.md` (this merge commit). Hằng had requested changes on PR #63 at `75e3656` (review `6153204301`): conflicts with `main`, and no AI-LOG entry for Yến's review of PR #62.
+- **Changed:** Merged `origin/main` at `6a8d311` into Yến's `yen/pa3-review-records` at `75e3656`, in a temporary worktree so Hằng's local branch was untouched. Only `AI-LOG.md` and `brief.md` conflicted; both sides had appended entries at the end of PA#3. The assistant kept every entry: first `main`'s, then the branch's *Review PR #60* and *Review PR #62* records. Against `main` both files only add lines. Against the branch, the only replaced line is Yến's 30/11 A3 prompt, which takes `main`'s `&lt;code&gt;` display fix. Added this brief and entry.
+- **Rejected:** Nothing.
+- **Not fixed:** The missing AI-LOG entry for Yến's review and merge of PR #62 (review `6152639911`, merge `d6df00a`) is still missing. Only Yến can write what she asked and checked, so the assistant did not write it for her.
+- **Checks:** No conflict markers remain. `npm run check` and `git diff --check` were run before the commit. CI and the merge result are in the PR.
 
 ## PA#4 — Express back end
 

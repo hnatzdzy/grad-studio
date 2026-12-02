@@ -22,3 +22,12 @@ The isolated proxy recorded request methods, paths, status and timing. Selected 
 On `/admin/hoi-thoai?conversationId=conv-linh-pending`, as Thảo, fill the date and time and click **Kiểm tra lịch**. With a 400 and `details.fields["items[0].start"]` from `POST /api/availability/check`, the UI shows the message in a general alert. Neither **Ngày chụp** nor **Giờ bắt đầu** references the message through `aria-describedby`. The mock's schedule validation uses the same field key for an invalid start. Retrying with the normal mock preserves the entered values and shows the expected clash. The criterion 4 draft score stays at 8/10 because the upper band requires a field association for API 400 messages.
 
 `npm run check`, all 209 mock tests and the client build passed.
+
+## Follow-up: A1 start-time rejection (2 December 2026)
+
+`40da997` associates `items[n].start` from an availability `400` with **Giờ bắt đầu**. This resolves the field-association issue described above on the follow-up branch.
+
+- Chromium used the production build, a fresh isolated mock and a local proxy that injected a contract-shaped `400`. Before the fix, the four focused cases failed. After the fix, all 35 assertions passed across four cases.
+- At 360, 768 and 1280 px the message was visible next to the time input, `aria-invalid` and `aria-describedby` identified it, focus returned to the field, and the entered date and time were retained. `items[1].start` was also mapped to the time field. A message with no field stayed in the general alert.
+- After retrying against the real mock, the field error cleared and the planner still explained Mai's clash and offered the 13:00/14:00 alternative. The Admin form suite passed 30/30 assertions across the planner, booking creation, rescheduling and the final link.
+- The client build and 209 mock tests passed. Nu HTML Checker 26.11.28 reported zero errors in the rendered 360 px field-error state. These are assistant-run checks.
