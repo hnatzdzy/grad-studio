@@ -1,0 +1,23 @@
+{
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "name": "actual local preview serves new workspace",
+      "ok": true
+    },
+    {
+      "name": "actual new mock supplies editable selected seed photos",
+      "ok": true
+    },
+    {
+      "name": "legacy job can be explicitly reported",
+      "ok": true
+    },
+    {
+      "name": "no browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

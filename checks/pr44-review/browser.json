@@ -1,0 +1,863 @@
+{
+  "passed": 52,
+  "total": 52,
+  "failed": [],
+  "results": [
+    {
+      "name": "home no horizontal overflow 360/16/no-preference",
+      "ok": true,
+      "detail": {
+        "after": {
+          "worst": 0,
+          "width": 345,
+          "scroll": 345
+        }
+      }
+    },
+    {
+      "name": "home no horizontal overflow 360/16/reduce",
+      "ok": true,
+      "detail": {
+        "before": {
+          "worst": 0,
+          "width": 345,
+          "scroll": 345
+        },
+        "after": {
+          "worst": 0,
+          "width": 345,
+          "scroll": 345
+        }
+      }
+    },
+    {
+      "name": "normal-size positions and sizes retained 360",
+      "ok": true,
+      "detail": {
+        "before": [
+          {
+            "x": 41,
+            "y": 1809.65625,
+            "w": 263,
+            "h": 24
+          },
+          {
+            "x": 41,
+            "y": 2539.3125,
+            "w": 263,
+            "h": 24
+          },
+          {
+            "x": 41,
+            "y": 3268.96875,
+            "w": 263,
+            "h": 24
+          },
+          {
+            "x": 54.015625,
+            "y": 5464.5625,
+            "w": 236.96875,
+            "h": 44
+          },
+          {
+            "x": 54.015625,
+            "y": 5464.5625,
+            "w": 121.28125,
+            "h": 44
+          },
+          {
+            "x": 183.296875,
+            "y": 5464.5625,
+            "w": 107.6875,
+            "h": 44
+          },
+          {
+            "x": 16,
+            "y": 9147.578125,
+            "w": 313,
+            "h": 237.1875
+          },
+          {
+            "x": 41,
+            "y": 9311.765625,
+            "w": 263,
+            "h": 48
+          },
+          {
+            "x": 16,
+            "y": 9400.765625,
+            "w": 313,
+            "h": 237.1875
+          },
+          {
+            "x": 41,
+            "y": 9564.953125,
+            "w": 263,
+            "h": 48
+          },
+          {
+            "x": 16,
+            "y": 9653.953125,
+            "w": 313,
+            "h": 237.1875
+          },
+          {
+            "x": 41,
+            "y": 9818.140625,
+            "w": 263,
+            "h": 48
+          }
+        ],
+        "after": [
+          {
+            "x": 41,
+            "y": 1809.65625,
+            "w": 263,
+            "h": 24
+          },
+          {
+            "x": 41,
+            "y": 2539.3125,
+            "w": 263,
+            "h": 24
+          },
+          {
+            "x": 41,
+            "y": 3268.96875,
+            "w": 263,
+            "h": 24
+          },
+          {
+            "x": 54.015625,
+            "y": 5464.5625,
+            "w": 236.96875,
+            "h": 44
+          },
+          {
+            "x": 54.015625,
+            "y": 5464.5625,
+            "w": 121.28125,
+            "h": 44
+          },
+          {
+            "x": 183.296875,
+            "y": 5464.5625,
+            "w": 107.6875,
+            "h": 44
+          },
+          {
+            "x": 16,
+            "y": 9147.578125,
+            "w": 313,
+            "h": 237.1875
+          },
+          {
+            "x": 41,
+            "y": 9311.765625,
+            "w": 263,
+            "h": 48
+          },
+          {
+            "x": 16,
+            "y": 9400.765625,
+            "w": 313,
+            "h": 237.1875
+          },
+          {
+            "x": 41,
+            "y": 9564.953125,
+            "w": 263,
+            "h": 48
+          },
+          {
+            "x": 16,
+            "y": 9653.953125,
+            "w": 313,
+            "h": 237.1875
+          },
+          {
+            "x": 41,
+            "y": 9818.140625,
+            "w": 263,
+            "h": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "verified browser text 360/16",
+      "ok": true
+    },
+    {
+      "name": "home no horizontal overflow 768/16/no-preference",
+      "ok": true,
+      "detail": {
+        "after": {
+          "worst": 0,
+          "width": 753,
+          "scroll": 753
+        }
+      }
+    },
+    {
+      "name": "home no horizontal overflow 768/16/reduce",
+      "ok": true,
+      "detail": {
+        "before": {
+          "worst": 0,
+          "width": 753,
+          "scroll": 753
+        },
+        "after": {
+          "worst": 0,
+          "width": 753,
+          "scroll": 753
+        }
+      }
+    },
+    {
+      "name": "normal-size positions and sizes retained 768",
+      "ok": true,
+      "detail": {
+        "before": [
+          {
+            "x": 89,
+            "y": 1674.640625,
+            "w": 246.5,
+            "h": 24
+          },
+          {
+            "x": 417.5,
+            "y": 1674.640625,
+            "w": 246.5,
+            "h": 24
+          },
+          {
+            "x": 89,
+            "y": 2386.296875,
+            "w": 246.5,
+            "h": 24
+          },
+          {
+            "x": 258.015625,
+            "y": 4618.6875,
+            "w": 236.96875,
+            "h": 44
+          },
+          {
+            "x": 258.015625,
+            "y": 4618.6875,
+            "w": 121.28125,
+            "h": 44
+          },
+          {
+            "x": 387.296875,
+            "y": 4618.6875,
+            "w": 107.6875,
+            "h": 44
+          },
+          {
+            "x": 64,
+            "y": 8045.84375,
+            "w": 304.5,
+            "h": 237.1875
+          },
+          {
+            "x": 89,
+            "y": 8210.03125,
+            "w": 254.5,
+            "h": 48
+          },
+          {
+            "x": 384.5,
+            "y": 8045.84375,
+            "w": 304.5,
+            "h": 237.1875
+          },
+          {
+            "x": 409.5,
+            "y": 8210.03125,
+            "w": 254.5,
+            "h": 48
+          },
+          {
+            "x": 64,
+            "y": 8299.03125,
+            "w": 304.5,
+            "h": 237.1875
+          },
+          {
+            "x": 89,
+            "y": 8463.21875,
+            "w": 254.5,
+            "h": 48
+          }
+        ],
+        "after": [
+          {
+            "x": 89,
+            "y": 1674.640625,
+            "w": 246.5,
+            "h": 24
+          },
+          {
+            "x": 417.5,
+            "y": 1674.640625,
+            "w": 246.5,
+            "h": 24
+          },
+          {
+            "x": 89,
+            "y": 2386.296875,
+            "w": 246.5,
+            "h": 24
+          },
+          {
+            "x": 258.015625,
+            "y": 4618.6875,
+            "w": 236.96875,
+            "h": 44
+          },
+          {
+            "x": 258.015625,
+            "y": 4618.6875,
+            "w": 121.28125,
+            "h": 44
+          },
+          {
+            "x": 387.296875,
+            "y": 4618.6875,
+            "w": 107.6875,
+            "h": 44
+          },
+          {
+            "x": 64,
+            "y": 8045.84375,
+            "w": 304.5,
+            "h": 237.1875
+          },
+          {
+            "x": 89,
+            "y": 8210.03125,
+            "w": 254.5,
+            "h": 48
+          },
+          {
+            "x": 384.5,
+            "y": 8045.84375,
+            "w": 304.5,
+            "h": 237.1875
+          },
+          {
+            "x": 409.5,
+            "y": 8210.03125,
+            "w": 254.5,
+            "h": 48
+          },
+          {
+            "x": 64,
+            "y": 8299.03125,
+            "w": 304.5,
+            "h": 237.1875
+          },
+          {
+            "x": 89,
+            "y": 8463.21875,
+            "w": 254.5,
+            "h": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "verified browser text 768/16",
+      "ok": true
+    },
+    {
+      "name": "home no horizontal overflow 1280/16/no-preference",
+      "ok": true,
+      "detail": {
+        "after": {
+          "worst": 0,
+          "width": 1265,
+          "scroll": 1265
+        }
+      }
+    },
+    {
+      "name": "home no horizontal overflow 1280/16/reduce",
+      "ok": true,
+      "detail": {
+        "before": {
+          "worst": 0,
+          "width": 1265,
+          "scroll": 1265
+        },
+        "after": {
+          "worst": 0,
+          "width": 1265,
+          "scroll": 1265
+        }
+      }
+    },
+    {
+      "name": "normal-size positions and sizes retained 1280",
+      "ok": true,
+      "detail": {
+        "before": [
+          {
+            "x": 89,
+            "y": 1799.203125,
+            "w": 307.65625,
+            "h": 24
+          },
+          {
+            "x": 478.65625,
+            "y": 1799.21875,
+            "w": 307.671875,
+            "h": 24
+          },
+          {
+            "x": 868.328125,
+            "y": 1799.203125,
+            "w": 307.65625,
+            "h": 24
+          },
+          {
+            "x": 514.015625,
+            "y": 3712.609375,
+            "w": 236.96875,
+            "h": 44
+          },
+          {
+            "x": 514.015625,
+            "y": 3712.609375,
+            "w": 121.28125,
+            "h": 44
+          },
+          {
+            "x": 643.296875,
+            "y": 3712.609375,
+            "w": 107.6875,
+            "h": 44
+          },
+          {
+            "x": 64,
+            "y": 6702.578125,
+            "w": 368.328125,
+            "h": 237.1875
+          },
+          {
+            "x": 89,
+            "y": 6866.765625,
+            "w": 318.328125,
+            "h": 48
+          },
+          {
+            "x": 448.328125,
+            "y": 6702.578125,
+            "w": 368.328125,
+            "h": 237.1875
+          },
+          {
+            "x": 473.328125,
+            "y": 6866.765625,
+            "w": 318.328125,
+            "h": 48
+          },
+          {
+            "x": 832.65625,
+            "y": 6702.578125,
+            "w": 368.34375,
+            "h": 237.1875
+          },
+          {
+            "x": 857.65625,
+            "y": 6866.765625,
+            "w": 318.34375,
+            "h": 48
+          }
+        ],
+        "after": [
+          {
+            "x": 89,
+            "y": 1799.203125,
+            "w": 307.65625,
+            "h": 24
+          },
+          {
+            "x": 478.65625,
+            "y": 1799.21875,
+            "w": 307.671875,
+            "h": 24
+          },
+          {
+            "x": 868.328125,
+            "y": 1799.203125,
+            "w": 307.65625,
+            "h": 24
+          },
+          {
+            "x": 514.015625,
+            "y": 3712.609375,
+            "w": 236.96875,
+            "h": 44
+          },
+          {
+            "x": 514.015625,
+            "y": 3712.609375,
+            "w": 121.28125,
+            "h": 44
+          },
+          {
+            "x": 643.296875,
+            "y": 3712.609375,
+            "w": 107.6875,
+            "h": 44
+          },
+          {
+            "x": 64,
+            "y": 6702.578125,
+            "w": 368.328125,
+            "h": 237.1875
+          },
+          {
+            "x": 89,
+            "y": 6866.765625,
+            "w": 318.328125,
+            "h": 48
+          },
+          {
+            "x": 448.328125,
+            "y": 6702.578125,
+            "w": 368.328125,
+            "h": 237.1875
+          },
+          {
+            "x": 473.328125,
+            "y": 6866.765625,
+            "w": 318.328125,
+            "h": 48
+          },
+          {
+            "x": 832.65625,
+            "y": 6702.578125,
+            "w": 368.34375,
+            "h": 237.1875
+          },
+          {
+            "x": 857.65625,
+            "y": 6866.765625,
+            "w": 318.34375,
+            "h": 48
+          }
+        ]
+      }
+    },
+    {
+      "name": "verified browser text 1280/16",
+      "ok": true
+    },
+    {
+      "name": "home no horizontal overflow 360/32/no-preference",
+      "ok": true,
+      "detail": {
+        "after": {
+          "worst": 0,
+          "width": 345,
+          "scroll": 345
+        }
+      }
+    },
+    {
+      "name": "home no horizontal overflow 360/32/reduce",
+      "ok": true,
+      "detail": {
+        "before": {
+          "worst": 6,
+          "width": 345,
+          "scroll": 351
+        },
+        "after": {
+          "worst": 0,
+          "width": 345,
+          "scroll": 345
+        }
+      }
+    },
+    {
+      "name": "verified browser text 360/32",
+      "ok": true
+    },
+    {
+      "name": "home no horizontal overflow 768/32/no-preference",
+      "ok": true,
+      "detail": {
+        "after": {
+          "worst": 0,
+          "width": 753,
+          "scroll": 753
+        }
+      }
+    },
+    {
+      "name": "home no horizontal overflow 768/32/reduce",
+      "ok": true,
+      "detail": {
+        "before": {
+          "worst": 0,
+          "width": 753,
+          "scroll": 753
+        },
+        "after": {
+          "worst": 0,
+          "width": 753,
+          "scroll": 753
+        }
+      }
+    },
+    {
+      "name": "verified browser text 768/32",
+      "ok": true
+    },
+    {
+      "name": "home no horizontal overflow 1280/32/no-preference",
+      "ok": true,
+      "detail": {
+        "after": {
+          "worst": 0,
+          "width": 1265,
+          "scroll": 1265
+        }
+      }
+    },
+    {
+      "name": "home no horizontal overflow 1280/32/reduce",
+      "ok": true,
+      "detail": {
+        "before": {
+          "worst": 0,
+          "width": 1265,
+          "scroll": 1265
+        },
+        "after": {
+          "worst": 0,
+          "width": 1265,
+          "scroll": 1265
+        }
+      }
+    },
+    {
+      "name": "verified browser text 1280/32",
+      "ok": true
+    },
+    {
+      "name": "linh unchanged role destination",
+      "ok": true,
+      "detail": "/lich-chup"
+    },
+    {
+      "name": "thao unchanged role destination",
+      "ok": true,
+      "detail": "/quan-tri"
+    },
+    {
+      "name": "mai unchanged role destination",
+      "ok": true,
+      "detail": "/nhan-vien"
+    },
+    {
+      "name": "tuan unchanged role destination",
+      "ok": true,
+      "detail": "/nhan-vien"
+    },
+    {
+      "name": "superadmin unchanged role destination",
+      "ok": true,
+      "detail": "/he-thong/tai-khoan"
+    },
+    {
+      "name": "safe next keeps path/query",
+      "ok": true
+    },
+    {
+      "name": "legacy home redirects to F7",
+      "ok": true
+    },
+    {
+      "name": "legacy home reload remains F7",
+      "ok": true
+    },
+    {
+      "name": "drawer initial focus 360",
+      "ok": true
+    },
+    {
+      "name": "customer navigation matches F7 360",
+      "ok": true,
+      "detail": [
+        {
+          "path": "/",
+          "text": "Trang chủ"
+        },
+        {
+          "path": "/goi",
+          "text": "Gói chụp"
+        },
+        {
+          "path": "/chat",
+          "text": "Tin nhắn"
+        },
+        {
+          "path": "/lich-chup",
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "path": "/thong-bao",
+          "text": "Thông báo"
+        }
+      ]
+    },
+    {
+      "name": "drawer Escape returns focus 360",
+      "ok": true
+    },
+    {
+      "name": "home link navigates and closes drawer 360",
+      "ok": true
+    },
+    {
+      "name": "home active link 360",
+      "ok": true
+    },
+    {
+      "name": "prices keep units 360",
+      "ok": true,
+      "detail": ["Từ 350.000đ/người", "Từ 1.800.000đ", "Từ 690.000đ"]
+    },
+    {
+      "name": "drawer initial focus 768",
+      "ok": true
+    },
+    {
+      "name": "customer navigation matches F7 768",
+      "ok": true,
+      "detail": [
+        {
+          "path": "/",
+          "text": "Trang chủ"
+        },
+        {
+          "path": "/goi",
+          "text": "Gói chụp"
+        },
+        {
+          "path": "/chat",
+          "text": "Tin nhắn"
+        },
+        {
+          "path": "/lich-chup",
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "path": "/thong-bao",
+          "text": "Thông báo"
+        }
+      ]
+    },
+    {
+      "name": "drawer Escape returns focus 768",
+      "ok": true
+    },
+    {
+      "name": "home link navigates and closes drawer 768",
+      "ok": true
+    },
+    {
+      "name": "home active link 768",
+      "ok": true
+    },
+    {
+      "name": "prices keep units 768",
+      "ok": true,
+      "detail": ["Từ 350.000đ/người", "Từ 1.800.000đ", "Từ 690.000đ"]
+    },
+    {
+      "name": "drawer initial focus 1280",
+      "ok": true
+    },
+    {
+      "name": "customer navigation matches F7 1280",
+      "ok": true,
+      "detail": [
+        {
+          "path": "/",
+          "text": "Trang chủ"
+        },
+        {
+          "path": "/goi",
+          "text": "Gói chụp"
+        },
+        {
+          "path": "/chat",
+          "text": "Tin nhắn"
+        },
+        {
+          "path": "/lich-chup",
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "path": "/thong-bao",
+          "text": "Thông báo"
+        }
+      ]
+    },
+    {
+      "name": "drawer Escape returns focus 1280",
+      "ok": true
+    },
+    {
+      "name": "home link navigates and closes drawer 1280",
+      "ok": true
+    },
+    {
+      "name": "home active link 1280",
+      "ok": true
+    },
+    {
+      "name": "prices keep units 1280",
+      "ok": true,
+      "detail": ["Từ 350.000đ/người", "Từ 1.800.000đ", "Từ 690.000đ"]
+    },
+    {
+      "name": "sign-out clears shared token",
+      "ok": true
+    },
+    {
+      "name": "catalogue slow loading",
+      "ok": true
+    },
+    {
+      "name": "catalogue Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "catalogue empty state",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "shots": [
+    "home-360-16",
+    "home-768-16",
+    "home-1280-16",
+    "home-360-32",
+    "home-768-32",
+    "home-1280-32"
+  ],
+  "errors": []
+}

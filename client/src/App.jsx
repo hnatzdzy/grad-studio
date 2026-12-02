@@ -12,6 +12,7 @@ import PublicHome from './pages/public/PublicHome.jsx';
 import PackagesPage from './pages/public/PackagesPage.jsx';
 import PackageDetailPage from './pages/public/PackageDetailPage.jsx';
 import LoginPage from './pages/public/LoginPage.jsx';
+import RegisterPage from './pages/public/RegisterPage.jsx';
 import ChatPage from './pages/customer/ChatPage.jsx';
 import BookingRequestPage from './pages/customer/BookingRequestPage.jsx';
 import ChoosePhotosPage from './pages/customer/ChoosePhotosPage.jsx';
@@ -20,6 +21,11 @@ import MyBookingsPage from './pages/customer/MyBookingsPage.jsx';
 import BookingDetailPage from './pages/customer/BookingDetailPage.jsx';
 import RemindersPage from './pages/customer/RemindersPage.jsx';
 import TestPaymentPage, { PaymentResultPage } from './pages/customer/TestPaymentPage.jsx';
+
+import MyWorkPage from './pages/staff/MyWorkPage.jsx';
+import PhotoWorkPage from './pages/staff/PhotoWorkPage.jsx';
+import JobDetailPage from './pages/staff/JobDetailPage.jsx';
+import PreviewUploadPage from './pages/staff/PreviewUploadPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 function CustomerF7({ children }) {
@@ -36,6 +42,8 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
         <Routes>
+          <Route path="dang-nhap" element={<LoginPage />} />
+          <Route path="dang-ky" element={<RegisterPage />} />
           {/* F1 catalogue pages, the F3 customer chat and booking request, and the F9
               photo choice and delivery of one booking: the prototype's header and footer
               (PublicLayout). /chat, /yeu-cau, /chon-anh/:code and /nhan-anh/:code are for a
@@ -126,7 +134,6 @@ export default function App() {
             />
           </Route>
           <Route element={<Layout />}>
-            <Route path="dang-nhap" element={<LoginPage />} />
             <Route
               path="khach-hang"
               element={
@@ -155,7 +162,39 @@ export default function App() {
               path="nhan-vien"
               element={
                 <RequireRole roles={['staff']}>
-                  <RoleHome title="Việc của tôi" />
+                  <Navigate to="/staff/viec-cua-toi" replace />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/viec-cua-toi"
+              element={
+                <RequireRole roles={['staff']}>
+                  <MyWorkPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/cong-viec/:jobId"
+              element={
+                <RequireRole roles={['staff']}>
+                  <JobDetailPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/anh"
+              element={
+                <RequireRole roles={['staff']}>
+                  <PhotoWorkPage />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="staff/anh-xem-truoc/:jobId"
+              element={
+                <RequireRole roles={['staff']}>
+                  <PreviewUploadPage />
                 </RequireRole>
               }
             />

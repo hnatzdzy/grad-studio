@@ -1,0 +1,4231 @@
+{
+  "passed": 504,
+  "total": 504,
+  "failed": [],
+  "results": [
+    {
+      "name": "Admin creates real GS1024",
+      "ok": true
+    },
+    {
+      "name": "real deposit confirms GS1024",
+      "ok": true
+    },
+    {
+      "name": "new CV booking request",
+      "ok": true
+    },
+    {
+      "name": "CV proposal has no makeup",
+      "ok": true
+    },
+    {
+      "name": "CV booking snapshot false",
+      "ok": true
+    },
+    {
+      "name": "Mai sees no fake makeup for CV",
+      "ok": true
+    },
+    {
+      "name": "Tuấn has exactly CV shoot/edit",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list browser font 360/16",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-detail browser font 360/16",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "tuan-list browser font 360/16",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail browser font 360/16",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "edit-detail browser font 360/16",
+      "ok": true
+    },
+    {
+      "name": "upload 360/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 360/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 360/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 360/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload browser font 360/16",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list browser font 768/16",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-detail browser font 768/16",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "tuan-list browser font 768/16",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail browser font 768/16",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "edit-detail browser font 768/16",
+      "ok": true
+    },
+    {
+      "name": "upload 768/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 768/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 768/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 768/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 768/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload browser font 768/16",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "mai-list browser font 1280/16",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "mai-detail browser font 1280/16",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "tuan-list browser font 1280/16",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail browser font 1280/16",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "edit-detail browser font 1280/16",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/16 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/16 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/16 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/16 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "upload browser font 1280/16",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 loading visible",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 slow content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 slow targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 slow one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 slow field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 slow AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 API error",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 error content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 error targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 error one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 error field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 error AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty follows contract",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 16 empty AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 loading visible",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 slow content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 slow targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 slow one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 slow field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 slow AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 API error",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 error content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 error targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 error one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 error field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 error AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty follows contract",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 16 empty AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload 16 loading visible",
+      "ok": true
+    },
+    {
+      "name": "upload 16 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 16 slow content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 16 slow targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 16 slow one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 16 slow field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 16 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 16 slow AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload 16 API error",
+      "ok": true
+    },
+    {
+      "name": "upload 16 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "upload 16 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 16 error content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 16 error targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 16 error one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 16 error field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 16 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 16 error AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty follows contract",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 16 empty AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role linh /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for linh /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role linh /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for linh /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role linh /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for linh /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role thao /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for thao /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role thao /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for thao /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role thao /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for thao /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role superadmin /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for superadmin /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role superadmin /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for superadmin /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 wrong role superadmin /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 no staff data for superadmin /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 foreign/unknown job error /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 foreign/unknown job error /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 foreign/unknown job error /staff/cong-viec/job-GS-9999-shoot",
+      "ok": true
+    },
+    {
+      "name": "16 invalid ID useful message /staff/cong-viec/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 invalid ID no requests /staff/cong-viec/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 invalid ID useful message /staff/anh-xem-truoc/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 invalid ID no requests /staff/anh-xem-truoc/BAD",
+      "ok": true
+    },
+    {
+      "name": "16 own makeup cannot upload",
+      "ok": true
+    },
+    {
+      "name": "16 staff legacy home redirects",
+      "ok": true
+    },
+    {
+      "name": "16 login preserves next",
+      "ok": true
+    },
+    {
+      "name": "16 actual sign-in returns detail",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list browser font 360/32",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-detail browser font 360/32",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "tuan-list browser font 360/32",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail browser font 360/32",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "edit-detail browser font 360/32",
+      "ok": true
+    },
+    {
+      "name": "upload 360/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 360/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 360/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 360/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload browser font 360/32",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list browser font 768/32",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-detail browser font 768/32",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "tuan-list browser font 768/32",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail browser font 768/32",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "edit-detail browser font 768/32",
+      "ok": true
+    },
+    {
+      "name": "upload 768/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 768/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 768/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 768/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload browser font 768/32",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list browser font 1280/32",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-detail 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-detail browser font 1280/32",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "tuan-list 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "tuan-list browser font 1280/32",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail browser font 1280/32",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "edit-detail 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "edit-detail browser font 1280/32",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/32 no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/32 content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/32 targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/32 one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload browser font 1280/32",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 loading visible",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 slow content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 slow targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 slow one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 slow field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 slow AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 API error",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 error content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 error targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 error one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 error field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 error AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty follows contract",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty content in viewport",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty targets >=44",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "mai-list 32 empty AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 loading visible",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 slow content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 slow targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 slow one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 slow field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 slow AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 API error",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 error content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 error targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 error one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 error field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 error AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty follows contract",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty content in viewport",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty targets >=44",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "shoot-detail 32 empty AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload 32 loading visible",
+      "ok": true
+    },
+    {
+      "name": "upload 32 slow no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 32 slow content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 32 slow targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 32 slow one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 32 slow field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 32 slow AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 32 slow AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload 32 API error",
+      "ok": true
+    },
+    {
+      "name": "upload 32 Retry recovers",
+      "ok": true
+    },
+    {
+      "name": "upload 32 error no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 32 error content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 32 error targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 32 error one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 32 error field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 32 error AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 32 error AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty follows contract",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty content in viewport",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty targets >=44",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty one h1 and ordered headings",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "upload 32 empty AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role linh /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for linh /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role linh /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for linh /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role linh /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for linh /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role thao /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for thao /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role thao /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for thao /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role thao /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for thao /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role superadmin /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for superadmin /staff/viec-cua-toi",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role superadmin /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for superadmin /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 wrong role superadmin /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 no staff data for superadmin /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 foreign/unknown job error /staff/cong-viec/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 foreign/unknown job error /staff/anh-xem-truoc/job-GS-1024-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 foreign/unknown job error /staff/cong-viec/job-GS-9999-shoot",
+      "ok": true
+    },
+    {
+      "name": "32 invalid ID useful message /staff/cong-viec/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 invalid ID no requests /staff/cong-viec/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 invalid ID useful message /staff/anh-xem-truoc/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 invalid ID no requests /staff/anh-xem-truoc/BAD",
+      "ok": true
+    },
+    {
+      "name": "32 own makeup cannot upload",
+      "ok": true
+    },
+    {
+      "name": "32 staff legacy home redirects",
+      "ok": true
+    },
+    {
+      "name": "32 login preserves next",
+      "ok": true
+    },
+    {
+      "name": "32 actual sign-in returns detail",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true
+    }
+  ],
+  "measurements": [
+    {
+      "label": "mai-list 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 109
+        },
+        {
+          "text": "T3130 việc",
+          "h": 109
+        },
+        {
+          "text": "T4140 việc",
+          "h": 109
+        },
+        {
+          "text": "T5150 việc",
+          "h": 109
+        },
+        {
+          "text": "T6160 việc",
+          "h": 109
+        },
+        {
+          "text": "T7171 việc",
+          "h": 109
+        },
+        {
+          "text": "CN180 việc",
+          "h": 109
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 250
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-detail 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "tuan-list 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 109
+        },
+        {
+          "text": "T3130 việc",
+          "h": 109
+        },
+        {
+          "text": "T4140 việc",
+          "h": 109
+        },
+        {
+          "text": "T5150 việc",
+          "h": 109
+        },
+        {
+          "text": "T6160 việc",
+          "h": 109
+        },
+        {
+          "text": "T7171 việc",
+          "h": 109
+        },
+        {
+          "text": "CN180 việc",
+          "h": 109
+        },
+        {
+          "text": "09:00–10:00Hoàn thànhChụp ảnh cho Nguyễn Thùy Linh",
+          "h": 258
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "edit-detail 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 89
+        },
+        {
+          "text": "T3130 việc",
+          "h": 89
+        },
+        {
+          "text": "T4140 việc",
+          "h": 89
+        },
+        {
+          "text": "T5150 việc",
+          "h": 89
+        },
+        {
+          "text": "T6160 việc",
+          "h": 89
+        },
+        {
+          "text": "T7171 việc",
+          "h": 89
+        },
+        {
+          "text": "CN180 việc",
+          "h": 89
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 242
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-detail 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "tuan-list 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 89
+        },
+        {
+          "text": "T3130 việc",
+          "h": 89
+        },
+        {
+          "text": "T4140 việc",
+          "h": 89
+        },
+        {
+          "text": "T5150 việc",
+          "h": 89
+        },
+        {
+          "text": "T6160 việc",
+          "h": 89
+        },
+        {
+          "text": "T7171 việc",
+          "h": 89
+        },
+        {
+          "text": "CN180 việc",
+          "h": 89
+        },
+        {
+          "text": "09:00–10:00Hoàn thànhChụp ảnh cho Nguyễn Thùy Linh",
+          "h": 274
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "edit-detail 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 89
+        },
+        {
+          "text": "T3130 việc",
+          "h": 89
+        },
+        {
+          "text": "T4140 việc",
+          "h": 89
+        },
+        {
+          "text": "T5150 việc",
+          "h": 89
+        },
+        {
+          "text": "T6160 việc",
+          "h": 89
+        },
+        {
+          "text": "T7171 việc",
+          "h": 89
+        },
+        {
+          "text": "CN180 việc",
+          "h": 89
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 242
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-detail 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "tuan-list 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 89
+        },
+        {
+          "text": "T3130 việc",
+          "h": 89
+        },
+        {
+          "text": "T4140 việc",
+          "h": 89
+        },
+        {
+          "text": "T5150 việc",
+          "h": 89
+        },
+        {
+          "text": "T6160 việc",
+          "h": 89
+        },
+        {
+          "text": "T7171 việc",
+          "h": 89
+        },
+        {
+          "text": "CN180 việc",
+          "h": 89
+        },
+        {
+          "text": "09:00–10:00Hoàn thànhChụp ảnh cho Nguyễn Thùy Linh",
+          "h": 274
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "edit-detail 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 4",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 5",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 109
+        },
+        {
+          "text": "T3130 việc",
+          "h": 109
+        },
+        {
+          "text": "T4140 việc",
+          "h": 109
+        },
+        {
+          "text": "T5150 việc",
+          "h": 109
+        },
+        {
+          "text": "T6160 việc",
+          "h": 109
+        },
+        {
+          "text": "T7171 việc",
+          "h": 109
+        },
+        {
+          "text": "CN180 việc",
+          "h": 109
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 250
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 44
+        },
+        {
+          "text": "Tuần",
+          "h": 44
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 44
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 44
+        },
+        {
+          "text": "T2120 việc",
+          "h": 109
+        },
+        {
+          "text": "T3130 việc",
+          "h": 109
+        },
+        {
+          "text": "T4140 việc",
+          "h": 109
+        },
+        {
+          "text": "T5150 việc",
+          "h": 109
+        },
+        {
+          "text": "T6160 việc",
+          "h": 109
+        },
+        {
+          "text": "T7171 việc",
+          "h": 109
+        },
+        {
+          "text": "CN180 việc",
+          "h": 109
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 250
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 16 empty",
+      "client": 360,
+      "scroll": 360,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 16 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 44
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 16 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 16 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 16 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 130
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 218
+        },
+        {
+          "text": "T3130 việc",
+          "h": 218
+        },
+        {
+          "text": "T4140 việc",
+          "h": 218
+        },
+        {
+          "text": "T5150 việc",
+          "h": 218
+        },
+        {
+          "text": "T6160 việc",
+          "h": 218
+        },
+        {
+          "text": "T7171 việc",
+          "h": 218
+        },
+        {
+          "text": "CN180 việc",
+          "h": 178
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 858
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-detail 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "tuan-list 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 130
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 218
+        },
+        {
+          "text": "T3130 việc",
+          "h": 218
+        },
+        {
+          "text": "T4140 việc",
+          "h": 218
+        },
+        {
+          "text": "T5150 việc",
+          "h": 218
+        },
+        {
+          "text": "T6160 việc",
+          "h": 218
+        },
+        {
+          "text": "T7171 việc",
+          "h": 218
+        },
+        {
+          "text": "CN180 việc",
+          "h": 178
+        },
+        {
+          "text": "09:00–10:00Hoàn thànhChụp ảnh cho Nguyễn Thùy Linh",
+          "h": 922
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 96
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "edit-detail 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 218
+        },
+        {
+          "text": "T3130 việc",
+          "h": 218
+        },
+        {
+          "text": "T4140 việc",
+          "h": 218
+        },
+        {
+          "text": "T5150 việc",
+          "h": 218
+        },
+        {
+          "text": "T6160 việc",
+          "h": 218
+        },
+        {
+          "text": "T7171 việc",
+          "h": 218
+        },
+        {
+          "text": "CN180 việc",
+          "h": 218
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 450
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-detail 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "tuan-list 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 218
+        },
+        {
+          "text": "T3130 việc",
+          "h": 218
+        },
+        {
+          "text": "T4140 việc",
+          "h": 218
+        },
+        {
+          "text": "T5150 việc",
+          "h": 218
+        },
+        {
+          "text": "T6160 việc",
+          "h": 218
+        },
+        {
+          "text": "T7171 việc",
+          "h": 218
+        },
+        {
+          "text": "CN180 việc",
+          "h": 218
+        },
+        {
+          "text": "09:00–10:00Hoàn thànhChụp ảnh cho Nguyễn Thùy Linh",
+          "h": 514
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "edit-detail 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 178
+        },
+        {
+          "text": "T3130 việc",
+          "h": 178
+        },
+        {
+          "text": "T4140 việc",
+          "h": 178
+        },
+        {
+          "text": "T5150 việc",
+          "h": 178
+        },
+        {
+          "text": "T6160 việc",
+          "h": 178
+        },
+        {
+          "text": "T7171 việc",
+          "h": 178
+        },
+        {
+          "text": "CN180 việc",
+          "h": 178
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 450
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-detail 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "tuan-list 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 88
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 178
+        },
+        {
+          "text": "T3130 việc",
+          "h": 178
+        },
+        {
+          "text": "T4140 việc",
+          "h": 178
+        },
+        {
+          "text": "T5150 việc",
+          "h": 178
+        },
+        {
+          "text": "T6160 việc",
+          "h": 178
+        },
+        {
+          "text": "T7171 việc",
+          "h": 178
+        },
+        {
+          "text": "CN180 việc",
+          "h": 178
+        },
+        {
+          "text": "09:00–10:00Hoàn thànhChụp ảnh cho Nguyễn Thùy Linh",
+          "h": 514
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        },
+        {
+          "text": "Mở việc chỉnh ảnh →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "edit-detail 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 88
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 130
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 218
+        },
+        {
+          "text": "T3130 việc",
+          "h": 218
+        },
+        {
+          "text": "T4140 việc",
+          "h": 218
+        },
+        {
+          "text": "T5150 việc",
+          "h": 218
+        },
+        {
+          "text": "T6160 việc",
+          "h": 218
+        },
+        {
+          "text": "T7171 việc",
+          "h": 218
+        },
+        {
+          "text": "CN180 việc",
+          "h": 178
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 858
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "Ngày",
+          "h": 88
+        },
+        {
+          "text": "Tuần",
+          "h": 88
+        },
+        {
+          "text": "← Tuần trước",
+          "h": 130
+        },
+        {
+          "text": "Tuần sau →",
+          "h": 88
+        },
+        {
+          "text": "T2120 việc",
+          "h": 218
+        },
+        {
+          "text": "T3130 việc",
+          "h": 218
+        },
+        {
+          "text": "T4140 việc",
+          "h": 218
+        },
+        {
+          "text": "T5150 việc",
+          "h": 218
+        },
+        {
+          "text": "T6160 việc",
+          "h": 218
+        },
+        {
+          "text": "T7171 việc",
+          "h": 218
+        },
+        {
+          "text": "CN180 việc",
+          "h": 178
+        },
+        {
+          "text": "08:30–09:00Hoàn thànhTrang điểm cho Nguyễn Thùy Li",
+          "h": 858
+        }
+      ],
+      "levels": [1, 2, 3, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "mai-list 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [],
+      "levels": [1],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "shoot-detail 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "Chọn trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Lưu trạng thái",
+          "h": 178
+        },
+        {
+          "text": "Ảnh xem trước →",
+          "h": 226
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 32 slow",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 32 error",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "upload 32 empty",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "← Chi tiết công việc",
+          "h": 96
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Đăng ảnh",
+          "h": 130
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    }
+  ],
+  "uncaughtExceptions": [],
+  "blockedOrigins": []
+}

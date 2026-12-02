@@ -1,0 +1,4029 @@
+{
+  "passed": 148,
+  "total": 148,
+  "failed": [],
+  "results": [
+    {
+      "name": "login browser validation and first-field focus",
+      "ok": true
+    },
+    {
+      "name": "email live correction",
+      "ok": true
+    },
+    {
+      "name": "password reveal preserves value and accessible pressed state",
+      "ok": true
+    },
+    {
+      "name": "password can be hidden",
+      "ok": true
+    },
+    {
+      "name": "wrong credentials use API message and retain typed values",
+      "ok": true
+    },
+    {
+      "name": "linh role landing",
+      "ok": true,
+      "detail": "/lich-chup"
+    },
+    {
+      "name": "thao role landing",
+      "ok": true,
+      "detail": "/quan-tri"
+    },
+    {
+      "name": "mai role landing",
+      "ok": true,
+      "detail": "/nhan-vien"
+    },
+    {
+      "name": "tuan role landing",
+      "ok": true,
+      "detail": "/nhan-vien"
+    },
+    {
+      "name": "superadmin role landing",
+      "ok": true,
+      "detail": "/he-thong/tai-khoan"
+    },
+    {
+      "name": "protected destination retained",
+      "ok": true
+    },
+    {
+      "name": "reload restores existing session",
+      "ok": true
+    },
+    {
+      "name": "signed-out guard carries next",
+      "ok": true
+    },
+    {
+      "name": "wrong role denied after sign-in",
+      "ok": true
+    },
+    {
+      "name": "unsafe next rejected https://example.com",
+      "ok": true
+    },
+    {
+      "name": "unsafe next rejected //example.com",
+      "ok": true
+    },
+    {
+      "name": "unsafe next rejected /\\example.com",
+      "ok": true
+    },
+    {
+      "name": "unsafe next rejected /dang-nhap?next=/dang-nhap",
+      "ok": true
+    },
+    {
+      "name": "registration empty fields validated before HTTP",
+      "ok": true
+    },
+    {
+      "name": "phone password and confirmation messages",
+      "ok": true
+    },
+    {
+      "name": "duplicate API error attached to email and focus",
+      "ok": true
+    },
+    {
+      "name": "pending registration is locked and readable",
+      "ok": true
+    },
+    {
+      "name": "one real registration request for double click",
+      "ok": true
+    },
+    {
+      "name": "registration success notice and no auto-login",
+      "ok": true
+    },
+    {
+      "name": "next carried through registration",
+      "ok": true
+    },
+    {
+      "name": "new customer signs in through unchanged API",
+      "ok": true
+    },
+    {
+      "name": "dang-nhap 360/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 360,
+        "scroll": 360,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 242
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 179.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 44
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap 360/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 242
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 179.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 360/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 360/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap font verified 360/16",
+      "ok": true
+    },
+    {
+      "name": "dang-nhap errors 360/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 360,
+        "scroll": 360,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 242
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 179.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 44
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap errors 360/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 242
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 179.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 360/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 360/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky 360/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 345,
+        "scroll": 345,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 227
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 227
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 227
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 164.4375
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 164.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 44
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky 360/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 227
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 227
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 227
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 164.4375
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 164.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 360/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 360/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky font verified 360/16",
+      "ok": true
+    },
+    {
+      "name": "dang-ky errors 360/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 345,
+        "scroll": 345,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 227
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 227
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 227
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 164.4375
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 164.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 44
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky errors 360/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 227
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 227
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 227
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 164.4375
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 164.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 360/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 360/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap 768/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 768,
+        "scroll": 768,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 44
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap 768/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 768/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 768/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap font verified 768/16",
+      "ok": true
+    },
+    {
+      "name": "dang-nhap errors 768/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 768,
+        "scroll": 768,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 44
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap errors 768/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 768/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 768/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky 768/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 753,
+        "scroll": 753,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 259.4375
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 44
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky 768/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 259.4375
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 768/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 768/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky font verified 768/16",
+      "ok": true
+    },
+    {
+      "name": "dang-ky errors 768/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 753,
+        "scroll": 753,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 259.4375
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 44
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky errors 768/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 259.4375
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 768/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 768/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap 1280/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 44
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap 1280/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 1280/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 1280/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap font verified 1280/16",
+      "ok": true
+    },
+    {
+      "name": "dang-nhap errors 1280/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 44
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap errors 1280/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 1280/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 1280/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky 1280/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 259.4375
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 44
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky 1280/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 259.4375
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 1280/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 1280/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky font verified 1280/16",
+      "ok": true
+    },
+    {
+      "name": "dang-ky errors 1280/16 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 16,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 322
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 259.4375
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 259.4375
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 44
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 44
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 47
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 44
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky errors 1280/16 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 322
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 259.4375
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 259.4375
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 1280/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 44
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 44
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 47
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 1280/16 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap 360/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 345,
+        "scroll": 345,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 67.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 144
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 88
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap 360/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 67.875
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 360/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 144
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 360/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap font verified 360/32",
+      "ok": true
+    },
+    {
+      "name": "dang-nhap errors 360/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 345,
+        "scroll": 345,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 67.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 144
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 88
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap errors 360/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 67.875
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 360/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 144
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 360/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky 360/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 345,
+        "scroll": 345,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 67.875
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 67.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 134
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 88
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky 360/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 67.875
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 67.875
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 360/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 134
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 360/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky font verified 360/32",
+      "ok": true
+    },
+    {
+      "name": "dang-ky errors 360/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 345,
+        "scroll": 345,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 161
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 67.875
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 67.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 134
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 88
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky errors 360/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 161
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 67.875
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 67.875
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 360/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 134
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 360/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap 768/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 753,
+        "scroll": 753,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 395.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 88
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap 768/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 395.875
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 768/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 768/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap font verified 768/32",
+      "ok": true
+    },
+    {
+      "name": "dang-nhap errors 768/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 753,
+        "scroll": 753,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 395.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 88
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap errors 768/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 395.875
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 768/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 768/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky 768/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 753,
+        "scroll": 753,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 395.875
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 395.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 88
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky 768/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 395.875
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 395.875
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 768/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 768/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky font verified 768/32",
+      "ok": true
+    },
+    {
+      "name": "dang-ky errors 768/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 753,
+        "scroll": 753,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 521
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 395.875
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 395.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 88
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky errors 768/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 521
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 395.875
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 395.875
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 768/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 768/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap 1280/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 586.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 88
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap 1280/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 586.875
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 1280/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap 1280/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-nhap font verified 1280/32",
+      "ok": true
+    },
+    {
+      "name": "dang-nhap errors 1280/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "login-email",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "login-password",
+            "label": true,
+            "w": 586.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "login-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "login-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng ký",
+            "height": 88
+          }
+        ],
+        "icons": 2
+      }
+    },
+    {
+      "name": "dang-nhap errors 1280/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "login-email",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "login-password",
+          "label": true,
+          "w": 586.875
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 1280/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "login-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "login-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng ký",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-nhap errors 1280/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky 1280/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 586.875
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 586.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 88
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky 1280/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 586.875
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 586.875
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 1280/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-ky 1280/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "dang-ky font verified 1280/32",
+      "ok": true
+    },
+    {
+      "name": "dang-ky errors 1280/32 no scroll or outlying form content",
+      "ok": true,
+      "detail": {
+        "font": 32,
+        "width": 1265,
+        "scroll": 1265,
+        "h1": 1,
+        "inputs": [
+          {
+            "id": "register-name",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "register-email",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "register-phone",
+            "label": true,
+            "w": 712
+          },
+          {
+            "id": "register-password",
+            "label": true,
+            "w": 586.875
+          },
+          {
+            "id": "register-confirm",
+            "label": true,
+            "w": 586.875
+          }
+        ],
+        "outside": [],
+        "targets": [
+          {
+            "id": "",
+            "text": "GradStudio",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "← Về trang chủ",
+            "height": 88
+          },
+          {
+            "id": "register-name",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-email",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-phone",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "register-password",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "register-confirm",
+            "text": "",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Hiện",
+            "height": 88
+          },
+          {
+            "id": "",
+            "text": "Tạo tài khoản",
+            "height": 92
+          },
+          {
+            "id": "",
+            "text": "Đăng nhập",
+            "height": 88
+          }
+        ],
+        "icons": 5
+      }
+    },
+    {
+      "name": "dang-ky errors 1280/32 one h1, labels and usable inputs",
+      "ok": true,
+      "detail": [
+        {
+          "id": "register-name",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "register-email",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "register-phone",
+          "label": true,
+          "w": 712
+        },
+        {
+          "id": "register-password",
+          "label": true,
+          "w": 586.875
+        },
+        {
+          "id": "register-confirm",
+          "label": true,
+          "w": 586.875
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 1280/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "id": "",
+          "text": "GradStudio",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "← Về trang chủ",
+          "height": 88
+        },
+        {
+          "id": "register-name",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-email",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-phone",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "register-password",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "register-confirm",
+          "text": "",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Hiện",
+          "height": 88
+        },
+        {
+          "id": "",
+          "text": "Tạo tài khoản",
+          "height": 92
+        },
+        {
+          "id": "",
+          "text": "Đăng nhập",
+          "height": 88
+        }
+      ]
+    },
+    {
+      "name": "dang-ky errors 1280/32 AX landmarks",
+      "ok": true,
+      "detail": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "name": "registration error retains draft",
+      "ok": true
+    },
+    {
+      "name": "registration Retry actually creates account",
+      "ok": true
+    },
+    {
+      "name": "expired token cleared without blank page",
+      "ok": true
+    },
+    {
+      "name": "session failure preserves token",
+      "ok": true
+    },
+    {
+      "name": "session retry recovers",
+      "ok": true
+    },
+    {
+      "name": "slow registration keeps usable form",
+      "ok": true
+    },
+    {
+      "name": "slow login locks submit",
+      "ok": true
+    },
+    {
+      "name": "slow login succeeds",
+      "ok": true
+    },
+    {
+      "name": "empty registration keeps usable form",
+      "ok": true
+    },
+    {
+      "name": "empty login succeeds",
+      "ok": true
+    },
+    {
+      "name": "keyboard enters password",
+      "ok": true
+    },
+    {
+      "name": "keyboard reaches reveal with visible outline",
+      "ok": true
+    },
+    {
+      "name": "Enter toggles password without submitting",
+      "ok": true
+    },
+    {
+      "name": "no unexpected browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "shots": [
+    "dang-nhap-360-16",
+    "dang-ky-360-16",
+    "dang-nhap-768-16",
+    "dang-ky-768-16",
+    "dang-nhap-1280-16",
+    "dang-ky-1280-16",
+    "dang-nhap-360-32",
+    "dang-ky-360-32",
+    "dang-nhap-768-32",
+    "dang-ky-768-32",
+    "dang-nhap-1280-32",
+    "dang-ky-1280-32",
+    "registration-server-error"
+  ],
+  "errors": []
+}

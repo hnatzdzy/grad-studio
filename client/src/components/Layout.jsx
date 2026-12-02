@@ -23,8 +23,9 @@ export default function Layout() {
         onSignOut={handleSignOut}
         adminLinks={[['/admin/hoi-thoai', 'Hội thoại']]}
         superadminLinks={[['/he-thong/cai-dat', 'Cài đặt']]}
+        staffLinks={[['/staff/anh', 'Ảnh']]}
       />
-      <main className="container site-main">
+      <main className={`container site-main${pathname.startsWith('/staff/') ? ' staff-main' : ''}`}>
         <Outlet />
       </main>
       <StudioFooter />

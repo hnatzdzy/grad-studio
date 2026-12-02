@@ -133,7 +133,8 @@ function getGallery(request) {
 function selectionFields(booking, body) {
   const fields = Object.create(null);
   const input = isObject(body) ? body : {};
-  for (const key of Object.keys(input)) if (key !== 'photoIds') fields[key] = UNKNOWN_FIELD;
+  for (const key of Object.keys(input))
+    if (!['photoIds', 'notes'].includes(key)) fields[key] = UNKNOWN_FIELD;
   const ids = input.photoIds;
   if (!Array.isArray(ids)) fields.photoIds = CHOOSE;
   else if (ids.length === 0) fields.photoIds = AT_LEAST_ONE;
@@ -145,6 +146,16 @@ function selectionFields(booking, body) {
       else if (seen.has(id)) fields[`photoIds[${n}]`] = TWICE;
       else seen.add(id);
     });
+  }
+  if ('notes' in input) {
+    if (!isObject(input.notes)) fields.notes = 'Ghi chú chưa hợp lệ.';
+    else
+      for (const [id, text] of Object.entries(input.notes)) {
+        if (!Array.isArray(ids) || !ids.includes(id))
+          fields['notes.' + id] = 'Chỉ ghi chú cho ảnh đang chọn.';
+        else if (typeof text !== 'string' || text.length > 500)
+          fields['notes.' + id] = 'Ghi chú tối đa 500 ký tự.';
+      }
   }
   return Object.keys(fields).length ? fields : null;
 }
@@ -167,7 +178,7 @@ function putSelection(request) {
     );
   }
   // Every check is done: only now is the saved choice replaced, as a whole.
-  saveSelection(booking, photoIds);
+  saveSelection(booking, photoIds, request.body.notes);
   return answer(booking);
 }
 

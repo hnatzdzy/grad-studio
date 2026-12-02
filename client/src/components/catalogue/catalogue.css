@@ -921,8 +921,13 @@
   text-align: center;
 }
 
+/* The two buttons share one row; with enlarged browser text they do not fit in 360 px
+   (356 px at 32 px text), so the second one moves under the first instead of pushing
+   the page wider. */
 .f1-gallery-steps {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
 }
 
@@ -1319,6 +1324,14 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+/* K1 reviews: the one-column list (below 48rem) sizes its track to the card's narrowest
+   content, the initials and the longest word of the name side by side. With enlarged
+   browser text that is wider than the page (319 px for 281 px at 360 px, 32 px text), so
+   the name may go under the initials. At normal size they stay on one row. */
+.f1-review figcaption {
+  flex-wrap: wrap;
 }
 
 .f1-initials {
