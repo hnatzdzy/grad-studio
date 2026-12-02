@@ -3474,6 +3474,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Publication:** Kept as a local commit in this follow-up; no push or new PR is part of this approval note.
 - **Publication follow-up (chat):** Vy subsequently requests publishing the completed work to main and starting current main for a full manual run. At Vy's express request, this follow-up is not copied into brief.md. The assistant interprets the publication request and the approved wording as permission to finish this limited documentation publication without waiting for a second member's review, an exception to AGENTS.md §7 for this approval note only; no independent reviewer approval is claimed. Use a normal push, successful CI on the exact final head, and a merge commit. Existing feature records already on main and unrelated local files are not republished as stale code. Publication and preview receipts are reported after they exist.
 
+### 2026-12-02 — Vy — Package catalogue images and verify the GS-1024 journey
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** Verbatim in `brief.md` at `c2eda7e`, committed before the change. Make catalogue photos load on a static host that forwards `/api` only, then walk GS-1024 using the UI.
+- **Changed:** `client/vite.config.js` now emits the public catalogue JPEGs from the existing source folder under `dist/catalogue/`. The dev proxy still serves the source via the mock. Preview serves the emitted images directly. Updated the image source README in the same change (`4977519`). Added screenshots and recorded browser and HTTP results under `checks/catalogue-build-assets/` (86425f5).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** Early probes expected a fixed order for the booking-request query and omitted the required message. The rendered link and form error showed both assumptions. A later probe picked the other Linh inbox row because both rows had the same label after agreement. The assistant corrected the temporary probes, opened both matching rows through the UI and repeated the flow using a fresh mock.
+- **Checks:** `npm run check`, `npm test` (209/209) and build passed. Under the API-only proxy, 24/24 URLs returned HTML before and original JPEG bytes after. Real image rendering passed on three screens at 360/768/1280 px. Nu reported zero messages for the three rendered desktop catalogue pages. Package-list modes and Retry worked across isolated mock restarts. GS-1024 passed 13/13 business steps through app controls with zero manually opened URLs, including the failed deposit, successful retry and receipt. Checks were run by the assistant on the isolated worktree. The user demo on port 5179 stayed separate.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
