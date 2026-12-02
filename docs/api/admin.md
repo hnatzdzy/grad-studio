@@ -88,7 +88,7 @@ Field messages used in `details.fields`:
 | `password` | shorter than 8 or longer than 100 | `Mật khẩu phải từ 8 đến 100 ký tự.` |
 | any other field | not in the contract | `Trường này không được hỗ trợ.` |
 
-Examples. The superadmin creates a second Admin:
+Examples. The superadmin creates another Admin:
 
 ```http
 POST /api/admin/accounts HTTP/1.1
