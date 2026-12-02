@@ -3952,6 +3952,19 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The first validator command expected six HTML snapshots. The browser script measures three widths but saves these two routes as HTML at 360 px. The assistant checked the script and validated the two saved documents.
 - **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and the client build. Chromium measurements matched before and after at 360, 768 and 1280 px on both routes, using isolated mocks. Nu 24.10.17 and 26.11.28 reported zero errors on both full rendered HTML documents after the change and also on the baseline. Checking the same rendered camera as standalone SVG in Nu 24.10.17 reproduced two missing-offset errors before the change and zero after. The standalone check still reports the existing `aria-hidden` attribute, which is used by the camera embedded in HTML. No human check was recorded.
 
+### 2026-12-02 — Yến — Review PR #60
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (claude-opus-5-5).
+- **Request:** See brief.md “Review PR #60”, committed and pushed in `a470be6` before the review. The local records branch was 190 commits behind its remote (Vy had merged main and added her review records), so the request commit was rebased onto `origin/yen/pa3-review-records@6069c6c`. That remote tip had `## PA#4` and `## PA#5` twice in AI-LOG.md; main already had them once, so `origin/main` was merged into the records branch (`b830eac`, only brief.md conflicted: main's new entry first, this request after it) before this entry was added.
+- **Changed:** Records only on `yen/pa3-review-records`. Reviewed Vy's PR #60 at `7faa8c312fe7da8c422ccce4d1a5f9b96bc079b6` on `vy/auth-svg-offset`: `AuthScene.jsx` adds `offset="0"` to the first stop of the `auth-camera-body` and `auth-camera-glass` gradients, plus the branch's brief and AI-LOG entries.
+- **Result:** Approve. SVG offsets default to 0, so the rendering is unchanged and only the validator error goes away. No other `<stop>` without `offset` remains in `client/src`; the built bundle has `offset: "0"` on both first stops. Non-blocking note: the branch brief says to commit locally only and not push, while the branch was pushed and opened as a PR; any later permission to push is not recorded there.
+- **Checks:** On the head after `npm ci`: `npm run check` passed, `npm test` passed 209/209 and the client build passed. Both `gates` runs were green on `7faa8c3`.
+- **Review:** [Approved PR #60 at 7faa8c3](https://github.com/NhatVy177/grad-studio/pull/60#pullrequestreview-6152338917), pinned to the reviewed commit.
+- **Merge:** The PR conflicted with main only in brief.md and AI-LOG.md (each side added its own entry at the same place). Merged `origin/main` into `vy/auth-svg-offset`, keeping main's *Document fresh-mock route examples* entries first and the branch's entries after; against main both files only add lines, and against the branch they lose none. Then `npm run check` passed, `npm test` 209/209 and the build passed; pushed `c686042ad215dc245febd92dc9dc7658c8cd2d79`. Both `gates` runs were green and GitHub reported MERGEABLE, CLEAN, APPROVED. Merged with `--match-head-commit` as `e5e894f`. Resolving records-only conflicts follows Yến's earlier instruction for #43/#45 (“Nếu chỉ bị ở brief và AI-LOG thì bạn resolve luôn đi”), applied to this “merge nếu ok” request.
+- **Rejected:** No code change to Vy's branch beyond the merge of main. No new review branch or PR.
+- **Went wrong → caught by → corrected:** The first attempt to add this entry looked for one `## PA#4` heading and stopped on the duplicate → the assistant, checking the headings → it merged main as described above, then added the entry.
+- **Not checked:** The Nu HTML Checker and the browser layout measurements were not rerun; Vy's results are in the branch's AI-LOG entry.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
