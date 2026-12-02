@@ -1,0 +1,1268 @@
+{
+  "passed": 79,
+  "total": 79,
+  "failed": [],
+  "results": [
+    {
+      "name": "Admin creates real GS1024",
+      "ok": true
+    },
+    {
+      "name": "real deposit confirms GS1024",
+      "ok": true
+    },
+    {
+      "name": "new CV booking request",
+      "ok": true
+    },
+    {
+      "name": "CV proposal has no makeup",
+      "ok": true,
+      "detail": {
+        "conversation": {
+          "conversationId": "conv-linh-pending",
+          "customerId": "u-linh",
+          "customerName": "Nguyễn Thùy Linh",
+          "status": "Đang tư vấn",
+          "bookingCode": null,
+          "currentProposal": {
+            "proposalId": "prop-fa2e74fb-d2ef-4128-8880-1ef13e3dfae4",
+            "status": "pending",
+            "packageId": "pkg-chan-dung-cv",
+            "package": "Gói Chân dung CV",
+            "price": 690000,
+            "editedPhotos": 10,
+            "makeupRequired": false,
+            "extras": [],
+            "items": [
+              {
+                "label": "Chụp ảnh",
+                "resources": ["staff:tuan", "room:phong-b"],
+                "start": "2026-10-24T09:00:00+07:00",
+                "end": "2026-10-24T10:00:00+07:00"
+              }
+            ]
+          },
+          "messages": [
+            {
+              "messageId": "msg-linh-pending-1",
+              "senderId": "u-linh",
+              "sentAt": "2026-10-18T09:00:00+07:00",
+              "kind": "bookingRequest",
+              "text": "Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 24/10.",
+              "request": {
+                "shootType": "Tốt nghiệp cá nhân",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": ["Trang điểm"],
+                "package": "Gói Tốt nghiệp Premium",
+                "packageId": "pkg-tot-nghiep-premium"
+              }
+            },
+            {
+              "messageId": "msg-linh-pending-2",
+              "senderId": "u-thao",
+              "sentAt": "2026-10-18T09:01:00+07:00",
+              "kind": "proposal",
+              "text": "Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B.",
+              "proposalId": "prop-linh-pending",
+              "package": "Gói Tốt nghiệp Premium",
+              "packageId": "pkg-tot-nghiep-premium",
+              "price": 1800000,
+              "editedPhotos": 30,
+              "extras": ["Trang điểm"],
+              "items": [
+                {
+                  "label": "Trang điểm",
+                  "resources": ["staff:mai"],
+                  "start": "2026-10-24T13:00:00+07:00",
+                  "end": "2026-10-24T14:00:00+07:00"
+                },
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T14:00:00+07:00",
+                  "end": "2026-10-24T16:00:00+07:00"
+                }
+              ],
+              "makeupRequired": true
+            },
+            {
+              "messageId": "msg-8561ac40-19fb-400b-8eaf-949d6f58c653",
+              "senderId": "u-linh",
+              "sentAt": "2026-12-01T23:13:00+07:00",
+              "kind": "bookingRequest",
+              "text": "Kiểm booking không trang điểm.",
+              "request": {
+                "packageId": "pkg-chan-dung-cv",
+                "package": "Gói Chân dung CV",
+                "shootType": "Chân dung CV",
+                "preferredStart": "2026-10-24T09:00:00+07:00",
+                "extras": []
+              }
+            },
+            {
+              "messageId": "msg-d9cfdf05-2d11-425d-9759-3bc977fda8f1",
+              "senderId": "u-thao",
+              "sentAt": "2026-12-01T23:13:00+07:00",
+              "kind": "proposal",
+              "proposalId": "prop-fa2e74fb-d2ef-4128-8880-1ef13e3dfae4",
+              "packageId": "pkg-chan-dung-cv",
+              "package": "Gói Chân dung CV",
+              "editedPhotos": 10,
+              "makeupRequired": false,
+              "price": 690000,
+              "extras": [],
+              "items": [
+                {
+                  "label": "Chụp ảnh",
+                  "resources": ["staff:tuan", "room:phong-b"],
+                  "start": "2026-10-24T09:00:00+07:00",
+                  "end": "2026-10-24T10:00:00+07:00"
+                }
+              ],
+              "text": "Studio đề xuất Gói Chân dung CV ngày 24/10/2026, bắt đầu lúc 09:00."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "CV booking snapshot false",
+      "ok": true
+    },
+    {
+      "name": "Mai sees no fake makeup for CV",
+      "ok": true
+    },
+    {
+      "name": "Tuấn has exactly CV shoot/edit",
+      "ok": true
+    },
+    {
+      "name": "multiple file chooser enabled",
+      "ok": true
+    },
+    {
+      "name": "all two local previews shown",
+      "ok": true
+    },
+    {
+      "name": "choosing files sends no POST",
+      "ok": true
+    },
+    {
+      "name": "server has no draft photos",
+      "ok": true
+    },
+    {
+      "name": "customer has no draft photo",
+      "ok": true
+    },
+    {
+      "name": "confirmation opens",
+      "ok": true
+    },
+    {
+      "name": "cancel sends nothing",
+      "ok": true
+    },
+    {
+      "name": "cancel restores send focus",
+      "ok": true
+    },
+    {
+      "name": "confirmed batch uploads exactly twice",
+      "ok": true
+    },
+    {
+      "name": "server stores both photos",
+      "ok": true
+    },
+    {
+      "name": "customer sees confirmed photos",
+      "ok": true
+    },
+    {
+      "name": "successful queue emptied",
+      "ok": true
+    },
+    {
+      "name": "four selected items visible",
+      "ok": true
+    },
+    {
+      "name": "invalid rows block confirm",
+      "ok": true
+    },
+    {
+      "name": "remove only selected draft files",
+      "ok": true
+    },
+    {
+      "name": "removal sends no requests",
+      "ok": true
+    },
+    {
+      "name": "partial batch retains two unaccepted rows",
+      "ok": true
+    },
+    {
+      "name": "first partial success stored once",
+      "ok": true
+    },
+    {
+      "name": "partial failure feedback visible",
+      "ok": true
+    },
+    {
+      "name": "resend does not repeat successful images",
+      "ok": true
+    },
+    {
+      "name": "exact 2 MiB still accepted",
+      "ok": true
+    },
+    {
+      "name": "drop appends instead of replacing queue",
+      "ok": true
+    },
+    {
+      "name": "batch 360/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 62
+          },
+          {
+            "text": "Bỏ ảnh đã chọn",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 4",
+            "h": 44
+          },
+          {
+            "text": "Gửi cho khách chọn",
+            "h": 44
+          },
+          {
+            "text": "Chi tiết công việc →",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "batch 360/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "batch 360/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 4",
+          "h": 44
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 44
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "batch 360/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "batch 360/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "batch 360/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "batch 360/16 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "dialog bounds 360/16",
+      "ok": true
+    },
+    {
+      "name": "batch 768/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 62
+          },
+          {
+            "text": "Bỏ ảnh đã chọn",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 4",
+            "h": 44
+          },
+          {
+            "text": "Gửi cho khách chọn",
+            "h": 44
+          },
+          {
+            "text": "Chi tiết công việc →",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "batch 768/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "batch 768/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 4",
+          "h": 44
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 44
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "batch 768/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "batch 768/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "batch 768/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "batch 768/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "dialog bounds 768/16",
+      "ok": true
+    },
+    {
+      "name": "batch 1280/16 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "font": 16,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 62
+          },
+          {
+            "text": "Bỏ ảnh đã chọn",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 1",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 2",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 44
+          },
+          {
+            "text": "Mở ảnh 4",
+            "h": 44
+          },
+          {
+            "text": "Gửi cho khách chọn",
+            "h": 44
+          },
+          {
+            "text": "Chi tiết công việc →",
+            "h": 44
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "batch 1280/16 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "batch 1280/16 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 4",
+          "h": 44
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 44
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 44
+        }
+      ]
+    },
+    {
+      "name": "batch 1280/16 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "batch 1280/16 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "batch 1280/16 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "batch 1280/16 AX navigation",
+      "ok": true
+    },
+    {
+      "name": "dialog bounds 1280/16",
+      "ok": true
+    },
+    {
+      "name": "batch 360/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 345,
+        "scroll": 345,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 122
+          },
+          {
+            "text": "Bỏ ảnh đã chọn",
+            "h": 130
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Gửi cho khách chọn",
+            "h": 226
+          },
+          {
+            "text": "Chi tiết công việc →",
+            "h": 96
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "batch 360/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "batch 360/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 130
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 226
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 96
+        }
+      ]
+    },
+    {
+      "name": "batch 360/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "batch 360/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "batch 360/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "batch 360/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "dialog bounds 360/32",
+      "ok": true
+    },
+    {
+      "name": "batch 768/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 753,
+        "scroll": 753,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 122
+          },
+          {
+            "text": "Bỏ ảnh đã chọn",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Gửi cho khách chọn",
+            "h": 88
+          },
+          {
+            "text": "Chi tiết công việc →",
+            "h": 88
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "batch 768/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "batch 768/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 88
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 88
+        }
+      ]
+    },
+    {
+      "name": "batch 768/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "batch 768/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "batch 768/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "batch 768/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "dialog bounds 768/32",
+      "ok": true
+    },
+    {
+      "name": "batch 1280/32 no horizontal scroll",
+      "ok": true,
+      "detail": {
+        "client": 1265,
+        "scroll": 1265,
+        "font": 32,
+        "h1": 1,
+        "outside": [],
+        "controls": [
+          {
+            "text": "← Việc của tôi",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 122
+          },
+          {
+            "text": "Bỏ ảnh đã chọn",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "",
+            "h": 88
+          },
+          {
+            "text": "Mở ảnh 3",
+            "h": 88
+          },
+          {
+            "text": "Gửi cho khách chọn",
+            "h": 88
+          },
+          {
+            "text": "Chi tiết công việc →",
+            "h": 88
+          }
+        ],
+        "levels": [1, 2, 2, 2, 2],
+        "labels": true,
+        "alt": true
+      }
+    },
+    {
+      "name": "batch 1280/32 content in viewport",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "batch 1280/32 targets >=44",
+      "ok": true,
+      "detail": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 88
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 88
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 88
+        }
+      ]
+    },
+    {
+      "name": "batch 1280/32 one h1 and ordered headings",
+      "ok": true,
+      "detail": [1, 2, 2, 2, 2]
+    },
+    {
+      "name": "batch 1280/32 field labels and image alt",
+      "ok": true
+    },
+    {
+      "name": "batch 1280/32 AX page landmarks",
+      "ok": true
+    },
+    {
+      "name": "batch 1280/32 AX navigation in open menu",
+      "ok": true
+    },
+    {
+      "name": "dialog bounds 1280/32",
+      "ok": true
+    },
+    {
+      "name": "leaving discards local drafts",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measurements": [
+    {
+      "label": "batch 360/16",
+      "client": 345,
+      "scroll": 345,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 4",
+          "h": 44
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 44
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "batch 768/16",
+      "client": 753,
+      "scroll": 753,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 4",
+          "h": 44
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 44
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "batch 1280/16",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 16,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 62
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 1",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 2",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 44
+        },
+        {
+          "text": "Mở ảnh 4",
+          "h": 44
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 44
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 44
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "batch 360/32",
+      "client": 345,
+      "scroll": 345,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 130
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 226
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 96
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "batch 768/32",
+      "client": 753,
+      "scroll": 753,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 88
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    },
+    {
+      "label": "batch 1280/32",
+      "client": 1265,
+      "scroll": 1265,
+      "font": 32,
+      "h1": 1,
+      "outside": [],
+      "controls": [
+        {
+          "text": "← Việc của tôi",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 122
+        },
+        {
+          "text": "Bỏ ảnh đã chọn",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "",
+          "h": 88
+        },
+        {
+          "text": "Mở ảnh 3",
+          "h": 88
+        },
+        {
+          "text": "Gửi cho khách chọn",
+          "h": 88
+        },
+        {
+          "text": "Chi tiết công việc →",
+          "h": 88
+        }
+      ],
+      "levels": [1, 2, 2, 2, 2],
+      "labels": true,
+      "alt": true
+    }
+  ],
+  "errors": []
+}

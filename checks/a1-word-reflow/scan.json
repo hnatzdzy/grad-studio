@@ -1,0 +1,428 @@
+{
+  "320/16": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {
+        "inbox-open": [309, 305]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    }
+  },
+  "360/16": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {
+        "inbox-open": [349, 345]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    }
+  },
+  "768/16": {
+    "before": {
+      "states": 19,
+      "longStringStates": 3,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    },
+    "after": {
+      "states": 19,
+      "longStringStates": 3,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    }
+  },
+  "1280/16": {
+    "before": {
+      "states": 18,
+      "longStringStates": 3,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    },
+    "after": {
+      "states": 18,
+      "longStringStates": 3,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    }
+  },
+  "320/32": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [
+        ".a1-badge: Chưa",
+        ".a1-badge: Khách",
+        ".a1-badge: chốt",
+        ".a1-badge: khách",
+        ".a1-badge: Đang",
+        ".a1-badge: đồng",
+        ".a1-bubble: 00",
+        ".a1-bubble: Phòng",
+        ".a1-bubble: Studio",
+        ".a1-bubble: chụp",
+        ".a1-bubble: còn",
+        ".a1-bubble: không",
+        ".a1-bubble: lịch",
+        ".a1-bubble: nghiệp",
+        ".a1-date: 2026",
+        ".a1-package: Premium",
+        ".a1-success: booking",
+        ".a1-time-range: 00",
+        ".a1-time-range: 08",
+        ".a1-time-range: 09",
+        ".a1-time-range: 11",
+        ".a1-time-range: 13",
+        ".a1-time-range: 14",
+        ".a1-time-range: 16",
+        ".a1-time-range: 30",
+        ".button.button-secondary: Kiểm",
+        ".button: Gửi",
+        ".button: booking",
+        ".button: chat",
+        ".button: vào",
+        ".button: xuất",
+        ".button: đề",
+        "dd in .a1-facts: 000",
+        "dd in .a1-facts: 2026",
+        "dd in .a1-wide: Premium",
+        "label in .field: Ngày",
+        "small in .a1-lane: Chụp",
+        "small in .a1-lane: Phòng",
+        "small in .a1-lane: Trang",
+        "small in .a1-times: mai",
+        "small in .a1-times: phong",
+        "small in .a1-times: room",
+        "small in .a1-times: staff",
+        "small in .a1-times: tuan",
+        "span in .a1-lane: phong",
+        "span in .a1-lane: room",
+        "span in .a1-lane: tuan",
+        "span in .studio-select-menu: 2026",
+        "span in .studio-select-menu: Chọn",
+        "span in .studio-select-menu: Premium",
+        "span in .studio-select-menu: lịch",
+        "span in .studio-select-menu: mẫu",
+        "span in .studio-select-menu: nghiệp",
+        "span in .studio-select: 2026",
+        "span in .studio-select: Chân",
+        "span in .studio-select: Chọn",
+        "span in .studio-select: Chụp",
+        "span in .studio-select: dung",
+        "span in .studio-select: lịch",
+        "span in .studio-select: mẫu",
+        "span in .studio-select: ảnh",
+        "strong in .a1-clash: nguyên",
+        "strong in .a1-proposal: 2026",
+        "strong in .a1-times: Chụp",
+        "strong in .a1-times: Trang",
+        "strong in .a1-times: điểm",
+        "strong in .a1-times: ảnh"
+      ],
+      "horizontalScroll": {
+        "inbox-open": [313, 305]
+      },
+      "outsidePanel": [
+        "box .a1-bubble Mai bận 08:00–12:00. Studio đề",
+        "box .a1-bubble Studio đề xuất trang điểm 08:3",
+        "box .a1-bubble Studio đề xuất trang điểm 13:0",
+        "box .a1-proposal Đề xuất lịchKhách đã từ chốiTh",
+        "box .a1-proposal Đề xuất lịchKhách đã đồng ýThứ",
+        "box .a1-proposal Đề xuất lịchĐang chờ khách trả",
+        "box .button Gửi"
+      ],
+      "longStringOutside": [
+        "box .a1-bubble Nguyentruonghoangphuonganhthuy",
+        "box .a1-proposal Đề xuất lịchNguyentruonghoangp",
+        "box .button Gửi"
+      ],
+      "cutOff": [
+        ".a1-bar.busy: Bận",
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "small in .a1-row-copy: Gói Tốt nghiệp Premium",
+        "strong in .a1-row-copy: Nguyễn Thùy Linh"
+      ]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "placeholder a1-search",
+        "small in .a1-row-copy: Gói Tốt nghiệp Premium",
+        "strong in .a1-row-copy: Nguyễn Thùy Linh"
+      ]
+    }
+  },
+  "360/32": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [
+        ".a1-badge: Khách",
+        ".a1-badge: khách",
+        ".a1-badge: Đang",
+        ".a1-badge: đồng",
+        ".a1-bubble: 00",
+        ".a1-bubble: Phòng",
+        ".a1-bubble: Studio",
+        ".a1-bubble: không",
+        ".a1-bubble: nghiệp",
+        ".a1-date: 2026",
+        ".a1-time-range: 00",
+        ".a1-time-range: 08",
+        ".a1-time-range: 09",
+        ".a1-time-range: 30",
+        ".button: Gửi",
+        ".button: booking",
+        ".button: chat",
+        ".button: vào",
+        ".button: xuất",
+        "dd in .a1-facts: 2026",
+        "p in .a1-clash: 2026",
+        "small in .a1-times: mai",
+        "small in .a1-times: phong",
+        "small in .a1-times: room",
+        "small in .a1-times: staff",
+        "small in .a1-times: tuan",
+        "span in .a1-lane: phong",
+        "span in .studio-select-menu: Premium",
+        "span in .studio-select: 2026",
+        "span in .studio-select: 30",
+        "strong in .a1-proposal: 2026",
+        "strong in .a1-times: Chụp",
+        "strong in .a1-times: Trang",
+        "strong in .a1-times: điểm",
+        "strong in .a1-times: ảnh"
+      ],
+      "horizontalScroll": {
+        "inbox-open": [353, 345]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [
+        ".a1-bar.busy: Bận",
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "small in .a1-row-copy: Gói Tốt nghiệp Premium",
+        "strong in .a1-row-copy: Nguyễn Thùy Linh"
+      ]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "small in .a1-row-copy: Gói Tốt nghiệp Premium",
+        "strong in .a1-row-copy: Nguyễn Thùy Linh"
+      ]
+    }
+  },
+  "412/32": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [
+        ".a1-time-range: 00",
+        ".a1-time-range: 30",
+        "small in .a1-times: mai",
+        "small in .a1-times: phong",
+        "small in .a1-times: tuan",
+        "span in .a1-lane: mai",
+        "span in .a1-lane: phong",
+        "span in .a1-lane: tuan",
+        "strong in .a1-proposal: 2026"
+      ],
+      "horizontalScroll": {
+        "inbox-open": [405, 397]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [
+        ".a1-bar.busy: Bận",
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "small in .a1-row-copy: Gói Tốt nghiệp Premium",
+        "strong in .a1-row-copy: Nguyễn Thùy Linh"
+      ]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "small in .a1-row-copy: Gói Tốt nghiệp Premium",
+        "strong in .a1-row-copy: Nguyễn Thùy Linh"
+      ]
+    }
+  },
+  "480/32": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [
+        "small in .a1-times: phong",
+        "span in .a1-lane: phong",
+        "span in .a1-lane: tuan"
+      ],
+      "horizontalScroll": {
+        "inbox-open": [473, 465]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "small in .a1-row-copy: Gói Tốt nghiệp Premium"
+      ]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    }
+  },
+  "560/32": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": ["span in .a1-lane: phong"],
+      "horizontalScroll": {
+        "inbox-open": [553, 545]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": ["span in .a1-lane: phong"],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [
+        ".a1-bar: Bảo",
+        ".a1-bar: Hoa",
+        ".a1-bar: Linh",
+        ".a1-bar: Phúc",
+        "placeholder a1-message"
+      ]
+    }
+  },
+  "768/32": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {
+        "inbox-open": [761, 753]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Hoa", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    }
+  },
+  "1280/32": {
+    "before": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {
+        "inbox-open": [1273, 1265]
+      },
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    },
+    "after": {
+      "states": 37,
+      "longStringStates": 9,
+      "brokenWords": [],
+      "horizontalScroll": {},
+      "outsidePanel": [],
+      "longStringOutside": [],
+      "cutOff": [".a1-bar: Bảo", ".a1-bar: Linh", ".a1-bar: Phúc"]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../auth/roles.js';
 import AdminNotifications from './AdminNotifications.jsx';
@@ -10,7 +10,14 @@ const roleNames = {
   staff: 'Nhân viên',
   superadmin: 'Quản trị hệ thống',
 };
-export default function StudioHeader({ onSignOut, adminLinks = [], superadminLinks = [] }) {
+export default function StudioHeader({
+  onSignOut,
+  adminLinks = [],
+  superadminLinks = [],
+  staffLinks = [],
+}) {
+  const { pathname } = useLocation();
+  const editingPhotos = pathname.startsWith('/staff/cong-viec/') && pathname.endsWith('-edit');
   const header = useRef(null);
   useEffect(() => {
     function closeMenus(event) {
@@ -37,6 +44,7 @@ export default function StudioHeader({ onSignOut, adminLinks = [], superadminLin
         [ROLE_HOME[user.role], ROLE_HOME_LABEL[user.role]],
         ...(user.role === 'admin' ? adminLinks : []),
         ...(user.role === 'superadmin' ? superadminLinks : []),
+        ...(user.role === 'staff' ? staffLinks : []),
       ]
     : [
         ['/', 'Trang chủ'],
@@ -44,19 +52,38 @@ export default function StudioHeader({ onSignOut, adminLinks = [], superadminLin
       ];
   const navigation = links.map(([to, label]) => (
     <li key={to}>
-      <NavLink end={to === '/' || to === ROLE_HOME[user?.role]} to={to}>
-        {label}
-      </NavLink>
+      {signedIn && user.role === 'staff' ? (
+        <Link
+          to={to}
+          aria-current={
+            (
+              to === '/staff/anh'
+                ? pathname === to || pathname.startsWith('/staff/anh-xem-truoc/') || editingPhotos
+                : pathname === to || (pathname.startsWith('/staff/cong-viec/') && !editingPhotos)
+            )
+              ? 'page'
+              : undefined
+          }
+        >
+          {label}
+        </Link>
+      ) : (
+        <NavLink end={to === '/' || to === ROLE_HOME[user?.role]} to={to}>
+          {label}
+        </NavLink>
+      )}
     </li>
   ));
   return (
-    <header className="studio-header" ref={header}>
+    <header className="studio-header" data-role={signedIn ? user.role : undefined} ref={header}>
       <div className="studio-header-inner">
         <div className="studio-brand-group">
           <Link className="studio-brand" to={signedIn ? ROLE_HOME[user.role] : '/'}>
             Grad<i>Studio</i>
           </Link>
-          {signedIn && <span className="studio-chip">Studio</span>}
+          {signedIn && (
+            <span className="studio-chip">{user.role === 'staff' ? 'Nhân viên' : 'Studio'}</span>
+          )}
         </div>
         <nav className="studio-desktop-nav" aria-label="Điều hướng chính">
           <ul>{navigation}</ul>

@@ -5,9 +5,9 @@ import {
   findClashes,
   instantOf,
   isObject,
+  outsideOpeningHours,
   UNKNOWN_FIELD,
   validationFailed,
-  vnParts,
 } from './schedule.mjs';
 
 export const invalidStatus = (message) => apiError(409, 'INVALID_STATUS', message);
@@ -86,24 +86,13 @@ export function checkSchedule(items, excludeCode) {
     start: instantOf(start),
     end: instantOf(end),
   }));
-  for (const { resources, start, end } of intervals) {
-    for (const resource of resources) {
+  // One milestone at a time, so the first problem in schedule order is the one answered.
+  for (const interval of intervals) {
+    for (const resource of interval.resources) {
       if (!Object.hasOwn(data.busy.resources, resource)) return missing('người hoặc phòng này');
     }
-    const from = vnParts(start),
-      to = vnParts(end);
-    const weekday = new Date(from.iso.slice(0, 10) + 'T00:00:00Z').getUTCDay();
-    const { open, close } =
-      data.settings.openingHours[weekday === 0 || weekday === 6 ? 'weekend' : 'weekday'];
-    const day = from.iso.slice(0, 10);
-    if (
-      start < Date.parse(day + 'T' + open + ':00+07:00') ||
-      end > Date.parse(day + 'T' + close + ':00+07:00')
-    ) {
-      return invalidStatus(
-        `Lịch ${from.time}–${to.time} ngày ${from.date} nằm ngoài giờ mở cửa ${open}–${close}.`,
-      );
-    }
+    const [outside] = outsideOpeningHours([interval]);
+    if (outside) return invalidStatus(outside.message);
   }
   const [clash] = findClashes(intervals, excludeCode);
   if (!clash) return null;

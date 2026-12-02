@@ -7,6 +7,7 @@ export const listConversations = () => request(conversations);
 export const getConversation = (id) => request(threadPath(id));
 export const reply = (id, text) =>
   request(threadPath(id) + '/messages', { method: 'POST', body: { text } });
+export const getResources = () => request('/api/availability/resources');
 export const checkAvailability = (items) =>
   request('/api/availability/check', { method: 'POST', body: { items } });
 export const sendProposal = (id, proposal) =>

@@ -2,7 +2,7 @@
 export const ROLE_HOME = {
   customer: '/lich-chup',
   admin: '/quan-tri',
-  staff: '/nhan-vien',
+  staff: '/staff/viec-cua-toi',
   superadmin: '/he-thong/tai-khoan',
 };
 
