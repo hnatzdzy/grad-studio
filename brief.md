@@ -4558,3 +4558,18 @@ tool: OpenAI Codex (GPT-6)
 
 > . Forms**8/10**Ở A1, lỗi API của **Giờ bắt đầu** vẫn hiện trong thông báo chung. Rubric yêu cầu lỗi nằm cạnh và được liên kết với đúng ô. [Minh chứng](https://github.com/NhatVy177/grad-studio/blob/beb78d6/checks/pa3-form-validation/README.md#remaining-issue) &#x20;
 > sửa điểm chỗ này giúp mình
+
+### 2026-12-02 · Vy · Fix the A1 start-time API field error
+
+tool: OpenAI Codex (GPT-6)
+
+> **Việc cần làm:** Sửa lỗi API của ô **Giờ bắt đầu** trên màn Hội thoại Admin (A1) để lỗi hiện đúng ô thay vì dồn vào thông báo chung.
+>
+> Đọc `AGENTS.md`, `Planner.jsx`, `docs/api/availability.md` và `checks/pa3-form-validation/README.md`. Kiểm tra nhánh và PR Yến đang làm theo `FIX-PLAN`. Nếu có thay đổi chồng lên `Planner.jsx` hoặc phần xử lý lỗi A1 thì dừng và báo rõ. Nếu hai phần độc lập, báo Yến phạm vi sửa rồi làm tiếp trên `vy/a1-field-errors`, giữ nguyên thay đổi local. Ghi brief bổ sung theo mẫu đã chốt và commit trước khi sửa.
+>
+> - Khi `POST /api/availability/check` trả `400` với lỗi `items[n].start`, hiện nguyên thông báo dưới ô **Giờ bắt đầu**, gắn `aria-invalid` và `aria-describedby`, đưa focus về ô sau khi gửi xong và giữ nguyên ngày giờ đã nhập.
+> - Lỗi API không gắn được với ô nào vẫn hiện trong thông báo chung. Khi sửa giờ hoặc kiểm tra lại thành công, xóa lỗi cũ. Giữ nguyên lý do trùng lịch và giờ gợi ý.
+>
+> Dùng mock riêng để kiểm **trước sửa lỗi hiện chung → sau sửa lỗi hiện đúng ô → bấm Kiểm tra lịch lại và thấy kết quả từ API**. Kiểm ở 360/768/1280 px, chạy `npm run check`, `npm test` và build.
+>
+> Chỉ sửa giao diện A1 và ghi hồ sơ liên quan. Commit bản sửa riêng, AI-LOG cuối, báo SHA và kết quả kiểm. **Chỉ commit local, chưa push hoặc merge.**
