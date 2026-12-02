@@ -4496,3 +4496,17 @@ Làm trên bản build mới nhất, có cả hai bản sửa vừa rồi, với
 4. **Lưu bảng kết quả.** Mỗi dòng ghi **route, vai trò, mở trực tiếp, reload, Back và kết quả**. Nếu phát hiện lỗi, ghi bước tái hiện rồi sửa đúng chỗ đó và chạy lại.
 
 Nếu kiểm đủ và đều đạt, mình có thể nâng điểm nháp lên **10/10 bằng minh chứng kiểm thử**, kể cả khi phần routing hiện tại đã chạy tốt và không cần sửa code.
+
+### 2026-12-02 · Vy · Verify PA#3 data screens and mock modes
+tool: OpenAI Codex (gpt-6.2-sol)
+
+hãy giúp mình
+
+dùng bản build mới nhất và mock riêng, rồi kiểm từng màn có dữ liệu:
+
+- **`slow`** — Có trạng thái đang tải, sau đó hiện đúng dữ liệu.
+- **`error`** — Có thông báo lỗi và nút **Thử lại**. Khi mock về `normal`, bấm thử lại phải tải được dữ liệu ngay trên màn hiện tại.
+- **`empty`** — Danh sách rỗng có thông báo rõ. Trang chi tiết vẫn hiển thị nếu API còn trả đối tượng.
+- **Để màn đứng yên** — Đọc log để xem request nào bị gọi lặp dù người dùng không thao tác.
+
+với màn cần đăng nhập, hãy kiểm cả lỗi ở bước xác thực và lỗi ngay trên màn dữ liệu. Kết quả sẽ lưu theo **màn, vai trò, mode và request thực tế** để có căn cứ nâng điểm nháp.
