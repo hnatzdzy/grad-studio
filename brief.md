@@ -4557,3 +4557,17 @@ rồi tiếp tục sửa với lỗi này giúp mình
 tool: OpenAI Codex (GPT-6)
 
 > Sửa bảng Routes cho mọi dòng có path mở được trên mock mới: `/lich-chup/GS-1020`, `/thanh-toan-thu/:id` **after G7** (mở sớm thì hiện thông điệp), `/ket-qua-thanh-toan/:id` after G7, `/staff/cong-viec/job-GS-1020-edit`, `/staff/anh-xem-truoc/job-GS-1020-shoot`; xóa dòng `/admin/hoi-thoai` lặp
+### 2026-12-02 — Hằng — Fix the assigned PA3 audit finding and prepare route evidence
+
+Member: Nguyễn Thị Trúc Hằng. Intended tool: Claude Code. Model: record the actual session. Source: `../PA-3/pa3-audit/FIX-PLAN.md`, report audited `beb78d6`; preparation main checkpoint `5cb9da9`.
+
+> Tôi giao bạn làm phần của tôi trong FIX-PLAN, không sửa toàn bộ bài nhóm. Đọc FIX-PLAN, REPORT và EVIDENCE cùng AGENTS.md; kiểm branch/SHA/diff hiện tại vì main đã tiến sau bản audit. Tái hiện và sửa B4: tiêu đề booking ở `/staff/anh`, PhotoWorkPage.jsx hiện ghép bookingCode và customerName bằng dấu `·`. Dùng hai dòng: mã booking vẫn là heading, tên khách là dòng phụ có ngữ nghĩa phù hợp, giữ dữ liệu API và link “Mở ảnh booking”. Không thay bằng một dấu phân cách khác, không đổi wording/dữ liệu/logic upload hoặc thiết kế lại trang. Tôi cho phép sửa đúng phần trình bày này của màn staff theo phân công B4, không mở rộng sang phần F8 khác của Vy.
+>
+> Chỉ sửa PhotoWorkPage.jsx; dùng class hiện có nếu phù hợp, CSS scope hẹp nếu thật sự cần. Không sửa Select/StudioHeader/AuthScene, không làm B1–B3 của Yến/Vy. Không sửa seed/contract hoặc đánh giá mẫu F1 ở mục C. Không cập nhật bảng Routes hay SELF_ASSESSMENT_REPORT.md mà Vy đang gom; không build vào client/dist/, zip hoặc nộp bài (A2/A4 thuộc Vy). Không Git mutation hoặc thêm agent, không đụng process phiên khác. Nếu có thay đổi đang làm của người khác thì giữ nguyên và báo, không ghi đè.
+>
+> Kiểm hẹp bằng build scratch + preview strictPort/mock riêng: đăng nhập đúng staff, mở `/staff/anh` ở 360 và 1280, xác nhận mã booking/tên khách hiện đủ, heading đúng, không tràn ngang, link mở đúng job được giao. Kiểm thêm 360/font32 nếu dùng CSS mới; không lặp toàn bộ G1–G11 hoặc npm test/contract-check cho thay đổi trình bày này. Chạy npm run check, diff-check và build scratch; ghi đúng bằng chứng thực, không dùng số PASS audit cũ làm lượt mới.
+>
+> Phần phối hợp A1/A3: chuẩn bị `../PA-3/pa3-audit/HANG-HANDOFF.md` để tôi gửi Vy. Ghi route thuộc F1/F3/F6/F9 và nguồn contract/mock F8 của tôi, đối chiếu route/fixture hiện tại; đưa path cụ thể mở được trên mock sạch, tài khoản và điều kiện trước khi mở, nhất là route cần code/jobId và trạng thái booking. Chỉ xác nhận đã mở route nào nếu thực sự kiểm; phần còn lại ghi đối chiếu code hoặc chưa kiểm. Đưa bằng chứng file/route/SHA và hạn chế của phần tôi để Vy dùng cho A3, không tự chốt điểm cả nhóm hoặc nhận route của người khác là của tôi. Với ví dụ staff trong A1, ghi là phần phối hợp theo FIX-PLAN và nguồn API; Vy vẫn gom bảng cuối. Ghi rõ fix mới cần được merge trước lượt build/đóng gói cuối của Vy.
+>
+> Thêm entry AI-LOG cho công việc thực tế/tool/model, tham chiếu B4 và brief, code đổi, rejected nếu có, kết quả mới và chưa kiểm. Không sửa lại REPORT/EVIDENCE để biến lỗi lịch sử thành đã đạt; handoff ghi trạng thái sửa mới, pending commit/review. Không gửi tin thay tôi. Bàn giao diff, preview, lệnh stage tách client rồi AI-LOG, để chưa commit cho tôi review; không push/mở PR/merge. Nếu B4 đã được sửa trên checkpoint hiện tại thì xác minh, không tạo diff giả, chỉ báo bằng chứng và làm phần handoff còn cần.
+
