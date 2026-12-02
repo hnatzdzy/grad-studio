@@ -3997,6 +3997,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** `npm run check` passed (exit 0) and `git diff --check` was clean. Production build into a scratch folder (not `client/dist/`), `vite preview --port 4191 --strictPort`, fresh copy of `mock/` on port 3001, headless Chromium. Signed in as Tuấn through `/dang-nhap?next=%2Fstaff%2Fanh`; at 360, 768 and 1280 px `/staff/anh` has one `<h1>` *Ảnh*, `<h2>` *GS-1020* with *Nguyễn Thùy Linh* below and *GS-1022* with *An* below, matching `GET /api/staff/jobs`; no `·` in `<main>`, no horizontal scroll, the sub-line is 14 px, each *Mở ảnh booking →* link is 44 px tall. At 360 and 1280 px both links open their own N3 job (`/staff/anh-xem-truoc/job-GS-1020-shoot`, `…/job-GS-1022-shoot`). 200 % text was not re-checked because no CSS changed. `npm test` and contract-check were not run: presentation-only change, as the brief allows.
 - **Not checked yet:** Hằng's own look at the screen and review of the diff; CI; merge before Vy's final build of `client/dist/` (A2) and packaging (A4).
 
+### 2026-12-02 — Vy — Review PR #64 and integrate the B4 staff Photos fix
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6.1-sol).
+- **Request:** See the PR #64 review request in `brief.md` (`3101a86`).
+- **Changed:** Reviewed Hằng's `b46ce1d`, then merged `main` at `d6df00a` into the review checkout (`e9d1a07`). Both parents' brief and AI-LOG content were retained, including the documented Markdown escape of the earlier `<code>` placeholder. The staff presentation matches Hằng's original code. Final review and merge are conditional on CI passing.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** The preservation probe initially expected the old literal route placeholder and then exceeded Node's default output buffer on AI-LOG. The assistant allowed the documented equivalent Markdown escape, increased the buffer, and verified both parents' nonblank content before committing the merge.
+- **Checks:** Assistant ran the production build and `npm run check`. Chromium checked the Photos route at 360, 768 and 1280 px with default fonts 16 and 32 px, with matching API-backed names and job links, one H1, no heading jumps, no horizontal overflow and no short enabled stand-alone controls. Nu 26.11.28 reported zero messages on both rendered 360 px documents. The browser harness emitted connection-reset logs while shutting down its mock with preview images in flight. Whole-suite tests and final-head CI were still in progress when this entry was written. No human browser check was recorded.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
