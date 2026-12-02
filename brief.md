@@ -4461,3 +4461,8 @@ tool: OpenAI Codex (gpt-6.2-sol)
 3. **Kiểm và bàn giao.** Chạy `npm run check`, `npm test` và build. Lưu minh chứng ảnh trước/sau và kết quả từng bước GS-1024 vào `checks/`. Commit phần sửa riêng, AI-LOG cuối. Báo SHA, kết quả và các điểm còn ảnh hưởng tiêu chí 1.
 
 **Giới hạn:** Giữ phạm vi ở ảnh catalogue và kiểm luồng. Dùng dependency hiện có, giữ nguyên rubric, checker và báo cáo tự chấm. **Chỉ commit local, chưa push hoặc mở PR.**
+
+### 2026-12-02 · Vy · Distinguish matching conversations in the Admin inbox
+tool: OpenAI Codex (gpt-6.2-sol)
+
+vậy giúp mình thực hiện việc sửa lỗi này: Sau khi Linh đồng ý, hai hội thoại của Linh trong danh sách Admin có cùng tên, gói và trạng thái. Phải mở từng dòng để nhận ra hội thoại đúng, nhưng cả hai đều mở được từ giao diện. Lượt này chưa chạy lại ca đổi/hủy booking và Superadmin.
