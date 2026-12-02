@@ -2966,6 +2966,27 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Observed, shared code, not changed:** Signing out by hand goes to `/dang-nhap` without `next`.
 - **Not checked yet:** Yến's acceptance; a screen reader, a real phone and other browsers; a booking in `Hoàn thành`, without make-up or priced per person; CI (nothing is pushed).
 
+### 2026-12-01 — Yến — Change and cancel a booking from A3 (A4)
+
+- **Who / Tool:** Trần Kim Yến, Claude Code (Claude Sonnet 5.5), `yen/a4-doi-huy-lich` in the worktree `gs-a4` beside the main checkout. Local only; nothing pushed.
+- **Request:** [Prompt](brief.md#2026-12-01--yến--change-and-cancel-a-booking-from-a3-a4), `0f2f631`.
+- **Base:** `yen/a3-chi-tiet-booking` `42c0e80`. A2 and A3 are not merged, so this branch's diff against main includes them.
+- **Changed:** `5506e90` adds *Đổi lịch* and *Hủy lịch* to the head of A3 (`BookingActions.jsx`), the two dialogs (`RescheduleDialog.jsx`, `CancelDialog.jsx`, `ChangeParts.jsx`, `bookingChange.js`, `booking-change.css`), the two calls in `api/studio.js` and three helpers in `bookingFormat.js`. After a `SLOT_CLASH` the screen also calls the existing `POST /api/availability/check` and offers its free time, which only fills the form; the team rule asks a clash to come with a free time and the export has *Gợi ý giờ trống*. `c898ebd` and `f6dc2ae` fix spacing and focus. `27dab11`, `d8dda61` and `6915dd4` hold the pictures, the check records and `FRONTEND.md`. No file under `docs/api/`, `mock/` or `server/`, no package file and no shared component changed.
+- **Missing from the contract (for a separate API task):** `POST /api/availability/check` has no field to leave out the booking being moved (for example `excludeBookingCode`), so a booked booking clashes with itself and the screen cannot check before sending; PR #20 as read today adds resources and opening hours but no such field. No endpoint gives an Admin the opening hours (`GET /api/admin/settings` is for the superadmin). The `409 SLOT_CLASH` of `PATCH …/schedule` names one resource, no `itemIndex` and no free time. `POST …/cancel` takes no requester, reason or note, and the booking object has no cancellation record and no reminder. There is no endpoint to propose a new time to the customer; PO 5 does not require her agreement.
+- **Rejected:** The export's proposal-and-wait flow, live resource table, requester, reason, note, deposit policy and the tick *Tôi đã trao đổi với khách* (nothing to store them or a rule the PO did not give); showing e-mail or reminder promises the API does not return; a change to the shared `Modal.jsx`.
+- **Went wrong → caught by → corrected:**
+  1. One command that wrote every file was too long for Windows and wrote nothing → the error → the files were written one by one.
+  2. At 1280 px *Thao tác khác* showed beside the two buttons, because the shared `.button` display outweighed the new class → the built page in the browser → a stronger selector.
+  3. The date input sat lower and taller than the time inputs when hints had different lengths → the same screenshot → fields align to the top.
+  4. At 360 px with 200 % text the booking code broke at its hyphen → the layout check, 8 failures → the code is kept whole in titles and messages.
+  5. A second Esc closed a dialog while its request was out → the double-send check reported it → the key is stopped while a write is pending.
+  6. After a refusal that removed or locked the opening button, focus fell to the top of the page; the assistant's check for it could never fail → rereading the check → `f6dc2ae`, and the check now looks for the title.
+  7. The legend of *Lịch mới* got a double gap → the screenshots → `c898ebd`.
+  8. Errors of the check scripts, not of the screen: GS-1024 created after its slot was taken, a wrong preview ID field, a heading compared without its upper-case style, and a wrong capital in an empty-mode sentence. Each was corrected in the script and the group rerun.
+- **Checks (assistant):** `npm run check` before each commit; `npm run build`; `npm test` 141/141; contract check on a fresh mock 136/136. Built preview in headless Chrome against fresh mocks: 810/810 (business flows 214, forms, double send, mock modes, access and keyboard 151, layout and contrast at 360, 768 and 1280 px with 16 and 32 px text 434, a real 15-minute payment expiry 11). The expiry run was on `5506e90`; the rest on `f6dc2ae`. The case of a sent reminder used a copy of the mock outside the repository with one job status changed. Nu 26.11.26 on the rendered documents, no message. The assistant compared the pictures with the published prototype and read the accessibility tree of the main states. Details in `checks/a4/README.md`.
+- **Observed, not changed:** the shared `Modal` closes on a second Esc; the build warns that the script file passed 500 kB; native date and time fields follow the browser's language.
+- **Not checked yet:** Yến's acceptance; a screen reader, the DevTools Accessibility pane by hand, a real phone and other browsers; a booking without make-up or priced per person; milestones on different days; CI (nothing is pushed).
+
 ### 2026-12-01 — Yến — Merge main into the booking list branch
 
 - **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
@@ -2985,6 +3006,29 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** the duplicate import above → `npm run check` (ESLint parsing error) and the client build → the rename, before the merge commit.
 - **Checks (assistant):** this file has 159 dated entries after the merge, 146 + 1 from this branch + 12 from the A2 side; `npm run check` passed; `npm test` 153/153; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size).
 - **Not checked yet:** the screens in a browser on this branch (the routes were opened on the A4 merge, see that entry); Yến's own check; CI, since nothing is pushed.
+
+### 2026-12-01 — Yến — Merge main into the change and cancel branch
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See brief.md, “Merge main into the A1 to A4 branches”, commit adade8b.
+- **Changed:** merge commit 542a34d brings `yen/a3-chi-tiet-booking` 5f7af21 (A2, A3 and `origin/main` 11bb8be, with the `AdminBookingDetailPage` rename) into `yen/a4-doi-huy-lich`; merge commit 8bdeaae brings the A3 log entry f459d8d. Text conflicts only in AI-LOG.md, brief.md and FRONTEND.md in the first merge; the lines of both sides were kept, this branch's first, and in FRONTEND.md the A4 branch's wording of the A3 line was kept (the A3 side had not changed it). `client/src/App.jsx` merged without conflict and keeps the rename. `docs/api/`, `mock/`, `server/` and the package files are the same as on `origin/main`.
+- **Rejected:** Nothing proposed was turned down.
+- **Checks (assistant):** this file has 160 dated entries after 542a34d, 147 + 1 from this branch + 12 from the A3 side; `npm run check` passed; `npm test` 153/153; contract check on a fresh mock 144/144; client build passed (existing warning on the script file size). On that build with `vite preview` and a fresh mock on ports of their own, headless Edge at 1280 px: Thảo opens `/admin/booking/GS-1022` (the A3 screen with *Đổi lịch*, *Hủy lịch*, *Gắn link*), `/admin/booking` and `/admin/hoi-thoai`; Linh opens `/lich-chup/GS-1020` (the F7 customer detail, *Booking GS-1020*) and `/lich-chup`; no sideways scroll. The first run logged one 404 in Thảo's session; a second run that recorded every answer of 400 or more saw none, so its address is not known.
+- **Not checked yet:** the A2 to A4 checks of `checks/a2/` to `checks/a4/` were not run again after the merge; 360 and 768 px, 200 % text and the mock modes; Yến's own check; CI, since nothing is pushed.
+
+### 2026-12-02 — Yến — Keep focus inside the dialogs and guide a clash without a free time (A4)
+
+- **Who / Tool:** Trần Kim Yến, Claude Code (Claude Sonnet 5.5), `yen/a4-doi-huy-lich` in the worktree `gs-a4`. Local only; nothing pushed.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--keep-focus-inside-the-dialogs-and-guide-a-clash-without-a-free-time-a4), `b3f3e27`. It reports two findings of the hand test of 2 December. A session on the A2 worktree showed as running; the assistant changed nothing and asked under `AGENTS.md` §9, and Yến answered that A2 had finished.
+- **Changed:** **`d2443ba` changes `client/src/components/Modal.jsx`, Vy's shared component**, used by A4's two dialogs and by the Superadmin's *Tạo Admin* (S1): while a dialog is open, Tab on its last control goes to the first and Shift+Tab on the first to the last, disabled and hidden controls are passed over, and focus outside the controls comes back. Esc and the `busy` rule are unchanged. These three dialogs are the only users of the component on this branch. Vy has not been told yet; `FRONTEND.md` §9 asks to tell the others before a change to `Modal`. `76dd8df`: after a `SLOT_CLASH` for which `POST /api/availability/check` gives no free time (or the check fails), `RescheduleDialog.jsx` says *Chưa tìm được giờ trống gợi ý. Hãy chọn ngày hoặc giờ khác.* under the refusal; with a suggestion nothing changes. No file under `docs/api/`, `mock/` or `server/` and no package file changed.
+- **Rejected:** Nothing proposed was turned down.
+- **Went wrong → caught by → corrected:**
+  1. On 1 December the assistant reported that focus stays in the dialog. Its keyboard check counted focus on `<body>` as inside, so it could not see Tab leaving → Yến's hand test → the shared dialog is fixed and the check requires a control inside the dialog; the new Tab checks were first run on the old dialog and fail there.
+  2. A check of the double send took its picture before reading the saving state and failed once when the slow answer arrived first → the full `ui` run → the state is read first.
+- **Checks (assistant):** `npm run check` before each commit; `npm test` 153/153; contract check on a fresh mock 144/144; client build. Built preview in headless Chrome on ports of their own: Tab checks 342/342 (170 of them fail on the old dialog), A4 flows 235/235, forms, modes, access and keyboard 151/151, layout at 360, 768 and 1280 px with 16 and 32 px text 434/434, S1 114/115, Nu 26.11.26 on 24 rendered documents with no message. Details in `checks/a4/README.md`.
+- **Found in S1, not changed (Vy's screen):** at 360 px with 200 % text the success message after creating an Admin does not break the e-mail address and the page scrolls sideways; the old dialog gives the same result.
+- **Left in the worktree, not committed:** the pictures that an earlier run of the layout script wrote on 1 December after the merge of `main`, and its three changed pictures.
+- **Not checked yet:** Yến's second hand test; Vy's review of the shared dialog; browsers other than Chrome, a screen reader, a real phone; the 15-minute expiry was not run again; CI.
 
 ### 2026-12-02 — Yến — Review A2 against eleven steps
 
@@ -3310,6 +3354,30 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks (assistant):** `npm run check`; `npm test` 157/157; build; contract check on this branch's own fresh mock 144/144. `checks/a3/results-2026-12-02-fixes.json` (97/97, headless Edge on a built preview): the A2 tile checks again on this branch (three machine dates, 360/768/1280, 200 % text), and at 360 and 1280 px every notification that names only a booking is a link to its booking, one with a conversation still opens the conversation, and following the link opens the detail of that code. The four mock modes of the list. W3C (Nu 26.11.26) on the rendered list and on the detail reached from the bell: `checks/a3/w3c-2026-12-02-fixes.json`.
 - **Not checked yet:** by any person; the 1,217 checks of `checks/a3/` of 1 December were not rerun in full; the detail screen itself was not changed.
 
+### 2026-12-02 — Yến — Open the pull request for A4
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a4-doi-huy-lich`, worktree `gs-a4`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--open-the-pull-requests-for-a1-to-a4), recorded on the A2 branch in `1d215ea` and brought here by the merges.
+- **Changed:** the first fetch showed `origin/main` at `11bb8be`. Merge commit `0f0d245` brings `yen/a3-chi-tiet-booking` `7e38151` into this branch, with the two A2 fixes `403f067` and `3682b28`, the walkthrough sentence `7565f57`, the brief entry and the A2 and A3 log entries. Conflicts only in `AI-LOG.md` and `brief.md`; the entries of both sides were kept, this branch's first. While the work ran, PR #44 (Hằng, customer navigation) was merged and `origin/main` became `4b171cd`; it reached A2 in `e1dd618`, A3 in `50812ca`, and merge commit `e1fa83e` brings A3 `e915d74` into this branch, without conflict. A script confirmed that no log entry was changed or lost in either merge. `Modal.jsx` and `RescheduleDialog.jsx` are those of `96f92a3`, `BookingListPage.jsx` is that of the A3 branch, and `App.jsx` still imports `AdminBookingDetailPage`. Then this entry.
+- **Left in the worktree, not committed:** the pictures that the layout script wrote on 1 December and its three changed `pending-refused` pictures, as the prompt asked.
+- **Rejected:** nothing recorded.
+- **Went wrong → caught by → corrected:** `origin/main` moved during the task, after the fetch that found it unchanged; the merge and the checks below were done again on the new head.
+- **Checks (assistant), at `e1fa83e`:** `npm run check`; `npm test` 153/153; contract check on a fresh mock 144/144, and 143/144 with `--strict-values` (the binary preview example `gallery.md:416`); client build (existing warning on the script file size); `vite preview` of that build with a fresh mock on ports of their own: `/`, `/admin/hoi-thoai`, `/admin/booking` and `/admin/booking/GS-1020` answered 200 with the app page, and `GET /api/auth/me` as Thảo went through the preview to the mock. The same results at `0f0d245`.
+- **Hand test of 2 December:** A4 8 of 11 steps passed on a packaged build of 1 December. Failed: a clashing change showed no suggested time (A4.1) and no button to fill one in (A4.2), and Tab left the open dialog (A4.9). `76dd8df` and `d2443ba` answer them; the hand test was not repeated.
+- **Push and CI:** `0f0d245` pushed as a new remote branch, [CI run](https://github.com/NhatVy177/grad-studio/actions/runs/46724536963) succeeded; `e1fa83e` pushed, [CI run](https://github.com/NhatVy177/grad-studio/actions/runs/46729540544) succeeded. This version of the entry is pushed next and the pull request into `yen/a3-chi-tiet-booking`, to be merged after the A3 pull request, is opened on that push with Vy as reviewer: [pull request of this branch](https://github.com/NhatVy177/grad-studio/pulls?q=is%3Apr+head%3Ayen%2Fa4-doi-huy-lich). CI runs only for pull requests into `main`, so the push run is the one to cite. Its number did not exist when this was committed.
+- **Telling Vy and Hằng:** right after the pull request is opened, a comment on it tells them that `d2443ba` changes Vy's shared `Modal.jsx` (`FRONTEND.md` §9) and asks Vy to look at the S1 overflow at 360 px with 200 % text. The comment did not exist when this entry was committed, so its link is not here; it is in the conversation of the pull request.
+- **Not checked yet:** no screen was opened in a browser in this task; the suites of `checks/a4/` last ran at `76dd8df`, before the merges of the A2 fixes and of `main`; the 15-minute payment expiry and the prototype captures since the fix; a date or time field first or last in a dialog is left in one Tab; browsers other than Chrome, a screen reader, a real phone; the whole GS-1024 flow on a build that joins A1 to A4; Vy's review.
+
+### 2026-12-02 — Yến — Bring the A2 and A3 fixes into A4 and run its checks again
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Sonnet 5.5), `yen/a4-doi-huy-lich`, worktree `D:\HK7\WAD\PA - GradStudio\gs-a4`.
+- **Request:** [Prompt](brief.md#2026-12-02--yến--fix-the-l1l7-findings-from-the-gs-1024-integration-run), the part about A4: merge the new A3, no finding of its own.
+- **Changed:** `3724fde` merges `yen/a3-chi-tiet-booking` (`ca0ebcc`), which brings the A2 tile fix (`58df3a2`, answer to the review of PR #48) and the bell link to the booking detail (`2135722`). No file of A4 itself changed in this merge, with no conflict. The records `checks/a4/` are refreshed by the rerun (bundle names in the rendered pages and `w3c.json`) and the new `rerun-2026-12-02.json`, `results-2026-12-02-fixes.json` and `w3c-2026-12-02-fixes.json` are added. The untracked pictures of 1 December in this worktree and the three changed `pending-refused-*` pictures were left out of the commits, as asked.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** nothing went wrong.
+- **Checks (assistant):** `npm run check`; `npm test` 157/157; build; contract check on this branch's fresh mock 144/144. The A4 scripts of 1 December, unchanged, on a built preview with their own mock ports: business flows 214/214, interface 151/151, layout at 360, 768 and 1280 px and 200 % text 434/434, W3C 41 pages and 19 documents with 0 messages. The new script of the fixes: 97/97 (tiles by API data under three machine dates, bell links, four mock modes, 200 % text, W3C on the list and on the detail reached from the bell).
+- **Not checked yet:** by any person; the keyboard and expiry scripts of A4 were not rerun (A4 did not change); the Figma comparison of 1 December was not repeated.
+
 ### 2026-12-02 — Vy — Integrate main and republish F8 for Kim Yến
 
 - **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
@@ -3364,6 +3432,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Rejected:** None recorded. No new A3 feature edits and no merge before its parent and final-head CI pass.
 - **Went wrong → caught by → corrected:** No new assistant errors recorded in this integration; the earlier probe corrections remain in their original review entry.
 - **Remaining / evidence:** help-yen49-tests.log, help-yen49-build.log and help-yen49-browser in the Windows temporary directory. No new human acceptance is claimed. This entry precedes the normal push and final-head CI; the exact CI, review and merge receipts are recorded in PR49 after they exist.
+
+### 2026-12-02 — Vy — Integrate the corrected booking selection into PR50
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+- **Request:** The joint correction and conditional merge instruction in brief.md, ed22896. Announced in PR50 comment 7334261193. PR50 targets main and merges only after PR49.
+- **Changed:** Merge 94765da integrates corrected A2/A3 head d73dafc into Yến's A4 head 94a13c6. Both record histories pass the preservation audit. RescheduleDialog.jsx, CancelDialog.jsx and Modal.jsx are unchanged from the reviewed A4 version; A3 and the A2 correction are retained. No API, mock, dependency or checker edits.
+- **Checks:** npm run check before the merge commit, production build, npm test 186/186. Updated production-build browser regression 108/108: the former A2 count mismatch now passes; real reschedule with retained deposit and resource recheck, live-payment cancel lock, clash message and retained draft, actual cancellation/history, one request on repeated clicks, busy and Escape, Tab/ShiftTab/focus, guards, modes and 360/768/1280 px with default text 16/32 px all pass. The shared Modal/notification checks from the preceding review remain applicable because those files are unchanged. API/mock trees match the validated parent.
+- **Rejected:** None recorded. No rewrite of history, no merge into the former feature base, no new feature behavior introduced during integration.
+- **Went wrong → caught by → corrected:** No new assistant errors recorded in this integration.
+- **Evidence / remaining:** help-yen50-tests.log, help-yen50-build.log and help-yen50-browser in the Windows temporary directory. No new human acceptance claimed. This entry precedes push and final-head CI; PR50 records the actual final CI, review and merge receipts afterwards. PR52 is still conditional on its integrated checks.
 
 ## PA#4 — Express back end
 

@@ -18,5 +18,10 @@ export const createBooking = (conversationId, assignments) =>
 export const listBookings = () => request('/api/admin/bookings');
 const bookingPath = (code) => '/api/admin/bookings/' + encodeURIComponent(code);
 export const getBooking = (code) => request(bookingPath(code));
+// A4: a schedule change sends the whole schedule with its new times; a cancellation
+// sends no body.
+export const changeSchedule = (code, items) =>
+  request(bookingPath(code) + '/schedule', { method: 'PATCH', body: { items } });
+export const cancelBooking = (code) => request(bookingPath(code) + '/cancel', { method: 'POST' });
 export const setFinalLink = (code, finalFileUrl) =>
   request(bookingPath(code) + '/final-link', { method: 'PUT', body: { finalFileUrl } });

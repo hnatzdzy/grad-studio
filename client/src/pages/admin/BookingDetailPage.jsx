@@ -1,12 +1,16 @@
-import { useCallback, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useApi } from '../../api/useApi.js';
 import { getBooking } from '../../api/studio.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import UiIcon from '../../components/UiIcon.jsx';
+import BookingActions from './BookingActions.jsx';
+import CancelDialog from './CancelDialog.jsx';
 import FinalFileCard from './FinalFileCard.jsx';
+import RescheduleDialog from './RescheduleDialog.jsx';
 import { dateLabel, dayOf, money, resourceNames, stamp } from './bookingFormat.js';
 import './booking-detail.css';
+import './booking-change.css';
 
 // The screen title of the prototype for each shoot type; another type shows its own name.
 const shootTitles = {
@@ -207,27 +211,80 @@ function CustomerCard({ booking }) {
 
 function Detail({ loaded }) {
   const [booking, setBooking] = useState(loaded);
+  // A4: the open dialog ('reschedule' or 'cancel') and the message after a change.
+  const [dialog, setDialog] = useState(null);
+  const [notice, setNotice] = useState('');
+  const opener = useRef(null);
+  const noticeBox = useRef(null);
+  const title = useRef(null);
   const day = dayOf(booking);
+
+  // The button that opened the dialog can be gone or locked once the dialog closes (a
+  // cancelled booking has none): focus then goes to the message, or to the screen title
+  // after a refusal, not to the top of the page.
+  useEffect(() => {
+    const button = opener.current;
+    if (dialog || !button || (button.isConnected && !button.disabled)) return;
+    (notice ? noticeBox : title).current?.focus();
+  }, [dialog, notice]);
+
+  const change = {
+    booking,
+    returnFocus: opener,
+    onChange: setBooking,
+    onClose: () => setDialog(null),
+    onSaved: (next, message) => {
+      setBooking(next);
+      setNotice(message);
+      setDialog(null);
+    },
+  };
   return (
     <>
       <header className="a3-head">
-        <h1>
-          {shootTitles[booking.shootType] ?? booking.shootType} của {booking.customerName}
-        </h1>
-        <div className="a3-meta">
-          <span className="a3-badge" data-state={booking.status}>
-            {booking.status}
-          </span>
-          <span className="a3-day">{dateLabel(day)}</span>
-          <Link
-            className="a3-chat-link"
-            to={'/admin/hoi-thoai?conversationId=' + encodeURIComponent(booking.conversationId)}
-          >
-            <UiIcon name="chat" />
-            Mở hội thoại
-          </Link>
+        <div className="a3-title">
+          <h1 ref={title} tabIndex={-1}>
+            {shootTitles[booking.shootType] ?? booking.shootType} của {booking.customerName}
+          </h1>
+          <div className="a3-meta">
+            <span className="a3-badge" data-state={booking.status}>
+              {booking.status}
+            </span>
+            <span className="a3-day">{dateLabel(day)}</span>
+            <Link
+              className="a3-chat-link"
+              to={'/admin/hoi-thoai?conversationId=' + encodeURIComponent(booking.conversationId)}
+            >
+              <UiIcon name="chat" />
+              Mở hội thoại
+            </Link>
+          </div>
         </div>
+        <BookingActions
+          booking={booking}
+          onOpen={(kind, button) => {
+            opener.current = button;
+            setNotice('');
+            setDialog(kind);
+          }}
+        />
       </header>
+      <p
+        ref={noticeBox}
+        className={notice ? 'a4-notice' : 'visually-hidden'}
+        role="status"
+        tabIndex={-1}
+      >
+        {/* The code stays whole when the message wraps. */}
+        {notice.split(booking.code).map((part, n) => (
+          <Fragment key={n}>
+            {n > 0 && <span className="a4-code">{booking.code}</span>}
+            {part}
+          </Fragment>
+        ))}
+      </p>
+      {dialog === 'reschedule' && <RescheduleDialog {...change} />}
+      {dialog === 'cancel' && <CancelDialog {...change} />}
       {/* This source order is the reading order on a narrow screen; from 80rem the grid
           puts the payments, the customer and the files in a second column. */}
       <div className="a3-columns">

@@ -1,0 +1,4065 @@
+{
+  "head": "f6dc2ae",
+  "expiryRunOn": "5506e90",
+  "total": 810,
+  "runs": {
+    "flows": [
+      {
+        "group": "entry",
+        "name": "GS-1020 has the two actions",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1020 Đổi lịch locked only after the shoot started",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1020 Hủy lịch usable",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1020 locked reason tied to the button",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1020 the API refuses the change too",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1020 cancel dialog names code and customer",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1020 cancel dialog shows the date and every time",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1020 cancel closes with nothing sent",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 has the two actions",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 Đổi lịch locked only after the shoot started",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 Hủy lịch usable",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 reschedule dialog names code and customer",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 reschedule dialog shows the date and every time",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 form starts from the current schedule",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 reschedule closes with nothing sent",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 cancel dialog names code and customer",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 cancel dialog shows the date and every time",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1021 cancel closes with nothing sent",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 has the two actions",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 Đổi lịch locked only after the shoot started",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 Hủy lịch usable",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 locked reason tied to the button",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 the API refuses the change too",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 cancel dialog names code and customer",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 cancel dialog shows the date and every time",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1022 cancel closes with nothing sent",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 has the two actions",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 Đổi lịch locked only after the shoot started",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 Hủy lịch usable",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 reschedule dialog names code and customer",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 reschedule dialog shows the date and every time",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 form starts from the current schedule",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 reschedule closes with nothing sent",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 cancel dialog names code and customer",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 cancel dialog shows the date and every time",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "GS-1023 cancel closes with nothing sent",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "from the A2 row: the dialog of that booking",
+        "ok": true
+      },
+      {
+        "group": "entry",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "closed with Giữ lịch",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "focus back on Hủy lịch after Giữ lịch",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "closed with Đóng",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "focus back on Hủy lịch after Đóng",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "closed with Escape",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "focus back on Hủy lịch after Escape",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "closing sent nothing",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "status unchanged after closing",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "waiting booking: says there is no slot to release",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "paid deposit named",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "one POST to cancel, no body",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "dialog closed",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "badge from the response",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "notice names code and status",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "focus on the notice",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "no actions on a cancelled booking",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "deposit history kept on screen",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "payments unchanged",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "conversation stays Đã chốt lịch",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "cancelling twice is refused",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "A2 shows Đã hủy after going back",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "A2 shows Đã hủy after reload",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "A3 shows Đã hủy after reload",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "A3 notice gone after reload",
+        "ok": true
+      },
+      {
+        "group": "cancel-waiting",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "slot busy before",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "GS-1024 reminder before",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "jobs before",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "dialog: date 24/10/2026 and both times",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "dialog: people and room to release",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "badge Đã hủy",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "deposit kept as paid",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "slot free after",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "unsent reminder removed",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "sent GS-1020 reminder kept",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "mai still sees the jobs, labelled and locked",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "tuan still sees the jobs, labelled and locked",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "a cancelled job cannot be updated",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "conversation stays Đã chốt lịch",
+        "ok": true
+      },
+      {
+        "group": "cancel-booked",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: one PATCH, then one availability check",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: reason in words",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: says the old schedule stays",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: typed values kept",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: stored schedule unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: status unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: reminders unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: screen behind keeps the old times",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: only the busy milestone marked, focused and described",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "Mai busy: names the milestone",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: one PATCH, then one availability check",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: reason in words",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: says the old schedule stays",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: typed values kept",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: stored schedule unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: status unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: reminders unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open start: screen behind keeps the old times",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "editing a field clears the refusal",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: one PATCH",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: reason in words",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: says the old schedule stays",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: typed values kept",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: stored schedule unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: status unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: reminders unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend closing: screen behind keeps the old times",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: one PATCH",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: reason in words",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: says the old schedule stays",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: typed values kept",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: stored schedule unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: status unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: reminders unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekend opening: screen behind keeps the old times",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: one PATCH",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: reason in words",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: says the old schedule stays",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: typed values kept",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: stored schedule unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: status unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: reminders unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday opening: screen behind keeps the old times",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: one PATCH",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: reason in words",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: says the old schedule stays",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: typed values kept",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: stored schedule unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: status unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: reminders unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "weekday closing: screen behind keeps the old times",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "12:00 start next to 08:00–12:00 is accepted",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "half-open: saved 12:00 and 13:00",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "success: one PATCH",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "success: body is items with resources, start, end only",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "success: dialog closed",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "success: notice from the response",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "focus back on Đổi lịch",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "success: page shows the new day and times without reload",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "assignments and payments unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "resources unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "makeup job moved",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "shoot job moved",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "unsent reminder replaced: one reminder at the new time",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "old slot released",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "new slot held",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "after reload the new schedule",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "A2 shows the new schedule",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "A2 shows the new schedule after reload",
+        "ok": true
+      },
+      {
+        "group": "reschedule-booked",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "seed: GS-1023 waits with a paid deposit",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "dialog explains the paid deposit",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "clash: refused",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "clash: still Chờ cọc 30%, same schedule, no jobs",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "clash: badge unchanged",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "free time: response status Đã đặt lịch",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "badge from the response",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "notice says it was re-checked and held",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "no second deposit",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "unheld warning gone",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "jobs created",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "after reload Đã đặt lịch",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "late deposit: SLOT_CLASH, booking not confirmed",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "no reminder yet",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "still busy time: refused, still waiting",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "GS-1024 confirmed after the move",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "reminder set 24 h before the new make-up",
+        "ok": true
+      },
+      {
+        "group": "reschedule-paid-waiting",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "refusal and suggestion in words",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "check body equals the refused schedule",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "the form takes the suggested times",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "nothing sent by filling",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "refusal and suggestion cleared, focus on the first time",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "confirming the suggestion saves it",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "check failing: only the refusal",
+        "ok": true
+      },
+      {
+        "group": "suggestion",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "reschedule-unpaid",
+        "name": "says the slot is not held",
+        "ok": true
+      },
+      {
+        "group": "reschedule-unpaid",
+        "name": "stays Chờ cọc 30%",
+        "ok": true
+      },
+      {
+        "group": "reschedule-unpaid",
+        "name": "notice: not held",
+        "ok": true
+      },
+      {
+        "group": "reschedule-unpaid",
+        "name": "no job, no reminder",
+        "ok": true
+      },
+      {
+        "group": "reschedule-unpaid",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "Tuấn starts the shoot",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "open dialog: 409 shown",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "open dialog: lock reason after re-reading",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "open dialog: submit disabled, values kept",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "Đổi lịch is now disabled: focus on the screen title",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "A3: Đổi lịch disabled, Hủy lịch usable",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "schedule unchanged",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "after reload still disabled",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "Hoàn thành: reason",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "API refuses",
+        "ok": true
+      },
+      {
+        "group": "shoot-started",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "GS-1020 completed through the API",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "cancel refused with the reason",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "dialog says it cannot be cancelled",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "confirm disabled",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "badge Hoàn thành",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "no actions",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "the opener is gone: focus on the screen title",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "after reload no actions",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "API refuses cancel",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "API refuses a schedule change",
+        "ok": true
+      },
+      {
+        "group": "completed",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "payment-live",
+        "name": "warning before sending",
+        "ok": true
+      },
+      {
+        "group": "payment-live",
+        "name": "409 names the deadline",
+        "ok": true
+      },
+      {
+        "group": "payment-live",
+        "name": "values kept",
+        "ok": true
+      },
+      {
+        "group": "payment-live",
+        "name": "cancel 409 names the deadline",
+        "ok": true
+      },
+      {
+        "group": "payment-live",
+        "name": "dialog stays open and usable",
+        "ok": true
+      },
+      {
+        "group": "payment-live",
+        "name": "nothing changed",
+        "ok": true
+      },
+      {
+        "group": "payment-live",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "sent-reminder",
+        "name": "one sent reminder before",
+        "ok": true
+      },
+      {
+        "group": "sent-reminder",
+        "name": "moved",
+        "ok": true
+      },
+      {
+        "group": "sent-reminder",
+        "name": "sent reminder kept as it was",
+        "ok": true
+      },
+      {
+        "group": "sent-reminder",
+        "name": "a new reminder for the new time",
+        "ok": true
+      },
+      {
+        "group": "sent-reminder",
+        "name": "second move: sent kept, unsent replaced",
+        "ok": true
+      },
+      {
+        "group": "sent-reminder",
+        "name": "no exception, console error or external request",
+        "ok": true
+      }
+    ],
+    "ui": [
+      {
+        "group": "field-client",
+        "name": "labels and hints",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "unchanged schedule: one message",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "unchanged: tied to the date, which has focus",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "empty date",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "empty time at its own field",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "two empty times, one message each",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "milestones out of order",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "messages clear as the values become valid",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "nothing was sent",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "typed values kept",
+        "ok": true
+      },
+      {
+        "group": "field-client",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "400 duration: at the shoot field",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "400: dialog open, values kept",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "400: booking unchanged",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "400: button usable again",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "400 resources: at the make-up field",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "400 without a field of its own: in the message",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "500: message of the API",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "500: dialog open, values kept",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "500: booking unchanged",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "500: button usable again",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "no network: message",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "no network: does not claim the old schedule stayed",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "no network: dialog open, values kept",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "no network: booking unchanged",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "no network: button usable again",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "sending again after the errors succeeds",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "cancel 500: message, dialog open",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "cancel 500: unchanged",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "cancel no network: message, dialog open",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "cancel no network: unchanged",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "cancel 404: message, dialog open",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "cancel 404: unchanged",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "cancel again succeeds",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "409 then failed re-read: both messages",
+        "ok": true
+      },
+      {
+        "group": "write-errors",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "focus stays on the button",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "inputs read only while saving",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "says it is working, close buttons disabled",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "Esc, also with focus elsewhere in the dialog, does not close while saving",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "one write",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "saved",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "after repeated Esc the page still shows the result",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "repeated Esc does not close the dialog while saving",
+        "ok": true
+      },
+      {
+        "group": "double-reschedule",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "focus stays on the button",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "says it is working, close buttons disabled",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "Esc, also with focus elsewhere in the dialog, does not close while saving",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "one write",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "saved",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "after repeated Esc the page still shows the result",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "repeated Esc does not close the dialog while saving",
+        "ok": true
+      },
+      {
+        "group": "double-cancel",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 slow: loading state, no action yet",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 slow: then the actions",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 error: Thử lại, no action",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 error: Thử lại loads without a page reload",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 error: two GETs in all",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 empty: empty lists said in words",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 empty: Đổi lịch disabled",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 empty: cancel dialog without a schedule",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "360 empty: one GET",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 slow: loading state, no action yet",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 slow: then the actions",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 error: Thử lại, no action",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 error: Thử lại loads without a page reload",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 error: two GETs in all",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 empty: empty lists said in words",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 empty: Đổi lịch disabled",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 empty: cancel dialog without a schedule",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "768 empty: one GET",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 slow: loading state, no action yet",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 slow: then the actions",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 error: Thử lại, no action",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 error: Thử lại loads without a page reload",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 error: two GETs in all",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 empty: empty lists said in words",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 empty: Đổi lịch disabled",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 empty: cancel dialog without a schedule",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "1280 empty: one GET",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "empty answer to PATCH: no crash, status shown, lists empty",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "reload in normal shows the saved schedule",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "empty answer to cancel: Đã hủy",
+        "ok": true
+      },
+      {
+        "group": "modes",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "start-slow",
+        "name": "slow at start: page loads",
+        "ok": true
+      },
+      {
+        "group": "start-slow",
+        "name": "slow at start: cancel saves",
+        "ok": true
+      },
+      {
+        "group": "start-slow",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "start-error",
+        "name": "error at start: sign-in check with Thử lại",
+        "ok": true
+      },
+      {
+        "group": "start-error",
+        "name": "error mode: a write answers 500",
+        "ok": true
+      },
+      {
+        "group": "start-error",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "start-empty",
+        "name": "empty at start: page loads",
+        "ok": true
+      },
+      {
+        "group": "start-empty",
+        "name": "empty at start: cancel saves",
+        "ok": true
+      },
+      {
+        "group": "start-empty",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1021 signed out: sign-in with next",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1021 back on the booking with its actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1021 reload keeps route and actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1021 reload with the dialog open: closed, same booking",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1021 signed out",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1021 signing in again returns to the route",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1023 signed out: sign-in with next",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1023 back on the booking with its actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1023 reload keeps route and actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1023 reload with the dialog open: closed, same booking",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1023 signed out",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "GS-1023 signing in again returns to the route",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "linh after sign-in with next: no access, no action, no booking data",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "linh after reload still no actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "linh sent no Admin booking request",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "linh POST is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "linh PATCH is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "mai after sign-in with next: no access, no action, no booking data",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "mai after reload still no actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "mai sent no Admin booking request",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "mai POST is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "mai PATCH is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "tuan after sign-in with next: no access, no action, no booking data",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "tuan after reload still no actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "tuan sent no Admin booking request",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "tuan POST is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "tuan PATCH is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "superadmin after sign-in with next: no access, no action, no booking data",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "superadmin after reload still no actions",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "superadmin sent no Admin booking request",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "superadmin POST is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "superadmin PATCH is 403",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "no token is 401",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "401 on a write: message in the dialog, nothing cancelled",
+        "ok": true
+      },
+      {
+        "group": "access",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "1280: Tab reaches Đổi lịch",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "1280: ring visible",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "1280: Enter opens the dialog with focus inside",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "1280: focus never reaches the page behind",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "1280: order Đóng, fields, buttons",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "1280: Esc closes and returns focus to Đổi lịch",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: Tab reaches Thao tác khác",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: ring visible",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: closed menu is skipped",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: Enter opens",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: Tab goes to Đổi lịch",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: Esc closes, focus on the toggle",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: Space opens, second Tab is Hủy lịch",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: leaving the menu closes it",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: Enter opens the dialog with focus inside",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: focus never reaches the page behind",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: order Đóng, fields, buttons",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "360: Esc closes and returns focus to Thao tác khác",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "date typed with the keyboard",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "saved with the keyboard, focus back on Đổi lịch",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "cancel dialog starts on Đóng, not on the destructive button",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "cancelled with the keyboard, focus on the notice",
+        "ok": true
+      },
+      {
+        "group": "keyboard",
+        "name": "no exception, console error or external request",
+        "ok": true
+      }
+    ],
+    "layout": [
+      {
+        "group": "layout 360",
+        "name": "actions: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "actions: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "actions: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "actions: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "actions: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "menu: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "menu: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "menu: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "menu: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "menu: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-field: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-field: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-field: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-field: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-field: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-field: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-clash: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-clash: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-clash: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-clash: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-clash: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-clash: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-suggestion: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-suggestion: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-suggestion: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-suggestion: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-suggestion: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-suggestion: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-saving: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-saving: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-saving: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-saving: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-saving: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "reschedule-saving: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "rescheduled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "rescheduled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "rescheduled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "rescheduled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "rescheduled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel-error: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel-error: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel-error: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel-error: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel-error: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancel-error: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancelled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancelled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancelled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancelled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "cancelled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "locked: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "locked: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "locked: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "locked: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "locked: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "pending-refused: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "pending-refused: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "pending-refused: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "pending-refused: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "pending-refused: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "pending-refused: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "actions: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "actions: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "actions: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "actions: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "actions: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-field: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-field: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-field: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-field: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-field: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-field: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-clash: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-clash: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-clash: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-clash: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-clash: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-clash: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-suggestion: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-suggestion: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-suggestion: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-suggestion: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-suggestion: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-suggestion: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-saving: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-saving: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-saving: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-saving: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-saving: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "reschedule-saving: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "rescheduled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "rescheduled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "rescheduled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "rescheduled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "rescheduled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel-error: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel-error: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel-error: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel-error: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel-error: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancel-error: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancelled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancelled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancelled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancelled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "cancelled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "locked: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "locked: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "locked: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "locked: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "locked: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "pending-refused: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "pending-refused: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "pending-refused: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "pending-refused: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "pending-refused: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "pending-refused: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "actions: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "actions: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "actions: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "actions: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "actions: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-field: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-field: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-field: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-field: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-field: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-field: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-clash: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-clash: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-clash: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-clash: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-clash: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-clash: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-suggestion: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-suggestion: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-suggestion: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-suggestion: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-suggestion: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-suggestion: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-saving: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-saving: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-saving: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-saving: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-saving: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "reschedule-saving: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "rescheduled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "rescheduled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "rescheduled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "rescheduled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "rescheduled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel-error: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel-error: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel-error: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel-error: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel-error: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancel-error: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancelled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancelled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancelled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancelled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "cancelled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "locked: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "locked: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "locked: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "locked: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "locked: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "pending-refused: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "pending-refused: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "pending-refused: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "pending-refused: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "pending-refused: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "pending-refused: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "actions: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "actions: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "actions: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "actions: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "actions: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "menu: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "menu: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "menu: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "menu: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "menu: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-field: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-field: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-field: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-field: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-field: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-field: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-clash: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-clash: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-clash: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-clash: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-clash: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-clash: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-suggestion: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-suggestion: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-suggestion: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-suggestion: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-suggestion: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-suggestion: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-saving: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-saving: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-saving: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-saving: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-saving: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "reschedule-saving: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "rescheduled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "rescheduled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "rescheduled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "rescheduled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "rescheduled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel-error: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel-error: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel-error: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel-error: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel-error: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancel-error: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancelled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancelled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancelled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancelled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "cancelled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "locked: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "locked: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "locked: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "locked: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "locked: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "pending-refused: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "pending-refused: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "pending-refused: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "pending-refused: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "pending-refused: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "pending-refused: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 360-200",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "actions: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "actions: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "actions: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "actions: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "actions: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "menu: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "menu: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "menu: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "menu: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "menu: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-field: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-field: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-field: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-field: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-field: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-field: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-clash: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-clash: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-clash: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-clash: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-clash: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-clash: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-suggestion: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-suggestion: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-suggestion: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-suggestion: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-suggestion: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-suggestion: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-saving: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-saving: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-saving: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-saving: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-saving: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "reschedule-saving: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "rescheduled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "rescheduled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "rescheduled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "rescheduled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "rescheduled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel-error: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel-error: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel-error: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel-error: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel-error: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancel-error: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancelled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancelled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancelled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancelled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "cancelled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "locked: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "locked: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "locked: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "locked: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "locked: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "pending-refused: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "pending-refused: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "pending-refused: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "pending-refused: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "pending-refused: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "pending-refused: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 768-200",
+        "name": "no exception, console error or external request",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "actions: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "actions: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "actions: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "actions: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "actions: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "menu: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "menu: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "menu: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "menu: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "menu: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-field: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-field: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-field: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-field: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-field: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-field: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-clash: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-clash: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-clash: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-clash: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-clash: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-clash: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-suggestion: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-suggestion: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-suggestion: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-suggestion: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-suggestion: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-suggestion: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-saving: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-saving: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-saving: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-saving: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-saving: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "reschedule-saving: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "rescheduled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "rescheduled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "rescheduled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "rescheduled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "rescheduled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel-error: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel-error: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel-error: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel-error: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel-error: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancel-error: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancelled: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancelled: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancelled: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancelled: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "cancelled: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "locked: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "locked: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "locked: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "locked: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "locked: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "pending-refused: no sideways scroll",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "pending-refused: nothing outside its box",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "pending-refused: targets at least 44 px",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "pending-refused: no word split",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "pending-refused: text contrast at least 4.5",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "pending-refused: focused field or button not hidden",
+        "ok": true
+      },
+      {
+        "group": "layout 1280-200",
+        "name": "no exception, console error or external request",
+        "ok": true
+      }
+    ],
+    "expiry": [
+      {
+        "group": "expiry",
+        "name": "deadline is 15 minutes after creation",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "live: cancel refused",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "5 s before: the screen shows the 409 with the deadline",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "0.7 s before: change refused",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "nothing changed while live",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "at expiry: the same dialog saves",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "payment is Thất bại, settled at expiresAt",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "booking moved and still Chờ cọc 30%",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "A3 shows Thất bại and the new date",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "GS-1021 after expiry: no pending warning",
+        "ok": true
+      },
+      {
+        "group": "expiry",
+        "name": "GS-1021 cancelled once expired",
+        "ok": true
+      }
+    ]
+  }
+}
