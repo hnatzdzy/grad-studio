@@ -3463,6 +3463,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** One temporary linked-flow probe had nested quotes in a CSS selector that produced a SyntaxError after the successful cancellation. The failing line identified the probe error; replacing it with a href comparison made the full 18/18 rerun pass without application changes.
 - **Evidence / remaining:** help-yen52-tests.log, help-yen52-browser, help-yen52-specific, help-yen52-links-final, help-yen52-contract-* and help-yen-integrated-html.json are in the Windows temporary directory. This entry precedes push and final-head CI. The affected PRs hold exact reviewed heads, CI run IDs, merge commits and main-CI receipts after they exist. Conditional authorization does not permit merging before the earlier PRs or with failed final-head checks.
 
+### 2026-12-02 — Vy — Confirm the final Admin integration log wording
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+- **Request:** "oke mình chớt 2 dòng ai-log nhen"
+- **Changed:** Records Vy's approval of the two summary lines below for the PR48 correction and PR49/50/52 integrations. The detailed same-day entries and published merge/CI receipts remain unchanged; no feature code or historical entry was rewritten.
+- **Rejected:** None recorded for this correction.
+- **Went wrong:** Temporary probes expected HTTP 200 instead of the contracted 402 and contained a selector quoting error; corrected the scripts and reran successfully without application changes.
+- **Checks:** Documentation-only approval. This commit is gated by npm run check; feature tests are not repeated for this note. The implementation checks and their limits remain in the corresponding integration entries.
+- **Publication:** Kept as a local commit in this follow-up; no push or new PR is part of this approval note.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
