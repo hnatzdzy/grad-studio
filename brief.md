@@ -4466,3 +4466,21 @@ tool: OpenAI Codex (gpt-6.2-sol)
 tool: OpenAI Codex (gpt-6.2-sol)
 
 vậy giúp mình thực hiện việc sửa lỗi này: Sau khi Linh đồng ý, hai hội thoại của Linh trong danh sách Admin có cùng tên, gói và trạng thái. Phải mở từng dòng để nhận ra hội thoại đúng, nhưng cả hai đều mở được từ giao diện. Lượt này chưa chạy lại ca đổi/hủy booking và Superadmin.
+
+### 2026-12-02 · Vy · Confirm the Admin inbox row label
+tool: OpenAI Codex (gpt-6.2-sol)
+
+oke z thui sửa giúp mình, sửa luôn đi k cần bảo Yến sửa đâu
+
+sửa **cách hiển thị trong danh sách Hội thoại của Admin**. Hiện Thảo thấy hai dòng đều ghi **Nguyễn Thùy Linh · Gói Tốt nghiệp Premium · Đã chốt lịch**, nên phải mở từng dòng mới biết mình đang xem cuộc trò chuyện nào.
+
+
+
+Sau khi sửa, những dòng trùng nhau sẽ có thêm một dòng nhỏ ngay bên dưới:
+
+- Hội thoại thứ nhất hiện **Mã hội thoại: `conv-linh-1024`**.
+- Hội thoại thứ hai hiện **Mã hội thoại: `conv-linh-pending`**.
+
+Đây là mã có sẵn của từng cuộc trò chuyện. Thảo sẽ thấy ngay trong danh sách, giống mã hiện ở đầu hội thoại khi mở ra.
+
+sửa z nha
