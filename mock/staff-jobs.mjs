@@ -327,7 +327,7 @@ function mutatePhotoEditing({ user, url, params, body }, report = false) {
   const { error, booking, job } = ownJob(user, params.jobId);
   if (error) return error;
   const result = report
-    ? reportEditing(booking, job, body.version, user)
+    ? reportEditing(booking, job, body.version, user, body.handoffUrl)
     : updateEditing(booking, job, body);
   return result ?? { status: 200, body: { job: jobDetail(booking, job) } };
 }

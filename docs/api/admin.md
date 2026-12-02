@@ -21,6 +21,9 @@ Success `200`: `{ "accounts": [ … ] }`. Each account:
 | `email` | string | The e-mail they sign in with |
 | `role` | string | Always `admin` |
 | `createdAt` | string | ISO 8601 with `+07:00` |
+| `status` | string | `active` or `locked`; shown as Hoạt động or Đã khóa. There is no invited status or invitation workflow. |
+| `jobTitle` | string | Display title, initially Quản lý studio. It does not grant additional permissions. |
+| `lastLoginAt` | string or null | Actual last successful sign-in, ISO 8601 `+07:00`; null until one is recorded. |
 
 Errors:
 
@@ -43,7 +46,7 @@ Authorization: Bearer {{token:superadmin}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "accounts": [ { "id": "u-thao", "name": "Thảo", "email": "thao@gradstudio.test", "role": "admin", "createdAt": "…" }, … ] }
+{ "accounts": [ { "id": "u-thao", "name": "Thảo", "email": "thao@gradstudio.test", "role": "admin", "createdAt": "…", "status": "active", "jobTitle": "Quản lý studio", "lastLoginAt": "…" }, … ] }
 ```
 
 ## POST /api/admin/accounts
@@ -85,7 +88,7 @@ Field messages used in `details.fields`:
 | `password` | shorter than 8 or longer than 100 | `Mật khẩu phải từ 8 đến 100 ký tự.` |
 | any other field | not in the contract | `Trường này không được hỗ trợ.` |
 
-Examples. The superadmin creates a second Admin:
+Examples. The superadmin creates another Admin:
 
 ```http
 POST /api/admin/accounts HTTP/1.1
@@ -99,7 +102,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "account": { "id": "…", "name": "Phương", "email": "phuong@gradstudio.test", "role": "admin", "createdAt": "…" } }
+{ "account": { "id": "…", "name": "Phương", "email": "phuong@gradstudio.test", "role": "admin", "createdAt": "…", "status": "active", "jobTitle": "Quản lý studio", "lastLoginAt": null } }
 ```
 
 An e-mail that an account already uses is refused on that field:
@@ -161,7 +164,7 @@ Success `200`: `{ "settings": { … } }`:
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `openingHours` | object | `weekday` (Monday to Friday) and `weekend` (Saturday and Sunday), each `{ "open": "HH:MM", "close": "HH:MM" }` |
+| `openingHours` | object | Seven daily ranges `{ "open": "HH:MM", "close": "HH:MM", "closed": <boolean> }` after a weekly save, or the initial/legacy `weekday` and `weekend` ranges without `closed`. See PUT below for both complete shapes. |
 | `reminderLeadHours` | integer | How many hours before the earliest milestone of a booking its reminder goes out (rule R4). 24 unless changed |
 
 Errors are the same as for `GET /api/admin/accounts`.
@@ -183,6 +186,12 @@ Content-Type: application/json
 ```
 
 ## PUT /api/admin/settings
+
+The preferred `openingHours` shape has exactly seven keys: `monday`, `tuesday`, `wednesday`, `thursday`, `friday`, `saturday`, `sunday`. Each has required `open`, `close` (valid 24-hour HH:MM, close later than open) and `closed` (boolean). A closed day accepts no new proposal, booking, reschedule or availability suggestion, even inside its retained clock range. Checks use Vietnam time and half-open intervals; an end exactly at closing remains valid. Existing bookings are not cancelled or moved by this setting.
+
+For compatibility, the existing two-key `weekday`/`weekend` body remains accepted unchanged. A request must use exactly one complete shape, never mix them. GET and successful PUT return the shape last saved; the initial seed keeps the legacy shape. The new S2 UI expands that initial API schedule to seven daily rows, then saves all seven. A legacy PUT deliberately replaces any per-day overrides. `reminderLeadHours` keeps its existing 1–168-hour rule; reminder channels and send-time windows do not change.
+
+Errors in the weekly shape use paths such as `openingHours.monday.closed`, `openingHours.monday.open` and `openingHours.monday.close`. A missing/nonboolean closed flag has the field message `Chọn trạng thái mở cửa hợp lệ.`. Unknown keys and invalid/missing times use the existing validation messages. No partial write is performed. Account creation still creates an active Admin using a password; account status fields are read-only here. Locked Admins cannot sign in or use their mock token (see auth.md).
 
 Who may call it: `superadmin` only. It replaces both settings, so the body has every field of the table below.
 
@@ -265,4 +274,103 @@ Content-Type: application/json
 { "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
 ```
 
+## Seven-day settings example
+
+This retains the earlier example's 20:30 weekend closing so later examples on the same mock keep their times. Other weekdays can subsequently be edited independently.
+
+```http
+PUT /api/admin/settings HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{
+  "openingHours": {
+    "monday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "tuesday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "wednesday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "thursday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "friday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "saturday": {
+      "open": "07:30",
+      "close": "20:30",
+      "closed": false
+    },
+    "sunday": {
+      "open": "07:30",
+      "close": "20:30",
+      "closed": false
+    }
+  },
+  "reminderLeadHours": 24
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "settings": {
+  "openingHours": {
+    "monday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "tuesday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "wednesday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "thursday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "friday": {
+      "open": "08:00",
+      "close": "20:00",
+      "closed": false
+    },
+    "saturday": {
+      "open": "07:30",
+      "close": "20:30",
+      "closed": false
+    },
+    "sunday": {
+      "open": "07:30",
+      "close": "20:30",
+      "closed": false
+    }
+  },
+  "reminderLeadHours": 24
+} }
+```
+
 ## Changes
+
+- 2026-12-02: expose active/locked account status, display title and actual last sign-in for S1 search/filter. No invited status, invitation, account edit/delete or lock-management action is added. Extend settings with seven daily open/closed ranges while retaining the complete legacy body; scheduling uses the saved day in Vietnam time.

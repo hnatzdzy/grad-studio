@@ -6,65 +6,71 @@ import Field from '../../components/Field.jsx';
 import './superadmin.css';
 
 // S2, step G11. The fields and limits follow docs/api/admin.md: opening and closing
-// time as HH:MM for weekdays and for the weekend, and the reminder lead time as a
+// time as HH:MM for each day, its open/closed state, and the reminder lead time as a
 // whole number of hours from 1 to 168.
 const TIME_PATTERN = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 const DAYS = [
-  { key: 'weekday', title: 'Ngày thường', note: 'Thứ Hai đến Thứ Sáu' },
-  { key: 'weekend', title: 'Cuối tuần', note: 'Thứ Bảy và Chủ nhật' },
+  { key: 'monday', title: 'Thứ Hai' },
+  { key: 'tuesday', title: 'Thứ Ba' },
+  { key: 'wednesday', title: 'Thứ Tư' },
+  { key: 'thursday', title: 'Thứ Năm' },
+  { key: 'friday', title: 'Thứ Sáu' },
+  { key: 'saturday', title: 'Thứ Bảy' },
+  { key: 'sunday', title: 'Chủ nhật' },
 ];
 const FIELD_ORDER = [
-  'weekdayOpen',
-  'weekdayClose',
-  'weekendOpen',
-  'weekendClose',
+  ...DAYS.flatMap(({ key }) => [key + 'Closed', key + 'Open', key + 'Close']),
   'reminderLeadHours',
 ];
-// Where the API names each field, in `details.fields`.
-const API_FIELDS = {
-  'openingHours.weekday.open': 'weekdayOpen',
-  'openingHours.weekday.close': 'weekdayClose',
-  'openingHours.weekend.open': 'weekendOpen',
-  'openingHours.weekend.close': 'weekendClose',
-  reminderLeadHours: 'reminderLeadHours',
-};
+const API_FIELDS = Object.fromEntries([
+  ...DAYS.flatMap(({ key }) =>
+    ['open', 'close', 'closed'].map((field) => [
+      'openingHours.' + key + '.' + field,
+      key + field[0].toUpperCase() + field.slice(1),
+    ]),
+  ),
+  ['reminderLeadHours', 'reminderLeadHours'],
+]);
 const LEAD_MESSAGE = 'Số giờ nhắc trước phải là số nguyên từ 1 đến 168.';
 
 function toValues({ openingHours, reminderLeadHours }) {
-  return {
-    weekdayOpen: openingHours.weekday.open,
-    weekdayClose: openingHours.weekday.close,
-    weekendOpen: openingHours.weekend.open,
-    weekendClose: openingHours.weekend.close,
-    reminderLeadHours: String(reminderLeadHours),
-  };
+  const values = { reminderLeadHours: String(reminderLeadHours) };
+  DAYS.forEach(({ key }, index) => {
+    const day = openingHours[key] ?? openingHours[index < 5 ? 'weekday' : 'weekend'];
+    values[key + 'Open'] = day.open;
+    values[key + 'Close'] = day.close;
+    values[key + 'Closed'] = day.closed ?? false;
+  });
+  return values;
 }
-
 function toSettings(values) {
   return {
-    openingHours: {
-      weekday: { open: values.weekdayOpen, close: values.weekdayClose },
-      weekend: { open: values.weekendOpen, close: values.weekendClose },
-    },
+    openingHours: Object.fromEntries(
+      DAYS.map(({ key }) => [
+        key,
+        {
+          open: values[key + 'Open'],
+          close: values[key + 'Close'],
+          closed: values[key + 'Closed'],
+        },
+      ]),
+    ),
     reminderLeadHours: Number(values.reminderLeadHours),
   };
 }
-
 function validate(values) {
   const fields = {};
   for (const { key } of DAYS) {
-    const open = values[`${key}Open`];
-    const close = values[`${key}Close`];
-    if (!TIME_PATTERN.test(open)) fields[`${key}Open`] = 'Giờ không đúng định dạng.';
-    if (!TIME_PATTERN.test(close)) fields[`${key}Close`] = 'Giờ không đúng định dạng.';
-    else if (TIME_PATTERN.test(open) && close <= open) {
-      fields[`${key}Close`] = 'Giờ đóng cửa phải sau giờ mở cửa.';
-    }
+    const open = values[key + 'Open'],
+      close = values[key + 'Close'];
+    if (!TIME_PATTERN.test(open)) fields[key + 'Open'] = 'Giờ không đúng định dạng.';
+    if (!TIME_PATTERN.test(close)) fields[key + 'Close'] = 'Giờ không đúng định dạng.';
+    else if (TIME_PATTERN.test(open) && close <= open)
+      fields[key + 'Close'] = 'Giờ đóng cửa phải sau giờ mở cửa.';
   }
   const hours = Number(values.reminderLeadHours);
-  if (!values.reminderLeadHours.trim() || !Number.isInteger(hours) || hours < 1 || hours > 168) {
+  if (!values.reminderLeadHours.trim() || !Number.isInteger(hours) || hours < 1 || hours > 168)
     fields.reminderLeadHours = LEAD_MESSAGE;
-  }
   return fields;
 }
 
@@ -122,6 +128,22 @@ function SettingsForm({ settings }) {
     setValues(nextValues);
     setMessage('');
     if (submitted) setFieldErrors(validate(nextValues));
+  }
+
+  function toggleDay(key, open) {
+    const next = { ...values, [key + 'Closed']: !open };
+    if (
+      !open &&
+      (!TIME_PATTERN.test(next[key + 'Open']) ||
+        !TIME_PATTERN.test(next[key + 'Close']) ||
+        next[key + 'Close'] <= next[key + 'Open'])
+    ) {
+      next[key + 'Open'] = saved[key + 'Open'];
+      next[key + 'Close'] = saved[key + 'Close'];
+    }
+    setValues(next);
+    setMessage('');
+    if (submitted) setFieldErrors(validate(next));
   }
 
   function handleCancel() {
@@ -189,10 +211,24 @@ function SettingsForm({ settings }) {
             <h2 id="hours-title" className="card-label">
               Giờ mở cửa
             </h2>
-            {DAYS.map(({ key, title, note }) => (
+            {DAYS.map(({ key, title }) => (
               <fieldset key={key} className="hours-item">
-                <legend>
-                  {title} <span className="hours-note">({note})</span>
+                <legend className="hours-day-header">
+                  <span>{title}</span>
+                  <label className="hours-toggle" htmlFor={'settings-' + key + '-open-day'}>
+                    <input
+                      id={'settings-' + key + '-open-day'}
+                      type="checkbox"
+                      role="switch"
+                      checked={!values[key + 'Closed']}
+                      disabled={sending}
+                      onChange={(event) => toggleDay(key, event.target.checked)}
+                      ref={(element) => {
+                        inputs.current[key + 'Closed'] = element;
+                      }}
+                    />
+                    <span>{values[key + 'Closed'] ? 'Đóng cửa' : 'Mở'}</span>
+                  </label>
                 </legend>
                 <div className="hours-row">
                   <Field
@@ -200,6 +236,7 @@ function SettingsForm({ settings }) {
                     name={`${key}Open`}
                     type="time"
                     label="Giờ mở cửa"
+                    disabled={values[key + 'Closed']}
                     value={values[`${key}Open`]}
                     onChange={handleChange}
                     error={fieldErrors[`${key}Open`]}
@@ -212,6 +249,7 @@ function SettingsForm({ settings }) {
                     name={`${key}Close`}
                     type="time"
                     label="Giờ đóng cửa"
+                    disabled={values[key + 'Closed']}
                     value={values[`${key}Close`]}
                     onChange={handleChange}
                     error={fieldErrors[`${key}Close`]}

@@ -19,6 +19,7 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `resourceDetails` | Array of `{id, name}` for the distinct milestone resource keys. `id` matches `items[].resources[]`; `name` is the shared availability resource display name, or `null` for legacy resources without a label. A2 shows the names, never the IDs. |
 | `progress` | Read-only work/photo progress, defined below. Present in list, detail and write responses. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
+| `editingHandoff` (optional) | Admin-only internal candidate from the edit job's saved handoff: `{ "url": <HTTPS URL>, "at": <server time>, "by": <editor ID> }`. Omitted until a candidate exists, preserving the existing booking shape for untouched jobs. Available on Admin list/detail/write responses; customer booking and gallery responses always omit this field and its values. |
 
 The planned customer booking contract uses this same booking object for list and detail. Every payment includes `expiresAt`, equal to `createdAt` plus 15 minutes in the +07:00 timezone, as in `payments.md`. For the Premium example both contracts use the agreed catalogue ID `pkg-tot-nghiep-premium`. Until Hằng’s catalogue seed is integrated, new class proposals on this branch return 500 INTERNAL. Admin currently resolves packages from `mock/data/studio.json` in the proposal handler and during booking hydration. Hằng owns updates to the shared `mock/data/studio.json` seed. Her catalogue contract at commit `f74e98b` (outside main at a463ecb), with the actual seed verified at b8d2773, fixes `pkg-chan-dung-cv` and `pkg-ky-yeu`; the class package lasts 240 minutes and includes 60 edited photos for the whole booking. Catalogue `price` is a per-person unit price when `pricing` is `perPerson`. Proposal and booking `price` are agreed totals; booking creation does not reprice from the catalogue. Integration with Hằng’s updated seed is pending.
 
@@ -356,6 +357,8 @@ Content-Type: application/json
 
 ## PUT /api/admin/bookings/{code}/final-link
 
+The Admin detail screen can copy `editingHandoff.url` into its final-link draft, without saving. Admin still explicitly submits this endpoint; an editor report cannot publish a URL. A supplied handoff is not required for legacy/manual delivery, and the eligibility checks below remain unchanged. Reopening the edit job clears its old internal candidate; a final link locks further staff mutations.
+
 Admin sends exactly `finalFileUrl`, an absolute HTTPS URL with a host (1–2048 characters). Store the supplied delivery link after the edit job reaches `Hoàn thành` and the deposit and balance are paid. Admin may replace it until receipt. Return `200 { "booking": ... }` with the saved link. The booking stays `Đã đặt lịch` until the customer's **Nhận ảnh** action completes both booking and conversation. Additional errors: `404 NOT_FOUND` for an unknown code and `409 INVALID_STATUS` unless booked, paid in full and the assigned edit job is `Hoàn thành` (PO 29). An invalid URL returns the common 400 with a field message for `finalFileUrl`.
 
 ```http
@@ -376,6 +379,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-02: expose the edit job's internal link candidate only to Admin and retain explicit final-link publication, so staff can hand off files without exposing an unapproved link to the customer.
 
 - 2026-11-29: Added accepted makeupRequired snapshots and conditional makeup assignments/jobs under PO 32; existing makeup examples remain true.
 
