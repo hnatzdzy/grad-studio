@@ -4563,3 +4563,11 @@ tool: OpenAI Codex (GPT-6)
 tool: Claude Code (Claude Opus 5.5)
 
 > B1: `aria-controls` chỉ đặt khi listbox đã render (`client/src/components/Select.jsx:111`); kiểm Nu trên outerHTML `/admin/hoi-thoai`, `/admin/booking`: hết lỗi aria-controls. B3: chạy checker W3C bản mới cho `details[name]` và `button[role=combobox]`; còn báo thì đổi markup (`StudioHeader.jsx`, `Select.jsx`), 0 lỗi.
+
+### 2026-12-02 · Yến · Review and merge Vy's PR #59 for plan item A1
+
+tool: Claude Code (Claude Opus 5.5)
+
+> Vy có gửi tôi plan này, Vy đã xong A1, check và duyệt PR liên quan, merge nêu thỏa. Sau đó tiến hành tự động hoàn thành tiếp các phần task của tôi giúp tôi
+
+The plan pasted with this request is Vy's PA#3 hand-in plan; its A1 row is quoted in Vy's entry *Document fresh-mock route examples for PA#3* above. This brief was written after the review and merge, not before.
