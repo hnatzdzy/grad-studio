@@ -197,7 +197,12 @@ export function publicBooking(booking) {
   };
 }
 
-const detail = (booking, status = 200) => ({ status, body: { booking: publicBooking(booking) } });
+// Keep the editor's candidate out of publicBooking, which also serves customers.
+const adminBooking = (booking) => {
+  const handoff = booking.jobs.find((job) => job.type === 'edit')?.editing?.handoff;
+  return { ...publicBooking(booking), ...(handoff ? { editingHandoff: handoff } : {}) };
+};
+const detail = (booking, status = 200) => ({ status, body: { booking: adminBooking(booking) } });
 
 function create({ body, user }) {
   const { conversationId, assignments } = body;
@@ -352,9 +357,7 @@ export const bookingRoutes = [
   adminRoute('GET', 'bookings', null, () => ({
     status: 200,
     body: {
-      bookings: [...bookings]
-        .sort((a, b) => bookingNumber(b) - bookingNumber(a))
-        .map(publicBooking),
+      bookings: [...bookings].sort((a, b) => bookingNumber(b) - bookingNumber(a)).map(adminBooking),
     },
   })),
   adminRoute('GET', 'bookings/:code', null, ({ booking }) => detail(booking)),

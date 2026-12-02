@@ -122,4 +122,6 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-02: an editing report may now carry an internal link candidate. The existing `editingCompleted` notification still links to the booking, where Admin reads the candidate; no URL is added to the notification schema and identical retries keep the same notification/time. A replacement candidate refreshes the report event, and reopening removes it.
+
 - 2026-12-02: Vy approved a computed `editingCompleted` notification from the staff editing report; idempotent reports retain one notification, reopening removes it. The existing GET endpoint and sorting/error conventions remain.

@@ -4348,6 +4348,35 @@ tool: OpenAI Codex (GPT-6). Committed before implementation.
 
 > bỏ giúp mình màn của tab Trang quản trị của tài khoản admin quản lý studio nhé
 
+### 2026-12-02 · Vy · Internal editing-link handoff to Admin
+tool: OpenAI Codex (GPT-6). Committed before implementation; user prompt below.
+
+> Bổ sung nhanh luồng **thợ bàn giao link ảnh đã chỉnh cho Admin**, dùng lại màn và API hiện có, không làm thêm màn mới.
+>
+> Đọc `AGENTS.md`, PO 26/29, contract staff jobs, booking Admin, gallery và thông báo. Tạo nhánh `vy/editing-link-handoff` từ `origin/main`, giữ thay đổi local; ghi brief và commit trước.
+>
+> Làm theo thứ tự **contract → mock → test → giao diện**, mỗi phần một commit:
+>
+> 1. **Nhân viên:** thêm ô **“Link ảnh đã chỉnh”** trong màn Chỉnh ảnh. Khi bấm **“Báo Admin”**, gửi kèm link HTTPS hợp lệ và lưu qua API. Hỗ trợ cả việc đã báo hoàn thành nhưng chưa bàn giao link.
+> 2. **Admin:** hiện link bàn giao trong khối **“Ảnh và file cuối”** của đúng booking; cho dùng link đó để điền vào form **Gắn link** hiện có. Admin vẫn phải xác nhận gắn link.
+> 3. Link bàn giao là dữ liệu nội bộ, **khách chưa được thấy** cho đến khi Admin gắn thành `finalFileUrl`. Không tự công bố link hoặc đổi booking sang Hoàn thành.
+> 4. Kiểm quyền nhân viên được giao, điều kiện hoàn thành và các khóa hiện có; giữ quy tắc PO 26/29. Dùng chung dữ liệu, không tạo kho link thứ hai ngoài luồng này.
+>
+> Có kiểm lỗi cạnh ô, khóa nút khi gửi, giữ nội dung khi lỗi và hiển thị kết quả thật từ API. Test toàn luồng: **thợ gửi → Admin thấy → khách chưa thấy → Admin gắn → khách nhận được link**; kiểm cả sai quyền và link không hợp lệ.
+>
+> Chạy check, test, build, contract-check thường/strict; kiểm hai màn ở 360/768/1280 px và chữ 200%. Ghi AI-LOG cuối.
+>
+> Không thêm dependency, upload ảnh thành phẩm hoặc sửa phần khác. **Chỉ commit local, chưa push hay nhờ review.** Khởi động bản sửa và gửi đường dẫn để mình thử.
+
+
+### 2026-12-02 · Vy · Prefill the Admin delivery draft from the staff handoff
+tool: OpenAI Codex (GPT-6). Committed before implementation.
+
+> oke bạn làm lại với đề xuất này nhe
+>
+> - **Đã nhận link:** tự điền link thợ gửi vào ô, ghi rõ **“Link do nhân viên bàn giao”**; Admin mở kiểm tra rồi bấm **“Gắn link cho khách”**.
+> - **Chưa nhận link:** hiện **“Nhân viên chưa bàn giao link ảnh”**; vẫn cho Admin nhập thủ công nếu đã có link từ nguồn khác.
+
 ### 2026-12-02 · Vy · Publish completed local work for lead self-merge
 tool: OpenAI Codex (GPT-6). Committed before integration and publication.
 
