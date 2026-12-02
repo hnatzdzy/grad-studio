@@ -3501,6 +3501,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The first browser probe expected a conditional field on the unfilled request form and guessed the no-payment-ID wording. Reading the rendered UI and component exposed those test assumptions, so the probe was corrected. The actual regression was a missing `next` when following a package's request link after sign-out. The baseline browser run captured the missing query, then the auth patch passed the same sequence with the selected package intact.
 - **Checks:** Assistant-run production browser matrix passed 40/40 cases for 25 documented route patterns, covering direct, reload, rendered links and browser Back. All 18 authentication and role checks, four special/ownership checks and two same-document action checks passed. All 434 authenticated requests sampled in the route matrix carried Bearer. The return notice and labels fit at 360/768/1280 px, and Nu reported zero messages on the rendered sign-in page. Build, format and lint, and 209/209 tests passed. The criterion 2 recommendation is a draft 10/10 for the tested build.
 
+### 2026-12-02 — Vy — Verify PA#3 data screens in all mock modes
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** In `brief.md` (`f8d425a`), recorded before testing. Verify loading, error and Retry, empty data and idle API traffic on the latest build. Check session errors separately from page data errors.
+- **Changed:** Recorded evidence for 28 screens and data panels, 450 observed API requests, 12 explicit list counts, four session-recovery cases and the process-restart sample under `checks/pa3-data-states/` (`b12ee82`). The source under test was `f0794b8`.
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** The first browser probe treated the proposal's “Đang chờ khách trả lời” status as a loader and searched inside a sidebar the empty chat replaces with an onboarding card. The rendered selectors and source showed both assumptions. The assistant narrowed loader detection to loading markup, checked the empty card in the page, and reran the affected cases.
+- **Checks:** Build, format and lint, and `npm test` (209/209) passed. Chromium verified 112/112 mode cases and 12/12 empty lists. The initial request and three-second idle observations had no duplicates or idle API traffic. Session restore failed cleanly under the global error mode and recovered in the same document in all four roles. Separate real mock restarts also verified Retry on the guest packages and protected bookings pages. Assistant-run evidence supports a draft 10/10 for criterion 3.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
