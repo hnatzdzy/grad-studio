@@ -1,0 +1,43 @@
+{
+  "records": [
+    {
+      "state": "normal",
+      "route": "/goi",
+      "ok": true
+    },
+    {
+      "state": "slow",
+      "route": "/goi",
+      "initial": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.",
+      "slowSkeleton": true,
+      "loaded": true
+    },
+    {
+      "state": "empty",
+      "route": "/goi",
+      "visible": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.\n\nStudio chưa mở gói chụp nào\nBạn quay lại sau nhé.\nVề trang chủ"
+    },
+    {
+      "state": "error",
+      "route": "/goi",
+      "visible": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại"
+    },
+    {
+      "state": "restarted normal",
+      "route": "/goi",
+      "retryRecovered": true
+    },
+    {
+      "state": "error",
+      "route": "/lich-chup",
+      "actual": "/lich-chup",
+      "visible": "Chưa kiểm tra được đăng nhập\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại"
+    },
+    {
+      "state": "restarted normal",
+      "route": "/lich-chup",
+      "retryRecovered": true
+    }
+  ],
+  "applicationExceptions": 0
+}
