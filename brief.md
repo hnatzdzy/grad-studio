@@ -4395,3 +4395,10 @@ tool: OpenAI Codex (GPT-6). Committed before integration and publication.
 > vì chủ yếu sứa giáo diện nên tự tạo r cho phép t tự merge k cần 2 bạn reivew nhé, cũng 1 phần do sắp đến hạn nộp rồi á
 
 Scope: publish the completed Admin-home removal, internal editing-link handoff and Superadmin account-status/daily-hours changes, preserving their commits. The user expressly overrides waiting for another member's review for this publication; record the scoped exception in AI-LOG.md and the PR. CI must still pass on the final head. The user will merge; the assistant is not asked to merge this PR. Older abandoned repairs and records already present on main are not republished.
+
+### 2026-12-02 · Vy · Restore Hằng review and merge for the three published changes
+tool: OpenAI Codex (GPT-6). Committed before updating the review workflow.
+
+> ê thoi sợ quá đổ lại thành Hằng review merge giúp mình nhé, 3 cái nớ mình ch merge
+
+The earlier self-merge exception is withdrawn for these three changes. Keep their combined PR #54 open for Hằng to review and merge with a merge commit only after the final-head CI succeeds and review findings are resolved. Update the PR description and send Hằng the review request. Preserve the historical request and records, adding a dated correction rather than deleting them. PR #55 contains only the Admin-home subset already included in #54; point to #54 without merging either PR.
