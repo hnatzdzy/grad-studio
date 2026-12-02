@@ -4551,3 +4551,17 @@ tool: OpenAI Codex (GPT-6)
 
 Đối chiếu các commit sửa `docs/api/` và `mock/` với mục `## Changes`. Bổ sung dòng còn thiếu nếu tìm thấy, ghi đúng ngày, thay đổi và lý do. Chạy lại checker trên mock mới nếu có thay đổi. Giữ ghi chú về ca strict ảnh nhị phân.
 rồi tiếp tục sửa với lỗi này giúp mình
+
+### 2026-12-02 · Vy · Add the missing authentication SVG gradient offsets
+
+tool: OpenAI Codex (GPT-6)
+
+> Sửa B2 để W3C hết báo lỗi thiếu `offset` trên màn Đăng nhập và Đăng ký.
+>
+> Tạo nhánh `vy/auth-svg-offset` từ `origin/main`. Ghi brief theo mẫu đã chốt và commit trước khi sửa.
+>
+> Trong `client/src/components/auth/AuthScene.jsx`, thêm `offset="0"` cho đúng hai thẻ `<stop>` đầu gradient đang thiếu thuộc tính này. Giữ nguyên màu và bố cục.
+>
+> Chạy `npm run check`, `npm test` và build. Dùng Nu HTML Checker kiểm **HTML đã render** của `/dang-nhap` và `/dang-ky`, xác nhận hai lỗi thiếu `offset` đã hết. Nếu còn lỗi khác thì ghi rõ.
+>
+> Commit bản sửa riêng, ghi AI-LOG cuối và báo SHA cùng kết quả. Chỉ commit local, chưa push.
