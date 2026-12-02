@@ -104,6 +104,32 @@ export default function FinalFileCard({ booking, onChange }) {
       )}
 
       <div className="a3-delivery">
+        {booking.editingHandoff && (
+          <div className="a3-saved">
+            <p className="a3-strong">Link nhân viên bàn giao</p>
+            <a href={booking.editingHandoff.url} target="_blank" rel="noreferrer">
+              {booking.editingHandoff.url}
+            </a>
+            <p className="a3-caption">
+              Link nội bộ, khách chỉ thấy sau khi bạn xác nhận gắn link cuối.
+            </p>
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={locked || pending}
+              onClick={() => {
+                setValue(booking.editingHandoff.url);
+                setTried(false);
+                setServerField('');
+                setError('');
+                setSaved(false);
+                input.current?.focus();
+              }}
+            >
+              Dùng link bàn giao
+            </button>
+          </div>
+        )}
         {booking.finalFileUrl && (
           <div className="a3-saved">
             <p className="a3-strong">Link đã gắn</p>
