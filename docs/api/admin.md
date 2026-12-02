@@ -164,7 +164,7 @@ Success `200`: `{ "settings": { … } }`:
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `openingHours` | object | `weekday` (Monday to Friday) and `weekend` (Saturday and Sunday), each `{ "open": "HH:MM", "close": "HH:MM" }` |
+| `openingHours` | object | Seven daily ranges `{ "open": "HH:MM", "close": "HH:MM", "closed": <boolean> }` after a weekly save, or the initial/legacy `weekday` and `weekend` ranges without `closed`. See PUT below for both complete shapes. |
 | `reminderLeadHours` | integer | How many hours before the earliest milestone of a booking its reminder goes out (rule R4). 24 unless changed |
 
 Errors are the same as for `GET /api/admin/accounts`.
