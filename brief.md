@@ -4510,3 +4510,9 @@ dùng bản build mới nhất và mock riêng, rồi kiểm từng màn có d�
 - **Để màn đứng yên** — Đọc log để xem request nào bị gọi lặp dù người dùng không thao tác.
 
 với màn cần đăng nhập, hãy kiểm cả lỗi ở bước xác thực và lỗi ngay trên màn dữ liệu. Kết quả sẽ lưu theo **màn, vai trò, mode và request thực tế** để có căn cứ nâng điểm nháp.
+
+### 2026-12-02 · Vy · Verify main forms and expose the chat field label
+tool: OpenAI Codex (gpt-6.2-sol)
+
+**Form · 8/10**Hiện nhãn **“Tin nhắn cho studio”** ngay cạnh ô chat. Sau đó kiểm các form chính với dữ liệu thiếu hoặc sai, lỗi API, việc giữ nội dung sau lỗi và bấm gửi liên tiếp. Riêng upload, thử tệp sai định dạng và quá dung lượng rồi xác nhận trình duyệt chặn trước khi gửi.
+tiếp khắc phục lỗi này giúp mình. Nếu cần mình thực hiện tay thì báo
