@@ -3537,10 +3537,6 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The first 360 px Admin dialog probe looked for direct action buttons before opening the mobile overflow menu. The rendered actions exposed that test assumption. The assistant opened the menu first and checked focus returns to its button on closing the dialog. Two saved rendered HTML samples also contained a whitespace-only line. The diff check flagged it, and the normalized samples still passed Nu.
 - **Checks:** Assistant ran Chromium at 360/768/1280 px. All 124 normal-text and 39 enlarged-text customer cases fit horizontally and had one visible H1 with no skipped levels. The 24 modal cases wrapped keyboard focus in both directions and returned it with Escape. The F7 links both opened GS-1020 with Enter. Nu Html Checker 26.11.28 reported zero errors or warnings on 53 rendered documents. Client build, `npm run check` and 209/209 mock tests passed. No human check was recorded.
 
-## PA#4 — Express back end
-
-## PA#5 — Harness and AI dossier
-
 ### 2026-11-29 — Yến — Sample payment expiry for issue #15
 
 - **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.1-sol).
@@ -3795,9 +3791,6 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** The first registration duplicate check used `tuan@gradstudio.vn`, which is not a demo address, and was created as a new customer; the demo addresses in FRONTEND §3 end in `.test`, and the retry with `TUAN@GradStudio.test` gave the expected 400. That mock also holds a few test customers.
 - **Not checked:** Contract-check, mock `slow`/`empty` modes for the new endpoints, browser text at 200%, two tabs editing at once, password managers, Firefox/Safari, a screen reader, the OS file picker and a side-by-side check with Figma. No human acceptance.
 
-## PA#4 — Express back end
-
-## PA#5 — Harness and AI dossier
 ### 2026-12-01 — Vy — Review PR #41 Admin notifications
 
 - **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed in this session).
@@ -3914,3 +3907,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** None recorded for this follow-up.
 - **Checks:** Rebuilt client successfully and ran the complete production-browser probe: 215/215, including no blank below the footer and footer-after-main at 360/768/1280/1920 with actual default text 16/32 px, plus existing controls, modes, roles, keyboard, accessibility and S2 save-bar/footer reserve. Six final rendered snapshots have zero Nu HTML validator messages; inspected the final S1 desktop screenshot. npm run check passed before the brief, CSS and evidence commits and is required before this log commit. Server, contract and dependency files are unchanged by this CSS follow-up, so their earlier 209/209 and 158/158 (strict 157/158, known binary preview) results are not represented as newly rerun. Rebuilt the running 5177 preview without restarting its mock or user-entered state.
 - **Publication / pending:** Keep all changes in PR #57 so Hằng reviews one branch. Final-head CI must rerun after the normal push; the earlier caf7b3d runs are not evidence for the new head. No approval, self-merge, human acceptance or merge is claimed. This log wording is a draft for Vy to correct.
+
+### 2026-12-02 — Vy — Restore PA#3 entries to their milestone section
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See “Move misplaced PA#3 AI-LOG entries” in `brief.md`.
+- **Changed:** Moved 31 existing PA#3 records, in their original order, from the two blocks below PA#5 into the end of PA#3. Kept one PA#4 heading and one PA#5 heading. This commit contains the move and its brief and log.
+- **Rejected:** None recorded.
+- **Checks:** Compared the full text of every old dated entry against the parent, including titles, dates, SHAs and check results. All moved entries are under PA#3 and the existing entries match exactly. `git diff --check`, `npm run check` and `npm test` passed. No human check was recorded.
+
+## PA#4 — Express back end
+
+## PA#5 — Harness and AI dossier
