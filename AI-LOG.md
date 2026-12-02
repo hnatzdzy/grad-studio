@@ -3483,6 +3483,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** Early probes expected a fixed order for the booking-request query and omitted the required message. The rendered link and form error showed both assumptions. A later probe picked the other Linh inbox row because both rows had the same label after agreement. The assistant corrected the temporary probes, opened both matching rows through the UI and repeated the flow using a fresh mock.
 - **Checks:** `npm run check`, `npm test` (209/209) and build passed. Under the API-only proxy, 24/24 URLs returned HTML before and original JPEG bytes after. Real image rendering passed on three screens at 360/768/1280 px. Nu reported zero messages for the three rendered desktop catalogue pages. Package-list modes and Retry worked across isolated mock restarts. GS-1024 passed 13/13 business steps through app controls with zero manually opened URLs, including the failed deposit, successful retry and receipt. Checks were run by the assistant on the isolated worktree. The user demo on port 5179 stayed separate.
 
+### 2026-12-02 — Vy — Distinguish matching Admin inbox rows
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (`gpt-6.2-sol`).
+- **Request:** Initial request in `brief.md` (`1742f72`), then Vy approved the exact labels and said to proceed directly (`240c366`). Work kept local on `vy/admin-inbox-disambiguation`.
+- **Changed:** `ConversationsPage.jsx` adds the existing conversation ID to each row whose visible name, subtitle and status match another row. It adds the same text to the button's accessible name. `conversations.css` wraps long IDs (`a998ef4`). Before evidence is in `cc58d1d`. After results and screenshots are in `ae872ac`.
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** A baseline browser probe tried the Superadmin reminder select while settings were still loading. A later mode probe returned a DOM element and failed Chrome's serialization. The rendered loading state and the DevTools error identified those probe mistakes. The assistant added a readiness wait and returned booleans, then reran both checks.
+- **Checks:** Assistant checks passed for `npm run check`, `npm test` (209/209) and build. Chromium reproduced identical rows before the change, then verified both labels and direct selection at 360/768/1280 px. At 32 px default text the codes wrapped and the document stayed within the viewport. Slow, error with Retry, and empty passed for the Admin list. Nu reported zero messages for rendered HTML. The final browser run passed 18/18 checkpoints, including receipt of GS-1024, booking cancellation and rescheduling, and Superadmin account creation and settings.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
