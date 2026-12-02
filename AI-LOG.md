@@ -3943,6 +3943,14 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Rejected:** Nothing.
 - **Checks:** The assistant used Chromium on the production build with a fresh isolated mock. All 40 direct-open, reload, link and Back cases passed, including both payment pages with and without a seeded ID. No human browser check was recorded for this task.
 
+### 2026-12-02 — Yến — Point the select's aria-controls at a rendered listbox and recheck header menus
+
+- **Who / Tool:** Trần Kim Yến · Claude Code (Claude Opus 5.5).
+- **Request:** See the brief for plan items B1 and B3 in `brief.md` (`78b7fd6`).
+- **Changed:** `client/src/components/Select.jsx` (`490541e`) sets `aria-controls` only while the listbox is open, because the listbox is rendered only then. Before, every closed select pointed at an ID that was not in the document. No markup change for `details[name]` or `button[role=combobox]`. Results in `checks/pa3-select-aria/README.md`.
+- **Rejected:** Nothing.
+- **Checks:** The assistant ran Nu Html Checker 26.11.26 locally on the live DOM of `/admin/hoi-thoai`, `/admin/booking`, `/admin/booking/GS-1022`, `/he-thong/tai-khoan`, `/he-thong/cai-dat` and `/staff/cong-viec/job-GS-1020-edit`: closed, with the header menu open, and with a select open. Each returned 0 errors and 0 warnings. On `/admin/booking` it checked with the keyboard that ArrowDown opens the list, and Enter picks an option and keeps focus on the button. `npm run check` and `npm test` (209/209) passed. The newest checker, 26.11.28, was not rerun here. Vy's 26.11.28 run in `checks/pa3-responsive-html/` already showed 0 messages for these menus. The online checker returned a bot challenge and was not used. No human browser check yet.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
