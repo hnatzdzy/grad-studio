@@ -4343,6 +4343,11 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 Continue the same review batch using the latest remote heads. PR47 was already approved and merged in the previous run; confirm its main CI. Recheck the A2 correction, the dependent A3/A4 changes, new A1 follow-up PR52, and the documentation PR27. Preserve the original workspace and all unpublished local records; do not overwrite newer commits Yến pushed during the interruption. Merge only passing PRs into main in dependency order with successful CI on the final reviewed SHA, using merge commits. Keep real findings and test limitations explicit.
 
 
+### 2026-12-02 · Vy · Remove the separate Admin home screen
+tool: OpenAI Codex (GPT-6). Committed before implementation.
+
+> bỏ giúp mình màn của tab Trang quản trị của tài khoản admin quản lý studio nhé
+
 ### 2026-12-02 · Vy · Publish completed local work for lead self-merge
 tool: OpenAI Codex (GPT-6). Committed before integration and publication.
 
