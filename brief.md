@@ -4529,3 +4529,8 @@ tool: OpenAI Codex (GPT-6)
 
 **Responsive và HTML · 4/5**Kiểm thêm các trạng thái đang mở ở **360/768/1280 px**, nhất là hộp thoại, menu, bộ lọc và tab phụ. Đo tràn ngang, chữ bị cắt, nút 44 px ở mobile, rồi kiểm Tab, focus và W3C trên HTML đã render của màn vừa sửa.
 tiếp tục sửa lỗi này giúp mình
+
+### 2026-12-02 · Vy · Approve the keyboard fixes in the public drawer and chat detail
+tool: OpenAI Codex (GPT-6)
+
+bạn cứ sửa lỗi luôn đi k cần nhắn Hằng đâu
