@@ -4516,3 +4516,10 @@ tool: OpenAI Codex (gpt-6.2-sol)
 
 **Form · 8/10**Hiện nhãn **“Tin nhắn cho studio”** ngay cạnh ô chat. Sau đó kiểm các form chính với dữ liệu thiếu hoặc sai, lỗi API, việc giữ nội dung sau lỗi và bấm gửi liên tiếp. Riêng upload, thử tệp sai định dạng và quá dung lượng rồi xác nhận trình duyệt chặn trước khi gửi.
 tiếp khắc phục lỗi này giúp mình. Nếu cần mình thực hiện tay thì báo
+
+### 2026-12-02 · Vy · Apply Hằng’s review to the customer chat form
+tool: OpenAI Codex (GPT-6)
+
+đọc comment cfuar trúc hằng, trúc hằng cho phép sửa rồi, bạn cập nhật theo như những gì mình đã mô tả trước đó nhé
+
+Review reference: https://github.com/NhatVy177/grad-studio/pull/35#issuecomment-7343061833
