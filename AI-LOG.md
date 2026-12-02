@@ -3433,6 +3433,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** No new assistant errors recorded in this integration; the earlier probe corrections remain in their original review entry.
 - **Remaining / evidence:** help-yen49-tests.log, help-yen49-build.log and help-yen49-browser in the Windows temporary directory. No new human acceptance is claimed. This entry precedes the normal push and final-head CI; the exact CI, review and merge receipts are recorded in PR49 after they exist.
 
+### 2026-12-02 — Vy — Integrate the corrected booking selection into PR50
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+- **Request:** The joint correction and conditional merge instruction in brief.md, ed22896. Announced in PR50 comment 7334261193. PR50 targets main and merges only after PR49.
+- **Changed:** Merge 94765da integrates corrected A2/A3 head d73dafc into Yến's A4 head 94a13c6. Both record histories pass the preservation audit. RescheduleDialog.jsx, CancelDialog.jsx and Modal.jsx are unchanged from the reviewed A4 version; A3 and the A2 correction are retained. No API, mock, dependency or checker edits.
+- **Checks:** npm run check before the merge commit, production build, npm test 186/186. Updated production-build browser regression 108/108: the former A2 count mismatch now passes; real reschedule with retained deposit and resource recheck, live-payment cancel lock, clash message and retained draft, actual cancellation/history, one request on repeated clicks, busy and Escape, Tab/ShiftTab/focus, guards, modes and 360/768/1280 px with default text 16/32 px all pass. The shared Modal/notification checks from the preceding review remain applicable because those files are unchanged. API/mock trees match the validated parent.
+- **Rejected:** None recorded. No rewrite of history, no merge into the former feature base, no new feature behavior introduced during integration.
+- **Went wrong → caught by → corrected:** No new assistant errors recorded in this integration.
+- **Evidence / remaining:** help-yen50-tests.log, help-yen50-build.log and help-yen50-browser in the Windows temporary directory. No new human acceptance claimed. This entry precedes push and final-head CI; PR50 records the actual final CI, review and merge receipts afterwards. PR52 is still conditional on its integrated checks.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
