@@ -272,6 +272,9 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-02: Reject unsupported registration fields even when their names overlap built-in object properties, so the customer-only contract's validation is applied consistently (`c70296d`).
+- 2026-11-22: Define sign-in and current-user reads for the four roles. Specify the `details.fields` key and Vietnamese message for extra fields so the form can identify them (`ee59349`, `a8256d4`).
+
 - 2026-12-02: Admin accounts in `locked` status are refused by sign-in with the existing 401 invalid-credentials response, and their tokens are not authenticated (401). Successful Admin sign-in records `lastLoginAt` for the Superadmin list. No token/user response shape or password rule changes.
 
 - 2026-12-02: Add customer-only registration approved by Vy for the Figma screen; reuse login/me without activation or recovery behavior.

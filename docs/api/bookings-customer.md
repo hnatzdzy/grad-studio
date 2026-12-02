@@ -174,4 +174,6 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-11-30: Fix malformed-body handling for both reads. A nonempty whitespace-only body is invalid JSON and returns the shared `400 VALIDATION_FAILED` message. A zero-byte body remains valid, and authentication and role checks still come first (`cf81f19`, `dd58597`).
+
 - 2026-11-29: Defined the customer's list and detail for F7 before their mock implementation, using the existing Admin booking object, payment flow and reminder API. No new payment or reminder endpoint.

@@ -254,6 +254,9 @@ For example, a customer request can contain `{"shootType":"Chân dung CV","prefe
 
 ## Changes
 
+- 2026-12-02: Include `resourceDetails` in the proposal-send response example, so the example covers the same display labels as the list and detail reads (`7ed6619`).
+- 2026-11-29: Include the required Premium makeup milestone in the out-of-hours proposal example, so the request reaches the opening-hours check with a complete schedule under PO 32 (`7d0fb3d`).
+
 - 2026-12-02: Added `resourceDetails` (`[{id, name}]`) to `currentProposal` and to each `proposal` message in the Admin detail and list responses, so A1 never shows resource keys such as `staff:mai`. Additive; the customer contract in conversations-customer.md is unchanged.
 
 - 2026-11-29: Added the server-owned makeupRequired snapshot and schedule validation for optional makeup under PO 32; existing seeded proposals require makeup.

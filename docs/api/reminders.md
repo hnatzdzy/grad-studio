@@ -84,6 +84,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-11-25: Define the customer's reminder list with its e-mail status and earliest-milestone time so the in-account view uses the same records as e-mail (`1cf71c4`).
+
 - 2026-12-02: specify the configurable daily sending window and nearest-earlier send time, keeping historical reminders, two mandatory channels and the GS-1024 story unchanged.
 
 - 2026-11-29: The example of `GET /api/reminders` lists the sent `GS-1020` reminder first, as the API orders by `sendAt` since `GS-1020` was seeded (PR #16).
