@@ -3795,6 +3795,109 @@ Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a2-danh-sach-booking
 
 The first message answers the assistant’s question after the review, whether to fix the status counts of step 4 and the search for names starting with Đ. The assistant then stopped because other sessions were running on the repository; the other two messages answer that report.
 
+### 2026-11-29 — Yến — Review availability PR #20
+
+> Review PR #20 của Vy tại head mới nhất bằng checkout riêng. Đọc ba câu hỏi trong mô tả PR. Kiểm quyền Admin, staff/rooms, userId và jobs từ resources, ngày thường/cuối tuần, kết thúc đúng giờ đóng cửa, chỉ ngoài giờ, chỉ trùng và cả hai; kiểm available và message. Đối chiếu Planner, form booking và checkSchedule ở main/#17, đánh giá việc dùng chung outsideOpeningHours mà vẫn giữ lỗi Admin hiện hành. Báo finding theo mức độ kèm file/dòng, kết quả chạy, phần Vy cần xử lý do xung đột và phần Yến sẽ nối sau merge. Soạn nhận xét cho Vy, dừng trước khi gửi review.
+
+### 2026-11-29 — Yến — Publish the full review on PR #20
+
+> Ghi đầy đủ kết quả review, chi tiết lên PR20 đi, không chỉ ghi tóm tắt thôi, trả lời chi tiết review trên github, không thông qua nhắn tin hay gửi gì riêng.
+
+### 2026-11-29 — Yến — Review PR #22 before integration with #17
+
+> Review PR #22 tại head mới nhất và đối chiếu #17 ở Layout.jsx, auth/roles.js và StudioHeader. Kiểm đăng nhập Superadmin, route mặc định /he-thong/tai-khoan, hai mục menu, quyền sai vai, tạo Admin, lỗi trùng email, sửa giờ và lưu rồi reload. Thử bản build ở 360/768/1280, chữ 200%, bàn phím, modal, thanh lưu và hai ô giờ S2; kiểm scroll-padding/padding trên html/body khi vào rồi rời S2 và tương phản. Phân biệt lỗi cản merge với phần giao diện chung nhóm B dành cho PR riêng. Soạn review kèm bằng chứng, chốt đề xuất #17 trước rồi Vy cập nhật #22 và Yến kiểm lại đúng head sau tích hợp. Dừng trước khi gửi.
+
+### 2026-11-29 — Yến — Publish the full review on PR #22
+
+> Ghi đầy đủ kết quả review, chi tiết lên PR22 đi, không chỉ ghi tóm tắt thôi, trả lời chi tiết review trên github, không thông qua nhắn tin hay gửi gì riêng. Xóa branch tạm luôn, sau này review trực tiếp trên PR, không tạo branch hay worktree.
+
+### 2026-11-30 — Yến — Synchronize the PA3 review records with main
+
+> Xử lý PR #27 trên đúng nhánh remote hiện có yen/pa3-review-records. Kiểm worktree, đồng bộ chính xác với remote trước khi sửa; nếu máy chưa có local tracking ref, dùng đúng tên và lịch sử của nhánh remote đó. Ghi brief/log của việc này trên chính nhánh đó. Merge main mới vào nhánh, giữ đủ prompt và log của mọi người đúng thứ tự và mục PA#3, kiểm các link review cũ, kiểm diff so với main chỉ còn hồ sơ đúng phạm vi. Chạy check, push lại cùng nhánh, xác minh trạng thái #27. Không tạo nhánh tính năng hay PR mới, không tự merge PR. Có thể tiếp tục ghi review vào cùng nhánh khi #27 còn mở.
+
+### 2026-11-30 — Yến — Review customer bookings PR #38
+
+> Review PR #38 trên head mới nhất (41bc81a lúc lập kế hoạch). Đối chiếu PO 33: lý do trùng ghi ở bước kiểm lịch/tư vấn; lịch hẹn của khách hiện lịch đã chốt, gói, trạng thái, tiền cọc và còn lại. Kiểm GET /api/bookings và detail đúng chủ, 401/403/400/404 đúng thứ tự, không bắt nhầm route gallery, phản ánh các lần thanh toán và nhắc đúng contract. Kiểm export publicBooking giữ nguyên response Admin, rà dữ liệu #18 có thể xuất hiện bên khách, kiểm contract và test liên quan trên mock mới. Báo riêng kết quả API và phần cổng F7 còn thiếu. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Ghi AI-LOG.md cùng nhánh với model, SHA, kết quả thật, phần chưa kiểm và link review. Chạy npm run check trước mỗi commit, push các commit hồ sơ lên đúng yen/pa3-review-records để cập nhật PR #27. Không tạo nhánh/PR review mới. Kiểm head lần cuối, đăng trực tiếp review chi tiết trên PR đang được review: nêu SHA, phạm vi, ca thử, mong đợi/thực tế và file/dòng của từng lỗi; chọn Approve hoặc Request changes theo kết quả. Gửi tôi link review và SHA hồ sơ sau khi push.
+
+### 2026-11-30 — Yến — Review optional makeup on PR #39
+
+> Review PR #39 tại head mới nhất (lúc lập kế hoạch 651041b). Đối chiếu PO 32 với contract rồi chạy regression HTTP: CV/Kỷ yếu khi không chọn makeup chỉ có shoot/edit, không kiểm trùng nhân viên makeup; có chọn thêm hoặc Premium đã bao gồm thì phải phân công đủ. Kiểm snapshot proposal → booking bất biến khi catalogue/extras thay đổi, lịch sử GS-1020, GS-1024, nhắc theo mốc sớm nhất thực tế sau đổi/hủy. Xác nhận tác động BookingPanel hiện tại; tách việc UI của Yến ra khỏi kết luận về mock của Vy. Kiểm diff và CI trên SHA review, ghi rõ xung đột. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Chạy npm run check trước mỗi commit.
+>
+> Tôi giao bạn đăng kết quả trực tiếp lên #39 thay tôi. Trước khi gửi, đối chiếu lại head và các review đã đăng để tránh lặp. Gửi một GitHub review cho @NhatVy177 bằng tiếng Việt, ghi SHA đã kiểm, ca thử và kết quả thực tế, file/dòng cho từng phát hiện, phần chưa kiểm và trạng thái CI/xung đột. Chọn Approve hoặc Request changes theo bằng chứng. Trong chính nội dung review đó, trả lời ý 2 của @TrucHang676: “Hằng ơi, Yến nhận sửa BookingPanel phía Admin trước demo 1/12. Sau khi #39 merge, nếu proposal đã chốt không cần makeup thì form sẽ bỏ hẳn assignments.makeup, chỉ gửi người chụp và chỉnh ảnh. Nếu gói đã gồm makeup hoặc khách chọn thêm thì vẫn yêu cầu người trang điểm. Yến sẽ thử CV/Kỷ yếu và kiểm lại GS-1024.” Đây là cam kết cho task A1-32 sau merge; chỉ báo đã sửa khi thực sự có kết quả.
+>
+> Tự gửi review ngay khi kiểm xong, xác minh trên GitHub review đã đăng đúng SHA và có cả phần trả lời Hằng. Sau đó ghi AI-LOG.md trên yen/pa3-review-records với model thực tế, SHA, kết quả và permalink review, chạy check rồi commit và push hồ sơ lên chính nhánh này của #27. Giữ nguyên nhánh code của Vy. Gửi tôi permalink review đã đăng và SHA hồ sơ đã push; tôi không cần gửi bình luận riêng hay duyệt bản nháp.
+
+### 2026-11-30 — Yến — Re-review F11 at the integrated PR head
+
+Review lại PR #22. Vy nhờ kiểm head 8363906, đã gồm typography mới và tích hợp #31; xác minh head mới nhất và so với review ở 8b5dc8b. Trên bản build 360 px với cỡ chữ trình duyệt 200%, đo riêng thẻ/hàng Ngày tạo và hộp thoại S1 (nút Đóng). Kiểm hai link Superadmin, desktop/mobile, route mặc định, active, logout, quyền Admin, S2 thanh lưu và padding khi rời trang. Tách nguyên nhân tràn trang do StudioHeader: đối chiếu cùng viewport với main sau #17 và trang Khách, ghi số đo và phần tử gây tràn. Kết luận rõ lỗi nào Vy đã sửa, lỗi nào còn cản #22 và phần khung chung Yến nhận theo dõi. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Ghi AI-LOG.md cùng nhánh với model, SHA, kết quả thật, phần chưa kiểm và link review. Chạy npm run check trước mỗi commit, push các commit hồ sơ lên đúng yen/pa3-review-records để cập nhật PR #27. Không tạo nhánh/PR review mới. Kiểm head lần cuối, đăng trực tiếp review chi tiết trên PR đang được review: nêu SHA, phạm vi, ca thử, mong đợi/thực tế và file/dòng của từng lỗi; chọn Approve hoặc Request changes theo kết quả. Gửi tôi link review và SHA hồ sơ sau khi push.
+
+### 2026-11-30 — Yến — Resume the integrated F11 review
+
+Tiếp tục R22 từ chỗ đang dừng nhé. Review #38 đã đăng và hồ sơ đã push. Yến giao phiên này dùng tiếp worktree `D:\Temp\gs-records38` trên nhánh `yen/pa3-review-records`. Việc worktree vẫn mở là bình thường. Kiểm tra nhanh status và HEAD; nếu sạch và khớp remote thì tiếp tục ngay, không cần hỏi lại. Giữ nguyên hồ sơ #38/#39, kiểm tra phần R22 đã ghi để tránh lặp.
+
+Hoàn tất các ca kiểm trong prompt R22 đã giao trên head mới nhất của #22 (hiện là `8363906`). Phân biệt hai lỗi S1 của F11 với lỗi tràn `StudioHeader` trên main. Khi kiểm xong, **đăng trực tiếp review chi tiết lên PR #22**, chọn Approve hoặc Request changes theo kết quả thực tế. Ghi permalink và SHA đã kiểm vào AI-LOG, chạy check rồi commit và push hồ sơ lên đúng `yen/pa3-review-records`.
+
+Cuối lượt gửi Yến **link review mới trên #22**, **SHA hồ sơ đã push**, và kết luận **có cần giao G1 sửa header không**, kèm số đo làm căn cứ.
+
+### 2026-11-30 — Yến — Re-review the whitespace fix on PR #38
+
+> Hiện Vy giải quyết #38 rồi, xem và review lại giúp tôi, trả lời kết quả review trực tiếp, ghi brief và log trong nhánh yen/pa3-review-records
+
+### 2026-12-01 — Yến — Publish the PR #38 re-review
+
+> Đăng review
+
+### 2026-12-01 — Yến — Repair the PA#3 log structure
+
+> > Lỗi sắp xếp trong AI-LOG vẫn chưa sửa: entry review #38 lần trước nằm nhầm dưới ## PA#5, ngay sau đó là một heading ## PA#4 bị hỏng.
+>
+> Hãy sửa lỗi đó
+
+### 2026-12-01 — Yến — Merge main into the PA3 review records
+
+> Merge main
+
+### 2026-12-01 — Yến — Re-review PR #20 at the head after b3bb93c
+
+> Kiểm trước xem #20 đã có head mới sau b3bb93c chưa. Nếu chưa thì báo còn chờ. Nếu đã có, đối chiếu review vòng đầu: tái hiện cuối tuần 07:30–12:00, kiểm suggestion không vượt giờ đóng cửa, nhận diện trùng và ngoài giờ, giữ ca giải pháp hợp lệ, kiểm contract và xung đột với main. Ghi nguyên văn prompt chính thức vào brief.md mục PA#3 trên nhánh hiện có yen/pa3-review-records và commit brief trước khi review. Dùng checkout detached tại head PR để kiểm nếu cần. Ghi AI-LOG.md cùng nhánh với model, SHA, kết quả thật, phần chưa kiểm và link review. Chạy npm run check trước mỗi commit, push các commit hồ sơ lên đúng yen/pa3-review-records để cập nhật PR #27. Không tạo nhánh/PR review mới. Kiểm head lần cuối, đăng trực tiếp review chi tiết trên PR đang được review: nêu SHA, phạm vi, ca thử, mong đợi/thực tế và file/dòng của từng lỗi; chọn Approve hoặc Request changes theo kết quả. Gửi tôi link review và SHA hồ sơ sau khi push.
+
+### 2026-12-01 — Yến — Review PR #42 (F7 customer booking, payment and reminder screens)
+
+> Hãy review PR42 của Vy, trả lời kết quả review trực tiếp, ghi brief và log trong nhánh yen/pa3-review-records
+
+Follow-up after the result was given in the chat:
+
+> Đăng và push
+
+### 2026-12-01 — Yến — Review PR #43 (F8 staff jobs, job detail and preview upload screens)
+
+> Tui nhắn nhầm, Hãy review PR43 của Vy, trả lời kết quả review trực tiếp, ghi brief và log trong nhánh yen/pa3-review-records
+
+Follow-up after the result was given in the chat:
+
+> Đăng review và push
+
+### 2026-12-02 — Yến — Resolve the PR #27 conflicts with main
+
+> Giải quyết giúp tôi conflict trên PR#27
+
+Follow-up after the local resolution was reported in the chat:
+
+> CI đã xanh, tôi đã check, phần ai-log ghi lại, rồi commit và push
+
+### 2026-12-02 — Yến — Re-review PR #43 and review PR #45
+
+> Hãy review lại PR43 và review PR45 của Vy, trả lời kết quả review trực tiếp, ghi brief và log này trong nhánh yen/pa3-review-records
+
+Follow-ups during the review:
+
+> Sau khi review xong, đăng và push giúp tui, nếu cái nào approve thì merge luôn nhé
+
+> Nếu chỉ bị ở brief và AI-LOG thì bạn resolve luôn đi
+
+Follow-up after the FRONTEND.md conflicts were reported in the chat:
+
+> Gỡ và merge cả hai
 ### 2026-12-02 — Yến — Open the pull requests for A1 to A4
 
 Trần Kim Yến · Claude Code (Claude Sonnet 5.5) · `yen/a1-availability` and `yen/a2-danh-sach-booking`, then `yen/a3-chi-tiet-booking` and `yen/a4-doi-huy-lich` through merges
@@ -4185,3 +4288,18 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 
 Vy authorizes helping Yến with this targeted correction and conditionally merging PR48 and the dependent PR49/50/52 in the same run. Yến was notified in PR48 comment 7334130017 before feature edits. Keep selecting a status as a way to leave a summary tile; compute its count for exactly that resulting state while retaining search, payment and date filters. Preserve progress-based tile rules. Record regression failure before the correction, separate code and test commits, and run the relevant gates. Merge main without rewriting history, retain both sets of records, and integrate the children into main in dependency order with CI on every final reviewed head. Do not wait for another review of this expressly authorized targeted correction; record this lead instruction in AI-LOG.md. No unrelated local edits, dependencies, API changes or checker changes.
 
+### 2026-12-02 · Vy · Review Yến’s open pull requests and merge only the passing ones
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> đọc các pull request mới của Yến, có mục nào cần mình review và kiểm tra thì check nhen. Nếu đều thỏa mãn hết thì merge giúp mình
+
+Read current GitHub state, review PRs 27/47/48/49/50 and their dependencies, independently inspect and check each relevant flow, and merge only eligible passing PRs with successful CI on the final reviewed head. Preserve original worktrees and uncommitted files; do not rewrite history. Integration/retargeting of stacked PRs must preserve approved source content and be announced in the affected PR. Do not edit Yến’s feature logic to hide findings; report actual blockers. Review records are kept on this branch during the batch and may be integrated into the documentation PR 27 before its final check, rather than opening a redundant records PR. The earlier self-merge exception applies only to PR46, not this task.
+
+### 2026-12-02 · Vy · Recheck Kim Yến’s updated pull requests
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> đọc lại các pull request của Kim Yến, reivew và check lỗi. Nếu không có lỗi gì, mọi test đều đạt thì merge giúp mình nhé
+
+Continue the same review batch using the latest remote heads. PR47 was already approved and merged in the previous run; confirm its main CI. Recheck the A2 correction, the dependent A3/A4 changes, new A1 follow-up PR52, and the documentation PR27. Preserve the original workspace and all unpublished local records; do not overwrite newer commits Yến pushed during the interruption. Merge only passing PRs into main in dependency order with successful CI on the final reviewed SHA, using merge commits. Keep real findings and test limitations explicit.
