@@ -30,7 +30,12 @@ function linkError(value) {
 }
 
 export default function FinalFileCard({ booking, onChange }) {
-  const [value, setValue] = useState(booking.finalFileUrl ?? '');
+  const [draft, setDraft] = useState(null);
+  // Prefer the published link, then the received candidate. Never replace a manual draft.
+  const value =
+    draft?.bookingCode === booking.code
+      ? draft.value
+      : (booking.finalFileUrl ?? booking.editingHandoff?.url ?? '');
   const [tried, setTried] = useState(false);
   const [serverField, setServerField] = useState('');
   const [error, setError] = useState('');
@@ -58,12 +63,14 @@ export default function FinalFileCard({ booking, onChange }) {
       input.current?.focus();
       return;
     }
+    // Preserve exactly what Admin submitted if a 409 refresh changes the candidate.
+    setDraft({ bookingCode: booking.code, value });
     busy.current = true;
     setPending(true);
     try {
       const { booking: next } = await setFinalLink(booking.code, url);
       onChange(next);
-      setValue(next.finalFileUrl ?? '');
+      setDraft(null);
       setTried(false);
       setSaved(true);
     } catch (failure) {
@@ -104,31 +111,20 @@ export default function FinalFileCard({ booking, onChange }) {
       )}
 
       <div className="a3-delivery">
-        {booking.editingHandoff && (
+        {booking.editingHandoff ? (
           <div className="a3-saved">
-            <p className="a3-strong">Link nhân viên bàn giao</p>
+            <p className="a3-strong">Link do nhân viên bàn giao</p>
             <a href={booking.editingHandoff.url} target="_blank" rel="noreferrer">
-              {booking.editingHandoff.url}
+              Mở link kiểm tra
             </a>
             <p className="a3-caption">
               Link nội bộ, khách chỉ thấy sau khi bạn xác nhận gắn link cuối.
             </p>
-            <button
-              type="button"
-              className="button button-secondary"
-              disabled={locked || pending}
-              onClick={() => {
-                setValue(booking.editingHandoff.url);
-                setTried(false);
-                setServerField('');
-                setError('');
-                setSaved(false);
-                input.current?.focus();
-              }}
-            >
-              Dùng link bàn giao
-            </button>
           </div>
+        ) : (
+          <p className="a3-caption">
+            Nhân viên chưa bàn giao link ảnh. Bạn vẫn có thể nhập link thủ công nếu đã có.
+          </p>
         )}
         {booking.finalFileUrl && (
           <div className="a3-saved">
@@ -155,7 +151,7 @@ export default function FinalFileCard({ booking, onChange }) {
               aria-invalid={fieldError ? true : undefined}
               aria-describedby={describedBy}
               onChange={(e) => {
-                setValue(e.target.value);
+                setDraft({ bookingCode: booking.code, value: e.target.value });
                 setServerField('');
                 setSaved(false);
               }}
@@ -194,7 +190,11 @@ export default function FinalFileCard({ booking, onChange }) {
             aria-disabled={pending || undefined}
             aria-describedby={locked ? 'a3-link-lock' : undefined}
           >
-            {pending ? 'Đang lưu link…' : booking.finalFileUrl ? 'Thay link' : 'Gắn link'}
+            {pending
+              ? 'Đang lưu link…'
+              : booking.finalFileUrl
+                ? 'Thay link cho khách'
+                : 'Gắn link cho khách'}
           </button>
           <p className={saved ? 'form-success' : 'visually-hidden'} role="status">
             {saved ? 'Đã lưu link ảnh hoàn thiện.' : ''}
