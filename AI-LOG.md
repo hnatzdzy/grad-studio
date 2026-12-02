@@ -3519,6 +3519,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → told it:** The first probes used the wrong wording and response status for duplicate e-mail, and read a button's own disabled property without allowing for a disabled fieldset or `aria-disabled`. Comparing the rendered controls and request statuses caught the probe errors. The assistant corrected the probes and reran the affected scenarios. The first log insertion matched an inline heading reference. The commit diff caught the placement error, and the assistant restored the historical line and moved the entry.
 - **Checks:** Assistant-run Chrome passed 111/112 assertions across 20 scenarios on a production build with isolated mocks. Both composers passed the 360/768/1280 px checks at 16 px and 32 px browser text. The wrong-type and 2,097,153-byte files caused no upload requests. The Admin clash planner shows a contract-shaped `items[0].start` API error in a general alert, with no association to the date or time field. Build and `npm run check` passed, and `npm test` passed 209/209. The demo on port 5179 was untouched. No independent human check was recorded.
 
+### 2026-12-02 — Vy — Audit and backfill PA#3 contract change history
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** Audit the changes to `docs/api/` and `mock/`, fill missing dated records from Git, rerun the checker on fresh mocks and keep the binary preview caveat. Recorded in `brief.md` before edits (`1cd02ce`).
+- **Changed:** Added 42 dated entries with source commit references to the `## Changes` sections in 12 API files and `mock/README.md` (`93d36d1`). Recorded the baseline and after-check results in `checks/pa3-contract-changes/README.md` (`d59bd90`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** A formatter command bypassed the Markdown ignore rules, changing layout outside the change logs. The diff showed the churn. The assistant restored the original files and reapplied only the new entries before committing.
+- **Checks:** Assistant verified the 87 commit references and the additive-only diff. Before and after, separate fresh mocks gave 158/158 in normal mode and 157/158 in strict mode. The sole strict difference was the documented 200 JPEG body from the preview endpoint. `npm run check`, `git diff --check` and `npm test` (209/209) passed. No human check was required.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
