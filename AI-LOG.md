@@ -3355,6 +3355,16 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** The first temporary browser fixture check expected HTTP 200 for a failed test payment. payments.md specifies 402 PAYMENT_FAILED and the mock returned that correctly. The script was corrected to check 402 and paymentStatus Thất bại; its full rerun passes 304/304. This was a probe error, not a payment change.
 - **Evidence / remaining:** help-yen48-regression-before.log, help-yen48-regression-after.log, help-yen48-browser-final, help-yen48-browser-regression and help-yen48-contract-* are in the Windows temporary directory. No human acceptance is claimed. This log precedes the normal push and final-head CI; reviews, merges and main-CI receipts are recorded in the affected PRs after they exist. PR49/50/52 remain conditional until their integrated builds and final-head CI pass.
 
+### 2026-12-02 — Vy — Integrate the corrected A2 selection into PR49
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+- **Request:** The joint correction and conditional merge instruction in brief.md, commit ed22896. Integration was announced to Yến in PR49 comment 7334260262. PR49 now targets main and must merge after PR48, not into its former A2 base.
+- **Changed:** Merge 2f4fa27 brings the complete corrected A2 head 88db9e3 and main c765b9b into Yến's A3 head f303de8. It preserves A3's extracted formatting helpers, payment history, final-link form and notification links. The only feature delta from f303de8 is the inherited booking-list correction and its regression file; A3's own feature files are unchanged. Both parent record sets passed the preservation audit without lost lines or new duplicate headings.
+- **Checks:** npm run check before the merge commit, client build and npm test 186/186 passed. Chrome production-build regression 65/65 passes, including the A2 count case that previously failed, exact booking/payment data, guards, final-link validation/write/lock, 404, data modes and 360/768/1280 px with browser text 16/32 px. Contract and mock handler behavior is unchanged from the validated A2 integration; no endpoint, dependency or checker change.
+- **Rejected:** None recorded. No new A3 feature edits and no merge before its parent and final-head CI pass.
+- **Went wrong → caught by → corrected:** No new assistant errors recorded in this integration; the earlier probe corrections remain in their original review entry.
+- **Remaining / evidence:** help-yen49-tests.log, help-yen49-build.log and help-yen49-browser in the Windows temporary directory. No new human acceptance is claimed. This entry precedes the normal push and final-head CI; the exact CI, review and merge receipts are recorded in PR49 after they exist.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
