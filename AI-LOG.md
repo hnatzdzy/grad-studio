@@ -3916,6 +3916,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Rejected:** None recorded.
 - **Checks:** Compared the full text of every old dated entry against the parent, including titles, dates, SHAs and check results. All moved entries are under PA#3 and the existing entries match exactly. `git diff --check`, `npm run check` and `npm test` passed. No human check was recorded.
 
+### 2026-12-02 — Vy — Audit and backfill PA#3 contract change history
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** Audit the changes to `docs/api/` and `mock/`, fill missing dated records from Git, rerun the checker on fresh mocks and keep the binary preview caveat. Recorded in `brief.md` before edits (`1cd02ce`).
+- **Changed:** Added 42 dated entries with source commit references to the `## Changes` sections in 12 API files and `mock/README.md` (`93d36d1`). Recorded the baseline and after-check results in `checks/pa3-contract-changes/README.md` (`d59bd90`).
+- **Rejected:** None recorded.
+- **Went wrong → caught by → told it:** A formatter command bypassed the Markdown ignore rules, changing layout outside the change logs. The diff showed the churn. The assistant restored the original files and reapplied only the new entries before committing.
+- **Checks:** Assistant verified the 87 commit references and the additive-only diff. Before and after, separate fresh mocks gave 158/158 in normal mode and 157/158 in strict mode. The sole strict difference was the documented 200 JPEG body from the preview endpoint. `npm run check`, `git diff --check` and `npm test` (209/209) passed. No human check was required.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier

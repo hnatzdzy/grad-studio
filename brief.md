@@ -4545,3 +4545,9 @@ kiểm tra và thực hiện này giúp mình
 tool: OpenAI Codex (GPT-6)
 
 oke làm giúp mình nhé, mở pull request r chờ Hằng merge
+
+### 2026-12-02 · Vy · Audit the PA#3 contract change logs
+tool: OpenAI Codex (GPT-6)
+
+Đối chiếu các commit sửa `docs/api/` và `mock/` với mục `## Changes`. Bổ sung dòng còn thiếu nếu tìm thấy, ghi đúng ngày, thay đổi và lý do. Chạy lại checker trên mock mới nếu có thay đổi. Giữ ghi chú về ca strict ảnh nhị phân.
+rồi tiếp tục sửa với lỗi này giúp mình

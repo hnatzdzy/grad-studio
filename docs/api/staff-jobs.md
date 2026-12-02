@@ -836,6 +836,9 @@ Still to implement, none of it done by this contract: the four staff handlers an
 
 ## Changes
 
+- 2026-12-02: Synchronize the shared booking's completed and total edit counts after editing changes so Admin sees the same progress. Expose the customer's saved per-photo notes read only to the assigned editor and show them in the selection example (`d419da1`, `e738875`, `920e34b`, `a6b5e28`, `5813d16`).
+- 2026-11-28: Require a valid multipart closing delimiter so malformed uploads cannot be treated as valid file parts. The upload keeps its documented JSON validation response (`a55ee90`, `5e8b006`).
+
 - 2026-12-02: add optional internal HTTPS link handoff to the existing editing report, with versioned retries and reopening invalidation. The new staff form requires it, completed legacy jobs can add it, and Admin publication remains separate; no new endpoint or customer delivery shortcut.
 
 - 2026-12-02: Vy approved detailed photo states/internal notes/optional editor deadline, atomic versioned batch changes and real Admin completion reports. Add the editing detail and two endpoints; preserve PO26 transitions and shared customer selection. Contract committed before mock/client implementation.
