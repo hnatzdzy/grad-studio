@@ -12,9 +12,9 @@ Route: `/admin/hoi-thoai` (optional `?conversationId=…`), account Thảo (`FRO
 
 | Check | Result | File |
 | --- | --- | --- |
-| Browser checks at 360, 768 and 1280 px | 214 passed, 0 failed, run again after `02b6c8f` | `results.json` |
-| Edge default text size 32 px (200 %) at 360 px | 8 passed, 0 failed | `results-200.json` |
-| `npm test` | 161 passed (153 before, 8 new in `mock/test/admin-schedule.test.mjs`) | |
+| Browser checks at 360, 768 and 1280 px | 255 passed, 0 failed on 2 December 2026 (214 on 1 December, plus the group of the fixes below) | `results.json` |
+| Edge default text size 32 px (200 %) at 360 px | 27 passed, 0 failed on 2 December 2026 (8 before) | `results-200.json` |
+| `npm test` | 162 passed on 2 December 2026 (161 before; the new test of `resourceDetails` is in `mock/test/admin-workflow.test.mjs`) | |
 | `contract-check`, fresh mock | 144/144 | `contract.txt` |
 | `contract-check --strict-values`, fresh mock | 143/144; the one failure is the binary preview example `gallery.md:416`, also recorded for `main` in PR #20 | `contract-strict.txt` |
 | Nu HTML Checker 26.11.26, run locally on 11 rendered documents | 0 messages | `w3c.json`, `html/` |
@@ -24,10 +24,22 @@ Route: `/admin/hoi-thoai` (optional `?conversationId=…`), account Thảo (`FRO
 
 `npm run check` passed before each commit.
 
+## Fixes of 2 December 2026 (branch `yen/a1-integration-fixes`)
+
+The group `fixes` of the script (41 checks, 3 widths; at 360 px with 200 % text too) covers the findings L2 to L6 of the integration run, and adds one check that no resource key appears on screen:
+
+- **L3**: no `staff:` or `room:` in the text, titles or labels (hidden tabs included) of the pending thread, the clash and its suggestion, the offer that can be sent, after sending, the agreed thread with the assignment form, and with the resource list failing. The pickers and the suggestion read names from the resources list, the offer cards and the timeline from `resourceDetails`, and a missing name shows *Nhân viên chưa rõ tên* or *Phòng chưa rõ tên*.
+- **L2**: after creating, the link *Xem booking* points at `/admin/booking/GS-1024`. The route comes with the A3 pull request, so the link works once A2 and A3 are merged.
+- **L4**: a second creation from an old tab shows the refusal (`role="alert"`) and *Booking hiện có: GS-1024*, with no success status.
+- **L5**: at 360 px the Chat tab opens after sending and `role="status"` says *Đã gửi đề xuất vào chat.*; at 768 and 1280 px nothing changes.
+- **L6**: *Ngày chụp* and *Giờ bắt đầu* are stacked in one column at every width, and the date field shows its whole value.
+
+At 200 % text the layout is the narrow one at every window width, so the fixes group runs at 360 px only there.
+
 ## What the browser checks cover
 
 - **Routes and roles** (each width): signed-out direct open goes to `/dang-nhap?next=…` and returns to the same path and query; reload; *Đăng xuất* goes to `/dang-nhap` without `next` and the next sign-in lands on `/quan-tri` (the app's design), from where **Hội thoại** opens A1; a removed token signs back in to the exact route; Linh, Mai and the Superadmin get the no-access screen and send no Admin conversation, booking or availability request.
-- **Lock**: `conv-linh-pending` keeps **Tạo booking** disabled with its reason, reads no resources, and a forced click sends nothing.
+- **Lock**: `conv-linh-pending` keeps **Tạo booking** disabled with its reason, and a forced click sends nothing. Since 2 December the screen reads `GET /api/availability/resources` once for each load, for the names, so the old check *no resources request* became *one request*.
 - **Reasons**: clash only (09:00, *Mai bận 08:00–12:00*), outside hours only, both on one milestone, both on two milestones, a clash whose alternative falls after closing (no suggestion), a failed check, a check in `empty` mode, 18:00–20:00 (valid) and 18:01 (outside). A send button exists only when the answer is available or has a suggestion. A `409` at send time keeps the input. Two quick clicks send one proposal.
 - **Panel heading**: the day of the current offer at the start, the checked or typed day (25/10, 26/10), *Xếp lịch cho …* when the day field is empty, the day of the offer just sent, while the catalogue loads or fails, and on a booked thread.
 - **People list**: loading, `500`, offline and empty, *Thử lại* by keyboard without a page reload, one request per load, choices by job and agreed milestone, the room name.
@@ -54,7 +66,6 @@ In the six saved states: `banner`, `navigation`, `main`, `contentinfo`; exactly 
 ## Known limits, not fixed here
 
 - Timeline bars cut the customer name to *L…* or *Li…* when a milestone is short or the screen narrow (as before this branch).
-- The timeline, offer cards and offer form still show keys such as `staff:mai`.
 
 ## Not checked
 
