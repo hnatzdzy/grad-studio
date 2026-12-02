@@ -3935,6 +3935,14 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and `npm run build --prefix client`. Contract-check on separate fresh mocks passed 158/158 in normal mode and 157/158 in strict mode. The strict failure is the known JPEG response at `GET /api/previews/ph-GS-1020-001`, whose example omits the binary body. The assistant also checked the staged merge for whitespace errors and verified the milestone headings and the contract branch ancestry.
 - **Not checked yet:** GitHub CI and Hằng's review were pending at the time of this commit.
 
+### 2026-12-02 — Vy — Fix the A1 start-time API field error
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See `brief.md` (`21a57bb`).
+- **Changed:** `client/src/pages/admin/Planner.jsx` (`40da997`) displays availability `400` start-time messages through the existing time-field error and focus logic. Other errors still use the general alert. Yến was [notified on PR #52](https://github.com/NhatVy177/grad-studio/pull/52#issuecomment-7347725892) before the source edit. No overlapping Yến branch or open PR was visible in the shared repository at the time of the check.
+- **Rejected:** Nothing.
+- **Checks:** The assistant reproduced the missing association before the change. Afterward, the isolated browser suite passed 35/35 focused assertions at 360, 768 and 1280 px and 30/30 Admin form assertions, including a real mock retry with the written clash and time suggestion. `npm run check`, `npm test` (209/209), the client build, and Nu 26.11.28 on the rendered 360 px error state passed. No human browser check was recorded. See `checks/pa3-form-validation/README.md`.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
