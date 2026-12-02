@@ -4362,3 +4362,12 @@ tool: OpenAI Codex (GPT-6). Committed before implementation; user prompt below.
 > Chạy check, test, build, contract-check thường/strict; kiểm hai màn ở 360/768/1280 px và chữ 200%. Ghi AI-LOG cuối.
 >
 > Không thêm dependency, upload ảnh thành phẩm hoặc sửa phần khác. **Chỉ commit local, chưa push hay nhờ review.** Khởi động bản sửa và gửi đường dẫn để mình thử.
+
+
+### 2026-12-02 · Vy · Prefill the Admin delivery draft from the staff handoff
+tool: OpenAI Codex (GPT-6). Committed before implementation.
+
+> oke bạn làm lại với đề xuất này nhe
+>
+> - **Đã nhận link:** tự điền link thợ gửi vào ô, ghi rõ **“Link do nhân viên bàn giao”**; Admin mở kiểm tra rồi bấm **“Gắn link cho khách”**.
+> - **Chưa nhận link:** hiện **“Nhân viên chưa bàn giao link ảnh”**; vẫn cho Admin nhập thủ công nếu đã có link từ nguồn khác.
