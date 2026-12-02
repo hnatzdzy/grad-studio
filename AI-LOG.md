@@ -3935,6 +3935,14 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and `npm run build --prefix client`. Contract-check on separate fresh mocks passed 158/158 in normal mode and 157/158 in strict mode. The strict failure is the known JPEG response at `GET /api/previews/ph-GS-1020-001`, whose example omits the binary body. The assistant also checked the staged merge for whitespace errors and verified the milestone headings and the contract branch ancestry.
 - **Not checked yet:** GitHub CI and Hằng's review were pending at the time of this commit.
 
+### 2026-12-02 — Vy — Document fresh-mock route examples for PA#3
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See the PA#3 route documentation brief in `brief.md` (`3987be2`).
+- **Changed:** `FRONTEND.md` §4 (`039600a`) puts concrete seed URLs first for parameterized screens, marks both payment routes **after G7**, explains the no-ID message and removes the duplicate Admin inbox row.
+- **Rejected:** Nothing.
+- **Checks:** The assistant used Chromium on the production build with a fresh isolated mock. All 40 direct-open, reload, link and Back cases passed, including both payment pages with and without a seeded ID. No human browser check was recorded for this task.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
