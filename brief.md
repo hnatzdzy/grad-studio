@@ -3638,3 +3638,11 @@ tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
 > đọc các pull request mới của Yến, có mục nào cần mình review và kiểm tra thì check nhen. Nếu đều thỏa mãn hết thì merge giúp mình
 
 Read current GitHub state, review PRs 27/47/48/49/50 and their dependencies, independently inspect and check each relevant flow, and merge only eligible passing PRs with successful CI on the final reviewed head. Preserve original worktrees and uncommitted files; do not rewrite history. Integration/retargeting of stacked PRs must preserve approved source content and be announced in the affected PR. Do not edit Yến’s feature logic to hide findings; report actual blockers. Review records are kept on this branch during the batch and may be integrated into the documentation PR 27 before its final check, rather than opening a redundant records PR. The earlier self-merge exception applies only to PR46, not this task.
+
+### 2026-12-02 · Vy · Recheck Kim Yến’s updated pull requests
+
+tool: OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+
+> đọc lại các pull request của Kim Yến, reivew và check lỗi. Nếu không có lỗi gì, mọi test đều đạt thì merge giúp mình nhé
+
+Continue the same review batch using the latest remote heads. PR47 was already approved and merged in the previous run; confirm its main CI. Recheck the A2 correction, the dependent A3/A4 changes, new A1 follow-up PR52, and the documentation PR27. Preserve the original workspace and all unpublished local records; do not overwrite newer commits Yến pushed during the interruption. Merge only passing PRs into main in dependency order with successful CI on the final reviewed SHA, using merge commits. Keep real findings and test limitations explicit.
