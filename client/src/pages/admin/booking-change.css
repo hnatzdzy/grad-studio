@@ -1,0 +1,291 @@
+/* A4, change or cancel the appointment from A3. The colours are the ones .a3 sets: the
+   dialogs sit inside it. */
+.a3-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+.a3-title {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.a4-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+.a4-action-list {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  max-width: 100%;
+}
+.a4-action-list[data-open] {
+  display: flex;
+  padding: var(--space-3);
+  border: var(--border);
+  border-radius: var(--space-4);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+.a4-actions .button {
+  max-width: 100%;
+}
+.a3 .a4-danger-outline {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.a3 .a4-danger-outline:hover {
+  background: var(--danger-bg);
+}
+.a3 .a4-reason {
+  flex-basis: 100%;
+  max-width: 24rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.a3 .a4-actions .button:disabled {
+  border-color: var(--line);
+  background: var(--sand);
+  color: var(--muted);
+  opacity: 1;
+}
+
+.a3 .a4-notice {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 500;
+}
+
+/* The dialogs. On a narrow screen a dialog takes the whole screen, as in the prototype. */
+.a3 .modal {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: 0;
+  overflow-wrap: break-word;
+}
+.a3 .modal-head h2 {
+  margin-bottom: var(--space-1);
+}
+.a3 .modal-description {
+  margin-bottom: var(--space-5);
+}
+.a4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.a3 .a4-label {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+}
+.a4-summary {
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--space-4);
+  background: var(--sand);
+}
+.a3 .a4-date {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: calc(4 / 3);
+}
+.a4-date::first-letter {
+  text-transform: uppercase;
+}
+.a4-summary ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a4-summary li {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+}
+.a4-item-name {
+  font-weight: 600;
+}
+.a4-range {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.a4-code {
+  white-space: nowrap;
+}
+
+.a4-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* A floated legend is laid out as the first grid row, instead of on the fieldset's border;
+   the grid gap is its only space below. */
+.a3 .a4-fields > legend {
+  float: left;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+/* Fields on one row keep their inputs level when one hint takes more lines. */
+.a3 .a4-fields .field {
+  align-content: start;
+  margin: 0;
+}
+.a3 .a4-fields input:read-only,
+.a3 .a4-fields input:disabled {
+  background: var(--sand);
+  color: var(--muted);
+}
+
+.a4-warning,
+.a4-alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+}
+.a3 .a4-warning {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.a4-alert {
+  border: var(--border-width) solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.a3 .a4 .form-error {
+  margin: 0;
+}
+.a3 .a4-effects p {
+  margin-bottom: var(--space-2);
+}
+.a4-suggestion {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--brand);
+  border-radius: var(--space-4);
+}
+.a3 .a4-suggestion h3 {
+  margin: 0;
+}
+.a4-suggestion .button {
+  max-width: 100%;
+}
+.a4-effects ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.a4-footer {
+  padding-top: var(--space-4);
+  border-top: var(--border);
+}
+.a3 .a4-danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--on-brand);
+}
+.a3 .a4-footer .button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+.a3 .a4-footer .button:disabled {
+  border-color: var(--line);
+  background: var(--sand);
+  color: var(--muted);
+  opacity: 1;
+}
+
+@media (min-width: 48rem) {
+  /* .a3 outweighs the display of the shared .button. */
+  .a3 .a4-more {
+    display: none;
+  }
+  /* Beside the title, or alone on the next line, the actions stay at the right edge. */
+  .a4-actions {
+    align-items: flex-end;
+    max-width: 20rem;
+    margin-left: auto;
+  }
+  .a4-action-list,
+  .a4-action-list[data-open] {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .a3 .a4-reason {
+    text-align: right;
+  }
+  .a3 .modal {
+    max-width: min(47.5rem, calc(100% - var(--space-7)));
+    height: fit-content;
+    max-height: calc(100% - var(--space-7));
+    margin: auto;
+    padding: var(--space-5) var(--space-5) 0;
+    border: var(--border);
+    border-radius: var(--space-4);
+    scroll-padding-bottom: calc(2 * var(--space-8));
+  }
+  .a4-summary li {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  }
+  .a4-fields {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .a4-footer {
+    position: sticky;
+    bottom: 0;
+    padding-bottom: var(--space-4);
+    background: var(--surface);
+  }
+}
+
+@container a3 (max-width: 16rem) {
+  .a3 .modal {
+    padding-inline: var(--space-2);
+  }
+  .a4-summary,
+  .a4-warning,
+  .a4-alert,
+  .a4-suggestion {
+    padding-inline: var(--space-2);
+  }
+  .a3 .a4 input {
+    padding-inline: var(--space-1);
+  }
+  .a4-actions .button,
+  .a3 .modal .button {
+    padding-inline: var(--space-2);
+  }
+}

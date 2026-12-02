@@ -182,6 +182,12 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 
 ## Changes
 
+- 2026-12-02: Index customer-only registration so the request used by the sign-up screen is listed with its public access rule (`da22fbb`).
+- 2026-11-27: Index `GET /api/availability/resources` so Admin can discover staff and rooms without hard-coded names (`daa807b`).
+- 2026-11-26: Index the Admin booking lifecycle and conversation routes for the A1–A4 workflow (`924f3c9`, `21f2501`).
+- 2026-11-25: Index the payment and test-gateway routes, customer reminder list, and Superadmin account and settings routes so each resource's examples have a matching entry (`c8c8bb0`, `1cf71c4`, `2ea7fe0`).
+- 2026-11-22: Index sign-in, the current-user endpoint and availability check, and list resource owners in example execution order after the contract split. Limit `SLOT_CLASH` wording to the people and rooms the check covers (`ee59349`, `e9eadc2`, `6edfa80`, `7eaf958`).
+
 - 2026-12-02: add the versioned detailed-editing and completion-report endpoints approved by Vy; existing error codes and ownership rules apply.
 
 - 2026-11-29: Added the two customer booking read endpoints for F7 to the endpoint table, before mock code. Existing payment and reminder endpoints are reused.

@@ -129,6 +129,15 @@ function assignJobs(booking) {
   scheduleJobs(booking);
 }
 
+function reminderTime(start) {
+  const nominal = start - data.settings.reminderLeadHours * 3600000;
+  const window = data.settings.reminderSendWindow ?? { start: '07:00', end: '21:00' };
+  const date = vnParts(nominal).iso.slice(0, 10);
+  const from = Date.parse(`${date}T${window.start}:00+07:00`);
+  const to = Date.parse(`${date}T${window.end}:00+07:00`);
+  return vnParts(nominal < from ? to - 86400000 : nominal > to ? to : nominal).iso;
+}
+
 function addReminder(booking, historical) {
   const first = booking.items[0];
   const start = Date.parse(first.start);
@@ -138,7 +147,7 @@ function addReminder(booking, historical) {
     customerId: booking.customerId,
     bookingCode: booking.code,
     milestone: `${first.label} ${time} ngày ${date}`,
-    sendAt: historical?.sendAt ?? vnParts(start - data.settings.reminderLeadHours * 3600000).iso,
+    sendAt: historical?.sendAt ?? reminderTime(start),
     channels: ['email', 'account'],
     emailStatus: historical?.emailStatus ?? 'Chưa gửi',
   });
@@ -197,7 +206,12 @@ export function publicBooking(booking) {
   };
 }
 
-const detail = (booking, status = 200) => ({ status, body: { booking: publicBooking(booking) } });
+// Keep the editor's candidate out of publicBooking, which also serves customers.
+const adminBooking = (booking) => {
+  const handoff = booking.jobs.find((job) => job.type === 'edit')?.editing?.handoff;
+  return { ...publicBooking(booking), ...(handoff ? { editingHandoff: handoff } : {}) };
+};
+const detail = (booking, status = 200) => ({ status, body: { booking: adminBooking(booking) } });
 
 function create({ body, user }) {
   const { conversationId, assignments } = body;
@@ -352,9 +366,7 @@ export const bookingRoutes = [
   adminRoute('GET', 'bookings', null, () => ({
     status: 200,
     body: {
-      bookings: [...bookings]
-        .sort((a, b) => bookingNumber(b) - bookingNumber(a))
-        .map(publicBooking),
+      bookings: [...bookings].sort((a, b) => bookingNumber(b) - bookingNumber(a)).map(adminBooking),
     },
   })),
   adminRoute('GET', 'bookings/:code', null, ({ booking }) => detail(booking)),

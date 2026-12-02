@@ -691,6 +691,7 @@ An edit job detail adds `editing`; other job types answer `editing: null`:
 | `counts` | `{ total, pending, inProgress, done }`, derived from the current selected photos. No package-sized placeholder photos. |
 | `dueDate` | Optional internal date entered by the assigned editor, `YYYY-MM-DD` or `null`. Initially `null`; overdue dates warn without locking work. Historical dates are allowed. |
 | `reportedAt`, `reportedBy` | Server time in ISO 8601 `+07:00` and staff user ID, or `null`. Legacy completed seed jobs have completed photo states, without an invented report time. |
+| `handoff` | Internal delivery candidate: `{ "url": <HTTPS URL>, "at": <server +07:00 time>, "by": <assigned editor ID> }` or `null`. Saved on the same editing record by reporting with `handoffUrl`; never a customer-facing final link. |
 | `canUpdate`, `updateNotice` | Boolean and Vietnamese reason or `null`. Updating requires the owning edit assignee, booked status, a saved selection and paid 70%, with no final link. A cancelled/completed booking or final link locks mutations. |
 | `canReport`, `reportNotice` | Report is available when updating is allowed, at least one selected photo exists and every selected photo is `Đã xong`; reason or `null`. |
 | `photoLimit`, `shootStart` | Booking's edited-photo snapshot (integer or `null`) and the shoot job's start (ISO string or `null`), read from the shared booking. Neither is an editable deadline or the number of previews staff may upload. |
@@ -719,9 +720,11 @@ Common JSON errors use `{ "error": { "code": "…", "message": "…", "details":
 
 ### POST /api/staff/jobs/{jobId}/editing/report
 
-Role: assigned `staff`, edit job only. Body is exactly `{ "version": <integer> }`. The same locks and errors above apply. A valid current version with unfinished/no selected photos returns `409 INVALID_STATUS`, `Còn ảnh chưa chỉnh xong.`.
+Role: assigned `staff`, edit job only. Body has required `version` (positive integer) and optional `handoffUrl` (string, trimmed absolute HTTPS URL with a host, 1–2048 characters). Unknown fields are refused. The staff handoff form requires the URL; legacy callers sending only `version` remain valid, preserving existing reports and PO26 whole-job transitions. A supplied invalid/empty URL returns `400 VALIDATION_FAILED`, `Dữ liệu chưa hợp lệ.`, with `details.fields.handoffUrl`: `Hãy nhập link ảnh đã chỉnh bắt đầu bằng https://, tối đa 2048 ký tự.`. The same locks and errors above apply. A valid current version with unfinished/no selected photos returns `409 INVALID_STATUS`, `Còn ảnh chưa chỉnh xong.`.
 
 On success, atomically set the job `Hoàn thành` and record server `reportedAt`/`reportedBy`, increment version and answer `200 { "job": { … } }`. Repeating a report of the same unchanged completion returns the same report/time, without another version or notification. A retry carrying the immediately preceding report's input version also succeeds if no later mutation occurred. Other stale versions return the conflict above.
+
+When `handoffUrl` is supplied, save `editing.handoff` atomically with that report. An already completed/reported job with no handoff can use this endpoint at its current version to add the link. A different URL at the current version replaces the candidate and refreshes the report time; a stale retry succeeds only for the same stored URL. Version-only retries preserve any existing candidate. Changing selected photo statuses, changing the customer's saved selection or reopening the whole job clears both the report and handoff; a due-date-only edit preserves them. Cancelled bookings and bookings with a final link remain locked. This endpoint never sets `booking.finalFileUrl`, fetches the submitted URL or sends it to customers. The assigned editor and Admin may read the candidate; customer booking/gallery responses omit it. Admin must explicitly save a final link through its existing endpoint after normal eligibility checks.
 
 PO26 compatibility for existing `PATCH /api/staff/jobs/{jobId}`: transitions remain valid in any order. A real transition to `Hoàn thành` marks all current selected photos `Đã xong` and records the completion report atomically. Moving to `Chưa bắt đầu` resets photo states and clears the report; moving to `Đang làm` preserves photo states and clears the report. Existing same-status no-ops remain unchanged. Reporting does not lock editing; the existing final-link/cancellation locks do. The Admin adds the final file link through the existing Admin API, after normal eligibility checks.
 
@@ -779,7 +782,7 @@ POST /api/staff/jobs/job-GS-1020-edit/editing/report HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{ "version": 2 }
+{ "version": 2, "handoffUrl": "https://files.example.org/GS-1020-edited" }
 ```
 
 ```http
@@ -794,7 +797,7 @@ POST /api/staff/jobs/job-GS-1020-edit/editing/report HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
-{ "version": 2 }
+{ "version": 2, "handoffUrl": "https://files.example.org/GS-1020-edited" }
 ```
 
 ```http
@@ -802,6 +805,20 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "job": { "status": "Hoàn thành", "editing": { "version": 3, "reportedAt": "…", "reportedBy": "u-tuan", … }, … } }
+```
+
+The handoff is visible to Admin before publication; it has not become the customer's final link.
+
+```http
+GET /api/admin/bookings/GS-1020 HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "editingHandoff": { "url": "https://files.example.org/GS-1020-edited", "at": "…", "by": "u-tuan" }, "finalFileUrl": null, … } }
 ```
 
 ## Decisions and what is still to implement
@@ -818,6 +835,11 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
 ## Changes
+
+- 2026-12-02: Synchronize the shared booking's completed and total edit counts after editing changes so Admin sees the same progress. Expose the customer's saved per-photo notes read only to the assigned editor and show them in the selection example (`d419da1`, `e738875`, `920e34b`, `a6b5e28`, `5813d16`).
+- 2026-11-28: Require a valid multipart closing delimiter so malformed uploads cannot be treated as valid file parts. The upload keeps its documented JSON validation response (`a55ee90`, `5e8b006`).
+
+- 2026-12-02: add optional internal HTTPS link handoff to the existing editing report, with versioned retries and reopening invalidation. The new staff form requires it, completed legacy jobs can add it, and Admin publication remains separate; no new endpoint or customer delivery shortcut.
 
 - 2026-12-02: Vy approved detailed photo states/internal notes/optional editor deadline, atomic versioned batch changes and real Admin completion reports. Add the editing detail and two endpoints; preserve PO26 transitions and shared customer selection. Contract committed before mock/client implementation.
 

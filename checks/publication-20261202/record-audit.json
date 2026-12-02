@@ -1,0 +1,33 @@
+{
+  "main": "165d5f1fa26dc49f0b05fb95784d172716530e30",
+  "branches": [
+    {
+      "branch": "vy/admin-home-conversations",
+      "head": "dba7e6911a20d5e22294b2211d6a1e23763df85a",
+      "mergedIntoPublication": true
+    },
+    {
+      "branch": "vy/editing-link-handoff",
+      "head": "3b591a95d7852a8a2dc548fef4d672feaf41c38f",
+      "mergedIntoPublication": true
+    },
+    {
+      "branch": "vy/superadmin-status-daily-hours",
+      "head": "1e8eb04111a2557e6243abd81748a3cb3b1edb5f",
+      "mergedIntoPublication": true
+    }
+  ],
+  "records": {
+    "brief.md": {
+      "checkedSourceLines": 10027,
+      "allRetained": true
+    },
+    "AI-LOG.md": {
+      "checkedSourceLines": 9345,
+      "allRetained": true
+    }
+  },
+  "oldPr33Record": {
+    "allSourceLinesAlreadyOnMain": true
+  }
+}

@@ -1,0 +1,1316 @@
+{
+  "group": "staff",
+  "method": "Isolated actual mock processes started in normal, slow, error and empty. Route tests forward auth to normal to let the data screens mount. The separate auth suite forwards auth to the selected mode. The UI Retry switches to the normal process on the same page.",
+  "idleMs": 3000,
+  "upstreams": [
+    {
+      "mode": "normal",
+      "pid": 22920,
+      "port": "59001"
+    },
+    {
+      "mode": "slow",
+      "pid": 14772,
+      "port": "59002"
+    },
+    {
+      "mode": "error",
+      "pid": 8988,
+      "port": "59006"
+    },
+    {
+      "mode": "empty",
+      "pid": 15260,
+      "port": "59003"
+    }
+  ],
+  "screens": [
+    {
+      "role": "Staff",
+      "account": "tuan",
+      "name": "Staff work schedule",
+      "path": "/staff/viec-cua-toi",
+      "compartment": "whole screen",
+      "target": "/api/staff/jobs",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Chào Tuấn\n\nNgày 22/10/2026: 1 buổi chụp và 4 việc ảnh được giao.\n\n‹\n›\nNgày\nTuần\nT2\n19\nT3\n20\nT4\n21\nT5\n22\nT6\n23\nT7\n24\nCN\n25\nTHỨ NĂM, 22 THÁNG 10, 2026\n\n14:00–16:00\n\nChụp ảnh\nHoàn thành\nChụp ảnh An (GS-1022)\n\nPhòng B\n\nGói Tốt nghiệp Premium\n\nMở công việc →\nVIỆC ẢNH\nẢnh xem trước (GS",
+          "markers": ["GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 4769,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 4960,
+              "elapsedMs": 154
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải việc của bạn…"],
+          "data": "Chào Tuấn\n\nNgày 22/10/2026: 1 buổi chụp và 4 việc ảnh được giao.\n\n‹\n›\nNgày\nTuần\nT2\n19\nT3\n20\nT4\n21\nT5\n22\nT6\n23\nT7\n24\nCN\n25\nTHỨ NĂM, 22 THÁNG 10, 2026\n\n14:00–16:00\n\nChụp ảnh\nHoàn thành\nChụp ảnh An (GS-1022)\n\nPhòng B\n\nGói Tốt nghiệp Premium\n\nMở công việc →\nVIỆC ẢNH\nẢnh xem trước (GS",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 8569,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 8742,
+              "elapsedMs": 2029
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Chào Tuấn\n\nLịch và công việc Admin đã giao cho bạn.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Chào Tuấn\n\nNgày 22/10/2026: 1 buổi chụp và 4 việc ảnh được giao.\n\n‹\n›\nNgày\nTuần\nT2\n19\nT3\n20\nT4\n21\nT5\n22\nT6\n23\nT7\n24\nCN\n25\nTHỨ NĂM, 22 THÁNG 10, 2026\n\n14:00–16:00\n\nChụp ảnh\nHoàn thành\nChụp ảnh An (GS-1022)\n\nPhòng B\n\nGói Tốt nghiệp Premium\n\nMở công việc →\nVIỆC ẢNH\nẢnh xem trước (GS-1020)\nNguyễn Thùy Linh, Hoàn thành\n›\nẢnh xem trước (GS-1022)\nAn, Hoàn thành\n›\nC",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 11211,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "error",
+              "status": 500,
+              "atMs": 11391,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 11955,
+              "elapsedMs": 165
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Chào Tuấn\n\nNgày 2/12/2026: 0 buổi chụp và 0 việc ảnh được giao.\n\nBạn chưa có việc nào được giao. Việc mới từ Admin sẽ hiện tại đây.",
+          "markers": ["Bạn chưa có việc nào được giao."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 12545,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 12720,
+              "elapsedMs": 189
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Staff",
+      "account": "tuan",
+      "name": "Staff photography queue",
+      "path": "/staff/anh",
+      "compartment": "whole screen",
+      "target": "/api/staff/jobs",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Ảnh\n\nMở việc chụp để xem và đăng ảnh xem trước, hoặc mở việc chỉnh ảnh được giao.\n\nGS-1020 · Nguyễn Thùy Linh\nMở ảnh booking →\n\n1. ph-GS-1020-001\n\nMở ảnh 1\n\n2. ph-GS-1020-002\n\nMở ảnh 2\n\n3. ph-GS-1020-003\n\nMở ảnh 3\n\n4. ph-GS-1020-004\n\nMở ảnh 4\n\n5. ph-GS-1020-005\n\nMở ảnh 5\n\n6. ph-G",
+          "markers": ["GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13384,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13558,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13741,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13744,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13936,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13937,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13942,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13945,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13946,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 13947,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 14115,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 14118,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 14119,
+              "elapsedMs": 165
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải việc ảnh…"],
+          "data": "Ảnh\n\nMở việc chụp để xem và đăng ảnh xem trước, hoặc mở việc chỉnh ảnh được giao.\n\nGS-1020 · Nguyễn Thùy Linh\nMở ảnh booking →\n\n1. ph-GS-1020-001\n\nMở ảnh 1\n\n2. ph-GS-1020-002\n\nMở ảnh 2\n\n3. ph-GS-1020-003\n\nMở ảnh 3\n\n4. ph-GS-1020-004\n\nMở ảnh 4\n\n5. ph-GS-1020-005\n\nMở ảnh 5\n\n6. ph-G",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 17745,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 17921,
+              "elapsedMs": 2007
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 19951,
+              "elapsedMs": 2007
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-shoot",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 19952,
+              "elapsedMs": 2008
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 21984,
+              "elapsedMs": 2020
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 21985,
+              "elapsedMs": 2021
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 21991,
+              "elapsedMs": 2016
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 21992,
+              "elapsedMs": 2016
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 21993,
+              "elapsedMs": 2016
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 21994,
+              "elapsedMs": 2016
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-001",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 24020,
+              "elapsedMs": 2012
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-003",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 24021,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-002",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 24024,
+              "elapsedMs": 2010
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Ảnh\n\nMở việc chụp để xem và đăng ảnh xem trước, hoặc mở việc chỉnh ảnh được giao.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Ảnh\n\nMở việc chụp để xem và đăng ảnh xem trước, hoặc mở việc chỉnh ảnh được giao.\n\nGS-1020 · Nguyễn Thùy Linh\nMở ảnh booking →\n\n1. ph-GS-1020-001\n\nMở ảnh 1\n\n2. ph-GS-1020-002\n\nMở ảnh 2\n\n3. ph-GS-1020-003\n\nMở ảnh 3\n\n4. ph-GS-1020-004\n\nMở ảnh 4\n\n5. ph-GS-1020-005\n\nMở ảnh 5\n\n6. ph-GS-1020-006\n\nMở ảnh 6\nXem đủ 12 ảnh →\nGS-1022 · An\nMở ảnh booking →\n\n1. ph-GS-102",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 26513,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "error",
+              "status": 500,
+              "atMs": 26683,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27261,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27436,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27437,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27615,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27619,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27620,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27623,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27624,
+              "elapsedMs": 170
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27626,
+              "elapsedMs": 172
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27781,
+              "elapsedMs": 171
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27820,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1022-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27823,
+              "elapsedMs": 167
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Ảnh\n\nMở việc chụp để xem và đăng ảnh xem trước, hoặc mở việc chỉnh ảnh được giao.\n\nBạn không có việc chụp hoặc chỉnh ảnh được giao.",
+          "markers": ["Bạn không có việc chụp hoặc chỉnh ảnh được giao."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 28443,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 28613,
+              "elapsedMs": 160
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Staff",
+      "account": "tuan",
+      "name": "Staff shoot-job detail",
+      "path": "/staff/cong-viec/job-GS-1020-shoot",
+      "compartment": "whole screen",
+      "target": "/api/staff/jobs/job-GS-1020-shoot",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nChụp ảnh GS-1020\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1020\nLoại việc\nChụp ảnh\nNgày\nThứ Bảy, 17 tháng 10, 2026\nGiờ\n09:00–10:00\nPhòng\nPhòng B\nBooking",
+          "markers": ["Chi tiết công việc", "GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 29297,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 29466,
+              "elapsedMs": 153
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải công việc…"],
+          "data": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nChụp ảnh GS-1020\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1020\nLoại việc\nChụp ảnh\nNgày\nThứ Bảy, 17 tháng 10, 2026\nGiờ\n09:00–10:00\nPhòng\nPhòng B\nBooking",
+          "markers": ["Chi tiết công việc", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 33089,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 33266,
+              "elapsedMs": 2006
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nChụp ảnh GS-1020\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1020\nLoại việc\nChụp ảnh\nNgày\nThứ Bảy, 17 tháng 10, 2026\nGiờ\n09:00–10:00\nPhòng\nPhòng B\nBooking hiện tại\nĐã đặt lịch\nKHÁCH VÀ YÊU CẦU\n\nNguyễn Thùy Linh\n\nChân dung CV\n\nChân dun",
+          "markers": ["Chi tiết công việc", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 35781,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "error",
+              "status": 500,
+              "atMs": 35954,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 36527,
+              "elapsedMs": 158
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nChụp ảnh GS-1020\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1020\nLoại việc\nChụp ảnh\nNgày\nThứ Bảy, 17 tháng 10, 2026\nGiờ\n09:00–10:00\nPhòng\nKhông có phòng được ghi cho việc này\nBooking hiện tại\nĐã đặt lịch\nKHÁCH VÀ YÊU CẦU\n\nNguyễn Thùy Linh\n\nChân dung CV\n\nChân dung CV\n\nDịch vụ thêm: Không có dịch vụ thêm được ghi nhận.\n\nCập nhật trạn",
+          "markers": ["Chi tiết công việc", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 37144,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 37334,
+              "elapsedMs": 162
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Staff",
+      "account": "mai",
+      "name": "Staff makeup-job detail",
+      "path": "/staff/cong-viec/job-GS-1022-makeup",
+      "compartment": "whole screen",
+      "target": "/api/staff/jobs/job-GS-1022-makeup",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nTrang điểm GS-1022\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1022\nLoại việc\nTrang điểm\nNgày\nThứ Năm, 22 tháng 10, 2026\nGiờ\n13:00–14:00\nPhòng\nKhông có ph",
+          "markers": ["Chi tiết công việc", "GS-1022"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 39007,
+              "elapsedMs": 152
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-makeup",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 39179,
+              "elapsedMs": 164
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải công việc…"],
+          "data": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nTrang điểm GS-1022\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1022\nLoại việc\nTrang điểm\nNgày\nThứ Năm, 22 tháng 10, 2026\nGiờ\n13:00–14:00\nPhòng\nKhông có ph",
+          "markers": ["Chi tiết công việc", "GS-1022"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 42867,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-makeup",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 43040,
+              "elapsedMs": 2007
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nTrang điểm GS-1022\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1022\nLoại việc\nTrang điểm\nNgày\nThứ Năm, 22 tháng 10, 2026\nGiờ\n13:00–14:00\nPhòng\nKhông có phòng được ghi cho việc này\nBooking hiện tại\nĐã đặt lịch\nKHÁCH VÀ YÊU CẦU\n\nAn\n\nTốt",
+          "markers": ["Chi tiết công việc", "GS-1022"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 45579,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-makeup",
+              "mode": "error",
+              "status": 500,
+              "atMs": 45761,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-makeup",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 46326,
+              "elapsedMs": 159
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Việc của tôi\nChi tiết công việc\n\nLịch, yêu cầu và thao tác dành cho việc bạn được giao.\n\nTrang điểm GS-1022\nHoàn thành\nChưa bắt đầu\nĐang làm\nHoàn thành\n, hiện tại\nVIỆC CỦA BẠN\nBooking\nGS-1022\nLoại việc\nTrang điểm\nNgày\nThứ Năm, 22 tháng 10, 2026\nGiờ\n13:00–14:00\nPhòng\nKhông có phòng được ghi cho việc này\nBooking hiện tại\nĐã đặt lịch\nKHÁCH VÀ YÊU CẦU\n\nAn\n\nTốt nghiệp cá nhân\n\nGói Tốt nghiệp Premium\n\nDịch vụ thêm: Không có dịch vụ thêm được ghi nhận.\n\nCập nhậ",
+          "markers": ["Chi tiết công việc", "GS-1022"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 46936,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1022-makeup",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 47116,
+              "elapsedMs": 159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Staff",
+      "account": "tuan",
+      "name": "Staff editing-job detail",
+      "path": "/staff/cong-viec/job-GS-1020-edit",
+      "compartment": "whole screen",
+      "target": "/api/staff/jobs/job-GS-1020-edit",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Việc của tôi\nChỉnh ảnh GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nẢNH KHÁCH CHỌN (0/0)\n\nChưa có ảnh trong lựa chọn được lưu.\n\nTÓM TẮT\n\nChưa có dữ liệu ảnh cần chỉnh.\n\nChưa bắt đầu\nKhách đã chọn\n0/10 ảnh\nLưu lựa chọn\nChưa lưu\nHạn hoàn thiện\nChưa đ",
+          "markers": ["Chỉnh ảnh", "GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 48941,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-edit",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 49113,
+              "elapsedMs": 152
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải ảnh cần chỉnh…"],
+          "data": "← Việc của tôi\nChỉnh ảnh GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nẢNH KHÁCH CHỌN (0/0)\n\nChưa có ảnh trong lựa chọn được lưu.\n\nTÓM TẮT\n\nChưa có dữ liệu ảnh cần chỉnh.\n\nChưa bắt đầu\nKhách đã chọn\n0/10 ảnh\nLưu lựa chọn\nChưa lưu\nHạn hoàn thiện\nChưa đ",
+          "markers": ["Chỉnh ảnh", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 52829,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-edit",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 53012,
+              "elapsedMs": 2010
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Việc của tôi\nChỉnh ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Việc của tôi\nChỉnh ảnh GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nẢNH KHÁCH CHỌN (0/0)\n\nChưa có ảnh trong lựa chọn được lưu.\n\nTÓM TẮT\n\nChưa có dữ liệu ảnh cần chỉnh.\n\nChưa bắt đầu\nKhách đã chọn\n0/10 ảnh\nLưu lựa chọn\nChưa lưu\nHạn hoàn thiện\nChưa đặt hạn\nĐặt hạn hoàn thiện\n\nAdmin sẽ gắn link ảnh cuối cho khách trong booking.\n\n",
+          "markers": ["Chỉnh ảnh", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 55572,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-edit",
+              "mode": "error",
+              "status": 500,
+              "atMs": 55754,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-edit",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 56297,
+              "elapsedMs": 159
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Việc của tôi\nChỉnh ảnh GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nẢNH KHÁCH CHỌN (0/0)\n\nChưa có ảnh trong lựa chọn được lưu.\n\nTÓM TẮT\n\nChưa có dữ liệu ảnh cần chỉnh.\n\nChưa bắt đầu\nKhách đã chọn\n0/10 ảnh\nLưu lựa chọn\nChưa lưu\nHạn hoàn thiện\nChưa đặt hạn\nĐặt hạn hoàn thiện\n\nAdmin sẽ gắn link ảnh cuối cho khách trong booking.\n\nLink ảnh đã chỉnh\n\nLink bàn giao nội bộ cho Admin kiểm tra. Chỉ khi Admin gắn link cuối, khách mới t",
+          "markers": ["Chỉnh ảnh", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 56931,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-edit",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 57106,
+              "elapsedMs": 166
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Staff",
+      "account": "tuan",
+      "name": "Staff preview upload and photo list",
+      "path": "/staff/anh-xem-truoc/job-GS-1020-shoot",
+      "compartment": "whole screen",
+      "target": "/api/staff/jobs/job-GS-1020-shoot",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Việc của tôi\nĐăng ảnh xem trước GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nChỉ đăng ảnh xem trước JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh.\n\nKéo ảnh vào đây hoặc chọn từ máy\nẢnh xem trước\n\nChọn nhiều ảnh JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh. Xem lại ản",
+          "markers": ["GS-1020", "ẢNH ĐÃ GỬI"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 57848,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58029,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58214,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-009",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58216,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-007",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58222,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-008",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58226,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58228,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58229,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-011",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58378,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-012",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58383,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58388,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58394,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-010",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58395,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58395,
+              "elapsedMs": 159
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải việc và ảnh xem trước…"],
+          "data": "← Việc của tôi\nĐăng ảnh xem trước GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nChỉ đăng ảnh xem trước JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh.\n\nKéo ảnh vào đây hoặc chọn từ máy\nẢnh xem trước\n\nChọn nhiều ảnh JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh. Xem lại ản",
+          "markers": ["GS-1020", "ẢNH ĐÃ GỬI"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 62101,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 62283,
+              "elapsedMs": 2011
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 64336,
+              "elapsedMs": 2018
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 64337,
+              "elapsedMs": 2021
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 64338,
+              "elapsedMs": 2024
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-008",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 64340,
+              "elapsedMs": 2024
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 64341,
+              "elapsedMs": 2025
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-010",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 64355,
+              "elapsedMs": 2015
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-007",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66393,
+              "elapsedMs": 2025
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66402,
+              "elapsedMs": 2017
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-009",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66414,
+              "elapsedMs": 2006
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-012",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66418,
+              "elapsedMs": 2017
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66420,
+              "elapsedMs": 2016
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-011",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66422,
+              "elapsedMs": 2016
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Việc của tôi\nĐăng ảnh xem trước\n\nẢnh xem trước của booking được giao.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Việc của tôi\nĐăng ảnh xem trước GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nChỉ đăng ảnh xem trước JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh.\n\nKéo ảnh vào đây hoặc chọn từ máy\nẢnh xem trước\n\nChọn nhiều ảnh JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh. Xem lại ảnh bên dưới trước khi gửi.\n\nẢNH ĐÃ GỬI (12)\n\n1. ph-GS-1020-001\n\nMở ảnh 1\n\n2. ph-G",
+          "markers": ["GS-1020", "ẢNH ĐÃ GỬI"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 68900,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "error",
+              "status": 500,
+              "atMs": 69064,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69597,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69791,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-007",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69793,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69795,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-010",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69797,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-011",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69797,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69798,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69971,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69976,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-012",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69980,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-008",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69983,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69988,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-009",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69990,
+              "elapsedMs": 155
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Việc của tôi\nĐăng ảnh xem trước GS-1020\n\nNguyễn Thùy Linh, Chân dung CV, chụp Thứ Bảy, 17 tháng 10, 2026.\n\nChỉ đăng ảnh xem trước JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh.\n\nKéo ảnh vào đây hoặc chọn từ máy\nẢnh xem trước\n\nChọn nhiều ảnh JPEG hoặc PNG, tối đa 2 MiB mỗi ảnh. Xem lại ảnh bên dưới trước khi gửi.\n\nẢNH ĐÃ GỬI (0)\n\nChưa có ảnh xem trước. Chọn ảnh và đăng để bắt đầu.\n\nTÓM TẮT\n\n0 ảnh xem trước\n\n0 ảnh mới chờ gửi\n\nHoàn thànhGửi cho khách chọn\n\nẢnh mới c",
+          "markers": ["GS-1020", "Chưa có ảnh xem trước"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 70633,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/staff/jobs/job-GS-1020-shoot",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 70809,
+              "elapsedMs": 156
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authentication": [],
+  "exceptions": [],
+  "fatal": null
+}

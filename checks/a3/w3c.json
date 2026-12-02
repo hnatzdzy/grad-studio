@@ -1,0 +1,76 @@
+{
+  "validator": "Nu Html Checker, local jar",
+  "version": "26.11.26 (faec138)",
+  "pages": [
+    {
+      "page": "gs-1022-360",
+      "sha256": "a7f8d841ccf97e9ebc2c9906ae9934559a6aa2920ca0037d79ed2fbfa7431bfb",
+      "messages": []
+    },
+    {
+      "page": "gs-1020-360",
+      "sha256": "919a39738c4c11af79f6e981e8eba15bf43b54c90e24775375921c7ec4b787dc",
+      "messages": []
+    },
+    {
+      "page": "gs-1023-360",
+      "sha256": "4b56377ac6dc944c57e845e441f1ae9277bb0c9fcc9d29cb0bf38b165cb70258",
+      "messages": []
+    },
+    {
+      "page": "gs-1022-1280",
+      "sha256": "a7f8d841ccf97e9ebc2c9906ae9934559a6aa2920ca0037d79ed2fbfa7431bfb",
+      "messages": []
+    },
+    {
+      "page": "gs-1020-1280",
+      "sha256": "919a39738c4c11af79f6e981e8eba15bf43b54c90e24775375921c7ec4b787dc",
+      "messages": []
+    },
+    {
+      "page": "gs-1023-1280",
+      "sha256": "4b56377ac6dc944c57e845e441f1ae9277bb0c9fcc9d29cb0bf38b165cb70258",
+      "messages": []
+    },
+    {
+      "page": "field-error",
+      "sha256": "bce8710b0a15917cafd9cbfa1dc26e5f2ddb2e9f41277c155a671b763db73832",
+      "messages": []
+    },
+    {
+      "page": "saved",
+      "sha256": "0f276f5db89c3e41e2414a007663fc3b733cb006df6ee9b4c99470fdbbabc95b",
+      "messages": []
+    },
+    {
+      "page": "refused-409",
+      "sha256": "fec16a112c82c7613eecb2c63df9d8f08a0b01845c19ab51876ce68098439f40",
+      "messages": []
+    },
+    {
+      "page": "loading",
+      "sha256": "467eff61e699eec7b9268f3a643aefa4ef09a8dd3cced077d9ce03be6de77be0",
+      "messages": []
+    },
+    {
+      "page": "error",
+      "sha256": "c08c280d8abcc8778300b9233fa9cda684e6f7883afbef033c59c60bb65f25fe",
+      "messages": []
+    },
+    {
+      "page": "empty",
+      "sha256": "6fb85fb968ae888b1823b6d346e76d4af87d0c4635e0184fd4ba906f500a6f3e",
+      "messages": []
+    },
+    {
+      "page": "not-found",
+      "sha256": "42e7f8f7970a3e3847fe0d1881b935a47d844a42ced2c2f8e8900ec17d2c4c18",
+      "messages": []
+    },
+    {
+      "page": "invalid-code",
+      "sha256": "cd602de5bf9452aa4238a8784b91b7dd0cc2ac1a41a399e08e9f3ae6bf11d098",
+      "messages": []
+    }
+  ]
+}

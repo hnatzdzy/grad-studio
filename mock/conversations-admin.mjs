@@ -51,6 +51,28 @@ export function detail(thread, status = 200) {
   return { status, body: { conversation: { ...summary(thread), messages: thread.messages } } };
 }
 
+// Admin-only: names for the resource keys of a proposal, from the same labels as availability.
+const withResourceDetails = (offer) => ({
+  ...offer,
+  resourceDetails: [...new Set(offer.items.flatMap((item) => item.resources))].map((id) => ({
+    id,
+    name: data.busy.resources[id] ?? null,
+  })),
+});
+
+function adminSummary(thread) {
+  const base = summary(thread);
+  return {
+    ...base,
+    currentProposal: base.currentProposal && withResourceDetails(base.currentProposal),
+  };
+}
+
+function adminDetail(thread, status = 200) {
+  const messages = thread.messages.map((m) => (m.kind === 'proposal' ? withResourceDetails(m) : m));
+  return { status, body: { conversation: { ...adminSummary(thread), messages } } };
+}
+
 export function append(thread, user, message) {
   thread.messages.push({
     messageId: 'msg-' + randomUUID(),
@@ -67,7 +89,7 @@ function reply({ conversation, user, body }) {
   if (conversation.status === 'Hoàn thành') return invalidStatus('Hội thoại đã hoàn thành.');
   append(conversation, user, { kind: 'text', text: body.text.trim() });
   if (conversation.status === 'Chưa trả lời') conversation.status = 'Đang tư vấn';
-  return detail(conversation, 201);
+  return adminDetail(conversation, 201);
 }
 
 function propose({ conversation, user, body }) {
@@ -117,7 +139,7 @@ function propose({ conversation, user, body }) {
     text: `Studio đề xuất ${pkg.name} ngày ${first.date}, bắt đầu lúc ${first.time}.`,
   });
   conversation.status = 'Đang tư vấn';
-  return detail(conversation, 201);
+  return adminDetail(conversation, 201);
 }
 
 export const conversationRoutes = [
@@ -125,12 +147,12 @@ export const conversationRoutes = [
     status: 200,
     body: {
       conversations: data.conversations
-        .map(summary)
+        .map(adminSummary)
         .sort((a, b) => a.conversationId.localeCompare(b.conversationId)),
     },
   })),
   adminRoute('GET', 'conversations/:conversationId', null, ({ conversation }) =>
-    detail(conversation),
+    adminDetail(conversation),
   ),
   adminRoute('POST', 'conversations/:conversationId/messages', ['text'], reply),
   adminRoute(

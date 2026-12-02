@@ -25,12 +25,18 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
   const [choice, setChoice] = useState(null);
   const [draft, setDraft] = useState(null);
   const [feedback, setFeedback] = useState(null);
+  const [handoffDraft, setHandoffDraft] = useState(null);
+  const handoffInput = useRef(null);
   const returnFocus = useRef(null);
   const success = useRef(null);
   const current = (value) => value?.jobId === jobId && value?.user === user && value?.key === key;
   const scoped = (value) => ({ ...value, jobId, user, key });
   const job = current(answer) && answer.source === source ? answer.job : source;
   const editing = job?.editing;
+  const handoff = current(handoffDraft) ? handoffDraft : null;
+  const handoffValue = handoff?.value ?? editing?.handoff?.url ?? '';
+  const handoffError = handoff?.problem || action.error?.fields?.handoffUrl;
+  const handoffSaved = Boolean(editing?.handoff && handoffValue.trim() === editing.handoff.url);
   const rows = editing?.photos ?? [];
   const counts = editing?.counts ?? emptyCounts;
   const filter = current(choice) ? choice.filter : 'all';
@@ -156,12 +162,32 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
     mutate(body, 'Đã lưu hạn hoàn thiện.');
   }
   function report() {
-    if (!editable || !editing.canReport || editing.reportedAt) return;
+    if (!editable || !editing.canReport || handoffSaved) return;
     action.clearError();
     setFeedback(null);
+    const url = handoffValue.trim();
+    if (
+      !url ||
+      url.length > 2048 ||
+      !/^https:\/\//i.test(url) ||
+      !URL.canParse(url) ||
+      !new URL(url).hostname
+    ) {
+      setHandoffDraft(
+        scoped({
+          value: handoffValue,
+          problem: 'Hãy nhập link ảnh đã chỉnh bắt đầu bằng https://, tối đa 2048 ký tự.',
+        }),
+      );
+      handoffInput.current?.focus();
+      return;
+    }
     action.run(
-      (signal) => reportPhotoEditing(jobId, editing.version, signal),
-      ({ job: updated }) => accepted(updated, 'Đã báo Admin chỉnh ảnh xong.'),
+      (signal) => reportPhotoEditing(jobId, editing.version, url, signal),
+      ({ job: updated }) => {
+        setHandoffDraft(null);
+        accepted(updated, 'Đã bàn giao link ảnh đã chỉnh cho Admin. Khách chưa được gửi link này.');
+      },
       reloadEditing,
     );
   }
@@ -473,39 +499,83 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
                   {editing.dueDate ? 'Sửa hạn hoàn thiện' : 'Đặt hạn hoàn thiện'}
                 </button>
                 <p className="staff-small">Admin sẽ gắn link ảnh cuối cho khách trong booking.</p>
-                {editing.reportedAt && (
-                  <p className="staff-notice is-success" role="status">
-                    Đã báo Admin ngày {formatDay(editing.reportedAt)}, lúc{' '}
-                    {new Intl.DateTimeFormat('vi-VN', {
-                      timeZone: 'Asia/Ho_Chi_Minh',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      hour12: false,
-                    }).format(new Date(editing.reportedAt))}
-                    .
-                  </p>
-                )}
-                <button
-                  className="button"
-                  type="button"
-                  disabled={!editable || !editing.canReport || Boolean(editing.reportedAt)}
-                  aria-describedby="staff-edit-lock"
-                  onClick={report}
+                <form
+                  noValidate
+                  aria-busy={busy}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    report();
+                  }}
                 >
-                  {busy
-                    ? 'Đang lưu…'
-                    : editing.reportedAt
-                      ? 'Đã báo Admin'
-                      : 'Báo Admin đã chỉnh xong'}
-                </button>
-                <p id="staff-edit-lock" className="staff-small">
-                  {editing.updateNotice ||
-                    (!editing.canReport
-                      ? editing.reportNotice
-                      : editing.reportedAt
-                        ? 'Có thể cập nhật lại trước khi Admin gắn link cuối.'
-                        : 'Tất cả ảnh đã xong, có thể báo Admin.')}
-                </p>
+                  <div className="field">
+                    <label htmlFor="staff-edit-handoff">Link ảnh đã chỉnh</label>
+                    <input
+                      ref={handoffInput}
+                      id="staff-edit-handoff"
+                      type="url"
+                      inputMode="url"
+                      autoComplete="off"
+                      placeholder="https://"
+                      required
+                      maxLength={2048}
+                      value={handoffValue}
+                      disabled={!editing.canUpdate || !rows.length}
+                      readOnly={busy}
+                      aria-invalid={handoffError ? true : undefined}
+                      aria-describedby={handoffError ? 'staff-handoff-error' : 'staff-handoff-hint'}
+                      onChange={(event) => {
+                        action.clearError();
+                        setHandoffDraft(scoped({ value: event.target.value, problem: null }));
+                      }}
+                    />
+                    {handoffError ? (
+                      <p className="field-error" id="staff-handoff-error">
+                        {handoffError}
+                      </p>
+                    ) : (
+                      <p className="field-hint" id="staff-handoff-hint">
+                        Link bàn giao nội bộ cho Admin kiểm tra. Chỉ khi Admin gắn link cuối, khách
+                        mới thấy.
+                      </p>
+                    )}
+                  </div>
+                  {editing.reportedAt && (
+                    <p className="staff-notice is-success" role="status">
+                      Đã báo Admin ngày {formatDay(editing.reportedAt)}, lúc{' '}
+                      {new Intl.DateTimeFormat('vi-VN', {
+                        timeZone: 'Asia/Ho_Chi_Minh',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false,
+                      }).format(new Date(editing.reportedAt))}
+                      .
+                    </p>
+                  )}
+                  <button
+                    className="button"
+                    type="submit"
+                    disabled={!editable || !editing.canReport || handoffSaved}
+                    aria-describedby="staff-edit-lock"
+                  >
+                    {busy
+                      ? 'Đang lưu…'
+                      : handoffSaved
+                        ? 'Đã bàn giao Admin'
+                        : editing.handoff
+                          ? 'Gửi lại link cho Admin'
+                          : 'Báo Admin và bàn giao link'}
+                  </button>
+                  <p id="staff-edit-lock" className="staff-small">
+                    {editing.updateNotice ||
+                      (!editing.canReport
+                        ? editing.reportNotice
+                        : editing.reportedAt
+                          ? editing.handoff
+                            ? 'Có thể thay link bàn giao trước khi Admin gắn link cuối.'
+                            : 'Đã báo hoàn thành, chưa bàn giao link ảnh. Hãy thêm link ở trên.'
+                          : 'Tất cả ảnh đã xong, có thể báo Admin.')}
+                  </p>
+                </form>
                 {busy && <p role="status">Đang lưu tiến độ…</p>}
               </aside>
             </div>

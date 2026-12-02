@@ -1,0 +1,458 @@
+.a2 {
+  --line: #e2d3bf;
+  --border: 1px solid var(--line);
+  --surface: #fff;
+  --brand: #8e6126;
+  min-width: 0;
+}
+.a2 h1 {
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: var(--space-5);
+}
+.a2 :is(h1, h2, .a2-time) {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+}
+.a2 small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.a2-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.a2-summary button {
+  display: grid;
+  gap: var(--space-2);
+  text-align: left;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--space-4);
+  padding: var(--space-3);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: var(--tap-size);
+}
+.a2-time {
+  display: block;
+  font: 400 var(--text-xl)/1.3 var(--font-heading);
+}
+.a2-filters,
+.a2-empty {
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--space-4);
+  background: var(--surface);
+}
+.a2-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.a2-statuses button {
+  border: var(--border);
+  border-radius: 100vmax;
+  min-height: var(--tap-size);
+  background: var(--surface);
+  padding: var(--space-2) var(--space-4);
+  color: var(--ink);
+  cursor: pointer;
+}
+.a2-statuses button[aria-pressed='true'],
+.a2-summary button[aria-pressed='true'] {
+  background: var(--brand);
+  color: white;
+}
+.a2-filter-fields {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+}
+.a2-filter-fields .field {
+  margin: 0;
+}
+.a2 select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.a2-count {
+  margin-block: var(--space-4);
+}
+.a2-group {
+  margin-bottom: var(--space-4);
+}
+.a2-group > header {
+  padding: var(--space-3) var(--space-4);
+  background: var(--sand);
+  border: var(--border);
+  border-radius: var(--space-4) var(--space-4) 0 0;
+}
+.a2-group h2 {
+  font-size: var(--text-xl);
+  font-weight: 400;
+  text-transform: capitalize;
+  line-height: 1.33;
+  margin: 0;
+}
+.a2-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.a2-row {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.a2-code {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  font-weight: 600;
+  text-underline-offset: var(--space-1);
+}
+.a2-badge {
+  display: inline-block;
+  font-size: 0.875rem;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 100vmax;
+  background: var(--sand);
+  color: var(--brand-dark);
+}
+.a2-badge:is([data-state='Đã thanh toán'], [data-state='Đã đặt lịch']) {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.a2-badge[data-state='Thất bại'] {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.a2-payment + .a2-payment {
+  margin-top: var(--space-3);
+}
+.a2-payment strong {
+  font-weight: 500;
+}
+.a2-attempt {
+  display: block;
+  margin-top: var(--space-1);
+}
+.a2-resources {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .a2-filter-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .a2-filters {
+    padding: var(--space-5);
+  }
+  .a2-summary button {
+    padding: var(--space-4);
+  }
+  .a2-group > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.5fr);
+    padding: var(--space-4) var(--space-5);
+  }
+}
+@media (min-width: 80rem) {
+  .site-main:has(.a2) {
+    max-width: none;
+    padding-inline: var(--space-5);
+  }
+  .a2 {
+    max-width: 77rem;
+    margin-inline: auto;
+  }
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 2fr) minmax(
+        0,
+        1.5fr
+      );
+  }
+  .a2-resources {
+    display: block;
+  }
+}
+
+.a2 .field,
+.a2 .field input {
+  min-width: 0;
+}
+.a2-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.a2-row > div:nth-child(2),
+.a2-row > div:nth-child(4) {
+  grid-column: 1/-1;
+}
+.a2-row > div:last-child {
+  grid-column: 2;
+  grid-row: 1;
+}
+/* Below 48rem the status, payment and date filters open from the "Bộ lọc" button.
+   A closed block is hidden, so it is also out of the Tab order and the accessibility
+   tree. From 48rem it is always shown and the button is not. */
+.a2-filter-options {
+  display: none;
+}
+.a2-filters.is-open .a2-filter-options {
+  display: block;
+}
+@media (min-width: 48rem) {
+  .a2 .a2-filter-toggle {
+    display: none;
+  }
+  .a2-filter-options {
+    display: block;
+  }
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.5fr);
+  }
+  .a2-row > div:nth-child(2),
+  .a2-row > div:nth-child(4),
+  .a2-row > div:last-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (min-width: 80rem) {
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 2fr) minmax(
+        0,
+        1.5fr
+      );
+  }
+}
+
+.a2 {
+  font-family: var(--font-body);
+}
+.a2-empty {
+  text-align: center;
+  padding: var(--space-7) var(--space-5);
+}
+.a2-empty h2 {
+  font: 400 var(--text-xl)/1.33 var(--font-heading);
+}
+.a2-empty p {
+  font-family: var(--font-body);
+  color: var(--muted);
+}
+.a2-summary button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.a2-summary-icon {
+  display: none;
+  flex: none;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand-dark);
+  place-items: center;
+}
+.a2-summary-label {
+  display: block;
+  font-weight: 500;
+  margin-top: var(--space-1);
+}
+.a2-summary small {
+  display: none;
+}
+.a2-search-row {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+}
+.a2-search-field {
+  position: relative;
+}
+.a2-filter-label {
+  margin: var(--space-4) 0 var(--space-2);
+  font-weight: 500;
+}
+.a2-status-count {
+  font: 400 0.875rem/1.5 var(--font-heading);
+  margin-left: var(--space-2);
+  font-variant-numeric: lining-nums;
+}
+.a2-row {
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.a2-row:hover {
+  background: var(--paper);
+}
+.a2-row:focus-visible {
+  outline-offset: calc(-1 * var(--space-1));
+}
+.a2-row .a2-code {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  color: var(--brand-dark);
+}
+.a2-row-shell:last-child .a2-row {
+  border-radius: 0 0 var(--space-4) var(--space-4);
+}
+@media (min-width: 48rem) {
+  .a2-summary-icon {
+    display: grid;
+  }
+  .a2-summary small {
+    display: block;
+  }
+  .a2-search-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  }
+}
+
+.a2 .field input {
+  border-color: var(--line);
+}
+
+.site-main:has(.a2) {
+  padding-block: var(--space-6);
+}
+
+.a2-search-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.a2-search-control > svg {
+  flex: none;
+  color: var(--muted);
+}
+.a2 .a2-search-control input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+.a2-search-control:focus-within {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+.a2 .a2-search-control input:focus-visible {
+  outline: 0;
+}
+
+.a2-group {
+  border: var(--border);
+  border-radius: var(--space-4);
+}
+.a2-group > header {
+  border: 0;
+}
+.a2-row {
+  border: 0;
+  border-top: var(--border);
+  border-radius: 0;
+}
+.a2-row-shell:last-child .a2-row {
+  border-radius: 0 0 var(--space-4) var(--space-4);
+}
+.a2-progress {
+  margin-top: var(--space-1);
+}
+.a2-row > div:nth-child(3) {
+  grid-column: 1/-1;
+}
+.a2-row > div:last-child {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (min-width: 48rem) {
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1.5fr);
+  }
+  .a2-row > div:nth-child(3),
+  .a2-row > div:last-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 80rem) {
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 2fr) minmax(
+        0,
+        1.5fr
+      );
+  }
+}
+
+/* A time range moves to the next line as a whole, never at its dash. */
+.a2-range {
+  white-space: nowrap;
+}
+
+/* A narrow screen with enlarged text (360 px at 200 % browser text leaves about 9rem):
+   one column and smaller insets, so words stay whole and nothing leaves its box. The
+   width is the list's own, measured in the browser's text size, so the normal layouts
+   at 360, 768 and 1280 px are not affected. */
+.a2 {
+  container: a2 / inline-size;
+}
+@container a2 (max-width: 16rem) {
+  .a2-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a2-filters {
+    padding: var(--space-4) var(--space-1);
+  }
+  .a2-empty {
+    padding: var(--space-4) var(--space-2);
+  }
+  .a2-search-control {
+    padding-inline: var(--space-1);
+  }
+  .a2-search-control > svg {
+    display: none;
+  }
+  .a2 .field input[type='date'] {
+    padding-inline: var(--space-1);
+  }
+  .a2-group > header,
+  .a2-row {
+    padding-inline: var(--space-2);
+  }
+  .a2-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a2-row > div:last-child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}

@@ -82,7 +82,13 @@ export default function StudioHeader({
             Grad<i>Studio</i>
           </Link>
           {signedIn && (
-            <span className="studio-chip">{user.role === 'staff' ? 'Nhân viên' : 'Studio'}</span>
+            <span className="studio-chip">
+              {user.role === 'superadmin'
+                ? 'Hệ thống'
+                : user.role === 'staff'
+                  ? 'Nhân viên'
+                  : 'Studio'}
+            </span>
           )}
         </div>
         <nav className="studio-desktop-nav" aria-label="Điều hướng chính">

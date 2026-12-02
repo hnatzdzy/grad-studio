@@ -1,0 +1,59 @@
+{
+  "result": true,
+  "samples": [
+    {
+      "width": 360,
+      "labelledCount": 2,
+      "rows": [
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nMã hội thoại: conv-linh-1024",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch Mã hội thoại: conv-linh-1024",
+          "height": 127
+        },
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nMã hội thoại: conv-linh-pending",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch Mã hội thoại: conv-linh-pending",
+          "height": 127
+        }
+      ],
+      "clientWidth": 345,
+      "scrollWidth": 345
+    },
+    {
+      "width": 768,
+      "labelledCount": 2,
+      "rows": [
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nMã hội thoại: conv-linh-1024",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch Mã hội thoại: conv-linh-1024",
+          "height": 127
+        },
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nMã hội thoại: conv-linh-pending",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch Mã hội thoại: conv-linh-pending",
+          "height": 127
+        }
+      ],
+      "clientWidth": 753,
+      "scrollWidth": 753
+    },
+    {
+      "width": 1280,
+      "labelledCount": 2,
+      "rows": [
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nMã hội thoại: conv-linh-1024",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch Mã hội thoại: conv-linh-1024",
+          "height": 127
+        },
+        {
+          "text": "L\nNguyễn Thùy Linh\nGói Tốt nghiệp Premium\nĐã chốt lịch\nMã hội thoại: conv-linh-pending",
+          "accessibleName": "Nguyễn Thùy Linh Đã chốt lịch Mã hội thoại: conv-linh-pending",
+          "height": 127
+        }
+      ],
+      "clientWidth": 1265,
+      "scrollWidth": 1265
+    }
+  ]
+}

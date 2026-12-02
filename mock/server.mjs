@@ -66,7 +66,9 @@ function userFromRequest(req) {
   const match = /^Bearer (\S+)$/.exec(req.headers.authorization || '');
   if (!match || !match[1].startsWith('token-')) return null;
   const id = match[1].slice('token-'.length);
-  return (data.users?.users || []).find((user) => user.id === id) || null;
+  return (
+    (data.users?.users || []).find((user) => user.id === id && user.status !== 'locked') || null
+  );
 }
 
 // --- Routes ---
@@ -171,7 +173,9 @@ routes.push({
       (u) => u.email === body.email.toLowerCase() && u.password === body.password,
     );
     // The same answer for a wrong password and for an e-mail that does not exist.
-    if (!user) return apiError(401, 'UNAUTHENTICATED', 'Email hoặc mật khẩu không đúng.');
+    if (!user || user.status === 'locked')
+      return apiError(401, 'UNAUTHENTICATED', 'Email hoặc mật khẩu không đúng.');
+    if (user.role === 'admin') user.lastLoginAt = vnParts(Date.now()).iso;
     return { status: 200, body: { token: `token-${user.id}`, user: publicUser(user) } };
   },
 });
@@ -272,12 +276,23 @@ routes.push({
 });
 
 // admin.md: Admin accounts and the system settings. Superadmin only.
-const adminAccount = ({ id, name, email, createdAt }) => ({
+const adminAccount = ({
+  id,
+  name,
+  email,
+  createdAt,
+  status = 'active',
+  jobTitle = 'Quản lý studio',
+  lastLoginAt = null,
+}) => ({
   id,
   name,
   email,
   role: 'admin',
   createdAt,
+  status,
+  jobTitle,
+  lastLoginAt,
 });
 
 routes.push({
@@ -340,25 +355,32 @@ routes.push({
 
 const HOUR_FORM = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 const DAY_PARTS = ['weekday', 'weekend'];
+const WEEK_DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
 function settingsFields(body) {
   const fields = {};
   for (const key of Object.keys(body)) {
-    if (key !== 'openingHours' && key !== 'reminderLeadHours') fields[key] = UNKNOWN_FIELD;
+    if (!['openingHours', 'reminderLeadHours', 'reminderSendWindow'].includes(key))
+      fields[key] = UNKNOWN_FIELD;
   }
   const hours = body.openingHours;
   if (!isObject(hours)) {
     fields.openingHours = 'Nhập giờ mở cửa.';
   } else {
+    const weekly = Object.keys(hours).some((key) => WEEK_DAYS.includes(key));
+    const parts = weekly ? WEEK_DAYS : DAY_PARTS;
     for (const key of Object.keys(hours)) {
-      if (!DAY_PARTS.includes(key)) fields[`openingHours.${key}`] = UNKNOWN_FIELD;
+      if (!parts.includes(key)) fields[`openingHours.${key}`] = UNKNOWN_FIELD;
     }
-    for (const part of DAY_PARTS) {
+    for (const part of parts) {
       const day = isObject(hours[part]) ? hours[part] : {};
       const where = `openingHours.${part}`;
       for (const key of Object.keys(day)) {
-        if (key !== 'open' && key !== 'close') fields[`${where}.${key}`] = UNKNOWN_FIELD;
+        if (!['open', 'close', ...(weekly ? ['closed'] : [])].includes(key))
+          fields[`${where}.${key}`] = UNKNOWN_FIELD;
       }
+      if (weekly && typeof day.closed !== 'boolean')
+        fields[`${where}.closed`] = 'Chọn trạng thái mở cửa hợp lệ.';
       const openOk = typeof day.open === 'string' && HOUR_FORM.test(day.open);
       const closeOk = typeof day.close === 'string' && HOUR_FORM.test(day.close);
       if (!openOk) fields[`${where}.open`] = 'Giờ không đúng định dạng.';
@@ -372,6 +394,21 @@ function settingsFields(body) {
   const lead = body.reminderLeadHours;
   if (!Number.isInteger(lead) || lead < 1 || lead > 168) {
     fields.reminderLeadHours = 'Số giờ nhắc trước phải là số nguyên từ 1 đến 168.';
+  }
+  if (Object.hasOwn(body, 'reminderSendWindow')) {
+    const window = body.reminderSendWindow;
+    if (!isObject(window)) fields.reminderSendWindow = 'Nhập khung giờ gửi nhắc.';
+    else {
+      for (const key of Object.keys(window)) {
+        if (!['start', 'end'].includes(key)) fields[`reminderSendWindow.${key}`] = UNKNOWN_FIELD;
+      }
+      const startOk = typeof window.start === 'string' && HOUR_FORM.test(window.start);
+      const endOk = typeof window.end === 'string' && HOUR_FORM.test(window.end);
+      if (!startOk) fields['reminderSendWindow.start'] = 'Giờ không đúng định dạng.';
+      if (!endOk) fields['reminderSendWindow.end'] = 'Giờ không đúng định dạng.';
+      else if (startOk && window.end <= window.start)
+        fields['reminderSendWindow.end'] = 'Giờ kết thúc phải sau giờ bắt đầu.';
+    }
   }
   return fields;
 }
@@ -391,13 +428,16 @@ routes.push({
     const input = isObject(body) ? body : {};
     const fields = settingsFields(input);
     if (Object.keys(fields).length > 0) return validationFailed(fields);
-    const { weekday, weekend } = input.openingHours;
     data.settings = {
-      openingHours: {
-        weekday: { open: weekday.open, close: weekday.close },
-        weekend: { open: weekend.open, close: weekend.close },
-      },
+      openingHours: structuredClone(input.openingHours),
       reminderLeadHours: input.reminderLeadHours,
+      ...((input.reminderSendWindow ?? data.settings.reminderSendWindow)
+        ? {
+            reminderSendWindow: structuredClone(
+              input.reminderSendWindow ?? data.settings.reminderSendWindow,
+            ),
+          }
+        : {}),
     };
     return { status: 200, body: { settings: data.settings } };
   },

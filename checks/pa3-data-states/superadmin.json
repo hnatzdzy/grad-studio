@@ -1,0 +1,276 @@
+{
+  "group": "superadmin",
+  "method": "Isolated actual mock processes started in normal, slow, error and empty. Route tests forward auth to normal to let the data screens mount. The separate auth suite forwards auth to the selected mode. The UI Retry switches to the normal process on the same page.",
+  "idleMs": 3000,
+  "upstreams": [
+    {
+      "mode": "normal",
+      "pid": 25152,
+      "port": "59004"
+    },
+    {
+      "mode": "error",
+      "pid": 37608,
+      "port": "59007"
+    },
+    {
+      "mode": "empty",
+      "pid": 29708,
+      "port": "59009"
+    },
+    {
+      "mode": "slow",
+      "pid": 13252,
+      "port": "59010"
+    }
+  ],
+  "screens": [
+    {
+      "role": "Superadmin",
+      "account": "superadmin",
+      "name": "Admin account list",
+      "path": "/he-thong/tai-khoan",
+      "compartment": "whole screen",
+      "target": "/api/admin/accounts",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Tài khoản Admin\n\nSuperadmin tạo và quản lý tài khoản quản lý studio; không xử lý booking.\n\n＋\nTạo Admin\nTìm tài khoản\nTất cả\nHoạt động\nĐã khóa\nDanh sách tài khoản Admin\nHỌ TÊN VÀ E-MAIL\tCHỨC DANH\tTRẠNG THÁI\tĐĂNG NHẬP GẦN NHẤT\tNGÀY TẠO\n\nT\n\nThảo\n\nthao@gradstudio.test\n\n\tQuản lý studi",
+          "markers": ["thao@gradstudio.test"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3485,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/accounts",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3683,
+              "elapsedMs": 163
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải tài khoản Admin…"],
+          "data": "Tài khoản Admin\n\nSuperadmin tạo và quản lý tài khoản quản lý studio; không xử lý booking.\n\n＋\nTạo Admin\nTìm tài khoản\nTất cả\nHoạt động\nĐã khóa\nDanh sách tài khoản Admin\nHỌ TÊN VÀ E-MAIL\tCHỨC DANH\tTRẠNG THÁI\tĐĂNG NHẬP GẦN NHẤT\tNGÀY TẠO\n\nT\n\nThảo\n\nthao@gradstudio.test\n\n\tQuản lý studi",
+          "markers": ["thao@gradstudio.test"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 7271,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/accounts",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 7441,
+              "elapsedMs": 2024
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Tài khoản Admin\n\nSuperadmin tạo và quản lý tài khoản quản lý studio; không xử lý booking.\n\n＋\nTạo Admin\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Tài khoản Admin\n\nSuperadmin tạo và quản lý tài khoản quản lý studio; không xử lý booking.\n\n＋\nTạo Admin\nTìm tài khoản\nTất cả\nHoạt động\nĐã khóa\nDanh sách tài khoản Admin\nHỌ TÊN VÀ E-MAIL\tCHỨC DANH\tTRẠNG THÁI\tĐĂNG NHẬP GẦN NHẤT\tNGÀY TẠO\n\nT\n\nThảo\n\nthao@gradstudio.test\n\n\tQuản lý studio\tHoạt động\tChưa đăng nhập\t01/10/2026\n\nK\n\nKhôi\n\nkhoi@gradstudio.test\n\n\tQuản lý s",
+          "markers": ["thao@gradstudio.test"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 9931,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/accounts",
+              "mode": "error",
+              "status": 500,
+              "atMs": 10108,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/accounts",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 10693,
+              "elapsedMs": 159
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Tài khoản Admin\n\nSuperadmin tạo và quản lý tài khoản quản lý studio; không xử lý booking.\n\n＋\nTạo Admin\n\nChưa có tài khoản Admin. Tạo Admin đầu tiên để studio bắt đầu nhận booking.",
+          "markers": ["Chưa có tài khoản Admin."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 11300,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/accounts",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 11479,
+              "elapsedMs": 177
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Superadmin",
+      "account": "superadmin",
+      "name": "Studio settings",
+      "path": "/he-thong/cai-dat",
+      "compartment": "whole screen",
+      "target": "/api/admin/settings",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Cài đặt\n\nCấu hình chung của studio. Thay đổi chỉ áp dụng cho booking và nhắc lịch mới.\n\nGIỜ MỞ CỬA\nThứ Hai\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Ba\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Tư\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Năm\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Sáu\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Bảy\n",
+          "markers": ["Giờ mở cửa", "Nhắc trước mốc sớm nhất của buổi"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 12113,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/settings",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 12283,
+              "elapsedMs": 160
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải cài đặt…"],
+          "data": "Cài đặt\n\nCấu hình chung của studio. Thay đổi chỉ áp dụng cho booking và nhắc lịch mới.\n\nGIỜ MỞ CỬA\nThứ Hai\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Ba\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Tư\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Năm\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Sáu\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Bảy\n",
+          "markers": ["Giờ mở cửa", "Nhắc trước mốc sớm nhất của buổi"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 15939,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/settings",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 16115,
+              "elapsedMs": 2019
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Cài đặt\n\nCấu hình chung của studio. Thay đổi chỉ áp dụng cho booking và nhắc lịch mới.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Cài đặt\n\nCấu hình chung của studio. Thay đổi chỉ áp dụng cho booking và nhắc lịch mới.\n\nGIỜ MỞ CỬA\nThứ Hai\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Ba\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Tư\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Năm\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Sáu\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Bảy\nMở\nGiờ mở cửa\nGiờ đóng cửa\nChủ nhật\nMở\nGiờ mở cửa\nGiờ đóng cửa\n\nAdmin chỉ đề xuấ",
+          "markers": ["Giờ mở cửa", "Nhắc trước mốc sớm nhất của buổi"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 18628,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/settings",
+              "mode": "error",
+              "status": 500,
+              "atMs": 18806,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/settings",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 19345,
+              "elapsedMs": 163
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Cài đặt\n\nCấu hình chung của studio. Thay đổi chỉ áp dụng cho booking và nhắc lịch mới.\n\nGIỜ MỞ CỬA\nThứ Hai\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Ba\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Tư\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Năm\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Sáu\nMở\nGiờ mở cửa\nGiờ đóng cửa\nThứ Bảy\nMở\nGiờ mở cửa\nGiờ đóng cửa\nChủ nhật\nMở\nGiờ mở cửa\nGiờ đóng cửa\n\nAdmin chỉ đề xuất giờ, tạo booking và đổi giờ trong khung này. Booking đã có giữ nguyên.\n\nTHỜI ĐIỂM GỬI NHẮC\nNhắc tr",
+          "markers": ["Giờ mở cửa", "Nhắc trước mốc sớm nhất của buổi"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 19961,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/admin/settings",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 20137,
+              "elapsedMs": 168
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authentication": [],
+  "exceptions": [],
+  "fatal": null
+}

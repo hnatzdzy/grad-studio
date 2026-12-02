@@ -1,0 +1,23 @@
+{
+  "base": "129c355",
+  "results": [
+    {
+      "width": 360,
+      "sameMarkup": true,
+      "samePixels": true,
+      "rows": 4
+    },
+    {
+      "width": 768,
+      "sameMarkup": true,
+      "samePixels": true,
+      "rows": 4
+    },
+    {
+      "width": 1280,
+      "sameMarkup": true,
+      "samePixels": true,
+      "rows": 4
+    }
+  ]
+}

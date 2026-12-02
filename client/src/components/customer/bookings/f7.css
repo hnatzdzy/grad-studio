@@ -201,6 +201,11 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+.f7-booking-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+}
 .f7-money {
   padding: var(--space-3);
   background: var(--sand);

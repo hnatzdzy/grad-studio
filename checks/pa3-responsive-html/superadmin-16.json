@@ -1,0 +1,787 @@
+{
+  "suite": "superadmin",
+  "font": 16,
+  "cases": [
+    {
+      "slug": "admin-accounts",
+      "url": "/he-thong/tai-khoan",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "panel": {
+          "x": 0,
+          "right": 360,
+          "width": 360,
+          "scrollWidth": 360,
+          "clientWidth": 360
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "system-settings",
+      "url": "/he-thong/cai-dat",
+      "width": 360,
+      "font": 16,
+      "layout": {
+        "viewport": 345,
+        "scrollWidth": 345,
+        "panel": {
+          "x": 0,
+          "right": 345,
+          "width": 345,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Cài đặt"
+          },
+          {
+            "level": 2,
+            "text": "GIỜ MỞ CỬA"
+          },
+          {
+            "level": 2,
+            "text": "THỜI ĐIỂM GỬI NHẮC"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 4,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "create-admin-dialog",
+      "url": "/he-thong/tai-khoan",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "panel": {
+          "x": 12,
+          "right": 348,
+          "width": 336,
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          },
+          {
+            "level": 2,
+            "text": "Tạo Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-name",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-email",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-name",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-email",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-password",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Tạo Admin",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-name",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-email",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-password",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "account-filter",
+      "url": "/he-thong/tai-khoan",
+      "width": 360,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "panel": {
+          "x": 16,
+          "right": 332,
+          "width": 316,
+          "scrollWidth": 316,
+          "clientWidth": 316
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": false,
+          "tag": "A",
+          "via": "Grad\nStudio",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-accounts",
+      "url": "/he-thong/tai-khoan",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "panel": {
+          "x": 0,
+          "right": 768,
+          "width": 768,
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 8,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "system-settings",
+      "url": "/he-thong/cai-dat",
+      "width": 768,
+      "font": 16,
+      "layout": {
+        "viewport": 753,
+        "scrollWidth": 753,
+        "panel": {
+          "x": 0,
+          "right": 753,
+          "width": 753,
+          "scrollWidth": 753,
+          "clientWidth": 753
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Cài đặt"
+          },
+          {
+            "level": 2,
+            "text": "GIỜ MỞ CỬA"
+          },
+          {
+            "level": 2,
+            "text": "THỜI ĐIỂM GỬI NHẮC"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 4,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "create-admin-dialog",
+      "url": "/he-thong/tai-khoan",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "panel": {
+          "x": 104,
+          "right": 664,
+          "width": 560,
+          "scrollWidth": 558,
+          "clientWidth": 558
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          },
+          {
+            "level": 2,
+            "text": "Tạo Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-name",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-email",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-name",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-email",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-password",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Tạo Admin",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-name",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-email",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-password",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "account-filter",
+      "url": "/he-thong/tai-khoan",
+      "width": 768,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "panel": {
+          "x": 16,
+          "right": 332,
+          "width": 316,
+          "scrollWidth": 316,
+          "clientWidth": 316
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": false,
+          "tag": "A",
+          "via": "Grad\nStudio",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    },
+    {
+      "slug": "admin-accounts",
+      "url": "/he-thong/tai-khoan",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "panel": {
+          "x": 0,
+          "right": 1280,
+          "width": 1280,
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 9,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "system-settings",
+      "url": "/he-thong/cai-dat",
+      "width": 1280,
+      "font": 16,
+      "layout": {
+        "viewport": 1265,
+        "scrollWidth": 1265,
+        "panel": {
+          "x": 0,
+          "right": 1265,
+          "width": 1265,
+          "scrollWidth": 1265,
+          "clientWidth": 1265
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Cài đặt"
+          },
+          {
+            "level": 2,
+            "text": "GIỜ MỞ CỬA"
+          },
+          {
+            "level": 2,
+            "text": "THỜI ĐIỂM GỬI NHẮC"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 5,
+        "shortTargets": [],
+        "clipped": []
+      }
+    },
+    {
+      "slug": "create-admin-dialog",
+      "url": "/he-thong/tai-khoan",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "panel": {
+          "x": 360,
+          "right": 920,
+          "width": 560,
+          "scrollWidth": 558,
+          "clientWidth": 558
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          },
+          {
+            "level": 2,
+            "text": "Tạo Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "dialog",
+        "first": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-name",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "tab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-email",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "shiftTab": {
+          "contained": true,
+          "tag": "INPUT",
+          "via": "account-name",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "cycle": [
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-email",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-password",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Hủy",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Tạo Admin",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "BUTTON",
+            "via": "Đóng",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-name",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-email",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          },
+          {
+            "contained": true,
+            "tag": "INPUT",
+            "via": "account-password",
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        ],
+        "wrapForward": true,
+        "wrapBackward": true,
+        "closed": true,
+        "returned": true
+      }
+    },
+    {
+      "slug": "account-filter",
+      "url": "/he-thong/tai-khoan",
+      "width": 1280,
+      "font": 16,
+      "trigger": "[data-audit-trigger=true]",
+      "layout": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "panel": {
+          "x": 524,
+          "right": 840,
+          "width": 316,
+          "scrollWidth": 316,
+          "clientWidth": 316
+        },
+        "headings": [
+          {
+            "level": 1,
+            "text": "Tài khoản Admin"
+          }
+        ],
+        "headingJumps": [],
+        "landmarks": {
+          "header": 1,
+          "nav": 2,
+          "main": 1,
+          "footer": 1
+        },
+        "withoutName": [],
+        "tapTargets": 3,
+        "shortTargets": [],
+        "clipped": []
+      },
+      "keyboard": {
+        "kind": "toggle",
+        "active": true,
+        "tab": {
+          "contained": false,
+          "tag": "A",
+          "via": "Grad\nStudio",
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "returned": true
+      }
+    }
+  ],
+  "exceptions": []
+}

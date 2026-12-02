@@ -1,0 +1,2295 @@
+{
+  "group": "customer",
+  "method": "Isolated actual mock processes started in normal, slow, error and empty. Route tests forward auth to normal to let the data screens mount. The separate auth suite forwards auth to the selected mode. The UI Retry switches to the normal process on the same page.",
+  "idleMs": 3000,
+  "upstreams": [
+    {
+      "mode": "normal",
+      "pid": 41812,
+      "port": "58996"
+    },
+    {
+      "mode": "slow",
+      "pid": 16980,
+      "port": "58993"
+    },
+    {
+      "mode": "error",
+      "pid": 13340,
+      "port": "58985"
+    },
+    {
+      "mode": "empty",
+      "pid": 4960,
+      "port": "58998"
+    }
+  ],
+  "screens": [
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Chat inbox",
+      "path": "/chat",
+      "compartment": "whole screen",
+      "target": "/api/conversations",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ ",
+          "markers": ["Gói Tốt nghiệp Premium"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 2874,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 2875,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 3059,
+              "elapsedMs": 171
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải danh sách cuộc trò chuyện"],
+          "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ ",
+          "markers": ["Gói Tốt nghiệp Premium"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 6672,
+              "elapsedMs": 2019
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 6673,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 6851,
+              "elapsedMs": 2015
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nG\nNhắn studio\n\nStudio GradStudio\n\nG\n\nHỏi studio về gói, concept và lịch trống\n\nTin nhắn vào cuộc trò chuyện chưa có booking của bạn. Nếu không có, tin vào cuộc trò chuyện chưa hoàn thành gần nhất; nếu cũng không có, studio mở cuộc trò chuyện mới.\n\nGói này còn lịch cuối tuần không ạ?\nGói có kèm ma",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn\nChân dung CV\nBooking GS-1020 đã được tạo\nĐã chốt lịch\nGS",
+          "markers": ["Gói Tốt nghiệp Premium"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 9317,
+              "elapsedMs": 177
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 9320,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "error",
+              "status": 500,
+              "atMs": 9524,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 10134,
+              "elapsedMs": 166
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nG\nBạn chưa nhắn với studio\n\nHỏi studio về gói, concept và lịch trống, hoặc gửi luôn yêu cầu đặt lịch. Các cuộc trò chuyện của bạn sẽ hiện ở đây.\n\nBắt đầu trò chuyện\nGửi yêu cầu đặt lịch",
+          "markers": ["Bạn chưa nhắn với studio"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 10745,
+              "elapsedMs": 170
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 10745,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 10925,
+              "elapsedMs": 154
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Chat thread",
+      "path": "/chat?conversationId=conv-linh-pending",
+      "compartment": "/api/conversations/conv-linh-pending",
+      "target": "/api/conversations/conv-linh-pending",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn\nCh",
+          "markers": ["Em muốn chụp tốt nghiệp"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 11996,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 11997,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations/conv-linh-pending",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 12171,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 12173,
+              "elapsedMs": 163
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải danh sách cuộc trò chuyện", "Đang tải cuộc trò chuyện"],
+          "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn\nCh",
+          "markers": ["Em muốn chụp tốt nghiệp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 15837,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 15838,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations/conv-linh-pending",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 16015,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 16016,
+              "elapsedMs": 165
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn\nChân dung CV\nBooking GS-1020 đã được tạo\nĐã chốt lịch\nGS-1020\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn\nChân dung CV\nBooking GS-1020 đã được tạo\nĐã chốt lịch\nGS-1020\nG\nGói Tốt nghiệp Pre",
+          "markers": ["Em muốn chụp tốt nghiệp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 18493,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 18494,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations/conv-linh-pending",
+              "mode": "error",
+              "status": 500,
+              "atMs": 18670,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 18675,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations/conv-linh-pending",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 19246,
+              "elapsedMs": 158
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn\nChân dung CV\nBooking GS-1020 đã được tạo\nĐã chốt lịch\nGS-1020\nG\nGói Tốt nghiệp Premium\n\nStudio GradStudio\n\nĐang tư vấn\nTải tin mới\nChi tiết\n\nĐang hỏi về: Gói Tốt nghiệp Premium\n\nCuộc",
+          "markers": ["Cuộc trò chuyện chưa có tin nhắn.", "Đang tư vấn"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 19851,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 19852,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations/conv-linh-pending",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 20041,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/conversations",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 20042,
+              "elapsedMs": 163
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Booking request catalogue form",
+      "path": "/yeu-cau?packageId=pkg-tot-nghiep-premium",
+      "compartment": "whole screen",
+      "target": "/api/catalogue",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "←\nVề trang gói\nGửi yêu cầu đặt lịch\n\nCho studio biết bạn muốn chụp gì và khi nào. Studio kiểm tra lịch rồi trả lời bạn trong chat.\n\nGói chụp\nGói Kỷ yếu lớp\nDịch vụ: Kỷ yếu lớp\nGiá tham khảo: 350.000đ/người\n4 giờ chụp, 60 ảnh chỉnh\nGói Tốt nghiệp Premium\nDịch vụ: Tốt nghiệp\nGiá th",
+          "markers": ["Gói Tốt nghiệp Premium"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 20712,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 20712,
+              "elapsedMs": 165
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải danh sách gói"],
+          "data": "←\nVề trang gói\nGửi yêu cầu đặt lịch\n\nCho studio biết bạn muốn chụp gì và khi nào. Studio kiểm tra lịch rồi trả lời bạn trong chat.\n\nGói chụp\nGói Kỷ yếu lớp\nDịch vụ: Kỷ yếu lớp\nGiá tham khảo: 350.000đ/người\n4 giờ chụp, 60 ảnh chỉnh\nGói Tốt nghiệp Premium\nDịch vụ: Tốt nghiệp\nGiá th",
+          "markers": ["Gói Tốt nghiệp Premium"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 24433,
+              "elapsedMs": 2025
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 24434,
+              "elapsedMs": 166
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "←\nXem các gói\nGửi yêu cầu đặt lịch\n\nCho studio biết bạn muốn chụp gì và khi nào. Studio kiểm tra lịch rồi trả lời bạn trong chat.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "←\nVề trang gói\nGửi yêu cầu đặt lịch\n\nCho studio biết bạn muốn chụp gì và khi nào. Studio kiểm tra lịch rồi trả lời bạn trong chat.\n\nGói chụp\nGói Kỷ yếu lớp\nDịch vụ: Kỷ yếu lớp\nGiá tham khảo: 350.000đ/người\n4 giờ chụp, 60 ảnh chỉnh\nGói Tốt nghiệp Premium\nDịch vụ: Tốt nghiệp\nGiá tham khảo: 1.800.000đ\n2 giờ chụp, 30 ảnh chỉnh\nGói Chân dung CV\nDịch vụ: Chân dung",
+          "markers": ["Gói Tốt nghiệp Premium"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 26928,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 26934,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 27534,
+              "elapsedMs": 170
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "←\nXem các gói\nGửi yêu cầu đặt lịch\n\nCho studio biết bạn muốn chụp gì và khi nào. Studio kiểm tra lịch rồi trả lời bạn trong chat.\n\nGói chụp\n\nGói trong đường dẫn không còn trong danh mục. Bạn chọn gói khác, hoặc chọn Chưa chọn gói để studio tư vấn.\n\nStudio chưa mở gói chụp nào trong danh mục. Bạn vẫn gửi được yêu cầu để studio tư vấn.\n\nChưa chọn gói\nStudio tư vấn gói phù hợp trong chat.\nThời gian bạn muốn chụp\n\nĐây là mong muốn để studio tư vấn, chưa phải l",
+          "markers": ["Studio chưa mở gói chụp nào trong danh mục"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 28145,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 28146,
+              "elapsedMs": 168
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Customer booking list",
+      "path": "/lich-chup",
+      "compartment": "whole screen",
+      "target": "/api/bookings",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nTất cả (1)\nChờ cọc 30% (0)\nĐã đặt lịch (1)\nHoàn thành (0)\nĐã hủy (0)\ntháng 10 năm 2026\nT2\n12\nT3\n13\nT4\n14\nT5\n15\nT6\n16\nT7\n17\nCN\n18\n\nThứ Bảy, 17 tháng 10, 2026\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy,",
+          "markers": ["GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 28884,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 28887,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 29061,
+              "elapsedMs": 166
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải lịch chụp…"],
+          "data": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nTất cả (1)\nChờ cọc 30% (0)\nĐã đặt lịch (1)\nHoàn thành (0)\nĐã hủy (0)\ntháng 10 năm 2026\nT2\n12\nT3\n13\nT4\n14\nT5\n15\nT6\n16\nT7\n17\nCN\n18\n\nThứ Bảy, 17 tháng 10, 2026\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy,",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 32817,
+              "elapsedMs": 2017
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 32818,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 32987,
+              "elapsedMs": 2012
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nTất cả (1)\nChờ cọc 30% (0)\nĐã đặt lịch (1)\nHoàn thành (0)\nĐã hủy (0)\ntháng 10 năm 2026\nT2\n12\nT3\n13\nT4\n14\nT5\n15\nT6\n16\nT7\n17\nCN\n18\n\nThứ Bảy, 17 tháng 10, 2026\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nTuấn",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 35432,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 35434,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings",
+              "mode": "error",
+              "status": 500,
+              "atMs": 35625,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 36177,
+              "elapsedMs": 158
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nTất cả (0)\nChờ cọc 30% (0)\nĐã đặt lịch (0)\nHoàn thành (0)\nĐã hủy (0)\n\nBạn chưa có lịch chụp nào. Chat với studio để chọn gói và chốt lịch.\n\nNhắn studio",
+          "markers": ["Bạn chưa có lịch chụp nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 36790,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 36790,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 36976,
+              "elapsedMs": 159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Customer booking detail",
+      "path": "/lich-chup/GS-1020",
+      "compartment": "whole screen",
+      "target": "/api/bookings/GS-1020",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nChân dung CV\nĐã đặt lịch\nLịch đã thống nhất\n\nChân dung CV\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nTuấn, Phòng B",
+          "markers": ["Chân dung CV", "GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 37609,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 37610,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 37781,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 37950,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 37951,
+              "elapsedMs": 165
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải chi tiết booking…"],
+          "data": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nChân dung CV\nĐã đặt lịch\nLịch đã thống nhất\n\nChân dung CV\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nTuấn, Phòng B",
+          "markers": ["Chân dung CV", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 41690,
+              "elapsedMs": 2018
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 41694,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 41883,
+              "elapsedMs": 2005
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 43899,
+              "elapsedMs": 2004
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 43900,
+              "elapsedMs": 2006
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nChân dung CV\nĐã đặt lịch\nLịch đã thống nhất\n\nChân dung CV\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n10 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn stud",
+          "markers": ["Chân dung CV", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 46528,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 46528,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "error",
+              "status": 500,
+              "atMs": 46726,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 47313,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 47490,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 47492,
+              "elapsedMs": 154
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nChân dung CV\nĐã đặt lịch\nLịch đã thống nhất\n\nChân dung CV\n\nChưa có mốc lịch nào trong dữ liệu trả về.\n\nẢnh chỉnh\n10 ảnh\nDịch vụ thêm đã chốt\nKhông có\nXem lại tư vấn hoặc nhắn studio →\nTiến trình\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1020\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n✓\n\nBuổi chụp\n, đã xong\n\nHoàn thành\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau ",
+          "markers": ["Chân dung CV", "Chưa có lần thanh toán nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 48078,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 48079,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 48259,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 48437,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 48438,
+              "elapsedMs": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Customer reminders",
+      "path": "/thong-bao",
+      "compartment": "whole screen",
+      "target": "/api/reminders",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Thông báo\n\nNhắc lịch trong tài khoản và trạng thái e-mail của bạn.\n\nNhắc lịch của bạn\nNhắc lịch GS-1020\nĐã gửi\n\nTrang điểm 08:30 ngày 17/10/2026\n\nThời điểm gửi: 08:30 ngày 16/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1020 →\nCách studio nhắc lịch\n\nNhắc được tạo khi bo",
+          "markers": ["GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 49071,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 49073,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 49249,
+              "elapsedMs": 156
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải nhắc lịch…"],
+          "data": "Thông báo\n\nNhắc lịch trong tài khoản và trạng thái e-mail của bạn.\n\nNhắc lịch của bạn\nNhắc lịch GS-1020\nĐã gửi\n\nTrang điểm 08:30 ngày 17/10/2026\n\nThời điểm gửi: 08:30 ngày 16/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1020 →\nCách studio nhắc lịch\n\nNhắc được tạo khi bo",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 52949,
+              "elapsedMs": 2016
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 52950,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 53137,
+              "elapsedMs": 2012
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Thông báo\n\nNhắc lịch trong tài khoản và trạng thái e-mail của bạn.\n\nNhắc lịch của bạn\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nCách studio nhắc lịch\n\nNhắc được tạo khi booking đã được xác nhận. Thời gian gửi tính từ mốc sớm nhất thực tế của buổi chụp.\n\nMỗi nhắc ghi thời điểm gửi, kênh và trạng thái e-mail từ studio. Thay đổi cài đặt không sửa thời điểm của nhắc đã tạo.\n\nBạn vẫn xem được nhắc trong tài khoản khi e-mail có trạng thái Gửi lỗi.",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Thông báo\n\nNhắc lịch trong tài khoản và trạng thái e-mail của bạn.\n\nNhắc lịch của bạn\nNhắc lịch GS-1020\nĐã gửi\n\nTrang điểm 08:30 ngày 17/10/2026\n\nThời điểm gửi: 08:30 ngày 16/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1020 →\nCách studio nhắc lịch\n\nNhắc được tạo khi booking đã được xác nhận. Thời gian gửi tính từ mốc sớm nhất thực tế của buổi chụp",
+          "markers": ["GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 55677,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 55684,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "error",
+              "status": 500,
+              "atMs": 55857,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 56390,
+              "elapsedMs": 158
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Thông báo\n\nNhắc lịch trong tài khoản và trạng thái e-mail của bạn.\n\nNhắc lịch của bạn\n\nBạn chưa có nhắc lịch nào.\n\nCách studio nhắc lịch\n\nNhắc được tạo khi booking đã được xác nhận. Thời gian gửi tính từ mốc sớm nhất thực tế của buổi chụp.\n\nMỗi nhắc ghi thời điểm gửi, kênh và trạng thái e-mail từ studio. Thay đổi cài đặt không sửa thời điểm của nhắc đã tạo.\n\nBạn vẫn xem được nhắc trong tài khoản khi e-mail có trạng thái Gửi lỗi.",
+          "markers": ["Bạn chưa có nhắc lịch nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 57020,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 57025,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 57198,
+              "elapsedMs": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Test gateway with a payment ID",
+      "path": "/thanh-toan-thu/pay-9005",
+      "compartment": "whole screen",
+      "target": "/api/payments/pay-9005",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Lịch chụp của tôi\nThanh toán thử\n\nSố tiền và trạng thái khoản thanh toán được lấy từ studio.\n\nĐây là trang thanh toán thử. Không cần nhập thẻ và không có tiền thật được chuyển. Bạn chọn kết quả để gửi tới hệ thống.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung",
+          "markers": ["Thông tin thanh toán", "GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 57912,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 57913,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58100,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58274,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58443,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 58444,
+              "elapsedMs": 164
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải khoản thanh toán…"],
+          "data": "← Lịch chụp của tôi\nThanh toán thử\n\nSố tiền và trạng thái khoản thanh toán được lấy từ studio.\n\nĐây là trang thanh toán thử. Không cần nhập thẻ và không có tiền thật được chuyển. Bạn chọn kết quả để gửi tới hệ thống.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung",
+          "markers": ["Thông tin thanh toán", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 62112,
+              "elapsedMs": 2009
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 62117,
+              "elapsedMs": 155
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 62287,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 64311,
+              "elapsedMs": 2015
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66340,
+              "elapsedMs": 2017
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 66341,
+              "elapsedMs": 2016
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Lịch chụp của tôi\nThanh toán thử\n\nSố tiền và trạng thái khoản thanh toán được lấy từ studio.\n\nĐây là trang thanh toán thử. Không cần nhập thẻ và không có tiền thật được chuyển. Bạn chọn kết quả để gửi tới hệ thống.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Lịch chụp của tôi\nThanh toán thử\n\nSố tiền và trạng thái khoản thanh toán được lấy từ studio.\n\nĐây là trang thanh toán thử. Không cần nhập thẻ và không có tiền thật được chuyển. Bạn chọn kết quả để gửi tới hệ thống.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung CV\nMã khoản thanh toán\npay-9005\nNội dung\nCọc 30%\nSố tiền\n207.000đ\nTrạng thái kh",
+          "markers": ["Thông tin thanh toán", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 68801,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 68802,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "error",
+              "status": 500,
+              "atMs": 68986,
+              "elapsedMs": 153
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69562,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69723,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69885,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 69885,
+              "elapsedMs": 166
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Lịch chụp của tôi\nThanh toán thử\n\nSố tiền và trạng thái khoản thanh toán được lấy từ studio.\n\nĐây là trang thanh toán thử. Không cần nhập thẻ và không có tiền thật được chuyển. Bạn chọn kết quả để gửi tới hệ thống.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung CV\nMã khoản thanh toán\npay-9005\nNội dung\nCọc 30%\nSố tiền\n207.000đ\nTrạng thái khoản tiền\nĐã thanh toán\nHết hạn\n09:15 ngày 15/10/2026\nGhi nhận kết quả\n09:01 ngày 15/10/2026\nChọn kết",
+          "markers": ["Thông tin thanh toán", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 70496,
+              "elapsedMs": 172
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 70498,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 70699,
+              "elapsedMs": 157
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 70862,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 71031,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 71032,
+              "elapsedMs": 158
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Payment result",
+      "path": "/ket-qua-thanh-toan/pay-9005",
+      "compartment": "whole screen",
+      "target": "/api/payments/pay-9005",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Lịch chụp của tôi\nKết quả thanh toán\n\nKết quả dưới đây được đọc lại từ hệ thống, kể cả khi bạn tải lại trang.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung CV\nMã khoản thanh toán\npay-9005\nNội dung\nCọc 30%\nSố tiền\n207.000đ\nTrạng thái khoản tiền\nĐã thanh toán\nHế",
+          "markers": ["Thanh toán thành công", "GS-1020"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 71678,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 71682,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 71856,
+              "elapsedMs": 152
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 72013,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 72189,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 72191,
+              "elapsedMs": 168
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang xác nhận kết quả thanh toán…"],
+          "data": "← Lịch chụp của tôi\nKết quả thanh toán\n\nKết quả dưới đây được đọc lại từ hệ thống, kể cả khi bạn tải lại trang.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung CV\nMã khoản thanh toán\npay-9005\nNội dung\nCọc 30%\nSố tiền\n207.000đ\nTrạng thái khoản tiền\nĐã thanh toán\nHế",
+          "markers": ["Thanh toán thành công", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 75839,
+              "elapsedMs": 2007
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 75840,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 76014,
+              "elapsedMs": 2015
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 78036,
+              "elapsedMs": 2010
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 80057,
+              "elapsedMs": 2009
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 80058,
+              "elapsedMs": 2009
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Lịch chụp của tôi\nKết quả thanh toán\n\nKết quả dưới đây được đọc lại từ hệ thống, kể cả khi bạn tải lại trang.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Lịch chụp của tôi\nKết quả thanh toán\n\nKết quả dưới đây được đọc lại từ hệ thống, kể cả khi bạn tải lại trang.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung CV\nMã khoản thanh toán\npay-9005\nNội dung\nCọc 30%\nSố tiền\n207.000đ\nTrạng thái khoản tiền\nĐã thanh toán\nHết hạn\n09:15 ngày 15/10/2026\nGhi nhận kết quả\n09:01 ngày 15/10/2026\nNhắc lịch sau",
+          "markers": ["Thanh toán thành công", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 82587,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 82587,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "error",
+              "status": 500,
+              "atMs": 82777,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 83322,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 83495,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 83660,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 83661,
+              "elapsedMs": 157
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Lịch chụp của tôi\nKết quả thanh toán\n\nKết quả dưới đây được đọc lại từ hệ thống, kể cả khi bạn tải lại trang.\n\nThông tin thanh toán\nĐã đặt lịch\nBooking\nGS-1020\nGói\nChân dung CV\nMã khoản thanh toán\npay-9005\nNội dung\nCọc 30%\nSố tiền\n207.000đ\nTrạng thái khoản tiền\nĐã thanh toán\nHết hạn\n09:15 ngày 15/10/2026\nGhi nhận kết quả\n09:01 ngày 15/10/2026\nNhắc lịch sau thanh toán\n\nChưa có nhắc lịch cho GS-1020.\n\nThanh toán thành công\n\nKhoản thanh toán: Đã thanh toán.",
+          "markers": ["Thanh toán thành công", "GS-1020"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 84346,
+              "elapsedMs": 175
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 84348,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/payments/pay-9005",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 84540,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 84711,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/reminders",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 84880,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 84881,
+              "elapsedMs": 167
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Photo selection",
+      "path": "/chon-anh/GS-1020",
+      "compartment": "whole screen",
+      "target": "/api/bookings/GS-1020/gallery",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Xem chi tiết booking\nChọn ảnh cần chỉnh\n\nBooking GS-1020, Chân dung CV. Gói có 10 ảnh chỉnh, bạn chọn trong 12 ảnh xem trước.\n\nTất cả\n12\nĐã chọn\n0\nLưới\nTừng ảnh\nChọn ảnh 001. Ảnh xem trước 001 của booking GS-1020\n001\nChọn ảnh 002. Ảnh xem trước 002 của booking GS-1020\n002\nChọn ",
+          "markers": ["GS-1020", "Chọn ảnh cần chỉnh"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85496,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85497,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85674,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-011",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85881,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85890,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-008",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85896,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85898,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85899,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-010",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 85901,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-007",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 86050,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 86073,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-012",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 86080,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 86084,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 86087,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-009",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 86088,
+              "elapsedMs": 161
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải ảnh xem trước…"],
+          "data": "← Xem chi tiết booking\nChọn ảnh cần chỉnh\n\nBooking GS-1020, Chân dung CV. Gói có 10 ảnh chỉnh, bạn chọn trong 12 ảnh xem trước.\n\nTất cả\n12\nĐã chọn\n0\nLưới\nTừng ảnh\nChọn ảnh 001. Ảnh xem trước 001 của booking GS-1020\n001\nChọn ảnh 002. Ảnh xem trước 002 của booking GS-1020\n002\nChọn ",
+          "markers": ["GS-1020", "Chọn ảnh cần chỉnh"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 89728,
+              "elapsedMs": 2008
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 89729,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 89914,
+              "elapsedMs": 2010
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 91960,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 91962,
+              "elapsedMs": 2011
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-009",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 91966,
+              "elapsedMs": 2008
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-007",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 91969,
+              "elapsedMs": 2007
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-012",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 91970,
+              "elapsedMs": 2007
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 91971,
+              "elapsedMs": 2011
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-010",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 93995,
+              "elapsedMs": 2014
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-008",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 93997,
+              "elapsedMs": 2014
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 94007,
+              "elapsedMs": 2018
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-011",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 94012,
+              "elapsedMs": 2016
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 94014,
+              "elapsedMs": 2012
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 94015,
+              "elapsedMs": 2013
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Xem chi tiết booking\nChọn ảnh cần chỉnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Xem chi tiết booking\nChọn ảnh cần chỉnh\n\nBooking GS-1020, Chân dung CV. Gói có 10 ảnh chỉnh, bạn chọn trong 12 ảnh xem trước.\n\nTất cả\n12\nĐã chọn\n0\nLưới\nTừng ảnh\nChọn ảnh 001. Ảnh xem trước 001 của booking GS-1020\n001\nChọn ảnh 002. Ảnh xem trước 002 của booking GS-1020\n002\nChọn ảnh 003. Ảnh xem trước 003 của booking GS-1020\n003\nChọn ảnh 004. Ảnh xem trước 0",
+          "markers": ["GS-1020", "Chọn ảnh cần chỉnh"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 96513,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 96514,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "error",
+              "status": 500,
+              "atMs": 96696,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97254,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-008",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97448,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-012",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97452,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-007",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97453,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-004",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97454,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-002",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97455,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-005",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97463,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-010",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97628,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-006",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97629,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-003",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97635,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-001",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97636,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-011",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97639,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/previews/ph-GS-1020-009",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 97643,
+              "elapsedMs": 165
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Xem chi tiết booking\nChọn ảnh cần chỉnh\n\nBooking GS-1020, Chân dung CV. Gói có 10 ảnh chỉnh, bạn chọn trong 0 ảnh xem trước.\n\nChưa có ảnh xem trước\n\nStudio đăng ảnh xem trước lên booking sau buổi chụp. Khi có ảnh, bạn chọn ảnh cần chỉnh tại đây.\n\nHãy lưu danh sách ảnh chọn trước khi thanh toán 70%.\n\nXem tiến độ nhận ảnh",
+          "markers": ["GS-1020", "Chưa có ảnh xem trước"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 98313,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 98314,
+              "elapsedMs": 162
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 98502,
+              "elapsedMs": 159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Customer",
+      "account": "linh",
+      "name": "Photo receipt",
+      "path": "/nhan-anh/GS-1020",
+      "compartment": "whole screen",
+      "target": "/api/bookings/GS-1020/gallery",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "← Xem chi tiết booking\nNhận ảnh\nĐã đặt lịch\n\nBooking GS-1020, Chân dung CV.\n\n✓\nẢnh xem trước\n, đã xong\n2\nChọn ảnh\n3\nChỉnh ảnh\n4\nLink file cuối\n5\nNhận ảnh\n6\nHoàn thành\nChưa tới bước nhận ảnh\n\nSau buổi chụp, bạn chọn tối đa 10 ảnh cần chỉnh và thanh toán phần còn lại. Studio chỉnh ",
+          "markers": ["GS-1020", "Chưa tới bước nhận ảnh"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 99182,
+              "elapsedMs": 165
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 99187,
+              "elapsedMs": 161
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 99368,
+              "elapsedMs": 162
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải…"],
+          "data": "← Xem chi tiết booking\nNhận ảnh\nĐã đặt lịch\n\nBooking GS-1020, Chân dung CV.\n\n✓\nẢnh xem trước\n, đã xong\n2\nChọn ảnh\n3\nChỉnh ảnh\n4\nLink file cuối\n5\nNhận ảnh\n6\nHoàn thành\nChưa tới bước nhận ảnh\n\nSau buổi chụp, bạn chọn tối đa 10 ảnh cần chỉnh và thanh toán phần còn lại. Studio chỉnh ",
+          "markers": ["GS-1020", "Chưa tới bước nhận ảnh"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 102977,
+              "elapsedMs": 2025
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 102981,
+              "elapsedMs": 168
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 103170,
+              "elapsedMs": 2011
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "← Xem chi tiết booking\nNhận ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "← Xem chi tiết booking\nNhận ảnh\nĐã đặt lịch\n\nBooking GS-1020, Chân dung CV.\n\n✓\nẢnh xem trước\n, đã xong\n2\nChọn ảnh\n3\nChỉnh ảnh\n4\nLink file cuối\n5\nNhận ảnh\n6\nHoàn thành\nChưa tới bước nhận ảnh\n\nSau buổi chụp, bạn chọn tối đa 10 ảnh cần chỉnh và thanh toán phần còn lại. Studio chỉnh xong sẽ gắn link file cuối ở đây.\n\nBạn cần thanh toán 70% trước khi nhận ảnh.\n\nC",
+          "markers": ["GS-1020", "Chưa tới bước nhận ảnh"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 105668,
+              "elapsedMs": 164
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 105669,
+              "elapsedMs": 163
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "error",
+              "status": 500,
+              "atMs": 105854,
+              "elapsedMs": 160
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 106420,
+              "elapsedMs": 162
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "← Xem chi tiết booking\nNhận ảnh\nĐã đặt lịch\n\nBooking GS-1020, Chân dung CV.\n\n1\nẢnh xem trước\n2\nChọn ảnh\n3\nChỉnh ảnh\n4\nLink file cuối\n5\nNhận ảnh\n6\nHoàn thành\nChưa tới bước nhận ảnh\n\nSau buổi chụp, bạn chọn tối đa 10 ảnh cần chỉnh và thanh toán phần còn lại. Studio chỉnh xong sẽ gắn link file cuối ở đây.\n\nBạn cần thanh toán 70% trước khi nhận ảnh.",
+          "markers": ["GS-1020", "Chưa tới bước nhận ảnh"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 107029,
+              "elapsedMs": 156
+            },
+            {
+              "method": "GET",
+              "path": "/api/auth/me",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 107030,
+              "elapsedMs": 152
+            },
+            {
+              "method": "GET",
+              "path": "/api/bookings/GS-1020/gallery",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 107197,
+              "elapsedMs": 168
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authentication": [],
+  "exceptions": [],
+  "fatal": null,
+  "rerun": {
+    "upstreams": [
+      {
+        "mode": "normal",
+        "pid": 20108,
+        "port": "51447"
+      },
+      {
+        "mode": "slow",
+        "pid": 31944,
+        "port": "51451"
+      },
+      {
+        "mode": "error",
+        "pid": 4908,
+        "port": "51448"
+      },
+      {
+        "mode": "empty",
+        "pid": 18144,
+        "port": "51452"
+      }
+    ],
+    "screens": [
+      {
+        "name": "Chat inbox",
+        "path": "/chat",
+        "role": "linh",
+        "compartment": "whole screen",
+        "target": "/api/conversations",
+        "outcomes": [
+          {
+            "mode": "normal",
+            "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ ",
+            "markers": ["Gói Tốt nghiệp Premium"],
+            "duplicates": [],
+            "idleMs": 3000,
+            "idleRequests": [],
+            "ok": true,
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/auth/me",
+                "mode": "normal",
+                "status": 200,
+                "atMs": 2874,
+                "elapsedMs": 160
+              },
+              {
+                "method": "GET",
+                "path": "/api/catalogue",
+                "mode": "normal",
+                "status": 200,
+                "atMs": 2875,
+                "elapsedMs": 161
+              },
+              {
+                "method": "GET",
+                "path": "/api/conversations",
+                "mode": "normal",
+                "status": 200,
+                "atMs": 3059,
+                "elapsedMs": 171
+              }
+            ]
+          },
+          {
+            "mode": "slow",
+            "loading": ["Đang tải danh sách cuộc trò chuyện"],
+            "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ ",
+            "markers": ["Gói Tốt nghiệp Premium"],
+            "ok": true,
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/catalogue",
+                "mode": "slow",
+                "status": 200,
+                "atMs": 6672,
+                "elapsedMs": 2019
+              },
+              {
+                "method": "GET",
+                "path": "/api/auth/me",
+                "mode": "normal",
+                "status": 200,
+                "atMs": 6673,
+                "elapsedMs": 163
+              },
+              {
+                "method": "GET",
+                "path": "/api/conversations",
+                "mode": "slow",
+                "status": 200,
+                "atMs": 6851,
+                "elapsedMs": 2015
+              }
+            ]
+          },
+          {
+            "mode": "error",
+            "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+            "firstFailureText": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nG\nNhắn studio\n\nStudio GradStudio\n\nG\n\nHỏi studio về gói, concept và lịch trống\n\nTin nhắn vào cuộc trò chuyện chưa có booking của bạn. Nếu không có, tin vào cuộc trò chuyện chưa hoàn thành gần nhất; nếu cũng không có, studio mở cuộc trò chuyện mới.\n\nGói này còn lịch cuối tuần không ạ?\nGói có kèm ma",
+            "retries": 1,
+            "sameDocument": true,
+            "recovered": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nTrò chuyện (3)\n+\nMới\n«\n\nTin nhắn mới cho studio\n\nĐang mở\nGói Tốt nghiệp Premium\nBạn đã đồng ý đề xuất\nĐã chốt lịch\nGói Tốt nghiệp Premium\nĐang chờ bạn trả lời đề xuất\nĐề xuất đang chờ bạn trả lời\nĐang tư vấn\nChân dung CV\nBooking GS-1020 đã được tạo\nĐã chốt lịch\nGS",
+            "markers": ["Gói Tốt nghiệp Premium"],
+            "ok": true,
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/catalogue",
+                "mode": "error",
+                "status": 500,
+                "atMs": 9317,
+                "elapsedMs": 177
+              },
+              {
+                "method": "GET",
+                "path": "/api/auth/me",
+                "mode": "normal",
+                "status": 200,
+                "atMs": 9320,
+                "elapsedMs": 169
+              },
+              {
+                "method": "GET",
+                "path": "/api/conversations",
+                "mode": "error",
+                "status": 500,
+                "atMs": 9524,
+                "elapsedMs": 169
+              },
+              {
+                "method": "GET",
+                "path": "/api/conversations",
+                "mode": "normal",
+                "status": 200,
+                "atMs": 10134,
+                "elapsedMs": 166
+              }
+            ]
+          },
+          {
+            "mode": "empty",
+            "data": "Tin nhắn với studio\n\nHỏi về gói chụp, nhận đề xuất lịch và trả lời ngay trong cuộc trò chuyện.\n\nG\nBạn chưa nhắn với studio\n\nHỏi studio về gói, concept và lịch trống, hoặc gửi luôn yêu cầu đặt lịch. Các cuộc trò chuyện của bạn sẽ hiện ở đây.\n\nBắt đầu trò chuyện\nGửi yêu cầu đặt lịch",
+            "markers": ["Bạn chưa nhắn với studio"],
+            "ok": true,
+            "requests": [
+              {
+                "method": "GET",
+                "path": "/api/catalogue",
+                "mode": "empty",
+                "status": 200,
+                "atMs": 10745,
+                "elapsedMs": 170
+              },
+              {
+                "method": "GET",
+                "path": "/api/auth/me",
+                "mode": "normal",
+                "status": 200,
+                "atMs": 10745,
+                "elapsedMs": 161
+              },
+              {
+                "method": "GET",
+                "path": "/api/conversations",
+                "mode": "empty",
+                "status": 200,
+                "atMs": 10925,
+                "elapsedMs": 154
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

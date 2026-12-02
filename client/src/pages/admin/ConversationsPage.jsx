@@ -2,9 +2,10 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useApi } from '../../api/useApi.js';
-import { getConversation, listConversations, reply } from '../../api/studio.js';
+import { getConversation, getResources, listConversations, reply } from '../../api/studio.js';
 import BookingPanel from './BookingPanel.jsx';
 import Planner, { Milestones } from './Planner.jsx';
+import { lookupFrom, makeName } from './resourceNames.js';
 import './conversations.css';
 
 const initial = (name) => name.trim().split(/\s+/).at(-1)?.[0];
@@ -22,6 +23,14 @@ const decisions = {
   declined: 'Khách đã từ chối',
 };
 
+function inboxSubtitle(thread) {
+  return thread.bookingCode ?? thread.currentProposal?.package ?? '';
+}
+
+function inboxRowKey(thread) {
+  return JSON.stringify([thread.customerName, inboxSubtitle(thread), thread.status]);
+}
+
 function Inbox({ threads, selected, onSelect, open, onToggle }) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('');
@@ -30,6 +39,12 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
       (!filter || t.status === filter) &&
       t.customerName.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi').trim()),
   );
+  // Add the unique code only when the visible labels would otherwise match.
+  const rowCounts = new Map();
+  for (const thread of shown) {
+    const key = inboxRowKey(thread);
+    rowCounts.set(key, (rowCounts.get(key) ?? 0) + 1);
+  }
   return (
     <aside className={'a1-inbox' + (open ? ' is-open' : '')}>
       <button
@@ -70,29 +85,33 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
           ))}
         </div>
         <ul className="a1-thread-list">
-          {shown.map((t) => (
-            <li key={t.conversationId}>
-              <button
-                type="button"
-                aria-label={
-                  t.customerName + ' ' + t.status + (t.bookingCode ? ' ' + t.bookingCode : '')
-                }
-                aria-current={selected === t.conversationId ? 'true' : undefined}
-                onClick={() => onSelect(t.conversationId)}
-              >
-                <span className="a1-avatar" aria-hidden="true">
-                  {initial(t.customerName)}
-                </span>
-                <span className="a1-row-copy">
-                  <strong>{t.customerName}</strong>
-                  <small>{t.bookingCode ?? t.currentProposal?.package}</small>
-                  <span className="a1-badge" data-state={t.status}>
-                    {t.status}
+          {shown.map((t) => {
+            const code =
+              rowCounts.get(inboxRowKey(t)) > 1 ? 'Mã hội thoại: ' + t.conversationId : '';
+            const label = [t.customerName, t.status, t.bookingCode, code].filter(Boolean).join(' ');
+            return (
+              <li key={t.conversationId}>
+                <button
+                  type="button"
+                  aria-label={label}
+                  aria-current={selected === t.conversationId ? 'true' : undefined}
+                  onClick={() => onSelect(t.conversationId)}
+                >
+                  <span className="a1-avatar" aria-hidden="true">
+                    {initial(t.customerName)}
                   </span>
-                </span>
-              </button>
-            </li>
-          ))}
+                  <span className="a1-row-copy">
+                    <strong>{t.customerName}</strong>
+                    <small>{inboxSubtitle(t)}</small>
+                    <span className="a1-badge" data-state={t.status}>
+                      {t.status}
+                    </span>
+                    {code && <small className="a1-thread-code">{code}</small>}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
         {!shown.length && <p>Không tìm thấy hội thoại phù hợp.</p>}
       </div>
@@ -100,7 +119,7 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
   );
 }
 
-function Chat({ thread, onRefresh, run, pending, apply }) {
+function Chat({ thread, onRefresh, run, pending, apply, lookup }) {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const historyRef = useRef(null);
@@ -188,7 +207,7 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
                     )}
                   </div>
                   {m.items.length > 0 && <strong>{prettyDate(m.items[0].start)}</strong>}
-                  <Milestones items={m.items} />
+                  <Milestones items={m.items} name={makeName(m.resourceDetails, lookup)} />
                 </div>
               ) : (
                 <div className="a1-bubble">{m.text}</div>
@@ -236,11 +255,12 @@ function Chat({ thread, onRefresh, run, pending, apply }) {
   );
 }
 
-function Workspace({ loaded, templates, onChange }) {
+function Workspace({ loaded, templates, resources, onChange }) {
   const [thread, setThread] = useState(loaded);
   const [view, setView] = useState('chat');
   const [pending, setPending] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const busy = useRef(false);
   function apply(next) {
     setThread(next);
@@ -260,7 +280,14 @@ function Workspace({ loaded, templates, onChange }) {
       setPending('');
     }
   }
-  const actions = { thread, pending, run, apply };
+  const lookup = lookupFrom(resources);
+  // With the chat and the schedule on two tabs, a sent offer shows where it went.
+  function sent() {
+    if (!window.matchMedia('(max-width: 47.99rem)').matches) return;
+    setView('chat');
+    setNotice('Đã gửi đề xuất vào chat.');
+  }
+  const actions = { thread, pending, run, apply, lookup, resources, onSent: sent };
   function refresh() {
     run('refresh', async () => apply((await getConversation(thread.conversationId)).conversation));
   }
@@ -273,7 +300,10 @@ function Workspace({ loaded, templates, onChange }) {
               type="button"
               aria-pressed={view === value}
               key={value}
-              onClick={() => setView(value)}
+              onClick={() => {
+                setView(value);
+                setNotice('');
+              }}
             >
               {label}
             </button>
@@ -285,6 +315,9 @@ function Workspace({ loaded, templates, onChange }) {
           {error}
         </p>
       )}
+      <p role="status" className="a1-notice">
+        {notice}
+      </p>
       <div className="a1-center">
         <Chat {...actions} onRefresh={refresh} />
         <BookingPanel {...actions} />
@@ -313,6 +346,8 @@ function Desk({ data }) {
   const [params, setParams] = useSearchParams();
   const [changes, setChanges] = useState({});
   const [open, setOpen] = useState(false);
+  // Read once for each load of the screen: it names resources and lists the staff to assign.
+  const resources = useApi(getResources);
   const threads = data.conversations.map((t) => changes[t.conversationId] ?? t);
   const [defaultId] = useState(
     () =>
@@ -339,6 +374,7 @@ function Desk({ data }) {
         key={selected}
         id={selected}
         templates={templates}
+        resources={resources}
         onChange={(next) => setChanges((prev) => ({ ...prev, [next.conversationId]: next }))}
       />
     </div>

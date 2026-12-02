@@ -1,0 +1,804 @@
+{
+  "group": "empty-lists",
+  "method": "Isolated actual mock processes started in normal, slow, error and empty. Route tests forward auth to normal to let the data screens mount. The separate auth suite forwards auth to the selected mode. The UI Retry switches to the normal process on the same page.",
+  "idleMs": 3000,
+  "upstreams": [
+    {
+      "mode": "normal",
+      "pid": 42456,
+      "port": "60559"
+    },
+    {
+      "mode": "slow",
+      "pid": 18924,
+      "port": "60560"
+    },
+    {
+      "mode": "error",
+      "pid": 42424,
+      "port": "60561"
+    },
+    {
+      "mode": "empty",
+      "pid": 37568,
+      "port": "60562"
+    }
+  ],
+  "screens": [
+    {
+      "name": "Home service list",
+      "path": "/",
+      "account": "guest",
+      "selector": ".f1-service",
+      "normal": 3,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 1539,
+          "elapsedMs": 169
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 2182,
+          "elapsedMs": 165
+        }
+      ]
+    },
+    {
+      "name": "Packages list",
+      "path": "/goi",
+      "account": "guest",
+      "selector": ".f1-package",
+      "normal": 3,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 2793,
+          "elapsedMs": 169
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 3434,
+          "elapsedMs": 158
+        }
+      ]
+    },
+    {
+      "name": "Chat inbox",
+      "path": "/chat",
+      "account": "linh",
+      "selector": ".cu-row-link",
+      "normal": 3,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 5208,
+          "elapsedMs": 164
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 5209,
+          "elapsedMs": 166
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 5406,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 6078,
+          "elapsedMs": 169
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 6079,
+          "elapsedMs": 166
+        },
+        {
+          "method": "GET",
+          "path": "/api/conversations",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 6260,
+          "elapsedMs": 156
+        }
+      ]
+    },
+    {
+      "name": "Customer booking list",
+      "path": "/lich-chup",
+      "account": "linh",
+      "selector": "a[href=\"/lich-chup/GS-1020\"]",
+      "normal": 1,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 6943,
+          "elapsedMs": 165
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 6946,
+          "elapsedMs": 163
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 7121,
+          "elapsedMs": 168
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 7768,
+          "elapsedMs": 161
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 7770,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 7944,
+          "elapsedMs": 163
+        }
+      ]
+    },
+    {
+      "name": "Customer reminders",
+      "path": "/thong-bao",
+      "account": "linh",
+      "selector": "a[href=\"/lich-chup/GS-1020\"]",
+      "normal": 1,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 8587,
+          "elapsedMs": 173
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 8589,
+          "elapsedMs": 172
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 8773,
+          "elapsedMs": 151
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 9457,
+          "elapsedMs": 169
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 9458,
+          "elapsedMs": 167
+        },
+        {
+          "method": "GET",
+          "path": "/api/reminders",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 9636,
+          "elapsedMs": 155
+        }
+      ]
+    },
+    {
+      "name": "Photo selection",
+      "path": "/chon-anh/GS-1020",
+      "account": "linh",
+      "selector": "input[type=checkbox]",
+      "normal": 12,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10238,
+          "elapsedMs": 156
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10239,
+          "elapsedMs": 156
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10407,
+          "elapsedMs": 168
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-007",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10605,
+          "elapsedMs": 167
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-009",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10606,
+          "elapsedMs": 167
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-012",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10614,
+          "elapsedMs": 159
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10614,
+          "elapsedMs": 160
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-011",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10616,
+          "elapsedMs": 159
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10616,
+          "elapsedMs": 160
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-010",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10785,
+          "elapsedMs": 155
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-008",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10786,
+          "elapsedMs": 155
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10786,
+          "elapsedMs": 155
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10788,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10788,
+          "elapsedMs": 155
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 10789,
+          "elapsedMs": 155
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 11516,
+          "elapsedMs": 162
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 11519,
+          "elapsedMs": 157
+        },
+        {
+          "method": "GET",
+          "path": "/api/bookings/GS-1020/gallery",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 11692,
+          "elapsedMs": 164
+        }
+      ]
+    },
+    {
+      "name": "Admin inbox",
+      "path": "/admin/hoi-thoai",
+      "account": "thao",
+      "selector": ".a1-thread-list > li",
+      "normal": 9,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 13820,
+          "elapsedMs": 158
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 13998,
+          "elapsedMs": 163
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations/conv-linh-pending",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 14181,
+          "elapsedMs": 163
+        },
+        {
+          "method": "GET",
+          "path": "/api/availability/resources",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 14182,
+          "elapsedMs": 163
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalogue",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 14374,
+          "elapsedMs": 156
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 14947,
+          "elapsedMs": 164
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/conversations",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 15122,
+          "elapsedMs": 166
+        }
+      ]
+    },
+    {
+      "name": "Admin booking list",
+      "path": "/admin/booking",
+      "account": "thao",
+      "selector": ".a2-row",
+      "normal": 4,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 15759,
+          "elapsedMs": 153
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 15925,
+          "elapsedMs": 158
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 16597,
+          "elapsedMs": 166
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 16774,
+          "elapsedMs": 156
+        }
+      ]
+    },
+    {
+      "name": "Admin notification popover",
+      "path": "/admin/booking",
+      "account": "thao",
+      "selector": ".studio-notice",
+      "normal": 14,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 17394,
+          "elapsedMs": 153
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 17577,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/notifications",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 18166,
+          "elapsedMs": 169
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 18847,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/bookings",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 19024,
+          "elapsedMs": 157
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/notifications",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 19620,
+          "elapsedMs": 162
+        }
+      ]
+    },
+    {
+      "name": "Staff work schedule",
+      "path": "/staff/viec-cua-toi",
+      "account": "tuan",
+      "selector": "a[href^=\"/staff/cong-viec/\"]",
+      "normal": 3,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 21393,
+          "elapsedMs": 157
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 21573,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 22130,
+          "elapsedMs": 153
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 22299,
+          "elapsedMs": 168
+        }
+      ]
+    },
+    {
+      "name": "Staff photography queue",
+      "path": "/staff/anh",
+      "account": "tuan",
+      "selector": ".staff-upload-gallery",
+      "normal": 2,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 22974,
+          "elapsedMs": 158
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23164,
+          "elapsedMs": 170
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1020-shoot",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23346,
+          "elapsedMs": 155
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs/job-GS-1022-shoot",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23347,
+          "elapsedMs": 155
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-004",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23528,
+          "elapsedMs": 167
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-002",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23533,
+          "elapsedMs": 163
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-001",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23536,
+          "elapsedMs": 161
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-006",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23541,
+          "elapsedMs": 157
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-003",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23548,
+          "elapsedMs": 168
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1020-005",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23552,
+          "elapsedMs": 165
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-002",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23709,
+          "elapsedMs": 168
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-001",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23718,
+          "elapsedMs": 160
+        },
+        {
+          "method": "GET",
+          "path": "/api/previews/ph-GS-1022-003",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 23726,
+          "elapsedMs": 167
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 24383,
+          "elapsedMs": 153
+        },
+        {
+          "method": "GET",
+          "path": "/api/staff/jobs",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 24551,
+          "elapsedMs": 152
+        }
+      ]
+    },
+    {
+      "name": "Admin account list",
+      "path": "/he-thong/tai-khoan",
+      "account": "superadmin",
+      "selector": "tbody tr, .account-card",
+      "normal": 2,
+      "empty": 0,
+      "ok": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 26293,
+          "elapsedMs": 160
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 26465,
+          "elapsedMs": 154
+        },
+        {
+          "method": "GET",
+          "path": "/api/auth/me",
+          "mode": "normal",
+          "status": 200,
+          "atMs": 27052,
+          "elapsedMs": 168
+        },
+        {
+          "method": "GET",
+          "path": "/api/admin/accounts",
+          "mode": "empty",
+          "status": 200,
+          "atMs": 27243,
+          "elapsedMs": 161
+        }
+      ]
+    }
+  ],
+  "authentication": [],
+  "exceptions": [],
+  "fatal": null
+}

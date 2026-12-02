@@ -1,0 +1,123 @@
+{
+  "api": [
+    {
+      "code": "GS-1024",
+      "status": "Đã đặt lịch",
+      "day": "2026-10-24",
+      "shootStatus": "Chưa bắt đầu",
+      "payments": [
+        ["deposit", "Thất bại", "2026-12-01T00:22:56+07:00"],
+        ["deposit", "Đã thanh toán", "2026-12-01T00:22:56+07:00"]
+      ]
+    },
+    {
+      "code": "GS-1023",
+      "status": "Chờ cọc 30%",
+      "day": "2026-10-23",
+      "shootStatus": null,
+      "payments": [["deposit", "Đã thanh toán", "2026-10-23T08:00:00+07:00"]]
+    },
+    {
+      "code": "GS-1022",
+      "status": "Đã đặt lịch",
+      "day": "2026-10-22",
+      "shootStatus": "Hoàn thành",
+      "payments": [
+        ["deposit", "Đã thanh toán", "2026-10-22T08:00:00+07:00"],
+        ["remaining", "Đã thanh toán", "2026-10-22T18:00:00+07:00"]
+      ]
+    },
+    {
+      "code": "GS-1021",
+      "status": "Chờ cọc 30%",
+      "day": "2026-10-21",
+      "shootStatus": null,
+      "payments": [["deposit", "Chờ thanh toán", "2026-12-01T00:22:54+07:00"]]
+    },
+    {
+      "code": "GS-1020",
+      "status": "Đã đặt lịch",
+      "day": "2026-10-17",
+      "shootStatus": "Hoàn thành",
+      "payments": [["deposit", "Đã thanh toán", "2026-10-15T09:00:00+07:00"]]
+    }
+  ],
+  "tile": {
+    "text": ["3", "Đã chụp, đang xử lý ảnh"],
+    "rowsAfterClick": ["GS-1024", "GS-1022", "GS-1020"]
+  },
+  "failedFilterRow": [
+    "14:00",
+    "GS-1024",
+    "Nguyễn Thùy Linh",
+    "Tốt nghiệp cá nhân",
+    "Gói Tốt nghiệp Premium",
+    "Trang điểm 13:00–14:00",
+    "Chụp ảnh 14:00–16:00",
+    "Trang điểm: Mai",
+    "Chụp ảnh: Tuấn",
+    "Phòng B",
+    "Cọc 540.000 ₫",
+    "Thất bại",
+    "Đã thanh toán",
+    "Còn lại 1.260.000 ₫",
+    "Chưa có giao dịch",
+    "Đã đặt lịch",
+    "Chưa chụp"
+  ],
+  "keyboard": {
+    "enterPill": ["GS-1023", "GS-1021"],
+    "pressed": "true",
+    "clearBySpace": 5,
+    "paymentFailed": {
+      "shown": "Thất bại",
+      "rows": ["GS-1024"]
+    },
+    "escapeKeeps": "Thất bại",
+    "focusBack": "a2-payment",
+    "sortByCode": {
+      "shown": "Mã booking",
+      "rows": ["GS-1024", "GS-1023", "GS-1022", "GS-1021", "GS-1020"]
+    }
+  },
+  "sortByCodeRowText": [
+    "14:00",
+    "GS-1024",
+    "Nguyễn Thùy Linh",
+    "Tốt nghiệp cá nhân",
+    "Gói Tốt nghiệp Premium",
+    "Trang điểm 13:00–14:00",
+    "Chụp ảnh 14:00–16:00",
+    "Trang điểm: Mai",
+    "Chụp ảnh: Tuấn",
+    "Phòng B",
+    "Cọc 540.000 ₫",
+    "Thất bại",
+    "Đã thanh toán",
+    "Còn lại 1.260.000 ₫",
+    "Chưa có giao dịch",
+    "Đã đặt lịch",
+    "Chưa chụp"
+  ],
+  "sortByCodeHeading": ["Mã Booking, Mới Nhất Trước"],
+  "search linh": ["GS-1024", "GS-1020"],
+  "search code": ["GS-1022"],
+  "gs1023": [
+    "14:00",
+    "GS-1023",
+    "An",
+    "Tốt nghiệp cá nhân",
+    "Gói Tốt nghiệp Premium",
+    "Trang điểm 13:00–14:00",
+    "Chụp ảnh 14:00–16:00",
+    "Trang điểm: Mai",
+    "Chụp ảnh: Tuấn",
+    "Phòng B",
+    "Cọc 540.000 ₫",
+    "Đã thanh toán",
+    "Còn lại 1.260.000 ₫",
+    "Chưa có giao dịch",
+    "Chờ cọc 30%",
+    "Chưa chụp"
+  ]
+}

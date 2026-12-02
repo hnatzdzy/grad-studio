@@ -1,0 +1,441 @@
+{
+  "group": "customer",
+  "baseFont": 16,
+  "method": "Chrome on local production build with isolated mock. Selected API writes receive a delayed contract-shaped rejection through a loopback proxy. Unselected writes forwarded to the mock. Records omit request bodies and credentials.",
+  "cases": [
+    {
+      "name": "Customer chat thread",
+      "checks": [
+        {
+          "name": "Visible label names the field",
+          "ok": true,
+          "details": {
+            "text": "Tin nhắn cho studio",
+            "width": 815,
+            "height": 24,
+            "visible": true
+          }
+        },
+        {
+          "name": "Chrome exposes the text box label",
+          "ok": true
+        },
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": "#cu-thread-text"
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        },
+        {
+          "name": "Retry succeeds and clears the sent draft",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/conversations/messages",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 907
+        },
+        {
+          "method": "POST",
+          "path": "/api/conversations/messages",
+          "status": 201,
+          "source": "mock",
+          "elapsedMs": 160
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Customer booking request",
+      "checks": [
+        {
+          "name": "Browser rejects invalid input without sending",
+          "ok": true,
+          "details": {
+            "sent": 0
+          }
+        },
+        {
+          "name": "Invalid-input feedback is linked to its field",
+          "ok": true
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": "#yc-date"
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/conversations/messages",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 904
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Customer photo selection",
+      "checks": [
+        {
+          "name": "No empty selection is submitted",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "API message is linked to the right field",
+          "ok": true,
+          "details": "input[data-photo-id]"
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "PUT",
+          "path": "/api/bookings/GS-1020/selection",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 909
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "source": "mock",
+      "atMs": 2136,
+      "status": 200,
+      "elapsedMs": 165
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "source": "mock",
+      "atMs": 2340,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 2340,
+      "status": 200,
+      "elapsedMs": 167
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 2435,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 2513,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/conv-linh-pending",
+      "source": "mock",
+      "atMs": 2612,
+      "status": 200,
+      "elapsedMs": 164
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "source": "mock",
+      "atMs": 2613,
+      "status": 200,
+      "elapsedMs": 164
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/messages",
+      "source": "injected",
+      "atMs": 3591,
+      "status": 400,
+      "elapsedMs": 907
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/messages",
+      "source": "mock",
+      "atMs": 4524,
+      "status": 201,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 4838,
+      "status": 200,
+      "elapsedMs": 196
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 4840,
+      "status": 200,
+      "elapsedMs": 194
+    },
+    {
+      "method": "POST",
+      "path": "/api/conversations/messages",
+      "source": "injected",
+      "atMs": 5800,
+      "status": 400,
+      "elapsedMs": 904
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalogue",
+      "source": "mock",
+      "atMs": 6814,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 6817,
+      "status": 200,
+      "elapsedMs": 156
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1020/gallery",
+      "source": "mock",
+      "atMs": 6991,
+      "status": 200,
+      "elapsedMs": 168
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-005",
+      "source": "mock",
+      "atMs": 7202,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-004",
+      "source": "mock",
+      "atMs": 7204,
+      "status": 200,
+      "elapsedMs": 157
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-002",
+      "source": "mock",
+      "atMs": 7208,
+      "status": 200,
+      "elapsedMs": 154
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-008",
+      "source": "mock",
+      "atMs": 7213,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-007",
+      "source": "mock",
+      "atMs": 7214,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-006",
+      "source": "mock",
+      "atMs": 7215,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-011",
+      "source": "mock",
+      "atMs": 7367,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-010",
+      "source": "mock",
+      "atMs": 7370,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-003",
+      "source": "mock",
+      "atMs": 7374,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-009",
+      "source": "mock",
+      "atMs": 7381,
+      "status": 200,
+      "elapsedMs": 165
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-001",
+      "source": "mock",
+      "atMs": 7384,
+      "status": 200,
+      "elapsedMs": 162
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-012",
+      "source": "mock",
+      "atMs": 7385,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "PUT",
+      "path": "/api/bookings/GS-1020/selection",
+      "source": "injected",
+      "atMs": 7537,
+      "status": 400,
+      "elapsedMs": 909
+    }
+  ],
+  "exceptions": []
+}

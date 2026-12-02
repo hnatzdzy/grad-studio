@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } f
 import { Link } from 'react-router';
 import { answerProposal, getMyConversation } from '../../api/conversations.js';
 import AsyncView from '../AsyncView.jsx';
+import { keepDialogTabFocus } from '../keepDialogTabFocus.js';
 import Composer, { RequestLink } from './Composer.jsx';
 import MessageItem from './MessageItem.jsx';
 import { DONE, StatusChip, threadHref } from './ThreadList.jsx';
@@ -211,6 +212,7 @@ function Details({ open, onClose, conversation, messages, topic, packageId, trig
       id="cu-details"
       className="cu-details"
       aria-labelledby="cu-details-title"
+      onKeyDown={keepDialogTabFocus}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

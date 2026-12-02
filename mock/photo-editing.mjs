@@ -33,6 +33,7 @@ function progressOf(booking, job) {
     job.editing.photos = selection.photoIds.map((id) => previous.get(id) ?? freshPhoto(id));
     job.editing.stamp = stamp;
     job.editing.report = null;
+    job.editing.handoff = null;
     job.editing.version += 1;
   }
   return job.editing;
@@ -69,6 +70,7 @@ export function editingDetail(booking, job) {
     dueDate: progress.dueDate,
     reportedAt: progress.report?.at ?? null,
     reportedBy: progress.report?.by ?? null,
+    handoff: progress.handoff ?? null,
     canUpdate: !notice,
     updateNotice: notice,
     canReport: !reportNotice,
@@ -90,10 +92,23 @@ export function editingFields(body, report = false) {
   const input = isObject(body) ? body : {};
   if (!Number.isSafeInteger(input.version) || input.version < 1)
     fields.version = 'Phiên bản tiến độ không hợp lệ.';
-  const allowed = report ? ['version'] : ['version', 'changes', 'dueDate'];
+  const allowed = report ? ['version', 'handoffUrl'] : ['version', 'changes', 'dueDate'];
   for (const field of Object.keys(input))
     if (!allowed.includes(field)) fields[field] = UNKNOWN_FIELD;
-  if (report) return fields;
+  if (report) {
+    if ('handoffUrl' in input) {
+      const url = typeof input.handoffUrl === 'string' ? input.handoffUrl.trim() : '';
+      if (
+        !url ||
+        url.length > 2048 ||
+        !/^https:\/\//i.test(url) ||
+        !URL.canParse(url) ||
+        !new URL(url).hostname
+      )
+        fields.handoffUrl = 'Hãy nhập link ảnh đã chỉnh bắt đầu bằng https://, tối đa 2048 ký tự.';
+    }
+    return fields;
+  }
   if (!('changes' in input) && !('dueDate' in input))
     fields.changes = 'Chọn ảnh hoặc hạn cần cập nhật.';
   if ('dueDate' in input && !validDate(input.dueDate))
@@ -133,13 +148,15 @@ function syncBookingCounts(booking, progress) {
   };
 }
 
-export function reportEditing(booking, job, version, actor) {
+export function reportEditing(booking, job, version, actor, handoffUrl) {
   if (job.type !== 'edit') return invalid('Chỉ cập nhật tiến độ ảnh của việc chỉnh ảnh.');
   const detail = editingDetail(booking, job);
   const progress = job.editing;
+  const url = handoffUrl?.trim();
   if (!detail.canUpdate) return invalid(detail.updateNotice);
   if (
     progress.report &&
+    (url === undefined || url === progress.handoff?.url) &&
     (version === progress.version ||
       (version === progress.report.sourceVersion && progress.version === version + 1))
   )
@@ -147,6 +164,7 @@ export function reportEditing(booking, job, version, actor) {
   if (version !== progress.version) return conflict();
   if (!detail.canReport) return invalid(detail.reportNotice);
   storeReport(progress, actor);
+  if (url !== undefined) progress.handoff = { url, at: progress.report.at, by: actor.id };
   syncBookingCounts(booking, progress);
   progress.version += 1;
   job.status = 'Hoàn thành';
@@ -184,6 +202,7 @@ export function updateEditing(booking, job, input) {
   if (dueChanged) progress.dueDate = input.dueDate;
   if (changedPhotos) {
     progress.report = null;
+    progress.handoff = null;
     job.status = 'Đang làm';
   }
   syncBookingCounts(booking, progress);
@@ -200,6 +219,7 @@ export function setEditingJobStatus(booking, job, target, actor) {
     storeReport(progress, actor);
   } else {
     progress.report = null;
+    progress.handoff = null;
     if (target === 'Chưa bắt đầu')
       progress.photos = progress.photos.map((photo) => ({ ...photo, status: 'Chưa chỉnh' }));
   }

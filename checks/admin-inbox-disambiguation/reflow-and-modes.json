@@ -1,0 +1,85 @@
+{
+  "method": "Chromium with 32 px default type, plus per-request mock overrides on the Admin conversation list. The pending proposal fixture was accepted via the mock API before the browser run.",
+  "widths": [
+    {
+      "width": 360,
+      "fontPx": 32,
+      "viewport": 345,
+      "scroll": 345,
+      "labels": [
+        {
+          "text": "Mã hội thoại: conv-linh-1024",
+          "width": 201,
+          "scroll": 201,
+          "height": 78
+        },
+        {
+          "text": "Mã hội thoại: conv-linh-pending",
+          "width": 201,
+          "scroll": 201,
+          "height": 117
+        }
+      ],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "fontPx": 32,
+      "viewport": 753,
+      "scroll": 753,
+      "labels": [
+        {
+          "text": "Mã hội thoại: conv-linh-1024",
+          "width": 370,
+          "scroll": 370,
+          "height": 39
+        },
+        {
+          "text": "Mã hội thoại: conv-linh-pending",
+          "width": 410,
+          "scroll": 410,
+          "height": 39
+        }
+      ],
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "fontPx": 32,
+      "viewport": 1265,
+      "scroll": 1265,
+      "labels": [
+        {
+          "text": "Mã hội thoại: conv-linh-1024",
+          "width": 370,
+          "scroll": 370,
+          "height": 39
+        },
+        {
+          "text": "Mã hội thoại: conv-linh-pending",
+          "width": 410,
+          "scroll": 410,
+          "height": 39
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "states": [
+    {
+      "state": "slow",
+      "loading": true,
+      "codesAfterLoad": 2
+    },
+    {
+      "state": "error",
+      "showedRetry": true,
+      "codesAfterRetry": 2
+    },
+    {
+      "state": "empty",
+      "emptyMessage": true
+    }
+  ],
+  "applicationExceptions": 0
+}

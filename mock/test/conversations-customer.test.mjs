@@ -204,10 +204,15 @@ describe('customer conversations', { concurrency: true }, () => {
       ['conv-linh-1024', 'conv-linh-pending', 'conv-linh-1020'],
     );
     const { conversations: all } = await api.call('GET', '/admin/conversations', { as: 'thao' });
+    // Admin summaries add the display names of the resources (conversations-admin.md, 2026-12-02).
+    const withoutNames = ({ currentProposal, ...rest }) => ({
+      ...rest,
+      currentProposal: currentProposal && { ...currentProposal, resourceDetails: undefined },
+    });
     for (const summary of list) {
       assert.deepEqual(
-        summary,
-        all.find((c) => c.conversationId === summary.conversationId),
+        withoutNames(summary),
+        withoutNames(all.find((c) => c.conversationId === summary.conversationId)),
       );
     }
     await api.post({ kind: 'text', conversationId: 'conv-linh-1020', text: 'Cảm ơn studio.' });

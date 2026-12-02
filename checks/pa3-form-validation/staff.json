@@ -1,0 +1,661 @@
+{
+  "group": "staff",
+  "baseFont": 16,
+  "method": "Chrome on local production build with isolated mock. Selected API writes receive a delayed contract-shaped rejection through a loopback proxy. Unselected writes forwarded to the mock. Records omit request bodies and credentials.",
+  "cases": [
+    {
+      "name": "Staff upload rejects wrong-content.jpg",
+      "checks": [
+        {
+          "name": "Browser shows per-file error and blocks submission",
+          "ok": true,
+          "details": {
+            "message": "Ảnh phải là JPEG hoặc PNG.",
+            "bytes": 13,
+            "uploads": 0
+          }
+        }
+      ],
+      "requests": [],
+      "ok": true
+    },
+    {
+      "name": "Staff upload rejects over-limit.jpg",
+      "checks": [
+        {
+          "name": "Browser shows per-file error and blocks submission",
+          "ok": true,
+          "details": {
+            "message": "Ảnh tối đa 2 MB.",
+            "bytes": 2097153,
+            "uploads": 0
+          }
+        }
+      ],
+      "requests": [],
+      "ok": true
+    },
+    {
+      "name": "Staff real file upload and repeated confirm",
+      "checks": [
+        {
+          "name": "Submit control is disabled while waiting",
+          "ok": true,
+          "details": {
+            "disabled": true,
+            "nativeDisabled": true
+          }
+        },
+        {
+          "name": "Exactly one API request reached the proxy",
+          "ok": true,
+          "details": {
+            "sent": 1
+          }
+        },
+        {
+          "name": "API response status and message displayed",
+          "ok": true,
+          "details": {
+            "expected": "Máy chủ từ chối giá trị kiểm thử.",
+            "status": 400
+          }
+        },
+        {
+          "name": "Values remain after rejection",
+          "ok": true
+        },
+        {
+          "name": "Valid real file is stored by mock",
+          "ok": true
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/staff/jobs/job-GS-1020-shoot/photos",
+          "status": 400,
+          "source": "injected",
+          "elapsedMs": 909
+        },
+        {
+          "method": "POST",
+          "path": "/api/staff/jobs/job-GS-1020-shoot/photos",
+          "status": 201,
+          "source": "mock",
+          "elapsedMs": 155
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "source": "mock",
+      "atMs": 2174,
+      "status": 200,
+      "elapsedMs": 164
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff/jobs",
+      "source": "mock",
+      "atMs": 2380,
+      "status": 200,
+      "elapsedMs": 171
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 2484,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff/jobs/job-GS-1020-shoot",
+      "source": "mock",
+      "atMs": 2658,
+      "status": 200,
+      "elapsedMs": 155
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-005",
+      "source": "mock",
+      "atMs": 2844,
+      "status": 200,
+      "elapsedMs": 168
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-002",
+      "source": "mock",
+      "atMs": 2845,
+      "status": 200,
+      "elapsedMs": 167
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-003",
+      "source": "mock",
+      "atMs": 2851,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-007",
+      "source": "mock",
+      "atMs": 2854,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-004",
+      "source": "mock",
+      "atMs": 2855,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-010",
+      "source": "mock",
+      "atMs": 2856,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-012",
+      "source": "mock",
+      "atMs": 3025,
+      "status": 200,
+      "elapsedMs": 172
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-008",
+      "source": "mock",
+      "atMs": 3029,
+      "status": 200,
+      "elapsedMs": 169
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-001",
+      "source": "mock",
+      "atMs": 3030,
+      "status": 200,
+      "elapsedMs": 169
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-011",
+      "source": "mock",
+      "atMs": 3032,
+      "status": 200,
+      "elapsedMs": 168
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-009",
+      "source": "mock",
+      "atMs": 3032,
+      "status": 200,
+      "elapsedMs": 169
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-006",
+      "source": "mock",
+      "atMs": 3033,
+      "status": 200,
+      "elapsedMs": 169
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 3639,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff/jobs/job-GS-1020-shoot",
+      "source": "mock",
+      "atMs": 3808,
+      "status": 200,
+      "elapsedMs": 156
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-006",
+      "source": "mock",
+      "atMs": 3992,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-012",
+      "source": "mock",
+      "atMs": 3994,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-009",
+      "source": "mock",
+      "atMs": 3994,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-004",
+      "source": "mock",
+      "atMs": 3997,
+      "status": 200,
+      "elapsedMs": 156
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-002",
+      "source": "mock",
+      "atMs": 3998,
+      "status": 200,
+      "elapsedMs": 157
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-005",
+      "source": "mock",
+      "atMs": 4000,
+      "status": 200,
+      "elapsedMs": 168
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-003",
+      "source": "mock",
+      "atMs": 4166,
+      "status": 200,
+      "elapsedMs": 170
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-001",
+      "source": "mock",
+      "atMs": 4173,
+      "status": 200,
+      "elapsedMs": 163
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-010",
+      "source": "mock",
+      "atMs": 4177,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-008",
+      "source": "mock",
+      "atMs": 4178,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-007",
+      "source": "mock",
+      "atMs": 4180,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-011",
+      "source": "mock",
+      "atMs": 4182,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 4721,
+      "status": 200,
+      "elapsedMs": 165
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff/jobs/job-GS-1020-shoot",
+      "source": "mock",
+      "atMs": 4947,
+      "status": 200,
+      "elapsedMs": 155
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-004",
+      "source": "mock",
+      "atMs": 5122,
+      "status": 200,
+      "elapsedMs": 165
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-002",
+      "source": "mock",
+      "atMs": 5126,
+      "status": 200,
+      "elapsedMs": 162
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-011",
+      "source": "mock",
+      "atMs": 5128,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-007",
+      "source": "mock",
+      "atMs": 5130,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-005",
+      "source": "mock",
+      "atMs": 5131,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-009",
+      "source": "mock",
+      "atMs": 5132,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-012",
+      "source": "mock",
+      "atMs": 5300,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-003",
+      "source": "mock",
+      "atMs": 5301,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-008",
+      "source": "mock",
+      "atMs": 5304,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-001",
+      "source": "mock",
+      "atMs": 5305,
+      "status": 200,
+      "elapsedMs": 157
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-006",
+      "source": "mock",
+      "atMs": 5307,
+      "status": 200,
+      "elapsedMs": 156
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-010",
+      "source": "mock",
+      "atMs": 5308,
+      "status": 200,
+      "elapsedMs": 166
+    },
+    {
+      "method": "POST",
+      "path": "/api/staff/jobs/job-GS-1020-shoot/photos",
+      "source": "injected",
+      "atMs": 5469,
+      "status": 400,
+      "elapsedMs": 909
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff/jobs/job-GS-1020-shoot",
+      "source": "mock",
+      "atMs": 6386,
+      "status": 200,
+      "elapsedMs": 154
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-002",
+      "source": "mock",
+      "atMs": 6567,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-009",
+      "source": "mock",
+      "atMs": 6569,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-010",
+      "source": "mock",
+      "atMs": 6570,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-008",
+      "source": "mock",
+      "atMs": 6577,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-005",
+      "source": "mock",
+      "atMs": 6578,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-004",
+      "source": "mock",
+      "atMs": 6579,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-007",
+      "source": "mock",
+      "atMs": 6734
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-011",
+      "source": "mock",
+      "atMs": 6736
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-012",
+      "source": "mock",
+      "atMs": 6745
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-003",
+      "source": "mock",
+      "atMs": 6746
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "source": "mock",
+      "atMs": 6793,
+      "status": 200,
+      "elapsedMs": 167
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff/jobs/job-GS-1020-shoot",
+      "source": "mock",
+      "atMs": 6974,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-002",
+      "source": "mock",
+      "atMs": 7158,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-005",
+      "source": "mock",
+      "atMs": 7159,
+      "status": 200,
+      "elapsedMs": 161
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-001",
+      "source": "mock",
+      "atMs": 7165,
+      "status": 200,
+      "elapsedMs": 155
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-009",
+      "source": "mock",
+      "atMs": 7167,
+      "status": 200,
+      "elapsedMs": 154
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-004",
+      "source": "mock",
+      "atMs": 7171,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-006",
+      "source": "mock",
+      "atMs": 7172,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-007",
+      "source": "mock",
+      "atMs": 7327,
+      "status": 200,
+      "elapsedMs": 162
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-012",
+      "source": "mock",
+      "atMs": 7330,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-008",
+      "source": "mock",
+      "atMs": 7331,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-003",
+      "source": "mock",
+      "atMs": 7334,
+      "status": 200,
+      "elapsedMs": 158
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-010",
+      "source": "mock",
+      "atMs": 7338,
+      "status": 200,
+      "elapsedMs": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/previews/ph-GS-1020-011",
+      "source": "mock",
+      "atMs": 7340,
+      "status": 200,
+      "elapsedMs": 159
+    },
+    {
+      "method": "POST",
+      "path": "/api/staff/jobs/job-GS-1020-shoot/photos",
+      "source": "mock",
+      "atMs": 7496,
+      "status": 201,
+      "elapsedMs": 155
+    },
+    {
+      "method": "GET",
+      "path": "/api/staff/jobs/job-GS-1020-shoot",
+      "source": "mock",
+      "atMs": 7659
+    }
+  ],
+  "exceptions": []
+}

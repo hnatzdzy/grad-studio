@@ -146,7 +146,13 @@ export function Prices({ booking }) {
         <dt>Còn lại 70%</dt>
         <dd>
           {money(booking.remaining)}
-          <Status>{paid(booking, 'remaining') ? 'Đã thanh toán' : 'Trả sau khi chọn ảnh'}</Status>
+          <Status>
+            {paid(booking, 'remaining')
+              ? 'Đã thanh toán'
+              : booking.status === 'Đã hủy'
+                ? 'Booking đã hủy'
+                : 'Trả sau khi chọn ảnh'}
+          </Status>
         </dd>
       </div>
     </dl>
@@ -207,7 +213,11 @@ export function Progress({ booking, gallery }) {
     [
       'Thanh toán 70%',
       paid(booking, 'remaining'),
-      paid(booking, 'remaining') ? 'Đã thanh toán' : 'Sau khi chụp và lưu lựa chọn',
+      paid(booking, 'remaining')
+        ? 'Đã thanh toán'
+        : booking.status === 'Đã hủy'
+          ? 'Booking đã hủy'
+          : 'Sau khi chụp và lưu lựa chọn',
     ],
     [
       'Chỉnh ảnh',
@@ -217,7 +227,11 @@ export function Progress({ booking, gallery }) {
     [
       'Nhận ảnh',
       booking.status === 'Hoàn thành',
-      booking.status === 'Hoàn thành' ? 'Đã nhận ảnh' : 'Chờ file cuối và xác nhận nhận ảnh',
+      booking.status === 'Hoàn thành'
+        ? 'Đã nhận ảnh'
+        : booking.status === 'Đã hủy'
+          ? 'Booking đã hủy'
+          : 'Chờ file cuối và xác nhận nhận ảnh',
     ],
   ];
   return (

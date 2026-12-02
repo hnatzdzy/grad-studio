@@ -1,0 +1,49 @@
+{
+  "1280": {
+    "page": [
+      "GradStudio",
+      "Trang quản trị",
+      "Hội thoại",
+      "Booking",
+      "SUMMARY",
+      "TThảoQuản lý studio",
+      "Booking",
+      "Mở hội thoại",
+      "Đổi lịch"
+    ],
+    "dialog": [
+      "Đóng",
+      "Ngày chụp",
+      "Giờ bắt đầu trang điểm",
+      "Giờ bắt đầu chụp ảnh",
+      "Giữ lịch cũ",
+      "Xác nhận đổi lịch"
+    ]
+  },
+  "360": {
+    "page": [
+      "GradStudio",
+      "SUMMARY",
+      "TThảoQuản lý studio",
+      "☰",
+      "Booking",
+      "Mở hội thoại",
+      "Thao tác khác",
+      "GradStudio",
+      "SUMMARY",
+      "TThảoQuản lý studio",
+      "☰",
+      "Booking",
+      "Mở hội thoại",
+      "Thao tác khác"
+    ],
+    "dialog": [
+      "Đóng",
+      "Ngày chụp",
+      "Giờ bắt đầu trang điểm",
+      "Giờ bắt đầu chụp ảnh",
+      "Giữ lịch cũ",
+      "Xác nhận đổi lịch"
+    ]
+  }
+}

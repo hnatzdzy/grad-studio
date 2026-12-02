@@ -41,6 +41,24 @@ Tests: `test/previews.test.mjs` (the store and its seed), `test/staff-jobs.test.
 
 ## Changes
 
+- 2026-12-02: Support customer registration in the common user store and consistently reject all unsupported fields. New registrations stay in the customer role (`85af7eb`, `c70296d`).
+- 2026-12-02: Add weekly opening hours and refuse locked Admin logins/tokens, recording successful Admin sign-in times for S1. Use the day-specific hours to validate schedules. Apply the reminder sending window only to new reminders, so saved reminders retain their time (`822ba6b`, `07d78c5`).
+- 2026-12-02: Project names for Admin proposal resources so A1 can show people and rooms by their display names (`7fa0ef0`).
+- 2026-12-02: Store versioned per-photo editing progress, update the shared booking counters, and expose saved customer notes read only to the assigned editor. Derive one Admin notification from a completion report and expose the internal HTTPS handoff only in Admin booking responses when a candidate exists (`71d6875`, `e738875`, `a6b5e28`, `55ee4f1`, `42ad90a`).
+- 2026-12-01: Reuse the opening-hours helper in the Admin schedule check so proposal, creation and reschedule use the same opening-hour bounds while retaining the Admin check's milestone order (`faeebea`).
+- 2026-11-30: Derive the Admin notification feed from conversation, payment and preview records for issue #30 (`4f6c937`).
+- 2026-11-30: Treat nonempty whitespace-only bodies as invalid JSON on the shared parser, retaining no-body requests and authentication/role priority. The F7 tests exercise both read routes (`cf81f19`, `dd58597`).
+- 2026-11-30: Derive booking preview progress from the seed and uploads, with seed validation still owned by the preview store, so booking reads show actual progress. Filter suggested slots against current opening hours so an off-hours alternative is withheld (PO 22) (`68e89f3`, `29f0df1`, `f2236b5`).
+- 2026-11-29: Use the saved photo selection to unlock the remaining payment rather than a fixture flag, and give seeded attempts the same 15-minute deadline as new ones while preserving the live GS-1021 demo (`70fcf96`, `034b23c`).
+- 2026-11-28: Require a file part and an actual multipart closing delimiter, so incomplete uploads answer the existing validation error instead of storing a preview (`a55ee90`, `5e8b006`).
+- 2026-11-28: Use the catalogue illustrations selected for the prototype in the seed, so catalogue URLs return the intended assets (`4b45c15`).
+- 2026-11-27: Serve the Admin resources list and flag schedules outside opening hours for PO 22. Hydrate GS-1020 and stable staff job IDs for the Admin and staff workflows. Preserve accepted package totals and photo limits as booking snapshots (`93d77b6`, `77eef65`, `b90a637`, `45309f8`).
+- 2026-11-27: Serve the public catalogue from the shared studio seed and its static JPEGs. Use the explicit pricing model for class vs. fixed-price offers (`4ac039d`, `0ccde29`, `3c7e029`).
+- 2026-11-27: Retain paid deposits on a lost slot or eligible late success but refuse a second result for an already paid part. Ignore pending attempts that can no longer settle so they do not lock Admin schedule/cancel actions. Extract the remaining-payment rule for gallery reuse (`6ddfe33`, `2547a55`, `ae798cb`, `a2bb736`).
+- 2026-11-26: Implement shared Admin conversation and booking actions so agreement, the deposit and the booking lifecycle use common records (`735c19b`).
+- 2026-11-25: Implement the test gateway, customer reminder list and Superadmin account/settings routes for the contracted workflows (`5439b9a`, `354c94f`, `6614499`).
+- 2026-11-22: Start the Node mock with the four contract modes, request logging and the shared demo accounts. Add authentication and clash checking so contract examples can read the common seed (`f66f9b4`, `bb02167`, `66fbb22`).
+
 - 2026-11-29: PO 32 adds package seed metadata `includesMakeup` and an accepted `makeupRequired` snapshot on proposals/bookings. Makeup is required by an included service or selected `Trang điểm`, never by the extras menu. Without it, only shoot/edit assignments and jobs exist; reminders use the actual earliest milestone. Seeded makeup histories and GS-1024 keep all three jobs. Helpers are in `makeup.mjs`; catalogue response fields are unchanged.
 
 - 2026-11-29: Added the customer booking list and detail (`bookings-customer.mjs`) using the existing Admin `publicBooking` projection and records. Customer ownership is checked on each read. Payment and reminder APIs are unchanged; no frontend gateway page is added.

@@ -1,0 +1,459 @@
+{
+  "group": "public",
+  "method": "Isolated actual mock processes started in normal, slow, error and empty. Route tests forward auth to normal to let the data screens mount. The separate auth suite forwards auth to the selected mode. The UI Retry switches to the normal process on the same page.",
+  "idleMs": 3000,
+  "upstreams": [
+    {
+      "mode": "normal",
+      "pid": 17836,
+      "port": "58983"
+    },
+    {
+      "mode": "slow",
+      "pid": 15356,
+      "port": "58984"
+    },
+    {
+      "mode": "error",
+      "pid": 11788,
+      "port": "58987"
+    },
+    {
+      "mode": "empty",
+      "pid": 33608,
+      "port": "58988"
+    }
+  ],
+  "screens": [
+    {
+      "role": "Visitor",
+      "account": "visitor",
+      "name": "Home service list",
+      "path": "/",
+      "compartment": "whole screen",
+      "target": "/api/catalogue",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "STUDIO ẢNH TỐT NGHIỆP & CHÂN DUNG\n\nLưu lại ngày\nra trường\ntheo cách của bạn\n\nKỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.\n\nXem gói chụp\nTất cả gói và giá\nTư vấn trực tiếp trên web\nKhông lo trùng lịch\nChọn ảnh ng",
+          "markers": ["Kỷ yếu lớp"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 2489,
+              "elapsedMs": 180
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải dịch vụ", "Đang tải đánh giá…"],
+          "data": "STUDIO ẢNH TỐT NGHIỆP & CHÂN DUNG\n\nLưu lại ngày\nra trường\ntheo cách của bạn\n\nKỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.\n\nXem gói chụp\nTất cả gói và giá\nTư vấn trực tiếp trên web\nKhông lo trùng lịch\nChọn ảnh ng",
+          "markers": ["Kỷ yếu lớp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 6202,
+              "elapsedMs": 2029
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": [
+            "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+            "Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"
+          ],
+          "firstFailureText": "STUDIO ẢNH TỐT NGHIỆP & CHÂN DUNG\n\nLưu lại ngày\nra trường\ntheo cách của bạn\n\nKỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.\n\nXem gói chụp\nTất cả gói và giá\nTư vấn trực tiếp trên web\nKhông lo trùng lịch\nChọn ảnh ngay trong tài khoản\nCUỘN XUỐNG\nDừng trình chiếu ảnh\n\nDỊCH VỤ\n\nChọn buổi chụp của bạn\n\nMỗi buổi chụp bắt đầu bằng một cuộc trò chuyện, để studio hiểu bạn muốn kể câu chuyện nào.\n\nCó lỗi xảy ra, vui lòng",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "STUDIO ẢNH TỐT NGHIỆP & CHÂN DUNG\n\nLưu lại ngày\nra trường\ntheo cách của bạn\n\nKỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.\n\nXem gói chụp\nTất cả gói và giá\nTư vấn trực tiếp trên web\nKhông lo trùng lịch\nChọn ảnh ngay trong tài khoản\nCUỘN XUỐNG\nDừng trình chiếu ảnh\n\nDỊCH VỤ\n\nChọn buổi chụp của ",
+          "markers": ["Kỷ yếu lớp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 8722,
+              "elapsedMs": 174
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 9293,
+              "elapsedMs": 161
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "STUDIO ẢNH TỐT NGHIỆP & CHÂN DUNG\n\nLưu lại ngày\nra trường\ntheo cách của bạn\n\nKỷ yếu lớp, tốt nghiệp, chân dung CV — tư vấn ngay trên web, chốt lịch rõ ràng, chọn ảnh trong tài khoản của bạn.\n\nXem gói chụp\nTất cả gói và giá\nTư vấn trực tiếp trên web\nKhông lo trùng lịch\nChọn ảnh ngay trong tài khoản\nCUỘN XUỐNG\nDừng trình chiếu ảnh\n\nDỊCH VỤ\n\nChọn buổi chụp của bạn\n\nMỗi buổi chụp bắt đầu bằng một cuộc trò chuyện, để studio hiểu bạn muốn kể câu chuyện nào.\n\nStu",
+          "markers": ["Studio chưa mở dịch vụ nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 9962,
+              "elapsedMs": 170
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Visitor",
+      "account": "visitor",
+      "name": "Packages list",
+      "path": "/goi",
+      "compartment": "whole screen",
+      "target": "/api/catalogue",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.\n\nKỷ yếu lớp\n\nMột người đại diện đặt lịch và quản lý booking cho cả lớp.\n\nGói Kỷ yếu lớp\n\nKỷ yếu lớp\n\n350.000đ/người\n\nThời lượng\n4 giờ\nẢnh chỉnh\n60 ảnh cho cả booking\nSố người\nTừ 1 đến",
+          "markers": ["Gói Tốt nghiệp Premium", "Gói Chân dung CV"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 10602,
+              "elapsedMs": 159
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải danh sách gói"],
+          "data": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.\n\nKỷ yếu lớp\n\nMột người đại diện đặt lịch và quản lý booking cho cả lớp.\n\nGói Kỷ yếu lớp\n\nKỷ yếu lớp\n\n350.000đ/người\n\nThời lượng\n4 giờ\nẢnh chỉnh\n60 ảnh cho cả booking\nSố người\nTừ 1 đến",
+          "markers": ["Gói Tốt nghiệp Premium", "Gói Chân dung CV"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 14260,
+              "elapsedMs": 2014
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.\n\nKỷ yếu lớp\n\nMột người đại diện đặt lịch và quản lý booking cho cả lớp.\n\nGói Kỷ yếu lớp\n\nKỷ yếu lớp\n\n350.000đ/người\n\nThời lượng\n4 giờ\nẢnh chỉnh\n60 ảnh cho cả booking\nSố người\nTừ 1 đến 100 người\nXem chi tiết\nTốt nghiệp\n\nChụp tốt nghiệp cá nhân, có trang điểm và th",
+          "markers": ["Gói Tốt nghiệp Premium", "Gói Chân dung CV"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 16724,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 17323,
+              "elapsedMs": 164
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Gói chụp\n\nXem giá, thời lượng và số ảnh chỉnh của từng gói. Studio tư vấn thêm khi bạn đặt lịch.\n\nStudio chưa mở gói chụp nào\nBạn quay lại sau nhé.\nVề trang chủ",
+          "markers": ["Studio chưa mở gói chụp nào"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 17945,
+              "elapsedMs": 158
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Visitor",
+      "account": "visitor",
+      "name": "Package detail",
+      "path": "/goi/pkg-tot-nghiep-premium",
+      "compartment": "whole screen",
+      "target": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "←\nTất cả gói\nẢnh minh họa, tạo bằng AI\n\nTỐT NGHIỆP\n\nGói Tốt nghiệp Premium\n\nBuổi chụp tốt nghiệp cá nhân 2 giờ tại studio, có trang điểm trước giờ chụp. Sau buổi chụp, bạn chọn 30 ảnh cần chỉnh ngay trong tài khoản.\n\nGIÁ GÓI\n\n1.800.000đ\n\nGiá cho cả buổi chụp.\n\nLoại buổi chụp\nTốt ",
+          "markers": ["Gói Tốt nghiệp Premium", "Ảnh mẫu"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 18530,
+              "elapsedMs": 171
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 18533,
+              "elapsedMs": 172
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải chi tiết gói"],
+          "data": "←\nTất cả gói\nẢnh minh họa, tạo bằng AI\n\nTỐT NGHIỆP\n\nGói Tốt nghiệp Premium\n\nBuổi chụp tốt nghiệp cá nhân 2 giờ tại studio, có trang điểm trước giờ chụp. Sau buổi chụp, bạn chọn 30 ảnh cần chỉnh ngay trong tài khoản.\n\nGIÁ GÓI\n\n1.800.000đ\n\nGiá cho cả buổi chụp.\n\nLoại buổi chụp\nTốt ",
+          "markers": ["Gói Tốt nghiệp Premium", "Ảnh mẫu"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 22185,
+              "elapsedMs": 2013
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 22187,
+              "elapsedMs": 2017
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Có lỗi xảy ra, vui lòng thử lại.\n\nThử lại"],
+          "firstFailureText": "←\nTất cả gói\nChi tiết gói chụp\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "←\nTất cả gói\nẢnh minh họa, tạo bằng AI\n\nTỐT NGHIỆP\n\nGói Tốt nghiệp Premium\n\nBuổi chụp tốt nghiệp cá nhân 2 giờ tại studio, có trang điểm trước giờ chụp. Sau buổi chụp, bạn chọn 30 ảnh cần chỉnh ngay trong tài khoản.\n\nGIÁ GÓI\n\n1.800.000đ\n\nGiá cho cả buổi chụp.\n\nLoại buổi chụp\nTốt nghiệp cá nhân\nThời lượng\n2 giờ\nẢnh chỉnh\n30 ảnh cho cả booking\n\nGiá tham khảo, ",
+          "markers": ["Gói Tốt nghiệp Premium", "Ảnh mẫu"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "error",
+              "status": 500,
+              "atMs": 24685,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 24686,
+              "elapsedMs": 159
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 25243,
+              "elapsedMs": 164
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "←\nTất cả gói\nẢnh minh họa, tạo bằng AI\n\nTỐT NGHIỆP\n\nGói Tốt nghiệp Premium\n\nBuổi chụp tốt nghiệp cá nhân 2 giờ tại studio, có trang điểm trước giờ chụp. Sau buổi chụp, bạn chọn 30 ảnh cần chỉnh ngay trong tài khoản.\n\nGIÁ GÓI\n\n1.800.000đ\n\nGiá cho cả buổi chụp.\n\nLoại buổi chụp\nTốt nghiệp cá nhân\nThời lượng\n2 giờ\nẢnh chỉnh\n30 ảnh cho cả booking\n\nGiá tham khảo, giá chốt được ghi trên booking sau khi tư vấn. Dịch vụ thêm không tính thêm tiền.\n\nGửi yêu cầu đặt l",
+          "markers": ["Gói Tốt nghiệp Premium", "Gói này chưa có ảnh mẫu."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 25882,
+              "elapsedMs": 166
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 25886,
+              "elapsedMs": 167
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Visitor",
+      "account": "visitor",
+      "name": "Public services in the footer",
+      "path": "/goi/pkg-tot-nghiep-premium",
+      "compartment": "/api/catalogue",
+      "target": "/api/catalogue",
+      "outcomes": [
+        {
+          "mode": "normal",
+          "data": "Grad\nStudio\n\nStudio ảnh kỷ yếu, tốt nghiệp và chân dung, kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.\n\nDỊCH VỤ\nKỷ yếu lớp\nTốt nghiệp\nChân dung\nTÀI KHOẢN\nĐăng nhập\nLIÊN HỆ\nStudio GradStudio, TP. Hồ Chí Minh\n0900 000 000\nMở cửa 8:00–20:00 mỗi ngày\n\n© 2026 GradStudio",
+          "markers": ["Tốt nghiệp"],
+          "duplicates": [],
+          "idleMs": 3000,
+          "idleRequests": [],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 26606,
+              "elapsedMs": 167
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 26607,
+              "elapsedMs": 169
+            }
+          ]
+        },
+        {
+          "mode": "slow",
+          "loading": ["Đang tải dịch vụ…"],
+          "data": "Grad\nStudio\n\nStudio ảnh kỷ yếu, tốt nghiệp và chân dung, kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.\n\nDỊCH VỤ\nKỷ yếu lớp\nTốt nghiệp\nChân dung\nTÀI KHOẢN\nĐăng nhập\nLIÊN HỆ\nStudio GradStudio, TP. Hồ Chí Minh\n0900 000 000\nMở cửa 8:00–20:00 mỗi ngày\n\n© 2026 GradStudio",
+          "markers": ["Tốt nghiệp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 30226,
+              "elapsedMs": 169
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "slow",
+              "status": 200,
+              "atMs": 30228,
+              "elapsedMs": 2014
+            }
+          ]
+        },
+        {
+          "mode": "error",
+          "errors": ["Chưa tải được danh sách dịch vụ.\n\nThử lại"],
+          "firstFailureText": "Grad\nStudio\n\nStudio ảnh kỷ yếu, tốt nghiệp và chân dung, kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.\n\nDỊCH VỤ\n\nChưa tải được danh sách dịch vụ.\n\nThử lại\nTÀI KHOẢN\nĐăng nhập\nLIÊN HỆ\nStudio GradStudio, TP. Hồ Chí Minh\n0900 000 000\nMở cửa 8:00–20:00 mỗi ngày\n\n© 2026 GradStudio",
+          "retries": 1,
+          "sameDocument": true,
+          "recovered": "Grad\nStudio\n\nStudio ảnh kỷ yếu, tốt nghiệp và chân dung, kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.\n\nDỊCH VỤ\nKỷ yếu lớp\nTốt nghiệp\nChân dung\nTÀI KHOẢN\nĐăng nhập\nLIÊN HỆ\nStudio GradStudio, TP. Hồ Chí Minh\n0900 000 000\nMở cửa 8:00–20:00 mỗi ngày\n\n© 2026 GradStudio",
+          "markers": ["Tốt nghiệp"],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 32815,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "error",
+              "status": 500,
+              "atMs": 32817,
+              "elapsedMs": 154
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 33364,
+              "elapsedMs": 164
+            }
+          ]
+        },
+        {
+          "mode": "empty",
+          "data": "Grad\nStudio\n\nStudio ảnh kỷ yếu, tốt nghiệp và chân dung, kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.\n\nDỊCH VỤ\n\nStudio chưa mở dịch vụ nào.\n\nTÀI KHOẢN\nĐăng nhập\nLIÊN HỆ\nStudio GradStudio, TP. Hồ Chí Minh\n0900 000 000\nMở cửa 8:00–20:00 mỗi ngày\n\n© 2026 GradStudio",
+          "markers": ["Studio chưa mở dịch vụ nào."],
+          "ok": true,
+          "requests": [
+            {
+              "method": "GET",
+              "path": "/api/catalogue/packages/pkg-tot-nghiep-premium",
+              "mode": "normal",
+              "status": 200,
+              "atMs": 34010,
+              "elapsedMs": 158
+            },
+            {
+              "method": "GET",
+              "path": "/api/catalogue",
+              "mode": "empty",
+              "status": 200,
+              "atMs": 34012,
+              "elapsedMs": 156
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authentication": [],
+  "exceptions": [],
+  "fatal": null
+}
