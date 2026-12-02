@@ -4551,3 +4551,10 @@ tool: OpenAI Codex (GPT-6)
 
 Đối chiếu các commit sửa `docs/api/` và `mock/` với mục `## Changes`. Bổ sung dòng còn thiếu nếu tìm thấy, ghi đúng ngày, thay đổi và lý do. Chạy lại checker trên mock mới nếu có thay đổi. Giữ ghi chú về ca strict ảnh nhị phân.
 rồi tiếp tục sửa với lỗi này giúp mình
+
+### 2026-12-02 · Vy · Link A1 availability validation to the start-time field
+
+tool: OpenAI Codex (GPT-6)
+
+> . Forms**8/10**Ở A1, lỗi API của **Giờ bắt đầu** vẫn hiện trong thông báo chung. Rubric yêu cầu lỗi nằm cạnh và được liên kết với đúng ô. [Minh chứng](https://github.com/NhatVy177/grad-studio/blob/beb78d6/checks/pa3-form-validation/README.md#remaining-issue) &#x20;
+> sửa điểm chỗ này giúp mình
