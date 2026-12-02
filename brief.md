@@ -4564,6 +4564,10 @@ tool: Claude Code (Claude Opus 5.5)
 
 > B1: `aria-controls` chỉ đặt khi listbox đã render (`client/src/components/Select.jsx:111`); kiểm Nu trên outerHTML `/admin/hoi-thoai`, `/admin/booking`: hết lỗi aria-controls. B3: chạy checker W3C bản mới cho `details[name]` và `button[role=combobox]`; còn báo thì đổi markup (`StudioHeader.jsx`, `Select.jsx`), 0 lỗi.
 
+Follow-up, after the assistant asked whether to download the newest checker (`vnu.jar` 26.11.28, 32.5 MB, from the `validator/validator` GitHub release):
+
+> Có, tải và chạy
+
 ### 2026-12-02 · Yến · Review and merge Vy's PR #59 for plan item A1
 
 tool: Claude Code (Claude Opus 5.5)
