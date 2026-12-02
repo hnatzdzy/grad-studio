@@ -3935,6 +3935,15 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and `npm run build --prefix client`. Contract-check on separate fresh mocks passed 158/158 in normal mode and 157/158 in strict mode. The strict failure is the known JPEG response at `GET /api/previews/ph-GS-1020-001`, whose example omits the binary body. The assistant also checked the staged merge for whitespace errors and verified the milestone headings and the contract branch ancestry.
 - **Not checked yet:** GitHub CI and Hằng's review were pending at the time of this commit.
 
+### 2026-12-02 — Vy — Add the missing authentication SVG gradient offsets
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6).
+- **Request:** See `brief.md` (`386b178`).
+- **Changed:** Added `offset="0"` to the first stop of both camera gradients in `client/src/components/auth/AuthScene.jsx` (`a69353b`). The rendered SVG comparison found only those two attribute additions.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** The first validator command expected six HTML snapshots. The browser script measures three widths but saves these two routes as HTML at 360 px. The assistant checked the script and validated the two saved documents.
+- **Checks:** The assistant ran `npm run check`, `npm test` (209/209), and the client build. Chromium measurements matched before and after at 360, 768 and 1280 px on both routes, using isolated mocks. Nu 24.10.17 and 26.11.28 reported zero errors on both full rendered HTML documents after the change and also on the baseline. Checking the same rendered camera as standalone SVG in Nu 24.10.17 reproduced two missing-offset errors before the change and zero after. The standalone check still reports the existing `aria-hidden` attribute, which is used by the camera embedded in HTML. No human check was recorded.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
