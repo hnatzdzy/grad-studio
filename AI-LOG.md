@@ -3452,6 +3452,17 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 - **Went wrong → caught by → corrected:** No new assistant errors recorded in this integration.
 - **Evidence / remaining:** help-yen50-tests.log, help-yen50-build.log and help-yen50-browser in the Windows temporary directory. No new human acceptance claimed. This entry precedes push and final-head CI; PR50 records the actual final CI, review and merge receipts afterwards. PR52 is still conditional on its integrated checks.
 
+### 2026-12-02 — Vy — Verify PR52 with the linked Admin booking routes
+
+- **Who / Tool:** Nguyễn Nhật Vy · OpenAI Codex (GPT-6; exact runtime model variant is not exposed).
+- **Request:** Joint correction and conditional merge instruction in brief.md, ed22896. Announced in PR52 comment 7334260765. Merge only after PR48/49/50 and final-head CI, so Xem booking has a real destination on main.
+- **Changed:** Merge c84c662 integrates complete A2/A3/A4 head b829dbd into Yến's A1 follow-up head 9711e5d. Both record sets pass the preservation audit. The A1 resourceDetails contract, mock and client files are unchanged from the reviewed follow-up; the inherited A2 correction, A3 route/notification links and A4 controls are retained. No new endpoint, dependency or checker change was introduced by this integration.
+- **Checks:** npm run check before the merge commit, build, npm test 187/187. On separate fresh mocks contract-check passes 154/154 normal and 153/154 strict, only the known binary image example gallery.md:420. Browser A1 regression 64/64 at 360/768/1280 px with browser text 16/32 px and data modes; focused resourceDetails/stale-create/mobile-notice checks 20/20; actual linked flow 18/18. The linked flow uses the UI to create GS-1024, follow Xem booking to A3, the breadcrumb to A2, its row back to A3 and its chat link back to the exact A1 thread; Linh uses F7's real test gateway and result route; Admin reloads the paid deposit, reschedules, cancels, returns to the cancelled list row and follows a booking notification. API reads verify the paid deposit is retained, the reschedule persisted and cancellation released the resources. This is an Admin navigation/deposit/change/cancel run, not the entire shoot/gallery/70-percent/receipt story.
+- **HTML:** Nu HTML Checker 26.11.28 reports no messages for 25 integrated A1/A3/A4 snapshots. Earlier six A2 snapshots also had no messages. No new human acceptance is claimed.
+- **Rejected:** None recorded. Existing customer issue51 is outside this correction and is not claimed fixed; no further customer-screen edits were made here.
+- **Went wrong → caught by → corrected:** One temporary linked-flow probe had nested quotes in a CSS selector that produced a SyntaxError after the successful cancellation. The failing line identified the probe error; replacing it with a href comparison made the full 18/18 rerun pass without application changes.
+- **Evidence / remaining:** help-yen52-tests.log, help-yen52-browser, help-yen52-specific, help-yen52-links-final, help-yen52-contract-* and help-yen-integrated-html.json are in the Windows temporary directory. This entry precedes push and final-head CI. The affected PRs hold exact reviewed heads, CI run IDs, merge commits and main-CI receipts after they exist. Conditional authorization does not permit merging before the earlier PRs or with failed final-head checks.
+
 ## PA#4 — Express back end
 
 ## PA#5 — Harness and AI dossier
