@@ -4041,4 +4041,10 @@ CI evidence for the approved summary: push run 46247310250 and pull request run 
 
 ## PA#4 — Express back end
 
+<!-- ai-log:pa4:start -->
+<!-- ai-log:pa4:end -->
+
 ## PA#5 — Harness and AI dossier
+
+<!-- ai-log:pa5:start -->
+<!-- ai-log:pa5:end -->

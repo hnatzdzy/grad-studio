@@ -4674,7 +4674,9 @@ Member: Nguyễn Thị Trúc Hằng. Tool: Claude Code (Claude Opus 5.5). Given 
 
 ## PA#4 — task prompts
 
-### 2026-12-04 — Vy — Change team rules for PA#4 (review and merge, stacked branches, assistants, AI-LOG conflicts)
+<!-- brief:pa4:start -->
+
+### 2026-12-04 01:21 — Vy — Change team rules for PA#4 (review and merge, stacked branches, assistants, AI-LOG conflicts)
 
 Tool: Claude Code (Claude Sonnet 5.5)
 
@@ -4742,3 +4744,10 @@ Follow-up orders, 2026-12-04:
 
 > mình chốt theo hướng dùng Chuyển sang mỗi entry một file (docs/ai-log/entries/…). Hai nhánh thêm hai file khác tên nên GitHub không bao giờ báo xung đột và gần như không phải ghép main chỉ vì log. Đổi lại: cần script ghép, sửa AGENTS.md §8, và AI-LOG.md ở gốc chỉ được dựng khi nộp
 > và note rõ những gì cần làm để tránh lỗi đáng có nhen
+
+<!-- brief:pa4:end -->
+
+## PA#5 — task prompts
+
+<!-- brief:pa5:start -->
+<!-- brief:pa5:end -->
