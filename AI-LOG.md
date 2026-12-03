@@ -2,10 +2,12 @@
 
 One file for the whole project. Each milestone has its own `## PA#n` heading. Add an entry **the same day** the work is done, in the same branch as the code (rules: `AGENTS.md` §8).
 
+**From PA#4 an entry is a file of its own** in `docs/ai-log/entries/pa4/` (`pa5/` for PA#5), and the PA#4 and PA#5 parts below are built from those files when we hand in. Do not type between the `<!-- … -->` marker lines. How to write an entry, and what to avoid: `docs/ai-log/README.md`. The entries of PA#1 to PA#3 stay here.
+
 ## Entry template
 
 ```markdown
-### <YYYY-MM-DD> — <name> — <task>
+### <YYYY-MM-DD HH:MM> — <name> — <task>
 
 - **Who / Tool:** <member> · <tool and model, e.g. Claude Code (Claude Opus 5.5)> — or `Tool: none`
 - **Request:** "<what was asked, verbatim>" — or see brief.md § <section>
