@@ -4732,3 +4732,13 @@ Tool: Claude Code (Claude Sonnet 5.5)
 >
 > ## Khi xong
 > Báo tôi: các commit id, kết quả thử union (nói rõ cái gì đã kiểm, cái gì chưa), link PR, và những gì chưa kiểm. Cuối cùng soạn bản nháp entry AI-LOG; tôi sẽ quyết định các dòng Rejected và Went wrong. Entry AI-LOG viết cuối cùng, cùng nhánh.
+
+Follow-up orders, 2026-12-04:
+
+> mình chọn việc
+> bạn tạo một repo riêng tư trống, ví dụ NhatVy177/union-test, rồi cho mình push vào đó 3 nhánh thử và mở PR thử. Danh sách PR và lịch sử của repo dự án không có nhánh hay PR thử nào, mà người chấm sẽ đọc hết lịch sử đó.
+
+> tạo giúp repo NhatVy177/union-test
+
+> mình chốt theo hướng dùng Chuyển sang mỗi entry một file (docs/ai-log/entries/…). Hai nhánh thêm hai file khác tên nên GitHub không bao giờ báo xung đột và gần như không phải ghép main chỉ vì log. Đổi lại: cần script ghép, sửa AGENTS.md §8, và AI-LOG.md ở gốc chỉ được dựng khi nộp
+> và note rõ những gì cần làm để tránh lỗi đáng có nhen
