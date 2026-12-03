@@ -132,7 +132,8 @@ Put new code where this layout says. Do not create new top-level folders. This r
 - **One commit per part**: contract, mock, screen, endpoint, test each in their own commit. The message is an English sentence saying what changed (`Add deposit endpoint to payments contract`), never `update` or `fix`.
 - Commit **before** each request to the assistant, so each of its changes is its own diff. Contract, then mock, each committed before the front-end code that uses them.
 - Before every commit: `npm run check` passes.
-- Open a pull request into `main`; another member reviews (whoever opens the pull request picks the reviewer; see `docs/team/KE-HOACH.md` §6); CI must be green; merge with **a merge commit** (no squash, no rebase) so commit ids quoted in `AI-LOG.md` stay valid.
+- Open a pull request into `main` and name the reviewer in its description (whoever opens the pull request picks the reviewer; see `docs/team/KE-HOACH.md` §6). **Every pull request is approved by a member other than its author, whatever it changes.** Vy reviews and merges the pull requests of Hằng and Yến; a pull request of Vy is reviewed by Hằng or Yến, and Vy merges it once it is approved. Nobody merges a pull request that no other member has approved. CI must be green. Merge with **a merge commit** (no squash, no rebase) so commit ids quoted in `AI-LOG.md` stay valid.
+- A branch may start from an unmerged branch of a teammate, at most three levels deep, so that a member does not wait for a merge. The member who continues also reviews the earlier part. Open the pull request of the later branch into `main` only after the earlier one is merged, and bring the earlier branch in with a merge commit, never a rebase.
 
 ## 8. AI-LOG.md
 
