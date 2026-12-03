@@ -166,7 +166,7 @@ When you are an assistant finishing a task, **end your reply with a draft AI-LOG
 - Never add a dependency, a framework or a CDN link without a team member's approval.
 - Never fake a feature: no hard-coded success, no button that only changes the UI when the API should decide.
 - Never edit another member's feature without telling them.
-- Never run two assistants on this repository at the same time.
+- Never run two assistants in the same working copy. Each assistant works in its own git worktree (`git worktree add ../<folder> -b <name>/<task> origin/main`) on its own branch, runs its own `npm ci`, and uses its own port and `DATABASE_URL`. A branch is checked out in one worktree only. Assistants of different members, each in their own clone, and several assistants of one member, each in their own worktree, may run at the same time.
 - Never make up prompts, checks, results or someone else's work in any document.
 
 ## 10. Done means checked
