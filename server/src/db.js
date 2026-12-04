@@ -18,6 +18,31 @@ export function createDb(connectionString) {
 }
 
 /**
+ * Runs `work` in one transaction. Given the pool, it opens the transaction, commits when `work`
+ * returns and rolls back when it throws. Given the client of a transaction the caller already
+ * opened, it runs `work` inside that transaction, so shared functions can be combined in one.
+ * @template T
+ * @param {import('pg').Pool | import('pg').PoolClient} db
+ * @param {(client: import('pg').PoolClient) => Promise<T>} work
+ * @returns {Promise<T>}
+ */
+export async function inTransaction(db, work) {
+  if (!(db instanceof pg.Pool)) return work(db);
+  const client = await db.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await work(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+/**
  * Applies every `db/migrations/NNN-<name>.sql` that has not run yet, in file-name order, each in
  * its own transaction. Number ranges: Vy 000–099, Hằng 100–199, Yến 200–299 (KE-HOACH §10.4).
  * @param {import('pg').Pool} db
