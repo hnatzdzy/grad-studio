@@ -119,6 +119,12 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 
 ## Sign-in, JWT and roles
 
+- `POST /api/auth/login` (`server/src/services/auth.js`) checks the password with `bcryptjs` against the hash in `users.password_hash`. A wrong password, an unknown e-mail and a locked account get the same `401` with the same message, and an unknown e-mail is compared against a dummy hash so it takes as long. A successful sign-in records `users.last_login_at`.
+- The token is a JWT signed with `JWT_SECRET` (HS256), holding only the account id (`sub`) and its `role`, and it **expires after 12 hours**. `requireAuth` (`server/src/middleware/auth.js`) accepts only HS256 tokens with an expiry; the role always comes from the token, never from the body, the query or another header. `requireRole(...roles)` answers `403` to any other role.
+- `GET /api/auth/me` also reads the account: a token of an account that is gone or locked gets `401`.
+- `POST /api/auth/register` only creates a `customer`; any other field, `role` included, is refused.
+- **Where the front end keeps the token, and why:** in `localStorage` under `gradstudio.token`, with a copy in memory for the tab when storage is blocked (`client/src/api/tokenStore.js`); every call sends it as `Authorization: Bearer <token>`. It survives a page reload, which the screens need (each one loads its data from the API after a reload), and because it is sent in a header rather than a cookie, another site cannot make the browser send it (no CSRF). The cost is that a script injected into the page could read it: the app renders no HTML from the API, and the token expires after 12 hours. Signing out forgets it.
+
 ## Rules R1–R9: where each is enforced and tested
 
 | Rule | Enforced in | Failure-case test |
@@ -128,5 +134,67 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 
 | Flaw | Fix | Test |
 | --- | --- | --- |
+| S1 — A query built from strings | Every query in `server/src/` and `server/db/` takes request data as `$n` parameters (`server/src/repositories/`); no SQL is a template string with request data or joined with `+`. Sign-in fields are checked as strings first, so `{"$ne": null}` is refused by validation | `server/test/S1-injection.test.js` (sign-in so far; each search, filter and sort parameter adds its cases there) |
+| S2 — A secret in the code | `server/src/config.js` is the only module that reads `process.env`; without `JWT_SECRET` the server prints a message and exits with 1; no fallback value. `.env` and `marking.env` are in `.gitignore`; `.env.example` has placeholders only. Tests sign with `JWT_SECRET` from the environment or a random key made for the run; CI makes one per run | `server/test/S2-secret.test.js`, `server/test/config.test.js` |
+| S3 — `cors()` open to every origin | No CORS by default (the Vite proxy needs none). `server/src/middleware/cors.js` answers with `Access-Control-Allow-Origin` only for the one origin in `CORS_ORIGIN`, by name; never `*`, never an echo. No `cors` package | `server/test/S3-cors.test.js` |
+
+**S1.** Injection in the sign-in fields fails like a wrong password, never `500`:
+
+```http
+POST /api/auth/login HTTP/1.1
+Content-Type: application/json
+
+{ "email": "linh@gradstudio.test", "password": "' OR '1'='1" }
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{ "error": { "code": "UNAUTHENTICATED", "message": "Email hoặc mật khẩu không đúng." } }
+```
+
+```http
+POST /api/auth/login HTTP/1.1
+Content-Type: application/json
+
+{ "email": "linh@gradstudio.test", "password": { "$ne": null } }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "password": "Nhập mật khẩu." } } } }
+```
+
+**S2.** No secret in any commit, and no start without `JWT_SECRET` (output as of 2026-12-05):
+
+```sh
+git log --all -p | grep -nE "^\+.*(JWT_SECRET=|postgres://[^ ]*:[^@ ]+@)"
+# only the CI line that makes a random key, and the placeholders of server/.env.example
+git log --all --name-only --format= | grep -E "(^|/)\.env$|marking\.env"
+# nothing
+cd server && env -u JWT_SECRET DATABASE_URL=postgres://localhost/x node src/index.js; echo "exit $?"
+# The server cannot start: Missing environment variable JWT_SECRET. Copy server/.env.example to server/.env and fill it in.
+# exit 1
+```
+
+**S3.** A request from another origin gets no CORS header:
+
+```http
+GET /api/auth/me HTTP/1.1
+Origin: http://attacker.example
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "user": { "id": "u-linh", "name": "Nguyễn Thùy Linh", "role": "customer" } }
+```
+
+The answer has no `Access-Control-Allow-Origin` header, so a page on `attacker.example` cannot read it.
 
 ## Tests
