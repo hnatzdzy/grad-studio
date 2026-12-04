@@ -1,6 +1,8 @@
-// Reminders of the two bookings in 'Đã đặt lịch', as the mock makes them: GS-1020's was sent on
-// 16/10 at 08:30 (24 hours before its 08:30 make-up); GS-1022's is due 21/10 at 13:00 and not sent.
-// GS-1024 has none: it is in 'Chờ cọc 30%' (reminders.md).
+// Reminders of the two bookings in 'Đã đặt lịch', both already sent, so that npm run reminders on
+// 23/10 (APP_NOW) sends nothing for a shoot that is over. GS-1020's went out on 16/10 at 08:30,
+// 24 hours before its 08:30 make-up. GS-1022 was booked on 22/10 at 08:01, after its nominal time
+// (21/10 13:00), so its reminder was due at once and went out at the next run, 08:05 (PO 30); the
+// mock leaves it unsent at 21/10 13:00 instead. GS-1024 has none: it is in 'Chờ cọc 30%'.
 
 /** Deletes the rows this file adds. @param {import('pg').PoolClient} client */
 export async function remove(client) {
@@ -13,9 +15,9 @@ const REMINDERS = [
     code: 'GS-1022',
     milestone: 'Trang điểm 13:00 ngày 22/10/2026',
     milestoneAt: '2026-10-22T13:00:00+07:00',
-    sendAt: '2026-10-21T13:00:00+07:00',
-    emailStatus: 'Chưa gửi',
-    sentAt: null,
+    sendAt: '2026-10-22T08:05:00+07:00',
+    emailStatus: 'Đã gửi',
+    sentAt: '2026-10-22T08:05:00+07:00',
     createdAt: '2026-10-22T08:01:00+07:00',
   },
   {
