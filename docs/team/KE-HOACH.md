@@ -284,3 +284,55 @@ Các quyết định 16–31 trong `docs/team/PO-DECISIONS.md` (đăng ngày 26/
 **Hằng và Yến**
 
 - `conversations-customer.md` và `conversations-admin.md`: đề xuất mới thay đề xuất cũ (18); hội thoại quay về `Đang tư vấn` khi Admin đề xuất lại trước khi có booking (23); quy tắc nối tin vào hội thoại và việc mở một hội thoại cụ thể (17, 24); đề xuất giờ ngoài giờ mở cửa bị từ chối (22); số người của Kỷ yếu lớp khi gửi yêu cầu đặt lịch (16).
+
+## 10. Kế hoạch PA#4 (đề xuất ngày 4/12, chờ nhóm chốt)
+
+Đây là đề xuất để cả nhóm đọc rồi chốt, chưa giao việc trên GitHub. Mục này **bổ sung** cho Sprint 3 (mục 3), không thay nó: Sprint 3 nói ai làm gì, mục này thêm thứ tự, người review, mốc theo ngày, các chữ ký hàm dùng chung và rủi ro. Hạn nộp PA#4 là **Thứ Tư 16/12, 22:00** (nộp trước 20:00 để chạy `marking.env`); PA#5 và slide/video PA#6 là 23/12, khớp đề trong `docs/requires/` và Sprint 4. Mọi tên file `server/…` và tên hàm dưới đây là **đề xuất**, chốt khi review PR đầu tiên chứa chúng.
+
+**Chưa rõ hoặc còn thiếu** (nhóm bổ sung hoặc chốt, đừng đoán):
+
+- Mỗi người còn bận gì khác trong 4–16/12: chưa có thông tin. Kế hoạch giả định ba người làm được như nhau mỗi ngày; ai bận thì sửa mốc bằng một commit riêng.
+- Cổng thanh toán sandbox cho R8: mục 7 giao Vy chọn trước 3/12, nhưng trong repo chưa có tên cổng nào (`BACKEND.md` còn trống, `docs/api/payments.md` chỉ nói "sandbox gateway"). Cần chốt tên cổng, tài khoản thử và `marking.env` trước 7/12 (xem rủi ro 3).
+- Đề PA#4 đòi tài khoản demo `customer2` và `staff3` và biến `APP_NOW` trong `.env.example`. `FRONTEND.md` §3 chưa có hai tài khoản đó, và `APP_NOW` chưa có ở đâu trong repo.
+- `docs/team/YEU-CAU.md` còn ghi định nghĩa R1–R9 và S1–S5 là "chưa đăng"; `docs/design/` chỉ có `README.md`, chưa có `data-model.md` như Sprint 0 ghi. `BACKEND.md` đòi mục Data model, nên mô hình dữ liệu sẽ nằm ở đó.
+- Người review từng PR chọn khi mở PR (mục 6); bảng chuỗi nhánh ở 10.3 chỉ là gợi ý.
+
+### 10.1 Chia việc theo tính năng và theo luật
+
+Theo người sở hữu ở mục 2. Cột "File contract" là file trong `docs/api/` mà server phải trả lời đúng từng ví dụ.
+
+| Tính năng | Chủ | File contract | Luật |
+| --- | --- | --- | --- |
+| F1 Trang chủ + danh mục | Hằng | `catalogue.md` | — |
+| F2 Đăng nhập + vai trò | Vy | `auth.md` | S4 |
+| F3 Hỏi studio (khách) | Hằng | `conversations-customer.md` | — |
+| F4 Hội thoại (Admin) | Yến | `conversations-admin.md`, `notifications-admin.md` | — |
+| F5 Kiểm tra trùng: hàm và endpoint | Vy | `availability.md` | R1 |
+| F5 Kiểm tra trùng: màn Admin gọi hàm | Yến | dùng `availability.md` | R1 |
+| F6 Đồng ý giờ (khách) | Hằng | `conversations-customer.md` (`proposal-answers`) | R2 |
+| F6 Tạo booking (Admin) | Yến | `bookings-admin.md` | R2 |
+| F7 Lịch của tôi, cọc, cổng thanh toán, nhắc lịch trong tài khoản | Vy | `bookings-customer.md`, `payments.md`, `reminders.md` | R3, R4, R8 |
+| F7 Nhắc lịch bằng e-mail | Yến | `reminders.md` (phần gửi) | R9 |
+| F8 Việc nhân viên + đăng ảnh xem trước | Hằng | `staff-jobs.md` | S4, S5 |
+| F9 Chọn ảnh, trả 70%, Nhận ảnh | Hằng | `gallery.md` | R5, R6 |
+| F10 Quản lý booking | Yến | `bookings-admin.md` | R7 |
+| F11 Superadmin | Vy | `admin.md` | S4 |
+
+Mỗi luật có **đúng một người sở hữu**: người đó viết test của luật, và là người trả lời khi giám khảo hỏi về luật đó. Test đặt trong `server/test/`, tên test bắt đầu bằng mã luật (ví dụ `R3 deposit amount comes from the package`).
+
+| Luật | Chủ | Nơi server ép luật (đề xuất) | File test (đề xuất) |
+| --- | --- | --- | --- |
+| R1 Trùng người/phòng | Vy | `services/availability.js` | `R1-clash.test.js` |
+| R2 Booking chỉ sau khi khách đồng ý | Yến | `services/bookings.js` (tạo booking) | `R2-agreement.test.js` |
+| R3 Tiền do server tính | Vy | `services/money.js` | `R3-money.test.js` |
+| R4 Cọc giữ chỗ, kiểm tra lại | Vy | `services/payments.js` | `R4-deposit.test.js` |
+| R5 Chọn ảnh | Hằng | `services/gallery.js` | `R5-photo-choice.test.js` |
+| R6 Các bước theo thứ tự | Hằng | `services/bookingFlow.js` (bảng chuyển trạng thái; chữ ký do Vy chốt, xem 10.2) | `R6-steps.test.js` |
+| R7 Đổi giờ, hủy | Yến | `services/bookings.js` (đổi/hủy) | `R7-change-cancel.test.js` |
+| R8 Cổng thanh toán thật | Vy | `services/gateway.js` | `R8-gateway.test.js` |
+| R9 E-mail nhắc lịch | Yến | `services/reminders.js` và `npm run reminders` | `R9-reminder-mail.test.js` |
+| S1 Truy vấn ghép chuỗi | Vy | `repositories/` (chỉ truy vấn có tham số; tên cột sắp xếp/lọc kiểm theo danh sách) | `S1-injection.test.js` |
+| S2 Bí mật trong code | Vy | `config.js` (thiếu `JWT_SECRET` thì dừng) | `S2-secret.test.js` |
+| S3 CORS | Vy | `app.js` | `S3-cors.test.js` |
+| S4 Kiểm tra chủ sở hữu | Vy | `middleware/auth.js` và hàm kiểm tra chủ; mỗi chủ endpoint đặt kiểm tra trong truy vấn của mình | `S4-ownership.test.js` (bảng ca của đề) |
+| S5 Upload | Hằng | `middleware/upload.js` | `S5-upload.test.js` |
