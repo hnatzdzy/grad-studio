@@ -1,0 +1,44 @@
+// Reminders of the two bookings in 'Đã đặt lịch', as the mock makes them: GS-1020's was sent on
+// 16/10 at 08:30 (24 hours before its 08:30 make-up); GS-1022's is due 21/10 at 13:00 and not sent.
+// GS-1024 has none: it is in 'Chờ cọc 30%' (reminders.md).
+
+/** Deletes the rows this file adds. @param {import('pg').PoolClient} client */
+export async function remove(client) {
+  await client.query('DELETE FROM reminders');
+}
+
+const REMINDERS = [
+  {
+    id: 'rem-1',
+    code: 'GS-1022',
+    milestone: 'Trang điểm 13:00 ngày 22/10/2026',
+    milestoneAt: '2026-10-22T13:00:00+07:00',
+    sendAt: '2026-10-21T13:00:00+07:00',
+    emailStatus: 'Chưa gửi',
+    sentAt: null,
+    createdAt: '2026-10-22T08:01:00+07:00',
+  },
+  {
+    id: 'rem-2',
+    code: 'GS-1020',
+    milestone: 'Trang điểm 08:30 ngày 17/10/2026',
+    milestoneAt: '2026-10-17T08:30:00+07:00',
+    sendAt: '2026-10-16T08:30:00+07:00',
+    emailStatus: 'Đã gửi',
+    sentAt: '2026-10-16T08:30:00+07:00',
+    createdAt: '2026-10-15T09:01:00+07:00',
+  },
+];
+
+/** @param {import('pg').PoolClient} client */
+export async function insert(client) {
+  for (const r of REMINDERS) {
+    await client.query(
+      `INSERT INTO reminders (id, booking_code, milestone, milestone_at, send_at, email_status,
+         sent_at, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [r.id, r.code, r.milestone, r.milestoneAt, r.sendAt, r.emailStatus, r.sentAt, r.createdAt],
+    );
+  }
+  await client.query("SELECT setval('reminder_number_seq', 3, false)");
+}
