@@ -43,23 +43,27 @@ async function createJobs(q, code, now) {
 }
 
 /**
- * Stores the staff chosen for a booking, replacing an earlier choice: one row per job type given
- * (no `makeup` for a booking without make-up, PO 32). The endpoint has checked who may do which
- * job. Jobs are only created once the booking is `Đã đặt lịch`: for a booking waiting for its
- * deposit this creates none; for a booked one it also creates the missing jobs.
+ * Stores the staff chosen for a booking waiting for its deposit, replacing an earlier choice: one
+ * row per job type given (no `makeup` for a booking without make-up, PO 32). The endpoint has
+ * checked who may do which job. It creates no job: assignStaff does, when the deposit succeeds.
+ * Once the booking has left `Chờ cọc 30%` its staff can no longer be changed here, because its
+ * jobs already carry the people chosen before.
  *
  * Called by: booking creation (Yến).
  *
- * @param {{ db: import('pg').Pool | import('pg').PoolClient, now?: () => Date }} ctx
+ * @param {{ db: import('pg').Pool | import('pg').PoolClient }} ctx
  * @param {{ code: string }} booking
  * @param {Assignments} assignments
- * @returns {Promise<object[]>} the jobs of the booking (`jobId`, `bookingCode`, `type`, `userId`,
- *   `status`), `[]` while it waits for its deposit
- * @throws {AppError} 404 `NOT_FOUND` for an unknown booking
+ * @returns {Promise<Array<{ jobType: string, userId: string }>>} the stored choices
+ * @throws {AppError} 404 `NOT_FOUND` for an unknown booking; 409 `INVALID_STATUS` when the booking
+ *   is not in `Chờ cọc 30%`
  */
 export async function createJobsForBooking(ctx, booking, assignments) {
   return inTransaction(ctx.db, async (q) => {
     const row = await lockBooking(q, booking.code);
+    if (row.status !== 'Chờ cọc 30%') {
+      throw new AppError(409, 'INVALID_STATUS', 'Chỉ chọn nhân viên khi booking đang chờ cọc.');
+    }
     await q.query('DELETE FROM booking_assignments WHERE booking_code = $1', [row.code]);
     for (const type of JOB_TYPES.filter((t) => assignments[t])) {
       await q.query(
@@ -67,8 +71,11 @@ export async function createJobsForBooking(ctx, booking, assignments) {
         [row.code, type, assignments[type]],
       );
     }
-    if (row.status !== 'Đã đặt lịch') return [];
-    return createJobs(q, row.code, ctx.now?.() ?? new Date());
+    const { rows } = await q.query(
+      'SELECT job_type, user_id FROM booking_assignments WHERE booking_code = $1 ORDER BY job_type',
+      [row.code],
+    );
+    return rows.map((r) => ({ jobType: r.job_type, userId: r.user_id }));
   });
 }
 
