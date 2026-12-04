@@ -1,5 +1,5 @@
 import { seed } from '../../db/seed/index.js';
-import { createDb, migrate } from '../../src/db.js';
+import { createDb } from '../../src/db.js';
 
 /**
  * The pool to the database in DATABASE_URL, which the tests may erase.
@@ -12,15 +12,14 @@ export function createTestDb() {
 }
 
 /**
- * Erases everything in the database in DATABASE_URL, then applies the migrations: an empty
- * database with the current schema. Call it in `before` of a test file that writes data; the V2
- * seed functions build on it.
+ * Erases everything in the database in DATABASE_URL: an empty schema, as a new database is when
+ * the markers run `npm run seed`. The seed applies the migrations itself; use `seededTestDb()` for
+ * a database with the schema and the seed.
  * @param {import('pg').Pool} db
  */
 export async function resetDb(db) {
   await db.query('DROP SCHEMA public CASCADE');
   await db.query('CREATE SCHEMA public');
-  await migrate(db);
 }
 
 /**
