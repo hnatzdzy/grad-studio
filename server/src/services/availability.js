@@ -165,8 +165,12 @@ export async function checkClash({ db }, { items, excludeBookingId }) {
       : [];
   });
 
+  // The free time moves the whole request, so two items that overlap each other keep
+  // overlapping at every time: no suggestion then, as when every clash is between items.
   const wantsSuggestion =
-    outsideHours.length === 0 && clashes.some((clash) => clash.otherItemIndex === null);
+    outsideHours.length === 0 &&
+    clashes.length > 0 &&
+    clashes.every((clash) => clash.otherItemIndex === null);
   return {
     available: clashes.length === 0 && outsideHours.length === 0,
     clashes,
