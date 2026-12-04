@@ -413,7 +413,7 @@ Số bậc mở cùng lúc không quá 3: V3 phải merge (9/12) trước khi `v
 
 ### 10.6 Mốc theo ngày, tính lùi từ 16/12
 
-Thứ trong tuần: 4/12 Thứ Sáu, 6/12 Chủ nhật, 13/12 Chủ nhật, 16/12 Thứ Tư. Mỗi lần CI chạy khoảng 5 phút (bước Mock tests chiếm khoảng 4 phút, đo ngày 4/12); mỗi PR tính ít nhất một vòng review, và PA#3 cho thấy chờ review của Hằng và Yến có trung vị 5,9 và 8,1 giờ. Kế hoạch giả định review xong trong 24 giờ; đây là đề xuất, chưa phải quy tắc.
+Thứ trong tuần: 4/12 Thứ Sáu, 6/12 Chủ nhật, 13/12 Chủ nhật, 16/12 Thứ Tư. Mỗi lần CI chạy khoảng 5 phút (bước Mock tests chiếm khoảng 4 phút, đo ngày 4/12); mỗi PR tính ít nhất một vòng review, và ở PA#3 thời gian từ mở PR đến merge của PR do Hằng và Yến mở có trung vị 5,9 và 8,1 giờ. Kế hoạch giả định review xong trong 24 giờ; đây là đề xuất, chưa phải quy tắc.
 
 | Ngày | Mốc |
 | --- | --- |
