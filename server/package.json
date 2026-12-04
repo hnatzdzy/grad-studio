@@ -1,0 +1,15 @@
+{
+  "name": "gradstudio-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GradStudio Express back end (PA#4)",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 \"test/*.test.js\"",
+    "seed": "node --env-file-if-exists=.env db/seed/index.js"
+  }
+}
