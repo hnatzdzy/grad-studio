@@ -224,7 +224,7 @@ Phải **chạy qua API và có trong `docs/api/`** mới được trọn 4 đi�
 ## 6. Quy tắc làm việc (tóm tắt — bản đầy đủ trong `AGENTS.md`)
 
 - Một việc = một nhánh `<tên>/<việc>` = một PR = **ít nhất một commit dưới tên người làm** + **một file entry AI-LOG cùng PR** (`docs/ai-log/entries/pa4/…`, xem `docs/ai-log/README.md`). Trong PR tính năng **không sửa** `AI-LOG.md` và `brief.md` ở gốc; hai file đó được dựng lại từ các file entry lúc nộp.
-- Mọi PR cần **một người khác tác giả duyệt** và **CI xanh** mới merge, kể cả PR chỉ đổi tài liệu. Vy review và merge PR của Hằng và Yến; PR của Vy do Hằng hoặc Yến review, rồi Vy merge. Không ai push thẳng vào `main`.
+- Mọi PR cần **một người khác tác giả duyệt** và **CI xanh** mới merge, kể cả PR chỉ đổi tài liệu. Vy review và merge PR của Hằng và Yến; PR của Vy do Hằng hoặc Yến review, rồi Hằng hoặc Yến merge được. Không ai push thẳng vào `main`.
 - Làm nối tiếp: được tạo nhánh từ nhánh PR chưa merge của đồng đội (tối đa 3 bậc) để không phải chờ; người làm tiếp review luôn phần trước; chỉ mở PR vào `main` sau khi PR trước đã merge.
 - Contract đổi → sửa `docs/api/` **trong commit riêng, trước** commit code.
 - Không `push --force`, không rebase nhánh đã push, không gộp/tách lịch sử sau khi làm xong (rubric không tính).
