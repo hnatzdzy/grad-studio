@@ -1,0 +1,45 @@
+import { AppError, notFound, validationFailed } from '../errors.js';
+
+/** Last route: a path that no router answered. */
+export function notFoundHandler(_req, _res, next) {
+  next(notFound());
+}
+
+// Errors the body parser raises for a request body it cannot read.
+function fromBodyParser(err) {
+  if (err.type === 'entity.parse.failed') {
+    return validationFailed({}, 'Nội dung gửi lên không phải JSON hợp lệ.');
+  }
+  if (err.type === 'entity.too.large') {
+    return validationFailed({}, 'Nội dung gửi lên quá lớn.');
+  }
+  if (typeof err.type === 'string' && err.status >= 400 && err.status < 500) {
+    return validationFailed({}, 'Nội dung gửi lên không đọc được.');
+  }
+  return null;
+}
+
+/**
+ * The one error handler. Every answer has the shape { error: { code, message, details? } }; an
+ * error the server did not expect is logged here and answered with a generic message, never with
+ * its text or its stack.
+ * @param {{ error: (err: unknown) => void }} logger
+ */
+export function createErrorHandler(logger) {
+  // Express reads the four parameters to know this is an error handler.
+  return (err, _req, res, next) => {
+    if (res.headersSent) return next(err);
+
+    const known = err instanceof AppError ? err : fromBodyParser(err);
+    if (known) {
+      const error = { code: known.code, message: known.message };
+      if (known.details !== undefined) error.details = known.details;
+      return res.status(known.status).json({ error });
+    }
+
+    logger.error(err);
+    return res
+      .status(500)
+      .json({ error: { code: 'INTERNAL', message: 'Có lỗi xảy ra, vui lòng thử lại.' } });
+  };
+}

@@ -1,21 +1,70 @@
 # server/
 
-The PA#4 Express back end, serving the same contract as the mock on the port in `PORT` (3001 by default).
-
-Planned layout:
+The PA#4 Express back end. It serves the contract of `docs/api/` on the port in `PORT` (3001 by default); the front end in `client/` calls relative `/api` paths and runs on it unchanged. How to run it, and every variable: [`BACKEND.md`](../BACKEND.md#how-to-run).
 
 ```
 src/
-  app.js            Express app (exported for tests)
-  index.js          listen on PORT (3001)
-  routes/           one router per resource in docs/api/
-  controllers/      parse request, call service, shape response
-  services/         business rules R1–R9 (clash check, payments, gallery…)
-  repositories/     SQL only, parameterised
-  middleware/       auth (JWT), requireRole, error handler (one error shape)
+  index.js          reads the config, opens the pool, listens on PORT (every interface)
+  app.js            createApp({ db, now, config, logger, mount }): the Express app, not listening
+  config.js         the only module that reads process.env; stops when JWT_SECRET is missing
+  clock.js          "now": the real time, or APP_NOW
+  errors.js         AppError and the helpers for the common errors (the one error shape)
+  db.js             the pg pool, and migrate() for db/migrations/*.sql
+  middleware/
+    error.js        the 404 and the one error handler; no stack trace in any answer
+    validate.js     validateBody(schema): 400 VALIDATION_FAILED, unknown fields refused
+    auth.js         requireAuth (JWT, role from the token), requireRole(...roles)
+  routes/
+    index.js        registerRoutes(app): one line per resource (see below)
+    <resource>.js   one router per resource of docs/api/
+  controllers/<resource>.js    parse the request, call a service, shape the response
+  services/<resource>.js       the business rules R1–R9
+  repositories/<resource>.js   SQL only, parameterised, never built from strings
+  services/                    shared functions, owned by Vy (table below)
 db/
-  schema.sql
-  seed.js           recreates GS-1024 and the demo accounts
-test/               node:test — contract examples + failure case of each rule
-.env.example        PORT, JWT_SECRET, SMTP_* (copy to .env, never commit .env)
+  migrations/       NNN-<name>.sql, applied in file-name order
+  seed/             index.js and one file per resource (written in V2)
+test/
+  *.test.js         node:test, named by the rule (R3-money.test.js) or the resource
+  helpers/          startTestServer, resetDb, tokenFor, setBookingState, setConversationState
+.env.example        every variable the server reads, with a placeholder
 ```
+
+## Who edits what (`docs/team/KE-HOACH.md` §10.4)
+
+- Each resource has one set of files, `routes/`, `controllers/`, `services/` and `repositories/<resource>.js`, named like its file in `docs/api/`. Only the owner of the resource (§10.1) edits them.
+- `routes/index.js` is shared: add **one line** for your resource, for example `app.use('/api/catalogue', catalogueRouter);`.
+- Migrations: Vy 000–099, Hằng 100–199, Yến 200–299. A column you need later goes in a migration of your range.
+- The shared functions and the helpers in `test/helpers/` are Vy's. Call them; never write your own copy of a clash check, a money calculation or a status check. If one must change, stop and tell Vy.
+
+| Shared function | File | Rule |
+| --- | --- | --- |
+| `checkClash(ctx, { items, excludeBookingId })` | `services/availability.js` | R1 |
+| `depositFor(price)`, `remainingFor(price, deposit)` | `services/money.js` | R3 |
+| `assertTransition(booking, action)` | `services/transitions.js` | R6 |
+| `proposeTime`, `answerProposal`, `setConversationStatus` | `services/conversation-core.js` | R2 |
+| `scheduleReminders(ctx, booking)` | `services/reminder-schedule.js` | R4, R9 |
+| `createJobsForBooking`, `assignStaff` | `services/jobs-core.js` | R4 |
+
+In V1 each has a signature and a doc comment and throws `not implemented`; the bodies come in V2.
+
+## Writing a test
+
+For example (this route does not exist yet, so this test would be red, as a first test should be):
+
+```js
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { startTestServer, tokenFor } from './helpers/index.js';
+
+let server;
+before(async () => (server = await startTestServer()));
+after(() => server.close());
+
+test('R3 deposit amount comes from the package', async () => {
+  const res = await server.request('GET', '/api/bookings', { token: tokenFor('linh') });
+  assert.equal(res.status, 200);
+});
+```
+
+`startTestServer()` opens the app in the same process on a random port; open it once per file. `tokenFor(name)` signs a token for a demo account of `FRONTEND.md` §3 with the `JWT_SECRET` of the environment, so a test does not wait for sign-in. `resetDb(db)` erases the database in `DATABASE_URL` and applies the migrations; `npm test` runs one file at a time because the files share that database.

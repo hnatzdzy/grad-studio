@@ -9,6 +9,21 @@ on:
 jobs:
   gates:
     runs-on: ubuntu-latest
+    # The server tests (PA#4) need PostgreSQL 17, as the markers' machine has. No password: the
+    # service only listens inside the job.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: gradstudio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d gradstudio_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
 
@@ -49,9 +64,14 @@ jobs:
           npm ci
           npm run build
 
+      # node:test files in server/test/ against the PostgreSQL service above. The install is the one
+      # of the markers (no install scripts). The signing key is made for this run, never written down.
       - name: Server tests
         if: hashFiles('server/package.json') != ''
+        env:
+          DATABASE_URL: postgres://postgres@localhost:5432/gradstudio_test
         run: |
           cd server
-          npm ci
+          npm ci --ignore-scripts
+          export JWT_SECRET="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")"
           npm test

@@ -2,6 +2,8 @@ node_modules/
 .env
 .env.*
 !.env.example
+# Given to the markers beside the zip, never in git
+marking.env
 *.db
 *.db-journal
 *.sqlite
