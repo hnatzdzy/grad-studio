@@ -28,6 +28,27 @@ describe('state setters for tests', () => {
     );
   });
 
+  test('state setters: setBookingState dates what it adds at the story time, or at the given now', async () => {
+    const storyNow = new Date(
+      `${process.env.APP_NOW || '2026-10-23T14:00'}:00+07:00`,
+    ).toISOString();
+    await setBookingState(db, 'GS-1024', { status: 'Đã đặt lịch', photosChosen: true });
+    const booked = await db.query(
+      `SELECT b.booked_at, p.settled_at, s.saved_at FROM bookings b
+       JOIN payments p ON p.booking_code = b.code AND p.type = 'deposit'
+       JOIN photo_selections s ON s.booking_code = b.code WHERE b.code = 'GS-1024'`,
+    );
+    assert.deepEqual(
+      Object.values(booked.rows[0]).map((d) => d.toISOString()),
+      [storyNow, storyNow, storyNow],
+    );
+
+    const given = new Date('2026-10-20T09:00:00+07:00');
+    await setBookingState(db, 'GS-1023', 'Đã đặt lịch', { now: () => given });
+    const other = await db.query("SELECT booked_at FROM bookings WHERE code = 'GS-1023'");
+    assert.equal(other.rows[0].booked_at.toISOString(), given.toISOString());
+  });
+
   test('state setters: setBookingState takes the steps of R6 as flags', async () => {
     await setBookingState(db, 'GS-1024', {
       status: 'Đã đặt lịch',

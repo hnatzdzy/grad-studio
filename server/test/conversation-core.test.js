@@ -33,8 +33,11 @@ const PREMIUM_26 = {
   ],
 };
 
-const isRefusal = (status, code) => (err) =>
-  err instanceof AppError && err.status === status && err.code === code;
+const isRefusal = (status, code, message) => (err) =>
+  err instanceof AppError &&
+  err.status === status &&
+  err.code === code &&
+  (message === undefined || err.message === message);
 
 async function conversation(db, id) {
   const { rows } = await db.query(
@@ -65,7 +68,7 @@ describe('conversation core', () => {
 
     await assert.rejects(
       answerProposal(ctx(linh), 'conv-linh-pending', 'prop-linh-pending', 'accepted'),
-      isRefusal(409, 'INVALID_STATUS'),
+      isRefusal(409, 'INVALID_STATUS', 'Đề xuất này đã được thay bằng đề xuất mới.'),
     );
     const answered = await answerProposal(
       ctx(linh),
@@ -77,13 +80,14 @@ describe('conversation core', () => {
     assert.equal((await conversation(db, 'conv-linh-pending')).proposal_status, 'accepted');
 
     const messages = await db.query(
-      "SELECT kind, proposal_id, decision FROM messages WHERE conversation_id = 'conv-linh-pending' ORDER BY seq",
+      "SELECT kind, proposal_id, decision, text FROM messages WHERE conversation_id = 'conv-linh-pending' ORDER BY seq",
     );
     assert.deepEqual(
       messages.rows.map((m) => m.kind),
       ['bookingRequest', 'proposal', 'proposal', 'proposalAnswer'],
       'the chat keeps the earlier proposal',
     );
+    assert.equal(messages.rows.at(-1).text, 'Đã đồng ý lịch đề xuất.');
   });
 
   test('conversation core: a proposal after agreement but before a booking reopens the conversation (PO 23)', async () => {
@@ -107,9 +111,13 @@ describe('conversation core', () => {
     );
     assert.equal(answered.status, 'Đang tư vấn');
     assert.equal((await conversation(db, 'conv-linh-pending')).proposal_status, 'declined');
+    const last = await db.query(
+      "SELECT text FROM messages WHERE conversation_id = 'conv-linh-pending' ORDER BY seq DESC LIMIT 1",
+    );
+    assert.equal(last.rows[0].text, 'Đã từ chối lịch đề xuất.');
     await assert.rejects(
       answerProposal(ctx(linh), 'conv-linh-pending', 'prop-linh-pending', 'accepted'),
-      isRefusal(409, 'INVALID_STATUS'),
+      isRefusal(409, 'INVALID_STATUS', 'Bạn đã trả lời đề xuất này.'),
       'an answered proposal cannot be answered again',
     );
   });
@@ -164,11 +172,26 @@ describe('conversation core', () => {
     );
   });
 
-  test('conversation core: only the customer of the conversation can answer', async () => {
+  test('conversation core: answering is refused with the errors of conversations-customer.md', async () => {
+    await assert.rejects(
+      answerProposal(ctx(linh), 'conv-nope', 'prop-linh-pending', 'accepted'),
+      isRefusal(404, 'NOT_FOUND', 'Không tìm thấy hội thoại này.'),
+    );
     await assert.rejects(
       answerProposal(ctx(hoa), 'conv-linh-pending', 'prop-linh-pending', 'accepted'),
-      isRefusal(404, 'NOT_FOUND'),
+      isRefusal(403, 'FORBIDDEN', 'Bạn không có quyền thực hiện thao tác này.'),
+      'the thread is another customer’s',
     );
+    await assert.rejects(
+      answerProposal(ctx(linh), 'conv-linh-1024', 'prop-linh-afternoon', 'accepted'),
+      isRefusal(409, 'INVALID_STATUS', 'Hội thoại này đã có booking, không thể trả lời đề xuất.'),
+    );
+    await assert.rejects(
+      answerProposal(ctx(linh), 'conv-linh-pending', 'prop-offer-accepted', 'accepted'),
+      isRefusal(404, 'NOT_FOUND', 'Không tìm thấy đề xuất này.'),
+      'a proposal of another thread',
+    );
+    assert.equal((await conversation(db, 'conv-linh-pending')).proposal_status, 'pending');
   });
 
   test('conversation core: setConversationStatus allows the first reply and the end, nothing else', async () => {

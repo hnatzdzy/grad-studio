@@ -82,15 +82,14 @@ describe('jobs core', () => {
     );
   });
 
-  test('jobs core: createJobsForBooking on a booked booking also creates the jobs', async () => {
-    await db.query(
-      "UPDATE bookings SET status = 'Đã đặt lịch', booked_at = now() WHERE code = 'GS-1024'",
+  test('jobs core: createJobsForBooking is refused once the booking no longer waits for its deposit', async () => {
+    // GS-1020 is booked: changing its staff here would leave its jobs with the old people.
+    const before = await jobs(db, 'GS-1020');
+    await assert.rejects(
+      createJobsForBooking({ db }, { code: 'GS-1020' }, { shoot: 'u-tuan', edit: 'u-staff3' }),
+      (err) => err instanceof AppError && err.status === 409 && err.code === 'INVALID_STATUS',
     );
-    await createJobsForBooking(
-      { db },
-      { code: 'GS-1024' },
-      { makeup: 'u-mai', shoot: 'u-tuan', edit: 'u-tuan' },
-    );
-    assert.equal((await jobs(db, 'GS-1024')).length, 3);
+    assert.deepEqual(await jobs(db, 'GS-1020'), before);
+    assert.equal((await assignments(db, 'GS-1020')).length, 3);
   });
 });

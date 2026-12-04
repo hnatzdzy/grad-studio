@@ -163,6 +163,26 @@ describe('checkClash', () => {
     assert.equal(endsAtClose.available, true);
   });
 
+  test('checkClash: when items clash with each other and with a busy block, no free time is offered', async () => {
+    // Moving both items keeps them overlapping, so every later time would still clash.
+    const answer = await checkClash(ctx, {
+      items: [
+        item(['staff:mai'], on24('09:00'), on24('10:00')),
+        item(['staff:mai'], on24('09:30'), on24('10:30')),
+      ],
+    });
+    assert.equal(answer.available, false);
+    assert.deepEqual(
+      answer.clashes.map((c) => [c.itemIndex, c.otherItemIndex]),
+      [
+        [0, null],
+        [1, null],
+        [1, 0],
+      ],
+    );
+    assert.equal(answer.suggestion, null);
+  });
+
   test('checkClash: the weekly opening hours of admin.md apply, and a closed day is outside', async () => {
     const day = { open: '09:00', close: '18:00', closed: false };
     const weekly = {

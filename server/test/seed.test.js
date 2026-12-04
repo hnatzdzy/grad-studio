@@ -195,8 +195,21 @@ describe('seed', () => {
       'SELECT booking_code, email_status FROM reminders ORDER BY id',
     );
     assert.deepEqual(reminders.rows, [
-      { booking_code: 'GS-1022', email_status: 'Chưa gửi' },
+      { booking_code: 'GS-1022', email_status: 'Đã gửi' },
       { booking_code: 'GS-1020', email_status: 'Đã gửi' },
     ]);
+  });
+
+  test('seed: no reminder is waiting to be sent for a shoot that is already over', async () => {
+    // With APP_NOW on 23/10, npm run reminders must find nothing to send for 17/10 or 22/10.
+    const { rows } = await db.query(
+      `SELECT r.id FROM reminders r WHERE r.email_status = 'Chưa gửi' AND r.replaced_at IS NULL
+         AND r.milestone_at <= '2026-10-23T14:00:00+07:00'`,
+    );
+    assert.deepEqual(rows, []);
+    const sent = await db.query(
+      'SELECT send_at, sent_at, created_at FROM reminders WHERE send_at < created_at',
+    );
+    assert.deepEqual(sent.rows, [], 'no reminder is due before it was made');
   });
 });
