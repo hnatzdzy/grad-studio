@@ -29,7 +29,8 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | Linter | `npm run lint` (ESLint) | locally, CI | 2026-11-21 | a lint error, e.g. unused variable, hooks rule |
 | CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | Workflow committed 2026-11-21; first run pending | any step above fails |
 | Contract check | `contract-check` (PA#3 assignment) | CI | 2026-11-26 | an example in `docs/api/` is malformed or the mock answers differently |
-| Server tests | `npm test` (`node:test`) | CI | 2026-11-27 (the mock tests in `mock/test/`; the tests of `docs/ai-log/build.mjs` from 2026-12-04; the tests of `server/` join in PA#4) | a contract example or a rule's failure case fails |
+| Server tests | `npm test` (`node:test`) | CI | 2026-11-27 (the mock tests in `mock/test/`; the tests of `docs/ai-log/build.mjs` from 2026-12-04; the tests of `server/` are the next row) | a contract example or a rule's failure case fails |
+| Server tests (PA#4) | `npm test` in `server/`, after `npm ci --ignore-scripts` | locally against your own PostgreSQL, CI step "Server tests" against a `postgres:17` service | 2026-12-04 (the service and `--ignore-scripts` came in 1bab153) | a test of the skeleton or of a rule fails, or PostgreSQL does not answer on `DATABASE_URL`. `npm test` erases that database |
 | Client build | `npm run build` in `client/` | CI | <date added> | the build breaks |
 | AI-LOG and brief build check | `npm run logs:check` | locally, before each hand-in (not in CI) | 2026-12-04 | `AI-LOG.md` or `brief.md` is behind the entry files, or an entry file has a wrong name or heading, a repeated heading or a conflict marker |
 
