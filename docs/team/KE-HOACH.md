@@ -1,7 +1,7 @@
 # Kế hoạch sprint và phân công
 
 > Tài liệu nội bộ. Ai làm xong việc thì **tick `[x]` trong cùng commit/PR với việc đó** (không tick dồn), để lịch sử khớp với thực tế.
-> Cập nhật lần cuối: 25/11/2026 — Vy nhận thêm màn F8 và F11, bỏ cột Review, dời hạn contract sang 27/11, mock sang 28/11 và màn sang 30/11 (xem mục 8). Lần trước, 22/11: chia lại chủ tính năng và phân công PA#4–PA#6 (mục 7).
+> Cập nhật lần cuối: 4/12/2026 — thêm mục 10, kế hoạch PA#4 (đề xuất). Trước đó 25/11/2026: Vy nhận thêm màn F8 và F11, bỏ cột Review, dời hạn contract sang 27/11, mock sang 28/11 và màn sang 30/11 (xem mục 8). Lần trước, 22/11: chia lại chủ tính năng và phân công PA#4–PA#6 (mục 7).
 
 ## 1. Thay đổi so với bản phân công cũ (16/11)
 
@@ -429,3 +429,43 @@ Thứ trong tuần: 4/12 Thứ Sáu, 6/12 Chủ nhật, 13/12 Chủ nhật, 16/1
 | 16/12 | Zip (có `.git`, có `client/dist/`, không `node_modules`, không `.env`, không `uploads`), tên file có tổng điểm tự chấm. Nộp **trước 20:00**, kèm `marking.env` bên cạnh zip. 20:00–22:00 chỉ dùng nếu bản nộp có lỗi |
 
 PA#5 làm song song: mỗi sự cố, mỗi lần gate đỏ ghi vào `HARNESS.md` §3 **ngay trong ngày**, mỗi thay đổi `AGENTS.md` có một dòng ở §1 cùng PR. B5 viết contract từ 17/12 (mục 5).
+
+### 10.7 Rủi ro và cách giảm
+
+| # | Rủi ro | Cách giảm |
+| --- | --- | --- |
+| 1 | CI có bước "Server tests" chạy ngay khi `server/package.json` xuất hiện, nhưng CI chưa có PostgreSQL: mọi PR sau V1 đỏ nếu quên | V1 thêm dịch vụ `postgres:17` vào `.github/workflows/ci.yml` trong một commit riêng của chính PR đó; không bỏ qua hay tắt test để CI xanh |
+| 2 | Phần nền chậm chặn cả nhóm; mốc 9/12 của Sprint 3 không giữ được (10.6) | V1 chỉ chứa khung; V2 tách riêng; Hằng và Yến viết test đỏ trên nhánh tạo từ V1 từ 6/12 để không ngồi chờ; dời mốc "endpoint chạy" sang 11/12 nếu nhóm đồng ý |
+| 3 | Cổng thanh toán chưa chốt; thiếu `marking.env` chạy được thì R8 tính là chưa làm; máy chấm không nhận callback từ cổng | Vy chốt cổng và mở tài khoản sandbox trước 7/12; chọn cách xác nhận bằng chữ ký của kết quả trả qua trình duyệt hoặc bằng API hỏi trạng thái (không chỉ IPN/webhook); ghi tên cổng, host sandbox và thẻ thử vào `BACKEND.md`; thử một lần thanh toán thật trong ngày chốt |
+| 4 | Vy là nút thắt: làm phần nền, review mọi PR của Hằng và Yến, và chỉ Vy hiểu server, trong khi vấn đáp PA#6 hỏi từng người | Mỗi chuỗi có một người làm tiếp review phần nền (10.3); một vòng review mỗi PR; ở demo chéo 13/12 mỗi người giải thích một hàm nền cho người kia, AI tắt |
+| 5 | Chữ ký dùng chung đổi giữa chừng làm vỡ code của người khác | Chỉ đổi trong PR của Vy, nêu trong mô tả PR và nhắn nhóm; người khác không sửa riêng trong code của mình |
+| 6 | Hai trợ lý đụng cùng file (`routes/index.js`, `package.json`, `package-lock.json`) | Mỗi trợ lý một worktree (mục 6); `routes/index.js` mỗi người thêm một dòng; `package-lock.json` chỉ đổi trong commit thêm dependency, sau khi merge `main` |
+| 7 | `npm test` phải xong trong 5 phút trên 1 CPU và 1 GB: test của mock cộng lại khoảng 273 giây khi chạy từng file (đo 4/12, mỗi test mở một server riêng) | Test server mở app một lần cho mỗi file (`startTestServer` trong `before`) và đưa CSDL về seed giữa các test; đo thời gian `npm test` của server ngay sau V2; không sửa test của mock trong đợt này |
+| 8 | Gói cần script cài đặt hoặc mã native làm `npm ci --ignore-scripts` hỏng ở máy chấm | Dùng `bcryptjs`, không dùng `bcrypt`; chạy `npm ci --ignore-scripts` sau mỗi dependency mới (10.4) |
+| 9 | Trợ lý sửa test cho qua, hoặc test "xanh" khi endpoint chưa có | 10.5 bước 2 và 4: yêu cầu thành công trong cùng test; đọc `git diff -- server/test` sau mỗi yêu cầu; người review từ chối PR có commit "code" sửa file test |
+| 10 | Quên dựng lại `AI-LOG.md` và `brief.md`, hoặc brief PA#4 không có brief chuẩn | Dựng lại ngày 15/12 theo `docs/ai-log/README.md`; `npm run logs:check` phải đạt; brief chuẩn nằm ở V0, trước code server |
+| 11 | PR chờ review lâu: ở PA#3 có 7 PR chờ trên 24 giờ | PR nhỏ, một việc; review trong 24 giờ (đề xuất); làm nối tiếp để người sau không phải chờ merge |
+| 12 | Mỗi người cần một PostgreSQL riêng và `DATABASE_URL` riêng (mỗi trợ lý một worktree, một cổng) | Thêm cách chạy PostgreSQL cục bộ vào `BACKEND.md` ở V2; không dùng CSDL đám mây (chuỗi kết nối có mật khẩu là bí mật, S2) |
+
+### 10.8 Kế hoạch này giữ được tiêu chí nào, kiểm bằng gì
+
+| Tiêu chí | Cách kế hoạch giữ | Kiểm bằng |
+| --- | --- | --- |
+| PA#4-1 Contract được phục vụ (15) | Mỗi ví dụ trong `docs/api/` là một test chạy vào server; đổi contract thì commit riêng, trước code, có dòng ở `## Changes` | Chạy theo cách chấm ngày 14/12 |
+| PA#4-2 Luật R1–R9 (15) | Mỗi luật một chủ, một file test (10.1) | Bảng "Rules and checks" của `BACKEND.md`, test pass |
+| PA#4-3 Cả luồng trên API thật (10) | `client/dist/` build lại 12/12, demo chéo 13/12, khởi động lại server không seed ngày 14/12 | Đi G1–G11 với tài khoản demo |
+| PA#4-4 Cấu trúc, CSDL, seed (5) | 10.4: mô-đun theo resource, migration, seed chạy lại được | Chạy `npm run seed` hai lần, so trạng thái |
+| PA#4-5 JWT và vai trò (10) | V2; test cho token sai khóa, `alg: none`, hết hạn, sửa nội dung | Test của V2 |
+| PA#4-6 S1–S5 (15) | Chủ từng lỗ hổng (10.1); S4 có bảng ca của đề | Test S1–S5; tìm lịch sử commit để thấy không có bí mật |
+| PA#4-7 Test (10) | 10.5: test đỏ trước, không sửa, không `.skip`; `npm test` ≤ 5 phút | Checkout commit thêm test, chạy, thấy đỏ; đo thời gian trên 1 CPU |
+| PA#4-8 Brief và rules file (5) | V0 trước code server | Đọc `AGENTS.md` và entry brief chuẩn |
+| PA#4-9 AI-LOG (10) | Mỗi task một file entry cùng PR; "Went wrong" ghi test bắt được lỗi; dựng lại 15/12 | `npm run logs:check`; đối chiếu với commit |
+| PA#4-10 Lịch sử commit (5) | 10.5: contract, test, code là commit riêng theo thứ tự; không rebase | `git log` từng nhánh |
+| PA#5-1 Rules file và lịch sử (15) | Mỗi thay đổi `AGENTS.md` (V0 và sau đó) có một dòng ở `HARNESS.md` §1 cùng PR | `git log --follow -p -- AGENTS.md` khớp §1 |
+| PA#5-2 Gate chạy và có thể đỏ (25) | V1 thêm PostgreSQL và test server vào CI; mỗi gate cần một lần đỏ được ghi lại **khi nó thật sự xảy ra**, không dựng ra | `HARNESS.md` §2 và §3, `checks/ci-runs.png` |
+| PA#5-3 Tự rà: gate bắt được gì (25) | Ghi sự cố trong ngày, nhất là lỗi mà test server bắt được ở PA#4 | `HARNESS.md` §3 |
+| PA#5-4 AI-LOG cả dự án (20) | Như PA#4-9 | `AI-LOG.md` dựng từ các file entry |
+| PA#5-5 Human gate (10) | Việc không hoàn tác bằng một lệnh (mở tài khoản sandbox, đính `marking.env`, nộp zip, gắn tag, merge, ngoại lệ tự merge) ghi ở `HARNESS.md` §4: ai làm, ghi ở đâu | Dòng tương ứng trong §4 |
+| PA#5-6 Lịch sử harness (5) | Thay đổi CI và rules file đều là commit riêng, message nói đã đổi gì | `git log` của `.github/workflows/ci.yml` và `AGENTS.md` |
+
+Chỗ đề chưa nói rõ: thứ tự gửi ví dụ khi một ví dụ cần trạng thái mà seed không có (đề bảo: mở đầu bằng các yêu cầu tạo trạng thái đó qua API và ghi một dòng dưới `## Changes`), và nhiều ví dụ hiện giả định dữ liệu của mock; việc rà từng ví dụ vào server cần làm khi V2 xong, chưa ước được ở đây.
