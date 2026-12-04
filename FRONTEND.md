@@ -29,9 +29,11 @@ The *Name* column is the name used in `{{token:<name>}}` in the examples of `doc
 | Name | Role | E-mail | Password | Person in the story |
 | --- | --- | --- | --- | --- |
 | linh | customer | `linh@gradstudio.test` | `demo1234` | Nguyễn Thùy Linh |
+| customer2 | customer | `customer2@gradstudio.test` | `demo1234` | Another customer, with a booking or conversation of their own (PA#4 server checks) |
 | thao | admin | `thao@gradstudio.test` | `demo1234` | Thảo |
 | mai | staff | `mai@gradstudio.test` | `demo1234` | Mai, make-up artist |
 | tuan | staff | `tuan@gradstudio.test` | `demo1234` | Tuấn, photographer |
+| staff3 | staff | `staff3@gradstudio.test` | `demo1234` | A staff member not assigned to GS-1024 (PA#4 server checks) |
 | superadmin | superadmin | `superadmin@gradstudio.test` | `demo1234` | Quản trị hệ thống |
 
 ## 4. Routes
