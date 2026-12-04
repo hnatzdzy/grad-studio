@@ -1,11 +1,15 @@
 // Put a booking or a conversation in a given state without going through the endpoints that lead
 // there, so that a test of one rule does not wait for the code of another rule. Test code only:
 // the server never calls these.
+import { makeNow } from '../../src/clock.js';
 import { inTransaction } from '../../src/db.js';
 import { assignStaff } from '../../src/services/jobs-core.js';
 
 const BOOKING_STATUSES = ['Chờ cọc 30%', 'Đã đặt lịch', 'Hoàn thành', 'Đã hủy'];
 const CONVERSATION_STATUSES = ['Chưa trả lời', 'Đang tư vấn', 'Đã chốt lịch', 'Hoàn thành'];
+
+// The story's "now", as in .env.example: the rows a test adds are dated in October 2026.
+const storyNow = makeNow(process.env.APP_NOW || '2026-10-23T14:00');
 
 async function addPayment(q, code, type, amount, now) {
   await q.query(
@@ -66,15 +70,17 @@ async function choosePhotos(q, code, now) {
  * The steps of R6 can be added as flags: `shootDone` (the shoot job is `Hoàn thành`),
  * `photosChosen` (a saved choice of up to 3 previews), `remainingPaid` (a paid remaining payment),
  * `finalLink` (a link, or `true` for an example link). No reminder is made: call scheduleReminders.
+ * What it adds is dated at the story's "now": APP_NOW, or 2026-10-23T14:00 when it is not set.
  *
  * @param {import('pg').Pool | import('pg').PoolClient} db
  * @param {string} code the booking code, for example `GS-1024`
  * @param {'Chờ cọc 30%' | 'Đã đặt lịch' | 'Hoàn thành' | 'Đã hủy' | { status: string,
  *   shootDone?: boolean, photosChosen?: boolean, remainingPaid?: boolean,
  *   finalLink?: string | true }} state
+ * @param {{ now?: () => Date }} [options] another clock, for example the test server's
  * @returns {Promise<void>}
  */
-export async function setBookingState(db, code, state) {
+export async function setBookingState(db, code, state, { now: clock = storyNow } = {}) {
   const spec = typeof state === 'string' ? { status: state } : state;
   if (!BOOKING_STATUSES.includes(spec.status)) {
     throw new Error(`setBookingState: unknown status "${spec.status}"`);
@@ -83,7 +89,7 @@ export async function setBookingState(db, code, state) {
     const booking = (await q.query('SELECT * FROM bookings WHERE code = $1 FOR UPDATE', [code]))
       .rows[0];
     if (!booking) throw new Error(`setBookingState: no booking ${code}`);
-    const now = new Date();
+    const now = clock();
 
     if (spec.status === 'Chờ cọc 30%') {
       for (const sql of [
