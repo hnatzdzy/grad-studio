@@ -1,12 +1,13 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadConfig } from '../src/config.js';
 
 const complete = {
   DATABASE_URL: 'postgres://localhost/gradstudio_test',
-  JWT_SECRET: 'a-value-for-this-test-only',
+  JWT_SECRET: randomBytes(16).toString('hex'),
 };
 
 describe('skeleton: config', () => {
