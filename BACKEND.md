@@ -23,7 +23,7 @@ docker run -d --name gradstudio-pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRE
 docker exec gradstudio-pg createdb -U postgres gradstudio_test
 ```
 
-Without Docker, install PostgreSQL 17 and run `createdb gradstudio` and `createdb gradstudio_test`. Keep two databases: **`npm test` erases the database in `DATABASE_URL`**, so run the tests against `gradstudio_test`, never against the one you demo with.
+Without Docker, install PostgreSQL 17 and run `createdb gradstudio` and `createdb gradstudio_test`. Keep two databases: **`npm test` erases the database in `DATABASE_URL`**, so run the tests against `gradstudio_test`, never against the one you demo with. It refuses a database that has tables, whose name does not end in `_test` and that the tests never used (the demo database after `npm run seed`); an empty database is accepted, whatever its name.
 
 **2. Install and configure.**
 
@@ -68,6 +68,50 @@ For the reminder e-mails, Mailpit catches the mail on `SMTP_PORT` and shows it o
 | `VNP_HASH_SECRET` | for payments | Key that signs and checks the gateway's results (read in the F7 branch); never in a commit or a chat |
 | `VNP_URL` | for payments | Address of the gateway's payment page in its sandbox (read in the F7 branch) |
 | `VNP_RETURN_URL` | for payments | Where the browser comes back after paying: the client's `/ket-qua-thanh-toan` page (read in the F7 branch) |
+
+## Demo accounts
+
+`npm run seed` creates them. The password of every account is `demo1234`, stored only as a `bcryptjs` hash. The *Name* is what the contract examples write in `{{token:<name>}}` (`FRONTEND.md` §3).
+
+| Name | Role | E-mail | Password | Who, and what the seed gives them |
+| --- | --- | --- | --- | --- |
+| linh | customer | `linh@gradstudio.test` | `demo1234` | Linh of the brief: GS-1024 (`Chờ cọc 30%`), GS-1020 (`Đã đặt lịch`), the conversation `conv-linh-pending` with a proposal she has not answered |
+| customer2 | customer | `customer2@gradstudio.test` | `demo1234` | Another customer, with the conversation `conv-customer2-question` of their own and no booking |
+| thao | admin | `thao@gradstudio.test` | `demo1234` | Thảo, the Admin who proposes times and creates bookings |
+| mai | staff | `mai@gradstudio.test` | `demo1234` | Mai, make-up (`staff:mai`), busy 08:00–12:00 on 24/10/2026 |
+| tuan | staff | `tuan@gradstudio.test` | `demo1234` | Tuấn, shoot and edit (`staff:tuan`) |
+| staff3 | staff | `staff3@gradstudio.test` | `demo1234` | A staff member with no job and no assignment on GS-1024, and not schedulable |
+| superadmin | superadmin | `superadmin@gradstudio.test` | `demo1234` | Settings and Admin accounts; never handles bookings |
+
+The seed also has the locked Admin `khoi@gradstudio.test` and the customers An, Bảo, Hoa and Phúc of the other conversations (`an@`, `bao@`, `hoa@`, `phuc@gradstudio.test`), same password.
+
+## Data model
+
+PostgreSQL 17. The schema is `server/db/migrations/000-…sql` to `007-…sql`, applied in file-name order by `migrate()` (`src/db.js`) and recorded in `schema_migrations`; `npm run seed` applies them first. Times are `timestamptz`, shown with `+07:00`; money is `integer` đồng; ranges are half-open `[start, end)`.
+
+| Table | Main fields | Links | Serves |
+| --- | --- | --- | --- |
+| `users` | `id` (`u-linh`), `email` (unique, lower case), `password_hash`, `name`, `phone`, `role`, `status`, `job_title`, `last_login_at` | — | `auth.md`, `admin.md` |
+| `services` | `id` (`svc-…`), `name`, `description`, `cover_url`, `cover_alt` | — | `catalogue.md` |
+| `packages` | `id` (`pkg-…`), `name`, `shoot_type`, `pricing` (`fixed` or `perPerson`), `price`, `headcount_min/max`, `duration_minutes`, `edited_photos`, `includes_makeup` | `service_id` → services | `catalogue.md`; snapshotted by proposals and bookings |
+| `extras`, `package_extras`, `package_samples`, `reviews` | extra `name`; a package's extras and sample photos in order; reviews by service | → packages, services | `catalogue.md` |
+| `resources` | `key` (`staff:mai`, `room:phong-b`), `name`, `jobs` | `user_id` → users (staff only) | `availability.md` |
+| `busy_blocks` | `resource`, `start_at`, `end_at`, `note` | → resources | `availability.md` (R1) |
+| `settings` | one row: `opening_hours` (the shape of `admin.md`), `reminder_lead_hours` (24), `reminder_send_window` | — | `admin.md`, `availability.md`, `reminders.md` |
+| `conversations` | `id` (`conv-…`), `status` (`Chưa trả lời` … `Hoàn thành`), `current_proposal_id` | `customer_id` → users, `current_proposal_id` → proposals | `conversations-customer.md`, `conversations-admin.md` |
+| `proposals` | `id` (`prop-…`), `status` (`pending`, `accepted`, `declined`), snapshot of package, `price`, `edited_photos`, `extras`, `headcount`, `makeup_required`, `items` (milestones, JSON) | → conversations, packages, users | the same, and booking creation (R2) |
+| `messages` | `id` (`msg-…`), `kind` (`text`, `bookingRequest`, `proposal`, `proposalAnswer`), `text`, `request`, `decision`, `sent_at` | → conversations, users, proposals | the same; `notifications-admin.md` |
+| `bookings` | `code` (`GS-1024`), `status`, snapshot of package, `price`, `deposit`, `remaining` (`deposit + remaining = price`), `edited_photos`, `extras`, `final_link` | `conversation_id` (unique) → conversations, `proposal_id` → proposals, `customer_id`, `created_by` → users | `bookings-admin.md`, `bookings-customer.md` |
+| `booking_items`, `booking_item_resources` | the milestones of a booking (`label`, `start_at`, `end_at`) and the people and room of each | → bookings, resources | the clash check (only bookings in `Đã đặt lịch` count), staff jobs, reminders |
+| `booking_assignments` | the staff chosen at creation: `job_type` → `user_id` | → bookings, users | `bookings-admin.md` |
+| `jobs` | `id` (`job-GS-1024-shoot`), `type`, `status` (`Chưa bắt đầu`, `Đang làm`, `Hoàn thành`) | → bookings, users | `staff-jobs.md` |
+| `payments` | `id` (`pay-1`), `type` (`deposit`, `remaining`), `amount`, `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`), `expires_at`, `settled_at`, `gateway_ref` (unique), `gateway_response` | → bookings | `payments.md` (R3, R4, R8), `gallery.md` |
+| `previews` | `id` (`ph-GS-1020-001`), `file_name` (made up by the server, in `UPLOAD_DIR`), `content_type`, `size_bytes` | → bookings, users | `gallery.md`, `staff-jobs.md` (S5) |
+| `photo_selections`, `selection_photos` | the saved choice of a booking, its photos in order with `note` and `edit_status` | → bookings, previews | `gallery.md` (R5), `staff-jobs.md` |
+| `editing_records` | the editor's `due_date`, report and hand-off link | → bookings, users | `staff-jobs.md` |
+| `reminders` | `id` (`rem-…`), `milestone`, `milestone_at`, `send_at`, `channels`, `email_status`, `replaced_at` | → bookings | `reminders.md` (R4, R9) |
+
+New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `msg-1`, `u-1` are the first ones the API gives on a fresh seed.
 
 ## Structure
 

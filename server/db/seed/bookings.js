@@ -1,0 +1,112 @@
+// Bookings GS-1020 to GS-1023 of mock/data/bookings.json and GS-1024 of the brief, each built from
+// the accepted proposal of its conversation, with its milestones, chosen staff and jobs.
+//   GS-1024  Linh, Premium 1.800.000đ, deposit 540.000đ, remaining 1.260.000đ, Chờ cọc 30%:
+//            make-up 13:00–14:00 Mai, shoot 14:00–16:00 Tuấn in Phòng B, 24/10/2026.
+//   GS-1020  Linh, CV shoot 17/10/2026, Đã đặt lịch: shoot done, photos not chosen yet.
+//   GS-1021  An, Chờ cọc 30%, a deposit payment still running (pay-9004).
+//   GS-1022  An, Đã đặt lịch, everything paid and edited, waiting for the final link.
+//   GS-1023  An, Chờ cọc 30%, deposit paid (pay-9003).
+// The amounts are written here as data; the server computes them with depositFor/remainingFor.
+import { CONVERSATIONS } from './conversations.js';
+
+/** Deletes the rows this file adds. @param {import('pg').PoolClient} client */
+export async function remove(client) {
+  await client.query('DELETE FROM jobs');
+  await client.query('DELETE FROM booking_assignments');
+  await client.query('DELETE FROM booking_item_resources');
+  await client.query('DELETE FROM booking_items');
+  await client.query('DELETE FROM bookings');
+  await client.query('ALTER TABLE booking_items ALTER COLUMN id RESTART WITH 1');
+}
+
+const PACKAGE = {
+  'pkg-tot-nghiep-premium': { shootType: 'Tốt nghiệp cá nhân', deposit: 540000 },
+  'pkg-chan-dung-cv': { shootType: 'Chân dung CV', deposit: 207000 },
+};
+
+const ASSIGNMENTS = { makeup: 'u-mai', shoot: 'u-tuan', edit: 'u-tuan' };
+
+// [code, conversation, status, booked at, job statuses]
+export const BOOKINGS = [
+  [
+    'GS-1020',
+    'conv-linh-1020',
+    'Đã đặt lịch',
+    '2026-10-15T09:01:00+07:00',
+    { makeup: 'Hoàn thành', shoot: 'Hoàn thành', edit: 'Chưa bắt đầu' },
+  ],
+  ['GS-1021', 'conv-studio-1021', 'Chờ cọc 30%', null, null],
+  [
+    'GS-1022',
+    'conv-studio-1022',
+    'Đã đặt lịch',
+    '2026-10-22T08:01:00+07:00',
+    { makeup: 'Hoàn thành', shoot: 'Hoàn thành', edit: 'Hoàn thành' },
+  ],
+  ['GS-1023', 'conv-studio-1023', 'Chờ cọc 30%', null, null],
+  ['GS-1024', 'conv-linh-1024', 'Chờ cọc 30%', null, null],
+];
+
+const plusMinutes = (iso, minutes) => new Date(Date.parse(iso) + minutes * 60000).toISOString();
+
+/** @param {import('pg').PoolClient} client */
+export async function insert(client) {
+  for (const [code, conversationId, status, bookedAt, jobStatuses] of BOOKINGS) {
+    const c = CONVERSATIONS.find((x) => x.conversationId === conversationId);
+    const answer = c.messages.find((m) => m.kind === 'proposalAnswer' && m.decision === 'accepted');
+    const p = c.messages.find((m) => m.kind === 'proposal' && m.proposalId === answer.proposalId);
+    const { shootType, deposit } = PACKAGE[p.packageId];
+    await client.query(
+      `INSERT INTO bookings (code, conversation_id, proposal_id, customer_id, created_by, package_id,
+         package_name, shoot_type, price, deposit, remaining, edited_photos, extras, headcount,
+         makeup_required, status, created_at, booked_at)
+       VALUES ($1, $2, $3, $4, 'u-thao', $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)`,
+      [
+        code,
+        conversationId,
+        p.proposalId,
+        c.customerId,
+        p.packageId,
+        p.package,
+        shootType,
+        p.price,
+        deposit,
+        p.price - deposit,
+        p.editedPhotos,
+        p.extras ?? [],
+        p.headcount ?? null,
+        p.makeupRequired,
+        status,
+        plusMinutes(answer.sentAt, 3),
+        bookedAt,
+      ],
+    );
+    for (const [position, item] of p.items.entries()) {
+      const { rows } = await client.query(
+        `INSERT INTO booking_items (booking_code, position, label, start_at, end_at)
+         VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+        [code, position, item.label, item.start, item.end],
+      );
+      for (const resource of item.resources) {
+        await client.query(
+          'INSERT INTO booking_item_resources (item_id, resource) VALUES ($1, $2)',
+          [rows[0].id, resource],
+        );
+      }
+    }
+    for (const [type, userId] of Object.entries(ASSIGNMENTS)) {
+      await client.query(
+        'INSERT INTO booking_assignments (booking_code, job_type, user_id) VALUES ($1, $2, $3)',
+        [code, type, userId],
+      );
+      if (jobStatuses) {
+        await client.query(
+          `INSERT INTO jobs (id, booking_code, type, user_id, status, created_at, updated_at)
+           VALUES ($1, $2, $3, $4, $5, $6, $6)`,
+          [`job-${code}-${type}`, code, type, userId, jobStatuses[type], bookedAt],
+        );
+      }
+    }
+  }
+  await client.query("SELECT setval('booking_number_seq', 1025, false)");
+}

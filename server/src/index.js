@@ -24,8 +24,11 @@ server.listen(config.port, () => {
   console.info(`GradStudio server listening on port ${config.port}`);
 });
 
+// Stops taking requests, closes idle keep-alive connections (which would keep server.close
+// waiting), then the pool.
 function shutdown() {
   server.close(() => db.end().finally(() => process.exit(0)));
+  server.closeIdleConnections();
 }
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
