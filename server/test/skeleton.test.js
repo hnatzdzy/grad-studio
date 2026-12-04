@@ -92,6 +92,7 @@ describe('skeleton: one error shape', () => {
   });
 
   test('skeleton: an unexpected error gets 500 INTERNAL with no stack trace and no internal detail', async () => {
+    const loggedBefore = server.errors.length;
     const res = await server.request('GET', '/api/_probe/boom');
     assert.equal(res.status, 500);
     assert.equal(res.body.error.code, 'INTERNAL');
@@ -100,8 +101,8 @@ describe('skeleton: one error shape', () => {
     assert.doesNotMatch(res.text, /\bat\s.+\(.*:\d+:\d+\)/);
     assert.doesNotMatch(res.text, /\.js:\d+/);
     assert.doesNotMatch(res.text, /stack/i);
-    assert.equal(server.errors.length, 1, 'the error is logged on the server');
-    assert.match(server.errors[0].message, /internal detail/);
+    assert.equal(server.errors.length, loggedBefore + 1, 'the error is logged on the server');
+    assert.match(server.errors.at(-1).message, /internal detail/);
   });
 
   test('skeleton: a field that is not in the schema is refused with the field named', async () => {
