@@ -23,7 +23,7 @@ docker run -d --name gradstudio-pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRE
 docker exec gradstudio-pg createdb -U postgres gradstudio_test
 ```
 
-Without Docker, install PostgreSQL 17 and run `createdb gradstudio` and `createdb gradstudio_test`. Keep two databases: **`npm test` erases the database in `DATABASE_URL`**, so run the tests against `gradstudio_test`, never against the one you demo with.
+Without Docker, install PostgreSQL 17 and run `createdb gradstudio` and `createdb gradstudio_test`. Keep two databases: **`npm test` erases the database in `DATABASE_URL`**, so run the tests against `gradstudio_test`, never against the one you demo with. It refuses a database that has tables, whose name does not end in `_test` and that the tests never used (the demo database after `npm run seed`); an empty database is accepted, whatever its name.
 
 **2. Install and configure.**
 
