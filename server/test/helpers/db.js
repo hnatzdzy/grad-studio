@@ -1,3 +1,4 @@
+import { seed } from '../../db/seed/index.js';
 import { createDb, migrate } from '../../src/db.js';
 
 /**
@@ -20,4 +21,18 @@ export async function resetDb(db) {
   await db.query('DROP SCHEMA public CASCADE');
   await db.query('CREATE SCHEMA public');
   await migrate(db);
+}
+
+/**
+ * A pool to an erased database holding the seed: the starting state of every test file that reads
+ * the story's data. Reseed with `seed(db)` from db/seed/index.js in `beforeEach` when a test
+ * changes rows. Preview files are not copied (no UPLOAD_DIR): a test that reads the bytes copies
+ * them itself.
+ * @returns {Promise<import('pg').Pool>}
+ */
+export async function seededTestDb() {
+  const db = createTestDb();
+  await resetDb(db);
+  await seed(db);
+  return db;
 }
