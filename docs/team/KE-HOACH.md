@@ -1,7 +1,7 @@
 # Kế hoạch sprint và phân công
 
 > Tài liệu nội bộ. Ai làm xong việc thì **tick `[x]` trong cùng commit/PR với việc đó** (không tick dồn), để lịch sử khớp với thực tế.
-> Cập nhật lần cuối: 25/11/2026 — Vy nhận thêm màn F8 và F11, bỏ cột Review, dời hạn contract sang 27/11, mock sang 28/11 và màn sang 30/11 (xem mục 8). Lần trước, 22/11: chia lại chủ tính năng và phân công PA#4–PA#6 (mục 7).
+> Cập nhật lần cuối: 4/12/2026 — thêm mục 10, kế hoạch PA#4 (đề xuất). Trước đó 25/11/2026: Vy nhận thêm màn F8 và F11, bỏ cột Review, dời hạn contract sang 27/11, mock sang 28/11 và màn sang 30/11 (xem mục 8). Lần trước, 22/11: chia lại chủ tính năng và phân công PA#4–PA#6 (mục 7).
 
 ## 1. Thay đổi so với bản phân công cũ (16/11)
 
@@ -284,3 +284,188 @@ Các quyết định 16–31 trong `docs/team/PO-DECISIONS.md` (đăng ngày 26/
 **Hằng và Yến**
 
 - `conversations-customer.md` và `conversations-admin.md`: đề xuất mới thay đề xuất cũ (18); hội thoại quay về `Đang tư vấn` khi Admin đề xuất lại trước khi có booking (23); quy tắc nối tin vào hội thoại và việc mở một hội thoại cụ thể (17, 24); đề xuất giờ ngoài giờ mở cửa bị từ chối (22); số người của Kỷ yếu lớp khi gửi yêu cầu đặt lịch (16).
+
+## 10. Kế hoạch PA#4 (đề xuất ngày 4/12, chờ nhóm chốt)
+
+Đây là đề xuất để cả nhóm đọc rồi chốt, chưa giao việc trên GitHub. Mục này **bổ sung** cho Sprint 3 (mục 3), không thay nó: Sprint 3 nói ai làm gì, mục này thêm thứ tự, người review, mốc theo ngày, các chữ ký hàm dùng chung và rủi ro. Hạn nộp PA#4 là **Thứ Tư 16/12, 22:00** (nộp trước 20:00 để chạy `marking.env`); PA#5 và slide/video PA#6 là 23/12, khớp đề trong `docs/requires/` và Sprint 4. Mọi tên file `server/…` và tên hàm dưới đây là **đề xuất**, chốt khi review PR đầu tiên chứa chúng.
+
+**Chưa rõ hoặc còn thiếu** (nhóm bổ sung hoặc chốt, đừng đoán):
+
+- Mỗi người còn bận gì khác trong 4–16/12: chưa có thông tin. Kế hoạch giả định ba người làm được như nhau mỗi ngày; ai bận thì sửa mốc bằng một commit riêng.
+- Cổng thanh toán sandbox cho R8: mục 7 giao Vy chọn trước 3/12, nhưng trong repo chưa có tên cổng nào (`BACKEND.md` còn trống, `docs/api/payments.md` chỉ nói "sandbox gateway"). Cần chốt tên cổng, tài khoản thử và `marking.env` trước 7/12 (xem rủi ro 3).
+- Đề PA#4 đòi tài khoản demo `customer2` và `staff3` và biến `APP_NOW` trong `.env.example`. `FRONTEND.md` §3 chưa có hai tài khoản đó, và `APP_NOW` chưa có ở đâu trong repo.
+- `docs/team/YEU-CAU.md` còn ghi định nghĩa R1–R9 và S1–S5 là "chưa đăng"; `docs/design/` chỉ có `README.md`, chưa có `data-model.md` như Sprint 0 ghi. `BACKEND.md` đòi mục Data model, nên mô hình dữ liệu sẽ nằm ở đó.
+- Người review từng PR chọn khi mở PR (mục 6); bảng chuỗi nhánh ở 10.3 chỉ là gợi ý.
+
+### 10.1 Chia việc theo tính năng và theo luật
+
+Theo người sở hữu ở mục 2. Cột "File contract" là file trong `docs/api/` mà server phải trả lời đúng từng ví dụ.
+
+| Tính năng | Chủ | File contract | Luật |
+| --- | --- | --- | --- |
+| F1 Trang chủ + danh mục | Hằng | `catalogue.md` | — |
+| F2 Đăng nhập + vai trò | Vy | `auth.md` | S4 |
+| F3 Hỏi studio (khách) | Hằng | `conversations-customer.md` | — |
+| F4 Hội thoại (Admin) | Yến | `conversations-admin.md`, `notifications-admin.md` | — |
+| F5 Kiểm tra trùng: hàm và endpoint | Vy | `availability.md` | R1 |
+| F5 Kiểm tra trùng: màn Admin gọi hàm | Yến | dùng `availability.md` | R1 |
+| F6 Đồng ý giờ (khách) | Hằng | `conversations-customer.md` (`proposal-answers`) | R2 |
+| F6 Tạo booking (Admin) | Yến | `bookings-admin.md` | R2 |
+| F7 Lịch của tôi, cọc, cổng thanh toán, nhắc lịch trong tài khoản | Vy | `bookings-customer.md`, `payments.md`, `reminders.md` | R3, R4, R8 |
+| F7 Nhắc lịch bằng e-mail | Yến | `reminders.md` (phần gửi) | R9 |
+| F8 Việc nhân viên + đăng ảnh xem trước | Hằng | `staff-jobs.md` | S4, S5 |
+| F9 Chọn ảnh, trả 70%, Nhận ảnh | Hằng | `gallery.md` | R5, R6 |
+| F10 Quản lý booking | Yến | `bookings-admin.md` | R7 |
+| F11 Superadmin | Vy | `admin.md` | S4 |
+
+Mỗi luật có **đúng một người sở hữu**: người đó viết test của luật, và là người trả lời khi giám khảo hỏi về luật đó. Test đặt trong `server/test/`, tên test bắt đầu bằng mã luật (ví dụ `R3 deposit amount comes from the package`).
+
+| Luật | Chủ | Nơi server ép luật (đề xuất) | File test (đề xuất) |
+| --- | --- | --- | --- |
+| R1 Trùng người/phòng | Vy | `services/availability.js` | `R1-clash.test.js` |
+| R2 Booking chỉ sau khi khách đồng ý | Yến | `services/bookings.js` (tạo booking) | `R2-agreement.test.js` |
+| R3 Tiền do server tính | Vy | `services/money.js` | `R3-money.test.js` |
+| R4 Cọc giữ chỗ, kiểm tra lại | Vy | `services/payments.js` | `R4-deposit.test.js` |
+| R5 Chọn ảnh | Hằng | `services/gallery.js` | `R5-photo-choice.test.js` |
+| R6 Các bước theo thứ tự | Hằng | `services/bookingFlow.js` (bảng chuyển trạng thái; chữ ký do Vy chốt, xem 10.2) | `R6-steps.test.js` |
+| R7 Đổi giờ, hủy | Yến | `services/bookings.js` (đổi/hủy) | `R7-change-cancel.test.js` |
+| R8 Cổng thanh toán thật | Vy | `services/gateway.js` | `R8-gateway.test.js` |
+| R9 E-mail nhắc lịch | Yến | `services/reminders.js` và `npm run reminders` | `R9-reminder-mail.test.js` |
+| S1 Truy vấn ghép chuỗi | Vy | `repositories/` (chỉ truy vấn có tham số; tên cột sắp xếp/lọc kiểm theo danh sách) | `S1-injection.test.js` |
+| S2 Bí mật trong code | Vy | `config.js` (thiếu `JWT_SECRET` thì dừng) | `S2-secret.test.js` |
+| S3 CORS | Vy | `app.js` | `S3-cors.test.js` |
+| S4 Kiểm tra chủ sở hữu | Vy | `middleware/auth.js` và hàm kiểm tra chủ; mỗi chủ endpoint đặt kiểm tra trong truy vấn của mình | `S4-ownership.test.js` (bảng ca của đề) |
+| S5 Upload | Hằng | `middleware/upload.js` | `S5-upload.test.js` |
+
+### 10.2 Phần nền Vy làm trước, và các chữ ký dùng chung
+
+Hằng và Yến chưa viết được endpoint thật khi chưa có khung server, kết nối CSDL, đăng nhập và hàm kiểm tra trùng. Vy làm phần nền thành các PR nhỏ, theo thứ tự dưới đây; **ngày là hạn merge sớm nhất cần có**, không phải ngày mở PR.
+
+| PR | Nội dung | Hạn merge |
+| --- | --- | --- |
+| V0 | Rules file cho server và brief chuẩn của server, **trước dòng code server đầu tiên** (đề PA#4 tiêu chí 8): `AGENTS.md` thêm danh sách "never" của server (không `cors()` không tham số, không sửa test cho qua, không gói có script cài đặt, không ghép chuỗi vào truy vấn), một entry brief chuẩn của PA#4 (đưa `docs/api/`, R1–R9, S1–S5 làm ràng buộc; thứ tự test đỏ, commit, rồi code; tên CSDL, thư viện, biến trong `.env.example`; cách kiểm xong). Thêm `customer2` và `staff3` vào `FRONTEND.md` §3 và chép định nghĩa R1–R9, S1–S5 vào `YEU-CAU.md`. Mỗi dòng đổi `AGENTS.md` có một dòng trong `HARNESS.md` §1 cùng ngày | 5/12 |
+| V1 | Khung `server/`: `package.json` và `package-lock.json`, `config.js`, `app.js` (`createApp`), bộ lỗi và xử lý lỗi một khuôn, hàm kiểm tra body, helper test, `.env.example`; **CI có dịch vụ PostgreSQL** (xem rủi ro 1) | 7/12 |
+| V2 | Schema, seed chạy lại được (đủ 7 tài khoản demo, GS-1024, `APP_NOW`), đăng nhập, JWT (hết hạn ≤ 24 giờ), `bcryptjs`, middleware vai trò; S2, S3 và bảng chuyển trạng thái của booking | 8/12 |
+| V3 | Hàm kiểm tra trùng R1, hàm tính tiền R3, endpoint `availability`; S1 (hàm truy vấn có tham số, danh sách tên cột sắp xếp/lọc) | 9/12 |
+| V4 | Đổi contract `payments.md` trước (cổng sandbox, kết quả có chữ ký, cách xử lý kết quả gửi hai lần), rồi R3 (số tiền), R4 (cọc, kiểm tra lại, tạo nhắc lịch), R8 (cổng thật), `bookings-customer.md` | 11/12 |
+| V5 | F11 (`admin.md`), danh sách nhắc lịch của khách, bảng ca S4 (`customer2`, `staff3`, `linh`, `thao`, không token) | 12/12 |
+
+Các chữ ký hàm mà từ hai người trở lên cùng gọi. **Vy chốt, ở PR được ghi trong cột cuối; trong lúc chờ, người khác viết test theo chữ ký này và chỉ đổi khi Vy đã sửa nó trong PR, không sửa riêng trong code của mình.**
+
+| Chữ ký (đề xuất) | Ai gọi | Chốt ở |
+| --- | --- | --- |
+| `config` (một module duy nhất đọc `process.env`): `port`, `databaseUrl`, `jwtSecret`, `corsOrigin`, `uploadDir`, `smtp`, `appNow` | mọi người | V1 |
+| `new AppError(status, code, message, details)`; `code` lấy từ bảng trong `docs/api/README.md` | mọi người | V1 |
+| `createApp({ db, now })`; `now()` trả `APP_NOW` nếu có, không thì giờ thật | mọi test, các hàm so ngày với "hôm nay" | V1 |
+| `startTestServer()` trả `{ baseUrl, close }`, `resetDb()` đưa CSDL về seed | mọi test | V1 |
+| `validateBody(schema)`: 400 `VALIDATION_FAILED` kèm `details.fields`, từ chối trường lạ | mọi endpoint ghi dữ liệu | V1 |
+| `requireAuth`, `requireRole(...roles)`, `req.user = { id, role }` (vai trò đọc từ token) | mọi route | V2 |
+| `assertTransition(booking, action)` ném 409 `INVALID_STATUS`; `action` là `deposit`, `pay-remaining`, `receive`, `cancel`, `reschedule` | F7, F9, F10 | V2 |
+| `checkClash({ start, end, people, roomId, excludeBookingId }, { db })` trả `{ free, clashes, suggestions }`; khoảng nửa mở `[start, end)`; tên trường của kết quả theo `availability.md` | F5 (Vy), tạo booking và đổi giờ (Yến), kiểm tra lại khi cọc (Vy) | V3 |
+| `depositFor(price)` (30%, làm tròn 1.000đ) và `remainingFor(price, deposit)`; số nguyên đồng | tạo booking (Yến), thanh toán (Vy) | V3 |
+| `reminderDueAt(booking, leadHours)`: mốc sớm nhất trừ số giờ cài đặt | tạo nhắc (Vy, R4), gửi mail (Yến, R9) | V4 |
+
+Hàm `mailer.send({ to, subject, text })` chỉ Yến dùng (R9) nên Yến tự chốt trong PR của mình.
+
+### 10.3 Chuỗi nhánh nối tiếp và người review
+
+Quy tắc ở mục 6: nhánh tạo từ nhánh chưa merge của đồng đội, tối đa 3 bậc đang mở cùng lúc, người làm tiếp review luôn phần trước, PR vào `main` chỉ mở sau khi PR trước đã merge. Mọi PR của Vy do Hằng hoặc Yến review; mỗi người review phần mình làm tiếp, để cả hai cùng hiểu phần nền (cần cho vấn đáp PA#6).
+
+| Nhánh (đề xuất) | Tạo từ | Người làm | Người review | Hạn merge |
+| --- | --- | --- | --- | --- |
+| `vy/server-rules` (V0) | `main` | Vy | Yến | 5/12 |
+| `vy/server-skeleton` (V1) | `main` | Vy | Hằng, vì Hằng viết test đỏ trên nhánh này trước | 7/12 |
+| `vy/server-auth-seed` (V2) | `vy/server-skeleton` | Vy | Yến | 8/12 |
+| `vy/server-clash-money` (V3) | `main` sau V2 | Vy | Yến, vì Yến gọi hàm trùng | 9/12 |
+| `hang/f1-catalogue`, `hang/f3-conversations` | `main` sau V2 | Hằng | Vy | 9–10/12 |
+| `yen/f4-conversations-admin` | `main` sau V2 | Yến | Vy | 9/12 |
+| `yen/f6-create-booking` (R2) | `vy/server-clash-money` | Yến | Vy, và Yến review V3 | 10/12 |
+| `vy/server-payments` (V4) | `vy/server-clash-money` | Vy | Hằng, vì Hằng làm tiếp R6 | 11/12 |
+| `hang/f9-gallery-steps` (R5, R6) | `vy/server-payments` | Hằng | Vy, và Hằng review V4 | 12/12 |
+| `hang/f8-staff-jobs-upload` (S5) | `main` sau V2 | Hằng | Vy | 11/12 |
+| `vy/server-admin-s4` (V5) | `vy/server-payments` | Vy | Yến | 12/12 |
+| `yen/f10-f7-reminders` (R7, R9) | `vy/server-admin-s4` | Yến | Vy, và Yến review V5 | 12/12 |
+
+Số bậc mở cùng lúc không quá 3: V3 phải merge (9/12) trước khi `vy/server-payments` và nhánh của Yến ở dưới nó được mở PR. Nếu một PR ở giữa chuỗi chưa merge kịp, người làm tiếp **chờ**, không gộp hai việc vào một PR.
+
+### 10.4 Chia file để ít đụng nhau
+
+`server/README.md` ghi sẵn cấu trúc `routes → controllers → services → repositories`; V1 cập nhật README cho khớp những điều dưới đây.
+
+- **Mỗi resource một bộ file**, tên theo file trong `docs/api/`: `routes/<resource>.js`, `controllers/<resource>.js`, `services/<resource>.js`, `repositories/<resource>.js`. Chủ resource (bảng 10.1) là người duy nhất sửa bộ file đó.
+- **Một file đăng ký route dùng chung**, `routes/index.js`: mỗi người chỉ thêm **một dòng** cho resource của mình, trong PR của resource đó.
+- **Schema theo migration có số**, `db/migrations/NNN-<resource>.sql`, thay cho một file `schema.sql` mà ai cũng sửa. Dải số cố định: Vy 000–099, Hằng 100–199, Yến 200–299; V2 viết bộ chạy migration theo thứ tự số.
+- **Seed theo resource**, `db/seed/<resource>.js`, và `db/seed/index.js` liệt kê thứ tự chạy (mỗi người thêm một dòng). Mỗi seed xóa các dòng của chính nó rồi thêm lại trong một giao dịch, để `npm run seed` cho cùng một trạng thái trên CSDL rỗng và CSDL đã seed.
+- **Test theo luật hoặc resource** trong `server/test/` (tên ở 10.1); helper chung ở `server/test/helpers/`, chỉ Vy sửa (V1).
+- **Dependency** (`express`, `pg`, `jsonwebtoken`, `bcryptjs` ở V1; `multer` cho S5; thư viện gửi mail cho R9; thêm gì cho cổng thanh toán nếu cần): mỗi gói một commit riêng, một thành viên khác duyệt trước, ghi vào AI-LOG; chạy `npm ci --ignore-scripts` ngay sau khi thêm để chắc gói không cần script cài đặt.
+
+### 10.5 Quy trình cho từng luật
+
+Đề PA#4 tiêu chí 7 và 10 chấm thứ tự commit, nên mỗi luật đi đúng thứ tự này, **trong một nhánh, một PR**:
+
+1. Nếu server cần contract khác, sửa `docs/api/<file>.md` và thêm dòng vào `## Changes` trong **commit riêng, trước** mọi commit code hoặc test của luật.
+2. Commit test của luật, tên test bắt đầu bằng mã luật. Chạy nó và thấy nó **đỏ vì đúng lý do**, rồi mới commit. Mỗi test gửi HTTP thật vào app, và có kèm yêu cầu phải thành công (để một test không "xanh" chỉ vì endpoint chưa có).
+3. Commit riêng trước mỗi lần nhờ trợ lý, để mỗi thay đổi của nó là một diff riêng.
+4. Nhờ trợ lý làm test xanh, rồi **đọc `git diff -- server/test`**. Mọi thay đổi trong test mà mình không yêu cầu bị từ chối; trợ lý không được sửa test, contract hay seed cho qua, mà phải dừng và nói.
+5. Một commit cho mỗi resource hoặc luật, message một câu tiếng Anh nói đã đổi gì.
+6. Entry AI-LOG của task là **một file** (`docs/ai-log/entries/pa4/…`) cùng PR, viết cuối cùng; dòng "Went wrong" ghi test hay yêu cầu nào bắt được lỗi của trợ lý.
+7. Không rebase, không amend, không gộp hay tách lịch sử sau khi xong: đề không tính lịch sử dựng lại.
+
+### 10.6 Mốc theo ngày, tính lùi từ 16/12
+
+Thứ trong tuần: 4/12 Thứ Sáu, 6/12 Chủ nhật, 13/12 Chủ nhật, 16/12 Thứ Tư. Mỗi lần CI chạy khoảng 5 phút (bước Mock tests chiếm khoảng 4 phút, đo ngày 4/12); mỗi PR tính ít nhất một vòng review, và ở PA#3 thời gian từ mở PR đến merge của PR do Hằng và Yến mở có trung vị 5,9 và 8,1 giờ. Kế hoạch giả định review xong trong 24 giờ; đây là đề xuất, chưa phải quy tắc.
+
+| Ngày | Mốc |
+| --- | --- |
+| 4–5/12 | Nhóm đọc và chốt mục 10. Vy chọn cổng thanh toán sandbox và mở tài khoản thử. V0 merge. Hằng và Yến đọc contract của mình và liệt kê ca sai cho từng luật |
+| 6–7/12 | V1 merge (có CI PostgreSQL). Hằng và Yến bắt đầu viết **test đỏ** trên nhánh tạo từ V1 |
+| 8/12 | V2 merge: có CSDL, seed, đăng nhập. Bắt đầu viết endpoint thật |
+| 9/12 | V3 merge (hàm trùng, tiền). F1 và F4 chạy. **Mốc "endpoint của mình chạy" của Sprint 3 (9/12) không giữ được** khi nền xong ngày 8/12; đề xuất dời mốc đó sang **11/12**, nhóm chốt |
+| 11/12 | V4 merge (R3, R4, R8). Mọi endpoint ngoài F9, F10, F11 chạy |
+| 12/12 | V5, F9 (R5, R6), F10 (R7), R9 merge. Mọi endpoint có test cho ca sai của luật nó. Vy build lại `client/dist/` trên server thật |
+| 13/12 (CN) | **Demo chéo 3** trên API thật: GS-1024 đi hết luồng, tải lại giữa chừng vẫn còn dữ liệu, thử hai luật và một truy cập trái vai trò |
+| 14/12 | Chạy thử theo cách chấm, từ **bản sao sạch**, không mạng: `node:22-slim` 1 CPU 1 GB, `postgres:17`, Mailpit, `npm ci --ignore-scripts`, `APP_NOW`; gửi mọi ví dụ trong `docs/api/` và mọi kiểm tra trong `BACKEND.md`. Vy chạy, Hằng hoặc Yến chạy lại trên máy mình. Danh sách lỗi |
+| 15/12 | **Chỉ sửa lỗi.** `BACKEND.md` đủ 10 mục, tự đánh giá, PR dựng lại `AI-LOG.md` và `brief.md` (`npm run logs:build`, `logs:check`), tính cả thời gian review và CI của PR đó |
+| 16/12 | Zip (có `.git`, có `client/dist/`, không `node_modules`, không `.env`, không `uploads`), tên file có tổng điểm tự chấm. Nộp **trước 20:00**, kèm `marking.env` bên cạnh zip. 20:00–22:00 chỉ dùng nếu bản nộp có lỗi |
+
+PA#5 làm song song: mỗi sự cố, mỗi lần gate đỏ ghi vào `HARNESS.md` §3 **ngay trong ngày**, mỗi thay đổi `AGENTS.md` có một dòng ở §1 cùng PR. B5 viết contract từ 17/12 (mục 5).
+
+### 10.7 Rủi ro và cách giảm
+
+| # | Rủi ro | Cách giảm |
+| --- | --- | --- |
+| 1 | CI có bước "Server tests" chạy ngay khi `server/package.json` xuất hiện, nhưng CI chưa có PostgreSQL: mọi PR sau V1 đỏ nếu quên | V1 thêm dịch vụ `postgres:17` vào `.github/workflows/ci.yml` trong một commit riêng của chính PR đó; không bỏ qua hay tắt test để CI xanh |
+| 2 | Phần nền chậm chặn cả nhóm; mốc 9/12 của Sprint 3 không giữ được (10.6) | V1 chỉ chứa khung; V2 tách riêng; Hằng và Yến viết test đỏ trên nhánh tạo từ V1 từ 6/12 để không ngồi chờ; dời mốc "endpoint chạy" sang 11/12 nếu nhóm đồng ý |
+| 3 | Cổng thanh toán chưa chốt; thiếu `marking.env` chạy được thì R8 tính là chưa làm; máy chấm không nhận callback từ cổng | Vy chốt cổng và mở tài khoản sandbox trước 7/12; chọn cách xác nhận bằng chữ ký của kết quả trả qua trình duyệt hoặc bằng API hỏi trạng thái (không chỉ IPN/webhook); ghi tên cổng, host sandbox và thẻ thử vào `BACKEND.md`; thử một lần thanh toán thật trong ngày chốt |
+| 4 | Vy là nút thắt: làm phần nền, review mọi PR của Hằng và Yến, và chỉ Vy hiểu server, trong khi vấn đáp PA#6 hỏi từng người | Mỗi chuỗi có một người làm tiếp review phần nền (10.3); một vòng review mỗi PR; ở demo chéo 13/12 mỗi người giải thích một hàm nền cho người kia, AI tắt |
+| 5 | Chữ ký dùng chung đổi giữa chừng làm vỡ code của người khác | Chỉ đổi trong PR của Vy, nêu trong mô tả PR và nhắn nhóm; người khác không sửa riêng trong code của mình |
+| 6 | Hai trợ lý đụng cùng file (`routes/index.js`, `package.json`, `package-lock.json`) | Mỗi trợ lý một worktree (mục 6); `routes/index.js` mỗi người thêm một dòng; `package-lock.json` chỉ đổi trong commit thêm dependency, sau khi merge `main` |
+| 7 | `npm test` phải xong trong 5 phút trên 1 CPU và 1 GB: test của mock cộng lại khoảng 273 giây khi chạy từng file (đo 4/12, mỗi test mở một server riêng) | Test server mở app một lần cho mỗi file (`startTestServer` trong `before`) và đưa CSDL về seed giữa các test; đo thời gian `npm test` của server ngay sau V2; không sửa test của mock trong đợt này |
+| 8 | Gói cần script cài đặt hoặc mã native làm `npm ci --ignore-scripts` hỏng ở máy chấm | Dùng `bcryptjs`, không dùng `bcrypt`; chạy `npm ci --ignore-scripts` sau mỗi dependency mới (10.4) |
+| 9 | Trợ lý sửa test cho qua, hoặc test "xanh" khi endpoint chưa có | 10.5 bước 2 và 4: yêu cầu thành công trong cùng test; đọc `git diff -- server/test` sau mỗi yêu cầu; người review từ chối PR có commit "code" sửa file test |
+| 10 | Quên dựng lại `AI-LOG.md` và `brief.md`, hoặc brief PA#4 không có brief chuẩn | Dựng lại ngày 15/12 theo `docs/ai-log/README.md`; `npm run logs:check` phải đạt; brief chuẩn nằm ở V0, trước code server |
+| 11 | PR chờ review lâu: ở PA#3 có 7 PR chờ trên 24 giờ | PR nhỏ, một việc; review trong 24 giờ (đề xuất); làm nối tiếp để người sau không phải chờ merge |
+| 12 | Mỗi người cần một PostgreSQL riêng và `DATABASE_URL` riêng (mỗi trợ lý một worktree, một cổng) | Thêm cách chạy PostgreSQL cục bộ vào `BACKEND.md` ở V2; không dùng CSDL đám mây (chuỗi kết nối có mật khẩu là bí mật, S2) |
+
+### 10.8 Kế hoạch này giữ được tiêu chí nào, kiểm bằng gì
+
+| Tiêu chí | Cách kế hoạch giữ | Kiểm bằng |
+| --- | --- | --- |
+| PA#4-1 Contract được phục vụ (15) | Mỗi ví dụ trong `docs/api/` là một test chạy vào server; đổi contract thì commit riêng, trước code, có dòng ở `## Changes` | Chạy theo cách chấm ngày 14/12 |
+| PA#4-2 Luật R1–R9 (15) | Mỗi luật một chủ, một file test (10.1) | Bảng "Rules and checks" của `BACKEND.md`, test pass |
+| PA#4-3 Cả luồng trên API thật (10) | `client/dist/` build lại 12/12, demo chéo 13/12, khởi động lại server không seed ngày 14/12 | Đi G1–G11 với tài khoản demo |
+| PA#4-4 Cấu trúc, CSDL, seed (5) | 10.4: mô-đun theo resource, migration, seed chạy lại được | Chạy `npm run seed` hai lần, so trạng thái |
+| PA#4-5 JWT và vai trò (10) | V2; test cho token sai khóa, `alg: none`, hết hạn, sửa nội dung | Test của V2 |
+| PA#4-6 S1–S5 (15) | Chủ từng lỗ hổng (10.1); S4 có bảng ca của đề | Test S1–S5; tìm lịch sử commit để thấy không có bí mật |
+| PA#4-7 Test (10) | 10.5: test đỏ trước, không sửa, không `.skip`; `npm test` ≤ 5 phút | Checkout commit thêm test, chạy, thấy đỏ; đo thời gian trên 1 CPU |
+| PA#4-8 Brief và rules file (5) | V0 trước code server | Đọc `AGENTS.md` và entry brief chuẩn |
+| PA#4-9 AI-LOG (10) | Mỗi task một file entry cùng PR; "Went wrong" ghi test bắt được lỗi; dựng lại 15/12 | `npm run logs:check`; đối chiếu với commit |
+| PA#4-10 Lịch sử commit (5) | 10.5: contract, test, code là commit riêng theo thứ tự; không rebase | `git log` từng nhánh |
+| PA#5-1 Rules file và lịch sử (15) | Mỗi thay đổi `AGENTS.md` (V0 và sau đó) có một dòng ở `HARNESS.md` §1 cùng PR | `git log --follow -p -- AGENTS.md` khớp §1 |
+| PA#5-2 Gate chạy và có thể đỏ (25) | V1 thêm PostgreSQL và test server vào CI; mỗi gate cần một lần đỏ được ghi lại **khi nó thật sự xảy ra**, không dựng ra | `HARNESS.md` §2 và §3, `checks/ci-runs.png` |
+| PA#5-3 Tự rà: gate bắt được gì (25) | Ghi sự cố trong ngày, nhất là lỗi mà test server bắt được ở PA#4 | `HARNESS.md` §3 |
+| PA#5-4 AI-LOG cả dự án (20) | Như PA#4-9 | `AI-LOG.md` dựng từ các file entry |
+| PA#5-5 Human gate (10) | Việc không hoàn tác bằng một lệnh (mở tài khoản sandbox, đính `marking.env`, nộp zip, gắn tag, merge, ngoại lệ tự merge) ghi ở `HARNESS.md` §4: ai làm, ghi ở đâu | Dòng tương ứng trong §4 |
+| PA#5-6 Lịch sử harness (5) | Thay đổi CI và rules file đều là commit riêng, message nói đã đổi gì | `git log` của `.github/workflows/ci.yml` và `AGENTS.md` |
+
+Chỗ đề chưa nói rõ: thứ tự gửi ví dụ khi một ví dụ cần trạng thái mà seed không có (đề bảo: mở đầu bằng các yêu cầu tạo trạng thái đó qua API và ghi một dòng dưới `## Changes`), và nhiều ví dụ hiện giả định dữ liệu của mock; việc rà từng ví dụ vào server cần làm khi V2 xong, chưa ước được ở đây.
