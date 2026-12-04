@@ -1,9 +1,9 @@
 ### 2026-12-04 13:42 — Vy — Plan PA#4 assignment under the new rules
 
-- **Who / Tool:** Vy · Claude Code (Claude Sonnet 5.5). Near the end of the task the session's attribution notice named Claude Opus 5.5; Vy to confirm which model wrote which part.
+- **Who / Tool:** Nguyễn Nhật Vy · Claude Code (Claude Sonnet 5.5, later Claude Opus 5.5; the exact switching point was not recorded).
 - **Request:** see `docs/brief/entries/pa4/2026-12-04T13-34-vy-plan-pa4-assignment-under-the-new-rules.md` (prompt quoted there; the busy times and the reviewer were left unfilled).
 - **Changed:** `docs/team/KE-HOACH.md`: new section 10 (PA#4 plan: open points, feature and rule owners, foundation PRs V0–V5 and shared signatures, stacked branch chain with reviewers, file split, per-rule workflow, daily milestones, risks, criteria) and the "last updated" line · commits 604df9a (brief), 9466904, 048c829, 30150a7, 8cbe0ce, 6ed4ef7.
-- **Rejected:** pending — Vy decides.
-- **Went wrong → caught by → told it:** pending — Vy decides. Fact for Vy: the first draft of 10.6 said the PA#3 medians of 5.9 h and 8.1 h were the review times of Hằng and Yến; they are the open-to-merge times of pull requests opened by Hằng and Yến. The assistant caught it on rereading and corrected it in 8cbe0ce.
+- **Rejected:** None recorded for this task.
+- **Went wrong → caught by → told it:** The first draft described the 5.9-hour and 8.1-hour medians as Hằng’s and Yến’s review times → caught by the assistant while rereading → corrected in `8cbe0ce` to say these were the times from opening to merging PRs authored by Hằng and Yến.
 - **Checks:** assistant ran `npm run check` before each commit; read `docs/requires/PA4-rubric-express-back-end.md` in full and the start of the PA#5 and PA#6 rubrics; checked in the repository that `customer2`, `staff3` and `APP_NOW` are missing, that `server/` holds only `README.md`, that `docs/design/` holds only `README.md`, that no gateway is named, and that CI has no PostgreSQL. Not checked by a team member yet.
 - **Not checked yet:** whether Hằng and Yến accept the owners, chain and dates; members' busy times (not given); whether the proposed file names and signatures fit the contract field names (`availability.md` and `payments.md` were not read in full); `AI-LOG.md` and `brief.md` at the root are not rebuilt (rebuilt at hand-in).
