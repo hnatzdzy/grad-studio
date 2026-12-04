@@ -41,12 +41,18 @@ test/
 | --- | --- | --- |
 | `checkClash(ctx, { items, excludeBookingId })` | `services/availability.js` | R1 |
 | `depositFor(price)`, `remainingFor(price, deposit)` | `services/money.js` | R3 |
-| `assertTransition(booking, action)` | `services/transitions.js` | R6 |
+| `assertTransition(facts, action)`, `bookingFacts(ctx, code)` | `services/transitions.js` | R6 |
 | `proposeTime`, `answerProposal`, `setConversationStatus` | `services/conversation-core.js` | R2 |
 | `scheduleReminders(ctx, booking)` | `services/reminder-schedule.js` | R4, R9 |
 | `createJobsForBooking`, `assignStaff` | `services/jobs-core.js` | R4 |
+| `inTransaction(db, work)` | `db.js` | — |
+| `vnParts`, `vnIso`, `vnTime` (times in `+07:00`) | `time.js` | — |
 
-In V1 each has a signature and a doc comment and throws `not implemented`; the bodies come in V2.
+`ctx` is `{ db, now, user }`: `db` is `req.app.locals.db` or the client of a transaction you opened with `inTransaction` (so several shared functions run in one transaction), `now` is `req.app.locals.now`, `user` is `req.user`. Each function's doc comment says which of them it reads, what it returns and which `AppError` it throws; `server/test/<function>.test.js` shows it on the seed.
+
+## The seed
+
+`npm run seed` (`db/seed/index.js`) applies the migrations, then each file of `db/seed/` deletes its rows and adds them again, all in one transaction. What is in it, account by account: [`BACKEND.md` Demo accounts](../BACKEND.md#demo-accounts). The bookings: GS-1024 `Chờ cọc 30%` (Linh, the story), GS-1020 `Đã đặt lịch` with shoot done and 12 previews (Linh), GS-1021 `Chờ cọc 30%` with a deposit still running, GS-1022 `Đã đặt lịch` paid and edited, GS-1023 `Chờ cọc 30%` with its deposit paid (An). The conversations: `conv-offer-accepted` agreed with no booking, `conv-linh-pending` not answered, `conv-reschedule-offer` declined, `conv-first-reply` unanswered.
 
 ## Writing a test
 
@@ -67,4 +73,4 @@ test('R3 deposit amount comes from the package', async () => {
 });
 ```
 
-`startTestServer()` opens the app in the same process on a random port; open it once per file. `tokenFor(name)` signs a token for a demo account of `FRONTEND.md` §3 with the `JWT_SECRET` of the environment, so a test does not wait for sign-in. `resetDb(db)` erases the database in `DATABASE_URL` and applies the migrations; `npm test` runs one file at a time because the files share that database.
+`startTestServer()` opens the app in the same process on a random port; open it once per file. `tokenFor(name)` signs a token for a demo account of `FRONTEND.md` §3 with the `JWT_SECRET` of the environment, so a test does not wait for sign-in. `resetDb(db)` erases the database in `DATABASE_URL` and applies the migrations; `seededTestDb()` does that and loads the seed, and returns the pool (end it in `after`). A test that changes rows reseeds in `beforeEach` with `seed(db)` from `db/seed/index.js`. `setBookingState(db, code, state)` and `setConversationState(db, id, state)` put a booking or a conversation in the state a test needs, for example `setBookingState(db, 'GS-1024', { status: 'Đã đặt lịch', shootDone: true, photosChosen: true })`. `npm test` runs one file at a time because the files share that database.
