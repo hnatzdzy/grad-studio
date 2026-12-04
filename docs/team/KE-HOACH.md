@@ -336,3 +336,54 @@ Mỗi luật có **đúng một người sở hữu**: người đó viết test
 | S3 CORS | Vy | `app.js` | `S3-cors.test.js` |
 | S4 Kiểm tra chủ sở hữu | Vy | `middleware/auth.js` và hàm kiểm tra chủ; mỗi chủ endpoint đặt kiểm tra trong truy vấn của mình | `S4-ownership.test.js` (bảng ca của đề) |
 | S5 Upload | Hằng | `middleware/upload.js` | `S5-upload.test.js` |
+
+### 10.2 Phần nền Vy làm trước, và các chữ ký dùng chung
+
+Hằng và Yến chưa viết được endpoint thật khi chưa có khung server, kết nối CSDL, đăng nhập và hàm kiểm tra trùng. Vy làm phần nền thành các PR nhỏ, theo thứ tự dưới đây; **ngày là hạn merge sớm nhất cần có**, không phải ngày mở PR.
+
+| PR | Nội dung | Hạn merge |
+| --- | --- | --- |
+| V0 | Rules file cho server và brief chuẩn của server, **trước dòng code server đầu tiên** (đề PA#4 tiêu chí 8): `AGENTS.md` thêm danh sách "never" của server (không `cors()` không tham số, không sửa test cho qua, không gói có script cài đặt, không ghép chuỗi vào truy vấn), một entry brief chuẩn của PA#4 (đưa `docs/api/`, R1–R9, S1–S5 làm ràng buộc; thứ tự test đỏ, commit, rồi code; tên CSDL, thư viện, biến trong `.env.example`; cách kiểm xong). Thêm `customer2` và `staff3` vào `FRONTEND.md` §3 và chép định nghĩa R1–R9, S1–S5 vào `YEU-CAU.md`. Mỗi dòng đổi `AGENTS.md` có một dòng trong `HARNESS.md` §1 cùng ngày | 5/12 |
+| V1 | Khung `server/`: `package.json` và `package-lock.json`, `config.js`, `app.js` (`createApp`), bộ lỗi và xử lý lỗi một khuôn, hàm kiểm tra body, helper test, `.env.example`; **CI có dịch vụ PostgreSQL** (xem rủi ro 1) | 7/12 |
+| V2 | Schema, seed chạy lại được (đủ 7 tài khoản demo, GS-1024, `APP_NOW`), đăng nhập, JWT (hết hạn ≤ 24 giờ), `bcryptjs`, middleware vai trò; S2, S3 và bảng chuyển trạng thái của booking | 8/12 |
+| V3 | Hàm kiểm tra trùng R1, hàm tính tiền R3, endpoint `availability`; S1 (hàm truy vấn có tham số, danh sách tên cột sắp xếp/lọc) | 9/12 |
+| V4 | Đổi contract `payments.md` trước (cổng sandbox, kết quả có chữ ký, cách xử lý kết quả gửi hai lần), rồi R3 (số tiền), R4 (cọc, kiểm tra lại, tạo nhắc lịch), R8 (cổng thật), `bookings-customer.md` | 11/12 |
+| V5 | F11 (`admin.md`), danh sách nhắc lịch của khách, bảng ca S4 (`customer2`, `staff3`, `linh`, `thao`, không token) | 12/12 |
+
+Các chữ ký hàm mà từ hai người trở lên cùng gọi. **Vy chốt, ở PR được ghi trong cột cuối; trong lúc chờ, người khác viết test theo chữ ký này và chỉ đổi khi Vy đã sửa nó trong PR, không sửa riêng trong code của mình.**
+
+| Chữ ký (đề xuất) | Ai gọi | Chốt ở |
+| --- | --- | --- |
+| `config` (một module duy nhất đọc `process.env`): `port`, `databaseUrl`, `jwtSecret`, `corsOrigin`, `uploadDir`, `smtp`, `appNow` | mọi người | V1 |
+| `new AppError(status, code, message, details)`; `code` lấy từ bảng trong `docs/api/README.md` | mọi người | V1 |
+| `createApp({ db, now })`; `now()` trả `APP_NOW` nếu có, không thì giờ thật | mọi test, các hàm so ngày với "hôm nay" | V1 |
+| `startTestServer()` trả `{ baseUrl, close }`, `resetDb()` đưa CSDL về seed | mọi test | V1 |
+| `validateBody(schema)`: 400 `VALIDATION_FAILED` kèm `details.fields`, từ chối trường lạ | mọi endpoint ghi dữ liệu | V1 |
+| `requireAuth`, `requireRole(...roles)`, `req.user = { id, role }` (vai trò đọc từ token) | mọi route | V2 |
+| `assertTransition(booking, action)` ném 409 `INVALID_STATUS`; `action` là `deposit`, `pay-remaining`, `receive`, `cancel`, `reschedule` | F7, F9, F10 | V2 |
+| `checkClash({ start, end, people, roomId, excludeBookingId }, { db })` trả `{ free, clashes, suggestions }`; khoảng nửa mở `[start, end)`; tên trường của kết quả theo `availability.md` | F5 (Vy), tạo booking và đổi giờ (Yến), kiểm tra lại khi cọc (Vy) | V3 |
+| `depositFor(price)` (30%, làm tròn 1.000đ) và `remainingFor(price, deposit)`; số nguyên đồng | tạo booking (Yến), thanh toán (Vy) | V3 |
+| `reminderDueAt(booking, leadHours)`: mốc sớm nhất trừ số giờ cài đặt | tạo nhắc (Vy, R4), gửi mail (Yến, R9) | V4 |
+
+Hàm `mailer.send({ to, subject, text })` chỉ Yến dùng (R9) nên Yến tự chốt trong PR của mình.
+
+### 10.3 Chuỗi nhánh nối tiếp và người review
+
+Quy tắc ở mục 6: nhánh tạo từ nhánh chưa merge của đồng đội, tối đa 3 bậc đang mở cùng lúc, người làm tiếp review luôn phần trước, PR vào `main` chỉ mở sau khi PR trước đã merge. Mọi PR của Vy do Hằng hoặc Yến review; mỗi người review phần mình làm tiếp, để cả hai cùng hiểu phần nền (cần cho vấn đáp PA#6).
+
+| Nhánh (đề xuất) | Tạo từ | Người làm | Người review | Hạn merge |
+| --- | --- | --- | --- | --- |
+| `vy/server-rules` (V0) | `main` | Vy | Yến | 5/12 |
+| `vy/server-skeleton` (V1) | `main` | Vy | Hằng, vì Hằng viết test đỏ trên nhánh này trước | 7/12 |
+| `vy/server-auth-seed` (V2) | `vy/server-skeleton` | Vy | Yến | 8/12 |
+| `vy/server-clash-money` (V3) | `main` sau V2 | Vy | Yến, vì Yến gọi hàm trùng | 9/12 |
+| `hang/f1-catalogue`, `hang/f3-conversations` | `main` sau V2 | Hằng | Vy | 9–10/12 |
+| `yen/f4-conversations-admin` | `main` sau V2 | Yến | Vy | 9/12 |
+| `yen/f6-create-booking` (R2) | `vy/server-clash-money` | Yến | Vy, và Yến review V3 | 10/12 |
+| `vy/server-payments` (V4) | `vy/server-clash-money` | Vy | Hằng, vì Hằng làm tiếp R6 | 11/12 |
+| `hang/f9-gallery-steps` (R5, R6) | `vy/server-payments` | Hằng | Vy, và Hằng review V4 | 12/12 |
+| `hang/f8-staff-jobs-upload` (S5) | `main` sau V2 | Hằng | Vy | 11/12 |
+| `vy/server-admin-s4` (V5) | `vy/server-payments` | Vy | Yến | 12/12 |
+| `yen/f10-f7-reminders` (R7, R9) | `vy/server-admin-s4` | Yến | Vy, và Yến review V5 | 12/12 |
+
+Số bậc mở cùng lúc không quá 3: V3 phải merge (9/12) trước khi `vy/server-payments` và nhánh của Yến ở dưới nó được mở PR. Nếu một PR ở giữa chuỗi chưa merge kịp, người làm tiếp **chờ**, không gộp hai việc vào một PR.
