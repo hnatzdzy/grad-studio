@@ -3,7 +3,7 @@
 // through these functions. Field names follow docs/api/conversations-admin.md and
 // conversations-customer.md; statuses follow AGENTS.md §1 and PO 13, 18, 23.
 import { inTransaction } from '../db.js';
-import { AppError, notFound, validationFailed } from '../errors.js';
+import { AppError, forbidden, notFound, validationFailed } from '../errors.js';
 import { vnParts } from '../time.js';
 
 /**
@@ -160,30 +160,41 @@ export async function proposeTime(ctx, conversationId, proposal) {
  * The customer's answer to a proposal. Only the current `pending` proposal of the customer's own
  * conversation can be answered (PO 18): an answer for an older or already answered proposal changes
  * nothing. `accepted` moves the conversation to `Đã chốt lịch`; `declined` keeps `Đang tư vấn`.
+ * The refusals, in this order, and the chat line are those of conversations-customer.md.
  *
  * @param {Ctx} ctx `ctx.user` is the customer who answers
  * @param {string} conversationId
  * @param {string} proposalId
  * @param {'accepted' | 'declined'} answer
- * @param {string} [text] the chat line of the answer; a default sentence otherwise
  * @returns {Promise<{ conversationId: string, proposalId: string, messageId: string,
  *   decision: string, status: ConversationStatus }>}
- * @throws {AppError} 404 `NOT_FOUND` for an unknown conversation or one of another customer;
- *   409 `INVALID_STATUS` when the proposal is not the current pending one
+ * @throws {AppError} 404 `NOT_FOUND` for an unknown conversation; 403 `FORBIDDEN` for one of
+ *   another customer; 409 `INVALID_STATUS` when it has a booking or is finished; 404 `NOT_FOUND`
+ *   for a proposal not in this conversation; 409 `INVALID_STATUS` when the proposal was replaced
+ *   or is already answered
  */
-export async function answerProposal(ctx, conversationId, proposalId, answer, text) {
+export async function answerProposal(ctx, conversationId, proposalId, answer) {
   if (answer !== 'accepted' && answer !== 'declined') {
     throw new Error(`answerProposal: answer must be accepted or declined, got "${answer}"`);
   }
   return inTransaction(ctx.db, async (q) => {
     const conversation = await lockConversation(q, conversationId);
-    if (!conversation || conversation.customer_id !== ctx.user.id) throw missingConversation();
+    if (!conversation) throw missingConversation();
+    if (conversation.customer_id !== ctx.user.id) throw forbidden();
+    if (conversation.booking_code || conversation.status === 'Hoàn thành') {
+      throw invalid('Hội thoại này đã có booking, không thể trả lời đề xuất.');
+    }
+    const current = (
+      await q.query('SELECT status FROM proposals WHERE id = $1 AND conversation_id = $2', [
+        proposalId,
+        conversationId,
+      ])
+    ).rows[0];
+    if (!current) throw notFound('Không tìm thấy đề xuất này.');
     if (conversation.current_proposal_id !== proposalId) {
       throw invalid('Đề xuất này đã được thay bằng đề xuất mới.');
     }
-    const current = (await q.query('SELECT status FROM proposals WHERE id = $1', [proposalId]))
-      .rows[0];
-    if (current.status !== 'pending') throw invalid('Đề xuất này đã được trả lời.');
+    if (current.status !== 'pending') throw invalid('Bạn đã trả lời đề xuất này.');
 
     const now = ctx.now();
     const status = answer === 'accepted' ? 'Đã chốt lịch' : 'Đang tư vấn';
@@ -202,7 +213,7 @@ export async function answerProposal(ctx, conversationId, proposalId, answer, te
         conversationId,
         ctx.user.id,
         now,
-        text ?? (answer === 'accepted' ? 'Em đồng ý lịch này.' : 'Em chưa đồng ý lịch này.'),
+        answer === 'accepted' ? 'Đã đồng ý lịch đề xuất.' : 'Đã từ chối lịch đề xuất.',
         proposalId,
         answer,
       ],
