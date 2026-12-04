@@ -7,3 +7,4 @@
 - **Went wrong → caught by → told it:** pending — Vy decides.
 - **Checks:** assistant ran `npm run check` before each commit. Not checked by a team member yet.
 - **Not checked yet:** whether Hằng and Yến accept their dates; members' busy times; the owner change of `notifications-admin.md` in `docs/api/README.md` is planned for V0 and not made here.
+- **Override of `AGENTS.md` §7 (recorded as `AGENTS.md` §1 requires):** Vy decided on 2026-12-04 to approve and merge this pull request themself, without a review by Hằng or Yến, because it only assigns work in the plan. A one-off exception for this pull request, not a change of the rule.
