@@ -177,7 +177,7 @@ Mục tiêu: **contract của mọi endpoint đã commit**, mock chạy được
 | --- | --- |
 | 9/12 | Mỗi người: endpoint của mình chạy, có test cho ca sai của từng luật |
 | 13/12 (CN) | **Demo chéo 3**: GS-1024 trên API thật, reload giữa chừng vẫn còn dữ liệu, thử 2 luật + 1 truy cập trái vai trò (tập trước B2–B4 của PA#6) |
-| 15/12 | `BACKEND.md`, AI-LOG `## PA#4`, tự đánh giá; kiểm tra bản sao sạch (`rm -rf node_modules && npm ci --ignore-scripts`, `npm test`, `npm run seed && npm start`) |
+| 15/12 | `BACKEND.md`, AI-LOG `## PA#4` (dựng từ các file entry bằng `npm run logs:build`; `npm run logs:check` phải đạt; các bước trong `docs/ai-log/README.md`), tự đánh giá; kiểm tra bản sao sạch (`rm -rf node_modules && npm ci --ignore-scripts`, `npm test`, `npm run seed && npm start`) |
 | 16/12 | Nộp trước 20:00, kèm `marking.env` bên cạnh zip |
 
 ### Sprint 4 — Bản cuối + hồ sơ (Thứ Năm 17/12 → **Thứ Tư 23/12, 22:00: PA#5 + slide/video PA#6**)
@@ -187,7 +187,7 @@ Mục tiêu: **contract của mọi endpoint đã commit**, mock chạy được
 - [ ] `checks/gates-final.txt`: chạy toàn bộ gate trên tag `final` **trong một bản sao sạch** (clone mới, `git checkout final`) và dán kết quả (Vy)
 - [ ] `checks/ci-runs.png`: trang Actions đủ dài để thấy chạy của nhiều mốc, **có ít nhất một lần đỏ rồi xanh** (Vy)
 - [ ] `HARNESS.md` hoàn chỉnh đủ 7 mục của PA#5: nhóm, gate (mỗi gate có một lần đỏ), cách chạy, dòng thời gian rules file (lấy từ `git log --follow -p -- AGENTS.md`), ít nhất 3 sự cố từ ít nhất 2 mốc (có ít nhất 1 sự cố do gate tự động bắt), human gate, điều sẽ làm khác (cả nhóm; Vy tổng hợp)
-- [ ] AI-LOG toàn dự án: mỗi người có entry cho phần mình; không sửa entry cũ, chỉ thêm dòng đính chính có ngày
+- [ ] AI-LOG toàn dự án: mỗi người có entry cho phần mình; không sửa entry cũ, chỉ thêm dòng đính chính có ngày; **dựng lại `AI-LOG.md` và `brief.md` từ các file entry** (`npm run logs:build`, rồi `npm run logs:check` phải đạt) trong một PR riêng trước khi gắn tag `final`
 - [ ] Slide ≤ 3 — **Yến**: (1) phạm vi đã làm gồm quyết định của PO và B5, (2) một sơ đồ kiến trúc: front end, API, CSDL, đăng nhập và vai trò, (3) điều chưa chạy
 - [ ] Video ≤ 4 phút luồng chính — **Hằng** quay, Vy duyệt
 - [ ] 23/12: nộp PA#5 (zip, kèm `SELF_ASSESSMENT_REPORT.md`) và PA#6 (slide + video) trước 20:00
@@ -223,11 +223,12 @@ Phải **chạy qua API và có trong `docs/api/`** mới được trọn 4 đi�
 
 ## 6. Quy tắc làm việc (tóm tắt — bản đầy đủ trong `AGENTS.md`)
 
-- Một việc = một nhánh `<tên>/<việc>` = một PR = **ít nhất một commit dưới tên người làm** + **một entry AI-LOG cùng PR**.
-- PR phải có **một người khác duyệt** và **CI xanh** mới merge. Không ai push thẳng vào `main`.
+- Một việc = một nhánh `<tên>/<việc>` = một PR = **ít nhất một commit dưới tên người làm** + **một file entry AI-LOG cùng PR** (`docs/ai-log/entries/pa4/…`, xem `docs/ai-log/README.md`). Trong PR tính năng **không sửa** `AI-LOG.md` và `brief.md` ở gốc; hai file đó được dựng lại từ các file entry lúc nộp.
+- Mọi PR cần **một người khác tác giả duyệt** và **CI xanh** mới merge, kể cả PR chỉ đổi tài liệu. Vy review và merge PR của Hằng và Yến; PR của Vy do Hằng hoặc Yến review, rồi Vy merge. Không ai push thẳng vào `main`.
+- Làm nối tiếp: được tạo nhánh từ nhánh PR chưa merge của đồng đội (tối đa 3 bậc) để không phải chờ; người làm tiếp review luôn phần trước; chỉ mở PR vào `main` sau khi PR trước đã merge.
 - Contract đổi → sửa `docs/api/` **trong commit riêng, trước** commit code.
 - Không `push --force`, không rebase nhánh đã push, không gộp/tách lịch sử sau khi làm xong (rubric không tính).
-- Mỗi người chỉ cho **một** trợ lý AI sửa repo cùng lúc.
+- Mỗi trợ lý AI làm trong **một worktree riêng** (`git worktree add`), nhánh riêng, `npm ci`, cổng và `DATABASE_URL` riêng; không bao giờ hai trợ lý trong cùng một thư mục. Nhiều trợ lý chạy cùng lúc được nếu mỗi trợ lý một thư mục.
 
 ## 7. Quyết định ngày 22/11
 

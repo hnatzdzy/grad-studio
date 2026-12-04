@@ -132,11 +132,12 @@ Put new code where this layout says. Do not create new top-level folders. This r
 - **One commit per part**: contract, mock, screen, endpoint, test each in their own commit. The message is an English sentence saying what changed (`Add deposit endpoint to payments contract`), never `update` or `fix`.
 - Commit **before** each request to the assistant, so each of its changes is its own diff. Contract, then mock, each committed before the front-end code that uses them.
 - Before every commit: `npm run check` passes.
-- Open a pull request into `main`; another member reviews (whoever opens the pull request picks the reviewer; see `docs/team/KE-HOACH.md` §6); CI must be green; merge with **a merge commit** (no squash, no rebase) so commit ids quoted in `AI-LOG.md` stay valid.
+- Open a pull request into `main` and name the reviewer in its description (whoever opens the pull request picks the reviewer; see `docs/team/KE-HOACH.md` §6). **Every pull request is approved by a member other than its author, whatever it changes.** Vy reviews and merges the pull requests of Hằng and Yến; a pull request of Vy is reviewed by Hằng or Yến, and Vy merges it once it is approved. Nobody merges a pull request that no other member has approved. CI must be green. Merge with **a merge commit** (no squash, no rebase) so commit ids quoted in `AI-LOG.md` stay valid.
+- A branch may start from an unmerged branch of a teammate, at most three levels deep, so that a member does not wait for a merge. The member who continues also reviews the earlier part. Open the pull request of the later branch into `main` only after the earlier one is merged, and bring the earlier branch in with a merge commit, never a rebase.
 
 ## 8. AI-LOG.md
 
-One file for the whole project, with a `## PA#n` heading per milestone. Add an entry **the same day** the work is done, in the same branch as the code. Template at the top of `AI-LOG.md`. Each entry has:
+One `AI-LOG.md` for the whole project, with a `## PA#n` heading per milestone. Add an entry **the same day** the work is done, in the same branch as the code. From PA#4 the entry is **a file of its own** (see below). Template at the top of `AI-LOG.md`. Each entry has:
 
 - **Who / Tool**: the team member and the exact tool and model (`Claude Code, Claude Opus 5.5`), or `Tool: none`.
 - **Request**: what was asked, verbatim or a pointer into `brief.md`.
@@ -145,11 +146,18 @@ One file for the whole project, with a `## PA#n` heading per milestone. Add an e
 - **Checks**: what the assistant ran vs. what a human checked (widths, W3C, Accessibility pane, test names, mock modes, curl).
 - When the assistant got something wrong: **what was wrong, which check caught it, what we told it.**
 
-**Entry headings carry no number.** Three people add entries on separate branches, so a shared running number clashes when the branches merge. Head every new entry `### <YYYY-MM-DD> — <name> — <task>`, for example `### 2026-11-26 — Vy — Mock for admin, payments and reminders`. Entries already merged into `main` keep their numbers; do not renumber or retitle them. An entry that is still only on an unmerged branch takes the new heading before that branch is merged, so that two branches never bring the same number. Point to an entry by its date and task, or by a commit id, never by a number alone.
+**One file per entry (from PA#4).** Three people add entries on separate branches, and a line added to the end of one shared file conflicts on every merge. So an entry of `AI-LOG.md` is its own file in `docs/ai-log/entries/pa4/` (`pa5/` for PA#5), and an entry of `brief.md` is its own file in `docs/brief/entries/pa4/`. The name is `<YYYY-MM-DD>T<HH>-<MM>-<first name>-<task>.md`, with the time **read from the clock**, never typed from memory. Two branches then add two different files and never conflict.
+
+- Do not edit `AI-LOG.md` or `brief.md` in a feature branch. A pull request that changes either file, other than the rebuild below, is sent back by its reviewer.
+- `AI-LOG.md` and `brief.md` at the root are built from the files with `npm run logs:build` **only when we hand in**; `npm run logs:check` must then pass. Never type between the `<!-- … -->` marker lines; the build replaces it. The steps, the mistakes to avoid and the hand-in checklist are in `docs/ai-log/README.md`.
+- Entries of PA#1 to PA#3 stay in `AI-LOG.md` and `brief.md`; do not move or retitle them.
+- Fill only the `pending` lines of your own entry. To correct an entry, add a dated line `- **Update (<date>):** …` to its file; never rewrite or delete the entry.
+
+**Entry headings carry no number and have the time.** Head every new entry `### <YYYY-MM-DD HH:MM> — <name> — <task>`, for example `### 2026-12-05 09:30 — Vy — Server skeleton`, with the same date and time as the file name. Entries already merged into `main` keep their numbers; do not renumber or retitle them. Point to an entry by its date and task, or by a commit id, never by a number alone.
 
 Never invent an entry, an error, or a check. An entry that contradicts the code or history scores 0.
 
-When you are an assistant finishing a task, **end your reply with a draft AI-LOG entry** for the human to correct and commit.
+When you are an assistant finishing a task, **end your reply with a draft AI-LOG entry**, written as the text of its entry file (heading with the time, file name from the clock), for the human to correct and commit. Never append it to `AI-LOG.md`.
 
 ## 9. Never
 
@@ -158,7 +166,7 @@ When you are an assistant finishing a task, **end your reply with a draft AI-LOG
 - Never add a dependency, a framework or a CDN link without a team member's approval.
 - Never fake a feature: no hard-coded success, no button that only changes the UI when the API should decide.
 - Never edit another member's feature without telling them.
-- Never run two assistants on this repository at the same time.
+- Never run two assistants in the same working copy. Each assistant works in its own git worktree (`git worktree add ../<folder> -b <name>/<task> origin/main`) on its own branch, runs its own `npm ci`, and uses its own port and `DATABASE_URL`. A branch is checked out in one worktree only. Assistants of different members, each in their own clone, and several assistants of one member, each in their own worktree, may run at the same time.
 - Never make up prompts, checks, results or someone else's work in any document.
 
 ## 10. Done means checked
@@ -169,4 +177,4 @@ A task is done only when:
 2. The relevant part of the GS-1024 story works with the real role's demo account.
 3. Front end: `npm run build`, then `npx vite preview` with the network off; each route opened **directly** (not by clicking from home) at 360 / 768 / 1280 px; mock modes `slow`, `error`, `empty` each show the right state and Retry recovers in `normal`; the mock's request log matches the contract; Accessibility pane shows the landmarks and labels; W3C checker on the rendered `<html>` from DevTools shows 0 errors.
 4. Back end: the contract examples for the endpoint pass; the failure case of each rule it enforces is tested.
-5. `docs/api/`, `brief.md` and `AI-LOG.md` are updated in the same branch.
+5. `docs/api/` and the entry files of the brief and of `AI-LOG.md` (§8) are updated in the same branch.
