@@ -20,7 +20,9 @@ CREATE TABLE reminders (
   CHECK ((email_status = 'Đã gửi') = (sent_at IS NOT NULL))
 );
 
--- At most one live reminder per booking.
-CREATE UNIQUE INDEX reminders_live_key ON reminders (booking_code) WHERE replaced_at IS NULL;
+-- At most one reminder per booking still waiting to be sent. A sent one stays listed; a change of
+-- time then adds a new one (PO 30).
+CREATE UNIQUE INDEX reminders_unsent_key ON reminders (booking_code)
+  WHERE replaced_at IS NULL AND email_status = 'Chưa gửi';
 
 CREATE SEQUENCE reminder_number_seq START 1;
