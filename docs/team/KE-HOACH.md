@@ -387,3 +387,45 @@ Quy tắc ở mục 6: nhánh tạo từ nhánh chưa merge của đồng đội
 | `yen/f10-f7-reminders` (R7, R9) | `vy/server-admin-s4` | Yến | Vy, và Yến review V5 | 12/12 |
 
 Số bậc mở cùng lúc không quá 3: V3 phải merge (9/12) trước khi `vy/server-payments` và nhánh của Yến ở dưới nó được mở PR. Nếu một PR ở giữa chuỗi chưa merge kịp, người làm tiếp **chờ**, không gộp hai việc vào một PR.
+
+### 10.4 Chia file để ít đụng nhau
+
+`server/README.md` ghi sẵn cấu trúc `routes → controllers → services → repositories`; V1 cập nhật README cho khớp những điều dưới đây.
+
+- **Mỗi resource một bộ file**, tên theo file trong `docs/api/`: `routes/<resource>.js`, `controllers/<resource>.js`, `services/<resource>.js`, `repositories/<resource>.js`. Chủ resource (bảng 10.1) là người duy nhất sửa bộ file đó.
+- **Một file đăng ký route dùng chung**, `routes/index.js`: mỗi người chỉ thêm **một dòng** cho resource của mình, trong PR của resource đó.
+- **Schema theo migration có số**, `db/migrations/NNN-<resource>.sql`, thay cho một file `schema.sql` mà ai cũng sửa. Dải số cố định: Vy 000–099, Hằng 100–199, Yến 200–299; V2 viết bộ chạy migration theo thứ tự số.
+- **Seed theo resource**, `db/seed/<resource>.js`, và `db/seed/index.js` liệt kê thứ tự chạy (mỗi người thêm một dòng). Mỗi seed xóa các dòng của chính nó rồi thêm lại trong một giao dịch, để `npm run seed` cho cùng một trạng thái trên CSDL rỗng và CSDL đã seed.
+- **Test theo luật hoặc resource** trong `server/test/` (tên ở 10.1); helper chung ở `server/test/helpers/`, chỉ Vy sửa (V1).
+- **Dependency** (`express`, `pg`, `jsonwebtoken`, `bcryptjs` ở V1; `multer` cho S5; thư viện gửi mail cho R9; thêm gì cho cổng thanh toán nếu cần): mỗi gói một commit riêng, một thành viên khác duyệt trước, ghi vào AI-LOG; chạy `npm ci --ignore-scripts` ngay sau khi thêm để chắc gói không cần script cài đặt.
+
+### 10.5 Quy trình cho từng luật
+
+Đề PA#4 tiêu chí 7 và 10 chấm thứ tự commit, nên mỗi luật đi đúng thứ tự này, **trong một nhánh, một PR**:
+
+1. Nếu server cần contract khác, sửa `docs/api/<file>.md` và thêm dòng vào `## Changes` trong **commit riêng, trước** mọi commit code hoặc test của luật.
+2. Commit test của luật, tên test bắt đầu bằng mã luật. Chạy nó và thấy nó **đỏ vì đúng lý do**, rồi mới commit. Mỗi test gửi HTTP thật vào app, và có kèm yêu cầu phải thành công (để một test không "xanh" chỉ vì endpoint chưa có).
+3. Commit riêng trước mỗi lần nhờ trợ lý, để mỗi thay đổi của nó là một diff riêng.
+4. Nhờ trợ lý làm test xanh, rồi **đọc `git diff -- server/test`**. Mọi thay đổi trong test mà mình không yêu cầu bị từ chối; trợ lý không được sửa test, contract hay seed cho qua, mà phải dừng và nói.
+5. Một commit cho mỗi resource hoặc luật, message một câu tiếng Anh nói đã đổi gì.
+6. Entry AI-LOG của task là **một file** (`docs/ai-log/entries/pa4/…`) cùng PR, viết cuối cùng; dòng "Went wrong" ghi test hay yêu cầu nào bắt được lỗi của trợ lý.
+7. Không rebase, không amend, không gộp hay tách lịch sử sau khi xong: đề không tính lịch sử dựng lại.
+
+### 10.6 Mốc theo ngày, tính lùi từ 16/12
+
+Thứ trong tuần: 4/12 Thứ Sáu, 6/12 Chủ nhật, 13/12 Chủ nhật, 16/12 Thứ Tư. Mỗi lần CI chạy khoảng 5 phút (bước Mock tests chiếm khoảng 4 phút, đo ngày 4/12); mỗi PR tính ít nhất một vòng review, và PA#3 cho thấy chờ review của Hằng và Yến có trung vị 5,9 và 8,1 giờ. Kế hoạch giả định review xong trong 24 giờ; đây là đề xuất, chưa phải quy tắc.
+
+| Ngày | Mốc |
+| --- | --- |
+| 4–5/12 | Nhóm đọc và chốt mục 10. Vy chọn cổng thanh toán sandbox và mở tài khoản thử. V0 merge. Hằng và Yến đọc contract của mình và liệt kê ca sai cho từng luật |
+| 6–7/12 | V1 merge (có CI PostgreSQL). Hằng và Yến bắt đầu viết **test đỏ** trên nhánh tạo từ V1 |
+| 8/12 | V2 merge: có CSDL, seed, đăng nhập. Bắt đầu viết endpoint thật |
+| 9/12 | V3 merge (hàm trùng, tiền). F1 và F4 chạy. **Mốc "endpoint của mình chạy" của Sprint 3 (9/12) không giữ được** khi nền xong ngày 8/12; đề xuất dời mốc đó sang **11/12**, nhóm chốt |
+| 11/12 | V4 merge (R3, R4, R8). Mọi endpoint ngoài F9, F10, F11 chạy |
+| 12/12 | V5, F9 (R5, R6), F10 (R7), R9 merge. Mọi endpoint có test cho ca sai của luật nó. Vy build lại `client/dist/` trên server thật |
+| 13/12 (CN) | **Demo chéo 3** trên API thật: GS-1024 đi hết luồng, tải lại giữa chừng vẫn còn dữ liệu, thử hai luật và một truy cập trái vai trò |
+| 14/12 | Chạy thử theo cách chấm, từ **bản sao sạch**, không mạng: `node:22-slim` 1 CPU 1 GB, `postgres:17`, Mailpit, `npm ci --ignore-scripts`, `APP_NOW`; gửi mọi ví dụ trong `docs/api/` và mọi kiểm tra trong `BACKEND.md`. Vy chạy, Hằng hoặc Yến chạy lại trên máy mình. Danh sách lỗi |
+| 15/12 | **Chỉ sửa lỗi.** `BACKEND.md` đủ 10 mục, tự đánh giá, PR dựng lại `AI-LOG.md` và `brief.md` (`npm run logs:build`, `logs:check`), tính cả thời gian review và CI của PR đó |
+| 16/12 | Zip (có `.git`, có `client/dist/`, không `node_modules`, không `.env`, không `uploads`), tên file có tổng điểm tự chấm. Nộp **trước 20:00**, kèm `marking.env` bên cạnh zip. 20:00–22:00 chỉ dùng nếu bản nộp có lỗi |
+
+PA#5 làm song song: mỗi sự cố, mỗi lần gate đỏ ghi vào `HARNESS.md` §3 **ngay trong ngày**, mỗi thay đổi `AGENTS.md` có một dòng ở §1 cùng PR. B5 viết contract từ 17/12 (mục 5).
