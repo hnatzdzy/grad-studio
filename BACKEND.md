@@ -120,8 +120,7 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 ## Sign-in, JWT and roles
 
 - `POST /api/auth/login` (`server/src/services/auth.js`) checks the password with `bcryptjs` against the hash in `users.password_hash`. A wrong password, an unknown e-mail and a locked account get the same `401` with the same message, and an unknown e-mail is compared against a dummy hash so it takes as long. A successful sign-in records `users.last_login_at`.
-- The token is a JWT signed with `JWT_SECRET` (HS256), holding only the account id (`sub`) and its `role`, and it **expires after 12 hours**. `requireAuth` (`server/src/middleware/auth.js`) accepts only HS256 tokens with an expiry; the role always comes from the token, never from the body, the query or another header. `requireRole(...roles)` answers `403` to any other role.
-- `GET /api/auth/me` also reads the account: a token of an account that is gone or locked gets `401`.
+- The token is a JWT signed with `JWT_SECRET` (HS256), holding only the account id (`sub`) and its `role`, and it **expires after 12 hours**. `requireAuth` (`server/src/middleware/auth.js`) accepts only HS256 tokens with an expiry, and reads the account on every request: the token of a locked or deleted account gets `401` on every protected route; the role always comes from the token, never from the body, the query or another header. `requireRole(...roles)` answers `403` to any other role.
 - `POST /api/auth/register` only creates a `customer`; any other field, `role` included, is refused.
 - **Where the front end keeps the token, and why:** in `localStorage` under `gradstudio.token`, with a copy in memory for the tab when storage is blocked (`client/src/api/tokenStore.js`); every call sends it as `Authorization: Bearer <token>`. It survives a page reload, which the screens need (each one loads its data from the API after a reload), and because it is sent in a header rather than a cookie, another site cannot make the browser send it (no CSRF). The cost is that a script injected into the page could read it: the app renders no HTML from the API, and the token expires after 12 hours. Signing out forgets it.
 
@@ -129,12 +128,78 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 
 | Rule | Enforced in | Failure-case test |
 | --- | --- | --- |
+| R1 — Clash check by person and room | `checkClash` in `server/src/services/availability.js`: busy blocks and the milestones of bookings in `Đã đặt lịch` only, half-open ranges, items of one request against each other, opening hours, a free time offered. Endpoint `POST /api/availability/check` (`server/src/controllers/availability.js`); booking creation, rescheduling and the deposit re-check call the same function | `server/test/R1-clash.test.js`, and `server/test/availability.test.js` for the function |
+
+**R1.** Make-up with Mai at 09:00 on 24/10/2026 clashes; the answer names Mai and 08:00–12:00 and offers make-up 13:00, shoot 14:00:
+
+```http
+POST /api/availability/check HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-24T09:00:00+07:00", "end": "2026-10-24T10:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T10:00:00+07:00", "end": "2026-10-24T12:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "available": false,
+  "clashes": [ { "itemIndex": 0, "resource": "staff:mai", "busyFrom": "2026-10-24T08:00:00+07:00", "busyTo": "2026-10-24T12:00:00+07:00", "otherItemIndex": null, "message": "Mai bận 08:00–12:00 ngày 24/10/2026." } ],
+  "outsideHours": [],
+  "suggestion": { "items": [
+      { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" },
+      { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" } ],
+    "note": "…" } }
+```
+
+Make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free, since GS-1024 is still in `Chờ cọc 30%` on a fresh seed:
+
+```http
+POST /api/availability/check HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "available": true, "clashes": [], "outsideHours": [], "suggestion": null }
+```
+
+GS-1022 is in `Đã đặt lịch` (shoot 14:00–16:00 on 22/10/2026 in Phòng B), so its room is busy; GS-1023 in `Chờ cọc 30%` on 23/10 holds nothing:
+
+```http
+POST /api/availability/check HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [ { "resources": ["room:phong-b"], "start": "2026-10-22T15:00:00+07:00", "end": "2026-10-22T15:30:00+07:00" } ] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "available": false,
+  "clashes": [ { "itemIndex": 0, "resource": "room:phong-b", "busyFrom": "2026-10-22T14:00:00+07:00", "busyTo": "2026-10-22T16:00:00+07:00", "otherItemIndex": null, "message": "Phòng B bận 14:00–16:00 ngày 22/10/2026." } ],
+  "outsideHours": [], "suggestion": { "items": […], "note": "…" } }
+```
 
 ## Security flaws S1–S5: how each is closed
 
 | Flaw | Fix | Test |
 | --- | --- | --- |
-| S1 — A query built from strings | Every query in `server/src/` and `server/db/` takes request data as `$n` parameters (`server/src/repositories/`); no SQL is a template string with request data or joined with `+`. Sign-in fields are checked as strings first, so `{"$ne": null}` is refused by validation | `server/test/S1-injection.test.js` (sign-in so far; each search, filter and sort parameter adds its cases there) |
+| S1 — A query built from strings | Every query in `server/src/` and `server/db/` takes request data as `$n` parameters (`server/src/repositories/`); no SQL is a template string with request data or joined with `+`. Sign-in fields, and the `resources`, `start` and `end` of the clash check, are checked against their form first, so injection strings and `{"$ne": null}` are refused by validation; a query parameter other than `mode` is refused on the availability endpoints | `server/test/S1-injection.test.js` (sign-in and the clash check so far; each search, filter and sort parameter adds its cases there) |
 | S2 — A secret in the code | `server/src/config.js` is the only module that reads `process.env`; without `JWT_SECRET` the server prints a message and exits with 1; no fallback value. `.env` and `marking.env` are in `.gitignore`; `.env.example` has placeholders only. Tests sign with `JWT_SECRET` from the environment or a random key made for the run; CI makes one per run | `server/test/S2-secret.test.js`, `server/test/config.test.js` |
 | S3 — `cors()` open to every origin | No CORS by default (the Vite proxy needs none). `server/src/middleware/cors.js` answers with `Access-Control-Allow-Origin` only for the one origin in `CORS_ORIGIN`, by name; never `*`, never an echo. No `cors` package | `server/test/S3-cors.test.js` |
 
