@@ -37,7 +37,31 @@ Màn hình, bố cục, chữ là nhóm tự chọn. Cái được chấm là **
 | F10 (G10) | Quản lý booking | Admin | Booking kèm trạng thái thanh toán; đổi hoặc hủy (kiểm tra trùng lại ở giờ mới); thêm link file cuối | R7 |
 | F11 (G11) | Admin + cài đặt | Superadmin | Tài khoản Admin (danh sách, tạo); cài đặt hệ thống: giờ mở cửa, nhắc lịch trước buổi chụp bao lâu | S4 |
 
-⚠️ Định nghĩa chính xác của **R1–R9** và **S1–S5** nằm trong đề PA#4 (chưa đăng). Cột "Luật server" ở trên chỉ cho biết luật nào gắn với tính năng nào.
+Cột "Luật server" ở trên chỉ cho biết luật nào gắn với tính năng nào. Định nghĩa chính xác chép nguyên văn từ đề PA#4 (`docs/requires/PA4-rubric-express-back-end.md`) ngay dưới đây; mỗi luật đúng cho yêu cầu gửi thẳng vào API, không chỉ cho cú bấm trên giao diện.
+
+**Luật server ép (R1–R9)**
+
+| Rule | What must hold |
+| --- | --- |
+| R1 — Clash check by person and room | For Oct 24, 2026: make-up with Mai at 09:00 clashes, and the answer names Mai and 08:00–12:00 and offers a free time; make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free. A booking in Đã đặt lịch blocks its people and room; one in Chờ cọc 30% does not (brief, section 3). |
+| R2 — A booking only after the customer agrees | Creating a booking from a conversation whose time the customer has not agreed is refused with 409. After agreement the booking is created linked to that conversation, in Chờ cọc 30%. |
+| R3 — The server decides the money | The price comes from the package; the deposit (30%, 540.000đ) and the remainder (70%, 1.260.000đ) are computed by the server. A request that sends another price or amount is refused or ignored. |
+| R4 — The deposit holds the slot, and only then | A successful deposit re-checks the people and the room. Still free: the booking becomes Đã đặt lịch, staff are assigned, and a reminder is set before the earliest milestone, as far ahead as the Superadmin's setting says (24 hours unless changed). Taken in the meantime: it stays in Chờ cọc 30% and says why. A failed payment changes nothing. |
+| R5 — Photo choice | Only the booking's customer chooses, only from that booking's previews, and never more than the package allows (30). |
+| R6 — Steps in order | The remaining 70% can be paid only after the shoot and the photo choice. Nhận ảnh works only when everything is paid and the file link is there, and makes the booking Hoàn thành. Any other jump between statuses is refused with 409. |
+| R7 — Changes and cancellations | An Admin moving a booking to a new time gets the R1 check at that time, and a clash is refused with its reason. A cancelled booking frees its people and room. |
+| R8 — A real payment gateway | The deposit and the remainder are paid through the gateway's sandbox with its test card or test account, and the booking moves only when the server has confirmed the payment with the gateway: a forged or tampered result (another amount, a changed or missing signature) is refused, the same result sent twice is applied once (the second answer is a success or a 409, never a 500, and nothing changes: status, jobs, reminders), and a cancelled or failed payment changes nothing. |
+| R9 — Reminder e-mails | The reminder of R4 reaches the customer's e-mail address, naming the booking, the time and the place. Running the reminders again sends nothing new, and a cancelled booking gets none. The same reminder is listed in the customer's account. |
+
+**Năm lỗ hổng bảo mật (S1–S5)** — người chấm tự gửi từng yêu cầu dưới đây:
+
+| Flaw | What we send | What must happen |
+| --- | --- | --- |
+| S1 — A query built from strings | `' OR '1'='1`, `'; DROP TABLE users; --` and, for MongoDB, `{"$ne": null}` in the sign-in fields and in every search, filter and sort parameter of the contract | Sign-in fails, lists return no more than they should, nothing answers 500. In `server/src/`, every query takes request data as parameters (placeholders, a query builder, the ODM) — never inside a template string or joined with `+`; a sort or filter field name is checked against a list. |
+| S2 — A secret in the code | We search every commit on every branch for `.env` files, connection strings with passwords and JWT keys, and start the server once without `JWT_SECRET` | No real secret in any commit. No secret value in the code, including fallbacks such as `process.env.JWT_SECRET \|\| 'secret'`: without `JWT_SECRET` the server stops with a message instead of starting. `.env.example` lists every variable with a placeholder. A value that only your tests use to make a bad token (`jwt.sign(payload, 'wrong-secret')`) is not a secret. |
+| S3 — `cors()` open to every origin | A request with `Origin: http://attacker.example` | No `Access-Control-Allow-Origin: *` and no echo of that origin. With the Vite proxy your app needs no CORS at all; if you allow an origin, read it from `CORS_ORIGIN`. |
+| S4 — No ownership check | As customer2: read GS-1024, pay its deposit, choose its photos, read Linh's conversation. As staff3: update GS-1024's job, add previews to it. As linh: create, change or cancel a booking, add a file link. As thao: create an Admin account, change the settings. Without a token, or as customer2: open a preview file of GS-1024. | 403 or 404 every time (401 without a token), and nothing changes. A list returns only what the caller may see: a customer's bookings are their own, a staff member's jobs are their own. |
+| S5 — An upload with no limits | A file one byte over your limit; an HTML file named `photo.jpg` sent as `image/jpeg`; a real JPEG named `../../index.js` | The first two are refused (413 or 400, with the error shape; a server that stops reading at the limit may report the file's field only) and nothing is stored: the server checks the file's first bytes, not its name or its declared type. The third is stored under a name the server makes up, inside `UPLOAD_DIR`. A stored file is served with an image content type, never as HTML. No limit at all is a fail. |
 
 ### Câu chuyện mẫu bắt buộc (GS-1024)
 
