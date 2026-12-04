@@ -1,0 +1,31 @@
+import http from 'node:http';
+import { createApp } from './app.js';
+import { loadConfig } from './config.js';
+import { createDb } from './db.js';
+
+let config;
+try {
+  config = loadConfig();
+} catch (err) {
+  console.error(`The server cannot start: ${err.message}`);
+  process.exit(1);
+}
+
+const db = createDb(config.databaseUrl);
+const server = http.createServer(createApp({ config, db }));
+
+server.on('error', (err) => {
+  console.error(`The server cannot listen on port ${config.port}: ${err.message}`);
+  process.exit(1);
+});
+
+// No host: Node listens on every interface (IPv6 and IPv4 where the machine has both).
+server.listen(config.port, () => {
+  console.info(`GradStudio server listening on port ${config.port}`);
+});
+
+function shutdown() {
+  server.close(() => db.end().finally(() => process.exit(0)));
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
