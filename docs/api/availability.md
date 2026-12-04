@@ -244,7 +244,7 @@ Content-Type: application/json
   "suggestion": null }
 ```
 
-The examples of [admin.md](admin.md) run before this file and move the weekend closing time to 20:30, so on Saturday 24/10/2026 the studio is open 07:30–20:30 here. Make-up at 06:00 is before opening. Nothing clashes, but the item is outside the opening hours:
+On a fresh seed the weekend opening hours are 07:30–20:00, so on Saturday 24/10/2026 the studio is open 07:30–20:00. Make-up at 06:00 is before opening. Nothing clashes, but the item is outside the opening hours:
 
 ```http
 POST /api/availability/check HTTP/1.1
@@ -263,7 +263,7 @@ Content-Type: application/json
 { "available": false,
   "clashes": [],
   "outsideHours": [
-    { "itemIndex": 0, "open": "07:30", "close": "20:30", "message": "Lịch 06:00–07:00 ngày 24/10/2026 nằm ngoài giờ mở cửa 07:30–20:30." }
+    { "itemIndex": 0, "open": "07:30", "close": "20:00", "message": "Lịch 06:00–07:00 ngày 24/10/2026 nằm ngoài giờ mở cửa 07:30–20:00." }
   ],
   "suggestion": null }
 ```
@@ -276,7 +276,7 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 { "items": [
-  { "resources": ["room:phong-b"], "start": "2026-10-24T19:30:00+07:00", "end": "2026-10-24T20:30:00+07:00" }
+  { "resources": ["room:phong-b"], "start": "2026-10-24T19:00:00+07:00", "end": "2026-10-24T20:00:00+07:00" }
 ] }
 ```
 
@@ -327,6 +327,7 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-05: The opening-hours examples use the weekend hours of a fresh seed, 07:30–20:00, instead of the 20:30 closing that the examples of admin.md used to leave behind: when the server is marked, each contract file runs on its own fresh seed. The rule is unchanged: an item ending exactly at closing time is inside.
 - 2026-11-22: Define the clash-check endpoint and detect overlapping items in one request, even when the stored schedule is free. Add `otherItemIndex`, omit a suggestion for only self-clashes, and specify unknown-field errors and how suggestions preserve resources, lengths and order (`e9eadc2`, `e890402`, `2f3232a`, `66fbb22`).
 
 - 2026-12-02: use the selected day's seven-day setting when saved, otherwise the legacy weekday/weekend range. A closed day returns `available: false`, no suggestion and an `outsideHours` entry with the retained open/close times and message `Studio đóng cửa ngày <dd/mm/yyyy>. Vui lòng chọn ngày khác.`. Existing response fields, half-open ranges and past-date access remain unchanged.
