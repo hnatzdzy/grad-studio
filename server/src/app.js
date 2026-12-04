@@ -1,6 +1,7 @@
 import express from 'express';
 import { loadConfig } from './config.js';
 import { makeNow } from './clock.js';
+import { cors } from './middleware/cors.js';
 import { createErrorHandler, notFoundHandler } from './middleware/error.js';
 import { registerRoutes } from './routes/index.js';
 
@@ -25,6 +26,7 @@ export function createApp({ db, now, config = loadConfig(), logger = console, mo
   app.locals.db = db;
   app.locals.now = now ?? makeNow(config.appNow);
 
+  app.use(cors);
   app.use(express.json({ limit: '100kb' }));
   registerRoutes(app);
   if (mount) mount(app);
