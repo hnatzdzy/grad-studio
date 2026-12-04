@@ -118,11 +118,15 @@ Put new code where this layout says. Do not create new top-level folders. This r
 
 ## 6. Back-end rules (PA#4)
 
+- Stack of `server/`: Node 22+, Express, PostgreSQL 17 reached only through `DATABASE_URL`, `jsonwebtoken`, `bcryptjs`, Multer for uploads, e-mail through SMTP, and one payment gateway in its sandbox mode (chosen later; its name and test account go into `BACKEND.md`). Every package must install with `npm ci --ignore-scripts`.
+- Sign-in gives a JWT signed with `JWT_SECRET` that expires in 24 hours or less. The role always comes from the token, never from the request body.
+- Whenever the server compares a date with today (a reminder that is due, a slot in the past), it reads today from `APP_NOW` when that is set.
+- The shared functions and test helpers listed in `docs/team/KE-HOACH.md` §10.2 are changed only by Vy, in Vy's pull request; the other members call them and ask Vy for a change.
 - Every business rule (R1–R9) is enforced **by the server**, even when the UI also prevents it. Test the failure case of each rule.
 - Every route checks authentication and role in middleware; every query that reads a booking, conversation or gallery also checks it belongs to the caller (or the caller is admin).
 - Validate every request body; reject unknown fields. Parameterised SQL only — never build SQL from strings.
-- Passwords hashed with bcrypt. JWT secret and SMTP credentials come from `server/.env`, which is never committed (`server/.env.example` is).
-- Uploaded files: check type and size, store under `server/uploads/` with a generated name, never serve a path the client chose.
+- Passwords hashed with `bcryptjs`. JWT secret and SMTP credentials come from `server/.env`, which is never committed (`server/.env.example` is).
+- Uploaded files: check the first bytes and the size, store them in the folder named by `UPLOAD_DIR`, outside `server/src/`, under a name the server makes up; never serve a path the client chose, and serve a stored file with an image content type, never as HTML.
 - The seed recreates GS-1024 and the demo accounts from scratch with one command.
 
 ## 7. Git
@@ -162,7 +166,11 @@ When you are an assistant finishing a task, **end your reply with a draft AI-LOG
 ## 9. Never
 
 - Never rewrite pushed history (`push --force`, `rebase`, `commit --amend`, `filter-branch`).
-- Never commit `node_modules/`, `.env`, `*.db`, `server/uploads/`.
+- Never commit `node_modules/`, `.env`, `*.db`, `server/uploads/` or the folder in `UPLOAD_DIR`, or the payment gateway's credentials (they go only into `server/.env` and `marking.env`).
+- Never call `cors()` with no options; with the Vite proxy the app needs no CORS, and an allowed origin is read from `CORS_ORIGIN`.
+- Never build a query from strings (template strings or `+` with request data); request data goes in as parameters, and a sort or filter field name is checked against a list.
+- Never change a test, the contract or the seed to make something pass. Stop and say so.
+- Never add a package that needs an install script or native code (`bcrypt`, `sharp`, `better-sqlite3`, an ORM that downloads an engine).
 - Never add a dependency, a framework or a CDN link without a team member's approval.
 - Never fake a feature: no hard-coded success, no button that only changes the UI when the API should decide.
 - Never edit another member's feature without telling them.

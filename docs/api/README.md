@@ -171,7 +171,7 @@ One owner per file, so two people never edit the same file. The files are listed
 | `conversations-admin.md` | conversation list with status, reply, time proposals | Yến |
 | `conversations-customer.md` | a customer's own conversation: messages, booking requests, the answer to a proposed time | Hằng |
 | `gallery.md` | previews, photo choice, `Nhận ảnh` | Hằng |
-| `notifications-admin.md` | the Admin notification bell, computed from conversations, bookings, payments and previews | Yến |
+| `notifications-admin.md` | the Admin notification bell, computed from conversations, bookings, payments and previews | Vy |
 | `payments.md` | deposit 30%, remaining 70%, test gateway result | Vy |
 | `reminders.md` | reminders and their e-mail status | Vy |
 | `staff-jobs.md` | a staff member's assigned work, its status and the preview upload | Hằng |
@@ -182,6 +182,7 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 
 ## Changes
 
+- 2026-12-04: the owner of `notifications-admin.md` moved from Yến to Vy for the PA#4 server, because the bell reads the data of all three members (`docs/team/KE-HOACH.md` §10.1). No endpoint or example changed.
 - 2026-12-02: Index customer-only registration so the request used by the sign-up screen is listed with its public access rule (`da22fbb`).
 - 2026-11-27: Index `GET /api/availability/resources` so Admin can discover staff and rooms without hard-coded names (`daa807b`).
 - 2026-11-26: Index the Admin booking lifecycle and conversation routes for the A1–A4 workflow (`924f3c9`, `21f2501`).
