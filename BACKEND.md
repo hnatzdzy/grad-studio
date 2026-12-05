@@ -263,3 +263,58 @@ Content-Type: application/json
 The answer has no `Access-Control-Allow-Origin` header, so a page on `attacker.example` cannot read it.
 
 ## Tests
+
+## F7 — Customer bookings, payments and account reminders
+
+Status on 2026-12-06: implementation and live sandbox checks exist, but this branch is **not ready for a PR**. The retained mock-mode booking example and the PA#3 cross-file mock contract sequence remain unmet. Full gallery integration is also pending. Evidence and limitations: [checks/f7-real-payments/README.md](checks/f7-real-payments/README.md).
+
+| Rule | Enforced in | HTTP failure-case test |
+| --- | --- | --- |
+| R3 — Server decides money | `server/src/services/payments.js` uses the agreed booking price with `depositFor`/`remainingFor`; request amounts/prices are refused | `server/test/R3-money.test.js` |
+| R4 — Deposit reserves only after re-check | `services/payments.js`, `repositories/payments.js`: one transaction locks booking/payment and resource rows, records received money even on a clash, and calls `checkClash`, `assignStaff`, `scheduleReminders` | `server/test/R4-deposit.test.js` |
+| R8 — Verified real gateway | `services/gateway.js` verifies sorted encoded HMAC-SHA512 fields, merchant/reference/amount; `services/payments.js` applies once. Unsigned PA#3 outcomes are not accepted by Express | `server/test/R8-gateway.test.js` |
+| S4 — F7 ownership only | Role middleware and booking-owner checks before returning or changing data; lists filter by caller | `server/test/f7-api.test.js`; whole-server S4 remains a later task |
+
+**Gateway.** VNPay sandbox 2.1.0. Official [integration reference](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html) and [published sandbox test card](https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/): NCB, `9704198526191432198`, `NGUYEN VAN A`, issue `07/15`, OTP `123456`. These are public test data, not real card details. `VNP_TMN_CODE`/`VNP_HASH_SECRET` are private merchant credentials; configure them in `.env` and the hand-in `marking.env`, never git/chat. `VNP_URL` defaults to the sandbox payment URL; `VNP_RETURN_URL` defaults to `http://localhost:4173/ket-qua-thanh-toan`. `config.js` reads all four variables. There is no fallback credential and no new package.
+
+**Flow.** Start the server and the client preview with the normal `/api` proxy. Sign in as Linh, create a payment, follow `redirectUrl`, select NCB and use the public test card. The browser return page forwards the untouched VNPay query to `POST /api/payments/vnpay/confirm`, then reads the identified payment again. A public callback/IPN is not required. Replay errors contain the owned payment ID, so a network retry can recover by reading, without applying another payment.
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "redirectUrl": "…" }
+```
+
+Open the returned signed URL in the browser. After the real sandbox return, `GET /api/payments/pay-1` shows `Đã thanh toán`, and the booking is `Đã đặt lịch` only when the fresh resource check is free. The deposited money is retained if that check clashes. The earliest GS-1024 reminder is 13:00 on 23/10/2026; it is listed in the account. Yến owns sending the email.
+
+```http
+POST /api/payments/vnpay/confirm HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "parameters": "vnp_TxnRef=forged&vnp_Amount=1&vnp_ResponseCode=00" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
+```
+
+For an eligible remaining payment the same flow uses `type: remaining`, amount 1.260.000đ, and does not complete the booking: Nhận ảnh remains F9. The actual sandbox check here prepared the completed shoot and saved selection with the existing test helper; it did not exercise Hằng's gallery/staff endpoints. The normal operator flow through those endpoints still needs checking once implemented.
+
+**Clocks and expiry.** Business comparisons use `APP_NOW`. VNPay request/create/expiry timestamps use the actual Vietnam clock, with a 15-minute gateway window. Reopening a pending attempt returns its original signed URL and never extends that window. A frozen October business clock must not cause the client to repeatedly reload because the wall clock is in December.
+
+**Concurrency.** Payment confirmation locks booking then payment, then resource keys in stable order before its fresh check. Other reservation writers need the same resource-lock discipline inside their transaction; concurrent rescheduling is not claimed tested before Yến's endpoints exist. A paid remaining payment is the gallery contract's lock on the saved selection.
+
+**Checks.** In `server/`, `npm test` runs all tests offline with a separate database; current full run: 166/166, 78.1 s on Windows Node 24.12.0 and PostgreSQL 17.12. Root mock/log tests: 224/224. Native Windows Node 24 sometimes aborted after the payment contract checker printed 5/5; unchanged checker in a Linux Node 22 container exited 0 with payments 5/5 and reminders 3/3. Customer booking examples remain 8/9 because Vy chose to retain the `mode=error` example. Whole mock examples are 129/151 after this contract transition; no claim of a green full contract gate.

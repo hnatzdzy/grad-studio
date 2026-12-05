@@ -128,4 +128,9 @@ Content-Type: application/json
 - 2026-12-05: Specify resuming an existing pending payment using its original redirect/deadline, and payment identifiers on business errors so the browser can recover from duplicate or uncertain confirmation without inventing success.
 
 - 2026-12-05: Define PA#4 signed browser-return confirmation, provider, VNPay deadlines, errors and atomic resource reservation before implementation. PA#3 outcome simulation remains mock-only. Examples run on fresh per-file seed without exposing a key.
-- Earlier PA#3 wording/dated changes remain in Git history. PO 19–22 and the saved-selection rule of 2026-11-29 are retained.
+- 2026-11-29: The 70% eligibility rule now reads the actual saved gallery selection. A fixture flag can no longer unlock payment without a choice made by the customer (`70fcf96`, `68fe5de`).
+- 2026-11-29: Set the sample payment deadlines to 15 minutes and retain the live GS-1021 fixture at startup so issue #15 can be reproduced against the same expiry rule as other payments (`034b23c`, `40fb52f`).
+- 2026-11-25: Define deposit and remaining payment creation, payment lookup and test-gateway results so GS-1024 uses the shared 30%/70% payment flow (`c8c8bb0`).
+
+- 2026-11-27: a late success on a cancelled booking is recorded only when its part (deposit or remaining) has not been paid by another payment; otherwise the answer is `409 INVALID_STATUS` `Khoản thanh toán này đã được xử lý.` and nothing changes. Removed the sentence that this case cannot happen with the PA#3 test gateway (Hằng's review of pull request #14).
+- 2026-11-27: `expiresAt` (15 minutes) on every payment, a payment that runs out of time counts as `Thất bại` and refuses an outcome, and the Admin cannot change or cancel a booking while one of its payments is live (PO decision 20). A deposit taken when the slot was lost is kept for the booking and a second deposit is refused (PO decision 19). A late success on a cancelled booking is recorded and the booking stays `Đã hủy`.

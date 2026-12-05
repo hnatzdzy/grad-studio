@@ -44,6 +44,13 @@ Add a row **the day it happens**: every red CI run, every time an assistant brok
 | --- | --- | --- | --- | --- |
 | 2026-11-21 | Prettier, local `npm run check` before the gates commit | 15 archived PA#2 files in `docs/pa2/` (HTML, CSS, `app.js`, check JSON) failed `prettier --check` after the move | Not reformatted (the PA#2 W3C receipts are tied to file hashes): `docs/pa1/`, `docs/pa2/`, `docs/requires/` added to `.prettierignore` and the ESLint ignores in efbda0f | local run, no CI yet |
 
+F7 observations from 5–6 December 2026 (work on `vy/f7-real-payments`; no PR yet):
+
+- Server test S2 caught literal public-URL fallbacks in config; they were made explicit named defaults, without changing the test. A later full run passed 166/166.
+- A browser check caught an APP_NOW/wall-clock payment-page reload loop: 64 reads in about 2.5 s; after correcting the deadline timer, one read. Two live NCB sandbox payments and a real return replay were checked separately from offline signature tests.
+- Contract gates remain red: the customer booking mock-mode example was retained by Vy's explicit decision, and removing PA#3 outcome examples in the payment contract leaves 22 failures in the full cross-file mock sequence. No teammate contract was changed. A PR is withheld. [Evidence and exact limitations](checks/f7-real-payments/README.md).
+
+
 ## 4. Human gates
 
 | Gate | Rule | Evidence |
