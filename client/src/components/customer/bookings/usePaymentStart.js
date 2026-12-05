@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { createPayment } from '../../../api/payments.js';
+import { createPayment, sandboxUrl } from '../../../api/payments.js';
 import { useAuth } from '../../../auth/useAuth.js';
 import { useViewToken } from '../useViewToken.js';
 
@@ -30,7 +30,11 @@ export function usePaymentStart(code) {
     try {
       const { redirectUrl } = await createPayment(code, type, controller.signal);
       if (!view.isCurrent(token)) return;
-      // PA#3's documented redirect is a path inside the app, supplied by the API.
+      if (sandboxUrl(redirectUrl)) {
+        window.location.assign(redirectUrl);
+        return;
+      }
+      // PA#3's local mock remains usable; all external redirects are allowlisted.
       if (
         typeof redirectUrl !== 'string' ||
         !redirectUrl.startsWith('/') ||
