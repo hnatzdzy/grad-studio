@@ -542,7 +542,30 @@ routes.push({
   handler({ user, params }) {
     const { error, payment, booking } = ownPayment(user, params.id);
     if (error) return error;
-    return { status: 200, body: { payment, booking: bookingBrief(booking) } };
+    return {
+      status: 200,
+      body: {
+        payment,
+        booking: bookingBrief(booking),
+        provider: 'mock',
+        redirectUrl: payment.status === 'Chờ thanh toán' ? `/thanh-toan-thu/${payment.id}` : null,
+      },
+    };
+  },
+});
+
+// The mock has no merchant signing secret. It refuses forged VNPay confirmations;
+// its historical outcome route below remains the PA#3-only simulation.
+routes.push({
+  method: 'POST',
+  path: '/api/payments/vnpay/confirm',
+  roles: ['customer'],
+  handler({ body }) {
+    const fields = { parameters: 'Không xác minh được kết quả thanh toán.' };
+    for (const key of Object.keys(isObject(body) ? body : {})) {
+      if (key !== 'parameters') fields[key] = UNKNOWN_FIELD;
+    }
+    return validationFailed(fields);
   },
 });
 
