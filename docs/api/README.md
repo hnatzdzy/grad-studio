@@ -2,6 +2,12 @@
 
 > Draft, 2026-11-18, revised 2026-11-21 for the PA#3 rubric. Sprint 1 (by 25/11) fills in one file per resource. Every endpoint is documented here **before** the code that calls it is committed (`AGENTS.md` §4).
 
+## Contract targets
+
+The flat files are the current shared resource contracts; payments.md describes PA#4 signed VNPay confirmation. Check Express resources against a separately fresh seed per file, as required by the PA#4 rubric. Steps only the gateway can produce may be shown by refusals. The booking `mode=error` example is deliberately retained and remains unmet on Express. Other resources are still being migrated by their owners.
+
+For PA#3, run `node checks/run-mock-contract.mjs --base http://localhost:3001` against a freshly started mock. It sends every shared example unchanged, substituting only [the mock payment contract](mock/payments.md) and the one payment-result row in the endpoint table. No other resource is filtered or replaced. This preserves the simulated deposit/job sequence without making Express accept an unsigned outcome. The original course checker is unchanged.
+
 ## Base
 
 - Base path: `/api`. The mock (`mock/server.mjs`) and later the Express server both listen on the port in `PORT`, `http://localhost:3001` by default. The front end calls relative paths only (`/api/bookings`).

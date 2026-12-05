@@ -22,3 +22,5 @@ User request (Markdown line-break escapes omitted):
 > Giữ nguyên ví dụ booking mode=error theo quyết định trước, ghi rõ đây là điểm chưa đạt riêng trên Express.
 
 The existing PA#4 standing brief remains applicable. Inspecting the checker confirms it executes every HTTP example without milestone selection, but accepts a separate repository view through `--repo`. Before any shared CI/contract change, prepare an exact proposal and demonstrate it in a temporary view. No shared-file approval is inferred from the request.
+
+- **Update (2026-12-06):** Vy approved the reviewed phase-specific contract/CI diff in this conversation: “Đồng ý áp dụng diff, tiếp tục kiểm tra”. Approved scope: the PA#3 payment overlay, its runner and one CI command, plus docs/api/README.md and HARNESS.md explanations. No teammate contract, existing test, seed, signed Express payment contract or booking mode example may be changed.
