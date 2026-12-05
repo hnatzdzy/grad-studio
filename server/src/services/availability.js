@@ -51,7 +51,7 @@ function isOutside(item, hours) {
 function outsideMessage(item, hours) {
   const range = `${clock(item.start)}–${clock(item.end)} ngày ${day(item.start)}`;
   return hours.closed
-    ? `Lịch ${range} rơi vào ngày studio nghỉ.`
+    ? `Studio đóng cửa ngày ${day(item.start)}. Vui lòng chọn ngày khác.`
     : `Lịch ${range} nằm ngoài giờ mở cửa ${hours.open}–${hours.close}.`;
 }
 

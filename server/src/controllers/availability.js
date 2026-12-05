@@ -3,6 +3,7 @@
 import { validationFailed } from '../errors.js';
 import * as repository from '../repositories/availability.js';
 import { checkClash } from '../services/availability.js';
+import { vnParts } from '../time.js';
 
 const UNSUPPORTED = 'Trường này không được hỗ trợ.';
 const RESOURCE = /^(staff|room):[a-z0-9-]+$/;
@@ -26,7 +27,10 @@ function refuseQuery(req) {
 const timeOf = (value) => {
   if (typeof value !== 'string' || !VN_TIME.test(value)) return null;
   const time = new Date(value);
-  return Number.isNaN(time.getTime()) ? null : time;
+  if (Number.isNaN(time.getTime())) return null;
+  // Date normalizes impossible dates and 24:00; require the original Vietnam calendar time.
+  const canonical = value.length === 22 ? `${value.slice(0, 16)}:00+07:00` : value;
+  return vnParts(time).iso === canonical ? time : null;
 };
 
 function validateItem(raw, index, fields) {
