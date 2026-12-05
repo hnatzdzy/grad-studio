@@ -84,7 +84,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "booking": { "code": "GS-1024", "status": "Chờ cọc 30%" }, "provider": "…" }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "booking": { "code": "GS-1024", "status": "Chờ cọc 30%" }, "provider": "…", "redirectUrl": "…" }
 ```
 
 ## POST /api/payments/vnpay/confirm
