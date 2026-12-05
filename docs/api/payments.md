@@ -73,7 +73,7 @@ Content-Type: application/json
 
 Who: customer, own payment. No body. ID matches `^pay-[0-9]+$`; malformed: 400 VALIDATION_FAILED, fields.id: `Mã khoản thanh toán không đúng định dạng.`. Missing: 404 NOT_FOUND, `Không tìm thấy khoản thanh toán này.`; other owner: 403 FORBIDDEN.
 
-Success 200: `{ payment: Payment, booking: { code, status }, provider: "vnpay" }`. The mock provider is "mock"; the client offers local simulation only with the mock. Reads expire attempts, never confirm bookings.
+Success 200: `{ payment: Payment, booking: { code, status }, provider: "vnpay", redirectUrl: string | null }`. The mock provider is "mock"; the client offers local simulation only with the mock. For a live Express attempt, redirectUrl is its original signed URL, with the original gateway deadline; reading never extends it. For a settled/expired attempt it is null. Reads expire attempts, never confirm bookings.
 
 ```http
 GET /api/payments/pay-1 HTTP/1.1
@@ -104,6 +104,8 @@ After signature/amount/ownership validation:
 
 State/side effects are atomic. Lock booking/payment and relevant resources before checking/reserving, so overlapping concurrent confirmations cannot both reserve. Apply repeated results once only.
 
+Every business-result error (402/409) after finding an owned payment includes `details: {paymentId, paymentStatus, bookingStatus}` so the return page can read the final state after a retry, cancellation or uncertain network response. Slot clashes additionally include the resource/time fields above. Verification/ownership errors do not reveal another customer's payment.
+
 Runnable forged example follows. Successful real confirmation requires the sandbox return; offline tests sign only inside their test boundary. No signing credential belongs in examples.
 
 ```http
@@ -122,6 +124,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-05: Specify resuming an existing pending payment using its original redirect/deadline, and payment identifiers on business errors so the browser can recover from duplicate or uncertain confirmation without inventing success.
 
 - 2026-12-05: Define PA#4 signed browser-return confirmation, provider, VNPay deadlines, errors and atomic resource reservation before implementation. PA#3 outcome simulation remains mock-only. Examples run on fresh per-file seed without exposing a key.
 - Earlier PA#3 wording/dated changes remain in Git history. PO 19–22 and the saved-selection rule of 2026-11-29 are retained.
