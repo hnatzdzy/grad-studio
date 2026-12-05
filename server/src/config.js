@@ -3,6 +3,9 @@
 import { parseAppNow } from './clock.js';
 
 const DEFAULT_PORT = 3001;
+// These are public URL defaults, never credentials.
+const DEFAULT_GATEWAY_URL = 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html';
+const DEFAULT_GATEWAY_RETURN = 'http://localhost:4173/ket-qua-thanh-toan';
 const REQUIRED = ['DATABASE_URL', 'JWT_SECRET'];
 
 function readPort(value, name, fallback) {
@@ -40,6 +43,12 @@ export function loadConfig(env = process.env) {
     uploadDir: env.UPLOAD_DIR || null,
     appNow: env.APP_NOW || null,
     mailFrom: env.MAIL_FROM || null,
+    gateway: {
+      tmnCode: env.VNP_TMN_CODE || null,
+      hashSecret: env.VNP_HASH_SECRET || null,
+      url: env.VNP_URL || DEFAULT_GATEWAY_URL,
+      returnUrl: env.VNP_RETURN_URL || DEFAULT_GATEWAY_RETURN,
+    },
     smtp: {
       host: env.SMTP_HOST || null,
       port: readPort(env.SMTP_PORT, 'SMTP_PORT', null),

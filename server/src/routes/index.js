@@ -3,9 +3,15 @@
 //   app.use('/api/catalogue', catalogueRouter);
 import { authRouter } from './auth.js';
 import { availabilityRouter } from './availability.js';
+import { bookingsCustomerRouter } from './bookings-customer.js';
+import { paymentsRouter } from './payments.js';
+import { remindersRouter } from './reminders.js';
 
 /** @param {import('express').Express} app */
 export function registerRoutes(app) {
   app.use('/api/auth', authRouter);
   app.use('/api/availability', availabilityRouter);
+  app.use('/api/bookings', bookingsCustomerRouter);
+  app.use('/api/payments', paymentsRouter);
+  app.use('/api/reminders', remindersRouter);
 }
