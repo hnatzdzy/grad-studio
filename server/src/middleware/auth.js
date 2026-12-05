@@ -8,11 +8,13 @@ const BEARER = /^Bearer\s+(\S+)$/i;
 
 /**
  * Reads `Authorization: Bearer <token>`, checks the signature and the expiry with the secret from
- * the config, and sets `req.user = { id, role }`. The id and the role come from the token only;
- * nothing in the body, the query or another header can change them.
- * Missing, malformed, unsigned, expired or unknown tokens get 401 UNAUTHENTICATED.
+ * the config, then checks that the account still exists and is not locked (auth.md), and sets
+ * `req.user = { id, role }`. The id and the role come from the token only; nothing in the body,
+ * the query or another header can change them.
+ * Missing, malformed, unsigned, expired or unknown tokens, and the tokens of a locked or deleted
+ * account, get 401 UNAUTHENTICATED.
  */
-export function requireAuth(req, _res, next) {
+export async function requireAuth(req, _res, next) {
   const match = BEARER.exec(req.get('authorization') ?? '');
   if (!match) return next(unauthenticated());
 
@@ -27,6 +29,10 @@ export function requireAuth(req, _res, next) {
   if (!expires || typeof payload.sub !== 'string' || !ROLES.includes(payload.role)) {
     return next(unauthenticated());
   }
+  const { rows } = await req.app.locals.db.query('SELECT status FROM users WHERE id = $1', [
+    payload.sub,
+  ]);
+  if (rows[0]?.status !== 'active') return next(unauthenticated());
   req.user = { id: payload.sub, role: payload.role };
   return next();
 }

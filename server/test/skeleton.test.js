@@ -5,7 +5,7 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import { requireAuth, requireRole } from '../src/middleware/auth.js';
 import { validateBody } from '../src/middleware/validate.js';
-import { startTestServer, tokenFor, testJwtSecret } from './helpers/index.js';
+import { seededTestDb, startTestServer, tokenFor, testJwtSecret } from './helpers/index.js';
 
 // Routes that exist only in this file, so the middleware is called over real HTTP before any
 // business route exists. They are mounted before the 404 handler by the `mount` option.
@@ -148,11 +148,17 @@ describe('skeleton: one error shape', () => {
 });
 
 describe('skeleton: requireAuth and requireRole', () => {
+  // requireAuth reads the account since F5, so the demo accounts must exist: the seed has them.
+  let db;
   let server;
   before(async () => {
-    server = await startTestServer({ mount: mountProbes });
+    db = await seededTestDb();
+    server = await startTestServer({ db, mount: mountProbes });
   });
-  after(() => server.close());
+  after(async () => {
+    await server.close();
+    await db.end();
+  });
 
   test('skeleton: a valid token reaches a protected route and req.user comes from the token', async () => {
     const res = await server.request('GET', '/api/_probe/me', { token: tokenFor('linh') });
