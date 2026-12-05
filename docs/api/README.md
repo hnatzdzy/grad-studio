@@ -49,6 +49,7 @@ A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong
 | 413 | `FILE_TOO_LARGE` | An uploaded file is larger than the limit of its endpoint (`details.field`, `details.maxBytes`) |
 | 402 | `PAYMENT_FAILED` | The test gateway declined the payment |
 | 500 | `INTERNAL` | Unexpected server error (message is generic) |
+| 503 | `INTERNAL` | Payment gateway has not been configured; no payment is created |
 
 Add a code here in the same commit that first uses it.
 
@@ -147,7 +148,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
-| POST | `/api/payments/{id}/result` | customer | [payments.md](payments.md) |
+| POST | `/api/payments/vnpay/confirm` | customer | [payments.md](payments.md) |
 | GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
 | GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |
 | GET | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
@@ -181,6 +182,8 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-05: Replace the PA#3 outcome simulation in the Express endpoint table with VNPay signed browser-return confirmation, and document missing-gateway configuration (503). The mock retains its historical simulation for the PA#3 client.
 
 - 2026-12-04: the owner of `notifications-admin.md` moved from Yến to Vy for the PA#4 server, because the bell reads the data of all three members (`docs/team/KE-HOACH.md` §10.1). No endpoint or example changed.
 - 2026-12-02: Index customer-only registration so the request used by the sign-up screen is listed with its public access rule (`da22fbb`).
