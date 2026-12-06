@@ -338,6 +338,16 @@ Mỗi luật có **đúng một người sở hữu**: người đó viết test
 | S4 Kiểm tra chủ sở hữu | Vy | `middleware/auth.js`; mỗi chủ endpoint đặt kiểm tra trong truy vấn của mình | `S4-ownership.test.js` (bảng ca của đề) |
 | S5 Upload | Hằng | `middleware/upload.js` | `S5-upload.test.js` |
 
+#### Bổ sung theo quyết định PO 34–36 (ghi nhận 07/12/2026)
+
+Đối chiếu [quyết định PO 34–36](PO-DECISIONS.md) trước khi làm các phần dưới đây. Khi cần đổi hành vi API, người sở hữu cập nhật contract và commit trước, rồi bổ sung ca kiểm tra theo §10.5.
+
+| Quyết định | Người phụ trách và việc cần làm |
+| --- | --- |
+| **34 · G8–G9 · Trả 70% và việc nhân viên** | **Hằng (F8–F9):** `staff-jobs.md` cần chặn chuyển ngược Chụp ảnh và Trang điểm trong lúc khoản 70% còn hạn, trả 409 kèm giờ hết hạn. Kiểm tra lại việc chuyển ngược sau thất bại hoặc hết hạn, khóa danh sách ảnh đã lưu gần nhất khi khoản được ghi nhận thành công (`gallery.md`), và chỉ cho bắt đầu Chỉnh ảnh sau khi đã ghi nhận trả 70%. **Vy (F7):** phối hợp dùng trạng thái và hạn từ thanh toán để áp dụng các khóa; khóa lại nút trả 70% khi booking không còn đủ điều kiện. |
+| **35 · G7, G9 · Kết quả thanh toán đến sau hạn** | **Vy (F7, `payments.md`):** dùng thời điểm nhận kết quả đã xác minh, lưu khoản thực thu đến muộn để đối soát mà không ghi có cho booking, kể cả khi khách đã tạo khoản mới. Dùng cùng hạn cho hệ thống và cổng thanh toán. **Yến (F10):** phối hợp với Vy để Admin thấy số tiền đã xác minh và nhãn `nhận sau hạn` trong phần theo dõi thanh toán. Studio hoàn tiền ngoài hệ thống. |
+| **36 · G3, G5–G6 · Đổi yêu cầu trước khi tạo booking** | **Hằng (F3/F6 phía khách, `conversations-customer.md`):** yêu cầu đặt lịch mới khác ngày, giờ hoặc gói làm mất hiệu lực giờ cũ ngay; chat thường không tự đổi trạng thái. **Yến (F4/F6 phía Admin, `conversations-admin.md`, `bookings-admin.md`):** chặn tạo bằng giờ cũ và hiện lý do, chỉ mở lại sau khi khách đồng ý đề xuất mới. Khi chỉ thêm Thuê trang phục, giữ giờ đã chốt và ghi extra lúc tạo; nếu cần thêm nhân sự hoặc thời gian, kiểm tra lịch rồi đề xuất lại. **Vy:** phối hợp nếu cần cập nhật phần lõi hội thoại hoặc hàm kiểm tra trùng dùng chung. |
+
 ### 10.2 Phần nền của Vy, và mọi thứ dùng chung
 
 Hằng và Yến chỉ phải chờ **hai PR đầu** của Vy. Ngày là hạn merge.
