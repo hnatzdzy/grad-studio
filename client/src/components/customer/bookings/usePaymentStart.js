@@ -26,7 +26,7 @@ export function usePaymentStart(code) {
     const token = view.capture();
     const controller = new AbortController();
     pending.current = controller;
-    setState({ key, user, status: 'starting', error: null });
+    setState({ key, user, code, status: 'starting', error: null });
     try {
       const { redirectUrl } = await createPayment(code, type, controller.signal);
       if (!view.isCurrent(token)) return;
@@ -44,11 +44,11 @@ export function usePaymentStart(code) {
       navigate(redirectUrl);
     } catch (error) {
       if (error.name !== 'AbortError' && view.isCurrent(token))
-        setState({ key, user, status: 'error', error });
+        setState({ key, user, code, status: 'error', error });
     } finally {
       if (pending.current === controller) pending.current = null;
     }
   }
-  const current = state?.key === key && state?.user === user ? state : null;
+  const current = state?.key === key && state?.user === user && state?.code === code ? state : null;
   return { status: current?.status ?? 'idle', error: current?.error ?? null, start };
 }
