@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
 import { bookingContext } from '../../api/customerBookings.js';
+import { getGallery } from '../../api/gallery.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useBookingData } from '../../components/customer/bookings/useBookingData.js';
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
@@ -24,7 +25,7 @@ function PaymentActions({ booking, gallery, onRefresh }) {
   const depositPaid = paid(booking, 'deposit');
   const canDeposit = booking.status === 'Chờ cọc 30%' && !depositPaid;
   const type = canDeposit ? 'deposit' : 'remaining';
-  const canPay = booking.status !== 'Đã hủy' && (canDeposit || gallery.canPayRemaining);
+  const canPay = booking.status !== 'Đã hủy' && (canDeposit || gallery?.canPayRemaining === true);
   const pending = canPay
     ? booking.payments.findLast((p) => p.type === type && p.status === 'Chờ thanh toán')
     : null;
@@ -77,8 +78,12 @@ function PaymentActions({ booking, gallery, onRefresh }) {
           </>
         )}
       </div>
-      {booking.status !== 'Đã hủy' && !canDeposit && !gallery.canPayRemaining && (
-        <p className="f7-small">{gallery.payRemainingNotice}</p>
+      {booking.status !== 'Đã hủy' && !canDeposit && !gallery?.canPayRemaining && (
+        <p className="f7-small">
+          {gallery
+            ? gallery.payRemainingNotice
+            : 'Chưa có thông tin ảnh để xác định bước thanh toán 70%.'}
+        </p>
       )}
     </>
   );
@@ -139,6 +144,79 @@ function PaymentHistory({ booking }) {
   );
 }
 
+// Mount only after the booking ownership check and its core data have succeeded.
+// Gallery retries cannot reload or erase the booking, reminders or payment history.
+function BookingDetail({ booking: b, reminders, onRefresh }) {
+  const loadGallery = useCallback(() => getGallery(b.code), [b.code]);
+  const galleryState = useBookingData(loadGallery);
+  const gallery = galleryState.data?.gallery;
+  return (
+    <>
+      <div className="f7-row-head">
+        <h2>{b.package}</h2>
+        <Status>{b.status}</Status>
+      </div>
+      <div className="f7-grid">
+        <div className="f7-stack">
+          <section className="f7-card">
+            <h2>Lịch đã thống nhất</h2>
+            <p>{b.shootType}</p>
+            <Milestones booking={b} />
+            <dl className="f7-rows">
+              <div>
+                <dt>Ảnh chỉnh</dt>
+                <dd>{b.editedPhotos} ảnh</dd>
+              </div>
+              {b.headcount && (
+                <div>
+                  <dt>Số người</dt>
+                  <dd>{b.headcount}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Dịch vụ thêm đã chốt</dt>
+                <dd>{b.extras.length ? b.extras.join(', ') : 'Không có'}</dd>
+              </div>
+            </dl>
+            <Link
+              className="cu-back cu-back-always"
+              to={`/chat?conversationId=${encodeURIComponent(b.conversationId)}`}
+            >
+              Xem lại tư vấn hoặc nhắn studio →
+            </Link>
+          </section>
+          <section className="f7-card">
+            <h2>Tiến trình ảnh</h2>
+            <AsyncView
+              {...galleryState}
+              onRetry={galleryState.reload}
+              loadingMessage="Đang tải thông tin ảnh…"
+              isEmpty={!gallery}
+              emptyMessage="Chưa có dữ liệu thư viện ảnh."
+            >
+              {gallery && <Progress booking={b} gallery={gallery} />}
+            </AsyncView>
+          </section>
+          <section className="f7-card">
+            <h2>Nhắc lịch</h2>
+            <ReminderList reminders={reminders} code={b.code} />
+          </section>
+        </div>
+        <div className="f7-stack">
+          <section className="f7-card">
+            <h2>Thanh toán</h2>
+            <PaymentActions booking={b} gallery={gallery} onRefresh={onRefresh} />
+          </section>
+          <section className="f7-card">
+            <h2>Lịch sử thanh toán</h2>
+            <PaymentHistory booking={b} />
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function BookingDetailPage() {
   const { code = '' } = useParams();
   const valid = bookingCode.test(code);
@@ -165,65 +243,7 @@ export default function BookingDetailPage() {
           emptyMessage="Chưa có dữ liệu booking."
         >
           {b && (
-            <>
-              <div className="f7-row-head">
-                <h2>{b.package}</h2>
-                <Status>{b.status}</Status>
-              </div>
-              <div className="f7-grid">
-                <div className="f7-stack">
-                  <section className="f7-card">
-                    <h2>Lịch đã thống nhất</h2>
-                    <p>{b.shootType}</p>
-                    <Milestones booking={b} />
-                    <dl className="f7-rows">
-                      <div>
-                        <dt>Ảnh chỉnh</dt>
-                        <dd>{b.editedPhotos} ảnh</dd>
-                      </div>
-                      {b.headcount && (
-                        <div>
-                          <dt>Số người</dt>
-                          <dd>{b.headcount}</dd>
-                        </div>
-                      )}
-                      <div>
-                        <dt>Dịch vụ thêm đã chốt</dt>
-                        <dd>{b.extras.length ? b.extras.join(', ') : 'Không có'}</dd>
-                      </div>
-                    </dl>
-                    <Link
-                      className="cu-back cu-back-always"
-                      to={`/chat?conversationId=${encodeURIComponent(b.conversationId)}`}
-                    >
-                      Xem lại tư vấn hoặc nhắn studio →
-                    </Link>
-                  </section>
-                  <section className="f7-card">
-                    <h2>Tiến trình</h2>
-                    <Progress booking={b} gallery={state.data.gallery} />
-                  </section>
-                  <section className="f7-card">
-                    <h2>Nhắc lịch</h2>
-                    <ReminderList reminders={state.data.reminders} code={b.code} />
-                  </section>
-                </div>
-                <div className="f7-stack">
-                  <section className="f7-card">
-                    <h2>Thanh toán</h2>
-                    <PaymentActions
-                      booking={b}
-                      gallery={state.data.gallery}
-                      onRefresh={state.reload}
-                    />
-                  </section>
-                  <section className="f7-card">
-                    <h2>Lịch sử thanh toán</h2>
-                    <PaymentHistory booking={b} />
-                  </section>
-                </div>
-              </div>
-            </>
+            <BookingDetail booking={b} reminders={state.data.reminders} onRefresh={state.reload} />
           )}
         </AsyncView>
       )}
