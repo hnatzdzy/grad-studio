@@ -31,7 +31,7 @@ export function bookingsByDate(bookings) {
   return dates;
 }
 
-export function bookingRooms(booking) {
+function bookingRooms(booking) {
   const resourceNames = new Map((booking.resourceDetails ?? []).map(({ id, name }) => [id, name]));
   const rooms = new Set(
     booking.items.flatMap(({ resources }) => resources.filter((key) => key.startsWith('room:'))),

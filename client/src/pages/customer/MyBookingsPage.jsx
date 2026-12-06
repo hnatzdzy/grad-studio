@@ -6,7 +6,6 @@ import { useBookingData } from '../../components/customer/bookings/useBookingDat
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
 import BookingCalendar, {
   bookingDate,
-  bookingRooms,
   bookingsByDate,
 } from '../../components/customer/bookings/BookingCalendar.jsx';
 import {
@@ -14,67 +13,12 @@ import {
   F7Frame,
   Prices,
   Status,
-  clock,
-  day,
   money,
   paid,
 } from '../../components/customer/bookings/BookingParts.jsx';
 
 const FILTERS = ['Tất cả', 'Chờ cọc 30%', 'Đã đặt lịch', 'Hoàn thành', 'Đã hủy'];
-const STUDIO = 'GradStudio, TP. Hồ Chí Minh';
-const STUDIO_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STUDIO)}`;
-
-function BookingFacts({ booking }) {
-  const names = new Map((booking.resourceDetails ?? []).map(({ id, name }) => [id, name]));
-  const rooms = bookingRooms(booking);
-  const shootingMinutes = booking.items
-    .filter(({ resources }) => resources.some((key) => key.startsWith('room:')))
-    .reduce((sum, { start, end }) => sum + (Date.parse(end) - Date.parse(start)) / 60000, 0);
-  const hours = Math.floor(shootingMinutes / 60);
-  const minutes = Math.floor(shootingMinutes % 60);
-  const duration = [hours && `${hours} giờ`, minutes && `${minutes} phút`]
-    .filter(Boolean)
-    .join(' ');
-  const includes = [
-    booking.makeupRequired ? 'Trang điểm' : 'Không có trang điểm',
-    duration && `${duration} chụp`,
-    `${booking.editedPhotos} ảnh chỉnh${booking.headcount ? ` cho ${booking.headcount} người` : ''}`,
-  ].filter(Boolean);
-  return (
-    <dl className="f7-booking-facts">
-      <div>
-        <dt>Gói</dt>
-        <dd>{booking.package}</dd>
-      </div>
-      <div>
-        <dt>Bao gồm</dt>
-        <dd>{includes.join(', ')}</dd>
-      </div>
-      <div>
-        <dt>Ngày</dt>
-        <dd>{day(booking.items[0]?.start)}</dd>
-      </div>
-      {booking.items.map(({ label, start, end, resources }, i) => {
-        const staff = resources.filter((key) => key.startsWith('staff:'));
-        return (
-          <div key={i}>
-            <dt>{label}</dt>
-            <dd>
-              {clock(start)}–{clock(end)}
-              {staff.length > 0 && ` với ${staff.map((key) => names.get(key) ?? key).join(', ')}`}
-            </dd>
-          </div>
-        );
-      })}
-      {rooms.length > 0 && (
-        <div>
-          <dt>Phòng</dt>
-          <dd>{rooms.join(', ')}</dd>
-        </div>
-      )}
-    </dl>
-  );
-}
+const STUDIO_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('GradStudio, TP. Hồ Chí Minh')}`;
 
 function BookingSwitcher({ bookings, code, onSelect, disabled }) {
   if (bookings.length < 2) return null;
@@ -108,21 +52,19 @@ function BookingCard({ booking: b, payment }) {
   const canDeposit = b.status === 'Chờ cọc 30%' && !paid(b, 'deposit');
   const pending = b.payments.findLast((p) => p.type === 'deposit' && p.status === 'Chờ thanh toán');
   return (
-    <section className="f7-card f7-active-booking" aria-label={`Thông tin ${b.code}`}>
+    <section className="f7-card" aria-label={`Thông tin ${b.code}`}>
       <div className="f7-row-head">
         <p id={`code-${b.code}`} className="f7-label">
           {b.code}
         </p>
         <Status>{b.status}</Status>
       </div>
-      <h2>{b.shootType}</h2>
-      <BookingFacts booking={b} />
-      <div className="f7-booking-location">
-        <p>{STUDIO}</p>
-        <a className="f7-booking-link" href={STUDIO_MAP} target="_blank" rel="noopener noreferrer">
-          Mở Google Maps
-        </a>
-      </div>
+      <h2 id={`booking-${b.code}`}>{b.shootType}</h2>
+      <p>{b.package}</p>
+      <p className="f7-small">
+        {b.makeupRequired ? 'Có trang điểm' : 'Không có trang điểm'}, {b.editedPhotos} ảnh chỉnh
+        {b.headcount ? ` cho ${b.headcount} người` : ''}.
+      </p>
       <Prices booking={b} />
       {b.status === 'Chờ cọc 30%' && (
         <p className="f7-alert">
@@ -230,6 +172,14 @@ export default function MyBookingsPage() {
                 disabled={paymentStarting}
               />
               <BookingCard booking={booking} payment={payment} />
+              <a
+                className="cu-button cu-button-outline cu-button-block"
+                href={STUDIO_MAP}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Mở Google Maps
+              </a>
             </div>
           </div>
         )}
