@@ -20,34 +20,6 @@ import {
 const FILTERS = ['Tất cả', 'Chờ cọc 30%', 'Đã đặt lịch', 'Hoàn thành', 'Đã hủy'];
 const STUDIO_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('GradStudio, TP. Hồ Chí Minh')}`;
 
-function BookingSwitcher({ bookings, code, onSelect, disabled }) {
-  if (bookings.length < 2) return null;
-  return (
-    <div className="f7-booking-switch" role="group" aria-label="Chọn booking để xem chi tiết">
-      {bookings.map((booking, index) => (
-        <button
-          key={booking.code}
-          type="button"
-          aria-pressed={code === booking.code}
-          onClick={() => onSelect(booking.code)}
-          disabled={disabled}
-        >
-          <strong>
-            Booking {index + 1}: {booking.code}
-          </strong>
-          <span>
-            {paid(booking, 'deposit')
-              ? `Đã cọc ${money(booking.deposit)}`
-              : booking.status === 'Chờ cọc 30%'
-                ? `Cọc ${money(booking.deposit)}`
-                : booking.status}
-          </span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function BookingCard({ booking: b, payment }) {
   const canDeposit = b.status === 'Chờ cọc 30%' && !paid(b, 'deposit');
   const pending = b.payments.findLast((p) => p.type === 'deposit' && p.status === 'Chờ thanh toán');
@@ -132,8 +104,7 @@ export default function MyBookingsPage() {
   const dates = bookingsByDate(shown);
   const selected = shown.find((b) => b.code === selectedCode);
   const date = bookingDate(selected ?? shown[0]);
-  const dayBookings = dates.get(date) ?? [];
-  const booking = selected ?? dayBookings[0];
+  const booking = selected ?? dates.get(date)?.[0];
   const payment = usePaymentStart(booking?.code);
   const paymentStarting = payment.status === 'starting';
   return (
@@ -180,15 +151,7 @@ export default function MyBookingsPage() {
               onSelect={setSelectedCode}
               disabled={paymentStarting}
             />
-            <div className="f7-stack">
-              <BookingSwitcher
-                bookings={dayBookings}
-                code={booking.code}
-                onSelect={setSelectedCode}
-                disabled={paymentStarting}
-              />
-              <BookingCard booking={booking} payment={payment} />
-            </div>
+            <BookingCard booking={booking} payment={payment} />
           </div>
         )}
       </AsyncView>
