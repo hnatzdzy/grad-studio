@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { createPayment, sandboxUrl } from '../../../api/payments.js';
+import { createPayment, listPaymentProviders, sandboxUrl } from '../../../api/payments.js';
 import { useAuth } from '../../../auth/useAuth.js';
 import { useViewToken } from '../useViewToken.js';
 
@@ -21,21 +21,32 @@ export function usePaymentStart(code) {
     [key, user, code],
   );
 
-  async function start(type) {
+  async function start(type, provider) {
     if (pending.current || !code) return;
     const token = view.capture();
     const controller = new AbortController();
     pending.current = controller;
     setState({ key, user, code, status: 'starting', error: null });
     try {
-      const { redirectUrl } = await createPayment(code, type, controller.signal);
-      if (!view.isCurrent(token)) return;
-      if (sandboxUrl(redirectUrl)) {
+      if (!provider) {
+        const { providers } = await listPaymentProviders(controller.signal);
+        if (controller.signal.aborted || !view.isCurrent(token)) return;
+        if (!(providers.length === 1 && providers[0].id === 'mock' && providers[0].available)) {
+          const choices = providers.filter(({ id }) => id === 'vnpay' || id === 'zalopay');
+          if (!choices.length) throw new Error('Chưa tải được cổng thanh toán. Vui lòng thử lại.');
+          setState({ key, user, code, status: 'choosing', type, providers: choices });
+          return;
+        }
+      }
+      const { redirectUrl } = await createPayment(code, type, provider, controller.signal);
+      if (controller.signal.aborted || !view.isCurrent(token)) return;
+      if (sandboxUrl(redirectUrl, provider)) {
         window.location.assign(redirectUrl);
         return;
       }
       // PA#3's local mock remains usable; all external redirects are allowlisted.
       if (
+        provider ||
         typeof redirectUrl !== 'string' ||
         !redirectUrl.startsWith('/') ||
         redirectUrl.startsWith('//')
@@ -50,5 +61,17 @@ export function usePaymentStart(code) {
     }
   }
   const current = state?.key === key && state?.user === user && state?.code === code ? state : null;
-  return { status: current?.status ?? 'idle', error: current?.error ?? null, start };
+  const choice =
+    current?.status === 'choosing'
+      ? {
+          type: current.type,
+          providers: current.providers,
+          cancel: () => setState(null),
+          choose(provider) {
+            if (current.providers.some(({ id, available }) => id === provider && available))
+              void start(current.type, provider);
+          },
+        }
+      : null;
+  return { status: current?.status ?? 'idle', error: current?.error ?? null, start, choice };
 }

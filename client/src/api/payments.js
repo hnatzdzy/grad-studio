@@ -1,8 +1,9 @@
 import { request } from './client.js';
 import { getBooking, listReminders } from './customerBookings.js';
 
-export const createPayment = (bookingCode, type, signal) =>
-  request('/api/payments', { method: 'POST', body: { bookingCode, type }, signal });
+export const listPaymentProviders = (signal) => request('/api/payments/providers', { signal });
+export const createPayment = (bookingCode, type, provider, signal) =>
+  request('/api/payments', { method: 'POST', body: { bookingCode, type, provider }, signal });
 export const getPayment = (id, signal) =>
   request(`/api/payments/${encodeURIComponent(id)}`, { signal });
 export const submitPaymentResult = (id, outcome, signal) =>
@@ -14,15 +15,22 @@ export const submitPaymentResult = (id, outcome, signal) =>
 
 export const confirmGateway = (parameters) =>
   request('/api/payments/vnpay/confirm', { method: 'POST', body: { parameters } });
+export const confirmZaloPay = (reference) =>
+  request('/api/payments/zalopay/confirm', { method: 'POST', body: { reference } });
 
-export function sandboxUrl(value) {
+export function sandboxUrl(value, provider) {
   try {
     const url = new URL(value);
+    if (url.username || url.password) return false;
+    if (provider === 'zalopay')
+      return (
+        url.origin === 'https://sbgateway.zalopay.vn' &&
+        ['/openinapp', '/pay'].includes(url.pathname)
+      );
     return (
+      provider === 'vnpay' &&
       url.origin === 'https://sandbox.vnpayment.vn' &&
-      url.pathname === '/paymentv2/vpcpay.html' &&
-      !url.username &&
-      !url.password
+      url.pathname === '/paymentv2/vpcpay.html'
     );
   } catch {
     return false;

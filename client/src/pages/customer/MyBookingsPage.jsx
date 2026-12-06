@@ -4,6 +4,7 @@ import { listBookings } from '../../api/customerBookings.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useBookingData } from '../../components/customer/bookings/useBookingData.js';
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
+import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
 import BookingCalendar, {
   bookingDate,
   bookingsByDate,
@@ -91,6 +92,7 @@ function BookingCard({ booking: b, payment }) {
         </svg>
         Mở Google Maps
       </a>
+      {payment.choice && <PaymentProviderDialog choice={payment.choice} booking={b} />}
     </section>
   );
 }

@@ -360,6 +360,26 @@
 .f7-actions > .cu-button {
   flex: 1 1 auto;
 }
+.f7-provider-dialog {
+  box-sizing: border-box;
+  width: calc(100% - var(--space-5));
+  max-width: var(--form-max);
+  padding: var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+}
+.f7-provider-dialog::backdrop {
+  background: var(--overlay);
+}
+.f7-provider-dialog .f7-stack {
+  margin-top: var(--space-4);
+  gap: var(--space-3);
+}
+.f7-provider-option > span {
+  color: var(--muted);
+}
 .f7 .cu-button,
 .f7 .button {
   max-width: 100%;

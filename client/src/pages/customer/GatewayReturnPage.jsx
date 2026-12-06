@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { confirmGateway } from '../../api/payments.js';
+import { confirmGateway, confirmZaloPay } from '../../api/payments.js';
 import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { F7Frame, Missing, paymentId } from '../../components/customer/bookings/BookingParts.jsx';
@@ -12,7 +12,11 @@ export default function GatewayReturnPage() {
   const pending = useRef(null);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState({ status: 'loading', error: null });
-  const hasResult = new URLSearchParams(search).has('vnp_TxnRef');
+  const params = new URLSearchParams(search);
+  const references = params.getAll('apptransid');
+  const zaloReference = references.length === 1 ? references[0] : null;
+  const hasVnPay = params.has('vnp_TxnRef');
+  const hasResult = (hasVnPay && references.length === 0) || (!hasVnPay && Boolean(zaloReference));
 
   useEffect(() => {
     if (!hasResult) return;
@@ -25,7 +29,12 @@ export default function GatewayReturnPage() {
       pending.current.user !== user ||
       pending.current.attempt !== attempt
     ) {
-      pending.current = { search, user, attempt, promise: confirmGateway(search) };
+      pending.current = {
+        search,
+        user,
+        attempt,
+        promise: zaloReference ? confirmZaloPay(zaloReference) : confirmGateway(search),
+      };
     }
     pending.current.promise.then(
       (result) => {
@@ -45,7 +54,7 @@ export default function GatewayReturnPage() {
     return () => {
       current = false;
     };
-  }, [search, user, attempt, hasResult, navigate]);
+  }, [search, user, attempt, hasResult, zaloReference, navigate]);
 
   return (
     <F7Frame

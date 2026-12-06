@@ -5,6 +5,7 @@ import { getGallery } from '../../api/gallery.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useBookingData } from '../../components/customer/bookings/useBookingData.js';
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
+import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
 import {
   ActionError,
   F7Frame,
@@ -40,6 +41,7 @@ function PaymentActions({ booking, gallery, onRefresh }) {
         </p>
       )}
       <ActionError error={payment.error} id="booking-payment-error" />
+      {payment.choice && <PaymentProviderDialog choice={payment.choice} booking={booking} />}
       <div className="f7-actions">
         {pending ? (
           <Link className="cu-button" to={`/thanh-toan-thu/${pending.id}`}>

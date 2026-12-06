@@ -140,10 +140,12 @@ export default function TestPaymentPage() {
     }
   }
 
+  const provider = state.data?.provider;
+  const sandboxName = provider === 'zalopay' ? 'ZaloPay sandbox' : 'VNPay sandbox';
   return (
     <F7Frame
       back
-      title={state.data?.provider === 'vnpay' ? 'Tiếp tục thanh toán' : 'Thanh toán thử'}
+      title={provider === 'mock' ? 'Thanh toán thử' : 'Tiếp tục thanh toán'}
       description="Số tiền và trạng thái khoản thanh toán được lấy từ studio."
     >
       {state.data?.provider === 'mock' && (
@@ -189,20 +191,30 @@ export default function TestPaymentPage() {
                       Xem lịch sử booking
                     </Link>
                   </>
-                ) : state.data?.provider === 'vnpay' ? (
-                  sandboxUrl(state.data.redirectUrl) ? (
+                ) : provider === 'vnpay' || provider === 'zalopay' ? (
+                  sandboxUrl(state.data.redirectUrl, provider) ? (
                     <>
                       <p>
-                        Tiếp tục khoản này tại VNPay sandbox. Trạng thái chỉ đổi sau khi studio xác
+                        Tiếp tục khoản này tại {sandboxName}. Trạng thái chỉ đổi sau khi studio xác
                         minh kết quả.
                       </p>
-                      <button
-                        type="button"
-                        className="cu-button"
-                        onClick={() => window.location.assign(state.data.redirectUrl)}
-                      >
-                        Mở VNPay sandbox
-                      </button>
+                      <div className="f7-actions">
+                        <button
+                          type="button"
+                          className="cu-button"
+                          onClick={() => window.location.assign(state.data.redirectUrl)}
+                        >
+                          Mở {sandboxName}
+                        </button>
+                        {provider === 'zalopay' && state.data.confirmationUrl && (
+                          <Link
+                            className="cu-button cu-button-outline"
+                            to={state.data.confirmationUrl}
+                          >
+                            Kiểm tra thanh toán
+                          </Link>
+                        )}
+                      </div>
                     </>
                   ) : (
                     <p>
