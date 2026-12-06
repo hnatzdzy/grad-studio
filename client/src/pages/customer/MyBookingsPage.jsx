@@ -87,7 +87,9 @@ function BookingCard({ booking: b, payment }) {
             aria-describedby={payment.error ? `list-payment-${b.code}` : undefined}
             onClick={() => payment.start('deposit')}
           >
-            {payment.status === 'starting' ? 'Đang mở trang thanh toán…' : 'Thanh toán cọc 30%'}
+            {payment.status === 'starting'
+              ? 'Đang mở trang thanh toán…'
+              : `Thanh toán cọc ${money(b.deposit)}`}
           </button>
         ))}
       <Link className="cu-button cu-button-outline cu-button-block" to={`/lich-chup/${b.code}`}>
@@ -103,6 +105,20 @@ function BookingCard({ booking: b, payment }) {
           </Link>
         </div>
       )}
+      <a
+        className="f7-booking-link f7-map-link"
+        href={STUDIO_MAP}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            fillRule="evenodd"
+            d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+          />
+        </svg>
+        Mở Google Maps
+      </a>
     </section>
   );
 }
@@ -172,14 +188,6 @@ export default function MyBookingsPage() {
                 disabled={paymentStarting}
               />
               <BookingCard booking={booking} payment={payment} />
-              <a
-                className="cu-button cu-button-outline cu-button-block"
-                href={STUDIO_MAP}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Mở Google Maps
-              </a>
             </div>
           </div>
         )}
