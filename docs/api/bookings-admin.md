@@ -31,7 +31,7 @@ A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens grou
 
 `progress` has `shootStatus` and `editStatus` (each `null` until jobs exist, otherwise `Chưa bắt đầu`, `Đang làm` or `Hoàn thành`), `previewsUploaded` (`true`, `false` or `null` when unknown), and `editing` (`null` when unknown, otherwise `{"done":12,"total":20}`). Counts describe actual edited images, with integer `0 <= done <= total`. A2 reads the server's job states rather than the date to distinguish “Chưa chụp”, “Đang chụp” and “Đã chụp”. A known editing count takes precedence and displays “Đã chỉnh 12/20”. A cancelled booking shows no progress subtitle. Unknown image counts stay unknown.
 
-These fields are additive and shared with future customer/staff contracts. They cannot be set through Admin create, schedule, cancel or final-link bodies. GS-1022 has completed shoot/edit jobs and editing `{"done":30,"total":30}`, with previews uploaded. A stored preview or a successful preview upload makes `previewsUploaded` true. GS-1020 has previews and an unknown editing count. The gallery selection and the package limit do not measure completed edits. Missing photo metadata stays null. Future photo/staff handlers must keep these values aligned with their real records. No photo or staff write endpoint is added here.
+These fields are additive and shared with future customer/staff contracts. They cannot be set through Admin create, schedule, cancel or final-link bodies. GS-1022 has completed shoot/edit jobs and uploaded previews. Its editing count is unknown (`null`) because the PA#4 schema does not store the number of edited images. A stored preview or a successful preview upload makes `previewsUploaded` true. GS-1020 has previews and an unknown editing count. The gallery selection and the package limit do not measure completed edits. Missing photo metadata stays null. Future photo/staff handlers must keep these values aligned with their real records. No photo or staff write endpoint is added here.
 
 ## Access and common errors
 
@@ -39,9 +39,9 @@ All six endpoints require an authenticated `admin`. Each returns `401 UNAUTHENTI
 
 ## Starting data and example order
 
-The contract run uses one fresh mock. For the conversation with ID `conv-linh-1024`, customer `u-linh` has accepted the proposed afternoon milestones for 24/10/2026. It has no linked booking. A separate conversation `conv-linh-pending` has an unanswered proposal. The first successful creation allocates GS-1024. The UI starts with the same data. Open `conv-linh-pending` to see **Tạo booking** disabled with the reason “Khách chưa đồng ý giờ đề xuất.” Open `conv-linh-1024` to create the agreed booking. The server checks that agreement again on create.
+The PA#4 grader reseeds the server before each contract file and sends this file’s examples in order. Linh’s accepted conversation `conv-linh-1024` already links to GS-1024 on 24/10/2026. Her unanswered proposal in `conv-linh-pending` demonstrates the agreement guard. Hoa’s `conv-offer-accepted` has an accepted Premium proposal for 26/10/2026 and no booking. Creating from it allocates GS-1025, which then leads the list.
 
-Linh also owns historical GS-1020 (17/10, CV, 690,000 đồng, deposit 207,000, remaining 483,000). Its reminder has already been sent. Filter by booking code when checking GS-1024. Three further bookings belong to a separate fixture customer. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose createdAt is reset to mock startup and whose expiresAt is 15 minutes later. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
+GS-1020 is Linh’s historical CV booking with a sent reminder. GS-1021 through GS-1023 belong to An. At the story clock (`APP_NOW=2026-10-23T14:00`), GS-1021 has a live deposit attempt `pay-9004`, created at 13:55 and expiring at 14:10 on 23/10/2026 in Vietnam. GS-1022 has completed shoot and edit jobs, a saved photo choice, both payments and no final link. GS-1023 is waiting with a paid deposit (`pay-9003`). The schedule example moves it from 23/10 to 25/10 and confirms it before cancellation.
 
 ## Make-up-free bookings (PO 32)
 
@@ -86,7 +86,7 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 {
-  "conversationId": "conv-linh-1024",
+  "conversationId": "conv-offer-accepted",
   "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" }
 }
 ```
@@ -97,10 +97,10 @@ Content-Type: application/json
 
 {
   "booking": {
-    "code": "GS-1024",
-    "conversationId": "conv-linh-1024",
-    "customerId": "u-linh",
-    "customerName": "Nguyễn Thùy Linh",
+    "code": "GS-1025",
+    "conversationId": "conv-offer-accepted",
+    "customerId": "u-hoa",
+    "customerName": "Hoa",
     "createdBy": "u-thao",
     "status": "Chờ cọc 30%",
     "shootType": "Tốt nghiệp cá nhân",
@@ -118,8 +118,8 @@ Content-Type: application/json
         "resources": [
           "staff:mai"
         ],
-        "start": "2026-10-24T13:00:00+07:00",
-        "end": "2026-10-24T14:00:00+07:00"
+        "start": "2026-10-26T13:00:00+07:00",
+        "end": "2026-10-26T14:00:00+07:00"
       },
       {
         "label": "Chụp ảnh",
@@ -127,8 +127,8 @@ Content-Type: application/json
           "staff:tuan",
           "room:phong-b"
         ],
-        "start": "2026-10-24T14:00:00+07:00",
-        "end": "2026-10-24T16:00:00+07:00"
+        "start": "2026-10-26T14:00:00+07:00",
+        "end": "2026-10-26T16:00:00+07:00"
       }
     ],
     "resourceDetails": [
@@ -149,7 +149,7 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 {
-  "conversationId": "conv-linh-1024",
+  "conversationId": "conv-offer-accepted",
   "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" }
 }
 ```
@@ -196,7 +196,7 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "bookings": [{ "code": "GS-1024", "status": "Chờ cọc 30%", "payments": [], … }, …] }
+{ "bookings": [{ "code": "GS-1025", "status": "Chờ cọc 30%", "payments": [], … }, …] }
 ```
 
 ## GET /api/admin/bookings/{code}
@@ -214,7 +214,7 @@ Content-Type: application/json
 
 { "booking": { "code": "GS-1022", "status": "Đã đặt lịch",
   "resourceDetails": [{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],
-  "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":{"done":30,"total":30}},
+  "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":null},
   "payments": [
   {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"},
   {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"}
@@ -341,7 +341,7 @@ Content-Type: application/json
 { "booking": { "code": "GS-1023", "status": "Đã hủy", "payments": [{ "id": "pay-9003", "status": "Đã thanh toán", … }], … } }
 ```
 
-A live attempt blocks cancellation. The message includes the actual expiry in Vietnam time, which varies with mock startup:
+A live attempt blocks cancellation. The message includes the actual expiry in Vietnam time, 14:10 on 23/10/2026 for the seeded attempt:
 
 ```http
 POST /api/admin/bookings/GS-1021/cancel HTTP/1.1
@@ -379,6 +379,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-07: Align the creation, list, editing progress and payment-window examples with the PA#4 seed because the grader reseeds before each contract file.
 
 - 2026-12-02: Omit `editingHandoff` until a candidate exists so untouched bookings retain the existing response shape. Reflect that in the full creation example. A candidate remains Admin-only (`9d85b7b`, `42ad90a`).
 - 2026-11-30: Count stored and uploaded previews toward `progress.previewsUploaded`, preserving unknown photo progress and seed validation. This lets Admin and customer reads use current photo data from the shared booking (`1aebbbf`, `68e89f3`, `29f0df1`).
