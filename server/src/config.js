@@ -49,6 +49,11 @@ export function loadConfig(env = process.env) {
       url: env.VNP_URL || DEFAULT_GATEWAY_URL,
       returnUrl: env.VNP_RETURN_URL || DEFAULT_GATEWAY_RETURN,
     },
+    zalopay: {
+      appId: env.ZALOPAY_APP_ID || null,
+      key1: env.ZALOPAY_KEY_ONE || null,
+      returnUrl: env.ZALOPAY_RETURN_URL || DEFAULT_GATEWAY_RETURN,
+    },
     smtp: {
       host: env.SMTP_HOST || null,
       port: readPort(env.SMTP_PORT, 'SMTP_PORT', null),

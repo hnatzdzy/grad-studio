@@ -9,7 +9,7 @@ const key = randomBytes(32).toString('hex');
 const env = {
   ...gatewayEnv,
   ZALOPAY_APP_ID: '1234',
-  ZALOPAY_KEY1: key,
+  ZALOPAY_KEY_ONE: key,
   ZALOPAY_RETURN_URL: 'http://localhost:4176/ket-qua-thanh-toan',
 };
 const host = 'https://sb-openapi.zalopay.vn';
@@ -146,10 +146,16 @@ test('R8 rejects unsafe ZaloPay redirects and prevents applying a result to the 
   const z = await newOrder();
   const v = await create('vnpay');
   assert.equal(v.status, 201);
+  // Make the ZaloPay reference pass the VNPay syntax check, then exercise the provider lookup.
+  const crossProviderRef = 'ZaloPayFixtureOnly';
+  await db.query('UPDATE payments SET gateway_ref = $2 WHERE id = $1', [
+    z.payment.id,
+    crossProviderRef,
+  ]);
   assert.equal(
     (
       await http('POST', '/api/payments/vnpay/confirm', {
-        parameters: signedReturn(v.body.redirectUrl, { vnp_TxnRef: z.order.app_trans_id }),
+        parameters: signedReturn(v.body.redirectUrl, { vnp_TxnRef: crossProviderRef }),
       })
     ).status,
     404,

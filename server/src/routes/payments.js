@@ -5,4 +5,6 @@ export const paymentsRouter = express.Router();
 paymentsRouter.use(requireAuth, requireRole('customer'));
 paymentsRouter.post('/', controller.create);
 paymentsRouter.post('/vnpay/confirm', controller.confirm);
+paymentsRouter.post('/zalopay/confirm', controller.confirmZaloPay);
+paymentsRouter.get('/providers', controller.providers);
 paymentsRouter.get('/:id', controller.read);

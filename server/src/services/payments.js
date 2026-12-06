@@ -8,6 +8,7 @@ import { checkClash } from './availability.js';
 import { assignStaff } from './jobs-core.js';
 import { scheduleReminders } from './reminder-schedule.js';
 import { paymentUrl, gatewayConfig, verifyReturn, invalidReturn } from './gateway.js';
+import * as zalo from './zalopay.js';
 
 const processed = (p, b) =>
   new AppError(409, 'INVALID_STATUS', 'Khoản thanh toán này đã được xử lý.', details(p, b));
@@ -31,24 +32,44 @@ async function ready(ctx, booking, type) {
     throw new AppError(409, 'INVALID_STATUS', 'Chưa thể thanh toán phần còn lại ở bước này.');
   }
 }
+export function providers(config) {
+  let vnpay;
+  try {
+    vnpay = Boolean(gatewayConfig(config));
+  } catch {
+    vnpay = false;
+  }
+  return {
+    providers: [
+      { id: 'vnpay', available: vnpay },
+      { id: 'zalopay', available: zalo.configured(config) },
+    ],
+  };
+}
+
 export async function create(ctx, input, ip) {
   return inTransaction(ctx.db, async (db) => {
     const booking = await repo.lockBooking(db, input.bookingCode);
     if (!booking) throw notFound('Không tìm thấy booking này.');
     if (booking.customer_id !== ctx.user.id) throw forbidden();
     await ready({ ...ctx, db }, booking, input.type);
-    gatewayConfig(ctx.config);
     const deposit = depositFor(booking.price);
     const amount = input.type === 'deposit' ? deposit : remainingFor(booking.price, deposit);
-    const ref = randomUUID().replaceAll('-', '');
-    const redirectUrl = paymentUrl(
-      ctx.config,
-      { bookingCode: booking.code, type: input.type, amount },
-      ref,
-      ip,
+    const reference = randomUUID().replaceAll('-', '');
+    const request = { bookingCode: booking.code, type: input.type, amount };
+    const order =
+      input.provider === 'zalopay'
+        ? await zalo.createOrder(ctx.config, { ...request, userId: ctx.user.id, reference })
+        : { reference, redirectUrl: paymentUrl(ctx.config, request, reference, ip) };
+    const payment = await repo.create(
+      db,
+      booking,
+      input.type,
+      amount,
+      { ...order, provider: input.provider },
+      ctx.now(),
     );
-    const payment = await repo.create(db, booking, input.type, amount, ref, ctx.now(), redirectUrl);
-    return { payment: repo.toPayment(payment), redirectUrl };
+    return { payment: repo.toPayment(payment), redirectUrl: order.redirectUrl };
   });
 }
 export async function read(ctx, id) {
@@ -60,28 +81,74 @@ export async function read(ctx, id) {
   return {
     payment: repo.toPayment(payment),
     booking: { code: payment.booking_code, status: payment.booking_status },
-    provider: 'vnpay',
+    provider: payment.provider,
     redirectUrl:
       payment.status === 'Chờ thanh toán' ? (payment.gateway_response?.redirectUrl ?? null) : null,
+    ...(payment.provider === 'zalopay' && {
+      confirmationUrl: '/ket-qua-thanh-toan?apptransid=' + encodeURIComponent(payment.gateway_ref),
+    }),
   };
 }
 export async function confirm(ctx, parameters) {
   const verified = verifyReturn(ctx.config, parameters);
-  const reference = await repo.byReference(ctx.db, verified.reference);
+  const reference = await repo.byReference(ctx.db, 'vnpay', verified.reference);
   if (!reference) throw notFound('Không tìm thấy khoản thanh toán này.');
+  return settle(ctx, reference, { ...verified, amount: verified.amount / 100 });
+}
+
+export async function confirmZaloPay(ctx, id) {
+  const reference = await repo.byReference(ctx.db, 'zalopay', id);
+  if (!reference) throw notFound('Không tìm thấy khoản thanh toán này.');
+  const payment = await repo.findPayment(ctx.db, reference.id);
+  if (payment.customer_id !== ctx.user.id) throw forbidden();
+  const booking = { status: payment.booking_status };
+  if (payment.status === 'Đã thanh toán' || payment.gateway_response?.lateReceipt)
+    throw processed(payment, booking);
+  const verified = await zalo.queryOrder(ctx.config, id, payment.amount);
+  if (verified.pending) {
+    const ended = await repo.expireOne(ctx.db, payment.id, ctx.now());
+    if (ended || payment.status !== 'Chờ thanh toán') throw expired(ended ?? payment, booking);
+    throw new AppError(
+      409,
+      'INVALID_STATUS',
+      'ZaloPay chưa xác nhận thanh toán. Vui lòng kiểm tra lại.',
+    );
+  }
+  return settle(ctx, reference, verified);
+}
+
+async function settle(ctx, reference, verified) {
   const result = await inTransaction(ctx.db, async (db) => {
     const booking = await repo.lockBooking(db, reference.booking_code);
     if (booking.customer_id !== ctx.user.id) throw forbidden();
     let payment = await repo.lockPayment(db, reference.id);
-    if (payment.amount * 100 !== verified.amount) throw invalidReturn();
+    if (payment.amount !== verified.amount)
+      throw payment.provider === 'zalopay' ? zalo.unchecked() : invalidReturn();
+    const now = ctx.now();
+    const beyondDeadline =
+      payment.expires_at <= now ||
+      (payment.gateway_expires_at && payment.gateway_expires_at <= new Date());
+    if (
+      payment.provider === 'zalopay' &&
+      beyondDeadline &&
+      verified.success &&
+      payment.status !== 'Đã thanh toán' &&
+      !payment.gateway_response?.lateReceipt
+    ) {
+      await repo.expireOne(db, payment.id, now);
+      payment = await repo.recordLateReceipt(db, payment.id, {
+        ...verified.fields,
+        receivedAt: new Date().toISOString(),
+      });
+      return { error: expired(payment, booking) };
+    }
     if (
       payment.status !== 'Chờ thanh toán' ||
       (await repo.paidPart(db, booking.code, payment.type))
     ) {
       return { error: processed(payment, booking) };
     }
-    const now = ctx.now();
-    if (payment.expires_at <= now) {
+    if (beyondDeadline) {
       payment = await repo.expireOne(db, payment.id, now);
       return { error: expired(payment, booking) };
     }

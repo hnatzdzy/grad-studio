@@ -22,9 +22,12 @@ export async function findPayment(db, id) {
     )
   ).rows[0];
 }
-export async function byReference(db, reference) {
+export async function byReference(db, provider, reference) {
   return (
-    await db.query('SELECT id, booking_code FROM payments WHERE gateway_ref = $1', [reference])
+    await db.query(
+      'SELECT id, booking_code FROM payments WHERE provider = $1 AND gateway_ref = $2',
+      [provider, reference],
+    )
   ).rows[0];
 }
 export async function lockPayment(db, id) {
@@ -32,31 +35,41 @@ export async function lockPayment(db, id) {
 }
 export async function expireOwned(db, userId, now) {
   await db.query(
-    "UPDATE payments p SET status = 'Thất bại', settled_at = p.expires_at FROM bookings b WHERE b.code = p.booking_code AND b.customer_id = $1 AND p.status = 'Chờ thanh toán' AND p.expires_at <= $2",
+    "UPDATE payments p SET status = 'Thất bại', settled_at = LEAST(p.expires_at, $2::timestamptz) FROM bookings b WHERE b.code = p.booking_code AND b.customer_id = $1 AND p.status = 'Chờ thanh toán' AND (p.expires_at <= $2 OR p.gateway_expires_at <= CURRENT_TIMESTAMP)",
     [userId, now],
   );
 }
 export async function expireOne(db, id, now) {
   return (
     await db.query(
-      "UPDATE payments SET status = 'Thất bại', settled_at = expires_at WHERE id = $1 AND status = 'Chờ thanh toán' AND expires_at <= $2 RETURNING *",
+      "UPDATE payments SET status = 'Thất bại', settled_at = LEAST(expires_at, $2::timestamptz) WHERE id = $1 AND status = 'Chờ thanh toán' AND (expires_at <= $2 OR gateway_expires_at <= CURRENT_TIMESTAMP) RETURNING *",
       [id, now],
     )
   ).rows[0];
 }
-export async function create(db, booking, type, amount, reference, now, redirectUrl) {
+export async function create(db, booking, type, amount, order, now) {
   return (
     await db.query(
-      "INSERT INTO payments (id, booking_code, type, amount, created_at, expires_at, gateway_ref, gateway_response) VALUES ('pay-' || nextval('payment_number_seq'), $1, $2, $3, $4, $5, $6, $7) RETURNING *",
+      "INSERT INTO payments (id, booking_code, type, amount, created_at, expires_at, gateway_ref, gateway_response, provider, gateway_expires_at) VALUES ('pay-' || nextval('payment_number_seq'), $1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
       [
         booking.code,
         type,
         amount,
         now,
         new Date(now.getTime() + 15 * 60000),
-        reference,
-        { redirectUrl },
+        order.reference,
+        { redirectUrl: order.redirectUrl },
+        order.provider,
+        order.gatewayExpiresAt ?? null,
       ],
+    )
+  ).rows[0];
+}
+export async function recordLateReceipt(db, id, fields) {
+  return (
+    await db.query(
+      "UPDATE payments SET gateway_response = COALESCE(gateway_response, '{}'::jsonb) || jsonb_build_object('lateReceipt', $2::jsonb) WHERE id = $1 RETURNING *",
+      [id, fields],
     )
   ).rows[0];
 }
