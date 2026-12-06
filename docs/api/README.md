@@ -4,7 +4,7 @@
 
 ## Contract targets
 
-The flat files are the current shared resource contracts; payments.md describes PA#4 signed VNPay confirmation. Check Express resources against a separately fresh seed per file, as required by the PA#4 rubric. Steps only the gateway can produce may be shown by refusals. The booking `mode=error` example is deliberately retained and remains unmet on Express. Other resources are still being migrated by their owners.
+The flat files are the current shared resource contracts; payments.md describes PA#4 VNPay confirmation and ZaloPay status queries. Check Express resources against a separately fresh seed per file, as required by the PA#4 rubric. Steps only the gateway can produce may be shown by refusals. The booking `mode=error` example is deliberately retained and remains unmet on Express. Other resources are still being migrated by their owners.
 
 For PA#3, run `node checks/run-mock-contract.mjs --base http://localhost:3001` against a freshly started mock. It sends every shared example unchanged, substituting only [the mock payment contract](mock/payments.md) and the one payment-result row in the endpoint table. No other resource is filtered or replaced. This preserves the simulated deposit/job sequence without making Express accept an unsigned outcome. The original course checker is unchanged.
 
@@ -153,8 +153,10 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
+| GET | `/api/payments/providers` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/vnpay/confirm` | customer | [payments.md](payments.md) |
+| POST | `/api/payments/zalopay/confirm` | customer | [payments.md](payments.md) |
 | GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
 | GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |
 | GET | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |

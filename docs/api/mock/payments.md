@@ -349,7 +349,44 @@ Content-Type: application/json
 
 Not shown by an example, because a fresh mock cannot produce them in this order: a payment that runs out of time (it needs 15 minutes), the deposit refused because one is already paid, the late success on a cancelled booking, paying the remaining (it needs a booking whose shoot is done and whose photos are chosen, which `gallery.md` defines), and the `SLOT_CLASH` answer after a deposit.
 
+## GET /api/payments/providers
+
+Who: customer. No request body. Returns 200 with `{ providers: [{ id, available }, …] }`. Express lists `vnpay` and `zalopay`; `available` means the server has that sandbox configured. The mock lists only `mock`, available. Opening the provider picker never creates a payment.
+
+```http
+GET /api/payments/providers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "providers": […] }
+```
+
+## POST /api/payments/zalopay/confirm
+
+Who: customer. The PA#3 mock has no ZaloPay order and never settles one. Returns 400 VALIDATION_FAILED with fields.reference `Mã giao dịch ZaloPay không hợp lệ.`. Unknown body fields use the shared validation message.
+
+```http
+POST /api/payments/zalopay/confirm HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "reference": "forged" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "reference": "Mã giao dịch ZaloPay không hợp lệ." } } } }
+```
+
 ## Changes
+
+- 2026-12-07: Publish the simulated provider and refuse ZaloPay confirmation in the mock.
 
 - 2026-11-29: The 70% eligibility rule now reads the actual saved gallery selection. A fixture flag can no longer unlock payment without a choice made by the customer (`70fcf96`, `68fe5de`).
 - 2026-11-29: Set the sample payment deadlines to 15 minutes and retain the live GS-1021 fixture at startup so issue #15 can be reproduced against the same expiry rule as other payments (`034b23c`, `40fb52f`).

@@ -1,4 +1,4 @@
-# Payments — VNPay sandbox, deposits and remaining payments
+# Payments — VNPay and ZaloPay sandbox
 
 Owner: Vy. Shared authentication, errors and demo accounts: [README.md](README.md). Money is integer đồng from the agreed booking snapshot, never a client amount.
 
@@ -14,13 +14,29 @@ The PA#3 mock keeps `/thanh-toan-thu/<id>` and its local `POST /api/payments/{id
 
 All endpoints require customer. Missing/invalid token: 401 UNAUTHENTICATED, `Bạn cần đăng nhập.`; wrong role: 403 FORBIDDEN, `Bạn không có quyền thực hiện thao tác này.`. Role precedes validation. Unknown body/query fields: 400 VALIDATION_FAILED, `Dữ liệu chưa hợp lệ.`, details.fields.<field>: `Trường này không được hỗ trợ.`. Only mock-only query mode is accepted (ignored by Express). Broken JSON: 400 VALIDATION_FAILED, `Nội dung gửi lên không phải JSON hợp lệ.`. Unexpected: 500 INTERNAL, `Có lỗi xảy ra, vui lòng thử lại.`. Reads accept no body (fields.body: `Không gửi nội dung cho thao tác này.`).
 
+## GET /api/payments/providers
+
+Who: customer. No request body. Returns 200 with `{ providers: [{ id, available }, …] }`. Express lists `vnpay` and `zalopay`; `available` means the server has that sandbox configured. The mock lists only `mock`, available. Opening the provider picker never creates a payment.
+
+```http
+GET /api/payments/providers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "providers": […] }
+```
+
 ## POST /api/payments
 
-Who: customer, own booking. JSON: bookingCode (required, `^GS-[0-9]{4,}$`), type (required, deposit|remaining). Unknown fields, including amount/price, are refused.
+Who: customer, own booking. JSON: bookingCode (required, `^GS-[0-9]{4,}$`), type (required, deposit|remaining), provider (optional, `vnpay|zalopay`, defaults to `vnpay`). An invalid provider gives 400 VALIDATION_FAILED with fields.provider `Chọn VNPay hoặc ZaloPay.`. Unknown fields, including amount/price, are refused.
 
 Field messages: missing bookingCode: `Chọn booking cần thanh toán.`; malformed: `Mã booking không đúng định dạng.`; invalid/missing type: `Chọn loại thanh toán: cọc hoặc phần còn lại.`.
 
-Success 201: `{ payment: Payment, redirectUrl: string }`. Express redirect is a signed HTTPS URL at sandbox.vnpayment.vn/paymentv2/vpcpay.html. Missing gateway config: 503 INTERNAL, `Chưa cấu hình cổng thanh toán. Vui lòng liên hệ studio.`; no attempt created.
+Success 201: `{ payment: Payment, redirectUrl: string }`. VNPay returns its signed sandbox URL. For ZaloPay the server creates an order at `https://sb-openapi.zalopay.vn/v2/create`, in đồng, with a 900-second expiry and the wallet QR method. It returns the sandbox checkout URL from that order. A missing provider configuration returns 503 INTERNAL, `Chưa cấu hình cổng thanh toán. Vui lòng liên hệ studio.`. A rejected order, unsafe checkout URL or unavailable ZaloPay upstream returns 503 INTERNAL, `Chưa mở được ZaloPay. Vui lòng thử lại hoặc chọn cổng khác.`. These failures create no local attempt.
 
 After validation: missing booking: 404 NOT_FOUND, `Không tìm thấy booking này.`; other owner: 403 FORBIDDEN. Deposit needs Chờ cọc 30% (otherwise 409 INVALID_STATUS, `Booking này không còn ở trạng thái chờ cọc.`) and no paid deposit (otherwise 409 INVALID_STATUS, `Booking đã nhận tiền cọc. Không cần thanh toán lại.`). Remaining needs Đã đặt lịch, paid deposit, completed shoot, nonempty saved selection and no paid remaining; otherwise 409 INVALID_STATUS, `Chưa thể thanh toán phần còn lại ở bước này.`.
 
@@ -73,7 +89,7 @@ Content-Type: application/json
 
 Who: customer, own payment. No body. ID matches `^pay-[0-9]+$`; malformed: 400 VALIDATION_FAILED, fields.id: `Mã khoản thanh toán không đúng định dạng.`. Missing: 404 NOT_FOUND, `Không tìm thấy khoản thanh toán này.`; other owner: 403 FORBIDDEN.
 
-Success 200: `{ payment: Payment, booking: { code, status }, provider: "vnpay", redirectUrl: string | null }`. The mock provider is "mock"; the client offers local simulation only with the mock. For a live Express attempt, redirectUrl is its original signed URL, with the original gateway deadline; reading never extends it. For a settled/expired attempt it is null. Reads expire attempts, never confirm bookings.
+Success 200: `{ payment: Payment, booking: { code, status }, provider: "vnpay" | "zalopay", redirectUrl: string | null }`. Legacy Express rows are VNPay. Only ZaloPay also returns `confirmationUrl`, a local results-page path for manually querying the order. The mock provider is "mock"; the client offers local simulation only with the mock. A live attempt returns its original checkout URL with the original gateway deadline. A settled/expired attempt returns a null redirectUrl. Reads expire attempts and never confirm bookings.
 
 ```http
 GET /api/payments/pay-1 HTTP/1.1
@@ -123,7 +139,32 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
 ```
 
+## POST /api/payments/zalopay/confirm
+
+Who: customer, owner of the referenced ZaloPay payment. JSON has only `reference` (required, a six-digit Vietnam date, an underscore and 32 lowercase hexadecimal characters). Malformed: 400 VALIDATION_FAILED, fields.reference `Mã giao dịch ZaloPay không hợp lệ.`. Unknown or non-ZaloPay reference: 404 NOT_FOUND. A reference belonging to another customer: 403 FORBIDDEN.
+
+The server queries the sandbox order over HTTPS using the stored reference and an authenticated HMAC-SHA256 request. The browser supplies only a lookup reference, never an outcome or amount. Query success requires a paid status, a gateway transaction ID and the exact amount in đồng. Pending returns 409 INVALID_STATUS (`ZaloPay chưa xác nhận thanh toán. Vui lòng kiểm tra lại.`) without closing the attempt. A terminal failure, duplicate, expiry or verified settlement uses the corresponding payment status and the same atomic booking, job and reminder rules as VNPay. A verified successful result received after either the booking-clock or ZaloPay deadline is retained in the server's payment record for reconciliation while the attempt stays failed. Upstream errors or amount mismatch return 503 INTERNAL, `Chưa xác minh được giao dịch ZaloPay. Vui lòng thử lại.`. Missing configuration returns the gateway configuration error above. On confirmed success the response is 200 with `{ payment: Payment, booking: { code, status } }`. An owned terminal booking/payment error supplies the payment ID as in VNPay. A reachable callback is unnecessary for this browser-return and explicit retry flow.
+
+The runnable refusal below works without gateway credentials. Successful creation and settlement use sandbox and HTTP tests.
+
+```http
+POST /api/payments/zalopay/confirm HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "reference": "forged" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "reference": "Mã giao dịch ZaloPay không hợp lệ." } } } }
+```
+
 ## Changes
+
+- 2026-12-07: Add provider discovery and ZaloPay sandbox selection, checkout and verified status queries. The existing VNPay and mock payment requests remain supported.
 
 - 2026-12-05: Specify resuming an existing pending payment using its original redirect/deadline, and payment identifiers on business errors so the browser can recover from duplicate or uncertain confirmation without inventing success.
 
