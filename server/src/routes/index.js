@@ -3,9 +3,11 @@
 //   app.use('/api/catalogue', catalogueRouter);
 import { authRouter } from './auth.js';
 import { availabilityRouter } from './availability.js';
+import { adminRouter } from './admin.js';
 
 /** @param {import('express').Express} app */
 export function registerRoutes(app) {
+  app.use('/api/admin', adminRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/availability', availabilityRouter);
 }

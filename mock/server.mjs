@@ -354,6 +354,35 @@ routes.push({
 });
 
 const HOUR_FORM = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+routes.push({
+  method: 'PATCH',
+  path: '/api/admin/accounts/status',
+  roles: ['superadmin'],
+  handler({ body }) {
+    const input = isObject(body) ? body : {};
+    const fields = Object.create(null);
+    for (const key of Object.keys(input))
+      if (!['ids', 'status'].includes(key)) fields[key] = UNKNOWN_FIELD;
+    if (
+      !Array.isArray(input.ids) ||
+      !input.ids.length ||
+      input.ids.length > 100 ||
+      input.ids.some((id) => typeof id !== 'string' || !/^u-[a-z0-9-]+$/.test(id)) ||
+      new Set(input.ids).size !== input.ids.length
+    )
+      fields.ids = 'Chọn từ 1 đến 100 tài khoản Admin hợp lệ, không trùng nhau.';
+    if (!['active', 'locked'].includes(input.status))
+      fields.status = 'Chọn trạng thái active hoặc locked.';
+    if (Object.keys(fields).length) return validationFailed(fields);
+    const targets = input.ids.map((id) =>
+      data.users.users.find((user) => user.id === id && user.role === 'admin'),
+    );
+    if (targets.some((user) => !user))
+      return apiError(404, 'NOT_FOUND', 'Không tìm thấy đầy đủ tài khoản Admin đã chọn.');
+    for (const user of targets) user.status = input.status;
+    return { status: 200, body: { accounts: targets.map(adminAccount) } };
+  },
+});
 const DAY_PARTS = ['weekday', 'weekend'];
 const WEEK_DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
