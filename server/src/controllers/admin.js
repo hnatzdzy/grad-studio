@@ -49,6 +49,21 @@ export async function createAccount(req, res) {
   reject(fields);
   res.status(201).json({ account: await service.createAccount(ctx(req), value) });
 }
+export async function changeStatus(req, res) {
+  const { value, fields } = body(req, ['ids', 'status']);
+  if (
+    !Array.isArray(value.ids) ||
+    value.ids.length < 1 ||
+    value.ids.length > 100 ||
+    value.ids.some((id) => typeof id !== 'string' || !/^u-[a-z0-9-]+$/.test(id)) ||
+    new Set(value.ids).size !== value.ids.length
+  )
+    fields.ids = 'Chọn từ 1 đến 100 tài khoản Admin hợp lệ, không trùng nhau.';
+  if (!['active', 'locked'].includes(value.status))
+    fields.status = 'Chọn trạng thái active hoặc locked.';
+  reject(fields);
+  res.json({ accounts: await service.changeStatus(ctx(req), value) });
+}
 export async function saveSettings(req, res) {
   const { value, fields } = body(req, ['openingHours', 'reminderLeadHours', 'reminderSendWindow']);
   const hours = value.openingHours;
