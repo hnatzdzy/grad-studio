@@ -1,4 +1,5 @@
 import { vnIso } from '../time.js';
+import { vnpayDeadline } from '../gateway-deadline.js';
 
 export const toPayment = (p) => ({
   id: p.id,
@@ -34,18 +35,34 @@ export async function lockPayment(db, id) {
   return (await db.query('SELECT * FROM payments WHERE id = $1 FOR UPDATE', [id])).rows[0];
 }
 export async function expireOwned(db, userId, now) {
+  await restoreGatewayDeadlines(db, userId);
   await db.query(
-    "UPDATE payments p SET status = 'Thất bại', settled_at = LEAST(p.expires_at, $2::timestamptz) FROM bookings b WHERE b.code = p.booking_code AND b.customer_id = $1 AND p.status = 'Chờ thanh toán' AND (p.expires_at <= $2 OR p.gateway_expires_at <= CURRENT_TIMESTAMP)",
+    "UPDATE payments p SET status = 'Thất bại', settled_at = p.expires_at FROM bookings b WHERE b.code = p.booking_code AND b.customer_id = $1 AND p.status = 'Chờ thanh toán' AND (p.expires_at <= $2 OR p.gateway_expires_at <= CURRENT_TIMESTAMP)",
     [userId, now],
   );
 }
 export async function expireOne(db, id, now) {
+  await restoreGatewayDeadlines(db, null, id);
   return (
     await db.query(
-      "UPDATE payments SET status = 'Thất bại', settled_at = LEAST(expires_at, $2::timestamptz) WHERE id = $1 AND status = 'Chờ thanh toán' AND (expires_at <= $2 OR gateway_expires_at <= CURRENT_TIMESTAMP) RETURNING *",
+      "UPDATE payments SET status = 'Thất bại', settled_at = expires_at WHERE id = $1 AND status = 'Chờ thanh toán' AND (expires_at <= $2 OR gateway_expires_at <= CURRENT_TIMESTAMP) RETURNING *",
       [id, now],
     )
   ).rows[0];
+}
+export async function restoreGatewayDeadlines(db, userId, id = null) {
+  const { rows } = await db.query(
+    "SELECT p.id, p.gateway_response FROM payments p JOIN bookings b ON b.code = p.booking_code WHERE p.status = 'Chờ thanh toán' AND p.provider = 'vnpay' AND p.gateway_expires_at IS NULL AND (b.customer_id = $1 OR p.id = $2) ORDER BY p.id",
+    [userId, id],
+  );
+  for (const row of rows) {
+    const deadline = vnpayDeadline(row.gateway_response?.redirectUrl);
+    if (deadline)
+      await db.query(
+        'UPDATE payments SET gateway_expires_at = $2 WHERE id = $1 AND gateway_expires_at IS NULL',
+        [row.id, deadline],
+      );
+  }
 }
 export async function create(db, booking, type, amount, order, now) {
   return (
@@ -60,7 +77,7 @@ export async function create(db, booking, type, amount, order, now) {
         order.reference,
         { redirectUrl: order.redirectUrl },
         order.provider,
-        order.gatewayExpiresAt ?? null,
+        order.gatewayExpiresAt ?? vnpayDeadline(order.redirectUrl),
       ],
     )
   ).rows[0];

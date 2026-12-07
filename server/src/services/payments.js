@@ -121,6 +121,7 @@ async function settle(ctx, reference, verified) {
   const result = await inTransaction(ctx.db, async (db) => {
     const booking = await repo.lockBooking(db, reference.booking_code);
     if (booking.customer_id !== ctx.user.id) throw forbidden();
+    await repo.restoreGatewayDeadlines(db, null, reference.id);
     let payment = await repo.lockPayment(db, reference.id);
     if (payment.amount !== verified.amount)
       throw payment.provider === 'zalopay' ? zalo.unchecked() : invalidReturn();
