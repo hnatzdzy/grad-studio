@@ -4,6 +4,8 @@ Owner: Vy. Conventions (base path, the `Authorization` header, the one error sha
 
 Only the `superadmin` uses this file. The superadmin lists and creates Admin accounts and sets the system settings: the opening hours and how many hours before a shoot a reminder goes out. The superadmin never handles bookings, and `admin`, `staff` and `customer` get `403` on every endpoint here.
 
+PA#4 request validation: authentication and role precede endpoint validation. Reads accept no body; a body returns 400 VALIDATION_FAILED with `details.fields.body: "Không gửi nội dung cho thao tác này."`. There are no query parameters except the legacy mock-only string `mode`, which Express ignores. Other query keys return 400 VALIDATION_FAILED with `details.fields.<key>: "Trường này không được hỗ trợ."`; a non-string mode is refused likewise. These use the common message `Dữ liệu chưa hợp lệ.`. Settings writes are atomic and preserve an omitted reminderSendWindow. This does not enable mock error simulation on Express.
+
 Decisions of the product owners that this file follows: the superadmin can list and create Admin accounts; accounts are not edited or deleted, and locking or unlocking an account is optional, so it has no endpoint yet.
 
 ## GET /api/admin/accounts
@@ -412,6 +414,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-07: Specify PA#4 read-body and query validation before implementing the four existing F11 endpoints; retain the account/settings shapes and R9 setting names.
 
 - 2026-12-02: Clarify that reads may return the initial/legacy weekday and weekend ranges or seven daily rows after a weekly save, so callers handle both supported response shapes. Align the example heading with account creation by Superadmin (`2db96ab`, `1e70452`).
 - 2026-11-25: Define Superadmin-only Admin account creation/listing and studio settings reads/writes for F11 (`2ea7fe0`).
