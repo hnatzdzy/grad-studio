@@ -3,7 +3,7 @@ import { AppError } from '../errors.js';
 import { vnParts } from '../time.js';
 
 const api = 'https://sb-openapi.zalopay.vn';
-const checkoutOrigin = 'https://sbgateway.zalopay.vn';
+const checkoutOrigins = ['https://sbgateway.zalopay.vn', 'https://qcgateway.zalopay.vn'];
 const lifetime = 900;
 export const zaloReference = /^\d{6}_[0-9a-f]{32}$/;
 const unavailable = () =>
@@ -53,7 +53,7 @@ function safeCheckout(value) {
   try {
     const url = new URL(value);
     return (
-      url.origin === checkoutOrigin &&
+      checkoutOrigins.includes(url.origin) &&
       !url.username &&
       !url.password &&
       ['/openinapp', '/pay'].includes(url.pathname)
