@@ -5,6 +5,7 @@ import { getGallery } from '../../api/gallery.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useBookingData } from '../../components/customer/bookings/useBookingData.js';
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
+import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
 import {
   ActionError,
@@ -12,6 +13,7 @@ import {
   Milestones,
   Missing,
   Prices,
+  PaymentRetryNotice,
   Progress,
   ReminderList,
   Status,
@@ -22,6 +24,7 @@ import {
 } from '../../components/customer/bookings/BookingParts.jsx';
 
 function PaymentActions({ booking, gallery, onRefresh }) {
+  const refreshError = usePendingPaymentRefresh(booking, onRefresh);
   const payment = usePaymentStart(booking.code);
   const depositPaid = paid(booking, 'deposit');
   const canDeposit = booking.status === 'Chờ cọc 30%' && !depositPaid;
@@ -41,6 +44,15 @@ function PaymentActions({ booking, gallery, onRefresh }) {
         </p>
       )}
       <ActionError error={payment.error} id="booking-payment-error" />
+      <PaymentRetryNotice booking={booking} type={type} />
+      {refreshError && (
+        <div className="f7-alert" role="alert">
+          <p>Chưa kiểm tra được trạng thái thanh toán. {refreshError.message}</p>
+          <button type="button" className="cu-button cu-button-outline" onClick={onRefresh}>
+            Thử lại
+          </button>
+        </div>
+      )}
       {payment.choice && <PaymentProviderDialog choice={payment.choice} booking={booking} />}
       <div className="f7-actions">
         {pending ? (

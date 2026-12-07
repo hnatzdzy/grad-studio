@@ -219,18 +219,22 @@ export default function BookingCalendar({ dates, date, code, onSelect, disabled 
         <h3>{day(bookings[0].items[0]?.start)}</h3>
         <span className="f7-status">{bookings.length} booking trong ngày</span>
       </div>
-      <ul className="f7-schedule-list" aria-label="Booking trong ngày">
-        {bookings.map((booking, index) => (
-          <BookingScheduleRow
-            key={booking.code}
-            booking={booking}
-            index={index}
-            selected={code === booking.code}
-            disabled={disabled}
-            onSelect={onSelect}
-          />
-        ))}
-      </ul>
+      {bookings.length === 1 ? (
+        <Milestones booking={bookings[0]} />
+      ) : (
+        <ul className="f7-schedule-list" aria-label="Booking trong ngày">
+          {bookings.map((booking, index) => (
+            <BookingScheduleRow
+              key={booking.code}
+              booking={booking}
+              index={index}
+              selected={code === booking.code}
+              disabled={disabled}
+              onSelect={onSelect}
+            />
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

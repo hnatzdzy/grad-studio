@@ -4,6 +4,7 @@ import { listBookings } from '../../api/customerBookings.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useBookingData } from '../../components/customer/bookings/useBookingData.js';
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
+import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
 import BookingCalendar, {
   bookingDate,
@@ -13,6 +14,7 @@ import {
   ActionError,
   F7Frame,
   Prices,
+  PaymentRetryNotice,
   Status,
   money,
   paid,
@@ -21,7 +23,8 @@ import {
 const FILTERS = ['Tất cả', 'Chờ cọc 30%', 'Đã đặt lịch', 'Hoàn thành', 'Đã hủy'];
 const STUDIO_MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('GradStudio, TP. Hồ Chí Minh')}`;
 
-function BookingCard({ booking: b, payment }) {
+function BookingCard({ booking: b, payment, onRefresh }) {
+  const refreshError = usePendingPaymentRefresh(b, onRefresh);
   const canDeposit = b.status === 'Chờ cọc 30%' && !paid(b, 'deposit');
   const pending = b.payments.findLast((p) => p.type === 'deposit' && p.status === 'Chờ thanh toán');
   return (
@@ -47,6 +50,15 @@ function BookingCard({ booking: b, payment }) {
         </p>
       )}
       <ActionError error={payment.error} id={`list-payment-${b.code}`} />
+      <PaymentRetryNotice booking={b} type="deposit" />
+      {refreshError && (
+        <div className="f7-alert" role="alert">
+          <p>Chưa kiểm tra được trạng thái thanh toán. {refreshError.message}</p>
+          <button type="button" className="cu-button cu-button-outline" onClick={onRefresh}>
+            Thử lại
+          </button>
+        </div>
+      )}
       {canDeposit &&
         (pending ? (
           <Link className="cu-button cu-button-block" to={`/thanh-toan-thu/${pending.id}`}>
@@ -62,7 +74,7 @@ function BookingCard({ booking: b, payment }) {
           >
             {payment.status === 'starting'
               ? 'Đang mở trang thanh toán…'
-              : `Thanh toán cọc ${money(b.deposit)}`}
+              : `${b.payments.findLast((p) => p.type === 'deposit')?.status === 'Thất bại' ? 'Thanh toán lại cọc' : 'Thanh toán cọc'} ${money(b.deposit)}`}
           </button>
         ))}
       <Link className="cu-button cu-button-outline cu-button-block" to={`/lich-chup/${b.code}`}>
@@ -153,7 +165,7 @@ export default function MyBookingsPage() {
               onSelect={setSelectedCode}
               disabled={paymentStarting}
             />
-            <BookingCard booking={booking} payment={payment} />
+            <BookingCard booking={booking} payment={payment} onRefresh={state.reload} />
           </div>
         )}
       </AsyncView>
