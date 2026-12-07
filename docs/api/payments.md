@@ -10,6 +10,8 @@ Express uses VNPay sandbox 2.1.0, HMAC-SHA512, amount multiplied by 100, a rando
 
 The PA#3 mock keeps `/thanh-toan-thu/<id>` and its local `POST /api/payments/{id}/result` with `{outcome}`. That simulation is not an Express endpoint or proof of a real payment. The current Express contract follows. Each file runs on a fresh seed, with GS-1024 already in Chờ cọc 30%.
 
+For both real sandbox providers, the server also persists the actual gateway deadline. An attempt expires when either the business deadline or the actual gateway deadline has passed, including while APP_NOW is fixed for the demo. Existing VNPay attempts recover that deadline from their persisted VNPay checkout URL. Reading the appointment list or the payment applies expiry and never returns an expired checkout as resumable. The appointment UI rechecks pending attempts while open and when the customer returns to the tab; after expiry it shows a notice and permits a new payment. The public payment shape and PA#3 mock clock are unchanged.
+
 ## Shared errors
 
 All endpoints require customer. Missing/invalid token: 401 UNAUTHENTICATED, `Bạn cần đăng nhập.`; wrong role: 403 FORBIDDEN, `Bạn không có quyền thực hiện thao tác này.`. Role precedes validation. Unknown body/query fields: 400 VALIDATION_FAILED, `Dữ liệu chưa hợp lệ.`, details.fields.<field>: `Trường này không được hỗ trợ.`. Only mock-only query mode is accepted (ignored by Express). Broken JSON: 400 VALIDATION_FAILED, `Nội dung gửi lên không phải JSON hợp lệ.`. Unexpected: 500 INTERNAL, `Có lỗi xảy ra, vui lòng thử lại.`. Reads accept no body (fields.body: `Không gửi nội dung cho thao tác này.`).
