@@ -34,7 +34,7 @@ export function PaymentRetryNotice({ booking, type }) {
     return null;
   const expired = Date.parse(last.settledAt) === Date.parse(last.expiresAt);
   return (
-    <p className="f7-alert" role="status">
+    <p className="f7-alert is-danger" role="status">
       {expired
         ? 'Khoản thanh toán đã hết hạn. Vui lòng chọn thanh toán lại.'
         : 'Khoản thanh toán trước đã hết hạn hoặc không thành công. Vui lòng chọn thanh toán lại.'}
