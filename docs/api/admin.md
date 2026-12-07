@@ -6,7 +6,47 @@ Only the `superadmin` uses this file. The superadmin lists and creates Admin acc
 
 PA#4 request validation: authentication and role precede endpoint validation. Reads accept no body; a body returns 400 VALIDATION_FAILED with `details.fields.body: "Không gửi nội dung cho thao tác này."`. There are no query parameters except the legacy mock-only string `mode`, which Express ignores. Other query keys return 400 VALIDATION_FAILED with `details.fields.<key>: "Trường này không được hỗ trợ."`; a non-string mode is refused likewise. These use the common message `Dữ liệu chưa hợp lệ.`. Settings writes are atomic and preserve an omitted reminderSendWindow. This does not enable mock error simulation on Express.
 
-Decisions of the product owners that this file follows: the superadmin can list and create Admin accounts; accounts are not edited or deleted, and locking or unlocking an account is optional, so it has no endpoint yet.
+The superadmin can list and create Admin accounts. Accounts are not edited or deleted. Optional account locking/unlocking is implemented at Vy's request on 7 December 2026, using the status endpoint below.
+
+## PATCH /api/admin/accounts/status
+
+Superadmin only. JSON body has exactly `ids` and `status`. `ids` is a nonempty array of at most 100 distinct strings matching `^u-[a-z0-9-]+$`. `status` is `active` or `locked`. A single-row action uses a one-element ids array. No role, password or other account property is changed.
+
+Success 200: `{ "accounts": [ … ] }`, the affected public accounts in the same shape as GET accounts. Repeating a status is safe. The operation is atomic: every ID must exist and have role admin; missing/non-Admin IDs return 404 NOT_FOUND, `Không tìm thấy đầy đủ tài khoản Admin đã chọn.`, and nothing is changed. This also prevents targeting customers, Staff, Superadmin or the caller's own Superadmin account.
+
+Authentication/role errors and query validation are as above. Invalid/missing ids returns 400 VALIDATION_FAILED with fields.ids `Chọn từ 1 đến 100 tài khoản Admin hợp lệ, không trùng nhau.`. Invalid/missing status uses fields.status `Chọn trạng thái active hoặc locked.`. Unknown body fields use the shared unknown-field message. Locked accounts cannot sign in or use an already issued JWT: requireAuth reads the current database status on every request. Unlocking restores access subject to token validity; it does not extend expired tokens or change passwords. Unexpected errors return the common 500 shape.
+
+Examples temporarily lock Thảo, then restore her before later contract resources run:
+
+```http
+PATCH /api/admin/accounts/status HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{ "ids": ["u-thao"], "status": "locked" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "accounts": [ { "id": "u-thao", "name": "Thảo", "email": "thao@gradstudio.test", "role": "admin", "createdAt": "…", "status": "locked", "jobTitle": "Quản lý studio", "lastLoginAt": "…" } ] }
+```
+
+```http
+PATCH /api/admin/accounts/status HTTP/1.1
+Authorization: Bearer {{token:superadmin}}
+Content-Type: application/json
+
+{ "ids": ["u-thao"], "status": "active" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "accounts": [ { "id": "u-thao", "name": "Thảo", "email": "thao@gradstudio.test", "role": "admin", "createdAt": "…", "status": "active", "jobTitle": "Quản lý studio", "lastLoginAt": "…" } ] }
+```
 
 ## GET /api/admin/accounts
 
@@ -414,6 +454,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-07: Add Superadmin-only atomic single/bulk Admin locking and unlocking, approved by Vy; existing accounts/settings shapes and role boundaries are retained.
 
 - 2026-12-07: Specify PA#4 read-body and query validation before implementing the four existing F11 endpoints; retain the account/settings shapes and R9 setting names.
 
