@@ -1,6 +1,7 @@
 import { before, beforeEach, after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import bcrypt from 'bcryptjs';
+import { request as httpRequest } from 'node:http';
 import { seededTestDb, startTestServer, tokenFor, setBookingState } from './helpers/index.js';
 import { seed } from '../db/seed/index.js';
 import { scheduleReminders } from '../src/services/reminder-schedule.js';
@@ -146,7 +147,27 @@ test('F11 rejects malformed, partial, mixed, nested unknown and invalid settings
     assert.deepEqual((await http('GET', 'settings')).body, baseline);
   }
   assert.equal((await http('GET', 'settings?role=superadmin')).status, 400);
-  assert.equal((await http('GET', 'accounts', { extra: 1 })).status, 400);
+  const payload = JSON.stringify({ extra: 1 });
+  const getStatus = await new Promise((resolve, reject) => {
+    const request = httpRequest(
+      server.url + '/api/admin/accounts',
+      {
+        method: 'GET',
+        headers: {
+          Authorization: 'Bearer ' + tokenFor('superadmin'),
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload),
+        },
+      },
+      (response) => {
+        response.resume();
+        response.on('end', () => resolve(response.statusCode));
+      },
+    );
+    request.on('error', reject);
+    request.end(payload);
+  });
+  assert.equal(getStatus, 400);
   const broken = await server.request('PUT', '/api/admin/settings', {
     token: tokenFor('superadmin'),
     rawBody: '{',
