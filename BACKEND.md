@@ -1,5 +1,17 @@
 # BACKEND.md — PA#4
 
+## F11 Express implementation (7 December 2026)
+
+Branch `vy/f11-superadmin-api` implements the four existing `docs/api/admin.md` endpoints: GET/POST `/api/admin/accounts` and GET/PUT `/api/admin/settings`. Each route authenticates JWT and requires Superadmin before validating endpoint inputs. Guards are scoped to F11 paths so future Admin booking routes are not intercepted.
+
+Accounts are stored in users with role admin, active status and a bcryptjs hash. Case-insensitive duplicate email races are caught by the existing database unique index and return the contracted email field error. Responses explicitly select public account fields, never a password/hash. Newly created Admins can sign in immediately and still cannot access Superadmin settings.
+
+Settings writes are a single atomic parameterized UPDATE of the existing settings row. Both complete legacy weekday/weekend and seven-day open/closed shapes are accepted. `reminderLeadHours` and `reminderSendWindow` keep their existing names and database columns for R9; omitting a sending window preserves it. Existing reminders are not rewritten. Account creation and settings survive rebuilding the HTTP application against the same database. No dependency, migration, seed or client source change was needed: the existing React screens already call these relative API paths.
+
+Verification: strict F11 contract 12/12, root mock/log tests 224/224, format/lint and client build passed. Six Chromium groups exercised real API account creation and settings saves at 360/768/1280, then direct route reloads and no horizontal overflow. The isolated F11 demo at localhost:4177 has separate data from the F7 preview.
+
+Outstanding test transport correction: the new F11 HTTP test file is 6/7. Its GET-with-body case at server/test/admin.test.js:149 passes a body to a helper that intentionally drops GET bodies, so it receives a normal 200. An independent node:http request that actually sent the body received the expected 400 VALIDATION_FAILED. Correcting only that new test's transport, while keeping the 400 assertion, awaits Vy's approval under the instruction not to edit tests to pass. No green full-server claim is made yet. No PR has been opened.
+
 > To be completed in sprint 3 (by 15/12), after the PA#4 assignment gives the exact sections.
 
 ## Team
