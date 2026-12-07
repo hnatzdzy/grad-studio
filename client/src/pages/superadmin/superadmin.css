@@ -504,6 +504,12 @@ body:has(.superadmin-page) .studio-footer-inner {
   justify-content: flex-end;
   gap: var(--space-3);
 }
+.superadmin-page .account-lock-confirm,
+.superadmin-page .account-lock-confirm:hover {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--on-brand);
+}
 
 /* S2: two cards, and a bar to save or drop the changes. */
 .settings-grid {

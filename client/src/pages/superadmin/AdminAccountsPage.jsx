@@ -108,7 +108,7 @@ function StatusAction({ account, busy, onStatus }) {
       disabled={busy}
       aria-label={`${label} ${account.email}`}
       title={`${label} tài khoản`}
-      onClick={() => onStatus([account.id], locked ? 'active' : 'locked')}
+      onClick={(event) => onStatus([account.id], locked ? 'active' : 'locked', event.currentTarget)}
     >
       <LockIcon open={locked} />
       <span className="visually-hidden">{label}</span>
@@ -352,6 +352,8 @@ export default function AdminAccountsPage() {
   const [selected, setSelected] = useState([]);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState(null);
+  const [lockTargets, setLockTargets] = useState(null);
+  const lockTrigger = useRef(null);
   const selectAll = useRef(null);
   const pending = useRef(null);
   const term = query.trim().toLocaleLowerCase('vi');
@@ -363,6 +365,18 @@ export default function AdminAccountsPage() {
   const [created, setCreated] = useState('');
   const openButton = useRef(null);
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    if (!lockTargets) return;
+    // Repeated Escape can cause an uncancellable native dialog close while submitting.
+    const keepPendingLockOpen = (event) => {
+      if (event.key === 'Escape' && pending.current) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener('keydown', keepPendingLockOpen, true);
+    return () => window.removeEventListener('keydown', keepPendingLockOpen, true);
+  }, [lockTargets]);
   useEffect(() => {
     if (selectAll.current)
       selectAll.current.indeterminate = selected.length > 0 && selected.length < accounts.length;
@@ -377,6 +391,7 @@ export default function AdminAccountsPage() {
     try {
       const result = await changeAdminStatus(ids, nextStatus, controller.signal);
       if (controller.signal.aborted) return;
+      setLockTargets(null);
       setSelected([]);
       setCreated(
         `Đã ${nextStatus === 'locked' ? 'khóa' : 'mở khóa'} ${result.accounts.length} tài khoản Admin.`,
@@ -388,6 +403,22 @@ export default function AdminAccountsPage() {
       if (pending.current === controller) pending.current = null;
       if (!controller.signal.aborted) setBusy(false);
     }
+  }
+  function requestStatus(ids, nextStatus, trigger) {
+    if (pending.current || lockTargets) return;
+    if (nextStatus === 'active') {
+      void onStatus(ids, nextStatus);
+      return;
+    }
+    lockTrigger.current = trigger;
+    setActionError(null);
+    setCreated('');
+    setLockTargets((data?.accounts ?? []).filter((account) => ids.includes(account.id)));
+  }
+  function cancelLock() {
+    if (pending.current) return;
+    setLockTargets(null);
+    setActionError(null);
   }
   function toggle(id) {
     setSelected((current) =>
@@ -425,7 +456,7 @@ export default function AdminAccountsPage() {
         </button>
       </div>
       <div role="status">{created && <p className="form-success">{created}</p>}</div>
-      {actionError && (
+      {actionError && !lockTargets && (
         <p className="form-error" role="alert">
           {actionError.message} {Object.values(actionError.fields ?? {}).join(' ')}
         </p>
@@ -474,12 +505,12 @@ export default function AdminAccountsPage() {
             <BulkStatusAction
               status="locked"
               disabled={busy || !selected.length}
-              onClick={() => onStatus(selected, 'locked')}
+              onClick={(event) => requestStatus(selected, 'locked', event.currentTarget)}
             />
             <BulkStatusAction
               status="active"
               disabled={busy || !selected.length}
-              onClick={() => onStatus(selected, 'active')}
+              onClick={(event) => requestStatus(selected, 'active', event.currentTarget)}
             />
           </div>
           <div className="account-filters" role="group" aria-label="Trạng thái tài khoản">
@@ -509,12 +540,54 @@ export default function AdminAccountsPage() {
             selected={selected}
             onSelect={toggle}
             busy={busy}
-            onStatus={onStatus}
+            onStatus={requestStatus}
           />
         ) : (
           <p role="status">Không có tài khoản phù hợp.</p>
         )}
       </AsyncView>
+      {lockTargets && lockTargets.length > 0 && (
+        <Modal
+          title={
+            lockTargets.length === 1
+              ? `Khóa tài khoản ${lockTargets[0].name}?`
+              : `Khóa ${lockTargets.length} tài khoản Admin?`
+          }
+          description="Các tài khoản sẽ bị chặn truy cập. Booking đã tạo vẫn giữ nguyên."
+          busy={busy}
+          returnFocus={lockTrigger}
+          onClose={cancelLock}
+        >
+          {actionError && (
+            <p className="form-error" role="alert">
+              {actionError.message} {Object.values(actionError.fields ?? {}).join(' ')}
+            </p>
+          )}
+          <div className="modal-actions">
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={busy}
+              onClick={cancelLock}
+            >
+              Hủy
+            </button>
+            <button
+              type="button"
+              className="button account-lock-confirm"
+              disabled={busy}
+              onClick={() =>
+                onStatus(
+                  lockTargets.map((account) => account.id),
+                  'locked',
+                )
+              }
+            >
+              {busy ? 'Đang khóa…' : 'Khóa tài khoản'}
+            </button>
+          </div>
+        </Modal>
+      )}
       {creating && (
         <CreateAdminDialog
           returnFocus={openButton}
