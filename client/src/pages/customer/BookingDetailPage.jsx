@@ -29,7 +29,12 @@ function PaymentActions({ booking, gallery, onRefresh }) {
   const depositPaid = paid(booking, 'deposit');
   const canDeposit = booking.status === 'Chờ cọc 30%' && !depositPaid;
   const type = canDeposit ? 'deposit' : 'remaining';
-  const canPay = booking.status !== 'Đã hủy' && (canDeposit || gallery?.canPayRemaining === true);
+  const canRemaining =
+    booking.status === 'Đã đặt lịch' &&
+    depositPaid &&
+    !paid(booking, 'remaining') &&
+    (booking.progress?.canPayRemaining ?? gallery?.canPayRemaining) === true;
+  const canPay = canDeposit || canRemaining;
   const pending = canPay
     ? booking.payments.findLast((p) => p.type === type && p.status === 'Chờ thanh toán')
     : null;
@@ -92,11 +97,14 @@ function PaymentActions({ booking, gallery, onRefresh }) {
           </>
         )}
       </div>
-      {booking.status !== 'Đã hủy' && !canDeposit && !gallery?.canPayRemaining && (
+      {booking.status !== 'Đã hủy' && !canPay && (
         <p className="f7-small">
-          {gallery
-            ? gallery.payRemainingNotice
-            : 'Chưa có thông tin ảnh để xác định bước thanh toán 70%.'}
+          {paid(booking, 'remaining')
+            ? 'Đã thanh toán đủ.'
+            : booking.progress?.canPayRemaining === false
+              ? 'Chưa thể thanh toán 70%. Cần hoàn thành việc Chụp ảnh, trả cọc và lưu lựa chọn ảnh.'
+              : (gallery?.payRemainingNotice ??
+                'Chưa có thông tin ảnh để xác định bước thanh toán 70%.')}
         </p>
       )}
     </>
