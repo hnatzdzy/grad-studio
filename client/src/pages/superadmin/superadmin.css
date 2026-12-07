@@ -227,7 +227,8 @@ body:has(.superadmin-page) .studio-footer-inner {
   height: var(--space-4);
   accent-color: var(--brand);
 }
-.account-row-action {
+.account-row-action,
+.account-bulk-action {
   display: inline-grid;
   place-items: center;
   min-width: var(--tap-size);
@@ -241,6 +242,36 @@ body:has(.superadmin-page) .studio-footer-inner {
 }
 .account-row-action:disabled {
   cursor: wait;
+}
+.account-bulk-action {
+  position: relative;
+  border-color: transparent;
+  background: transparent;
+}
+.account-bulk-action:hover:not(:disabled),
+.account-bulk-action:focus-visible {
+  background: var(--sand);
+}
+.account-bulk-action:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.account-action-hint {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--space-1);
+  background: var(--ink);
+  color: var(--surface);
+  white-space: nowrap;
+  visibility: hidden;
+}
+.account-bulk-action:hover .account-action-hint,
+.account-bulk-action:focus-visible .account-action-hint {
+  visibility: visible;
 }
 .account-table tr[data-selected='true'] td,
 .account-card[data-selected='true'] {

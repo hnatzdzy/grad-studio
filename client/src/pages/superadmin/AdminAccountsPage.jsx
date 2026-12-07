@@ -58,6 +58,46 @@ function AccountStatus({ status }) {
 function loginTime(iso) {
   return iso ? formatDate(iso) + ' ' + iso.slice(11, 16) : 'Chưa đăng nhập';
 }
+function LockIcon({ open }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+    >
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d={open ? 'M8 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3'} />
+      <path d="M12 14v3" />
+    </svg>
+  );
+}
+function BulkStatusAction({ status, disabled, onClick }) {
+  const [dismissed, setDismissed] = useState(false);
+  const label = status === 'locked' ? 'Khóa' : 'Mở khóa';
+  return (
+    <button
+      type="button"
+      className="account-bulk-action"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      onMouseEnter={() => setDismissed(false)}
+      onFocus={() => setDismissed(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setDismissed(true);
+      }}
+    >
+      <LockIcon open={status === 'active'} />
+      <span className="account-action-hint" hidden={dismissed} aria-hidden="true">
+        {label}
+      </span>
+    </button>
+  );
+}
 function StatusAction({ account, busy, onStatus }) {
   const locked = account.status === 'locked';
   const label = locked ? 'Mở khóa' : 'Khóa';
@@ -70,19 +110,7 @@ function StatusAction({ account, busy, onStatus }) {
       title={`${label} tài khoản`}
       onClick={() => onStatus([account.id], locked ? 'active' : 'locked')}
     >
-      <svg
-        aria-hidden="true"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      >
-        <rect x="5" y="10" width="14" height="11" rx="2" />
-        <path d={locked ? 'M8 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3'} />
-        <path d="M12 14v3" />
-      </svg>
+      <LockIcon open={locked} />
       <span className="visually-hidden">{label}</span>
     </button>
   );
@@ -443,22 +471,16 @@ export default function AdminAccountsPage() {
               <span>Chọn tất cả</span>
             </label>
             <span role="status">Đã chọn {selected.length}</span>
-            <button
-              type="button"
-              className="button button-secondary"
+            <BulkStatusAction
+              status="locked"
               disabled={busy || !selected.length}
               onClick={() => onStatus(selected, 'locked')}
-            >
-              Khóa
-            </button>
-            <button
-              type="button"
-              className="button button-secondary"
+            />
+            <BulkStatusAction
+              status="active"
               disabled={busy || !selected.length}
               onClick={() => onStatus(selected, 'active')}
-            >
-              Mở khóa
-            </button>
+            />
           </div>
           <div className="account-filters" role="group" aria-label="Trạng thái tài khoản">
             {[
