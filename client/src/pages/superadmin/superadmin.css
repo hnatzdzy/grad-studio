@@ -200,6 +200,9 @@ body:has(.superadmin-page) .studio-footer-inner {
 .account-table th.account-action-cell {
   width: calc(var(--tap-size) + var(--space-4));
 }
+.account-table th:nth-last-child(2) {
+  width: calc(var(--space-8) * 2);
+}
 .account-table th:nth-child(2) {
   width: 28%;
 }
