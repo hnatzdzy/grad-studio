@@ -1,0 +1,8 @@
+### 2026-12-07 14:17 — Vy — Balance Admin date and action columns
+
+- **Who / Tool:** Nguyễn Nhật Vy / OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+- **Request:** Brief 2026-12-07T14-13-vy-admin-table-spacing.md, committed first as 8888675. Move the creation-date column right and reduce spare space around the single row action.
+- **Changed:** client/src/pages/superadmin/superadmin.css: right-align the date header/cells, reduce the action column from 68px to 60px and its inline padding, reserve readable date width and prevent date wrapping. Layout commits c07a0fb and 7a7f62c; the final CSS commit also disables wrapping explicitly. Mobile cards and API behavior are unchanged.
+- **Rejected:** Additional account features, contract/server/mock/seed/test changes, dependencies and PR creation while Vy's pause remains in effect.
+- **Went wrong → caught by → correction:** Tablet screenshots exposed wrapped dates. Reserving column width fixed the first date but a wider date still wrapped; the initial browser measurement covered only the first row. Explicitly prevent date wrapping and check every displayed date rather than just the first row.
+- **Checks:** npm run check passed before code commits; client build and git diff --check passed. Chromium at 360/768/1280 found no horizontal overflow. At 768 and 1280, measured a 60px action column, a 44×44px row button, right-aligned single-line dates and keyboard-visible row actions. Inspected desktop/tablet screenshots. No repeated backend tests were needed for this CSS-only change. Human testing, W3C and a complete accessibility audit are not claimed.

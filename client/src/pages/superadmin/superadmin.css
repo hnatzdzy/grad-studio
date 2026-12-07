@@ -313,6 +313,7 @@ body:has(.superadmin-page) .studio-footer-inner {
 .account-table th:nth-last-child(2),
 .account-table td:nth-last-child(2) {
   text-align: right;
+  white-space: nowrap;
 }
 .account-table th.account-action-cell,
 .account-table td:last-child {
