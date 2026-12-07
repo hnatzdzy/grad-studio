@@ -194,9 +194,11 @@ body:has(.superadmin-page) .studio-footer-inner {
 .account-table th:first-child {
   border-top-left-radius: var(--radius);
 }
-.account-table th.account-select-cell,
-.account-table th.account-action-cell {
+.account-table th.account-select-cell {
   width: calc(var(--tap-size) + var(--space-5));
+}
+.account-table th.account-action-cell {
+  width: calc(var(--tap-size) + var(--space-4));
 }
 .account-table th:nth-child(2) {
   width: 28%;
@@ -304,6 +306,15 @@ body:has(.superadmin-page) .studio-footer-inner {
   padding: var(--space-3) var(--space-4);
   border-top: var(--border);
   vertical-align: middle;
+}
+.account-table th:nth-last-child(2),
+.account-table td:nth-last-child(2) {
+  text-align: right;
+}
+.account-table th.account-action-cell,
+.account-table td:last-child {
+  padding-inline: var(--space-2);
+  text-align: center;
 }
 
 .identity > div {
