@@ -99,9 +99,16 @@ export async function read(ctx, id) {
 export async function confirm(ctx, parameters) {
   const verified = verifyReturn(ctx.config, parameters);
   const receivedAt = new Date();
+  const receivedNow = ctx.now();
   const reference = await repo.byReference(ctx.db, 'vnpay', verified.reference);
   if (!reference) throw notFound('Không tìm thấy khoản thanh toán này.');
-  return settle(ctx, reference, { ...verified, amount: verified.amount / 100 }, receivedAt);
+  return settle(
+    ctx,
+    reference,
+    { ...verified, amount: verified.amount / 100 },
+    receivedAt,
+    receivedNow,
+  );
 }
 
 export async function confirmZaloPay(ctx, id) {
@@ -125,7 +132,7 @@ export async function confirmZaloPay(ctx, id) {
   return settle(ctx, reference, verified);
 }
 
-async function settle(ctx, reference, verified, receivedAt = new Date()) {
+async function settle(ctx, reference, verified, receivedAt = new Date(), receivedNow = ctx.now()) {
   const result = await inTransaction(ctx.db, async (db) => {
     const booking = await repo.lockBooking(db, reference.booking_code);
     if (booking.customer_id !== ctx.user.id) throw forbidden();
@@ -133,7 +140,7 @@ async function settle(ctx, reference, verified, receivedAt = new Date()) {
     let payment = await repo.lockPayment(db, reference.id);
     if (payment.amount !== verified.amount)
       throw payment.provider === 'zalopay' ? zalo.unchecked() : invalidReturn();
-    const now = ctx.now();
+    const now = receivedNow;
     const paymentNow = payment.gateway_expires_at ? receivedAt : now;
     const beyondDeadline =
       payment.expires_at <= now ||
