@@ -42,10 +42,9 @@ export function gatewayConfig(config) {
 
 const stamp = (date) => vnParts(date).iso.replace(/[-:T]/g, '').slice(0, 14);
 
-/** Signed sandbox URL; gateway time uses the real clock, business deadlines use ctx.now. */
-export function paymentUrl(config, payment, merchantRef, ip) {
+/** Signed sandbox URL; the payment and gateway share the actual order timestamps. */
+export function paymentUrl(config, payment, merchantRef, ip, now = new Date()) {
   const gateway = gatewayConfig(config);
-  const now = new Date();
   const fields = {
     vnp_Version: '2.1.0',
     vnp_Command: 'pay',
@@ -62,7 +61,7 @@ export function paymentUrl(config, payment, merchantRef, ip) {
         ? '127.0.0.1'
         : ip?.replace(/^::ffff:/, '') || '127.0.0.1',
     vnp_CreateDate: stamp(now),
-    vnp_ExpireDate: stamp(new Date(now.getTime() + 15 * 60000)),
+    vnp_ExpireDate: stamp(new Date(now.getTime() + (gateway.paymentTtlSeconds ?? 900) * 1000)),
   };
   return (
     gateway.url +

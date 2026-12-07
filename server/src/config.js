@@ -17,6 +17,14 @@ function readPort(value, name, fallback) {
   return port;
 }
 
+function readSeconds(value, name, fallback, min = 1, max = 2147483647) {
+  if (value === undefined || value === '') return fallback;
+  const seconds = Number(value);
+  if (!Number.isInteger(seconds) || seconds < min || seconds > max)
+    throw new Error(`${name} must be an integer between ${min} and ${max} seconds`);
+  return seconds;
+}
+
 /**
  * @param {Record<string, string | undefined>} [env] defaults to process.env
  * @returns {{
@@ -44,12 +52,20 @@ export function loadConfig(env = process.env) {
     appNow: env.APP_NOW || null,
     mailFrom: env.MAIL_FROM || null,
     gateway: {
+      paymentTtlSeconds: readSeconds(env.VNP_PAYMENT_TTL_SECONDS, 'VNP_PAYMENT_TTL_SECONDS', 900),
       tmnCode: env.VNP_TMN_CODE || null,
       hashSecret: env.VNP_HASH_SECRET || null,
       url: env.VNP_URL || DEFAULT_GATEWAY_URL,
       returnUrl: env.VNP_RETURN_URL || DEFAULT_GATEWAY_RETURN,
     },
     zalopay: {
+      paymentTtlSeconds: readSeconds(
+        env.ZALOPAY_PAYMENT_TTL_SECONDS,
+        'ZALOPAY_PAYMENT_TTL_SECONDS',
+        900,
+        300,
+        2592000,
+      ),
       appId: env.ZALOPAY_APP_ID || null,
       key1: env.ZALOPAY_KEY_ONE || null,
       returnUrl: env.ZALOPAY_RETURN_URL || DEFAULT_GATEWAY_RETURN,

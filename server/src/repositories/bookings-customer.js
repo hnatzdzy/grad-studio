@@ -67,6 +67,12 @@ export async function publicBooking(db, b) {
     makeupRequired: b.makeup_required,
     resourceDetails: resources.map((r) => ({ id: r.key, name: r.name })),
     progress: {
+      canPayRemaining:
+        b.status === 'Đã đặt lịch' &&
+        payments.some((p) => p.type === 'deposit' && p.status === 'Đã thanh toán') &&
+        !payments.some((p) => p.type === 'remaining' && p.status === 'Đã thanh toán') &&
+        jobs.some((j) => j.type === 'shoot' && j.status === 'Hoàn thành') &&
+        editing.total > 0,
       shootStatus: jobs.find((j) => j.type === 'shoot')?.status ?? null,
       editStatus: jobs.find((j) => j.type === 'edit')?.status ?? null,
       previewsUploaded: photoCount > 0 ? true : jobs.length ? false : null,

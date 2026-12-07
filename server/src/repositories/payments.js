@@ -52,7 +52,7 @@ export async function expireOne(db, id, now) {
 }
 export async function restoreGatewayDeadlines(db, userId, id = null) {
   const { rows } = await db.query(
-    "SELECT p.id, p.gateway_response FROM payments p JOIN bookings b ON b.code = p.booking_code WHERE p.status = 'Chờ thanh toán' AND p.provider = 'vnpay' AND p.gateway_expires_at IS NULL AND (b.customer_id = $1 OR p.id = $2) ORDER BY p.id",
+    "SELECT p.id, p.gateway_response FROM payments p JOIN bookings b ON b.code = p.booking_code WHERE p.status IN ('Chờ thanh toán', 'Thất bại') AND p.provider = 'vnpay' AND p.gateway_expires_at IS NULL AND (b.customer_id = $1 OR p.id = $2) ORDER BY p.id",
     [userId, id],
   );
   for (const row of rows) {
@@ -63,8 +63,15 @@ export async function restoreGatewayDeadlines(db, userId, id = null) {
         [row.id, deadline],
       );
   }
+  await db.query(
+    "UPDATE payments p SET expires_at = p.gateway_expires_at FROM bookings b WHERE b.code = p.booking_code AND (b.customer_id = $1 OR p.id = $2) AND p.status = 'Chờ thanh toán' AND p.gateway_expires_at > p.created_at AND p.expires_at IS DISTINCT FROM p.gateway_expires_at",
+    [userId, id],
+  );
 }
 export async function create(db, booking, type, amount, order, now) {
+  const deadline = order.gatewayExpiresAt ?? vnpayDeadline(order.redirectUrl);
+  if (!(deadline instanceof Date) || !Number.isFinite(deadline.getTime()))
+    throw new Error('A real payment requires a gateway deadline');
   return (
     await db.query(
       "INSERT INTO payments (id, booking_code, type, amount, created_at, expires_at, gateway_ref, gateway_response, provider, gateway_expires_at) VALUES ('pay-' || nextval('payment_number_seq'), $1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
@@ -72,12 +79,12 @@ export async function create(db, booking, type, amount, order, now) {
         booking.code,
         type,
         amount,
-        now,
-        new Date(now.getTime() + 15 * 60000),
+        order.gatewayCreatedAt ?? now,
+        deadline,
         order.reference,
         { redirectUrl: order.redirectUrl },
         order.provider,
-        order.gatewayExpiresAt ?? vnpayDeadline(order.redirectUrl),
+        deadline,
       ],
     )
   ).rows[0];

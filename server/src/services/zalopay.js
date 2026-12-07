@@ -4,7 +4,6 @@ import { vnParts } from '../time.js';
 
 const api = 'https://sb-openapi.zalopay.vn';
 const checkoutOrigins = ['https://sbgateway.zalopay.vn', 'https://qcgateway.zalopay.vn'];
-const lifetime = 900;
 export const zaloReference = /^\d{6}_[0-9a-f]{32}$/;
 const unavailable = () =>
   new AppError(503, 'INTERNAL', 'Chưa mở được ZaloPay. Vui lòng thử lại hoặc chọn cổng khác.');
@@ -64,8 +63,9 @@ function safeCheckout(value) {
 }
 
 export async function createOrder(config, { bookingCode, amount, userId, reference }) {
-  const { appId, key1, returnUrl } = settingsFor(config);
-  const appTime = Date.now();
+  const { appId, key1, returnUrl, paymentTtlSeconds = 900 } = settingsFor(config);
+  // Match the contract's second precision while keeping a millisecond Unix timestamp.
+  const appTime = Math.floor(Date.now() / 1000) * 1000;
   const date = vnParts(appTime).isoDate.slice(2).replaceAll('-', '');
   const order = {
     app_id: Number(appId),
@@ -73,7 +73,7 @@ export async function createOrder(config, { bookingCode, amount, userId, referen
     app_user: userId,
     amount,
     app_time: appTime,
-    expire_duration_seconds: lifetime,
+    expire_duration_seconds: paymentTtlSeconds,
     description: 'GradStudio ' + bookingCode,
     bank_code: '',
     item: '[]',
@@ -96,7 +96,8 @@ export async function createOrder(config, { bookingCode, amount, userId, referen
   return {
     reference: order.app_trans_id,
     redirectUrl: result.order_url,
-    gatewayExpiresAt: new Date(appTime + lifetime * 1000),
+    gatewayCreatedAt: new Date(appTime),
+    gatewayExpiresAt: new Date(appTime + paymentTtlSeconds * 1000),
   };
 }
 

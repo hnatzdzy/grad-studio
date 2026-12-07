@@ -9,6 +9,7 @@ import { assignStaff } from './jobs-core.js';
 import { scheduleReminders } from './reminder-schedule.js';
 import { paymentUrl, gatewayConfig, verifyReturn, invalidReturn } from './gateway.js';
 import * as zalo from './zalopay.js';
+import { vnpayDeadline } from '../gateway-deadline.js';
 
 const processed = (p, b) =>
   new AppError(409, 'INVALID_STATUS', 'Khoản thanh toán này đã được xử lý.', details(p, b));
@@ -57,10 +58,16 @@ export async function create(ctx, input, ip) {
     const amount = input.type === 'deposit' ? deposit : remainingFor(booking.price, deposit);
     const reference = randomUUID().replaceAll('-', '');
     const request = { bookingCode: booking.code, type: input.type, amount };
+    const gatewayCreatedAt = new Date(Math.floor(Date.now() / 1000) * 1000);
     const order =
       input.provider === 'zalopay'
         ? await zalo.createOrder(ctx.config, { ...request, userId: ctx.user.id, reference })
-        : { reference, redirectUrl: paymentUrl(ctx.config, request, reference, ip) };
+        : {
+            reference,
+            gatewayCreatedAt,
+            redirectUrl: paymentUrl(ctx.config, request, reference, ip, gatewayCreatedAt),
+          };
+    if (input.provider === 'vnpay') order.gatewayExpiresAt = vnpayDeadline(order.redirectUrl);
     const payment = await repo.create(
       db,
       booking,
@@ -91,9 +98,10 @@ export async function read(ctx, id) {
 }
 export async function confirm(ctx, parameters) {
   const verified = verifyReturn(ctx.config, parameters);
+  const receivedAt = new Date();
   const reference = await repo.byReference(ctx.db, 'vnpay', verified.reference);
   if (!reference) throw notFound('Không tìm thấy khoản thanh toán này.');
-  return settle(ctx, reference, { ...verified, amount: verified.amount / 100 });
+  return settle(ctx, reference, { ...verified, amount: verified.amount / 100 }, receivedAt);
 }
 
 export async function confirmZaloPay(ctx, id) {
@@ -117,7 +125,7 @@ export async function confirmZaloPay(ctx, id) {
   return settle(ctx, reference, verified);
 }
 
-async function settle(ctx, reference, verified) {
+async function settle(ctx, reference, verified, receivedAt = new Date()) {
   const result = await inTransaction(ctx.db, async (db) => {
     const booking = await repo.lockBooking(db, reference.booking_code);
     if (booking.customer_id !== ctx.user.id) throw forbidden();
@@ -126,11 +134,11 @@ async function settle(ctx, reference, verified) {
     if (payment.amount !== verified.amount)
       throw payment.provider === 'zalopay' ? zalo.unchecked() : invalidReturn();
     const now = ctx.now();
+    const paymentNow = payment.gateway_expires_at ? receivedAt : now;
     const beyondDeadline =
       payment.expires_at <= now ||
-      (payment.gateway_expires_at && payment.gateway_expires_at <= new Date());
+      (payment.gateway_expires_at && payment.gateway_expires_at <= receivedAt);
     if (
-      payment.provider === 'zalopay' &&
       beyondDeadline &&
       verified.success &&
       payment.status !== 'Đã thanh toán' &&
@@ -139,7 +147,14 @@ async function settle(ctx, reference, verified) {
       await repo.expireOne(db, payment.id, now);
       payment = await repo.recordLateReceipt(db, payment.id, {
         ...verified.fields,
-        receivedAt: new Date().toISOString(),
+        amount: verified.amount,
+        provider: payment.provider,
+        transactionId:
+          payment.provider === 'vnpay'
+            ? verified.fields.vnp_TransactionNo
+            : verified.fields.transactionId,
+        label: 'nhận sau hạn',
+        receivedAt: receivedAt.toISOString(),
       });
       return { error: expired(payment, booking) };
     }
@@ -154,7 +169,7 @@ async function settle(ctx, reference, verified) {
       return { error: expired(payment, booking) };
     }
     if (!verified.success) {
-      payment = await repo.mark(db, payment.id, 'Thất bại', now, verified.fields);
+      payment = await repo.mark(db, payment.id, 'Thất bại', paymentNow, verified.fields);
       return {
         error: new AppError(
           402,
@@ -165,7 +180,7 @@ async function settle(ctx, reference, verified) {
       };
     }
     if (booking.status === 'Đã hủy') {
-      payment = await repo.mark(db, payment.id, 'Đã thanh toán', now, verified.fields);
+      payment = await repo.mark(db, payment.id, 'Đã thanh toán', paymentNow, verified.fields);
       return {
         error: new AppError(
           409,
@@ -186,7 +201,7 @@ async function settle(ctx, reference, verified) {
     if (payment.type === 'deposit') {
       const items = await repo.lockItems(db, booking.code);
       const clash = await checkClash(scoped, { items, excludeBookingId: booking.code });
-      payment = await repo.mark(db, payment.id, 'Đã thanh toán', now, verified.fields);
+      payment = await repo.mark(db, payment.id, 'Đã thanh toán', paymentNow, verified.fields);
       if (clash.clashes.length) {
         const first = clash.clashes[0];
         return {
@@ -208,7 +223,7 @@ async function settle(ctx, reference, verified) {
       await assignStaff(scoped, booking);
       await scheduleReminders(scoped, booking);
     } else {
-      payment = await repo.mark(db, payment.id, 'Đã thanh toán', now, verified.fields);
+      payment = await repo.mark(db, payment.id, 'Đã thanh toán', paymentNow, verified.fields);
     }
     return { payment: repo.toPayment(payment), booking: brief(booking) };
   });
