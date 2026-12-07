@@ -24,7 +24,7 @@ export function sandboxUrl(value, provider) {
     if (url.username || url.password) return false;
     if (provider === 'zalopay')
       return (
-        url.origin === 'https://sbgateway.zalopay.vn' &&
+        ['https://sbgateway.zalopay.vn', 'https://qcgateway.zalopay.vn'].includes(url.origin) &&
         ['/openinapp', '/pay'].includes(url.pathname)
       );
     return (
