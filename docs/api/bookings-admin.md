@@ -15,7 +15,7 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
 | `assignments` | Staff IDs: shoot and edit are required; makeup is required only when the accepted makeupRequired snapshot is true and refused when false. The staff view reads resulting jobs after confirmation. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
-| `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
+| `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. In single-booking Admin responses (detail, create, schedule, cancel, final link) each attempt also has `lateReceipt`, defined below; the list omits it. |
 | `resourceDetails` | Array of `{id, name}` for the distinct milestone resource keys. `id` matches `items[].resources[]`; `name` is the shared availability resource display name, or `null` for legacy resources without a label. A2 shows the names, never the IDs. |
 | `progress` | Read-only work/photo progress, defined below. Present in list, detail and write responses. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
@@ -24,6 +24,29 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 The planned customer booking contract uses this same booking object for list and detail. Every payment includes `expiresAt`, equal to `createdAt` plus 15 minutes in the +07:00 timezone, as in `payments.md`. For the Premium example both contracts use the agreed catalogue ID `pkg-tot-nghiep-premium`. Until Hằng’s catalogue seed is integrated, new class proposals on this branch return 500 INTERNAL. Admin currently resolves packages from `mock/data/studio.json` in the proposal handler and during booking hydration. Hằng owns updates to the shared `mock/data/studio.json` seed. Her catalogue contract at commit `f74e98b` (outside main at a463ecb), with the actual seed verified at b8d2773, fixes `pkg-chan-dung-cv` and `pkg-ky-yeu`; the class package lasts 240 minutes and includes 60 edited photos for the whole booking. Catalogue `price` is a per-person unit price when `pricing` is `perPerson`. Proposal and booking `price` are agreed totals; booking creation does not reprice from the catalogue. Integration with Hằng’s updated seed is pending.
 
 A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
+
+### Late receipts (PO 35, PO 39)
+
+A verified gateway success that reached the server at or after an attempt's deadline is a late receipt. Payments records it once on that attempt, which stays `Thất bại` ([payments.md](payments.md), PO 35). In every single-booking Admin response, each element of `payments[]` has `lateReceipt`: `null` when the attempt has no late receipt, otherwise exactly these six fields:
+
+| Field | Meaning |
+| --- | --- |
+| `amount` | Verified amount received, integer đồng |
+| `provider` | `vnpay` or `zalopay` |
+| `transactionId` | The gateway's transaction number, a string |
+| `receivedAt` | When the server received the verified result, ISO time at +07:00 |
+| `label` | Always `nhận sau hạn` |
+| `note` | Always `Studio hoàn tiền khoản này cho khách ngoài hệ thống. Khoản này không được tính vào cọc hay phần 70% đã thanh toán.` |
+
+```json
+{ "id": "pay-12", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Thất bại",
+  "createdAt": "…", "expiresAt": "…", "settledAt": "…",
+  "lateReceipt": { "amount": 540000, "provider": "vnpay", "transactionId": "14822011", "receivedAt": "…",
+    "label": "nhận sau hạn",
+    "note": "Studio hoàn tiền khoản này cho khách ngoài hệ thống. Khoản này không được tính vào cọc hay phần 70% đã thanh toán." } }
+```
+
+No other value from the gateway record reaches the client: no redirect URL, signature, raw gateway fields or merchant reference. A late receipt is never counted as a paid deposit or a paid 70%, and it changes no booking, job, reminder or photo-selection state. Only an attempt with status `Đã thanh toán` counts as paid. A3 shows the amount, the label and the note on that attempt; showing them in the list (A2) is optional and not part of this version. This differs from a valid deposit kept after a clash (PO 19, PO 38): that attempt is `Đã thanh toán`, counts as the paid deposit, has `lateReceipt: null`, and the booking stays `Chờ cọc 30%` until Admin moves it. The fresh seed has no late receipt, so the examples below show `lateReceipt: null`.
 
 ### Display names and progress for A2/A3
 
@@ -216,9 +239,26 @@ Content-Type: application/json
   "resourceDetails": [{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],
   "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":null},
   "payments": [
-  {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"},
-  {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"}
+  {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…","lateReceipt":null},
+  {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…","lateReceipt":null}
 ], "finalFileUrl": null, … } }
+```
+
+A deposit kept after a clash (PO 38) is paid and counted, with no late receipt. GS-1023 is waiting for a new slot on the fresh seed:
+
+```http
+GET /api/admin/bookings/GS-1023 HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "status": "Chờ cọc 30%", "deposit": 540000, "remaining": 1260000,
+  "payments": [
+  {"id":"pay-9003","bookingCode":"GS-1023","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"2026-10-23T08:00:00+07:00","expiresAt":"2026-10-23T08:15:00+07:00","settledAt":"2026-10-23T08:01:00+07:00","lateReceipt":null}
+], … } }
 ```
 
 ## PATCH /api/admin/bookings/{code}/schedule
@@ -380,6 +420,7 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-08: Add `lateReceipt` to each payment in single-booking Admin responses, with the verified amount, provider, transaction ID, receive time, label and a fixed refund note (PO 35, PO 39). Add a GS-1023 detail example of a deposit kept after a clash (PO 38).
 - 2026-12-07: Align the creation, list, editing progress and payment-window examples with the PA#4 seed because the grader reseeds before each contract file.
 
 - 2026-12-02: Omit `editingHandoff` until a candidate exists so untouched bookings retain the existing response shape. Reflect that in the full creation example. A candidate remains Admin-only (`9d85b7b`, `42ad90a`).
