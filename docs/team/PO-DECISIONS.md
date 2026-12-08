@@ -42,3 +42,62 @@
 | 34 | 07/12/2026 (ghi nhận) | G8, G9: Staff có thể chuyển ngược việc Chụp ảnh khi khách đang trả 70% không? Khi nào được bắt đầu Chỉnh ảnh? (nhóm 24120184, 24120211, 24120354) | Khi khoản 70% đang `Chờ thanh toán` và còn hạn, giữ việc Chụp ảnh và Trang điểm ở `Hoàn thành`; nếu Staff chuyển ngược thì trả 409, báo khách đang thanh toán và nêu giờ hết hạn. Khi khoản hết hạn hoặc thất bại, Staff có thể chuyển ngược. Nếu Chụp ảnh không còn `Hoàn thành` thì nút trả 70% khóa lại. Khi hệ thống ghi nhận 70% `Đã thanh toán`, khóa hai việc này ở `Hoàn thành` và khóa danh sách ảnh đã lưu gần nhất. Chỉ khi đã ghi nhận trả 70% thì Staff mới được chuyển Chỉnh ảnh sang `Đang làm`; trước đó trả 409 kèm lý do. Bổ sung dòng 26, 28 và 29. | [câu hỏi](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539) · [trả lời, câu 1](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539&reply_comment_id=28932811376417659) | Nhựt Lê |
 | 35 | 07/12/2026 (ghi nhận) | G7, G9: Cổng thu tiền lúc 14:14, khoản hết hạn lúc 14:15, hệ thống nhận kết quả lúc 14:17 thì xử lý thế nào? (nhóm 24120184, 24120211, 24120354) | Xét thời điểm hệ thống nhận kết quả đã xác minh. Khoản đã là `Thất bại` từ 14:15; kết quả tới 14:17 không đổi trạng thái booking. Với cọc, lần này không chuyển booking khỏi `Chờ cọc 30%`; với 70%, lần này không tính đã trả đủ và không khóa danh sách ảnh. Khách có thể tạo khoản mới. Lưu số tiền thực thu đã xác minh, đánh dấu `nhận sau hạn` và hiển thị trong phần theo dõi thanh toán của Admin để đối soát. Studio hoàn tiền ngoài hệ thống. Gửi cho cổng cùng thời hạn với khoản trong hệ thống. Làm rõ dòng 20 cho trường hợp nhận kết quả thành công đã xác minh sau hạn. | [câu hỏi](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539) · [trả lời, câu 2](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539&reply_comment_id=28932811376417659) | Nhựt Lê |
 | 36 | 07/12/2026 (ghi nhận) | G3, G5, G6: Trước khi Admin tạo booking, khách đổi yêu cầu đã chốt giờ hoặc chỉ bổ sung Thuê trang phục thì xử lý thế nào? (nhóm 24120184, 24120211, 24120354) | Nếu hội thoại chưa có booking, yêu cầu đặt lịch mới khác ngày, giờ hoặc gói làm giờ đã đồng ý hết hiệu lực ngay. Hội thoại về `Đang tư vấn` và khóa **Tạo booking** với lý do `Khách đã gửi yêu cầu đổi giờ`. Admin kiểm lịch rồi đề xuất giờ phù hợp, kể cả đề xuất lại giờ cũ; khách đồng ý lại mới về `Đã chốt lịch` và tạo được booking. Tin nhắn chat thường không tự thay đổi trạng thái. Nếu chỉ thêm Thuê trang phục, giữ giờ và `Đã chốt lịch`, Admin ghi extra khi tạo, giá không đổi và không kiểm tra trùng theo trang phục. Extra cần thêm người hoặc giờ, như Trang điểm, cần kiểm tra lịch và gửi đề xuất mới để khách đồng ý lại. Thêm extra sau khi đã tạo booking là tùy chọn, không chấm. | [câu hỏi](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539) · [trả lời, câu 3](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539&reply_comment_id=28932811376417659) | Nhựt Lê |
+| 37 | 08/12/2026 (ghi nhận trong chat) | G7, G9 · R8: Khách tạo giao dịch thứ hai khi khoản trước cùng booking/cùng đợt còn hạn, kể cả đổi cổng; hủy/thất bại thì tạo lại ngay được không? (nhóm 24120248 - 24120274 - 24120280, câu 1) | Giao diện cho tiếp tục giao dịch cũ khi còn hạn. Server chặn tạo khoản mới cho cùng booking và cùng đợt cọc 30% hoặc trả 70%, kể cả đổi cổng, trả 409 kèm thông báo và giờ hết hạn. Nhận kết quả hủy/thất bại đã xác minh từ cổng thì chuyển khoản sang `Thất bại` và cho tạo mới; đóng tab hoặc mất kết nối không tự tính thất bại. Không bắt buộc thêm chức năng chủ động hủy ở cổng. Hạn hệ thống phải khớp hạn gửi sang cổng, không bắt buộc mọi cổng đều đúng 15 phút. Bổ sung dòng 7, 20, 21 và 35. | Nguồn: chat với Vy; chưa cung cấp URL câu hỏi/trả lời. Xem nguyên văn bên dưới. | Vy |
+| 38 | 08/12/2026 (ghi nhận trong chat) | G7 · R4: Cọc thành công nhưng lịch bị chiếm, khách thấy thông báo đã nhận cọc và không trả lại cọc có đúng không? (cùng nhóm, câu 2) | Đồng ý. Booking giữ `Chờ cọc 30%`, nhưng phải hiện rõ đã nhận cọc, số tiền và studio sẽ liên hệ đổi giờ. Không cho thanh toán cọc lại; khoản cọc được bảo lưu theo quy định trước. Không thêm trạng thái booking mới. Làm rõ dòng 8 và 19; phân biệt khoản cọc hợp lệ này với tiền nhận sau hạn ở dòng 35, 39. | Nguồn: chat với Vy; chưa cung cấp URL câu hỏi/trả lời. Xem nguyên văn bên dưới. | Vy |
+| 39 | 08/12/2026 (ghi nhận trong chat) | G10 · R8: Hiện khoản nhận sau hạn ngay trên booking Admin, không làm màn theo dõi riêng, có đủ không? (cùng nhóm, câu 3) | Hiện trong booking là đủ, không cần màn theo dõi riêng. Bắt buộc có trong chi tiết booking: số tiền đã nhận sau hạn và ghi chú hoàn tiền ngoài hệ thống. Hiện thêm ở danh sách là tùy chọn. Khoản nhận sau hạn không được tính vào cọc hoặc phần 70% đã thanh toán của booking. Làm rõ phạm vi hiển thị ở dòng 35. | Nguồn: chat với Vy; chưa cung cấp URL câu hỏi/trả lời. Xem nguyên văn bên dưới. | Vy |
+
+## Nguyên văn câu hỏi và trả lời cho quyết định 37–39
+
+**Nguồn và trạng thái ghi nhận:** Vy yêu cầu ghi câu hỏi và câu trả lời đã chọn trong hội thoại Codex ngày 08/12/2026. Nhóm hỏi: **24120248 - 24120274 - 24120280**. Chưa cung cấp link bài/bình luận câu hỏi, link trả lời hoặc ngày đăng thực tế trên Facebook; các dòng trên dùng ngày ghi nhận trong chat. Nội dung này không phải bằng chứng rằng bình luận đã được đăng ra ngoài. Bổ sung URL khi Vy cung cấp, không tự suy diễn từ các link của nhóm hỏi khác.
+
+### Câu hỏi nhóm gửi
+
+> Chào các bạn Product Owner, nhóm 24120248 - 24120274 - 24120280 có 3 câu muốn hỏi thêm cho PA#4. Nhóm ghi kèm các bước G1–G11 và luật tương ứng, câu nào cũng có đề xuất của nhóm.
+>
+> 1. [G7, G9 · R8] Khách tạo lần thanh toán thứ hai khi lần trước còn hạn
+>
+> Theo câu trả lời trước, mỗi lần thanh toán có thời hạn 15 phút, bằng thời hạn gửi cho cổng. Nếu khách bấm "Thanh toán cọc 30%" (hoặc trả 70%) lần nữa trong lúc khoản trước của cùng đợt vẫn "Chờ thanh toán" và còn hạn, thì cả hai giao dịch đều còn hiệu lực ở cổng và khách có thể trả hai lần.
+>
+> Nhóm đề xuất: hệ thống từ chối (409) và nói rõ "Bạn đang có một giao dịch chờ thanh toán đến HH:MM". Nếu khách hủy ở trang cổng hoặc cổng báo thất bại thì khoản đó thành "Thất bại" ngay và khách tạo khoản mới được liền. Cách này có đúng không?
+>
+> 2. [G7 · R4] Khách thấy gì khi cọc thành công nhưng lịch đã bị chiếm
+>
+> Theo câu trả lời trước, booking giữ "Chờ cọc 30%", khoản cọc được bảo lưu và Admin đổi sang giờ khác.
+>
+> Nhóm đề xuất: ở Lịch chụp của tôi, booking hiện "Chờ cọc 30%" kèm câu "Đã nhận cọc 540.000đ nhưng lịch vừa bị trùng, studio sẽ liên hệ đổi giờ", và nút thanh toán cọc bị ẩn. Cách này có đúng không?
+>
+> 3. [G10 · R8] Khoản "nhận sau hạn" trong phần theo dõi thanh toán của Admin
+>
+> Theo câu trả lời trước, tiền đã thu nhưng tới sau hạn được lưu và đánh dấu "nhận sau hạn" để Admin đối soát.
+>
+> Nhóm đề xuất: hiện ngay trên booking ở màn Admin (chi tiết và danh sách), một dòng "Đã nhận sau hạn: 540.000đ — hoàn tiền ngoài hệ thống", không làm màn theo dõi thanh toán riêng. Như vậy có đủ không?
+>
+> Cảm ơn các bạn đã đọc và trả lời!
+
+### Câu trả lời PO được Vy chọn ghi nhận
+
+> Chào nhóm, PO trả lời như sau nhé:
+>
+> **1. Tạo thêm giao dịch khi khoản trước còn hạn**
+>
+> Đồng ý với đề xuất. Trên giao diện, khi đã có khoản “Chờ thanh toán” còn hạn thì cho khách **tiếp tục giao dịch đó**, không tạo khoản mới.
+>
+> Server vẫn phải kiểm tra để xử lý trường hợp khách mở nhiều tab hoặc gửi lại yêu cầu. Với cùng booking và cùng đợt thanh toán (cọc 30% hoặc trả 70%), nếu đã có khoản đang chờ còn hạn thì yêu cầu tạo mới trả **409**, kèm thông báo và giờ hết hạn, kể cả khi khách chọn cổng khác.
+>
+> Khi nhận được kết quả hủy/thất bại đã xác minh từ cổng, khoản đó chuyển thành “Thất bại” và khách tạo khoản mới được. Đóng tab hoặc mất kết nối không được tự tính là thất bại. Không bắt buộc làm thêm chức năng chủ động hủy giao dịch ở cổng.
+>
+> Thời hạn trong hệ thống phải khớp với hạn gửi sang cổng; không bắt buộc mọi cổng đều đúng 15 phút.
+>
+> **2. Cọc thành công nhưng lịch bị chiếm**
+>
+> Đồng ý. Booking giữ “Chờ cọc 30%”, nhưng phải hiển thị rõ **đã nhận cọc, số tiền và studio sẽ liên hệ đổi giờ**. Không cho khách thanh toán cọc lại; khoản cọc được bảo lưu theo quy định trước.
+>
+> **3. Hiển thị khoản nhận sau hạn ở Admin**
+>
+> Hiển thị trong booking là đủ, không cần màn theo dõi riêng. Bắt buộc có trong **chi tiết booking**: số tiền đã nhận sau hạn và ghi chú hoàn tiền ngoài hệ thống. Hiển thị thêm ở danh sách là tùy chọn.
+>
+> Khoản nhận sau hạn không được tính vào cọc hoặc phần 70% đã thanh toán của booking.
+>
+> Cảm ơn nhóm!
+
+**Lưu ý áp dụng:** Câu “15 phút” trong phần câu hỏi là giả định của nhóm hỏi, không phải một quy định mới được PO áp đặt. Câu trả lời chốt đồng bộ hạn với cổng và không bắt buộc chung 15 phút. Chức năng chủ động hủy ở cổng và hiển thị nhận sau hạn trên danh sách Admin đều không bắt buộc.
