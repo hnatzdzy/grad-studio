@@ -56,6 +56,8 @@ test/
 
 ## Writing a test
 
+F7 is implemented in the `bookings-customer`, `payments` and `reminders` resources. The browser return is confirmed through `/api/payments/vnpay/confirm`; the PA#3 `/result` outcome simulation exists only on the mock. See BACKEND.md's F7 section for gateway configuration, the two clock domains, locking and current integration limitations. Payment-page reads do not depend on the gallery endpoint; booking-detail reads in the existing client still do.
+
 For example (this route does not exist yet, so this test would be red, as a first test should be):
 
 ```js

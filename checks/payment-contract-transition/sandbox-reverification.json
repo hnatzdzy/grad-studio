@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-12-05T18:48:15.286Z",
+  "note": "Re-verification of the two actual NCB sandbox receipts already obtained on this branch, not new bank transactions. Merchant identifiers, signatures and raw returns omitted. The existing demo database was preserved.",
+  "results": [
+    {
+      "payment": {
+        "id": "pay-1",
+        "bookingCode": "GS-1024",
+        "type": "deposit",
+        "amount": 540000,
+        "status": "Đã thanh toán",
+        "createdAt": "2026-10-23T14:00:00+07:00",
+        "expiresAt": "2026-10-23T14:15:00+07:00",
+        "settledAt": "2026-10-23T14:00:00+07:00"
+      },
+      "actualSandboxResponseCode": "00",
+      "actualSandboxTransactionStatus": "00",
+      "replayStatus": 409,
+      "tamperedAmountStatus": 400,
+      "missingSignatureStatus": 400,
+      "unsignedLegacyOutcomeStatus": 404
+    },
+    {
+      "payment": {
+        "id": "pay-2",
+        "bookingCode": "GS-1024",
+        "type": "remaining",
+        "amount": 1260000,
+        "status": "Đã thanh toán",
+        "createdAt": "2026-10-23T14:00:00+07:00",
+        "expiresAt": "2026-10-23T14:15:00+07:00",
+        "settledAt": "2026-10-23T14:00:00+07:00"
+      },
+      "actualSandboxResponseCode": "00",
+      "actualSandboxTransactionStatus": "00",
+      "replayStatus": 409,
+      "tamperedAmountStatus": 400,
+      "missingSignatureStatus": 400,
+      "unsignedLegacyOutcomeStatus": 404
+    }
+  ],
+  "before": {
+    "jobs": 3,
+    "reminders": 1
+  },
+  "after": {
+    "jobs": 3,
+    "reminders": 1
+  }
+}

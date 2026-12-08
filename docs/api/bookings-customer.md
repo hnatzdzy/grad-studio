@@ -6,6 +6,8 @@ These two read-only endpoints serve G7. They read the same booking, accepted-pro
 
 ## The booking object
 
+PA#4 adds the derived boolean `progress.canPayRemaining`: true only for an owned Đã đặt lịch booking with a paid deposit, a completed shoot, a nonempty saved selection and no paid remaining payment. It is calculated on every read, never stored as a flag. A shoot rollback after payment failure/expiry makes it false (PO 34). The F7 screen uses this current server decision instead of a stale gallery response; the legacy PA#3 mock may omit this field. Staff rollback/editing guards and photo-selection locking remain with their feature owners.
+
 The object is exactly the public booking object of [bookings-admin.md, Fields shared with the customer flow](bookings-admin.md#fields-shared-with-the-customer-flow). No customer-only copy or calculated payment flag is stored.
 
 | Fields | Type and meaning |
@@ -173,6 +175,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-07: Add optional PA#4 progress.canPayRemaining derived on reads for live F7 eligibility under PO 34. The PA#3 mock may omit this extension.
 
 - 2026-11-30: Fix malformed-body handling for both reads. A nonempty whitespace-only body is invalid JSON and returns the shared `400 VALIDATION_FAILED` message. A zero-byte body remains valid, and authentication and role checks still come first (`cf81f19`, `dd58597`).
 
