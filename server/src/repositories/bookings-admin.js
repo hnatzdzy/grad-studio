@@ -167,14 +167,16 @@ export async function paymentsOf(db, codes) {
 }
 
 /**
- * payments.md: a payment still `Chờ thanh toán` at its `expiresAt` counts as `Thất bại` from then
- * on, settled at `expiresAt`. Recorded before a schedule or cancel write so the stored rows match
- * the answer.
+ * payments.md: a payment still `Chờ thanh toán` at its `expiresAt` (story clock) or at its real
+ * gateway deadline (actual clock) counts as `Thất bại` from then on, settled at `expiresAt`, the
+ * same condition as the payments repository. Recorded before a schedule or cancel write so the
+ * stored rows match the answer.
  */
 export async function expirePayments(q, code, now) {
   await q.query(
     `UPDATE payments SET status = 'Thất bại', settled_at = expires_at
-     WHERE booking_code = $1 AND status = 'Chờ thanh toán' AND expires_at <= $2`,
+     WHERE booking_code = $1 AND status = 'Chờ thanh toán'
+       AND (expires_at <= $2 OR gateway_expires_at <= CURRENT_TIMESTAMP)`,
     [code, now],
   );
 }

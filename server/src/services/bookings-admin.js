@@ -33,9 +33,18 @@ const missingBooking = () => notFound('Không tìm thấy booking này.');
 
 const time = (value) => vnIso(value);
 
+// payments.md: an attempt still waiting at its deadline counts as failed, settled at its deadline.
+// The business deadline follows the story clock (APP_NOW); a real sandbox attempt also carries
+// the gateway's deadline on the actual clock, as payments' own expiry reads it.
+function isExpired(p, now) {
+  return (
+    p.status === 'Chờ thanh toán' &&
+    (p.expires_at <= now || (p.gateway_expires_at !== null && p.gateway_expires_at <= new Date()))
+  );
+}
+
 function paymentOut(p, now) {
-  // payments.md: an attempt still waiting at its expiry counts as failed, settled at the expiry.
-  const expired = p.status === 'Chờ thanh toán' && p.expires_at <= now;
+  const expired = isExpired(p, now);
   return {
     id: p.id,
     bookingCode: p.booking_code,
@@ -274,7 +283,7 @@ function canSettle(facts, payment) {
 async function assertNoLivePayment(q, facts, now, action) {
   await repo.expirePayments(q, facts.code, now);
   const live = (await repo.paymentsOf(q, [facts.code])).filter(
-    (p) => p.status === 'Chờ thanh toán' && p.expires_at > now && canSettle(facts, p),
+    (p) => p.status === 'Chờ thanh toán' && !isExpired(p, now) && canSettle(facts, p),
   );
   if (live.length === 0) return;
   const until = new Date(Math.max(...live.map((p) => p.expires_at.getTime())));
