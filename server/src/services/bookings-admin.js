@@ -43,7 +43,29 @@ function isExpired(p, now) {
   );
 }
 
-function paymentOut(p, now) {
+// PO 35, PO 39: a verified success received after the deadline, kept by Payments on the failed
+// attempt. Only these six fields leave the server; the raw gateway record never does.
+const LATE_LABEL = 'nhận sau hạn';
+const LATE_NOTE =
+  'Studio hoàn tiền khoản này cho khách ngoài hệ thống. Khoản này không được tính vào cọc hay phần 70% đã thanh toán.';
+
+function lateReceiptOut(p) {
+  const receipt = p.gateway_response?.lateReceipt;
+  if (!receipt) return null;
+  return {
+    amount: Number(receipt.amount),
+    provider: receipt.provider ?? p.provider,
+    transactionId:
+      receipt.transactionId === undefined || receipt.transactionId === null
+        ? null
+        : String(receipt.transactionId),
+    receivedAt: time(receipt.receivedAt),
+    label: LATE_LABEL,
+    note: LATE_NOTE,
+  };
+}
+
+function paymentOut(p, now, withLateReceipt) {
   const expired = isExpired(p, now);
   return {
     id: p.id,
@@ -54,10 +76,11 @@ function paymentOut(p, now) {
     createdAt: time(p.created_at),
     expiresAt: time(p.expires_at),
     settledAt: expired ? time(p.expires_at) : p.settled_at ? time(p.settled_at) : null,
+    ...(withLateReceipt ? { lateReceipt: lateReceiptOut(p) } : {}),
   };
 }
 
-function shape(rows, now) {
+function shape(rows, now, { withLateReceipt }) {
   if (rows.bookings.length === 0) return [];
   const names = new Map(rows.names.map((r) => [r.key, r.name]));
   const by = (list, code) => list.filter((r) => r.booking_code === code);
@@ -103,7 +126,7 @@ function shape(rows, now) {
         // The PA#4 schema does not store how many images are edited: unknown.
         editing: null,
       },
-      payments: by(rows.payments, b.code).map((p) => paymentOut(p, now)),
+      payments: by(rows.payments, b.code).map((p) => paymentOut(p, now, withLateReceipt)),
       finalFileUrl: b.final_link,
     };
     if (handoff) {
@@ -117,14 +140,23 @@ function shape(rows, now) {
   });
 }
 
-/** GET /api/admin/bookings */
-export async function list(ctx) {
-  return shape(await repo.bookingRows(ctx.db, null), ctx.now());
+// Every table of one answer from the same committed version: a payment confirmed between two
+// SELECTs must not show a paid deposit on a booking still read as waiting (PO 38).
+function snapshot(db, code) {
+  return inTransaction(db, async (q) => {
+    await q.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    return repo.bookingRows(q, code);
+  });
 }
 
-/** GET /api/admin/bookings/{code} */
+/** GET /api/admin/bookings: the list leaves the late receipt out (PO 39 makes it optional). */
+export async function list(ctx) {
+  return shape(await snapshot(ctx.db, null), ctx.now(), { withLateReceipt: false });
+}
+
+/** GET /api/admin/bookings/{code}, and the answer of every write on one booking */
 export async function detail(ctx, code) {
-  const [booking] = shape(await repo.bookingRows(ctx.db, code), ctx.now());
+  const [booking] = shape(await snapshot(ctx.db, code), ctx.now(), { withLateReceipt: true });
   if (!booking) throw missingBooking();
   return booking;
 }
