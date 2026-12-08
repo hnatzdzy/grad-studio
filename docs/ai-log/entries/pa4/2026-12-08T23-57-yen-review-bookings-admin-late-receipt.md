@@ -1,0 +1,18 @@
+### 2026-12-08 23:57 — Yến — Review of bookings-admin late receipt contract and tests
+
+- **Who / Tool:** Trần Kim Yến · Claude Code, Claude Opus 5.5.
+- **Request:** [Review prompt, round 6](../../../brief/entries/pa4/2026-12-08T23-57-yen-review-bookings-admin-late-receipt.md): review the PO 39 `lateReceipt` contract (`33a52d8`) and the uncommitted `server/test/PO39-late-receipt-admin.test.js` on `yen/bookings-admin` at `b987b52`, and check whether the multi-SELECT read risk that lane B's AI-LOG listed for the Admin booking GET is real.
+- **Changed:** No code changed; findings in the review handed to Codex (`D:\Temp\gs-yen-review-out\vong-6\REVIEW.md`, lane A: 0 blocking, 3 should-fix, 4 notes). The tests should not be committed yet: A-1 (line 149 requires F7 to keep raw gateway fields, which no contract promises) and A-2 (list omission and one write response are untested) must be fixed first, because committed tests cannot be changed later. A-3: the Admin booking detail and list read mixed versions; fix with a separate red regression test, then a REPEATABLE READ READ ONLY read.
+- **Rejected:** Nothing was proposed for the repository.
+- **Went wrong → caught by → told it:** A first attempt to reproduce lane B's race with 40 rounds of 12 parallel GETs and one POST found nothing on either commit; it was discarded as evidence and replaced by a table-lock reproduction (see lane B's entry).
+- **Checks:**
+  - **History:** reflog of `yen/bookings-admin` shows only forward commits: merge of `main` `e6deca3` (`6270b77`), brief (`accb5bb`), contract (`33a52d8`), AI-LOG (`b987b52`). Review ran in its own detached worktree `D:\Temp\gs-yen-cr-a` with `gradstudio_yen_cra_test` / `gradstudio_yen_cra` and port 3211; the test file was copied there.
+  - **Red tests:** the new file alone gave 6 tests, 0 pass, 6 fail. Each failed at its first `lateReceipt` read, after its F7 setup (signed late VNPay return, 409, stored receipt; PATCH GS-1023 200 and `SLOT_CLASH` for PO 38) had passed.
+  - **Server tests:** `npm test` with the new file: 300 tests, 294 pass, 6 fail (the six new ones), 0 cancelled, skipped or todo, 149.4 s.
+  - **Contract:** on a fresh seed, `contract-check --only bookings-admin.md` and `--strict-values` both gave 10/12; the 2 FAIL lines are only the missing `lateReceipt` on GS-1022 and GS-1023. The GS-1023 example's other values match the seed.
+  - **CI mock step:** `checks/run-mock-contract.mjs` on a fresh mock: `main` `e6deca3` 162/162; `6270b77` 38 FAIL (the known PR #77 issue); `b987b52` 39 FAIL (one more line, GS-1023). Simulating Vy's overlay option (b) (archive of `b987b52` with `main`'s `bookings-admin.md`) gave 162/162.
+  - **Feasibility probe (temporary file, deleted):** after a real F7 late receipt, `GET /api/admin/bookings` returned 200 without `lateReceipt`, and `POST /api/admin/bookings/GS-1024/cancel` returned 200 `Đã hủy` with the failed attempt lacking `lateReceipt`.
+  - **Snapshot probe:** with `payments` locked from a psql session, a real `GET /api/admin/bookings/GS-1024` waited on the payments SELECT. The lock session committed a paid deposit and `Đã đặt lịch`. 3 of 3 runs returned 200 with `Chờ cọc 30%` and a paid deposit, a state never committed.
+  - **Reading:** PO-DECISIONS rows 35 and 37–39, KE-HOACH "Bổ sung quyết định PO 37–39", `payments.md` PO 35, `services/payments.js` `settle`, `repositories/payments.js` `recordLateReceipt`, `services/bookings-admin.js`, `repositories/bookings-admin.js`, the brief and the AI-LOG of this lane.
+  - **Not done:** no lane A code or A3 screen exists yet, so S1, S4 against new code and the browser were not checked; no ZaloPay late receipt was built.
+  - **Cleanup:** servers on 3211 and 3221 stopped; Docker containers left running.
