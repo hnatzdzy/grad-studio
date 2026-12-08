@@ -56,3 +56,5 @@ Each of the following tests failed. The full server run had the same failures.
 - S4 customer2 sees only their own summaries and can open their own conversation
 - S4 customer2 cannot read Linh through the admin list, detail or either write response
 - S4 customer2 cannot read Linh through customer detail, messages or proposal answers
+
+- **Update (2026-12-07):** Before the test commit, Claude Code’s review removed the two customer-route S4 cases and the impossible legacy catalogue fixture. It narrowed the ID and package inputs, relaxed the body and milestone-order assertions to status and error code, and fixed the list expectation to the ten seeded IDs. The admin S4 case remains.
