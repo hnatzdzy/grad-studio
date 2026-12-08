@@ -162,6 +162,9 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "code": "Mã booking không đúng định dạng." } } } }
 ```
 
+PA#3 only: the simulated error mode remains a 500. The preserved PA#3 contract set contains this example unchanged.
+
+<!-- contract:pa3:start -->
 ```http
 GET /api/bookings/GS-1020?mode=error HTTP/1.1
 Authorization: Bearer {{token:linh}}
@@ -173,8 +176,27 @@ Content-Type: application/json
 
 { "error": { "code": "INTERNAL", "message": "Có lỗi xảy ra, vui lòng thử lại." } }
 ```
+<!-- contract:pa3:end -->
+
+PA#4 only: a normal read of the historical booking succeeds on its own fresh seed. Express does not simulate mock error modes.
+
+<!-- contract:pa4:start -->
+```http
+GET /api/bookings/GS-1020 HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1020", "customerId": "u-linh", ? } }
+```
+<!-- contract:pa4:end -->
 
 ## Changes
+
+- 2026-12-08: With Vy's explicit approval, scope the retained mock-error example to PA#3 and add the ordinary fresh-seed read for PA#4. The runners select only the declared target, without changing Express behavior or the original checker.
 
 - 2026-12-07: Add optional PA#4 progress.canPayRemaining derived on reads for live F7 eligibility under PO 34. The PA#3 mock may omit this extension.
 
