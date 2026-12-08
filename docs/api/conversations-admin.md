@@ -42,11 +42,11 @@ From the services page, a message or booking request goes to the customer’s un
 
 All four operations require an `admin` bearer token. Common errors are `401 UNAUTHENTICATED` (missing/invalid token), `403 FORBIDDEN` (any other role), `400 VALIDATION_FAILED` (unexpected query/body fields, malformed JSON or invalid input) and `500 INTERNAL` (server error). They use the [shared error envelope](README.md), with a Vietnamese message and `details.fields` for field errors. A path `conversationId` is a nonempty string of at most 100 characters. An unknown conversation gives `404 NOT_FOUND`. The GET operations take no body. All four operations reject business query parameters and accept the mock-only `?mode=normal|slow|error|empty` override. Failed writes leave the thread unchanged.
 
-The suite starts one fresh mock. By the time this file runs, the earlier booking examples have linked `conv-linh-1024` to GS-1024 and left `conv-linh-pending` awaiting a decision. Read those threads here. Two additional fixture threads, `conv-first-reply` (first customer message only) and `conv-reschedule-offer` (a declined offer, no booking), exercise the two writes independently of Hằng's later examples. These examples leave GS-1024 waiting for its deposit for [payments.md](payments.md). The UI uses that same fresh seed: `conv-linh-1024` already has Linh’s accepted offer, with `bookingCode: null` before creation. Open `conv-linh-pending` explicitly for the disabled button and the reason “Khách chưa đồng ý giờ đề xuất.” The two threads illustrate PO 17’s seed-data exception. Give the accepted thread Linh’s latest message at startup; after GS-1024 is created only the pending thread remains eligible for a new request. `conv-offer-accepted` belongs to another fixture customer and exercises replacement without touching either Linh thread.
+The PA#4 grader reseeds before each contract file. The accepted thread `conv-linh-1024` already links to GS-1024, and `conv-linh-pending` awaits a decision. The writes use `conv-first-reply` for the first reply and `conv-reschedule-offer` for a new offer after a decline. The accepted offer in `conv-offer-accepted` belongs to another customer.
 
 ## GET /api/admin/conversations
 
-List all conversation summaries in ascending `conversationId` order. Success: `200 { "conversations": [...] }`, including an empty array when there are no threads. Common errors apply. The first seeded ID is `conv-first-reply`.
+List all conversation summaries in ascending `conversationId` order. Success: `200 { "conversations": [...] }`, including an empty array when there are no threads. Common errors apply. The first seeded ID is `conv-customer2-question`.
 
 ```http
 GET /api/admin/conversations HTTP/1.1
@@ -57,7 +57,7 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "conversations": [{ "conversationId": "conv-first-reply", "status": "Chưa trả lời", "currentProposal": null, "bookingCode": null, … }, {…}, …] }
+{ "conversations": [{ "conversationId": "conv-customer2-question", "status": "Đang tư vấn", "currentProposal": null, "bookingCode": null, … }, {…}, …] }
 ```
 
 ## GET /api/admin/conversations/{conversationId}
@@ -253,6 +253,8 @@ Content-Type: application/json
 For example, a customer request can contain `{"shootType":"Chân dung CV","preferredStart":"2026-10-17T09:00:00+07:00","extras":["Trang điểm"],"packageId":"pkg-chan-dung-cv","package":"Chân dung CV"}`. When undecided, send `"packageId":null,"package":null`. Thảo explicitly confirms the count on the proposal even when the request included one.
 
 ## Changes
+
+- 2026-12-08: Align the list example and linked booking with the PA#4 seed because the grader reseeds before each contract file.
 
 - 2026-12-02: Include `resourceDetails` in the proposal-send response example, so the example covers the same display labels as the list and detail reads (`7ed6619`).
 - 2026-11-29: Include the required Premium makeup milestone in the out-of-hours proposal example, so the request reaches the opening-hours check with a complete schedule under PO 32 (`7d0fb3d`).
