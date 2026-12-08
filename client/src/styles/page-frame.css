@@ -1,0 +1,68 @@
+/* Shared page gutters follow the full-width F11 frame. Forms and cards keep their
+   own reading widths; route-specific page implementations remain unchanged. */
+:root {
+  --page-gutter: var(--space-4);
+}
+
+.pub .pub-header .pub-header-inner,
+.studio-header .studio-header-inner {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: var(--page-gutter);
+}
+
+.auth-screen .auth-header {
+  padding-inline: var(--page-gutter);
+}
+
+/* Large browser text can move navigation or account controls to another row. */
+.pub .pub-header .pub-header-inner {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: var(--pub-header-h);
+}
+
+.pub-header :is(.pub-nav, .pub-account) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pub-header .pub-nav ul,
+.pub-header .pub-account {
+  flex-wrap: wrap;
+}
+
+main.site-main.container {
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* The conversation desk supplies its own gutters and fills the whole route. */
+main.site-main.container:not(:has(> .a1)) {
+  padding-inline: var(--page-gutter);
+}
+
+main.site-main > :is(.a2, .a3),
+.pub-main > :is(.f1-page, .cu),
+.pub-main .f1 .f1-hero-content {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.pub-main > :is(.f1-page, .cu),
+.pub-main .f1 .f1-hero-content {
+  padding-inline: var(--page-gutter);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: var(--space-5);
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --page-gutter: var(--space-6);
+  }
+}
