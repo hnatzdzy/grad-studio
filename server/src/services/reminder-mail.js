@@ -65,7 +65,11 @@ export async function sendReminders({ db, now, config, mailer = createMailer(con
           text: ['Booking ' + row.booking_code, ...lines].join('\n'),
         });
       } catch (error) {
-        console.error(row.booking_code, error.code ?? error.responseCode, error.message);
+        console.error(
+          row.booking_code,
+          error.code ?? error.responseCode,
+          error.message || error.errors?.map((e) => e.message).join('; '),
+        );
         await q.query(
           "UPDATE reminders SET email_status = 'Gửi lỗi', sent_at = NULL WHERE id = $1",
           [row.id],
