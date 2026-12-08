@@ -1,0 +1,24 @@
+### 2026-12-08 14:41 — Yến — Review of R9 reminder mail test fixes
+
+- **Who / Tool:** Trần Kim Yến · Claude Code, Claude Opus 5.5.
+- **Request:** [Review prompt, round 2 of WG-24](../../../brief/entries/pa4/2026-12-08T14-41-yen-review-r9-reminder-mail-test-fixes.md): check Codex's round-one fixes on `yen/r9-reminder-mail` at `1bf6a57`. That covers the first test commit `4b12534` and the AI-LOG `1bf6a57`, checked against review items C-1 to C-3.
+- **Changed:** No code changed; findings in the review handed to Codex (`D:\Temp\gs-yen-review-out\vong-2\REVIEW.md`, lane C: C-5 and C-6, notes, and no fix request).
+- **Rejected:** Nothing was proposed for the repository, and no committed expectation is rejected. Each round-one request was applied as asked:
+  - The future-reminder test now also requires one mail to Linh at 13:00 (C-1).
+  - The cancelled-booking test now also requires one mail to An for GS-1023 and none naming GS-1024 (C-1).
+  - A PO 30 test checks exactly one new mail dated 25/10/2026 after a sent reminder is rescheduled (C-2).
+  - The first test asserts 24/10/2026 (C-3).
+- **Went wrong → caught by → told it:** None in the review run itself. The notes are for the implementation turn:
+  - The cancelled-booking test expects a reminder for GS-1023, whose make-up started at 13:00, to be sent at 14:00. PO 30 says reminders are not skipped as "too late", so the sender must not filter on future milestones (C-5).
+  - Vy's V-1 and V-2 are still open on `main` `7b9564a`, so the branch needs a merge before the PR (C-6).
+- **Checks:**
+  - **Commit history:** Recorded `git status --short` (clean) and the commit order: brief, review logs, test, AI-LOG.
+  - **Lane test run:** Checked out `4b12534` detached in `D:\Temp\gs-yen-cr` and ran `npm ci --ignore-scripts`. `npm test` on `gradstudio_yen_cr_test`: 147 tests, 139 passed and 8 failed, 0 skipped, todo or cancelled, in 61.7 s. All 8 failures were npm's `Missing script: "reminders"`.
+  - **Single file:** 8 red in 10.3 s.
+  - **Run on current main:** On `origin/main` `7b9564a` with the five new files of the three lanes: 280 tests, 149 passed, 131 failed, 117 s.
+  - **Lint:** Prettier and ESLint passed. There is no `.only`, `.skip` or `todo`.
+  - **Fixture probe:** A probe script in the session scratchpad, outside every worktree, called Vy's `seed`, `setBookingState` and `scheduleReminders` on the test database. GS-1024 gets a reminder at 23/10 13:00. GS-1023 gets one at 22/10 13:00, for `an@gradstudio.test`. After the GS-1024 reminder is marked sent and its items move 24 hours, the sent reminder stays live and a new one is due at 24/10 13:00 for 25/10.
+  - **Contract check:** On a freshly seeded `gradstudio_yen_cr`, served on 3201 from `1bf6a57`, `contract-check.mjs --only reminders.md` gave 0/3, with and without `--strict-values`. All answers were 404, so `GET /api/reminders` is still not on the branch, and the test does not call it.
+  - **Main:** `git diff 21f97be..7b9564a` does not touch `server/src/middleware/error.js` or `server/src/services/reminder-schedule.js`.
+  - **Not done:** real delivery through Mailpit, because there is no `reminders` script yet, and timing on a one-CPU container, because there is no image.
+  - **Cleanup:** Stopped the server; port 3201 is free.
