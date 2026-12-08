@@ -28,6 +28,20 @@ export const when = (value) =>
 export const paid = (booking, type) =>
   booking.payments?.some((p) => p.type === type && p.status === 'Đã thanh toán');
 
+export function PaymentRetryNotice({ booking, type }) {
+  const last = booking.payments.findLast((p) => p.type === type);
+  if (last?.status !== 'Thất bại' || paid(booking, type) || booking.status === 'Đã hủy')
+    return null;
+  const expired = Date.parse(last.settledAt) === Date.parse(last.expiresAt);
+  return (
+    <p className="f7-alert is-danger" role="status">
+      {expired
+        ? 'Khoản thanh toán đã hết hạn. Vui lòng chọn thanh toán lại.'
+        : 'Khoản thanh toán trước đã hết hạn hoặc không thành công. Vui lòng chọn thanh toán lại.'}
+    </p>
+  );
+}
+
 export function F7Frame({ title, description, back, children }) {
   const heading = useRef(null);
   const { pathname } = useLocation();
@@ -101,30 +115,6 @@ export function Milestones({ booking }) {
     </ol>
   ) : (
     <p className="async-empty">Chưa có mốc lịch nào trong dữ liệu trả về.</p>
-  );
-}
-
-export function Week({ start }) {
-  if (!start) return null;
-  const [y, m, d] = start.slice(0, 10).split('-').map(Number);
-  const date = new Date(Date.UTC(y, m - 1, d));
-  const offset = (date.getUTCDay() + 6) % 7;
-  return (
-    <ol className="f7-week" aria-label="Tuần của buổi chụp">
-      {Array.from({ length: 7 }, (_, i) => {
-        const next = new Date(date.getTime() + (i - offset) * 86400000);
-        return (
-          <li
-            key={i}
-            aria-current={i === offset ? 'date' : undefined}
-            aria-label={day(next.toISOString())}
-          >
-            <span>{i === 6 ? 'CN' : `T${i + 2}`}</span>
-            <strong>{next.getUTCDate()}</strong>
-          </li>
-        );
-      })}
-    </ol>
   );
 }
 

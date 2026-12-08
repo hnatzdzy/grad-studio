@@ -1,0 +1,200 @@
+[
+  {
+    "width": 360,
+    "scrollWidth": 345,
+    "h1": 1,
+    "title": "Lịch chụp của tôi",
+    "loading": false,
+    "alerts": [],
+    "text": "n độ nhận ảnh\ntháng 10 năm 2026\nT2\n12\nT3\n13\nT4\n14\nT5\n15\nT6\n16\nT7\n17\nCN\n18\n\nThứ Bảy, 17 tháng 10, 2026\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nPhòng B, Tuấn\n\nGS-1020\n\nĐã đặt lịch\nChân dung CV\n\nChân dung CV\n\nCó trang điểm, 10 ảnh chỉnh.\n\nGiá đã chốt\n690.000đ\nCọc 30%\n207.000đ\nĐã thanh toán\nCòn lại 70%\n483.000đ\nTrả sau khi chọn ảnh\nXem chi tiết booking\nChọn ảnh\nXem tiến độ nhận ảnh",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/lich-chup"
+  },
+  {
+    "width": 360,
+    "scrollWidth": 345,
+    "h1": 1,
+    "title": "Thông báo",
+    "loading": false,
+    "alerts": [],
+    "text": "ưa gửi\n\nTrang điểm 13:00 ngày 24/10/2026\n\nThời điểm gửi: 13:00 ngày 23/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1024 →\nCách studio nhắc lịch\n\nNhắc được tạo khi booking đã được xác nhận. Thời gian gửi tính từ mốc sớm nhất thực tế của buổi chụp.\n\nMỗi nhắc ghi thời điểm gửi, kênh và trạng thái e-mail từ studio. Thay đổi cài đặt không sửa thời điểm của nhắc đã tạo.\n\nBạn vẫn xem được nhắc trong tài khoản khi e-mail có trạng thái Gửi lỗi.",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/thong-bao"
+  },
+  {
+    "width": 360,
+    "scrollWidth": 345,
+    "h1": 1,
+    "title": "Kết quả thanh toán",
+    "loading": false,
+    "alerts": [],
+    "text": "0 ngày 23/10/2026\nNhắc lịch sau thanh toán\nNhắc lịch GS-1024\nChưa gửi\n\nTrang điểm 13:00 ngày 24/10/2026\n\nThời điểm gửi: 13:00 ngày 23/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1024 →\nThanh toán thành công\n\nKhoản thanh toán: Đã thanh toán. Booking GS-1024: Đã đặt lịch.\n\nPhần còn lại đã thanh toán. Booking chỉ hoàn thành khi bạn nhận ảnh theo kết quả từ studio.\n\nXem chi tiết booking\nXem thông báo nhắc lịch\nChọn ảnh\nXem tiến độ nhận ảnh",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/ket-qua-thanh-toan/pay-2"
+  },
+  {
+    "width": 360,
+    "scrollWidth": 345,
+    "h1": 1,
+    "title": "Xác nhận thanh toán",
+    "loading": false,
+    "alerts": ["Dữ liệu chưa hợp lệ.\n\nThử lại"],
+    "text": "← Lịch chụp của tôi\nXác nhận thanh toán\n\nStudio đang kiểm tra kết quả với cổng thanh toán.\n\nDữ liệu chưa hợp lệ.\n\nThử lại",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/ket-qua-thanh-toan?vnp_TxnRef=forged"
+  },
+  {
+    "width": 360,
+    "scrollWidth": 345,
+    "h1": 1,
+    "title": "Xác nhận thanh toán",
+    "loading": false,
+    "alerts": [],
+    "text": "← Lịch chụp của tôi\nXác nhận thanh toán\n\nStudio đang kiểm tra kết quả với cổng thanh toán.\n\nKhông tìm thấy kết quả thanh toán này hoặc đường dẫn chưa đầy đủ.\n\nVề lịch chụp của tôi",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/ket-qua-thanh-toan"
+  },
+  {
+    "width": 360,
+    "scrollWidth": 345,
+    "h1": 1,
+    "title": "Booking GS-1024",
+    "loading": false,
+    "alerts": ["Không tìm thấy nội dung này.\n\nThử lại"],
+    "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nKhông tìm thấy nội dung này.\n\nThử lại",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/lich-chup/GS-1024"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 753,
+    "h1": 1,
+    "title": "Lịch chụp của tôi",
+    "loading": false,
+    "alerts": [],
+    "text": "n độ nhận ảnh\ntháng 10 năm 2026\nT2\n12\nT3\n13\nT4\n14\nT5\n15\nT6\n16\nT7\n17\nCN\n18\n\nThứ Bảy, 17 tháng 10, 2026\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nPhòng B, Tuấn\n\nGS-1020\n\nĐã đặt lịch\nChân dung CV\n\nChân dung CV\n\nCó trang điểm, 10 ảnh chỉnh.\n\nGiá đã chốt\n690.000đ\nCọc 30%\n207.000đ\nĐã thanh toán\nCòn lại 70%\n483.000đ\nTrả sau khi chọn ảnh\nXem chi tiết booking\nChọn ảnh\nXem tiến độ nhận ảnh",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/lich-chup"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 753,
+    "h1": 1,
+    "title": "Thông báo",
+    "loading": false,
+    "alerts": [],
+    "text": "ưa gửi\n\nTrang điểm 13:00 ngày 24/10/2026\n\nThời điểm gửi: 13:00 ngày 23/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1024 →\nCách studio nhắc lịch\n\nNhắc được tạo khi booking đã được xác nhận. Thời gian gửi tính từ mốc sớm nhất thực tế của buổi chụp.\n\nMỗi nhắc ghi thời điểm gửi, kênh và trạng thái e-mail từ studio. Thay đổi cài đặt không sửa thời điểm của nhắc đã tạo.\n\nBạn vẫn xem được nhắc trong tài khoản khi e-mail có trạng thái Gửi lỗi.",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/thong-bao"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 753,
+    "h1": 1,
+    "title": "Kết quả thanh toán",
+    "loading": false,
+    "alerts": [],
+    "text": "0 ngày 23/10/2026\nNhắc lịch sau thanh toán\nNhắc lịch GS-1024\nChưa gửi\n\nTrang điểm 13:00 ngày 24/10/2026\n\nThời điểm gửi: 13:00 ngày 23/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1024 →\nThanh toán thành công\n\nKhoản thanh toán: Đã thanh toán. Booking GS-1024: Đã đặt lịch.\n\nPhần còn lại đã thanh toán. Booking chỉ hoàn thành khi bạn nhận ảnh theo kết quả từ studio.\n\nXem chi tiết booking\nXem thông báo nhắc lịch\nChọn ảnh\nXem tiến độ nhận ảnh",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/ket-qua-thanh-toan/pay-2"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 753,
+    "h1": 1,
+    "title": "Xác nhận thanh toán",
+    "loading": false,
+    "alerts": ["Dữ liệu chưa hợp lệ.\n\nThử lại"],
+    "text": "← Lịch chụp của tôi\nXác nhận thanh toán\n\nStudio đang kiểm tra kết quả với cổng thanh toán.\n\nDữ liệu chưa hợp lệ.\n\nThử lại",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/ket-qua-thanh-toan?vnp_TxnRef=forged"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 753,
+    "h1": 1,
+    "title": "Xác nhận thanh toán",
+    "loading": false,
+    "alerts": [],
+    "text": "← Lịch chụp của tôi\nXác nhận thanh toán\n\nStudio đang kiểm tra kết quả với cổng thanh toán.\n\nKhông tìm thấy kết quả thanh toán này hoặc đường dẫn chưa đầy đủ.\n\nVề lịch chụp của tôi",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/ket-qua-thanh-toan"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 753,
+    "h1": 1,
+    "title": "Booking GS-1024",
+    "loading": false,
+    "alerts": ["Không tìm thấy nội dung này.\n\nThử lại"],
+    "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nKhông tìm thấy nội dung này.\n\nThử lại",
+    "landmarks": ["banner", "main", "contentinfo"],
+    "path": "/lich-chup/GS-1024"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1265,
+    "h1": 1,
+    "title": "Lịch chụp của tôi",
+    "loading": false,
+    "alerts": [],
+    "text": "n độ nhận ảnh\ntháng 10 năm 2026\nT2\n12\nT3\n13\nT4\n14\nT5\n15\nT6\n16\nT7\n17\nCN\n18\n\nThứ Bảy, 17 tháng 10, 2026\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nPhòng B, Tuấn\n\nGS-1020\n\nĐã đặt lịch\nChân dung CV\n\nChân dung CV\n\nCó trang điểm, 10 ảnh chỉnh.\n\nGiá đã chốt\n690.000đ\nCọc 30%\n207.000đ\nĐã thanh toán\nCòn lại 70%\n483.000đ\nTrả sau khi chọn ảnh\nXem chi tiết booking\nChọn ảnh\nXem tiến độ nhận ảnh",
+    "landmarks": ["banner", "main", "contentinfo", "navigation"],
+    "path": "/lich-chup"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1265,
+    "h1": 1,
+    "title": "Thông báo",
+    "loading": false,
+    "alerts": [],
+    "text": "ưa gửi\n\nTrang điểm 13:00 ngày 24/10/2026\n\nThời điểm gửi: 13:00 ngày 23/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1024 →\nCách studio nhắc lịch\n\nNhắc được tạo khi booking đã được xác nhận. Thời gian gửi tính từ mốc sớm nhất thực tế của buổi chụp.\n\nMỗi nhắc ghi thời điểm gửi, kênh và trạng thái e-mail từ studio. Thay đổi cài đặt không sửa thời điểm của nhắc đã tạo.\n\nBạn vẫn xem được nhắc trong tài khoản khi e-mail có trạng thái Gửi lỗi.",
+    "landmarks": ["banner", "main", "contentinfo", "navigation"],
+    "path": "/thong-bao"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1265,
+    "h1": 1,
+    "title": "Kết quả thanh toán",
+    "loading": false,
+    "alerts": [],
+    "text": "0 ngày 23/10/2026\nNhắc lịch sau thanh toán\nNhắc lịch GS-1024\nChưa gửi\n\nTrang điểm 13:00 ngày 24/10/2026\n\nThời điểm gửi: 13:00 ngày 23/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1024 →\nThanh toán thành công\n\nKhoản thanh toán: Đã thanh toán. Booking GS-1024: Đã đặt lịch.\n\nPhần còn lại đã thanh toán. Booking chỉ hoàn thành khi bạn nhận ảnh theo kết quả từ studio.\n\nXem chi tiết booking\nXem thông báo nhắc lịch\nChọn ảnh\nXem tiến độ nhận ảnh",
+    "landmarks": ["banner", "main", "contentinfo", "navigation"],
+    "path": "/ket-qua-thanh-toan/pay-2"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "h1": 1,
+    "title": "Xác nhận thanh toán",
+    "loading": false,
+    "alerts": ["Dữ liệu chưa hợp lệ.\n\nThử lại"],
+    "text": "← Lịch chụp của tôi\nXác nhận thanh toán\n\nStudio đang kiểm tra kết quả với cổng thanh toán.\n\nDữ liệu chưa hợp lệ.\n\nThử lại",
+    "landmarks": ["banner", "main", "contentinfo", "navigation"],
+    "path": "/ket-qua-thanh-toan?vnp_TxnRef=forged"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "h1": 1,
+    "title": "Xác nhận thanh toán",
+    "loading": false,
+    "alerts": [],
+    "text": "← Lịch chụp của tôi\nXác nhận thanh toán\n\nStudio đang kiểm tra kết quả với cổng thanh toán.\n\nKhông tìm thấy kết quả thanh toán này hoặc đường dẫn chưa đầy đủ.\n\nVề lịch chụp của tôi",
+    "landmarks": ["banner", "main", "contentinfo", "navigation"],
+    "path": "/ket-qua-thanh-toan"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "h1": 1,
+    "title": "Booking GS-1024",
+    "loading": false,
+    "alerts": ["Không tìm thấy nội dung này.\n\nThử lại"],
+    "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nKhông tìm thấy nội dung này.\n\nThử lại",
+    "landmarks": ["banner", "main", "contentinfo", "navigation"],
+    "path": "/lich-chup/GS-1024"
+  }
+]

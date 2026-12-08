@@ -3,6 +3,9 @@
 import { parseAppNow } from './clock.js';
 
 const DEFAULT_PORT = 3001;
+// These are public URL defaults, never credentials.
+const DEFAULT_GATEWAY_URL = 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html';
+const DEFAULT_GATEWAY_RETURN = 'http://localhost:4173/ket-qua-thanh-toan';
 const REQUIRED = ['DATABASE_URL', 'JWT_SECRET'];
 
 function readPort(value, name, fallback) {
@@ -12,6 +15,14 @@ function readPort(value, name, fallback) {
     throw new Error(`${name} must be a port number from 1 to 65535, got "${value}"`);
   }
   return port;
+}
+
+function readSeconds(value, name, fallback, min = 1, max = 2147483647) {
+  if (value === undefined || value === '') return fallback;
+  const seconds = Number(value);
+  if (!Number.isInteger(seconds) || seconds < min || seconds > max)
+    throw new Error(`${name} must be an integer between ${min} and ${max} seconds`);
+  return seconds;
 }
 
 /**
@@ -40,6 +51,25 @@ export function loadConfig(env = process.env) {
     uploadDir: env.UPLOAD_DIR || null,
     appNow: env.APP_NOW || null,
     mailFrom: env.MAIL_FROM || null,
+    gateway: {
+      paymentTtlSeconds: readSeconds(env.VNP_PAYMENT_TTL_SECONDS, 'VNP_PAYMENT_TTL_SECONDS', 900),
+      tmnCode: env.VNP_TMN_CODE || null,
+      hashSecret: env.VNP_HASH_SECRET || null,
+      url: env.VNP_URL || DEFAULT_GATEWAY_URL,
+      returnUrl: env.VNP_RETURN_URL || DEFAULT_GATEWAY_RETURN,
+    },
+    zalopay: {
+      paymentTtlSeconds: readSeconds(
+        env.ZALOPAY_PAYMENT_TTL_SECONDS,
+        'ZALOPAY_PAYMENT_TTL_SECONDS',
+        900,
+        300,
+        2592000,
+      ),
+      appId: env.ZALOPAY_APP_ID || null,
+      key1: env.ZALOPAY_KEY_ONE || null,
+      returnUrl: env.ZALOPAY_RETURN_URL || DEFAULT_GATEWAY_RETURN,
+    },
     smtp: {
       host: env.SMTP_HOST || null,
       port: readPort(env.SMTP_PORT, 'SMTP_PORT', null),

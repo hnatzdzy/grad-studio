@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-05T17:04:30.562Z",
+  "provider": "vnpay",
+  "payment": {
+    "id": "pay-2",
+    "bookingCode": "GS-1024",
+    "type": "remaining",
+    "amount": 1260000,
+    "status": "Đã thanh toán",
+    "createdAt": "2026-10-23T14:00:00+07:00",
+    "expiresAt": "2026-10-23T14:15:00+07:00",
+    "settledAt": "2026-10-23T14:00:00+07:00"
+  },
+  "booking": {
+    "code": "GS-1024",
+    "status": "Đã đặt lịch"
+  },
+  "setup": "Shoot and saved selection prepared with the existing test helper; gallery endpoints were not exercised.",
+  "pendingReadCountAfterFix": 1
+}
