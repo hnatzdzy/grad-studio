@@ -1,0 +1,25 @@
+[
+  {
+    "mode": "slow",
+    "statusText": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nĐang tải lịch chụp…",
+    "loading": true,
+    "error": false
+  },
+  {
+    "mode": "error",
+    "statusText": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+    "loading": false,
+    "error": true
+  },
+  {
+    "mode": "retry-normal",
+    "recovered": true,
+    "error": false
+  },
+  {
+    "mode": "empty",
+    "statusText": "Lịch chụp của tôi\n\nXem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch.\n\nTất cả (0)\nChờ cọc 30% (0)\nĐã đặt lịch (0)\nHoàn thành (0)\nĐã hủy (0)\n\nBạn chưa có lịch chụp nào. Chat với studio để chọn gói và chốt lịch.\n\nNhắn studio",
+    "loading": false,
+    "error": false
+  }
+]

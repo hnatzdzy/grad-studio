@@ -42,14 +42,14 @@ jobs:
         run: npm run lint
 
       # The tool from the PA#3 assignment, kept unchanged in docs/requires/. It sends every
-      # example in docs/api/ to a freshly started mock and fails when an answer differs.
+      # PA#3 example to a freshly started mock; only the payment contract uses its mock overlay.
       - name: Contract check
         run: |
           PORT=3001 node mock/server.mjs &
           mock_pid=$!
           curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3001/api/auth/me
           status=0
-          node docs/requires/contract-check.mjs --base http://localhost:3001 || status=$?
+          node checks/run-mock-contract.mjs --base http://localhost:3001 || status=$?
           kill "$mock_pid"
           exit "$status"
 

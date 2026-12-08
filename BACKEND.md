@@ -1,5 +1,15 @@
 # BACKEND.md — PA#4
 
+## Integrated F7 and F11 preview (8 December 2026)
+
+`vy/f7-real-payments` now includes main through the merged F11 PR #75. The shared route registry retains authentication, availability, Superadmin accounts/settings, customer bookings, payments and account reminders. The shared header/page gutter changes are included in the same branch. No migration or reseed was needed to restart the existing F7 preview on port 4176; F11 is available there too. The configured APP_NOW remains the rubric's October story time.
+
+Combined verification: format/lint, client build, root tests 224/224 and server tests 204/204 passed; the server suite took about 188 seconds on the local machine while other checks also ran. The unchanged course checker through the approved PA#3 payment overlay answered 162/162 mock examples. Fresh-seed strict Express checks passed admin.md 14/14, payments.md 7/7 and reminders.md 3/3. bookings-customer.md remains 8/9: its retained `GET /api/bookings/GS-1020?mode=error` example expects 500 but Express returns a normal 200. Vy previously chose to keep and report this discrepancy; it is not counted as passing.
+
+Three integrated Chromium groups at 360/768/1280 exercised the F7 headings and both configured payment options, cancelled the choice without creating a payment, and checked F11 account lock confirmation/cancellation and settings. The payment-option and Admin-status mutations were blocked by the temporary smoke harness so it could prove that these cancellation paths sent no request. The existing demo data was preserved.
+
+Human completion of a sandbox QR payment remains unverified. These integration checks did not perform a new gateway charge. The Express catalogue, gallery and other teammates' endpoints are still separate work; their actual errors are not replaced with mock success. The requested PR includes the full F7 implementation and shared frame changes; Hằng is to review and merge only after approval and green CI. The assistant does not merge or enable auto-merge.
+
 ## F11 Express implementation (7 December 2026)
 
 Branch `vy/f11-superadmin-api` implements five `docs/api/admin.md` endpoints: GET/POST `/api/admin/accounts`, PATCH `/api/admin/accounts/status` and GET/PUT `/api/admin/settings`. Each route authenticates JWT and requires Superadmin before validating endpoint inputs. Guards are scoped to F11 paths so future Admin booking routes are not intercepted.
@@ -10,7 +20,7 @@ Settings writes are a single atomic parameterized UPDATE of the existing setting
 
 Bulk status updates accept 1–100 distinct Admin IDs and are atomic: an unknown or non-Admin target rejects the entire request. Repeating the same status is safe. Existing authentication middleware checks database status on every request, so locking an Admin also denies their previously issued tokens. React offers visible-list checkboxes, bulk lock/unlock controls above the list, right-aligned filters and per-row actions on hover or keyboard focus; mobile actions stay visible. Success reloads API data; failure retains selection and displays the API error. Changing the search or filter clears selection. The mock serves the same endpoint.
 
-Verification: full server tests 149/149, strict F11 contract 14/14, mock contract 160/160 and root tests 224/224 passed, as did format/lint and client build. With Vy's approval, the new GET-with-body test uses node:http to send its actual request and retains the expected 400; the shared helper is unchanged. Six initial Chromium groups exercised account creation/settings at 360/768/1280. Six further groups verified bulk and row actions at those widths, real pointer hover and keyboard focus, failed PATCH selection retention, browser-injected loading/error/empty responses with retry, basic accessibility-tree landmarks/heading, and no horizontal overflow. This is not a complete accessibility or W3C audit. The isolated F11 demo at localhost:4177 has separate data from F7. Human testing remains pending; no PR has been opened.
+Verification before integration: full server tests 149/149, strict F11 contract 14/14, mock contract 160/160 and root tests 224/224 passed, as did format/lint and client build. With Vy's approval, the new GET-with-body test uses node:http to send its actual request and retains the expected 400; the shared helper is unchanged. Six initial Chromium groups exercised account creation/settings at 360/768/1280. Six further groups verified bulk and row actions at those widths, real pointer hover and keyboard focus, failed PATCH selection retention, browser-injected loading/error/empty responses with retry, basic accessibility-tree landmarks/heading, and no horizontal overflow. This is not a complete accessibility or W3C audit. The isolated F11 demo at localhost:4177 has separate data from F7. F11 was merged in PR #75; combined F7/F11 verification is recorded above.
 
 > To be completed in sprint 3 (by 15/12), after the PA#4 assignment gives the exact sections.
 
@@ -275,9 +285,78 @@ Content-Type: application/json
 
 The answer has no `Access-Control-Allow-Origin` header, so a page on `attacker.example` cannot read it.
 
-## Tests
+## F7 — Customer bookings, payments and account reminders
 
-## Payments and reminders
+Status on 2026-12-06: implementation and live sandbox checks exist, but this branch is **not ready for a PR**. The retained mock-mode booking example and the PA#3 cross-file mock contract sequence remain unmet. Full gallery integration is also pending. Evidence and limitations: [checks/f7-real-payments/README.md](checks/f7-real-payments/README.md).
+
+| Rule | Enforced in | HTTP failure-case test |
+| --- | --- | --- |
+| R3 — Server decides money | `server/src/services/payments.js` uses the agreed booking price with `depositFor`/`remainingFor`; request amounts/prices are refused | `server/test/R3-money.test.js` |
+| R4 — Deposit reserves only after re-check | `services/payments.js`, `repositories/payments.js`: one transaction locks booking/payment and resource rows, records received money even on a clash, and calls `checkClash`, `assignStaff`, `scheduleReminders` | `server/test/R4-deposit.test.js` |
+| R8 — Verified real gateway | `services/gateway.js` verifies sorted encoded HMAC-SHA512 fields, merchant/reference/amount; `services/payments.js` applies once. Unsigned PA#3 outcomes are not accepted by Express | `server/test/R8-gateway.test.js` |
+| S4 — F7 ownership only | Role middleware and booking-owner checks before returning or changing data; lists filter by caller | `server/test/f7-api.test.js`; whole-server S4 remains a later task |
+
+**Gateway.** VNPay sandbox 2.1.0. Official [integration reference](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html) and [published sandbox test card](https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/): NCB, `9704198526191432198`, `NGUYEN VAN A`, issue `07/15`, OTP `123456`. These are public test data, not real card details. `VNP_TMN_CODE`/`VNP_HASH_SECRET` are private merchant credentials; configure them in `.env` and the hand-in `marking.env`, never git/chat. `VNP_URL` defaults to the sandbox payment URL; `VNP_RETURN_URL` defaults to `http://localhost:4173/ket-qua-thanh-toan`. `config.js` reads all four variables. There is no fallback credential and no new package.
+
+**Flow.** Start the server and the client preview with the normal `/api` proxy. Sign in as Linh, create a payment, follow `redirectUrl`, select NCB and use the public test card. The browser return page forwards the untouched VNPay query to `POST /api/payments/vnpay/confirm`, then reads the identified payment again. Replay errors contain the owned payment ID, so a network retry can recover by reading, without applying another payment.
+
+**VNPay limitation: no IPN.** This implementation has no server-to-server VNPay IPN endpoint or independent VNPay status-query job. Confirmation depends on the signed return query reaching the customer's authenticated browser and then the confirmation endpoint. If the customer closes the tab after the gateway collects money, loses the return query, or never completes authenticated confirmation, the application may not learn that the gateway collected the money. A later expiry check can mark the attempt `Thất bại` without crediting the booking. That application status does not prove that no money was collected. If a valid result is eventually verified after the deadline, PO 35's late-receipt reconciliation applies; it does not credit the booking automatically. The sandbox browser-return path is supported, but successful human QR payment remains unverified.
+
+**Payment review follow-ups (8 December).** Hằng's [PR #76 review](https://github.com/NhatVy177/grad-studio/pull/76#issuecomment-7510286781) also identified mixed expiry clocks (`expires_at` versus app time, `gateway_expires_at` versus the database's CURRENT_TIMESTAMP) and per-read legacy recovery in `restoreGatewayDeadlines`. These are follow-ups, not runtime changes in this documentation commit. Reconcile business-clock and real gateway-clock semantics under APP_NOW before changing expiry logic, and evaluate a one-time migration/backfill for existing VNPay links instead of repeating recovery on reads. Keep late-receipt and actual gateway-deadline regressions when addressing them. The retained booking `mode=error` example remains explicitly 8/9, accepted as an open item for this merge under Vy's prior decision; no example or gate is removed.
+
+**ZaloPay sandbox.** Apply the migrations, set the merchant App ID as `ZALOPAY_APP_ID` and the merchant Key1 as `ZALOPAY_KEY_ONE` in `server/.env` or the private marking attachment, and set `ZALOPAY_RETURN_URL` to `/ket-qua-thanh-toan` on the client preview origin. The customer chooses ZaloPay or VNPay before creating an attempt. ZaloPay opens the sandbox wallet QR checkout. On return, or when the customer presses **Kiểm tra thanh toán** on an existing attempt, Express queries the sandbox over HTTPS and checks the confirmed amount before applying it. A reachable webhook is unnecessary for those two paths. A merchant sandbox account and the sandbox app are required to demonstrate a QR payment. [Create order](https://docs.zalopay.vn/docs/specs/order-create/) and [integration guide](https://docs.zalopay.vn/docs/developer-tools/integration-guide/).
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "redirectUrl": "…" }
+```
+
+Open the returned signed URL in the browser. After the real sandbox return, `GET /api/payments/pay-1` shows `Đã thanh toán`, and the booking is `Đã đặt lịch` only when the fresh resource check is free. The deposited money is retained if that check clashes. The earliest GS-1024 reminder is 13:00 on 23/10/2026; it is listed in the account. Yến owns sending the email.
+
+```http
+POST /api/payments/vnpay/confirm HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "parameters": "vnp_TxnRef=forged&vnp_Amount=1&vnp_ResponseCode=00" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
+```
+
+For an eligible remaining payment the same flow uses `type: remaining`, amount 1.260.000đ, and does not complete the booking: Nhận ảnh remains F9. The actual sandbox check here prepared the completed shoot and saved selection with the existing test helper; it did not exercise Hằng's gallery/staff endpoints. The normal operator flow through those endpoints still needs checking once implemented.
+
+**Clocks and expiry (updated 07/12).** APP_NOW controls the booking story dates. New real payment createdAt/expiresAt use the actual provider order clock: the persisted expiry is exactly the expiry sent to that provider. `VNP_PAYMENT_TTL_SECONDS` and `ZALOPAY_PAYMENT_TTL_SECONDS` are independent (both default to 900); ZaloPay accepts 300–2592000 seconds. The repository adds no shared 15-minute limit. For example, configure VNPay at 1200 and ZaloPay at 1800 to use separate 20- and 30-minute windows. Reopening an attempt never extends its original deadline. Existing linked pending attempts recover their actual gateway deadline; terminal outcomes and seed attempts without a real gateway link are preserved. Do not use the frozen October story clock as the actual payment gateway timestamp.
+
+**PO 35 reconciliation.** Both providers verify the signature/query and exact amount before recording anything. A verified success received at/past the deadline leaves the attempt failed and stores `payments.gateway_response.lateReceipt`: provider, integer đồng amount, transactionId, receivedAt and label `nhận sau hạn`. It does not credit the booking, assign staff, create reminders or lock photos, even if a newer attempt already paid. Repeated confirmations do not overwrite the saved receipt. F10's owner can expose this internal receipt to Admin for reconciliation; the studio refunds outside the application. This change does not add an Admin endpoint or alter that member's files.
+
+**PO 34 F7 eligibility.** Customer booking reads calculate `progress.canPayRemaining` from the paid deposit, completed shoot, nonempty saved selection, booking status and lack of a paid remaining payment. The payment endpoint repeats the checks inside its transaction. The F7 client respects false even if an older gallery response still says true, and can use the current F7 decision independently when the gallery endpoint is unavailable. Staff rollback/editing guards and gallery selection locking remain with Hằng.
+
+Provider references: [VNPay expiry parameter](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html), [ZaloPay order lifetime](https://docs.zalopay.vn/docs/specs/order-create/). Defaults are our explicit configuration; they are not a claim that every transaction on either provider must last 15 minutes. Real QR scanning/settlement remains unverified while the team waits for sandbox support.
+
+**Concurrency.** Payment confirmation locks booking then payment, then resource keys in stable order before its fresh check. Other reservation writers need the same resource-lock discipline inside their transaction; concurrent rescheduling is not claimed tested before Yến's endpoints exist. A paid remaining payment is the gallery contract's lock on the saved selection.
+
+**Earlier F7 checks (05/12).** In `server/`, `npm test` runs all tests offline with a separate database; the earlier full run was 166/166, 78.1 s on Windows Node 24.12.0 and PostgreSQL 17.12. Root mock/log tests were 224/224. Native Windows Node 24 sometimes aborted after the payment contract checker printed 5/5; unchanged checker in a Linux Node 22 container exited 0 with payments 5/5 and reminders 3/3. Customer booking examples were 8/9 because Vy chose to retain the `mode=error` example. Whole mock examples were 129/151 after that contract transition.
+
+**Provider policy verification (07/12).** Full Express suite: 193/193, 134.4 s on the isolated test database; root mock/log tests: 224/224. The new provider-policy file passes 11/11, including independent 1200/1800-second lifetimes, continued payment after minute 15, exact stored gateway deadlines, foreign-owner and forged-result refusals, late deposits after a newer attempt paid, late remaining payments and cancelled bookings without booking/photo side effects, replay idempotency and live F7 eligibility after shoot rollback. Strict Express payment contract: 7/7; customer booking contract: 8/9 with only the deliberately retained mode=error example unmet. Approved PA#3 mock overlay: 160/160 on Docker Node 22. Six Chromium groups at 360/768/1280 verify F7 false overrides stale gallery true, while F7 true can open the correct 1.260.000đ remaining-payment picker when gallery is unavailable; no payment was submitted by those browser checks. Check and client build passed. These are automated/controlled checks, not evidence of successful human sandbox QR scanning.
+
+**Final receipt-time verification (07/12).** An additional regression delays database processing past the deadline after a valid return was already verified. Receipt clocks are captured immediately after verification, before reference lookup/transaction waits; the later processing clock cannot reclassify the result as late. This test failed before the fix (409 instead of 200). The final full Express suite passed 194/194 in 131.9 seconds; the existing tests and seed were not edited.
+
+### Reminders
 
 Run the following command in server/ after a deposit or reschedule has created reminders, and whenever due reminders should be delivered.
 

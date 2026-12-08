@@ -566,12 +566,64 @@ function ownPayment(user, id) {
 
 routes.push({
   method: 'GET',
+  path: '/api/payments/providers',
+  roles: ['customer'],
+  handler({ url, body }) {
+    const fields = Object.fromEntries(
+      [...url.searchParams.keys()]
+        .filter((key) => key !== 'mode')
+        .map((key) => [key, UNKNOWN_FIELD]),
+    );
+    if (body !== undefined) fields.body = 'Không gửi nội dung cho thao tác này.';
+    if (Object.keys(fields).length > 0) return validationFailed(fields);
+    return { status: 200, body: { providers: [{ id: 'mock', available: true }] } };
+  },
+});
+
+routes.push({
+  method: 'GET',
   path: '/api/payments/:id',
   roles: ['customer'],
   handler({ user, params }) {
     const { error, payment, booking } = ownPayment(user, params.id);
     if (error) return error;
-    return { status: 200, body: { payment, booking: bookingBrief(booking) } };
+    return {
+      status: 200,
+      body: {
+        payment,
+        booking: bookingBrief(booking),
+        provider: 'mock',
+        redirectUrl: payment.status === 'Chờ thanh toán' ? `/thanh-toan-thu/${payment.id}` : null,
+      },
+    };
+  },
+});
+
+// The mock has no merchant signing secret. It refuses forged VNPay confirmations;
+// its historical outcome route below remains the PA#3-only simulation.
+routes.push({
+  method: 'POST',
+  path: '/api/payments/vnpay/confirm',
+  roles: ['customer'],
+  handler({ body }) {
+    const fields = { parameters: 'Không xác minh được kết quả thanh toán.' };
+    for (const key of Object.keys(isObject(body) ? body : {})) {
+      if (key !== 'parameters') fields[key] = UNKNOWN_FIELD;
+    }
+    return validationFailed(fields);
+  },
+});
+
+routes.push({
+  method: 'POST',
+  path: '/api/payments/zalopay/confirm',
+  roles: ['customer'],
+  handler({ body }) {
+    const fields = { reference: 'Mã giao dịch ZaloPay không hợp lệ.' };
+    for (const key of Object.keys(isObject(body) ? body : {})) {
+      if (key !== 'reference') fields[key] = UNKNOWN_FIELD;
+    }
+    return validationFailed(fields);
   },
 });
 

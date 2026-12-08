@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-05T17:05:55.305Z",
+  "payment": {
+    "id": "pay-1",
+    "bookingCode": "GS-1024",
+    "type": "deposit",
+    "amount": 540000,
+    "status": "Đã thanh toán",
+    "createdAt": "2026-10-23T14:00:00+07:00",
+    "expiresAt": "2026-10-23T14:15:00+07:00",
+    "settledAt": "2026-10-23T14:00:00+07:00"
+  },
+  "verifiedSandboxResponse": {
+    "responseCode": "00",
+    "transactionStatus": "00",
+    "payDate": "20261206000003"
+  },
+  "replayStatus": 409,
+  "before": {
+    "jobs": 3,
+    "reminders": 1
+  },
+  "after": {
+    "jobs": 3,
+    "reminders": 1
+  },
+  "note": "Actual NCB sandbox test-card deposit. Merchant credentials and signed return fields omitted. Shoot/selection were later prepared with a test helper for the remaining-payment check."
+}
