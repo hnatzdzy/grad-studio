@@ -10,10 +10,23 @@ A staff member sees the jobs assigned to them (when, where, what), changes a job
 | `GET /api/staff/jobs/{jobId}` | N2 Chi tiết việc | One job with `previews`, `selection` and `selectedPhotos` as in *The job object*: the booking's previews for a shoot job, the customer's saved choice and its photos for an edit job, `null` where they do not apply |
 | `PATCH /api/staff/jobs/{jobId}` | N2 | Change the job's status |
 | `POST /api/staff/jobs/{jobId}/photos` | N3 Đăng ảnh xem trước | Add one preview photo to the booking of a shoot job |
+| `PATCH /api/staff/jobs/{jobId}/editing` | N2, edit job | Change the editing state of the chosen photos and the due date (*Detailed photo editing*) |
+| `POST /api/staff/jobs/{jobId}/editing/report` | N2, edit job | Report the editing done, with the optional hand-off link (*Detailed photo editing*) |
 
 No paging, filter or calendar endpoint: none is decided, and a staff member's list is short.
 
-Sources: PO 2, 3, 11, 26, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [bookings-admin.md](bookings-admin.md) for jobs, cancellation and the final link; [payments.md](payments.md) for payment statuses and deadlines. Confirmations passed on by Hằng on 27/11/2026 and not yet written in those files are marked *(confirmed by Vy)*: the job ID format, the pending-payment shoot lock and when it ends, and uploads during a pending payment. The `jobId` field is Yến's handover, merged into this branch in `5527f13`. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions.
+Sources: PO 2, 3, 11, 26, 28, 29, 34, 35 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [bookings-admin.md](bookings-admin.md) for jobs, cancellation and the final link; [payments.md](payments.md) for payment statuses and deadlines. Confirmations passed on by Hằng on 27/11/2026 and not yet written in those files are marked *(confirmed by Vy)*: the job ID format, the pending-payment shoot lock and when it ends, and uploads during a pending payment. The `jobId` field is Yến's handover, merged into this branch in `5527f13`. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions.
+
+## Remaining payments: live, expired and paid (PO 34, 35)
+
+Every lock of this file that depends on the remaining 70% reads the booking's remaining payments ([payments.md](payments.md)) with these three definitions. [gallery.md](gallery.md) uses the same ones.
+
+- **Now** is the server's clock: `APP_NOW` when it is set, otherwise the real time ([AGENTS.md](../../AGENTS.md) §6). No other clock, and never the client's, decides a lock.
+- **Live.** A remaining payment is live while its status is `Chờ thanh toán` and now is before its `expiresAt`. At `expiresAt` and after, a payment that is still `Chờ thanh toán` counts as `Thất bại` (PO 20, [payments.md](payments.md)): it no longer locks anything, without any write.
+- **Paid.** The remaining counts as paid when one remaining payment of the booking is `Đã thanh toán` **and** the server received its verified result before that payment's `expiresAt` (PO 35). The moment it is recorded is the moment the locks of PO 34 start.
+- **Received after the deadline (PO 35).** A verified success that reaches the server at or after the payment's `expiresAt` does not count as paid for any rule here or in [gallery.md](gallery.md). It does not lock the shoot or make-up job, does not let the edit job start, does not stop uploads and does not lock the photo choice. The money and the `nhận sau hạn` label are kept for the Admin's reconciliation by [payments.md](payments.md) (Vy) and refunded outside GradStudio. How that payment is stored is not decided by this file.
+
+In the tables below, "the remaining is paid" and "`Đã thanh toán`" for the remaining always mean **paid** as defined here.
 
 ## Optional makeup (PO 32)
 
@@ -43,7 +56,7 @@ Fields marked *existing* are already in the mock's job records (`mock/bookings-a
 | `extras` | list of strings | new | The booking's extras, for example `["Trang điểm"]` |
 | `readOnly` | boolean | existing | `true` when the job is locked as a whole (rules 5, 6 and 8 of *Changing the status*): no request may set its status, not even to the current one |
 | `notice` | string or `null` | existing | Why the job, or some change of it, is refused now, in Vietnamese: the sentence of the matching `409` below. `null` when every other status is allowed |
-| `allowedStatuses` | list of strings | new | The other statuses this job may be set to now. Always `[]` when `readOnly`; it can also be `[]` when the job is not locked as a whole but rule 7 or 9 refuses every change (for example a shoot job `Hoàn thành` while a remaining payment is pending within its deadline: `readOnly` `false`, `notice` the rule 7 sentence, `allowedStatuses` `[]`) |
+| `allowedStatuses` | list of strings | new | The other statuses this job may be set to now. Always `[]` when `readOnly`; it can also be `[]` when the job is not locked as a whole but rule 7 or 9 refuses every change (for example a shoot or make-up job `Hoàn thành` while a remaining payment is live: `readOnly` `false`, `notice` the rule 7 sentence, `allowedStatuses` `[]`) |
 
 `readOnly`, `notice` and `allowedStatuses` are worked out from the rules of *Changing the status* each time the job is read; they are not stored decisions.
 
@@ -63,7 +76,7 @@ The edit job needs to know which photos to edit (PO 29: editing starts once the 
 | --- | --- | --- | --- |
 | Not saved | `photoIds: []`, `savedAt: null`, `locked: false` | `[]` | `Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.` |
 | Saved, still changeable (remaining not paid) | the saved IDs, `savedAt`, `locked: false` | those photos | the same sentence |
-| Locked (a remaining payment `Đã thanh toán`, PO 28) | the locked IDs, `savedAt`, `locked: true` | those photos | `null`, until the final link locks the job (rule 8) |
+| Locked (the remaining is paid, PO 28, 34) | the locked IDs, `savedAt`, `locked: true` | those photos | `null`, until the final link locks the job (rule 8) |
 
 The editor sees the saved choice from the moment the edit job exists (the booking is `Đã đặt lịch`), also before it is locked, and, read-only, after the booking is cancelled or completed. Showing a choice that may still change lets the editor prepare; they still cannot start (rule 9) until the choice is saved and the remaining is paid.
 
@@ -113,7 +126,7 @@ Request body (JSON), exactly `{ "status": "…" }` with one of the three statuse
 
 **Naming the current status.** Rules 1 to 6 and 8 apply to every request, also one that names the status the job already has: a missing token, another role, a bad body, an unknown or foreign job, a cancelled booking and a job locked as a whole are refused as usual. Rules 7 and 9 only stop a **change** of status, so they do not apply when the named status is the current one. A request that passes rules 1 to 6 and 8 and names the current status answers `200` with the job unchanged *(Hằng's decision)*. For example, while a remaining payment is pending, `Hoàn thành` on a shoot job that is already `Hoàn thành` answers `200`; the same request on GS-1022's shoot job, locked because the remaining is paid, answers `409`.
 
-A job's status never changes the booking's status (PO 2). A shoot job moved away from `Hoàn thành` while the remaining is unpaid makes the remaining payment unavailable again (PO 11, 26), because [payments.md](payments.md) reads the shoot job when the customer asks to pay.
+A job's status never changes the booking's status (PO 2). A shoot job moved away from `Hoàn thành` while the remaining is unpaid makes the remaining payment unavailable again (PO 11, 26, 34), because [payments.md](payments.md) reads the shoot job when the customer asks to pay.
 
 ### Changing the status: checked in this order
 
@@ -124,26 +137,32 @@ A job's status never changes the booking's status (PO 2). A shoot job moved away
 | 3 | 404 | `NOT_FOUND` | No such job | `Không tìm thấy việc này.` |
 | 4 | 403 | `FORBIDDEN` | The job is someone else's | `Bạn không có quyền thực hiện thao tác này.` |
 | 5 | 409 | `INVALID_STATUS` | The booking is `Đã hủy` (PO 26). The job still shows in the list | `Booking đã hủy, không cập nhật được việc này.` |
-| 6 | 409 | `INVALID_STATUS` | `makeup` or `shoot`, and the remaining (70%) is `Đã thanh toán` (PO 26) | `Khách đã trả đủ 70%, việc này đã khóa.` |
-| 7 | 409 | `INVALID_STATUS` | `shoot` changed away from `Hoàn thành` while at least one remaining payment is `Chờ thanh toán` and its `expiresAt` ([payments.md](payments.md)) has not passed *(confirmed by Vy)*. See *The shoot lock and remaining payments*. The time in the message is the latest such `expiresAt` | `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau <HH:MM> ngày <DD/MM/YYYY>.` |
+| 6 | 409 | `INVALID_STATUS` | `makeup` or `shoot`, and the remaining (70%) is paid (PO 26, 34; *Remaining payments: live, expired and paid*) | `Khách đã trả đủ 70%, việc này đã khóa.` |
+| 7 | 409 | `INVALID_STATUS` | `makeup` or `shoot` changed away from `Hoàn thành` while at least one remaining payment is live (PO 34). See *The shoot and make-up lock and remaining payments*. The time in the message, and `details.expiresAt`, is the latest live `expiresAt`, written in `+07:00`. `details`: `{ "expiresAt": "<ISO 8601 +07:00>" }` | Shoot job: `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau <HH:MM> ngày <DD/MM/YYYY>.` Make-up job: `Khách đang thanh toán 70%. Bạn có thể cập nhật việc trang điểm sau <HH:MM> ngày <DD/MM/YYYY>.` |
 | 8 | 409 | `INVALID_STATUS` | `edit`, and Admin has set the final file link (PO 26) | `Admin đã gắn link ảnh cuối, việc chỉnh ảnh đã khóa.` |
-| 9 | 409 | `INVALID_STATUS` | `edit` changed to `Đang làm` **or** `Hoàn thành` while the customer has no saved photo choice or the remaining is not `Đã thanh toán` (PO 29). Going straight to `Hoàn thành` does not skip this check. Moving `edit` back to `Chưa bắt đầu` is not blocked by it | `Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.` |
+| 9 | 409 | `INVALID_STATUS` | `edit` changed to `Đang làm` **or** `Hoàn thành` while the customer has no saved photo choice or the remaining is not paid (PO 29, 34). A live payment is not paid yet, and neither is a success received after its deadline (PO 35). Going straight to `Hoàn thành` does not skip this check. Moving `edit` back to `Chưa bắt đầu` is not blocked by it | `Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.` |
 
-Rule 7 applies to the shoot job only; the make-up job is not locked by a pending payment *(confirmed by Vy)*. A pending payment does not lock the customer's photo choice either: she may still save a new choice, and the choice locked is the last one saved successfully when a remaining payment succeeds (PO 28, see `gallery.md`).
+Rule 7 applies to the shoot job and the make-up job (PO 34). This replaces Vy's earlier confirmation of 27/11/2026 that only the shoot job was locked by a pending payment. A live payment does not lock the customer's photo choice: she may still save a new choice, and the choice locked is the last one saved successfully before the remaining is paid (PO 28, 34, see `gallery.md`).
 
-### The shoot lock and remaining payments
+The rule 7 answer, for a make-up job whose latest live payment expires at 14:15 on 25/10/2026 (an illustration, not an example sent by the contract-check):
 
-Confirmed by Vy, passed on by Hằng on 27/11/2026. A booking may have several remaining payments, because [payments.md](payments.md) lets the customer start another attempt while one is pending. Moving the shoot job away from `Hoàn thành` is decided from all of them, as in the table below.
+```json
+{ "error": { "code": "INVALID_STATUS", "message": "Khách đang thanh toán 70%. Bạn có thể cập nhật việc trang điểm sau 14:15 ngày 25/10/2026.", "details": { "expiresAt": "2026-10-25T14:15:00+07:00" } } }
+```
+
+### The shoot and make-up lock and remaining payments
+
+First confirmed by Vy for the shoot job (27/11/2026), extended to the make-up job by PO 34. A booking may have several remaining payments, because [payments.md](payments.md) lets the customer start another attempt while one is pending. Moving the shoot job or the make-up job away from `Hoàn thành` is decided from all of them, as in the table below. "Live" and "paid" are defined in *Remaining payments: live, expired and paid*.
 
 The table only decides the locks that come from payments (rules 6 and 7). It applies after rules 1 to 5 of *Changing the status* (token, role, body, job, owner, cancelled booking) have passed, and never overrides them: a job of a booking that is `Đã hủy` stays locked by rule 5, `readOnly` `true` with the rule 5 sentence as `notice` and `allowedStatuses` `[]`, also when its remaining payments have failed or run out of time. The third row never makes such a job `readOnly` `false`.
 
-| Remaining payments of the booking | Moving the shoot job away from `Hoàn thành` | A `Hoàn thành` shoot job shows |
+| Remaining payments of the booking | Moving the shoot or make-up job away from `Hoàn thành` | A `Hoàn thành` shoot or make-up job shows |
 | --- | --- | --- |
-| At least one `Đã thanh toán` | Refused by rule 6, the lock after the remaining is paid. It locks the job as a whole, so naming the current status is refused too | `readOnly` `true`, `notice` `Khách đã trả đủ 70%, việc này đã khóa.`, `allowedStatuses` `[]` |
-| None paid, at least one `Chờ thanh toán` whose `expiresAt` has not passed | Refused by rule 7, whatever the status of the others: a `Thất bại` one does not unlock while another is still live. Naming the current status (`Hoàn thành` to `Hoàn thành`) answers `200` unchanged | `readOnly` `false`, `notice` the rule 7 sentence with the latest such `expiresAt`, `allowedStatuses` `[]` |
-| None paid and none live: no remaining payment, or only `Thất bại` ones | Allowed: the temporary lock is lifted. The remaining can then not be paid until the job is `Hoàn thành` again | `readOnly` `false`, `notice` `null`, `allowedStatuses` `["Chưa bắt đầu", "Đang làm"]` |
+| The remaining is paid | Refused by rule 6, the lock after the remaining is paid. It locks the job as a whole, so naming the current status is refused too | `readOnly` `true`, `notice` `Khách đã trả đủ 70%, việc này đã khóa.`, `allowedStatuses` `[]` |
+| Not paid, at least one live | Refused by rule 7, whatever the status of the others: a `Thất bại` one does not unlock while another is still live. Naming the current status (`Hoàn thành` to `Hoàn thành`) answers `200` unchanged | `readOnly` `false`, `notice` the rule 7 sentence of its job type with the latest live `expiresAt`, `allowedStatuses` `[]` |
+| Not paid and none live: no remaining payment, only `Thất bại` ones, ones that ran out of time, or a success received after its deadline (PO 35) | Allowed: the temporary lock is lifted (PO 34). If the shoot job leaves `Hoàn thành`, the remaining can then not be paid until it is `Hoàn thành` again | `readOnly` `false`, `notice` `null`, `allowedStatuses` `["Chưa bắt đầu", "Đang làm"]` |
 
-A payment still `Chờ thanh toán` at its `expiresAt` counts as `Thất bại` from then on, as [payments.md](payments.md) says; the lock reads that, so with no outcome it ends by itself at the latest live `expiresAt`. `notice` and `allowedStatuses` are worked out on every read, so they change at that moment without any write.
+A payment still `Chờ thanh toán` at its `expiresAt` counts as `Thất bại` from then on, as [payments.md](payments.md) says. The lock compares `expiresAt` with the server's now (`APP_NOW` when set), so with no outcome it ends by itself at the latest live `expiresAt`. `notice` and `allowedStatuses` are worked out on every read, so they change at that moment without any write. A job that is not `Hoàn thành` is not held by rule 7: it can be set to any status, `Hoàn thành` included, while a payment is live.
 
 Success `200`: `{ "job": { … } }`, the job detail after the request, with `previews`, `selection` and `selectedPhotos` as in *The job object*.
 
@@ -172,7 +191,7 @@ Checked in this order:
 | 3 | 403 | `FORBIDDEN` | The job is someone else's | `Bạn không có quyền thực hiện thao tác này.` |
 | 4 | 403 | `FORBIDDEN` | The job is not a `shoot` job *(Hằng's decision: 403 rather than 409, because only the shoot assignee may upload)* | `Chỉ người được giao việc chụp ảnh mới đăng được ảnh xem trước.` |
 | 5 | 409 | `INVALID_STATUS` | The booking is not `Đã đặt lịch` (cancelled or completed) | `Chỉ đăng ảnh xem trước khi booking đang ở trạng thái Đã đặt lịch.` |
-| 6 | 409 | `INVALID_STATUS` | The remaining (70%) is `Đã thanh toán` | `Khách đã trả đủ 70%, không thêm ảnh xem trước được nữa.` |
+| 6 | 409 | `INVALID_STATUS` | The remaining (70%) is paid (*Remaining payments: live, expired and paid*). A live payment or a success received after its deadline does not stop uploads | `Khách đã trả đủ 70%, không thêm ảnh xem trước được nữa.` |
 | 7 | 413 | `FILE_TOO_LARGE` | The `photo` file is larger than 2 097 152 bytes. `details`: `{ "field": "photo", "maxBytes": 2097152 }` | `Ảnh tối đa 2 MB.` |
 | 8 | 400 | `VALIDATION_FAILED` | Not `multipart/form-data`; no `photo` part; a `photo` part without a `filename` parameter; an empty file; more than one file; another field; or the first bytes are neither JPEG nor PNG. `details.fields` as below | `Dữ liệu chưa hợp lệ.` |
 
@@ -185,7 +204,7 @@ Field messages:
 | `photo` | first bytes are neither JPEG nor PNG | `Ảnh phải là JPEG hoặc PNG.` |
 | any other field | not in the contract | `Trường này không được hỗ trợ.` |
 
-The shoot job does not have to be `Hoàn thành` to upload; no source asks for that. A pending remaining payment does not stop uploads *(confirmed by Vy)*: the conditions stay the ones above (the caller's shoot job, booking `Đã đặt lịch`, remaining not `Đã thanh toán`), so `previews.canUpload` stays `true` while a payment is `Chờ thanh toán`. Uploads stop once a remaining payment is `Đã thanh toán` (row 6).
+The shoot job does not have to be `Hoàn thành` to upload; no source asks for that. A pending remaining payment does not stop uploads *(confirmed by Vy)*: the conditions stay the ones above (the caller's shoot job, booking `Đã đặt lịch`, remaining not `Đã thanh toán`), so `previews.canUpload` stays `true` while a payment is `Chờ thanh toán`. Uploads stop once the remaining is paid (row 6).
 
 Success `201`: `{ "photo": { … } }`, the new Preview photo. It is part of the booking's previews at once: the shoot job detail lists it, and the customer's photo choice in `gallery.md` will offer it.
 
@@ -212,6 +231,8 @@ These examples change GS-1024's shoot job (to `Hoàn thành`, back to `Đang là
 **Not in the examples, for HTTP tests that read state or IDs from answers:**
 
 - the shoot job locked by pending remaining payments (rule 7 and *The shoot lock and remaining payments*). It needs a booking whose shoot is done and whose photos are chosen, so that `POST /api/payments` with `remaining` succeeds; the test runs on its own fresh mock and reads each payment `id` and `expiresAt` from the answers. Steps: create remaining payment P1, then P2; moving the shoot job back answers `409` with the later `expiresAt` in the message, and the detail shows `readOnly: false`, `allowedStatuses: []`; naming `Hoàn thành` answers `200` unchanged; send `failure` for P1, the move is still `409` because P2 is live; upload a preview (`201`) and save a new photo choice (`200`) while P2 is pending; send `failure` for P2, the move answers `200` and `canPayRemaining` in `gallery.md` turns `false`; set the job `Hoàn thành` again, create P3 and send `success`: the move and the same-status request both answer `409` (rule 6), an upload answers `409`, and the locked choice is the last one saved before the success. A payment that runs out of time needs 15 minutes or a controlled clock, so it is checked by the same table only where the test controls the time;
+- the same steps for the make-up job (PO 34): while a remaining payment is live, moving `job-<code>-makeup` away from `Hoàn thành` answers `409` with the make-up sentence and `details.expiresAt`; after the payment fails or runs out of time it answers `200`; after the remaining is paid both jobs answer `409` (rule 6);
+- on the server, with the app's clock set after a payment's `expiresAt` (`APP_NOW`, never the machine clock): the lock of rule 7 is gone without any write, and a success received after the deadline (PO 35, once [payments.md](payments.md) records it) neither locks the shoot and make-up jobs nor lets the edit job start nor stops uploads;
 - the edit job started once the photo choice is saved and the remaining paid (rule 9 lifted);
 - what the editor sees once the choice is locked (after a remaining payment succeeds), and that `selectedPhotos` follows a later save until the lock. The other two states are examples below: not saved on GS-1024, saved and changeable on GS-1020;
 - `Hoàn thành` again on a shoot job that is already `Hoàn thành` while a remaining payment is pending answers `200` unchanged (rule 7 does not apply to the current status);
@@ -692,7 +713,7 @@ An edit job detail adds `editing`; other job types answer `editing: null`:
 | `dueDate` | Optional internal date entered by the assigned editor, `YYYY-MM-DD` or `null`. Initially `null`; overdue dates warn without locking work. Historical dates are allowed. |
 | `reportedAt`, `reportedBy` | Server time in ISO 8601 `+07:00` and staff user ID, or `null`. Legacy completed seed jobs have completed photo states, without an invented report time. |
 | `handoff` | Internal delivery candidate: `{ "url": <HTTPS URL>, "at": <server +07:00 time>, "by": <assigned editor ID> }` or `null`. Saved on the same editing record by reporting with `handoffUrl`; never a customer-facing final link. |
-| `canUpdate`, `updateNotice` | Boolean and Vietnamese reason or `null`. Updating requires the owning edit assignee, booked status, a saved selection and paid 70%, with no final link. A cancelled/completed booking or final link locks mutations. |
+| `canUpdate`, `updateNotice` | Boolean and Vietnamese reason or `null`. Updating requires the owning edit assignee, booked status, a saved selection and the remaining paid as defined in *Remaining payments: live, expired and paid* (PO 34, 35), with no final link. A cancelled/completed booking or final link locks mutations. |
 | `canReport`, `reportNotice` | Report is available when updating is allowed, at least one selected photo exists and every selected photo is `Đã xong`; reason or `null`. |
 | `photoLimit`, `shootStart` | Booking's edited-photo snapshot (integer or `null`) and the shoot job's start (ISO string or `null`), read from the shared booking. Neither is an editable deadline or the number of previews staff may upload. |
 
@@ -828,7 +849,9 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 | Source | What |
 | --- | --- |
 | PO 2, 3, 11, 26, 28, 29 | Job statuses, cancelled jobs, the 70% lock, the edit start condition, the final link lock |
-| Vy *(confirmed by Vy)* | The job ID format; the shoot lock while a remaining payment is pending, over all remaining payments, and when it ends; uploads during a pending payment |
+| PO 34 (recorded 07/12/2026) | The shoot **and make-up** jobs held at `Hoàn thành` while a remaining payment is live, with the deadline in the `409`; free again after it fails or runs out of time; both locked once the remaining is paid; the edit job starts only after the remaining is paid; the choice locked is the last one saved before that |
+| PO 35 (recorded 07/12/2026) | A success received after the payment's deadline is not paid for these rules; deadlines are compared with the server's clock |
+| Vy *(confirmed by Vy)* | The job ID format; the lock while a remaining payment is pending, over all remaining payments, and when it ends (for the shoot job; PO 34 adds the make-up job); uploads during a pending payment |
 | Yến *(handed over, `5527f13`)* | The `jobId` field, set by `assignJobs` for seeded and newly confirmed bookings |
 | Hằng *(Hằng's decision, 27/11/2026)* | Preview access by assignment, the same after cancellation or completion, `404` for staff who may not read; the editor sees the saved choice and `selectedPhotos` before the lock, from the one choice record of `gallery.md`; a same-status request answers `200` after every permission, validation and whole-job lock; `403` for an upload to a non-shoot job; server-made `photoId` and `alt`. On 28/11/2026, after the mock implemented it: the upload's `photo` part must have a `filename` parameter, whose value is ignored (an endpoint rule, not an RFC 7578 requirement) |
 
@@ -836,6 +859,7 @@ Still to implement, none of it done by this contract: the four staff handlers an
 
 ## Changes
 
+- 2026-12-08: PO 34 and 35. New section *Remaining payments: live, expired and paid*: deadlines are compared with the server's clock (`APP_NOW` when set); a success received after its deadline is not paid for any lock here. Rule 7 now holds the make-up job as well as the shoot job while a remaining payment is live (replacing the earlier shoot-only confirmation), with a make-up sentence and `details.expiresAt` in the `409`; the lock table is renamed *The shoot and make-up lock and remaining payments*. Rules 6 and 9, upload row 6 and the editing `canUpdate` read "paid" from the new section. The endpoint table now lists the two editing endpoints approved on 02/12/2026. Test plan extended to the make-up lock, a controlled clock and a late result. Endpoints, fields and `http` examples unchanged, so the contract-check against the current mock is not affected. The mock still answers the shoot-only lock and no `details` for rule 7; it is updated in its own commit, and `FRONTEND.md` §5 (shoot rollback only) is left to its owner. No server code yet.
 - 2026-12-02: Synchronize the shared booking's completed and total edit counts after editing changes so Admin sees the same progress. Expose the customer's saved per-photo notes read only to the assigned editor and show them in the selection example (`d419da1`, `e738875`, `920e34b`, `a6b5e28`, `5813d16`).
 - 2026-11-28: Require a valid multipart closing delimiter so malformed uploads cannot be treated as valid file parts. The upload keeps its documented JSON validation response (`a55ee90`, `5e8b006`).
 
