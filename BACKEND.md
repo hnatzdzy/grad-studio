@@ -141,6 +141,8 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 | Rule | Enforced in | Failure-case test |
 | --- | --- | --- |
 | R1 — Clash check by person and room | `checkClash` in `server/src/services/availability.js`: busy blocks and the milestones of bookings in `Đã đặt lịch` only, half-open ranges, items of one request against each other, opening hours, a free time offered. Endpoint `POST /api/availability/check` (`server/src/controllers/availability.js`); booking creation, rescheduling and the deposit re-check call the same function | `server/test/R1-clash.test.js`, and `server/test/availability.test.js` for the function |
+| R2 — A booking only after the customer agreed | `create` in `server/src/services/bookings-admin.js`, endpoint `POST /api/admin/bookings`: in one transaction it locks the conversation row (`lockConversation` in `server/src/repositories/bookings-admin.js`), refuses a conversation that already has a booking (`409 INVALID_STATUS`), and creates only when the conversation is `Đã chốt lịch` and its **current** proposal is `accepted` (`409 NOT_AGREED` for a pending, declined, replaced or absent proposal). It copies package, price, photo limit, extras and milestones from that proposal, never from the body, rechecks them with `checkClash`, computes the amounts with `depositFor`/`remainingFor`, and stores the staff with `createJobsForBooking` | `server/test/R2-agreement.test.js`: `R2 refuses creation when the proposal is pending / declined / absent and creates only from current agreement`, `R2 two concurrent creates yield one booking and one duplicate refusal`, `R2 cancellation preserves the conversation link and prevents another creation`, `R2 an older acceptance cannot authorize a replacement proposal`, `R2 a conversation that already has a booking is refused with the contract message` |
+| R7 — Rescheduling and cancelling | `reschedule` and `cancel` in `server/src/services/bookings-admin.js`, endpoints `PATCH /api/admin/bookings/{code}/schedule` and `POST /api/admin/bookings/{code}/cancel`. Both lock the booking and check its step with `bookingFacts`/`assertTransition`, then `assertNoLivePayment` refuses while a deposit or remaining attempt that can still settle is live, naming its local expiry (PO 20, 21). A move keeps milestones, people, rooms and lengths (`checkSameShape`), refuses a shoot job `Đang làm` or `Hoàn thành`, and rechecks the new times with `checkClash` excluding the booking itself (`assertSchedulable`): out of hours gives `409 INVALID_STATUS`, a clash `409 SLOT_CLASH` with who is busy and when, and nothing changes. A paid waiting booking is confirmed at the new time (`assignStaff`, `scheduleReminders`); a booked one gets its reminder recomputed. A cancel sets `Đã hủy`, which frees people and room because only `Đã đặt lịch` holds a slot, and drops the unsent reminder; jobs, payments and the conversation link stay | `server/test/R7-change-cancel.test.js`: `R7 a clash at the proposed time names Mai and the busy interval and preserves the booking`, `R7 moving into another appointment succeeds while it awaits deposit and clashes once booked`, `R7 cancelling releases both staff and the room and keeps jobs, payment and conversation`, `R7 a paid deposit confirms the new slot once and moves the unsent reminder`, `R7 moving a booked appointment keeps its sent reminder and uses the current lead hours`, `R7 reschedule / cancel locks a live deposit / remaining until its local expiry`, `R7 outside-hours moves identify the interval and hours and allow an in-hours past date`, `R7 a shoot marked Đang làm / Hoàn thành prevents rescheduling`, `R7 a booking marked Đã hủy / Hoàn thành refuses a move and a cancellation`, `R7 reschedule / cancel ignores an abandoned attempt when the deposit is already paid` |
 
 **R1.** Make-up with Mai at 09:00 on 24/10/2026 clashes; the answer names Mai and 08:00–12:00 and offers make-up 13:00, shoot 14:00:
 
@@ -166,6 +168,44 @@ Content-Type: application/json
       { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" },
       { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" } ],
     "note": "…" } }
+```
+
+**R2.** Linh has not answered the proposal of `conv-linh-pending`, so no booking is created and no booking code is used:
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "NOT_AGREED", "message": "Khách chưa đồng ý giờ đề xuất." } }
+```
+
+**R7.** Moving GS-1023 to make-up 08:00 on 24/10/2026 clashes with Mai's busy block; the answer names Mai and the interval, and GS-1023 keeps its time on 23/10:
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-24T08:00:00+07:00", "end": "2026-10-24T09:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T09:00:00+07:00", "end": "2026-10-24T11:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "SLOT_CLASH", "message": "Mai bận 08:00–12:00 ngày 24/10/2026.",
+  "details": { "resource": "staff:mai", "busyFrom": "2026-10-24T08:00:00+07:00", "busyTo": "2026-10-24T12:00:00+07:00" } } }
 ```
 
 Make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free, since GS-1024 is still in `Chờ cọc 30%` on a fresh seed:
