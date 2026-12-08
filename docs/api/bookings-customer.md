@@ -190,7 +190,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "booking": { "code": "GS-1020", "customerId": "u-linh", ? } }
+{ "booking": { "code": "GS-1020", "customerId": "u-linh", ... } }
 ```
 <!-- contract:pa4:end -->
 

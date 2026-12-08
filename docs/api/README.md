@@ -194,6 +194,8 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 
 ## Changes
 
+- 2026-12-08: With Vy's approval, separate PA#3 preserved mock examples from current fresh-seed PA#4 examples. Explicit milestone scopes preserve the mock-only 500 example and add the ordinary Express 200 read; every endpoint and every target-specific example remains checked.
+
 - 2026-12-05: Replace the PA#3 outcome simulation in the Express endpoint table with VNPay signed browser-return confirmation, and document missing-gateway configuration (503). The mock retains its historical simulation for the PA#3 client.
 
 - 2026-12-04: the owner of `notifications-admin.md` moved from Yến to Vy for the PA#4 server, because the bell reads the data of all three members (`docs/team/KE-HOACH.md` §10.1). No endpoint or example changed.
