@@ -57,13 +57,6 @@ export async function propose(ctx, id, body) {
     if (!pkg) throw notFound('Không tìm thấy gói chụp này.');
     if (pkg.pricing === 'fixed' && Object.hasOwn(body, 'headcount'))
       throw validationFailed({ headcount: 'Gói cố định không nhận số người.' });
-    if (
-      pkg.pricing === 'perPerson' &&
-      (!Number.isInteger(body.headcount) ||
-        body.headcount < pkg.headcount_min ||
-        body.headcount > pkg.headcount_max)
-    )
-      throw validationFailed({ headcount: 'Nhập số người nguyên từ 1 đến 100.' });
     if (previous.bookingCode || previous.status === 'Hoàn thành')
       throw invalid('Không thể đề xuất giờ trong hội thoại này.');
     const request = previous.messages.findLast((m) => m.kind === 'bookingRequest')?.request;
