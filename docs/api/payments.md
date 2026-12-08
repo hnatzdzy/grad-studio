@@ -10,7 +10,7 @@ Express uses VNPay sandbox 2.1.0, HMAC-SHA512, amount multiplied by 100, a rando
 
 The PA#3 mock keeps `/thanh-toan-thu/<id>` and its local `POST /api/payments/{id}/result` with `{outcome}`. That simulation is not an Express endpoint or proof of a real payment. The current Express contract follows. Each file runs on a fresh seed, with GS-1024 already in Chờ cọc 30%.
 
-For both real sandbox providers, the server persists the actual gateway deadline as the payment deadline. Existing pending linked attempts normalize their old business-clock deadline to the actual gateway deadline; old VNPay links recover it from the persisted URL. Terminal outcomes are not reset. The original seed attempts with no real gateway link retain their business-clock deadline, as does the separate PA#3 mock. Reading the appointment list or payment applies expiry and never returns an expired checkout as resumable. The appointment UI rechecks pending attempts while open and on tab return, then permits a new payment after expiry.
+For both real sandbox providers, the server persists the actual gateway deadline as the payment deadline. Migration `010-backfill-gateway-deadlines.sql` normalizes existing pending linked attempts once; old VNPay links recover it from the persisted URL. Terminal outcomes and reconciliation data are not reset. Reads and confirmations do not repair stored deadline metadata. A legacy VNPay URL may still supply a read-only fallback deadline. The original seed attempts with no real gateway link retain their business-clock deadline, as does the separate PA#3 mock. Expiry receives the application clock and actual gateway clock explicitly, with no implicit database wall clock; settlement reuses the captured verified receipt time. Reading the appointment list or payment applies expiry and never returns an expired checkout as resumable. The appointment UI rechecks pending attempts while open and on tab return, then permits a new payment after expiry.
 
 PO 35 applies to both providers and both payment types. Compare the time the server receives the verified result against the stored deadline, never the gateway's claimed payment time. A verified success at/past the deadline records `gateway_response.lateReceipt` once, with provider, integer đồng amount, transactionId, receivedAt and label `nhận sau hạn`. The attempt stays Thất bại; no booking, job, reminder or photo-selection state is changed, even when another attempt has already paid or the booking was cancelled. Replays return 409 without changing the receipt. Invalid signatures, wrong amounts, foreign owners and unverified upstream errors record no receipt. Admin reconciliation is implemented by the owner of F10 using this record; studio refunds remain outside the application.
 
@@ -167,6 +167,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-08: Clarify one-time pending deadline backfill and explicit application/receipt clocks following PR80 and PR76 review. API fields, errors and business rules remain unchanged.
 
 - 2026-12-07: Align each real provider's stored deadline with its configured gateway deadline, independent of the booking demo clock. Apply PO 35 verified late receipt reconciliation to both providers, with no booking credit, and document PO 34 live remaining-payment eligibility in the customer booking progress.
 
