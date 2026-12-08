@@ -1,5 +1,21 @@
 # BACKEND.md — PA#4
 
+## Contract targets (8 December 2026)
+
+PA#3 uses the preserved complete set in `docs/api/mock/pa3/`, including the mock payment flow and `mode=error` returning 500. Start one fresh mock, then run `node checks/run-mock-contract.mjs --base http://localhost:3001`. Do not restart the mock between its files. Provenance and checksums are in `docs/api/mock/pa3/manifest.json`; snapshot changes require explicit review.
+
+PA#4 uses the current flat `docs/api/*.md`. Milestone scope comments select the appropriate examples; the original course checker is unchanged. The booking mock-error example is PA#3-only, and a normal historical-booking read is the PA#4 200 case. This is Vy's authorized scope clarification, without an Express behavior change. Older dated 8/9 results below describe the earlier contract.
+
+Install the locked server dependencies with `npm ci --ignore-scripts --prefix server`. Set `DATABASE_URL` to a disposable PostgreSQL database whose name ends in `_test`, set a random `JWT_SECRET`, and use `APP_NOW=2026-10-23T14:00` for the seeded story. The runner refuses a non-test database because it resets and seeds before every file. With sandbox configuration already in the environment, run:
+
+```sh
+node --env-file-if-exists=server/.env checks/run-server-contract.mjs --output checks/server-contract-results.json
+```
+
+The runner starts a fresh Express process per file, runs every resource with strict values, checks aggregate endpoint-table coverage and exits nonzero for failures or absent endpoints. `--only bookings-customer.md` is a partial diagnostic, not a full pass. CI uses no resource filter. Mock gates and backend checks are independent jobs; server test failures do not suppress the separate PA#4 contract step, whose JSON report is uploaded even when examples fail. CI's randomly generated gateway signing key and `CONTRACTCHECK` merchant label exercise local contract responses/refusals only; they do not prove a live sandbox charge.
+
+All four conversation S4 tests remain required. Customer chat API implementation belongs to Hằng; absent endpoints remain failures until that implementation is integrated.
+
 ## Integrated F7 and F11 preview (8 December 2026)
 
 `vy/f7-real-payments` now includes main through the merged F11 PR #75. The shared route registry retains authentication, availability, Superadmin accounts/settings, customer bookings, payments and account reminders. The shared header/page gutter changes are included in the same branch. No migration or reseed was needed to restart the existing F7 preview on port 4176; F11 is available there too. The configured APP_NOW remains the rubric's October story time.

@@ -9,21 +9,6 @@ on:
 jobs:
   gates:
     runs-on: ubuntu-latest
-    # The server tests (PA#4) need PostgreSQL 17, as the markers' machine has. No password: the
-    # service only listens inside the job.
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_HOST_AUTH_METHOD: trust
-          POSTGRES_DB: gradstudio_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d gradstudio_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     steps:
       - uses: actions/checkout@v4
 
@@ -41,9 +26,11 @@ jobs:
       - name: Lint (ESLint)
         run: npm run lint
 
-      # The tool from the PA#3 assignment, kept unchanged in docs/requires/. It sends every
-      # PA#3 example to a freshly started mock; only the payment contract uses its mock overlay.
-      - name: Contract check
+      - name: Contract target runner tests
+        run: node --test checks/contract-targets.test.mjs
+
+      # All preserved PA3 examples run on one fresh mock, without resource filtering.
+      - name: PA3 mock contracts
         run: |
           PORT=3001 node mock/server.mjs &
           mock_pid=$!
@@ -64,14 +51,49 @@ jobs:
           npm ci
           npm run build
 
-      # node:test files in server/test/ against the PostgreSQL service above. The install is the one
-      # of the markers (no install scripts). The signing key is made for this run, never written down.
-      - name: Server tests
-        if: hashFiles('server/package.json') != ''
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
         env:
-          DATABASE_URL: postgres://postgres@localhost:5432/gradstudio_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: gradstudio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d gradstudio_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres@localhost:5432/gradstudio_test
+      APP_NOW: '2026-10-23T14:00'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked server dependencies
+        id: install
+        run: npm ci --ignore-scripts --prefix server
+      - name: Server tests
         run: |
-          cd server
-          npm ci --ignore-scripts
           export JWT_SECRET="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")"
+          cd server
           npm test
+      # A failing API test must not prevent the separate contract report from running.
+      - name: PA4 Express contracts with fresh seed and server per file
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          export JWT_SECRET="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")"
+          export VNP_HASH_SECRET="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")"
+          export VNP_TMN_CODE=CONTRACTCHECK
+          node checks/run-server-contract.mjs --output checks/server-contract-results.json
+      - name: Preserve PA4 contract results
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pa4-contract-results
+          path: checks/server-contract-results.json
+          if-no-files-found: warn
