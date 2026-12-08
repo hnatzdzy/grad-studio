@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { createAdminAccount, listAdminAccounts } from '../../api/superadmin.js';
+import { createAdminAccount, listAdminAccounts, changeAdminStatus } from '../../api/superadmin.js';
 import { useApi } from '../../api/useApi.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import Avatar from '../../components/Avatar.jsx';
@@ -58,7 +58,75 @@ function AccountStatus({ status }) {
 function loginTime(iso) {
   return iso ? formatDate(iso) + ' ' + iso.slice(11, 16) : 'Chưa đăng nhập';
 }
-function AccountList({ accounts }) {
+function LockIcon({ open }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+    >
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d={open ? 'M8 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3'} />
+      <path d="M12 14v3" />
+    </svg>
+  );
+}
+function BulkStatusAction({ status, disabled, onClick }) {
+  const [dismissed, setDismissed] = useState(false);
+  const label = status === 'locked' ? 'Khóa' : 'Mở khóa';
+  return (
+    <button
+      type="button"
+      className="account-bulk-action"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      onMouseEnter={() => setDismissed(false)}
+      onFocus={() => setDismissed(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setDismissed(true);
+      }}
+    >
+      <LockIcon open={status === 'active'} />
+      <span className="account-action-hint" hidden={dismissed} aria-hidden="true">
+        {label}
+      </span>
+    </button>
+  );
+}
+function StatusAction({ account, busy, onStatus }) {
+  const locked = account.status === 'locked';
+  const label = locked ? 'Mở khóa' : 'Khóa';
+  return (
+    <button
+      type="button"
+      className="account-row-action"
+      disabled={busy}
+      aria-label={`${label} ${account.email}`}
+      title={`${label} tài khoản`}
+      onClick={(event) => onStatus([account.id], locked ? 'active' : 'locked', event.currentTarget)}
+    >
+      <LockIcon open={locked} />
+      <span className="visually-hidden">{label}</span>
+    </button>
+  );
+}
+function AccountList({ accounts, selected, onSelect, busy, onStatus }) {
+  const selection = (account) => (
+    <label className="account-check">
+      <input
+        type="checkbox"
+        checked={selected.includes(account.id)}
+        disabled={busy}
+        onChange={() => onSelect(account.id)}
+      />
+      <span className="visually-hidden">Chọn {account.email}</span>
+    </label>
+  );
   return (
     <>
       <div className="account-table-wrap">
@@ -66,16 +134,23 @@ function AccountList({ accounts }) {
           <caption className="visually-hidden">Danh sách tài khoản Admin</caption>
           <thead>
             <tr>
+              <th scope="col" className="account-select-cell">
+                <span className="visually-hidden">Chọn tài khoản</span>
+              </th>
               <th scope="col">Họ tên và e-mail</th>
               <th scope="col">Chức danh</th>
               <th scope="col">Trạng thái</th>
               <th scope="col">Đăng nhập gần nhất</th>
               <th scope="col">Ngày tạo</th>
+              <th scope="col" className="account-action-cell">
+                <span className="visually-hidden">Thao tác</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {accounts.map((account) => (
-              <tr key={account.id}>
+              <tr key={account.id} data-selected={selected.includes(account.id)}>
+                <td>{selection(account)}</td>
                 <td>
                   <Identity account={account} />
                 </td>
@@ -85,6 +160,9 @@ function AccountList({ accounts }) {
                 </td>
                 <td>{loginTime(account.lastLoginAt)}</td>
                 <td>{formatDate(account.createdAt)}</td>
+                <td>
+                  <StatusAction account={account} busy={busy} onStatus={onStatus} />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -92,8 +170,16 @@ function AccountList({ accounts }) {
       </div>
       <ul className="account-cards" aria-label="Danh sách tài khoản Admin">
         {accounts.map((account) => (
-          <li key={account.id} className="account-card">
-            <Identity account={account} />
+          <li
+            key={account.id}
+            className="account-card"
+            data-selected={selected.includes(account.id)}
+          >
+            <div className="account-card-head">
+              {selection(account)}
+              <Identity account={account} />
+              <StatusAction account={account} busy={busy} onStatus={onStatus} />
+            </div>
             <dl>
               <div>
                 <dt>Chức danh</dt>
@@ -263,6 +349,13 @@ export default function AdminAccountsPage() {
   const [creating, setCreating] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
+  const [selected, setSelected] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState(null);
+  const [lockTargets, setLockTargets] = useState(null);
+  const lockTrigger = useRef(null);
+  const selectAll = useRef(null);
+  const pending = useRef(null);
   const term = query.trim().toLocaleLowerCase('vi');
   const accounts = (data?.accounts ?? []).filter(
     (account) =>
@@ -271,11 +364,73 @@ export default function AdminAccountsPage() {
   );
   const [created, setCreated] = useState('');
   const openButton = useRef(null);
+  useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    if (!lockTargets) return;
+    // Repeated Escape can cause an uncancellable native dialog close while submitting.
+    const keepPendingLockOpen = (event) => {
+      if (event.key === 'Escape' && pending.current) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener('keydown', keepPendingLockOpen, true);
+    return () => window.removeEventListener('keydown', keepPendingLockOpen, true);
+  }, [lockTargets]);
+  useEffect(() => {
+    if (selectAll.current)
+      selectAll.current.indeterminate = selected.length > 0 && selected.length < accounts.length;
+  }, [selected.length, accounts.length]);
+  async function onStatus(ids, nextStatus) {
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    setActionError(null);
+    setCreated('');
+    try {
+      const result = await changeAdminStatus(ids, nextStatus, controller.signal);
+      if (controller.signal.aborted) return;
+      setLockTargets(null);
+      setSelected([]);
+      setCreated(
+        `Đã ${nextStatus === 'locked' ? 'khóa' : 'mở khóa'} ${result.accounts.length} tài khoản Admin.`,
+      );
+      reload();
+    } catch (failure) {
+      if (!controller.signal.aborted) setActionError(failure);
+    } finally {
+      if (pending.current === controller) pending.current = null;
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+  function requestStatus(ids, nextStatus, trigger) {
+    if (pending.current || lockTargets) return;
+    if (nextStatus === 'active') {
+      void onStatus(ids, nextStatus);
+      return;
+    }
+    lockTrigger.current = trigger;
+    setActionError(null);
+    setCreated('');
+    setLockTargets((data?.accounts ?? []).filter((account) => ids.includes(account.id)));
+  }
+  function cancelLock() {
+    if (pending.current) return;
+    setLockTargets(null);
+    setActionError(null);
+  }
+  function toggle(id) {
+    setSelected((current) =>
+      current.includes(id) ? current.filter((value) => value !== id) : [...current, id],
+    );
+  }
 
   function handleCreated(account) {
     setCreating(false);
     setQuery('');
     setFilter('all');
+    setSelected([]);
     setCreated(`Đã tạo tài khoản Admin ${account.name} (${account.email}).`);
     reload();
   }
@@ -289,6 +444,7 @@ export default function AdminAccountsPage() {
         </div>
         <button
           ref={openButton}
+          disabled={busy}
           type="button"
           className="button"
           onClick={() => {
@@ -300,6 +456,11 @@ export default function AdminAccountsPage() {
         </button>
       </div>
       <div role="status">{created && <p className="form-success">{created}</p>}</div>
+      {actionError && !lockTargets && (
+        <p className="form-error" role="alert">
+          {actionError.message} {Object.values(actionError.fields ?? {}).join(' ')}
+        </p>
+      )}
       <AsyncView
         status={status}
         error={error}
@@ -308,15 +469,50 @@ export default function AdminAccountsPage() {
         emptyMessage="Chưa có tài khoản Admin. Tạo Admin đầu tiên để studio bắt đầu nhận booking."
         loadingMessage="Đang tải tài khoản Admin…"
       >
-        <div className="account-tools">
+        <div className="account-search">
           <Field
             id="admin-account-search"
             type="search"
             label="Tìm tài khoản"
             placeholder="Tìm theo tên hoặc email"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            disabled={busy}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setSelected([]);
+            }}
           />
+        </div>
+        <div className="account-tools">
+          <div className="account-bulk" role="group" aria-label="Thao tác tài khoản đã chọn">
+            <label className="account-check">
+              <input
+                ref={selectAll}
+                type="checkbox"
+                disabled={busy || !accounts.length}
+                checked={accounts.length > 0 && selected.length === accounts.length}
+                onChange={() =>
+                  setSelected(
+                    selected.length === accounts.length
+                      ? []
+                      : accounts.map((account) => account.id),
+                  )
+                }
+              />
+              <span>Chọn tất cả</span>
+            </label>
+            <span role="status">Đã chọn {selected.length}</span>
+            <BulkStatusAction
+              status="locked"
+              disabled={busy || !selected.length}
+              onClick={(event) => requestStatus(selected, 'locked', event.currentTarget)}
+            />
+            <BulkStatusAction
+              status="active"
+              disabled={busy || !selected.length}
+              onClick={(event) => requestStatus(selected, 'active', event.currentTarget)}
+            />
+          </div>
           <div className="account-filters" role="group" aria-label="Trạng thái tài khoản">
             {[
               ['all', 'Tất cả'],
@@ -327,7 +523,11 @@ export default function AdminAccountsPage() {
                 key={key}
                 type="button"
                 aria-pressed={filter === key}
-                onClick={() => setFilter(key)}
+                disabled={busy}
+                onClick={() => {
+                  setFilter(key);
+                  setSelected([]);
+                }}
               >
                 {label}
               </button>
@@ -335,11 +535,59 @@ export default function AdminAccountsPage() {
           </div>
         </div>
         {accounts.length ? (
-          <AccountList accounts={accounts} />
+          <AccountList
+            accounts={accounts}
+            selected={selected}
+            onSelect={toggle}
+            busy={busy}
+            onStatus={requestStatus}
+          />
         ) : (
           <p role="status">Không có tài khoản phù hợp.</p>
         )}
       </AsyncView>
+      {lockTargets && lockTargets.length > 0 && (
+        <Modal
+          title={
+            lockTargets.length === 1
+              ? `Khóa tài khoản ${lockTargets[0].name}?`
+              : `Khóa ${lockTargets.length} tài khoản Admin?`
+          }
+          description="Các tài khoản sẽ bị chặn truy cập. Booking đã tạo vẫn giữ nguyên."
+          busy={busy}
+          returnFocus={lockTrigger}
+          onClose={cancelLock}
+        >
+          {actionError && (
+            <p className="form-error" role="alert">
+              {actionError.message} {Object.values(actionError.fields ?? {}).join(' ')}
+            </p>
+          )}
+          <div className="modal-actions">
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={busy}
+              onClick={cancelLock}
+            >
+              Hủy
+            </button>
+            <button
+              type="button"
+              className="button account-lock-confirm"
+              disabled={busy}
+              onClick={() =>
+                onStatus(
+                  lockTargets.map((account) => account.id),
+                  'locked',
+                )
+              }
+            >
+              {busy ? 'Đang khóa…' : 'Khóa tài khoản'}
+            </button>
+          </div>
+        </Modal>
+      )}
       {creating && (
         <CreateAdminDialog
           returnFocus={openButton}
