@@ -138,6 +138,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/conversations/{conversationId}/proposal-answers` | customer | [conversations-customer.md](conversations-customer.md) |
 | GET | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
 | POST | `/api/admin/accounts` | superadmin | [admin.md](admin.md) |
+| PATCH | `/api/admin/accounts/status` | superadmin | [admin.md](admin.md) |
 | GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
 | PUT | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
 | GET | `/api/bookings/{code}/gallery` | customer | [gallery.md](gallery.md) |
