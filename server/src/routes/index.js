@@ -6,6 +6,8 @@ import { availabilityRouter } from './availability.js';
 import { catalogueRouter } from './catalogue.js';
 import { adminRouter } from './admin.js';
 import { conversationsCustomerRouter } from './conversations-customer.js';
+import { galleryRouter, previewsRouter } from './gallery.js';
+import { staffJobsBodyErrors, staffJobsRouter } from './staff-jobs.js';
 
 /** @param {import('express').Express} app */
 export function registerRoutes(app) {
@@ -14,4 +16,7 @@ export function registerRoutes(app) {
   app.use('/api/availability', availabilityRouter);
   app.use('/api/catalogue', catalogueRouter);
   app.use('/api/conversations', conversationsCustomerRouter);
+  app.use('/api/bookings', galleryRouter);
+  app.use('/api/previews', previewsRouter);
+  app.use('/api/staff/jobs', staffJobsBodyErrors, staffJobsRouter);
 }
