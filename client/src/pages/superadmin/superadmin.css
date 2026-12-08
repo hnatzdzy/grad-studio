@@ -192,8 +192,112 @@ body:has(.superadmin-page) .studio-footer-inner {
 }
 
 .account-table th:first-child {
-  width: 28%;
   border-top-left-radius: var(--radius);
+}
+.account-table th.account-select-cell {
+  width: calc(var(--tap-size) + var(--space-5));
+}
+.account-table th.account-action-cell {
+  width: calc(var(--tap-size) + var(--space-4));
+}
+.account-table th:nth-last-child(2) {
+  width: calc(var(--space-8) * 2);
+}
+.account-table th:nth-child(2) {
+  width: 28%;
+}
+.account-search {
+  max-width: 30rem;
+  margin-top: var(--space-5);
+}
+.account-bulk,
+.account-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.account-card-head .identity {
+  flex: 1;
+}
+.account-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  cursor: pointer;
+}
+.account-check input {
+  width: var(--space-4);
+  height: var(--space-4);
+  accent-color: var(--brand);
+}
+.account-row-action,
+.account-bulk-action {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap-size);
+  min-height: var(--tap-size);
+  padding: var(--space-2);
+  border: var(--border);
+  border-radius: 50%;
+  color: var(--brand-dark);
+  background: var(--surface);
+  cursor: pointer;
+}
+.account-row-action:disabled {
+  cursor: wait;
+}
+.account-bulk-action {
+  position: relative;
+  border-color: transparent;
+  background: transparent;
+}
+.account-bulk-action:hover:not(:disabled),
+.account-bulk-action:focus-visible {
+  background: var(--sand);
+}
+.account-bulk-action:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.account-action-hint {
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--space-1);
+  background: var(--ink);
+  color: var(--surface);
+  white-space: nowrap;
+  visibility: hidden;
+}
+.account-bulk-action:hover .account-action-hint,
+.account-bulk-action:focus-visible .account-action-hint {
+  visibility: visible;
+}
+.account-table tr[data-selected='true'] td,
+.account-card[data-selected='true'] {
+  background: var(--sand);
+}
+.account-filters {
+  margin-inline-start: auto;
+}
+@media (min-width: 48rem) and (hover: hover) {
+  .account-table .account-row-action {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .account-table tr:hover .account-row-action,
+  .account-table tr:focus-within .account-row-action {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .account-table tbody tr:hover td {
+    background: var(--paper);
+  }
 }
 
 .account-table th:last-child {
@@ -205,6 +309,16 @@ body:has(.superadmin-page) .studio-footer-inner {
   padding: var(--space-3) var(--space-4);
   border-top: var(--border);
   vertical-align: middle;
+}
+.account-table th:nth-last-child(2),
+.account-table td:nth-last-child(2) {
+  text-align: right;
+  white-space: nowrap;
+}
+.account-table th.account-action-cell,
+.account-table td:last-child {
+  padding-inline: var(--space-2);
+  text-align: center;
 }
 
 .identity > div {
@@ -389,6 +503,12 @@ body:has(.superadmin-page) .studio-footer-inner {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-3);
+}
+.superadmin-page .account-lock-confirm,
+.superadmin-page .account-lock-confirm:hover {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--on-brand);
 }
 
 /* S2: two cards, and a bar to save or drop the changes. */

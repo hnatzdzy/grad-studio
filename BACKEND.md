@@ -1,5 +1,17 @@
 # BACKEND.md — PA#4
 
+## F11 Express implementation (7 December 2026)
+
+Branch `vy/f11-superadmin-api` implements five `docs/api/admin.md` endpoints: GET/POST `/api/admin/accounts`, PATCH `/api/admin/accounts/status` and GET/PUT `/api/admin/settings`. Each route authenticates JWT and requires Superadmin before validating endpoint inputs. Guards are scoped to F11 paths so future Admin booking routes are not intercepted.
+
+Accounts are stored in users with role admin, active status and a bcryptjs hash. Case-insensitive duplicate email races are caught by the existing database unique index and return the contracted email field error. Responses explicitly select public account fields, never a password/hash. Newly created Admins can sign in immediately and still cannot access Superadmin settings.
+
+Settings writes are a single atomic parameterized UPDATE of the existing settings row. Both complete legacy weekday/weekend and seven-day open/closed shapes are accepted. `reminderLeadHours` and `reminderSendWindow` keep their existing names and database columns for R9; omitting a sending window preserves it. Existing reminders are not rewritten. Account creation, status and settings survive rebuilding the HTTP application against the same database. No dependency, migration or seed change was needed.
+
+Bulk status updates accept 1–100 distinct Admin IDs and are atomic: an unknown or non-Admin target rejects the entire request. Repeating the same status is safe. Existing authentication middleware checks database status on every request, so locking an Admin also denies their previously issued tokens. React offers visible-list checkboxes, bulk lock/unlock controls above the list, right-aligned filters and per-row actions on hover or keyboard focus; mobile actions stay visible. Success reloads API data; failure retains selection and displays the API error. Changing the search or filter clears selection. The mock serves the same endpoint.
+
+Verification: full server tests 149/149, strict F11 contract 14/14, mock contract 160/160 and root tests 224/224 passed, as did format/lint and client build. With Vy's approval, the new GET-with-body test uses node:http to send its actual request and retains the expected 400; the shared helper is unchanged. Six initial Chromium groups exercised account creation/settings at 360/768/1280. Six further groups verified bulk and row actions at those widths, real pointer hover and keyboard focus, failed PATCH selection retention, browser-injected loading/error/empty responses with retry, basic accessibility-tree landmarks/heading, and no horizontal overflow. This is not a complete accessibility or W3C audit. The isolated F11 demo at localhost:4177 has separate data from F7. Human testing remains pending; no PR has been opened.
+
 > To be completed in sprint 3 (by 15/12), after the PA#4 assignment gives the exact sections.
 
 ## Team
