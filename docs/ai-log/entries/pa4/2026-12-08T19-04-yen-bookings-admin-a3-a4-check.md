@@ -1,0 +1,35 @@
+### 2026-12-08 19:04 — Yến — Bookings admin A2–A4 screen check and rule table
+
+- **Who / Tool:** Trần Kim Yến · Claude Code, Claude Opus 5.5.
+- **Request:** [Brief of this turn](../../../brief/entries/pa4/2026-12-08T17-59-yen-bookings-admin-a3-a4-check.md), commit `2008213`. It asks for a walk of A2–A4 as Thảo on 3001, the R2 and R7 rows of the rules table in `BACKEND.md`, the test, contract and seed checks, and this log. PO 36 and the red Contract check step of PR #77 are out of scope.
+- **Changed:**
+  - `441aace` fills the R2 and R7 rows of "Rules R1–R9" in `BACKEND.md`. Each row names the functions that enforce the rule in `server/src/services/bookings-admin.js` and `server/src/repositories/bookings-admin.js` and the shared functions they call. It lists every R2 and R7 test name. The section gains one http example per rule: `conv-linh-pending` → 409 `NOT_AGREED`, and GS-1023 moved to 24/10 08:00 → 409 `SLOT_CLASH` naming Mai 08:00–12:00.
+  - No code commit: the walk found no difference from the contract. The F10 code stays as committed in `dfe85f3`.
+- **Rejected:** None. Nothing proposed in this turn was turned down.
+- **Went wrong → caught by → corrected:** The first `npm run seed` of the turn failed with `SASL: SCRAM-SERVER-FIRST-MESSAGE: client password must be a string`.
+  - `docker ps` showed `gradstudio-pg` and `gradstudio-mail` stopped and another project's `olist-postgres` holding port 5432, so the seed had reached the wrong server and was refused at sign-in. Nothing was written.
+  - The standing rules forbid stopping containers, so the turn paused and asked Yến. Yến said the other project was finished and asked to run GradStudio again.
+  - `docker stop olist-postgres`, then `docker start gradstudio-pg gradstudio-mail`; `pg_isready` answered and the seed succeeded.
+- **Checks:**
+  - **Screen walk, setup:** fresh `npm run seed` of `gradstudio_yen_bk`, API on 3001 (`PORT=3001`), `npm run dev` in `client/` on 5173. Thảo signed in through `/dang-nhap?next=/admin/booking` in the desktop app's browser. Each route was opened directly by URL and reloaded.
+  - **GS-1023, busy time:** in **Đổi lịch**, 24/10/2026 with make-up 08:00 and shoot 09:00. The dialog showed "Chưa đổi được lịch.", "Mai bận 08:00–12:00 ngày 24/10/2026.", the clashing milestone, "Lịch cũ vẫn được giữ nguyên." and a suggested free time. The page still showed 23/10 13:00–14:00 and 14:00–16:00.
+  - **GS-1023, free time:** 25/10/2026 at 13:00 and 14:00 succeeded. After a reload, `/admin/booking/GS-1023` showed `Đã đặt lịch` on Sunday 25/10/2026 with both jobs `Chưa bắt đầu` (the deposit `pay-9003` was already paid). `/admin/booking` after a reload listed GS-1023 on Sunday 25/10/2026, make-up 13:00–14:00, shoot 14:00–16:00.
+  - **GS-1024, cancel dialog:** **Hủy lịch** opened the dialog and **Giữ lịch** closed it. No `/cancel` request was sent, and after a reload GS-1024 was still `Chờ cọc 30%`. Reopened and confirmed: after a reload GS-1024 showed `Đã hủy`, and its **Đổi lịch** and **Hủy lịch** buttons were gone.
+  - **GS-1021, live deposit `pay-9004`:**
+    - The payments block showed "Chờ thanh toán" and "Hết hạn ngày 23/10/2026 lúc 14:10".
+    - Confirming a cancel showed "Khách đang thanh toán. Bạn có thể hủy booking sau 14:10 ngày 23/10/2026.".
+    - Moving to 26/10 showed "Khách đang thanh toán. Bạn có thể đổi giờ sau 14:10 ngày 23/10/2026.".
+    - After a reload the schedule was still Wednesday 21/10/2026.
+  - **GS-1022, final link:** `https://files.example.org/GS-1022` was saved and shown as a link; the button became **Thay link cho khách**. Replaced with `https://files.example.org/GS-1022/v2`; after a reload the page showed the `/v2` link. The network log had one `PUT …/final-link` (200) per save.
+  - **Booking not yet eligible:** the final-link form listed what was missing.
+    - GS-1023 (booked, at 25/10): "Khách chưa thanh toán phần còn lại." and "Việc chỉnh ảnh chưa hoàn thành.".
+    - GS-1021: also "Khách chưa thanh toán cọc.".
+  - **Console:** the only errors were the three intended 409 answers (clash, two locks).
+  - **Server suite:** after the walk, `npm test` on `gradstudio_yen_bk_test` gave 235 tests, 235 passed, 0 failed, cancelled, skipped or todo, 96.6 s.
+  - **Seed twice:** `npm run seed` twice on `gradstudio_yen_bk`. After each run, a digest of every public table (bcrypt hashes masked) and of every sequence value gave 35 lines, identical between the two runs.
+  - **Contract check:** after a fresh seed, `npm start` on 3101 and `contract-check.mjs --only bookings-admin.md`: 11/11, 0 FAIL. Reseeded, then `--strict-values`: 11/11, 0 FAIL.
+  - **Cleanup:** stopped the 3001, 5173 and 3101 processes. `gradstudio-pg` and `gradstudio-mail` are left running and `olist-postgres` stays stopped, as Yến asked.
+- **Not checked yet:**
+  - The A1 button, because `/api/admin/conversations` belongs to lane B; see the [15:42 entry](2026-12-08T15-42-yen-bookings-admin-create-read.md).
+  - PO 36 and the red Contract check step of PR #77.
+  - No push.
