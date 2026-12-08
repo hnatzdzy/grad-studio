@@ -27,7 +27,7 @@ jobs:
         run: npm run lint
 
       - name: Contract target runner tests
-        run: node --test checks/contract-targets.test.mjs
+        run: node --test checks/*.test.mjs
 
       # All preserved PA3 examples run on one fresh mock, without resource filtering.
       - name: PA3 mock contracts
