@@ -44,8 +44,8 @@ const toReminder = (r) => ({
  *
  * - Called again for the same milestone time, it changes nothing and returns the same reminder (a
  *   payment result applied twice, R8).
- * - After a change of time, a reminder not sent yet is replaced (`replaced_at`, never sent); one
- *   already sent stays, and a new one is added (PO 30).
+ * - After a change of time, an unsent or failed reminder is replaced (`replaced_at`, never sent);
+ *   one already sent stays, and a new one is added (PO 30–31).
  * - A booking in `Chờ cọc 30%` gets none; a cancelled one gets none and loses its unsent one.
  * - A changed lead-hours setting applies to reminders made after it (PO 31).
  *
@@ -67,7 +67,8 @@ export async function scheduleReminders(ctx, booking) {
     const dropUnsent = () =>
       q.query(
         `UPDATE reminders SET replaced_at = $2
-         WHERE booking_code = $1 AND replaced_at IS NULL AND email_status = 'Chưa gửi'`,
+         WHERE booking_code = $1 AND replaced_at IS NULL
+           AND email_status IN ('Chưa gửi', 'Gửi lỗi')`,
         [row.code, now],
       );
 
