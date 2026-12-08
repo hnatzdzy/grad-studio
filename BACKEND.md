@@ -140,6 +140,7 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 
 | Rule | Enforced in | Failure-case test |
 | --- | --- | --- |
+| R9 — Reminder e-mails | `sendReminders` in `server/src/services/reminder-mail.js` via `npm run reminders`. Sends due current reminders through SMTP, persists success or failure, retries failures and excludes cancelled bookings | `server/test/R9-reminder-mail.test.js` |
 | R1 — Clash check by person and room | `checkClash` in `server/src/services/availability.js`: busy blocks and the milestones of bookings in `Đã đặt lịch` only, half-open ranges, items of one request against each other, opening hours, a free time offered. Endpoint `POST /api/availability/check` (`server/src/controllers/availability.js`); booking creation, rescheduling and the deposit re-check call the same function | `server/test/R1-clash.test.js`, and `server/test/availability.test.js` for the function |
 
 **R1.** Make-up with Mai at 09:00 on 24/10/2026 clashes; the answer names Mai and 08:00–12:00 and offers make-up 13:00, shoot 14:00:
@@ -275,3 +276,19 @@ Content-Type: application/json
 The answer has no `Access-Control-Allow-Origin` header, so a page on `attacker.example` cannot read it.
 
 ## Tests
+
+## Payments and reminders
+
+Run the following command in server/ after a deposit or reschedule has created reminders, and whenever due reminders should be delivered.
+
+```sh
+npm run reminders
+```
+
+The command uses APP_NOW when set and otherwise the real clock. It sends all pending or failed reminders whose send_at has arrived, including overdue reminders, for bookings in Đã đặt lịch at their current earliest milestone. It preserves the scheduler’s stored lead-hour and sending-window calculation. A successful delivery records Đã gửi and sent_at on the same account-channel row. SMTP rejection records Gửi lỗi and the next command retries it. Sent, replaced and cancelled reminders are excluded. Concurrent command runs lock the booking and reminder rows.
+
+Set SMTP_HOST, SMTP_PORT and MAIL_FROM. Set SMTP_USER and SMTP_PASS only when authentication is required. Empty SMTP_USER omits authentication. Port 465 uses implicit TLS; other ports allow ordinary SMTP and opportunistic STARTTLS. Local Mailpit uses localhost:1025 and shows received messages at http://localhost:8025. The command runs once and exits, so invoke it again when reminders become due.
+
+The original seed already marks its two historical reminders sent and leaves GS-1024 awaiting its deposit. Running the command immediately after seeding sends zero messages. Confirm GS-1024 and schedule its reminder through the booking flow before expecting its email.
+
+SMTP acceptance and the PostgreSQL commit are separate operations. A process or database failure after SMTP acceptance but before the status commit can leave a delivery eligible for retry.
