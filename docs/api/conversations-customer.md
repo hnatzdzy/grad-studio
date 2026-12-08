@@ -13,7 +13,7 @@ The customer reads her own conversations, sends a chat message or a booking requ
 
 There is no polling. The chat screen has a **Tải tin mới** button that sends `GET /api/conversations/{conversationId}` again.
 
-Sources: PO 15, 17, 18, 22, 23, 24 and 16 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [catalogue.md](catalogue.md) for packages, extras and headcount limits; the transition table and the proposal rules of [conversations-admin.md](conversations-admin.md). Two routing rules come from Vy as passed on by Hằng on 27/11/2026 and are not yet in the local `PO-DECISIONS.md`: her explanation of PO 24 for a booking request from a booked thread, and her later confirmation for a message sent from a `Hoàn thành` thread. See *Which thread a message goes to*. The `editedPhotos` snapshot of a proposal is Yến's confirmed design, passed on by Hằng on 27/11/2026. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions.
+Sources: PO 15, 17, 18, 22, 23, 24, 16 and 36 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [catalogue.md](catalogue.md) for packages, extras and headcount limits; the transition table and the proposal rules of [conversations-admin.md](conversations-admin.md). Two routing rules come from Vy as passed on by Hằng on 27/11/2026 and are not yet in the local `PO-DECISIONS.md`: her explanation of PO 24 for a booking request from a booked thread, and her later confirmation for a message sent from a `Hoàn thành` thread. See *Which thread a message goes to*. The `editedPhotos` snapshot of a proposal is Yến's confirmed design, passed on by Hằng on 27/11/2026. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions.
 
 ## Shared records
 
@@ -22,6 +22,8 @@ The summary and the detail are exactly the objects of [conversations-admin.md §
 `currentProposal.price` is the **total** of the booking that the server computed when Thảo sent the proposal (for a per-person package: catalogue `price` × `headcount`). `currentProposal.editedPhotos` is the package's catalogue `editedPhotos` at that moment, the number of photos the customer will choose *(confirmed by Yến)*. A booking copies the package, this total and `editedPhotos` from the proposal the customer accepted ([bookings-admin.md](bookings-admin.md), [gallery.md](gallery.md)). Nothing the customer sends sets a package name, a price, a photo count, a customer or a status.
 
 The Admin contract and mock now provide the editedPhotos snapshot. Proposal messages and currentProposal also include boolean makeupRequired under PO 32, resolved and saved by Admin from included makeup or selected extras. Customers may not send or change this snapshot; later request/catalogue changes do not rewrite an existing proposal.
+
+How an agreement ended by PO 36 appears in `currentProposal` is not decided yet (see *A booking request after an agreed time*, open point 1). Until it is, `currentProposal.status` keeps the three values of [conversations-admin.md](conversations-admin.md): `pending`, `declined` and `accepted`.
 
 ### The booking request payload
 
@@ -72,7 +74,27 @@ PO 15 says a message after `Hoàn thành` always opens a new thread, and PO 24 s
 
 A new thread has a new `conversationId`, the customer from the token, `status` `Chưa trả lời`, `currentProposal` `null` and `bookingCode` `null`.
 
-Writing a message never changes the thread's status, its current proposal or its booking. A booking request added to a thread with a pending or accepted proposal leaves that proposal as it is; Thảo decides whether to send a new one. A text such as "em đồng ý" is a chat message and does not accept a proposal: only `POST …/proposal-answers` does.
+A `text` message never changes the thread's status, its current proposal or its booking (PO 36). A text such as "em đồng ý" or "em muốn đổi sang buổi sáng" is a chat message: it does not accept a proposal (only `POST …/proposal-answers` does) and it does not end an agreement. A booking request added to a thread whose current proposal is `declined`, or that has no proposal, leaves the thread as it is; Thảo decides whether to send a proposal. A booking request added to a thread whose current proposal is `pending` or `accepted` is the subject of the next section.
+
+### A booking request after an agreed time (PO 36)
+
+**What PO 36 requires.** When the thread that receives a `bookingRequest`, after the routing above, has no booking, is `Đã chốt lịch` and its current proposal is `accepted`:
+
+- A request for another day, another time or another package ends the agreed time at once. The thread goes back to `Đang tư vấn`, and **Tạo booking** is blocked with the reason `Khách đã gửi yêu cầu đổi giờ`. A booking can no longer be created from the old time. Thảo checks the schedule and sends a proposal, which may repeat the old time; only the customer's acceptance of that proposal brings the thread back to `Đã chốt lịch` and allows a booking.
+- A request that only adds a costume rental (Thuê trang phục) keeps the time and `Đã chốt lịch`. Thảo records the extra when she creates the booking; the price does not change (PO 6) and costumes are not checked for clashes (PO 10).
+- A request that adds an extra needing more people or more time, such as `Trang điểm`, needs Thảo to check the schedule and send a new proposal that the customer accepts again.
+- A chat message (`text`) changes nothing (above).
+
+What the server must also guarantee, from [AGENTS.md](../../AGENTS.md) §1 and §6: ending an agreement and creating a booking from it cannot both succeed (they run under the same lock on the thread, and whichever comes second sees the result of the first); the earlier proposal, the customer's acceptance and every message stay in the thread's history; a refused request (400, 403, 404) ends nothing.
+
+**Not decided yet.** The points below are open, to be agreed with Vy (shared conversation functions and schema) and Yến ([conversations-admin.md](conversations-admin.md), [bookings-admin.md](bookings-admin.md)). Neither the server nor the mock implements PO 36 until a later line in *Changes* records the choice:
+
+1. **How an ended agreement appears.** One option: a fourth value of `currentProposal.status`, for example `invalidated`, with the proposal kept as the current one so that Thảo still sees what had been agreed. It would need a schema value and a shared function that ends the agreement atomically (Vy), and the value and the booking refusal in Yến's contracts.
+2. **What "another time" is compared with.** `request.preferredStart` is the customer's wish, while the agreed times are the ones Thảo proposed: for GS-1024 Linh asked for 09:00 and agreed to make-up at 13:00 and the shoot at 14:00. A request that only adds a costume but still carries her first wish (09:00) would look like another time. Options include comparing with the start of the proposal's earliest item, comparing with the request the agreement came from, or a request that says it only changes the extras.
+3. **How a costume-only request is recognised.** The catalogue's extras have no flag for "costume" or "needs people or time"; today they are `Trang điểm`, `Thuê áo cử nhân` and `Thuê áo dài`. Also open: whether removing an extra, or adding `Trang điểm` to a package that already includes make-up, keeps the agreement.
+4. **A changed request while a proposal is `pending`.** PO 36 names only an agreed time. Whether a `pending` proposal stays answerable after a request for another day, time or package, or ends too. The examples below send two booking requests while `prop-linh-pending` is pending and expect it unchanged; if it ends, those examples change too.
+5. **The head count** of a per-person package: PO 36 does not name it, but a different count changes the total price of the proposal.
+6. **Answering an ended proposal.** Which `409` message `POST …/proposal-answers` gives.
 
 ## Common rules
 
@@ -172,7 +194,7 @@ Success `201`: `{ "conversation": { … } }`, the updated detail. An answer only
 
 **Order and data.** The examples are sent after `README.md`, `admin.md`, `auth.md`, `availability.md`, `bookings-admin.md`, `catalogue.md` and `conversations-admin.md` to one freshly started mock. At this point, compared with the fresh seed:
 
-- `conv-linh-1024` is linked to `GS-1024` (created by `bookings-admin.md`), `Đã chốt lịch`, current proposal `prop-linh-afternoon` accepted. In the fresh seed, which the UI uses, its `bookingCode` is still `null`.
+- `conv-linh-1024` is linked to `GS-1024` (created by `bookings-admin.md`), `Đã chốt lịch`, current proposal `prop-linh-afternoon` accepted. In the fresh mock seed, which the UI uses, its `bookingCode` is still `null`. The server seed (`server/db/seed/bookings.js`) already links GS-1024 to it, so on the server it is in this state from the start.
 - `conv-linh-pending` is Linh's open thread: `Đang tư vấn`, current proposal `prop-linh-pending` pending, no booking. This is the same as in the fresh seed.
 - `conv-linh-1020` is linked to the historical `GS-1020`, `Đã chốt lịch`, current proposal `prop-linh-1020` accepted, last message on 15/10/2026. It is the same as in the fresh seed.
 - `conv-first-reply` belongs to Bảo (`u-bao`).
@@ -185,11 +207,13 @@ These examples add messages to `conv-linh-1024` and `conv-linh-pending`, decline
 
 **Not in the examples, for HTTP tests that read IDs from the answers:** accepting a proposal (a static example could only answer an existing pending ID once, and the only one, `prop-linh-pending`, is used here for the refusal); a new thread when the customer has no open thread (Linh always has `conv-linh-pending`); a message after `Hoàn thành` (no thread is `Hoàn thành` at this point of the suite); a per-person request with `pkg-ky-yeu` (the catalogue seed has it; it is left to a test so that the open thread does not get one more message). The test plan: start a fresh mock; as Thảo send a proposal to `conv-linh-pending` and read its `proposalId` from the answer; as Linh accept it and check `Đã chốt lịch` and `accepted`; answer it again (409); as Thảo replace it, then answer the old ID (409) and the new one; check that a failed answer leaves the detail unchanged.
 
+**PO 36 and the examples.** The agreed case of PO 36 is not among the examples yet, and the examples above are no evidence that it works. A static example could reach it: on the seed, Linh's only pending proposal, `prop-linh-pending`, can be accepted with its known ID, then a booking request for another day sent to `conv-linh-pending`. But that same proposal is the one the decline example below declines, and the contract-check cannot read an ID from an answer (only `{{token:…}}` and `{{file:…}}` are replaced), so Thảo's later proposals, whose IDs are generated, cannot be accepted in an example. Accepting `prop-linh-pending` before the decline would change the decline and the two refusals after it. The other accepted proposals without a booking belong to customers that are not demo accounts (`conv-offer-accepted`, Hoa), and the seed is not changed to fit an example. So, once the open points are decided and the server implements them, PO 36 is checked by HTTP tests in `server/test/` that read each ID from the answers: Thảo proposes in `conv-linh-pending`, Linh accepts, then the cases of *What PO 36 requires* (a chat message, another day, another time, another package, only a costume, make-up added), the refusal of `POST /api/admin/bookings` from the old time (Yến's endpoint), a new proposal and its acceptance. Where the order of the examples could be changed instead is for Hằng to decide.
+
 Test plan for messages from a `Hoàn thành` thread and from a booked thread. Each test starts its own fresh mock and reads every `conversationId`, `proposalId` and booking code from the answers. The seed is not changed, no fixture is added, and the static examples above keep their order.
 
 **Setup on every fresh mock.** In the fresh seed Linh has three threads: `conv-linh-1024` (accepted proposal, `bookingCode` `null`) and `conv-linh-pending` have no booking (PO 17's seed exception), so neither can yet be taken as the only open thread; `conv-linh-1020` is linked to GS-1020 (`Đã đặt lịch`, remaining not paid) and is `Đã chốt lịch`:
 
-1. As Thảo, create the booking from `conv-linh-1024` with `POST /api/admin/bookings`, as [bookings-admin.md](bookings-admin.md) does, and read the code from the answer (`GS-1024`).
+1. As Thảo, create the booking from `conv-linh-1024` with `POST /api/admin/bookings`, as [bookings-admin.md](bookings-admin.md) does, and read the code from the answer (`GS-1024`). On the server the seed already links GS-1024 to `conv-linh-1024`: skip this step there, and step 3 checks it.
 2. Bring `conv-linh-1020` to `Hoàn thành` through the endpoints, as the *Edit, link, `Nhận ảnh`* test of [gallery.md](gallery.md) does on GS-1020: save a choice, pay the remaining, Tuấn sets the edit job `Hoàn thành`, Thảo sets the final link, Linh presses `Nhận ảnh`. GS-1020 and `conv-linh-1020` are in the seed; this step can only run once the gallery and staff handlers, the 12 previews of GS-1020 and its `editedPhotos` snapshot exist.
 3. Check the precondition with `GET /api/conversations` as Linh: `conv-linh-1024` has `bookingCode` `GS-1024`; `conv-linh-1020` has status `Hoàn thành`; `conv-linh-pending` is the **only** thread with `bookingCode` `null` that is not `Hoàn thành` (A). If the list differs, the test stops as a failed precondition, not as a routing failure.
 
@@ -516,6 +540,33 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Đề xuất này đã được thay bằng đề xuất mới." } }
 ```
 
+A chat message about another time changes nothing: the thread keeps Thảo's new proposal `pending` (PO 36):
+
+```http
+POST /api/conversations/messages HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "kind": "text", "conversationId": "conv-linh-pending", "text": "Em muốn đổi sang buổi sáng được không ạ?" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "…", "status": "pending", "packageId": "pkg-tot-nghiep-premium", … },
+  "messages": [
+    { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
+    { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "headcount": 40, … }, … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "proposalAnswer", "proposalId": "prop-linh-pending", "decision": "declined", … },
+    { "messageId": "…", "senderId": "u-thao", "kind": "proposal", "proposalId": "…", … },
+    { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "text", "text": "Em muốn đổi sang buổi sáng được không ạ?" }
+  ], … } }
+```
+
 What an acceptance answers, for the HTTP test above (not sent by the contract-check, because the current ID is only known from the previous answer):
 
 ```json
@@ -532,3 +583,4 @@ What an acceptance answers, for the HTTP test above (not sent by the contract-ch
 - 2026-11-27: final review after the GS-1020 merge (`0ca5392`). Linh's list example has her three threads, `conv-linh-1020` last by latest message, and *Order and data* says so; the test setup brings `conv-linh-1020` to `Hoàn thành` and names what that needs. `currentProposal` and the `proposal` message list `editedPhotos`, Yến's confirmed snapshot, marked as not yet in `conversations-admin.md` or the mock. The draft limits and choices Hằng approved are marked *(Hằng's decision)*. Routing rules, endpoints and the other examples unchanged. No mock handler or front-end code calls them yet.
 - 2026-11-28: examples corrected after the mock handler (`e9e01af`) and its tests (`41e9e75`). The contract-check compares `messages` by position, so `[ {…}, …, <new message> ]` compared the new message with the third message of the thread; four examples failed (GET `conv-linh-pending`, the text to `conv-linh-1024`, the Premium request from the services page, the decline). Each example now writes the thread's messages in order, with the messages added by the examples before it, and the new message in full at its position; the request without a package from `conv-linh-1024` is written the same way. `currentProposal` and `proposal` messages end with `, …` so that `editedPhotos` can be added. *Common rules* and the field tables now state the `conversationId` validation already decided (string not empty after trimming, at most 100 characters, `null` refused, no trimming for the lookup, 400 before 404 before 403), that extras are checked against the shared catalogue list only, and why the headcount message says 1 to 100. Endpoints, routing, statuses and the mock's behaviour unchanged. No front-end code calls them yet.
 - 2026-11-29: Documented the shared makeupRequired proposal snapshot for PO 32; corrected the stale note about editedPhotos integration.
+- 2026-12-08: PO 36. *What PO 36 requires* states the PO's behaviour for a booking request after an agreed time and that a `text` changes nothing; the server's duties (one lock with booking creation, history kept, nothing ended by a refused request) are listed; *Not decided yet* lists six open points (how an ended agreement appears, what "another time" is compared with, how a costume-only request is recognised, a `pending` proposal, the head count, the `409` message) for Vy and Yến. No new field, status value or error is decided: `currentProposal.status` keeps its three values. Added an example of a chat message that leaves Thảo's new proposal pending (behaviour that already existed), explained why the agreed case of PO 36 is not an example yet, and noted that the server seed already links GS-1024 to `conv-linh-1024`. Neither the mock nor the server implements PO 36 yet; the chat and request screens, which already call these endpoints, follow once the open points are decided.
