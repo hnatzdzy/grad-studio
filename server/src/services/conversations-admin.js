@@ -36,7 +36,11 @@ export async function list(db) {
   });
 }
 export async function detail(db, id) {
-  return inTransaction(db, (q) => read(q, id));
+  return inTransaction(db, async (q) => {
+    // The summary, proposal map and history must describe the same committed version.
+    await q.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    return read(q, id);
+  });
 }
 export async function reply(ctx, id, text) {
   return inTransaction(ctx.db, async (db) => {
