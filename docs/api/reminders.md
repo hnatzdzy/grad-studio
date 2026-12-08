@@ -35,11 +35,11 @@ Errors, checked in this order:
 | 403 | `FORBIDDEN` | The role is not `customer` | `Bạn không có quyền thực hiện thao tác này.` |
 | 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
 
-Data the examples need, so the starting data of the mock (and of the PA#4 seed) has to provide it: `reminderLeadHours` is 24 (the examples of `admin.md`, sent before this file, keep it at 24), and booking `GS-1024` of `linh` is in `Đã đặt lịch` with the make-up at 13:00 and the shoot at 14:00 on 24/10/2026. The examples of `payments.md`, sent before this file, move it there from `Chờ cọc 30%`.
+Each PA#4 contract file runs on a fresh seed. GS-1024 is initially waiting for its deposit and has no reminder. After a verified deposit, its reminder is for the 13:00 make-up and nominally 13:00 on 23/10/2026. That payment transition is tested in the F7 HTTP tests, not assumed to have run in a previous file. The historical GS-1020 reminder is present on the fresh seed.
 
 Linh also has the older booking `GS-1020` (CV shoot, make-up at 08:30 on 17/10/2026, see `bookings-admin.md`), whose reminder was already sent on 16/10/2026 at 08:30. Its `sendAt` is earlier, so it comes first in her list.
 
-Examples. Linh opens her reminders after paying the deposit. The `GS-1020` reminder comes first. The reminder for `GS-1024` goes out 24 hours before the 13:00 make-up, so on 23/10/2026 at 13:00:
+Examples. Linh opens her reminders on a fresh seed. The GS-1020 reminder comes first. Additional reminders, when present after payment, follow it:
 
 ```http
 GET /api/reminders HTTP/1.1
@@ -51,8 +51,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "reminders": [
-  { "id": "…", "bookingCode": "GS-1020", "milestone": "Trang điểm 08:30 ngày 17/10/2026", "sendAt": "2026-10-16T08:30:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
-  { "id": "…", "bookingCode": "GS-1024", "milestone": "Trang điểm 13:00 ngày 24/10/2026", "sendAt": "2026-10-23T13:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Chưa gửi" }, … ] }
+  { "id": "…", "bookingCode": "GS-1020", "milestone": "Trang điểm 08:30 ngày 17/10/2026", "sendAt": "2026-10-16T08:30:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" }, … ] }
 ```
 
 An Admin has no reminders of their own:
@@ -83,6 +82,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-05: Make examples independent of payment examples in another file, because PA#4 seeds before each contract file. The successful-deposit reminder remains covered by the F7 integration tests; no rule or seed changes.
 
 - 2026-11-25: Define the customer's reminder list with its e-mail status and earliest-milestone time so the in-account view uses the same records as e-mail (`1cf71c4`).
 

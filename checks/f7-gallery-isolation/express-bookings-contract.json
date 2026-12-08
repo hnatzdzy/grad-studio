@@ -1,0 +1,136 @@
+{
+  "base": "http://host.docker.internal:4317",
+  "examples": [
+    {
+      "where": "bookings-customer.md:62",
+      "request": "GET /api/bookings",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:74",
+      "request": "GET /api/bookings",
+      "expected": 401,
+      "status": 401,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:85",
+      "request": "GET /api/bookings",
+      "expected": 403,
+      "status": 403,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:97",
+      "request": "GET /api/bookings?owner=u-an",
+      "expected": 400,
+      "status": 400,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:115",
+      "request": "GET /api/bookings/GS-1024",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:127",
+      "request": "GET /api/bookings/GS-1022",
+      "expected": 403,
+      "status": 403,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:139",
+      "request": "GET /api/bookings/GS-9999",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:151",
+      "request": "GET /api/bookings/not-a-code",
+      "expected": 400,
+      "status": 400,
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    {
+      "where": "bookings-customer.md:163",
+      "request": "GET /api/bookings/GS-1020?mode=error",
+      "expected": 500,
+      "status": 200,
+      "ok": false,
+      "problems": [
+        "status: the example shows 500, the answer is 200",
+        "$.error: in the example, missing from the answer",
+        "$.booking: in the answer, not in the example"
+      ],
+      "notes": []
+    }
+  ],
+  "endpoints": [
+    "POST /api/auth/login",
+    "POST /api/auth/register",
+    "GET /api/auth/me",
+    "GET /api/availability/resources",
+    "POST /api/availability/check",
+    "POST /api/admin/bookings",
+    "GET /api/admin/bookings",
+    "GET /api/admin/bookings/{code}",
+    "PATCH /api/admin/bookings/{code}/schedule",
+    "POST /api/admin/bookings/{code}/cancel",
+    "PUT /api/admin/bookings/{code}/final-link",
+    "GET /api/bookings",
+    "GET /api/bookings/{code}",
+    "GET /api/catalogue",
+    "GET /api/catalogue/packages/{packageId}",
+    "GET /api/admin/conversations",
+    "GET /api/admin/conversations/{conversationId}",
+    "POST /api/admin/conversations/{conversationId}/messages",
+    "POST /api/admin/conversations/{conversationId}/proposals",
+    "GET /api/conversations",
+    "GET /api/conversations/{conversationId}",
+    "POST /api/conversations/messages",
+    "POST /api/conversations/{conversationId}/proposal-answers",
+    "GET /api/admin/accounts",
+    "POST /api/admin/accounts",
+    "GET /api/admin/settings",
+    "PUT /api/admin/settings",
+    "GET /api/bookings/{code}/gallery",
+    "PUT /api/bookings/{code}/selection",
+    "POST /api/bookings/{code}/receive",
+    "GET /api/previews/{photoId}",
+    "GET /api/admin/notifications",
+    "POST /api/payments",
+    "GET /api/payments/{id}",
+    "POST /api/payments/vnpay/confirm",
+    "GET /api/reminders",
+    "GET /api/staff/jobs",
+    "GET /api/staff/jobs/{jobId}",
+    "PATCH /api/staff/jobs/{jobId}",
+    "PATCH /api/staff/jobs/{jobId}/editing",
+    "POST /api/staff/jobs/{jobId}/editing/report",
+    "POST /api/staff/jobs/{jobId}/photos"
+  ],
+  "covered": ["GET /api/bookings", "GET /api/bookings/{code}"],
+  "fails": 1
+}

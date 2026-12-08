@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../../auth/roles.js';
 import { keepDialogTabFocus } from '../keepDialogTabFocus.js';
+import UiIcon from '../UiIcon.jsx';
 import Logo from './Logo.jsx';
 
 // The header of the export (components/customer/Header.tsx) on the F1 pages.
@@ -64,6 +65,7 @@ export default function PublicHeader() {
   const toggle = useRef(null);
 
   const signedIn = status === 'signedIn';
+  const isCustomer = signedIn && user.role === 'customer';
   const home = pathname === '/';
   const clear = home && !scrolled;
   // From K2 and K3, signing in comes back to the same page (LoginPage reads ?next=).
@@ -71,15 +73,15 @@ export default function PublicHeader() {
   const links = signedIn
     ? [
         ...NAV,
-        ...(user.role === 'customer' ? [CHAT] : []),
+        ...(isCustomer ? [CHAT] : []),
         {
           to: ROLE_HOME[user.role],
           label: ROLE_HOME_LABEL[user.role],
           end: user.role !== 'customer',
         },
-        ...(user.role === 'customer' ? [REMINDERS] : []),
       ]
     : NAV;
+  const drawerLinks = isCustomer ? [...links, REMINDERS] : links;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
@@ -143,6 +145,17 @@ export default function PublicHeader() {
         <div className="pub-account">
           {signedIn && (
             <>
+              {isCustomer && (
+                <NavLink
+                  to={REMINDERS.to}
+                  end={REMINDERS.end}
+                  className="pub-icon-button pub-reminders-link"
+                  aria-label={REMINDERS.label}
+                  title={REMINDERS.label}
+                >
+                  <UiIcon name="bell" />
+                </NavLink>
+              )}
               <UserChip user={user} />
               <button type="button" className="pub-text-action" onClick={handleSignOut}>
                 Đăng xuất
@@ -210,7 +223,7 @@ export default function PublicHeader() {
             </div>
             <nav aria-label="Điều hướng chính trong menu" className="pub-drawer-nav">
               <ul>
-                {links.map((link) => (
+                {drawerLinks.map((link) => (
                   <li key={link.to}>
                     <NavLink
                       to={link.to}

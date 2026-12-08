@@ -1,0 +1,1277 @@
+{
+  "checkedAt": "2026-12-06T13:43:10.910Z",
+  "target": "mock",
+  "results": [
+    {
+      "label": "mock-gallery-error",
+      "width": 360,
+      "scrollWidth": 345,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": true,
+      "galleryText": "Tiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "mainErrors": 1,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 500
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào.",
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "label": "mock-retry",
+      "width": 360,
+      "scrollWidth": 345,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 2,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 500
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-slow-core-visible",
+      "width": 360,
+      "scrollWidth": 345,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": true,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n\nĐang tải thông tin ảnh…",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET"
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nĐang tải thông tin ảnh…\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-slow-complete",
+      "width": 360,
+      "scrollWidth": 345,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-empty-lists",
+      "width": 360,
+      "scrollWidth": 345,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-normal",
+      "width": 360,
+      "scrollWidth": 345,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "mock-gallery-error",
+      "width": 768,
+      "scrollWidth": 753,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": true,
+      "galleryText": "Tiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "mainErrors": 1,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 500
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào.",
+      "landmarks": ["banner", "main", "contentinfo"]
+    },
+    {
+      "label": "mock-retry",
+      "width": 768,
+      "scrollWidth": 753,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 2,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 500
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-slow-core-visible",
+      "width": 768,
+      "scrollWidth": 753,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": true,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n\nĐang tải thông tin ảnh…",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET"
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nĐang tải thông tin ảnh…\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-slow-complete",
+      "width": 768,
+      "scrollWidth": 753,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-empty-lists",
+      "width": 768,
+      "scrollWidth": 753,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-normal",
+      "width": 768,
+      "scrollWidth": 753,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "mock-gallery-error",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": true,
+      "galleryText": "Tiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "mainErrors": 1,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 500
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào.",
+      "landmarks": ["banner", "main", "contentinfo", "navigation"]
+    },
+    {
+      "label": "mock-retry",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 2,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 500
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-slow-core-visible",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": true,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n\nĐang tải thông tin ảnh…",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET"
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nĐang tải thông tin ảnh…\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-slow-complete",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-empty-lists",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "gallery-normal",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nChờ cọc 30%\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1024\n\n○\n\nCọc 30%\n\nChưa thanh toán\n\n○\n\nBuổi chụp\n\nChưa có trạng thái công việc\n\n○\n\nLưu lựa chọn ảnh\n\nChưa lưu lựa chọn\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa có trạng thái công việc\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\n\nChưa có nhắc lịch cho GS-1024.\n\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nChưa thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\n\nLịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.\n\nThanh toán cọc 30% (540.000đ)\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\n\nChưa có lần thanh toán nào.\n\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "remaining-eligibility-unknown-on-gallery-error",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Chân dung CV",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": true,
+      "galleryText": "Tiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "mainErrors": 1,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1020",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1020/gallery",
+          "method": "GET",
+          "status": 500
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nChân dung CV\nĐã đặt lịch\nLịch đã thống nhất\n\nChân dung CV\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n10 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nNhắc lịch\nNhắc lịch GS-1020\nĐã gửi\n\nTrang điểm 08:30 ngày 17/10/2026\n\nThời điểm gửi: 08:30 ngày 16/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1020 →\nThanh toán\nGiá đã chốt\n690.000đ\nCọc 30%\n207.000đ\nĐã thanh toán\nCòn lại 70%\n483.000đ\nTrả sau khi chọn ảnh\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\n\nChưa có thông tin ảnh để xác định bước thanh toán 70%.\n\nLịch sử thanh toán\nCọc 30%\npay-9005: 207.000đ\nĐã thanh toán\n\nTạo lúc 09:00 ngày 15/10/2026\n\nHết hạn 09:15 ngày 15/10/2026\n\nGhi nhận kết quả 09:01 ngày 15/10/2026\n\nXem kết quả →\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "double-click-remaining-applied-once",
+      "code": "GS-1020",
+      "creates": [
+        {
+          "path": "/api/payments",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "outcomes": [
+        {
+          "path": "/api/payments/pay-1/result",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "bookingStatus": "Đã đặt lịch"
+    },
+    {
+      "label": "server-refuses-stale-remaining-eligibility",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Chân dung CV",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1020\n\n✓\n\nCọc 30%\n, đã xong\n\nĐã ghi nhận cọc\n\n✓\n\nBuổi chụp\n, đã xong\n\nHoàn thành\n\n✓\n\nLưu lựa chọn ảnh\n, đã xong\n\n1 ảnh đã lưu\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa bắt đầu\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 1,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 2,
+        "paymentPosts": 1
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1020",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1020/gallery",
+          "method": "GET",
+          "status": 500
+        },
+        {
+          "path": "/api/bookings/GS-1020/gallery",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/payments",
+          "method": "POST",
+          "status": 409
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nChân dung CV\nĐã đặt lịch\nLịch đã thống nhất\n\nChân dung CV\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n10 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1020\n\n✓\n\nCọc 30%\n, đã xong\n\nĐã ghi nhận cọc\n\n✓\n\nBuổi chụp\n, đã xong\n\nHoàn thành\n\n✓\n\nLưu lựa chọn ảnh\n, đã xong\n\n1 ảnh đã lưu\n\n○\n\nThanh toán 70%\n\nSau khi chụp và lưu lựa chọn\n\n○\n\nChỉnh ảnh\n\nChưa bắt đầu\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\nNhắc lịch GS-1020\nĐã gửi\n\nTrang điểm 08:30 ngày 17/10/2026\n\nThời điểm gửi: 08:30 ngày 16/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1020 →\nThanh toán\nGiá đã chốt\n690.000đ\nCọc 30%\n207.000đ\nĐã thanh toán\nCòn lại 70%\n483.000đ\nTrả sau khi chọn ảnh\n\nChưa thể thanh toán phần còn lại ở bước này.\n\nThanh toán 70% (483.000đ)\nTải lại trạng thái\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\nLịch sử thanh toán\nCọc 30%\npay-9005: 207.000đ\nĐã thanh toán\n\nTạo lúc 09:00 ngày 15/10/2026\n\nHết hạn 09:15 ngày 15/10/2026\n\nGhi nhận kết quả 09:01 ngày 15/10/2026\n\nXem kết quả →\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "double-click-deposit-applied-once",
+      "code": "GS-1024",
+      "creates": [
+        {
+          "path": "/api/payments",
+          "method": "POST",
+          "status": 201
+        }
+      ],
+      "outcomes": [
+        {
+          "path": "/api/payments/pay-2/result",
+          "method": "POST",
+          "status": 200
+        }
+      ],
+      "bookingStatus": "Đã đặt lịch"
+    },
+    {
+      "label": "paid-deposit-and-reminder-visible-with-gallery-error",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Gói Tốt nghiệp Premium",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": true,
+      "galleryText": "Tiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại",
+      "mainErrors": 1,
+      "counts": {
+        "booking": 1,
+        "reminders": 1,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 500
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1024\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nGói Tốt nghiệp Premium\nĐã đặt lịch\nLịch đã thống nhất\n\nTốt nghiệp cá nhân\n\n13:00–14:00\n\nTrang điểm\n\nThứ Bảy, 24 tháng 10, 2026\n\nMai\n\n14:00–16:00\n\nChụp ảnh\n\nThứ Bảy, 24 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n30 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n\nCó lỗi xảy ra, vui lòng thử lại.\n\nThử lại\nNhắc lịch\nNhắc lịch GS-1024\nChưa gửi\n\nTrang điểm 13:00 ngày 24/10/2026\n\nThời điểm gửi: 13:00 ngày 23/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1024 →\nThanh toán\nGiá đã chốt\n1.800.000đ\nCọc 30%\n540.000đ\nĐã thanh toán\nCòn lại 70%\n1.260.000đ\nTrả sau khi chọn ảnh\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\n\nChưa có thông tin ảnh để xác định bước thanh toán 70%.\n\nLịch sử thanh toán\nCọc 30%\npay-2: 540.000đ\nĐã thanh toán\n\nTạo lúc 20:43 ngày 6/12/2026\n\nHết hạn 20:58 ngày 6/12/2026\n\nGhi nhận kết quả 20:43 ngày 6/12/2026\n\nXem kết quả →\nCòn lại 70%\n\nChưa có lần thanh toán nào."
+    },
+    {
+      "label": "late-gallery-answer-does-not-replace-new-booking",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "h1": 1,
+      "headings": [
+        "Chân dung CV",
+        "Lịch đã thống nhất",
+        "Tiến trình ảnh",
+        "Nhắc lịch",
+        "Thanh toán",
+        "Lịch sử thanh toán"
+      ],
+      "core": true,
+      "galleryLoading": false,
+      "galleryError": false,
+      "galleryText": "Tiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1020\n\n✓\n\nCọc 30%\n, đã xong\n\nĐã ghi nhận cọc\n\n✓\n\nBuổi chụp\n, đã xong\n\nHoàn thành\n\n✓\n\nLưu lựa chọn ảnh\n, đã xong\n\n1 ảnh đã lưu\n\n✓\n\nThanh toán 70%\n, đã xong\n\nĐã thanh toán\n\n○\n\nChỉnh ảnh\n\nChưa bắt đầu\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh",
+      "mainErrors": 0,
+      "counts": {
+        "booking": 1,
+        "reminders": 2,
+        "gallery": 1,
+        "paymentPosts": 0
+      },
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1024/gallery",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1020",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/reminders",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1020/gallery",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "text": "← Lịch chụp của tôi\nBooking GS-1020\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nChân dung CV\nĐã đặt lịch\nLịch đã thống nhất\n\nChân dung CV\n\n08:30–09:00\n\nTrang điểm\n\nThứ Bảy, 17 tháng 10, 2026\n\nMai\n\n09:00–10:00\n\nChụp ảnh\n\nThứ Bảy, 17 tháng 10, 2026\n\nTuấn, Phòng B\n\nẢnh chỉnh\n10 ảnh\nDịch vụ thêm đã chốt\nTrang điểm\nXem lại tư vấn hoặc nhắn studio →\nTiến trình ảnh\n✓\n\nBooking đã tạo\n, đã xong\n\nGS-1020\n\n✓\n\nCọc 30%\n, đã xong\n\nĐã ghi nhận cọc\n\n✓\n\nBuổi chụp\n, đã xong\n\nHoàn thành\n\n✓\n\nLưu lựa chọn ảnh\n, đã xong\n\n1 ảnh đã lưu\n\n✓\n\nThanh toán 70%\n, đã xong\n\nĐã thanh toán\n\n○\n\nChỉnh ảnh\n\nChưa bắt đầu\n\n○\n\nNhận ảnh\n\nChờ file cuối và xác nhận nhận ảnh\n\nNhắc lịch\nNhắc lịch GS-1020\nĐã gửi\n\nTrang điểm 08:30 ngày 17/10/2026\n\nThời điểm gửi: 08:30 ngày 16/10/2026\n\nKênh: E-mail, Trong tài khoản\n\nXem booking GS-1020 →\nThanh toán\nGiá đã chốt\n690.000đ\nCọc 30%\n207.000đ\nĐã thanh toán\nCòn lại 70%\n483.000đ\nĐã thanh toán\nChọn ảnh cần chỉnh\nXem tiến độ nhận ảnh\n\nBạn đã thanh toán 70%.\n\nLịch sử thanh toán\nCọc 30%\npay-9005: 207.000đ\nĐã thanh toán\n\nTạo lúc 09:00 ngày 15/10/2026\n\nHết hạn 09:15 ngày 15/10/2026\n\nGhi nhận kết quả 09:01 ngày 15/10/2026\n\nXem kết quả →\nCòn lại 70%\npay-1: 483.000đ\nĐã thanh toán\n\nTạo lúc 20:43 ngày 6/12/2026\n\nHết hạn 20:58 ngày 6/12/2026\n\nGhi nhận kết quả 20:43 ngày 6/12/2026\n\nXem kết quả →"
+    },
+    {
+      "label": "ownership-failure-does-not-request-associated-data",
+      "text": "← Lịch chụp của tôi\nBooking GS-1022\n\nLịch đã thống nhất, các khoản thanh toán và tiến độ của bạn.\n\nBạn không có quyền thực hiện thao tác này.\n\nThử lại",
+      "requests": [
+        {
+          "path": "/api/catalogue",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/auth/me",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "path": "/api/bookings/GS-1022",
+          "method": "GET",
+          "status": 403
+        }
+      ]
+    }
+  ],
+  "exceptions": []
+}
