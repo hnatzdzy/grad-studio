@@ -567,7 +567,10 @@ describe('staff jobs', () => {
         const makeup = await patch('job-GS-1020-makeup', { status: 'Đang làm' }, mai());
         assert.equal(makeup.status, 200, makeup.text);
         // The payment row was not rewritten to reach this.
-        const p = await db.query("SELECT status FROM payments WHERE type = 'remaining'");
+        const p = await db.query(
+          "SELECT status FROM payments WHERE type = 'remaining' AND booking_code = $1",
+          ['GS-1020'],
+        );
         assert.deepEqual(p.rows, [{ status: 'Chờ thanh toán' }]);
       });
 
@@ -830,6 +833,54 @@ describe('staff jobs', () => {
       // The hand-off never becomes the customer's final link.
       const b = await db.query("SELECT final_link FROM bookings WHERE code = 'GS-1020'");
       assert.equal(b.rows[0].final_link, null);
+    });
+
+    test('F8 report retry: after a due-date-only edit, the preceding input version is stale', async () => {
+      await ready();
+      let res = await editing('job-GS-1020-edit', { version: 1, changes: allDone });
+      assert.equal(res.status, 200, res.text);
+      const input = res.body.job.editing.version;
+
+      const url = 'https://files.example.org/GS-1020-edited';
+      res = await report('job-GS-1020-edit', { version: input, handoffUrl: url });
+      assert.equal(res.status, 200, res.text);
+      const reported = res.body.job.editing;
+      assert.equal(reported.version, input + 1);
+      // The retry with the same input right after the report still answers 200 (no later mutation).
+      res = await report('job-GS-1020-edit', { version: input, handoffUrl: url });
+      assert.equal(res.status, 200, res.text);
+      assert.equal(res.body.job.editing.version, reported.version);
+      assert.equal(res.body.job.editing.reportedAt, reported.reportedAt);
+
+      // Only the due date changes: a new version, the report and the hand-off are kept.
+      res = await editing('job-GS-1020-edit', { version: reported.version, dueDate: '2026-10-30' });
+      assert.equal(res.status, 200, res.text);
+      const dated = res.body.job.editing;
+      assert.equal(dated.version, reported.version + 1);
+      assert.equal(dated.dueDate, '2026-10-30');
+      assert.equal(dated.reportedAt, reported.reportedAt);
+      assert.equal(dated.reportedBy, reported.reportedBy);
+      assert.deepEqual(dated.handoff, reported.handoff);
+
+      // The report's version and its input version are both stale now: 409, nothing changes.
+      for (const version of [reported.version, input]) {
+        const state = await snapshot();
+        const stale = await report('job-GS-1020-edit', { version, handoffUrl: url });
+        assert.equal(stale.status, 409, `version ${version} ${stale.text}`);
+        assert.deepEqual(stale.body, conflict(VERSION_CONFLICT));
+        assert.deepEqual(await snapshot(), state);
+        const e = (await jobOf('job-GS-1020-edit')).editing;
+        assert.equal(e.version, dated.version);
+        assert.equal(e.reportedAt, reported.reportedAt);
+        assert.deepEqual(e.handoff, reported.handoff);
+      }
+
+      // At the current version, the same link is still idempotent.
+      res = await report('job-GS-1020-edit', { version: dated.version, handoffUrl: url });
+      assert.equal(res.status, 200, res.text);
+      assert.equal(res.body.job.editing.version, dated.version);
+      assert.equal(res.body.job.editing.reportedAt, reported.reportedAt);
+      assert.deepEqual(res.body.job.editing.handoff, reported.handoff);
     });
 
     test('F8 PO26 compatibility: Hoàn thành marks every photo done, Chưa bắt đầu resets them', async () => {
