@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.js",
     "test": "node --env-file-if-exists=.env --test --test-concurrency=1 \"test/*.test.js\"",
-    "seed": "node --env-file-if-exists=.env db/seed/index.js"
+    "seed": "node --env-file-if-exists=.env db/seed/index.js",
+    "reminders": "node --env-file-if-exists=.env src/services/reminder-mail.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
