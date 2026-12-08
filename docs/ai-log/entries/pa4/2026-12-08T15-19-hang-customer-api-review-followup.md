@@ -1,0 +1,19 @@
+### 2026-12-08 15:19 — Hằng — Correct the PO 36 draft and unblock database tests
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-08T15-08-hang-customer-api-review-followup.md`.
+- **Changed:**
+  - Local test environment, not in Git: Claude started the installed Docker Desktop and created the container `gradstudio-hang-pg17-test` from the local `postgres:17` image (no download), published only on `127.0.0.1:55437`, database `gradstudio_test`. It first checked that neither the name nor the port was in use. The PostgreSQL 16 service (port 5434) and the other containers were not touched. `server/.env` (ignored by `.gitignore`) was written from `.env.example` by a script that generated the database password and `JWT_SECRET` without printing them; `APP_NOW=2026-10-23T14:00`; `UPLOAD_DIR` is `D:/BaiTapKi1Nam4/Web/Project/gradstudio-hang-uploads-test`, outside the repository.
+  - `docs/api/conversations-customer.md` (uncommitted draft, continued from the previous turn): the PO 36 section now separates *What PO 36 requires* (the PO's behaviour and the server's duties: one lock with booking creation, history kept, nothing ended by a refused request) from *Not decided yet* (six open points: how an ended agreement appears, with `invalidated` only as an option; what "another time" is compared with; how a costume-only request is recognised; a `pending` proposal; the head count; the `409` message). Removed the attribution "Hằng's decision, 08/12/2026", the `invalidated` row in the `proposal-answers` table, the PO 36 test cases built on the undecided rules and the separate JSON answer shape. Added why the agreed case of PO 36 is not a static example yet. The decisions of 27/11/2026 were not changed. Commit: pending.
+- **Rejected:** The previous draft's comparison rules (earliest item as the agreed time, the costume list, keeping a `pending` proposal answerable) and the `invalidated` status as settled decisions: Hằng had not approved them.
+- **Went wrong → caught by → follow-up:**
+  - In the previous turn Claude wrote new design choices into the contract as "Hằng's decision, 08/12/2026" without her approval. Hằng caught it in review. This turn rewrote them as open points for Vy and Yến; only the PO 36 requirements stay as rules.
+  - In the previous turn Claude reported the agreed PO 36 case as impossible to show as an HTTP example because of the seed. Hằng asked for a real evaluation. Result: accepting Linh's seeded `prop-linh-pending` would set up the case, but it is the same proposal that the decline example and the two refusals after it use, and the contract-check cannot read generated IDs from answers. The contract states this; reordering the examples is left to Hằng.
+  - The 161/161 contract-check result on the mock does not show that PO 36 works: neither the mock nor the server implements it.
+- **Checks:**
+  - Before running the tests, Claude checked the database target through `DATABASE_URL`: `gradstudio_test`, PostgreSQL 17.11, 0 tables in `public`.
+  - `npm test` in `server/` against that database: 149 tests, 149 pass, 0 fail, 0 cancelled, 0 skipped, about 84 s.
+  - contract-check against a fresh mock on port 3101: 161/161, 0 FAIL; then Claude stopped that mock. This is a regression check of the existing examples only.
+  - `npm run check`: passed.
+  - Not run: contract-check against the Express server (the customer endpoints do not exist yet); any test of PO 36.
+- **Remaining:** Hằng reviews the corrected draft before committing the contract. The open PO 36 points go to Vy and Yến. The red HTTP tests for the catalogue come next and do not wait for PO 36. Multer, approved by Vy, is to be added in its own dependency commit on the F8/F9 branch; it was not added in this turn. The R6 test that calls Vy's payment endpoint stays, and stays red until that endpoint exists.
