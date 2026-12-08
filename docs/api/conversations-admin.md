@@ -254,6 +254,8 @@ For example, a customer request can contain `{"shootType":"Chân dung CV","prefe
 
 ## Changes
 
+- 2026-12-08: Remove the historical PR #16 class-seed warning because the PA#4 seed includes the complete per-person package.
+
 - 2026-12-08: Align the list example and linked booking with the PA#4 seed because the grader reseeds before each contract file.
 
 - 2026-12-02: Include `resourceDetails` in the proposal-send response example, so the example covers the same display labels as the list and detail reads (`7ed6619`).
