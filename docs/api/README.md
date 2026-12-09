@@ -154,6 +154,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PUT | `/api/bookings/{code}/selection` | customer | [gallery.md](gallery.md) |
 | POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
 | GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
+| PUT | `/api/admin/notifications/{id}/read` | admin | [notifications-admin.md](notifications-admin.md) |
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/providers` | customer | [payments.md](payments.md) |

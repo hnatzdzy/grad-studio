@@ -1,0 +1,22 @@
+### 2026-12-08 23:57 — Yến — Review of F4 concurrent read snapshot fix
+
+- **Who / Tool:** Trần Kim Yến · Claude Code, Claude Opus 5.5.
+- **Request:** [Review prompt, round 6](../../../brief/entries/pa4/2026-12-08T23-57-yen-review-f4-read-snapshot.md): check the fix for Vy's PR #78 review (GET Admin conversation detail returned 500 when a proposal was committed between its SELECTs) on `yen/f4-conversations-admin` at `2d4a2a6` (test `c6f9c24`, code `521169e`).
+- **Changed:** No code changed; findings in the review handed to Codex (`D:\Temp\gs-yen-review-out\vong-6\REVIEW.md`, lane B: 0 blocking, 0 should-fix, 3 notes, no fix request). The branch can be pushed; after the push the PR #78 description must name the new head and its CI run.
+- **Rejected:** Nothing was proposed for the repository.
+- **Went wrong → caught by → told it:** A parallel-request loop (40 rounds of 12 GETs and one POST on port 3212) showed no failure on either the old or the fixed commit, so it could not tell them apart. It was kept out of the evidence and replaced by a table-lock reproduction.
+- **Checks:**
+  - **History:** reflog shows only forward commits: brief `9380ca1`, test `c6f9c24`, code `521169e`, AI-LOG `2d4a2a6`. `conversations-admin.test.js` is unchanged since `d9633a7`. Review ran in its own detached worktree `D:\Temp\gs-yen-cr-b` with `gradstudio_yen_crb_test` / `gradstudio_yen_crb` and port 3212.
+  - **Red then green:** at `c6f9c24` the regression failed once, at line 90, with GET 500 `INTERNAL`. The first GET 200 and the concurrent POST 201 had passed. At `2d4a2a6` it passed. It then passed 20 of 20 consecutive runs.
+  - **Independent reproduction:** a psql session took `LOCK TABLE messages IN ACCESS EXCLUSIVE MODE`. A real GET detail was sent and waited on the messages SELECT, confirmed in `pg_stat_activity`. The lock session then committed a new proposal, its `proposal` message and `current_proposal_id`.
+    - At `c6f9c24`: 10 of 10 GETs returned 500. The server logged `TypeError: Cannot destructure property 'status' of 'offers.get(...)'` at `repositories/conversations-admin.js:68`.
+    - At `2d4a2a6`: 10 of 10 returned 200, byte-identical to the read before the commit.
+  - **Code reading:** `detail()` opens `inTransaction` on the pool. Its first statement is `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY`. `read()` then runs `summaries`, `resourceRows`, `proposals` and `messages` sequentially on the same client, so they share one snapshot. `list()` stays READ COMMITTED: it can show different conversations at different moments, but it has no path to a 500.
+  - **Server tests:** `npm test` gave 242 of 242 passed, 0 failed, cancelled, skipped or todo, in 123.0 s. Root `npm run check` (format and lint) passed.
+  - **Contract:** on a fresh seed, `contract-check --only conversations-admin.md` gave 8/8 both normal and with `--strict-values`.
+  - **S4:** on the detail endpoint, customer2, staff3, linh and superadmin got 403, and no token got 401. The message count stayed at 26.
+  - **S1:** the three injection strings in the path id returned 404 `NOT_FOUND`. `users` kept 12 rows.
+  - **PR #78:** open, draft, `CHANGES_REQUESTED`, GitHub head `2d1e058`. The description matches the pre-push state.
+  - **Main:** the branch lacks `e6deca3` (PR #81, documentation only). `git merge-tree` merges it cleanly.
+  - **Not done:** GitHub CI for `2d4a2a6` (not pushed), a run on Node 22 (local Node 24), and the browser (no UI change).
+  - **Cleanup:** servers on 3212 stopped; Docker containers left running.
