@@ -21,3 +21,5 @@
 | Scope and cleanup | Changes since handoff cover only the brief, two A3 files and this log. Ports 3001, 3101, 5173 and the temporary browser debugging port were free after verification. |
 
 - **Not checked yet:** Round seven review and remote CI. Yến requested local work only.
+
+- **Update (2026-12-09):** Claude Code review, round 7, A-2 caught the raw provider code vnpay on A3. Codex reproduced it in Edge and added VNPay/ZaloPay display names in 909a618, preserving unknown codes. Direct navigation and reload passed at 360, 768 and 1280 px with a real signed F7 late receipt. Review A-4 also identified the existing Information card collapsing at 1280 with root text size 200%; Codex reproduced zero-width value cells. The previous text-size check covered the receipt block only. A-4 is deferred for a separate decision by Yen as requested by the review.

@@ -35,3 +35,5 @@
 - **Not checked yet:** Yến needs to choose a way out of the conflict before review round seven, so the push waits. The two ways:
   1. The list also carries `lateReceipt`, which keeps the "list equals detail" invariant. This needs a contract change and a replacement for the PO39 list test.
   2. The list keeps leaving it out. This needs a change to the old committed test.
+
+- **Update (2026-12-09):** Claude Code review, round 7, A-1 caught concurrent queries on the single snapshot connection introduced by 61d14b1. Codex reproduced the pg deprecation warning with --trace-deprecation, then serialized the resource repository queries in 5145209. The full suite passes 303/303 with zero DeprecationWarning messages.
