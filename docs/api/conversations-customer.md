@@ -13,17 +13,28 @@ The customer reads her own conversations, sends a chat message or a booking requ
 
 There is no polling. The chat screen has a **Tải tin mới** button that sends `GET /api/conversations/{conversationId}` again.
 
-Sources: PO 15, 17, 18, 22, 23, 24, 16 and 36 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [catalogue.md](catalogue.md) for packages, extras and headcount limits; the transition table and the proposal rules of [conversations-admin.md](conversations-admin.md). Two routing rules come from Vy as passed on by Hằng on 27/11/2026 and are not yet in the local `PO-DECISIONS.md`: her explanation of PO 24 for a booking request from a booked thread, and her later confirmation for a message sent from a `Hoàn thành` thread. See *Which thread a message goes to*. The `editedPhotos` snapshot of a proposal is Yến's confirmed design, passed on by Hằng on 27/11/2026. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions.
+Sources: PO 15, 17, 18, 22, 23, 24, 16 and 36 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); [catalogue.md](catalogue.md) for packages, extras and headcount limits; the transition table and the proposal rules of [conversations-admin.md](conversations-admin.md). Two routing rules come from Vy as passed on by Hằng on 27/11/2026 and are not yet in the local `PO-DECISIONS.md`: her explanation of PO 24 for a booking request from a booked thread, and her later confirmation for a message sent from a `Hoàn thành` thread. See *Which thread a message goes to*. The `editedPhotos` snapshot of a proposal is Yến's confirmed design, passed on by Hằng on 27/11/2026. Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026 and are marked *(Hằng's decision)*; they are not PO decisions. The customer side of PO 36 (*A booking request while a proposal is pending or agreed*) was decided by Hằng on 09/12/2026 on top of Vy's shared functions and migration 009 ([docs/design/po36-conversation-core.md](../design/po36-conversation-core.md)); the Admin side of the same rules is Yến's and is listed in [checks/po36-customer-admin-handoff-20261209.md](../../checks/po36-customer-admin-handoff-20261209.md), not decided here.
 
 ## Shared records
 
-The summary and the detail are exactly the objects of [conversations-admin.md § Shared conversation and chat data](conversations-admin.md#shared-conversation-and-chat-data): `conversationId`, `customerId`, `customerName`, `status`, `currentProposal` (`null`, or `proposalId`, `status`, `packageId`, `package`, `price`, `editedPhotos`, `extras`, `items` and, for a per-person package, `headcount`), `bookingCode`; the detail adds `messages[]` with `messageId`, `senderId`, `sentAt`, `kind`, `text` and the payload of each kind. A `proposal` message carries the same snapshot as `currentProposal`.
+The summary and the detail are exactly the objects of [conversations-admin.md § Shared conversation and chat data](conversations-admin.md#shared-conversation-and-chat-data): `conversationId`, `customerId`, `customerName`, `status`, `currentProposal` (`null`, or `proposalId`, `status`, `packageId`, `package`, `price`, `editedPhotos`, `extras`, `items`, `makeupRequired`, for a per-person package `headcount` and, only when `status` is `invalidated`, `invalidationReason`), `bookingCode`; the detail adds `messages[]` with `messageId`, `senderId`, `sentAt`, `kind`, `text` and the payload of each kind. A `proposal` message carries the same snapshot as `currentProposal`.
 
 `currentProposal.price` is the **total** of the booking that the server computed when Thảo sent the proposal (for a per-person package: catalogue `price` × `headcount`). `currentProposal.editedPhotos` is the package's catalogue `editedPhotos` at that moment, the number of photos the customer will choose *(confirmed by Yến)*. A booking copies the package, this total and `editedPhotos` from the proposal the customer accepted ([bookings-admin.md](bookings-admin.md), [gallery.md](gallery.md)). Nothing the customer sends sets a package name, a price, a photo count, a customer or a status.
 
 The Admin contract and mock now provide the editedPhotos snapshot. Proposal messages and currentProposal also include boolean makeupRequired under PO 32, resolved and saved by Admin from included makeup or selected extras. Customers may not send or change this snapshot; later request/catalogue changes do not rewrite an existing proposal.
 
-How an agreement ended by PO 36 appears in `currentProposal` is not decided yet (see *A booking request after an agreed time*, open point 1). Until it is, `currentProposal.status` keeps the three values of [conversations-admin.md](conversations-admin.md): `pending`, `declined` and `accepted`.
+`currentProposal.status` has four values:
+
+| `status` | Meaning |
+| --- | --- |
+| `pending` | Thảo sent it; the customer has not answered |
+| `accepted` | The customer agreed. With no booking yet, the thread is `Đã chốt lịch` |
+| `declined` | The customer refused it |
+| `invalidated` | A later booking request of the customer changed what was proposed or agreed (PO 36, below). It can no longer be answered or booked |
+
+With `invalidated`, `currentProposal` also has `invalidationReason`, always exactly `Khách đã gửi yêu cầu đổi giờ`. With the other three values the field is absent (not `null`). No timestamp of the invalidation is public. `proposalId` and the whole snapshot (package, price, `editedPhotos`, extras, items, `makeupRequired`, `headcount`) stay as they were, so the customer and Thảo still see what had been proposed or agreed. The `proposal` message and any `proposalAnswer` message of that proposal are kept unchanged in `messages[]`: a `proposal` message carries the snapshot only, never `status` or `invalidationReason`. `currentProposal` keeps pointing at the invalidated proposal until Thảo sends a new one, which then becomes `currentProposal` with status `pending`.
+
+The fourth value comes from Vy's migration 009 and shared functions. The same value and field in [conversations-admin.md](conversations-admin.md) are for Yến to add; until then the Admin DTO does not list them (see the handoff file named under *Sources*).
 
 ### The booking request payload
 
@@ -74,27 +85,53 @@ PO 15 says a message after `Hoàn thành` always opens a new thread, and PO 24 s
 
 A new thread has a new `conversationId`, the customer from the token, `status` `Chưa trả lời`, `currentProposal` `null` and `bookingCode` `null`.
 
-A `text` message never changes the thread's status, its current proposal or its booking (PO 36). A text such as "em đồng ý" or "em muốn đổi sang buổi sáng" is a chat message: it does not accept a proposal (only `POST …/proposal-answers` does) and it does not end an agreement. A booking request added to a thread whose current proposal is `declined`, or that has no proposal, leaves the thread as it is; Thảo decides whether to send a proposal. A booking request added to a thread whose current proposal is `pending` or `accepted` is the subject of the next section.
+A `text` message never changes the thread's status, its current proposal or its booking (PO 36). A text such as "em đồng ý" or "em muốn đổi sang buổi sáng" is a chat message: it does not accept a proposal (only `POST …/proposal-answers` does), it does not end an agreement and it does not bring an `invalidated` proposal back. A booking request added to a thread whose current proposal is `declined` or `invalidated`, or that has no proposal, leaves the thread's status and proposal as they are; Thảo decides whether to send a proposal. A booking request added to a thread whose current proposal is `pending` or `accepted` is the subject of the next section.
 
-### A booking request after an agreed time (PO 36)
+### A booking request while a proposal is pending or agreed (PO 36)
 
-**What PO 36 requires.** When the thread that receives a `bookingRequest`, after the routing above, has no booking, is `Đã chốt lịch` and its current proposal is `accepted`:
+PO 36 says that once a time is agreed, a booking request for another day, time or package ends that agreement, and a request that only adds a costume rental keeps it. The rules below are how this contract applies it *(Hằng's decision of 09/12/2026, on Vy's shared `invalidateProposalForRequest`; the extension to a `pending` proposal, the head count and make-up were confirmed by Vy for the shared functions)*. They are the behaviour of the server; the production endpoint does not do it yet (see *Changes*).
 
-- A request for another day, another time or another package ends the agreed time at once. The thread goes back to `Đang tư vấn`, and **Tạo booking** is blocked with the reason `Khách đã gửi yêu cầu đổi giờ`. A booking can no longer be created from the old time. Thảo checks the schedule and sends a proposal, which may repeat the old time; only the customer's acceptance of that proposal brings the thread back to `Đã chốt lịch` and allows a booking.
-- A request that only adds a costume rental (Thuê trang phục) keeps the time and `Đã chốt lịch`. Thảo records the extra when she creates the booking; the price does not change (PO 6) and costumes are not checked for clashes (PO 10).
-- A request that adds an extra needing more people or more time, such as `Trang điểm`, needs Thảo to check the schedule and send a new proposal that the customer accepts again.
-- A chat message (`text`) changes nothing (above).
+**When.** After the routing of *Which thread a message goes to*, the thread that will receive a `bookingRequest` has no booking and its current proposal is `pending` or `accepted`. With any other current proposal (none, `declined`, `invalidated`) the request is only appended.
 
-What the server must also guarantee, from [AGENTS.md](../../AGENTS.md) §1 and §6: ending an agreement and creating a booking from it cannot both succeed (they run under the same lock on the thread, and whichever comes second sees the result of the first); the earlier proposal, the customer's acceptance and every message stay in the thread's history; a refused request (400, 403, 404) ends nothing.
+**What it is compared with.** The new request is compared with the **latest `bookingRequest` of the customer already stored in that same thread**, before the new one is appended. It is never compared with the times of Thảo's proposal: for GS-1024 Linh asked for 09:00 and agreed to make-up at 13:00 and the shoot at 14:00, so a request that keeps 09:00 and only adds a costume does not count as another time. If the thread has no earlier booking request, nothing shows that the proposal still matches, and the request counts as a change.
 
-**Not decided yet.** The points below are open, to be agreed with Vy (shared conversation functions and schema) and Yến ([conversations-admin.md](conversations-admin.md), [bookings-admin.md](bookings-admin.md)). Neither the server nor the mock implements PO 36 until a later line in *Changes* records the choice:
+**What counts as a change.** The comparison uses the fields of *The booking request payload*:
 
-1. **How an ended agreement appears.** One option: a fourth value of `currentProposal.status`, for example `invalidated`, with the proposal kept as the current one so that Thảo still sees what had been agreed. It would need a schema value and a shared function that ends the agreement atomically (Vy), and the value and the booking refusal in Yến's contracts.
-2. **What "another time" is compared with.** `request.preferredStart` is the customer's wish, while the agreed times are the ones Thảo proposed: for GS-1024 Linh asked for 09:00 and agreed to make-up at 13:00 and the shoot at 14:00. A request that only adds a costume but still carries her first wish (09:00) would look like another time. Options include comparing with the start of the proposal's earliest item, comparing with the request the agreement came from, or a request that says it only changes the extras.
-3. **How a costume-only request is recognised.** The catalogue's extras have no flag for "costume" or "needs people or time"; today they are `Trang điểm`, `Thuê áo cử nhân` and `Thuê áo dài`. Also open: whether removing an extra, or adding `Trang điểm` to a package that already includes make-up, keeps the agreement.
-4. **A changed request while a proposal is `pending`.** PO 36 names only an agreed time. Whether a `pending` proposal stays answerable after a request for another day, time or package, or ends too. The examples below send two booking requests while `prop-linh-pending` is pending and expect it unchanged; if it ends, those examples change too.
-5. **The head count** of a per-person package: PO 36 does not name it, but a different count changes the total price of the proposal.
-6. **Answering an ended proposal.** Which `409` message `POST …/proposal-answers` gives.
+| Field | A change when |
+| --- | --- |
+| `preferredStart` | Another instant (compared as a point in time, so the same time written another way is not a change). Another day and another hour are both changes |
+| `packageId` | Another package, or a package added or removed (`null`). `package`, the display name, is not compared |
+| `headcount` | Another number; a missing `headcount` and `null` are the same |
+| `shootType` | Another text, only when `packageId` is `null` in both. With a package it comes from the catalogue and is not compared |
+| `extras` | Compared as a set: the order of the names never matters. A name added or removed is a change unless it is a **costume** (below). `Trang điểm` added or removed is always a change, even when the package already includes make-up |
+
+A request equal to the previous one (also with the extras in another order), or one that only adds or removes costumes, is **not** a change.
+
+**Costumes.** The server owns an explicit list of the extras that are costumes: `Thuê áo cử nhân` and `Thuê áo dài`, the exact names of the catalogue's shared `extras` list today. The list covers a costume removed from the earlier request as well as one added in the new one. It is not taken from the request body (a field such as `costumeExtras` is refused like any other unknown field), not guessed from a name such as `Thuê …` or from a description, and not "every extra except `Trang điểm`": an extra that is not on the list counts as a change. The catalogue does not publish this classification; no catalogue field, endpoint or migration is added for it. If the catalogue renames or adds an extra, the list is changed in the server together with it.
+
+**What a change does.** In the same transaction and under the same lock on the receiving thread as the append:
+
+- the current proposal becomes `invalidated`, with `invalidationReason` `Khách đã gửi yêu cầu đổi giờ`; its snapshot, its `proposal` message, any `proposalAnswer` message and the time it was answered stay as they were;
+- the thread becomes `Đang tư vấn` (from `Đã chốt lịch`, or it already was);
+- the new `bookingRequest` message is appended;
+- `currentProposal` still names the invalidated proposal until Thảo sends a new one. Thảo may then propose again, also the same time; only the customer's acceptance of that new proposal brings the thread back to `Đã chốt lịch`.
+
+**What no change does.** The request is appended; the proposal keeps its status (`pending` stays answerable, `accepted` keeps `Đã chốt lịch`) and the thread keeps its status. For a costume-only change of an agreed time, the agreed snapshot (time, price, head count, make-up) does not change and is not rewritten to look like the request; which costumes the booking records is for Thảo's booking creation (see below).
+
+**A repeated request.** Once the proposal is `invalidated`, later booking requests to the thread, changed or not, append their message and leave it `invalidated`, with nothing else changed.
+
+**Answering an invalidated proposal.** `POST …/proposal-answers` for the current proposal when it is `invalidated` answers `409 INVALID_STATUS` `Khách đã gửi yêu cầu đổi giờ` for `accepted` and for `declined`. The other refusals keep their messages and their order (see that endpoint).
+
+**A booking at the same time.** Ending a proposal and creating a booking from it never both succeed. Both take the lock on the thread; whichever is second sees the result of the first:
+
+- the request is first: the proposal is `invalidated`, and Thảo's later **Tạo booking** from it is refused with `409 INVALID_STATUS` and the same reason (Yến's endpoint, through Vy's `withBookableProposal`);
+- the booking is first: the receiving thread now has a booking, so the request is routed again, as one sent from a booked thread (to the open thread, or a new thread if there is none). Nothing is appended to the booked thread, and its proposal, status and history stay as they were.
+
+The routing lock of the customer's threads is taken first, then the lock of the receiving thread; the shared function joins this transaction and never commits on its own, so the request is never appended after a separate commit of the invalidation.
+
+**What changes nothing.** A refused request (400, 401, 403, 404) appends no message and invalidates nothing. A `text` changes nothing (above). A booking request never touches a thread other than the one that receives it: the booked or `Hoàn thành` thread it was sent from keeps its agreement.
+
+**The booking that follows a costume-only change.** This contract only records the customer's requests. For Yến's booking creation, Hằng asks that, when only costumes changed after an agreement, the booking keeps the accepted proposal's time, price, head count and make-up and its extras that are not costumes, and takes the costumes from the latest `bookingRequest` stored in the thread, read under the same lock and transaction as the guard and the insert. The new request is not copied over the agreed snapshot, and the proposal is not changed to match it. If the request and the guard cannot be shown to agree, the booking is not created silently from data that differ. This is for Yến to confirm in [bookings-admin.md](bookings-admin.md); it is not decided by this file.
 
 ## Common rules
 
@@ -131,9 +168,9 @@ Request body (JSON):
 | `text` | string | yes | Trimmed, 1 to 2000 characters, as Admin's reply. For a booking request it is the visible text of the message |
 | `request` | object | with `bookingRequest` only | The *sent* fields of *The booking request payload*; refused with `text` |
 
-Checked in this order: token and role; body fields, including the form of `conversationId` (400); whether that thread exists (404), then whether it is hers (403); then the thread is chosen as in *Which thread a message goes to*.
+Checked in this order: token and role; body fields, including the form of `conversationId` (400); whether that thread exists (404), then whether it is hers (403); then the thread is chosen as in *Which thread a message goes to*; for a `bookingRequest`, the receiving thread is compared and its proposal possibly invalidated as in *A booking request while a proposal is pending or agreed (PO 36)*, and the message is appended, all in one transaction.
 
-Success `201`: `{ "conversation": { … } }`, the detail of the thread that received the message, with the new message last. Its `conversationId` is the thread to show; it differs from the one sent when the message was moved to the open thread or a new one.
+Success `201`: `{ "conversation": { … } }`, the detail of the thread that received the message, with the new message last. Its `conversationId` is the thread to show; it differs from the one sent when the message was moved to the open thread or a new one. Its `status` and `currentProposal` are read after the request: a booking request that invalidated the proposal answers `Đang tư vấn` and `currentProposal.status` `invalidated` with `invalidationReason`. PO 36 adds no error to this endpoint.
 
 Field messages in `details.fields`:
 
@@ -178,7 +215,8 @@ Checked in this order, and the first failure answers:
 | 403 | `FORBIDDEN` | The thread is another customer's | `Bạn không có quyền thực hiện thao tác này.` |
 | 409 | `INVALID_STATUS` | The thread has a booking or is `Hoàn thành` | `Hội thoại này đã có booking, không thể trả lời đề xuất.` |
 | 404 | `NOT_FOUND` | No proposal with this ID in this thread | `Không tìm thấy đề xuất này.` |
-| 409 | `INVALID_STATUS` | The proposal exists but is not `currentProposal` (replaced, PO 18, 23) | `Đề xuất này đã được thay bằng đề xuất mới.` |
+| 409 | `INVALID_STATUS` | The proposal exists but is not `currentProposal` (replaced, PO 18, 23), also when it was invalidated before being replaced | `Đề xuất này đã được thay bằng đề xuất mới.` |
+| 409 | `INVALID_STATUS` | The current proposal is `invalidated` (PO 36), whatever the decision | `Khách đã gửi yêu cầu đổi giờ` |
 | 409 | `INVALID_STATUS` | The current proposal is already `accepted` or `declined` | `Bạn đã trả lời đề xuất này.` |
 
 On success the server appends a `proposalAnswer` message (`proposalId`, `decision`, `senderId` from the token and the text `Đã đồng ý lịch đề xuất.` or `Đã từ chối lịch đề xuất.`) and:
@@ -205,11 +243,23 @@ Linh's list is therefore, latest message first: `conv-linh-1024` (19/10/2026 09:
 
 **How `messages` is written.** The contract-check compares a list item by item, by position: the first item of the example with the first message, the second with the second, and so on; a `…` written as an item matches only the message at its own position, and it does not skip to the last one. So each example writes every message of the thread at that point, oldest first, including the ones added by the examples before it. The messages written before are shown by their seed `messageId`, `senderId`, `kind` and kind-specific fields, with `, …` for the rest; the new message is written in full, with `"…"` only for its generated `messageId` and `sentAt`. Before the examples, `conv-linh-1024` has 3 messages (`bookingRequest`, `proposal`, `proposalAnswer`) and `conv-linh-pending` has 2 (`bookingRequest`, `proposal`).
 
-These examples add messages to `conv-linh-1024` and `conv-linh-pending`, send a chat message to `conv-linh-pending` while `prop-linh-pending` is still pending, decline `prop-linh-pending` and, through Thảo, replace it with a new pending proposal on 28/10/2026. The replacement uses Yến's endpoint of [conversations-admin.md](conversations-admin.md) and comes last, so the examples before it do not depend on it. They create no booking and no payment and touch neither GS-1024 nor `conv-linh-1020`, so `gallery.md`, `payments.md` and `reminders.md`, sent later, see the same bookings as before. Linh is the only customer in the demo accounts; no second customer is added.
+These examples add messages to `conv-linh-1024` and `conv-linh-pending`. In `conv-linh-pending`, while the seed's `prop-linh-pending` is pending, Linh sends a request that only adds a costume (the proposal stays `pending`), then a request without a package routed from the booked thread (a change: `prop-linh-pending` becomes `invalidated`, PO 36), then a request from the services page and a chat message (it stays `invalidated`). Declining and accepting it are refused with the PO 36 reason. Thảo then replaces it with a new pending proposal on 28/10/2026, and the old ID is refused as replaced. The replacement uses Yến's endpoint of [conversations-admin.md](conversations-admin.md) and comes last, so the examples before it do not depend on it. They create no booking and no payment and touch neither GS-1024 nor `conv-linh-1020`, so `gallery.md`, `payments.md` and `reminders.md`, sent later, see the same bookings as before. Linh is the only customer in the demo accounts; no second customer is added, and the seed is not changed for these examples.
 
-**Not in the examples, for HTTP tests that read IDs from the answers:** accepting a proposal (a static example could only answer an existing pending ID once, and the only one, `prop-linh-pending`, is used here for the refusal); a new thread when the customer has no open thread (Linh always has `conv-linh-pending`); a message after `Hoàn thành` (no thread is `Hoàn thành` at this point of the suite); a per-person request with `pkg-ky-yeu` (the catalogue seed has it; it is left to a test so that the open thread does not get one more message). The test plan: start a fresh mock; as Thảo send a proposal to `conv-linh-pending` and read its `proposalId` from the answer; as Linh accept it and check `Đã chốt lịch` and `accepted`; answer it again (409); as Thảo replace it, then answer the old ID (409) and the new one; check that a failed answer leaves the detail unchanged.
+**Not in the examples, for HTTP tests that read IDs from the answers:** accepting a proposal and a successful decline, then answering again (`Bạn đã trả lời đề xuất này.`): a static example can only answer an existing pending ID, and the only one, `prop-linh-pending`, is invalidated here. These cases stay covered by the server tests that start from a fresh seed (`F6 accepting the pending proposal…`, `F6 declining keeps Đang tư vấn; answering again is 409…`, `F6 a replaced proposal is 409…` in `server/test/conversations-customer.test.js`) and by the preserved PA#3 sequence. Also not here: a new thread when the customer has no open thread (Linh always has `conv-linh-pending`); a message after `Hoàn thành` (no thread is `Hoàn thành` at this point of the suite); a per-person request with `pkg-ky-yeu` (the catalogue seed has it; it is left to a test so that the open thread does not get one more message). The test plan: start a fresh server; as Thảo send a proposal to `conv-linh-pending` and read its `proposalId` from the answer; as Linh accept it and check `Đã chốt lịch` and `accepted`; answer it again (409); as Thảo replace it, then answer the old ID (409) and the new one; check that a failed answer leaves the detail unchanged.
 
-**PO 36 and the examples.** The agreed case of PO 36 is not among the examples yet, and the examples above are no evidence that it works. A static example could reach it: on the seed, Linh's only pending proposal, `prop-linh-pending`, can be accepted with its known ID, then a booking request for another day sent to `conv-linh-pending`. But that same proposal is the one the decline example below declines, and the contract-check cannot read an ID from an answer (only `{{token:…}}` and `{{file:…}}` are replaced), so Thảo's later proposals, whose IDs are generated, cannot be accepted in an example. Accepting `prop-linh-pending` before the decline would change the decline and the two refusals after it. The other accepted proposals without a booking belong to customers that are not demo accounts (`conv-offer-accepted`, Hoa), and the seed is not changed to fit an example. So, once the open points are decided and the server implements them, PO 36 is checked by HTTP tests in `server/test/` that read each ID from the answers: Thảo proposes in `conv-linh-pending`, Linh accepts, then the cases of *What PO 36 requires* (a chat message, another day, another time, another package, only a costume, make-up added), the refusal of `POST /api/admin/bookings` from the old time (Yến's endpoint), a new proposal and its acceptance. Where the order of the examples could be changed instead is for Hằng to decide.
+**PO 36 and the examples.** The examples show PO 36 on a **pending** proposal with the seed's real ID, `prop-linh-pending`: a costume-only request that keeps it, a change that invalidates it, a repeated request and a text that leave it invalidated, and the `409` for both answers. Compared with the expectations before PO 36 (`2026-12-09` line of *Changes*):
+
+| Example | Before | Now | Why |
+| --- | --- | --- | --- |
+| Áo dài request to `conv-linh-pending` | not there | `201`, proposal `pending`, 3 messages | New: a costume-only change and another order of the extras keep the proposal |
+| Request without a package from `conv-linh-1024` | proposal `pending` | proposal `invalidated` with `invalidationReason`, 4 messages | Package, time and extras differ from the latest stored request |
+| Request from the services page | proposal not written, 4 messages | proposal still `invalidated`, 5 messages | A request after invalidation changes nothing else |
+| Text about another time | `pending`, 5 messages | `invalidated`, 6 messages | A text changes nothing; the proposal was invalidated before it |
+| Decline `prop-linh-pending` | `201`, `declined` | `409` `Khách đã gửi yêu cầu đổi giờ` | An invalidated proposal cannot be answered |
+| Accept `prop-linh-pending` | `409` `Bạn đã trả lời đề xuất này.` | `409` `Khách đã gửi yêu cầu đổi giờ` | Same; the proposal was never declined |
+| Thảo's replacement, then the old ID | unchanged | unchanged | Replacement is checked before invalidation |
+
+The 400 and 404 examples between them do not depend on the proposal and are unchanged. The **agreed** case (an accepted proposal, then a request) is not a static example: reaching it needs either accepting `prop-linh-pending`, which would leave no pending proposal for the examples above, or accepting one of Thảo's later proposals, whose generated ID the contract-check cannot read (only `{{token:…}}` and `{{file:…}}` are replaced). The other accepted proposals without a booking belong to customers that are not demo accounts (`conv-offer-accepted`, Hoa), and no seed is added for an example. The agreed case, costume removal, head count, make-up, rollback and the two orders with booking creation are in the regression plan of [checks/po36-customer-admin-handoff-20261209.md](../../checks/po36-customer-admin-handoff-20261209.md), as HTTP tests that read each ID from the answers.
 
 Test plan for messages from a `Hoàn thành` thread and from a booked thread. Each test starts its own fresh mock and reads every `conversationId`, `proposalId` and booking code from the answers. The seed is not changed, no fixture is added, and the static examples above keep their order.
 
@@ -226,7 +276,7 @@ The cases:
 1. **With an open thread.** After the setup, a `text` and then a `bookingRequest` sent with the `Hoàn thành` thread's ID each answer `201` with `conversationId` `conv-linh-pending` and the new message last. `GET` the `Hoàn thành` thread before and after: same messages, status `Hoàn thành`, same proposal and booking.
 2. **Without an open thread.** After the setup, also take `conv-linh-pending` out of the open state through the endpoints: Thảo proposes a free time, Linh accepts, Thảo creates its booking. Check the precondition again with `GET /api/conversations`: `conv-linh-1024` and `conv-linh-pending` both have a `bookingCode`, the `Hoàn thành` thread is still `Hoàn thành`, and no thread of Linh's has `bookingCode` `null` without being `Hoàn thành`. Then a `text` sent with the `Hoàn thành` thread's ID answers `201` with a **new** `conversationId`, status `Chưa trả lời`, no proposal or booking; it is added neither to `conv-linh-1024` nor to `conv-linh-pending`. A second message sent the same way goes to that new thread, now the open thread. Repeat with a `bookingRequest` on another fresh mock with the same setup.
 3. **From a booked thread (B).** B is `conv-linh-1024`; before sending, check that its detail has `bookingCode` `GS-1024` (step 1 of the setup), so the test never runs against the seed's unlinked thread. With the setup's state, a `bookingRequest` with B goes to `conv-linh-pending`; with the state of case 2, to a new thread. A `text` with B stays in B in both states.
-4. **Nothing else moves.** In each case the receiving thread's status, proposal and booking are unchanged, B and the `Hoàn thành` thread are unchanged apart from a `text` that stays in B, and a refused request (bad body, unknown or foreign ID) adds nothing anywhere. `proposal-answers` on the `Hoàn thành` thread answers `409`.
+4. **Nothing else moves.** In each case the receiving thread's booking is unchanged, and so are its status and proposal apart from PO 36: a `bookingRequest` that reaches `conv-linh-pending` while its proposal is `pending` invalidates it when it differs from her latest request there (*A booking request while a proposal is pending or agreed*), and the test checks that outcome rather than an unchanged proposal; B and the `Hoàn thành` thread are unchanged apart from a `text` that stays in B, and a refused request (bad body, unknown or foreign ID) adds nothing anywhere. `proposal-answers` on the `Hoàn thành` thread answers `409`.
 
 Linh's list. Her three threads, latest message first; Bảo's are not in it:
 
@@ -353,7 +403,30 @@ Content-Type: application/json
   ], … } }
 ```
 
-From the booked thread she sends a new booking request without a package. It goes to her open thread `conv-linh-pending` (PO 24 as explained by Vy), and the answer names that thread:
+While `prop-linh-pending` is still pending, Linh asks for an áo dài as well and keeps her time, package and make-up. Compared with her latest request in the thread (`msg-linh-pending-1`: 09:00 on 24/10, Premium, `Trang điểm`), only a costume is added and the extras are written in another order, so this is not a change (PO 36): the proposal stays `pending` and the thread `Đang tư vấn`:
+
+```http
+POST /api/conversations/messages HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "kind": "bookingRequest", "conversationId": "conv-linh-pending", "text": "Em muốn thuê thêm áo dài, giờ chụp giữ nguyên ạ.", "request": { "packageId": "pkg-tot-nghiep-premium", "preferredStart": "2026-10-24T09:00:00+07:00", "extras": ["Thuê áo dài", "Trang điểm"] } }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "pending", "packageId": "pkg-tot-nghiep-premium", "price": 1800000, "extras": ["Trang điểm"], … },
+  "messages": [
+    { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
+    { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
+    { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "bookingRequest", "text": "Em muốn thuê thêm áo dài, giờ chụp giữ nguyên ạ.", "request": { "packageId": "pkg-tot-nghiep-premium", "package": "Gói Tốt nghiệp Premium", "shootType": "Tốt nghiệp cá nhân", "preferredStart": "2026-10-24T09:00:00+07:00", "extras": ["Thuê áo dài", "Trang điểm"] } }
+  ], … } }
+```
+
+From the booked thread she sends a new booking request without a package. It goes to her open thread `conv-linh-pending` (PO 24 as explained by Vy), and the answer names that thread. Compared with the latest request stored there (the áo dài request above), the package, the time and the extras (`Trang điểm` removed) change, so the pending `prop-linh-pending` becomes `invalidated` (PO 36). Its snapshot is kept, the thread stays `Đang tư vấn`, and `conv-linh-1024` and GS-1024 are untouched:
 
 ```http
 POST /api/conversations/messages HTTP/1.1
@@ -368,14 +441,20 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "invalidated", "invalidationReason": "Khách đã gửi yêu cầu đổi giờ", "packageId": "pkg-tot-nghiep-premium", "package": "Gói Tốt nghiệp Premium", "price": 1800000, "extras": ["Trang điểm"],
+    "items": [
+      { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" },
+      { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" }
+    ], … },
   "messages": [
     { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
-    { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
+    { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", "packageId": "pkg-tot-nghiep-premium", "price": 1800000, … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn thuê thêm áo dài, giờ chụp giữ nguyên ạ.", "request": { "packageId": "pkg-tot-nghiep-premium", "extras": ["Thuê áo dài", "Trang điểm"], … }, … },
     { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "package": null, "shootType": "Kỷ yếu lớp", "preferredStart": "2026-11-07T08:00:00+07:00", "extras": [], "headcount": 40 } }
   ], … } }
 ```
 
-From the services page (no `conversationId`), with the Premium package. It also goes to the open thread; the server adds the package name and shoot type:
+From the services page (no `conversationId`), with the Premium package. It also goes to the open thread; the server adds the package name and shoot type. The proposal is already `invalidated`, so it stays so, with the same reason, and nothing else changes:
 
 ```http
 POST /api/conversations/messages HTTP/1.1
@@ -390,9 +469,11 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "invalidated", "invalidationReason": "Khách đã gửi yêu cầu đổi giờ", … },
   "messages": [
     { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
     { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn thuê thêm áo dài, giờ chụp giữ nguyên ạ.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
     { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "headcount": 40, … }, … },
     { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", "package": "Gói Tốt nghiệp Premium", "shootType": "Tốt nghiệp cá nhân", "preferredStart": "2026-10-31T09:00:00+07:00", "extras": ["Trang điểm"] } }
   ], … } }
@@ -466,7 +547,7 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "decision": "Chọn đồng ý hoặc từ chối." } } } }
 ```
 
-While `prop-linh-pending` is still pending, Linh writes about another time in a chat message. A `text` changes nothing (*Which thread a message goes to*): the thread stays `Đang tư vấn` and the proposal stays `pending`. This is only the existing `text` rule; it is not the agreed case of PO 36, whose booking-request behaviour is not implemented yet (*A booking request after an agreed time (PO 36)*):
+Linh then writes about another time in a chat message. A `text` changes nothing (*Which thread a message goes to*): the thread stays `Đang tư vấn` and the proposal stays `invalidated`; a text neither ends nor revives a proposal:
 
 ```http
 POST /api/conversations/messages HTTP/1.1
@@ -481,17 +562,18 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
-  "currentProposal": { "proposalId": "prop-linh-pending", "status": "pending", "packageId": "pkg-tot-nghiep-premium", … },
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "invalidated", "invalidationReason": "Khách đã gửi yêu cầu đổi giờ", "packageId": "pkg-tot-nghiep-premium", … },
   "messages": [
     { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
     { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn thuê thêm áo dài, giờ chụp giữ nguyên ạ.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
     { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "headcount": 40, … }, … },
     { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
     { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "text", "text": "Em muốn đổi sang buổi sáng được không ạ?" }
   ], … } }
 ```
 
-Linh declines the pending proposal. This is the endpoint at work, not a seeded refusal:
+Linh tries to decline the invalidated proposal. It is still the current proposal, but it can no longer be answered (PO 36); nothing is added:
 
 ```http
 POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
@@ -502,22 +584,13 @@ Content-Type: application/json
 ```
 
 ```http
-HTTP/1.1 201 Created
+HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
-  "currentProposal": { "proposalId": "prop-linh-pending", "status": "declined", … },
-  "messages": [
-    { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
-    { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
-    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "headcount": 40, … }, … },
-    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
-    { "messageId": "…", "senderId": "u-linh", "kind": "text", "text": "Em muốn đổi sang buổi sáng được không ạ?", … },
-    { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "proposalAnswer", "text": "Đã từ chối lịch đề xuất.", "proposalId": "prop-linh-pending", "decision": "declined" }
-  ], … } }
+{ "error": { "code": "INVALID_STATUS", "message": "Khách đã gửi yêu cầu đổi giờ" } }
 ```
 
-Changing her mind afterwards is refused, and the proposal stays declined:
+Accepting it is refused the same way, so no agreement and no **Tạo booking** can come from the old time:
 
 ```http
 POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
@@ -531,10 +604,10 @@ Content-Type: application/json
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{ "error": { "code": "INVALID_STATUS", "message": "Bạn đã trả lời đề xuất này." } }
+{ "error": { "code": "INVALID_STATUS", "message": "Khách đã gửi yêu cầu đổi giờ" } }
 ```
 
-Thảo sends a new time with the Admin endpoint of [conversations-admin.md](conversations-admin.md) (Yến). It replaces `prop-linh-pending`; its ID comes from the answer. This and the next example need that endpoint in Express: until it exists they fail as a missing dependency, not as a fault of the customer API:
+Thảo sends a new time with the Admin endpoint of [conversations-admin.md](conversations-admin.md) (Yến). It replaces the invalidated `prop-linh-pending` (a proposal may follow an invalidated one, as it may follow a declined one); its ID comes from the answer, and the new current proposal is `pending` with no `invalidationReason`. This and the next example need that endpoint in Express: until it exists they fail as a missing dependency, not as a fault of the customer API:
 
 ```http
 POST /api/admin/conversations/conv-linh-pending/proposals HTTP/1.1
@@ -551,7 +624,7 @@ Content-Type: application/json
 { "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null, "currentProposal": { "proposalId": "…", "status": "pending", "packageId": "pkg-tot-nghiep-premium", … }, … } }
 ```
 
-An answer to the replaced proposal no longer counts:
+An answer to the replaced proposal no longer counts. `prop-linh-pending` is both invalidated and replaced; the replacement is checked first, so the answer names the replacement:
 
 ```http
 POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
@@ -587,3 +660,4 @@ What an acceptance answers, for the HTTP test above (not sent by the contract-ch
 - 2026-11-28: examples corrected after the mock handler (`e9e01af`) and its tests (`41e9e75`). The contract-check compares `messages` by position, so `[ {…}, …, <new message> ]` compared the new message with the third message of the thread; four examples failed (GET `conv-linh-pending`, the text to `conv-linh-1024`, the Premium request from the services page, the decline). Each example now writes the thread's messages in order, with the messages added by the examples before it, and the new message in full at its position; the request without a package from `conv-linh-1024` is written the same way. `currentProposal` and `proposal` messages end with `, …` so that `editedPhotos` can be added. *Common rules* and the field tables now state the `conversationId` validation already decided (string not empty after trimming, at most 100 characters, `null` refused, no trimming for the lookup, 400 before 404 before 403), that extras are checked against the shared catalogue list only, and why the headcount message says 1 to 100. Endpoints, routing, statuses and the mock's behaviour unchanged. No front-end code calls them yet.
 - 2026-11-29: Documented the shared makeupRequired proposal snapshot for PO 32; corrected the stale note about editedPhotos integration.
 - 2026-12-08: PO 36. *What PO 36 requires* states the PO's behaviour for a booking request after an agreed time and that a `text` changes nothing; the server's duties (one lock with booking creation, history kept, nothing ended by a refused request) are listed; *Not decided yet* lists six open points (how an ended agreement appears, what "another time" is compared with, how a costume-only request is recognised, a `pending` proposal, the head count, the `409` message) for Vy and Yến. No new field, status value or error is decided: `currentProposal.status` keeps its three values. Added an example of a chat message that leaves Thảo's new proposal pending (behaviour that already existed), explained why the agreed case of PO 36 is not an example yet, and noted that the server seed already links GS-1024 to `conv-linh-1024`. Neither the mock nor the server implements PO 36 yet; the chat and request screens, which already call these endpoints, follow once the open points are decided.
+- 2026-12-09: PO 36 decided on the customer side (Hằng), on Vy's shared functions and migration 009. `currentProposal.status` gains `invalidated`, with `invalidationReason` `Khách đã gửi yêu cầu đổi giờ` only in that state; the proposal keeps its ID and snapshot, and its messages are not rewritten. *A booking request while a proposal is pending or agreed (PO 36)* replaces the six open points: a request to a thread without a booking whose current proposal is `pending` or `accepted` is compared with the latest stored request of that thread (not with Thảo's times); a change of time, package, head count, shoot type without a package, `Trang điểm` or an extra that is not a costume invalidates the proposal and sets `Đang tư vấn` in the same transaction and lock as the append; costumes come from a server-owned list (`Thuê áo cử nhân`, `Thuê áo dài`), never from the body; order of extras, an equal request and costume-only changes keep it; no earlier request invalidates conservatively. `POST …/proposal-answers` answers `409 INVALID_STATUS` `Khách đã gửi yêu cầu đổi giờ` for the current invalidated proposal, after the replaced check and before the already-answered check. A booking created first sends the request through the booked-thread routing. The booking rule for a costume-only change is handed to Yến. Examples: an áo dài request added that keeps `prop-linh-pending` pending; the routed request without a package now invalidates it; the services-page request and the text show it still invalidated; the decline (was `201`) and the later accept (was `Bạn đã trả lời đề xuất này.`) now answer `409` with the PO 36 reason; the successful decline and the already-answered refusal remain in the server tests from a fresh seed. The routing test plan's "nothing else moves" names the PO 36 outcome. The production endpoint does not implement PO 36 yet, so these examples are expected to fail on Express until the next implementation; the PA#3 snapshot in `mock/pa3/` and the mock are unchanged.
