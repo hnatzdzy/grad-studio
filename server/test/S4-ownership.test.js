@@ -85,7 +85,7 @@ describe('S4 customer conversation ownership', () => {
     const denied = await send('customer2', 'POST', path, body);
     const afterDenied = await snapshot();
     const owner = await send('linh', 'POST', path, body);
-    assert.equal(owner.status, 200, 'the answer endpoint must accept the owner of this proposal');
+    assert.equal(owner.status, 201, 'the answer endpoint must accept the owner of this proposal');
     assert.equal(owner.body.conversation.currentProposal.status, 'accepted');
     assert.equal(denied.status, 403);
     assert.equal(denied.body.error.code, 'FORBIDDEN');

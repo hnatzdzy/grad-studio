@@ -2,6 +2,7 @@ import { after, before, beforeEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seed } from '../db/seed/index.js';
 import { seededTestDb, setBookingState, startTestServer, tokenFor } from './helpers/index.js';
+import { gatewayEnv } from './helpers/f7.js';
 import {
   addRemainingPayment,
   photoIdOf,
@@ -51,7 +52,7 @@ describe('R6 steps', () => {
   let server;
   before(async () => {
     db = await seededTestDb();
-    server = await startTestServer({ db, now: () => new Date(START.getTime()) });
+    server = await startTestServer({ db, now: () => new Date(START.getTime()), env: gatewayEnv });
   });
   after(async () => {
     await server.close();
@@ -305,7 +306,12 @@ describe('R6 steps', () => {
         body: { bookingCode: code, type: 'remaining' },
       });
     const remainingRows = async () =>
-      (await db.query("SELECT id FROM payments WHERE type = 'remaining' ORDER BY id")).rows;
+      (
+        await db.query(
+          "SELECT id FROM payments WHERE type = 'remaining' AND booking_code = $1 ORDER BY id",
+          ['GS-1020'],
+        )
+      ).rows;
 
     test('R6 the 70% is refused before the photo choice is saved', async () => {
       const res = await payRemaining();
