@@ -40,3 +40,4 @@ Tool: OpenAI Codex (gpt-6.1-sol)
 - FAIL — F4 PO36 costume-only additions and removals preserve the pending proposal
 - FAIL — F4 PO36 fresh-seed summaries and proposal history expose null invalidation metadata
 - PASS — F4 PO36 S4 invalidated detail remains Admin-only and refusals preserve the thread
+- **Update (2026-12-09):** caught by Claude Code review, vòng 8, ý B-1. This entry omitted the PA#3 mock contract step, which had not been run in that turn. Re-running it at the reviewed behavior produced 157/162 with five failures for the two missing metadata fields. New red mock tests were committed in d881c9f. The two-line Admin-only mock correction restores 162/162, but remains uncommitted because the root suite exposes a conflict with the protected customer-summary equality test (mock/test/conversations-customer.test.mjs:213). That test was not changed; Yến must resolve the scope before the mock implementation can be committed.
