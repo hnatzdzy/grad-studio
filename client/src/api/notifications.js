@@ -16,6 +16,15 @@ export function listAdminNotifications() {
   }
   return inFlight.promise;
 }
+export async function markUnreadNotificationsRead(notifications) {
+  const token = getToken();
+  for (const notice of notifications) {
+    if (notice.readAt !== null) continue;
+    if (getToken() !== token) throw new Error('Phiên đăng nhập đã thay đổi.');
+    await markNotificationRead(notice.id);
+  }
+}
+
 export function markNotificationRead(id) {
   return request('/api/admin/notifications/' + encodeURIComponent(id) + '/read', { method: 'PUT' });
 }

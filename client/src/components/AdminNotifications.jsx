@@ -1,6 +1,10 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { listAdminNotifications, markNotificationRead } from '../api/notifications.js';
+import {
+  listAdminNotifications,
+  markNotificationRead,
+  markUnreadNotificationsRead,
+} from '../api/notifications.js';
 import { useApi } from '../api/useApi.js';
 import AsyncView from './AsyncView.jsx';
 import UiIcon from './UiIcon.jsx';
@@ -55,7 +59,9 @@ function Notice({ notice, onFollow }) {
 }
 
 // Mounted only while the popover is open, so every opening asks the API once.
-function NotificationList({ state, onFollow, onRetry }) {
+function NotificationList({ state, unreadOnly, onFollow, onRetry }) {
+  const notices = state.data?.notifications ?? [];
+  const visible = unreadOnly ? notices.filter((notice) => notice.readAt === null) : notices;
   return (
     <AsyncView
       {...state}
@@ -63,12 +69,12 @@ function NotificationList({ state, onFollow, onRetry }) {
         onRetry();
         state.reload();
       }}
-      isEmpty={!state.data?.notifications.length}
+      isEmpty={!visible.length}
       loadingMessage="Đang tải thông báo…"
-      emptyMessage="Chưa có thông báo nào."
+      emptyMessage={unreadOnly ? 'Bạn đã đọc hết thông báo.' : 'Chưa có thông báo nào.'}
     >
       <ul>
-        {state.data?.notifications.map((notice) => (
+        {visible.map((notice) => (
           <li key={notice.id}>
             <Notice notice={notice} onFollow={onFollow} />
           </li>
@@ -89,7 +95,22 @@ export default function AdminNotifications() {
   const state = useApi(listAdminNotifications);
   const navigate = useNavigate();
   const [error, setError] = useState('');
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const [markingAll, setMarkingAll] = useState(false);
   const pending = useRef(new Set());
+  async function markAll() {
+    if (markingAll || !state.data) return;
+    setMarkingAll(true);
+    setError('');
+    try {
+      await markUnreadNotificationsRead(state.data.notifications);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      state.reload();
+      setMarkingAll(false);
+    }
+  }
   const count = state.data?.notifications.filter((n) => n.readAt === null).length ?? 0;
   async function follow(event, notice, to) {
     const sameTab =
@@ -126,6 +147,7 @@ export default function AdminNotifications() {
         setOpen(opened);
         if (opened) {
           setError('');
+          setUnreadOnly(false);
           state.reload();
         }
       }}
@@ -150,10 +172,39 @@ export default function AdminNotifications() {
         tabIndex={0}
         ref={panel}
       >
-        <strong>Thông báo</strong>
+        <div className="studio-notice-heading">
+          <strong>Thông báo</strong>
+          {state.data?.notifications.some((n) => n.readAt !== undefined) && (
+            <button
+              type="button"
+              className="studio-mark-all"
+              aria-label="Đánh dấu tất cả là đã đọc"
+              title="Đánh dấu tất cả là đã đọc"
+              disabled={markingAll || count === 0}
+              onClick={markAll}
+            >
+              <span aria-hidden="true">✓</span>
+            </button>
+          )}
+        </div>
+        {state.data && !state.data.notifications.some((n) => n.readAt === undefined) && (
+          <div role="group" aria-label="Lọc thông báo" className="studio-notice-filters">
+            <button type="button" aria-pressed={!unreadOnly} onClick={() => setUnreadOnly(false)}>
+              Tất cả
+            </button>
+            <button type="button" aria-pressed={unreadOnly} onClick={() => setUnreadOnly(true)}>
+              Chưa đọc
+            </button>
+          </div>
+        )}
         {error && <p role="alert">{error}</p>}
         {open && (
-          <NotificationList state={state} onFollow={follow} onRetry={() => panel.current.focus()} />
+          <NotificationList
+            unreadOnly={unreadOnly}
+            state={state}
+            onFollow={follow}
+            onRetry={() => panel.current.focus()}
+          />
         )}
       </div>
     </details>
