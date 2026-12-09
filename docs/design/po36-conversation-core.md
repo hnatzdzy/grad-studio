@@ -51,9 +51,25 @@ Routing to another thread above is schematic: the owner must apply the existing 
 - Missing agreement/pending/declined/missing proposal: 409 NOT_AGREED, `Khách chưa đồng ý giờ đề xuất.`.
 - Unknown conversation: 404 NOT_FOUND.
 
-The callback must create the booking using that locked proposal snapshot and the supplied transaction client; remaining assignment, clash and pricing checks still belong to Yến's service. Do not read an accepted proposal before locking, retain it across a wait, or insert after the callback's transaction has ended. Yến's currently pushed service already uses the same conversation row lock and checks the current accepted status after locking; it can adopt this guard or keep equivalent logic and update its invalidation-specific error/DTO mapping.
+The callback must create the booking using that locked proposal snapshot and the supplied transaction client; remaining assignment, clash and pricing checks still belong to Yến's service. Do not read an accepted proposal before locking, retain it across a wait, or insert after the callback's transaction has ended. The helper returns the callback's result. Any error during assignment, conflict checks or insertion rolls back the write.
 
 If invalidation commits first, booking creation sees invalidated and fails without a booking. If creation commits first, invalidation reads the newly linked booking **after** acquiring the lock and leaves its proposal/schedule intact. Both operations join an existing transaction; later errors roll back all state and message/booking writes together.
+
+## Endpoint handoff reviewed on 9 December 2026
+
+Import all three helpers from `server/src/services/conversation-core.js`. Pass the service context `{ db, user, now }`, using the authenticated actor and the existing application clock. In a callback use `lockedCtx.db` for every related read and write.
+
+| Owner and reviewed source | Where to connect | Integration still required |
+| --- | --- | --- |
+| Hằng, customer chat `fd50a0a`, customer contract branches `b8d2773` and `4ac53b8` | For a validated `bookingRequest`, resolve the receiving thread under the existing routing rules. Before appending in that thread, call `invalidateProposalForRequest` inside the transaction that persists the request. A non-null `bookingCode` means the source thread is booked; apply the existing rerouting rule without modifying that thread's agreement. Ordinary text follows its existing path. Connect proposal answers to `answerProposal`. | The published refs still lack the PA4 customer chat endpoint and an agreed public PO36 response. Confirm the server-owned source for `costumeExtras` and the public proposal status/reason mapping. |
+| Yến, [booking Admin PR #77](https://github.com/NhatVy177/grad-studio/pull/77) at `715b96c` | The repository already locks the conversation before reading the linked booking. Use `withBookableProposal` around the booking write, or prove the existing guard is equivalent. Resolve assignments, recheck conflicts, create and link the booking with the callback's client and accepted proposal. | The existing guard returns generic `NOT_AGREED` for a non-accepted proposal. Handle `invalidated` before that fallback and expose the agreed PO36 reason. |
+| Yến, [conversation Admin PR #78](https://github.com/NhatVy177/grad-studio/pull/78) at `97b54a5` | Proposal writes already lock the thread. Preserve the old proposal and messages, allow a fresh proposal, and require customer agreement again. The pushed repeatable-read detail fix keeps the proposal map and messages in one snapshot. | The contract's status list still lacks the PO36 value. Decide how the DTO carries the reason and how the Admin screen blocks **Tạo booking** while allowing a replacement proposal. The snapshot fix alone does not connect PO36. |
+
+For `nextRequest`, use the owner's validated request fields `packageId` (string or null), `preferredStart` (timestamp string), `extras` (array of canonical names), optional `headcount` (integer or null), and `shootType` (required without a package). Pass costume names from server-owned classification using the same values as `extras`. The classification must cover a costume removed from the old request as well as one added in the new request. If the source is not agreed yet, report it as pending. Keep the default conservative behavior for unknown extras.
+
+The costume-only exception preserves the appointment and the accepted proposal snapshot. Yến must confirm how booking creation includes the latest allowed costume selection, including a removal, without replacing the agreed time or repricing the package. The public field names and the catalogue classification are decisions for the owners.
+
+Once wired, run the owner contracts and an endpoint integration test in both orders: a request change wins and old booking creation returns 409 with the PO36 reason, or booking creation wins and the new request leaves the booked thread and its history intact. Also check plain chat, a pending or accepted proposal invalidated by a material change, an attempted answer after invalidation, a costume-only add/remove, and the happy path after a replacement proposal is accepted.
 
 ## Verification boundary
 
