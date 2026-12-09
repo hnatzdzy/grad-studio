@@ -34,6 +34,15 @@ export async function byReference(db, provider, reference) {
 export async function lockPayment(db, id) {
   return (await db.query('SELECT * FROM payments WHERE id = $1 FOR UPDATE', [id])).rows[0];
 }
+
+// The caller holds the booking lock until it commits the new attempt.
+export async function liveAttempt(db, bookingCode, type, appNow, realNow) {
+  const { rows } = await db.query(
+    "SELECT * FROM payments WHERE booking_code = $1 AND type = $2 AND status = 'Chờ thanh toán' ORDER BY created_at DESC, id DESC",
+    [bookingCode, type],
+  );
+  return rows.find((payment) => !paymentExpired(payment, appNow, realNow));
+}
 export async function expireOwned(db, userId, now, realNow = new Date()) {
   const { rows } = await db.query(
     "SELECT p.* FROM payments p JOIN bookings b ON b.code = p.booking_code WHERE b.customer_id = $1 AND p.status = 'Chờ thanh toán'",
