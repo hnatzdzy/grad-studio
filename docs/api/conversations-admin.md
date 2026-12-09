@@ -32,7 +32,7 @@ Detail adds `messages[]`, oldest first in insertion order. Every entry has `mess
 | First admin reply (text or an offer) | `Đang tư vấn`. Later text replies preserve the current state. |
 | Customer declines the current offer | Keep `Đang tư vấn`, mark that offer `declined`. Thảo may propose another time in the same thread as often as needed. Each new offer has a new ID and starts `pending`. |
 | Customer accepts the current offer | Mark it `accepted` and set `Đã chốt lịch`. A1 enables **Tạo booking** when the current offer is accepted and `bookingCode` is null. Creation fills in the code. |
-| Customer changes the preferred day/time, package, headcount or a non-costume extra before booking creation | Invalidate the current `pending` or `accepted` proposal, populate its reason and timestamp, and set `Đang tư vấn`. Keep the current proposal pointer until Admin sends another offer. Changes to Trang điểm always invalidate. A1 disables **Tạo booking** and displays `Khách đã gửi yêu cầu đổi giờ`. |
+| Customer changes the preferred day/time, package, headcount, a non-costume extra or shootType when no package is chosen, before booking creation | Invalidate the current `pending` or `accepted` proposal, populate its reason and timestamp, and set `Đang tư vấn`. Keep the current proposal pointer until Admin sends another offer. Changes to Trang điểm always invalidate. No earlier request counts as a change. A declined proposal is not changed. A1 disables **Tạo booking** and displays `Khách đã gửi yêu cầu đổi giờ`. |
 | Customer changes only extras classified by the studio as costumes | Preserve the proposal status, agreed time and conversation status. Costume-only additions and removals preserve the agreement. Ordinary chat, the same request and order-only changes also preserve it. Classification comes from the customer service's trusted server-owned costume names. |
 | Admin sends a new offer after request-side invalidation | Allow a new proposal, including the previous time, after the normal schedule checks. The new proposal is `pending` with both invalidation fields `null`. Keep `Đang tư vấn` and require fresh customer agreement before **Tạo booking** is enabled. |
 | A proposal is invalidated or replaced | Retain all earlier messages, proposal snapshots and recorded answers. Invalidation updates the linked proposal's status and metadata atomically with the new bookingRequest. Its original message content and snapshot are preserved, and its invalidation metadata remains visible in history. |
@@ -261,6 +261,8 @@ Content-Type: application/json
 For example, a customer request can contain `{"shootType":"Chân dung CV","preferredStart":"2026-10-17T09:00:00+07:00","extras":["Trang điểm"],"packageId":"pkg-chan-dung-cv","package":"Chân dung CV"}`. When undecided, send `"packageId":null,"package":null`. Thảo explicitly confirms the count on the proposal even when the request included one.
 
 ## Changes
+
+- 2026-12-09: Clarify request-side invalidation for shootType without a chosen package and absent earlier requests, and preserve declined proposals, matching the shared PO36 handoff.
 
 - 2026-12-09: Document PO 36 invalidated proposals, invalidationReason and invalidatedAt on current proposals and proposal messages, the costume-only exception and fresh agreement after replacement. Extend fresh-seed examples with null invalidation metadata.
 
