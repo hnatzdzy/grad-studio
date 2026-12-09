@@ -1,3 +1,4 @@
+import { adminNotifications } from '../services/admin-notifications.js';
 import * as service from '../services/admin.js';
 import { validationFailed } from '../errors.js';
 
@@ -111,4 +112,8 @@ export async function saveSettings(req, res) {
   }
   reject(fields);
   res.json({ settings: await service.saveSettings(ctx(req), value) });
+}
+
+export async function notifications(req, res) {
+  res.json({ notifications: await adminNotifications(req.app.locals.db, req.app.locals.now()) });
 }

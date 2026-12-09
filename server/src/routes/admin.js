@@ -3,6 +3,14 @@ import * as controller from '../controllers/admin.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 
 export const adminRouter = express.Router();
+adminRouter.get(
+  '/notifications',
+  requireAuth,
+  requireRole('admin'),
+  controller.validateQuery,
+  controller.validateRead,
+  controller.notifications,
+);
 adminRouter.patch(
   '/accounts/status',
   requireAuth,
