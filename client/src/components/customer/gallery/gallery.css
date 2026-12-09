@@ -72,7 +72,7 @@
 
 .cu-g-skeleton {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: var(--cu-g-tiles);
   gap: var(--space-2);
 }
 
@@ -233,11 +233,25 @@
   font-weight: 500;
 }
 
-/* Grid of tiles: 3, 4, then 6 columns. */
+/* Grid of tiles: 3, 4, then 6 columns (--cu-g-cols). A tile is never narrower than 6rem: with
+   larger browser text the photo number and Xem lớn grow with it, so the grid then has fewer,
+   wider columns instead of covering or cutting them. At the default text size each count still
+   fits (99 px a tile at 360, measured). The 0.1px keeps rounding from dropping a column. */
+
+.cu-g {
+  --cu-g-cols: 3;
+  --cu-g-tiles: repeat(
+    auto-fill,
+    minmax(
+      max(6rem, (100% - (var(--cu-g-cols) - 1) * var(--space-2)) / var(--cu-g-cols) - 0.1px),
+      1fr
+    )
+  );
+}
 
 .cu-g-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: var(--cu-g-tiles);
   align-items: start;
   gap: var(--space-2);
   margin: var(--space-4) 0 0;
@@ -1072,11 +1086,7 @@
   .cu-g {
     --cu-g-card-w: 18.75rem;
     --cu-g-gutter: var(--space-6);
-  }
-
-  .cu-g-skeleton,
-  .cu-g-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --cu-g-cols: 4;
   }
 
   .cu-g-steps {
@@ -1098,9 +1108,8 @@
     gap: var(--space-6);
   }
 
-  .cu-g-skeleton,
-  .cu-g-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .cu-g {
+    --cu-g-cols: 6;
   }
 
   .cu-g-bar {
