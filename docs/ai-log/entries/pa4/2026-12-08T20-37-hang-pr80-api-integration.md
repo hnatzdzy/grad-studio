@@ -78,3 +78,4 @@
     - This overlaps the pending "mock/HTTP examples PO 34" item.
   - Yến's admin endpoints and Vy's availability wording, to their owners.
   - PO 36. `BACKEND.md` for R5/R6/S5/uploads. A browser smoke. The selection and payment race (now testable with Vy's endpoint). `progress.editing` compared with the Admin side.
+- **Update (2026-12-09):** The local merge (`--no-ff --no-commit`) was started by Codex with Hằng's approval, not by Claude Code. Codex then made the merge commit `6d8e3d5` and the S4/R6 correction commit `d76c23f` after Hằng approved them (brief `2026-12-09T09-07-hang-contract-example-corrections.md`). Claude Code performed no Git step in that turn.
