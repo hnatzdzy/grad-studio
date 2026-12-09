@@ -5,8 +5,10 @@
 // "Paid" (PO 34, 35) is `bookingFacts().remainingPaid`: a remaining payment `Đã thanh toán`. A
 // verified success received after its deadline is stored `Thất bại` (PO 35), so it is never paid;
 // a payment paid before its deadline stays paid whatever the time now. "Live" is a remaining
-// payment `Chờ thanh toán` with now before its `expiresAt`; at and after it, it counts as failed
-// without any write.
+// payment `Chờ thanh toán` that has reached no expiry condition: its business deadline on the app's
+// clock, or, for a real gateway attempt, its stored gateway deadline on the database's actual time
+// (repositories/gallery.js `expired`). At and after the deadline it counts as failed without any
+// write.
 import { AppError } from '../errors.js';
 import * as repository from '../repositories/gallery.js';
 import { vnIso } from '../time.js';
@@ -32,8 +34,8 @@ export async function loadState(q, code, now, { lock = false } = {}) {
     : await repository.findBooking(q, code);
   if (!booking) return null;
   const facts = await bookingFacts({ db: q }, code);
-  const payments = await repository.remainingPayments(q, code);
-  const live = payments.filter((p) => p.status === PENDING && now < p.expires_at);
+  const payments = await repository.remainingPayments(q, code, now);
+  const live = payments.filter((p) => p.status === PENDING && !p.expired);
   const liveUntil = live.length
     ? new Date(Math.max(...live.map((p) => p.expires_at.getTime())))
     : null;
@@ -101,11 +103,12 @@ export function selectedPhotos(state) {
 }
 
 /**
- * The payment object of payments.md. A payment still `Chờ thanh toán` at its deadline is shown as
- * it counts: `Thất bại`, settled at its `expiresAt` (PO 20), without any write.
+ * The payment object of payments.md, from a row of `remainingPayments`. A payment still
+ * `Chờ thanh toán` that has expired is shown as it counts: `Thất bại`, settled at its `expiresAt`
+ * (PO 20), without any write. A settled payment keeps its own status and `settledAt`.
  */
-export function paymentDto(p, now) {
-  const expired = p.status === PENDING && now >= p.expires_at;
+export function paymentDto(p) {
+  const expired = p.status === PENDING && p.expired === true;
   return {
     id: p.id,
     bookingCode: p.booking_code,

@@ -77,12 +77,25 @@ export async function replaceSelection(q, code, photos, savedAt) {
   }
 }
 
-/** The remaining payments of a booking, oldest first. */
-export async function remainingPayments(q, code) {
+/**
+ * The remaining payments of a booking, oldest first, each with `expired`: whether it is still
+ * `Chờ thanh toán` but has reached an expiry condition of payments.md. Its business deadline is
+ * compared with `now`, the app's clock; a real gateway attempt's stored gateway deadline is
+ * compared with the database's actual time, as the payment endpoints do. At the deadline exactly
+ * it is expired. Nothing is written.
+ * @param {import('pg').Pool | import('pg').PoolClient} q
+ * @param {string} code
+ * @param {Date} now the app's clock
+ */
+export async function remainingPayments(q, code, now) {
   const { rows } = await q.query(
-    `SELECT id, booking_code, type, amount, status, created_at, expires_at, settled_at
+    `SELECT id, booking_code, type, amount, status, created_at, expires_at, settled_at,
+       status = 'Chờ thanh toán'
+         AND (expires_at <= $2
+              OR (gateway_expires_at IS NOT NULL AND gateway_expires_at <= CURRENT_TIMESTAMP))
+         AS expired
      FROM payments WHERE booking_code = $1 AND type = 'remaining' ORDER BY created_at, id`,
-    [code],
+    [code, now],
   );
   return rows;
 }
