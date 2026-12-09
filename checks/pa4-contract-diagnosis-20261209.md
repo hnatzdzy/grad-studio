@@ -109,3 +109,61 @@ No group is moved to PA3 only, and none is dropped. Groups B, C and F stay red u
 | `conversations-admin.md` | Yến | 8 | No Express route on this branch |
 | `notifications-admin.md` | Yến | 3 | No Express route on this branch |
 | `gallery.md` | Hằng | 1 | Preview bytes (binary limit above) |
+
+## Follow-up: fresh-seed examples (10:18)
+
+Brief `docs/brief/entries/pa4/2026-12-09T10-02-hang-fresh-seed-contract-flows.md`, after `193fb99` and `46874f7`. `docs/api/staff-jobs.md` and `docs/api/conversations-customer.md` were changed; no source, mock, test, seed, helper, runner, CI or PA3 snapshot.
+
+**Correction.** The *Results* table above says 57 failing before and 54 after. Recounted from the same JSON reports, the totals are **56** (Codex `full.json`) and **53**. The file counts (6/14, 7/14) and example totals (156, 154) were right.
+
+| Check | Before (HEAD `46874f7`) | After |
+| --- | --- | --- |
+| `--only staff-jobs.md` | 9/35 | 46/52 |
+| `--only conversations-customer.md` | 15/18 | 16/18 |
+| Full PA4 runner | 7/14 files; 154 examples, 53 failing | 7/14 files; 171 examples, 32 failing; exit 1 |
+| Endpoint coverage | no missing endpoint | no missing endpoint |
+
+All 8 remaining failures in the two files are prerequisites owned by Yến. Every other example of the two files passes.
+
+| File:line (after) | Request | Answer | Prerequisite |
+| --- | --- | --- | --- |
+| `staff-jobs.md:1146` | `GET /api/admin/bookings/GS-1022` | 404 | Yến, `bookings-admin.md` detail |
+| `staff-jobs.md:1160` | `PUT /api/admin/bookings/GS-1022/final-link` | 404 | Yến, final link |
+| `staff-jobs.md:1177` | `PATCH job-GS-1022-edit` expects rule 8 `409` | **200**, reopens the job | the final link above; placed last so nothing after it depends on GS-1022 |
+| `staff-jobs.md:1194` | `PATCH /api/admin/bookings/GS-1023/schedule` | 404 | Yến, reschedule (confirms GS-1023 and creates its jobs) |
+| `staff-jobs.md:1209` | `POST /api/admin/bookings/GS-1023/cancel` | 404 | Yến, cancel |
+| `staff-jobs.md:1223` | `PATCH job-GS-1023-shoot` expects rule 5 `409` | 404 (no job) | the two above |
+| `conversations-customer.md:539` | `POST /api/admin/conversations/conv-linh-pending/proposals` | 404 | Yến, `conversations-admin.md` |
+| `conversations-customer.md:556` | answer to the replaced proposal expects `Đề xuất này đã được thay bằng đề xuất mới.` | 409 `Bạn đã trả lời đề xuất này.` | the replacement above |
+
+**Changed targets.** In `staff-jobs.md`, six pairs are now inside `contract:pa3`: the GS-1020 remaining payment `pay-3`, its mock-only `POST /api/payments/pay-3/result`, the GS-1020 editing change, two reports and the Admin read of GS-1020. They need the PA3 mock's simulated gateway result; Express confirms a payment only from a signed gateway result. Their PA4 counterparts are:
+
+- the GS-1022 editing and report sequence, on the seeded paid booking;
+- the Admin hand-off read on GS-1022 (Yến dependency).
+
+No other example changed target; `conversations-customer.md` has no marker. The PA4 view keeps 104 of the 116 request/answer blocks of `staff-jobs.md` and every line number.
+
+**Static limits.**
+
+- The PO 34 hold message and `details.expiresAt` follow the gateway's real clock and are written `…`. The exact sentence is checked by `server/test/staff-jobs.test.js`.
+- Expiry, several payments and the paid lock after a signed result stay in that test.
+- That a report retry returns the same `reportedAt` is compared by the same test, because the contract-check cannot compare two answers.
+- `gallery.md:432` (preview bytes) is still red, as above.
+
+**Other checks.**
+
+- Server tests, run one at a time:
+
+  | Test | Result |
+  | --- | --- |
+  | `staff-jobs` | 35/35 |
+  | `R5-photo-choice` | 16/16 |
+  | `R6-steps` | 13/13 |
+  | `S5-upload` | 13/13 |
+  | `conversations-customer` | 30/30 |
+  | `S4-ownership` | 4/4 |
+
+- `checks/contract-targets.test.mjs`: 4/4. PA3 checksums match.
+- PA3 mock on port 3192: 162/162.
+- `npm run check`, `git diff --check`: pass.
+- The full server suite was not run.

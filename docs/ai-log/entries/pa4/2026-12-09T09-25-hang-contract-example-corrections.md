@@ -38,3 +38,4 @@
   - Ways to verify PO 34 expiry: clock control in a test.
   - Not run: the full server test suite, browser checks.
 - **What went wrong:** nothing was caught by a check in this turn.
+- **Update (2026-12-09):** The failing-example totals above were miscounted. Recounted from the same JSON reports (Codex `full.json` and the 09:25 full run), they are 56 before and 53 after, not 57 and 54. The file and example counts are unchanged. The correction is also recorded in `checks/pa4-contract-diagnosis-20261209.md`, *Follow-up: fresh-seed examples*.
