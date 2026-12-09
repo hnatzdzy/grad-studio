@@ -15,7 +15,7 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
 | `assignments` | Staff IDs: shoot and edit are required; makeup is required only when the accepted makeupRequired snapshot is true and refused when false. The staff view reads resulting jobs after confirmation. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
-| `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. |
+| `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. In every Admin booking response (list, detail, create, schedule, cancel, final link) each attempt also has `lateReceipt`, defined below. |
 | `resourceDetails` | Array of `{id, name}` for the distinct milestone resource keys. `id` matches `items[].resources[]`; `name` is the shared availability resource display name, or `null` for legacy resources without a label. A2 shows the names, never the IDs. |
 | `progress` | Read-only work/photo progress, defined below. Present in list, detail and write responses. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
@@ -25,13 +25,36 @@ The planned customer booking contract uses this same booking object for list and
 
 A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens group `payments[]` by `type` (`deposit` or `remaining`) and read each attempt's `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`). For an empty group show explanatory text (no attempt yet). The only payment statuses are the three above. A failed attempt stays in the history after a retry. A deposit can be `Đã thanh toán` while the booking is still `Chờ cọc 30%` if the slot was taken. Use the payment records even in this case. Deposit and balance use the rounding rule in [payments.md](payments.md).
 
+### Late receipts (PO 35, PO 39)
+
+A verified gateway success that reached the server at or after an attempt's deadline is a late receipt. Payments records it once on that attempt, which stays `Thất bại` ([payments.md](payments.md), PO 35). In every Admin booking response, the list included, each element of `payments[]` has `lateReceipt`: `null` when the attempt has no late receipt, otherwise exactly these six fields:
+
+| Field | Meaning |
+| --- | --- |
+| `amount` | Verified amount received, integer đồng |
+| `provider` | `vnpay` or `zalopay` |
+| `transactionId` | The gateway's transaction number, a string |
+| `receivedAt` | When the server received the verified result, ISO time at +07:00 |
+| `label` | Always `nhận sau hạn` |
+| `note` | Always `Studio hoàn tiền khoản này cho khách ngoài hệ thống. Khoản này không được tính vào cọc hay phần 70% đã thanh toán.` |
+
+```json
+{ "id": "pay-12", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Thất bại",
+  "createdAt": "…", "expiresAt": "…", "settledAt": "…",
+  "lateReceipt": { "amount": 540000, "provider": "vnpay", "transactionId": "14822011", "receivedAt": "…",
+    "label": "nhận sau hạn",
+    "note": "Studio hoàn tiền khoản này cho khách ngoài hệ thống. Khoản này không được tính vào cọc hay phần 70% đã thanh toán." } }
+```
+
+No other value from the gateway record reaches the client: no redirect URL, signature, raw gateway fields or merchant reference. A late receipt is never counted as a paid deposit or a paid 70%, and it changes no booking, job, reminder or photo-selection state. Only an attempt with status `Đã thanh toán` counts as paid. A3 shows the amount, the label and the note on that attempt. The list carries the same value so that a list element equals its detail; showing it in A2 is optional (PO 39). This differs from a valid deposit kept after a clash (PO 19, PO 38): that attempt is `Đã thanh toán`, counts as the paid deposit, has `lateReceipt: null`, and the booking stays `Chờ cọc 30%` until Admin moves it. The fresh seed has no late receipt, so the examples below show `lateReceipt: null`.
+
 ### Display names and progress for A2/A3
 
 `resourceDetails` resolves existing schedule keys through the same resource labels as availability. For example, `[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}]`. The list can display “Trang điểm: Mai”, “Chụp ảnh: Tuấn” and “Phòng B” without a separate lookup or hard-coded names.
 
 `progress` has `shootStatus` and `editStatus` (each `null` until jobs exist, otherwise `Chưa bắt đầu`, `Đang làm` or `Hoàn thành`), `previewsUploaded` (`true`, `false` or `null` when unknown), and `editing` (`null` when unknown, otherwise `{"done":12,"total":20}`). Counts describe actual edited images, with integer `0 <= done <= total`. A2 reads the server's job states rather than the date to distinguish “Chưa chụp”, “Đang chụp” and “Đã chụp”. A known editing count takes precedence and displays “Đã chỉnh 12/20”. A cancelled booking shows no progress subtitle. Unknown image counts stay unknown.
 
-These fields are additive and shared with future customer/staff contracts. They cannot be set through Admin create, schedule, cancel or final-link bodies. GS-1022 has completed shoot/edit jobs and editing `{"done":30,"total":30}`, with previews uploaded. A stored preview or a successful preview upload makes `previewsUploaded` true. GS-1020 has previews and an unknown editing count. The gallery selection and the package limit do not measure completed edits. Missing photo metadata stays null. Future photo/staff handlers must keep these values aligned with their real records. No photo or staff write endpoint is added here.
+These fields are additive and shared with future customer/staff contracts. They cannot be set through Admin create, schedule, cancel or final-link bodies. GS-1022 has completed shoot/edit jobs and uploaded previews. Its editing count is unknown (`null`) because the PA#4 schema does not store the number of edited images. A stored preview or a successful preview upload makes `previewsUploaded` true. GS-1020 has previews and an unknown editing count. The gallery selection and the package limit do not measure completed edits. Missing photo metadata stays null. Future photo/staff handlers must keep these values aligned with their real records. No photo or staff write endpoint is added here.
 
 ## Access and common errors
 
@@ -39,9 +62,9 @@ All six endpoints require an authenticated `admin`. Each returns `401 UNAUTHENTI
 
 ## Starting data and example order
 
-The contract run uses one fresh mock. For the conversation with ID `conv-linh-1024`, customer `u-linh` has accepted the proposed afternoon milestones for 24/10/2026. It has no linked booking. A separate conversation `conv-linh-pending` has an unanswered proposal. The first successful creation allocates GS-1024. The UI starts with the same data. Open `conv-linh-pending` to see **Tạo booking** disabled with the reason “Khách chưa đồng ý giờ đề xuất.” Open `conv-linh-1024` to create the agreed booking. The server checks that agreement again on create.
+The PA#4 grader reseeds the server before each contract file and sends this file’s examples in order. Linh’s accepted conversation `conv-linh-1024` already links to GS-1024 on 24/10/2026. Her unanswered proposal in `conv-linh-pending` demonstrates the agreement guard. Hoa’s `conv-offer-accepted` has an accepted Premium proposal for 26/10/2026 and no booking. Creating from it allocates GS-1025, which then leads the list.
 
-Linh also owns historical GS-1020 (17/10, CV, 690,000 đồng, deposit 207,000, remaining 483,000). Its reminder has already been sent. Filter by booking code when checking GS-1024. Three further bookings belong to a separate fixture customer. GS-1023 has the same milestones as Linh on 23/10/2026, a successful deposit `pay-9003` and status `Chờ cọc 30%` after a clash. Its move to 25/10 recovers that deposit before cancellation. GS-1022 is booked for 22/10/2026, shoot and edits complete, photos chosen, both parts paid and no final link. GS-1021 has a pending deposit whose createdAt is reset to mock startup and whose expiresAt is 15 minutes later. It holds no resources. Historical payments on GS-1022 use reserved IDs distinct from `pay-1` and `pay-2`. No example here initiates a payment. At the end, GS-1024 and its original afternoon times are ready for [payments.md](payments.md) and then [reminders.md](reminders.md).
+GS-1020 is Linh’s historical CV booking with a sent reminder. GS-1021 through GS-1023 belong to An. At the story clock (`APP_NOW=2026-10-23T14:00`), GS-1021 has a live deposit attempt `pay-9004`, created at 13:55 and expiring at 14:10 on 23/10/2026 in Vietnam. GS-1022 has completed shoot and edit jobs, a saved photo choice, both payments and no final link. GS-1023 is waiting with a paid deposit (`pay-9003`). The schedule example moves it from 23/10 to 25/10 and confirms it before cancellation.
 
 ## Make-up-free bookings (PO 32)
 
@@ -53,9 +76,19 @@ When true, all three assignments and the agreed makeup milestone remain required
 
 Send `conversationId` (nonempty string, up to 100 characters) and `assignments` with the required staff account IDs for the accepted makeupRequired snapshot, as defined above. A1 selects people and rooms from Vy’s planned `GET /api/availability/resources` list (ID, name and role). Resolve the schedule keys to staff accounts, e.g. `staff:mai` to `u-mai`. Makeup and shoot assignees must match the accepted milestones. Edit can be assigned to the photographer. Store those choices now and create one job per assignment once the booking becomes `Đã đặt lịch`.
 
-The server resolves the customer and the current accepted proposal under the same write as booking creation. It reads that proposal’s package, price, editedPhotos, applicable headcount, extras and milestones. The client cannot set any of those fields or a booking status. A missing or invalid accepted photo limit returns `500 INTERNAL` without creating or linking a booking. Recheck each [start, end) against the current weekday/weekend opening hours in [admin.md](admin.md) and against busy people/rooms. Past dates and same-day bookings are allowed. Reject an out-of-hours interval with `409 INVALID_STATUS` and a Vietnamese reason naming the interval and applicable hours. Insert the booking and link the conversation atomically, including for concurrent requests. Return `201 { "booking": ... }` with the fields above. Initial status is `Chờ cọc 30%` and the slot is still free. The conversation stays `Đã chốt lịch`.
+The server resolves the customer and the current accepted proposal under the same write as booking creation. It reads that proposal’s package, price, editedPhotos, applicable headcount, extras and milestones, with the PO36 costume exception below. The client cannot set any of those fields or a booking status. A missing or invalid accepted photo limit returns `500 INTERNAL` without creating or linking a booking. Recheck each [start, end) against the current weekday/weekend opening hours in [admin.md](admin.md) and against busy people/rooms. Past dates and same-day bookings are allowed. Reject an out-of-hours interval with `409 INVALID_STATUS` and a Vietnamese reason naming the interval and applicable hours. Insert the booking and link the conversation atomically, including for concurrent requests. Return `201 { "booking": ... }` with the fields above. Initial status is `Chờ cọc 30%` and the slot is still free. The conversation stays `Đã chốt lịch`.
 
-Additional errors: `404 NOT_FOUND` for an unknown conversation or staff account, `400 VALIDATION_FAILED` for a missing, ineligible or mismatched assignee (key such as `assignments.shoot`), `409 INVALID_STATUS` if it already has a booking, `409 NOT_AGREED` for a pending/declined proposal or no current agreement after validating the payload, `409 SLOT_CLASH` for a resource conflict (as under schedule below). A repeat never allocates another booking code.
+### Changed requests before creation (PO 36)
+
+Creation holds the shared conversation lock and transaction through the proposal read, assignment and opening-hour/conflict checks, booking insert and assignment writes. An invalidated current proposal returns 409 INVALID_STATUS with exactly `Khách đã gửi yêu cầu đổi giờ` (no trailing period), before the NOT_AGREED fallback. Pending, declined or missing agreement returns 409 NOT_AGREED with exactly `Khách chưa đồng ý giờ đề xuất.`. Admin must send a fresh proposal and the customer must accept it before creation succeeds.
+
+If invalidation commits first, creation refuses the revoked proposal and writes no booking. If creation commits first, the request-side operation sees the linked booking and preserves its proposal, schedule and history.
+
+A change involving only costume extras, including adding or removing a costume, preserves the accepted time. Costume classification is the customer conversation service's server-owned costume list: exactly `Thuê áo cử nhân` and `Thuê áo dài`. It is never read from a request body. Inside the same lock, the created booking takes its costume extras from the latest persisted bookingRequest, and every other extra, including `Trang điểm`, equals the accepted proposal's extras snapshot, because any non-costume change revokes the agreement before creation. Without any persisted bookingRequest, the booking uses the proposal's extras. It retains the accepted proposal's milestones, price, photo limit, headcount and makeupRequired. Costumes have no surcharge and cause no costume resource/conflict check. A material change such as adding Trang điểm revokes the agreement and requires another proposal and acceptance. The classification and customer-request persistence belong to the shared request flow, not to fields accepted by this endpoint.
+
+The seed contains no invalidated proposal. The existing pending-proposal example below remains executable on a fresh seed; the invalidated refusal is exercised through the shared request operation in the PO36 endpoint integration tests.
+
+Additional errors: `404 NOT_FOUND` for an unknown conversation or staff account, `400 VALIDATION_FAILED` for a missing, ineligible or mismatched assignee (key such as `assignments.shoot`), `409 INVALID_STATUS` if it already has a booking, `409 NOT_AGREED` for a pending/declined proposal or no current agreement. Body validation (400) runs first; then, under the conversation lock, an existing booking (409 INVALID_STATUS), an invalidated proposal (409 INVALID_STATUS with the PO36 reason) and a missing agreement (409 NOT_AGREED) are checked before assignee eligibility (400 VALIDATION_FAILED, or 404 NOT_FOUND for an unknown staff account), `409 SLOT_CLASH` for a resource conflict (as under schedule below). A repeat never allocates another booking code.
 
 ```http
 POST /api/admin/bookings HTTP/1.1
@@ -86,7 +119,7 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 {
-  "conversationId": "conv-linh-1024",
+  "conversationId": "conv-offer-accepted",
   "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" }
 }
 ```
@@ -97,10 +130,10 @@ Content-Type: application/json
 
 {
   "booking": {
-    "code": "GS-1024",
-    "conversationId": "conv-linh-1024",
-    "customerId": "u-linh",
-    "customerName": "Nguyễn Thùy Linh",
+    "code": "GS-1025",
+    "conversationId": "conv-offer-accepted",
+    "customerId": "u-hoa",
+    "customerName": "Hoa",
     "createdBy": "u-thao",
     "status": "Chờ cọc 30%",
     "shootType": "Tốt nghiệp cá nhân",
@@ -118,8 +151,8 @@ Content-Type: application/json
         "resources": [
           "staff:mai"
         ],
-        "start": "2026-10-24T13:00:00+07:00",
-        "end": "2026-10-24T14:00:00+07:00"
+        "start": "2026-10-26T13:00:00+07:00",
+        "end": "2026-10-26T14:00:00+07:00"
       },
       {
         "label": "Chụp ảnh",
@@ -127,8 +160,8 @@ Content-Type: application/json
           "staff:tuan",
           "room:phong-b"
         ],
-        "start": "2026-10-24T14:00:00+07:00",
-        "end": "2026-10-24T16:00:00+07:00"
+        "start": "2026-10-26T14:00:00+07:00",
+        "end": "2026-10-26T16:00:00+07:00"
       }
     ],
     "resourceDetails": [
@@ -149,7 +182,7 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 {
-  "conversationId": "conv-linh-1024",
+  "conversationId": "conv-offer-accepted",
   "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" }
 }
 ```
@@ -196,7 +229,7 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "bookings": [{ "code": "GS-1024", "status": "Chờ cọc 30%", "payments": [], … }, …] }
+{ "bookings": [{ "code": "GS-1025", "status": "Chờ cọc 30%", "payments": [], … }, …] }
 ```
 
 ## GET /api/admin/bookings/{code}
@@ -214,11 +247,28 @@ Content-Type: application/json
 
 { "booking": { "code": "GS-1022", "status": "Đã đặt lịch",
   "resourceDetails": [{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],
-  "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":{"done":30,"total":30}},
+  "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":null},
   "payments": [
-  {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"},
-  {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…"}
+  {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…","lateReceipt":null},
+  {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…","lateReceipt":null}
 ], "finalFileUrl": null, … } }
+```
+
+A deposit kept after a clash (PO 38) is paid and counted, with no late receipt. GS-1023 is waiting for a new slot on the fresh seed:
+
+```http
+GET /api/admin/bookings/GS-1023 HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "status": "Chờ cọc 30%", "deposit": 540000, "remaining": 1260000,
+  "payments": [
+  {"id":"pay-9003","bookingCode":"GS-1023","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"2026-10-23T08:00:00+07:00","expiresAt":"2026-10-23T08:15:00+07:00","settledAt":"2026-10-23T08:01:00+07:00","lateReceipt":null}
+], … } }
 ```
 
 ## PATCH /api/admin/bookings/{code}/schedule
@@ -341,7 +391,7 @@ Content-Type: application/json
 { "booking": { "code": "GS-1023", "status": "Đã hủy", "payments": [{ "id": "pay-9003", "status": "Đã thanh toán", … }], … } }
 ```
 
-A live attempt blocks cancellation. The message includes the actual expiry in Vietnam time, which varies with mock startup:
+A live attempt blocks cancellation. The message includes the actual expiry in Vietnam time, 14:10 on 23/10/2026 for the seeded attempt:
 
 ```http
 POST /api/admin/bookings/GS-1021/cancel HTTP/1.1
@@ -379,6 +429,14 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-09: Remove the PO36 block accidentally repeated under schedule, cancel and final-link. Name the server-owned costume list (Thuê áo cử nhân, Thuê áo dài) as the classification source, state that non-costume extras equal the accepted proposal snapshot, and document that agreement checks precede assignee eligibility.
+
+- 2026-12-09: Apply PO36 to booking creation using the shared locked proposal guard, expose the invalidation reason before NOT_AGREED, and take the latest permitted costume extras without changing the agreed schedule or price.
+
+- 2026-12-09: The list also carries `lateReceipt` on each payment, so a list element still equals its detail. Showing it in A2 stays optional.
+- 2026-12-08: Add `lateReceipt` to each payment in single-booking Admin responses, with the verified amount, provider, transaction ID, receive time, label and a fixed refund note (PO 35, PO 39). Add a GS-1023 detail example of a deposit kept after a clash (PO 38).
+- 2026-12-07: Align the creation, list, editing progress and payment-window examples with the PA#4 seed because the grader reseeds before each contract file.
 
 - 2026-12-02: Omit `editingHandoff` until a candidate exists so untouched bookings retain the existing response shape. Reflect that in the full creation example. A candidate remains Admin-only (`9d85b7b`, `42ad90a`).
 - 2026-11-30: Count stored and uploaded previews toward `progress.previewsUploaded`, preserving unknown photo progress and seed validation. This lets Admin and customer reads use current photo data from the shared booking (`1aebbbf`, `68e89f3`, `29f0df1`).

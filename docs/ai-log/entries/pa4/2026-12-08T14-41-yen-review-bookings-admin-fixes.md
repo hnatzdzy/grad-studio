@@ -1,0 +1,29 @@
+### 2026-12-08 14:41 — Yến — Review of bookings admin test fixes
+
+- **Who / Tool:** Trần Kim Yến · Claude Code, Claude Opus 5.5.
+- **Request:** [Review prompt, round 2 of WG-24](../../../brief/entries/pa4/2026-12-08T14-41-yen-review-bookings-admin-fixes.md): check Codex's round-one fixes on `yen/bookings-admin` at `ad732fa`. That covers the contract commit `e141fe0`, the first test commit `5ddacdc` and the AI-LOG `ad732fa`, checked against review items A-1 to A-8.
+- **Changed:** No code changed; findings in the review handed to Codex (`D:\Temp\gs-yen-review-out\vong-2\REVIEW.md`, lane A: A-10 to A-12, all notes, and no fix request).
+- **Rejected:** Nothing was proposed for the repository, and no committed expectation is rejected. Each round-one request was applied as asked:
+  - The R7 remaining-payment lock leaves the shoot movable (A-1).
+  - The unknown-resource test is gone (A-2).
+  - The blank ID is `''` (A-3).
+  - The three guessed field keys are relaxed to status and code (A-4).
+  - The duplicate-create message is asserted (A-5).
+  - Access checks run per endpoint and include staff3 and customer2 (A-6, A-7).
+  - The contract examples follow the PA#4 seed (A-8).
+- **Went wrong → caught by → told it:** None in the review run itself. The review records three notes for Yến:
+  - The new `## Changes` line is formatted differently from the older ones (A-10).
+  - PO decision 36, merged to `main` on 7 December, adds an Admin create guard and the costume extra. It needs a contract change and new tests before the code, while the committed tests stay unchanged (A-11).
+  - The Tool model name differs between lanes (A-12).
+- **Checks:**
+  - **Commit history:** Recorded `git status --short` (clean) and the commit order. The brief, both round-one review logs, the contract, the tests and the AI-LOG are in that order. The six committed review logs match the originals byte for byte.
+  - **Lane test run:** Checked out `5ddacdc` detached in `D:\Temp\gs-yen-cr` and ran `npm ci --ignore-scripts`. `npm test` on `gradstudio_yen_cr_test`: 225 tests, 139 passed and 86 failed, 0 skipped, todo or cancelled, in 88.5 s. Every failure had `actual: 404`.
+  - **Single files:** R2 7 red in 3.8 s; R7 16 red in 6.9 s; bookings-admin 63 red in 21.3 s.
+  - **Run on current main:** On `origin/main` `7b9564a`, with the five new test files of the three lanes taken from their test commits: 280 tests, 149 passed, 131 failed, in 117 s. The failures were 122 with status 404, one with the generic 404 message and eight `Missing script`. The new F11 `/api/admin` router does not intercept the booking paths. The copied files were removed.
+  - **Lint:** Prettier `--check` and ESLint `--max-warnings 0` passed. There is no `.only`, `.skip` or `todo`.
+  - **Contract check:** On a freshly seeded `gradstudio_yen_cr`, served on 3201 from `ad732fa`, `contract-check.mjs --only bookings-admin.md` gave 0/11, with and without `--strict-values`. All answers were 404, followed by the known Windows libuv assertion.
+  - **Seed:** SQL confirmed the new examples. `conv-offer-accepted` belongs to `u-hoa` "Hoa" and has an accepted Premium proposal on 26/10, 13:00–14:00 for Mai and 14:00–16:00 for Tuấn and Phòng B, with no booking. `pay-9004` runs 13:55–14:10 on 23/10.
+  - **S4 and S1 by hand:** linh, customer2, staff3 and thao called all five booking endpoints, and the S1 strings went in the path and in `conversationId`. Every answer was 404 because the routes do not exist yet. The booking and user counts were unchanged.
+  - **Main and PO 36:** Read the `21f97be..7b9564a` diff and PO decisions 34–36.
+  - **Not done:** the browser walk, because no endpoint exists yet, and timing on a one-CPU container, because there is no image.
+  - **Cleanup:** Stopped the server; port 3201 is free.

@@ -1,0 +1,35 @@
+### 2026-12-08 15:42 — Yến — Bookings admin creation and reads
+
+- **Who / Tool:** Trần Kim Yến · Claude Code, Claude Opus 5.5.
+- **Request:** [Brief of this turn](../../../brief/entries/pa4/2026-12-08T15-38-yen-bookings-admin-create-read.md), commit `e91fd56`. It asks for code that makes R2 and the `POST /api/admin/bookings` tests pass, plus `GET` list and detail for A2/A3, then `npm test`, the contract check, a screen walk and this log. PO 36 and the PR #77 CI contract step are out of scope.
+- **Changed:** No code commit in this turn. The creation and read endpoints asked for were already committed in `dfe85f3` (previous turn, [entry 15:37](2026-12-08T15-37-yen-bookings-admin-code.md)), together with schedule, cancel and final link.
+  - **Transaction:** `services/bookings-admin.js` `create` runs in one `inTransaction`. It locks the conversation row (`SELECT … FOR UPDATE`), then reads its booking in a separate statement.
+  - **Accepted proposal:** it reads the current accepted proposal.
+  - **Hours and clashes:** both are checked with `checkClash`.
+  - **Money:** amounts come from `depositFor`/`remainingFor`.
+  - **Assignments:** stored through `createJobsForBooking`, with no jobs until `Đã đặt lịch`. That follows PO 29 (Admin picks each job's person at creation; the editor may be the photographer) and PO 32 (no make-up assignee or make-up check when the accepted snapshot has no make-up).
+  - **Body:** `price`, `status` and the other snapshot fields in the body are rejected with 400; they are never read from it.
+  - Contract, mock, CI, tests and seed are unchanged.
+- **Rejected:** None. Nothing proposed this turn was turned down.
+- **Went wrong → caught by → corrected:** None in the code. The screen walk could not open `/admin/hoi-thoai`: it calls `GET /api/admin/conversations`, which belongs to lane B (`yen/f4-conversations-admin`) and is not on this branch, so the page showed its error state with **Thử lại** and the request returned 404 (seen in the browser's network log). The A1 creation was therefore sent as the same request the screen sends, through the Vite proxy, instead of by clicking the button.
+- **Checks:**
+  - **Server suite:** `npm test` on `gradstudio_yen_bk_test` at `e91fd56`: 235 tests, 235 passed, 0 failed, cancelled, skipped or todo, 95.5 s. That includes the 7 R2 tests and the 63 resource tests.
+  - **Contract check:** after a fresh `npm run seed` of `gradstudio_yen_bk` and `npm start` on 3101, `contract-check.mjs --only bookings-admin.md` answered 11/11 as written, 0 FAIL. The six POST and GET examples (:60, :83, :146, :171, :190, :206) pass. No example is waiting for the F10 part: schedule, cancel and final link (:234, :277, :332, :346, :364) also pass.
+  - **Servers for the screen walk:** reseeded, then ran the API on 3001 (`PORT=3001`) and Vite on 5173 from the worktree. Thảo signed in at `/dang-nhap?next=/admin/hoi-thoai` in the desktop app's browser and was sent back to the next page.
+  - **A1 requests through the proxy:**
+    - `conv-linh-pending` → 409 `NOT_AGREED` "Khách chưa đồng ý giờ đề xuất.".
+    - Two concurrent `conv-offer-accepted` requests → one 201 GS-1025 (`Chờ cọc 30%`, 1.800.000/540.000/1.260.000) and one 409 `INVALID_STATUS` "Hội thoại này đã có booking.".
+    - A third request → the same 409.
+    - The list then held six bookings, GS-1025 first.
+  - **A2 `/admin/booking`:** "6 booking", with GS-1025 for Hoa on Monday 26/10/2026: make-up 13:00–14:00, shoot 14:00–16:00, deposit 540.000 ₫ "Chưa có giao dịch", `Chờ cọc 30%`, "Chưa chụp".
+  - **A3 `/admin/booking/GS-1025`, opened directly and reloaded:**
+    - Total 1.800.000 ₫, deposit 540.000 ₫, remaining 1.260.000 ₫, both with no transaction.
+    - Gói Tốt nghiệp Premium, 30 photos, extra Trang điểm; Mai on make-up, Tuấn and Phòng B on the shoot.
+    - Progress "Chưa có công việc". The final-link form lists the four missing conditions.
+    - The only console error was the earlier 404 of `/api/admin/conversations`.
+  - **Cleanup:** stopped the 3101, 3001 and 5173 processes; Docker containers left running.
+- **Not checked yet:**
+  - The A1 button itself: whether it is disabled with its reason for an unagreed conversation, and whether a click creates exactly once. Both need the lane B endpoint on the same server, so they were tested by request, not by click.
+  - PO 36 is not implemented.
+  - PR #77's red Contract check step is being handled separately by Yến.
+  - No push.
