@@ -20,12 +20,17 @@ const missingConversation = () => notFound('Không tìm thấy hội thoại nà
 
 async function lockConversation(q, conversationId) {
   const { rows } = await q.query(
-    `SELECT c.id, c.customer_id, c.status, c.current_proposal_id, b.code AS booking_code
-     FROM conversations c LEFT JOIN bookings b ON b.conversation_id = c.id
-     WHERE c.id = $1 FOR UPDATE OF c`,
+    `SELECT id, customer_id, status, current_proposal_id
+     FROM conversations WHERE id = $1 FOR UPDATE`,
     [conversationId],
   );
-  return rows[0] ?? null;
+  if (!rows[0]) return null;
+  // A separate statement gets a fresh READ COMMITTED snapshot after a possible lock wait.
+  // A LEFT JOIN in the locking statement could still see no booking from before that wait.
+  const booking = (
+    await q.query('SELECT code FROM bookings WHERE conversation_id = $1', [conversationId])
+  ).rows[0];
+  return { ...rows[0], booking_code: booking?.code ?? null };
 }
 
 // The price of a proposal: the package's for `fixed`, the package's times the head count for
@@ -194,6 +199,7 @@ export async function answerProposal(ctx, conversationId, proposalId, answer) {
     if (conversation.current_proposal_id !== proposalId) {
       throw invalid('Đề xuất này đã được thay bằng đề xuất mới.');
     }
+    if (current.status === 'invalidated') throw invalid(PROPOSAL_INVALIDATION_REASON);
     if (current.status !== 'pending') throw invalid('Bạn đã trả lời đề xuất này.');
 
     const now = ctx.now();
@@ -252,5 +258,147 @@ export async function setConversationStatus(ctx, conversationId, status) {
       throw invalid(`Hội thoại không thể chuyển từ ${conversation.status} sang ${status}.`);
     }
     await q.query('UPDATE conversations SET status = $2 WHERE id = $1', [conversationId, status]);
+  });
+}
+
+export const PROPOSAL_INVALIDATION_REASON = 'Khách đã gửi yêu cầu đổi giờ';
+
+/**
+ * Runs a caller-owned operation under the shared conversation lock and transaction.
+ * The callback receives a context with the same transaction client and the locked conversation.
+ * Use this to combine invalidation and the customer's new bookingRequest message atomically.
+ * See docs/design/po36-conversation-core.md. This is not an HTTP operation.
+ */
+export async function withConversationLock(ctx, conversationId, work) {
+  return inTransaction(ctx.db, async (q) => {
+    const conversation = await lockConversation(q, conversationId);
+    if (!conversation) throw missingConversation();
+    return work({ ...ctx, db: q }, conversation);
+  });
+}
+
+function comparableRequest(request) {
+  const bad = () => validationFailed({ request: 'Thông tin yêu cầu đặt lịch không hợp lệ.' });
+  if (!request || typeof request !== 'object' || Array.isArray(request)) throw bad();
+  const { packageId, preferredStart, extras, headcount = null } = request;
+  if (
+    (packageId !== null && (typeof packageId !== 'string' || !packageId.trim())) ||
+    typeof preferredStart !== 'string' ||
+    !Number.isFinite(Date.parse(preferredStart)) ||
+    !Array.isArray(extras) ||
+    extras.some((name) => typeof name !== 'string' || !name.trim()) ||
+    (headcount !== null && (!Number.isInteger(headcount) || headcount < 1 || headcount > 100)) ||
+    (packageId === null && (typeof request.shootType !== 'string' || !request.shootType.trim()))
+  )
+    throw bad();
+  return {
+    packageId,
+    preferredStart: Date.parse(preferredStart),
+    headcount,
+    shootType: packageId === null ? request.shootType : null,
+    extras: new Set(extras),
+  };
+}
+
+function requestChangesAgreement(previous, next, costumeExtras) {
+  if (!previous) return true;
+  const before = comparableRequest(previous);
+  if (
+    ['packageId', 'preferredStart', 'headcount', 'shootType'].some(
+      (key) => before[key] !== next[key],
+    )
+  )
+    return true;
+  const changedExtras = [...new Set([...before.extras, ...next.extras])].filter(
+    (name) => before.extras.has(name) !== next.extras.has(name),
+  );
+  return changedExtras.some((name) => name === 'Trang điểm' || !costumeExtras.has(name));
+}
+
+/**
+ * Revokes the current pending/accepted proposal when a material customer request changes.
+ * Compare with the latest persisted bookingRequest BEFORE appending the new one. The caller must
+ * put that append and this operation in one withConversationLock/inTransaction callback.
+ * costumeExtras is trusted server-owned classification, never read from the request body.
+ * @param {Ctx} ctx
+ * @param {string} conversationId
+ * @param {object} nextRequest the already validated canonical bookingRequest payload
+ * @param {{ costumeExtras?: string[] }} [options]
+ * @returns {Promise<{ conversationId: string, proposalId: string | null, invalidated: boolean,
+ *   changed: boolean, reason: string | null, bookingCode: string | null }>}
+ */
+export async function invalidateProposalForRequest(
+  ctx,
+  conversationId,
+  nextRequest,
+  { costumeExtras = [] } = {},
+) {
+  return withConversationLock(ctx, conversationId, async (locked, conversation) => {
+    if (ctx.user?.role !== 'customer' || conversation.customer_id !== ctx.user.id)
+      throw forbidden();
+    const result = {
+      conversationId,
+      proposalId: conversation.current_proposal_id,
+      invalidated: false,
+      changed: false,
+      reason: null,
+      bookingCode: conversation.booking_code,
+    };
+    if (conversation.booking_code) return result;
+    if (conversation.status === 'Hoàn thành') throw invalid('Hội thoại này đã hoàn thành.');
+    const next = comparableRequest(nextRequest);
+    if (!Array.isArray(costumeExtras) || costumeExtras.some((name) => typeof name !== 'string'))
+      throw new TypeError('costumeExtras must be an array supplied by the server');
+    const proposal = (
+      await locked.db.query('SELECT status FROM proposals WHERE id = $1 AND conversation_id = $2', [
+        conversation.current_proposal_id,
+        conversationId,
+      ])
+    ).rows[0];
+    if (proposal?.status === 'invalidated')
+      return { ...result, invalidated: true, reason: PROPOSAL_INVALIDATION_REASON };
+    if (!['pending', 'accepted'].includes(proposal?.status)) return result;
+    const previous = (
+      await locked.db.query(
+        `SELECT request FROM messages WHERE conversation_id = $1 AND kind = 'bookingRequest'
+         ORDER BY seq DESC LIMIT 1`,
+        [conversationId],
+      )
+    ).rows[0]?.request;
+    if (!requestChangesAgreement(previous, next, new Set(costumeExtras))) return result;
+    await locked.db.query(
+      `UPDATE proposals SET status = 'invalidated', invalidated_at = $2, invalidation_reason = $3
+       WHERE id = $1 AND conversation_id = $4`,
+      [conversation.current_proposal_id, ctx.now(), PROPOSAL_INVALIDATION_REASON, conversationId],
+    );
+    await locked.db.query("UPDATE conversations SET status = 'Đang tư vấn' WHERE id = $1", [
+      conversationId,
+    ]);
+    return { ...result, changed: true, invalidated: true, reason: PROPOSAL_INVALIDATION_REASON };
+  });
+}
+
+/**
+ * Rechecks the current accepted proposal under the same lock as invalidation, then executes the
+ * Admin's booking write in that transaction. Assignment/clash/money checks belong to the callback.
+ * @param {Ctx} ctx
+ * @param {string} conversationId
+ * @param {(ctx: Ctx, facts: { conversation: object, proposal: object }) => Promise<unknown>} work
+ * @returns {Promise<unknown>}
+ */
+export async function withBookableProposal(ctx, conversationId, work) {
+  return withConversationLock(ctx, conversationId, async (locked, conversation) => {
+    if (ctx.user?.role !== 'admin') throw forbidden();
+    if (conversation.booking_code) throw invalid('Hội thoại này đã có booking.');
+    const proposal = (
+      await locked.db.query('SELECT * FROM proposals WHERE id = $1 AND conversation_id = $2', [
+        conversation.current_proposal_id,
+        conversationId,
+      ])
+    ).rows[0];
+    if (proposal?.status === 'invalidated') throw invalid(PROPOSAL_INVALIDATION_REASON);
+    if (conversation.status !== 'Đã chốt lịch' || proposal?.status !== 'accepted')
+      throw new AppError(409, 'NOT_AGREED', 'Khách chưa đồng ý giờ đề xuất.');
+    return work(locked, { conversation, proposal });
   });
 }

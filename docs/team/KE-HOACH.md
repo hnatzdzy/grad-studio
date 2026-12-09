@@ -364,6 +364,8 @@ Mốc bàn giao: mỗi người cập nhật contract thuộc resource mình tr�
 
 ### 10.2 Phần nền của Vy, và mọi thứ dùng chung
 
+**PO 36 — bàn giao helper ngày 8/12:** Vy bổ sung migration và thao tác dùng chung theo [hợp đồng nội bộ PO36](../design/po36-conversation-core.md). Hằng gọi vô hiệu hóa trước khi lưu bookingRequest mới, cùng transaction và khóa hội thoại; truyền phân loại trang phục từ server, không lấy từ body khách. Yến tạo booking trong cùng khóa và đọc lại đề xuất hiện tại sau khi khóa, chặn `invalidated`. Contract DTO/endpoint PO36 của hai bạn chưa được gửi ở thời điểm bắt đầu task; phần tích hợp phải kiểm riêng sau, không tính test helper là đã xong API. Giữ nguyên lịch sử và không sửa nhánh PR #80.
+
 Hằng và Yến chỉ phải chờ **hai PR đầu** của Vy. Ngày là hạn merge.
 
 | PR | Nội dung | Hạn merge |
