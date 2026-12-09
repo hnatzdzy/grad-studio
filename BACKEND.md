@@ -153,6 +153,7 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 | R1 — Clash check by person and room | `checkClash` in `server/src/services/availability.js`: busy blocks and the milestones of bookings in `Đã đặt lịch` only, half-open ranges, items of one request against each other, opening hours, a free time offered. Endpoint `POST /api/availability/check` (`server/src/controllers/availability.js`); booking creation, rescheduling and the deposit re-check call the same function | `server/test/R1-clash.test.js`, and `server/test/availability.test.js` for the function |
 | R2 — A booking only after the customer agreed | `create` in `server/src/services/bookings-admin.js`, endpoint `POST /api/admin/bookings`: in one transaction it locks the conversation row (`lockConversation` in `server/src/repositories/bookings-admin.js`), refuses a conversation that already has a booking (`409 INVALID_STATUS`), and creates only when the conversation is `Đã chốt lịch` and its **current** proposal is `accepted` (`409 NOT_AGREED` for a pending, declined, replaced or absent proposal). It copies package, price, photo limit, extras and milestones from that proposal, never from the body, rechecks them with `checkClash`, computes the amounts with `depositFor`/`remainingFor`, and stores the staff with `createJobsForBooking` | `server/test/R2-agreement.test.js`: `R2 refuses creation when the proposal is pending / declined / absent and creates only from current agreement`, `R2 two concurrent creates yield one booking and one duplicate refusal`, `R2 cancellation preserves the conversation link and prevents another creation`, `R2 an older acceptance cannot authorize a replacement proposal`, `R2 a conversation that already has a booking is refused with the contract message` |
 | R7 — Rescheduling and cancelling | `reschedule` and `cancel` in `server/src/services/bookings-admin.js`, endpoints `PATCH /api/admin/bookings/{code}/schedule` and `POST /api/admin/bookings/{code}/cancel`. Both lock the booking and check its step with `bookingFacts`/`assertTransition`, then `assertNoLivePayment` refuses while a deposit or remaining attempt that can still settle is live, naming its local expiry (PO 20, 21). A `Chờ thanh toán` attempt with a real gateway deadline locks only while `gateway_expires_at` is still ahead on the actual clock, not on `APP_NOW`; once it has passed, `isExpired` lets the change through and `expirePayments` in `server/src/repositories/bookings-admin.js` stores the attempt as `Thất bại`. A move keeps milestones, people, rooms and lengths (`checkSameShape`), refuses a shoot job `Đang làm` or `Hoàn thành`, and rechecks the new times with `checkClash` excluding the booking itself (`assertSchedulable`): out of hours gives `409 INVALID_STATUS`, a clash `409 SLOT_CLASH` with who is busy and when, and nothing changes. A paid waiting booking is confirmed at the new time (`assignStaff`, `scheduleReminders`); a booked one gets its reminder recomputed. A cancel sets `Đã hủy`, which frees people and room because only `Đã đặt lịch` holds a slot, and drops the unsent reminder; jobs, payments and the conversation link stay | `server/test/R7-change-cancel.test.js`: `R7 a clash at the proposed time names Mai and the busy interval and preserves the booking`, `R7 moving into another appointment succeeds while it awaits deposit and clashes once booked`, `R7 cancelling releases both staff and the room and keeps jobs, payment and conversation`, `R7 a paid deposit confirms the new slot once and moves the unsent reminder`, `R7 moving a booked appointment keeps its sent reminder and uses the current lead hours`, `R7 reschedule / cancel locks a live deposit / remaining until its local expiry`, `R7 outside-hours moves identify the interval and hours and allow an in-hours past date`, `R7 a shoot marked Đang làm / Hoàn thành prevents rescheduling`, `R7 a booking marked Đã hủy / Hoàn thành refuses a move and a cancellation`, `R7 reschedule / cancel ignores an abandoned attempt when the deposit is already paid`; `server/test/R7-gateway-expiry.test.js`: `R7 reschedule is allowed once a real gateway deadline has passed`, `R7 cancel is allowed once a real gateway deadline has passed`, `R7 reschedule stays locked while the real gateway deadline is ahead`, `R7 cancel stays locked while the real gateway deadline is ahead` |
+| R9 — Reminder e-mails | `sendReminders` in `server/src/services/reminder-mail.js` via `npm run reminders`. Sends due current reminders through SMTP, persists success or failure, retries failures and excludes cancelled bookings | `server/test/R9-reminder-mail.test.js` |
 
 **R1.** Make-up with Mai at 09:00 on 24/10/2026 clashes; the answer names Mai and 08:00–12:00 and offers make-up 13:00, shoot 14:00:
 
@@ -257,6 +258,47 @@ Content-Type: application/json
   "outsideHours": [], "suggestion": { "items": […], "note": "…" } }
 ```
 
+<a id="r9"></a>
+
+**R9.** Create the due reminder through the API by following the **Flow** paragraph in [F7 — Customer bookings, payments and account reminders](#f7--customer-bookings-payments-and-account-reminders): Linh deposits for GS-1024 through VNPay sandbox with the NCB test card.
+
+In server/, run the command after the deposit succeeds. With APP_NOW=2026-10-23T14:00, GS-1024's reminder due at 13:00 on 23/10/2026 is overdue and is sent immediately on the first run (PO 30).
+
+```sh
+npm run reminders
+```
+
+```json
+{"sent":1,"failed":0}
+```
+
+Mailpit at http://localhost:8025, or GET /api/v1/messages on its HTTP port, receives one new message to linh@gradstudio.test with subject Nhắc lịch booking GS-1024. Existing messages may already be present. The received body is:
+
+```text
+Booking GS-1024
+Trang điểm 13:00–14:00 ngày 24/10/2026.
+Chụp ảnh 14:00–16:00 ngày 24/10/2026 tại Phòng B.
+```
+
+The same reminder now shows its sent status in Linh's account:
+
+```http
+GET /api/reminders HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "reminders": [
+  { "id": "…", "bookingCode": "GS-1020", "milestone": "Trang điểm 08:30 ngày 17/10/2026", "sendAt": "2026-10-16T08:30:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
+  { "id": "…", "bookingCode": "GS-1024", "milestone": "Trang điểm 13:00 ngày 24/10/2026", "sendAt": "2026-10-23T13:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" }
+] }
+```
+
+Run npm run reminders again in server/. It prints {"sent":0,"failed":0}; Mailpit receives no new messages.
+
 ## Security flaws S1–S5: how each is closed
 
 | Flaw | Fix | Test |
@@ -323,8 +365,6 @@ Content-Type: application/json
 ```
 
 The answer has no `Access-Control-Allow-Origin` header, so a page on `attacker.example` cannot read it.
-
-## Tests
 
 ## F7 — Customer bookings, payments and account reminders
 
@@ -396,3 +436,23 @@ Provider references: [VNPay expiry parameter](https://sandbox.vnpayment.vn/apis/
 **Provider policy verification (07/12).** Full Express suite: 193/193, 134.4 s on the isolated test database; root mock/log tests: 224/224. The new provider-policy file passes 11/11, including independent 1200/1800-second lifetimes, continued payment after minute 15, exact stored gateway deadlines, foreign-owner and forged-result refusals, late deposits after a newer attempt paid, late remaining payments and cancelled bookings without booking/photo side effects, replay idempotency and live F7 eligibility after shoot rollback. Strict Express payment contract: 7/7; customer booking contract: 8/9 with only the deliberately retained mode=error example unmet. Approved PA#3 mock overlay: 160/160 on Docker Node 22. Six Chromium groups at 360/768/1280 verify F7 false overrides stale gallery true, while F7 true can open the correct 1.260.000đ remaining-payment picker when gallery is unavailable; no payment was submitted by those browser checks. Check and client build passed. These are automated/controlled checks, not evidence of successful human sandbox QR scanning.
 
 **Final receipt-time verification (07/12).** An additional regression delays database processing past the deadline after a valid return was already verified. Receipt clocks are captured immediately after verification, before reference lookup/transaction waits; the later processing clock cannot reclassify the result as late. This test failed before the fix (409 instead of 200). The final full Express suite passed 194/194 in 131.9 seconds; the existing tests and seed were not edited.
+
+### Reminders
+
+Run the following command in server/ after a deposit or reschedule has created reminders, and whenever due reminders should be delivered.
+
+```sh
+npm run reminders
+```
+
+The command uses APP_NOW when set and otherwise the real clock. It sends all pending or failed reminders whose send_at has arrived, including overdue reminders, for bookings in Đã đặt lịch at their current earliest milestone. It preserves the scheduler’s stored lead-hour and sending-window calculation. A successful delivery records Đã gửi and sent_at on the same account-channel row. SMTP rejection records Gửi lỗi and the next command retries it. Sent, replaced and cancelled reminders are excluded. Concurrent command runs lock the booking and reminder rows.
+
+Set SMTP_HOST, SMTP_PORT and MAIL_FROM. Set SMTP_USER and SMTP_PASS only when authentication is required. Empty SMTP_USER omits authentication. Port 465 uses implicit TLS; other ports allow ordinary SMTP and opportunistic STARTTLS. Inside the grading Docker network, set SMTP_HOST to the Mailpit hostname. Local Mailpit uses localhost:1025 and shows received messages at http://localhost:8025. The command runs once and exits, so invoke it again when reminders become due.
+
+The original seed already marks its two historical reminders sent and leaves GS-1024 awaiting its deposit. Running the command immediately after seeding sends zero messages. Follow the [R9 check](#r9) to create the due reminder through the booking flow.
+
+SMTP acceptance and the PostgreSQL commit are separate operations. A process or database failure after SMTP acceptance but before the status commit can leave a delivery eligible for retry.
+
+## Not done
+
+Cancelling through the API waits for the cancel endpoint of `yen/bookings-admin`; `sendReminders` already skips bookings not in `Đã đặt lịch` (tested by `R9 sends no mail for a cancelled booking with a due reminder`).
