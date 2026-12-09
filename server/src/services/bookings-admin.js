@@ -65,7 +65,7 @@ function lateReceiptOut(p) {
   };
 }
 
-function paymentOut(p, now, withLateReceipt) {
+function paymentOut(p, now) {
   const expired = isExpired(p, now);
   return {
     id: p.id,
@@ -76,11 +76,11 @@ function paymentOut(p, now, withLateReceipt) {
     createdAt: time(p.created_at),
     expiresAt: time(p.expires_at),
     settledAt: expired ? time(p.expires_at) : p.settled_at ? time(p.settled_at) : null,
-    ...(withLateReceipt ? { lateReceipt: lateReceiptOut(p) } : {}),
+    lateReceipt: lateReceiptOut(p),
   };
 }
 
-function shape(rows, now, { withLateReceipt }) {
+function shape(rows, now) {
   if (rows.bookings.length === 0) return [];
   const names = new Map(rows.names.map((r) => [r.key, r.name]));
   const by = (list, code) => list.filter((r) => r.booking_code === code);
@@ -126,7 +126,7 @@ function shape(rows, now, { withLateReceipt }) {
         // The PA#4 schema does not store how many images are edited: unknown.
         editing: null,
       },
-      payments: by(rows.payments, b.code).map((p) => paymentOut(p, now, withLateReceipt)),
+      payments: by(rows.payments, b.code).map((p) => paymentOut(p, now)),
       finalFileUrl: b.final_link,
     };
     if (handoff) {
@@ -149,14 +149,14 @@ function snapshot(db, code) {
   });
 }
 
-/** GET /api/admin/bookings: the list leaves the late receipt out (PO 39 makes it optional). */
+/** GET /api/admin/bookings: each element equals its detail, late receipt included. */
 export async function list(ctx) {
-  return shape(await snapshot(ctx.db, null), ctx.now(), { withLateReceipt: false });
+  return shape(await snapshot(ctx.db, null), ctx.now());
 }
 
 /** GET /api/admin/bookings/{code}, and the answer of every write on one booking */
 export async function detail(ctx, code) {
-  const [booking] = shape(await snapshot(ctx.db, code), ctx.now(), { withLateReceipt: true });
+  const [booking] = shape(await snapshot(ctx.db, code), ctx.now());
   if (!booking) throw missingBooking();
   return booking;
 }
