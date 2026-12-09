@@ -110,12 +110,12 @@ export async function checkClash({ db }, { items, excludeBookingId }) {
   }));
   const keys = [...new Set(parsed.flatMap((it) => it.resources))];
 
-  const names = Object.fromEntries(
-    (await db.query('SELECT key, name FROM resources WHERE key = ANY($1)', [keys])).rows.map(
-      (r) => [r.key, r.name],
+  const resources = Object.fromEntries(
+    (await db.query('SELECT key, name, jobs FROM resources WHERE key = ANY($1)', [keys])).rows.map(
+      (resource) => [resource.key, resource],
     ),
   );
-  const unknown = keys.find((key) => !names[key]);
+  const unknown = keys.find((key) => !resources[key]);
   if (unknown) {
     throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy người hoặc phòng này.', {
       resource: unknown,
@@ -135,7 +135,7 @@ export async function checkClash({ db }, { items, excludeBookingId }) {
     busyFrom: vnIso(block.start),
     busyTo: vnIso(block.end),
     otherItemIndex: null,
-    message: `${names[resource]} bận ${clock(block.start)}–${clock(block.end)} ngày ${day(block.start)}.`,
+    message: `${resources[resource].name} bận ${clock(block.start)}–${clock(block.end)} ngày ${day(block.start)}.`,
   }));
   // Two items of the request that need the same resource at overlapping times: reported once,
   // on the later item.
@@ -150,7 +150,7 @@ export async function checkClash({ db }, { items, excludeBookingId }) {
           busyTo: vnIso(earlier.end),
           otherItemIndex,
           message:
-            `${names[resource]} được xếp hai việc trùng nhau: ${clock(earlier.start)}–${clock(earlier.end)}` +
+            `${resources[resource].name} được xếp hai việc trùng nhau: ${clock(earlier.start)}–${clock(earlier.end)}` +
             ` và ${clock(later.start)}–${clock(later.end)} ngày ${day(later.start)}.`,
         });
       }
@@ -176,14 +176,14 @@ export async function checkClash({ db }, { items, excludeBookingId }) {
     clashes,
     outsideHours,
     suggestion: wantsSuggestion
-      ? suggest(parsed, busy, settings.opening_hours, names, clashes)
+      ? suggest(parsed, busy, settings.opening_hours, resources, clashes[0])
       : null,
   };
 }
 
 // The first time, later than asked, when every item is free and inside the opening hours, keeping
 // the resources, the lengths and the order of the request. Null when there is none within a week.
-function suggest(items, busy, openingHours, names, clashes) {
+function suggest(items, busy, openingHours, resources, clash) {
   for (let step = 1; step <= (SEARCH_DAYS * DAY_MS) / STEP_MS; step += 1) {
     const shift = step * STEP_MS;
     const moved = items.map((it) => ({
@@ -194,20 +194,45 @@ function suggest(items, busy, openingHours, names, clashes) {
     const free =
       storedClashes(moved, busy).length === 0 &&
       moved.every((it) => !isOutside(it, hoursOn(openingHours, it.start)));
-    if (free) return { items: moved.map(toItem), note: noteFor(moved, names, clashes) };
+    if (free) return { items: moved.map(toItem), note: noteFor(items, moved, resources, clash) };
   }
   return null;
 }
 
 const toItem = (it) => ({ resources: it.resources, start: vnIso(it.start), end: vnIso(it.end) });
 
-function noteFor(moved, names, clashes) {
-  const first = clashes.find((clash) => clash.otherItemIndex === null);
-  const freeTimes = moved
-    .map(
-      (it) =>
-        `${it.resources.map((r) => names[r]).join(' và ')} ${clock(it.start)}–${clock(it.end)}`,
-    )
-    .join(', ');
-  return `${names[first.resource]} bận đến ${clock(first.busyTo)}. Giờ trống: ${freeTimes} ngày ${day(moved[0].start)}.`;
+function activityNote(keys, resources, range) {
+  const people = keys.filter((key) => key.startsWith('staff:')).map((key) => resources[key]);
+  const rooms = keys.filter((key) => key.startsWith('room:')).map((key) => resources[key].name);
+  if (!people.length) return null;
+  const staff = people.map(({ name }) => name).join(' và ');
+  if (
+    !rooms.length &&
+    people.every(({ jobs }) => jobs.includes('makeup') && !jobs.includes('shoot'))
+  )
+    return `trang điểm ${range} với ${staff}`;
+  if (
+    rooms.length &&
+    people.every(({ jobs }) => jobs.includes('shoot') && !jobs.includes('makeup'))
+  )
+    return `chụp ${range} với ${staff} ở ${rooms.join(' và ')}`;
+  return null;
+}
+
+function noteFor(requested, moved, resources, clash) {
+  const date = day(moved[0].start);
+  const sameDay = moved.every((item) => day(item.start) === date);
+  const ranges = moved.map(({ start, end }) => `${clock(start)}–${clock(end)}`);
+  const activities = moved.map((item, i) => activityNote(item.resources, resources, ranges[i]));
+  const allActivitiesKnown = activities.every(Boolean);
+  const resourceCount = new Set(moved.flatMap((item) => item.resources)).size;
+  const subject = allActivitiesKnown && resourceCount === 3 ? 'Giờ trống cho cả ba' : 'Giờ trống';
+  const freeTimes = moved.map(({ resources: keys, start }, i) => {
+    const names = keys.map((key) => resources[key].name).join(' và ');
+    const description = activities[i] ?? `${names} ${ranges[i]}`;
+    return sameDay ? description : `${description} ngày ${day(start)}`;
+  });
+  const showDate =
+    sameDay && (!allActivitiesKnown || requested.some((item) => day(item.start) !== date));
+  return `${resources[clash.resource].name} bận đến ${clock(clash.busyTo)}. ${subject}: ${freeTimes.join(', ')}${showDate ? ` ngày ${date}` : ''}.`;
 }
