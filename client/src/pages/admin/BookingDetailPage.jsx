@@ -65,6 +65,16 @@ function PaymentPart({ booking, type, label, amount }) {
               {p.status !== 'Chờ thanh toán' && p.settledAt && (
                 <small>Có kết quả ngày {stamp(p.settledAt)}</small>
               )}
+              {p.lateReceipt && (
+                <div className="a3-late-receipt">
+                  <span className="a3-badge">Nhận sau hạn</span>
+                  <strong>Đã nhận sau hạn: {money(p.lateReceipt.amount)}</strong>
+                  <p>{p.lateReceipt.note}</p>
+                  <p>Cổng: {p.lateReceipt.provider}</p>
+                  <p>Mã giao dịch: {p.lateReceipt.transactionId}</p>
+                  <p>Giờ nhận: {stamp(p.lateReceipt.receivedAt)}</p>
+                </div>
+              )}
             </li>
           ))}
         </ol>
