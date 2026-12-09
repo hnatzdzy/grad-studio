@@ -1,0 +1,26 @@
+### 2026-12-08 14:41 — Yến — Review of F4 admin conversation test fixes
+
+- **Who / Tool:** Trần Kim Yến · Claude Code, Claude Opus 5.5.
+- **Request:** [Review prompt, round 2 of WG-24](../../../brief/entries/pa4/2026-12-08T14-41-yen-review-f4-conversation-test-fixes.md): check Codex's round-one fixes on `yen/f4-conversations-admin` at `eb017f5`. That covers the contract commit `8c00a08`, the first test commit `d9633a7` and the AI-LOG `eb017f5`, checked against review items B-1 to B-8.
+- **Changed:** No code changed; findings in the review handed to Codex (`D:\Temp\gs-yen-review-out\vong-2\REVIEW.md`, lane B: B-10, a note, and no fix request).
+- **Rejected:** Nothing was proposed for the repository, and no committed expectation is rejected. Each round-one request was applied as asked:
+  - The customer-route S4 tests are gone (B-1).
+  - The missing or array body and the GET body only expect 400 `VALIDATION_FAILED` (B-2, B-3).
+  - The path ID cases keep only the overlong ID (B-4).
+  - The impossible catalogue fixture is gone (B-5).
+  - The whitespace package ID is gone, and reversed milestones expect only status and code (B-6).
+  - The list expects ten literal IDs (B-7).
+  - The contract list example and setup text follow the PA#4 seed (B-8).
+- **Went wrong → caught by → told it:** None in the review run itself. The note for Yến: merge `main` `7b9564a` before the PR. The route registration will sit beside the new F11 `/api/admin` line. The new `## Changes` line has the same formatting difference as lane A. PO 36's Admin guard also touches this contract.
+- **Checks:**
+  - **Commit history:** Recorded `git status --short` (clean) and the commit order: brief, review logs, contract, test, AI-LOG.
+  - **Lane test run:** Checked out `d9633a7` detached in `D:\Temp\gs-yen-cr` and ran `npm ci --ignore-scripts`. `npm test` on `gradstudio_yen_cr_test`: 176 tests, 139 passed and 37 failed, 0 skipped, todo or cancelled, in 65.7 s. 36 failures had `actual: 404`. One received the app's generic 404 message instead of the package message; that is also the missing route.
+  - **Single file:** 37 red in 14.1 s.
+  - **Run on current main:** On `origin/main` `7b9564a` with the five new files of the three lanes: 280 tests, 149 passed, 131 failed, 117 s. The failures were all missing routes or the missing script.
+  - **Lint:** Prettier and ESLint passed. There is no `.only`, `.skip` or `todo`.
+  - **Contract check:** On a freshly seeded `gradstudio_yen_cr`, served on 3201 with the docs of `eb017f5`, `contract-check.mjs --only conversations-admin.md` gave 0/8, with and without `--strict-values`. All answers were 404.
+  - **Seed:** SQL confirmed that `conv-customer2-question` (`Đang tư vấn`, no booking) is the smallest ID. `conv-linh-1024` links GS-1024 with `prop-linh-afternoon` accepted.
+  - **Codex's log:** Compared the 37 test names in the AI-LOG with the review run's failures.
+  - **S4 by hand:** linh, customer2, staff3 and thao called the admin conversation list, detail and reply endpoints. Every answer was 404 because the routes do not exist yet.
+  - **Not done:** the A1 browser walk, because no endpoint exists yet.
+  - **Cleanup:** Stopped the server; port 3201 is free.

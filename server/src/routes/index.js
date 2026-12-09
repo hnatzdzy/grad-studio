@@ -4,12 +4,14 @@
 import { authRouter } from './auth.js';
 import { availabilityRouter } from './availability.js';
 import { adminRouter } from './admin.js';
+import { conversationsAdminRouter } from './conversations-admin.js';
 import { bookingsCustomerRouter } from './bookings-customer.js';
 import { paymentsRouter } from './payments.js';
 import { remindersRouter } from './reminders.js';
 
 /** @param {import('express').Express} app */
 export function registerRoutes(app) {
+  app.use('/api/admin/conversations', conversationsAdminRouter);
   app.use('/api/admin', adminRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/availability', availabilityRouter);
