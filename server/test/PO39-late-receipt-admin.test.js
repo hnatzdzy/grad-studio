@@ -175,16 +175,19 @@ test('R8 PO39 the Admin payment exposes no other field of the stored gateway rec
   assert.ok(!res.text.includes(record.lateReceipt.vnp_SecureHash ?? '\u0000'), 'signature');
 });
 
-test('R8 PO39 the Admin list leaves the late receipt out', async () => {
+test('R8 PO39 the Admin list carries the same late receipt as the detail', async () => {
   const p = await f.create();
-  await confirmLate(p);
+  await confirmLate(p, { vnp_TransactionNo: '14822013' });
   const res = await f.server.request('GET', '/api/admin/bookings', { token: tokenFor('thao') });
   assert.equal(res.status, 200, res.text);
-  const own = res.body.bookings.find((b) => b.code === 'GS-1024');
-  assert.ok(own.payments.some((x) => x.id === p.payment.id));
   for (const booking of res.body.bookings)
-    for (const payment of booking.payments) assert.ok(!('lateReceipt' in payment), payment.id);
-  assert.ok(!res.text.includes('lateReceipt'));
+    for (const payment of booking.payments)
+      assert.deepEqual(Object.keys(payment).sort(), PAYMENT_KEYS, payment.id);
+  const own = res.body.bookings.find((b) => b.code === 'GS-1024');
+  const listed = own.payments.find((x) => x.id === p.payment.id);
+  assert.equal(listed.lateReceipt?.transactionId, '14822013');
+  assert.equal(listed.lateReceipt.note, NOTE);
+  assert.deepEqual(own, await detail());
 });
 
 test('R8 PO39 cancelling keeps the late receipt in the Admin answer and counts nothing', async () => {
