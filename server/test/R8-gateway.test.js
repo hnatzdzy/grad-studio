@@ -7,6 +7,11 @@ import { setBookingState, tokenFor } from './helpers/index.js';
 const f = useF7();
 test('R8 payment URL uses the real sandbox, unique references, signature and 15 minute gateway deadline', async () => {
   const a = await f.create();
+  const cancelled = signedReturn(a.redirectUrl, {
+    vnp_ResponseCode: '24',
+    vnp_TransactionStatus: '02',
+  });
+  assert.equal((await f.confirm(cancelled)).status, 402);
   const b = await f.create();
   const url = new URL(a.redirectUrl);
   assert.equal(url.origin + url.pathname, gatewayEnv.VNP_URL);
@@ -106,14 +111,22 @@ test('R8 valid late success on a cancelled booking records money without restori
 
 test('R8 another successful attempt prevents applying the same part twice, even after cancellation', async () => {
   const a = await f.create();
-  const b = await f.create();
+  // An older booking may already have two live attempts from before the PO37 guard.
+  const legacyId = 'pay-9201';
+  const legacyReference = 'LegacyDuplicateVNPay';
+  const legacy = await f.db.query(
+    `INSERT INTO payments (id, booking_code, type, amount, created_at, expires_at,
+       provider, gateway_ref, gateway_expires_at)
+     SELECT $2, booking_code, type, amount, created_at, expires_at, provider, $3, gateway_expires_at
+     FROM payments WHERE id = $1`,
+    [a.payment.id, legacyId, legacyReference],
+  );
+  assert.equal(legacy.rowCount, 1);
+  const legacyReturn = signedReturn(a.redirectUrl, { vnp_TxnRef: legacyReference });
   assert.equal((await f.confirm(signedReturn(a.redirectUrl))).status, 200);
   await setBookingState(f.db, 'GS-1024', 'Đã hủy');
-  assert.equal((await f.confirm(signedReturn(b.redirectUrl))).status, 409);
-  assert.equal(
-    (await f.read('/api/payments/' + b.payment.id)).body.payment.status,
-    'Chờ thanh toán',
-  );
+  assert.equal((await f.confirm(legacyReturn)).status, 409);
+  assert.equal((await f.read('/api/payments/' + legacyId)).body.payment.status, 'Chờ thanh toán');
 });
 
 test('R8 remaining requires completed shoot, paid deposit and a nonempty saved selection', async () => {
