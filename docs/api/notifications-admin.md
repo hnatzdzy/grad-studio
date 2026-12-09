@@ -25,6 +25,7 @@ Each notification:
 | --- | --- | --- |
 | `id` | string | Stable id derived from the record it comes from: `ntf-` followed by the conversation ID, message ID or payment ID, or `ntf-previews-<booking code>`. The same record gives the same id on every request |
 | `kind` | string | One of the kinds in the table below |
+| `readAt` | string or null | PA#4 only. Current Admin's first read time in studio time, or null if unread. |
 | `message` | string | One Vietnamese sentence, safe to show as is. It never joins pieces with `·`, `•`, `\|` or `/` |
 | `at` | string | ISO 8601 with `+07:00`: when the event happened, as the table below says for each kind |
 | `bookingCode` | string or `null` | The booking the notification is about, for example `GS-1024`, so the screen can open A3. `null` when there is none |
@@ -77,7 +78,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "notifications": [
-  { "id": "ntf-pay-9003", "kind": "depositPaidSlotTaken", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1023 nhưng lịch đã có người đặt, cần đổi sang giờ trống.", "at": "2026-10-23T08:01:00+07:00", "bookingCode": "GS-1023", "conversationId": null }, … ] }
+  { "id": "ntf-pay-9003", "readAt": null, "kind": "depositPaidSlotTaken", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1023 nhưng lịch đã có người đặt, cần đổi sang giờ trống.", "at": "2026-10-23T08:01:00+07:00", "bookingCode": "GS-1023", "conversationId": null }, … ] }
 ```
 
 A customer has no Admin notifications:
@@ -106,6 +107,27 @@ Content-Type: application/json
 
 { "error": { "code": "UNAUTHENTICATED", "message": "Bạn cần đăng nhập." } }
 ```
+
+## PUT /api/admin/notifications/{id}/read
+
+PA#4 only. Admin authentication required. No request body or query parameters.
+A fresh notification has `readAt: null` on GET. Opening or refreshing the feed never writes a receipt.
+Following a notification records the current Admin's first read of that stable notification ID.
+Repeated writes return the original time. Other Admins have their own receipts.
+
+```http
+PUT /api/admin/notifications/ntf-pay-9003/read HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "readAt": "2026-10-23T14:00:00+07:00" }
+```
+
+Errors use the shared shape: 400 VALIDATION_FAILED for an unexpected body or query, 401 UNAUTHENTICATED for missing/invalid credentials, 403 FORBIDDEN for other roles, 404 NOT_FOUND for an absent notice, 500 INTERNAL on unexpected failure.
 
 ## Changes
 

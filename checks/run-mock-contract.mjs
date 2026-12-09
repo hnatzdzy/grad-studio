@@ -72,7 +72,15 @@ function main() {
     const readme = readFileSync(join(source, 'README.md'), 'utf8');
     if (readme.split(signedRow).length !== 2 || readme.includes(mockRow))
       throw new Error('Payment endpoint table changed; review the explicit mock substitution.');
-    writeFileSync(join(target, 'README.md'), readme.replace(signedRow, mockRow));
+    writeFileSync(
+      join(target, 'README.md'),
+      readme
+        .replace(signedRow, mockRow)
+        .replace(
+          '| PUT | `/api/admin/notifications/{id}/read` | admin | [notifications-admin.md](notifications-admin.md) |\n',
+          '',
+        ),
+    );
     copyFileSync(join(source, 'mock/payments.md'), join(target, 'payments.md'));
     copyFileSync(
       join(source, 'mock/notifications-admin.md'),
