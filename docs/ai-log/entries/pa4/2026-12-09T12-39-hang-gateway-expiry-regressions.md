@@ -1,0 +1,44 @@
+### 2026-12-09 12:39 — Hằng — Red regressions for gallery and staff holds after a gateway deadline
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T12-32-hang-gateway-expiry-regressions.md`, committed in `f2aa9bb`. It was drafted by Codex and committed under Hằng's identity with Hằng's approval.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `f2aa9bb`.
+  - Scope: write and run regressions only. No source fix, and no stage, commit, merge or push.
+- **Changed (not committed):**
+  - `server/test/gallery-staff-payment-expiry.test.js` (new, 9 tests). Every test uses HTTP on GS-1020: Linh for the gallery, Tuấn for the shoot job, Mai for the make-up job.
+    - The business clock stays at 23/10/2026.
+    - A real VNPay attempt is created with `POST /api/payments`, using test signing and no sandbox. Its stored gateway deadline is then moved one minute into the past.
+    - After that, no payments or bookings request is made before the assertions.
+  - `server/test/fixtures/gallery-staff-payment-expiry.js` (new): `moveGatewayDeadlineToPast`. One parameterised `UPDATE` is scoped to one gateway attempt of one booking. It:
+    - sets the gateway deadline and `expires_at` to `now() - n minutes`;
+    - shifts `created_at` by the same amount, so the attempt keeps its lifetime;
+    - leaves status, `settled_at` and the gateway response untouched. The stored checkout URL keeps its original `vnp_ExpireDate`, which neither the gallery nor the staff jobs read.
+  - This entry.
+- **Not changed:** source, contracts, existing tests, `test/helpers/`, `test/fixtures/staff-gallery.js`, seed, mock, dependencies, root `AI-LOG.md`/`brief.md`, `client/dist/`.
+- **Results (assistant, sequential, DB `127.0.0.1:55437/gradstudio_test`, reports outside the repo):** the new file has 9 tests: 3 pass and **6 fail**. Every failure is a business assertion (`testCodeFailure`) at the first check of its test, not a setup error.
+  - Gateway deadline past, business clock before it:
+    - Direct gallery read: the attempt is still `Chờ thanh toán`, expected `Thất bại`. **Red.** The later checks (selection, `canReceive`, no business change, no late receipt) were not reached.
+    - Staff read of the shoot job and of the make-up job: the `notice` is still the hold sentence with the past deadline ("… sau 12:36 ngày 09/12/2026."), expected `null`. **Red ×2.**
+    - Staff `PATCH` of the shoot job and of the make-up job to `Đang làm`: 409, expected 200. **Red ×2.** The checks of the job change and the side effects were not reached.
+  - Several payments: an old failed attempt, an expired real attempt and a legacy pending attempt until 14:10. The gallery still lists the expired real attempt as pending. **Red.** The staff assertions of the same test (hold deadline 14:10, release at 14:10) were not reached. They will run once the gallery read is fixed.
+  - Controls, **green**:
+    - A live real attempt: pending in the gallery, both jobs held with the exact sentence and `details.expiresAt`, moving back 409, the same status 200.
+    - Paid with a signed VNPay result before the deadline, then the deadline moved past: still paid, the choice locked, rule 6 for both jobs, payment rows unchanged.
+    - A seed attempt with no gateway link: live at 14:09 on the business clock; at 14:10 exactly it is `Thất bại`, there is no hold and the `PATCH` is 200.
+- **Not covered:** equality of the actual time with a gateway deadline.
+  - The server reads the actual time from PostgreSQL `CURRENT_TIMESTAMP` (`repositories/payments.js`) and from `new Date()` (`services/payments.js`). A test cannot set either without a source seam. Past-by-one-minute is covered instead.
+  - Proposed seam for the fix turn: one injectable actual-time function on the request context, used for gateway deadline comparisons in gallery/staff and passed as a query parameter instead of `CURRENT_TIMESTAMP`. `startTestServer` is Vy's shared helper, so exposing it there needs Vy.
+- **Existing tests, run after the new file, sequentially:**
+  - `staff-jobs` 35/35, `R5-photo-choice` 16/16, `S5-upload` 13/13, `R6-steps` 13/13, `R6-remaining-payment` 5/5.
+  - `R6-PO37-remaining-checkout` 1/5. The 4 known PO 37 cases fail because Vy's guard is not merged, as before. They are not changed or skipped.
+  - `npm run check` passed, and `git diff --check` is clean with the new files included.
+  - Not run: the full server suite, the contract runners, the browser, a merge with Vy's branch.
+- **Next (not started):**
+  1. Commit the red test and its fixture.
+  2. Fix `server/src/services/gallery-state.js` (`loadState()`, `paymentDto()`) and `repositories/gallery.js` (read the gateway deadline). The fix must make the 6 tests green without changing them.
+- **Still open:**
+  - The merge of Vy's PO 37 branch.
+  - Vy's 409 opt-in in `usePaymentStart`.
+  - The F9 source turn.
+  - F9 and PA#4 are not done.
