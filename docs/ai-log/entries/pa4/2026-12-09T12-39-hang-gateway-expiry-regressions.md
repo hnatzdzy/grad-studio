@@ -42,3 +42,8 @@
   - Vy's 409 opt-in in `usePaymentStart`.
   - The F9 source turn.
   - F9 and PA#4 are not done.
+- **Update (2026-12-09):**
+  - The proposed seam (an injectable actual-time function, which would need Vy's `startTestServer`) was not needed.
+  - The 12:54 fix compares the gateway deadline with PostgreSQL `CURRENT_TIMESTAMP` inside the gallery repository query.
+  - The exact deadline is checked at repository level, inside one transaction, in `server/test/gallery-gateway-expiry-boundary.test.js`. It is not checked over HTTP.
+  - See the 12:54 entry.

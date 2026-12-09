@@ -1,0 +1,48 @@
+### 2026-12-09 12:54 — Hằng — Expire gateway attempts consistently in gallery and staff reads
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T12-44-hang-gallery-staff-expiry-fix.md`, committed in `c9bee5b`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `c9bee5b`.
+  - The red regressions are committed in `ad704ee` and are not changed. Codex ran them before that commit: 9 tests, 3 pass, 6 fail.
+- **Changed (not staged or committed):**
+  - `server/test/gallery-gateway-expiry-boundary.test.js` (new, 4 tests). This is a repository and state-level test, not HTTP.
+    - Each test opens one transaction, in which PostgreSQL fixes `CURRENT_TIMESTAMP`. It sets gateway deadlines at `CURRENT_TIMESTAMP` −1 s, ±0 and +1 s, with the business clock still on 23/10/2026.
+    - It then calls the production `remainingPayments`, `loadState` and `paymentDto` on that client, and rolls back.
+    - Cases:
+      - the exact equality, before and after the deadline;
+      - `liveUntil` from the live attempt only;
+      - `null` when nothing is live;
+      - a paid attempt keeps its status and `settledAt`;
+      - no gateway deadline: the business deadline decides, at 14:09 and at 14:10 exactly.
+    - The rows are set up with the existing `addRemainingPayment` fixture plus one `UPDATE` in the test.
+  - `server/src/repositories/gallery.js`: `remainingPayments(q, code, now)` returns `expired` for each row: `Chờ thanh toán` and (`expires_at <= now`, the app's clock, parameterised, or a gateway deadline `<= CURRENT_TIMESTAMP`). This is the same condition as the payment repository. A null gateway deadline keeps the business rule.
+  - `server/src/services/gallery-state.js`:
+    - `loadState` passes `now` and counts as live only pending rows that are not `expired`. This applies to `live`, `liveUntil`, the staff hold sentence and the hold details.
+    - `paymentDto(p)` shows an expired pending attempt as `Thất bại`, settled at `expiresAt`. Paid and failed rows keep their own status and `settledAt`.
+    - Nothing is written.
+    - `services/gallery.js` still passes `state.now` as an extra argument. That is harmless, and the file was not changed, to keep the fix to two files.
+  - `docs/ai-log/entries/pa4/2026-12-09T12-39-hang-gateway-expiry-regressions.md`: an Update line saying the proposed seam was not needed.
+  - This entry.
+- **Not changed:**
+  - `ad704ee` test and fixture, other tests, helpers, `startTestServer`;
+  - payments service and repository, app context, migrations, seed, mock;
+  - contracts, client and F9 UI, `BACKEND.md`, root logs, `client/dist/`.
+- **Checks (assistant, sequential, DB `127.0.0.1:55437/gradstudio_test`, reports outside the repo, no gateway, no real waiting):**
+  - Boundary test before the source change: 0/4.
+    - Tests 1, 3 and 4 failed because the internal `expired` field did not exist yet (`undefined`).
+    - Test 2 failed on the business assertion: `liveUntil` was the passed gateway deadline instead of `null`.
+    - The boundary test was written in this turn and has no separate red commit.
+  - After the fix:
+    - `gallery-staff-payment-expiry` 9/9. All six former red tests reach their last assertion, including the staff hold at 14:10 and the release in the several-payments test.
+    - `gallery-gateway-expiry-boundary` 4/4.
+  - Full server suite (`npm test` in `server/`, `--test-concurrency=1`): 364 tests, **360 pass, 4 fail**. The four failures are the known `R6-PO37-remaining-checkout` cases that wait for Vy's guard. `staff-jobs`, `R5-photo-choice`, `S5-upload`, `R6-steps` and `R6-remaining-payment` all pass inside it.
+  - `npm run check` passed, and `git diff --check` is clean with the new file included.
+  - Not run: the contract runners, browser smoke, a merge with Vy's branch.
+- **Not covered:** exact equality over HTTP. The HTTP path is covered at one minute past the deadline, and equality at repository level only.
+- **Still open:**
+  - The merge of Vy's PO 37 branch.
+  - Vy's 409 opt-in in `usePaymentStart`.
+  - The F9 source turn.
+  - PO 36, `BACKEND.md`, acceptance.
+  - F9 and PA#4 are not done.
