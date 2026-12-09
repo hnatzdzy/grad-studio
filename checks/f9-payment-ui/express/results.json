@@ -1,0 +1,499 @@
+{
+  "mode": "express",
+  "build": "C:\\Users\\DELL\\AppData\\Local\\Temp\\f9-build-final",
+  "passed": 55,
+  "total": 55,
+  "results": [
+    {
+      "name": "A: real gallery renders",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "A: booking GET answered by Express",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "B: dialog opens with the real providers",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "B: dialog shows GS-1020 from GET booking",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "B: the 201 leads to the VNPay sandbox URL, blocked by the harness",
+      "ok": true,
+      "extra": "GET /api/payments/providers, POST /api/payments, EXTERNAL sandbox.vnpayment.vn/paymentv2/vpcpay.html"
+    },
+    {
+      "name": "B: one POST",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "A: Express answers 409 PO 37, message shown",
+      "ok": true,
+      "extra": "Bạn đang có một giao dịch chờ thanh toán đến 18:24.\n\nTiếp tục giao dịch đang chờ thanh toán"
+    },
+    {
+      "name": "A: stays on /chon-anh, one POST",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "A: resume link from details.paymentId",
+      "ok": true,
+      "extra": "/thanh-toan-thu/pay-1"
+    },
+    {
+      "name": "A: the saved choice and note are unchanged after the 409",
+      "ok": true,
+      "extra": "{\"count\":\"3\",\"dirty\":false,\"notes\":{\"_r_1_-note-0\":\"Làm sáng da giúp em\",\"_r_1_-note-1\":\"\",\"_r_1_-note-2\":\"\"}}"
+    },
+    {
+      "name": "A: unsaved edits after the 409 stay",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "A: saving while the attempt is live is accepted",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "A: the saved answer offers Tiếp tục thanh toán, no POST",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "A: the saved tick and note are on screen",
+      "ok": true,
+      "extra": "{\"count\":\"4\",\"dirty\":false,\"notes\":{\"_r_1_-note-0\":\"Ghi chú lưu trên Express\",\"_r_1_-note-1\":\"\",\"_r_1_-note-2\":\"\",\"_r_1_-note-3\":\"\"}}"
+    },
+    {
+      "name": "B: reload shows Tiếp tục thanh toán for the live attempt",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "B: no Thanh toán 70% button",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "B: resume opens /thanh-toan-thu/{id}",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "B: resume reads the payment, no POST, no gateway",
+      "ok": true,
+      "extra": "GET /api/payments/pay-1, GET /api/bookings/GS-1020, GET /api/reminders"
+    },
+    {
+      "name": "express 360px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 360px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "express 360px: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 767px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":752,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 767px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "express 767px: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 768px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":753,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 768px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "express 768px: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 769px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":754,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 769px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "express 769px: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 1279px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1264,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 1279px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "express 1279px: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 1280px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 1280px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44]"
+    },
+    {
+      "name": "express 1280px: the bar stays inside the page (hidden from 80rem)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 360px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 360px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[130,226]"
+    },
+    {
+      "name": "express 360px text 200%: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 767px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":752,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 767px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88]"
+    },
+    {
+      "name": "express 767px text 200%: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 768px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":753,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 768px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88]"
+    },
+    {
+      "name": "express 768px text 200%: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 769px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":754,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 769px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88]"
+    },
+    {
+      "name": "express 769px text 200%: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 1279px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1264,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 1279px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88]"
+    },
+    {
+      "name": "express 1279px text 200%: the bar stays inside the page",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "express 1280px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "express 1280px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88]"
+    },
+    {
+      "name": "express 1280px text 200%: the bar stays inside the page (hidden from 80rem)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "extra": ""
+    }
+  ],
+  "requests": [
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/payments/providers",
+    "POST /api/payments",
+    "EXTERNAL sandbox.vnpayment.vn/paymentv2/vpcpay.html",
+    "EXTERNAL sandbox.vnpayment.vn/favicon.ico",
+    "GET /api/payments/providers",
+    "POST /api/payments",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-012",
+    "PUT /api/bookings/GS-1020/selection",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/payments/pay-1",
+    "GET /api/bookings/GS-1020",
+    "GET /api/reminders",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-001"
+  ]
+}
