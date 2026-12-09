@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router';
-import { listAdminNotifications } from '../api/notifications.js';
+import { Link, useNavigate } from 'react-router';
+import { listAdminNotifications, markNotificationRead } from '../api/notifications.js';
 import { useApi } from '../api/useApi.js';
 import AsyncView from './AsyncView.jsx';
 import UiIcon from './UiIcon.jsx';
@@ -22,7 +22,14 @@ function Time({ at }) {
 function Notice({ notice, onFollow }) {
   const text = (
     <span className="studio-notice-copy">
-      <span>{notice.message}</span>
+      <span className={notice.readAt === null ? 'studio-unread-message' : undefined}>
+        {notice.readAt !== undefined && (
+          <span className="visually-hidden">
+            {notice.readAt === null ? 'Chưa đọc. ' : 'Đã đọc. '}
+          </span>
+        )}
+        {notice.message}
+      </span>
       <Time at={notice.at} />
     </span>
   );
@@ -33,7 +40,14 @@ function Notice({ notice, onFollow }) {
       : null;
   if (!to) return <div className="studio-notice">{text}</div>;
   return (
-    <Link className="studio-notice" to={to} onClick={onFollow}>
+    <Link
+      className="studio-notice"
+      to={to}
+      onClick={(event) => onFollow(event, notice, to)}
+      onAuxClick={(event) => {
+        if (event.button === 1) onFollow(event, notice, to);
+      }}
+    >
       {text}
       <span aria-hidden="true">›</span>
     </Link>
@@ -41,8 +55,7 @@ function Notice({ notice, onFollow }) {
 }
 
 // Mounted only while the popover is open, so every opening asks the API once.
-function NotificationList({ onFollow, onRetry }) {
-  const state = useApi(listAdminNotifications);
+function NotificationList({ state, onFollow, onRetry }) {
   return (
     <AsyncView
       {...state}
@@ -73,9 +86,32 @@ export default function AdminNotifications() {
   // The same page can stay on screen after following a link (only the query changes), so
   // the popover closes itself and gives the focus back to the bell. A click that opens a
   // new tab or window leaves it open.
-  function follow(event) {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-      return;
+  const state = useApi(listAdminNotifications);
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const pending = useRef(new Set());
+  const count = state.data?.notifications.filter((n) => n.readAt === null).length ?? 0;
+  async function follow(event, notice, to) {
+    const sameTab =
+      event.button === 0 && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+    if (sameTab) event.preventDefault();
+    if (pending.current.has(notice.id)) return;
+    setError('');
+    if (notice.readAt === null) {
+      pending.current.add(notice.id);
+      try {
+        await markNotificationRead(notice.id);
+        state.reload();
+      } catch (err) {
+        setError(err.message);
+        return;
+      } finally {
+        pending.current.delete(notice.id);
+      }
+    }
+    if (!sameTab) return;
+    navigate(to);
+
     menu.current.open = false;
     menu.current.querySelector('summary').focus();
   }
@@ -85,10 +121,25 @@ export default function AdminNotifications() {
       name="studio-header-menu"
       className="studio-popover studio-notifications"
       ref={menu}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
+      onToggle={(event) => {
+        const opened = event.currentTarget.open;
+        setOpen(opened);
+        if (opened) {
+          setError('');
+          state.reload();
+        }
+      }}
     >
-      <summary className="studio-icon-button" aria-label="Thông báo">
+      <summary
+        className="studio-icon-button"
+        aria-label={count ? 'Thông báo, ' + count + ' chưa đọc' : 'Thông báo'}
+      >
         <UiIcon name="bell" />
+        {count > 0 && (
+          <span className="studio-unread-count" aria-hidden="true">
+            {count}
+          </span>
+        )}
       </summary>
       {/* Focusable so that the keyboard can scroll a long list. Thử lại leaves the screen
           while the list loads again, so the focus moves here. */}
@@ -100,7 +151,10 @@ export default function AdminNotifications() {
         ref={panel}
       >
         <strong>Thông báo</strong>
-        {open && <NotificationList onFollow={follow} onRetry={() => panel.current.focus()} />}
+        {error && <p role="alert">{error}</p>}
+        {open && (
+          <NotificationList state={state} onFollow={follow} onRetry={() => panel.current.focus()} />
+        )}
       </div>
     </details>
   );

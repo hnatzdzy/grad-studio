@@ -16,3 +16,6 @@ export function listAdminNotifications() {
   }
   return inFlight.promise;
 }
+export function markNotificationRead(id) {
+  return request('/api/admin/notifications/' + encodeURIComponent(id) + '/read', { method: 'PUT' });
+}
