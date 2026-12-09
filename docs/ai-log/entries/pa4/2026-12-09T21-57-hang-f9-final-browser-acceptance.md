@@ -1,0 +1,62 @@
+### 2026-12-09 21:57 — Hằng — Complete the F9 K12, preview, accessibility and W3C browser checks
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T18-18-hang-f9-final-browser-acceptance.md`, committed in `7e68350`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `9a251cf`.
+  - PO36 is already wired (`260cad4`). The brief's "24 red PO36 tests" is an older baseline, and PO36 was not touched in this turn.
+- **Changed (not staged or committed):**
+  - `client/src/components/customer/gallery/gallery.css` (F9), fixing a real fault found by the new checks:
+    - **Fault:** at 200 % browser text, K11's grid kept 3 columns of about 83 px, so the photo number was cut and covered by Xem lớn on all 12 tiles.
+    - **Fix:** the columns come from `--cu-g-cols` (3, 4 from 48rem, 6 from 80rem), with a minimum tile width of 6rem. At the default text size the counts are unchanged; at 360 px and 200 % there is 1 column.
+    - No overflow hiding, no `!important`, no breakpoint or shared file change.
+  - `checks/f9-payment-ui.browser.mjs`:
+    - new `--mode acceptance --phase unpaid|paid-link` on Express covering K12, preview load and decode after scrolling, the CDP AX tree, keyboard checks and rendered HTML for the Nu checker (`--vnu`, `--java`);
+    - the gallery GETs it holds or answers `500` are named and logged as `INJECTED`;
+    - Enter, Space, arrow and Shift+Tab keys;
+    - `Page.bringToFront` in acceptance mode only;
+    - the simulated and express modes are unchanged.
+  - `checks/f9-payment-ui.express-setup.mjs`: optional stage `paid-link`, using the test helper `setBookingState` (a paid remaining payment row and an example final link). This is SQL/helper setup, not a gateway payment or the staff/Admin endpoint.
+  - New evidence:
+    - the report `checks/f9-browser-acceptance-20261209.md`;
+    - `checks/f9-payment-ui/acceptance-unpaid/` and `acceptance-paid-link/`: `results.json`, screenshots, `ax/*.json`, `rendered/*.html.txt` and `w3c.json`.
+  - This entry.
+- **Not changed:**
+  - Vy's helpers, hooks, dialog and page frame;
+  - Yến's parts;
+  - server code, contract, seed and mock;
+  - the earlier `simulated/` and `express/` artifacts and their report;
+  - `client/dist/` (builds went to absolute temp folders).
+  - No stage, commit or push.
+- **What went wrong on the way, and how it was caught:**
+  - **First acceptance run, previews:** all 12 frames stayed `idle`. The Linh tab was behind An's tab, and a background tab does not render, so IntersectionObserver never fired. The decode assertion caught it. Fixed in the harness with `Page.bringToFront`.
+  - **First acceptance run, AX checks:** two assertions were wrong.
+    - A modal dialog makes the page inert, so the tree holds the dialog only.
+    - At 360 px the navigation sits behind the shared **Mở menu** button.
+    - Both checks were rewritten for those cases. They were not dropped.
+  - **First acceptance run, 360 px at 200 %:** the on-screen preview check found no frame at the top of the page, because the header fills the screen there. It now scrolls to the first preview first.
+  - **First tile check (control run):** it compared the number with Xem lớn's 44 px box and flagged 360 px at the default size. Now it uses the visible circle. The 200 % fault still fails on the old build.
+- **Checks run by the assistant in this turn:**
+  - Setup:
+    - DB `127.0.0.1:55437/gradstudio_test`; no other session before the first reset;
+    - Express stopped before every reset, and everything run in sequence;
+    - random `JWT_SECRET` and `VNP_HASH_SECRET`, `VNP_TMN_CODE=F9SMOKE`, ZaloPay and SMTP empty;
+    - external hosts blocked by the harness.
+  - **Acceptance `unpaid` (fixed build): 80/80.**
+  - **Acceptance `paid-link`: 38/38**, including one real `POST /api/bookings/GS-1020/receive` that moved the booking to Hoàn thành.
+  - **Control `unpaid` on the build before the CSS fix: 79/80.** The only failure is 360 px at 200 %, 12/12 tiles.
+  - **Reruns for the CSS change:** simulated 102/102 (fixtures, not Express) and express 55/55. The VNPay sandbox URL was blocked; no gateway was contacted.
+  - **W3C:** Nu HTML Checker `vnu.jar` 26.12.9 (sha256 `92b0cb70…4191`, downloaded to temp, not added to the repo) on 11 rendered DOM documents, 8 + 3: **0 errors, 0 warnings**.
+  - **Accessibility:** CDP `Accessibility.getFullAXTree`, not the DevTools pane by hand.
+  - **Repo checks:** `npm run check` passed; `git diff --check` gave no output.
+  - The harness removed its own Chrome profiles. The 12 older `f9-chrome-*` folders were left alone.
+- **Not run or not established:**
+  - a real gateway payment (Vy's sandbox completion is outside this evidence);
+  - the staff/Admin final-link endpoint;
+  - the DevTools Accessibility pane by a person;
+  - the server and PA4 suites (no server change).
+  - Observation for Vy: the shared header is about 210 px tall at 200 % text; not changed.
+- **Codex / GitHub:** none in this turn.
+
+- **Update (2026-12-09 22:10 Asia/Saigon, Codex review):** Reviewed the actual CSS and harness diffs and the stored acceptance evidence. The unpaid and paid-link result files contain 80/80 and 38/38 passes; all 11 stored rendered-HTML hashes match their W3C records. Codex independently built the client into a separate temporary directory and reran simulated mode: 102/102. Codex did not rerun Express acceptance or Nu; those results above were run by Claude. Narrowed the report's Tab-walk claim to what the harness asserts: a layout box (with the hidden-checkbox exception) and an outline/shadow indicator, without establishing unobscured focus or contrast. No feature code changed during this review.
+- **Update (2026-12-09 22:28 Asia/Saigon, Codex commit checks):** User approved the four commit groups. Codex ran npm run check successfully before each of the first three commits: CSS bf99840, harness b5bece1, and evidence b73bb10. Staging the previously untracked evidence exposed trailing spaces on line 12 of all 11 raw rendered HTML snapshots; earlier git diff --check did not cover those untracked files. Their bytes were preserved to retain the recorded SHA256 and Nu evidence. The staged check passed for all other files; the raw snapshot check passed with only blank-at-eol excluded per command, without changing repository or global configuration. The standard staged diff check therefore has this documented raw-evidence exception. No push or merge was performed.
