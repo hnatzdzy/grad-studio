@@ -1,12 +1,12 @@
-import { fork, spawn } from 'node:child_process';
+import { fork } from 'node:child_process';
 import { once } from 'node:events';
-import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { setTimeout, clearTimeout } from 'node:timers';
 import process from 'node:process';
 import console from 'node:console';
-import { createContractView, coverageFailures } from './contract-view.mjs';
+import { createContractView } from './contract-view.mjs';
+import { runChecker, runContractFiles } from './contract-execution.mjs';
 import { loadConfig } from '../server/src/config.js';
 import { createDb } from '../server/src/db.js';
 import { seed } from '../server/db/seed/index.js';
@@ -72,59 +72,39 @@ async function main() {
     if (!new URL(config.databaseUrl).pathname.endsWith('_test'))
       throw new Error('Contract execution requires a disposable DATABASE_URL ending in _test');
     db = createDb(config.databaseUrl);
-    const reports = [];
-    const runs = [];
-    for (const name of only ? [only] : view.files) {
-      await resetDb(db);
-      await seed(db, { uploadDir: config.uploadDir });
-      const host = await startHost();
-      try {
-        console.info(`PA#4 FRESH SEED / FRESH EXPRESS: ${name}`);
-        const json = join(view.path, `${name}.json`);
-        const child = spawn(
-          process.execPath,
-          [
-            join(root, 'docs/requires/contract-check.mjs'),
-            '--repo',
-            view.path,
-            '--base',
-            host.base,
-            '--only',
-            name,
-            '--strict-values',
-            '--json',
-            json,
-          ],
-          { cwd: root, stdio: 'inherit' },
-        );
-        const [code, signal] = await once(child, 'exit');
-        const report = JSON.parse(readFileSync(json, 'utf8'));
-        reports.push(report);
-        const failed =
-          code !== 0 ||
-          signal !== null ||
-          report.fails > 0 ||
-          (name !== 'README.md' && report.examples.length === 0);
-        runs.push({ file: name, exit: code, signal, failed, ...report });
-        console.info(`PA#4 RESULT ${name}: ${failed ? 'FAIL' : 'PASS'}`);
-      } finally {
-        await host.stop();
-      }
-    }
-    const failures = only ? [] : coverageFailures(reports);
-    const failed = runs.some((run) => run.failed) || failures.length > 0;
-    const result = {
-      target: 'pa4',
+    const result = await runContractFiles({
+      files: only ? [only] : view.files,
       partial: only !== null,
-      runs,
-      coverageFailures: failures,
-      failed,
-    };
-    if (output) writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
-    console.info(
-      `PA#4 ${only ? 'PARTIAL DIAGNOSTIC' : 'ALL FILES'}: ${runs.filter((run) => !run.failed).length}/${runs.length} files passed; ${failures.join('; ')}`,
-    );
-    return failed ? 1 : 0;
+      output,
+      execute: async (name) => {
+        await resetDb(db);
+        await seed(db, { uploadDir: config.uploadDir });
+        const host = await startHost();
+        try {
+          console.info(`PA#4 FRESH SEED / FRESH EXPRESS: ${name}`);
+          const json = join(view.path, `${name}.json`);
+          return await runChecker({
+            args: [
+              join(root, 'docs/requires/contract-check.mjs'),
+              '--repo',
+              view.path,
+              '--base',
+              host.base,
+              '--only',
+              name,
+              '--strict-values',
+              '--json',
+              json,
+            ],
+            cwd: root,
+            json,
+          });
+        } finally {
+          await host.stop();
+        }
+      },
+    });
+    return result.exitCode;
   } finally {
     if (db) await db.end();
     view.cleanup();

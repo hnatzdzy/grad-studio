@@ -9,7 +9,8 @@ import { assignStaff } from './jobs-core.js';
 import { scheduleReminders } from './reminder-schedule.js';
 import { paymentUrl, gatewayConfig, verifyReturn, invalidReturn } from './gateway.js';
 import * as zalo from './zalopay.js';
-import { vnpayDeadline } from '../gateway-deadline.js';
+import { vnpayDeadline, gatewayDeadline, paymentExpired } from '../gateway-deadline.js';
+import { vnIso, vnParts } from '../time.js';
 
 const processed = (p, b) =>
   new AppError(409, 'INVALID_STATUS', 'Khoản thanh toán này đã được xử lý.', details(p, b));
@@ -54,6 +55,16 @@ export async function create(ctx, input, ip) {
     if (!booking) throw notFound('Không tìm thấy booking này.');
     if (booking.customer_id !== ctx.user.id) throw forbidden();
     await ready({ ...ctx, db }, booking, input.type);
+    const pending = await repo.liveAttempt(db, booking.code, input.type, ctx.now(), new Date());
+    if (pending) {
+      const deadline = gatewayDeadline(pending) ?? pending.expires_at;
+      throw new AppError(
+        409,
+        'INVALID_STATUS',
+        `Bạn đang có một giao dịch chờ thanh toán đến ${vnParts(deadline).time}.`,
+        { paymentId: pending.id, expiresAt: vnIso(deadline) },
+      );
+    }
     const deposit = depositFor(booking.price);
     const amount = input.type === 'deposit' ? deposit : remainingFor(booking.price, deposit);
     const reference = randomUUID().replaceAll('-', '');
@@ -136,22 +147,19 @@ async function settle(ctx, reference, verified, receivedAt = new Date(), receive
   const result = await inTransaction(ctx.db, async (db) => {
     const booking = await repo.lockBooking(db, reference.booking_code);
     if (booking.customer_id !== ctx.user.id) throw forbidden();
-    await repo.restoreGatewayDeadlines(db, null, reference.id);
     let payment = await repo.lockPayment(db, reference.id);
     if (payment.amount !== verified.amount)
       throw payment.provider === 'zalopay' ? zalo.unchecked() : invalidReturn();
     const now = receivedNow;
-    const paymentNow = payment.gateway_expires_at ? receivedAt : now;
-    const beyondDeadline =
-      payment.expires_at <= now ||
-      (payment.gateway_expires_at && payment.gateway_expires_at <= receivedAt);
+    const paymentNow = gatewayDeadline(payment) ? receivedAt : now;
+    const beyondDeadline = paymentExpired(payment, now, receivedAt);
     if (
       beyondDeadline &&
       verified.success &&
       payment.status !== 'Đã thanh toán' &&
       !payment.gateway_response?.lateReceipt
     ) {
-      await repo.expireOne(db, payment.id, now);
+      await repo.expireOne(db, payment.id, now, receivedAt);
       payment = await repo.recordLateReceipt(db, payment.id, {
         ...verified.fields,
         amount: verified.amount,
@@ -172,7 +180,7 @@ async function settle(ctx, reference, verified, receivedAt = new Date(), receive
       return { error: processed(payment, booking) };
     }
     if (beyondDeadline) {
-      payment = await repo.expireOne(db, payment.id, now);
+      payment = await repo.expireOne(db, payment.id, now, receivedAt);
       return { error: expired(payment, booking) };
     }
     if (!verified.success) {

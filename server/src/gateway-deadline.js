@@ -20,3 +20,17 @@ export function vnpayDeadline(value) {
     return null;
   }
 }
+
+// APP_NOW remains the seed/business clock; external deadlines use the captured real clock.
+// Recognizing a legacy link is read-only. Migration 010 owns persisted metadata backfill.
+export function gatewayDeadline(payment) {
+  return (
+    payment.gateway_expires_at ??
+    (payment.provider === 'vnpay' ? vnpayDeadline(payment.gateway_response?.redirectUrl) : null)
+  );
+}
+
+export function paymentExpired(payment, appNow, realNow) {
+  const deadline = gatewayDeadline(payment);
+  return payment.expires_at <= appNow || Boolean(deadline && deadline <= realNow);
+}

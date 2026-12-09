@@ -1,5 +1,5 @@
 import { vnIso } from '../time.js';
-import { vnpayDeadline } from '../gateway-deadline.js';
+import { vnpayDeadline, paymentExpired } from '../gateway-deadline.js';
 
 export const toPayment = (p) => ({
   id: p.id,
@@ -34,39 +34,37 @@ export async function byReference(db, provider, reference) {
 export async function lockPayment(db, id) {
   return (await db.query('SELECT * FROM payments WHERE id = $1 FOR UPDATE', [id])).rows[0];
 }
-export async function expireOwned(db, userId, now) {
-  await restoreGatewayDeadlines(db, userId);
+
+// The caller holds the booking lock until it commits the new attempt.
+export async function liveAttempt(db, bookingCode, type, appNow, realNow) {
+  const { rows } = await db.query(
+    "SELECT * FROM payments WHERE booking_code = $1 AND type = $2 AND status = 'Chờ thanh toán' ORDER BY created_at DESC, id DESC",
+    [bookingCode, type],
+  );
+  return rows.find((payment) => !paymentExpired(payment, appNow, realNow));
+}
+export async function expireOwned(db, userId, now, realNow = new Date()) {
+  const { rows } = await db.query(
+    "SELECT p.* FROM payments p JOIN bookings b ON b.code = p.booking_code WHERE b.customer_id = $1 AND p.status = 'Chờ thanh toán'",
+    [userId],
+  );
+  const ids = rows.filter((p) => paymentExpired(p, now, realNow)).map((p) => p.id);
+  if (!ids.length) return;
   await db.query(
-    "UPDATE payments p SET status = 'Thất bại', settled_at = p.expires_at FROM bookings b WHERE b.code = p.booking_code AND b.customer_id = $1 AND p.status = 'Chờ thanh toán' AND (p.expires_at <= $2 OR p.gateway_expires_at <= CURRENT_TIMESTAMP)",
-    [userId, now],
+    "UPDATE payments p SET status = 'Thất bại', settled_at = p.expires_at FROM bookings b WHERE b.code = p.booking_code AND b.customer_id = $1 AND p.status = 'Chờ thanh toán' AND p.id = ANY($2::text[])",
+    [userId, ids],
   );
 }
-export async function expireOne(db, id, now) {
-  await restoreGatewayDeadlines(db, null, id);
+export async function expireOne(db, id, now, realNow = new Date()) {
+  const payment = (await db.query('SELECT * FROM payments WHERE id = $1', [id])).rows[0];
+  if (!payment || payment.status !== 'Chờ thanh toán' || !paymentExpired(payment, now, realNow))
+    return;
   return (
     await db.query(
-      "UPDATE payments SET status = 'Thất bại', settled_at = expires_at WHERE id = $1 AND status = 'Chờ thanh toán' AND (expires_at <= $2 OR gateway_expires_at <= CURRENT_TIMESTAMP) RETURNING *",
-      [id, now],
+      "UPDATE payments SET status = 'Thất bại', settled_at = expires_at WHERE id = $1 AND status = 'Chờ thanh toán' RETURNING *",
+      [id],
     )
   ).rows[0];
-}
-export async function restoreGatewayDeadlines(db, userId, id = null) {
-  const { rows } = await db.query(
-    "SELECT p.id, p.gateway_response FROM payments p JOIN bookings b ON b.code = p.booking_code WHERE p.status IN ('Chờ thanh toán', 'Thất bại') AND p.provider = 'vnpay' AND p.gateway_expires_at IS NULL AND (b.customer_id = $1 OR p.id = $2) ORDER BY p.id",
-    [userId, id],
-  );
-  for (const row of rows) {
-    const deadline = vnpayDeadline(row.gateway_response?.redirectUrl);
-    if (deadline)
-      await db.query(
-        'UPDATE payments SET gateway_expires_at = $2 WHERE id = $1 AND gateway_expires_at IS NULL',
-        [row.id, deadline],
-      );
-  }
-  await db.query(
-    "UPDATE payments p SET expires_at = p.gateway_expires_at FROM bookings b WHERE b.code = p.booking_code AND (b.customer_id = $1 OR p.id = $2) AND p.status = 'Chờ thanh toán' AND p.gateway_expires_at > p.created_at AND p.expires_at IS DISTINCT FROM p.gateway_expires_at",
-    [userId, id],
-  );
 }
 export async function create(db, booking, type, amount, order, now) {
   const deadline = order.gatewayExpiresAt ?? vnpayDeadline(order.redirectUrl);

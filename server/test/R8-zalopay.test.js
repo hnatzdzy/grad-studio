@@ -142,16 +142,20 @@ test('R8 rejects unsafe ZaloPay redirects and prevents applying a result to the 
   orderUrl = 'https://example.com/pay';
   assert.equal((await create()).status, 503);
   assert.equal((await http('GET', '/api/bookings/GS-1024')).body.booking.payments.length, 0);
-  orderUrl = checkout;
-  const z = await newOrder();
   const v = await create('vnpay');
   assert.equal(v.status, 201);
-  // Make the ZaloPay reference pass the VNPay syntax check, then exercise the provider lookup.
+  // Model a pre-PO37 ZaloPay row whose reference passes the VNPay syntax check.
+  const legacyId = 'pay-9201';
   const crossProviderRef = 'ZaloPayFixtureOnly';
-  await db.query('UPDATE payments SET gateway_ref = $2 WHERE id = $1', [
-    z.payment.id,
-    crossProviderRef,
-  ]);
+  const legacy = await db.query(
+    `INSERT INTO payments (id, booking_code, type, amount, created_at, expires_at,
+       provider, gateway_ref, gateway_expires_at, gateway_response)
+     SELECT $2, booking_code, type, amount, created_at, expires_at,
+       'zalopay', $3, gateway_expires_at, $4
+     FROM payments WHERE id = $1`,
+    [v.body.payment.id, legacyId, crossProviderRef, { redirectUrl: checkout }],
+  );
+  assert.equal(legacy.rowCount, 1);
   assert.equal(
     (
       await http('POST', '/api/payments/vnpay/confirm', {
@@ -161,7 +165,7 @@ test('R8 rejects unsafe ZaloPay redirects and prevents applying a result to the 
     404,
   );
   assert.equal(
-    (await http('GET', '/api/payments/' + z.payment.id)).body.payment.status,
+    (await http('GET', '/api/payments/' + legacyId)).body.payment.status,
     'Chờ thanh toán',
   );
 });
