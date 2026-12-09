@@ -214,22 +214,26 @@ export async function bookingRows(db, code) {
   );
   const codes = bookings.map((b) => b.code);
   if (codes.length === 0) return { bookings };
-  const [items, assignments, jobs, payments, previews, handoffs, names] = await Promise.all([
-    itemsOf(db, codes),
-    db.query(
-      'SELECT booking_code, job_type, user_id FROM booking_assignments WHERE booking_code = ANY($1)',
-      [codes],
-    ),
-    db.query('SELECT booking_code, type, status FROM jobs WHERE booking_code = ANY($1)', [codes]),
-    paymentsOf(db, codes),
-    db.query('SELECT DISTINCT booking_code FROM previews WHERE booking_code = ANY($1)', [codes]),
-    db.query(
-      `SELECT booking_code, handoff_url, handoff_at, handoff_by FROM editing_records
+  const items = await itemsOf(db, codes);
+  const assignments = await db.query(
+    'SELECT booking_code, job_type, user_id FROM booking_assignments WHERE booking_code = ANY($1)',
+    [codes],
+  );
+  const jobs = await db.query(
+    'SELECT booking_code, type, status FROM jobs WHERE booking_code = ANY($1)',
+    [codes],
+  );
+  const payments = await paymentsOf(db, codes);
+  const previews = await db.query(
+    'SELECT DISTINCT booking_code FROM previews WHERE booking_code = ANY($1)',
+    [codes],
+  );
+  const handoffs = await db.query(
+    `SELECT booking_code, handoff_url, handoff_at, handoff_by FROM editing_records
        WHERE booking_code = ANY($1) AND handoff_url IS NOT NULL`,
-      [codes],
-    ),
-    db.query('SELECT key, name FROM resources'),
-  ]);
+    [codes],
+  );
+  const names = await db.query('SELECT key, name FROM resources');
   return {
     bookings,
     items,
