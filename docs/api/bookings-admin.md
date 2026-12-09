@@ -15,7 +15,7 @@ Owner: Trần Kim Yến. A1 creates a booking from an accepted conversation. A2 
 | `deposit`, `remaining` | Server-calculated amounts in đồng. Round 30% of the total to the nearest 1,000 đồng, then subtract the rounded deposit from the total. These amounts are independent of payment history. |
 | `assignments` | Staff IDs: shoot and edit are required; makeup is required only when the accepted makeupRequired snapshot is true and refused when false. The staff view reads resulting jobs after confirmation. |
 | `items` | Agreed milestones in chronological order. Each contains a Vietnamese `label`, `resources` (staff and room keys), `start` and `end` (ISO time at +07:00). Intervals are half-open. |
-| `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. In single-booking Admin responses (detail, create, schedule, cancel, final link) each attempt also has `lateReceipt`, defined below; the list omits it. |
+| `payments` | All payment attempts for this booking, oldest first (creation order). Each is the complete payment object defined by [payments.md](payments.md). Zero attempts gives `[]`. In every Admin booking response (list, detail, create, schedule, cancel, final link) each attempt also has `lateReceipt`, defined below. |
 | `resourceDetails` | Array of `{id, name}` for the distinct milestone resource keys. `id` matches `items[].resources[]`; `name` is the shared availability resource display name, or `null` for legacy resources without a label. A2 shows the names, never the IDs. |
 | `progress` | Read-only work/photo progress, defined below. Present in list, detail and write responses. |
 | `finalFileUrl` | Absolute HTTPS URL of the finished files, initially `null`. |
@@ -27,7 +27,7 @@ A2 reads `bookings[].status` and A3 reads `booking.status`. On both screens grou
 
 ### Late receipts (PO 35, PO 39)
 
-A verified gateway success that reached the server at or after an attempt's deadline is a late receipt. Payments records it once on that attempt, which stays `Thất bại` ([payments.md](payments.md), PO 35). In every single-booking Admin response, each element of `payments[]` has `lateReceipt`: `null` when the attempt has no late receipt, otherwise exactly these six fields:
+A verified gateway success that reached the server at or after an attempt's deadline is a late receipt. Payments records it once on that attempt, which stays `Thất bại` ([payments.md](payments.md), PO 35). In every Admin booking response, the list included, each element of `payments[]` has `lateReceipt`: `null` when the attempt has no late receipt, otherwise exactly these six fields:
 
 | Field | Meaning |
 | --- | --- |
@@ -46,7 +46,7 @@ A verified gateway success that reached the server at or after an attempt's dead
     "note": "Studio hoàn tiền khoản này cho khách ngoài hệ thống. Khoản này không được tính vào cọc hay phần 70% đã thanh toán." } }
 ```
 
-No other value from the gateway record reaches the client: no redirect URL, signature, raw gateway fields or merchant reference. A late receipt is never counted as a paid deposit or a paid 70%, and it changes no booking, job, reminder or photo-selection state. Only an attempt with status `Đã thanh toán` counts as paid. A3 shows the amount, the label and the note on that attempt; showing them in the list (A2) is optional and not part of this version. This differs from a valid deposit kept after a clash (PO 19, PO 38): that attempt is `Đã thanh toán`, counts as the paid deposit, has `lateReceipt: null`, and the booking stays `Chờ cọc 30%` until Admin moves it. The fresh seed has no late receipt, so the examples below show `lateReceipt: null`.
+No other value from the gateway record reaches the client: no redirect URL, signature, raw gateway fields or merchant reference. A late receipt is never counted as a paid deposit or a paid 70%, and it changes no booking, job, reminder or photo-selection state. Only an attempt with status `Đã thanh toán` counts as paid. A3 shows the amount, the label and the note on that attempt. The list carries the same value so that a list element equals its detail; showing it in A2 is optional (PO 39). This differs from a valid deposit kept after a clash (PO 19, PO 38): that attempt is `Đã thanh toán`, counts as the paid deposit, has `lateReceipt: null`, and the booking stays `Chờ cọc 30%` until Admin moves it. The fresh seed has no late receipt, so the examples below show `lateReceipt: null`.
 
 ### Display names and progress for A2/A3
 
@@ -420,6 +420,7 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-09: The list also carries `lateReceipt` on each payment, so a list element still equals its detail. Showing it in A2 stays optional.
 - 2026-12-08: Add `lateReceipt` to each payment in single-booking Admin responses, with the verified amount, provider, transaction ID, receive time, label and a fixed refund note (PO 35, PO 39). Add a GS-1023 detail example of a deposit kept after a clash (PO 38).
 - 2026-12-07: Align the creation, list, editing progress and payment-window examples with the PA#4 seed because the grader reseeds before each contract file.
 
