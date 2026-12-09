@@ -199,11 +199,13 @@ Success `201`: `{ "conversation": { … } }`, the updated detail. An answer only
 - `conv-linh-1020` is linked to the historical `GS-1020`, `Đã chốt lịch`, current proposal `prop-linh-1020` accepted, last message on 15/10/2026. It is the same as in the fresh seed.
 - `conv-first-reply` belongs to Bảo (`u-bao`).
 
+**PA#4.** The PA#4 runner resets and seeds the database and starts a fresh Express before this file, so these examples see the server seed and the requests above them in this file only. On the server seed the three threads are already in the state above; no other contract file has to run first. The PA#3 mock sequence is preserved in [mock/pa3/conversations-customer.md](mock/pa3/conversations-customer.md).
+
 Linh's list is therefore, latest message first: `conv-linh-1024` (19/10/2026 09:02), `conv-linh-pending` (18/10/2026 09:01), `conv-linh-1020` (15/10/2026 08:02).
 
 **How `messages` is written.** The contract-check compares a list item by item, by position: the first item of the example with the first message, the second with the second, and so on; a `…` written as an item matches only the message at its own position, and it does not skip to the last one. So each example writes every message of the thread at that point, oldest first, including the ones added by the examples before it. The messages written before are shown by their seed `messageId`, `senderId`, `kind` and kind-specific fields, with `, …` for the rest; the new message is written in full, with `"…"` only for its generated `messageId` and `sentAt`. Before the examples, `conv-linh-1024` has 3 messages (`bookingRequest`, `proposal`, `proposalAnswer`) and `conv-linh-pending` has 2 (`bookingRequest`, `proposal`).
 
-These examples add messages to `conv-linh-1024` and `conv-linh-pending`, decline `prop-linh-pending` and, through Thảo, replace it with a new pending proposal on 28/10/2026. They create no booking and no payment and touch neither GS-1024 nor `conv-linh-1020`, so `gallery.md`, `payments.md` and `reminders.md`, sent later, see the same bookings as before. Linh is the only customer in the demo accounts; no second customer is added.
+These examples add messages to `conv-linh-1024` and `conv-linh-pending`, send a chat message to `conv-linh-pending` while `prop-linh-pending` is still pending, decline `prop-linh-pending` and, through Thảo, replace it with a new pending proposal on 28/10/2026. The replacement uses Yến's endpoint of [conversations-admin.md](conversations-admin.md) and comes last, so the examples before it do not depend on it. They create no booking and no payment and touch neither GS-1024 nor `conv-linh-1020`, so `gallery.md`, `payments.md` and `reminders.md`, sent later, see the same bookings as before. Linh is the only customer in the demo accounts; no second customer is added.
 
 **Not in the examples, for HTTP tests that read IDs from the answers:** accepting a proposal (a static example could only answer an existing pending ID once, and the only one, `prop-linh-pending`, is used here for the refusal); a new thread when the customer has no open thread (Linh always has `conv-linh-pending`); a message after `Hoàn thành` (no thread is `Hoàn thành` at this point of the suite); a per-person request with `pkg-ky-yeu` (the catalogue seed has it; it is left to a test so that the open thread does not get one more message). The test plan: start a fresh mock; as Thảo send a proposal to `conv-linh-pending` and read its `proposalId` from the answer; as Linh accept it and check `Đã chốt lịch` and `accepted`; answer it again (409); as Thảo replace it, then answer the old ID (409) and the new one; check that a failed answer leaves the detail unchanged.
 
@@ -464,6 +466,31 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "decision": "Chọn đồng ý hoặc từ chối." } } } }
 ```
 
+While `prop-linh-pending` is still pending, Linh writes about another time in a chat message. A `text` changes nothing (*Which thread a message goes to*): the thread stays `Đang tư vấn` and the proposal stays `pending`. This is only the existing `text` rule; it is not the agreed case of PO 36, whose booking-request behaviour is not implemented yet (*A booking request after an agreed time (PO 36)*):
+
+```http
+POST /api/conversations/messages HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "kind": "text", "conversationId": "conv-linh-pending", "text": "Em muốn đổi sang buổi sáng được không ạ?" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "pending", "packageId": "pkg-tot-nghiep-premium", … },
+  "messages": [
+    { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
+    { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "headcount": 40, … }, … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
+    { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "text", "text": "Em muốn đổi sang buổi sáng được không ạ?" }
+  ], … } }
+```
+
 Linh declines the pending proposal. This is the endpoint at work, not a seeded refusal:
 
 ```http
@@ -485,6 +512,7 @@ Content-Type: application/json
     { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
     { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "headcount": 40, … }, … },
     { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
+    { "messageId": "…", "senderId": "u-linh", "kind": "text", "text": "Em muốn đổi sang buổi sáng được không ạ?", … },
     { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "proposalAnswer", "text": "Đã từ chối lịch đề xuất.", "proposalId": "prop-linh-pending", "decision": "declined" }
   ], … } }
 ```
@@ -506,7 +534,7 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Bạn đã trả lời đề xuất này." } }
 ```
 
-Thảo sends a new time with the Admin endpoint of [conversations-admin.md](conversations-admin.md). It replaces `prop-linh-pending`; its ID comes from the answer:
+Thảo sends a new time with the Admin endpoint of [conversations-admin.md](conversations-admin.md) (Yến). It replaces `prop-linh-pending`; its ID comes from the answer. This and the next example need that endpoint in Express: until it exists they fail as a missing dependency, not as a fault of the customer API:
 
 ```http
 POST /api/admin/conversations/conv-linh-pending/proposals HTTP/1.1
@@ -540,33 +568,6 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Đề xuất này đã được thay bằng đề xuất mới." } }
 ```
 
-A chat message about another time changes nothing: the thread keeps Thảo's new proposal `pending` (PO 36):
-
-```http
-POST /api/conversations/messages HTTP/1.1
-Authorization: Bearer {{token:linh}}
-Content-Type: application/json
-
-{ "kind": "text", "conversationId": "conv-linh-pending", "text": "Em muốn đổi sang buổi sáng được không ạ?" }
-```
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
-  "currentProposal": { "proposalId": "…", "status": "pending", "packageId": "pkg-tot-nghiep-premium", … },
-  "messages": [
-    { "messageId": "msg-linh-pending-1", "senderId": "u-linh", "kind": "bookingRequest", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
-    { "messageId": "msg-linh-pending-2", "senderId": "u-thao", "kind": "proposal", "proposalId": "prop-linh-pending", … },
-    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Lớp em muốn chụp kỷ yếu khoảng 40 bạn, sáng 07/11 ạ.", "request": { "packageId": null, "headcount": 40, … }, … },
-    { "messageId": "…", "senderId": "u-linh", "kind": "bookingRequest", "text": "Em muốn chụp thêm buổi tốt nghiệp có trang điểm lúc 09:00 ngày 31/10.", "request": { "packageId": "pkg-tot-nghiep-premium", … }, … },
-    { "messageId": "…", "senderId": "u-linh", "kind": "proposalAnswer", "proposalId": "prop-linh-pending", "decision": "declined", … },
-    { "messageId": "…", "senderId": "u-thao", "kind": "proposal", "proposalId": "…", … },
-    { "messageId": "…", "senderId": "u-linh", "sentAt": "…", "kind": "text", "text": "Em muốn đổi sang buổi sáng được không ạ?" }
-  ], … } }
-```
-
 What an acceptance answers, for the HTTP test above (not sent by the contract-check, because the current ID is only known from the previous answer):
 
 ```json
@@ -576,6 +577,8 @@ What an acceptance answers, for the HTTP test above (not sent by the contract-ch
 ```
 
 ## Changes
+
+- 2026-12-09: Examples follow a fresh seed and a fresh Express per file (PA#4). The chat message that leaves a proposal pending moves before the decline, while the seed's `prop-linh-pending` is still pending, so it no longer depends on Thảo's replacement proposal (Yến's `POST /api/admin/conversations/{conversationId}/proposals`). It now checks `prop-linh-pending` `pending`, `Đang tư vấn` and five messages; the decline example adds that message, six messages. The replacement and the refused answer to the replaced proposal keep their order and expectations and stay a dependency on Yến's endpoint. Rules, fields, messages and endpoints are unchanged. PO 36 for a booking request after an agreed time, and the invalidation of the agreed proposal, are still not implemented.
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.
 - 2026-11-27: messages sent from a `Hoàn thành` thread follow Vy's new confirmation (passed on by Hằng): the old thread stays read-only, the message goes to the open thread or, if there is none, a new thread, never to another booked thread; the answer names the receiving thread. A booking request from a booked thread keeps going to the open thread (confirmed again). PO 15/24 are left for Vy to align and the Admin side for Yến. Test plan added for both routes. Endpoints, fields and examples unchanged. No mock handler or front-end code calls them yet.

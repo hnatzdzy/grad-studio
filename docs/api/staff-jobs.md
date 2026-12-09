@@ -216,30 +216,24 @@ Real previews, when the mock is written, are real JPEG or PNG files kept in the 
 
 ## Examples
 
-**Order and data.** `staff-jobs.md` is the last file the contract-check sends, after `payments.md` and `reminders.md`, on one freshly started mock. From the examples of the earlier files, at that point:
+**Order and data (PA#4).** The PA#4 runner resets and seeds the test database and starts a fresh Express before this file, so these examples see only the seed (`server/db/seed/`) and the requests above them in this file. They do not rely on a change made by another contract file. The PA#3 mock sequence, in which `bookings-admin.md`, `gallery.md` and `payments.md` change bookings before this file, is preserved unchanged in [mock/pa3/staff-jobs.md](mock/pa3/staff-jobs.md). At the start of this file:
 
-- `GS-1022` (fixture customer An): `Đã đặt lịch`, deposit and remaining `Đã thanh toán`, photos chosen, all three jobs `Hoàn thành`, final link set by `bookings-admin.md`. Mai has its make-up job; Tuấn its shoot and edit jobs, all locked.
-- `GS-1023`: moved to 25/10/2026 (which confirmed it and created its jobs) and then cancelled by `bookings-admin.md`. Its jobs remain, `Chưa bắt đầu`, with `Booking đã hủy`.
-- `GS-1024` (Linh): `Đã đặt lịch` after the successful deposit `pay-2` in `payments.md`, remaining not paid, no photo choice; jobs `job-GS-1024-makeup` (Mai), `job-GS-1024-shoot` and `job-GS-1024-edit` (Tuấn), all `Chưa bắt đầu`.
-- `GS-1021` is still `Chờ cọc 30%` and has no jobs.
-- `GS-1020` (Linh, historical, loaded from the seed): `Đã đặt lịch`, snapshot `Chân dung CV`, 690.000đ, deposit `pay-9005` 207.000đ `Đã thanh toán`, remaining 483.000đ not paid and no remaining payment; 17/10/2026 make-up 08:30–09:00 with Mai and shoot 09:00–10:00 with Tuấn in Phòng B. Jobs `job-GS-1020-makeup` (Mai) and `job-GS-1020-shoot` (Tuấn) `Hoàn thành`, `job-GS-1020-edit` (Tuấn) `Chưa bắt đầu`. The `gallery.md` examples, sent earlier, saved Linh's choice `ph-GS-1020-012`, `ph-GS-1020-004`, `ph-GS-1020-007`, not locked.
+- `GS-1020` (Linh): `Đã đặt lịch`, snapshot `Chân dung CV`, 690.000đ, deposit `pay-9005` `Đã thanh toán`, remaining 483.000đ not paid and no remaining payment. Make-up 08:30–09:00 with Mai and shoot 09:00–10:00 with Tuấn in Phòng B on 17/10/2026. Jobs `job-GS-1020-makeup` (Mai) and `job-GS-1020-shoot` (Tuấn) `Hoàn thành`, `job-GS-1020-edit` (Tuấn) `Chưa bắt đầu`. 12 previews `ph-GS-1020-001` to `-012`, no saved choice, `editing.version` 1.
+- `GS-1022` (fixture customer An): `Đã đặt lịch`, deposit and remaining paid, choice `ph-GS-1022-003`, `ph-GS-1022-001` saved and locked. All three jobs `Hoàn thành`, `editing.version` 1, both photos `Đã xong`, no report and **no final link**.
+- `GS-1021`, `GS-1023` and `GS-1024` are `Chờ cọc 30%` and have no jobs. GS-1024's jobs exist only after a verified deposit; that is checked by the payment tests with a signed gateway result (`server/test/R8-*.test.js`), not by a static example.
 
-In Tuấn's list GS-1020's shoot (17/10) comes first, before GS-1022's (22/10), GS-1024's (24/10) and GS-1023's (25/10); his edit jobs follow by booking code.
+The examples below use GS-1020 for the list, detail and permissions, the PO 26 transitions, the uploads, the saved choice and the PO 34 hold, and GS-1022 for the paid lock and the editing report. In order, they change GS-1020's shoot job (`Chưa bắt đầu`, `Hoàn thành`, `Đang làm`, `Hoàn thành`, the same again) and its make-up job (`Đang làm`, `Hoàn thành`); add previews `ph-GS-1020-013` (PNG stand-in), `-014` (a real JPEG), `-015` (2 MiB) and, while the payment is pending, `-016`; save Linh's choice of three photos; and create one remaining payment for GS-1020, left `Chờ thanh toán`. *Executable editing examples* then report GS-1022's edit job, and the last examples need Yến's Admin endpoints.
 
-These examples change GS-1024's shoot job (to `Hoàn thành`, back to `Đang làm`, then `Hoàn thành`, then the same status again with no change) and its make-up job (to `Hoàn thành`), and add two stand-in previews to GS-1024. They create no payment and change no booking status. No fixture is added; GS-1020 is only read.
+**Not in the examples, for HTTP tests that read state or IDs from answers** (`server/test/staff-jobs.test.js`):
 
-**Not in the examples, for HTTP tests that read state or IDs from answers:**
+- several remaining payments: the latest live `expiresAt` counts and a failed one does not unlock while another is live (*PO34 several payments*);
+- the end of the hold by itself at `expiresAt`, by the app's clock with no write, and a success received after the deadline (PO 35), which holds nothing (*PO34 the hold ends by itself*, *PO34 PO35 only failed payments*). A static example cannot move the clock;
+- the exact rule 7 sentences with the deadline (*PO34 moving either job back is 409 with its own sentence*): the deadline is the gateway's real deadline, which the examples write as `…`;
+- rule 6 replacing rule 7 once the remaining is paid with a signed result, and the edit job started once the choice is saved and the remaining paid (rule 9 lifted);
+- reading an uploaded photo back with `GET /api/previews/{photoId}` and comparing bytes (`server/test/S5-upload.test.js`);
+- a job list in `empty` mode, and `?mode=error` (mock only).
 
-- the shoot job locked by pending remaining payments (rule 7 and *The shoot lock and remaining payments*). It needs a booking whose shoot is done and whose photos are chosen, so that `POST /api/payments` with `remaining` succeeds; the test runs on its own fresh mock and reads each payment `id` and `expiresAt` from the answers. Steps: create remaining payment P1, then P2; moving the shoot job back answers `409` with the later `expiresAt` in the message, and the detail shows `readOnly: false`, `allowedStatuses: []`; naming `Hoàn thành` answers `200` unchanged; send `failure` for P1, the move is still `409` because P2 is live; upload a preview (`201`) and save a new photo choice (`200`) while P2 is pending; send `failure` for P2, the move answers `200` and `canPayRemaining` in `gallery.md` turns `false`; set the job `Hoàn thành` again, create P3 and send `success`: the move and the same-status request both answer `409` (rule 6), an upload answers `409`, and the locked choice is the last one saved before the success. A payment that runs out of time needs 15 minutes or a controlled clock, so it is checked by the same table only where the test controls the time;
-- the same steps for the make-up job (PO 34): while a remaining payment is live, moving `job-<code>-makeup` away from `Hoàn thành` answers `409` with the make-up sentence and `details.expiresAt`; after the payment fails or runs out of time it answers `200`; after the remaining is paid both jobs answer `409` (rule 6);
-- on the server, with the app's clock set after a payment's `expiresAt` (`APP_NOW`, never the machine clock): the lock of rule 7 is gone without any write, and a success received after the deadline (PO 35, once [payments.md](payments.md) records it) neither locks the shoot and make-up jobs nor lets the edit job start nor stops uploads;
-- the edit job started once the photo choice is saved and the remaining paid (rule 9 lifted);
-- what the editor sees once the choice is locked (after a remaining payment succeeds), and that `selectedPhotos` follows a later save until the lock. The other two states are examples below: not saved on GS-1024, saved and changeable on GS-1020;
-- `Hoàn thành` again on a shoot job that is already `Hoàn thành` while a remaining payment is pending answers `200` unchanged (rule 7 does not apply to the current status);
-- reading an uploaded photo back with `GET /api/previews/{photoId}` (in `gallery.md`), with real files;
-- a job list in `empty` mode, and `?mode=error`.
-
-Tuấn's jobs, earliest start first. GS-1020's shoot is done and nothing locks it, because no remaining payment exists; GS-1022's shoot is locked because the remaining is paid:
+Tuấn's jobs, earliest start first, then his edit jobs by booking code. GS-1020's shoot is done and nothing locks it, because no remaining payment exists; GS-1022's shoot is locked because the remaining is paid:
 
 ```http
 GET /api/staff/jobs HTTP/1.1
@@ -253,7 +247,8 @@ Content-Type: application/json
 { "jobs": [
   { "jobId": "job-GS-1020-shoot", "bookingCode": "GS-1020", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-17T09:00:00+07:00", "end": "2026-10-17T10:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "Nguyễn Thùy Linh", "shootType": "Chân dung CV", "package": "Chân dung CV", "extras": ["Trang điểm"], "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"] },
   { "jobId": "job-GS-1022-shoot", "bookingCode": "GS-1022", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-22T14:00:00+07:00", "end": "2026-10-22T16:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "An", "shootType": "Tốt nghiệp cá nhân", "package": "Gói Tốt nghiệp Premium", "extras": ["Trang điểm"], "readOnly": true, "notice": "Khách đã trả đủ 70%, việc này đã khóa.", "allowedStatuses": [] },
-  …
+  { "jobId": "job-GS-1020-edit", "bookingCode": "GS-1020", "type": "edit", "status": "Chưa bắt đầu", "start": null, "end": null, "rooms": [], "readOnly": false, "notice": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.", "allowedStatuses": [], … },
+  { "jobId": "job-GS-1022-edit", "bookingCode": "GS-1022", "type": "edit", "status": "Hoàn thành", "start": null, "end": null, "rooms": [], "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"], … }
 ] }
 ```
 
@@ -284,10 +279,10 @@ Content-Type: application/json
 { "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
 ```
 
-Tuấn opens GS-1024's shoot job. He may change it and upload previews:
+Tuấn opens GS-1020's shoot job. It is done, he may still change it, and it lists the booking's 12 previews, oldest first:
 
 ```http
-GET /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+GET /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 ```
 
@@ -295,13 +290,19 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-shoot", "bookingCode": "GS-1024", "type": "shoot", "status": "Chưa bắt đầu", "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "Nguyễn Thùy Linh", "shootType": "Tốt nghiệp cá nhân", "package": "Gói Tốt nghiệp Premium", "extras": ["Trang điểm"], "readOnly": false, "notice": null, "allowedStatuses": ["Đang làm", "Hoàn thành"], "previews": { "canUpload": true, "notice": null, "photos": [] }, "selection": null, "selectedPhotos": null, "editing": null } }
+{ "job": { "jobId": "job-GS-1020-shoot", "bookingCode": "GS-1020", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-17T09:00:00+07:00", "end": "2026-10-17T10:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "Nguyễn Thùy Linh", "shootType": "Chân dung CV", "package": "Chân dung CV", "extras": ["Trang điểm"], "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"],
+  "previews": { "canUpload": true, "notice": null, "photos": [
+    { "photoId": "ph-GS-1020-001", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-001", "alt": "Ảnh xem trước 001 của booking GS-1020", "uploadedAt": "…" },
+    { "photoId": "ph-GS-1020-002", … }, { "photoId": "ph-GS-1020-003", … }, { "photoId": "ph-GS-1020-004", … }, { "photoId": "ph-GS-1020-005", … }, { "photoId": "ph-GS-1020-006", … },
+    { "photoId": "ph-GS-1020-007", … }, { "photoId": "ph-GS-1020-008", … }, { "photoId": "ph-GS-1020-009", … }, { "photoId": "ph-GS-1020-010", … }, { "photoId": "ph-GS-1020-011", … },
+    { "photoId": "ph-GS-1020-012", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-012", "alt": "Ảnh xem trước 012 của booking GS-1020", "uploadedAt": "…" }
+  ] }, "selection": null, "selectedPhotos": null, "editing": null } }
 ```
 
 Mai's make-up job is not Tuấn's:
 
 ```http
-GET /api/staff/jobs/job-GS-1024-makeup HTTP/1.1
+GET /api/staff/jobs/job-GS-1020-makeup HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 ```
 
@@ -324,23 +325,6 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 { "error": { "code": "NOT_FOUND", "message": "Không tìm thấy việc này." } }
-```
-
-A job of the cancelled GS-1023 cannot be updated:
-
-```http
-PATCH /api/staff/jobs/job-GS-1023-shoot HTTP/1.1
-Authorization: Bearer {{token:tuan}}
-Content-Type: application/json
-
-{ "status": "Đang làm" }
-```
-
-```http
-HTTP/1.1 409 Conflict
-Content-Type: application/json
-
-{ "error": { "code": "INVALID_STATUS", "message": "Booking đã hủy, không cập nhật được việc này." } }
 ```
 
 GS-1022's remaining is paid, so its shoot job stays `Hoàn thành`:
@@ -377,27 +361,10 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Khách đã trả đủ 70%, việc này đã khóa." } }
 ```
 
-GS-1022 has its final link, so its edit job is locked:
+Linh has not chosen photos nor paid 70%, so GS-1020's edit job cannot jump to `Hoàn thành`:
 
 ```http
-PATCH /api/staff/jobs/job-GS-1022-edit HTTP/1.1
-Authorization: Bearer {{token:tuan}}
-Content-Type: application/json
-
-{ "status": "Đang làm" }
-```
-
-```http
-HTTP/1.1 409 Conflict
-Content-Type: application/json
-
-{ "error": { "code": "INVALID_STATUS", "message": "Admin đã gắn link ảnh cuối, việc chỉnh ảnh đã khóa." } }
-```
-
-Linh has not chosen photos nor paid 70%, so GS-1024's edit job cannot jump to `Hoàn thành`:
-
-```http
-PATCH /api/staff/jobs/job-GS-1024-edit HTTP/1.1
+PATCH /api/staff/jobs/job-GS-1020-edit HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
@@ -414,7 +381,7 @@ Content-Type: application/json
 A status that does not exist:
 
 ```http
-PATCH /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
@@ -428,10 +395,27 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "status": "Chọn một trong ba trạng thái: Chưa bắt đầu, Đang làm, Hoàn thành." } } } }
 ```
 
-Tuấn marks the shoot done straight from `Chưa bắt đầu` (PO 26):
+Any order of statuses is allowed while the remaining is unpaid and no remaining payment is live (PO 26). Tuấn first sets the shoot back to `Chưa bắt đầu`:
 
 ```http
-PATCH /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Chưa bắt đầu" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1020-shoot", "status": "Chưa bắt đầu", "bookingStatus": "Đã đặt lịch", "readOnly": false, "notice": null, "allowedStatuses": ["Đang làm", "Hoàn thành"], … } }
+```
+
+…then marks it done straight from `Chưa bắt đầu`:
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
@@ -442,13 +426,13 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-shoot", "status": "Hoàn thành", "bookingStatus": "Đã đặt lịch", "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"], "previews": { "canUpload": true, "notice": null, "photos": [] }, … } }
+{ "job": { "jobId": "job-GS-1020-shoot", "status": "Hoàn thành", "bookingStatus": "Đã đặt lịch", "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"], … } }
 ```
 
-He moves it back, which is allowed while the remaining is unpaid and no remaining payment is pending:
+He moves it back to `Đang làm`, and to `Hoàn thành` again:
 
 ```http
-PATCH /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
@@ -459,11 +443,11 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-shoot", "status": "Đang làm", "allowedStatuses": ["Chưa bắt đầu", "Hoàn thành"], … } }
+{ "job": { "jobId": "job-GS-1020-shoot", "status": "Đang làm", "allowedStatuses": ["Chưa bắt đầu", "Hoàn thành"], … } }
 ```
 
 ```http
-PATCH /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
@@ -474,13 +458,13 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-shoot", "status": "Hoàn thành", … } }
+{ "job": { "jobId": "job-GS-1020-shoot", "status": "Hoàn thành", "allowedStatuses": ["Chưa bắt đầu", "Đang làm"], … } }
 ```
 
 Naming the status it already has changes nothing and answers `200`, because nothing locks this job:
 
 ```http
-PATCH /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
@@ -491,7 +475,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-shoot", "status": "Hoàn thành", "readOnly": false, … } }
+{ "job": { "jobId": "job-GS-1020-shoot", "status": "Hoàn thành", "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"], … } }
 ```
 
 The same request on GS-1022's shoot job is refused: a job locked as a whole stays locked even when the status would not change:
@@ -511,10 +495,25 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Khách đã trả đủ 70%, việc này đã khóa." } }
 ```
 
-Mai finishes the make-up. The booking's status does not change:
+Mai reopens the make-up and finishes it again. The booking's status does not change:
 
 ```http
-PATCH /api/staff/jobs/job-GS-1024-makeup HTTP/1.1
+PATCH /api/staff/jobs/job-GS-1020-makeup HTTP/1.1
+Authorization: Bearer {{token:mai}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1020-makeup", "type": "makeup", "status": "Đang làm", "bookingStatus": "Đã đặt lịch", "start": "2026-10-17T08:30:00+07:00", "end": "2026-10-17T09:00:00+07:00", "rooms": [], "allowedStatuses": ["Chưa bắt đầu", "Hoàn thành"], "previews": null, "selection": null, "selectedPhotos": null, "editing": null, … } }
+```
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-makeup HTTP/1.1
 Authorization: Bearer {{token:mai}}
 Content-Type: application/json
 
@@ -525,13 +524,13 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-makeup", "type": "makeup", "status": "Hoàn thành", "bookingStatus": "Đã đặt lịch", "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00", "rooms": [], … } }
+{ "job": { "jobId": "job-GS-1020-makeup", "type": "makeup", "status": "Hoàn thành", "bookingStatus": "Đã đặt lịch", "allowedStatuses": ["Chưa bắt đầu", "Đang làm"], … } }
 ```
 
-Tuấn uploads a preview. The file is a 1 KB stand-in that starts with the PNG signature:
+Tuấn uploads a preview. The file is a 1 KB stand-in that starts with the PNG signature. GS-1020 already has 12 previews, so its ID is `ph-GS-1020-013`:
 
 ```sh
-curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "photo=@{{file:anh-001.png:1KB}};type=image/png"
 ```
@@ -540,13 +539,28 @@ curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "photo": { "photoId": "ph-GS-1024-001", "bookingCode": "GS-1024", "url": "/api/previews/ph-GS-1024-001", "alt": "Ảnh xem trước 001 của booking GS-1024", "uploadedAt": "…" } }
+{ "photo": { "photoId": "ph-GS-1020-013", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-013", "alt": "Ảnh xem trước 013 của booking GS-1020", "uploadedAt": "…" } }
+```
+
+A real JPEG from the repository (51 139 bytes, starts with `FF D8 FF`) is accepted by its first bytes:
+
+```sh
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
+  -H "Authorization: Bearer {{token:tuan}}" \
+  -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;type=image/jpeg"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "photo": { "photoId": "ph-GS-1020-014", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-014", "alt": "Ảnh xem trước 014 của booking GS-1020", "uploadedAt": "…" } }
 ```
 
 A file of exactly 2 MiB is accepted:
 
 ```sh
-curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "photo=@{{file:anh-002.png:2MB}};type=image/png"
 ```
@@ -555,13 +569,13 @@ curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "photo": { "photoId": "ph-GS-1024-002", "bookingCode": "GS-1024", "url": "/api/previews/ph-GS-1024-002", "alt": "Ảnh xem trước 002 của booking GS-1024", "uploadedAt": "…" } }
+{ "photo": { "photoId": "ph-GS-1020-015", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-015", "alt": "Ảnh xem trước 015 của booking GS-1020", "uploadedAt": "…" } }
 ```
 
 A larger file is refused and nothing is kept:
 
 ```sh
-curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "photo=@{{file:anh-lon.png:2.1MB}};type=image/png"
 ```
@@ -576,7 +590,7 @@ Content-Type: application/json
 A text file declared as an image is refused by its first bytes:
 
 ```sh
-curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "photo=@{{file:ghi-chu.txt:1KB}};type=image/jpeg"
 ```
@@ -591,7 +605,7 @@ Content-Type: application/json
 A file in another field:
 
 ```sh
-curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "anh=@{{file:anh-003.png:1KB}};type=image/png"
 ```
@@ -603,10 +617,10 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "photo": "Chọn một ảnh JPEG hoặc PNG.", "anh": "Trường này không được hỗ trợ." } } } }
 ```
 
-Mai is not the photographer of GS-1024:
+Mai is not the photographer of GS-1020:
 
 ```sh
-curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-shoot/photos \
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
   -H "Authorization: Bearer {{token:mai}}" \
   -F "photo=@{{file:anh-004.png:1KB}};type=image/png"
 ```
@@ -621,7 +635,7 @@ Content-Type: application/json
 Tuấn's edit job cannot take previews:
 
 ```sh
-curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1024-edit/photos \
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-edit/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "photo=@{{file:anh-005.png:1KB}};type=image/png"
 ```
@@ -648,10 +662,10 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Khách đã trả đủ 70%, không thêm ảnh xem trước được nữa." } }
 ```
 
-The shoot job now lists the two previews:
+The shoot job now lists 15 previews: the 12 of the seed, then the three accepted uploads. The refused uploads left nothing:
 
 ```http
-GET /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+GET /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 ```
 
@@ -659,16 +673,19 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-shoot", "status": "Hoàn thành", "previews": { "canUpload": true, "notice": null, "photos": [
-  { "photoId": "ph-GS-1024-001", "bookingCode": "GS-1024", "url": "/api/previews/ph-GS-1024-001", "alt": "Ảnh xem trước 001 của booking GS-1024", "uploadedAt": "…" },
-  { "photoId": "ph-GS-1024-002", "bookingCode": "GS-1024", "url": "/api/previews/ph-GS-1024-002", "alt": "Ảnh xem trước 002 của booking GS-1024", "uploadedAt": "…" }
+{ "job": { "jobId": "job-GS-1020-shoot", "status": "Hoàn thành", "previews": { "canUpload": true, "notice": null, "photos": [
+  { "photoId": "ph-GS-1020-001", … }, { "photoId": "ph-GS-1020-002", … }, { "photoId": "ph-GS-1020-003", … }, { "photoId": "ph-GS-1020-004", … }, { "photoId": "ph-GS-1020-005", … }, { "photoId": "ph-GS-1020-006", … },
+  { "photoId": "ph-GS-1020-007", … }, { "photoId": "ph-GS-1020-008", … }, { "photoId": "ph-GS-1020-009", … }, { "photoId": "ph-GS-1020-010", … }, { "photoId": "ph-GS-1020-011", … }, { "photoId": "ph-GS-1020-012", … },
+  { "photoId": "ph-GS-1020-013", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-013", "alt": "Ảnh xem trước 013 của booking GS-1020", "uploadedAt": "…" },
+  { "photoId": "ph-GS-1020-014", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-014", "alt": "Ảnh xem trước 014 của booking GS-1020", "uploadedAt": "…" },
+  { "photoId": "ph-GS-1020-015", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-015", "alt": "Ảnh xem trước 015 của booking GS-1020", "uploadedAt": "…" }
 ] }, … } }
 ```
 
-Tuấn opens GS-1024's edit job. Linh has saved no choice for GS-1024, so the editor sees an empty, unlocked choice and cannot start:
+Tuấn opens GS-1020's edit job. Linh has saved no choice yet, so the editor sees an empty, unlocked choice and cannot start:
 
 ```http
-GET /api/staff/jobs/job-GS-1024-edit HTTP/1.1
+GET /api/staff/jobs/job-GS-1020-edit HTTP/1.1
 Authorization: Bearer {{token:tuan}}
 ```
 
@@ -676,10 +693,29 @@ Authorization: Bearer {{token:tuan}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "job": { "jobId": "job-GS-1024-edit", "type": "edit", "status": "Chưa bắt đầu", "start": null, "end": null, "rooms": [], "readOnly": false, "notice": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.", "allowedStatuses": [], "previews": null, "selection": { "photoIds": [], "savedAt": null, "locked": false }, "selectedPhotos": [], … } }
+{ "job": { "jobId": "job-GS-1020-edit", "bookingCode": "GS-1020", "type": "edit", "status": "Chưa bắt đầu", "start": null, "end": null, "rooms": [], "bookingStatus": "Đã đặt lịch", "readOnly": false, "notice": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.", "allowedStatuses": [], "previews": null,
+  "selection": { "photoIds": [], "savedAt": null, "locked": false }, "selectedPhotos": [],
+  "editing": { "version": 1, "photos": [], "counts": { "total": 0, "pending": 0, "inProgress": 0, "done": 0 }, "dueDate": null, "reportedAt": null, "reportedBy": null, "handoff": null, "canUpdate": false, "canReport": false, "photoLimit": 10, … }, … } }
 ```
 
-Tuấn opens GS-1020's edit job. He sees the three photos Linh saved in the `gallery.md` examples, in her order, before the choice is locked; the remaining is not paid, so he cannot start yet:
+Linh saves three photos with one editing request, through the customer endpoint of [gallery.md](gallery.md). The shoot job is `Hoàn thành` and the deposit paid, so the 70% can now be paid:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "notes": { "ph-GS-1020-012": "Làm mịn da nhẹ, giữ tông tự nhiên." } }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "selection": { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "savedAt": "…", "locked": false, "notes": { "ph-GS-1020-012": "Làm mịn da nhẹ, giữ tông tự nhiên." } }, "canPayRemaining": true, … } }
+```
+
+Tuấn opens the edit job again. He sees the three photos in her order with her note, before the choice is locked; the remaining is not paid, so he still cannot start:
 
 ```http
 GET /api/staff/jobs/job-GS-1020-edit HTTP/1.1
@@ -696,7 +732,112 @@ Content-Type: application/json
     { "photoId": "ph-GS-1020-012", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-012", "alt": "…", "uploadedAt": "…" },
     { "photoId": "ph-GS-1020-004", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-004", "alt": "…", "uploadedAt": "…" },
     { "photoId": "ph-GS-1020-007", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-007", "alt": "…", "uploadedAt": "…" }
-  ], … } }
+  ],
+  "editing": { "version": 1, "photos": [
+    { "photoId": "ph-GS-1020-012", "status": "Chưa chỉnh", "note": "Làm mịn da nhẹ, giữ tông tự nhiên." },
+    { "photoId": "ph-GS-1020-004", "status": "Chưa chỉnh", "note": "" },
+    { "photoId": "ph-GS-1020-007", "status": "Chưa chỉnh", "note": "" }
+  ], "counts": { "total": 3, "pending": 3, "inProgress": 0, "done": 0 }, "canUpdate": false, "canReport": false, … }, … } }
+```
+
+**The PO 34 hold.** Linh starts paying the 70% with the payment endpoint of [payments.md](payments.md). The server creates the gateway order and the payment stays `Chờ thanh toán`; no gateway result is sent here. Its `id`, `createdAt` and `expiresAt` come from the server and the gateway's real clock, so they are written `…`:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1020", "type": "remaining" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "payment": { "id": "…", "bookingCode": "GS-1020", "type": "remaining", "amount": 483000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, … }
+```
+
+While that payment is live, the shoot job cannot leave `Hoàn thành` (rule 7). The message is the shoot sentence with the payment's deadline, `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau <HH:MM> ngày <DD/MM/YYYY>.`, and `details.expiresAt` is that deadline. Both depend on the gateway clock, so they are written `…`; the exact sentence is checked by `server/test/staff-jobs.test.js`:
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "…", "details": { "expiresAt": "…" } } }
+```
+
+The make-up job is held the same way, with the make-up sentence:
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-makeup HTTP/1.1
+Authorization: Bearer {{token:mai}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "…", "details": { "expiresAt": "…" } } }
+```
+
+Naming `Hoàn thành` again is not a change, so rule 7 does not apply and it answers `200` unchanged. The detail shows the hold: not `readOnly`, no other status allowed, and the rule 7 sentence as `notice`:
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Hoàn thành" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1020-shoot", "status": "Hoàn thành", "readOnly": false, "notice": "…", "allowedStatuses": [], "previews": { "canUpload": true, "notice": null, … }, … } }
+```
+
+A live payment does not stop uploads:
+
+```sh
+curl -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
+  -H "Authorization: Bearer {{token:tuan}}" \
+  -F "photo=@{{file:anh-007.png:1KB}};type=image/png"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "photo": { "photoId": "ph-GS-1020-016", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-016", "alt": "Ảnh xem trước 016 của booking GS-1020", "uploadedAt": "…" } }
+```
+
+A live payment is not paid, so the edit job still cannot start (rule 9):
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-edit HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%." } }
 ```
 
 ## Detailed photo editing (approved by Vy, 2 December 2026)
@@ -751,8 +892,9 @@ PO26 compatibility for existing `PATCH /api/staff/jobs/{jobId}`: transitions rem
 
 ### Executable editing examples
 
-These follow this file's existing examples. The shared earlier examples have saved three GS-1020 photos and created `pay-1`/`pay-2`. Its new remaining attempt is `pay-3`. This setup uses existing APIs on the same fresh mock; tests also exercise each endpoint independently with IDs read from answers.
+PA#3 only: on the PA#3 mock the earlier files have saved three GS-1020 photos and created `pay-1`/`pay-2`, so GS-1020's remaining attempt is `pay-3`, and `POST /api/payments/{id}/result` is the mock's simulated gateway outcome. Express has no such endpoint: a payment is confirmed only by a signed gateway result ([payments.md](payments.md)), which a static example cannot sign. This sequence is therefore not an Express example; it stays in the preserved PA#3 set and is marked for PA#3 here. The PA#4 sequence after it checks the same editing and report rules on GS-1022, which the seed already has paid.
 
+<!-- contract:pa3:start -->
 ```http
 POST /api/payments HTTP/1.1
 Authorization: Bearer {{token:linh}}
@@ -828,8 +970,6 @@ Content-Type: application/json
 { "job": { "status": "Hoàn thành", "editing": { "version": 3, "reportedAt": "…", "reportedBy": "u-tuan", … }, … } }
 ```
 
-The handoff is visible to Admin before publication; it has not become the customer's final link.
-
 ```http
 GET /api/admin/bookings/GS-1020 HTTP/1.1
 Authorization: Bearer {{token:thao}}
@@ -840,6 +980,259 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "booking": { "editingHandoff": { "url": "https://files.example.org/GS-1020-edited", "at": "…", "by": "u-tuan" }, "finalFileUrl": null, … } }
+```
+<!-- contract:pa3:end -->
+
+**PA#4 sequence on GS-1022.** GS-1022 is paid in the seed, its choice `ph-GS-1022-003`, `ph-GS-1022-001` is locked, both photos are `Đã xong`, its edit job is `Hoàn thành` with no report and no final link, and `editing.version` is 1. The examples above did not change GS-1022 (each refused request changed nothing). The contract-check cannot read a value from one answer into the next request, so each `version` sent below is the one the previous answer of this sequence shows: every successful change adds 1, a report at the current version adds 1, and a repeated report, a refused request or a no-op adds nothing. Times the server writes are `…`; that a retry keeps the **same** `reportedAt` is compared by `server/test/staff-jobs.test.js` (*F8 report retry: after a due-date-only edit, the preceding input version is stale*), because the contract-check cannot compare two answers.
+
+Tuấn opens GS-1022's edit job:
+
+```http
+GET /api/staff/jobs/job-GS-1022-edit HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1022-edit", "bookingCode": "GS-1022", "type": "edit", "status": "Hoàn thành", "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"],
+  "selection": { "photoIds": ["ph-GS-1022-003", "ph-GS-1022-001"], "savedAt": "…", "locked": true, … },
+  "editing": { "version": 1, "photos": [ { "photoId": "ph-GS-1022-003", "status": "Đã xong", "note": "" }, { "photoId": "ph-GS-1022-001", "status": "Đã xong", "note": "" } ], "counts": { "total": 2, "pending": 0, "inProgress": 0, "done": 2 }, "dueDate": null, "reportedAt": null, "reportedBy": null, "handoff": null, "canUpdate": true, "canReport": true, "photoLimit": 30, … }, … } }
+```
+
+He reopens one photo. A photo status change reopens the job as `Đang làm` and the report is no longer available (version 1 → 2):
+
+```http
+PATCH /api/staff/jobs/job-GS-1022-edit/editing HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 1, "changes": [ { "photoId": "ph-GS-1022-003", "status": "Đang chỉnh" } ] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1022-edit", "status": "Đang làm", "editing": { "version": 2, "photos": [ { "photoId": "ph-GS-1022-003", "status": "Đang chỉnh", "note": "" }, { "photoId": "ph-GS-1022-001", "status": "Đã xong", "note": "" } ], "counts": { "total": 2, "pending": 0, "inProgress": 1, "done": 1 }, "reportedAt": null, "handoff": null, "canReport": false, "reportNotice": "Còn ảnh chưa chỉnh xong.", … }, … } }
+```
+
+He finishes it. All photos are done, which does not itself report or complete the job (version 2 → 3):
+
+```http
+PATCH /api/staff/jobs/job-GS-1022-edit/editing HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 2, "changes": [ { "photoId": "ph-GS-1022-003", "status": "Đã xong" } ] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1022-edit", "status": "Đang làm", "editing": { "version": 3, "counts": { "total": 2, "pending": 0, "inProgress": 0, "done": 2 }, "reportedAt": null, "handoff": null, "canReport": true, "reportNotice": null, … }, … } }
+```
+
+He reports at the current version with the HTTPS hand-off link. The job is `Hoàn thành`, the report and the hand-off are recorded (version 3 → 4):
+
+```http
+POST /api/staff/jobs/job-GS-1022-edit/editing/report HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 3, "handoffUrl": "https://files.example.org/GS-1022-edited" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1022-edit", "status": "Hoàn thành", "editing": { "version": 4, "counts": { "total": 2, "pending": 0, "inProgress": 0, "done": 2 }, "dueDate": null, "reportedAt": "…", "reportedBy": "u-tuan", "handoff": { "url": "https://files.example.org/GS-1022-edited", "at": "…", "by": "u-tuan" }, … }, … } }
+```
+
+A retry with exactly the same input right after the report, with no change in between, answers the same report: version 4, same link, no new version:
+
+```http
+POST /api/staff/jobs/job-GS-1022-edit/editing/report HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 3, "handoffUrl": "https://files.example.org/GS-1022-edited" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1022-edit", "status": "Hoàn thành", "editing": { "version": 4, "reportedAt": "…", "reportedBy": "u-tuan", "handoff": { "url": "https://files.example.org/GS-1022-edited", "at": "…", "by": "u-tuan" }, … }, … } }
+```
+
+He changes only the due date. That is a change (version 4 → 5), but it keeps the report and the hand-off:
+
+```http
+PATCH /api/staff/jobs/job-GS-1022-edit/editing HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 4, "dueDate": "2026-10-28" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1022-edit", "status": "Hoàn thành", "editing": { "version": 5, "dueDate": "2026-10-28", "reportedAt": "…", "reportedBy": "u-tuan", "handoff": { "url": "https://files.example.org/GS-1022-edited", "at": "…", "by": "u-tuan" }, … }, … } }
+```
+
+After the due-date change, a report at the version before it (4) is stale:
+
+```http
+POST /api/staff/jobs/job-GS-1022-edit/editing/report HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 4, "handoffUrl": "https://files.example.org/GS-1022-edited" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Tiến độ đã thay đổi. Vui lòng tải lại trước khi lưu." } }
+```
+
+…and so is the old report's input (3): a later change happened, so it is no longer a retry:
+
+```http
+POST /api/staff/jobs/job-GS-1022-edit/editing/report HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 3, "handoffUrl": "https://files.example.org/GS-1022-edited" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Tiến độ đã thay đổi. Vui lòng tải lại trước khi lưu." } }
+```
+
+At the current version with the same link, the report is still idempotent: version 5, the same report and hand-off, due date kept:
+
+```http
+POST /api/staff/jobs/job-GS-1022-edit/editing/report HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "version": 5, "handoffUrl": "https://files.example.org/GS-1022-edited" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "job": { "jobId": "job-GS-1022-edit", "status": "Hoàn thành", "editing": { "version": 5, "dueDate": "2026-10-28", "reportedAt": "…", "reportedBy": "u-tuan", "handoff": { "url": "https://files.example.org/GS-1022-edited", "at": "…", "by": "u-tuan" }, … }, … } }
+```
+
+### Examples that need Yến's Admin endpoints
+
+The last examples need endpoints of [bookings-admin.md](bookings-admin.md) (Yến) as their prerequisites, with the requests and answers of that contract. They come last, so that while an Admin endpoint is missing the unexpected answers that follow cannot change the examples above. Until those endpoints exist in Express they fail; that is a missing dependency, not a staff API defect, and no seed or answer is changed to hide it.
+
+The hand-off is visible to Admin before publication; it has not become the customer's final link:
+
+```http
+GET /api/admin/bookings/GS-1022 HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1022", "editingHandoff": { "url": "https://files.example.org/GS-1022-edited", "at": "…", "by": "u-tuan" }, "finalFileUrl": null, … } }
+```
+
+Thảo saves the final link, as in [bookings-admin.md](bookings-admin.md):
+
+```http
+PUT /api/admin/bookings/GS-1022/final-link HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "finalFileUrl": "https://files.example.org/GS-1022" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1022", "status": "Đã đặt lịch", "finalFileUrl": "https://files.example.org/GS-1022", … } }
+```
+
+GS-1022 now has its final link, so its edit job is locked (rule 8):
+
+```http
+PATCH /api/staff/jobs/job-GS-1022-edit HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Admin đã gắn link ảnh cuối, việc chỉnh ảnh đã khóa." } }
+```
+
+A cancelled booking's jobs. GS-1023 has a paid deposit and no jobs in the seed. Thảo moves it to 25/10/2026, which confirms it and creates its jobs, then cancels it, as in [bookings-admin.md](bookings-admin.md):
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [ { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" }, { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" } ] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "status": "Đã đặt lịch", … } }
+```
+
+```http
+POST /api/admin/bookings/GS-1023/cancel HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "status": "Đã hủy", … } }
+```
+
+A job of the cancelled GS-1023 cannot be updated (rule 5):
+
+```http
+PATCH /api/staff/jobs/job-GS-1023-shoot HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Booking đã hủy, không cập nhật được việc này." } }
 ```
 
 ## Decisions and what is still to implement
@@ -858,6 +1251,8 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
 ## Changes
+
+- 2026-12-09: Examples follow a fresh seed and a fresh Express per file (PA#4), not changes made by other contract files. No rule, field, status, message or endpoint changes. GS-1024, GS-1023 and GS-1022's final link are not in that state on the seed: GS-1024 has no jobs until a signed deposit, GS-1023 is not cancelled and GS-1022 has no link. So the list, detail, permission, PO 26, upload and rule 9 examples use GS-1020 and the paid-lock examples GS-1022. The PO 26 jump from `Chưa bắt đầu` to `Hoàn thành` first sets that state with a real `PATCH`. Uploads continue from `ph-GS-1020-013`, with a real JPEG added beside the PNG stand-ins, and every refused case is kept. Linh's choice is saved in this file through `gallery.md` before the editor reads it. The PO 34 hold is now an example: a real remaining payment is created and left `Chờ thanh toán`, both jobs answer `409`, the same status `200` and uploads `201`. The gateway-clock message and deadline are written `…`, the exact sentence and the expiry stay in `server/test/staff-jobs.test.js`. The mock-only `POST /api/payments/pay-3/result` sequence is marked PA#3 (it remains in the preserved set), and the editing report is checked on the seeded paid GS-1022: real photo changes, report with the hand-off, an immediate retry, a due-date-only change keeping the report, both stale versions `409`, then the current version idempotent. The final-link, Admin hand-off read and cancellation examples now come last with Yến's `bookings-admin.md` requests as prerequisites; they fail until those endpoints exist in Express. GS-1023's cancelled job is reached through its real reschedule and cancellation, not assumed from the seed.
 
 - 2026-12-08: PO 34 and 35. New section *Remaining payments: live, expired and paid*: deadlines are compared with the server's clock (`APP_NOW` when set); a success received after its deadline is not paid for any lock here. Rule 7 now holds the make-up job as well as the shoot job while a remaining payment is live (replacing the earlier shoot-only confirmation), with a make-up sentence and `details.expiresAt` in the `409`; the lock table is renamed *The shoot and make-up lock and remaining payments*. Rules 6 and 9, upload row 6 and the editing `canUpdate` read "paid" from the new section. The endpoint table now lists the two editing endpoints approved on 02/12/2026. Test plan extended to the make-up lock, a controlled clock and a late result. Endpoints, fields and `http` examples unchanged, so the contract-check against the current mock is not affected. The mock still answers the shoot-only lock and no `details` for rule 7; it is updated in its own commit, and `FRONTEND.md` §5 (shoot rollback only) is left to its owner. No server code yet.
 - 2026-12-02: Synchronize the shared booking's completed and total edit counts after editing changes so Admin sees the same progress. Expose the customer's saved per-photo notes read only to the assigned editor and show them in the selection example (`d419da1`, `e738875`, `920e34b`, `a6b5e28`, `5813d16`).
