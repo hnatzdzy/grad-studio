@@ -44,6 +44,8 @@ Success 201: `{ payment: Payment, redirectUrl: string }`. VNPay returns its sign
 
 After validation: missing booking: 404 NOT_FOUND, `Không tìm thấy booking này.`; other owner: 403 FORBIDDEN. Deposit needs Chờ cọc 30% (otherwise 409 INVALID_STATUS, `Booking này không còn ở trạng thái chờ cọc.`) and no paid deposit (otherwise 409 INVALID_STATUS, `Booking đã nhận tiền cọc. Không cần thanh toán lại.`). Remaining needs Đã đặt lịch, paid deposit, completed shoot, nonempty saved selection and no paid remaining; otherwise 409 INVALID_STATUS, `Chưa thể thanh toán phần còn lại ở bước này.`.
 
+PO 37 (Express): If the same booking and payment type already have a pending attempt before its expiry, return 409 INVALID_STATUS before contacting either provider for a new order. The message is `Bạn đang có một giao dịch chờ thanh toán đến HH:MM.` (Vietnam time). Details contain `{ paymentId, expiresAt }` for the owned attempt. Fetch it through GET /api/payments/{id} to resolve its current status, original gateway and checkout URL. Concurrent requests and provider switches are subject to the same lock. Expiry at the deadline or a verified terminal failure/cancellation releases the attempt; closing a tab or losing the connection leaves it pending.
+
 ```http
 POST /api/payments HTTP/1.1
 Authorization: Bearer {{token:linh}}
@@ -87,6 +89,23 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "redirectUrl": "…" }
+```
+
+While that attempt is live, choosing another provider still returns the existing payment ID:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit", "provider": "zalopay" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "…", "details": { "paymentId": "pay-1", "expiresAt": "…" } } }
 ```
 
 ## GET /api/payments/{id}
@@ -167,6 +186,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-09: PO 37 rejects a second live checkout for the same booking and payment type, including across providers. PO 38 retains the paid deposit when resources clash and keeps duplicate deposits blocked.
 
 - 2026-12-08: Clarify one-time pending deadline backfill and explicit application/receipt clocks following PR80 and PR76 review. API fields, errors and business rules remain unchanged.
 
