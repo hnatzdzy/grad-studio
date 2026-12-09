@@ -5,6 +5,9 @@
 export const money = (amount) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
 
+export const providerName = (provider) =>
+  ({ vnpay: 'VNPay', zalopay: 'ZaloPay' })[provider] ?? provider;
+
 // The milestone with a room is the shoot; without one, the last milestone.
 export const shootOf = (booking) =>
   booking.items.find((item) => item.resources.some((r) => r.startsWith('room:'))) ??
