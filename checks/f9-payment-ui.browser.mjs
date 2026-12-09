@@ -19,7 +19,9 @@
 //                             keyboard and rendered HTML (checks/f9-browser-acceptance-
 //                             20261209.md). /api is Express except the requests a check names
 //                             as injected by the harness (a held or a 500 answer).
-//   --phase unpaid|paid-link  acceptance only: the database state the setup script made
+//   --phase unpaid|paid-link|final-link  acceptance only: the database state the setup script
+//                             made (final-link: setup stage paid-edited, then the harness stores
+//                             the link through PUT /api/admin/bookings/GS-1020/final-link as Thảo)
 //                             (f9-payment-ui.express-setup.mjs <dir> [paid-link])
 //   --vnu <jar> --java <exe>  acceptance only: run the Nu HTML Checker on the rendered HTML
 //   --client <dir>            the client folder (default: ../client next to this file)
@@ -62,7 +64,8 @@ const MODE = args.mode;
 if (!['simulated', 'express', 'acceptance'].includes(MODE))
   throw new Error('--mode is simulated, express or acceptance');
 const PHASE = args.phase;
-if (!['unpaid', 'paid-link'].includes(PHASE)) throw new Error('--phase is unpaid or paid-link');
+if (!['unpaid', 'paid-link', 'final-link'].includes(PHASE))
+  throw new Error('--phase is unpaid, paid-link or final-link');
 if (!args.build || !isAbsolute(args.build) || !existsSync(join(args.build, 'index.html')))
   throw new Error('--build must be the absolute folder of a vite build (index.html inside)');
 const OUT = resolve(
@@ -1436,8 +1439,38 @@ async function runAcceptanceUnpaid(page, anPage, token, anToken) {
   check('K11 one-photo view 360px: no horizontal overflow', so.over <= 0, JSON.stringify(so));
 }
 
-async function runAcceptancePaidLink(page, token) {
-  // GS-1020 after the helper setup (a paid remaining row and an example final link).
+// final-link phase: K12 before the link (paid, edited), Thảo's real PUT …/final-link through the
+// preview's /api proxy to Express, then the same K12 checks as paid-link.
+async function runAcceptanceFinalLink(page, token) {
+  await page.open('/nhan-anh/GS-1020', { width: 1280 });
+  await page.waitFor(K12_READY);
+  const before =
+    await page.eval(`({ card: ${k12Card}, link: Boolean(document.querySelector('.cu-g-link')),
+    receive: [...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Nhận ảnh') })`);
+  check(
+    'K12 before the final link (paid, edited; helper/SQL setup): waits for the link, no Nhận ảnh',
+    before.card.includes('Studio đã chỉnh xong ảnh') && !before.link && !before.receive,
+    JSON.stringify(before),
+  );
+  const thao = await login('thao@gradstudio.test', 'demo1234');
+  const res = await fetch(`${BASE}/api/admin/bookings/GS-1020/final-link`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${thao}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ finalFileUrl: 'https://example.com/anh-cuoi/GS-1020' }),
+  });
+  const body = await res.json();
+  check(
+    'Admin PUT /api/admin/bookings/GS-1020/final-link (Express, real endpoint): 200 with the link',
+    res.status === 200 &&
+      body.booking?.finalFileUrl === 'https://example.com/anh-cuoi/GS-1020' &&
+      body.booking?.status === 'Đã đặt lịch',
+    `${res.status} ${body.booking?.finalFileUrl ?? JSON.stringify(body.error ?? {})}`,
+  );
+  await runAcceptancePaidLink(page, token, 'Admin endpoint');
+}
+
+async function runAcceptancePaidLink(page, token, source = 'helper setup') {
+  // GS-1020 with a paid remaining row and the final link (helper setup, or the Admin endpoint).
   let mark = log.length;
   await page.open('/nhan-anh/GS-1020', { width: 1280 });
   await page.waitFor(K12_READY);
@@ -1446,7 +1479,7 @@ async function runAcceptancePaidLink(page, token) {
     target: document.querySelector('.cu-g-link a')?.getAttribute('target'),
     receive: [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Nhận ảnh')?.disabled })`);
   check(
-    'K12 link (helper setup): the final link from the gallery, Nhận ảnh enabled',
+    `K12 link (${source}): the final link from the gallery, Nhận ảnh enabled`,
     link.card.includes('Ảnh của bạn đã sẵn sàng') &&
       link.href === 'https://example.com/anh-cuoi/GS-1020' &&
       link.target === '_blank' &&
@@ -1664,6 +1697,8 @@ async function main() {
         const anToken = await login('an@gradstudio.test', 'demo1234');
         const anPage = await newPage(anToken);
         await runAcceptanceUnpaid(page, anPage, token, anToken);
+      } else if (PHASE === 'final-link') {
+        await runAcceptanceFinalLink(page, token);
       } else {
         await runAcceptancePaidLink(page, token);
       }

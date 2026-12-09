@@ -11,6 +11,10 @@
 // (https://example.com/anh-cuoi/GS-1020). That is SQL/helper setup, not a gateway payment and not
 // the staff/Admin final-link endpoint.
 //
+// `paid-edited` (for `--phase final-link`): the same paid remaining row from setBookingState and
+// the edit job set to `Hoàn thành` with one SQL update, but no final link: the harness then stores
+// it through the real PUT /api/admin/bookings/GS-1020/final-link.
+//
 // It erases the database in DATABASE_URL, and refuses one that the test guard of
 // server/test/helpers/db.js refuses (a database with tables whose name does not end in _test).
 // Run it only while nothing else uses that database.
@@ -23,7 +27,8 @@ import { photoIdOf, saveSelectionRows } from '../server/test/fixtures/staff-gall
 const uploadDir = process.argv[2];
 if (!uploadDir || !isAbsolute(uploadDir)) throw new Error('Pass the absolute UPLOAD_DIR');
 const stage = process.argv[3] ?? 'unpaid';
-if (!['unpaid', 'paid-link'].includes(stage)) throw new Error('The stage is unpaid or paid-link');
+if (!['unpaid', 'paid-link', 'paid-edited'].includes(stage))
+  throw new Error('The stage is unpaid, paid-link or paid-edited');
 
 const db = createTestDb();
 try {
@@ -36,14 +41,21 @@ try {
   await setBookingState(
     db,
     'GS-1020',
-    stage === 'paid-link'
-      ? { status: 'Đã đặt lịch', remainingPaid: true, finalLink: true }
-      : 'Đã đặt lịch',
+    stage === 'unpaid'
+      ? 'Đã đặt lịch'
+      : { status: 'Đã đặt lịch', remainingPaid: true, finalLink: stage === 'paid-link' },
   );
+  if (stage === 'paid-edited') {
+    const done = await db.query(
+      "UPDATE jobs SET status = 'Hoàn thành' WHERE booking_code = 'GS-1020' AND type = 'edit'",
+    );
+    if (done.rowCount !== 1) throw new Error('GS-1020 has no edit job to complete');
+  }
   const { rows } = await db.query(
     `SELECT b.status, (SELECT count(*)::int FROM previews p WHERE p.booking_code = b.code) AS previews,
        (SELECT count(*)::int FROM payments p WHERE p.booking_code = b.code AND p.type = 'remaining') AS remaining,
-       b.final_link
+       b.final_link,
+       (SELECT j.status FROM jobs j WHERE j.booking_code = b.code AND j.type = 'edit') AS edit
      FROM bookings b WHERE b.code = 'GS-1020'`,
   );
   console.info(`GS-1020 ready (${stage}):`, JSON.stringify(rows[0]));
