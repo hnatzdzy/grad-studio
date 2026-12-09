@@ -85,7 +85,10 @@ jobs:
       # A failing API test must not prevent the separate contract report from running.
       - name: PA4 Express contracts with fresh seed and server per file
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          UPLOAD_DIR: ${{ runner.temp }}/gradstudio-pa4-uploads
         run: |
+          mkdir -p "$UPLOAD_DIR"
           export JWT_SECRET="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")"
           export VNP_HASH_SECRET="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")"
           export VNP_TMN_CODE=CONTRACTCHECK
