@@ -11,6 +11,14 @@ adminRouter.get(
   controller.validateRead,
   controller.notifications,
 );
+adminRouter.put(
+  '/notifications/:id/read',
+  requireAuth,
+  requireRole('admin'),
+  controller.validateQuery,
+  controller.validateRead,
+  controller.markNotificationRead,
+);
 adminRouter.patch(
   '/accounts/status',
   requireAuth,

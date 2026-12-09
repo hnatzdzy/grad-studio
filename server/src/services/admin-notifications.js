@@ -1,4 +1,6 @@
-import { notificationEvents } from '../repositories/admin-notifications.js';
+import { notFound } from '../errors.js';
+import { inTransaction } from '../db.js';
+import { notificationEvents, recordRead } from '../repositories/admin-notifications.js';
 import { vnIso, vnParts } from '../time.js';
 import { vnpayDeadline } from '../gateway-deadline.js';
 
@@ -28,9 +30,9 @@ function message(row, kind) {
   }
 }
 
-export async function adminNotifications(db, appNow, realNow = new Date()) {
+export async function adminNotifications(db, adminId, appNow, realNow = new Date()) {
   const notifications = [];
-  for (const row of await notificationEvents(db)) {
+  for (const row of await notificationEvents(db, adminId)) {
     let { kind, at } = row;
     if (kind === 'pending') {
       const gateway = row.gateway_deadline ?? (row.legacy_url && vnpayDeadline(row.legacy_url));
@@ -40,6 +42,7 @@ export async function adminNotifications(db, appNow, realNow = new Date()) {
     }
     notifications.push({
       id: row.id,
+      readAt: row.read_at ? vnIso(row.read_at) : null,
       kind,
       message: message(row, kind),
       at: vnIso(at),
@@ -50,4 +53,13 @@ export async function adminNotifications(db, appNow, realNow = new Date()) {
   return notifications.sort(
     (a, b) => b.at.localeCompare(a.at) || (a.id < b.id ? -1 : Number(a.id > b.id)),
   );
+}
+
+export function readNotification(db, adminId, id, now) {
+  return inTransaction(db, async (client) => {
+    const events = await adminNotifications(client, adminId, now);
+    const event = events.find((row) => row.id === id);
+    if (!event) throw notFound();
+    return { readAt: event.readAt ?? vnIso(await recordRead(client, adminId, id, now)) };
+  });
 }
