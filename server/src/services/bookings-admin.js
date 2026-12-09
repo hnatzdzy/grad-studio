@@ -7,6 +7,7 @@ import { inTransaction } from '../db.js';
 import { AppError, notFound, validationFailed } from '../errors.js';
 import * as repo from '../repositories/bookings-admin.js';
 import { checkClash } from './availability.js';
+import { withBookableProposal } from './conversation-core.js';
 import { assignStaff, createJobsForBooking } from './jobs-core.js';
 import { depositFor, remainingFor } from './money.js';
 import { scheduleReminders } from './reminder-schedule.js';
@@ -237,60 +238,57 @@ async function checkMakeupSchedule(q, items, makeupRequired) {
 export async function create(ctx, { conversationId, assignments }) {
   let code;
   try {
-    code = await inTransaction(ctx.db, async (q) => {
-      const conversation = await repo.lockConversation(q, conversationId);
-      if (!conversation) throw notFound('Không tìm thấy hội thoại này.');
-      const proposal = conversation.current_proposal_id
-        ? await repo.proposalById(q, conversation.current_proposal_id)
-        : null;
-      if (proposal?.status === 'accepted' && typeof proposal.makeup_required !== 'boolean') {
-        throw internal();
-      }
-      await checkAssignments(q, assignments, proposal);
+    code = await withBookableProposal(
+      ctx,
+      conversationId,
+      async (lockedCtx, { conversation, proposal }) => {
+        const q = lockedCtx.db;
+        if (proposal?.status === 'accepted' && typeof proposal.makeup_required !== 'boolean') {
+          throw internal();
+        }
+        await checkAssignments(q, assignments, proposal);
 
-      if (conversation.booking_code) throw invalid('Hội thoại này đã có booking.');
-      if (conversation.status !== 'Đã chốt lịch' || proposal?.status !== 'accepted') {
-        throw new AppError(409, 'NOT_AGREED', 'Khách chưa đồng ý giờ đề xuất.');
-      }
-      if (!Number.isSafeInteger(proposal.edited_photos) || proposal.edited_photos <= 0) {
-        throw internal();
-      }
-      const items = proposal.items.map(({ label, resources, start, end }) => ({
-        label,
-        resources,
-        start,
-        end,
-      }));
-      await checkMakeupSchedule(q, items, proposal.makeup_required);
-      await assertSchedulable(q, items);
+        if (!Number.isSafeInteger(proposal.edited_photos) || proposal.edited_photos <= 0) {
+          throw internal();
+        }
+        const items = proposal.items.map(({ label, resources, start, end }) => ({
+          label,
+          resources,
+          start,
+          end,
+        }));
+        await checkMakeupSchedule(q, items, proposal.makeup_required);
+        await assertSchedulable(q, items);
 
-      const shootType = await repo.shootTypeOf(q, proposal.package_id);
-      if (!shootType) throw internal();
-      const deposit = depositFor(proposal.price);
-      const newCode = await repo.nextBookingCode(q);
-      await repo.insertBooking(q, {
-        code: newCode,
-        conversationId,
-        proposalId: proposal.id,
-        customerId: conversation.customer_id,
-        createdBy: ctx.user.id,
-        packageId: proposal.package_id,
-        packageName: proposal.package_name,
-        shootType,
-        price: proposal.price,
-        deposit,
-        remaining: remainingFor(proposal.price, deposit),
-        editedPhotos: proposal.edited_photos,
-        extras: proposal.extras,
-        headcount: proposal.headcount,
-        makeupRequired: proposal.makeup_required,
-        items,
-        createdAt: ctx.now(),
-      });
-      // Stores the chosen staff; the jobs are created when the booking becomes Đã đặt lịch.
-      await createJobsForBooking({ db: q }, { code: newCode }, assignments);
-      return newCode;
-    });
+        const shootType = await repo.shootTypeOf(q, proposal.package_id);
+        if (!shootType) throw internal();
+        const extras = (await repo.latestRequestExtras(q, conversationId)) ?? proposal.extras;
+        const deposit = depositFor(proposal.price);
+        const newCode = await repo.nextBookingCode(q);
+        await repo.insertBooking(q, {
+          code: newCode,
+          conversationId,
+          proposalId: proposal.id,
+          customerId: conversation.customer_id,
+          createdBy: lockedCtx.user.id,
+          packageId: proposal.package_id,
+          packageName: proposal.package_name,
+          shootType,
+          price: proposal.price,
+          deposit,
+          remaining: remainingFor(proposal.price, deposit),
+          editedPhotos: proposal.edited_photos,
+          extras,
+          headcount: proposal.headcount,
+          makeupRequired: proposal.makeup_required,
+          items,
+          createdAt: lockedCtx.now(),
+        });
+        // Stores the chosen staff; the jobs are created when the booking becomes Đã đặt lịch.
+        await createJobsForBooking({ db: q }, { code: newCode }, assignments);
+        return newCode;
+      },
+    );
   } catch (err) {
     // The unique conversation link is the last guard against a duplicate.
     if (err.code === '23505' && err.constraint === 'bookings_conversation_id_key') {

@@ -56,6 +56,16 @@ export async function shootTypeOf(db, packageId) {
   return rows[0]?.shoot_type ?? null;
 }
 
+/** Latest persisted extras under the shared conversation lock; null when no request supplies them. */
+export async function latestRequestExtras(db, conversationId) {
+  const { rows } = await db.query(
+    `SELECT request FROM messages WHERE conversation_id = $1 AND kind = 'bookingRequest'
+     ORDER BY seq DESC LIMIT 1`,
+    [conversationId],
+  );
+  return rows[0]?.request?.extras ?? null;
+}
+
 /** @returns {Promise<string>} the next booking code, `GS-1025` on a fresh seed */
 export async function nextBookingCode(q) {
   const { rows } = await q.query(
