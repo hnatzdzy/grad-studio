@@ -532,7 +532,7 @@ Save a request on one of the same three selected photos. No staff-created note i
 
 ```http
 PUT /api/bookings/GS-1020/selection HTTP/1.1
-Authorization: Bearer token-u-linh
+Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
 { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "notes": { "ph-GS-1020-012": "Làm mịn da nhẹ, giữ tông tự nhiên." } }
@@ -546,6 +546,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-09: The *Customer editing notes example* request sends `Authorization: Bearer {{token:linh}}` instead of the literal `token-u-linh`, as `AGENTS.md` §4.6 requires; the literal is the PA#3 mock token form and Express answered it `401`. Request body, expected response, endpoint and semantics unchanged.
 
 - 2026-12-08: PO 34 and 35. New *Live, expired and paid*, pointing to the shared definitions of `staff-jobs.md`: deadlines are compared with the server's clock (`APP_NOW` when set), and a success received after its deadline is not paid, so it locks no choice, does not allow `Nhận ảnh` and lets a new remaining payment be created. `locked`, `canPayRemaining` condition 3, selection row 5, *Saving and paying at the same moment* and `Nhận ảnh` row 6 read "paid" from it; condition 4 notes that the 70% locks again if the shoot job leaves `Hoàn thành`; the pending-payment note names the make-up job too, with the renamed `staff-jobs.md` anchor. Test plan 8 and a Vy dependency (PO 35 storage, `bookingFacts().remainingPaid`) added. Endpoints, fields, messages and `http` examples unchanged. No server code yet.
 - 2026-12-02: Vy corrected the Figma note meaning to the customer's editing request. Add optional per-selected-photo notes to the existing selection save/read flow, shared with the assigned editor and locked with the paid selection. Staff cannot edit customer notes.
