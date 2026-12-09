@@ -84,11 +84,11 @@ Creation holds the shared conversation lock and transaction through the proposal
 
 If invalidation commits first, creation refuses the revoked proposal and writes no booking. If creation commits first, the request-side operation sees the linked booking and preserves its proposal, schedule and history.
 
-A change involving only server-classified costume extras, including adding or removing a costume, preserves the accepted time. Inside the same lock, booking creation copies extras from the latest persisted bookingRequest, falling back to the accepted proposal extras when there is no request. It retains the accepted proposal's milestones, price, photo limit, headcount and makeupRequired. Costumes have no surcharge and cause no costume resource/conflict check. A material change such as adding Trang điểm revokes the agreement and requires another proposal and acceptance. The classification and customer-request persistence belong to the shared request flow, not to fields accepted by this endpoint.
+A change involving only costume extras, including adding or removing a costume, preserves the accepted time. Costume classification is the customer conversation service's server-owned costume list: exactly `Thuê áo cử nhân` and `Thuê áo dài`. It is never read from a request body. Inside the same lock, the created booking takes its costume extras from the latest persisted bookingRequest, and every other extra, including `Trang điểm`, equals the accepted proposal's extras snapshot, because any non-costume change revokes the agreement before creation. Without any persisted bookingRequest, the booking uses the proposal's extras. It retains the accepted proposal's milestones, price, photo limit, headcount and makeupRequired. Costumes have no surcharge and cause no costume resource/conflict check. A material change such as adding Trang điểm revokes the agreement and requires another proposal and acceptance. The classification and customer-request persistence belong to the shared request flow, not to fields accepted by this endpoint.
 
 The seed contains no invalidated proposal. The existing pending-proposal example below remains executable on a fresh seed; the invalidated refusal is exercised through the shared request operation in the PO36 endpoint integration tests.
 
-Additional errors: `404 NOT_FOUND` for an unknown conversation or staff account, `400 VALIDATION_FAILED` for a missing, ineligible or mismatched assignee (key such as `assignments.shoot`), `409 INVALID_STATUS` if it already has a booking, `409 NOT_AGREED` for a pending/declined proposal or no current agreement after validating the payload, `409 SLOT_CLASH` for a resource conflict (as under schedule below). A repeat never allocates another booking code.
+Additional errors: `404 NOT_FOUND` for an unknown conversation or staff account, `400 VALIDATION_FAILED` for a missing, ineligible or mismatched assignee (key such as `assignments.shoot`), `409 INVALID_STATUS` if it already has a booking, `409 NOT_AGREED` for a pending/declined proposal or no current agreement. Body validation (400) runs first; then, under the conversation lock, an existing booking (409 INVALID_STATUS), an invalidated proposal (409 INVALID_STATUS with the PO36 reason) and a missing agreement (409 NOT_AGREED) are checked before assignee eligibility (400 VALIDATION_FAILED, or 404 NOT_FOUND for an unknown staff account), `409 SLOT_CLASH` for a resource conflict (as under schedule below). A repeat never allocates another booking code.
 
 ```http
 POST /api/admin/bookings HTTP/1.1
@@ -277,16 +277,6 @@ Admin sends `items`, the full replacement schedule in original milestone order. 
 
 A waiting booking without a successful deposit stays waiting. With an existing `deposit` marked `Đã thanh toán`, the server rechecks the people and room at the new time, holds them, changes the booking to `Đã đặt lịch`, creates the three assigned jobs and sets the reminder in one operation. The customer pays no second deposit. Moving an already booked appointment updates its assigned jobs and recomputes its reminder using the new earliest milestone and current `reminderLeadHours`. Replace an unsent reminder so it never sends at the old time. Keep a sent reminder in history and add one for the new time. A reminder already due appears in the account and is sent once on the next reminder run (PO 30). Customer agreement is not required again. Return `200 { "booking": ... }` with the updated record.
 
-### Changed requests before creation (PO 36)
-
-Creation holds the shared conversation lock and transaction through the proposal read, assignment and opening-hour/conflict checks, booking insert and assignment writes. An invalidated current proposal returns 409 INVALID_STATUS with exactly `Khách đã gửi yêu cầu đổi giờ` (no trailing period), before the NOT_AGREED fallback. Pending, declined or missing agreement returns 409 NOT_AGREED with exactly `Khách chưa đồng ý giờ đề xuất.`. Admin must send a fresh proposal and the customer must accept it before creation succeeds.
-
-If invalidation commits first, creation refuses the revoked proposal and writes no booking. If creation commits first, the request-side operation sees the linked booking and preserves its proposal, schedule and history.
-
-A change involving only server-classified costume extras, including adding or removing a costume, preserves the accepted time. Inside the same lock, booking creation copies extras from the latest persisted bookingRequest, falling back to the accepted proposal extras when there is no request. It retains the accepted proposal's milestones, price, photo limit, headcount and makeupRequired. Costumes have no surcharge and cause no costume resource/conflict check. A material change such as adding Trang điểm revokes the agreement and requires another proposal and acceptance. The classification and customer-request persistence belong to the shared request flow, not to fields accepted by this endpoint.
-
-The seed contains no invalidated proposal. The existing pending-proposal example below remains executable on a fresh seed; the invalidated refusal is exercised through the shared request operation in the PO36 endpoint integration tests.
-
 Additional errors: `404 NOT_FOUND` for an unknown code/resource, `409 INVALID_STATUS` unless waiting for deposit or booked, or if the shoot job is `Đang làm` or `Hoàn thành`, `409 SLOT_CLASH` with a Vietnamese reason and the first conflicting resource and interval. Invalid or incomplete replacement items return the common 400.
 
 **Payment lock for schedule and cancel (PO 20–21).** Check both deposit and remaining attempts at the time of the write. While a `Chờ thanh toán` attempt is still live, return `409 INVALID_STATUS` with the operation and actual local deadline in `error.message`, e.g. “Khách đang thanh toán. Bạn có thể đổi giờ sau 14:15 ngày 26/11/2026.” For cancellation use “hủy booking”. At expiry an unresolved attempt counts as `Thất bại` and releases the lock. Once resolved, apply the normal booking and job rules. The payments contract owns the deadline.
@@ -387,17 +377,7 @@ Content-Type: application/json
 
 ## POST /api/admin/bookings/{code}/cancel
 
-Admin sends the booking code and no body. Only `Chờ cọc 30%` and `Đã đặt lịch` can be cancelled. Apply the payment lock above before cancelling. Release the staff and room, remove pending reminders and retain the assigned jobs in staff lists with the text “Booking đã hủy”. Those jobs are read-only and no longer count as busy time. Keep payment history and the conversation link. The conversation stays `Đã chốt lịch` and refunds are handled outside GradStudio. Return `200 { "booking": ... }` with status `Đã hủy`. ### Changed requests before creation (PO 36)
-
-Creation holds the shared conversation lock and transaction through the proposal read, assignment and opening-hour/conflict checks, booking insert and assignment writes. An invalidated current proposal returns 409 INVALID_STATUS with exactly `Khách đã gửi yêu cầu đổi giờ` (no trailing period), before the NOT_AGREED fallback. Pending, declined or missing agreement returns 409 NOT_AGREED with exactly `Khách chưa đồng ý giờ đề xuất.`. Admin must send a fresh proposal and the customer must accept it before creation succeeds.
-
-If invalidation commits first, creation refuses the revoked proposal and writes no booking. If creation commits first, the request-side operation sees the linked booking and preserves its proposal, schedule and history.
-
-A change involving only server-classified costume extras, including adding or removing a costume, preserves the accepted time. Inside the same lock, booking creation copies extras from the latest persisted bookingRequest, falling back to the accepted proposal extras when there is no request. It retains the accepted proposal's milestones, price, photo limit, headcount and makeupRequired. Costumes have no surcharge and cause no costume resource/conflict check. A material change such as adding Trang điểm revokes the agreement and requires another proposal and acceptance. The classification and customer-request persistence belong to the shared request flow, not to fields accepted by this endpoint.
-
-The seed contains no invalidated proposal. The existing pending-proposal example below remains executable on a fresh seed; the invalidated refusal is exercised through the shared request operation in the PO36 endpoint integration tests.
-
-Additional errors: `404 NOT_FOUND` for an unknown code and `409 INVALID_STATUS` for an already cancelled or completed booking.
+Admin sends the booking code and no body. Only `Chờ cọc 30%` and `Đã đặt lịch` can be cancelled. Apply the payment lock above before cancelling. Release the staff and room, remove pending reminders and retain the assigned jobs in staff lists with the text “Booking đã hủy”. Those jobs are read-only and no longer count as busy time. Keep payment history and the conversation link. The conversation stays `Đã chốt lịch` and refunds are handled outside GradStudio. Return `200 { "booking": ... }` with status `Đã hủy`. Additional errors: `404 NOT_FOUND` for an unknown code and `409 INVALID_STATUS` for an already cancelled or completed booking.
 
 ```http
 POST /api/admin/bookings/GS-1023/cancel HTTP/1.1
@@ -429,17 +409,7 @@ Content-Type: application/json
 
 The Admin detail screen can copy `editingHandoff.url` into its final-link draft, without saving. Admin still explicitly submits this endpoint; an editor report cannot publish a URL. A supplied handoff is not required for legacy/manual delivery, and the eligibility checks below remain unchanged. Reopening the edit job clears its old internal candidate; a final link locks further staff mutations.
 
-Admin sends exactly `finalFileUrl`, an absolute HTTPS URL with a host (1–2048 characters). Store the supplied delivery link after the edit job reaches `Hoàn thành` and the deposit and balance are paid. Admin may replace it until receipt. Return `200 { "booking": ... }` with the saved link. The booking stays `Đã đặt lịch` until the customer's **Nhận ảnh** action completes both booking and conversation. ### Changed requests before creation (PO 36)
-
-Creation holds the shared conversation lock and transaction through the proposal read, assignment and opening-hour/conflict checks, booking insert and assignment writes. An invalidated current proposal returns 409 INVALID_STATUS with exactly `Khách đã gửi yêu cầu đổi giờ` (no trailing period), before the NOT_AGREED fallback. Pending, declined or missing agreement returns 409 NOT_AGREED with exactly `Khách chưa đồng ý giờ đề xuất.`. Admin must send a fresh proposal and the customer must accept it before creation succeeds.
-
-If invalidation commits first, creation refuses the revoked proposal and writes no booking. If creation commits first, the request-side operation sees the linked booking and preserves its proposal, schedule and history.
-
-A change involving only server-classified costume extras, including adding or removing a costume, preserves the accepted time. Inside the same lock, booking creation copies extras from the latest persisted bookingRequest, falling back to the accepted proposal extras when there is no request. It retains the accepted proposal's milestones, price, photo limit, headcount and makeupRequired. Costumes have no surcharge and cause no costume resource/conflict check. A material change such as adding Trang điểm revokes the agreement and requires another proposal and acceptance. The classification and customer-request persistence belong to the shared request flow, not to fields accepted by this endpoint.
-
-The seed contains no invalidated proposal. The existing pending-proposal example below remains executable on a fresh seed; the invalidated refusal is exercised through the shared request operation in the PO36 endpoint integration tests.
-
-Additional errors: `404 NOT_FOUND` for an unknown code and `409 INVALID_STATUS` unless booked, paid in full and the assigned edit job is `Hoàn thành` (PO 29). An invalid URL returns the common 400 with a field message for `finalFileUrl`.
+Admin sends exactly `finalFileUrl`, an absolute HTTPS URL with a host (1–2048 characters). Store the supplied delivery link after the edit job reaches `Hoàn thành` and the deposit and balance are paid. Admin may replace it until receipt. Return `200 { "booking": ... }` with the saved link. The booking stays `Đã đặt lịch` until the customer's **Nhận ảnh** action completes both booking and conversation. Additional errors: `404 NOT_FOUND` for an unknown code and `409 INVALID_STATUS` unless booked, paid in full and the assigned edit job is `Hoàn thành` (PO 29). An invalid URL returns the common 400 with a field message for `finalFileUrl`.
 
 ```http
 PUT /api/admin/bookings/GS-1022/final-link HTTP/1.1
@@ -459,6 +429,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-09: Remove the PO36 block accidentally repeated under schedule, cancel and final-link. Name the server-owned costume list (Thuê áo cử nhân, Thuê áo dài) as the classification source, state that non-costume extras equal the accepted proposal snapshot, and document that agreement checks precede assignee eligibility.
 
 - 2026-12-09: Apply PO36 to booking creation using the shared locked proposal guard, expose the invalidation reason before NOT_AGREED, and take the latest permitted costume extras without changing the agreed schedule or price.
 
