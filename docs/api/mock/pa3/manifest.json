@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "4d96fb5c2b0c157598bce3f5970b10a1fd413a93",
+  "description": "Complete PA3 view previously checked as 162/162, with the approved mock payment overlay. Original course checker and every example retained.",
+  "files": {
+    "README.md": "4cf75bb8adc73b582183166935662be47ddd7015d038d8a088df111b17931097",
+    "admin.md": "9a90d4ebbb143fa485eaa512cd3f68ca74ed2b1cea0dc98bb4f710241fe4f51c",
+    "auth.md": "c153ddad1b9c5fce8cdf21cbed04c61687c2da07ea55e00729a70dcedfbc71c6",
+    "availability.md": "6a85aea0f131ee6353a701626fea23abdb299cdd7141614f8f9609c925f69733",
+    "bookings-admin.md": "c5bc92eb595294bb895c85e543edb9154168ff8329c5adcc48ab54da2cc8dbf1",
+    "bookings-customer.md": "a86a725ba117a05b1eaa861179e1855c9e9756f9c05587b002afaff8c0656783",
+    "catalogue.md": "1bc9a771c5ec2cf0808ed8ef2371cc4e7a01e7dddfbdc56dda8f6e9b207dd3fb",
+    "conversations-admin.md": "087c93fd11403a6d7289311b3b04e9f49a2affe5a072c48fde92aceec78a60c2",
+    "conversations-customer.md": "bf743e995a0466c91cfc9abd936a4a07795aed9d06985495ad4828f4142b3a9f",
+    "gallery.md": "9b1f16b7e3b458b4e9c49241fd373ad40d66b18ef0bc2c13ff5bfd71c64c8930",
+    "notifications-admin.md": "b3ddb56e7349cbe2790b86a9dfd07bf485ab60a226c820e6c579a5e210cf8510",
+    "payments.md": "a6a1e8a7b30a1cf873e10becf599f47c645d1d5e804d1391d516d15f00e5a0f4",
+    "reminders.md": "eb09eb8be5ffbfb953608776186efb5d0ad416310d9fcc388636d9f913e1b304",
+    "staff-jobs.md": "2d2587eded39cd5bfcd240c50463e4df2dd51ef29c417519c588841774d02e8a"
+  }
+}

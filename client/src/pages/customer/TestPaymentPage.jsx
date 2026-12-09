@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
-import { paymentContext, submitPaymentResult } from '../../api/payments.js';
+import { paymentContext, submitPaymentResult, sandboxUrl } from '../../api/payments.js';
+import GatewayReturnPage from './GatewayReturnPage.jsx';
 import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useViewToken } from '../../components/customer/useViewToken.js';
@@ -101,13 +102,23 @@ export default function TestPaymentPage() {
   // One refresh at the stored deadline, never a fabricated local payment outcome.
   useEffect(() => {
     if (!p || p.status !== 'Chờ thanh toán' || sending) return;
-    const delay = Math.max(0, Date.parse(p.expiresAt) - Date.now() + 20);
+    const delay = Date.parse(p.expiresAt) - Date.now() + 20;
+    // APP_NOW may hold the business clock in October. The server expires payments;
+    // a past wall-clock deadline must not start an immediate reload loop.
+    if (delay <= 0) return;
     const timer = setTimeout(state.reload, delay);
     return () => clearTimeout(timer);
   }, [p, sending, state.reload]);
 
   async function settle(outcome) {
-    if (lock.current || !p || p.status !== 'Chờ thanh toán' || otherPaid) return;
+    if (
+      lock.current ||
+      !p ||
+      p.status !== 'Chờ thanh toán' ||
+      otherPaid ||
+      state.data?.provider !== 'mock'
+    )
+      return;
     const claim = view.capture();
     const controller = new AbortController();
     lock.current = controller;
@@ -129,16 +140,20 @@ export default function TestPaymentPage() {
     }
   }
 
+  const provider = state.data?.provider;
+  const sandboxName = provider === 'zalopay' ? 'ZaloPay sandbox' : 'VNPay sandbox';
   return (
     <F7Frame
       back
-      title="Thanh toán thử"
+      title={provider === 'mock' ? 'Thanh toán thử' : 'Tiếp tục thanh toán'}
       description="Số tiền và trạng thái khoản thanh toán được lấy từ studio."
     >
-      <p className="f7-alert" role="note">
-        Đây là trang thanh toán thử. Không cần nhập thẻ và không có tiền thật được chuyển. Bạn chọn
-        kết quả để gửi tới hệ thống.
-      </p>
+      {state.data?.provider === 'mock' && (
+        <p className="f7-alert" role="note">
+          Đây là trang thanh toán thử. Không cần nhập thẻ và không có tiền thật được chuyển. Bạn
+          chọn kết quả để gửi tới hệ thống.
+        </p>
+      )}
       {!state.valid ? (
         <Missing noun="khoản thanh toán" />
       ) : (
@@ -153,7 +168,11 @@ export default function TestPaymentPage() {
             <div className="f7-grid">
               <PaymentInfo payment={p} booking={b} />
               <section className="f7-card" aria-labelledby="test-outcome-title">
-                <h2 id="test-outcome-title">Chọn kết quả thanh toán thử</h2>
+                <h2 id="test-outcome-title">
+                  {state.data?.provider === 'mock'
+                    ? 'Chọn kết quả thanh toán thử'
+                    : 'Cổng thanh toán'}
+                </h2>
                 <ActionError id="payment-outcome-error" error={current?.error} />
                 {p.status !== 'Chờ thanh toán' ? (
                   <>
@@ -172,7 +191,38 @@ export default function TestPaymentPage() {
                       Xem lịch sử booking
                     </Link>
                   </>
-                ) : (
+                ) : provider === 'vnpay' || provider === 'zalopay' ? (
+                  sandboxUrl(state.data.redirectUrl, provider) ? (
+                    <>
+                      <p>
+                        Tiếp tục khoản này tại {sandboxName}. Trạng thái chỉ đổi sau khi studio xác
+                        minh kết quả.
+                      </p>
+                      <div className="f7-actions">
+                        <button
+                          type="button"
+                          className="cu-button"
+                          onClick={() => window.location.assign(state.data.redirectUrl)}
+                        >
+                          Mở {sandboxName}
+                        </button>
+                        {provider === 'zalopay' && state.data.confirmationUrl && (
+                          <Link
+                            className="cu-button cu-button-outline"
+                            to={state.data.confirmationUrl}
+                          >
+                            Kiểm tra thanh toán
+                          </Link>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    <p>
+                      Chưa có đường dẫn thanh toán cho khoản này. Hãy mở chi tiết booking để kiểm
+                      tra trạng thái.
+                    </p>
+                  )
+                ) : state.data?.provider === 'mock' ? (
                   <>
                     <p className="f7-small">
                       Trên cổng thật, ngân hàng trả về một trong hai kết quả này. Trạng thái booking
@@ -200,6 +250,8 @@ export default function TestPaymentPage() {
                     </div>
                     {sending && <p role="status">Đang xử lý thanh toán…</p>}
                   </>
+                ) : (
+                  <p>Chưa xác định được cổng thanh toán. Hãy thử tải lại.</p>
                 )}
               </section>
             </div>
@@ -211,6 +263,11 @@ export default function TestPaymentPage() {
 }
 
 export function PaymentResultPage() {
+  const { id = '' } = useParams();
+  return id ? <StoredPaymentResultPage /> : <GatewayReturnPage />;
+}
+
+function StoredPaymentResultPage() {
   const { id = '' } = useParams();
   const state = usePaymentData(id);
   const location = useLocation();

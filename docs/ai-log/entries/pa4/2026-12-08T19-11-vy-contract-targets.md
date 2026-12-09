@@ -1,0 +1,8 @@
+### 2026-12-08 19:11 — Vy — Separate milestone contract gates
+
+- **Who / Tool:** Nguyễn Nhật Vy / OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+- **Request:** [Brief](../../../brief/entries/pa4/2026-12-08T18-58-vy-contract-targets.md), `841fd5b`. Vy explicitly authorizes milestone scopes, superseding the earlier decision to leave booking 8/9 open; PA3's error example remains required.
+- **Changed:** `2993d30` preserves the complete PA3 view and commits contract scopes first; `a7208a8` adds runner tests before implementation; `b131dce` adds `checks/contract-view.mjs`, `contract-host.mjs`, `run-server-contract.mjs`, revises `run-mock-contract.mjs`, separates CI jobs and documents commands in BACKEND/HARNESS. `c0ac8c7` corrects new-example syntax. [Evidence](../../../../checks/contract-targets-20261208.md).
+- **Rejected:** No dependency or teammate implementation changes. Existing tests, mock, seed and course checker are unchanged.
+- **Checks:** Node 22: runner 4/4; PA3 162/162 and 45/45 endpoint coverage; PA4 booking 9/9, full PA4 58/155 with exit 1; root 224/224; server 215/219, four unchanged S4 failures awaiting Hằng. Availability text and absent APIs remain unmet. Negative runner checks exit 1. `npm run check` passes before commits and gates this entry's commit. No browser or human QR check claimed.
+- **Went wrong:** Initial new tests could not import the not-yet-created module. Windows Node 24 later crashed; completed checks used Docker Node 22. ESLint caught missing explicit URL imports. The course checker caught a corrupted ellipsis in the new example; syntax was corrected without changing its expected fields/status. No PR or merge performed.

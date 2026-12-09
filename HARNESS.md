@@ -34,6 +34,8 @@ The harness is everything that checks our work besides our own eyes: the rules f
 | Client build | `npm run build` in `client/` | CI | <date added> | the build breaks |
 | AI-LOG and brief build check | `npm run logs:check` | locally, before each hand-in (not in CI) | 2026-12-04 | `AI-LOG.md` or `brief.md` is behind the entry files, or an entry file has a wrong name or heading, a repeated heading or a conflict marker |
 
+Contract targets: CI runs `node checks/run-mock-contract.mjs --base http://localhost:3001` on a freshly started PA#3 mock. It copies every current shared resource byte-for-byte and substitutes only the explicit PA#3 payment contract and endpoint table; the unchanged course checker still checks every example. PA#4 Express contracts stay in the flat `docs/api/` files and run per file on a fresh seed. Passing the mock gate does not claim that Express implements every resource. The retained customer booking `mode=error` example remains a separately reported Express failure.
+
 Final run on the `final` tag: `checks/gates-final.txt`. CI history: `checks/ci-runs.png`.
 
 ## 3. What the harness caught
@@ -44,7 +46,18 @@ Add a row **the day it happens**: every red CI run, every time an assistant brok
 | --- | --- | --- | --- | --- |
 | 2026-11-21 | Prettier, local `npm run check` before the gates commit | 15 archived PA#2 files in `docs/pa2/` (HTML, CSS, `app.js`, check JSON) failed `prettier --check` after the move | Not reformatted (the PA#2 W3C receipts are tied to file hashes): `docs/pa1/`, `docs/pa2/`, `docs/requires/` added to `.prettierignore` and the ESLint ignores in efbda0f | local run, no CI yet |
 
+F7 observations from 5–6 December 2026 (work on `vy/f7-real-payments`; no PR yet):
+
+- Server test S2 caught literal public-URL fallbacks in config; they were made explicit named defaults, without changing the test. A later full run passed 166/166.
+- A browser check caught an APP_NOW/wall-clock payment-page reload loop: 64 reads in about 2.5 s; after correcting the deadline timer, one read. Two live NCB sandbox payments and a real return replay were checked separately from offline signature tests.
+- Contract gates remain red: the customer booking mock-mode example was retained by Vy's explicit decision, and removing PA#3 outcome examples in the payment contract leaves 22 failures in the full cross-file mock sequence. No teammate contract was changed. A PR is withheld. [Evidence and exact limitations](checks/f7-real-payments/README.md).
+
+Update (6 December 2026): Vy approved the explicit PA#3 payment overlay and CI runner in the repair conversation before the shared files were changed. The mock sequence now passes 158/158 examples with the original checker; the other 12 resource files are copied byte-for-byte and only the payment-result row of the endpoint table is substituted. An unreachable API still makes the runner exit 1. Express checks remain separate: payments 5/5, reminders 3/3, customer bookings 8/9 with the retained `mode=error` failure. The two existing signed sandbox receipts were re-verified, not paid again. This repairs the F7-caused 22 mock failures without changing a teammate contract, a test, the seed or the checker. [Repair evidence](checks/payment-contract-transition/README.md).
+
+
 ## 4. Human gates
+
+Update (8 December 2026): Vy explicitly authorized separating milestone contract checks. `docs/api/mock/pa3/` preserves all 14 files of the previously working PA#3 view, with checksums and source commit recorded in its manifest. The PA#3 runner still sends every preserved example to one freshly started mock. PA#4 runs the flat contracts through `checks/run-server-contract.mjs`, resetting/seeding a guarded test database and restarting Express for each file. It aggregates endpoint coverage across the per-file checker reports; missing routes remain failures. Only explicitly scoped examples differ by milestone; the course checker, mock implementation and seed are unchanged. CI has independent `gates` and `backend` jobs, and runs PA#4 contracts even when server tests fail. The booking mock-error example remains in PA#3; PA#4 checks a normal 200 read. Current commands and limitations: [BACKEND.md](BACKEND.md#contract-targets-8-december-2026). Earlier dated gate results above remain historical evidence.
 
 | Gate | Rule | Evidence |
 | --- | --- | --- |

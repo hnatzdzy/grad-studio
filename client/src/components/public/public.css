@@ -283,7 +283,13 @@
   background: var(--sand);
 }
 
-.is-clear .pub-menu-button:hover {
+.pub-reminders-link[aria-current='page'] {
+  background: var(--sand);
+  color: var(--brand-dark);
+}
+
+.is-clear .pub-menu-button:hover,
+.is-clear .pub-reminders-link:hover {
   background: rgb(250 246 240 / 0.15);
 }
 
