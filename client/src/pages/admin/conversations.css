@@ -250,7 +250,7 @@
   background: var(--ink);
   color: var(--surface);
 }
-.a1-badge[data-state='declined'] {
+.a1-badge:is([data-state='declined'], [data-state='invalidated']) {
   background: var(--danger-bg);
   color: var(--danger);
 }
@@ -900,6 +900,13 @@
    narrower than a word, so A1 spends less on spacing and stacks what sat side by side. */
 .a1 {
   container: a1 / inline-size;
+}
+/* Enlarged text needs the same reading space as a narrower screen. */
+@container a1 (max-width: 47.99rem) {
+  .a1-desk,
+  .a1-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @container a1 (max-width: 16rem) {
   .a1-desk {
