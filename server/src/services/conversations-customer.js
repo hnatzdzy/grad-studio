@@ -1,10 +1,12 @@
 // docs/api/conversations-customer.md: the customer's threads, sending a message with the routing of
 // *Which thread a message goes to*, and answering the current proposal. The answer itself is Vy's
-// shared answerProposal; it is called here, never rewritten.
+// shared answerProposal, and the PO 36 invalidation of a proposal by a changed booking request is
+// Vy's shared invalidateProposalForRequest; both are called here, never rewritten.
 import { inTransaction } from '../db.js';
 import { forbidden, notFound } from '../errors.js';
 import * as repository from '../repositories/conversations-customer.js';
-import { answerProposal } from './conversation-core.js';
+import { answerProposal, invalidateProposalForRequest } from './conversation-core.js';
+import { COSTUME_EXTRAS } from './costume-extras.js';
 import { vnIso } from '../time.js';
 
 const FINISHED = 'Hoàn thành';
@@ -132,17 +134,40 @@ function route(threads, kind, sentFrom) {
 }
 
 /**
+ * The receiving thread of a message, chosen on the locked rows. For a `bookingRequest` into an
+ * existing thread, Vy's `invalidateProposalForRequest` then runs with the same client `q`, before
+ * the append (PO 36): it compares the new request with the thread's latest stored request and,
+ * when the change is material, invalidates the pending or accepted proposal. Only the costume
+ * extras of the shared COSTUME_EXTRAS keep it. The helper does not route: a `bookingCode` in its
+ * result means the thread got a booking, so the routing rule runs again on rows read anew and the
+ * booked thread is left as it is. Under the routing lock that cannot happen (a booking write locks
+ * the same thread row), so a second booked answer is an error that rolls the request back.
+ * @returns {Promise<string | null>} the thread's id, or null for a new thread
+ */
+async function receivingThread(ctx, q, message) {
+  const customerId = ctx.user.id;
+  for (let attempt = 0; ; attempt += 1) {
+    const threads = await repository.listThreads(q, customerId);
+    const target = route(threads, message.kind, message.conversationId);
+    if (target === null || message.kind !== 'bookingRequest') return target;
+    const result = await invalidateProposalForRequest(
+      { db: q, now: ctx.now, user: ctx.user },
+      target,
+      message.request,
+      { costumeExtras: COSTUME_EXTRAS },
+    );
+    if (result.bookingCode === null) return target;
+    if (attempt > 0) throw new Error(`Thread ${target} got booking ${result.bookingCode}`);
+  }
+}
+
+/**
  * POST /api/conversations/messages. Runs in one transaction: the thread of the body is looked up
  * (404, then 403), the customer's routing lock and thread rows are taken, the receiving thread is
- * chosen on the locked rows, the message is appended (and a new thread opened when needed), and
- * the detail is read with the same client. A refusal rolls everything back.
- *
- * PO 36 is not wired yet: a `bookingRequest` that reaches a thread whose current proposal is
- * `accepted` (or `pending`) leaves the status and the proposal as they are. The contract and Vy's
- * `invalidateProposalForRequest` exist; the call waits for the one server-owned source of the
- * costume extras (path, export and owner to be agreed with Vy), so that this service and Yến's
- * booking creation read the same list. It belongs here, after routing and before the append, with
- * this transaction's client.
+ * chosen on the locked rows, a booking request may invalidate its proposal (PO 36, see
+ * receivingThread), the message is appended (and a new thread opened when needed), and the detail
+ * is read with the same client. A refusal or a failure rolls everything back, the invalidation
+ * included.
  *
  * @param {Ctx} ctx
  * @param {{ kind: 'text' | 'bookingRequest', text: string, conversationId?: string,
@@ -156,10 +181,9 @@ export async function sendMessage(ctx, message) {
       await ownThread(q, message.conversationId, customerId);
     }
     await repository.lockCustomerThreads(q, customerId);
-    const threads = await repository.listThreads(q, customerId);
 
     const now = ctx.now();
-    let target = route(threads, message.kind, message.conversationId);
+    let target = await receivingThread(ctx, q, message);
     if (target === null) target = await repository.createConversation(q, customerId, now);
     await repository.insertMessage(q, {
       conversationId: target,
