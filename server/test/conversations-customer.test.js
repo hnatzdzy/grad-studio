@@ -12,9 +12,10 @@ import {
 
 // docs/api/conversations-customer.md, the parts that are decided: reading her threads, sending a
 // text or a booking request (with the routing of *Which thread a message goes to*), and answering
-// the current proposal. PO 36 (a booking request after an agreed time, or while a proposal is
-// pending) is not decided yet in the contract and is not tested here; only the decided rule that a
-// `text` never accepts nor ends an agreement is.
+// the current proposal. PO 36 (a booking request while a proposal is pending or agreed) is decided
+// in the contract's *A booking request while a proposal is pending or agreed (PO 36)* and tested in
+// R2-PO36-customer-endpoints.test.js; here only the rule that a `text` never accepts nor ends an
+// agreement is.
 
 // A fixed "now" for the server, so a new message has a known sentAt (later than every seed message).
 const NOW = new Date('2026-10-23T14:00:00+07:00');
@@ -511,8 +512,8 @@ describe('customer conversations', () => {
           assert.equal(last(c.messages).text, body.text, name);
           assert.equal(c.bookingCode, before.bookingCode, name);
           // A text never moves the receiving thread's status or proposal. What a booking request
-          // does to a pending or accepted proposal is PO 36, still open in the contract, so it is
-          // not asserted here.
+          // does to a pending or accepted proposal is PO 36, asserted in
+          // R2-PO36-customer-endpoints.test.js, not here.
           if (body.kind === 'text') {
             assert.equal(c.status, before.status, name);
             assert.deepEqual(c.currentProposal, before.currentProposal, name);

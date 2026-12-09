@@ -34,7 +34,15 @@ function snapshotOf(p) {
   return snapshot;
 }
 
-const currentProposalOf = (p) => (p ? { ...snapshotOf(p), status: p.status } : null);
+// `currentProposal`: the snapshot and its status. `invalidationReason` only for an invalidated
+// proposal (PO 36), read from the stored row; absent, not null, for every other status. A
+// `proposal` message never carries it (messageOf uses snapshotOf only).
+function currentProposalOf(p) {
+  if (!p) return null;
+  const current = { ...snapshotOf(p), status: p.status };
+  if (p.status === 'invalidated') current.invalidationReason = p.invalidation_reason;
+  return current;
+}
 
 function summaryOf(row, proposals) {
   return {
@@ -129,10 +137,12 @@ function route(threads, kind, sentFrom) {
  * chosen on the locked rows, the message is appended (and a new thread opened when needed), and
  * the detail is read with the same client. A refusal rolls everything back.
  *
- * PO 36 is not implemented: a `bookingRequest` that reaches a thread whose current proposal is
- * `accepted` (or `pending`) leaves the status and the proposal as they are. Ending the agreement
- * needs the contract's open points and a shared function of Vy (an `invalidated` state, one lock
- * with booking creation); this is where it is to be called once they exist.
+ * PO 36 is not wired yet: a `bookingRequest` that reaches a thread whose current proposal is
+ * `accepted` (or `pending`) leaves the status and the proposal as they are. The contract and Vy's
+ * `invalidateProposalForRequest` exist; the call waits for the one server-owned source of the
+ * costume extras (path, export and owner to be agreed with Vy), so that this service and Yến's
+ * booking creation read the same list. It belongs here, after routing and before the append, with
+ * this transaction's client.
  *
  * @param {Ctx} ctx
  * @param {{ kind: 'text' | 'bookingRequest', text: string, conversationId?: string,
