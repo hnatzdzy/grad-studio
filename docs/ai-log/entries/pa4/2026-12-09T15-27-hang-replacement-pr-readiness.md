@@ -1,0 +1,50 @@
+### 2026-12-09 15:27 — Hằng — Check readiness of the PR 80 replacement
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T15-14-hang-replacement-pr-readiness.md`, committed in `c7c8608`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `c7c8608`.
+- **Changed (not staged or committed):**
+  - `checks/replacement-pr80-readiness-20261209.md` (new): ancestry, gates, the full PA4 run, a table of every failure with its owner, blockers and next steps.
+  - `checks/replacement-pr80-description-20261209.md` (new): the draft PR description to review. Title: `Integrate the customer and staff APIs with shared helper and contract runner fixes`.
+  - This entry.
+- **Not changed:**
+  - source and tests of Vy, Yến and Hằng;
+  - the workflow, the course checker, contracts, seed, helpers;
+  - root `AI-LOG.md` and `brief.md`;
+  - `client/dist/`.
+  - No fetch, merge, push or PR. GitHub was only read with `gh`.
+- **Checks run by the assistant in this turn (sequential, Windows, DB `127.0.0.1:55437/gradstudio_test`, reports outside the repo):**
+  - **Ancestry:** `0fa6d01` (head of PR #80), `origin/main` `6dcd8c4` (GitHub `main` gives the same hash) and `879c92f` are all ancestors of HEAD. `docs/api/mock/pa3/` has no diff between `0fa6d01` and HEAD.
+  - **Full PA4:** `node checks/run-server-contract.mjs --output <temp>`.
+    - Environment, as in the CI backend job: random `JWT_SECRET` and `VNP_HASH_SECRET`; `VNP_TMN_CODE=CONTRACTCHECK`; `APP_NOW=2026-10-23T14:00`; only `DATABASE_URL` taken from `server/.env`; no `UPLOAD_DIR`.
+    - Result: exit 1, **8/14 files, 136/172 examples, 36 FAIL.**
+    - 30 failures depend on Admin endpoints that are not integrated: 27 for Yến (PR #77 and #78), 3 for Vy (`vy/admin-notifications`).
+    - 6 failures are a 500 because `UPLOAD_DIR` is not set.
+    - 1 is the binary checker.
+    - No server defect was found.
+  - **Diagnostic, not CI:** `--only gallery.md` and `--only staff-jobs.md`, with `UPLOAD_DIR` set to a temp folder.
+    - staff-jobs goes to 46/52; the remaining 6 are all Admin dependencies.
+    - In gallery, line 442 now answers 200 with the JPEG, but the checker still reports it because the example has no body.
+  - **Root `npm test`:** 224/224.
+  - **PA3:** `run-mock-contract.mjs` on a fresh mock on port 3191 gives **162/162**, and the manifest checksums are verified. The mock was stopped afterwards.
+  - **Client:** `vite build --outDir <temp>` passed, with a warning about a chunk over 500 kB. `client/dist/` was not written.
+  - **Merge conflicts (read-only `git merge-tree`, nothing written):**
+    - `yen/bookings-admin` and `yen/f4-conversations-admin` each conflict with HEAD, and with each other, in `server/src/routes/index.js`;
+    - `vy/admin-notifications` conflicts with HEAD in `checks/run-mock-contract.mjs`.
+  - `npm run check` and `git diff --check` were run after these files were written.
+- **Not run again, with the earlier evidence cited:**
+  - server 397/397, the payments contract 8/8, and runner tests 6/7 on Windows (SIGTERM gives a null signal). The assistant ran these in the previous turn, on the same code.
+- **Read from GitHub (not run by us):**
+  - PR #80 at `0fa6d01`: gates passed, backend failed.
+  - Run `48214913949` at `879c92f`: gates passed, including the runner tests on Ubuntu. Backend failed, with server tests 223/227 (4 S4 conversation ownership) and PA4 6/14 files.
+  - PR #77, run `48096302359`: gates failed (PA3 124/162).
+- **Codex checks cited in the brief, not repeated:** the review of the merge index and its ancestry, and the runner run on Windows at 6/7.
+- **Still open:**
+  - `UPLOAD_DIR` in the CI backend job (Vy);
+  - integrating PR #77 and #78 (Yến) and `vy/admin-notifications` (Vy);
+  - this tree on Ubuntu;
+  - the gallery and payments expiry difference;
+  - F9 UI, PO36, `BACKEND.md`, browser acceptance.
+
+- **Update (2026-12-09 15:32, Asia/Saigon; Codex review):** Corrected the report and draft description to distinguish 36 distinct failing examples (30 Admin dependencies + 6 upload-environment failures) from the binary-checker issue exposed later for the same gallery example. The initial bullets above overlap; they do not total 37 distinct failures. Corrected the draft's lifecycle rule: retain PR #80 and its source branch until the replacement is merged and inclusion verified, rather than only until approval. Clarified that integrating dependencies does not establish passing results and that binary verification still blocks a green backend job. Codex checked the repository status, merge history, upload configuration, binary example and checker implementation; Codex did not rerun Claude's DB suites or contract runs in this review.
