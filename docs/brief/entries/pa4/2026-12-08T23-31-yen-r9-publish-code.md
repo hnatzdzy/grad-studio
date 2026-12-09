@@ -1,0 +1,7 @@
+### 2026-12-08 23:31 — Yến — Publish R9 code to PR 79
+
+Tool: OpenAI Codex (gpt-6.1-sol).
+
+Mình đồng ý đưa code luồng C lên PR #79. Đầu nhánh local đang là `9e879af` (Claude Code review vòng 5: 0 phát hiện), trên GitHub PR #79 vẫn ở `42e2f15` chỉ có test. Làm đúng prompt P cho luồng C: fetch, merge `origin/main` mới nhất (`e6deca3` hoặc mới hơn) bằng merge commit, thêm brief và AI-LOG của lượt này, chạy lại **toàn bộ** điều kiện mở PR trên commit cuối sau merge và gửi mình bảng. Chỉ khi mọi mục đạt mới push thường (không force).
+
+Vy đã review #79 ở `42e2f15` (bình luận 8/12 23:21): thấy mới có test, 0/8, và yêu cầu nêu rõ tên và phiên bản gói mail, gói ở commit riêng trước phần code. Sau khi push: sửa mô tả PR cho đúng hiện trạng (đã có code, số test và CI thật, không còn ghi "chưa có triển khai"); mục đầu mô tả là xin Vy hoặc Hằng duyệt gói `nodemailer` (phiên bản trong `server/package.json`, commit `196811e` chỉ đổi `package.json` và `package-lock.json`, không có install script, đã chạy `npm ci --ignore-scripts`, lý do chọn); rồi trả lời bình luận của Vy bằng tiếng Việt, nêu SHA đầu nhánh mới, tên và phiên bản gói, và các ca Vy nêu (đã gửi, bị thay, hủy, gửi lỗi) nằm ở test nào. Gửi mình link PR, SHA, và chỉ nói CI xanh khi đã thấy thật.

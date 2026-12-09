@@ -1,6 +1,6 @@
 # Admin notifications — the notification bell of the Admin screens
 
-Owner: Yến. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts). Issue #30.
+Owner: Vy. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts). Issue #30.
 
 The bell in the Admin header lists what the Admin has to do or should know: a customer waiting for a first reply, a customer's answer to a proposed time, a payment that went through or failed, previews a staff member has posted.
 
@@ -25,6 +25,7 @@ Each notification:
 | --- | --- | --- |
 | `id` | string | Stable id derived from the record it comes from: `ntf-` followed by the conversation ID, message ID or payment ID, or `ntf-previews-<booking code>`. The same record gives the same id on every request |
 | `kind` | string | One of the kinds in the table below |
+| `readAt` | string or null | PA#4 only. Current Admin's first read time in studio time, or null if unread. |
 | `message` | string | One Vietnamese sentence, safe to show as is. It never joins pieces with `·`, `•`, `\|` or `/` |
 | `at` | string | ISO 8601 with `+07:00`: when the event happened, as the table below says for each kind |
 | `bookingCode` | string or `null` | The booking the notification is about, for example `GS-1024`, so the screen can open A3. `null` when there is none |
@@ -65,15 +66,7 @@ Errors, checked in this order:
 | 403 | `FORBIDDEN` | The role is not `admin` | `Bạn không có quyền thực hiện thao tác này.` |
 | 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
 
-Data the examples need. This file is sent after `README.md`, `admin.md`, `auth.md`, `availability.md`, `bookings-admin.md`, `catalogue.md`, `conversations-admin.md`, `conversations-customer.md` and `gallery.md`, and before `payments.md`, so on the fresh mock at that point:
-
-- GS-1024 is in `Chờ cọc 30%` with no payment yet. Its only notification is Linh's acceptance in `conv-linh-1024` (19/10/2026 09:02, seed).
-- The newest event is Linh's decline of `prop-linh-pending` in `conv-linh-pending`, sent by `conversations-customer.md` while the examples run, so its `id` and `at` are `…`. The replacement offer after it is the Admin's own message and gives no notification.
-- `conv-first-reply` got its first reply in `conversations-admin.md`, so no conversation is in `Chưa trả lời` any more.
-- From the seed: GS-1023 (now `Đã hủy` after `bookings-admin.md`) has the paid deposit `pay-9003`; GS-1022 has `pay-9001`, `pay-9002` and three previews by Tuấn; GS-1020 has `pay-9005` and twelve previews. GS-1021's `pay-9004` is still `Chờ thanh toán`; 15 minutes after the mock starts it runs out of time and a `paymentFailed` with that time appears at the top of the list.
-- The seeded answers of 19/10/2026 09:02 share one `at` and are ordered by `id`: `ntf-msg-linh-1024-3` first.
-
-Examples. Thảo opens the bell. Linh's decline comes first; the GS-1024 acceptance is the sixth item:
+On a fresh PostgreSQL seed with APP_NOW at 14:00 on 23 October 2026, the newest event is the retained deposit on GS-1023. The PA#3 mock sequence has a separate [worked example](mock/notifications-admin.md).
 
 ```http
 GET /api/admin/notifications HTTP/1.1
@@ -85,12 +78,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "notifications": [
-  { "id": "…", "kind": "proposalDeclined", "message": "Nguyễn Thùy Linh đã từ chối giờ đề xuất ngày 24/10/2026.", "at": "…", "bookingCode": null, "conversationId": "conv-linh-pending" },
-  { "id": "ntf-pay-9003", "kind": "depositPaid", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1023.", "at": "2026-10-23T08:01:00+07:00", "bookingCode": "GS-1023", "conversationId": null },
-  { "id": "ntf-pay-9002", "kind": "remainingPaid", "message": "An đã thanh toán phần còn lại 1.260.000đ cho booking GS-1022.", "at": "2026-10-22T18:01:00+07:00", "bookingCode": "GS-1022", "conversationId": null },
-  { "id": "ntf-previews-GS-1022", "kind": "previewsUploaded", "message": "Tuấn đã đăng 3 ảnh xem trước cho booking GS-1022.", "at": "2026-10-22T16:32:00+07:00", "bookingCode": "GS-1022", "conversationId": null },
-  { "id": "ntf-pay-9001", "kind": "depositPaid", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1022.", "at": "2026-10-22T08:01:00+07:00", "bookingCode": "GS-1022", "conversationId": null },
-  { "id": "ntf-msg-linh-1024-3", "kind": "proposalAccepted", "message": "Nguyễn Thùy Linh đã đồng ý giờ đề xuất ngày 24/10/2026.", "at": "2026-10-19T09:02:00+07:00", "bookingCode": "GS-1024", "conversationId": "conv-linh-1024" }, … ] }
+  { "id": "ntf-pay-9003", "readAt": null, "kind": "depositPaidSlotTaken", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1023 nhưng lịch đã có người đặt, cần đổi sang giờ trống.", "at": "2026-10-23T08:01:00+07:00", "bookingCode": "GS-1023", "conversationId": null }, … ] }
 ```
 
 A customer has no Admin notifications:
@@ -119,6 +107,27 @@ Content-Type: application/json
 
 { "error": { "code": "UNAUTHENTICATED", "message": "Bạn cần đăng nhập." } }
 ```
+
+## PUT /api/admin/notifications/{id}/read
+
+PA#4 only. Admin authentication required. No request body or query parameters.
+A fresh notification has `readAt: null` on GET. Opening or refreshing the feed never writes a receipt.
+Following a notification records the current Admin's first read of that stable notification ID.
+Repeated writes return the original time. Other Admins have their own receipts.
+
+```http
+PUT /api/admin/notifications/ntf-pay-9003/read HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "readAt": "2026-10-23T14:00:00+07:00" }
+```
+
+Errors use the shared shape: 400 VALIDATION_FAILED for an unexpected body or query, 401 UNAUTHENTICATED for missing/invalid credentials, 403 FORBIDDEN for other roles, 404 NOT_FOUND for an absent notice, 500 INTERNAL on unexpected failure.
 
 ## Changes
 
