@@ -72,6 +72,7 @@ test('The editing report appears once with its author, count and timestamp and d
     {
       id: 'ntf-editing-job-GS-1022-edit',
       kind: 'editingCompleted',
+      readAt: null,
       message: 'Tuấn đã chỉnh xong 2 ảnh cho booking GS-1022.',
       at: instant,
       bookingCode: 'GS-1022',
@@ -82,4 +83,38 @@ test('The editing report appears once with its author, count and timestamp and d
   assert.deepEqual(await lookup(), expected);
   await db.query("UPDATE editing_records SET reported_at=NULL WHERE booking_code='GS-1022'");
   assert.deepEqual(await lookup(), []);
+});
+
+test('Reading one notice is explicit, durable, idempotent and private to its Admin', async () => {
+  const id = 'ntf-pay-9003';
+  const path = '/api/admin/notifications/' + id + '/read';
+  for (const user of ['mai', 'linh', 'superadmin'])
+    assert.equal((await server.request('PUT', path, { token: tokenFor(user) })).status, 403);
+  assert.equal((await server.request('PUT', path)).status, 401);
+  const token = tokenFor('thao');
+  assert.equal(
+    (await server.request('PUT', '/api/admin/notifications/missing/read', { token })).status,
+    404,
+  );
+  for (const row of await feed()) assert.equal(row.readAt, null);
+  const mark = () => server.request('PUT', path, { token });
+  const first = await mark();
+  assert.equal(first.status, 200);
+  assert.equal(first.body.readAt, instant);
+  instant = '2026-10-23T14:01:00+07:00';
+  assert.deepEqual((await mark()).body, first.body);
+  assert.deepEqual(
+    (await feed()).filter((r) => r.readAt).map((r) => r.id),
+    [id],
+  );
+  await db.query("UPDATE users SET status='active' WHERE id='u-khoi'");
+  const login = await server.request('POST', '/api/auth/login', {
+    body: { email: 'khoi@gradstudio.test', password: 'demo1234' },
+  });
+  assert.equal(login.status, 200);
+  const other = await server.request('GET', '/api/admin/notifications', {
+    token: login.body.token,
+  });
+  assert.equal(other.status, 200);
+  assert.equal(other.body.notifications.find((r) => r.id === id).readAt, null);
 });
