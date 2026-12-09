@@ -796,14 +796,26 @@
   margin-top: var(--space-4);
 }
 
-/* Below 80rem the count and the next action stick to the bottom of the screen. */
+/* Below 80rem the count and the next action stick to the bottom of the screen. The bar runs
+   to the edges of the page: it bleeds by the inline padding of the .cu page it sits in. That
+   padding is .cu's own (space-4, then space-6 from 48rem), except inside the public frame,
+   where page-frame.css gives .pub-main > .cu the shared --page-gutter (that selector outranks
+   .cu-g at every width, so it needs no media query of its own). */
+
+.cu-g {
+  --cu-g-gutter: var(--space-4);
+}
+
+.pub-main > .cu > .cu-g {
+  --cu-g-gutter: var(--page-gutter);
+}
 
 .cu-g-bar {
   position: sticky;
   z-index: 2;
   bottom: 0;
-  margin: var(--space-4) calc(-1 * var(--space-4)) 0;
-  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) calc(-1 * var(--cu-g-gutter)) 0;
+  padding: var(--space-3) var(--cu-g-gutter);
   border-top: var(--border);
   background: var(--surface);
 }
@@ -1059,16 +1071,12 @@
 @media (min-width: 48rem) {
   .cu-g {
     --cu-g-card-w: 18.75rem;
+    --cu-g-gutter: var(--space-6);
   }
 
   .cu-g-skeleton,
   .cu-g-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .cu-g-bar {
-    margin-inline: calc(-1 * var(--space-6));
-    padding-inline: var(--space-6);
   }
 
   .cu-g-steps {
