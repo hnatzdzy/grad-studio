@@ -1,5 +1,7 @@
 // F9 payment UI browser checks (K11 /chon-anh/:code): the provider dialog, the PO 37 409, the
 // pending-attempt resume, the booking load with Thử lại, stale answers, widths and 200 % text.
+// The acceptance mode adds K12 /nhan-anh/:code, preview load/decode after scrolling, the
+// accessibility tree, keyboard use and the rendered HTML for the W3C checker.
 //
 // Node built-ins only: headless Chrome is driven over the DevTools protocol (global WebSocket),
 // the built client is served by the repo's own `vite preview`. No package, no test runner.
@@ -13,6 +15,13 @@
 //                             server already listening on localhost:3001 (vite.config.js); the
 //                             caller prepares the database (see checks/f9-payment-ui-acceptance-
 //                             20261209.md). Linh signs in through POST /api/auth/login.
+//                             acceptance: Express as above, plus K12, previews, the AX tree,
+//                             keyboard and rendered HTML (checks/f9-browser-acceptance-
+//                             20261209.md). /api is Express except the requests a check names
+//                             as injected by the harness (a held or a 500 answer).
+//   --phase unpaid|paid-link  acceptance only: the database state the setup script made
+//                             (f9-payment-ui.express-setup.mjs <dir> [paid-link])
+//   --vnu <jar> --java <exe>  acceptance only: run the Nu HTML Checker on the rendered HTML
 //   --client <dir>            the client folder (default: ../client next to this file)
 //   --out <dir>               screenshots and results.json (default: checks/f9-payment-ui/<mode>)
 //   --port <n>                vite preview port (default 5199)        [F9_PREVIEW_PORT]
@@ -24,8 +33,9 @@
 // The ports must be free; the script never stops a process it did not start, and removes only
 // the Chrome profile folder it created.
 /* global process, Buffer, URL, console, fetch, WebSocket -- Node 22 globals; eslint.config.js gives Node globals only to root, mock and server files. */
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
@@ -43,13 +53,21 @@ const { values: args } = parseArgs({
     port: { type: 'string', default: process.env.F9_PREVIEW_PORT ?? '5199' },
     'cdp-port': { type: 'string', default: process.env.F9_CDP_PORT ?? '9333' },
     chrome: { type: 'string', default: process.env.CHROME_PATH },
+    phase: { type: 'string', default: 'unpaid' },
+    vnu: { type: 'string' },
+    java: { type: 'string', default: 'java' },
   },
 });
 const MODE = args.mode;
-if (!['simulated', 'express'].includes(MODE)) throw new Error('--mode is simulated or express');
+if (!['simulated', 'express', 'acceptance'].includes(MODE))
+  throw new Error('--mode is simulated, express or acceptance');
+const PHASE = args.phase;
+if (!['unpaid', 'paid-link'].includes(PHASE)) throw new Error('--phase is unpaid or paid-link');
 if (!args.build || !isAbsolute(args.build) || !existsSync(join(args.build, 'index.html')))
   throw new Error('--build must be the absolute folder of a vite build (index.html inside)');
-const OUT = resolve(args.out ?? join(here, 'f9-payment-ui', MODE));
+const OUT = resolve(
+  args.out ?? join(here, 'f9-payment-ui', MODE === 'acceptance' ? `acceptance-${PHASE}` : MODE),
+);
 const PORT = Number(args.port);
 const CDP_PORT = Number(args['cdp-port']);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -278,6 +296,24 @@ async function onPaused(sessionId, { requestId, request }) {
   log.push(key);
   if (MODE === 'express')
     return rpc('Fetch.continueRequest', { requestId }, sessionId).catch(() => {});
+  if (MODE === 'acceptance') {
+    // Express, unless a check injects an answer: a function may hold the request, then return
+    // null to let Express answer it, or return its own answer (logged as INJECTED).
+    const custom = scenario[key];
+    const r = custom ? await (typeof custom === 'function' ? custom(request) : custom) : null;
+    if (!r) return rpc('Fetch.continueRequest', { requestId }, sessionId).catch(() => {});
+    log.push(`INJECTED ${r.status} ${key}`);
+    return rpc(
+      'Fetch.fulfillRequest',
+      {
+        requestId,
+        responseCode: r.status,
+        responseHeaders: [{ name: 'Content-Type', value: 'application/json; charset=utf-8' }],
+        body: Buffer.from(JSON.stringify(r.body ?? {})).toString('base64'),
+      },
+      sessionId,
+    ).catch(() => {});
+  }
   let r;
   try {
     const custom = scenario[key];
@@ -325,6 +361,9 @@ async function newPage(token) {
       return false;
     },
     async open(route, { width = 1280, height = 900, fontPx = 16 } = {}) {
+      // Acceptance uses two tabs; a background tab does not render, so IntersectionObserver
+      // never reports a frame near the screen. The tab in use is brought to the front.
+      if (MODE === 'acceptance') await page.send('Page.bringToFront');
       await page.send('Emulation.setDeviceMetricsOverride', {
         width,
         height,
@@ -338,14 +377,17 @@ async function newPage(token) {
       await page.send('Page.navigate', { url: `${BASE}${route}` });
       await sleep(300);
     },
-    async key(k) {
-      const code = { Escape: 27, Tab: 9 }[k];
+    async key(k, { shift = false } = {}) {
+      const code = { Escape: 27, Tab: 9, Enter: 13, ' ': 32, ArrowLeft: 37, ArrowRight: 39 }[k];
+      const text = { Enter: '\r', ' ': ' ' }[k];
       for (const type of ['keyDown', 'keyUp'])
         await page.send('Input.dispatchKeyEvent', {
-          type,
+          type: type === 'keyDown' && text ? 'keyDown' : type,
           key: k,
-          code: k,
+          code: k === ' ' ? 'Space' : k,
           windowsVirtualKeyCode: code,
+          modifiers: shift ? 8 : 0,
+          ...(type === 'keyDown' && text ? { text } : {}),
         });
     },
     async shot(name) {
@@ -906,6 +948,630 @@ async function runExpress(pageA, pageB) {
   );
 }
 
+// ---------- acceptance (Express, K11 + K12) ----------
+const RENDERED = [];
+// Waits until an async expression (awaited by Runtime.evaluate) gives true.
+async function waitTrue(page, expression, ms = 8000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (await page.eval(expression)) return true;
+    await sleep(100);
+  }
+  return false;
+}
+// The page's rendered DOM as the W3C checker reads it: the doctype, then outerHTML.
+async function capture(page, name, secret) {
+  const html = `<!DOCTYPE html>\n${await page.eval('document.documentElement.outerHTML')}\n`;
+  check(`rendered ${name}: no token in the HTML`, !html.includes(secret));
+  mkdirSync(join(OUT, 'rendered'), { recursive: true });
+  const file = join(OUT, 'rendered', `${name}.html.txt`);
+  writeFileSync(file, html);
+  RENDERED.push({ name: `${name}.html.txt`, file });
+}
+
+// The accessibility tree as Chrome builds it (CDP Accessibility.getFullAXTree, not the DevTools
+// pane): landmarks, headings, names of controls, live regions; and the DOM heading order.
+// With a modal dialog open, the page behind it is inert and out of the tree: only the dialog's
+// own checks apply (`modal`). Below 48rem the main navigation is in a drawer behind the header's
+// menu button (aria-expanded), which stands for the navigation landmark there.
+async function axTree(page, name, { modal = false } = {}) {
+  await page.send('Accessibility.enable');
+  const { nodes } = await page.send('Accessibility.getFullAXTree');
+  const live = nodes.filter((n) => !n.ignored);
+  const role = (n) => n.role?.value ?? '';
+  const nameOf = (n) => (n.name?.value ?? '').trim();
+  const prop = (n, key) => n.properties?.find((p) => p.name === key)?.value?.value;
+  const roles = (r) => live.filter((n) => role(n) === r);
+  const NAMED = ['button', 'link', 'checkbox', 'textbox', 'radio', 'combobox', 'switch', 'dialog'];
+  const summary = {
+    landmarks: Object.fromEntries(
+      ['banner', 'navigation', 'main', 'contentinfo', 'complementary', 'region'].map((r) => [
+        r,
+        roles(r).map(nameOf),
+      ]),
+    ),
+    headings: roles('heading').map((n) => ({ level: prop(n, 'level'), name: nameOf(n) })),
+    unnamed: live
+      .filter((n) => NAMED.includes(role(n)) && !nameOf(n))
+      .map((n) => `${role(n)}#${n.backendDOMNodeId}`),
+    controls: live
+      .filter((n) => NAMED.includes(role(n)))
+      .map((n) => `${role(n)}: ${nameOf(n)}`)
+      .slice(0, 80),
+    live: [...roles('status'), ...roles('alert')].map((n) => `${role(n)}: ${nameOf(n)}`),
+    menuButtons: roles('button')
+      .filter((n) => prop(n, 'expanded') !== undefined)
+      .map((n) => `${nameOf(n)} (expanded: ${prop(n, 'expanded')})`),
+    domHeadings: await page.eval(
+      `[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h => h.getClientRects().length).map(h => Number(h.tagName[1]))`,
+    ),
+  };
+  mkdirSync(join(OUT, 'ax'), { recursive: true });
+  writeFileSync(join(OUT, 'ax', `${name}.json`), `${JSON.stringify(summary, null, 2)}\n`);
+  const levels = summary.headings.map((h) => h.level);
+  if (modal) {
+    check(
+      `AX ${name}: the modal dialog is the only content in the tree, named, with a heading`,
+      roles('dialog').length === 1 &&
+        nameOf(roles('dialog')[0]).length > 0 &&
+        summary.landmarks.main.length === 0 &&
+        summary.headings.length > 0,
+      JSON.stringify({ dialog: roles('dialog').map(nameOf), headings: summary.headings }),
+    );
+    check(
+      `AX ${name}: every control in the dialog has a name`,
+      summary.unnamed.length === 0,
+      summary.unnamed.join(', '),
+    );
+    return summary;
+  }
+  const skips = summary.domHeadings.filter((l, i) => i > 0 && l > summary.domHeadings[i - 1] + 1);
+  check(
+    `AX ${name}: one main, banner, navigation (or its menu button) and contentinfo`,
+    summary.landmarks.main.length === 1 &&
+      summary.landmarks.banner.length >= 1 &&
+      (summary.landmarks.navigation.length >= 1 ||
+        summary.menuButtons.some((b) => b.startsWith('Mở menu'))) &&
+      summary.landmarks.contentinfo.length >= 1,
+    JSON.stringify({ ...summary.landmarks, menuButtons: summary.menuButtons }),
+  );
+  check(
+    `AX ${name}: exactly one h1, no skipped heading level`,
+    levels.filter((l) => l === 1).length === 1 &&
+      summary.domHeadings.filter((l) => l === 1).length === 1 &&
+      skips.length === 0,
+    JSON.stringify(summary.headings),
+  );
+  check(
+    `AX ${name}: every button, link, checkbox, field and dialog has a name`,
+    summary.unnamed.length === 0,
+    summary.unnamed.join(', '),
+  );
+  return summary;
+}
+
+// Tabs through the page from the top; every stop must be visible with a focus indicator.
+async function tabWalk(page, name, stops = 40) {
+  await page.eval(`(document.activeElement?.blur?.(), window.scrollTo(0, 0), true)`);
+  mkdirSync(join(OUT, 'ax'), { recursive: true });
+  const seen = [];
+  for (let i = 0; i < stops; i++) {
+    await page.key('Tab');
+    const f = await page.eval(`(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body) return null;
+      const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+      const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none';
+      const label = e.closest('label');
+      const ringed = ring || (label && (() => { const l = getComputedStyle(label); return (l.outlineStyle !== 'none' && parseFloat(l.outlineWidth) > 0) || l.boxShadow !== 'none'; })());
+      return { tag: e.tagName.toLowerCase(), text: (e.getAttribute('aria-label') || e.innerText || e.value || '').trim().slice(0, 40), w: Math.round(r.width), h: Math.round(r.height), ring: Boolean(ringed), hidden: e.classList.contains('cu-visually-hidden') };
+    })()`);
+    if (!f) break;
+    seen.push(f);
+  }
+  writeFileSync(join(OUT, 'ax', `${name}-tab.json`), `${JSON.stringify(seen, null, 2)}\n`);
+  const bad = seen.filter((f) => !f.ring || (!f.hidden && (f.w === 0 || f.h === 0)));
+  check(
+    `keyboard ${name}: ${seen.length} Tab stops, each visible with a focus indicator`,
+    seen.length > 0 && bad.length === 0,
+    JSON.stringify(bad.slice(0, 4)),
+  );
+  return seen;
+}
+
+// Scrolls the grid through, so each frame comes near the screen, then waits until every preview
+// is an <img> that loaded and decoded. A frame left loading, idle or in error fails.
+const FRAMES = `[...document.querySelectorAll('.cu-g-main .cu-g-frame')].filter(f => f.getClientRects().length)`;
+async function previewsReady(page, label) {
+  const total = await page.eval(
+    `Number([...document.querySelectorAll('.cu-g-filter-count')][0]?.textContent)`,
+  );
+  const height = await page.eval('document.documentElement.scrollHeight');
+  const step = await page.eval('Math.round(innerHeight * 0.7)');
+  for (let y = 0; y <= height; y += step) {
+    await page.eval(`window.scrollTo(0, ${y})`);
+    await sleep(150);
+  }
+  await page.waitFor(
+    `${FRAMES}.length > 0 && ${FRAMES}.every(f => f.dataset.state === 'ready' || f.dataset.state === 'error')`,
+    20000,
+  );
+  const r = await page.eval(`(async () => {
+    const frames = ${FRAMES};
+    const imgs = frames.map(f => f.querySelector('img')).filter(Boolean);
+    const decoded = await Promise.all(imgs.map(i => i.decode().then(() => true, () => false)));
+    const states = {};
+    for (const f of frames) states[f.dataset.state] = (states[f.dataset.state] ?? 0) + 1;
+    return { frames: frames.length, states, imgs: imgs.length,
+      loaded: imgs.filter(i => i.complete && i.naturalWidth > 0 && i.naturalHeight > 0).length,
+      decoded: decoded.filter(Boolean).length, blob: imgs.every(i => i.src.startsWith('blob:')),
+      alt: imgs.every(i => i.alt.trim().length > 0),
+      errors: document.querySelectorAll('.cu-g-main .cu-g-frame-error').length,
+      sizes: [...new Set(imgs.map(i => i.naturalWidth + 'x' + i.naturalHeight))].slice(0, 4) };
+  })()`);
+  check(
+    `${label}: all ${total} previews loaded and decoded after scrolling (object URLs, alt text)`,
+    total > 0 &&
+      r.frames === total &&
+      r.imgs === total &&
+      r.loaded === total &&
+      r.decoded === total &&
+      r.errors === 0 &&
+      r.blob &&
+      r.alt,
+    JSON.stringify(r),
+  );
+  // Back to the first preview (at 200 % text the page head can fill the screen at the top):
+  // the frames on screen then are real pixels, not placeholders.
+  await page.eval(`${FRAMES}[0].scrollIntoView({ block: 'start' })`);
+  await sleep(200);
+  const onScreen = await page.eval(`(() => {
+    const vis = ${FRAMES}.filter(f => { const r = f.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    return { n: vis.length, ok: vis.filter(f => { const i = f.querySelector('img'); return i && i.complete && i.naturalWidth > 0; }).length };
+  })()`);
+  // Each tile keeps its number inside it, clear of the visible circle of Xem lớn (its ::before,
+  // inset inside the 44 px button) and of the tick; the button itself stays ≥ 44 px.
+  const tiles = await page.eval(`(() => {
+    const box = (e) => e && e.getBoundingClientRect();
+    const meet = (a, b) => a && b && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+    const inside = (a, b) => a.left >= b.left - 0.5 && a.right <= b.right + 0.5 && a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5;
+    const list = [...document.querySelectorAll('.cu-g-main .cu-g-tile')].filter(t => t.getClientRects().length);
+    const bad = list.filter(t => {
+      const zoom = t.querySelector('.cu-g-zoom'), pick = box(t.querySelector('.cu-g-pick')), n = box(t.querySelector('.cu-g-number')), z = box(zoom), c = box(t.querySelector('.cu-g-check'));
+      const k = parseFloat(getComputedStyle(zoom, '::before').top) || 0;
+      const circle = { left: z.left + k, right: z.right - k, top: z.top + k, bottom: z.bottom - k };
+      return !inside(n, pick) || meet(n, circle) || meet(c, circle) || z.height < 44;
+    }).map(t => t.querySelector('.cu-g-number')?.textContent);
+    return { tiles: list.length, columns: getComputedStyle(document.querySelector('.cu-g-grid')).gridTemplateColumns.split(' ').length, tile: Math.round(box(list[0]).width), bad };
+  })()`);
+  check(
+    `${label}: photo numbers inside their tiles, clear of Xem lớn and the tick`,
+    tiles.tiles === total && tiles.bad.length === 0,
+    JSON.stringify(tiles),
+  );
+  check(
+    `${label}: previews on screen are decoded images`,
+    onScreen.n > 0 && onScreen.ok === onScreen.n,
+    JSON.stringify(onScreen),
+  );
+  return r;
+}
+
+const K12_READY = `document.querySelector('.cu-g-panel .cu-g-card-body h2')`;
+const k12Card = `document.querySelector('.cu-g-panel')?.innerText ?? ''`;
+const k12Targets = `(() => [...document.querySelectorAll('.cu-g a.cu-button, .cu-g button, .cu-g a.cu-back')].filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().height)))()`;
+
+async function k12Layout(page, route, tag, widths = [360, 768, 1280]) {
+  for (const fontPx of [16, 32]) {
+    for (const width of widths) {
+      const label = `K12 ${tag} ${width}px${fontPx === 32 ? ' text 200%' : ''}`;
+      await page.open(route, { width, fontPx });
+      await page.waitFor(K12_READY);
+      await sleep(500);
+      const o = await page.eval(overflow);
+      check(`${label}: no horizontal overflow`, o.over <= 0, JSON.stringify(o));
+      const t = await page.eval(k12Targets);
+      check(
+        `${label}: visible actions ≥ 44 px`,
+        t.length > 0 && t.every((h) => h >= 44),
+        JSON.stringify(t),
+      );
+      if (fontPx === 16 || width !== 768)
+        await page.shot(`k12-${tag}-${width}${fontPx === 32 ? '-text200' : ''}`);
+    }
+  }
+}
+
+async function runAcceptanceUnpaid(page, anPage, token, anToken) {
+  // K12 opened directly, then reloaded: GS-1020 before the 70% (server state, not faked).
+  let mark = log.length;
+  await page.open('/nhan-anh/GS-1020', { width: 1280 });
+  check('K12 direct: the card renders from the gallery', await page.waitFor(K12_READY));
+  check(
+    'K12 direct: one gallery GET, answered by Express',
+    since(mark, 'GET /api/bookings/GS-1020/gallery') === 1 &&
+      !log.slice(mark).some((x) => x.startsWith('INJECTED')),
+  );
+  const unpaid = await page.eval(`({ card: ${k12Card},
+    status: document.querySelector('.cu-g-title-row .cu-status')?.textContent,
+    receive: [...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Nhận ảnh'),
+    link: Boolean(document.querySelector('.cu-g-link')),
+    notice: document.querySelector('.cu-g-panel .cu-callout')?.textContent ?? '',
+    choose: Boolean(document.querySelector('.cu-g-panel a[href="/chon-anh/GS-1020"]')) })`);
+  check(
+    'K12 unpaid: Chưa tới bước nhận ảnh, the server notice, no final link, no Nhận ảnh',
+    unpaid.status === 'Đã đặt lịch' &&
+      unpaid.card.includes('Chưa tới bước nhận ảnh') &&
+      unpaid.notice.trim().length > 0 &&
+      !unpaid.receive &&
+      !unpaid.link &&
+      unpaid.choose,
+    JSON.stringify(unpaid),
+  );
+  mark = log.length;
+  await page.send('Page.reload', { ignoreCache: true });
+  await sleep(300);
+  check(
+    'K12 reload: the same card, one gallery GET',
+    (await page.waitFor(K12_READY)) &&
+      (await page.eval(k12Card)) === unpaid.card &&
+      since(mark, 'GET /api/bookings/GS-1020/gallery') === 1,
+  );
+  await axTree(page, 'k12-unpaid-1280');
+  await capture(page, 'k12-unpaid-1280', token);
+  const k12Tabs = await tabWalk(page, 'k12-unpaid-1280', 30);
+  check(
+    'keyboard K12: the booking backlink and Chọn ảnh cần chỉnh are Tab stops',
+    k12Tabs.some((f) => f.text.includes('Xem chi tiết booking')) &&
+      k12Tabs.some((f) => f.text === 'Chọn ảnh cần chỉnh'),
+    JSON.stringify(k12Tabs.map((f) => f.text)),
+  );
+  // Enter on the focused link goes to K11.
+  await page.eval(`document.querySelector('.cu-g-panel a[href="/chon-anh/GS-1020"]').focus()`);
+  await page.key('Enter');
+  check(
+    'keyboard K12: Enter on Chọn ảnh cần chỉnh opens K11',
+    await page.waitFor(`location.pathname === '/chon-anh/GS-1020' && ${READY}`),
+  );
+
+  // K12 loading and error with Thử lại: the harness holds, then fails, the first gallery GET.
+  scenario = {
+    'GET /api/bookings/GS-1020/gallery': async () => {
+      await hold('k12-load');
+      return null;
+    },
+  };
+  await page.open('/nhan-anh/GS-1020', { width: 360 });
+  check(
+    'K12 loading (request held by the harness): Đang tải… is a status',
+    await page.waitFor(
+      `[...document.querySelectorAll('[role=status]')].some(e => e.textContent.includes('Đang tải'))`,
+    ),
+  );
+  release('k12-load');
+  check('K12 loading: the card follows the held answer', await page.waitFor(K12_READY));
+  let failed = 0;
+  scenario = {
+    'GET /api/bookings/GS-1020/gallery': () =>
+      failed++ === 0
+        ? {
+            status: 500,
+            body: { error: { code: 'INTERNAL', message: 'Có lỗi xảy ra, vui lòng thử lại.' } },
+          }
+        : null,
+  };
+  mark = log.length;
+  await page.open('/nhan-anh/GS-1020', { width: 360 });
+  check(
+    'K12 error (500 injected by the harness): alert with Thử lại',
+    await page.waitFor(
+      `document.querySelector('[role=alert]')?.innerText.includes('Có lỗi xảy ra') && [...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Thử lại')`,
+    ),
+  );
+  await axTree(page, 'k12-error-360');
+  await capture(page, 'k12-error-360', token);
+  await page.shot('k12-error-360');
+  await page.eval(
+    `[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Thử lại').focus()`,
+  );
+  await page.key('Enter');
+  check(
+    'K12 Thử lại (keyboard Enter): Express answers, the card shows, no page reload',
+    (await page.waitFor(K12_READY)) &&
+      log.slice(mark).filter((x) => x === 'GET /api/bookings/GS-1020/gallery').length === 2 &&
+      log.slice(mark).filter((x) => x.startsWith('INJECTED 500')).length === 1,
+    log.slice(mark).join(', '),
+  );
+  scenario = {};
+
+  // K12 paid, edited, no final link yet: An's GS-1022 from the production seed.
+  await anPage.open('/nhan-anh/GS-1022', { width: 1280 });
+  await anPage.waitFor(K12_READY);
+  const an = await anPage.eval(`({ card: ${k12Card},
+    receive: [...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Nhận ảnh'),
+    link: Boolean(document.querySelector('.cu-g-link')) })`);
+  check(
+    'K12 GS-1022 (An, seed): paid and edited, waiting for the final link, no Nhận ảnh',
+    /Studio (đã chỉnh xong|đang chỉnh|chưa bắt đầu)|Chờ studio/.test(an.card) &&
+      an.card.includes('link file cuối') &&
+      !an.receive &&
+      !an.link,
+    JSON.stringify(an),
+  );
+  await axTree(anPage, 'k12-paid-no-link-1280');
+  await capture(anPage, 'k12-paid-no-link-1280', anToken);
+  await anPage.shot('k12-paid-no-link-1280');
+
+  await k12Layout(page, '/nhan-anh/GS-1020', 'unpaid');
+  await page.open('/nhan-anh/GS-1020', { width: 360 });
+  await page.waitFor(K12_READY);
+  await capture(page, 'k12-unpaid-360', token);
+
+  // K11 previews: grid at each width after scrolling, then the one-photo view.
+  for (const width of [360, 768, 1280]) {
+    await page.open('/chon-anh/GS-1020', { width });
+    await page.waitFor(READY);
+    await previewsReady(page, `K11 grid ${width}px`);
+    await page.shot(`k11-previews-${width}`);
+    if (width !== 768) await capture(page, `k11-grid-${width}`, token);
+  }
+  await page.open('/chon-anh/GS-1020', { width: 360, fontPx: 32 });
+  await page.waitFor(READY);
+  await previewsReady(page, 'K11 grid 360px text 200%');
+  const o200 = await page.eval(overflow);
+  check('K11 grid 360px text 200%: no horizontal overflow', o200.over <= 0, JSON.stringify(o200));
+  await page.shot('k11-previews-360-text200');
+
+  await page.open('/chon-anh/GS-1020', { width: 1280 });
+  await page.waitFor(READY);
+  await previewsReady(page, 'K11 grid before AX');
+  await axTree(page, 'k11-grid-1280');
+  const k11Tabs = await tabWalk(page, 'k11-grid-1280', 60);
+  check(
+    'keyboard K11: filters, views, photo checkboxes, notes and pay are Tab stops',
+    ['Tất cả', 'Lưới', 'Từng ảnh', 'Thanh toán 70%'].every((t) =>
+      k11Tabs.some((f) => f.text.startsWith(t)),
+    ) &&
+      k11Tabs.some((f) => f.tag === 'input') &&
+      k11Tabs.some((f) => f.tag === 'textarea'),
+    JSON.stringify(k11Tabs.map((f) => `${f.tag}:${f.text}`)),
+  );
+  // Space on a focused photo checkbox ticks it; again unticks it. No request either way.
+  mark = log.length;
+  const before = await page.eval(DRAFT);
+  await page.eval(`document.querySelector('input[data-photo-id="ph-GS-1020-004"]').focus()`);
+  await page.key(' ');
+  const ticked = await page.eval(DRAFT);
+  await page.key(' ');
+  const back = await page.eval(DRAFT);
+  check(
+    'keyboard K11: Space ticks and unticks a photo, no request',
+    ticked.count === String(Number(before.count) + 1) &&
+      ticked.dirty &&
+      back.count === before.count &&
+      log.slice(mark).every((x) => x.startsWith('GET /api/previews/')),
+    JSON.stringify({ before: before.count, ticked: ticked.count, back: back.count }),
+  );
+
+  // The pay dialog by keyboard: Enter opens, focus inside, Tab and Shift+Tab stay, ESC returns.
+  mark = log.length;
+  await page.waitFor(`${PAY} && !${PAY}.disabled`);
+  await page.eval(`${PAY}.focus()`);
+  await page.key('Enter');
+  check('keyboard dialog: Enter on Thanh toán 70% opens it', await page.waitFor(DIALOG_OPEN));
+  await page.waitFor(`${DIALOG}.querySelector('.f7-provider-option')`);
+  check(
+    'keyboard dialog: focus moves inside',
+    await page.eval(`${DIALOG}.contains(document.activeElement)`),
+  );
+  const ax = await axTree(page, 'k11-dialog-1280', { modal: true });
+  check(
+    'AX dialog: a named dialog with its provider buttons',
+    ax.controls.some((c) => /^dialog: .+/.test(c)) &&
+      ax.controls.some((c) => c.startsWith('button:') && c.includes('VNPay')),
+    ax.controls.filter((c) => c.startsWith('dialog') || c.includes('VNPay')).join(' | '),
+  );
+  await capture(page, 'k11-dialog-1280', token);
+  let inside = true;
+  for (let i = 0; i < 8; i++) {
+    await page.key('Tab');
+    inside &&= await page.eval(`${DIALOG}.contains(document.activeElement)`);
+  }
+  for (let i = 0; i < 8; i++) {
+    await page.key('Tab', { shift: true });
+    inside &&= await page.eval(`${DIALOG}.contains(document.activeElement)`);
+  }
+  check('keyboard dialog: Tab and Shift+Tab stay inside', inside);
+  await page.key('Escape');
+  check(
+    'keyboard dialog: ESC closes, focus returns to Thanh toán 70%, no POST',
+    (await page.waitFor(`!${DIALOG}`)) &&
+      (await page.eval(`document.activeElement === ${PAY}`)) &&
+      since(mark, 'POST /api/payments') === 0,
+  );
+
+  // The one-photo view by keyboard: Enter on Từng ảnh, arrows move, Về lưới returns.
+  await page.eval(
+    `[...document.querySelectorAll('.cu-g-view')].find(b => b.textContent.includes('Từng ảnh')).focus()`,
+  );
+  await page.key('Enter');
+  check(
+    'keyboard K11: Enter on Từng ảnh opens the one-photo view',
+    await page.waitFor(`document.querySelector('.cu-g-stage')`),
+  );
+  const where = () => page.eval(`document.querySelector('.cu-g-stage').getAttribute('aria-label')`);
+  const topReady = `(async () => { const i = document.querySelector('.cu-g-stage .is-top img'); if (!i) return false; return i.decode().then(() => i.complete && i.naturalWidth > 0, () => false); })()`;
+  check('K11 one-photo view: the top preview is decoded', await waitTrue(page, topReady));
+  const w0 = await where();
+  await page.eval(`document.querySelector('.cu-g-stage').focus()`);
+  const seenTop = [];
+  for (let i = 0; i < 3; i++) {
+    await page.key('ArrowRight');
+    await sleep(700);
+    seenTop.push({ where: await where(), decoded: await waitTrue(page, topReady) });
+  }
+  check(
+    'keyboard K11 one-photo view: ArrowRight moves on, each top preview decoded',
+    seenTop.every((s, i) => s.decoded && s.where !== (i ? seenTop[i - 1].where : w0)),
+    JSON.stringify([w0, ...seenTop]),
+  );
+  await page.key('ArrowLeft');
+  await sleep(700);
+  check(
+    'keyboard K11 one-photo view: ArrowLeft goes back',
+    (await where()) === seenTop[1].where,
+    await where(),
+  );
+  await axTree(page, 'k11-stack-1280');
+  await page.open('/chon-anh/GS-1020', { width: 360 });
+  await page.waitFor(READY);
+  await page.eval(
+    `[...document.querySelectorAll('.cu-g-view')].find(b => b.textContent.includes('Từng ảnh')).click()`,
+  );
+  await waitTrue(page, topReady);
+  await sleep(500);
+  await page.shot('k11-stack-360');
+  await capture(page, 'k11-stack-360', token);
+  const so = await page.eval(overflow);
+  check('K11 one-photo view 360px: no horizontal overflow', so.over <= 0, JSON.stringify(so));
+}
+
+async function runAcceptancePaidLink(page, token) {
+  // GS-1020 after the helper setup (a paid remaining row and an example final link).
+  let mark = log.length;
+  await page.open('/nhan-anh/GS-1020', { width: 1280 });
+  await page.waitFor(K12_READY);
+  const link = await page.eval(`({ card: ${k12Card},
+    href: document.querySelector('.cu-g-link a')?.getAttribute('href'),
+    target: document.querySelector('.cu-g-link a')?.getAttribute('target'),
+    receive: [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Nhận ảnh')?.disabled })`);
+  check(
+    'K12 link (helper setup): the final link from the gallery, Nhận ảnh enabled',
+    link.card.includes('Ảnh của bạn đã sẵn sàng') &&
+      link.href === 'https://example.com/anh-cuoi/GS-1020' &&
+      link.target === '_blank' &&
+      link.receive === false &&
+      since(mark, 'GET /api/bookings/GS-1020/gallery') === 1,
+    JSON.stringify(link),
+  );
+  mark = log.length;
+  await page.send('Page.reload', { ignoreCache: true });
+  await sleep(300);
+  check(
+    'K12 link reload: the same card, one gallery GET',
+    (await page.waitFor(K12_READY)) &&
+      (await page.eval(k12Card)).includes('Ảnh của bạn đã sẵn sàng') &&
+      since(mark, 'GET /api/bookings/GS-1020/gallery') === 1,
+  );
+  await sleep(1200);
+  await axTree(page, 'k12-link-1280');
+  await capture(page, 'k12-link-1280', token);
+  const tabs = await tabWalk(page, 'k12-link-1280', 30);
+  check(
+    'keyboard K12 link: Mở link ảnh, Sao chép link and Nhận ảnh are Tab stops',
+    ['Mở link ảnh', 'Sao chép link', 'Nhận ảnh'].every((t) =>
+      tabs.some((f) => f.text.startsWith(t)),
+    ),
+    JSON.stringify(tabs.map((f) => f.text)),
+  );
+  await k12Layout(page, '/nhan-anh/GS-1020', 'link');
+  await page.open('/nhan-anh/GS-1020', { width: 360 });
+  await page.waitFor(K12_READY);
+  await sleep(1200);
+  await capture(page, 'k12-link-360', token);
+
+  // Nhận ảnh by keyboard: one real POST, the status only after the 200, kept after a reload.
+  mark = log.length;
+  await page.open('/nhan-anh/GS-1020', { width: 1280 });
+  await page.waitFor(K12_READY);
+  await page.eval(
+    `[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Nhận ảnh').focus()`,
+  );
+  await page.key('Enter');
+  check(
+    'K12 Nhận ảnh (keyboard Enter): Express answers, Hoàn thành shown as a status',
+    await page.waitFor(
+      `document.querySelector('.cu-g-title-row .cu-status')?.textContent === 'Hoàn thành' && document.querySelector('.cu-g-done[role=status]')`,
+    ),
+  );
+  check(
+    'K12 Nhận ảnh: one POST receive',
+    since(mark, 'POST /api/bookings/GS-1020/receive') === 1,
+    log.slice(mark).join(', '),
+  );
+  await sleep(1500);
+  await page.shot('k12-done-1280');
+  mark = log.length;
+  await page.send('Page.reload', { ignoreCache: true });
+  await sleep(300);
+  check(
+    'K12 done reload: Hoàn thành read again from the API',
+    (await page.waitFor(`document.querySelector('.cu-g-done[role=status]')`)) &&
+      (await page.eval(`document.querySelector('.cu-g-title-row .cu-status')?.textContent`)) ===
+        'Hoàn thành' &&
+      since(mark, 'GET /api/bookings/GS-1020/gallery') === 1,
+  );
+  await axTree(page, 'k12-done-1280');
+  await capture(page, 'k12-done-1280', token);
+  await k12Layout(page, '/nhan-anh/GS-1020', 'done', [360, 1280]);
+}
+
+// The Nu HTML Checker on every rendered document (a local vnu.jar, not the online service).
+function runVnu() {
+  if (!args.vnu) return check('W3C: run (pass --vnu <jar>)', false, 'not run: no --vnu');
+  const jar = readFileSync(args.vnu);
+  const version = spawnSync(args.java, ['-jar', args.vnu, '--version'], { encoding: 'utf8' });
+  const run = spawnSync(
+    args.java,
+    ['-jar', args.vnu, '--format', 'json', '--html', ...RENDERED.map((d) => d.file)],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  );
+  let messages;
+  try {
+    messages = JSON.parse(run.stderr || run.stdout).messages;
+  } catch {
+    return check(
+      'W3C: checker output readable',
+      false,
+      (run.stderr || run.error || '').slice(0, 300),
+    );
+  }
+  for (const m of messages) m.url = m.url?.replace(/^.*[\\/]rendered[\\/]/, 'rendered/');
+  const errors = messages.filter((m) => m.type === 'error' || m.subType === 'fatal');
+  const warnings = messages.filter((m) => m.type === 'info' && m.subType === 'warning');
+  writeFileSync(
+    join(OUT, 'w3c.json'),
+    `${JSON.stringify(
+      {
+        checker: {
+          name: 'Nu HTML Checker (vnu.jar), local',
+          version: version.stdout.trim(),
+          sha256: createHash('sha256').update(jar).digest('hex'),
+          command: 'java -jar vnu.jar --format json --html <rendered documents>',
+        },
+        exitCode: run.status,
+        errors: errors.length,
+        warnings: warnings.length,
+        messages,
+        renderedDocuments: RENDERED.map((d) => ({
+          name: d.name,
+          sha256: createHash('sha256').update(readFileSync(d.file)).digest('hex'),
+        })),
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  check(
+    `W3C: ${RENDERED.length} rendered documents, 0 errors (${warnings.length} warnings)`,
+    RENDERED.length > 0 && errors.length === 0 && run.status === 0,
+    errors
+      .slice(0, 3)
+      .map((m) => `${m.url}:${m.lastLine} ${m.message}`)
+      .join(' | '),
+  );
+}
+
 async function login(email, password) {
   const res = await fetch(`${BASE}/api/auth/login`, {
     method: 'POST',
@@ -988,6 +1654,20 @@ async function main() {
       const page = await newPage('token-u-linh');
       await runSimulated(page);
       await runLayout(page, '', dialogAndConflict);
+    } else if (MODE === 'acceptance') {
+      const token = await login('linh@gradstudio.test', 'demo1234');
+      const page = await newPage(token);
+      await page.send('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+      });
+      if (PHASE === 'unpaid') {
+        const anToken = await login('an@gradstudio.test', 'demo1234');
+        const anPage = await newPage(anToken);
+        await runAcceptanceUnpaid(page, anPage, token, anToken);
+      } else {
+        await runAcceptancePaidLink(page, token);
+      }
+      runVnu();
     } else {
       const token = await login(
         process.env.F9_EMAIL ?? 'linh@gradstudio.test',
@@ -1016,6 +1696,7 @@ async function main() {
     JSON.stringify(
       {
         mode: MODE,
+        ...(MODE === 'acceptance' ? { phase: PHASE } : {}),
         build: args.build,
         passed: results.length - failed.length,
         total: results.length,
@@ -1026,7 +1707,9 @@ async function main() {
       2,
     ),
   );
-  console.info(`\n${MODE}: ${results.length - failed.length}/${results.length} checks passed`);
+  console.info(
+    `\n${MODE}${MODE === 'acceptance' ? ` ${PHASE}` : ''}: ${results.length - failed.length}/${results.length} checks passed`,
+  );
   process.exitCode = failed.length ? 1 : 0;
 }
 
