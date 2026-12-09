@@ -1,6 +1,6 @@
 # Admin notifications — the notification bell of the Admin screens
 
-Owner: Yến. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts). Issue #30.
+Owner: Vy. Conventions (base path, the `Authorization` header, the one error shape, the mock modes) are in [README.md](README.md). Demo accounts are in [`FRONTEND.md` §3](../../FRONTEND.md#3-demo-accounts). Issue #30.
 
 The bell in the Admin header lists what the Admin has to do or should know: a customer waiting for a first reply, a customer's answer to a proposed time, a payment that went through or failed, previews a staff member has posted.
 
@@ -65,15 +65,7 @@ Errors, checked in this order:
 | 403 | `FORBIDDEN` | The role is not `admin` | `Bạn không có quyền thực hiện thao tác này.` |
 | 500 | `INTERNAL` | Unexpected error, also in mock `error` mode | `Có lỗi xảy ra, vui lòng thử lại.` |
 
-Data the examples need. This file is sent after `README.md`, `admin.md`, `auth.md`, `availability.md`, `bookings-admin.md`, `catalogue.md`, `conversations-admin.md`, `conversations-customer.md` and `gallery.md`, and before `payments.md`, so on the fresh mock at that point:
-
-- GS-1024 is in `Chờ cọc 30%` with no payment yet. Its only notification is Linh's acceptance in `conv-linh-1024` (19/10/2026 09:02, seed).
-- The newest event is Linh's decline of `prop-linh-pending` in `conv-linh-pending`, sent by `conversations-customer.md` while the examples run, so its `id` and `at` are `…`. The replacement offer after it is the Admin's own message and gives no notification.
-- `conv-first-reply` got its first reply in `conversations-admin.md`, so no conversation is in `Chưa trả lời` any more.
-- From the seed: GS-1023 (now `Đã hủy` after `bookings-admin.md`) has the paid deposit `pay-9003`; GS-1022 has `pay-9001`, `pay-9002` and three previews by Tuấn; GS-1020 has `pay-9005` and twelve previews. GS-1021's `pay-9004` is still `Chờ thanh toán`; 15 minutes after the mock starts it runs out of time and a `paymentFailed` with that time appears at the top of the list.
-- The seeded answers of 19/10/2026 09:02 share one `at` and are ordered by `id`: `ntf-msg-linh-1024-3` first.
-
-Examples. Thảo opens the bell. Linh's decline comes first; the GS-1024 acceptance is the sixth item:
+On a fresh PostgreSQL seed with APP_NOW at 14:00 on 23 October 2026, the newest event is the retained deposit on GS-1023. The PA#3 mock sequence has a separate [worked example](mock/notifications-admin.md).
 
 ```http
 GET /api/admin/notifications HTTP/1.1
@@ -85,12 +77,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "notifications": [
-  { "id": "…", "kind": "proposalDeclined", "message": "Nguyễn Thùy Linh đã từ chối giờ đề xuất ngày 24/10/2026.", "at": "…", "bookingCode": null, "conversationId": "conv-linh-pending" },
-  { "id": "ntf-pay-9003", "kind": "depositPaid", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1023.", "at": "2026-10-23T08:01:00+07:00", "bookingCode": "GS-1023", "conversationId": null },
-  { "id": "ntf-pay-9002", "kind": "remainingPaid", "message": "An đã thanh toán phần còn lại 1.260.000đ cho booking GS-1022.", "at": "2026-10-22T18:01:00+07:00", "bookingCode": "GS-1022", "conversationId": null },
-  { "id": "ntf-previews-GS-1022", "kind": "previewsUploaded", "message": "Tuấn đã đăng 3 ảnh xem trước cho booking GS-1022.", "at": "2026-10-22T16:32:00+07:00", "bookingCode": "GS-1022", "conversationId": null },
-  { "id": "ntf-pay-9001", "kind": "depositPaid", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1022.", "at": "2026-10-22T08:01:00+07:00", "bookingCode": "GS-1022", "conversationId": null },
-  { "id": "ntf-msg-linh-1024-3", "kind": "proposalAccepted", "message": "Nguyễn Thùy Linh đã đồng ý giờ đề xuất ngày 24/10/2026.", "at": "2026-10-19T09:02:00+07:00", "bookingCode": "GS-1024", "conversationId": "conv-linh-1024" }, … ] }
+  { "id": "ntf-pay-9003", "kind": "depositPaidSlotTaken", "message": "An đã thanh toán cọc 540.000đ cho booking GS-1023 nhưng lịch đã có người đặt, cần đổi sang giờ trống.", "at": "2026-10-23T08:01:00+07:00", "bookingCode": "GS-1023", "conversationId": null }, … ] }
 ```
 
 A customer has no Admin notifications:

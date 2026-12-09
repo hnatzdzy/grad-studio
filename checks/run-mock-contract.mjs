@@ -74,7 +74,13 @@ function main() {
       throw new Error('Payment endpoint table changed; review the explicit mock substitution.');
     writeFileSync(join(target, 'README.md'), readme.replace(signedRow, mockRow));
     copyFileSync(join(source, 'mock/payments.md'), join(target, 'payments.md'));
-    const unchanged = files.filter((name) => name !== 'payments.md' && name !== 'README.md');
+    copyFileSync(
+      join(source, 'mock/notifications-admin.md'),
+      join(target, 'notifications-admin.md'),
+    );
+    const unchanged = files.filter(
+      (name) => !['notifications-admin.md', 'payments.md', 'README.md'].includes(name),
+    );
     for (const name of unchanged) {
       if (hash(readFileSync(join(source, name))) !== hash(readFileSync(join(target, name))))
         throw new Error(`Shared contract changed in the mock view: ${name}`);
@@ -87,7 +93,7 @@ function main() {
       recursive: true,
     });
     console.info(
-      `PA#3: ${files.length} resource files, ${unchanged.length} copied byte-for-byte; payments replaced by docs/api/mock/payments.md and only its endpoint-table row changed. No resource filtering.`,
+      `PA#3: ${files.length} resource files, ${unchanged.length} copied byte-for-byte; payments and notifications taken from docs/api/mock and only its endpoint-table row changed. No resource filtering.`,
     );
     const result = spawnSync(
       process.execPath,
