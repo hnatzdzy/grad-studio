@@ -1,0 +1,370 @@
+[
+  {
+    "tag": "a",
+    "text": "Grad\nStudio",
+    "w": 114,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Trang chủ",
+    "w": 77,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Gói chụp",
+    "w": 70,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Tin nhắn",
+    "w": 66,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Lịch chụp của tôi",
+    "w": 134,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Thông báo",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "L\nLịch chụp của tôi,\nLinh",
+    "w": 93,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Đăng xuất",
+    "w": 81,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "← Xem chi tiết booking",
+    "w": 179,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Tất cả\n12",
+    "w": 75,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Đã chọn\n3",
+    "w": 84,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Lưới",
+    "w": 90,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Từng ảnh",
+    "w": 127,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 001",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 002",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 003",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 004",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 005",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 006",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 007",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 008",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 009",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 010",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 011",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "input",
+    "text": "on",
+    "w": 24,
+    "h": 24,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Xem lớn ảnh 012",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "textarea",
+    "text": "Làm sáng da giúp em",
+    "w": 815,
+    "h": 54,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "textarea",
+    "text": "",
+    "w": 815,
+    "h": 54,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "textarea",
+    "text": "",
+    "w": 815,
+    "h": 54,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Thanh toán 70% (483.000đ)",
+    "w": 270,
+    "h": 66,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Grad\nStudio",
+    "w": 114,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Tin nhắn",
+    "w": 66,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Thông báo nhắc lịch",
+    "w": 158,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Lịch chụp của tôi",
+    "w": 134,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Đăng xuất",
+    "w": 81,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  }
+]
