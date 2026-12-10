@@ -8,6 +8,7 @@ import { AppError, notFound, validationFailed } from '../errors.js';
 import * as repo from '../repositories/bookings-admin.js';
 import { checkClash } from './availability.js';
 import { withBookableProposal } from './conversation-core.js';
+import { COSTUME_EXTRAS } from './costume-extras.js';
 import { assignStaff, createJobsForBooking } from './jobs-core.js';
 import { depositFor, remainingFor } from './money.js';
 import { scheduleReminders } from './reminder-schedule.js';
@@ -16,6 +17,7 @@ import { vnIso, vnParts } from '../time.js';
 
 const WAITING = 'Chờ cọc 30%';
 const BOOKED = 'Đã đặt lịch';
+const COSTUMES = new Set(COSTUME_EXTRAS);
 const JOB_LABELS = { makeup: 'trang điểm', shoot: 'chụp ảnh', edit: 'chỉnh ảnh' };
 
 const invalid = (message) => new AppError(409, 'INVALID_STATUS', message);
@@ -262,7 +264,14 @@ export async function create(ctx, { conversationId, assignments }) {
 
         const shootType = await repo.shootTypeOf(q, proposal.package_id);
         if (!shootType) throw internal();
-        const extras = (await repo.latestRequestExtras(q, conversationId)) ?? proposal.extras;
+        const latestExtras = await repo.latestRequestExtras(q, conversationId);
+        const extras =
+          latestExtras === null
+            ? proposal.extras
+            : [
+                ...proposal.extras.filter((name) => !COSTUMES.has(name)),
+                ...latestExtras.filter((name) => COSTUMES.has(name)),
+              ];
         const deposit = depositFor(proposal.price);
         const newCode = await repo.nextBookingCode(q);
         await repo.insertBooking(q, {
