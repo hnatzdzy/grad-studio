@@ -1,5 +1,26 @@
 # S4 ownership and role audit
 
+## Current review follow-up (11 December 2026)
+
+Hằng's [review 6283400182](https://github.com/NhatVy177/grad-studio/pull/89#pullrequestreview-6283400182) and [correction 7592179654](https://github.com/NhatVy177/grad-studio/pull/89#issuecomment-7592179654) were read before changes. The correction requires a merge commit rather than rebase and leaves checker/gate changes unapproved.
+
+The published base is now `hang/pa4-staff-gallery-api` at **`7d945ffed266e9f2ed2a0d7e9045bf84a65113a7`**. Merge commit **`223c52fd210d6ad1ddd3610ffb8a81f1fa1371a8`** has parents `e878b4e` and `7d945ff`, preserving the pushed audit history. Coverage changes are committed in **`60f0ef2dac95371f261928e3b301e345c5e08203`**. The application source, migrations/seed, contracts, mock, checker, runner and workflow are identical to the new base; only the audit test is extended.
+
+The protected inventory below was rechecked against the new base. `server/src/routes/` has no diff between the original `aeffe7c` and `7d945ff`: still **46 method/path pairs, four public and 42 protected**. The incoming Admin booking service change concerns legacy costume extras, not route permissions. Existing ownership/role assertions were retained; inline requests were assigned to variables where needed to check both status and code from the same response.
+
+| Review request | Follow-up evidence |
+| --- | --- |
+| GS-1024 preview assignee and role control | Tuấn gets 200, image/png and identical PNG bytes; Thảo gets 403 FORBIDDEN. Original Linh byte/control assertions and outsider 401/404 remain. Snapshot after reads is unchanged |
+| Auth and role error codes | Added UNAUTHENTICATED to each previously status-only 401, and FORBIDDEN to the providers, ZaloPay and editing-report 403 matrices, including staff3's assignment refusal |
+| Provider discovery | Original Array.isArray assertion remains; exact IDs are vnpay, zalopay. Database/file snapshots before and after refused and legitimate GETs remain identical, including the payments rows |
+| Original no-PR wording | Dated updates in the original brief/AI-LOG record Vy's subsequent explicit “oke tạo pr nhen” instruction. Continue existing #89; no new PR |
+
+**New execution:** the same 20 files listed under Reproduce passed **308/308 in 94.741 seconds**, with zero failures, cancellations, skips or todo cases, on **Node 22.23.5 / PostgreSQL 17.12**, dedicated `gradstudio_s4_review_followup_test`, with `APP_NOW=2026-10-23T14:00`. Raw result: [`selected-tests-20261211.tap`](selected-tests-20261211.tap). The case count remains 308 because assertions were added inside the seven existing cases. This coverage was green on its first execution; it is not claimed as a new red-before-implementation cycle. Format/lint passed before the test commit; no client build/browser check is needed because no client file changed.
+
+**Separate inherited binary failure:** [parent CI 48585957060](https://github.com/NhatVy177/grad-studio/actions/runs/48585957060), head `7d945ff`, reports the backend job failing at `gallery.md:443`, GET preview → 200 with JPEG bytes where the example has no body, **13/14 files**. This task read that parent CI log, not a fresh complete contract run. The 308/308 API tests do not change or override the strict failure. No checker/runner/gate change or marking exception was applied. The old 308/308 record and [`selected-tests.tap`](selected-tests.tap) below remain intact; the old TAP blob is still `22148e1ec382c49f65d700068c5c93f2622d7a63`.
+
+## Original 10 December record
+
 ## Scope and result
 
 Reviewed the newest published integration at task start, `hang/pa4-staff-gallery-api`
