@@ -1,0 +1,42 @@
+### 2026-12-10 14:08 — Hằng — Correct invalidated proposal presentation and answer focus in customer chat
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T13-41-hang-customer-po36-status-focus-fix.md`, committed in `df8178e`.
+- **Git state:**
+  - HEAD `df8178e`, empty index, no `MERGE_HEAD`.
+  - `client/dist/` and the five expiry-audit files untracked. Their SHA-256 values were taken at the start and compared at the end: unchanged. They were not staged, edited or run.
+  - Nothing was staged, committed or pushed.
+- **Changed (working tree):**
+  - `client/src/components/customer/MessageItem.jsx`:
+    - an `invalidated` state *Đề xuất không còn hiệu lực*;
+    - the API's `invalidationReason` on the current card only;
+    - a focusable card heading described by its state;
+    - `data-proposal-id` on the card.
+  - `client/src/components/customer/ThreadList.jsx`: a list line for `invalidated`.
+  - `client/src/components/customer/ThreadWorkspace.jsx`: after an answer, focus goes to that card's heading. After a 409/404 it goes to the card's alert, once the reread is on screen, with the thread heading as fallback. It is focused after the DOM commit, only from the document or that card, then centred in its scroller.
+  - `checks/customer-po36-ui/customer-po36-ui.browser.mjs`: +96 lines, none removed; 8 checks added, marked in the code. `checks/customer-po36-ui/README.md`: one line about the new output folder.
+- **Added (untracked):**
+  - `checks/customer-po36-ui/results-after-fix/` (`change`, `costume`);
+  - `checks/customer-po36-ui-fix-20261210.md`;
+  - this entry.
+- **Not changed:** the baseline `checks/customer-po36-ui/results/` and its report, server, contracts, mock, seed, migrations, shared helpers and components, Yến's and Vy's source, the request form (O1), CSS, root `AI-LOG.md`/`brief.md`, `client/dist/`, the expiry files.
+- **Checks run by the assistant.** Automated only: no person, no screen reader, no DevTools pane.
+  - Setup:
+    - DB `127.0.0.1:55437/gradstudio_test`, fresh seed per scenario, Express stopped and 0 other sessions before each reset;
+    - Express with a random JWT secret, no gateway or SMTP, `APP_NOW=2026-10-23T14:00`;
+    - temp build (`index.html` `4f53a12b…`) and upload folder outside the repo.
+  - Customer actions through the UI as in the baseline. The harness only sent GETs.
+  - `change`: baseline 75/85 → **91/93**. The 10 baseline failures (F1–F4) pass, unchanged. 85 baseline assertions all present. Of the 8 added checks, 6 pass. 2 fail at Chrome text 32 px and 360 px: the sticky pane header and the sticky composer cover the messages, so **Đồng ý** and the 409 alert are under them. This is pre-existing (O2), recorded as F5 and not fixed (out of scope).
+  - `costume`: 31/31, unchanged.
+  - Nu 26.12.9 (jar `92b0cb70…`, OpenJDK 21.0.8): 11 + 3 customer documents, 0 errors, 0 warnings.
+  - `npm run check`: passed with all changes present. `git diff --check` on the tracked changes: clean. The 68 new text files (30 PNG excluded): LF only, final newline. `git diff --no-index --check` reports only line 12 of the 14 rendered `.html.txt` files, whitespace inside the rendered `<head>`, kept byte for byte; their SHA-256 values match the Nu manifests. The baseline `results/` is unchanged in Git.
+- **Went wrong:**
+  - The first fixed build focused the accepted card's heading under the sticky pane header at 360 px. The baseline's non-null focus check passed, but its detail showed `coveredBy: h2`.
+  - The new focus checks were made to require "on screen and not covered", the effect now centres its target, and both scenarios were rerun from a fresh seed.
+  - A regular expression in the new harness helper lost its escape inside a template string; ESLint caught it before any run.
+- **Not run:** focus after **Từ chối**; a thread or route switch while an answer is out; a successful answer with keys at 32 px; `Thuê áo dài`; screen reader, Accessibility pane, contrast, touch, other browsers; Admin/F9 and the full server/PA3/PA4 suites.
+- **Open:** F5 (sticky chat chrome at 32 px text, owner Hằng); O1 (form starts from the latest request) for its own change.
+
+- **Update (2026-12-10 14:16, Codex review):** Codex reviewed the three customer source diffs, workspace/session keys and freshness logic, harness diff and recorded results. It verified all85 old change assertion names remain and allten old failures are green, after-fix change91/93 with only the two documented F5 failures, costume31/31,14HTML hashes matching Nu, harness hash `4c8bb542d831866495fa5b20ba9ce93fdffeb993bb5ba94749c2fd5cbd231241` and unchanged baseline results in Git. It ran harness syntax and tracked whitespace checks, and viewed the text200/360 stale409 screenshot. No new blocker was found for F1–F4; F5 and the untested paths above remain explicit. No browser/Nu/DB/server suite was rerun by Codex, no source was changed during review, and no commit/push was made. Vy has separately confirmed expiry policy; that work remains a later source turn after a red-test commit, preserving receipt-time settlement semantics.
+
+- **Update (2026-12-10 14:23, Codex approved commits):** Hằng approved the source, after-fix evidence and this entry as three separate local groups. Codex ran `npm run check` before each of the first two commits; both passed. Source commit `439a347b21ce4a022e18eecfce0cd47a8fa9257e` contains only the three customer components and passed staged whitespace checks. Evidence commit `91fe0f924185c0c7aafddeb0736e76a14b16fdec` contains99approved paths; exactly14rawHTML line12 whitespace exceptions were verified against the Nu manifests and excluded individually in a command-scoped check. Every other staged text check passed, original baseline artifacts remained unchanged, and no Git configuration or HTML bytes were modified. The five expiry files remain outside these groups, hashed before committing for comparison afterwards. F5 remains a failure, not a passed acceptance check. No DB/browser/Nu/server suite was rerun, and no push was authorised or performed in this turn.
