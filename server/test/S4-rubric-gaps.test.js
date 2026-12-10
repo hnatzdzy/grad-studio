@@ -84,7 +84,9 @@ test('S4 an existing GS-1024 preview is private to its customer and assignees', 
   assert.equal(uploaded.status, 201, uploaded.text);
   const id = uploaded.body.photo.photoId;
   const state = await snapshot();
-  assert.equal((await readPreview(server.url, id)).status, 401);
+  const anonymous = await readPreview(server.url, id);
+  assert.equal(anonymous.status, 401);
+  assert.equal(anonymous.body.error.code, 'UNAUTHENTICATED');
   for (const user of ['customer2', 'staff3']) {
     const denied = await readPreview(server.url, id, { token: tokenFor(user) });
     assert.equal(denied.status, 404);
@@ -95,16 +97,36 @@ test('S4 an existing GS-1024 preview is private to its customer and assignees', 
   assert.equal(owner.status, 200);
   assert.equal(owner.headers.get('content-type'), 'image/png');
   assert.deepEqual(owner.bytes, makePng());
+  const assignee = await readPreview(server.url, id, { token: tokenFor('tuan') });
+  assert.equal(assignee.status, 200);
+  assert.equal(assignee.headers.get('content-type'), 'image/png');
+  assert.deepEqual(assignee.bytes, makePng());
+  const admin = await readPreview(server.url, id, { token: tokenFor('thao') });
+  assert.equal(admin.status, 403);
+  assert.equal(admin.body.error.code, 'FORBIDDEN');
+  assert.deepEqual(await snapshot(), state);
 });
 
 test('S4 payment provider discovery requires a customer session and has a successful control', async () => {
   const path = '/api/payments/providers';
-  assert.equal((await send(null, 'GET', path)).status, 401);
-  for (const user of ['thao', 'tuan', 'superadmin'])
-    assert.equal((await send(user, 'GET', path)).status, 403);
+  const state = await snapshot();
+  const anonymous = await send(null, 'GET', path);
+  assert.equal(anonymous.status, 401);
+  assert.equal(anonymous.body.error.code, 'UNAUTHENTICATED');
+  for (const user of ['thao', 'tuan', 'superadmin']) {
+    const denied = await send(user, 'GET', path);
+    assert.equal(denied.status, 403);
+    assert.equal(denied.body.error.code, 'FORBIDDEN', user);
+  }
+  assert.deepEqual(await snapshot(), state);
   const owner = await send('linh', 'GET', path);
   assert.equal(owner.status, 200);
   assert.ok(Array.isArray(owner.body.providers));
+  assert.deepEqual(
+    owner.body.providers.map((provider) => provider.id),
+    ['vnpay', 'zalopay'],
+  );
+  assert.deepEqual(await snapshot(), state);
 });
 
 test('S4 customer2 cannot choose GS-1024 photos while Linh saves the same valid choice', async () => {
@@ -130,9 +152,14 @@ test('S4 ZaloPay confirmation rejects unauthenticated and wrong-role callers bef
   // Valid confirmation and cross-customer controls use a real mocked gateway in R8-zalopay.test.js.
   const path = '/api/payments/zalopay/confirm';
   const state = await snapshot();
-  assert.equal((await send(null, 'POST', path, {})).status, 401);
-  for (const user of ['thao', 'tuan', 'superadmin'])
-    assert.equal((await send(user, 'POST', path, {})).status, 403);
+  const anonymous = await send(null, 'POST', path, {});
+  assert.equal(anonymous.status, 401);
+  assert.equal(anonymous.body.error.code, 'UNAUTHENTICATED');
+  for (const user of ['thao', 'tuan', 'superadmin']) {
+    const denied = await send(user, 'POST', path, {});
+    assert.equal(denied.status, 403);
+    assert.equal(denied.body.error.code, 'FORBIDDEN', user);
+  }
   assert.deepEqual(await snapshot(), state);
   const customer = await send('linh', 'POST', path, {});
   assert.equal(customer.status, 400);
@@ -143,9 +170,14 @@ test('S4 editing reports require the assigned staff and have a successful report
   const path = '/api/staff/jobs/job-GS-1022-edit/editing/report';
   const body = { version: 1 };
   const state = await snapshot();
-  assert.equal((await send(null, 'POST', path, body)).status, 401);
-  for (const user of ['linh', 'thao', 'superadmin', 'staff3'])
-    assert.equal((await send(user, 'POST', path, body)).status, 403, user);
+  const anonymous = await send(null, 'POST', path, body);
+  assert.equal(anonymous.status, 401);
+  assert.equal(anonymous.body.error.code, 'UNAUTHENTICATED');
+  for (const user of ['linh', 'thao', 'superadmin', 'staff3']) {
+    const denied = await send(user, 'POST', path, body);
+    assert.equal(denied.status, 403, user);
+    assert.equal(denied.body.error.code, 'FORBIDDEN', user);
+  }
   assert.deepEqual(await snapshot(), state);
   const owner = await send('tuan', 'POST', path, body);
   assert.equal(owner.status, 200, owner.text);
