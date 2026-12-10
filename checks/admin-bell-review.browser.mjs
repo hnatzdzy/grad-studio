@@ -1,7 +1,8 @@
 // Run from the repository root with CHROME_PATH pointing to an installed Chromium.
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import { spawn } from 'node:child_process';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -10,6 +11,8 @@ import process from 'node:process';
 import console from 'node:console';
 
 const root = resolve('client');
+const output = process.env.BELL_REVIEW_OUTPUT;
+if (output) await mkdir(output, { recursive: true });
 const fixture = await mkdtemp(join(root, '.bell-review-'));
 const profile = await mkdtemp(join(tmpdir(), 'gradstudio-bell-review-'));
 let vite, chrome, socket;
@@ -31,14 +34,21 @@ try {
     `
     import React from 'react';
     import {createRoot} from 'react-dom/client';
-    import {MemoryRouter,useLocation} from 'react-router';
-    import AdminNotifications from '../src/components/AdminNotifications.jsx';
+    import {MemoryRouter,Route,Routes,useLocation} from 'react-router';
+    import {AuthProvider} from '../src/auth/AuthContext.jsx';
+    import {setToken} from '../src/api/tokenStore.js';
+    import Layout from '../src/components/Layout.jsx';
     import '../src/styles/tokens.css';
+    import '../src/styles/base.css';
     import '../src/styles/components.css';
+    import '../src/styles/layout.css';
+    import '../src/styles/page-frame.css';
     import '../src/components/studio-chrome.css';
     let readAt=null;
-    window.probe={fail:false,reads:0,delay:false,release:()=>{}};
+    setToken('fixture-admin');
+    window.probe={fail:false,reads:0,delay:false,conversation:false,release:()=>{}};
     window.fetch=async (_path,options={})=>{
+      if(_path==='/api/auth/me') return Response.json({user:{id:'u-thao',name:'Thảo',role:'admin'}});
       if(options.method==='PUT'){
         window.probe.reads++;
         if(window.probe.fail) return Response.json({error:{code:'INTERNAL',message:'Receipt unavailable'}},{status:500});
@@ -46,12 +56,13 @@ try {
         return Response.json({readAt});
       }
       if(window.probe.delay)await new Promise(resolve=>{window.probe.release=resolve});
-      return Response.json({notifications:[{id:'ntf-pay-1',readAt,message:'Thanh toán booking',at:'2026-10-23T14:00:00+07:00',bookingCode:'GS-1024',conversationId:null}]});
+      return Response.json({notifications:[{id:'ntf-pay-1',readAt,message:'Thanh toán booking',at:'2026-10-23T14:00:00+07:00',bookingCode:'GS-1024',conversationId:window.probe.conversation?'conv-linh-pending':null}]});
     };
     function Probe(){
-      return <><AdminNotifications/><output>{useLocation().pathname}</output></>;
+      const location=useLocation();
+      return <><h1>Destination</h1><output>{location.pathname+location.search}</output></>;
     }
-    createRoot(document.querySelector('#root')).render(<MemoryRouter><Probe/></MemoryRouter>);
+    createRoot(document.querySelector('#root')).render(<AuthProvider><MemoryRouter initialEntries={['/admin/booking']}><Routes><Route element={<Layout/>}><Route path="*" element={<Probe/>}/></Route></Routes></MemoryRouter></AuthProvider>);
   `,
   );
   vite = await createServer({ root, server: { host: '127.0.0.1', port: 0 } });
@@ -118,14 +129,16 @@ try {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    for (const scenario of ['focus', 'failed-receipt']) {
+    for (const scenario of ['focus', 'failed-booking-receipt', 'failed-conversation-receipt']) {
       try {
         await call('Page.navigate', { url: base });
         await wait(
           () => evaluate('Boolean(document.querySelector(".studio-unread-count"))'),
           'badge',
         );
-        await evaluate('document.querySelector("summary").click()');
+        await evaluate(
+          `window.probe.conversation=${scenario === 'failed-conversation-receipt'};document.querySelector(".studio-notifications summary").click()`,
+        );
         await wait(
           () => evaluate('Boolean(document.querySelector(".studio-mark-all"))'),
           'loaded menu',
@@ -152,11 +165,25 @@ try {
             ),
           );
         } else {
-          await evaluate('window.probe.fail=true;document.querySelector(".studio-notice").click()');
+          const destination =
+            scenario === 'failed-conversation-receipt'
+              ? '/admin/hoi-thoai?conversationId=conv-linh-pending'
+              : '/admin/booking/GS-1024';
+          await evaluate(
+            'window.probe.header=document.querySelector(".studio-header");window.probe.fail=true;document.querySelector(".studio-notice").click()',
+          );
           await wait(
             () =>
-              evaluate('document.querySelector("output").textContent==="/admin/booking/GS-1024"'),
+              evaluate(
+                `document.querySelector("output").textContent===${JSON.stringify(destination)}`,
+              ),
             'navigation after failed read',
+          );
+          assert.ok(
+            await evaluate(
+              '!window.probe.header.isConnected && window.probe.header!==document.querySelector(".studio-header")',
+            ),
+            'production header must remount on pathname change',
           );
           assert.ok(
             await evaluate(
@@ -164,6 +191,25 @@ try {
             ),
             'error must remain visible after navigation',
           );
+          assert.equal(await evaluate('window.probe.reads'), 1, 'navigation must not retry PUT');
+          if (output) {
+            const screenshot = await call('Page.captureScreenshot', { format: 'png' });
+            await writeFile(
+              join(output, `${width}-${scenario}.png`),
+              Buffer.from(screenshot.data, 'base64'),
+            );
+          }
+          await evaluate('document.querySelector(".studio-notification-error button").click()');
+          await wait(
+            () => evaluate('!document.querySelector(".studio-notification-error")'),
+            'dismiss',
+          );
+          assert.equal(await evaluate('window.probe.reads'), 1, 'dismiss must not mark as read');
+          await wait(
+            () => evaluate('document.querySelector(".studio-unread-count")?.textContent==="1"'),
+            'still unread after failed receipt',
+          );
+          assert.equal(await evaluate('document.querySelector("output").textContent'), destination);
         }
         assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
         console.log(width + ' ' + scenario + ': PASS');
