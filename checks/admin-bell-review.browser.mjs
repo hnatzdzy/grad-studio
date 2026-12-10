@@ -192,6 +192,12 @@ try {
             'error must remain visible after navigation',
           );
           assert.equal(await evaluate('window.probe.reads'), 1, 'navigation must not retry PUT');
+          assert.ok(
+            await evaluate(
+              'document.querySelector(".studio-notification-error").getBoundingClientRect().bottom<=document.querySelector("h1").getBoundingClientRect().top',
+            ),
+            'alert must not cover the destination heading',
+          );
           if (output) {
             const screenshot = await call('Page.captureScreenshot', { format: 'png' });
             await writeFile(
@@ -205,6 +211,10 @@ try {
             'dismiss',
           );
           assert.equal(await evaluate('window.probe.reads'), 1, 'dismiss must not mark as read');
+          assert.ok(
+            await evaluate('document.activeElement===document.querySelector("main")'),
+            'dismissing must leave focus on the destination',
+          );
           await wait(
             () => evaluate('document.querySelector(".studio-unread-count")?.textContent==="1"'),
             'still unread after failed receipt',
