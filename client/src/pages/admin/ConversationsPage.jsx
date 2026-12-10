@@ -21,6 +21,7 @@ const decisions = {
   pending: 'Đang chờ khách trả lời',
   accepted: 'Khách đã đồng ý',
   declined: 'Khách đã từ chối',
+  invalidated: 'Đề xuất đã vô hiệu',
 };
 
 function inboxSubtitle(thread) {
@@ -198,7 +199,11 @@ function Chat({ thread, onRefresh, run, pending, apply, lookup }) {
                 <div className="a1-proposal">
                   <div className="a1-proposal-head">
                     <span className="a1-label">Đề xuất lịch</span>
-                    {m.proposalId === thread.currentProposal?.proposalId ? (
+                    {m.invalidationReason ? (
+                      <span className="a1-badge" data-state="invalidated">
+                        {decisions.invalidated}
+                      </span>
+                    ) : m.proposalId === thread.currentProposal?.proposalId ? (
                       <span className="a1-badge" data-state={thread.currentProposal.status}>
                         {decisions[thread.currentProposal.status]}
                       </span>
@@ -206,6 +211,7 @@ function Chat({ thread, onRefresh, run, pending, apply, lookup }) {
                       <span className="a1-badge">Đề xuất đã được thay thế</span>
                     )}
                   </div>
+                  {m.invalidationReason && <p>{m.invalidationReason}</p>}
                   {m.items.length > 0 && <strong>{prettyDate(m.items[0].start)}</strong>}
                   <Milestones items={m.items} name={makeName(m.resourceDetails, lookup)} />
                 </div>
