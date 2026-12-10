@@ -1,0 +1,15 @@
+{
+  "request": {
+    "kind": "bookingRequest",
+    "text": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+    "request": {
+      "packageId": null,
+      "preferredStart": "2026-10-29T06:30:00+07:00",
+      "extras": ["Thuê áo dài"],
+      "shootType": "Kỷ yếu lớp",
+      "headcount": 12
+    },
+    "conversationId": "conv-first-reply"
+  },
+  "status": 201
+}

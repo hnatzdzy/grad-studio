@@ -1,0 +1,31 @@
+{
+  "form": {
+    "path": "/yeu-cau?conversationId=conv-offer-accepted",
+    "packageId": "none",
+    "shootType": "Tốt nghiệp cá nhân",
+    "headcount": "",
+    "date": "2026-10-27",
+    "time": "09:00",
+    "extras": ["Trang điểm"],
+    "text": "",
+    "notices": {
+      "yc-source": "Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.",
+      "yc-pkg-saved": null,
+      "yc-extras-saved": null,
+      "yc-when-saved": null,
+      "yc-pkg-query": null,
+      "yc-pkg-gone": null,
+      "yc-extras-missing": null
+    }
+  },
+  "want": {
+    "packageId": "none",
+    "shootType": "Tốt nghiệp cá nhân",
+    "headcount": "",
+    "date": "2026-10-27",
+    "time": "09:00",
+    "extras": ["Trang điểm"],
+    "text": ""
+  },
+  "diff": []
+}

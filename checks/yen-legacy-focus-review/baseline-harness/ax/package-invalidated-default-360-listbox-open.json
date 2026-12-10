@@ -1,0 +1,142 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Phần hội thoại"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": [],
+    "form": [""]
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Hội thoại & xếp lịch"
+    },
+    {
+      "level": 2,
+      "name": "Thứ Ba, 27/10"
+    }
+  ],
+  "fields": [
+    {
+      "role": "combobox",
+      "name": "Gói chụp",
+      "description": null,
+      "disabled": false,
+      "expanded": true,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "listbox",
+      "name": "Chọn gói",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "checkbox",
+      "name": "Có mốc trang điểm",
+      "description": null,
+      "disabled": false,
+      "invalid": "false"
+    },
+    {
+      "role": "combobox",
+      "name": "Người trang điểm và thời lượng",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "combobox",
+      "name": "Người chụp và phòng",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "combobox",
+      "name": "Mốc tính giờ",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Month Month",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Day Day",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Year Year",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Hours Hours",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Minutes Minutes",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "AM/PM AM/PM",
+      "description": null,
+      "disabled": false,
+      "required": false
+    }
+  ],
+  "labelled": ["Date:Ngày chụp", "InputTime:Giờ bắt đầu"],
+  "options": [
+    {
+      "name": "Chọn gói",
+      "selected": true
+    },
+    {
+      "name": "Gói Kỷ yếu lớp",
+      "selected": false
+    },
+    {
+      "name": "Gói Tốt nghiệp Premium",
+      "selected": false
+    },
+    {
+      "name": "Gói Chân dung CV",
+      "selected": false
+    }
+  ],
+  "unnamed": [],
+  "createBooking": null,
+  "log": null,
+  "logText": "",
+  "statuses": ["status: Đề xuất đã vô hiệu", "status: Khách đã gửi yêu cầu đổi giờ"],
+  "pressed": ["Chat=false", "Lịch=true", "Booking=false"],
+  "menus": ["DisclosureTriangleGrouped:expanded=false"],
+  "expandedButtons": ["Chọn hội thoại=false"]
+}

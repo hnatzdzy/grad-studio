@@ -1,0 +1,46 @@
+{
+  "probe": {
+    "lost": false,
+    "page": {
+      "narrow": false,
+      "tab": "Booking",
+      "card": {
+        "text": "ĐỀ XUẤT LỊCH Khách đã đồng ý Thứ Năm, 29/10/2026 13:00–14:00 Trang điểm Mai 14:00–16:00 Chụp ảnh Tuấn, Phòng B",
+        "shownPx": 273,
+        "heightPx": 273
+      },
+      "notice": "",
+      "alerts": [],
+      "success": "Mã booking GS-1028",
+      "overflowX": 0,
+      "rootFont": "16px"
+    },
+    "tag": "input",
+    "id": "a1-search",
+    "role": null,
+    "ariaLabel": null,
+    "href": null,
+    "text": "Linh",
+    "rect": {
+      "x": 20,
+      "y": 174,
+      "w": 266,
+      "h": 44
+    },
+    "viewport": {
+      "w": 1265,
+      "h": 900
+    },
+    "inView": true,
+    "shownFraction": 1,
+    "covered": [],
+    "headerOverlap": false,
+    "outline": "solid 3px"
+  },
+  "ax": {
+    "role": "searchbox",
+    "name": "Tìm khách hàng",
+    "ignored": false,
+    "focused": true
+  }
+}

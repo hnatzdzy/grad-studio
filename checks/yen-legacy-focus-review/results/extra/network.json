@@ -1,0 +1,47 @@
+[
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/conversations/messages"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/admin/bookings"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/admin/bookings"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/availability/check"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-linh-pending/proposals"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/availability/check"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-linh-pending/proposals"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/availability/check"
+  },
+  {
+    "browser": "extra",
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-linh-pending/proposals"
+  }
+]

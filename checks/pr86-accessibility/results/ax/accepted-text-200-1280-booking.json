@@ -1,0 +1,63 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Phần hội thoại"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": ["Booking mới"],
+    "form": [""]
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Hội thoại & xếp lịch"
+    },
+    {
+      "level": 2,
+      "name": "Chụp ảnh tốt nghiệp cá nhân"
+    }
+  ],
+  "fields": [
+    {
+      "role": "combobox",
+      "name": "Trang điểm",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Chụp ảnh",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": true
+    },
+    {
+      "role": "combobox",
+      "name": "Chỉnh ảnh",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": true
+    }
+  ],
+  "labelled": ["term:Ngày chụp"],
+  "options": [],
+  "unnamed": [],
+  "createBooking": {
+    "disabled": false,
+    "description": null
+  },
+  "log": null,
+  "logText": "",
+  "statuses": [],
+  "pressed": ["Chat=false", "Lịch=false", "Booking=true"],
+  "menus": ["DisclosureTriangleGrouped:expanded=false"],
+  "expandedButtons": ["Chọn hội thoại=false"]
+}

@@ -1,0 +1,287 @@
+[
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Grad Studio",
+    "rect": {
+      "x": 32,
+      "y": 0,
+      "w": 229,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Mở menu",
+    "rect": {
+      "x": 32,
+      "y": 120,
+      "w": 88,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "← Về cuộc trò chuyện",
+    "rect": {
+      "x": 32,
+      "y": 273,
+      "w": 281,
+      "h": 96
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-pkg-3",
+    "type": "radio",
+    "role": null,
+    "name": "none",
+    "rect": {
+      "x": 98,
+      "y": 510,
+      "w": 40,
+      "h": 40
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-shoot",
+    "type": null,
+    "role": null,
+    "name": "Tốt nghiệp cá nhân",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-headcount",
+    "type": "number",
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-27",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-27",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-27",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-27",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 215,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-extra-0",
+    "type": "checkbox",
+    "role": null,
+    "name": "Trang điểm",
+    "rect": {
+      "x": 98,
+      "y": 510,
+      "w": 40,
+      "h": 40
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-extra-1",
+    "type": "checkbox",
+    "role": null,
+    "name": "Thuê áo cử nhân",
+    "rect": {
+      "x": 98,
+      "y": 510,
+      "w": 40,
+      "h": 40
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-extra-2",
+    "type": "checkbox",
+    "role": null,
+    "name": "Thuê áo dài",
+    "rect": {
+      "x": 98,
+      "y": 510,
+      "w": 40,
+      "h": 40
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "textarea",
+    "id": "yc-text",
+    "type": null,
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 65,
+      "y": 409,
+      "w": 215,
+      "h": 226
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "submit",
+    "role": null,
+    "name": "Gửi yêu cầu",
+    "rect": {
+      "x": 65,
+      "y": 722,
+      "w": 215,
+      "h": 178
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

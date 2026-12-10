@@ -1,0 +1,32 @@
+{
+  "vnu": "26.12.9 (e927f78)",
+  "vnuSha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+  "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+  "documents": [
+    {
+      "name": "extra-o1-form-before-send",
+      "sha256": "cc4aae024c63eba873a0464c532e7d5436a17c726a9b404deae40ef4f3b89f05"
+    },
+    {
+      "name": "extra-o1-create-1280-after-create",
+      "sha256": "19d70882ec973a09ee7ad2f1a3aa4f0b343b9dd6ea849cbb9d9b2bcf5fb427cf"
+    },
+    {
+      "name": "extra-fail-create-360",
+      "sha256": "256e61b636d87f45fd516c829eacd0d6e3c057ed8cd4706567ecce1e7d72fefa"
+    },
+    {
+      "name": "extra-moved-1280-after-release",
+      "sha256": "db16b9b7b95ecede36b3dca0ce3590aacb3f15a0ecb269ed574120c410710704"
+    },
+    {
+      "name": "extra-network-1280-after-failure",
+      "sha256": "cf8d941c27bdcf8339b03632985e052b2421604efc157bfef895c1a4d57de872"
+    },
+    {
+      "name": "extra-switch-1280-after-release",
+      "sha256": "7e531a0e9e845fe14c501be523632e5785640c9f5a92e227f4ca2579b3ae7420"
+    }
+  ],
+  "messages": []
+}

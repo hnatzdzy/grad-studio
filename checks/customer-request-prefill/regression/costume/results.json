@@ -1,0 +1,266 @@
+{
+  "environment": {
+    "scenario": "costume",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/219645850974/scratchpad/build-after",
+    "buildIndexSha256": "9aca9e584d92f0cac087eb650920651d6adb44512b8f164a5a95ce27e1e02518",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T12:43:57.869Z",
+  "passed": 33,
+  "total": 33,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-offer-accepted: accepted, no booking, 3 messages (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "kind": "ui",
+      "name": "layout costume-start-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX costume-start-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360: Tab + Enter on Gửi yêu cầu đặt lịch opens /yeu-cau with conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-offer-accepted"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360 opened from the chat: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard costume-add-360: every Tab stop of the form on screen and not covered (13 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360: form before sending: Chưa chọn gói, Tốt nghiệp cá nhân, 2026-10-26 09:00, Trang điểm + Thuê áo cử nhân",
+      "ok": true,
+      "detail": "{\"packageId\":\"none\",\"shootType\":\"Tốt nghiệp cá nhân\",\"headcount\":\"\",\"date\":\"2026-10-26\",\"time\":\"09:00\",\"extras\":[\"Trang điểm\",\"Thuê áo cử nhân\"],\"text\":\"Em thuê thêm áo cử nhân, giờ giữ nguyên ạ.\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "submit costume-add-360: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360: answer 201 to the same thread, proposal still prop-offer-accepted accepted with the same snapshot, Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"status\":201,\"cp\":\"accepted\",\"extras\":[\"Trang điểm\",\"Thuê áo cử nhân\"]}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360: the agreement stays: Bạn đã đồng ý, agreed note, Đã chốt lịch, no answer button",
+      "ok": true,
+      "detail": "{\"pills\":[null,\"Bạn đã đồng ý\",null],\"note\":true,\"chip\":\"Đã chốt lịch\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360: the new request card lists Trang điểm, Thuê áo cử nhân",
+      "ok": true,
+      "detail": "YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Hai, 26/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm, Thuê áo cử nhân Em thuê thêm áo cử nhân, giờ giữ nguyên ạ."
+    },
+    {
+      "kind": "ui",
+      "name": "layout costume-add-360-chat: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX costume-add-360-chat: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280: Tab + Enter on Gửi yêu cầu đặt lịch opens /yeu-cau with conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-offer-accepted"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280 opened from the chat: the form starts from the latest stored request (none, 2026-10-26 09:00, Thuê áo cử nhân + Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard costume-remove-1280: every Tab stop of the form on screen and not covered (13 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280: form before sending: Chưa chọn gói, Tốt nghiệp cá nhân, 2026-10-26 09:00, Trang điểm",
+      "ok": true,
+      "detail": "{\"packageId\":\"none\",\"shootType\":\"Tốt nghiệp cá nhân\",\"headcount\":\"\",\"date\":\"2026-10-26\",\"time\":\"09:00\",\"extras\":[\"Trang điểm\"],\"text\":\"Em không thuê áo cử nhân nữa, giờ giữ nguyên ạ.\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "submit costume-remove-1280: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280: answer 201 to the same thread, proposal still prop-offer-accepted accepted with the same snapshot, Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"status\":201,\"cp\":\"accepted\",\"extras\":[\"Trang điểm\"]}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280: the agreement stays: Bạn đã đồng ý, agreed note, Đã chốt lịch, no answer button",
+      "ok": true,
+      "detail": "{\"pills\":[null,\"Bạn đã đồng ý\",null,null],\"note\":true,\"chip\":\"Đã chốt lịch\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280: the new request card lists Trang điểm",
+      "ok": true,
+      "detail": "YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Hai, 26/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em không thuê áo cử nhân nữa, giờ giữ nguyên ạ."
+    },
+    {
+      "kind": "ui",
+      "name": "layout costume-remove-1280-chat: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX costume-remove-1280-chat: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET after both requests: 5 messages, the first 3 unchanged, proposal accepted with the same snapshot, no booking",
+      "ok": true,
+      "detail": "{\"n\":5,\"cp\":\"accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in customer-text-200: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "env",
+      "name": "text-200 profile: root font size 32px (Chrome setting)",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "kind": "ui",
+      "name": "layout costume-after-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX costume-after-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 3 rendered customer documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "form costume-add-360 before sending",
+      "value": {
+        "packageId": "none",
+        "shootType": "Tốt nghiệp cá nhân",
+        "headcount": "",
+        "date": "2026-10-26",
+        "time": "09:00",
+        "extras": ["Trang điểm", "Thuê áo cử nhân"],
+        "text": "Em thuê thêm áo cử nhân, giờ giữ nguyên ạ.",
+        "none": true
+      }
+    },
+    {
+      "name": "submit costume-add-360: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    },
+    {
+      "name": "form costume-remove-1280 before sending",
+      "value": {
+        "packageId": "none",
+        "shootType": "Tốt nghiệp cá nhân",
+        "headcount": "",
+        "date": "2026-10-26",
+        "time": "09:00",
+        "extras": ["Trang điểm"],
+        "text": "Em không thuê áo cử nhân nữa, giờ giữ nguyên ạ.",
+        "none": true
+      }
+    },
+    {
+      "name": "submit costume-remove-1280: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    },
+    {
+      "name": "not exercised",
+      "value": "Thuê áo dài (the second costume of the server list); a booking after a costume-only change (legacy-extras path waiting for Yến)"
+    }
+  ],
+  "rendered": [
+    {
+      "name": "costume-start-360",
+      "sha256": "724b797ac07f47a5c1951904d36a4906bab64ab7595c3663575a90cbbc02e708"
+    },
+    {
+      "name": "costume-add-360-chat",
+      "sha256": "e8244ce0201f1b8ec8e8c6c4d89494e3de628c36d17e04dc1fadc50c4fd6310c"
+    },
+    {
+      "name": "costume-remove-1280-chat",
+      "sha256": "b779611d3338228c18d9e1d26f7384b2f97f478dbc810539d9b3aef7a653d9b5"
+    }
+  ]
+}

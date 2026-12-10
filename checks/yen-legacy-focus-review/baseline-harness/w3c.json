@@ -1,0 +1,115 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "invalidated-default-360-chat",
+      "sha256": "978df0953f6e9953a6c8d6407fa092dca1beb3cdc82b9a56f6c550222a404d43"
+    },
+    {
+      "name": "invalidated-default-360-schedule",
+      "sha256": "b4ee2c7e8fb0c533de280bb3658a5fda32bc5eaa3bb7d4bf840a571cdfda9d67"
+    },
+    {
+      "name": "invalidated-default-360-booking",
+      "sha256": "d1872bd4285ed760e46e51d50e07c0bc198c338e63f96bb2fc86ab64bcd6ca63"
+    },
+    {
+      "name": "invalidated-default-768-wide",
+      "sha256": "978df0953f6e9953a6c8d6407fa092dca1beb3cdc82b9a56f6c550222a404d43"
+    },
+    {
+      "name": "invalidated-default-1280-wide",
+      "sha256": "978df0953f6e9953a6c8d6407fa092dca1beb3cdc82b9a56f6c550222a404d43"
+    },
+    {
+      "name": "invalidated-default-360-header-menu-open",
+      "sha256": "3f7bb7ce24d72a45f75c08a08c8fc6653c2ae5488e544db1a0e88442d9703a57"
+    },
+    {
+      "name": "invalidated-default-360-inbox-open",
+      "sha256": "18651e816da4b4304546fc107fbd43d3e838c21744625856460881a3e48a43c6"
+    },
+    {
+      "name": "package-invalidated-default-360-listbox-open",
+      "sha256": "75dc401152b85a7db1c6e40407ba1505d349161ae99aac64a7451befc9e2981a"
+    },
+    {
+      "name": "package-invalidated-text-200-360-listbox-open",
+      "sha256": "75dc401152b85a7db1c6e40407ba1505d349161ae99aac64a7451befc9e2981a"
+    },
+    {
+      "name": "package-1280-listbox-open",
+      "sha256": "c87bb2d65a460c69d00ea2959941f9578d74fd1d7255bfb496b3b4b77ae70a3a"
+    },
+    {
+      "name": "pending-default-360-chat",
+      "sha256": "1b2657efb26a41899c3c7ec2f63a1f01c68ff96a16f9a5732f13f4e48edde557"
+    },
+    {
+      "name": "pending-default-360-schedule",
+      "sha256": "54eda851be5c6b1d07cb21bf7bf4757709f29aac94d06064d022ce5d9d921cef"
+    },
+    {
+      "name": "pending-default-360-booking",
+      "sha256": "ccd618c2abb32f556bd00af7a785e385039bfe5cb6bb2650c7777ac9c4e5c431"
+    },
+    {
+      "name": "pending-default-768-wide",
+      "sha256": "1b2657efb26a41899c3c7ec2f63a1f01c68ff96a16f9a5732f13f4e48edde557"
+    },
+    {
+      "name": "pending-default-1280-wide",
+      "sha256": "1b2657efb26a41899c3c7ec2f63a1f01c68ff96a16f9a5732f13f4e48edde557"
+    },
+    {
+      "name": "accepted-default-360-chat",
+      "sha256": "6ebacf060c541e97b2d48242f702639fe9b780f5aa11950f0f5fef8f859315fb"
+    },
+    {
+      "name": "accepted-default-360-schedule",
+      "sha256": "8c1f06e46d29d3053489ad33a9c496803886bc3d7f559d10234240caf01ba87a"
+    },
+    {
+      "name": "accepted-default-360-booking",
+      "sha256": "5902089f025c64da2a3a33931500d2a494deeb9c1062eb9f36d08746a70c14ed"
+    },
+    {
+      "name": "accepted-default-768-wide",
+      "sha256": "6ebacf060c541e97b2d48242f702639fe9b780f5aa11950f0f5fef8f859315fb"
+    },
+    {
+      "name": "accepted-default-1280-wide",
+      "sha256": "6ebacf060c541e97b2d48242f702639fe9b780f5aa11950f0f5fef8f859315fb"
+    },
+    {
+      "name": "booked-default-360-chat",
+      "sha256": "9c181a189ed6f311fc74e65ec25c29783ff328d660927f36f2c82d6f875a6686"
+    },
+    {
+      "name": "booked-default-360-schedule",
+      "sha256": "3e6b46c199bccad549573b48e2b76ae4cea1245f672fa4536d7bc1bb340c7c48"
+    },
+    {
+      "name": "booked-default-360-booking",
+      "sha256": "1fb590470cfd693f0c7fc69dfc4c5b89d64397d54d487b3919bde500768b7204"
+    },
+    {
+      "name": "booked-default-768-wide",
+      "sha256": "9c181a189ed6f311fc74e65ec25c29783ff328d660927f36f2c82d6f875a6686"
+    },
+    {
+      "name": "booked-default-1280-wide",
+      "sha256": "9c181a189ed6f311fc74e65ec25c29783ff328d660927f36f2c82d6f875a6686"
+    }
+  ]
+}

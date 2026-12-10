@@ -1,0 +1,29 @@
+{
+  "form": {
+    "path": "/yeu-cau?packageId=pkg-ky-yeu&conversationId=conv-first-reply",
+    "packageId": null,
+    "shootType": null,
+    "headcount": null,
+    "date": "",
+    "time": "",
+    "extras": [],
+    "text": "",
+    "notices": {
+      "yc-source": "Cuộc trò chuyện này chưa có yêu cầu đặt lịch nào. Bạn chọn gói, thời gian và dịch vụ thêm bên dưới.",
+      "yc-pkg-saved": null,
+      "yc-extras-saved": null,
+      "yc-when-saved": null,
+      "yc-pkg-query": null
+    }
+  },
+  "want": {
+    "packageId": null,
+    "shootType": null,
+    "headcount": null,
+    "date": "",
+    "time": "",
+    "extras": [],
+    "text": ""
+  },
+  "diff": []
+}

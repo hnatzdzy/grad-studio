@@ -1,0 +1,25 @@
+{
+  "request": {
+    "kind": "bookingRequest",
+    "text": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+    "request": {
+      "packageId": "pkg-ky-yeu",
+      "preferredStart": "2026-10-29T06:30:00+07:00",
+      "extras": ["Trang điểm", "Thuê áo dài"],
+      "headcount": 12
+    },
+    "conversationId": "conv-first-reply"
+  },
+  "status": 400,
+  "response": {
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "message": "Dữ liệu chưa hợp lệ.",
+      "details": {
+        "fields": {
+          "request.packageId": "Chọn gói chụp có trong danh mục."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "form": {
+    "path": "/yeu-cau?conversationId=conv-linh-pending",
+    "packageId": "pkg-tot-nghiep-premium",
+    "shootType": null,
+    "headcount": null,
+    "date": "2026-10-24",
+    "time": "09:00",
+    "extras": ["Trang điểm"],
+    "text": "",
+    "notices": {
+      "yc-source": "Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.",
+      "yc-pkg-saved": null,
+      "yc-extras-saved": null,
+      "yc-when-saved": null,
+      "yc-pkg-query": null
+    }
+  },
+  "want": {
+    "packageId": "pkg-tot-nghiep-premium",
+    "shootType": null,
+    "headcount": null,
+    "date": "2026-10-24",
+    "time": "09:00",
+    "extras": ["Trang điểm"],
+    "text": ""
+  },
+  "diff": []
+}

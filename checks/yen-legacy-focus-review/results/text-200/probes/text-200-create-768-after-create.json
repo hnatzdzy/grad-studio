@@ -1,0 +1,46 @@
+{
+  "probe": {
+    "lost": false,
+    "page": {
+      "narrow": true,
+      "tab": "Booking",
+      "card": {
+        "text": "Đề xuất lịchKhách đã đồng ýThứ Bảy, 24/10/202613:00–14:00Trang điểmMai14:00–16:00Chụp ảnhTuấn, Phòng B",
+        "shownPx": 0,
+        "heightPx": 0
+      },
+      "notice": "",
+      "alerts": [],
+      "success": "Mã booking GS-1026",
+      "overflowX": 0,
+      "rootFont": "32px"
+    },
+    "tag": "a",
+    "id": null,
+    "role": null,
+    "ariaLabel": null,
+    "href": "/admin/booking/GS-1026",
+    "text": "Xem booking",
+    "rect": {
+      "x": 65,
+      "y": 361,
+      "w": 306,
+      "h": 88
+    },
+    "viewport": {
+      "w": 753,
+      "h": 900
+    },
+    "inView": true,
+    "shownFraction": 1,
+    "covered": [],
+    "headerOverlap": false,
+    "outline": "solid 3px"
+  },
+  "ax": {
+    "role": "link",
+    "name": "Xem booking",
+    "ignored": false,
+    "focused": true
+  }
+}

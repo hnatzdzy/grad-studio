@@ -1,0 +1,59 @@
+{
+  "start": {
+    "expanded": "false",
+    "list": false,
+    "focused": true,
+    "value": "Chọn gói",
+    "active": null
+  },
+  "enter": {
+    "expanded": "true",
+    "list": true,
+    "focused": true,
+    "value": "Chọn gói",
+    "active": "Chọn gói\n✓"
+  },
+  "options": ["Chọn gói", "Gói Kỷ yếu lớp", "Gói Tốt nghiệp Premium", "Gói Chân dung CV"],
+  "arrowDown": {
+    "expanded": "true",
+    "list": true,
+    "focused": true,
+    "value": "Chọn gói",
+    "active": "Gói Kỷ yếu lớp"
+  },
+  "escape": {
+    "expanded": "false",
+    "list": false,
+    "focused": true,
+    "value": "Chọn gói",
+    "active": null
+  },
+  "space": {
+    "expanded": "true",
+    "list": true,
+    "focused": true,
+    "value": "Chọn gói",
+    "active": "Chọn gói\n✓"
+  },
+  "escape2": {
+    "expanded": "false",
+    "list": false,
+    "focused": true,
+    "value": "Chọn gói",
+    "active": null
+  },
+  "beforeChoose": {
+    "expanded": "true",
+    "list": true,
+    "focused": true,
+    "value": "Chọn gói",
+    "active": "Gói Tốt nghiệp Premium"
+  },
+  "chosen": {
+    "expanded": "false",
+    "list": false,
+    "focused": true,
+    "value": "Gói Tốt nghiệp Premium",
+    "active": null
+  }
+}

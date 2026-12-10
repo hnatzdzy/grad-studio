@@ -1,0 +1,46 @@
+### 2026-12-10 22:11 — Hằng — Integrate the reviewed Admin legacy extras fix from PR #77
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T21-59-hang-integrate-admin-legacy-extras-pr77.md`, committed in `09ed9cf`.
+- **Git state before:**
+  - HEAD `09ed9cf`, with `be71c66` as its ancestor; tracked files and index clean, no `MERGE_HEAD`.
+  - The target `7503ebf` was confirmed on the remote and as the PR #77 head.
+  - `git merge-tree` gave tree `0084f3d` with no conflict.
+- **Merge, left uncommitted:**
+  - `git merge --no-ff --no-commit 7503ebf` on `hang/pa4-staff-gallery-api`.
+  - `MERGE_HEAD` is `7503ebf`, with no unmerged paths; the index tree is `0084f3d`.
+  - Exactly 6 paths are staged, each blob equal to the target: `server/src/services/bookings-admin.js`, `server/test/R2-PO36-bookings-admin-legacy-extras.test.js`, and two briefs and two AI-LOG entries of Yến.
+  - #86 is not merged.
+  - Nothing was committed or pushed, and no PR was changed.
+- **Added (untracked, not staged):**
+  - `checks/pr77-legacy-integration/`: the narrow scenario `o1-costume-booking.browser.mjs`, its results, the PA4 runner JSON, and the PA4 and PA3 summaries;
+  - `checks/pr77-legacy-extras-integration-20261210.md`;
+  - this entry.
+- **Not changed:**
+  - product source, tests, contracts, mock, seed and helpers of anyone;
+  - earlier evidence and reports;
+  - root `AI-LOG.md` and `brief.md`.
+- **Checks run by the assistant (Claude Code), on the merged working tree:**
+  - targeted legacy, R2-PO36 and integration files: **19/19**;
+  - full server suite: **652/652** (84 suites);
+  - full PA4 strict runner: **exit 1, 13/14 files, 174/175 examples**. The one failure is the known binary `gallery.md:443`; it is not counted as a pass, and nothing was changed for it;
+  - PA3 on a fresh mock: **162/162**;
+  - temp `vite build`: passed;
+  - customer costume-only change through Hoa's form, then Thảo's booking with keys: **13/13**. The booking has extras `[Trang điểm, Thuê áo dài]`, and the accepted price, deposit, makeup and milestones;
+  - Nu: 3 documents, 0 errors;
+  - `npm run check`: passed. `git diff --cached --check`: clean;
+  - `client/dist/`: the same 99 file hashes at the start and the end.
+- **Setup and cleanup:**
+  - Each step ran one at a time, from a fresh seed, with Express or the mock stopped before each reset.
+  - Express had a random secret, and no gateway or SMTP.
+  - The container `gradstudio-hang-pg17-test` was stopped at the end, as it was at the start, and had no other session.
+- **Not my checks:**
+  - Codex's head check and review;
+  - Vy's 11/11 on `a8f6a80`;
+  - GitHub CI 650/650 on `aeffe7c`;
+  - my earlier review counts on test tree `60906d6`, which included #86.
+- **Known limits:**
+  - Admin focus after **Tạo booking** is still lost to `body` on this tree. It is recorded only: #86 and Yến's F1 fix are pending.
+  - Legacy fixtures are rebuilt data, not deployed rows.
+  - Not run: GitHub CI, root `npm test`, a screen reader or a person reading the Accessibility pane.
+- **Went wrong:** nothing failed in this turn other than the known binary PA4 example. I corrected one figure against the runner JSON: earlier reports wrote "175/176" for the same 13/14 result, and this run has 175 examples.

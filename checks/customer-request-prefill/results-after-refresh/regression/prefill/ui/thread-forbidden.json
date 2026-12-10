@@ -1,0 +1,9 @@
+{
+  "path": "/yeu-cau?conversationId=conv-linh-1024",
+  "form": false,
+  "submit": false,
+  "status": [],
+  "alert": "Chưa tải được yêu cầu trước của bạn trong cuộc trò chuyện này. Bạn không có quyền thực hiện thao tác này. Thử lại",
+  "retry": true,
+  "unbound": "Gửi yêu cầu không gắn với cuộc trò chuyện này"
+}

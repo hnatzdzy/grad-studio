@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Từ chối",
+    "rect": {
+      "x": 281,
+      "y": 492,
+      "w": 199,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Đồng ý",
+    "rect": {
+      "x": 74,
+      "y": 492,
+      "w": 199,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "div",
+    "id": null,
+    "type": null,
+    "role": "log",
+    "name": "Tin nhắn trong cuộc trò chuyện",
+    "rect": {
+      "x": 25,
+      "y": -1016,
+      "w": 703,
+      "h": 1916
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Chi tiết",
+    "rect": {
+      "x": 620,
+      "y": 120,
+      "w": 92,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

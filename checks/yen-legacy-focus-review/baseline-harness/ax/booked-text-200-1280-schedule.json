@@ -1,0 +1,32 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Phần hội thoại"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": [],
+    "form": []
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Hội thoại & xếp lịch"
+    },
+    {
+      "level": 2,
+      "name": "Thứ Ba, 27/10"
+    }
+  ],
+  "fields": [],
+  "labelled": [],
+  "options": [],
+  "unnamed": [],
+  "createBooking": null,
+  "log": null,
+  "logText": "",
+  "statuses": ["status: Khách đã đồng ý"],
+  "pressed": ["Chat=false", "Lịch=true", "Booking=false"],
+  "menus": ["DisclosureTriangleGrouped:expanded=false"],
+  "expandedButtons": ["Chọn hội thoại=false"]
+}

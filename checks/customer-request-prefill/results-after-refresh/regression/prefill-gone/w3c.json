@@ -1,0 +1,68 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 3,
+  "messages": [
+    {
+      "type": "info",
+      "url": "html/gone-refused-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3126,
+      "firstColumn": 2980,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-0\"><input id=\"yc-pkg-0\" aria-describedby=\"yc-pkg-error yc-pkg-saved\" type=\"radio\" value=\"pkg-tot-nghiep-premium\" name=\"packageId\" aria-invalid=\"true\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 147
+    },
+    {
+      "type": "info",
+      "url": "html/gone-refused-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3591,
+      "firstColumn": 3451,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-1\"><input id=\"yc-pkg-1\" aria-describedby=\"yc-pkg-error yc-pkg-saved\" type=\"radio\" value=\"pkg-chan-dung-cv\" name=\"packageId\" aria-invalid=\"true\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 141
+    },
+    {
+      "type": "info",
+      "url": "html/gone-refused-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 4035,
+      "firstColumn": 3907,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-2\"><input id=\"yc-pkg-2\" aria-describedby=\"yc-pkg-error yc-pkg-saved\" type=\"radio\" value=\"none\" name=\"packageId\" aria-invalid=\"true\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 129
+    }
+  ],
+  "documents": [
+    {
+      "name": "no-request-1280",
+      "sha256": "5904f84b7b90ef1ffc776de07dc55c19a2487f514f26f074b5a084d665d206dc"
+    },
+    {
+      "name": "package-query-1280",
+      "sha256": "68b07508262b4d6088d2f2649ecaa0ec98201aa0ffcac68dc4db3a583802ab2a"
+    },
+    {
+      "name": "gone-1280",
+      "sha256": "d15147ead8ed085de3285fd9b9170fcae5fb3c869b16ad1f2a67015a177b2d7a"
+    },
+    {
+      "name": "gone-refused-1280",
+      "sha256": "acb16b965ded0557696ad154a73af3169f769f82d05561897d2ba284fcb52a1e"
+    }
+  ]
+}

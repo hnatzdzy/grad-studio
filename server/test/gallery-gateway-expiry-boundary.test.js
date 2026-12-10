@@ -11,14 +11,16 @@ import { addRemainingPayment, vn } from './fixtures/staff-gallery.js';
 // expired when the actual time reaches its stored gateway deadline, at that instant exactly; an
 // attempt with no gateway deadline follows its business deadline on the business clock.
 //
-// This is not an HTTP test. The actual time used for gateway deadlines is the database's
-// CURRENT_TIMESTAMP, which PostgreSQL fixes at the start of a transaction. So each test opens a
-// transaction, sets a gateway deadline relative to CURRENT_TIMESTAMP (equal, one second before,
-// one second after) and calls the production repository and state functions on that same client.
-// The transaction is rolled back. The HTTP path of the same rule, one minute past the deadline, is
-// covered by gallery-staff-payment-expiry.test.js.
+// This is not an HTTP test. The actual time used for gateway deadlines is the one the caller
+// captured (Vy's paymentExpired, as the payment endpoints use it), so each test gives the
+// production repository and state functions one explicit actual time, ACTUAL_NOW, and sets a
+// gateway deadline relative to it (equal, one second before, one second after). Before the
+// 10/12/2026 source fix this time was the database's CURRENT_TIMESTAMP of the transaction; the
+// assertions are unchanged. Each test runs in a transaction that is rolled back. The HTTP path of
+// the same rule, one minute past the deadline, is covered by gallery-staff-payment-expiry.test.js.
 
 const BUSINESS_NOW = new Date(vn('2026-10-23T14:00'));
+const ACTUAL_NOW = new Date(vn('2026-12-10T15:00'));
 
 describe('gallery remaining payments at the gateway deadline', () => {
   let db;
@@ -43,8 +45,8 @@ describe('gallery remaining payments at the gateway deadline', () => {
       client.release();
     }
   }
-  // A remaining payment of GS-1020 with the given status and a gateway deadline at
-  // CURRENT_TIMESTAMP plus `offset` (an interval such as '0 seconds' or '-1 second').
+  // A remaining payment of GS-1020 with the given status and a gateway deadline at ACTUAL_NOW
+  // plus `offset` (an interval such as '0 seconds' or '-1 second').
   async function gatewayAttempt(q, status, offset) {
     const id = await addRemainingPayment(q, 'GS-1020', {
       status,
@@ -54,11 +56,11 @@ describe('gallery remaining payments at the gateway deadline', () => {
     });
     await q.query(
       `UPDATE payments
-       SET gateway_expires_at = CURRENT_TIMESTAMP + $2::interval,
-           expires_at = CURRENT_TIMESTAMP + $2::interval,
-           created_at = CURRENT_TIMESTAMP + $2::interval - interval '15 minutes'
+       SET gateway_expires_at = $3::timestamptz + $2::interval,
+           expires_at = $3::timestamptz + $2::interval,
+           created_at = $3::timestamptz + $2::interval - interval '15 minutes'
        WHERE id = $1`,
-      [id, offset],
+      [id, offset, ACTUAL_NOW],
     );
     return id;
   }
@@ -70,12 +72,12 @@ describe('gallery remaining payments at the gateway deadline', () => {
       const passed = await gatewayAttempt(q, 'Chờ thanh toán', '-1 second');
       const ahead = await gatewayAttempt(q, 'Chờ thanh toán', '1 second');
       // The business clock is long before every gateway deadline here.
-      const rows = await remainingPayments(q, 'GS-1020', BUSINESS_NOW);
+      const rows = await remainingPayments(q, 'GS-1020', BUSINESS_NOW, ACTUAL_NOW);
       assert.equal(byId(rows, equal).expired, true);
       assert.equal(byId(rows, passed).expired, true);
       assert.equal(byId(rows, ahead).expired, false);
 
-      const state = await loadState(q, 'GS-1020', BUSINESS_NOW);
+      const state = await loadState(q, 'GS-1020', BUSINESS_NOW, { realNow: ACTUAL_NOW });
       const aheadRow = byId(rows, ahead);
       assert.equal(state.liveUntil.getTime(), aheadRow.expires_at.getTime());
       const dto = paymentDto(byId(state.payments, equal), BUSINESS_NOW);
@@ -88,7 +90,7 @@ describe('gallery remaining payments at the gateway deadline', () => {
   test('with only an expired gateway attempt nothing is live', async () => {
     await inTransaction(async (q) => {
       await gatewayAttempt(q, 'Chờ thanh toán', '0 seconds');
-      const state = await loadState(q, 'GS-1020', BUSINESS_NOW);
+      const state = await loadState(q, 'GS-1020', BUSINESS_NOW, { realNow: ACTUAL_NOW });
       assert.equal(state.liveUntil, null);
     });
   });
@@ -96,7 +98,7 @@ describe('gallery remaining payments at the gateway deadline', () => {
   test('a paid gateway attempt stays paid with its own settledAt after the deadline', async () => {
     await inTransaction(async (q) => {
       const id = await gatewayAttempt(q, 'Đã thanh toán', '-1 second');
-      const rows = await remainingPayments(q, 'GS-1020', BUSINESS_NOW);
+      const rows = await remainingPayments(q, 'GS-1020', BUSINESS_NOW, ACTUAL_NOW);
       assert.equal(byId(rows, id).expired, false);
       const dto = paymentDto(byId(rows, id), BUSINESS_NOW);
       assert.equal(dto.status, 'Đã thanh toán');
@@ -111,11 +113,23 @@ describe('gallery remaining payments at the gateway deadline', () => {
         createdAt: vn('2026-10-23T13:55'),
         expiresAt: vn('2026-10-23T14:10'),
       });
-      const before = await remainingPayments(q, 'GS-1020', new Date(vn('2026-10-23T14:09')));
+      const before = await remainingPayments(
+        q,
+        'GS-1020',
+        new Date(vn('2026-10-23T14:09')),
+        ACTUAL_NOW,
+      );
       assert.equal(byId(before, id).expired, false);
-      const at = await remainingPayments(q, 'GS-1020', new Date(vn('2026-10-23T14:10')));
+      const at = await remainingPayments(
+        q,
+        'GS-1020',
+        new Date(vn('2026-10-23T14:10')),
+        ACTUAL_NOW,
+      );
       assert.equal(byId(at, id).expired, true);
-      const state = await loadState(q, 'GS-1020', new Date(vn('2026-10-23T14:10')));
+      const state = await loadState(q, 'GS-1020', new Date(vn('2026-10-23T14:10')), {
+        realNow: ACTUAL_NOW,
+      });
       assert.equal(state.liveUntil, null);
     });
   });

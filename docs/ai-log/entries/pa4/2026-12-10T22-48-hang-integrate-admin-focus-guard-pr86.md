@@ -1,0 +1,41 @@
+### 2026-12-10 22:48 — Hằng — Integrate the reviewed Admin focus guard from PR #86
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T22-41-hang-integrate-admin-focus-guard-pr86.md`, committed in `e593282`.
+- **Git state before:**
+  - HEAD `e593282`, with `39125cb` and `4c67cfd` (#77) as ancestors; tracked files and index clean, no `MERGE_HEAD`.
+  - The target `4d2495d` was confirmed on the remote and as the PR #86 head.
+  - `git merge-tree` gave tree `0d74550` with no conflict.
+- **Merge, left uncommitted:**
+  - `git merge --no-ff --no-commit 4d2495d`.
+  - `MERGE_HEAD` is `4d2495d`, with no unmerged paths; the index tree is `0d74550`.
+  - Only `client/src/pages/admin/BookingPanel.jsx` (`a8b65f4`) and `ConversationsPage.jsx` (`913f21a`) are staged, both equal to the target and to the review tree.
+  - Every other path is the same as HEAD. The subtrees `server`, `docs/api`, `mock` and `client` are the same objects as in the review tree `91f37b7`.
+  - Nothing was committed or pushed, and no PR was changed.
+- **Added (untracked, not staged):**
+  - `checks/pr86-focus-guard-integration/`: a README and `results/guard/`;
+  - `checks/pr86-focus-guard-integration-20261210.md`;
+  - this entry.
+- **Not changed:**
+  - product source, tests, contracts, mock and seed;
+  - the review harness, whose SHA-256 is still `052c1ecf…`;
+  - every earlier evidence and record;
+  - root `AI-LOG.md` and `brief.md`.
+- **Checks run by the assistant (Claude Code), on the merged working tree:**
+  - `npm run check`: passed. `git diff --cached --check`: clean.
+  - Temp `vite build`: passed, and byte-identical to the review tree's build.
+  - `--run guard` with a fresh seed and Express from this tree: **48/48**. In all eight cases Express answered 201 to the POST held at the response stage, and the answer was released unchanged. Where the Admin moved focus, it stayed in Tìm khách hàng with the value "Linh". Where the Admin waited, focus went to the chat log or to Xem booking, on screen and not covered.
+  - Nu: 8 documents, 0 errors and 0 warnings.
+  - `client/dist/`: the same 99 file hashes at the start and the end.
+- **Not rerun, because the product trees are identical:**
+  - main, text-200, extra and the 335-check harness: those results are mine, from the review on `91f37b7`;
+  - full server, PA3 and PA4: mine, from the #77 integration turn.
+- **Not my checks:**
+  - Codex's comparisons;
+  - Yến's mock cases;
+  - GitHub CI on `aeffe7c`.
+- **Known limits:** F2, F3 (pre-existing focus on `body` after a failure) and F4 remain open and non-blocking.
+- **Environment at the end:**
+  - Express, preview and Chrome are stopped, and the ports are free.
+  - The container `gradstudio-hang-pg17-test` is stopped again, as it was at the start; it had no other session.
+- **Went wrong:** nothing.

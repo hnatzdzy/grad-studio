@@ -1,6 +1,7 @@
 // SQL of docs/api/gallery.md and the parts of docs/api/staff-jobs.md that read the same records:
 // previews, the saved choice, the editing record and the remaining payments. Every value from a
 // request is a parameter. `q` is the pool or the client of an open transaction.
+import { gatewayDeadline, paymentExpired } from '../gateway-deadline.js';
 
 const BOOKING_SELECT = `
   SELECT b.code, b.customer_id, u.name AS customer_name, b.conversation_id, b.status,
@@ -79,25 +80,33 @@ export async function replaceSelection(q, code, photos, savedAt) {
 
 /**
  * The remaining payments of a booking, oldest first, each with `expired`: whether it is still
- * `Chờ thanh toán` but has reached an expiry condition of payments.md. Its business deadline is
- * compared with `now`, the app's clock; a real gateway attempt's stored gateway deadline is
- * compared with the database's actual time, as the payment endpoints do. At the deadline exactly
- * it is expired. Nothing is written.
+ * `Chờ thanh toán` but has reached an expiry condition of payments.md, decided by Vy's
+ * `paymentExpired` exactly as the payment endpoints decide it: the business deadline against
+ * `now`, the app's clock, and the gateway deadline (the stored one, or for a VNPay attempt without
+ * it the deadline of its trusted stored checkout URL) against `realNow`, the actual time the
+ * caller captured. At the deadline exactly it is expired. `deadline` is the instant that ends it
+ * as the payment side names it (`gatewayDeadline ?? expires_at`). The gateway columns are read
+ * only for that decision and are not returned. Nothing is written.
  * @param {import('pg').Pool | import('pg').PoolClient} q
  * @param {string} code
  * @param {Date} now the app's clock
+ * @param {Date} realNow the actual time
  */
-export async function remainingPayments(q, code, now) {
+export async function remainingPayments(q, code, now, realNow) {
   const { rows } = await q.query(
     `SELECT id, booking_code, type, amount, status, created_at, expires_at, settled_at,
-       status = 'Chờ thanh toán'
-         AND (expires_at <= $2
-              OR (gateway_expires_at IS NOT NULL AND gateway_expires_at <= CURRENT_TIMESTAMP))
-         AS expired
+       provider, gateway_expires_at, gateway_response
      FROM payments WHERE booking_code = $1 AND type = 'remaining' ORDER BY created_at, id`,
-    [code, now],
+    [code],
   );
-  return rows;
+  return rows.map(({ provider, gateway_expires_at, gateway_response, ...row }) => {
+    const gateway = { provider, gateway_expires_at, gateway_response, expires_at: row.expires_at };
+    return {
+      ...row,
+      expired: row.status === 'Chờ thanh toán' && paymentExpired(gateway, now, realNow),
+      deadline: gatewayDeadline(gateway) ?? row.expires_at,
+    };
+  });
 }
 
 /** The jobs of a booking: `{ id, type, user_id, status }`. */
