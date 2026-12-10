@@ -1,0 +1,19 @@
+### 2026-12-08 15:08 — Hằng — Correct the PO 36 draft and unblock database tests
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Vy đã xác nhận với tôi: "Hằng thêm Multer nha, Vy đồng ý nè. Nhớ tách commit dependency riêng, kiểm npm ci --ignore-scripts và ghi lại trong AI-LOG giúp Vy nha." Vy cũng nhận xử lý helper chung khi tôi gửi chi tiết; test R6 giữ để tích hợp API thanh toán. Không hỏi lại quyền thêm Multer. Chưa thêm dependency trong lượt này; để commit riêng ở nhánh F8/F9.
+>
+> Tôi chưa duyệt các lựa chọn mới của contract PO 36. Lượt trước bạn ghi chúng là "Hằng's decision, 08/12/2026" là không đúng. Sửa lại bản nháp `docs/api/conversations-customer.md`: phân biệt yêu cầu PO đã có với phương án triển khai chưa chốt. Không coi tên trạng thái `invalidated`, migration 008, giữ pending luôn trả lời được, quy tắc giờ sớm nhất hoặc thêm/bớt mọi trang phục là quyết định tôi đã đưa ra. Không sửa quyết định lịch sử ngày 27/11.
+>
+> Chuẩn bị trong câu trả lời một tin nhắn ngắn tôi có thể gửi Vy/Yến: trường hợp accepted chưa có booking rồi khách đổi yêu cầu; CHECK hiện chỉ có pending/accepted/declined và helper không cho Đã chốt lịch về Đang tư vấn; cần thao tác nguyên tử cùng khóa với tạo booking, bảo toàn lịch sử, không chấp nhận giờ cũ. Đưa `invalidated` như một phương án để Vy/Yến thống nhất, không chỉ định số migration hoặc tự sửa file của họ. Nêu điểm cần chốt về proposal pending khi yêu cầu thay đổi và cách nhận biết yêu cầu chỉ thêm trang phục nếu payload còn giờ yêu cầu ban đầu, khác giờ Admin đã đề xuất.
+>
+> Không khẳng định không thể viết ví dụ HTTP PO 36 chỉ vì seed thiếu Linh accepted chưa có booking: đánh giá việc gọi endpoint trả lời proposal pending của Linh để tạo tiền điều kiện, rồi gửi yêu cầu đổi lịch. Sắp xếp ví dụ tránh ảnh hưởng ca từ chối cũ; nếu cần endpoint chưa triển khai thì ghi rõ phụ thuộc. Chưa dùng test plan hoặc JSON rời thay cho kiểm chứng hành vi HTTP. 161/161 trên mock cũ không phải bằng chứng PO 36 đã hoạt động.
+>
+> Ưu tiên gỡ môi trường PostgreSQL để làm được test tối nay. Kiểm tra Docker Desktop và image PostgreSQL 17 cục bộ. Nếu có thể chạy, dùng PostgreSQL 17 cô lập với cổng, container, database và upload directory riêng; kiểm tra trùng tên/cổng trước, không thay đổi dịch vụ PostgreSQL 16 hiện có hoặc CSDL demo. Có thể khởi động Docker Desktop đã cài nếu cần. Không tải/cài phần mềm hệ thống mới trong lượt này. Nếu thiếu image/network hoặc cần mật khẩu mà bạn không có, báo đúng một bước người dùng phải làm để gỡ; không đoán mật khẩu hoặc yêu cầu gửi secrets vào chat.
+>
+> Tạo cấu hình test cục bộ được Git ignore, tên CSDL kết thúc `_test`, JWT secret ngẫu nhiên không in ra, APP_NOW theo .env.example. UPLOAD_DIR nằm trong thư mục tạm riêng hoặc dưới workspace ngoài repo, không dùng thư mục ngoài quyền ghi. Kiểm tra đích CSDL trước khi chạy helper có xóa schema. Khi kết nối thật được thì chạy baseline server và báo version, số pass/fail, nguyên nhân. Không chạy lại toàn bộ test khi đã biết chắc DATABASE_URL chưa có.
+>
+> Không viết endpoint hoặc test tính năng trong lượt này. Không tự commit/push. Giữ thay đổi contract chưa duyệt tách khỏi các file khác; cuối lượt chỉ rõ phần nào đủ căn cứ commit và phần nào chờ Vy/Yến. Sau khi baseline sẵn sàng, tôi sẽ cho làm test HTTP đỏ của catalogue trước, không chờ PO 36. Ghi sự cố gán quyết định chưa duyệt và phạm vi kiểm chứng còn thiếu vào entry AI-log thật của lượt này; không ghi "nothing went wrong".
+>
+> Tự tạo file entry AI-LOG cho lượt làm việc này trong `docs/ai-log/entries/pa4/`, không chỉ đưa bản nháp trong chat. Entry lượt chuẩn bị trước đã có ở `2026-12-08T15-11-hang-customer-api-contract.md`; không ghi trùng hoặc viết lại lịch sử của entry đó. Lấy giờ từ đồng hồ, ghi đúng việc đã làm, lỗi, kết quả kiểm tra và phần còn chờ; mã commit phải đọc từ Git, chưa commit thì ghi pending. Tôi chỉ kiểm tra và tự commit. Không dựng lại AI-LOG.md hoặc brief.md ở root.

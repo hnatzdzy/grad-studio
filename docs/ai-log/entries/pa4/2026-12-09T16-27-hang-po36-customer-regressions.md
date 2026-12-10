@@ -1,0 +1,48 @@
+### 2026-12-09 16:27 — Hằng — Add customer PO36 regressions before implementation
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T16-08-hang-po36-customer-regressions.md`, committed in `9e7dfdf`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `9e7dfdf`.
+  - The contract was committed in `76f1d7a` and the handoff in `e1e6467`; both are before this test in the history.
+- **Changed (not staged or committed):**
+  - `server/test/R2-PO36-customer-endpoints.test.js` (new, 41 tests). Requests, answers and reads go over HTTP to the production customer routes.
+    - Setup that is not a customer endpoint:
+      - Thảo's proposals come from Vy's shared `proposeTime`, not Yến's Admin endpoint, which is not in this branch;
+      - bookings come from Vy's shared `withBookableProposal` with a SQL insert in its callback;
+      - some invalidated states are set up in SQL (labelled `SQL setup` in the test name);
+      - a catalogue extra `Thuê vest` is a test-only fixture;
+      - two `messages` triggers are test-only: one fails the append, one holds the transaction on an advisory lock for the race.
+    - Each fixture and trigger is removed in `finally`, and the seed is restored before each test.
+  - This entry.
+- **Not changed:**
+  - production source, shared helpers and Vy's tests;
+  - old assertions, contract, seed, mock, workflow;
+  - root `AI-LOG.md` and `brief.md`; `client/dist/`.
+  - Vy's F9 commit is not merged. No stage, commit or push.
+- **Coverage:**
+  - Pending and accepted proposals, one change at a time: day, hour, package, head count of `pkg-ky-yeu` (from a ky-yeu baseline), shoot type without a package, make-up added to a package that includes it, make-up removed, an extra not on the costume list (fixture).
+  - For each change: the exact reason in the write response, GET detail and GET list; `proposalId`, snapshot and `answered_at` kept; earlier messages kept; the `proposal` message has no status or reason; both answers 409; nothing appended.
+  - Kept: an equal request, order only (its own baseline), a costume added, a costume of the earlier request removed (its own baseline). Each checks the 09:00 request against the 13:00 proposal, and, for accepted, that the shared booking guard still sees the agreement.
+  - No earlier request: `conv-customer2-question`. Repeated requests after invalidation.
+  - Text on pending, accepted and invalidated proposals.
+  - Answers on an invalidated proposal (SQL setup). Controls: replaced before invalidated, already answered.
+  - Refusals 401, 403 (Admin and another customer), 404 and 400 (`costumeExtras` in the body and inside `request`, an unknown extra), with every table compared.
+  - Rollback after an append failure, with a retry that must invalidate.
+  - Routing from a booked thread, from a `Hoàn thành` thread, and with no open thread.
+  - The race in both orders.
+- **Checks run by the assistant in this turn (sequential, DB `127.0.0.1:55437/gradstudio_test` from `server/.env`, no gateway):**
+  - **First run:** 41 tests, 25 failed. Two of them were a fault in the test: the booking callback received the locked context, not the client (`q.query is not a function`). Fixed in the test (`(locked, facts) => insertBooking(locked.db, facts)`) before the baseline below.
+  - **Baseline red on the unchanged source:** `node --env-file-if-exists=.env --test --test-concurrency=1 test/R2-PO36-customer-endpoints.test.js` gives **41 tests, 16 pass, 25 fail**, 0 skipped or cancelled. Every failure is a business assertion:
+    - 14 change cases, 2 fixture cases, no earlier request, repeated requests, rollback retry, booked-thread and `Hoàn thành` routing: the proposal stays `pending`/`accepted`, or the thread stays `Đã chốt lịch`, after a changed request.
+    - Text on invalidated, and the two answer tests (SQL setup): `invalidationReason` is missing from the response. In the answer tests both 409 answers already pass; only the mapping is red.
+    - Race, request first: `Missing expected rejection`, because the booking guard created a booking after the request.
+  - **The 16 passing are controls:** the reason absent for pending, accepted and declined; the 8 kept cases; text on pending and accepted; the replaced and already-answered controls; refusals; routing with no open thread; race, booking first.
+  - After the run, no `po36_test` trigger or function and no `Thuê vest` extra was left in the database (checked by query).
+  - `npm run check` passed; `git diff --check` gave no output.
+  - `git status`: only the new test file, this entry and `client/dist/` are untracked; `server/src`, `server/db`, `docs/api`, `mock`, `.github` and `client/src` have no diff.
+- **Not run:** the full server suite and the PA4 contract runner, because no source changed.
+- **Limits:**
+  - The race uses Vy's shared booking guard with a SQL insert, not Yến's production `POST /api/admin/bookings`. The request side is the production endpoint.
+  - The order is controlled by locks: a test trigger holds the request's transaction, or the guard's callback waits, and `pg_stat_activity` shows the second session waiting before release. It is not `Promise.all`.
+- **Note for review:** the header comment of `server/test/conversations-customer.test.js` still says PO 36 is undecided, and its routing test skips the booking-request proposal assertion for that reason. Neither was edited. After implementation, those booking requests to `conv-linh-pending` will invalidate `prop-linh-pending`; no assertion there checks it, so no old test is expected to break. The proposed comment update is left for review.

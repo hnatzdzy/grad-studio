@@ -32,14 +32,29 @@ import './gallery.css';
 // - draft: the photo IDs the customer has ticked; onDraftChange(nextIds).
 // - save: { status: 'idle' | 'saving' | 'error', error, sentIds }; onSave(). The draft
 //   cannot change while saving, so the answer never wipes a newer draft.
-// - pay: { status: 'idle' | 'starting' | 'error', error }; onPayRemaining(). Without
-//   onPayRemaining (no test gateway route in the app yet) the button stays disabled and
-//   says so.
+// - pay: { status: 'idle' | 'starting' | 'choosing' | 'error', error }; onPayRemaining().
+//   Without onPayRemaining the button stays disabled and says why.
+// - payBooking: { status: 'loading' | 'ready' | 'error', error, onRetry }, the customer
+//   booking the payment dialog needs; its error has its own Thử lại and leaves the gallery,
+//   the draft and the notes as they are.
+// - paymentLink(id, className, label): a router link to /thanh-toan-thu/{id}, for a live
+//   remaining attempt served in gallery.remainingPayments and for the PO 37 409 details.
 // - notice: a sentence from the container about the draft after a reload, or nothing.
 // - images: { [photoId]: { status, src } }; onNeedPhoto(id), onRetryPhoto(id). A ready
 //   src that fails to load or decode is shown as that photo's error with Thử lại, which
 //   calls onRetryPhoto(id); the view never fetches or retries by itself.
 // - backLink, progressLink: nodes from the container (router links), or nothing.
+
+const PAYMENT_ID = /^pay-[0-9]+$/;
+
+// The attempt to resume after a PO 37 409: its ID, only when the details are well formed.
+function resumeOf(error) {
+  if (error?.status !== 409) return null;
+  const { paymentId, expiresAt } = error.details ?? {};
+  if (typeof paymentId !== 'string' || !PAYMENT_ID.test(paymentId)) return null;
+  if (typeof expiresAt !== 'string' || !Number.isFinite(Date.parse(expiresAt))) return null;
+  return paymentId;
+}
 
 function SkeletonGrid() {
   return (
@@ -65,6 +80,8 @@ export default function ChoosePhotosView({
   onSave,
   pay,
   onPayRemaining,
+  payBooking,
+  paymentLink,
   images,
   onNeedPhoto,
   onRetryPhoto,
@@ -93,6 +110,18 @@ export default function ChoosePhotosView({
   // photos enough room (useBarSticks); otherwise it scrolls with the page where it stands.
   const [bar, setBar] = useState(null);
   const barSticks = useBarSticks(bar);
+  // The pay button is disabled while the provider choice is open, so the browser cannot give
+  // focus back to it when F7's dialog closes; it is given back here, to the visible one.
+  const rootRef = useRef(null);
+  const lastPay = useRef(pay?.status ?? 'idle');
+  useEffect(() => {
+    const before = lastPay.current;
+    const now = pay?.status ?? 'idle';
+    lastPay.current = now;
+    if (before !== 'choosing' || (now !== 'idle' && now !== 'error')) return;
+    const buttons = rootRef.current?.querySelectorAll('[data-pay-button]') ?? [];
+    [...buttons].find((b) => b.getClientRects().length > 0 && !b.disabled)?.focus();
+  }, [pay?.status]);
 
   const ready = status === 'ready' && gallery;
   const previews = useMemo(() => (ready ? (gallery.previews ?? []) : []), [ready, gallery]);
@@ -226,17 +255,33 @@ export default function ChoosePhotosView({
   else if (limit !== null && ids.length > limit) saveWhy = overLimitMessage(limit);
   const canSave = saveWhy === null;
 
+  // A live remaining attempt, as the server served it: resumed by its link, never by a new
+  // POST and never expired by the browser's clock (a reload of the gallery decides).
+  const paid = Boolean(gallery?.selection?.locked);
+  const live = paid
+    ? null
+    : ((gallery?.remainingPayments ?? []).findLast(
+        (p) => p?.type === 'remaining' && p.status === 'Chờ thanh toán' && PAYMENT_ID.test(p.id),
+      ) ?? null);
+
   // Pay the 70%: the server's flag, and never with a draft that is not saved.
-  const starting = pay?.status === 'starting';
+  const starting = pay?.status === 'starting' || pay?.status === 'choosing';
   let payWhy = null;
-  if (!gallery?.canPayRemaining) payWhy = gallery?.payRemainingNotice ?? 'Chưa thể thanh toán 70%.';
+  if (live && dirty) payWhy = 'Lưu lựa chọn trước khi tiếp tục thanh toán 70%.';
+  else if (live && saving) payWhy = 'Đang lưu lựa chọn…';
+  else if (live) payWhy = null;
+  else if (!gallery?.canPayRemaining)
+    payWhy = gallery?.payRemainingNotice ?? 'Chưa thể thanh toán 70%.';
   else if (dirty) payWhy = 'Lưu lựa chọn trước khi thanh toán 70%.';
   else if (saving) payWhy = 'Đang lưu lựa chọn…';
-  else if (!onPayRemaining)
-    payWhy = 'Trang thanh toán thử chưa có trên bản này, chưa thanh toán 70% được.';
-  else if (starting) payWhy = 'Đang mở trang thanh toán thử…';
+  else if (payBooking?.status === 'loading') payWhy = 'Đang tải thông tin booking…';
+  else if (payBooking?.status === 'error')
+    payWhy = 'Chưa tải được thông tin booking để mở thanh toán.';
+  else if (!onPayRemaining) payWhy = 'Chưa mở được thanh toán 70%.';
+  else if (starting) payWhy = 'Đang mở thanh toán…';
   const canPay = payWhy === null;
-  const paid = Boolean(gallery?.selection?.locked);
+  const liveWhy = 'Bạn đang có một giao dịch chờ thanh toán. Tiếp tục giao dịch đó.';
+  const conflict = resumeOf(pay?.status === 'error' ? pay.error : null);
   const remaining = formatDong(gallery?.remaining);
 
   const header = (
@@ -286,9 +331,27 @@ export default function ChoosePhotosView({
         </p>
       )}
       {pay?.status === 'error' && pay.error && (
-        <p className="cu-g-alert" role="alert">
-          {pay.error.message}
-        </p>
+        <div className="cu-g-alert" role="alert">
+          <p>{pay.error.message}</p>
+          {conflict &&
+            paymentLink?.(conflict, 'cu-g-alert-link', 'Tiếp tục giao dịch đang chờ thanh toán')}
+        </div>
+      )}
+      {!live && gallery?.canPayRemaining && payBooking?.status === 'error' && (
+        <div className="cu-g-alert" role="alert">
+          <p>
+            Chưa tải được thông tin booking để mở thanh toán. Các ảnh và ghi chú bạn đang chọn vẫn
+            được giữ.
+          </p>
+          {payBooking.error?.message && <p>{payBooking.error.message}</p>}
+          <button
+            type="button"
+            className="cu-button cu-button-outline"
+            onClick={payBooking.onRetry}
+          >
+            Thử lại
+          </button>
+        </div>
       )}
     </div>
   );
@@ -306,18 +369,26 @@ export default function ChoosePhotosView({
       {saving ? 'Đang lưu…' : 'Lưu lựa chọn'}
     </button>
   );
-  const payButton = (whyId, short = false) => (
-    <button
-      type="button"
-      className="cu-button cu-button-block"
-      onClick={canPay ? onPayRemaining : undefined}
-      disabled={!canPay}
-      aria-describedby={whyId}
-      aria-busy={starting || undefined}
-    >
-      {remaining && !short ? `Thanh toán 70% (${remaining})` : 'Thanh toán 70%'}
-    </button>
-  );
+  const payButton = (whyId, short = false) =>
+    live && paymentLink && !dirty && !saving ? (
+      paymentLink(live.id, 'cu-button cu-button-block', 'Tiếp tục thanh toán')
+    ) : live ? (
+      <button type="button" className="cu-button cu-button-block" disabled aria-describedby={whyId}>
+        Tiếp tục thanh toán
+      </button>
+    ) : (
+      <button
+        type="button"
+        className="cu-button cu-button-block"
+        onClick={canPay ? onPayRemaining : undefined}
+        disabled={!canPay}
+        data-pay-button
+        aria-describedby={whyId}
+        aria-busy={starting || undefined}
+      >
+        {remaining && !short ? `Thanh toán 70% (${remaining})` : 'Thanh toán 70%'}
+      </button>
+    );
 
   let body = null;
   if (ready && previews.length === 0) {
@@ -460,7 +531,7 @@ export default function ChoosePhotosView({
               </div>
             </div>
             <p id={ID.barWhy} className="cu-g-why">
-              {paid ? null : dirty ? saveWhy : payWhy}
+              {paid ? null : dirty ? saveWhy : (payWhy ?? (live ? liveWhy : null))}
             </p>
           </div>
         </div>
@@ -519,7 +590,8 @@ export default function ChoosePhotosView({
                 )}
                 {payButton(ID.payWhy)}
                 <p id={ID.payWhy} className="cu-g-why">
-                  {payWhy ?? 'Bạn vẫn đổi được lựa chọn cho tới khi thanh toán 70%.'}
+                  {payWhy ??
+                    (live ? liveWhy : 'Bạn vẫn đổi được lựa chọn cho tới khi thanh toán 70%.')}
                 </p>
               </>
             )}
@@ -533,7 +605,7 @@ export default function ChoosePhotosView({
   }
 
   return (
-    <div className="cu-g">
+    <div className="cu-g" ref={rootRef}>
       {header}
       <AsyncView
         status={status}

@@ -4,9 +4,11 @@
 
 ## Contract targets
 
-The flat files are the current shared resource contracts; payments.md describes PA#4 VNPay confirmation and ZaloPay status queries. Check Express resources against a separately fresh seed per file, as required by the PA#4 rubric. Steps only the gateway can produce may be shown by refusals. The booking `mode=error` example is deliberately retained and remains unmet on Express. Other resources are still being migrated by their owners.
+The flat resource contracts target PA#4 Express on a fresh seed and fresh server per file. Explicit `<!-- contract:pa3:start -->` / `<!-- contract:pa3:end -->` and corresponding `pa4` markers declare milestone-specific examples. Unmarked examples apply to both targets. Unknown or unbalanced markers are errors. The ordinary PA#4 booking read returns 200; the PA#3 error-mode example remains 500.
 
-For PA#3, run `node checks/run-mock-contract.mjs --base http://localhost:3001` against a freshly started mock. It sends every shared example unchanged, substituting only [the mock payment contract](mock/payments.md) and the one payment-result row in the endpoint table. No other resource is filtered or replaced. This preserves the simulated deposit/job sequence without making Express accept an unsigned outcome. The original course checker is unchanged.
+PA#3 uses the complete preserved contract view in [mock/pa3/](mock/pa3/README.md), recorded from commit `4d96fb5` with the previously approved mock payment substitution and checksums in `manifest.json`. Run `node checks/run-mock-contract.mjs --base http://localhost:3001` against one freshly started mock. Every preserved resource and example runs in its original sequence; later PA#4 example changes do not change this set.
+
+Run `node --env-file-if-exists=server/.env checks/run-server-contract.mjs` for PA#4 against a disposable test database. It restarts Express and resets/seeds before each file, reports missing endpoints as failures and checks aggregate endpoint coverage. `--only file.md` is diagnostic partial verification, never the full CI gate. The original course checker remains unchanged for both targets.
 
 ## Base
 
@@ -192,6 +194,8 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-08: With Vy's approval, separate PA#3 preserved mock examples from current fresh-seed PA#4 examples. Explicit milestone scopes preserve the mock-only 500 example and add the ordinary Express 200 read; every endpoint and every target-specific example remains checked.
 
 - 2026-12-05: Replace the PA#3 outcome simulation in the Express endpoint table with VNPay signed browser-return confirmation, and document missing-gateway configuration (503). The mock retains its historical simulation for the PA#3 client.
 

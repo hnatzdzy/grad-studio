@@ -1,0 +1,26 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "renderedDocuments": [
+    {
+      "name": "k12-link-1280.html.txt",
+      "sha256": "db3cd95e76de00d2f6a41ab34129d4c64d94e186fd98b54e31046c04d7eec654"
+    },
+    {
+      "name": "k12-link-360.html.txt",
+      "sha256": "db3cd95e76de00d2f6a41ab34129d4c64d94e186fd98b54e31046c04d7eec654"
+    },
+    {
+      "name": "k12-done-1280.html.txt",
+      "sha256": "11936ecb56bb2931744a6955bc089b696def3675b98a52dabd83b637e1f32a25"
+    }
+  ]
+}

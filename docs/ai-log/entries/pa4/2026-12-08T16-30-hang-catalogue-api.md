@@ -1,0 +1,27 @@
+### 2026-12-08 16:30 — Hằng — Implement the public catalogue API
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-08T15-38-hang-catalogue-api.md`.
+- **Tests this work answers:** `server/test/catalogue.test.js`, committed in `525ffa7` (*Add failing HTTP tests for the public catalogue endpoints*), before any code. `git diff 525ffa7 -- server/test` is empty after the work: the tests were not changed.
+- **Changed:** endpoint commit pending.
+  - New: `server/src/routes/catalogue.js` (public router, no `requireAuth`), `server/src/controllers/catalogue.js`, `server/src/services/catalogue.js`, `server/src/repositories/catalogue.js`.
+  - `server/src/routes/index.js`: the import and the one line `app.use('/api/catalogue', catalogueRouter)`.
+  - Every answer is read from PostgreSQL with parameterised queries, ordered by the seed's `position`: services; packages by the position of their service, then their own; extras; samples; reviews.
+  - Computed in the service: `fromPrice` (the lowest current price of the service's packages, with that package's pricing model), `headcountLimits` (`null` for `fixed`), `serviceName`, a package's extras in catalogue order, and the reviews of its service only. `includes_makeup` is not selected.
+  - `pkg-khong-co` answers `404 NOT_FOUND` `Không tìm thấy gói chụp này.` through the shared `notFound`.
+  - No validation rule was added, the mock-only `?mode=` changes nothing, and no dependency was added. Contract, tests, seed, mock, UI, shared helpers and auth were not changed.
+- **Rejected:** none.
+- **Went wrong → caught by → follow-up:** After the code passed its tests, `npm run check` failed on the Prettier format of `server/src/repositories/catalogue.js`, a wrapped `db.query` call. The fix was `prettier --write` on that file only. Hằng interrupted that command while it ran, then asked to continue. Claude checked that the format had been written and that no test process was left running, then ran the checks again (below).
+- **Checks:**
+  - All tests ran on `gradstudio_test` (PostgreSQL 17.11, container `gradstudio-hang-pg17-test`).
+  - `node --env-file-if-exists=.env --test --test-concurrency=1 test/catalogue.test.js`: 15/15 pass on the first run of the code, and again after the format fix.
+  - `npm test` in `server/`: 164 tests, 164 pass, 0 fail, 0 cancelled, about 69 s. This ran before the format-only change, which did not change behaviour; after it only the 15 catalogue tests were run again.
+  - `npm run check` at the root: passed after the format fix. `git diff --check`: clean.
+  - contract-check `--only catalogue.md` against Express: 6/6 examples answered as written.
+  - The smoke used a separate demo database, `gradstudio_demo_hang`, created in the same container and seeded with `npm run seed`'s script, never the one the suite resets.
+    - Express ran on 3001. `vite preview` served a fresh build written to a scratch folder, so `client/dist/` (untracked, built 29/11, without the catalogue photos) was not overwritten.
+    - Through the preview's proxy: `/`, `/goi`, `/goi/pkg-tot-nghiep-premium` and `/goi/pkg-khong-co` answer 200 with the app shell. `/api/catalogue` has 3 services, 3 packages, 3 extras and 3 reviews. Each package detail answers 200 with 6 samples and the 1 review of its service, and the unknown package answers the contract's 404.
+    - All 24 photo URLs the API returns (covers and samples) answer 200 `image/jpeg` with JPEG bytes.
+    - Both servers were stopped afterwards.
+- **Not checked:** No browser was available in this session. The F1 screens were not rendered, so nothing is claimed about K1–K3 in the UI: data shown, the *Không tìm thấy gói* screen, the 360/768/1280 widths, the loading, error and empty states. Running `vite` dev against Express would ask Express for `/catalogue/` photos, which it does not serve; the production build and `vite preview` serve them, as `catalogue.md` *Changes* (2026-12-02) says. If a service ever had no package, `fromPrice` would be `null`, which the contract does not allow; PO 14 rules that case out and the seed has none.
+- **Remaining:** Hằng reviews and commits the endpoint code and this entry separately; a browser smoke of K1–K3 on Express is still to do.

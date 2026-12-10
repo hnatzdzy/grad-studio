@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "width": 360,
+      "textPercent": 100,
+      "locked": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "scrollWidth": 360,
+      "fontSize": "16px"
+    },
+    {
+      "width": 360,
+      "textPercent": 200,
+      "locked": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "scrollWidth": 360,
+      "fontSize": "32px"
+    },
+    {
+      "width": 768,
+      "textPercent": 100,
+      "locked": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "scrollWidth": 768,
+      "fontSize": "16px"
+    },
+    {
+      "width": 768,
+      "textPercent": 200,
+      "locked": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "scrollWidth": 768,
+      "fontSize": "32px"
+    },
+    {
+      "width": 1280,
+      "textPercent": 100,
+      "locked": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "scrollWidth": 1280,
+      "fontSize": "16px"
+    },
+    {
+      "width": 1280,
+      "textPercent": 200,
+      "locked": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "scrollWidth": 1280,
+      "fontSize": "32px"
+    },
+    {
+      "HTTPReproposal": 201,
+      "newStatus": "pending",
+      "historyPreserved": true
+    }
+  ],
+  "pageErrors": [],
+  "failedApi": ["catalogue"]
+}

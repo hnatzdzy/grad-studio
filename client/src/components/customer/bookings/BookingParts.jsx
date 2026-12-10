@@ -118,6 +118,20 @@ export function Milestones({ booking }) {
   );
 }
 
+export function DepositHoldNotice({ booking }) {
+  if (booking.status !== 'Chờ cọc 30%') return null;
+  const deposit = booking.payments.find(
+    (p) => p.type === 'deposit' && p.status === 'Đã thanh toán',
+  );
+  return (
+    <p className="f7-alert">
+      {deposit
+        ? `Đã nhận cọc ${money(deposit.amount)} nhưng lịch vừa bị trùng. Studio sẽ liên hệ đổi giờ. Bạn không cần thanh toán cọc lại.`
+        : 'Lịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.'}
+    </p>
+  );
+}
+
 export function Prices({ booking }) {
   return (
     <dl className="f7-rows f7-money">

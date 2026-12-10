@@ -1,0 +1,66 @@
+### 2026-12-09 17:49 — Hằng — Integrate the handed-off payment hook and complete the F9 payment UI
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T17-32-hang-f9-payment-ui.md`, committed in `a9bab7a`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `a9bab7a`.
+  - The local merge of `0d5e3c1d5f803b80bd65bae3558cb1c5e8469600` was approved in the request.
+- **Merge (staged, not committed):**
+  - The assistant checked the approved commit before merging: hash `0d5e3c1…`, parent `879c92f`, which is already in the branch; there was no earlier `MERGE_HEAD`.
+  - Then `git merge --no-ff --no-commit 0d5e3c1d5f803b80bd65bae3558cb1c5e8469600` stopped cleanly. `MERGE_HEAD` is `0d5e3c1…`.
+  - The index holds only the three incoming files: `client/src/components/customer/bookings/usePaymentStart.js`, `docs/ai-log/entries/pa4/2026-12-09T16-08-vy-f9-payment-conflict.md` and `docs/brief/entries/pa4/2026-12-09T16-07-vy-f9-payment-conflict.md`.
+- **F9 changes (unstaged, outside the merge index):**
+  - `client/src/components/customer/gallery/usePaymentBooking.js` (new, F9 only):
+    - one `getBooking` (`GET /api/bookings/{code}`) per visit, session and booking;
+    - aborted on leave, change of booking or sign-out; an answer of an earlier visit is dropped;
+    - Thử lại sends nothing while a request is out;
+    - an answer whose `code` differs is an error.
+  - `client/src/pages/customer/ChoosePhotosPage.jsx`:
+    - `usePaymentStart(valid ? code : null, { navigateOnConflict: false })`;
+    - renders F7's `PaymentProviderDialog` with the loaded booking when `payment.choice` is set;
+    - `onPayRemaining` is passed only once the booking of this code is loaded;
+    - passes the booking state and a router `Link` builder for `/thanh-toan-thu/{id}`.
+  - `client/src/components/customer/gallery/ChoosePhotosView.jsx`:
+    - a live `remaining` attempt served in `gallery.remainingPayments` (`Chờ thanh toán`, ID `^pay-[0-9]+$`) replaces the POST button with **Tiếp tục thanh toán**, in both the aside and the bar. That link is disabled while the draft is unsaved or saving;
+    - the pay reasons now cover loading, error, opening and choosing;
+    - a 409 shows `error.message` as sent. A resume link is added only for well-formed `details.paymentId` and `expiresAt`;
+    - a failed booking load shows an alert with Thử lại and leaves the gallery, draft and notes;
+    - focus is given back to the visible pay button when the provider dialog closes without a POST.
+  - `client/src/components/customer/gallery/gallery.css`: styles for the alert's link and button (`--tap-size`).
+  - This entry.
+- **Not changed:**
+  - Vy's hook, dialog and F7 CSS; the K7/K8 callers;
+  - server, contract, mock, seed, workflow, dependencies;
+  - the PO 36 work; `client/dist/`.
+  - No commit or push.
+- **Checks run by the assistant in this turn:**
+  - `npm run check` passed.
+  - `git diff --check` and `git diff --cached --check` gave no output.
+  - **Client build:** `vite build` to an absolute temp folder outside the repo passed, with the existing warning about a chunk over 500 kB. `client/dist/` was not written.
+  - **Browser harness:** simulated HTTP, not Express and not a live gateway. Headless Chrome was driven over CDP with Node built-ins only, from a script in the session scratchpad (not in the repo). It used the temp build through `vite preview`. Every `/api` request, and the VNPay/ZaloPay sandbox hosts, was answered inside the browser by CDP Fetch interception with contract-shaped fixtures. Final run: **47/49 checks**. Passed:
+    - direct route; one booking GET on load; dialog with GS-1020, `Chân dung CV`, the first milestone and 483.000đ;
+    - focus inside the dialog, and Tab trapped in it;
+    - ESC and the close button send no POST, and focus returns to the pay button;
+    - a double click on VNPay sends one POST;
+    - a PO 37 409 stays on `/chon-anh/GS-1020`, shows the exact message and the link to `/thanh-toan-thu/pay-7`, keeps the count and the note, and sends no retry POST;
+    - invalid 409 details give the message without a link;
+    - a live `pay-5` at 360 and 1280 shows a resume link and no **Thanh toán 70%** button; the resume opens `/thanh-toan-thu/pay-5` with a payment GET, no POST and no external navigation;
+    - booking 500: alert, Thử lại, pay disabled with its reason, gallery and draft kept. A double Thử lại sent one request and reached the loading state, then pay was enabled; the gallery was not reloaded;
+    - stale answers: a held 201 with a sandbox URL after leaving the page gives no navigation; a held booking answer after changing to `/chon-anh/GS-1024` is not shown; a held 409 after **Đăng xuất** is dropped;
+    - F7's default on K8 (`/lich-chup/GS-1024`, deposit) still navigates to `/thanh-toan-thu/pay-9` on the PO 37 409;
+    - at 360, 768 and 1280: pay buttons, dialog options and close button, and the 409 link are all ≥ 44 px; the dialog stays inside the viewport. 360 and 1280 have no horizontal overflow;
+    - no page exceptions.
+  - **The 2 failures (768 px horizontal overflow, 8 px):** the bar `.cu-g-bar` bleeds 32 px while the `.cu` container has 24 px. The same harness on a build of `a9bab7a` (before the merge and F9; a temp `git archive` copy, removed afterwards) gives the same 8 px at 768 and none at 360 or 1280. So it was there before this change. It is not fixed here: the cause is the container padding rules of `customer.css`, outside the payment UI.
+  - Screenshots of the 409 state at 360, 768 and 1280 were checked by eye in the scratchpad; they are not in the repo.
+- **Not run:**
+  - Express with the test DB, and any real or sandbox gateway;
+  - the full server suite and the PA4 runner (only UI and the hook handoff changed);
+  - the W3C checker, the Accessibility pane, and 200 % text zoom.
+  - The PO 36 baseline still has 24 failures because the request side is not wired. They are not F9 regressions.
+- **Limits:**
+  - The gallery is not refreshed after a 409; the link reads the attempt on the payment page.
+  - The expiry rules of gallery and payments and the Admin dependencies are unchanged by this turn.
+
+- **Update (2026-12-09 17:53, Asia/Saigon; Codex review):** Codex verified HEAD/MERGE_HEAD and that the three staged incoming blobs exactly match Vy's commit. Codex independently ran npm run check, staged/unstaged diff checks, a new build outside the repo and the existing simulated-HTTP browser harness against that build: 47/49, with the same two 768px overflow failures and no page exceptions. Codex inspected the generated 768px screenshot and independently measured frame padding 24px against bar padding/negative margins 32px (8px overflow); the baseline HEAD comparison remains Claude's evidence above. Review artifacts: `C:/Users/DELL/AppData/Local/Temp/gradstudio-f9-review-dc60759fb86d49aeac36e26b1eaae6e5/` (build, browser.txt, padding.txt, shots). Codex did not run Express/DB, live gateway, W3C or full acceptance in this review. The functional checkpoint remains separate from fixing the responsive failure and completing acceptance.
+
+- **Update (2026-12-09 17:53, Asia/Saigon; Codex evidence boundary):** The current harness compares the initial fixture's selection count/note with the state after 409; it does not introduce an unsaved edit during the pending POST. It verifies retention of that initial state, not the stronger dirty-draft case. The acceptance follow-up must add an actual unsaved selection/note change while the POST is pending and verify that 409 keeps it, plus an unsaved-edit case across booking-load failure/Retry. No source failure was reproduced for these missing cases in this review.

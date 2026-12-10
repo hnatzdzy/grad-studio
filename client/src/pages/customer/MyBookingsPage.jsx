@@ -12,6 +12,7 @@ import BookingCalendar, {
 } from '../../components/customer/bookings/BookingCalendar.jsx';
 import {
   ActionError,
+  DepositHoldNotice,
   F7Frame,
   Prices,
   PaymentRetryNotice,
@@ -42,13 +43,7 @@ function BookingCard({ booking: b, payment, onRefresh }) {
         {b.headcount ? ` cho ${b.headcount} người` : ''}.
       </p>
       <Prices booking={b} />
-      {b.status === 'Chờ cọc 30%' && (
-        <p className="f7-alert">
-          {paid(b, 'deposit')
-            ? 'Đã nhận cọc nhưng lịch chưa được giữ. Bạn không trả cọc lần nữa; hãy nhắn studio để đổi giờ.'
-            : 'Lịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.'}
-        </p>
-      )}
+      <DepositHoldNotice booking={b} />
       <ActionError error={payment.error} id={`list-payment-${b.code}`} />
       <PaymentRetryNotice booking={b} type="deposit" />
       {refreshError && (

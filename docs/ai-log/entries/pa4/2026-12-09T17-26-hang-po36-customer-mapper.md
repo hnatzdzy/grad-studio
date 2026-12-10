@@ -1,0 +1,40 @@
+### 2026-12-09 17:26 — Hằng — Map the PO36 invalidation reason for customers; wiring waits for the shared costume source
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T17-12-hang-po36-customer-implementation.md`, committed in `d3f7fa3`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `d3f7fa3`.
+  - Contract `76f1d7a`, red regressions `0cfa5ea`.
+- **Dependency, still pending:** the one server-owned source of the costume extras (`Thuê áo cử nhân`, `Thuê áo dài`). Its path, export and owner have not been agreed with Vy:
+  - no reply from Vy was in the conversation;
+  - no local ref has such a module (`git log --all -S costume -- server/src` finds only Vy's helper commit `3ed2e97`).
+  - So, as the brief says, `invalidateProposalForRequest` is **not** called from `sendMessage`. No shared module was added, the list was not copied, and the helper's default `[]` was not used.
+  - **PO 36 is not done on the customer side.**
+- **Changed (not staged or committed):**
+  - `server/src/services/conversations-customer.js`:
+    - `currentProposalOf` adds `invalidationReason` (from the stored `invalidation_reason`) only when the status is `invalidated`. It is absent for every other status, and the `proposal` messages still use `snapshotOf` only. List, detail and write responses all use this mapper.
+    - The `sendMessage` comment now says what the wiring waits for, and where it goes.
+  - `server/test/conversations-customer.test.js`: comments only. The header and the routing test's comment now point to the contract's PO 36 section and to `R2-PO36-customer-endpoints.test.js`. No assertion changed.
+  - This entry.
+- **Not changed:**
+  - shared helpers, schema, migration, seed, mock, workflow, contract;
+  - the Admin side;
+  - `client/dist/`.
+  - F9 `0d5e3c1` is not merged. No stage, commit or push.
+- **Checks run by the assistant in this turn (sequential, DB `127.0.0.1:55437/gradstudio_test`, no gateway):**
+  - **`R2-PO36-customer-endpoints.test.js`:** 47 tests, **23 pass, 24 fail**, 0 skipped or cancelled. Before this turn the assistant's baseline was 20/27.
+    - Three tests turned green, all from the mapper: the text on an invalidated proposal (SQL setup), and answering a proposal invalidated from pending and from accepted (SQL setup).
+    - The 24 still red need the wiring:
+      - 13 where the proposal stays `pending`;
+      - 8 where the thread stays `Đã chốt lịch`;
+      - 2 where the proposal stays `accepted`;
+      - 1 race, request first: `Missing expected rejection`.
+  - **`conversations-customer.test.js`:** 30/30.
+  - **Cleanup query:** 0 `po36_test` triggers, 0 functions, 0 `Thuê vest` extras.
+  - `npm run check` passed; `git diff --check` gave no output. `docs/api`, `server/db`, `conversation-core.js`, `mock` and `.github` have no diff.
+- **Not run, because the wiring is not done:** the full server suite and the PA4 customer contract runner. No client change, so no build.
+- **Earlier evidence:**
+  - the assistant's 47-test baseline (20/27) in the 17:00 entry;
+  - Codex's 41-test run (16/25) and Codex's grouping update in that entry.
+
+- **Update (2026-12-09 17:28, Asia/Saigon; Codex review):** Codex independently ran the new PO36 file and the existing customer file together with test concurrency 1 on the isolated database: 77 tests, 53 pass, 24 fail, 0 skipped/cancelled (new file 23/47 pass; existing file 30/30 pass). The three SQL-setup mapper cases now pass; request-side invalidation is still not wired. Codex verified cleanup: 0 po36_test triggers/functions and 0 Thuê vest extras. Report: `C:/Users/DELL/AppData/Local/Temp/gradstudio-po36-mapper-review-2115d8c2c5fb42c5ae567cc508e15ff2.tap`. Codex also ran npm run check successfully and inspected the source/comment diff. These are separate from Claude's checks above; the full server suite and PA4 runner were not run by Codex in this review.

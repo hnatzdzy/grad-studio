@@ -1,0 +1,106 @@
+import { after, before, beforeEach, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { seed } from '../db/seed/index.js';
+import { makeNow } from '../src/clock.js';
+import { scheduleReminders } from '../src/services/reminder-schedule.js';
+import { seededTestDb, setBookingState, startTestServer, tokenFor } from './helpers/index.js';
+
+describe('shared reminder replacement after rescheduling or cancellation (PO 30–31)', () => {
+  let db;
+  let server;
+  let ctx;
+  before(async () => {
+    db = await seededTestDb();
+    ctx = { db, now: makeNow('2026-10-23T14:00') };
+    server = await startTestServer(ctx);
+  });
+  beforeEach(async () => {
+    await seed(db);
+    await setBookingState(db, 'GS-1024', 'Đã đặt lịch');
+  });
+  after(async () => {
+    await server.close();
+    await db.end();
+  });
+
+  async function list() {
+    const response = await server.request('GET', '/api/reminders', { token: tokenFor('linh') });
+    assert.equal(response.status, 200);
+    return response.body.reminders;
+  }
+
+  async function initial(status) {
+    const reminder = await scheduleReminders(ctx, { code: 'GS-1024' });
+    await db.query('UPDATE reminders SET email_status = $2, sent_at = $3 WHERE id = $1', [
+      reminder.id,
+      status,
+      status === 'Đã gửi' ? ctx.now() : null,
+    ]);
+    assert.equal((await list()).find((r) => r.id === reminder.id).emailStatus, status);
+    return reminder;
+  }
+
+  for (const status of ['Chưa gửi', 'Gửi lỗi', 'Đã gửi']) {
+    test(`PO 30–31 rescheduling replaces ${status} only if it was not sent and keeps one new reminder`, async () => {
+      const first = await initial(status);
+      await db.query(
+        `UPDATE booking_items SET start_at = start_at + interval '2 hours',
+         end_at = end_at + interval '2 hours' WHERE booking_code = $1`,
+        ['GS-1024'],
+      );
+      const second = await scheduleReminders(ctx, { code: 'GS-1024' });
+      assert.notEqual(second.id, first.id);
+      assert.equal(second.milestone, 'Trang điểm 15:00 ngày 24/10/2026');
+      assert.equal(second.sendAt, '2026-10-23T15:00:00+07:00');
+      assert.deepEqual(await scheduleReminders(ctx, { code: 'GS-1024' }), second);
+      const { rows } = await db.query(
+        'SELECT * FROM reminders WHERE booking_code = $1 ORDER BY milestone_at',
+        ['GS-1024'],
+      );
+      assert.equal(rows.length, 2, 'repeated scheduling must not add another reminder');
+      assert.equal(rows[0].id, first.id);
+      assert.equal(rows[0].email_status, status, 'preserve the original delivery record');
+      assert.equal(
+        rows[0].sent_at?.getTime() ?? null,
+        status === 'Đã gửi' ? ctx.now().getTime() : null,
+      );
+      assert.equal(
+        rows[0].replaced_at?.getTime() ?? null,
+        status === 'Đã gửi' ? null : ctx.now().getTime(),
+      );
+      assert.equal(rows[1].replaced_at, null);
+      const visible = (await list()).filter((r) => r.bookingCode === 'GS-1024');
+      assert.deepEqual(
+        visible.map((r) => r.id),
+        status === 'Đã gửi' ? [first.id, second.id] : [second.id],
+      );
+      assert.equal((await list()).find((r) => r.bookingCode === 'GS-1020').emailStatus, 'Đã gửi');
+    });
+
+    test(`PO 30–31 cancellation replaces ${status} only if it was not sent and creates no reminder`, async () => {
+      const first = await initial(status);
+      await setBookingState(db, 'GS-1024', 'Đã hủy');
+      assert.equal(await scheduleReminders(ctx, { code: 'GS-1024' }), null);
+      assert.equal(await scheduleReminders(ctx, { code: 'GS-1024' }), null);
+      const { rows } = await db.query('SELECT * FROM reminders WHERE booking_code = $1', [
+        'GS-1024',
+      ]);
+      assert.equal(rows.length, 1);
+      assert.equal(rows[0].id, first.id);
+      assert.equal(rows[0].email_status, status);
+      assert.equal(
+        rows[0].sent_at?.getTime() ?? null,
+        status === 'Đã gửi' ? ctx.now().getTime() : null,
+      );
+      assert.equal(
+        rows[0].replaced_at?.getTime() ?? null,
+        status === 'Đã gửi' ? null : ctx.now().getTime(),
+      );
+      assert.deepEqual(
+        (await list()).filter((r) => r.bookingCode === 'GS-1024'),
+        [],
+      );
+      assert.equal((await list()).find((r) => r.bookingCode === 'GS-1020').emailStatus, 'Đã gửi');
+    });
+  }
+});

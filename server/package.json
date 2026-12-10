@@ -11,12 +11,14 @@
     "start": "node --env-file-if-exists=.env src/index.js",
     "test": "node --env-file-if-exists=.env --test --test-concurrency=1 \"test/*.test.js\"",
     "seed": "node --env-file-if-exists=.env db/seed/index.js",
+    "migrate": "node --env-file-if-exists=.env db/migrate.js",
     "reminders": "node --env-file-if-exists=.env src/services/reminder-mail.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "nodemailer": "^10.6.4",
     "pg": "^8.23.1"
   }

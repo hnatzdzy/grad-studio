@@ -1,0 +1,43 @@
+### 2026-12-10 01:10 — Hằng — Integrate Admin PO36 PR #86 locally and check the combined flow
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T00-50-hang-integrate-admin-po36-pr86.md`, committed in `68b0eea`.
+- **Git state:**
+  - Before: HEAD `68b0eea`, empty index, no `MERGE_HEAD`, only `client/dist/` untracked.
+  - `refs/pull/86/head` is still `8e4314f`.
+  - `git merge --no-ff --no-commit 8e4314fcc78940738216f7922379c59c6c66af72`: no conflicts. `MERGE_HEAD` is `8e4314f`.
+  - The index holds the same 30 files as the review, each blob identical to the target.
+  - The staged whitespace check reports one inherited line in Yến's `2026-12-09T20-53-yen-f4-round-nine-pa3-mock.md:43` (blank line at EOF); not edited.
+  - Not committed or pushed. The GitHub PR is unchanged.
+- **Changed outside the merge index (unstaged):**
+  - `server/test/integration-po36-admin-customer.test.js`: the absence check of `invalidationReason` on a fresh Admin proposal becomes `invalidationReason === null` and `invalidatedAt === null`, as #86's contract (`e8ebdfb`) says;
+  - new: `checks/pr86-admin-po36-integration-20261210.md`, `checks/pr86-integration/` (12 screenshots, `results.json`) and this entry.
+  - `client/dist/` untouched.
+- **Not changed:** Yến's source, contract, UI and tests; Vy's helpers; the mock and the frozen PA3 view; the workflow; the checker.
+- **Checks run by the assistant in this turn** (DB `127.0.0.1:55437/gradstudio_test`; sequential; no other session or listener before each reset; random secrets; no gateway or SMTP; temp `UPLOAD_DIR` and build outside the repo):
+  - Integration PO36 and Admin PO36 test files: 31/31.
+  - Full server suite: 641/641, 0 failed, skipped, cancelled or todo, 567 s.
+  - Full PA4 runner: 13/14 files, exit 1.
+    - The only failure is `gallery.md:442`, the binary preview body.
+    - `conversations-admin.md` 8/8, `conversations-customer.md` 19/19, `bookings-admin.md` 12/12, `staff-jobs.md` 52/52.
+  - PA3 preserved runner: 162/162, 45/45.
+  - `vite build` to temp: passed.
+  - Browser, Chrome 158 headless over CDP with a temporary script outside the repo, fresh seed, Express and `vite preview`: 18/18, 0 page exceptions.
+    - Invalidation through the real customer endpoint (`conv-offer-accepted`).
+    - A1 opened directly and reloaded at 360/768/1280 with 100 % and 200 % root font: reason shown, **Tạo booking** disabled, no horizontal scroll.
+    - Tab reaches the chat log and PageDown scrolls it to the end (1280 and 360 at 200 %).
+    - A new proposal from the A1 form with the real catalogue stays locked until Hoa accepts through the API.
+    - The booking `GS-1025` is created from A1 with the new milestones and survives a reload.
+  - `npm run check`, plus explicit whitespace checks on the unstaged and new files: results in the hand-over.
+- **Went wrong (script, not product):**
+  - The first browser run did not choose a package (Hoa's request has `packageId: null`) and timed out at **Kiểm tra lịch**; the form correctly showed `Chọn gói chụp.`.
+  - The second run set a native `<select>`, but the studio `Select` is a combobox; it failed with `Illegal invocation`.
+  - Both were fixed in the script, and each run started from a fresh seed.
+  - The full suite and the runners were not repeated, since nothing they cover changed.
+- **Not run:** Nu, the Accessibility pane or a CDP AX tree, the browser's own text-size setting, a manual test by a person, any gateway, GitHub CI after #86.
+- **Earlier evidence, not rerun here:** the review turn (Claude, simulated tree `f01b071`); Codex's review update on the review entry; Yến's own results; the GitHub runs of the published #84 before #86.
+- **Still open:** Yến's legacy extras (#77); `gallery.md:442`; the non-blocking review points on #86's tests and `Planner.jsx`.
+
+- **Update (2026-12-10 10:13, Codex handover review):** Codex verified HEAD/MERGE_HEAD, absence of unmerged entries, all 30 staged blobs identical to the target, and the unstaged diff limited to the two Admin-null assertions. The staged whitespace check reports only Yến's inherited EOF blank line; checking all other staged paths and the unstaged tracked diff passes. Codex counted 18/18 successful JSON records, zero page errors and 12 PNG files, and viewed `invalidated-360-text-200.png`, `new-proposal-pending-1280.png` and `booked-1280.png`. The report records the mobile tab visibility and temporary-harness limitations. No DB/server/browser/contract suite was rerun by Codex; the 641/641 and other execution counts above remain Claude's results. Merge/test/record commits and a further push have not yet been authorised or performed at this review point.
+
+- **Update (2026-12-10 10:16, Codex approved commits):** Hằng subsequently approved the three local commit groups. Codex ran `npm run check` before each of the merge and test commits; both passed. The merge commit is `5d9a0020776b04a9070600d8429fb3badf791bf4`, with parents `68b0eea` and `8e4314f`, retaining all 30 incoming blobs unchanged. Its staged whitespace check excluded only Yến's inherited EOF-blank-line file recorded above; no owner file or Git configuration was changed. Test-only commit `6796eaecdf3f6ca2468c77a23aa7710fcb00313f` contains the two null assertions and passed staged whitespace checks. The third approved group is this entry, the integration report and browser artifacts. No further DB/server/browser/contract suite was run, no new GitHub CI is claimed, and no push/GitHub merge is authorised in this turn.

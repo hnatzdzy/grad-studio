@@ -1,0 +1,32 @@
+### 2026-12-08 19:44 — Hằng — Persist report version provenance
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-08T19-35-hang-report-provenance-fix.md` (brief commit `0b472d9`), on `hang/pa4-staff-gallery-api`.
+- **Test committed before this source change (checked with `git log`):** `3ade591` *Scope the deadline query and add the failing report retry regression* (`server/test/staff-jobs.test.js` only). `git diff 3ade591 -- server/test` is empty after this turn.
+- **Changed:** commit pending. The source files of the 19:21 turn are still untracked, so this turn's edits have no separate `git diff`; the list below is the whole change.
+  - `server/db/migrations/100-editing-report-version.sql` (new, first number of Hằng's range 100–199; none in that range existed locally). Adds `editing_records.report_version integer CHECK (report_version > 0)`: the editing version that the current report produced. NULL when there is no report, and for a report recorded before the column existed. No existing migration, seed or shared helper changed.
+  - `server/src/repositories/gallery.js`:
+    - `readEditing` also reads `report_version`. It is internal; `editingDto` lists its fields explicitly and does not return it.
+    - `recordReport(q, code, { at, by, handoffUrl, version })` stores `report_version` with the report, in both the version-only and the hand-off branch.
+    - `clearReport` also sets `report_version = NULL`.
+  - `server/src/services/staff-jobs.js`:
+    - `report`: the retry rule `version === current - 1 && reported && sameLink` is replaced. A stale input is answered unchanged only when reported, same link, `report_version === current` and `version === report_version - 1`. A NULL `report_version` never matches, so an old report is not guessed. A report at the current version is unchanged (idempotent, or a new link replaces the candidate). A new report or a new link stores `version: current + 1`, the version counted by the `bumpVersion` that follows in the same transaction, under the existing booking lock.
+    - `syncEditing` (PO 26 whole-job move) takes the selection version read under the lock. A move to `Hoàn thành` records the report with `version + 1`, the version its `bumpVersion` gives. A move to `Đang làm` or `Chưa bắt đầu` clears the report and its version.
+  - **Paths checked, not changed:**
+    - `updateEditing`: a status change clears the report (and now its version). A due-date-only edit keeps the report and link but counts a version, so `report_version` no longer equals the current version and the old input is stale. A no-op counts no version.
+    - `gallery.saveSelection`: a changed choice clears the report (and now its version). A save of the same photos still counts a version in `replaceSelection`, which also makes an old retry stale.
+- **Checks (run by the assistant):** database `gradstudio_test` on `127.0.0.1:55437` from `server/.env`, read without printing secrets. It is the same test database as the earlier turns, and the tests erase it.
+  - Migration applied by the existing mechanism (`src/db.js` through the seed of `seededTestDb()`). `schema_migrations` lists `000`–`007` and `100-editing-report-version.sql`, and `editing_records.report_version` is `integer`. No helper was changed for it.
+  - `test/staff-jobs.test.js`: 35/35. The new regression ran to its end: both stale versions 409 with the snapshot unchanged, and the current-version report idempotent.
+  - `R5-photo-choice.test.js` 16/16, `S5-upload.test.js` 13/13. `R6-steps.test.js` 10/13: the three `R6 with POST /api/payments` tests answer `404`, because Vy's payments endpoint is not in this branch yet.
+  - Full server suite (`test/*.test.js`): 271 tests, 268 pass, 3 fail (the same three R6), 0 skipped, 0 cancelled.
+  - `npm run check` (Prettier, ESLint `--max-warnings 0`): passed. `git diff --check`: clean.
+- **Test gaps, reported for a later test commit (not added here, to keep test before source):**
+  - No test of a stale retry after a PO 26 whole-job `Hoàn thành`, followed by a due-date-only edit.
+  - No test of a stale retry after the customer saves the same choice again (version counted, report kept).
+  - No test of a report recorded with a NULL `report_version` (a report from before migration 100).
+- **Not done in this turn:**
+  - The merge of `vy/shared-helper-regressions` (PR #80, head `66c0b02`) was not done and not fetched; the brief puts it after this source is reviewed and committed. After the merge, run the three R6 payments tests again, check that the migration numbers do not clash (Vy's branch has `008`), and keep every router of both sides in `routes/index.js`.
+  - The PR #80 follow-ups (S4 `proposal-answers` 200 vs. the contract's 201, the runner without JSON output, the output path not ignored) belong to Vy's handover and were not touched.
+  - No commit, no push, no PR.
+- **Remaining:** PO 36; the mock and `http` examples of PO 34; `BACKEND.md`; a browser smoke; the selection and payment race; comparing `progress.editing` with the Admin side after the merge.

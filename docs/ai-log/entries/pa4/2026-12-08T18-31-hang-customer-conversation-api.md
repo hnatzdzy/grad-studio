@@ -1,0 +1,49 @@
+### 2026-12-08 18:31 — Hằng — Implement the customer conversation API
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-08T18-19-hang-customer-conversation-api.md` (brief commit `b172dc7`).
+- **Red tests confirmed first:** the 30 tests are in `780a20a` (*Add failing HTTP tests for the customer conversation endpoints*). `git diff 780a20a HEAD -- server/test` was empty. Before any source change, `node --env-file-if-exists=.env --test --test-concurrency=1 test/conversations-customer.test.js` on `gradstudio_test` gave 30 tests, 0 pass, 30 fail.
+- **Shared code checked:** `server/src/services/conversation-core.js` is still at `8f8d817` on this branch and on `origin/main`, and the test helpers are at `910df76`. Neither has a PO 36 helper (no `invalidated` and no function that ends an agreement), so nothing outside this scope had to be compared.
+- **Changed:** commit pending.
+  - `server/src/routes/conversations-customer.js` (new): `requireAuth` and `requireRole('customer')` on the whole router, so 401 and 403 come before any 400. Four routes. The router's last handler turns the `URIError` Express raises for a path ID that cannot be decoded into `400` `conversationId: Mã hội thoại không hợp lệ.`.
+  - `server/src/controllers/conversations-customer.js` (new):
+    - Validation with the contract's field messages, all collected before any thread lookup: 400 comes before 404, and 404 before 403.
+    - Only `?mode=` is allowed in the query. Unknown fields are refused, also inside `request`.
+    - `conversationId` must be a string, not empty after trimming, at most 100 characters; `null` is refused. The ID is looked up exactly as sent.
+    - `preferredStart` must have the form `YYYY-MM-DDTHH:MM(:SS)+07:00` and must be a real Vietnam calendar time: the parsed parts are compared back, so `2026-02-30` and `24:00` are refused rather than turned into another date by `Date`. It is stored with seconds.
+    - Extras are checked against the shared `extras` table. `headcount` follows the package's `pricing` and `headcount_min`/`headcount_max`, or 1–100 without a package. `package` and `shootType` come from the catalogue row.
+  - `server/src/services/conversations-customer.js` (new):
+    - Shapes the summary and the detail. `currentProposal` and each `proposal` message carry the same snapshot from the `proposals` row; `headcount` appears only when it is set. Times are written with `vnIso`.
+    - Routing follows the table in *Which thread a message goes to*.
+    - `sendMessage` runs in one `inTransaction`: it looks up the body's thread (404, then 403), takes the customer's locks, reads her threads after locking, chooses the receiving thread or opens a new `Chưa trả lời` thread, appends the message dated with `app.locals.now`, and reads the detail with the same client. A refusal rolls everything back.
+    - `answer` calls Vy's `answerProposal` with the transaction client, then reads the detail in the same transaction. The answer logic is not rewritten.
+  - `server/src/repositories/conversations-customer.js` (new): parameterised SQL only.
+    - **Locking.** A customer may have no thread to lock yet, so the stable key is a transaction-scoped advisory lock: `pg_advisory_xact_lock(hashtextextended('gradstudio:customer-conversations:' || <customer id>, 0))`. Then every conversation row of the customer is locked `FOR UPDATE` in `id` order.
+    - **Lock order**, always: the advisory lock, then the rows by id. `answerProposal` and booking creation lock only one conversation row, so no lock cycle can form.
+    - The routing data is read in a separate statement after the locks are taken, so a booking or a status committed while waiting is seen.
+  - `server/src/routes/index.js`: import and `app.use('/api/conversations', conversationsCustomerRouter)`.
+  - No test, contract, seed, migration, shared helper, mock or UI file changed. No dependency added.
+- **PO 36 not implemented:** a `bookingRequest` that reaches a thread whose current proposal is `accepted` or `pending` leaves its status and proposal unchanged. A comment in `sendMessage` marks this as the place to call the shared function once Vy adds it with the contract decision (an `invalidated` state, a common lock with booking creation). This temporary behaviour is not a business decision, and no test asserts it. The 30 tests passing does not mean PO 36 is done.
+- **Rejected:** locking the customer's `users` row as the routing key, because sign-in updates that row (`last_login_at`) and would wait on chat traffic. A custom validator on top of `validateBody` was not used, because its default messages and checks cannot give the contract's catalogue-dependent messages. The controller validates by hand, as `controllers/availability.js` does.
+- **Went wrong → caught by → follow-up:** after the first implementation, `npm run check` failed on Prettier for the new controller and service (long lines). `prettier --write` on those two files fixed it; the 30 tests were run again afterwards.
+- **Checks (run by the assistant):**
+  - On `gradstudio_test`: the 30 tests gave 30 pass, 0 fail, both before and after the Prettier fix.
+  - Full server suite `npm test` in `server/`: 194 tests, 194 pass, 0 fail, 0 cancelled, 0 skipped.
+  - `npm run check` (Prettier and ESLint): passed. `git diff --check`: clean. `git diff 780a20a -- server/test`: empty.
+  - **HTTP smoke** with the real API on port 3011, against the demo database `gradstudio_demo_hang` and not the test database. The demo database was not reseeded: a reseed was refused by the tool's permission check, so the smoke ran on its existing seed state. Sign-in used the demo accounts `linh` and `thao`. Results:
+    - The list gave Linh's three threads in order.
+    - A text and a booking request from the services page went to `conv-linh-pending` with `sentAt` `2026-10-23T14:00:00+07:00` (APP_NOW).
+    - A preferred start without seconds was stored as `2026-10-31T09:00:00+07:00`. `2026-02-30` and `24:00` gave 400.
+    - Thảo's token gave 403. A path `%E0%A4%A` gave 400.
+    - Declining `prop-linh-pending` gave 201 with `declined`.
+    - Two booking requests sent at the same time both gave 201 in the same open thread. Linh still had one open thread afterwards.
+    - Thảo's `POST /api/admin/conversations/{id}/proposals` answered 404 (not on the server yet), so accepting a new proposal could not be smoked on the demo database. Acceptance is covered only by the HTTP tests, which use `proposeTime`.
+    - The smoke added messages and the decline to `conv-linh-pending` in `gradstudio_demo_hang`.
+- **Not checked:**
+  - Browser: the chat and request screens were not opened. This is an HTTP smoke, not UI acceptance.
+  - Two concurrent requests when the customer has no open thread (the case where two new threads could be opened) is not covered by a test. It is only argued from the advisory lock above.
+  - The shared JSON parser in `app.js` answers broken JSON before the router, so broken JSON without a token gets 400, not 401. This comes from the existing app setup and was not changed here.
+- **Remaining:**
+  - PO 36: the contract decision, Vy's shared helper and its schema value, then contract, tests and the call in `sendMessage`.
+  - The browser check of the customer chat once the Admin proposal endpoint exists on the server.
+  - Hằng reviews and commits the endpoint code and this entry separately.

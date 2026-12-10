@@ -1,0 +1,24 @@
+### 2026-12-08 19:31 — Hằng — Correct the deadline test query and add the report retry regression
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-08T19-24-hang-editing-report-review-fixes.md` (brief commit `ac6cfa4`), on `hang/pa4-staff-gallery-api`.
+- **Changed:** `server/test/staff-jobs.test.js` only. Commit pending (test commit, before any source fix).
+  - **Existing test corrected, allowed by Hằng's review (query scope only).** *PO34 the hold ends by itself at the latest expiresAt*: the last query is now `SELECT status FROM payments WHERE type = 'remaining' AND booking_code = $1` with `['GS-1020']`. The expected rows, every other assertion and the fixtures are unchanged. Before, it also returned the seed's `pay-9002` (GS-1022), so it could not pass with any implementation.
+  - **New regression test:** *F8 report retry: after a due-date-only edit, the preceding input version is stale*, in `detailed editing`.
+    - Uses the existing HTTP `PATCH …/editing` and `POST …/editing/report` and the test's own `ready()` (saved choice, remaining paid). No shared seed, helper or fixture changed.
+    - Versions are read from the responses, not hard-coded: all photos done → input version (2), report with a link → current (3).
+    - The retry with the same input right after the report answers 200, same version and `reportedAt` (the existing contract).
+    - A due-date-only edit at 3 → 4 keeps `reportedAt`, `reportedBy` and `handoff`.
+    - Report at 3 and then at 2 (same link) must each answer 409 `Tiến độ đã thay đổi…`, with the database snapshot unchanged and the detail still at version 4 with the same report time and link.
+    - Report at the current version 4 with the same link answers 200, version 4, same `reportedAt` and link.
+- **Checks (run by the assistant):**
+  - `node --env-file-if-exists=.env --test --test-concurrency=1 test/staff-jobs.test.js` (database `gradstudio_test`): 35 tests, 34 pass, 1 fail.
+    - The PO34 deadline test is now green.
+    - The new regression is red as expected: report at version 3 after the due-date-only edit got `200` instead of `409` (current code accepts current − 1). The test stops at that assertion, so the version 2 case and the final idempotent report were not reached in this run.
+  - `npm run check` (Prettier, ESLint `--max-warnings 0`): passed. `git diff --check`: clean.
+- **Not changed:** source, migrations (Vy's `006` included), contracts, seed, shared helpers, fixtures, other tests. The uncommitted source of the 19:21 turn (`server/src/**`, `routes/index.js`) was left as it was. No commit, no push.
+- **Remaining (kept from the previous report):**
+  - Next code turn: a migration in Hằng's unused range 100–199 to store the report's version provenance; update `recordReport`/`clearReport` and every path that writes or clears a report; read it from persisted data across requests and restarts, not a memory cache or a timestamp. The contract is not changed to accept the stale version.
+  - The three `R6 with POST /api/payments` integration tests still wait for Vy's endpoint (unchanged).
+  - PO 36; the mock and `http` examples of PO 34; a browser smoke; `BACKEND.md`.
+  - `progress.editing` may be a DTO computed from `selection_photos`/`editing_records`; no column is needed just because the contract has the object. To compare with the Admin side when its endpoint exists.

@@ -10,6 +10,8 @@ const duties = { makeup: 'Trang điểm', shoot: 'Chụp ảnh', edit: 'Chỉnh 
 function lockReason({ status, bookingCode, currentProposal }) {
   if (bookingCode) return 'Hội thoại đã có booking ' + bookingCode + '.';
   if (status === 'Hoàn thành') return 'Hội thoại đã hoàn thành.';
+  if (currentProposal?.status === 'invalidated')
+    return currentProposal.invalidationReason ?? 'Khách đã gửi yêu cầu đổi giờ';
   if (currentProposal?.status === 'declined')
     return 'Khách đã từ chối giờ này. Hãy gửi đề xuất khác.';
   if (!currentProposal) return 'Chưa có đề xuất giờ để khách đồng ý.';

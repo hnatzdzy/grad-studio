@@ -11,9 +11,6 @@ export async function summaries(db, id = null) {
     )
   ).rows;
 }
-export async function lock(db, id) {
-  await db.query('SELECT id FROM conversations WHERE id=$1 FOR UPDATE', [id]);
-}
 export async function proposals(db, id) {
   return (await db.query('SELECT * FROM proposals WHERE conversation_id=$1', [id])).rows;
 }
@@ -39,6 +36,8 @@ export function proposalView(p, resources) {
   return {
     proposalId: p.id,
     status: p.status,
+    invalidationReason: p.invalidation_reason ?? null,
+    invalidatedAt: p.invalidated_at ? vnIso(p.invalidated_at) : null,
     packageId: p.package_id,
     package: p.package_name,
     price: p.price,

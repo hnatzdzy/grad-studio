@@ -230,10 +230,12 @@ function Heading({ thread, at }) {
               pending: 'Đang chờ khách xác nhận',
               accepted: 'Khách đã đồng ý',
               declined: 'Khách đã từ chối',
+              invalidated: 'Đề xuất đã vô hiệu',
             }[current.status]
           }
         </p>
       )}
+      {current?.invalidationReason && <p role="status">{current.invalidationReason}</p>}
     </>
   );
 }

@@ -72,7 +72,7 @@
 
 .cu-g-skeleton {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: var(--cu-g-tiles);
   gap: var(--space-2);
 }
 
@@ -233,11 +233,25 @@
   font-weight: 500;
 }
 
-/* Grid of tiles: 3, 4, then 6 columns. */
+/* Grid of tiles: 3, 4, then 6 columns (--cu-g-cols). A tile is never narrower than 6rem: with
+   larger browser text the photo number and Xem lớn grow with it, so the grid then has fewer,
+   wider columns instead of covering or cutting them. At the default text size each count still
+   fits (99 px a tile at 360, measured). The 0.1px keeps rounding from dropping a column. */
+
+.cu-g {
+  --cu-g-cols: 3;
+  --cu-g-tiles: repeat(
+    auto-fill,
+    minmax(
+      max(6rem, (100% - (var(--cu-g-cols) - 1) * var(--space-2)) / var(--cu-g-cols) - 0.1px),
+      1fr
+    )
+  );
+}
 
 .cu-g-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: var(--cu-g-tiles);
   align-items: start;
   gap: var(--space-2);
   margin: var(--space-4) 0 0;
@@ -722,6 +736,21 @@
   margin-top: var(--space-2);
 }
 
+/* F9: the PO 37 resume link and the booking Thử lại inside an alert. */
+.cu-g-alert-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  margin-top: var(--space-2);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cu-g-alert .cu-button {
+  margin-top: var(--space-2);
+}
+
 .cu-g-errors {
   margin-bottom: 0;
   padding-left: var(--space-5);
@@ -781,14 +810,26 @@
   margin-top: var(--space-4);
 }
 
-/* Below 80rem the count and the next action stick to the bottom of the screen. */
+/* Below 80rem the count and the next action stick to the bottom of the screen. The bar runs
+   to the edges of the page: it bleeds by the inline padding of the .cu page it sits in. That
+   padding is .cu's own (space-4, then space-6 from 48rem), except inside the public frame,
+   where page-frame.css gives .pub-main > .cu the shared --page-gutter (that selector outranks
+   .cu-g at every width, so it needs no media query of its own). */
+
+.cu-g {
+  --cu-g-gutter: var(--space-4);
+}
+
+.pub-main > .cu > .cu-g {
+  --cu-g-gutter: var(--page-gutter);
+}
 
 .cu-g-bar {
   position: sticky;
   z-index: 2;
   bottom: 0;
-  margin: var(--space-4) calc(-1 * var(--space-4)) 0;
-  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) calc(-1 * var(--cu-g-gutter)) 0;
+  padding: var(--space-3) var(--cu-g-gutter);
   border-top: var(--border);
   background: var(--surface);
 }
@@ -1044,16 +1085,8 @@
 @media (min-width: 48rem) {
   .cu-g {
     --cu-g-card-w: 18.75rem;
-  }
-
-  .cu-g-skeleton,
-  .cu-g-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .cu-g-bar {
-    margin-inline: calc(-1 * var(--space-6));
-    padding-inline: var(--space-6);
+    --cu-g-gutter: var(--space-6);
+    --cu-g-cols: 4;
   }
 
   .cu-g-steps {
@@ -1075,9 +1108,8 @@
     gap: var(--space-6);
   }
 
-  .cu-g-skeleton,
-  .cu-g-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .cu-g {
+    --cu-g-cols: 6;
   }
 
   .cu-g-bar {
