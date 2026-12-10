@@ -1,0 +1,48 @@
+### 2026-12-10 22:35 — Hằng — Review the Admin focus guard (#86) on the branch with #77 merged
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T22-18-hang-review-admin-focus-guard-pr86.md`, committed in `4867f11`.
+- **Git state:**
+  - HEAD `4867f11`, with `b6319e3` as its ancestor; tracked files and index clean, no `MERGE_HEAD`.
+  - The target `4d2495d` was confirmed on the remote and as the PR head.
+  - The incoming commits are `c0a1364` and `4d2495d`, which change two Admin client files.
+  - `git merge-tree` gave trial tree `91f37b7` with no conflict. It was exported outside the repo, and every run below used it.
+  - Nothing was merged, staged, committed or pushed, and no PR was changed. The work was sequential in the main workspace, with no other assistant.
+- **Added (untracked):**
+  - `checks/pr86-focus-guard-review/`:
+    - `focus-guard-review.browser.mjs`: a copy of the earlier review harness with a new run, `guard`; the old runs are unchanged; SHA-256 `052c1ecf…` at the runs;
+    - the results of `guard`, `main`, `text-200` and `extra`;
+    - `baseline-harness/`;
+    - `README.md`;
+  - `checks/pr86-focus-guard-review-20261210.md`;
+  - this entry.
+- **Not changed:**
+  - product source, contracts, mock, seed and tests;
+  - `checks/yen-legacy-focus-review/` and `checks/pr86-accessibility/results/`;
+  - root `AI-LOG.md` and `brief.md`.
+- **Checks run by the assistant (Claude Code), on Express and the trial tree:** each run had a fresh seed, a random secret, and no gateway or SMTP.
+  - `guard` **48/48**. These are the eight cases at 360 and 1280 px for Gửi đề xuất and Tạo booking, waiting and moved. The answers were held at the response stage with CDP Fetch: Express returned 201 every time, and the answers were released unchanged. Where the Admin moved focus, it stayed in Tìm khách hàng with the value "Linh". Where the Admin waited, focus went to the chat log or to Xem booking, on screen and not covered.
+  - `main` **49/49**.
+  - `text-200` **49/49** (Chrome font size 32 px).
+  - `extra` **29/29**: F1 was red in the earlier review and is green now.
+  - Original Admin harness: **335/335**.
+  - Nu: 51 documents, 0 errors and 0 warnings.
+  - `npm run check`: passed.
+  - `client/dist/`: the same 99 file hashes at the start and the end.
+  - Not rerun, because the incoming change is client only: the full server, PA3 and PA4 suites.
+- **Not my checks:**
+  - Yến's 8 mock cases (Playwright) and her check and build;
+  - Codex's read of the diff;
+  - GitHub CI 650/650 on `aeffe7c`;
+  - the #77 integration counts of the previous turn.
+- **Findings:** no new defect. F2 (log target, no status on wide screens), F3 (focus on `body` after a failure, pre-existing) and F4 (callback inside `try`) remain open as minor items. Recommendation: #86 at `4d2495d` can be merged once approved; it was not merged in this turn.
+- **Environment at the end:**
+  - Express, preview and Chrome are stopped; ports 3001, 5199 and 9333 are free.
+  - The container `gradstudio-hang-pg17-test` is stopped again, as it was at the start; it had no other session.
+  - The temp tree, build and uploads are in the session scratchpad.
+- **Went wrong:** nothing in this turn.
+- **Not run:**
+  - a screen reader or a person reading the Accessibility pane;
+  - other browsers or touch;
+  - the eight cases at 768 px or at 32 px;
+  - GitHub CI.

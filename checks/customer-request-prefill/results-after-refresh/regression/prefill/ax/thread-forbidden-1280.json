@@ -1,0 +1,46 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Điều hướng chính"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": [],
+    "form": []
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Gửi yêu cầu đặt lịch"
+    },
+    {
+      "level": 2,
+      "name": "DỊCH VỤ"
+    },
+    {
+      "level": 2,
+      "name": "TÀI KHOẢN"
+    },
+    {
+      "level": 2,
+      "name": "LIÊN HỆ"
+    }
+  ],
+  "buttons": [
+    {
+      "name": "Đăng xuất",
+      "disabled": false
+    },
+    {
+      "name": "Thử lại",
+      "disabled": false
+    },
+    {
+      "name": "Đăng xuất",
+      "disabled": false
+    }
+  ],
+  "log": [],
+  "statuses": ["alert: "],
+  "unnamed": []
+}

@@ -1,0 +1,25 @@
+{
+  "probe": {
+    "lost": true,
+    "page": {
+      "narrow": false,
+      "tab": "Chat",
+      "card": {
+        "text": "ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Tư, 28/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B",
+        "shownPx": 0,
+        "heightPx": 273
+      },
+      "notice": "",
+      "alerts": ["Không kết nối được máy chủ. Vui lòng thử lại."],
+      "success": "Người và phòng đều trống ở giờ đã chọn.",
+      "overflowX": 0,
+      "rootFont": "16px"
+    }
+  },
+  "ax": {
+    "role": "none",
+    "name": null,
+    "ignored": true,
+    "focused": false
+  }
+}

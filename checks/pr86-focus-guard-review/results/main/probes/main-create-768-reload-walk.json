@@ -1,0 +1,65 @@
+{
+  "stops": [
+    {
+      "tag": "a",
+      "id": null,
+      "text": "Grad Studio",
+      "inView": true
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "text": "16",
+      "inView": true
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "text": "T Thảo Quản lý studio",
+      "inView": true
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "text": "☰",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "▤ Chọn hội thoại",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "↻",
+      "inView": true
+    },
+    {
+      "tag": "div",
+      "id": null,
+      "text": "Chủ Nhật, 18/10/2026 Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 24/10.",
+      "inView": true
+    },
+    {
+      "tag": "textarea",
+      "id": "a1-message",
+      "text": "",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "Gửi",
+      "inView": true
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "text": "Xem booking",
+      "inView": true
+    }
+  ],
+  "reached": true
+}

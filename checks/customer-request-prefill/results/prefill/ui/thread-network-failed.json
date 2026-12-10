@@ -1,0 +1,9 @@
+{
+  "path": "/yeu-cau?conversationId=conv-offer-accepted",
+  "form": false,
+  "submit": false,
+  "status": [],
+  "alert": "Chưa tải được yêu cầu trước của bạn trong cuộc trò chuyện này. Không kết nối được máy chủ. Vui lòng thử lại. Thử lại",
+  "retry": true,
+  "unbound": null
+}

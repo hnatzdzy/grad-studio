@@ -1,0 +1,41 @@
+### 2026-12-10 20:52 — Hằng — Preserve request intent when the catalogue reloads after prefill
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T20-04-hang-request-prefill-catalogue-refresh.md`, committed in `a95ae46`.
+- **Git state:** HEAD `a95ae46`, baseline `d8367f4` its ancestor, empty index, no `MERGE_HEAD`. The O1 working tree (source, harness, evidence, report, AI-LOG entry of 19:49) was kept and continued. `client/dist/` unchanged (hash of its 99 file hashes compared at the start and the end). Nothing was staged, committed or pushed.
+- **Source of the finding:** Codex's review of 20:04 and its source-only probe (extracted functions in Node's `vm`, synthetic names). The probe and the review are Codex's, not part of the checks below.
+- **Changed (working tree):**
+  - `client/src/pages/customer/BookingRequestPage.jsx`, now +250 −20 against `HEAD`; the O1 version reviewed was +183 −12.
+    - Chosen extras that the reloaded catalogue no longer has stay in the draft. A notice names them and says what leaving them out changes; **Bỏ … khỏi yêu cầu** takes them out. Sending is refused until then.
+    - The left-out list is read against the current catalogue, and `build()` sends the draft's extras as shown.
+  - `checks/customer-po36-ui/customer-po36-ui.browser.mjs`:
+    - new scenario `prefill-refresh`;
+    - `FORM_STATE` reads two more notice IDs.
+  - `checks/customer-po36-ui/README.md`, `checks/customer-request-prefill/README.md`.
+  - `checks/customer-request-prefill-20261210.md`: one dated Update line.
+- **Added (untracked):**
+  - `checks/customer-request-prefill/catalogue-refresh.mjs`: test-DB fixture in three steps;
+  - `checks/customer-request-prefill/results-after-refresh/`;
+  - `checks/customer-request-prefill-refresh-20261210.md`;
+  - this entry.
+- **Not changed:**
+  - the O1 evidence (`results-before/`, `results/`, `regression/`);
+  - every other source file, shared hooks and components;
+  - server, contracts, mock, seed, schema; Yến's and Vy's files;
+  - root `AI-LOG.md`/`brief.md`.
+- **Checks run by the assistant (Claude Code).** Automated only. Codex review of this change, GitHub CI and a person's check have not happened yet.
+  - Fresh seed before each scenario, run one after another. Express with a random JWT secret, no gateway or SMTP. Chrome 158 headless, Nu 26.12.9.
+  - Reproduction on the O1 build: `prefill-refresh` **30/32**. After **Tải lại danh sách gói** (the real control, reached after the server's 400 for a removed package, on the same document) the chosen `Trang điểm` disappeared with no notice, and the form sent `extras: ["Thuê áo dài"]` (201).
+  - After the fix: `prefill-refresh` **41/41**: the notice, a refused send with focus on the button, the customer's own removal, the exact body, the draft kept, no extra brought back, the head count kept.
+  - Regressions: `prefill` 86/86, `prefill-race` 17/17, `prefill-gone` 34/34, `change` 94/94, `costume` 33/33, `text-size` 153/153; check names and order identical to the O1 runs.
+  - Nu: 44 documents, 0 errors. The 23 warnings are all the `aria-invalid` on radios already reported for O1.
+  - `npm run check`: passed. `git diff --check`: clean. Syntax of the harness and fixture: OK.
+  - Evidence: LF and a final newline; trailing whitespace only on line 12 of the 44 rendered `.html.txt` files, kept byte for byte, matching the Nu manifests.
+- **Went wrong:** one editing slip in the harness (a duplicated `NOTICE_IDS` tail after a scripted replace), caught by Prettier's parse error before any run and fixed. No harness or source failure in the runs other than the two intended reproduction failures.
+- **Not run:**
+  - a chosen package changing type (not reachable with the real reload trigger);
+  - a catalogue that brings back a left-out extra;
+  - 32 px text for the new notice;
+  - other browsers, touch, screen reader;
+  - full server, PA3 and PA4 suites.
+- **Open:** the radio `aria-invalid` warning and the `FRONTEND.md` description, both already open from O1.

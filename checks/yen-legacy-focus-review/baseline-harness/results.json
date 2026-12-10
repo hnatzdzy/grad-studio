@@ -1,0 +1,1869 @@
+{
+  "environment": {
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/381921166771/scratchpad/review/build-combined",
+    "buildIndexSha256": "a2834ea15323604a2bdc39583da8a941a5bf096690be96505c17f6ea3ba5d265",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 335,
+  "total": 335,
+  "results": [
+    {
+      "name": "setup: conv-offer-accepted is accepted with no booking (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "text size: the text-200 profile has Chrome font size 32 px (default 16 px)",
+      "ok": true,
+      "detail": "{\"default\":\"16px\",\"text200\":\"32px\"}"
+    },
+    {
+      "name": "state invalidated: Hoa POST /api/conversations/messages answers 201 and the proposal is invalidated",
+      "ok": true,
+      "detail": "{\"status\":201,\"reason\":\"Khách đã gửi yêu cầu đổi giờ\"}"
+    },
+    {
+      "name": "layout invalidated-default-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX invalidated-default-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-default-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX invalidated-default-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX invalidated-default-360-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã gửi yêu cầu đổi giờ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-default-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX invalidated-default-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-360-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX invalidated-default-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-default-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX invalidated-default-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-360-booking: Tạo booking disabled, described \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách đã gửi yêu cầu đổi giờ\"}"
+    },
+    {
+      "name": "layout invalidated-default-360-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":312,\"cw\":345,\"clipped\":false}"
+    },
+    {
+      "name": "layout invalidated-default-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX invalidated-default-768-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\",\"\",\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-default-768-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX invalidated-default-768-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-768-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX invalidated-default-768-wide: the history says in words: Đề xuất đã vô hiệu / Khách đã gửi yêu cầu đổi giờ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-768-wide: Tạo booking disabled, described \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách đã gửi yêu cầu đổi giờ\"}"
+    },
+    {
+      "name": "AX invalidated-default-768-wide: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"term:Ngày chụp\",\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "layout invalidated-default-768-wide: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":704,\"cw\":753,\"clipped\":false}"
+    },
+    {
+      "name": "layout invalidated-default-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX invalidated-default-1280-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\",\"\",\"\"],\"menus\":[]}"
+    },
+    {
+      "name": "AX invalidated-default-1280-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"},{\"level\":2,\"name\":\"Khách đang chờ\"}]"
+    },
+    {
+      "name": "AX invalidated-default-1280-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-1280-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX invalidated-default-1280-wide: the history says in words: Đề xuất đã vô hiệu / Khách đã gửi yêu cầu đổi giờ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-default-1280-wide: Tạo booking disabled, described \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách đã gửi yêu cầu đổi giờ\"}"
+    },
+    {
+      "name": "AX invalidated-default-1280-wide: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"term:Ngày chụp\",\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "layout invalidated-default-1280-wide: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":816,\"cw\":1265,\"clipped\":false}"
+    },
+    {
+      "name": "layout invalidated-text-200-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX invalidated-text-200-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX invalidated-text-200-360-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã gửi yêu cầu đổi giờ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-360-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-360-booking: Tạo booking disabled, described \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách đã gửi yêu cầu đổi giờ\"}"
+    },
+    {
+      "name": "layout invalidated-text-200-360-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":312,\"cw\":345,\"clipped\":false}"
+    },
+    {
+      "name": "layout invalidated-text-200-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX invalidated-text-200-768-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-768-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-768-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-768-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX invalidated-text-200-768-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã gửi yêu cầu đổi giờ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-768-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-768-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-768-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-768-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-768-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-768-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-768-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-768-booking: Tạo booking disabled, described \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách đã gửi yêu cầu đổi giờ\"}"
+    },
+    {
+      "name": "layout invalidated-text-200-768-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":688,\"cw\":753,\"clipped\":false}"
+    },
+    {
+      "name": "layout invalidated-text-200-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-1280-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã gửi yêu cầu đổi giờ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-1280-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-1280-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX invalidated-text-200-1280-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX invalidated-text-200-1280-booking: Tạo booking disabled, described \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách đã gửi yêu cầu đổi giờ\"}"
+    },
+    {
+      "name": "layout invalidated-text-200-1280-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":1200,\"cw\":1265,\"clipped\":false}"
+    },
+    {
+      "name": "AX invalidated-default-360: with the Menu open, its navigation landmark \"Menu\" and its links are in the tree",
+      "ok": true,
+      "detail": "{\"navigation\":[\"Phần hội thoại\",\"Menu\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=true\",\"navigation:expanded=undefined\"]}"
+    },
+    {
+      "name": "keyboard invalidated-default-360: Enter opens the header Menu, Escape closes it with focus back on its summary",
+      "ok": true,
+      "detail": "{\"menu\":{\"open\":true,\"focus\":\"Menu\"},\"menuClosed\":{\"open\":false,\"focus\":\"Menu\"}}"
+    },
+    {
+      "name": "keyboard invalidated-default-360: Chọn hội thoại opens and closes the list with Enter (aria-expanded follows)",
+      "ok": true,
+      "detail": "{\"reached\":true,\"inbox\":{\"expanded\":\"true\",\"visible\":true},\"inboxClosed\":\"false\"}"
+    },
+    {
+      "name": "keyboard invalidated-default-360: Tab reaches the Lịch tab and, after Enter on it, the package combobox; every stop on screen and not covered",
+      "ok": true,
+      "detail": "{\"pressed\":\"Chat=false Lịch=true Booking=false\",\"bad\":[]}"
+    },
+    {
+      "name": "keyboard package-invalidated-default-360: Enter opens the listbox, ArrowDown moves the active option, Escape closes it with the value and focus kept",
+      "ok": true,
+      "detail": "{\"enter\":{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Chọn gói\\n✓\"},\"arrowDown\":{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Gói Kỷ yếu lớp\"},\"escape\":{\"expanded\":\"false\",\"list\":false,\"focused\":true,\"value\":\"Chọn gói\",\"active\":null}}"
+    },
+    {
+      "name": "keyboard package-invalidated-default-360: Space opens the listbox and it stays open",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Chọn gói\\n✓\"}"
+    },
+    {
+      "name": "AX package-invalidated-default-360: the open listbox has named options",
+      "ok": true,
+      "detail": "Chọn gói, Gói Kỷ yếu lớp, Gói Tốt nghiệp Premium, Gói Chân dung CV"
+    },
+    {
+      "name": "AX invalidated-text-200-360: with the Menu open, its navigation landmark \"Menu\" and its links are in the tree",
+      "ok": true,
+      "detail": "{\"navigation\":[\"Phần hội thoại\",\"Menu\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=true\",\"navigation:expanded=undefined\"]}"
+    },
+    {
+      "name": "keyboard invalidated-text-200-360: Enter opens the header Menu, Escape closes it with focus back on its summary",
+      "ok": true,
+      "detail": "{\"menu\":{\"open\":true,\"focus\":\"Menu\"},\"menuClosed\":{\"open\":false,\"focus\":\"Menu\"}}"
+    },
+    {
+      "name": "keyboard invalidated-text-200-360: Chọn hội thoại opens and closes the list with Enter (aria-expanded follows)",
+      "ok": true,
+      "detail": "{\"reached\":true,\"inbox\":{\"expanded\":\"true\",\"visible\":true},\"inboxClosed\":\"false\"}"
+    },
+    {
+      "name": "keyboard invalidated-text-200-360: Tab reaches the Lịch tab and, after Enter on it, the package combobox; every stop on screen and not covered",
+      "ok": true,
+      "detail": "{\"pressed\":\"Chat=false Lịch=true Booking=false\",\"bad\":[]}"
+    },
+    {
+      "name": "keyboard package-invalidated-text-200-360: Enter opens the listbox, ArrowDown moves the active option, Escape closes it with the value and focus kept",
+      "ok": true,
+      "detail": "{\"enter\":{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Chọn gói\\n✓\"},\"arrowDown\":{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Gói Kỷ yếu lớp\"},\"escape\":{\"expanded\":\"false\",\"list\":false,\"focused\":true,\"value\":\"Chọn gói\",\"active\":null}}"
+    },
+    {
+      "name": "keyboard package-invalidated-text-200-360: Space opens the listbox and it stays open",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Chọn gói\\n✓\"}"
+    },
+    {
+      "name": "AX package-invalidated-text-200-360: the open listbox has named options",
+      "ok": true,
+      "detail": "Chọn gói, Gói Kỷ yếu lớp, Gói Tốt nghiệp Premium, Gói Chân dung CV"
+    },
+    {
+      "name": "keyboard invalidated-default-1280: Tab reaches the package combobox (26 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "keyboard invalidated-default-1280: Shift+Tab leaves the combobox to the previous stop, Tab returns",
+      "ok": true,
+      "detail": "{\"back\":{\"tag\":\"button\",\"id\":null,\"role\":null,\"name\":\"Gửi\",\"rect\":{\"x\":763,\"y\":428,\"w\":78,\"h\":44},\"viewport\":{\"w\":1265,\"h\":900},\"inView\":true,\"coveredBy\":null,\"headerOverlap\":false,\"outline\":\"solid 3px\",\"boxShadow\":false,\"expanded\":null,\"activedescendant\":null},\"expected\":{\"tag\":\"button\",\"id\":null,\"role\":null,\"name\":\"Gửi\",\"rect\":{\"x\":763,\"y\":429,\"w\":78,\"h\":44},\"viewport\":{\"w\":1265,\"h\":900},\"inView\":true,\"coveredBy\":null,\"headerOverlap\":false,\"outline\":\"solid 3px\",\"boxShadow\":false,\"expanded\":null,\"activedescendant\":null}}"
+    },
+    {
+      "name": "keyboard package-1280: Enter opens the listbox, ArrowDown moves the active option, Escape closes it with the value and focus kept",
+      "ok": true,
+      "detail": "{\"enter\":{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Chọn gói\\n✓\"},\"arrowDown\":{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Gói Kỷ yếu lớp\"},\"escape\":{\"expanded\":\"false\",\"list\":false,\"focused\":true,\"value\":\"Chọn gói\",\"active\":null}}"
+    },
+    {
+      "name": "keyboard package-1280: Space opens the listbox and it stays open",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"list\":true,\"focused\":true,\"value\":\"Chọn gói\",\"active\":\"Chọn gói\\n✓\"}"
+    },
+    {
+      "name": "AX package-1280: the open listbox has named options",
+      "ok": true,
+      "detail": "Chọn gói, Gói Kỷ yếu lớp, Gói Tốt nghiệp Premium, Gói Chân dung CV"
+    },
+    {
+      "name": "keyboard package-1280: ArrowDown to \"Gói Tốt nghiệp Premium\" and Enter chooses it, closes the list and keeps focus on the combobox",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"list\":false,\"focused\":true,\"value\":\"Gói Tốt nghiệp Premium\",\"active\":null}"
+    },
+    {
+      "name": "keyboard package-1280: Tab with the list open closes it and moves focus on",
+      "ok": true,
+      "detail": "{\"closed\":\"false\",\"now\":\"a1-offer-makeup\"}"
+    },
+    {
+      "name": "keyboard invalidated-default-1280: Tab reaches Kiểm tra lịch, on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A1 check: Người và phòng đều trống ở giờ đã chọn.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard invalidated-default-1280: Tab reaches Gửi đề xuất vào chat, on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A1 send by keyboard: the new proposal is pending in the chat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard invalidated-default-1280: after Gửi đề xuất vào chat the focus stays on an element of the page (not lost to the document)",
+      "ok": true,
+      "detail": "{\"tag\":\"div\",\"id\":null,\"role\":\"log\",\"name\":\"Nội dung hội thoại\",\"rect\":{\"x\":307,\"y\":90,\"w\":558,\"h\":720},\"viewport\":{\"w\":1265,\"h\":900},\"inView\":true,\"coveredBy\":null,\"headerOverlap\":false,\"outline\":\"solid 3px\",\"boxShadow\":false,\"expanded\":null,\"activedescendant\":null}"
+    },
+    {
+      "name": "state pending: the API returns the new proposal as pending",
+      "ok": true,
+      "detail": "prop-1"
+    },
+    {
+      "name": "layout pending-default-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX pending-default-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-default-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX pending-default-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX pending-default-360-chat: the history says in words: Đề xuất đã vô hiệu / Đang chờ khách trả lời",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-default-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX pending-default-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-360-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX pending-default-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-default-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX pending-default-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-360-booking: Tạo booking disabled, described \"Khách chưa đồng ý giờ đề xuất.\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách chưa đồng ý giờ đề xuất.\"}"
+    },
+    {
+      "name": "layout pending-default-360-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":312,\"cw\":345,\"clipped\":false}"
+    },
+    {
+      "name": "layout pending-default-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX pending-default-768-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\",\"\",\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-default-768-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX pending-default-768-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-768-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX pending-default-768-wide: the history says in words: Đề xuất đã vô hiệu / Đang chờ khách trả lời",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-768-wide: Tạo booking disabled, described \"Khách chưa đồng ý giờ đề xuất.\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách chưa đồng ý giờ đề xuất.\"}"
+    },
+    {
+      "name": "AX pending-default-768-wide: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"term:Ngày chụp\",\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "layout pending-default-768-wide: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":704,\"cw\":753,\"clipped\":false}"
+    },
+    {
+      "name": "layout pending-default-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX pending-default-1280-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\",\"\",\"\"],\"menus\":[]}"
+    },
+    {
+      "name": "AX pending-default-1280-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"},{\"level\":2,\"name\":\"Khách đang chờ\"}]"
+    },
+    {
+      "name": "AX pending-default-1280-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-1280-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX pending-default-1280-wide: the history says in words: Đề xuất đã vô hiệu / Đang chờ khách trả lời",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-default-1280-wide: Tạo booking disabled, described \"Khách chưa đồng ý giờ đề xuất.\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách chưa đồng ý giờ đề xuất.\"}"
+    },
+    {
+      "name": "AX pending-default-1280-wide: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"term:Ngày chụp\",\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "layout pending-default-1280-wide: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":816,\"cw\":1265,\"clipped\":false}"
+    },
+    {
+      "name": "layout pending-text-200-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX pending-text-200-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX pending-text-200-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX pending-text-200-360-chat: the history says in words: Đề xuất đã vô hiệu / Đang chờ khách trả lời",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX pending-text-200-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-360-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX pending-text-200-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX pending-text-200-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-360-booking: Tạo booking disabled, described \"Khách chưa đồng ý giờ đề xuất.\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách chưa đồng ý giờ đề xuất.\"}"
+    },
+    {
+      "name": "layout pending-text-200-360-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":312,\"cw\":345,\"clipped\":false}"
+    },
+    {
+      "name": "layout pending-text-200-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX pending-text-200-768-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-768-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX pending-text-200-768-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-768-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX pending-text-200-768-chat: the history says in words: Đề xuất đã vô hiệu / Đang chờ khách trả lời",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-768-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-768-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX pending-text-200-768-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-768-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX pending-text-200-768-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-768-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX pending-text-200-768-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-768-booking: Tạo booking disabled, described \"Khách chưa đồng ý giờ đề xuất.\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách chưa đồng ý giờ đề xuất.\"}"
+    },
+    {
+      "name": "layout pending-text-200-768-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":688,\"cw\":753,\"clipped\":false}"
+    },
+    {
+      "name": "layout pending-text-200-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX pending-text-200-1280-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-1280-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX pending-text-200-1280-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-1280-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX pending-text-200-1280-chat: the history says in words: Đề xuất đã vô hiệu / Đang chờ khách trả lời",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-1280-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-1280-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX pending-text-200-1280-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-1280-schedule: the proposal form's package combobox and day/time fields have names",
+      "ok": true,
+      "detail": "{\"combo\":[\"Gói chụp\",\"Người trang điểm và thời lượng\",\"Người chụp và phòng\",\"Mốc tính giờ\"],\"labelled\":[\"Date:Ngày chụp\",\"InputTime:Giờ bắt đầu\"]}"
+    },
+    {
+      "name": "AX pending-text-200-1280-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX pending-text-200-1280-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX pending-text-200-1280-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX pending-text-200-1280-booking: Tạo booking disabled, described \"Khách chưa đồng ý giờ đề xuất.\"",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"description\":\"Khách chưa đồng ý giờ đề xuất.\"}"
+    },
+    {
+      "name": "layout pending-text-200-1280-booking: the Tạo booking reason is on screen and not cut",
+      "ok": true,
+      "detail": "{\"right\":1200,\"cw\":1265,\"clipped\":false}"
+    },
+    {
+      "name": "keyboard pending-default-1280: Tab reaches the chat log (23 stops, none covered), PageDown scrolls it to the end in steps no larger than its view",
+      "ok": true,
+      "detail": "{\"reached\":true,\"bad\":[],\"last\":{\"top\":601,\"max\":602,\"view\":720},\"jumps\":[601],\"cards\":[301,273]}"
+    },
+    {
+      "name": "keyboard pending-text-200-360: Tab reaches the chat log (10 stops, none covered), PageDown scrolls it to the end in steps no larger than its view",
+      "ok": true,
+      "detail": "{\"reached\":true,\"bad\":[],\"last\":{\"top\":3071,\"max\":3071,\"view\":720},\"jumps\":[630,630,630,630,551],\"cards\":[863,759]}"
+    },
+    {
+      "name": "state accepted: Hoa proposal-answers answers 201",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "layout accepted-default-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX accepted-default-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-default-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX accepted-default-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX accepted-default-360-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-default-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX accepted-default-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-default-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX accepted-default-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-360-booking: Tạo booking enabled",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"description\":null}"
+    },
+    {
+      "name": "AX accepted-default-360-booking: the assignment comboboxes are named Trang điểm, Chụp ảnh, Chỉnh ảnh",
+      "ok": true,
+      "detail": "Trang điểm, Chụp ảnh, Chỉnh ảnh"
+    },
+    {
+      "name": "layout accepted-default-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX accepted-default-768-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\",\"\",\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-default-768-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX accepted-default-768-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-768-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX accepted-default-768-wide: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-768-wide: Tạo booking enabled",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"description\":null}"
+    },
+    {
+      "name": "AX accepted-default-768-wide: the assignment comboboxes are named Trang điểm, Chụp ảnh, Chỉnh ảnh",
+      "ok": true,
+      "detail": "Trang điểm, Chụp ảnh, Chỉnh ảnh, Gói chụp, Người trang điểm và thời lượng, Người chụp và phòng, Mốc tính giờ"
+    },
+    {
+      "name": "layout accepted-default-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX accepted-default-1280-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\",\"\",\"\"],\"menus\":[]}"
+    },
+    {
+      "name": "AX accepted-default-1280-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"},{\"level\":2,\"name\":\"Khách đang chờ\"}]"
+    },
+    {
+      "name": "AX accepted-default-1280-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-1280-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX accepted-default-1280-wide: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-default-1280-wide: Tạo booking enabled",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"description\":null}"
+    },
+    {
+      "name": "AX accepted-default-1280-wide: the assignment comboboxes are named Trang điểm, Chụp ảnh, Chỉnh ảnh",
+      "ok": true,
+      "detail": "Trang điểm, Chụp ảnh, Chỉnh ảnh, Gói chụp, Người trang điểm và thời lượng, Người chụp và phòng, Mốc tính giờ"
+    },
+    {
+      "name": "layout accepted-text-200-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX accepted-text-200-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX accepted-text-200-360-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-360-booking: Tạo booking enabled",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"description\":null}"
+    },
+    {
+      "name": "AX accepted-text-200-360-booking: the assignment comboboxes are named Trang điểm, Chụp ảnh, Chỉnh ảnh",
+      "ok": true,
+      "detail": "Trang điểm, Chụp ảnh, Chỉnh ảnh"
+    },
+    {
+      "name": "layout accepted-text-200-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX accepted-text-200-768-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-768-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-768-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-768-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX accepted-text-200-768-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-768-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-768-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-768-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-768-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-768-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-768-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-768-booking: Tạo booking enabled",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"description\":null}"
+    },
+    {
+      "name": "AX accepted-text-200-768-booking: the assignment comboboxes are named Trang điểm, Chụp ảnh, Chỉnh ảnh",
+      "ok": true,
+      "detail": "Trang điểm, Chụp ảnh, Chỉnh ảnh"
+    },
+    {
+      "name": "layout accepted-text-200-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX accepted-text-200-1280-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-1280-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-1280-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-1280-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX accepted-text-200-1280-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-1280-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-1280-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-1280-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-1280-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX accepted-text-200-1280-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX accepted-text-200-1280-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX accepted-text-200-1280-booking: Tạo booking enabled",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"description\":null}"
+    },
+    {
+      "name": "AX accepted-text-200-1280-booking: the assignment comboboxes are named Trang điểm, Chụp ảnh, Chỉnh ảnh",
+      "ok": true,
+      "detail": "Trang điểm, Chụp ảnh, Chỉnh ảnh"
+    },
+    {
+      "name": "keyboard booking-1280: Mai, Tuấn and Tuấn chosen with keys; each list closed with focus back on its combobox",
+      "ok": true,
+      "detail": "{\"a1-makeup\":{\"expanded\":\"false\",\"list\":false,\"focused\":true,\"value\":\"Mai\",\"active\":null},\"a1-shoot\":{\"expanded\":\"false\",\"list\":false,\"focused\":true,\"value\":\"Tuấn\",\"active\":null},\"a1-edit\":{\"expanded\":\"false\",\"list\":false,\"focused\":true,\"value\":\"Tuấn\",\"active\":null}}"
+    },
+    {
+      "name": "keyboard booking-1280: every stop on the way to Tạo booking on screen and not covered; Tạo booking enabled",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A1 create by keyboard: the booking code is shown",
+      "ok": true,
+      "detail": "Mã booking GS-1025"
+    },
+    {
+      "name": "keyboard booking-1280: after Tạo booking the focus stays on an element of the page (not lost to the document)",
+      "ok": true,
+      "detail": "{\"tag\":\"a\",\"id\":null,\"role\":null,\"name\":\"Xem booking\",\"rect\":{\"x\":356,\"y\":609,\"w\":154,\"h\":44},\"viewport\":{\"w\":1265,\"h\":900},\"inView\":true,\"coveredBy\":null,\"headerOverlap\":false,\"outline\":\"solid 3px\",\"boxShadow\":false,\"expanded\":null,\"activedescendant\":null}"
+    },
+    {
+      "name": "state booked: the API returns the conversation with the new booking code",
+      "ok": true,
+      "detail": "{\"shown\":\"GS-1025\",\"api\":\"GS-1025\"}"
+    },
+    {
+      "name": "layout booked-default-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX booked-default-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-default-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX booked-default-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX booked-default-360-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-default-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX booked-default-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-default-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX booked-default-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-360-booking: no Tạo booking; the booking code GS-1025 is a status",
+      "ok": true,
+      "detail": "[\"status: Mã booking GS-1025\"]"
+    },
+    {
+      "name": "layout booked-default-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX booked-default-768-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-default-768-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX booked-default-768-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-768-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX booked-default-768-wide: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-768-wide: no Tạo booking; the booking code GS-1025 is a status",
+      "ok": true,
+      "detail": "[\"status: Mã booking GS-1025\",\"status: Khách đã đồng ý\"]"
+    },
+    {
+      "name": "layout booked-default-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX booked-default-1280-wide: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[\"\"],\"menus\":[]}"
+    },
+    {
+      "name": "AX booked-default-1280-wide: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"},{\"level\":2,\"name\":\"Khách đang chờ\"}]"
+    },
+    {
+      "name": "AX booked-default-1280-wide: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-1280-wide: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX booked-default-1280-wide: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-default-1280-wide: no Tạo booking; the booking code GS-1025 is a status",
+      "ok": true,
+      "detail": "[\"status: Mã booking GS-1025\",\"status: Khách đã đồng ý\"]"
+    },
+    {
+      "name": "layout booked-text-200-360: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0}"
+    },
+    {
+      "name": "AX booked-text-200-360-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-360-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX booked-text-200-360-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-360-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX booked-text-200-360-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-360-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-360-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX booked-text-200-360-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-360-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-360-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX booked-text-200-360-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-360-booking: no Tạo booking; the booking code GS-1025 is a status",
+      "ok": true,
+      "detail": "[\"status: Mã booking GS-1025\"]"
+    },
+    {
+      "name": "layout booked-text-200-768: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0}"
+    },
+    {
+      "name": "AX booked-text-200-768-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-768-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX booked-text-200-768-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-768-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX booked-text-200-768-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-768-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-768-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX booked-text-200-768-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-768-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-768-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX booked-text-200-768-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-768-booking: no Tạo booking; the booking code GS-1025 is a status",
+      "ok": true,
+      "detail": "[\"status: Mã booking GS-1025\"]"
+    },
+    {
+      "name": "layout booked-text-200-1280: no horizontal scroll",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0}"
+    },
+    {
+      "name": "AX booked-text-200-1280-chat: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[\"\"],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-1280-chat: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Hoa\"}]"
+    },
+    {
+      "name": "AX booked-text-200-1280-chat: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-1280-chat: the chat log is a focusable log named \"Nội dung hội thoại\"",
+      "ok": true,
+      "detail": "{\"name\":\"Nội dung hội thoại\",\"focusable\":true}"
+    },
+    {
+      "name": "AX booked-text-200-1280-chat: the history says in words: Đề xuất đã vô hiệu / Khách đã đồng ý",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-1280-schedule: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-1280-schedule: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Thứ Ba, 27/10\"}]"
+    },
+    {
+      "name": "AX booked-text-200-1280-schedule: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-1280-booking: banner, main, contentinfo, and the header's main navigation or its Menu disclosure",
+      "ok": true,
+      "detail": "{\"banner\":[\"\"],\"navigation\":[\"Phần hội thoại\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[\"Booking mới\"],\"form\":[],\"menus\":[\"DisclosureTriangleGrouped:expanded=false\"]}"
+    },
+    {
+      "name": "AX booked-text-200-1280-booking: one h1 \"Hội thoại & xếp lịch\", no skipped level",
+      "ok": true,
+      "detail": "[{\"level\":1,\"name\":\"Hội thoại & xếp lịch\"},{\"level\":2,\"name\":\"Chụp ảnh tốt nghiệp cá nhân\"}]"
+    },
+    {
+      "name": "AX booked-text-200-1280-booking: every button, link, option and field has a name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AX booked-text-200-1280-booking: no Tạo booking; the booking code GS-1025 is a status",
+      "ok": true,
+      "detail": "[\"status: Mã booking GS-1025\"]"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Nu: 25 rendered documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "focus ring of the package combobox (computed style only)",
+      "value": {
+        "tag": "button",
+        "id": "a1-offer-package",
+        "role": "combobox",
+        "name": "Chọn gói",
+        "rect": {
+          "x": 890,
+          "y": 293,
+          "w": 351,
+          "h": 44
+        },
+        "viewport": {
+          "w": 1265,
+          "h": 900
+        },
+        "inView": true,
+        "coveredBy": null,
+        "headerOverlap": false,
+        "outline": "solid 3px",
+        "boxShadow": false,
+        "expanded": "false",
+        "activedescendant": null
+      }
+    },
+    {
+      "name": "focus after sending the proposal (1280)",
+      "value": {
+        "tag": "div",
+        "id": null,
+        "role": "log",
+        "name": "Nội dung hội thoại",
+        "rect": {
+          "x": 307,
+          "y": 90,
+          "w": 558,
+          "h": 720
+        },
+        "viewport": {
+          "w": 1265,
+          "h": 900
+        },
+        "inView": true,
+        "coveredBy": null,
+        "headerOverlap": false,
+        "outline": "solid 3px",
+        "boxShadow": false,
+        "expanded": null,
+        "activedescendant": null
+      }
+    },
+    {
+      "name": "focus after creating the booking (1280)",
+      "value": {
+        "tag": "a",
+        "id": null,
+        "role": null,
+        "name": "Xem booking",
+        "rect": {
+          "x": 356,
+          "y": 609,
+          "w": 154,
+          "h": 44
+        },
+        "viewport": {
+          "w": 1265,
+          "h": 900
+        },
+        "inView": true,
+        "coveredBy": null,
+        "headerOverlap": false,
+        "outline": "solid 3px",
+        "boxShadow": false,
+        "expanded": null,
+        "activedescendant": null
+      }
+    }
+  ],
+  "rendered": [
+    {
+      "name": "invalidated-default-360-chat",
+      "sha256": "978df0953f6e9953a6c8d6407fa092dca1beb3cdc82b9a56f6c550222a404d43"
+    },
+    {
+      "name": "invalidated-default-360-schedule",
+      "sha256": "b4ee2c7e8fb0c533de280bb3658a5fda32bc5eaa3bb7d4bf840a571cdfda9d67"
+    },
+    {
+      "name": "invalidated-default-360-booking",
+      "sha256": "d1872bd4285ed760e46e51d50e07c0bc198c338e63f96bb2fc86ab64bcd6ca63"
+    },
+    {
+      "name": "invalidated-default-768-wide",
+      "sha256": "978df0953f6e9953a6c8d6407fa092dca1beb3cdc82b9a56f6c550222a404d43"
+    },
+    {
+      "name": "invalidated-default-1280-wide",
+      "sha256": "978df0953f6e9953a6c8d6407fa092dca1beb3cdc82b9a56f6c550222a404d43"
+    },
+    {
+      "name": "invalidated-default-360-header-menu-open",
+      "sha256": "3f7bb7ce24d72a45f75c08a08c8fc6653c2ae5488e544db1a0e88442d9703a57"
+    },
+    {
+      "name": "invalidated-default-360-inbox-open",
+      "sha256": "18651e816da4b4304546fc107fbd43d3e838c21744625856460881a3e48a43c6"
+    },
+    {
+      "name": "package-invalidated-default-360-listbox-open",
+      "sha256": "75dc401152b85a7db1c6e40407ba1505d349161ae99aac64a7451befc9e2981a"
+    },
+    {
+      "name": "package-invalidated-text-200-360-listbox-open",
+      "sha256": "75dc401152b85a7db1c6e40407ba1505d349161ae99aac64a7451befc9e2981a"
+    },
+    {
+      "name": "package-1280-listbox-open",
+      "sha256": "c87bb2d65a460c69d00ea2959941f9578d74fd1d7255bfb496b3b4b77ae70a3a"
+    },
+    {
+      "name": "pending-default-360-chat",
+      "sha256": "1b2657efb26a41899c3c7ec2f63a1f01c68ff96a16f9a5732f13f4e48edde557"
+    },
+    {
+      "name": "pending-default-360-schedule",
+      "sha256": "54eda851be5c6b1d07cb21bf7bf4757709f29aac94d06064d022ce5d9d921cef"
+    },
+    {
+      "name": "pending-default-360-booking",
+      "sha256": "ccd618c2abb32f556bd00af7a785e385039bfe5cb6bb2650c7777ac9c4e5c431"
+    },
+    {
+      "name": "pending-default-768-wide",
+      "sha256": "1b2657efb26a41899c3c7ec2f63a1f01c68ff96a16f9a5732f13f4e48edde557"
+    },
+    {
+      "name": "pending-default-1280-wide",
+      "sha256": "1b2657efb26a41899c3c7ec2f63a1f01c68ff96a16f9a5732f13f4e48edde557"
+    },
+    {
+      "name": "accepted-default-360-chat",
+      "sha256": "6ebacf060c541e97b2d48242f702639fe9b780f5aa11950f0f5fef8f859315fb"
+    },
+    {
+      "name": "accepted-default-360-schedule",
+      "sha256": "8c1f06e46d29d3053489ad33a9c496803886bc3d7f559d10234240caf01ba87a"
+    },
+    {
+      "name": "accepted-default-360-booking",
+      "sha256": "5902089f025c64da2a3a33931500d2a494deeb9c1062eb9f36d08746a70c14ed"
+    },
+    {
+      "name": "accepted-default-768-wide",
+      "sha256": "6ebacf060c541e97b2d48242f702639fe9b780f5aa11950f0f5fef8f859315fb"
+    },
+    {
+      "name": "accepted-default-1280-wide",
+      "sha256": "6ebacf060c541e97b2d48242f702639fe9b780f5aa11950f0f5fef8f859315fb"
+    },
+    {
+      "name": "booked-default-360-chat",
+      "sha256": "9c181a189ed6f311fc74e65ec25c29783ff328d660927f36f2c82d6f875a6686"
+    },
+    {
+      "name": "booked-default-360-schedule",
+      "sha256": "3e6b46c199bccad549573b48e2b76ae4cea1245f672fa4536d7bc1bb340c7c48"
+    },
+    {
+      "name": "booked-default-360-booking",
+      "sha256": "1fb590470cfd693f0c7fc69dfc4c5b89d64397d54d487b3919bde500768b7204"
+    },
+    {
+      "name": "booked-default-768-wide",
+      "sha256": "9c181a189ed6f311fc74e65ec25c29783ff328d660927f36f2c82d6f875a6686"
+    },
+    {
+      "name": "booked-default-1280-wide",
+      "sha256": "9c181a189ed6f311fc74e65ec25c29783ff328d660927f36f2c82d6f875a6686"
+    }
+  ]
+}

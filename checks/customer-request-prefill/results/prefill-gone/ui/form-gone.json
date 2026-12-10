@@ -1,0 +1,23 @@
+{
+  "form": {
+    "path": "/yeu-cau?conversationId=conv-first-reply",
+    "packageId": null,
+    "shootType": null,
+    "headcount": null,
+    "date": "2026-10-28",
+    "time": "06:30",
+    "extras": ["Trang điểm"],
+    "text": "",
+    "notices": {
+      "yc-source": "Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.",
+      "yc-pkg-saved": "Gói chụp trong yêu cầu trước của bạn (Gói Kỷ yếu lớp) không còn trong danh mục. Bạn chọn gói khác, hoặc chọn Chưa chọn gói để studio tư vấn.",
+      "yc-extras-saved": "Dịch vụ thêm trong yêu cầu trước của bạn không còn trong danh mục nên không gửi lại được: Thuê áo dài. Nếu vẫn cần, bạn ghi trong lời nhắn để studio tư vấn.",
+      "yc-when-saved": null,
+      "yc-pkg-query": null
+    }
+  },
+  "described": {
+    "radio": "yc-pkg-saved",
+    "box": "yc-extras-hint yc-extras-saved"
+  }
+}

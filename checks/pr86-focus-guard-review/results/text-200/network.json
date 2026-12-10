@@ -1,0 +1,47 @@
+[
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/availability/check"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-offer-accepted/proposals"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/availability/check"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-offer-accepted/proposals"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/availability/check"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-offer-accepted/proposals"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/admin/bookings"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/admin/bookings"
+  },
+  {
+    "browser": "text-200",
+    "method": "POST",
+    "path": "/api/admin/bookings"
+  }
+]

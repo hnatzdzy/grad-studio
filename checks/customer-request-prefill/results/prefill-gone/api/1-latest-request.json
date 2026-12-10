@@ -1,0 +1,8 @@
+{
+  "extras": ["Trang điểm", "Thuê áo dài"],
+  "package": "Gói Kỷ yếu lớp",
+  "headcount": 12,
+  "packageId": "pkg-ky-yeu",
+  "shootType": "Kỷ yếu lớp",
+  "preferredStart": "2026-10-28T06:30:00+07:00"
+}

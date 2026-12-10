@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
-import { sendBookingRequest } from '../../api/conversations.js';
+import { getMyConversation, sendBookingRequest } from '../../api/conversations.js';
+import { useApi } from '../../api/useApi.js';
 import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { formatDuration, formatPrice } from '../../components/catalogue/format.js';
@@ -16,6 +17,20 @@ import '../../components/customer/customer.css';
 // - Packages and extras come from the GET /api/catalogue that PublicLayout already holds.
 //   ?packageId= preselects a package of that answer; an ID it does not have is never sent.
 //   ?conversationId= (from a thread) goes into the body; the server decides the thread.
+// - From a thread (O1, brief of 10/12/2026 18:45) the form starts from the customer's latest
+//   stored bookingRequest of that thread, read with GET /api/conversations/{id}: package or
+//   Chưa chọn gói, shoot type, headcount, the Vietnam day and time of preferredStart, extras.
+//   Never from the proposal, never from an older request, and ?packageId= is then ignored (the
+//   chat link may carry the proposal's package). The message starts empty. A thread without a
+//   request starts empty. A saved package or extra the catalogue no longer has, or a time that
+//   cannot be read, is named above its control and left unselected, never swapped silently.
+//   The form is filled once per thread and session, only when both answers are there; until
+//   then it is not shown, and a failed read shows its error with Thử lại, never an empty form.
+// - When the catalogue is reloaded on the open form (Tải lại danh sách gói, brief of 10/12/2026
+//   20:04), nothing typed is replaced. A chosen extra the catalogue no longer has stays in the
+//   draft, is named with what it changes, and blocks sending until the customer takes it out;
+//   it is never dropped from the body on its own. A chosen package that is gone is named and must
+//   be chosen again; the head count typed stays.
 // - packageId is a catalogue ID or null ("Chưa chọn gói"). shootType is sent only without a
 //   package (with one the server copies the package's). headcount: required within the
 //   package's headcountLimits for a perPerson package, optional 1 to 100 without a package,
@@ -41,9 +56,71 @@ const TIME = /^\d{2}:\d{2}/;
 const WHOLE = /^\d+$/;
 
 const EMPTY = { shootType: '', headcount: '', date: '', time: '', extras: [], text: '' };
+const NOTHING_GONE = { packageName: null, extras: [], time: false };
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+const HAS_OFFSET = /(?:Z|[+-]\d{2}:\d{2})$/;
 
-function check(values, choice, pkg) {
+// The latest bookingRequest the customer sent in this thread. messages[] is oldest first
+// (docs/api/conversations-admin.md), so the last match is the latest one, whatever its package.
+function latestRequest(conversation) {
+  const messages = Array.isArray(conversation?.messages) ? conversation.messages : [];
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const m = messages[i];
+    if (m?.kind === 'bookingRequest' && m.senderId === conversation.customerId && m.request) {
+      return m.request;
+    }
+  }
+  return null;
+}
+
+// The day and time in Vietnam (+07:00) of an ISO instant, the same in every browser time zone:
+// the instant is moved by 7 hours and read in UTC. Null without an explicit offset (a local
+// time would depend on the browser) or when it is not a time.
+function vietnamDayTime(iso) {
+  if (typeof iso !== 'string' || !HAS_OFFSET.test(iso)) return null;
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return null;
+  const shifted = new Date(ms + VN_OFFSET_MS).toISOString();
+  return { date: shifted.slice(0, 10), time: shifted.slice(11, 16) };
+}
+
+// The form values a stored request gives with the catalogue of now. picked: NONE for a request
+// without a package, the packageId when the catalogue still has it, '' (nothing selected, the
+// customer must choose) when it does not. What could not be carried over is listed in gone.
+function prefillOf(request, packages, extras) {
+  const known = new Set(extras.map((e) => e.name));
+  const saved = Array.isArray(request.extras)
+    ? request.extras.filter((name) => typeof name === 'string')
+    : [];
+  const when = vietnamDayTime(request.preferredStart);
+  const packageId = typeof request.packageId === 'string' ? request.packageId : null;
+  const pkg = packageId ? packages.find((p) => p.packageId === packageId) : null;
+  return {
+    picked: packageId === null ? NONE : pkg ? pkg.packageId : '',
+    values: {
+      shootType: typeof request.shootType === 'string' ? request.shootType : '',
+      headcount: Number.isInteger(request.headcount) ? String(request.headcount) : '',
+      date: when?.date ?? '',
+      time: when?.time ?? '',
+      extras: saved.filter((name) => known.has(name)),
+      text: '',
+    },
+    gone: {
+      packageName: packageId && !pkg ? request.package || packageId : null,
+      extras: saved.filter((name) => !known.has(name)),
+      time: !when,
+    },
+  };
+}
+
+// missing: chosen extras the catalogue of now no longer has (it was reloaded after the form was
+// filled). They are never left out silently: the customer takes them out with the button.
+function check(values, choice, pkg, missing = []) {
   const errors = {};
+  if (missing.length) {
+    errors['request.extras'] =
+      `Bỏ ${missing.join(', ')} khỏi yêu cầu trước khi gửi, vì danh mục không còn dịch vụ này.`;
+  }
   if (choice !== NONE && !pkg) {
     errors['request.packageId'] = 'Chọn một gói chụp, hoặc chọn Chưa chọn gói.';
   }
@@ -80,9 +157,9 @@ function breakablePrice(text) {
   return text.split(/(?<=[./])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
 }
 
-function Skeleton() {
+function Skeleton({ label }) {
   return (
-    <div className="cu-form-skeleton" role="status" aria-label="Đang tải danh sách gói">
+    <div className="cu-form-skeleton" role="status" aria-label={label}>
       {[0, 1, 2, 3, 4].map((i) => (
         <div key={i} className="cu-skeleton-row" aria-hidden="true" />
       ))}
@@ -91,14 +168,17 @@ function Skeleton() {
 }
 
 // The ID of each error key's control, when that control is on screen.
-function controlOf(key, { choice, pkg, extras }) {
+function controlOf(key, { choice, pkg, extras, missing }) {
   if (key === 'request.packageId') return 'yc-pkg-0';
   if (key === 'request.shootType') return choice === NONE ? 'yc-shoot' : null;
   if (key === 'request.headcount') {
     return pkg?.pricing === 'perPerson' || choice === NONE ? 'yc-headcount' : null;
   }
   if (key === 'request.preferredStart') return 'yc-date';
-  if (key === 'request.extras') return extras.length ? 'yc-extra-0' : null;
+  if (key === 'request.extras') {
+    if (missing.length) return 'yc-extras-drop';
+    return extras.length ? 'yc-extra-0' : null;
+  }
   if (key === 'text') return 'yc-text';
   return null;
 }
@@ -131,16 +211,68 @@ export default function BookingRequestPage() {
   const form = useRef(null);
   const title = useRef(null);
 
-  const queryKnown = queryPackage && packages.some((p) => p.packageId === queryPackage);
+  // The thread the form was opened from, read once per thread and session. Without a thread
+  // nothing is requested. useApi drops an answer of an earlier thread, session or mount.
+  const loadThread = useCallback(
+    () => (fromThread && user ? getMyConversation(fromThread) : Promise.resolve(null)),
+    [fromThread, user],
+  );
+  const thread = useApi(loadThread);
+  const [gone, setGone] = useState(NOTHING_GONE);
+  // request: undefined until the form was filled for this thread and session, then the
+  // request it was filled from, or null when the thread has none.
+  const [source, setSource] = useState({ key: fromThread, user, request: undefined });
+  if (source.key !== fromThread || source.user !== user) {
+    // Another thread or session on the same mounted form: nothing of the earlier one stays.
+    setSource({ key: fromThread, user, request: undefined });
+    setPicked(undefined);
+    setValues(EMPTY);
+    setTried(false);
+    setServerErrors({});
+    setFormError(null);
+    setGone(NOTHING_GONE);
+  } else if (
+    fromThread &&
+    source.request === undefined &&
+    ready &&
+    thread.status === 'ready' &&
+    thread.data?.conversation
+  ) {
+    // Filled once, before the form is first drawn; later catalogue answers change nothing.
+    const request = latestRequest(thread.data.conversation);
+    setSource({ ...source, request });
+    if (request) {
+      const start = prefillOf(request, packages, extras);
+      setPicked(start.picked);
+      setValues(start.values);
+      setGone(start.gone);
+    }
+  }
+  const threadPending = Boolean(fromThread) && source.request === undefined;
+
+  // With a thread the saved request decides the package; the URL's package is not used.
+  const queryKnown =
+    !fromThread && queryPackage && packages.some((p) => p.packageId === queryPackage);
   const choice = picked ?? (queryKnown ? queryPackage : '');
   const pkg = choice && choice !== NONE ? packages.find((p) => p.packageId === choice) : null;
-  const queryGone = ready && queryPackage && !queryKnown && picked === undefined;
+  const queryGone = !fromThread && ready && queryPackage && !queryKnown && picked === undefined;
+  // A saved package the catalogue no longer has, while nothing else is chosen.
+  const savedPackageGone = ready && gone.packageName && choice === '';
   const pickedGone = ready && picked && picked !== NONE && !pkg;
   const serviceName = (id) => services.find((s) => s.serviceId === id)?.name;
 
-  const clientErrors = tried ? check(values, choice, pkg) : {};
+  // Brief of 20:04: the catalogue can be reloaded on this form (Tải lại danh sách gói) after it
+  // was filled. Both lists below are read against the catalogue of now, never a snapshot.
+  // missingExtras: chosen, and no longer in the catalogue: kept in the draft, named with what
+  // it changes, and sending waits until the customer takes them out. leftOutExtras: taken out
+  // (when the form was filled, or by that button) and still not in the catalogue.
+  const knownExtras = new Set(extras.map((e) => e.name));
+  const missingExtras = ready ? values.extras.filter((name) => !knownExtras.has(name)) : [];
+  const leftOutExtras = ready ? gone.extras.filter((name) => !knownExtras.has(name)) : [];
+
+  const clientErrors = tried ? check(values, choice, pkg, missingExtras) : {};
   const errors = { ...serverErrors, ...clientErrors };
-  const context = { choice, pkg, extras };
+  const context = { choice, pkg, extras, missing: missingExtras };
   const fieldErrors = {};
   const otherErrors = [];
   for (const [key, message] of Object.entries(errors)) {
@@ -177,6 +309,19 @@ export default function BookingRequestPage() {
     clearServer('request.extras');
   };
 
+  // The customer's own choice: the missing extras leave the draft and are listed as left out.
+  const dropMissing = () => {
+    const dropped = missingExtras;
+    setValues((v) => ({ ...v, extras: v.extras.filter((name) => !dropped.includes(name)) }));
+    setGone((g) => ({
+      ...g,
+      extras: [...g.extras.filter((n) => !dropped.includes(n)), ...dropped],
+    }));
+    clearServer('request.extras');
+    // The button goes away; the note that lists what was left out takes the focus.
+    window.requestAnimationFrame(() => form.current?.querySelector('#yc-extras-saved')?.focus());
+  };
+
   function focusFirst(found) {
     const first = Object.keys(found)
       .map((key) => controlOf(key, context))
@@ -187,11 +332,11 @@ export default function BookingRequestPage() {
   }
 
   function build() {
-    const names = new Set(extras.map((e) => e.name));
+    // check() has refused extras the catalogue no longer has, so the draft's list is sent as is.
     const body = {
       packageId: pkg ? pkg.packageId : null,
       preferredStart: `${values.date}T${values.time.slice(0, 5)}:00+07:00`,
-      extras: values.extras.filter((name) => names.has(name)),
+      extras: values.extras,
     };
     const count = values.headcount.trim();
     if (!pkg) {
@@ -209,7 +354,7 @@ export default function BookingRequestPage() {
     setTried(true);
     setServerErrors({});
     setFormError(null);
-    const found = check(values, choice, pkg);
+    const found = check(values, choice, pkg, missingExtras);
     if (Object.keys(found).length) {
       focusFirst(found);
       return;
@@ -283,6 +428,39 @@ export default function BookingRequestPage() {
       ? { to: `/goi/${encodeURIComponent(queryPackage)}`, label: 'Về trang gói' }
       : { to: '/goi', label: 'Xem các gói' };
 
+  // The catalogue first, then the thread: the form is drawn only when both are there.
+  const threadFailed = fromThread && thread.status === 'error';
+  const loadState =
+    catalogue.status !== 'ready'
+      ? {
+          status: catalogue.status,
+          error: catalogue.error,
+          onRetry: catalogue.reload,
+          loadingView: <Skeleton label="Đang tải danh sách gói" />,
+        }
+      : threadFailed
+        ? {
+            status: 'error',
+            error: {
+              message:
+                `Chưa tải được yêu cầu trước của bạn trong cuộc trò chuyện này. ${thread.error?.message ?? ''}`.trim(),
+            },
+            onRetry: () => {
+              title.current?.focus();
+              thread.reload();
+            },
+          }
+        : {
+            status: threadPending ? 'loading' : 'ready',
+            loadingView: <Skeleton label="Đang tải yêu cầu trước của bạn" />,
+          };
+  // Thử lại does not help a thread that is not there or not hers.
+  const threadClosed =
+    threadFailed &&
+    catalogue.status === 'ready' &&
+    (['NOT_FOUND', 'FORBIDDEN'].includes(thread.error?.code) ||
+      'conversationId' in (thread.error?.fields ?? {}));
+
   const perPerson = pkg?.pricing === 'perPerson';
   const showCount = perPerson || choice === NONE;
   const generalMessages = [...(formError?.message ? [formError.message] : []), ...otherErrors];
@@ -307,14 +485,16 @@ export default function BookingRequestPage() {
         </p>
       )}
 
-      <AsyncView
-        status={catalogue.status}
-        error={catalogue.error}
-        onRetry={catalogue.reload}
-        loadingView={<Skeleton />}
-      >
+      <AsyncView {...loadState}>
         <div className="cu-request-grid">
           <form ref={form} className="cu-form" noValidate onSubmit={handleSubmit}>
+            {fromThread && (
+              <p className="cu-callout" id="yc-source">
+                {source.request
+                  ? 'Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.'
+                  : 'Cuộc trò chuyện này chưa có yêu cầu đặt lịch nào. Bạn chọn gói, thời gian và dịch vụ thêm bên dưới.'}
+              </p>
+            )}
             {tried && (errorCount > 0 || generalMessages.length > 0) && (
               <div className="form-error cu-form-error" role="alert" tabIndex={-1}>
                 {errorCount > 0 && <p>Còn {errorCount} chỗ cần sửa, xem ghi chú đỏ dưới từng ô.</p>}
@@ -343,6 +523,12 @@ export default function BookingRequestPage() {
                 <p className="cu-callout" id="yc-pkg-query">
                   Gói trong đường dẫn không còn trong danh mục. Bạn chọn gói khác, hoặc chọn Chưa
                   chọn gói để studio tư vấn.
+                </p>
+              )}
+              {savedPackageGone && (
+                <p className="cu-callout" id="yc-pkg-saved">
+                  Gói chụp trong yêu cầu trước của bạn ({gone.packageName}) không còn trong danh
+                  mục. Bạn chọn gói khác, hoặc chọn Chưa chọn gói để studio tư vấn.
                 </p>
               )}
               {pickedGone && (
@@ -374,6 +560,7 @@ export default function BookingRequestPage() {
                           aria-describedby={describe(
                             err('request.packageId', 'yc-pkg'),
                             queryGone ? 'yc-pkg-query' : null,
+                            savedPackageGone ? 'yc-pkg-saved' : null,
                             pickedGone ? 'yc-pkg-gone' : null,
                           )}
                         />
@@ -475,6 +662,11 @@ export default function BookingRequestPage() {
                 Đây là mong muốn để studio tư vấn, chưa phải lịch đã giữ. Studio kiểm tra lịch thợ
                 và phòng rồi đề xuất giờ trong chat.
               </p>
+              {gone.time && (
+                <p className="cu-callout" id="yc-when-saved">
+                  Không đọc được thời gian trong yêu cầu trước của bạn. Bạn chọn lại ngày và giờ.
+                </p>
+              )}
               <div className="cu-when">
                 <div className="field cu-field">
                   <label htmlFor="yc-date">Ngày</label>
@@ -487,6 +679,7 @@ export default function BookingRequestPage() {
                     aria-invalid={fieldErrors['request.preferredStart'] ? 'true' : undefined}
                     aria-describedby={describe(
                       'yc-when-hint',
+                      gone.time ? 'yc-when-saved' : null,
                       err('request.preferredStart', 'yc-when'),
                     )}
                   />
@@ -502,6 +695,7 @@ export default function BookingRequestPage() {
                     aria-invalid={fieldErrors['request.preferredStart'] ? 'true' : undefined}
                     aria-describedby={describe(
                       'yc-when-hint',
+                      gone.time ? 'yc-when-saved' : null,
                       err('request.preferredStart', 'yc-when'),
                     )}
                   />
@@ -516,6 +710,35 @@ export default function BookingRequestPage() {
                 Không tính thêm tiền vào giá gói. Studio ghi dịch vụ thêm vào đề xuất sau khi tư
                 vấn.
               </p>
+              {missingExtras.length > 0 && (
+                <div className="cu-callout" id="yc-extras-missing">
+                  <p id="yc-extras-missing-text">
+                    Studio vừa gỡ khỏi danh mục: {missingExtras.join(', ')}. Dịch vụ này đang có
+                    trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó;
+                    nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn
+                    cần, bạn ghi trong lời nhắn.
+                  </p>
+                  <button
+                    type="button"
+                    id="yc-extras-drop"
+                    className="cu-button cu-button-outline"
+                    onClick={dropMissing}
+                    aria-describedby={describe(
+                      'yc-extras-missing-text',
+                      err('request.extras', 'yc-extras'),
+                    )}
+                  >
+                    Bỏ {missingExtras.join(', ')} khỏi yêu cầu
+                  </button>
+                </div>
+              )}
+              {leftOutExtras.length > 0 && (
+                <p className="cu-callout" id="yc-extras-saved" tabIndex={-1}>
+                  Không còn trong danh mục nên không có trong yêu cầu này:{' '}
+                  {`${leftOutExtras.join(', ')}.`} Nếu vẫn cần, bạn ghi trong lời nhắn để studio tư
+                  vấn.
+                </p>
+              )}
               {extras.length ? (
                 <ul className="cu-options cu-options-two">
                   {extras.map((extra, i) => (
@@ -531,6 +754,8 @@ export default function BookingRequestPage() {
                           aria-invalid={fieldErrors['request.extras'] ? 'true' : undefined}
                           aria-describedby={describe(
                             'yc-extras-hint',
+                            leftOutExtras.length ? 'yc-extras-saved' : null,
+                            missingExtras.length ? 'yc-extras-missing' : null,
                             err('request.extras', 'yc-extras'),
                           )}
                         />
@@ -600,6 +825,11 @@ export default function BookingRequestPage() {
           </aside>
         </div>
       </AsyncView>
+      {threadClosed && (
+        <p className="cu-context">
+          <Link to="/yeu-cau">Gửi yêu cầu không gắn với cuộc trò chuyện này</Link>
+        </p>
+      )}
     </div>
   );
 }

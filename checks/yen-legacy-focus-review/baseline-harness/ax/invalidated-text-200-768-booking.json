@@ -1,0 +1,35 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Phần hội thoại"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": ["Booking mới"],
+    "form": [""]
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Hội thoại & xếp lịch"
+    },
+    {
+      "level": 2,
+      "name": "Chụp ảnh tốt nghiệp cá nhân"
+    }
+  ],
+  "fields": [],
+  "labelled": ["term:Ngày chụp"],
+  "options": [],
+  "unnamed": [],
+  "createBooking": {
+    "disabled": true,
+    "description": "Khách đã gửi yêu cầu đổi giờ"
+  },
+  "log": null,
+  "logText": "",
+  "statuses": [],
+  "pressed": ["Chat=false", "Lịch=false", "Booking=true"],
+  "menus": ["DisclosureTriangleGrouped:expanded=false"],
+  "expandedButtons": ["Chọn hội thoại=false"]
+}

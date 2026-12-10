@@ -8,6 +8,7 @@ Hoa (`conv-offer-accepted`, an accepted proposal and no booking on the fresh see
 - `customer-po36-ui.browser.mjs` is the browser harness. Node built-ins only; headless Chrome over the DevTools protocol.
 - `results/<scenario>/` holds the output of the last run of that scenario. Every run replaces it.
 - `results/` is the baseline (red) run of the brief of 11:49. `results-after-fix/` is the run after the customer-chat fix of the brief of 13:41 ([report](../customer-po36-ui-fix-20261210.md)), written with `--out`; the harness then had 8 more checks (marked *Added after the baseline* in the code).
+- `../customer-request-prefill/regression/` holds `change`, `costume` and `text-size` run again after the O1 change (brief of 18:45, [report](../customer-request-prefill-20261210.md)). The form now starts from the latest stored request: the keyboard helper sets each value whatever the form starts with, each scenario first checks the prefill, and the `change` check of Back expects the request just sent instead of an empty form.
 - `results-after-layout/` is the run after the chat layout fix for enlarged browser text (F5, brief of 16:15, [report](../customer-chat-text-size-layout-20261210.md)), written with `--out`: `change` and `costume` with their checks unchanged, and the new `text-size` scenario.
   - `results.json`: checks (each tagged `ui`, `api-inspect`, `setup` or `env`), observations, environment.
   - `network.json`: every `/api` request of the two customer profiles, in order, with status. Only the conversation writes keep their body and a summary of their answer. No header, no sign-in body, no token.
@@ -21,6 +22,7 @@ Each needs its own fresh seed; the harness refuses to start otherwise.
 
 - `change`: Hoa opens **Gửi yêu cầu đặt lịch** from her chat and, with keys only at 1280 px, sends her latest request again with only the day changed (26/10 → 27/10, 09:00). Then: the chat after the app's own navigation, reload, Back, Forward and direct visits at 360 and 768 px, the 32 px text profile at 360/768/1280. Thảo sends a new proposal on A1; Hoa's open chat is checked before and after **Tải tin mới** (Tab + Enter). At 360 px Hoa reaches **Đồng ý** with Tab and presses Enter twice. A second tab of Hoa, opened before the answer, presses **Đồng ý** on its stale view (the server's `409`). Thảo creates the booking on A1; Hoa reloads and opens **Chi tiết**.
 - `costume`: with keys only, Hoa sends the same request with `Thuê áo cử nhân` added (360 px), then without it (1280 px). No booking is created.
+- `prefill-before`, `prefill`, `prefill-race`, `prefill-gone` (O1, brief of 18:45) and `prefill-refresh` (catalogue reloaded on the open form, brief of 20:04): the request form opened from a thread starts from the customer's latest stored request. Fixtures, output folders and what each covers: [`../customer-request-prefill/README.md`](../customer-request-prefill/README.md).
 - `text-size`: the same change of request and new proposal as `change`. At each state (invalidated, pending, accepted, booked) the chat at 360, 768 and 1280 px with Chrome text at 16 and 32 px, each as a new history entry: layout and AX, the message box on screen at the newest message, Tab from the top to the box and Shift+Tab back to the pane header with every stop on screen and not covered. At 32 px: Hoa accepts with Tab and Enter (360 px) and focus must be on that card's heading, uncovered; PageDown from the top to the end (360/768/1280), each step no longer than the screen below the site header; a message sent with keys; a reload; **Chi tiết** opened and closed with keys.
 
 ## Run
@@ -55,6 +57,7 @@ npx prettier --write "checks/customer-po36-ui/**/*.json"
 - `--cdp-port <n>`: the first DevTools port, 9433 by default (`CU_CDP_PORT`). The harness also uses the next two.
 - `--chrome <path>`: Chrome or Edge (`CHROME_PATH`).
 - `--vnu <jar> --java <exe>`: the local Nu HTML Checker. Without `--vnu`, Nu is recorded as not run.
+- `--fixture-env <file>`: `prefill-gone` and `prefill-refresh` only, the env file from which their fixtures in `../customer-request-prefill/` read `DATABASE_URL` (`server/.env`).
 
 ## What it assumes and does
 

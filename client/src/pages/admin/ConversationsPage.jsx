@@ -120,15 +120,14 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
   );
 }
 
-function Chat({ thread, onRefresh, run, pending, apply, lookup }) {
+function Chat({ thread, onRefresh, run, pending, apply, lookup, historyRef }) {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
-  const historyRef = useRef(null);
   const lastMessage = thread.messages.at(-1)?.messageId;
   useEffect(() => {
     const history = historyRef.current;
     if (history) history.scrollTop = history.scrollHeight;
-  }, [lastMessage]);
+  }, [historyRef, lastMessage]);
   async function submit(e) {
     e.preventDefault();
     if (!text.trim() || text.trim().length > 2000) {
@@ -268,12 +267,31 @@ function Workspace({ loaded, templates, resources, onChange }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const busy = useRef(false);
+  const historyRef = useRef(null);
+  const bookingLinkRef = useRef(null);
+  const focusAfterSuccess = useRef(null);
+  const waitingAtAction = useRef(false);
+  useEffect(() => {
+    const target = focusAfterSuccess.current?.current;
+    if (!pending && target?.getClientRects().length) {
+      focusAfterSuccess.current = null;
+      target.focus();
+    }
+  }, [pending, thread, view]);
   function apply(next) {
     setThread(next);
     onChange(next);
   }
   async function run(name, action) {
     if (busy.current) return;
+    const initiator = document.activeElement;
+    waitingAtAction.current = name === 'proposal' || name === 'booking';
+    function movedFocus(event) {
+      // Disabling the submit button can drop focus to body without user navigation.
+      if (event.target !== document.body && event.target !== initiator)
+        waitingAtAction.current = false;
+    }
+    document.addEventListener('focusin', movedFocus);
     busy.current = true;
     setPending(name);
     setError('');
@@ -282,6 +300,7 @@ function Workspace({ loaded, templates, resources, onChange }) {
     } catch (err) {
       setError(err.message);
     } finally {
+      document.removeEventListener('focusin', movedFocus);
       busy.current = false;
       setPending('');
     }
@@ -289,9 +308,14 @@ function Workspace({ loaded, templates, resources, onChange }) {
   const lookup = lookupFrom(resources);
   // With the chat and the schedule on two tabs, a sent offer shows where it went.
   function sent() {
+    focusAfterSuccess.current = waitingAtAction.current ? historyRef : null;
     if (!window.matchMedia('(max-width: 47.99rem)').matches) return;
     setView('chat');
     setNotice('Đã gửi đề xuất vào chat.');
+  }
+  function booked() {
+    focusAfterSuccess.current = waitingAtAction.current ? bookingLinkRef : null;
+    setView('booking');
   }
   const actions = { thread, pending, run, apply, lookup, resources, onSent: sent };
   function refresh() {
@@ -325,8 +349,8 @@ function Workspace({ loaded, templates, resources, onChange }) {
         {notice}
       </p>
       <div className="a1-center">
-        <Chat {...actions} onRefresh={refresh} />
-        <BookingPanel {...actions} />
+        <Chat {...actions} onRefresh={refresh} historyRef={historyRef} />
+        <BookingPanel {...actions} onBooked={booked} bookingLinkRef={bookingLinkRef} />
       </div>
       <Planner {...actions} templates={templates} />
     </div>

@@ -1,0 +1,33 @@
+### 2026-12-10 21:59 — Hằng — Integrate the reviewed Admin legacy extras fix from PR #77
+
+Hằng đã duyệt **merge local #77** và yêu cầu Claude thực hiện phần tích hợp. Bạn merge vào working tree với --no-commit, chạy kiểm tra rồi bàn giao index cho Codex review/commit. Không tự commit hoặc push. #86 vẫn chờ Yến sửa guard focus F1, không ghép c0a1364 trong lượt này. Hằng đã nhắn Yến.
+
+## Baseline and authorisation
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md, ưu tiên bàn giao mới nhất. Branch `hang/pa4-staff-gallery-api`, HEAD trước commit brief **be71c6668110b808966a1050ad8bb6f599fee04a**. Brief sẽ được commit trước khi giao bạn; xác minh baseline ancestor, HEAD thật, tracked/index sạch và không MERGE_HEAD trước khi merge. Chỉ client/dist untracked, phải giữ nguyên và hash đầu/cuối.
+- Target được duyệt là **7503ebfa94cb0902bba904cffeb307304c8eef7e**, #77 yen/bookings-admin. Codex vừa xác minh head này qua GitHub, OPEN/Draft. Kiểm lại remote ref/PR head trước thao tác; nếu target đổi, báo hash/delta và dừng phần merge phụ thuộc, không tự dùng head mới. Có thể fetch object nếu cần, không sửa nhánh nguồn hoặc rewrite history.
+- Source fix ởf5c34b2, regression ởf9dbc33, tip7503ebf là AI-LOG. Đọc report `checks/yen-legacy-extras-admin-focus-review-20261210.md`, đã commit trongbe71c66; harness/evidence ởc8cc33d. #77 mới hơn phần đã tích hợp89a992c chỉ gồm1source,1test và4entry files. Dùng merge-base/incoming diff thật để xác nhận, không nhận161commits từ so sánh lịch sử là161thay đổi mới.
+- Review thử đã chạy19/19 server targeted, control0/2 khi bỏ sourcefix, contracts12/8/19 và customer-costume-UI→Admin-booking giữ makeup/price/items; đây là Claude chạy trên cây thử60906d6 gồm cả#86, Codex chỉ kiểm source/blobs/JSON/hash/check. Lượt này phải xác nhận trên cây thật **chỉ nhận#77**, không gán số liệu cây thử cho cây mới.
+- Local đang có O1/refresh/F1–F5/expiry/F9 cùng hồ sơ review đã commit; giữ nguyên tất cả. Remote#84 lần cuốiaeffe7cDraft, local trước brief ahead8; CI650/gatesSUCCESS/PA413/14 binary443 làheadcũ, chưaO1/#77. Không update PR/comment/tag ai, không đổi Draft, không push hoặc merge GitHub. Quyền localmerge không bao gồm các quyền đó.
+
+## Merge and index audit
+
+1. Xác nhận không có assistant/process đang ghi working copy hoặc dùng DB test. Ghi baseline HEAD/tree/status và hashdist. Tính merge-tree trước để phát hiện conflict và ghi incoming paths.
+2. Thực hiện **git merge --no-ff --no-commit 7503ebfa94cb0902bba904cffeb307304c8eef7e** trên đúng branch. Không squash/rebase/cherry-pick, không tự commit merge. Nếu conflict hoặc incoming ngoài phần đã review, dừng phần sửa/commit, nêu paths và không tự resolve source người khác. Không reset/stash hoặc abort merge nếu chưa cần/không được yêu cầu; báo trạng thái thật.
+3. Kiểm MERGE_HEAD đúng target, không unmerged paths, index đúng incoming files. Dự kiến6paths: server/src/services/bookings-admin.js; server/test/R2-PO36-bookings-admin-legacy-extras.test.js; hai briefs12:19/12:32 vàhai AIlogs12:23/12:47 của Yến. Source/test blobs phải khớp target; những path khác của Hằng giữ nguyên. **Không** ghép BookingPanel.jsx/ConversationsPage.jsx hoặc bất kỳ c0a1364. Merge root tree không cần bằng cây60906d6 vì cây đó có#86 và chưa có các commit hồ sơ mới.
+4. Không sửa source/test/assertions/contract để làm xanh. Nếu test phát hiện lỗi mới, báo finding và owner; bạn có thể tạo evidence/test harness riêng trong checks/ của Hằng, không product implementation. Kiểm staged whitespace; file lịch sử của Yến có vấn đề thì báo nguyên trạng, không tự chỉnh hồ sơ người khác.
+
+## Verification on the real merged working tree
+
+- DB duy nhất **127.0.0.1:55437/gradstudio_test**, containergradstudio-hang-pg17-test. Dừng Express/kiểm sessions trước reset, chạy tuần tự, không DB deploy/gateway thật/SMTP hoặc secret/token output. Build/UPLOAD_DIR/Chrome profiles tạm ngoài repo; không đụng client/dist. Dọn đúng tài nguyên bạn tạo và ghi trạng thái container cuối phiên.
+- Chạy targeted3files: R2-PO36-bookings-admin-legacy-extras.test.js, R2-PO36-bookings-admin.test.js, integration-po36-admin-customer.test.js. Kiểm source chuẩn bị booking vẫn giữ accepted non-costume extras, lấy latest costumes, fallback khi không có request, giá/makeup/items/headcount đúng. Legacy fixtures là dữ liệu dựng lại, không bằng chứng deployedDB.
+- Chạy **full server suite**, full PA4 strict bằng runner chuẩn (fresh seed/server mỗi resource), PA3 mock contracts và client build tạm. Ghi totals/exit codes thật. Gallery binary hiện ởgallery.md:443 vẫn có thểFAIL; giữ rawfailure, không sửaAPI/example/checker/gate hoặc ghi fullPA4pass khi chưa đạt. Không chạy các tác vụ reset DB song song.
+- Kiểm customer O1costume-only→Admin tạo booking trên Express cây thật chỉ#77: khách thao tác form quaUI thật, chỉ thêm áo/lời nhắn, không nhập lại trường khác để che lỗi prefill; accepted proposal/thỏa thuận giữ, booking có accepted non-costume+latestcostume, giá/makeup/items đúng. Có thể tạo scenario hẹp trong checks/ riêng hoặc tái dùng helper hiện có, không overwrite evidence review. Không gửi POST thay bước UI của khách hoặc ép bấm nút disabled. Nếu không chạy được, ghi rõ giới hạn và nguyên nhân, không mượn kết quả cây thử.
+- #86 chưa tích hợp nên các lỗi focus Admin cũ vẫn có thể còn. Không yêu cầu335/335 hoặc claim F1 mới đã sửa trên cây#77only; không sửa sourceYến để cải thiện focus trong lượt này. Chỉ ghi finding/known limitation nếu thấy.
+- Chạy npm run check và whitespace phù hợp; rawHTML giữ nguyên byte/hash và giải thích ngoại lệ chính xác. Không chạy thêm fullsuite lặp lại khi đãpass trừ có thay đổi/failure mới.
+
+## Handover without committing
+
+- Tạo report `checks/pr77-legacy-extras-integration-20261210.md` và evidence riêng, ví dụ `checks/pr77-legacy-integration/`. Ghi beforeHEAD, MERGE_HEAD/index/tree, exactincomingpaths/blobs, tests bạn thực chạy vs chỉ đọc Claude cũ/Codex/Vy/CI, build/UI actual results, binaryFAIL/knownfocuslimits và cleanup. Giữ hồ sơ cũ, chỉ dated Update nếu cần.
+- Bạn tự tạo Claude AI-LOG thực theo clock Asia/Saigon. Request chỉ trỏ brief này và commit chứa brief; phân biệt assistant thực chạy với người kiểm. Không rootlogs/brief/logs:build, không AI-LOG cho phần Codex.
+- **Dừng trước commit và push.** Giữ merge index nguyên incoming changes, không git add hồ sơ mới hoặc file ngoài index merge. Báo HEAD/MERGE_HEAD/unmerged/status và các nhóm riêng: merge commit; integration evidence/report; AI-LOG. Message merge gợi ý ASCII: **Merge the legacy extras fix for Admin booking creation (#77)**. Codex sẽ review index, chạy check và thực hiện commit theo quyền localmerge đã duyệt; hồ sơ mới sẽ được review và chốt riêng. Không nhờ Hằng tự chạy commit, không AI co-author/sign-off.

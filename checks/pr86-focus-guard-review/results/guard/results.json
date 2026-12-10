@@ -1,0 +1,525 @@
+{
+  "environment": {
+    "run": "guard",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/381921166771/scratchpad/pr86g/build",
+    "buildIndexSha256": "b86b3aa8522367c068be1c4e24acd50c9c219225c96cfc88984bced8fc787f9c",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 48,
+  "total": 48,
+  "results": [
+    {
+      "name": "setup: conv-offer-accepted is accepted with no booking (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "text size: root font size is 16 px from the Chrome profile",
+      "ok": true,
+      "detail": "16px"
+    },
+    {
+      "name": "setup: Hoa moves her request (customer API) and the accepted proposal is invalidated",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "guard-send-360-wait: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard-send-360-wait: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-send-360-wait: the API has the new proposal as current and pending",
+      "ok": true,
+      "detail": "pending"
+    },
+    {
+      "name": "guard-send-360-wait: waiting at the action, focus goes to the chat log",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"tag\":\"div\",\"role\":\"log\",\"href\":null,\"ax\":{\"role\":\"log\",\"name\":\"Nội dung hội thoại\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "guard-send-360-wait: the focused target is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":17,\"y\":0,\"w\":311,\"h\":720},\"viewport\":{\"w\":345,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "guard-send-360-moved: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard-send-360-moved: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-send-360-moved: the API has the new proposal as current and pending",
+      "ok": true,
+      "detail": "pending"
+    },
+    {
+      "name": "guard-send-360-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives \"Linh\" with no second click",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"after\":{\"tag\":\"input\",\"id\":\"a1-search\",\"role\":null},\"value\":\"Linh\"}"
+    },
+    {
+      "name": "guard-send-1280-wait: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard-send-1280-wait: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-send-1280-wait: the API has the new proposal as current and pending",
+      "ok": true,
+      "detail": "pending"
+    },
+    {
+      "name": "guard-send-1280-wait: waiting at the action, focus goes to the chat log",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"tag\":\"div\",\"role\":\"log\",\"href\":null,\"ax\":{\"role\":\"log\",\"name\":\"Nội dung hội thoại\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "guard-send-1280-wait: the focused target is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":307,\"y\":90,\"w\":558,\"h\":720},\"viewport\":{\"w\":1265,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "guard-send-1280-moved: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard-send-1280-moved: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-send-1280-moved: the API has the new proposal as current and pending",
+      "ok": true,
+      "detail": "pending"
+    },
+    {
+      "name": "guard-send-1280-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives \"Linh\" with no second click",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"after\":{\"tag\":\"input\",\"id\":\"a1-search\",\"role\":null},\"value\":\"Linh\"}"
+    },
+    {
+      "name": "setup: hoa accepts conv-offer-accepted through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: linh accepts conv-linh-pending through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: Thảo proposes on conv-first-reply (API)",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: bao accepts conv-first-reply through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: Thảo proposes on conv-reschedule-offer (API)",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: phuc accepts conv-reschedule-offer through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "guard-create-360-wait: staff chosen with keys, Tạo booking reached and enabled",
+      "ok": true,
+      "detail": "{\"a1-makeup\":true,\"a1-shoot\":true,\"a1-edit\":true}"
+    },
+    {
+      "name": "guard-create-360-wait: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-create-360-wait: the API links conv-offer-accepted to the code shown",
+      "ok": true,
+      "detail": "{\"shown\":\"GS-1025\",\"api\":\"GS-1025\"}"
+    },
+    {
+      "name": "guard-create-360-wait: waiting at the action, focus goes to Xem booking of the new booking",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"tag\":\"a\",\"role\":null,\"href\":\"/admin/booking/GS-1025\",\"ax\":{\"role\":\"link\",\"name\":\"Xem booking\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "guard-create-360-wait: the focused target is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":33,\"y\":629,\"w\":154,\"h\":44},\"viewport\":{\"w\":345,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "guard-create-360-moved: staff chosen with keys, Tạo booking reached and enabled",
+      "ok": true,
+      "detail": "{\"a1-makeup\":true,\"a1-shoot\":true,\"a1-edit\":true}"
+    },
+    {
+      "name": "guard-create-360-moved: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-create-360-moved: the API links conv-linh-pending to the code shown",
+      "ok": true,
+      "detail": "{\"shown\":\"GS-1026\",\"api\":\"GS-1026\"}"
+    },
+    {
+      "name": "guard-create-360-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives \"Linh\" with no second click",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"after\":{\"tag\":\"input\",\"id\":\"a1-search\",\"role\":null},\"value\":\"Linh\"}"
+    },
+    {
+      "name": "guard-create-1280-wait: staff chosen with keys, Tạo booking reached and enabled",
+      "ok": true,
+      "detail": "{\"a1-shoot\":true,\"a1-edit\":true}"
+    },
+    {
+      "name": "guard-create-1280-wait: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-create-1280-wait: the API links conv-first-reply to the code shown",
+      "ok": true,
+      "detail": "{\"shown\":\"GS-1027\",\"api\":\"GS-1027\"}"
+    },
+    {
+      "name": "guard-create-1280-wait: waiting at the action, focus goes to Xem booking of the new booking",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"tag\":\"a\",\"role\":null,\"href\":\"/admin/booking/GS-1027\",\"ax\":{\"role\":\"link\",\"name\":\"Xem booking\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "guard-create-1280-wait: the focused target is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":356,\"y\":608,\"w\":154,\"h\":44},\"viewport\":{\"w\":1265,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "guard-create-1280-moved: staff chosen with keys, Tạo booking reached and enabled",
+      "ok": true,
+      "detail": "{\"a1-makeup\":true,\"a1-shoot\":true,\"a1-edit\":true}"
+    },
+    {
+      "name": "guard-create-1280-moved: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown",
+      "ok": true,
+      "detail": "{\"status\":201,\"released\":\"Fetch.continueResponse\",\"done\":true}"
+    },
+    {
+      "name": "guard-create-1280-moved: the API links conv-reschedule-offer to the code shown",
+      "ok": true,
+      "detail": "{\"shown\":\"GS-1028\",\"api\":\"GS-1028\"}"
+    },
+    {
+      "name": "guard-create-1280-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives \"Linh\" with no second click",
+      "ok": true,
+      "detail": "{\"during\":{\"lost\":true},\"after\":{\"tag\":\"input\",\"id\":\"a1-search\",\"role\":null},\"value\":\"Linh\"}"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Nu: 8 rendered documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "guard-send-360-wait: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/conversations/conv-offer-accepted/proposals",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": true
+          }
+        },
+        "focus": {
+          "tag": "div",
+          "id": null,
+          "role": "log",
+          "ax": {
+            "role": "log",
+            "name": "Nội dung hội thoại",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    },
+    {
+      "name": "guard-send-360-moved: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/conversations/conv-offer-accepted/proposals",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": false,
+            "id": "a1-search"
+          }
+        },
+        "focus": {
+          "tag": "input",
+          "id": "a1-search",
+          "role": null,
+          "ax": {
+            "role": "searchbox",
+            "name": "Tìm khách hàng",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    },
+    {
+      "name": "guard-send-1280-wait: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/conversations/conv-offer-accepted/proposals",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": true
+          }
+        },
+        "focus": {
+          "tag": "div",
+          "id": null,
+          "role": "log",
+          "ax": {
+            "role": "log",
+            "name": "Nội dung hội thoại",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    },
+    {
+      "name": "guard-send-1280-moved: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/conversations/conv-offer-accepted/proposals",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": false,
+            "id": "a1-search"
+          }
+        },
+        "focus": {
+          "tag": "input",
+          "id": "a1-search",
+          "role": null,
+          "ax": {
+            "role": "searchbox",
+            "name": "Tìm khách hàng",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    },
+    {
+      "name": "guard-create-360-wait: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/bookings",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": true
+          }
+        },
+        "focus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "ax": {
+            "role": "link",
+            "name": "Xem booking",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    },
+    {
+      "name": "guard-create-360-moved: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/bookings",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": false,
+            "id": "a1-search"
+          }
+        },
+        "focus": {
+          "tag": "input",
+          "id": "a1-search",
+          "role": null,
+          "ax": {
+            "role": "searchbox",
+            "name": "Tìm khách hàng",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    },
+    {
+      "name": "guard-create-1280-wait: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/bookings",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": true
+          }
+        },
+        "focus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "ax": {
+            "role": "link",
+            "name": "Xem booking",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    },
+    {
+      "name": "guard-create-1280-moved: hold and result",
+      "value": {
+        "hold": {
+          "stage": "response",
+          "method": "POST",
+          "path": "/api/admin/bookings",
+          "status": 201,
+          "released": "Fetch.continueResponse",
+          "during": {
+            "lost": true
+          },
+          "afterAct": {
+            "lost": false,
+            "id": "a1-search"
+          }
+        },
+        "focus": {
+          "tag": "input",
+          "id": "a1-search",
+          "role": null,
+          "ax": {
+            "role": "searchbox",
+            "name": "Tìm khách hàng",
+            "ignored": false,
+            "focused": true
+          }
+        }
+      }
+    }
+  ],
+  "rendered": [
+    {
+      "name": "guard-send-360-wait",
+      "sha256": "aef2cc4e7935881b0081c879612524128b3da5dca5c781268068e11eb3586bd7"
+    },
+    {
+      "name": "guard-send-360-moved",
+      "sha256": "e813c5aa04a75e8acee05a040726dfd9d2c8e8b7c336d336d141b19dbd74ed2b"
+    },
+    {
+      "name": "guard-send-1280-wait",
+      "sha256": "e72f247f52e30a79a0273b3d6905e1077f6c8dd7d305ad678b66352c2ef0c0bc"
+    },
+    {
+      "name": "guard-send-1280-moved",
+      "sha256": "854ea6aeb1b2385137193a0628642d99ee7f5d97c1aafc602e9e23d7e4e09d00"
+    },
+    {
+      "name": "guard-create-360-wait",
+      "sha256": "59f86d0dc73728a3d5ed07c8f1e704f7c32c7def3f160239c886b18a063a1d92"
+    },
+    {
+      "name": "guard-create-360-moved",
+      "sha256": "782e76f2eb5c5aebbe8778bd44376a85209840e971567fbb48a34536b3f5308c"
+    },
+    {
+      "name": "guard-create-1280-wait",
+      "sha256": "bfa9631e387969781ab7e115dd104223c6679e2a96a60bfa7248d4a346dc815c"
+    },
+    {
+      "name": "guard-create-1280-moved",
+      "sha256": "6e99d58c8b4c14de16e504f033843a941259d5624030f205579e063960d49686"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "bookingRequest",
+  "text": "Em thuê thêm áo dài, giữ giờ đã chốt ạ.",
+  "request": {
+    "packageId": null,
+    "preferredStart": "2026-10-26T09:00:00+07:00",
+    "extras": ["Trang điểm", "Thuê áo dài"],
+    "shootType": "Tốt nghiệp cá nhân"
+  },
+  "conversationId": "conv-offer-accepted"
+}
