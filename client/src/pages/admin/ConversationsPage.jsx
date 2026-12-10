@@ -270,6 +270,7 @@ function Workspace({ loaded, templates, resources, onChange }) {
   const historyRef = useRef(null);
   const bookingLinkRef = useRef(null);
   const focusAfterSuccess = useRef(null);
+  const waitingAtAction = useRef(false);
   useEffect(() => {
     const target = focusAfterSuccess.current?.current;
     if (!pending && target?.getClientRects().length) {
@@ -283,6 +284,14 @@ function Workspace({ loaded, templates, resources, onChange }) {
   }
   async function run(name, action) {
     if (busy.current) return;
+    const initiator = document.activeElement;
+    waitingAtAction.current = name === 'proposal' || name === 'booking';
+    function movedFocus(event) {
+      // Disabling the submit button can drop focus to body without user navigation.
+      if (event.target !== document.body && event.target !== initiator)
+        waitingAtAction.current = false;
+    }
+    document.addEventListener('focusin', movedFocus);
     busy.current = true;
     setPending(name);
     setError('');
@@ -291,6 +300,7 @@ function Workspace({ loaded, templates, resources, onChange }) {
     } catch (err) {
       setError(err.message);
     } finally {
+      document.removeEventListener('focusin', movedFocus);
       busy.current = false;
       setPending('');
     }
@@ -298,13 +308,13 @@ function Workspace({ loaded, templates, resources, onChange }) {
   const lookup = lookupFrom(resources);
   // With the chat and the schedule on two tabs, a sent offer shows where it went.
   function sent() {
-    focusAfterSuccess.current = historyRef;
+    focusAfterSuccess.current = waitingAtAction.current ? historyRef : null;
     if (!window.matchMedia('(max-width: 47.99rem)').matches) return;
     setView('chat');
     setNotice('Đã gửi đề xuất vào chat.');
   }
   function booked() {
-    focusAfterSuccess.current = bookingLinkRef;
+    focusAfterSuccess.current = waitingAtAction.current ? bookingLinkRef : null;
     setView('booking');
   }
   const actions = { thread, pending, run, apply, lookup, resources, onSent: sent };
