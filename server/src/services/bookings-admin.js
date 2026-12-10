@@ -5,6 +5,7 @@
 // scheduleReminders.
 import { inTransaction } from '../db.js';
 import { AppError, notFound, validationFailed } from '../errors.js';
+import { gatewayDeadline, paymentExpired } from '../gateway-deadline.js';
 import * as repo from '../repositories/bookings-admin.js';
 import { checkClash } from './availability.js';
 import { withBookableProposal } from './conversation-core.js';
@@ -39,11 +40,8 @@ const time = (value) => vnIso(value);
 // payments.md: an attempt still waiting at its deadline counts as failed, settled at its deadline.
 // The business deadline follows the story clock (APP_NOW); a real sandbox attempt also carries
 // the gateway's deadline on the actual clock, as payments' own expiry reads it.
-function isExpired(p, now) {
-  return (
-    p.status === 'Chờ thanh toán' &&
-    (p.expires_at <= now || (p.gateway_expires_at !== null && p.gateway_expires_at <= new Date()))
-  );
+function isExpired(p, now, realNow) {
+  return p.status === 'Chờ thanh toán' && paymentExpired(p, now, realNow);
 }
 
 // PO 35, PO 39: a verified success received after the deadline, kept by Payments on the failed
@@ -68,8 +66,8 @@ function lateReceiptOut(p) {
   };
 }
 
-function paymentOut(p, now) {
-  const expired = isExpired(p, now);
+function paymentOut(p, now, realNow) {
+  const expired = isExpired(p, now, realNow);
   return {
     id: p.id,
     bookingCode: p.booking_code,
@@ -84,6 +82,7 @@ function paymentOut(p, now) {
 }
 
 function shape(rows, now) {
+  const realNow = new Date();
   if (rows.bookings.length === 0) return [];
   const names = new Map(rows.names.map((r) => [r.key, r.name]));
   const by = (list, code) => list.filter((r) => r.booking_code === code);
@@ -129,7 +128,7 @@ function shape(rows, now) {
         // The PA#4 schema does not store how many images are edited: unknown.
         editing: null,
       },
-      payments: by(rows.payments, b.code).map((p) => paymentOut(p, now)),
+      payments: by(rows.payments, b.code).map((p) => paymentOut(p, now, realNow)),
       finalFileUrl: b.final_link,
     };
     if (handoff) {
@@ -320,12 +319,17 @@ function canSettle(facts, payment) {
 }
 
 async function assertNoLivePayment(q, facts, now, action) {
-  await repo.expirePayments(q, facts.code, now);
+  // Both callers already hold the booking lock. Use the same post-lock actual time for the
+  // persisted expiry and the decision, independently of APP_NOW and PostgreSQL transaction time.
+  const realNow = new Date();
+  await repo.expirePayments(q, facts.code, now, realNow);
   const live = (await repo.paymentsOf(q, [facts.code])).filter(
-    (p) => p.status === 'Chờ thanh toán' && !isExpired(p, now) && canSettle(facts, p),
+    (p) => p.status === 'Chờ thanh toán' && !isExpired(p, now, realNow) && canSettle(facts, p),
   );
   if (live.length === 0) return;
-  const until = new Date(Math.max(...live.map((p) => p.expires_at.getTime())));
+  const until = new Date(
+    Math.max(...live.map((p) => (gatewayDeadline(p) ?? p.expires_at).getTime())),
+  );
   const { time: clock, date } = vnParts(until);
   throw invalid(`Khách đang thanh toán. Bạn có thể ${action} sau ${clock} ngày ${date}.`);
 }
