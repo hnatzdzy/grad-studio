@@ -36,7 +36,15 @@ function candidates(staff, offer, duty) {
   );
 }
 
-export default function BookingPanel({ thread, pending, run, apply, resources }) {
+export default function BookingPanel({
+  thread,
+  pending,
+  run,
+  apply,
+  resources,
+  onBooked,
+  bookingLinkRef,
+}) {
   // The chosen account (userId) of each duty. Kept through errors and reloads of the list.
   const [ids, setIds] = useState({ makeup: '', shoot: '', edit: '' });
   const [fields, setFields] = useState({});
@@ -99,6 +107,7 @@ export default function BookingPanel({ thread, pending, run, apply, resources })
       try {
         const { booking } = await createBooking(thread.conversationId, assignments);
         apply({ ...thread, bookingCode: booking.code });
+        onBooked();
       } catch (err) {
         setError(err.message);
         setFields(err.fields ?? {});
@@ -185,7 +194,11 @@ export default function BookingPanel({ thread, pending, run, apply, resources })
               Mã booking <strong>{thread.bookingCode}</strong>
             </p>
           )}
-          <Link className="button button-secondary" to={'/admin/booking/' + thread.bookingCode}>
+          <Link
+            ref={bookingLinkRef}
+            className="button button-secondary"
+            to={'/admin/booking/' + thread.bookingCode}
+          >
             Xem booking
           </Link>
         </>
