@@ -1,0 +1,46 @@
+{
+  "probe": {
+    "lost": false,
+    "page": {
+      "narrow": false,
+      "tab": "Booking",
+      "card": {
+        "text": "ĐỀ XUẤT LỊCH Khách đã đồng ý Thứ Hai, 26/10/2026 16:00–17:00 Chụp ảnh Tuấn, Phòng B",
+        "shownPx": 0,
+        "heightPx": 185
+      },
+      "notice": "",
+      "alerts": [],
+      "success": "Mã booking GS-1027",
+      "overflowX": 0,
+      "rootFont": "16px"
+    },
+    "tag": "a",
+    "id": null,
+    "role": null,
+    "ariaLabel": null,
+    "href": "/admin/booking/GS-1027",
+    "text": "Xem booking",
+    "rect": {
+      "x": 356,
+      "y": 608,
+      "w": 154,
+      "h": 44
+    },
+    "viewport": {
+      "w": 1265,
+      "h": 900
+    },
+    "inView": true,
+    "shownFraction": 1,
+    "covered": [],
+    "headerOverlap": false,
+    "outline": "solid 3px"
+  },
+  "ax": {
+    "role": "link",
+    "name": "Xem booking",
+    "ignored": false,
+    "focused": true
+  }
+}

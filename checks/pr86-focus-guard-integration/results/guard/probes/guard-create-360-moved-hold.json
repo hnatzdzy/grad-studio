@@ -1,0 +1,14 @@
+{
+  "stage": "response",
+  "method": "POST",
+  "path": "/api/admin/bookings",
+  "status": 201,
+  "released": "Fetch.continueResponse",
+  "during": {
+    "lost": true
+  },
+  "afterAct": {
+    "lost": false,
+    "id": "a1-search"
+  }
+}
