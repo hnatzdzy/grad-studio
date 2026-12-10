@@ -371,6 +371,21 @@
   border: 0;
 }
 
+/* The request form's column shrinks to the fieldset: without this the grid track takes the
+   min-content width of its widest item (the removed-extra notice with its button, at large
+   browser text on a narrow screen) and that item sticks out of the form. */
+.cu-request .cu-fieldset {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A button inside a notice of the request form wraps inside the notice: a narrower side
+   padding, and a word breaks only when it cannot fit on a line of its own. */
+.cu-request .cu-callout .cu-button {
+  max-width: 100%;
+  padding-inline: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
 .cu-fieldset legend {
   margin-bottom: var(--space-2);
   padding: 0;
@@ -546,6 +561,13 @@
    browser text at 32 px on a narrow screen (209 px at 360 px), hence twice --space-8. Only on
    the chat page. */
 :root:has(.cu-chat) {
+  scroll-padding-top: calc(2 * var(--space-8));
+}
+
+/* The request form has the same sticky site header, so keyboard focus scrolling (Shift+Tab)
+   and the focus moved by the form (a refused send, the left-out note) keep the control and the
+   first line of a note below it, for the same reason and with the same value as the chat. */
+:root:has(.cu-request) {
   scroll-padding-top: calc(2 * var(--space-8));
 }
 
