@@ -1,0 +1,23 @@
+### 2026-12-10 20:04 — Hằng — Preserve request intent when the catalogue reloads after prefill
+
+Bạn bổ sung riêng finding catalogue refresh của Codex trong `checks/customer-request-prefill-20261210.md`, mục review20:04. Đây là lượt tiếp theo của brief O1 tại commitd8367f47143525f6a7d647ab4ffc0e309d6a8006, không triển khai lại các phần đã hoàn tất.
+
+## Baseline and finding
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md. Branch `hang/pa4-staff-gallery-api`; baseline committed HEADd8367f4, O1 source/evidence/AI-LOG còn trong working tree chưa stage. Brief này phải được commit riêng trước khi giao bạn; xác minh commit thật, baseline ancestor, index trống và không MERGE_HEAD. Giữ nguyên mọi thay đổi O1 cùng `client/dist/`, không stash/reset/checkout/merge, không agent.
+- Reviewed source BookingRequestPage.jsx SHA256a0c4befea56dc3bf027a3b1da958d95f01a8641a18d3a5313c714f2b6748247c; harness0b99ccb0766e4be8356128e7cad9ed13def291f07775a1907f550b62ed25edea. Claude local results prefill86/86,race17/17,gone34/34,regression94/94+33/33+153/153; Nu36HTML0errors3radioWarnings. Codex verified source/JSON/hash and check, không rerun browser/DB/Nu. Giữ nguyên evidence hiện có.
+- `gone.extras` chỉ được tính lúc khởi tạo form. Catalogue reload không khởi tạo lại (đúng để giữ draft), nhưng build() lọc values.extras theo danh mục mới mà không kiểm dịch vụ vừa mất hoặc cập nhật notice. Source-only probe trên hàm thật cho thấy validation{},noticeExtras[] nhưng sentExtras thiếu một extra của draft. Đây chưa phải lỗi được tái hiện bằng browser; bạn cần đo đường UI thật.
+
+## Required change and verification
+
+1. Sửa riêng source Hằng trong BookingRequestPage.jsx. Sau catalogue refresh, nếu dịch vụ đã lưu/đang chọn không còn trong danh mục, khách phải được báo rõ tên và tác động trước khi gửi; không âm thầm biến thao tác chỉ đổi áo thành bỏ cả makeup. Có thể giữ draft và hiển thị notice hoặc yêu cầu khách xử lý lựa chọn không còn hợp lệ; không thêm extra giả hoặc gửi tên server đã từ chối. Cập nhật thông báo theo catalogue hiện hành, không để stale snapshot. Không ghi đè những trường và lời nhắn khách đã nhập, không hồi sinh extra khách chủ động bỏ.
+2. Tái hiện ca ở cùng form đang mount: prefill từ catalogue còn đủ, khách sửa lời nhắn/ngày hoặc extra; fixture test riêng làm catalogue thay đổi; đi qua thao tác tải lại catalogue có thật trên UI rồi kiểm notice/payload. Không full reload trang trước phép kiểm vì sẽ chạy lại prefill và che lỗi. Có thể dùng đường Tải lại danh sách gói sau lỗi packageId để có trigger UI thật. Nếu đường này không tái hiện được, ghi rõ kết quả và chọn đường thực khác, không bịa state/API JSON.
+3. Có regression cho extra mới mất sau refresh, extra còn tồn tại, extra khách đã chủ động bỏ, và giữ draft khi reload không đổi dữ liệu. Kiểm gói biến mất/đổi loại vẫn không gửi payload sai hoặc im lặng làm mất headcount. Không đổi các rule packageIdnull/latest request/Vietnam time, source precedence, session/entry/late-response protection hoặc server PO36.
+4. Fixture chỉ ở checks/ trên DB test riêng, không shared seed hoặc source server. Khách vẫn gửi bằng UI; inspect qua GET. Nếu cần can thiệp response để đo race, giữ nội dung GET thật và ghi rõ CDP delay. Không gọi gateway/SMTP hoặc in secret/token.
+5. Thêm scenario/assertion hẹp vào harness hiện có, không làm yếu hoặc xóa assertion O1/F1–F5. Output bổ sung vào thư mục mới, ví dụ checks/customer-request-prefill/results-after-refresh/; giữ results-before/results/regression nguyên byte. Chạy targeted mới và regression customer phù hợp sau source fix, fresh seed tuần tự. Không full server/PA3/PA4 cho UI-only. Nu cho state/HTML mới, ghi số warnings thật; radio warning cũ không cần mở rộng scope chỉ để làm đẹp số liệu.
+
+## Handover
+
+- DB chỉ127.0.0.1:55437/gradstudio_test, containergradstudio-hang-pg17-test; dừng Express/kiểm sessions trước reset, không reset/test song song. Temp build/uploads/profiles ngoài repo; hashdist đầu/cuối và dọn đúng tài nguyên tạo.
+- Ghi report follow-up riêng hoặc dated Update vào report O1, lưu commands/tree/hashes, trước/sau, các lần thử lỗi và giới hạn. Không rewrite hồ sơ lịch sử. Tự cập nhật AI-LOG thật theo quy tắc entry/dated Update; Request chỉ trỏ brief này và commit chứa brief, phân biệt Claude chạy với Codex source-only probe/review và GitHub CI. Không AI-LOG cho phần Codex.
+- Chạy npm run check, syntax và whitespace; giữ byte rawHTML/manifest. Dừng trước stage/commit/push, bàn giao nhóm source, harness/evidence, AI-LOG cho Codex review. Không tự merge hai nhánh Yến, không sửa source/shared helper/hook của người khác hoặc triển khai lại F5/expiry.
