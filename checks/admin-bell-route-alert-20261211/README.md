@@ -18,3 +18,20 @@ The command exited **1** on the unchanged production source. All three `focus` c
 ## Scope
 
 This browser harness verifies real React route/header lifetime with controlled responses, not real PostgreSQL writes or manual gateway acceptance. Read-receipt API/server semantics remain unchanged. Screenshots can be captured before dismissal by setting BELL_REVIEW_OUTPUT to an artifact directory. Fixtures are temporary under client/ and removed after the run; the production build is tested separately.
+
+## Result after correction
+
+Red regression and brief: `d922f7e`. Additional heading-placement/dismiss-focus assertions: `4af0dca`. Production correction: `12f58d4`. Both test commits precede the source commit, without rewriting pushed history.
+
+The persistent Layout owns same-tab read-error feedback, scoped to the signed-in Admin ID and cleared on sign-out. StudioHeader passes a callback into the bell, which closes its menu before navigating. The alert is in the destination's main content flow, with a dismiss button that focuses main, rather than an overlay covering the destination heading. Mark-all/local popover errors and the pathname-keyed header remain.
+
+| Check | Actual result |
+| --- | --- |
+| Chromium `focus`, booking-failure and conversation-failure at 360/768/1280 | **9/9 passed** |
+| Six navigation cases | Header really remounted; one visible alert survived, no destination-heading overlap; close removed it and focused main; exactly one PUT, badge still unread, correct destination, no horizontal overflow |
+| Existing `node --test client/test/notification-reads.test.mjs` | **2/2**, no fail/cancel/skip/todo |
+| Root `npm test` | **224/224**, 45.966 seconds, no fail/cancel/skip/todo (`root-tests.txt`) |
+| Client production build | Passed to an isolated temporary output folder; existing >500 kB chunk warning remains |
+| `npm run check`, whitespace | Passed before test/source commits |
+
+Six screenshots in `screenshots/` show the persistent warning before dismissal. Codex visually inspected the final booking-destination screenshots at all three widths. These are assistant browser/visual checks with controlled HTTP responses and placeholder destination content, not a human whole-booking walk-through, a fresh server suite or a PostgreSQL write test. There is no API, database, dependency, seed or contract change.
