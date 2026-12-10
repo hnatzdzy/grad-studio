@@ -1,0 +1,36 @@
+{
+  "form": {
+    "path": "/yeu-cau?conversationId=conv-offer-accepted",
+    "packageId": null,
+    "shootType": null,
+    "headcount": null,
+    "date": "",
+    "time": "",
+    "extras": [],
+    "text": "",
+    "notices": {
+      "yc-source": null,
+      "yc-pkg-saved": null,
+      "yc-extras-saved": null,
+      "yc-when-saved": null,
+      "yc-pkg-query": null
+    }
+  },
+  "want": {
+    "packageId": "none",
+    "shootType": "Tốt nghiệp cá nhân",
+    "headcount": "",
+    "date": "2026-10-26",
+    "time": "09:00",
+    "extras": ["Trang điểm"],
+    "text": ""
+  },
+  "diff": [
+    "packageId: null ≠ \"none\"",
+    "shootType: null ≠ \"Tốt nghiệp cá nhân\"",
+    "headcount: null ≠ \"\"",
+    "date: \"\" ≠ \"2026-10-26\"",
+    "time: \"\" ≠ \"09:00\"",
+    "extras: [] ≠ [\"Trang điểm\"]"
+  ]
+}

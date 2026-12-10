@@ -1,0 +1,156 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 10,
+  "messages": [
+    {
+      "type": "info",
+      "url": "html/refresh-a-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3032,
+      "firstColumn": 2895,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-0\"><input id=\"yc-pkg-0\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"pkg-thu-nghiem\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 138
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-a-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3498,
+      "firstColumn": 3353,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-1\"><input id=\"yc-pkg-1\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"pkg-tot-nghiep-premium\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 146
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-a-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3962,
+      "firstColumn": 3823,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-2\"><input id=\"yc-pkg-2\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"pkg-chan-dung-cv\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 140
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-a-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 4405,
+      "firstColumn": 4278,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-3\"><input id=\"yc-pkg-3\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"none\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 128
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-b-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3040,
+      "firstColumn": 2895,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-0\"><input id=\"yc-pkg-0\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"pkg-tot-nghiep-premium\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 146
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-b-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3504,
+      "firstColumn": 3365,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-1\"><input id=\"yc-pkg-1\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"pkg-chan-dung-cv\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 140
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-b-1280.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3947,
+      "firstColumn": 3820,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-2\"><input id=\"yc-pkg-2\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"none\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 128
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-b-360.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3040,
+      "firstColumn": 2895,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-0\"><input id=\"yc-pkg-0\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"pkg-tot-nghiep-premium\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 146
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-b-360.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3504,
+      "firstColumn": 3365,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-1\"><input id=\"yc-pkg-1\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"pkg-chan-dung-cv\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 140
+    },
+    {
+      "type": "info",
+      "url": "html/refresh-b-360.html.txt",
+      "lastLine": 11,
+      "lastColumn": 3947,
+      "firstColumn": 3820,
+      "subType": "warning",
+      "message": "The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.",
+      "extract": "yc-pkg-2\"><input id=\"yc-pkg-2\" aria-invalid=\"true\" aria-describedby=\"yc-pkg-error yc-pkg-gone\" type=\"radio\" value=\"none\" name=\"packageId\"><span ",
+      "hiliteStart": 10,
+      "hiliteLength": 128
+    }
+  ],
+  "documents": [
+    {
+      "name": "refresh-a-1280",
+      "sha256": "55dafb169ab05f70e893670cf746b386f55f011ddc9c3e35c33f5bb70a8a24cd"
+    },
+    {
+      "name": "refresh-b-1280",
+      "sha256": "4dfaa8d0d57da2eab4ae017d2debedf5ad7ace899b32766c4570172bbb7cd336"
+    },
+    {
+      "name": "refresh-b-360",
+      "sha256": "4dfaa8d0d57da2eab4ae017d2debedf5ad7ace899b32766c4570172bbb7cd336"
+    },
+    {
+      "name": "refresh-b-blocked-1280",
+      "sha256": "6e51d980252c62e8bb38ad0331c656d4feea89d7fe87d9c170072078f5975725"
+    },
+    {
+      "name": "refresh-b-dropped-1280",
+      "sha256": "4b3db82916b169645eb1ff9650265f142a7a4d94292415ef937813851f20853f"
+    }
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "environment": {
+    "scenario": "prefill",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/219645850974/scratchpad/build-after",
+    "buildIndexSha256": "9aca9e584d92f0cac087eb650920651d6adb44512b8f164a5a95ce27e1e02518",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T12:30:29.059Z",
+  "passed": 86,
+  "total": 86,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-offer-accepted: accepted Premium proposal, latest request without a package, no booking, 3 messages (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "kind": "ui",
+      "name": "from the chat link: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "after a reload: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "direct URL with conversationId: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "direct URL with packageId=Premium and conversationId: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "with packageId=Premium and conversationId: Premium is not selected and no package-query notice",
+      "ok": true,
+      "detail": "\"none\""
+    },
+    {
+      "kind": "ui",
+      "name": "opening, reloading and the direct URLs send no POST",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360 opened from the chat: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard costume-add-360: every Tab stop on screen and not covered (17 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "submit costume-add-360: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360: the body differs from the latest request only in its costumes (packageId null, Tốt nghiệp cá nhân, 2026-10-26T09:00:00+07:00, Trang điểm + Thuê áo cử nhân, no headcount) and names conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"kind\":\"bookingRequest\",\"text\":\"Em chỉ đổi áo (Trang điểm, Thuê áo cử nhân), còn lại giữ nguyên ạ.\",\"request\":{\"packageId\":null,\"preferredStart\":\"2026-10-26T09:00:00+07:00\",\"extras\":[\"Trang điểm\",\"Thuê áo cử nhân\"],\"shootType\":\"Tốt nghiệp cá nhân\"},\"conversationId\":\"conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-add-360: answer 201 to conv-offer-accepted, proposal prop-offer-accepted still accepted with the same snapshot, Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"status\":201,\"cp\":\"accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-both-768 opened from the chat: the form starts from the latest stored request (none, 2026-10-26 09:00, Thuê áo cử nhân + Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard costume-both-768: every Tab stop on screen and not covered (17 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "submit costume-both-768: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-both-768: the body differs from the latest request only in its costumes (packageId null, Tốt nghiệp cá nhân, 2026-10-26T09:00:00+07:00, Trang điểm + Thuê áo cử nhân + Thuê áo dài, no headcount) and names conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"kind\":\"bookingRequest\",\"text\":\"Em chỉ đổi áo (Trang điểm, Thuê áo cử nhân, Thuê áo dài), còn lại giữ nguyên ạ.\",\"request\":{\"packageId\":null,\"preferredStart\":\"2026-10-26T09:00:00+07:00\",\"extras\":[\"Trang điểm\",\"Thuê áo cử nhân\",\"Thuê áo dài\"],\"shootType\":\"Tốt nghiệp cá nhân\"},\"conversationId\":\"conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-both-768: answer 201 to conv-offer-accepted, proposal prop-offer-accepted still accepted with the same snapshot, Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"status\":201,\"cp\":\"accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280 opened from the chat: the form starts from the latest stored request (none, 2026-10-26 09:00, Thuê áo cử nhân + Thuê áo dài + Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard costume-remove-1280: every Tab stop on screen and not covered (17 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "submit costume-remove-1280: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280: the body differs from the latest request only in its costumes (packageId null, Tốt nghiệp cá nhân, 2026-10-26T09:00:00+07:00, Trang điểm, no headcount) and names conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"kind\":\"bookingRequest\",\"text\":\"Em chỉ đổi áo (Trang điểm), còn lại giữ nguyên ạ.\",\"request\":{\"packageId\":null,\"preferredStart\":\"2026-10-26T09:00:00+07:00\",\"extras\":[\"Trang điểm\"],\"shootType\":\"Tốt nghiệp cá nhân\"},\"conversationId\":\"conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "costume-remove-1280: answer 201 to conv-offer-accepted, proposal prop-offer-accepted still accepted with the same snapshot, Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"status\":201,\"cp\":\"accepted\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET after the three costume-only requests: 6 messages, the first 3 unchanged, proposal accepted with the same snapshot, Đã chốt lịch, no booking",
+      "ok": true,
+      "detail": "{\"n\":6,\"cp\":\"accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "day-change-1280 opened from the chat: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard day-change-1280: every Tab stop on screen and not covered (10 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "submit day-change-1280: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "day-change-1280: the body is the latest request with only preferredStart moved to 2026-10-27T09:00:00+07:00",
+      "ok": true,
+      "detail": "{\"packageId\":null,\"preferredStart\":\"2026-10-27T09:00:00+07:00\",\"extras\":[\"Trang điểm\"],\"shootType\":\"Tốt nghiệp cá nhân\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "day-change-1280: answer 201, prop-offer-accepted invalidated with \"Khách đã gửi yêu cầu đổi giờ\", Đang tư vấn",
+      "ok": true,
+      "detail": "{\"status\":201,\"cp\":\"invalidated\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET after the day change: 7 messages, the first 6 unchanged, proposal invalidated with the reason, items unchanged",
+      "ok": true,
+      "detail": "{\"n\":7,\"cp\":\"invalidated\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "Back from the chat: the form entry again",
+      "ok": true,
+      "detail": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-offer-accepted"
+    },
+    {
+      "kind": "ui",
+      "name": "Back to the form after the day change: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "Forward: the chat again",
+      "ok": true,
+      "detail": "/chat?conversationId=conv-offer-accepted"
+    },
+    {
+      "kind": "ui",
+      "name": "direct URL after the day change (two requests later than the seed): the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "reload, Back, Forward and the direct URL send no POST",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in customer-text-200: /yeu-cau?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /yeu-cau?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fyeu-cau%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/yeu-cau?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "env",
+      "name": "text-200 profile: root font size 32px (Chrome setting)",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-16-360: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-16-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-16-360: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard form-text-16-360: Tab from the top reaches Gửi yêu cầu (19 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-16-360: Enter with an empty message sends nothing, shows the field error tied to Lời nhắn and focuses it, on screen and not covered",
+      "ok": true,
+      "detail": "{\"err\":{\"summary\":\"Còn 1 chỗ cần sửa, xem ghi chú đỏ dưới từng ô.\",\"message\":\"Nhập lời nhắn cho studio.\",\"invalid\":\"true\",\"describedBy\":\"yc-text-hint yc-text-error\"},\"focus\":{\"tag\":\"textarea\",\"id\":\"yc-text\",\"type\":null,\"role\":null,\"name\":\"\",\"rect\":{\"x\":33,\"y\":677,\"w\":279,\"h\":114},\"inView\":true,\"coveredBy\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-16-360-error: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-16-360-error: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-16-768: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-16-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-16-768: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard form-text-16-768: Tab from the top reaches Gửi yêu cầu (19 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-16-1280: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-16-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-16-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard form-text-16-1280: Tab from the top reaches Gửi yêu cầu (25 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-32-360: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-32-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-32-360: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard form-text-32-360: Tab from the top reaches Gửi yêu cầu (19 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-32-360: Enter with an empty message sends nothing, shows the field error tied to Lời nhắn and focuses it, on screen and not covered",
+      "ok": true,
+      "detail": "{\"err\":{\"summary\":\"Còn 1 chỗ cần sửa, xem ghi chú đỏ dưới từng ô.\",\"message\":\"Nhập lời nhắn cho studio.\",\"invalid\":\"true\",\"describedBy\":\"yc-text-hint yc-text-error\"},\"focus\":{\"tag\":\"textarea\",\"id\":\"yc-text\",\"type\":null,\"role\":null,\"name\":\"\",\"rect\":{\"x\":65,\"y\":367,\"w\":215,\"h\":226},\"inView\":true,\"coveredBy\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-32-360-error: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-32-360-error: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-32-768: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-32-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-32-768: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard form-text-32-768: Tab from the top reaches Gửi yêu cầu (19 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "form-text-32-1280: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout form-text-32-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX form-text-32-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard form-text-32-1280: Tab from the top reaches Gửi yêu cầu (19 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "thread forbidden (403): an error with Thử lại and a link to a request without the thread; no form, no other thread, no POST",
+      "ok": true,
+      "detail": "{\"status\":[],\"path\":\"/yeu-cau?conversationId=conv-linh-1024\",\"form\":false,\"submit\":false,\"alert\":\"Chưa tải được yêu cầu trước của bạn trong cuộc trò chuyện này. Bạn không có quyền thực hiện thao tác này. Thử lại\",\"retry\":true,\"unbound\":\"Gửi yêu cầu không gắn với cuộc trò chuyện này\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout thread-forbidden-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX thread-forbidden-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "thread forbidden: Thử lại by keyboard sends one more GET and shows the error again, no form",
+      "ok": true,
+      "detail": "{\"gets\":2,\"form\":false}"
+    },
+    {
+      "kind": "ui",
+      "name": "thread not-found (404): an error with Thử lại and a link to a request without the thread; no form, no other thread, no POST",
+      "ok": true,
+      "detail": "{\"status\":[],\"path\":\"/yeu-cau?conversationId=conv-khong-co\",\"form\":false,\"submit\":false,\"alert\":\"Chưa tải được yêu cầu trước của bạn trong cuộc trò chuyện này. Không tìm thấy hội thoại này. Thử lại\",\"retry\":true,\"unbound\":\"Gửi yêu cầu không gắn với cuộc trò chuyện này\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout thread-not-found-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX thread-not-found-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "thread not-found: Thử lại by keyboard sends one more GET and shows the error again, no form",
+      "ok": true,
+      "detail": "{\"gets\":2,\"form\":false}"
+    },
+    {
+      "kind": "ui",
+      "name": "network failure (interfered over CDP): the thread error with Thử lại, no form, no link away (Thử lại can help)",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-offer-accepted\",\"form\":false,\"submit\":false,\"status\":[],\"alert\":\"Chưa tải được yêu cầu trước của bạn trong cuộc trò chuyện này. Không kết nối được máy chủ. Vui lòng thử lại. Thử lại\",\"retry\":true,\"unbound\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "after Thử lại following the network failure: the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "Thử lại: one real GET recovers the form; focus was moved to the page title, not lost",
+      "ok": true,
+      "detail": "{\"gets\":2,\"focus\":{\"tag\":\"h1\",\"id\":null,\"type\":null,\"role\":null,\"name\":\"Gửi yêu cầu đặt lịch\",\"rect\":{\"x\":16,\"y\":149,\"w\":313,\"h\":40},\"inView\":true,\"coveredBy\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "browser time zone America/Los_Angeles (offset -420 min): the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "browser time zone Pacific/Kiritimati (offset 840 min): the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "browser time zone UTC (offset 0 min): the form starts from the latest stored request (none, 2026-10-27 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "prefill: no POST beyond the 4 sent through the form",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 6 rendered customer documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "the chat link opens",
+      "value": {
+        "path": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-offer-accepted",
+        "query": {
+          "packageId": "pkg-tot-nghiep-premium",
+          "conversationId": "conv-offer-accepted"
+        }
+      }
+    },
+    {
+      "name": "GET of the thread while the form opened from the chat",
+      "value": 1
+    },
+    {
+      "name": "submit costume-add-360: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    },
+    {
+      "name": "submit costume-both-768: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    },
+    {
+      "name": "submit costume-remove-1280: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    },
+    {
+      "name": "submit day-change-1280: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    }
+  ],
+  "rendered": [
+    {
+      "name": "form-text-16-360",
+      "sha256": "93db0e7d97313962f17f108b587f41d7ddcc71da4f927d1177852f69150c2aa0"
+    },
+    {
+      "name": "form-text-16-360-error",
+      "sha256": "94d4daa4c518224f0a0f69abef06d1db7090c77d3a4d83570c488335f00383a0"
+    },
+    {
+      "name": "form-text-16-768",
+      "sha256": "93db0e7d97313962f17f108b587f41d7ddcc71da4f927d1177852f69150c2aa0"
+    },
+    {
+      "name": "form-text-16-1280",
+      "sha256": "93db0e7d97313962f17f108b587f41d7ddcc71da4f927d1177852f69150c2aa0"
+    },
+    {
+      "name": "thread-forbidden-1280",
+      "sha256": "e7fe5f9f3f8056323d166b63b342c35963f5fb45da8c268a1ca7e125247ab940"
+    },
+    {
+      "name": "thread-not-found-1280",
+      "sha256": "1389801b8d29309b37d5959199977d541dbea59cff2ce9a9bdb1968ec8d4dfd8"
+    }
+  ]
+}

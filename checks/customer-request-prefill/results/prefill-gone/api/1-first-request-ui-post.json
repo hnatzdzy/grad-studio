@@ -1,0 +1,14 @@
+{
+  "request": {
+    "kind": "bookingRequest",
+    "text": "Lớp em 12 người, chụp sáng sớm ạ.",
+    "request": {
+      "packageId": "pkg-ky-yeu",
+      "preferredStart": "2026-10-28T06:30:00+07:00",
+      "extras": ["Trang điểm", "Thuê áo dài"],
+      "headcount": 12
+    },
+    "conversationId": "conv-first-reply"
+  },
+  "status": 201
+}

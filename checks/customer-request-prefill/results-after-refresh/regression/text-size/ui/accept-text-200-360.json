@@ -1,0 +1,80 @@
+{
+  "path": "/chat?conversationId=conv-offer-accepted",
+  "h1": "Tin nhắn với studio",
+  "title": "Gói Tốt nghiệp Premium",
+  "statusChip": "Đã chốt lịch",
+  "headerLine": "Studio GradStudio",
+  "bookingLink": null,
+  "notice": "",
+  "cards": [
+    {
+      "title": "Yêu cầu đặt lịch",
+      "pill": null,
+      "text": "YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Hai, 26/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10.",
+      "buttons": [],
+      "error": null
+    },
+    {
+      "title": "Đề xuất lịch chụp",
+      "pill": "Đã có đề xuất mới",
+      "text": "ĐỀ XUẤT LỊCH CHỤP Đã có đề xuất mới Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B. Ngày Thứ Hai, 26/10/2026 Trang điểm 13:00–14:00 Chụp ảnh 14:00–16:00 Gói Gói Tốt nghiệp Premium Tổng giá 1.800.000đ Ảnh chỉnh 30 ảnh Dịch vụ thêm Trang điểm",
+      "buttons": [],
+      "error": null
+    },
+    {
+      "title": "Yêu cầu đặt lịch",
+      "pill": null,
+      "text": "YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ba, 27/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.",
+      "buttons": [],
+      "error": null
+    },
+    {
+      "title": "Đề xuất lịch chụp",
+      "pill": "Bạn đã đồng ý",
+      "text": "ĐỀ XUẤT LỊCH CHỤP Bạn đã đồng ý Studio đề xuất: Trang điểm 08:00–09:00, Chụp ảnh 09:00–11:00 ngày 27/10/2026. Ngày Thứ Ba, 27/10/2026 Trang điểm 08:00–09:00 Chụp ảnh 09:00–11:00 Gói Gói Tốt nghiệp Premium Tổng giá 1.800.000đ Ảnh chỉnh 30 ảnh Dịch vụ thêm Trang điểm",
+      "buttons": [],
+      "error": null
+    }
+  ],
+  "bubbles": ["Bạn: Dạ em chốt lịch 14:00 ạ.", "Bạn: Đã đồng ý lịch đề xuất."],
+  "agreedNote": "Bạn đã đồng ý giờ đề xuất. Đây chưa phải booking: studio kiểm tra lại thợ chụp, makeup và phòng rồi mới tạo booking.",
+  "listRow": "Gói Tốt nghiệp PremiumBạn đã đồng ý đề xuấtĐã chốt lịch",
+  "paneText": "← Gói Tốt nghiệp Premium Studio GradStudio ↻ Chi tiết Đang hỏi về: Gói Tốt nghiệp Premium Đã chốt lịch Thứ Hai, 19/10/2026 YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Hai, 26/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10. 09:00 Studio ĐỀ XUẤT LỊCH CHỤP Đã có đề xuất mới Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B. Ngày Thứ Hai, 26/10/2026 Trang điểm 13:00–14:00 Chụp ảnh 14:00–16:00 Gói Gói Tốt nghiệp Premium Tổng giá 1.800.000đ Ảnh chỉnh 30 ảnh Dịch vụ thêm Trang điểm 09:01 Bạn: Dạ em chốt lịch 14:00 ạ. 09:02 Thứ Sáu, 23/10/2026 YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ba, 27/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ. 14:00 Studio ĐỀ XUẤT LỊCH CHỤP Bạn đã đồng ý Studio đề xuất: Trang điểm 08:00–09:00, Chụp ảnh 09:00–11:00 ngày 27/10/2026. Ngày Thứ Ba, 27/10/2026 Trang điểm 08:00–09:00 Chụp ảnh 09:00–11:00 Gói Gói Tốt nghiệp Premium Tổng giá 1.800.000đ Ảnh chỉnh 30 ảnh Dịch vụ thêm Trang điểm 14:00 Bạn: Đã đồng ý lịch đề xuất. 14:00 Bạn đã đồng ý giờ đề xuất. Đây chưa phải booking: studio kiểm tra lại thợ chụp, makeup và phòng rồi mới tạo booking. Tin nhắn cho studio Gửi + Gửi yêu cầu đặt lịch",
+  "focus": {
+    "tag": "h3",
+    "id": "msg-2-title",
+    "role": null,
+    "text": "ĐỀ XUẤT LỊCH CHỤP"
+  },
+  "focusCard": {
+    "tag": "h3",
+    "role": null,
+    "className": "cu-card-title",
+    "text": "Đề xuất lịch chụp",
+    "cardPill": "Bạn đã đồng ý",
+    "index": 1,
+    "count": 2
+  },
+  "focusGeom": {
+    "tag": "h3",
+    "id": "msg-2-title",
+    "type": null,
+    "role": null,
+    "name": "ĐỀ XUẤT LỊCH CHỤP",
+    "rect": {
+      "x": 98,
+      "y": 582,
+      "w": 149,
+      "h": 154
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  "answer": {
+    "request": {
+      "proposalId": "prop-1",
+      "decision": "accepted"
+    },
+    "status": 201
+  }
+}

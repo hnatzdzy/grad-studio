@@ -1,0 +1,239 @@
+{
+  "environment": {
+    "scenario": "prefill-refresh",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/219645850974/scratchpad/build-o1",
+    "buildIndexSha256": "9aca9e584d92f0cac087eb650920651d6adb44512b8f164a5a95ce27e1e02518",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T13:37:11.173Z",
+  "passed": 30,
+  "total": 32,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-first-reply → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-first-reply",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-first-reply\",\"now\":\"/chat?conversationId=conv-first-reply\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-first-reply: Bảo's thread, 1 text message, no request (fresh seed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "setup",
+      "name": "fixture add-test-package",
+      "ok": true,
+      "detail": "{\"step\":\"add-test-package\",\"packagesAdded\":1}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard refresh-first-request: every Tab stop of the form on screen and not covered (20 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "submit refresh-first-request: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-first-reply",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-first-reply\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh: opened with the whole catalogue: the form starts from the latest stored request (pkg-ky-yeu, 2026-10-28 06:30, Thuê áo cử nhân + Thuê áo dài + Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh: no notice of anything gone when the form is filled",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard refresh-draft: every Tab stop on screen and not covered (10 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh: the draft before any reload (29/10 06:30, Thuê áo dài + Trang điểm, the message)",
+      "ok": true,
+      "detail": "{\"date\":\"2026-10-29\",\"time\":\"06:30\",\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"extras\":[\"Thuê áo dài\",\"Trang điểm\"]}"
+    },
+    {
+      "kind": "setup",
+      "name": "fixture drop-ky-yeu",
+      "ok": true,
+      "detail": "{\"step\":\"drop-ky-yeu\",\"packagesRemoved\":1}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-a: Gửi yêu cầu with the removed package: one POST answered 400 request.packageId, nothing appended, the form stays with Tải lại danh sách gói",
+      "ok": true,
+      "detail": "{\"status\":400,\"fields\":{\"request.packageId\":\"Chọn gói chụp có trong danh mục.\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-a: Tải lại danh sách gói (keys) sends one GET /api/catalogue on the same document, and does not read the thread again",
+      "ok": true,
+      "detail": "{\"same\":true,\"conv\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-a (extras unchanged): the draft stays (29/10 06:30, message, Thuê áo dài + Trang điểm), Thuê áo cử nhân not brought back, no extra notice",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":null,\"shootType\":null,\"headcount\":null,\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Trang điểm\",\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":\"Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.\",\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-a: the chosen package that is gone is named and no package is selected",
+      "ok": true,
+      "detail": "{\"packageId\":null,\"notice\":\"Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout refresh-a-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX refresh-a-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-a: after choosing Gói thử nghiệm (per person) the head count 12 is still there",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":\"pkg-thu-nghiem\",\"shootType\":null,\"headcount\":\"12\",\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Trang điểm\",\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "setup",
+      "name": "fixture drop-test-package",
+      "ok": true,
+      "detail": "{\"step\":\"drop-test-package\",\"packagesRemoved\":1,\"packageExtrasRemoved\":2,\"extrasRemoved\":1}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-b: Gửi yêu cầu with the removed package: one POST answered 400 request.packageId, nothing appended, the form stays with Tải lại danh sách gói",
+      "ok": true,
+      "detail": "{\"status\":400,\"fields\":{\"request.packageId\":\"Chọn gói chụp có trong danh mục.\",\"request.extras\":\"Dịch vụ thêm không hợp lệ.\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-b: Tải lại danh sách gói (keys) sends one GET /api/catalogue on the same document, and does not read the thread again",
+      "ok": true,
+      "detail": "{\"same\":true,\"conv\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-b (Trang điểm removed while chosen): a notice names Trang điểm and what leaving it out changes, with a button to take it out",
+      "ok": false,
+      "detail": "{\"notice\":null,\"dropButton\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-b: the rest of the draft stays (29/10 06:30, message, Thuê áo dài), Thuê áo cử nhân not brought back",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":null,\"shootType\":null,\"headcount\":null,\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":\"Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.\",\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout refresh-b-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX refresh-b-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout refresh-b-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX refresh-b-360: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-b: after Chưa chọn gói the shoot type (Kỷ yếu lớp) and head count (12) are there",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":\"none\",\"shootType\":\"Kỷ yếu lớp\",\"headcount\":\"12\",\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "refresh-b: Gửi yêu cầu is refused in the form while Trang điểm is chosen and gone (no POST, focus on the button that takes it out)",
+      "ok": false,
+      "detail": "sent: {\"packageId\":null,\"preferredStart\":\"2026-10-29T06:30:00+07:00\",\"extras\":[\"Thuê áo dài\"],\"shootType\":\"Kỷ yếu lớp\",\"headcount\":12} → 201"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 3 rendered customer documents, 0 errors (10 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "form refresh-first-request before sending",
+      "value": {
+        "packageId": "pkg-ky-yeu",
+        "shootType": null,
+        "headcount": "12",
+        "date": "2026-10-28",
+        "time": "06:30",
+        "extras": ["Trang điểm", "Thuê áo cử nhân", "Thuê áo dài"],
+        "text": "Lớp em 12 người, cần trang điểm và thuê áo ạ.",
+        "none": true
+      }
+    },
+    {
+      "name": "submit refresh-first-request: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    }
+  ],
+  "rendered": [
+    {
+      "name": "refresh-a-1280",
+      "sha256": "2cd6a852ef18f2c2f356ddf475843e805a2ae2dfff51a9e966f48e59cacb27db"
+    },
+    {
+      "name": "refresh-b-1280",
+      "sha256": "14e3258c00e325a4592f6b253d22362441d403d34f90755a5b718d7ef9ec9137"
+    },
+    {
+      "name": "refresh-b-360",
+      "sha256": "14e3258c00e325a4592f6b253d22362441d403d34f90755a5b718d7ef9ec9137"
+    }
+  ]
+}

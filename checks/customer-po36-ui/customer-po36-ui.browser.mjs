@@ -25,6 +25,16 @@
 //            at the newest message, Tab and Shift+Tab with every stop on screen and not covered.
 //            At 32 px and 360 px Hoa accepts with keys (a successful Đồng ý), sends a message,
 //            pages down with PageDown and opens Chi tiết; the 32 px chat is also reloaded.
+//   prefill-before, prefill, prefill-race, prefill-gone  (added for O1, brief of 10/12/2026
+//            18:45; output in checks/customer-request-prefill/, see its README) /yeu-cau opened
+//            from a thread must start from the customer's latest stored request of that thread.
+//            prefill-before only reads (the build before the fix). prefill: Hoa's costume-only
+//            and day changes through the prefilled form, Back/Forward/reload, layout at 16/32 px,
+//            the thread's load errors. prefill-race: Linh, with real GET answers held back over
+//            CDP (Fetch). prefill-gone: Bảo, a thread without a request, the package query, then
+//            his saved package and extra taken out of the catalogue by a fixture of checks/.
+//            prefill-refresh (brief of 20:04): Bảo's prefilled form stays open while a fixture
+//            changes the catalogue; Tải lại danh sách gói reloads it on the same document.
 //
 // UI actions are CDP input events (Input.dispatchKeyEvent, Input.insertText, mouse events) on the
 // real pages. Sign-in is the UI form of /dang-nhap, reached through the route guard. The API is
@@ -60,11 +70,15 @@ const { values: args } = parseArgs({
     chrome: { type: 'string', default: process.env.CHROME_PATH },
     vnu: { type: 'string' },
     java: { type: 'string', default: 'java' },
+    // prefill-gone only: the env file the catalogue fixture reads DATABASE_URL from.
+    'fixture-env': { type: 'string' },
   },
 });
 const SCENARIO = args.scenario;
-if (!['change', 'costume', 'text-size'].includes(SCENARIO))
-  throw new Error('--scenario change|costume|text-size');
+const SCENARIOS = ['change', 'costume', 'text-size'];
+const PREFILL = ['prefill-before', 'prefill', 'prefill-race', 'prefill-gone', 'prefill-refresh'];
+if (![...SCENARIOS, ...PREFILL].includes(SCENARIO))
+  throw new Error(`--scenario ${[...SCENARIOS, ...PREFILL].join('|')}`);
 if (!args.build || !isAbsolute(args.build) || !existsSync(join(args.build, 'index.html')))
   throw new Error('--build must be the absolute folder of a vite build (index.html inside)');
 const OUT = resolve(args.out ?? join(here, 'results', SCENARIO));
@@ -163,6 +177,7 @@ const network = [];
 class Browser {
   constructor(label, port, fontPx) {
     Object.assign(this, { label, port, fontPx, seq: 0, waiting: new Map(), requests: new Map() });
+    this.paused = []; // Fetch.requestPaused events (prefill-race: answers held back)
   }
   async start() {
     this.profile = mkdtempSync(join(tmpdir(), `customer-po36-${this.label}-`));
@@ -217,7 +232,9 @@ class Browser {
       return;
     }
     const p = msg.params;
-    if (msg.method === 'Runtime.exceptionThrown') {
+    if (msg.method === 'Fetch.requestPaused') {
+      this.paused.push({ requestId: p.requestId, url: p.request.url, sessionId: msg.sessionId });
+    } else if (msg.method === 'Runtime.exceptionThrown') {
       const d = p.exceptionDetails;
       exceptions.push(`${this.label}: ${d.exception?.description ?? d.text}`);
     } else if (msg.method === 'Network.requestWillBeSent') {
@@ -391,6 +408,58 @@ class Page {
   async insertText(text) {
     await this.send('Input.insertText', { text });
     await sleep(80);
+  }
+  // Added for O1: Ctrl+A in the focused field (the editing command select-all), so that typing
+  // replaces a prefilled value instead of adding to it.
+  async selectAll() {
+    const key = { key: 'a', code: 'KeyA', windowsVirtualKeyCode: 65, modifiers: 2 };
+    await this.send('Input.dispatchKeyEvent', {
+      type: 'rawKeyDown',
+      ...key,
+      commands: ['selectAll'],
+    });
+    await this.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+    await sleep(40);
+  }
+  // Added for O1 (prefill-race): real answers of matching requests are held at the response
+  // stage until release(); nothing is changed, made up or dropped.
+  async hold(urlPattern) {
+    await this.send('Fetch.enable', { patterns: [{ urlPattern, requestStage: 'Response' }] });
+  }
+  heldNow() {
+    return this.browser.paused.filter((r) => r.sessionId === this.sessionId);
+  }
+  async waitHeld(ms = 10000) {
+    const end = Date.now() + ms;
+    while (Date.now() < end && !this.heldNow().length) await sleep(50);
+    return this.heldNow().length > 0;
+  }
+  async release() {
+    const held = this.heldNow();
+    this.browser.paused = this.browser.paused.filter((r) => r.sessionId !== this.sessionId);
+    for (const r of held) await this.send('Fetch.continueResponse', { requestId: r.requestId });
+    await this.send('Fetch.disable');
+    return held.map((r) => r.url.slice(BASE.length));
+  }
+  // Added for O1: the next matching request fails as if the network were down (CDP
+  // Fetch.failRequest, before it reaches the server).
+  async failOnce(urlPattern) {
+    await this.send('Fetch.enable', { patterns: [{ urlPattern, requestStage: 'Request' }] });
+    return async () => {
+      const ok = await this.waitHeld();
+      const held = this.heldNow();
+      this.browser.paused = this.browser.paused.filter((r) => r.sessionId !== this.sessionId);
+      for (const r of held)
+        await this.send('Fetch.failRequest', {
+          requestId: r.requestId,
+          errorReason: 'InternetDisconnected',
+        });
+      await this.send('Fetch.disable');
+      return ok;
+    };
+  }
+  async timezone(timezoneId) {
+    await this.send('Emulation.setTimezoneOverride', { timezoneId });
   }
   // A real mouse click in the middle of the element that `expr` returns.
   async click(expr) {
@@ -629,7 +698,17 @@ async function signIn(page, path, email, ready, width) {
 
 // Fills the /yeu-cau form with keys only, from the top of the page: "Chưa chọn gói", the shoot
 // type, the day and time, the extras, the text; then Enter on Gửi yêu cầu, twice.
-async function fillRequestByKeyboard(page, tag, { day, time, extras, text }) {
+// Changed for O1 (the form now starts from the latest stored request): every value is set to
+// the one given, whatever the form started with. The shoot type and the text are selected
+// (Ctrl+A) before typing, and only the extras whose box differs from `extras` (the whole wanted
+// list) get a Space. The values sent and the checks on them are unchanged. `pkg` (default
+// "none") and `headcount` were added for the prefill-gone scenario. The prefill itself is
+// checked by the callers before this runs.
+async function fillRequestByKeyboard(
+  page,
+  tag,
+  { day, time, extras, text, pkg = 'none', shootType = 'Tốt nghiệp cá nhân', headcount },
+) {
   const stops = [];
   const step = async (label, until, opts) => {
     const walk = await tabTo(page, until, opts);
@@ -638,27 +717,35 @@ async function fillRequestByKeyboard(page, tag, { day, time, extras, text }) {
   };
   await step('the package radios', `e.name === 'packageId'`, { fromTop: true });
   // Arrow keys move the checked radio; "Chưa chọn gói" is the last one.
+  const onPkg = `document.activeElement.value === ${JSON.stringify(pkg)} && document.activeElement.checked`;
   for (let i = 0; i < 8; i++) {
-    if (
-      await page.eval(`document.activeElement.value === 'none' && document.activeElement.checked`)
-    )
-      break;
+    if (await page.eval(onPkg)) break;
     await page.key('ArrowDown');
   }
-  const none = await page.eval(
-    `document.activeElement.value === 'none' && document.activeElement.checked`,
-  );
-  await step('Loại buổi chụp', isId('yc-shoot'), { limit: 5 });
-  await page.insertText('Tốt nghiệp cá nhân');
+  const none = await page.eval(onPkg);
+  if (pkg === 'none') {
+    await step('Loại buổi chụp', isId('yc-shoot'), { limit: 5 });
+    await page.selectAll();
+    await page.insertText(shootType);
+  }
+  if (headcount !== undefined) {
+    await step('Số người', isId('yc-headcount'), { limit: 5 });
+    await page.selectAll();
+    await page.insertText(headcount);
+  }
   await step('Ngày', isId('yc-date'), { limit: 5 });
   await page.typeKeys(day); // en-US segments: MMDDYYYY
   await step('Giờ bắt đầu', isId('yc-time'), { limit: 6 });
   await page.typeKeys(time); // en-US segments: HHMM and A/P
-  for (const name of extras) {
+  const boxes = await page.eval(
+    `[...document.querySelectorAll('input[name=extras]')].map((e) => ({ name: e.value, checked: e.checked }))`,
+  );
+  for (const { name } of boxes.filter((b) => b.checked !== extras.includes(b.name))) {
     await step(name, `e.type === 'checkbox' && e.value === ${JSON.stringify(name)}`, { limit: 10 });
     await page.key(' ');
   }
   await step('Lời nhắn', isId('yc-text'), { limit: 10 });
+  await page.selectAll();
   await page.insertText(text);
   const form = await page.eval(`(() => {
     const f = document.querySelector('form.cu-form');
@@ -685,7 +772,8 @@ async function fillRequestByKeyboard(page, tag, { day, time, extras, text }) {
 }
 
 // Enter on the focused Gửi yêu cầu, twice with no pause, then the app's own navigation.
-async function submitTwice(page, tag) {
+// `chat` (added for O1) is the thread the app must move to; Hoa's by default.
+async function submitTwice(page, tag, chat = CHAT) {
   const before = network.filter(
     (n) => n.method === 'POST' && n.path === '/api/conversations/messages',
   ).length;
@@ -703,8 +791,8 @@ async function submitTwice(page, tag) {
   );
   check(
     'ui',
-    `submit ${tag}: two Enter presses send one POST /api/conversations/messages and the app moves to ${CHAT}`,
-    moved && posts.length === before + 1 && (await page.path()) === CHAT,
+    `submit ${tag}: two Enter presses send one POST /api/conversations/messages and the app moves to ${chat}`,
+    moved && posts.length === before + 1 && (await page.path()) === chat,
     JSON.stringify({ posts: posts.length - before, path: await page.path() }),
   );
   return posts.at(-1);
@@ -855,6 +943,8 @@ async function runChange({ cust, big, admin }) {
     `({ checked: document.querySelector('input[name=packageId]:checked')?.value ?? null, date: document.getElementById('yc-date').value })`,
   );
   observe('the form as opened from the chat (what is preselected)', prefilled);
+  // Added for O1: checked before the helper changes anything.
+  await checkPrefill(cust, 'change-1280 opened from the chat', latestRequestOf(conv0));
   const form = await fillRequestByKeyboard(cust, 'change-1280', {
     day: '10272026',
     time: '0900A',
@@ -1002,12 +1092,18 @@ async function runChange({ cust, big, admin }) {
   );
   await cust.historyGo(-1, FORM_READY);
   const back = await cust.eval(
-    `({ path: location.pathname + location.search, date: document.getElementById('yc-date')?.value, text: document.getElementById('yc-text')?.value })`,
+    `({ path: location.pathname + location.search, date: document.getElementById('yc-date')?.value, time: document.getElementById('yc-time')?.value, text: document.getElementById('yc-text')?.value })`,
   );
+  // Changed for O1: Back opens the form again, which now starts from the latest stored request
+  // (the one just sent, 27/10 09:00) with an empty message; before O1 it was empty.
   check(
     'ui',
-    'Back: the request form again, empty, nothing sent again',
-    back.path === formPath && back.date === '' && back.text === '' && postsNow() === p0,
+    'Back: the request form again, from the request just sent (2026-10-27 09:00), empty message, nothing sent again',
+    back.path === formPath &&
+      back.date === '2026-10-27' &&
+      back.time === '09:00' &&
+      back.text === '' &&
+      postsNow() === p0,
     JSON.stringify(back),
   );
   await cust.shot('shots/change-back-to-form-1280');
@@ -1383,6 +1479,11 @@ async function runCostume({ cust, big }) {
         new URLSearchParams((await cust.path()).split('?')[1]).get('conversationId') === CONV,
       await cust.path(),
     );
+    // Added for O1: the form starts from the latest stored request, checked before any key.
+    const latest = latestRequestOf(
+      (await inspectApi(`/api/conversations/${CONV}`, token)).body?.conversation,
+    );
+    await checkPrefill(cust, `${tag} opened from the chat`, latest);
     const form = await fillRequestByKeyboard(cust, tag, {
       day: '10262026',
       time: '0900A',
@@ -1609,6 +1710,8 @@ async function runTextSize({ cust, big, admin }) {
   await cust.key('Enter');
   if (!toLink.reached || !(await cust.waitFor(FORM_READY)))
     throw new Error('the request form did not open from the chat');
+  // Added for O1: the form starts from the latest stored request, checked before any key.
+  await checkPrefill(cust, 'text-size-1280 opened from the chat', latestRequestOf(conv0));
   await fillRequestByKeyboard(cust, 'text-size-1280', {
     day: '10272026',
     time: '0900A',
@@ -1807,10 +1910,1210 @@ async function runTextSize({ cust, big, admin }) {
   );
 }
 
+// ---------- O1: the request form starts from the latest stored request (brief of 18:45) ----------
+const FORM_PATH = `/yeu-cau?conversationId=${CONV}`;
+const HOA = 'hoa@gradstudio.test';
+const LINH = 'linh@gradstudio.test';
+const BAO = 'bao@gradstudio.test';
+const FORM_H1 = 'Gửi yêu cầu đặt lịch';
+// yc-pkg-gone and yc-extras-missing were added for the catalogue-refresh brief of 20:04.
+const NOTICE_IDS = [
+  'yc-source',
+  'yc-pkg-saved',
+  'yc-extras-saved',
+  'yc-when-saved',
+  'yc-pkg-query',
+  'yc-pkg-gone',
+  'yc-extras-missing',
+];
+// What the form shows: the checked package, each field, the checked extras, the notices.
+const FORM_STATE = `(() => {
+  const f = document.querySelector('form.cu-form');
+  if (!f) return null;
+  const text = (e) => (e?.innerText ?? '').trim().replace(/\\s+/g, ' ');
+  return {
+    path: location.pathname + location.search,
+    packageId: f.querySelector('input[name=packageId]:checked')?.value ?? null,
+    shootType: document.getElementById('yc-shoot')?.value ?? null,
+    headcount: document.getElementById('yc-headcount')?.value ?? null,
+    date: document.getElementById('yc-date').value,
+    time: document.getElementById('yc-time').value,
+    extras: [...f.querySelectorAll('input[name=extras]:checked')].map((e) => e.value),
+    text: document.getElementById('yc-text').value,
+    notices: Object.fromEntries(${JSON.stringify(NOTICE_IDS)}.map((id) => [id, text(document.getElementById(id)) || null])),
+  };
+})()`;
+// The loading and error states of the page (no form).
+const PAGE_STATE = `(() => {
+  const text = (e) => (e?.innerText ?? '').trim().replace(/\\s+/g, ' ');
+  return {
+    path: location.pathname + location.search,
+    form: Boolean(document.querySelector('form.cu-form')),
+    submit: Boolean(document.querySelector('.cu-submit button')),
+    status: [...document.querySelectorAll('main [role=status]')].map((e) => e.getAttribute('aria-label') || text(e)),
+    alert: text(document.querySelector('main .async-error')) || null,
+    retry: Boolean([...document.querySelectorAll('main .async-error button')].find((b) => b.innerText.trim() === 'Thử lại')),
+    unbound: [...document.querySelectorAll('main a')].map(text).find((t) => t.includes('không gắn với cuộc trò chuyện')) ?? null,
+  };
+})()`;
+const WAIT_FORM_OR_ERROR = `document.getElementById('yc-text') || document.querySelector('main .async-error')`;
+
+// The latest bookingRequest of the customer in a detail answer (messages oldest first).
+function latestRequestOf(conversation) {
+  const all = (conversation?.messages ?? []).filter(
+    (m) => m.kind === 'bookingRequest' && m.senderId === conversation.customerId,
+  );
+  return all.at(-1)?.request ?? null;
+}
+// The form a stored request should give. The day and time are read from the text of
+// preferredStart, which the API writes with +07:00 (checked here), not computed like the app.
+function expectedForm(request, { perPerson = false } = {}) {
+  if (!request) {
+    return {
+      packageId: null,
+      shootType: null,
+      headcount: null,
+      date: '',
+      time: '',
+      extras: [],
+      text: '',
+    };
+  }
+  const noPackage = request.packageId === null;
+  if (!/\+07:00$/.test(request.preferredStart)) throw new Error('preferredStart not at +07:00');
+  return {
+    packageId: noPackage ? 'none' : request.packageId,
+    shootType: noPackage ? request.shootType : null,
+    headcount: noPackage || perPerson ? String(request.headcount ?? '') : null,
+    date: request.preferredStart.slice(0, 10),
+    time: request.preferredStart.slice(11, 16),
+    extras: [...request.extras].sort(),
+    text: '',
+  };
+}
+const FIELDS = ['packageId', 'shootType', 'headcount', 'date', 'time', 'extras', 'text'];
+function formDiff(form, want) {
+  if (!form) return ['no form'];
+  return FIELDS.filter(
+    (k) =>
+      JSON.stringify(k === 'extras' ? [...form.extras].sort() : form[k]) !==
+      JSON.stringify(want[k]),
+  ).map((k) => `${k}: ${JSON.stringify(form[k])} ≠ ${JSON.stringify(want[k])}`);
+}
+// The form as it is now must equal what `request` gives; saved under ui/form-<file>.json.
+async function checkPrefill(page, tag, request, opts = {}) {
+  const form = await page.eval(FORM_STATE);
+  const want = expectedForm(request, opts);
+  const diff = formDiff(form, want);
+  save(`ui/form-${tag.replace(/[^a-z0-9-]+/gi, '-').toLowerCase()}.json`, { form, want, diff });
+  check(
+    'ui',
+    `${tag}: the form starts from the latest stored request (${request ? `${want.packageId}, ${want.date} ${want.time}, ${want.extras.join(' + ') || 'no extra'}` : 'none: empty form'}), message empty`,
+    diff.length === 0,
+    diff.join('; ') || JSON.stringify(form?.notices ?? null),
+  );
+  return form;
+}
+const getsOf = (id) =>
+  network.filter((n) => n.method === 'GET' && n.path === `/api/conversations/${id}`).length;
+// The customer's writes (the sign-in POST is not one).
+const postCount = () =>
+  network.filter((n) => n.method === 'POST' && n.path.startsWith('/api/conversations')).length;
+const deepEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// Hoa's fixture, checked before any action of the prefill scenarios.
+async function hoaStart(cust, width = 1280) {
+  const token = await signIn(cust, CHAT, HOA, CHAT_READY, width);
+  const api = await inspectApi(`/api/conversations/${CONV}`, token);
+  const conv0 = api.body?.conversation;
+  const request = latestRequestOf(conv0);
+  const fresh =
+    api.status === 200 &&
+    conv0.currentProposal?.status === 'accepted' &&
+    conv0.currentProposal?.packageId === 'pkg-tot-nghiep-premium' &&
+    !conv0.bookingCode &&
+    conv0.messages.length === 3 &&
+    request?.packageId === null;
+  check(
+    'setup',
+    `${CONV}: accepted Premium proposal, latest request without a package, no booking, 3 messages (fresh seed)`,
+    fresh,
+    api.status,
+  );
+  if (!fresh) throw new Error('Run setup.mjs (fresh seed) and restart Express first');
+  save('api/0-source-thread.json', shape(conv0));
+  save('api/0-latest-request.json', request);
+  return { token, conv0, request };
+}
+
+// The four ways into the form of Hoa's thread, each checked against her latest stored request.
+// Shared by prefill-before (old build, expected to fail: that is O1) and prefill.
+async function openCases(cust, request) {
+  // 1. The chat's link (mouse, 1280 px), as the customer reaches it.
+  await cust.goto(CHAT, CHAT_READY, 1280);
+  const gets0 = getsOf(CONV);
+  await cust.click(
+    `[...document.querySelectorAll('.cu-pane a')].find(a => a.innerText.includes('Gửi yêu cầu đặt lịch'))`,
+  );
+  await cust.waitFor(FORM_READY);
+  const linkPath = await cust.path();
+  const query = Object.fromEntries(new URLSearchParams(linkPath.split('?')[1] ?? ''));
+  save('ui/link-query.json', { path: linkPath, query });
+  observe('the chat link opens', { path: linkPath, query });
+  await checkPrefill(cust, 'from the chat link', request);
+  await cust.shot('shots/form-from-chat-1280');
+  observe('GET of the thread while the form opened from the chat', getsOf(CONV) - gets0);
+  // 2. Reload of that entry.
+  await cust.reload(FORM_READY);
+  await checkPrefill(cust, 'after a reload', request);
+  // 3. Direct URL with the thread only.
+  await cust.goto(FORM_PATH, FORM_READY, 1280);
+  await checkPrefill(cust, 'direct URL with conversationId', request);
+  // 4. Direct URL with Premium in the query as well: the thread's request wins.
+  await cust.goto(
+    `/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=${CONV}`,
+    FORM_READY,
+    1280,
+  );
+  const both = await checkPrefill(
+    cust,
+    'direct URL with packageId=Premium and conversationId',
+    request,
+  );
+  check(
+    'ui',
+    'with packageId=Premium and conversationId: Premium is not selected and no package-query notice',
+    both?.packageId !== 'pkg-tot-nghiep-premium' && !both?.notices['yc-pkg-query'],
+    JSON.stringify(both?.packageId),
+  );
+  await cust.shot('shots/form-both-queries-1280');
+}
+
+// ---- prefill-before: the build before the fix, reads only ----
+async function runPrefillBefore({ cust }) {
+  const { request } = await hoaStart(cust);
+  const p0 = postCount();
+  await openCases(cust, request);
+  check('ui', 'prefill-before: no POST (this scenario only reads)', postCount() === p0);
+}
+
+// Opens the form from Hoa's chat with Tab + Enter at `width`.
+async function openFromChatByKeys(page, width, chat = CHAT) {
+  await page.goto(chat, CHAT_READY, width);
+  const walk = await tabTo(
+    page,
+    `e.innerText?.includes('Gửi yêu cầu đặt lịch') && e.tagName === 'A' && e.closest('.cu-pane')`,
+    { fromTop: true, limit: 80 },
+  );
+  await page.key('Enter');
+  const ok = walk.reached && (await page.waitFor(FORM_READY));
+  if (!ok) throw new Error(`the form did not open from ${chat} at ${width}px`);
+}
+
+// Only the named extras are toggled with Space and the message typed; nothing else is touched.
+async function toggleAndSend(page, tag, toggles, text) {
+  const stops = [];
+  for (const [i, name] of toggles.entries()) {
+    const walk = await tabTo(page, `e.type === 'checkbox' && e.value === ${JSON.stringify(name)}`, {
+      fromTop: i === 0,
+      limit: 40,
+    });
+    stops.push(...walk.stops);
+    if (!walk.reached) throw new Error(`${tag}: Tab did not reach ${name}`);
+    await page.key(' ');
+  }
+  const walk = await tabTo(page, isId('yc-text'), { fromTop: toggles.length === 0, limit: 40 });
+  stops.push(...walk.stops);
+  if (!walk.reached) throw new Error(`${tag}: Tab did not reach Lời nhắn`);
+  await page.insertText(text);
+  const form = await page.eval(FORM_STATE);
+  const toSubmit = await tabTo(page, isText('Gửi yêu cầu'), { limit: 5 });
+  stops.push(...toSubmit.stops);
+  save(`keyboard/${tag}-tab-stops.json`, stops);
+  check(
+    'ui',
+    `keyboard ${tag}: every Tab stop on screen and not covered (${stops.length} stops)`,
+    toSubmit.reached && badStops(stops).length === 0,
+    JSON.stringify(badStops(stops).slice(0, 3)),
+  );
+  return form;
+}
+
+// ---- prefill: Hoa, the fixed build ----
+async function runPrefill({ cust, big }) {
+  const { token, conv0, request } = await hoaStart(cust);
+  await openCases(cust, request);
+  const proposal0 = conv0.currentProposal;
+  const p0 = postCount();
+  check('ui', 'opening, reloading and the direct URLs send no POST', postCount() === p0);
+
+  // Costume-only changes: add Thuê áo cử nhân (360), add Thuê áo dài too (768), remove both (1280).
+  const costumeRuns = [
+    ['costume-add-360', 360, ['Thuê áo cử nhân'], ['Trang điểm', 'Thuê áo cử nhân']],
+    ['costume-both-768', 768, ['Thuê áo dài'], ['Trang điểm', 'Thuê áo cử nhân', 'Thuê áo dài']],
+    ['costume-remove-1280', 1280, ['Thuê áo cử nhân', 'Thuê áo dài'], ['Trang điểm']],
+  ];
+  let n = 1;
+  for (const [tag, width, toggles, extras] of costumeRuns) {
+    const before = (await inspectApi(`/api/conversations/${CONV}`, token)).body?.conversation;
+    const latest = latestRequestOf(before);
+    await openFromChatByKeys(cust, width);
+    await checkPrefill(cust, `${tag} opened from the chat`, latest);
+    const text = `Em chỉ đổi áo (${extras.join(', ')}), còn lại giữ nguyên ạ.`;
+    await toggleAndSend(cust, tag, toggles, text);
+    await cust.shot(`shots/${tag}-form`);
+    const post = await submitTwice(cust, tag);
+    await sleep(300);
+    save(`api/${n}-${tag}-ui-post.json`, {
+      request: post?.requestBody,
+      status: post?.status,
+      response: post?.response,
+    });
+    const want = {
+      packageId: null,
+      preferredStart: '2026-10-26T09:00:00+07:00',
+      extras,
+      shootType: 'Tốt nghiệp cá nhân',
+    };
+    const sent = post?.requestBody?.request ?? {};
+    check(
+      'ui',
+      `${tag}: the body differs from the latest request only in its costumes (packageId null, Tốt nghiệp cá nhân, 2026-10-26T09:00:00+07:00, ${extras.join(' + ')}, no headcount) and names ${CONV}`,
+      post?.requestBody?.conversationId === CONV &&
+        Object.keys(sent).sort().join() === 'extras,packageId,preferredStart,shootType' &&
+        sent.packageId === null &&
+        sent.shootType === want.shootType &&
+        sent.preferredStart === want.preferredStart &&
+        deepEqual([...sent.extras].sort(), [...extras].sort()),
+      JSON.stringify(post?.requestBody),
+    );
+    check(
+      'ui',
+      `${tag}: answer 201 to ${CONV}, proposal ${proposal0.proposalId} still accepted with the same snapshot, Đã chốt lịch`,
+      post?.status === 201 &&
+        post.response?.conversationId === CONV &&
+        post.response?.status === 'Đã chốt lịch' &&
+        deepEqual(post.response?.currentProposal, proposal0),
+      JSON.stringify({ status: post?.status, cp: post?.response?.currentProposal?.status }),
+    );
+    n += 1;
+  }
+  const api1 = (await inspectApi(`/api/conversations/${CONV}`, token)).body?.conversation;
+  save('api/4-after-costumes.json', shape(api1));
+  check(
+    'api-inspect',
+    'GET after the three costume-only requests: 6 messages, the first 3 unchanged, proposal accepted with the same snapshot, Đã chốt lịch, no booking',
+    api1?.messages.length === 6 &&
+      deepEqual(api1.messages.slice(0, 3), conv0.messages) &&
+      deepEqual(api1.currentProposal, proposal0) &&
+      api1.status === 'Đã chốt lịch' &&
+      !api1.bookingCode,
+    JSON.stringify({ n: api1?.messages.length, cp: api1?.currentProposal?.status }),
+  );
+
+  // A real change: only the day, 26/10 → 27/10 (1280).
+  await openFromChatByKeys(cust, 1280);
+  await checkPrefill(cust, 'day-change-1280 opened from the chat', latestRequestOf(api1));
+  const toDate = await tabTo(cust, isId('yc-date'), { fromTop: true, limit: 40 });
+  if (!toDate.reached) throw new Error('Tab did not reach Ngày');
+  await cust.typeKeys('10272026');
+  await toggleAndSend(
+    cust,
+    'day-change-1280',
+    [],
+    'Em muốn đổi sang ngày 27/10, giờ giữ nguyên ạ.',
+  );
+  const formPath = await cust.path();
+  const post = await submitTwice(cust, 'day-change-1280');
+  await sleep(300);
+  save('api/5-day-change-ui-post.json', {
+    request: post?.requestBody,
+    status: post?.status,
+    response: post?.response,
+  });
+  const sent = post?.requestBody?.request ?? {};
+  check(
+    'ui',
+    'day-change-1280: the body is the latest request with only preferredStart moved to 2026-10-27T09:00:00+07:00',
+    sent.packageId === null &&
+      sent.shootType === 'Tốt nghiệp cá nhân' &&
+      sent.preferredStart === '2026-10-27T09:00:00+07:00' &&
+      deepEqual(sent.extras, ['Trang điểm']) &&
+      !('headcount' in sent),
+    JSON.stringify(sent),
+  );
+  check(
+    'ui',
+    `day-change-1280: answer 201, ${proposal0.proposalId} invalidated with "${REASON}", Đang tư vấn`,
+    post?.status === 201 &&
+      post.response?.currentProposal?.status === 'invalidated' &&
+      post.response.currentProposal.invalidationReason === REASON &&
+      post.response.status === 'Đang tư vấn',
+    JSON.stringify({ status: post?.status, cp: post?.response?.currentProposal?.status }),
+  );
+  const api2 = (await inspectApi(`/api/conversations/${CONV}`, token)).body?.conversation;
+  save('api/6-after-day-change.json', shape(api2));
+  check(
+    'api-inspect',
+    'GET after the day change: 7 messages, the first 6 unchanged, proposal invalidated with the reason, items unchanged',
+    api2?.messages.length === 7 &&
+      deepEqual(api2.messages.slice(0, 6), api1.messages) &&
+      api2.currentProposal.status === 'invalidated' &&
+      api2.currentProposal.invalidationReason === REASON &&
+      deepEqual(api2.currentProposal.items, proposal0.items),
+    JSON.stringify({ n: api2?.messages.length, cp: api2?.currentProposal?.status }),
+  );
+  const latest2 = latestRequestOf(api2);
+
+  // Reload, Back, Forward: the latest request again, nothing sent.
+  const p1 = postCount();
+  await cust.reload(CHAT_READY);
+  await cust.historyGo(-1, FORM_READY);
+  check(
+    'ui',
+    'Back from the chat: the form entry again',
+    (await cust.path()) === formPath,
+    await cust.path(),
+  );
+  await checkPrefill(cust, 'Back to the form after the day change', latest2);
+  await cust.historyGo(1, CHAT_READY);
+  check('ui', 'Forward: the chat again', (await cust.path()) === CHAT, await cust.path());
+  await cust.goto(FORM_PATH, FORM_READY, 1280);
+  await checkPrefill(
+    cust,
+    'direct URL after the day change (two requests later than the seed)',
+    latest2,
+  );
+  check('ui', 'reload, Back, Forward and the direct URL send no POST', postCount() === p1);
+
+  // Layout, keyboard and HTML of the prefilled form: 360/768/1280 at Chrome text 16 and 32 px.
+  await signIn(big, FORM_PATH, HOA, FORM_READY, 360);
+  const font = await big.eval(`getComputedStyle(document.documentElement).fontSize`);
+  check('env', 'text-200 profile: root font size 32px (Chrome setting)', font === '32px', font);
+  for (const [page, size] of [
+    [cust, 16],
+    [big, 32],
+  ]) {
+    for (const width of [360, 768, 1280]) {
+      const tag = `form-text-${size}-${width}`;
+      await page.goto(FORM_PATH, FORM_READY, width);
+      await checkPrefill(page, `${tag}`, latest2);
+      await capture(page, tag, { h1: FORM_H1 });
+      const walk = await tabTo(page, isText('Gửi yêu cầu'), { fromTop: true, limit: 60 });
+      save(`keyboard/${tag}-tab-stops.json`, walk.stops);
+      check(
+        'ui',
+        `keyboard ${tag}: Tab from the top reaches Gửi yêu cầu (${walk.stops.length} stops), every stop on screen and not covered`,
+        walk.reached && badStops(walk.stops).length === 0,
+        JSON.stringify(badStops(walk.stops).slice(0, 3)),
+      );
+      // The message is empty: Enter on Gửi yêu cầu shows the error, focus on Lời nhắn.
+      if (width === 360) {
+        const p2 = postCount();
+        await page.key('Enter');
+        await sleep(300);
+        const err = await page.eval(`(() => {
+          const t = document.getElementById('yc-text');
+          return {
+            summary: document.querySelector('.cu-form-error')?.innerText.trim() ?? null,
+            message: document.getElementById('yc-text-error')?.innerText.trim() ?? null,
+            invalid: t.getAttribute('aria-invalid'),
+            describedBy: t.getAttribute('aria-describedby'),
+          };
+        })()`);
+        const focus = await page.eval(FOCUS);
+        save(`ui/${tag}-empty-message-error.json`, { err, focus });
+        check(
+          'ui',
+          `${tag}: Enter with an empty message sends nothing, shows the field error tied to Lời nhắn and focuses it, on screen and not covered`,
+          postCount() === p2 &&
+            err.message === 'Nhập lời nhắn cho studio.' &&
+            err.invalid === 'true' &&
+            err.describedBy.includes('yc-text-error') &&
+            focus?.id === 'yc-text' &&
+            focus.inView &&
+            !focus.coveredBy,
+          JSON.stringify({ err, focus }),
+        );
+        await capture(page, `${tag}-error`, { h1: FORM_H1 });
+      }
+    }
+  }
+
+  // The thread cannot be read: 403 (Linh's thread), 404, a network failure. Never an empty form.
+  for (const [tag, id, code] of [
+    ['forbidden', 'conv-linh-1024', 403],
+    ['not-found', 'conv-khong-co', 404],
+  ]) {
+    const g0 = getsOf(id);
+    const p2 = postCount();
+    await cust.goto(`/yeu-cau?conversationId=${id}`, WAIT_FORM_OR_ERROR, 1280);
+    const st = await cust.eval(PAGE_STATE);
+    save(`ui/thread-${tag}.json`, st);
+    const status = network.filter((x) => x.path === `/api/conversations/${id}`).at(-1)?.status;
+    check(
+      'ui',
+      `thread ${tag} (${code}): an error with Thử lại and a link to a request without the thread; no form, no other thread, no POST`,
+      status === code &&
+        !st.form &&
+        st.alert?.startsWith('Chưa tải được yêu cầu trước') &&
+        st.retry &&
+        Boolean(st.unbound) &&
+        st.path === `/yeu-cau?conversationId=${id}` &&
+        postCount() === p2,
+      JSON.stringify({ status, ...st }),
+    );
+    await capture(cust, `thread-${tag}-1280`, { h1: FORM_H1 });
+    const walk = await tabTo(cust, isText('Thử lại'), { fromTop: true, limit: 40 });
+    await cust.key('Enter');
+    await cust.waitFor(WAIT_FORM_OR_ERROR);
+    await sleep(300);
+    const again = await cust.eval(PAGE_STATE);
+    check(
+      'ui',
+      `thread ${tag}: Thử lại by keyboard sends one more GET and shows the error again, no form`,
+      walk.reached && getsOf(id) === g0 + 2 && !again.form && Boolean(again.alert),
+      JSON.stringify({ gets: getsOf(id) - g0, form: again.form }),
+    );
+  }
+  // Network failure (interfered: the first GET of the thread is failed by CDP before it is
+  // sent), then Thử lại recovers with the real answer.
+  const g1 = getsOf(CONV);
+  const fail = await cust.failOnce(`*/api/conversations/${CONV}`);
+  await cust.size(360);
+  await cust.send('Page.navigate', { url: `${BASE}${FORM_PATH}` });
+  const failed = await fail();
+  await cust.waitFor(WAIT_FORM_OR_ERROR);
+  await sleep(300);
+  const down = await cust.eval(PAGE_STATE);
+  save('ui/thread-network-failed.json', down);
+  check(
+    'ui',
+    'network failure (interfered over CDP): the thread error with Thử lại, no form, no link away (Thử lại can help)',
+    failed &&
+      !down.form &&
+      down.alert?.includes('Không kết nối được máy chủ') &&
+      down.retry &&
+      !down.unbound,
+    JSON.stringify(down),
+  );
+  await cust.shot('shots/thread-network-failed-360');
+  const toRetry = await tabTo(cust, isText('Thử lại'), { fromTop: true, limit: 40 });
+  await cust.key('Enter');
+  await cust.waitFor(FORM_READY);
+  await checkPrefill(cust, 'after Thử lại following the network failure', latest2);
+  const focusAfter = await cust.eval(FOCUS);
+  check(
+    'ui',
+    'Thử lại: one real GET recovers the form; focus was moved to the page title, not lost',
+    toRetry.reached && getsOf(CONV) === g1 + 2 && focusAfter?.tag === 'h1',
+    JSON.stringify({ gets: getsOf(CONV) - g1, focus: focusAfter }),
+  );
+
+  // The day and time do not depend on the browser's time zone.
+  for (const zone of ['America/Los_Angeles', 'Pacific/Kiritimati', 'UTC']) {
+    await cust.timezone(zone);
+    await cust.goto(FORM_PATH, FORM_READY, 1280);
+    const offset = await cust.eval(`new Date('2026-10-27T02:00:00Z').getTimezoneOffset()`);
+    await checkPrefill(cust, `browser time zone ${zone} (offset ${-offset} min)`, latest2);
+  }
+  await cust.timezone('');
+  check(
+    'ui',
+    'prefill: no POST beyond the 4 sent through the form',
+    postCount() === p0 + 4,
+    postCount() - p0,
+  );
+}
+
+// ---- prefill-race: Linh, real GET answers held back over CDP (interfered network) ----
+// Linh's threads on the seed: conv-linh-pending (Premium, 24/10 09:00) and conv-linh-1020
+// (Chân dung CV, 17/10 09:00). Every switch of thread below is a real browser Back/Forward
+// (a popstate on the same mounted form); the only entry not made by the app is the one that
+// history.pushState adds for conv-linh-1020, because no link goes from one thread's form to
+// another's. Results are tagged in their names as "(held answer)".
+async function runPrefillRace({ cust }) {
+  const A = 'conv-linh-pending';
+  const B = 'conv-linh-1020';
+  const formOf = (id) => `/yeu-cau?conversationId=${id}`;
+  const token = await signIn(cust, formOf(A), LINH, FORM_READY, 1280);
+  const reqA = latestRequestOf(
+    (await inspectApi(`/api/conversations/${A}`, token)).body?.conversation,
+  );
+  const reqB = latestRequestOf(
+    (await inspectApi(`/api/conversations/${B}`, token)).body?.conversation,
+  );
+  save('api/0-latest-requests.json', { [A]: reqA, [B]: reqB });
+  check(
+    'setup',
+    `Linh's two threads hold different requests (${reqA?.packageId} ${reqA?.preferredStart}; ${reqB?.packageId} ${reqB?.preferredStart})`,
+    reqA &&
+      reqB &&
+      reqA.packageId !== reqB.packageId &&
+      reqA.preferredStart !== reqB.preferredStart,
+  );
+  const p0 = postCount();
+  await checkPrefill(cust, `race: ${A} opened directly`, reqA);
+  // A draft in A's form.
+  await cust.click(by('#yc-text'));
+  await cust.insertText('Nháp trong form của cuộc trò chuyện đang tư vấn');
+  // Entry B after A (pushState), then back to A: a real popstate, same thread, the draft stays.
+  await cust.eval(`(history.pushState(null, '', ${JSON.stringify(formOf(B))}), true)`);
+  await cust.historyGo(-1, FORM_READY);
+  const kept = await cust.eval(FORM_STATE);
+  check(
+    'ui',
+    'race: Back to the same thread on the same form keeps what was typed (not filled again)',
+    kept?.text === 'Nháp trong form của cuộc trò chuyện đang tư vấn' &&
+      kept.date === reqA.preferredStart.slice(0, 10),
+    JSON.stringify(kept),
+  );
+  // Forward to B with B's answer held: B loads, nothing of A shows, nothing can be sent.
+  await cust.hold(`*/api/conversations/${B}`);
+  await cust.historyGo(1);
+  const heldB = await cust.waitHeld();
+  const loadingB = await cust.eval(PAGE_STATE);
+  save('ui/race-b-held.json', loadingB);
+  check(
+    'ui',
+    `race (held answer): Forward to ${B} shows "Đang tải yêu cầu trước của bạn", no form and no submit button while its answer is held`,
+    heldB &&
+      loadingB.path === formOf(B) &&
+      !loadingB.form &&
+      !loadingB.submit &&
+      loadingB.status.includes('Đang tải yêu cầu trước của bạn'),
+    JSON.stringify(loadingB),
+  );
+  // Back to A while B's answer is still held: A is read again and filled afresh.
+  await cust.historyGo(-1, FORM_READY);
+  await checkPrefill(cust, `race (held answer): Back to ${A} while ${B}'s answer is held`, reqA);
+  await cust.click(by('#yc-text'));
+  await cust.insertText('Nháp mới ở A');
+  const released = await cust.release();
+  await sleep(800);
+  const afterLate = await cust.eval(FORM_STATE);
+  save('ui/race-after-late-b.json', { released, form: afterLate });
+  check(
+    'ui',
+    `race (held answer): ${B}'s late answer changes nothing in ${A}'s form (package, day, extras, the new draft)`,
+    released.some((u) => u === `/api/conversations/${B}`) &&
+      formDiff({ ...afterLate, text: '' }, expectedForm(reqA)).length === 0 &&
+      afterLate.text === 'Nháp mới ở A' &&
+      afterLate.path === formOf(A),
+    JSON.stringify(afterLate),
+  );
+  // Forward to B again (not held): B's own request, nothing of A's draft.
+  await cust.historyGo(1, FORM_READY);
+  await checkPrefill(cust, `race: Forward to ${B} on the same form (no answer held)`, reqB);
+
+  // A thread that cannot be read, then the app's own link to a request without a thread, then
+  // Back with the 404 held and Forward before it arrives: the plain form stays plain.
+  await cust.goto(formOf('conv-khong-co'), WAIT_FORM_OR_ERROR, 1280);
+  await cust.click(
+    `[...document.querySelectorAll('main a')].find(a => a.innerText.includes('không gắn với cuộc trò chuyện'))`,
+  );
+  await cust.waitFor(FORM_READY);
+  const plain0 = await checkPrefill(
+    cust,
+    'race: the link to a request without a thread (/yeu-cau)',
+    null,
+  );
+  check(
+    'ui',
+    'race: that link stays on the same page at /yeu-cau',
+    plain0?.path === '/yeu-cau',
+    plain0?.path,
+  );
+  await cust.hold('*/api/conversations/conv-khong-co');
+  await cust.historyGo(-1);
+  const held404 = await cust.waitHeld();
+  await cust.historyGo(1, FORM_READY);
+  const released404 = await cust.release();
+  await sleep(800);
+  const plain = await cust.eval(FORM_STATE);
+  const plainPage = await cust.eval(PAGE_STATE);
+  check(
+    'ui',
+    'race (held answer): the late 404 of the earlier entry shows no error on /yeu-cau and fills nothing',
+    held404 &&
+      released404.length === 1 &&
+      plainPage.path === '/yeu-cau' &&
+      !plainPage.alert &&
+      formDiff(plain, expectedForm(null)).length === 0,
+    JSON.stringify({ plainPage, plain }),
+  );
+
+  // Leaving the route: the chat's link with the thread's answer held, then Back to the chat.
+  await cust.goto(`/chat?conversationId=${A}`, CHAT_READY, 1280);
+  await cust.hold(`*/api/conversations/${A}`);
+  await cust.click(
+    `[...document.querySelectorAll('.cu-pane a')].find(a => a.innerText.includes('Gửi yêu cầu đặt lịch'))`,
+  );
+  // The chat itself may read the thread again; hold whatever matches, then go Back.
+  const heldLeave = await cust.waitHeld();
+  const onForm = await cust.path();
+  await cust.historyGo(-1);
+  await cust.release();
+  await cust.waitFor(CHAT_READY);
+  await sleep(800);
+  const leftPath = await cust.path();
+  check(
+    'ui',
+    'race (held answer): Back to the chat before the form had its answer; the late answer moves nothing and shows no form',
+    heldLeave &&
+      onForm.startsWith('/yeu-cau?') &&
+      leftPath === `/chat?conversationId=${A}` &&
+      !(await cust.eval(`Boolean(document.querySelector('form.cu-form'))`)),
+    JSON.stringify({ onForm, leftPath }),
+  );
+
+  // Signing out while the answer is held: nothing comes back after the late answer.
+  await cust.goto(`/chat?conversationId=${A}`, CHAT_READY, 1280);
+  await cust.hold(`*/api/conversations/${A}`);
+  await cust.click(
+    `[...document.querySelectorAll('.cu-pane a')].find(a => a.innerText.includes('Gửi yêu cầu đặt lịch'))`,
+  );
+  const heldOut = await cust.waitHeld();
+  await cust.click(
+    `[...document.querySelectorAll('header button')].find(b => b.innerText.trim() === 'Đăng xuất')`,
+  );
+  await sleep(500);
+  const outPath = await cust.path();
+  await cust.release();
+  await sleep(800);
+  const outState = await cust.eval(
+    `({ path: location.pathname + location.search, form: Boolean(document.querySelector('form.cu-form')), token: Boolean(localStorage.getItem('gradstudio.token')) })`,
+  );
+  save('ui/race-signed-out.json', { outPath, outState });
+  check(
+    'ui',
+    'race (held answer): Đăng xuất before the answer; the late answer opens no form and moves nowhere',
+    heldOut && !outState.form && !outState.token && outState.path === outPath,
+    JSON.stringify({ outPath, outState }),
+  );
+  check('ui', 'prefill-race: no POST', postCount() === p0);
+}
+
+// ---- prefill-gone: Bảo, no request, the package query, a saved package and extra removed ----
+async function runPrefillGone({ cust }) {
+  const T = 'conv-first-reply';
+  const chat = `/chat?conversationId=${T}`;
+  const formT = `/yeu-cau?conversationId=${T}`;
+  const token = await signIn(cust, chat, BAO, CHAT_READY, 1280);
+  const conv0 = (await inspectApi(`/api/conversations/${T}`, token)).body?.conversation;
+  const fresh = conv0?.messages.length === 1 && !latestRequestOf(conv0) && !conv0.currentProposal;
+  check('setup', `${T}: Bảo's thread, 1 text message, no request, no proposal (fresh seed)`, fresh);
+  if (!fresh) throw new Error('Run setup.mjs (fresh seed) and restart Express first');
+  // A thread without a request: the form is empty, also with a package in the query.
+  await cust.click(
+    `[...document.querySelectorAll('.cu-pane a')].find(a => a.innerText.includes('Gửi yêu cầu đặt lịch'))`,
+  );
+  await cust.waitFor(FORM_READY);
+  const none1 = await checkPrefill(cust, 'no request: from the chat link', null);
+  check(
+    'ui',
+    'no request: the form says the thread has no request yet',
+    none1?.notices['yc-source']?.startsWith('Cuộc trò chuyện này chưa có yêu cầu đặt lịch'),
+    none1?.notices['yc-source'],
+  );
+  await capture(cust, 'no-request-1280', { h1: FORM_H1 });
+  await cust.goto(`/yeu-cau?packageId=pkg-ky-yeu&conversationId=${T}`, FORM_READY, 1280);
+  await checkPrefill(
+    cust,
+    'no request: packageId=pkg-ky-yeu and conversationId (the query is not used)',
+    null,
+  );
+  // Without a thread: the package query as before, and the plain form; no thread is read.
+  const g0 = network.filter((x) => x.path.startsWith('/api/conversations/')).length;
+  await cust.goto('/yeu-cau?packageId=pkg-ky-yeu', FORM_READY, 1280);
+  const fromPackage = await cust.eval(FORM_STATE);
+  check(
+    'ui',
+    'package page entry (/yeu-cau?packageId=pkg-ky-yeu): that package selected, no thread notice',
+    fromPackage?.packageId === 'pkg-ky-yeu' && !fromPackage.notices['yc-source'],
+    JSON.stringify(fromPackage),
+  );
+  await capture(cust, 'package-query-1280', { h1: FORM_H1 });
+  await cust.goto('/yeu-cau', FORM_READY, 1280);
+  await checkPrefill(cust, 'new form (/yeu-cau)', null);
+  check(
+    'ui',
+    'the package and plain entries read no conversation',
+    network.filter((x) => x.path.startsWith('/api/conversations/')).length === g0,
+  );
+
+  // Bảo sends a request with Gói Kỷ yếu lớp (12 people), 28/10 06:30, Trang điểm and Thuê áo dài.
+  await cust.goto(formT, FORM_READY, 1280);
+  const form = await fillRequestByKeyboard(cust, 'gone-send-1280', {
+    pkg: 'pkg-ky-yeu',
+    headcount: '12',
+    day: '10282026',
+    time: '0630A',
+    extras: ['Trang điểm', 'Thuê áo dài'],
+    text: 'Lớp em 12 người, chụp sáng sớm ạ.',
+  });
+  observe("Bảo's first request, as typed", form);
+  const post1 = await submitTwice(cust, 'gone-send-1280', chat);
+  save('api/1-first-request-ui-post.json', { request: post1?.requestBody, status: post1?.status });
+  const conv1 = (await inspectApi(`/api/conversations/${T}`, token)).body?.conversation;
+  const saved = latestRequestOf(conv1);
+  save('api/1-latest-request.json', saved);
+  check(
+    'api-inspect',
+    'the stored request: pkg-ky-yeu, 12 people, 2026-10-28T06:30:00+07:00, Trang điểm + Thuê áo dài',
+    saved?.packageId === 'pkg-ky-yeu' &&
+      saved.headcount === 12 &&
+      saved.preferredStart === '2026-10-28T06:30:00+07:00' &&
+      deepEqual([...saved.extras].sort(), ['Thuê áo dài', 'Trang điểm']),
+    JSON.stringify(saved),
+  );
+  // 06:30 in Vietnam is 23:30 UTC the day before and 16:30 the day before in Los Angeles.
+  for (const zone of ['UTC', 'America/Los_Angeles']) {
+    await cust.timezone(zone);
+    await cust.goto(formT, FORM_READY, 1280);
+    await checkPrefill(cust, `per-person request in browser time zone ${zone}`, saved, {
+      perPerson: true,
+    });
+  }
+  await cust.timezone('');
+
+  // The fixture takes the package and the extra out of the catalogue.
+  if (!args['fixture-env'])
+    throw new Error('--fixture-env <server/.env> is needed for prefill-gone');
+  const fixture = spawnSync(
+    process.execPath,
+    [
+      `--env-file=${args['fixture-env']}`,
+      join(here, '..', 'customer-request-prefill', 'catalogue-gone.mjs'),
+    ],
+    { encoding: 'utf8' },
+  );
+  save('api/2-fixture.json', { exitCode: fixture.status, stdout: fixture.stdout.trim() });
+  check(
+    'setup',
+    'fixture catalogue-gone: pkg-ky-yeu and Thuê áo dài removed from the catalogue',
+    fixture.status === 0,
+    fixture.stdout.trim(),
+  );
+  const cat = await inspectApi('/api/catalogue', token);
+  check(
+    'api-inspect',
+    'GET /api/catalogue after the fixture: no pkg-ky-yeu, no Thuê áo dài',
+    cat.status === 200 &&
+      !cat.body.packages.some((x) => x.packageId === 'pkg-ky-yeu') &&
+      !cat.body.extras.some((x) => x.name === 'Thuê áo dài'),
+  );
+
+  // The form names what is gone, selects no package and does not send.
+  await cust.goto(formT, FORM_READY, 1280);
+  const g = await cust.eval(FORM_STATE);
+  const described = await cust.eval(`({
+    radio: document.getElementById('yc-pkg-0').getAttribute('aria-describedby'),
+    box: document.getElementById('yc-extra-0').getAttribute('aria-describedby'),
+  })`);
+  save('ui/form-gone.json', { form: g, described });
+  check(
+    'ui',
+    'gone: the package notice names Gói Kỷ yếu lớp, no package selected, the extras notice names Thuê áo dài, Trang điểm kept, 28/10 06:30 kept, message empty',
+    g?.packageId === null &&
+      g.notices['yc-pkg-saved']?.includes('Gói Kỷ yếu lớp') &&
+      g.notices['yc-extras-saved']?.includes('Thuê áo dài') &&
+      deepEqual(g.extras, ['Trang điểm']) &&
+      g.date === '2026-10-28' &&
+      g.time === '06:30' &&
+      g.text === '' &&
+      !g.notices['yc-when-saved'],
+    JSON.stringify(g),
+  );
+  check(
+    'ui',
+    'gone: the package radios and the extra boxes are described by those notices',
+    described.radio?.includes('yc-pkg-saved') && described.box?.includes('yc-extras-saved'),
+    JSON.stringify(described),
+  );
+  await capture(cust, 'gone-1280', { h1: FORM_H1 });
+  // Only the message typed, then Gửi yêu cầu: refused in the form, focus on the package.
+  const p0 = postCount();
+  const toText = await tabTo(cust, isId('yc-text'), { fromTop: true, limit: 40 });
+  await cust.insertText('Em gửi lại yêu cầu ạ.');
+  const toSend = await tabTo(cust, isText('Gửi yêu cầu'), { limit: 5 });
+  await cust.key('Enter');
+  await sleep(400);
+  const refused = await cust.eval(`({
+    message: document.getElementById('yc-pkg-error')?.innerText.trim() ?? null,
+    focus: document.activeElement?.id ?? null,
+  })`);
+  check(
+    'ui',
+    'gone: sending without choosing is refused in the form (package error, focus on the first package), no POST',
+    toText.reached &&
+      toSend.reached &&
+      postCount() === p0 &&
+      refused.message &&
+      refused.focus === 'yc-pkg-0',
+    JSON.stringify(refused),
+  );
+  await capture(cust, 'gone-refused-1280', { h1: FORM_H1 });
+  // The customer chooses Chưa chọn gói (arrow keys from the focused first radio): the shoot type
+  // and head count of the saved request are there to see, then the request is sent.
+  for (let i = 0; i < 6; i++) {
+    if (
+      await cust.eval(`document.activeElement.value === 'none' && document.activeElement.checked`)
+    )
+      break;
+    await cust.key('ArrowDown');
+  }
+  const chosen = await cust.eval(FORM_STATE);
+  check(
+    'ui',
+    'gone: after Chưa chọn gói the shoot type (Kỷ yếu lớp) and head count (12) of the saved request show, the notice goes',
+    chosen.packageId === 'none' &&
+      chosen.shootType === 'Kỷ yếu lớp' &&
+      chosen.headcount === '12' &&
+      !chosen.notices['yc-pkg-saved'],
+    JSON.stringify(chosen),
+  );
+  const toSend2 = await tabTo(cust, isText('Gửi yêu cầu'), { limit: 20 });
+  if (!toSend2.reached) throw new Error('Tab did not reach Gửi yêu cầu');
+  const post2 = await submitTwice(cust, 'gone-resend-1280', chat);
+  save('api/3-resend-ui-post.json', { request: post2?.requestBody, status: post2?.status });
+  check(
+    'ui',
+    'gone: the body is what the form showed (packageId null, Kỷ yếu lớp, 12, 2026-10-28T06:30:00+07:00, Trang điểm); 201',
+    post2?.status === 201 &&
+      deepEqual(post2.requestBody?.request, {
+        packageId: null,
+        preferredStart: '2026-10-28T06:30:00+07:00',
+        extras: ['Trang điểm'],
+        shootType: 'Kỷ yếu lớp',
+        headcount: 12,
+      }),
+    JSON.stringify(post2?.requestBody?.request),
+  );
+  check('ui', 'prefill-gone: exactly 2 POSTs, both from the form', postCount() === 2, postCount());
+}
+
+// ---- prefill-refresh (brief of 10/12/2026 20:04): the catalogue reloaded on the open form ----
+// Bảo, conv-first-reply. The only control that reloads the catalogue without leaving the form is
+// Tải lại danh sách gói, shown after the server refuses a request whose package is gone. The
+// fixture checks/customer-request-prefill/catalogue-refresh.mjs changes the test catalogue while
+// the form stays open; nothing reloads the page between filling the form and the checks.
+async function runPrefillRefresh({ cust }) {
+  const T = 'conv-first-reply';
+  const chat = `/chat?conversationId=${T}`;
+  const formT = `/yeu-cau?conversationId=${T}`;
+  if (!args['fixture-env']) throw new Error('--fixture-env <server/.env> is needed');
+  const fixture = (step) => {
+    const run = spawnSync(
+      process.execPath,
+      [
+        `--env-file=${args['fixture-env']}`,
+        join(here, '..', 'customer-request-prefill', 'catalogue-refresh.mjs'),
+        step,
+      ],
+      { encoding: 'utf8' },
+    );
+    save(`api/fixture-${step}.json`, { exitCode: run.status, stdout: run.stdout.trim() });
+    check(
+      'setup',
+      `fixture ${step}`,
+      run.status === 0,
+      run.stdout.trim() || run.stderr.slice(0, 200),
+    );
+  };
+  const token = await signIn(cust, chat, BAO, CHAT_READY, 1280);
+  const conv0 = (await inspectApi(`/api/conversations/${T}`, token)).body?.conversation;
+  const fresh = conv0?.messages.length === 1 && !latestRequestOf(conv0);
+  check('setup', `${T}: Bảo's thread, 1 text message, no request (fresh seed)`, fresh);
+  if (!fresh) throw new Error('Run setup.mjs (fresh seed) and restart Express first');
+  fixture('add-test-package');
+
+  // Bảo's stored request: Gói Kỷ yếu lớp, 12 people, 28/10 06:30, the three extras.
+  await cust.goto(formT, FORM_READY, 1280);
+  await fillRequestByKeyboard(cust, 'refresh-first-request', {
+    pkg: 'pkg-ky-yeu',
+    headcount: '12',
+    day: '10282026',
+    time: '0630A',
+    extras: ['Trang điểm', 'Thuê áo cử nhân', 'Thuê áo dài'],
+    text: 'Lớp em 12 người, cần trang điểm và thuê áo ạ.',
+  });
+  await submitTwice(cust, 'refresh-first-request', chat);
+  const saved = latestRequestOf(
+    (await inspectApi(`/api/conversations/${T}`, token)).body?.conversation,
+  );
+  save('api/1-latest-request.json', saved);
+
+  // The form, filled from that request with the whole catalogue.
+  await cust.goto(formT, FORM_READY, 1280);
+  await cust.eval(`(window.__sameDocument = 'refresh', true)`);
+  const start = await checkPrefill(cust, 'refresh: opened with the whole catalogue', saved, {
+    perPerson: true,
+  });
+  check(
+    'ui',
+    'refresh: no notice of anything gone when the form is filled',
+    !start?.notices['yc-extras-saved'] &&
+      !start?.notices['yc-extras-missing'] &&
+      !start?.notices['yc-pkg-saved'],
+    JSON.stringify(start?.notices),
+  );
+  // Bảo's draft, with keys: the day 28 → 29/10, Thuê áo cử nhân taken out, a message.
+  const toDate = await tabTo(cust, isId('yc-date'), { fromTop: true, limit: 40 });
+  if (!toDate.reached) throw new Error('Tab did not reach Ngày');
+  await cust.typeKeys('10292026');
+  const message = 'Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.';
+  await toggleAndSend(cust, 'refresh-draft', ['Thuê áo cử nhân'], message);
+  const draftOf = (f) => ({
+    date: f?.date,
+    time: f?.time,
+    text: f?.text,
+    extras: [...(f?.extras ?? [])].sort(),
+  });
+  const draft = draftOf(await cust.eval(FORM_STATE));
+  check(
+    'ui',
+    'refresh: the draft before any reload (29/10 06:30, Thuê áo dài + Trang điểm, the message)',
+    deepEqual(draft, {
+      date: '2026-10-29',
+      time: '06:30',
+      text: message,
+      extras: ['Thuê áo dài', 'Trang điểm'],
+    }),
+    JSON.stringify(draft),
+  );
+
+  // Round A: pkg-ky-yeu leaves the catalogue; the extras do not change.
+  const reloadRound = async (tag) => {
+    const posts0 = postCount();
+    const cat0 = network.filter((n) => n.method === 'GET' && n.path === '/api/catalogue').length;
+    const conv = getsOf(T);
+    const toSend = await tabTo(cust, isText('Gửi yêu cầu'), { fromTop: true, limit: 60 });
+    await cust.key('Enter');
+    const shown = await cust.waitFor(
+      `[...document.querySelectorAll('button')].some(b => b.innerText.trim() === 'Tải lại danh sách gói')`,
+    );
+    await sleep(300);
+    const refused = network
+      .filter((n) => n.method === 'POST' && n.path === '/api/conversations/messages')
+      .at(-1);
+    save(`api/${tag}-refused-post.json`, {
+      request: refused?.requestBody,
+      status: refused?.status,
+      response: refused?.response,
+    });
+    check(
+      'ui',
+      `${tag}: Gửi yêu cầu with the removed package: one POST answered 400 request.packageId, nothing appended, the form stays with Tải lại danh sách gói`,
+      toSend.reached &&
+        shown &&
+        postCount() === posts0 + 1 &&
+        refused?.status === 400 &&
+        'request.packageId' in (refused.response?.error?.details?.fields ?? {}) &&
+        (await cust.path()) === formT,
+      JSON.stringify({
+        status: refused?.status,
+        fields: refused?.response?.error?.details?.fields,
+      }),
+    );
+    const toReload = await tabTo(cust, isText('Tải lại danh sách gói'), { limit: 30 });
+    await cust.key('Enter');
+    await cust.waitFor(FORM_READY);
+    await sleep(500);
+    const same = await cust.eval(`window.__sameDocument === 'refresh'`);
+    check(
+      'ui',
+      `${tag}: Tải lại danh sách gói (keys) sends one GET /api/catalogue on the same document, and does not read the thread again`,
+      toReload.reached &&
+        same &&
+        network.filter((n) => n.method === 'GET' && n.path === '/api/catalogue').length ===
+          cat0 + 1 &&
+        getsOf(T) === conv,
+      JSON.stringify({ same, conv: getsOf(T) - conv }),
+    );
+    return cust.eval(FORM_STATE);
+  };
+
+  fixture('drop-ky-yeu');
+  const a = await reloadRound('refresh-a');
+  save('ui/refresh-a-after-reload.json', a);
+  check(
+    'ui',
+    'refresh-a (extras unchanged): the draft stays (29/10 06:30, message, Thuê áo dài + Trang điểm), Thuê áo cử nhân not brought back, no extra notice',
+    deepEqual(draftOf(a), draft) &&
+      !a.notices['yc-extras-missing'] &&
+      !a.notices['yc-extras-saved'],
+    JSON.stringify(a),
+  );
+  check(
+    'ui',
+    'refresh-a: the chosen package that is gone is named and no package is selected',
+    a.packageId === null && Boolean(a.notices['yc-pkg-gone']),
+    JSON.stringify({ packageId: a.packageId, notice: a.notices['yc-pkg-gone'] }),
+  );
+  await capture(cust, 'refresh-a-1280', { h1: FORM_H1 });
+  // Bảo chooses the test package (per person): the head count he typed is there.
+  await tabTo(cust, `e.name === 'packageId'`, { fromTop: true, limit: 40 });
+  for (let i = 0; i < 8; i++) {
+    if (
+      await cust.eval(
+        `document.activeElement.value === 'pkg-thu-nghiem' && document.activeElement.checked`,
+      )
+    )
+      break;
+    await cust.key('ArrowDown');
+  }
+  const a2 = await cust.eval(FORM_STATE);
+  check(
+    'ui',
+    'refresh-a: after choosing Gói thử nghiệm (per person) the head count 12 is still there',
+    a2.packageId === 'pkg-thu-nghiem' && a2.headcount === '12' && deepEqual(draftOf(a2), draft),
+    JSON.stringify(a2),
+  );
+
+  // Round B: the chosen package and Trang điểm leave the catalogue.
+  fixture('drop-test-package');
+  const b = await reloadRound('refresh-b');
+  const dropButton = await cust.eval(
+    `(() => { const b = document.getElementById('yc-extras-drop'); return b ? { text: b.innerText.trim(), describedBy: b.getAttribute('aria-describedby') } : null; })()`,
+  );
+  save('ui/refresh-b-after-reload.json', { form: b, dropButton });
+  check(
+    'ui',
+    'refresh-b (Trang điểm removed while chosen): a notice names Trang điểm and what leaving it out changes, with a button to take it out',
+    Boolean(b.notices['yc-extras-missing']?.includes('Trang điểm')) &&
+      b.notices['yc-extras-missing'].includes('studio có thể phải đề xuất lại') &&
+      dropButton?.text === 'Bỏ Trang điểm khỏi yêu cầu',
+    JSON.stringify({ notice: b.notices['yc-extras-missing'], dropButton }),
+  );
+  check(
+    'ui',
+    'refresh-b: the rest of the draft stays (29/10 06:30, message, Thuê áo dài), Thuê áo cử nhân not brought back',
+    b.date === '2026-10-29' &&
+      b.time === '06:30' &&
+      b.text === message &&
+      deepEqual(b.extras, ['Thuê áo dài']),
+    JSON.stringify(b),
+  );
+  await capture(cust, 'refresh-b-1280', { h1: FORM_H1 });
+  await cust.size(360);
+  await capture(cust, 'refresh-b-360', { h1: FORM_H1 });
+  await cust.size(1280);
+  // Chưa chọn gói: the shoot type and head count are there.
+  await tabTo(cust, `e.name === 'packageId'`, { fromTop: true, limit: 40 });
+  for (let i = 0; i < 8; i++) {
+    if (
+      await cust.eval(`document.activeElement.value === 'none' && document.activeElement.checked`)
+    )
+      break;
+    await cust.key('ArrowDown');
+  }
+  const b2 = await cust.eval(FORM_STATE);
+  check(
+    'ui',
+    'refresh-b: after Chưa chọn gói the shoot type (Kỷ yếu lớp) and head count (12) are there',
+    b2.packageId === 'none' && b2.shootType === 'Kỷ yếu lớp' && b2.headcount === '12',
+    JSON.stringify(b2),
+  );
+  // Sending now must not leave Trang điểm out on its own.
+  const posts1 = postCount();
+  const toSend = await tabTo(cust, isText('Gửi yêu cầu'), { limit: 40 });
+  await cust.key('Enter');
+  await sleep(1500);
+  if ((await cust.path()) !== formT) {
+    const silent = network
+      .filter((n) => n.method === 'POST' && n.path === '/api/conversations/messages')
+      .at(-1);
+    save('api/refresh-b-sent-without-notice.json', {
+      request: silent?.requestBody,
+      status: silent?.status,
+    });
+    check(
+      'ui',
+      'refresh-b: Gửi yêu cầu is refused in the form while Trang điểm is chosen and gone (no POST, focus on the button that takes it out)',
+      false,
+      `sent: ${JSON.stringify(silent?.requestBody?.request)} → ${silent?.status}`,
+    );
+    return;
+  }
+  const blocked = await cust.eval(`({
+    focus: document.activeElement?.id ?? null,
+    error: document.getElementById('yc-extras-error')?.innerText.trim() ?? null,
+  })`);
+  const focusBlocked = await cust.eval(FOCUS);
+  check(
+    'ui',
+    'refresh-b: Gửi yêu cầu is refused in the form while Trang điểm is chosen and gone (no POST, focus on the button that takes it out)',
+    toSend.reached &&
+      postCount() === posts1 &&
+      blocked.focus === 'yc-extras-drop' &&
+      blocked.error?.includes('Trang điểm') &&
+      focusBlocked.inView &&
+      !focusBlocked.coveredBy,
+    JSON.stringify({ blocked, focusBlocked }),
+  );
+  await capture(cust, 'refresh-b-blocked-1280', { h1: FORM_H1 });
+  // Bảo takes it out himself (Enter on the focused button).
+  await cust.key('Enter');
+  await sleep(400);
+  const b3 = await cust.eval(FORM_STATE);
+  const focusAfter = await cust.eval(`document.activeElement?.id ?? null`);
+  check(
+    'ui',
+    'refresh-b: the button takes Trang điểm out; it is then listed as left out, focus on that note; the rest stays',
+    !b3.notices['yc-extras-missing'] &&
+      b3.notices['yc-extras-saved']?.includes('Trang điểm') &&
+      focusAfter === 'yc-extras-saved' &&
+      deepEqual(b3.extras, ['Thuê áo dài']) &&
+      b3.text === message &&
+      b3.date === '2026-10-29',
+    JSON.stringify({ b3, focusAfter }),
+  );
+  await capture(cust, 'refresh-b-dropped-1280', { h1: FORM_H1 });
+  const toSend2 = await tabTo(cust, isText('Gửi yêu cầu'), { limit: 20 });
+  if (!toSend2.reached) throw new Error('Tab did not reach Gửi yêu cầu');
+  const post = await submitTwice(cust, 'refresh-b-send', chat);
+  save('api/2-sent-after-refresh.json', { request: post?.requestBody, status: post?.status });
+  check(
+    'ui',
+    'refresh-b: the body is what the form showed (packageId null, Kỷ yếu lớp, 12, 2026-10-29T06:30:00+07:00, Thuê áo dài, the message); 201',
+    post?.status === 201 &&
+      post.requestBody?.text === message &&
+      deepEqual(post.requestBody?.request, {
+        packageId: null,
+        preferredStart: '2026-10-29T06:30:00+07:00',
+        extras: ['Thuê áo dài'],
+        shootType: 'Kỷ yếu lớp',
+        headcount: 12,
+      }),
+    JSON.stringify(post?.requestBody?.request),
+  );
+  const conv2 = (await inspectApi(`/api/conversations/${T}`, token)).body?.conversation;
+  save('api/3-thread-after.json', shape(conv2));
+  check(
+    'api-inspect',
+    'GET: 3 messages (the text, the first request, the last one); the two refused POSTs appended nothing',
+    conv2?.messages.length === 3 &&
+      conv2.messages.filter((m) => m.kind === 'bookingRequest').length === 2,
+    JSON.stringify({ n: conv2?.messages.length }),
+  );
+  check(
+    'ui',
+    'prefill-refresh: 4 POSTs, all from the form (1 sent, 2 refused, 1 sent)',
+    postCount() === 4,
+    postCount(),
+  );
+}
+
 // ---------- Nu ----------
 function runVnu() {
   if (!args.vnu) {
     observe('Nu HTML Checker', 'not run: no --vnu');
+    return;
+  }
+  // Added for O1: prefill-before and prefill-race save no document.
+  if (!RENDERED.length) {
+    observe('Nu HTML Checker', 'not run: this scenario saves no rendered document');
     return;
   }
   const version = spawnSync(args.java, ['-jar', args.vnu, '--version'], { encoding: 'utf8' });
@@ -1906,7 +3209,12 @@ async function main() {
     };
     if (SCENARIO === 'change') await runChange(pages);
     else if (SCENARIO === 'costume') await runCostume(pages);
-    else await runTextSize(pages);
+    else if (SCENARIO === 'text-size') await runTextSize(pages);
+    else if (SCENARIO === 'prefill-before') await runPrefillBefore(pages);
+    else if (SCENARIO === 'prefill') await runPrefill(pages);
+    else if (SCENARIO === 'prefill-race') await runPrefillRace(pages);
+    else if (SCENARIO === 'prefill-gone') await runPrefillGone(pages);
+    else await runPrefillRefresh(pages);
   } catch (err) {
     check('env', 'run completed', false, err.stack ?? err.message);
   } finally {
