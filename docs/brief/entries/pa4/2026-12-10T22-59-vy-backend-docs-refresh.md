@@ -1,0 +1,6 @@
+### 2026-12-10 22:59 — Vy — Refresh verified backend instructions
+
+- **Request:** Audit BACKEND.md against AGENTS.md, plan §10, the PA#4 rubric, implemented code and verified evidence. Update Vy's setup, F2/F5/F7/F11, Admin bell, payment clocks, migrations and security checks. Distinguish main from integration branches, preserve Hằng/Yến's sections and identify owner follow-ups. Commit and push; do not open a PR or merge.
+- **Baseline:** Separate worktree `vy-backend-docs`, branch `vy/backend-docs-refresh`, from published PR #84 head `7d945ffed266e9f2ed2a0d7e9045bf84a65113a7`. Main at inspection is `4239197898bc8e597bc9faee8e18beb17b60e6e7`.
+- **Scope:** BACKEND.md and this task's entry/evidence files only. No source, API, checker, test, seed or dependency change. Existing teammate implementation/evidence paragraphs remain historical records; add clearly dated corrections where they describe obsolete release state.
+- **Acceptance:** Match every documented environment variable to config; exercise install, seed, migrate, startup and selected HTTP instructions on a disposable database with Node 22 and PostgreSQL 17. Cite prior test results with their actual SHA and limitations; do not present them as runs of a newer tree. Run format/lint and relevant documentation checks. No new live gateway, manual full-flow or complete PA#4 success claim.
