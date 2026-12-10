@@ -1,0 +1,137 @@
+[
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Grad Studio",
+    "rect": {
+      "x": 16,
+      "y": 10,
+      "w": 114,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Mở menu",
+    "rect": {
+      "x": 285,
+      "y": 10,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Tất cả cuộc trò chuyện",
+    "rect": {
+      "x": 29,
+      "y": 140,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Tải tin mới",
+    "rect": {
+      "x": 172,
+      "y": 140,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Chi tiết",
+    "rect": {
+      "x": 224,
+      "y": 140,
+      "w": 92,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "div",
+    "id": null,
+    "type": null,
+    "role": "log",
+    "name": "Tin nhắn trong cuộc trò chuyện",
+    "rect": {
+      "x": 17,
+      "y": 128,
+      "w": 311,
+      "h": 2287
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Đồng ý",
+    "rect": {
+      "x": 50,
+      "y": 492,
+      "w": 245,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Từ chối",
+    "rect": {
+      "x": 50,
+      "y": 544,
+      "w": 245,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "textarea",
+    "id": "cu-thread-text",
+    "type": null,
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 29,
+      "y": 774,
+      "w": 201,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

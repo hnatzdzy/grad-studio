@@ -1,0 +1,107 @@
+[
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Grad Studio",
+    "rect": {
+      "x": 24,
+      "y": 10,
+      "w": 114,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Mở menu",
+    "rect": {
+      "x": 685,
+      "y": 10,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Tất cả cuộc trò chuyện",
+    "rect": {
+      "x": 41,
+      "y": 120,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Tải tin mới",
+    "rect": {
+      "x": 493,
+      "y": 120,
+      "w": 115,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Chi tiết",
+    "rect": {
+      "x": 620,
+      "y": 120,
+      "w": 92,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "div",
+    "id": null,
+    "type": null,
+    "role": "log",
+    "name": "Tin nhắn trong cuộc trò chuyện",
+    "rect": {
+      "x": 25,
+      "y": 128,
+      "w": 703,
+      "h": 1405
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "textarea",
+    "id": "cu-thread-text",
+    "type": null,
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 49,
+      "y": 492,
+      "w": 569,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

@@ -19,6 +19,12 @@
 //            Đồng ý on the old view (the server's 409 path); Thảo creates the booking; Hoa reloads.
 //   costume  Hoa adds Thuê áo cử nhân to the same request (keyboard, 360 px), then sends it
 //            again without the costume (keyboard, 1280 px). The agreement must stay. No booking.
+//   text-size  (added for the F5 layout fix of 10/12/2026) The same change of request and new
+//            proposal as `change`; at each state (invalidated, pending, accepted, booked) the
+//            chat at 360/768/1280 px with Chrome text at 16 and 32 px: layout, the box on screen
+//            at the newest message, Tab and Shift+Tab with every stop on screen and not covered.
+//            At 32 px and 360 px Hoa accepts with keys (a successful Đồng ý), sends a message,
+//            pages down with PageDown and opens Chi tiết; the 32 px chat is also reloaded.
 //
 // UI actions are CDP input events (Input.dispatchKeyEvent, Input.insertText, mouse events) on the
 // real pages. Sign-in is the UI form of /dang-nhap, reached through the route guard. The API is
@@ -57,7 +63,8 @@ const { values: args } = parseArgs({
   },
 });
 const SCENARIO = args.scenario;
-if (!['change', 'costume'].includes(SCENARIO)) throw new Error('--scenario change|costume');
+if (!['change', 'costume', 'text-size'].includes(SCENARIO))
+  throw new Error('--scenario change|costume|text-size');
 if (!args.build || !isAbsolute(args.build) || !existsSync(join(args.build, 'index.html')))
   throw new Error('--build must be the absolute folder of a vite build (index.html inside)');
 const OUT = resolve(args.out ?? join(here, 'results', SCENARIO));
@@ -146,6 +153,7 @@ const KEYS = {
   Escape: [27, 'Escape'],
   ArrowDown: [40, 'ArrowDown'],
   ArrowUp: [38, 'ArrowUp'],
+  PageDown: [34, 'PageDown'], // added for the text-size scenario
 };
 const exceptions = [];
 const foreign = [];
@@ -1462,6 +1470,343 @@ async function runCostume({ cust, big }) {
   );
 }
 
+// ---------- scenario: text-size (added for the F5 layout fix of 10/12/2026) ----------
+// Where the chat is when it opens or after a key: the message box (or the read-only foot),
+// the last message, how far the page and the message log scroll, horizontal overflow. An
+// element counts as covered when another element is on top of the middle of its visible part.
+const VIEW = `(() => {
+  const vh = window.innerHeight, vw = document.documentElement.clientWidth;
+  const geom = (e) => {
+    if (!e) return null;
+    const r = e.getBoundingClientRect();
+    const x0 = Math.max(r.left, 0), x1 = Math.min(r.right, vw), y0 = Math.max(r.top, 0), y1 = Math.min(r.bottom, vh);
+    const inView = x1 > x0 && y1 > y0;
+    let coveredBy = null;
+    if (inView) {
+      const hit = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
+      if (hit && hit !== e && !e.contains(hit) && !hit.contains(e))
+        coveredBy = hit.tagName.toLowerCase() + (hit.className ? '.' + String(hit.className).split(' ')[0] : '');
+    }
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom), inView, coveredBy };
+  };
+  const se = document.scrollingElement;
+  const log = document.querySelector('[role=log]');
+  const header = document.querySelector('.pub-header');
+  return {
+    box: geom(document.querySelector('.cu-composer textarea, .cu-readonly-foot')),
+    last: geom([...document.querySelectorAll('[role=log] .cu-messages > li')].at(-1)),
+    siteHeaderBottom: header ? Math.round(header.getBoundingClientRect().bottom) : null,
+    page: { scrollY: Math.round(window.scrollY), max: se.scrollHeight - vh, over: se.scrollWidth - vw, vh },
+    log: log ? { scrollTop: Math.round(log.scrollTop), max: log.scrollHeight - log.clientHeight } : null,
+  };
+})()`;
+const IN_BOX = `e.closest('.cu-composer, .cu-readonly-foot')`;
+const IN_HEAD = `e.closest('.cu-pane-head')`;
+// A direct visit as a new history entry. Page.navigate to the URL already open keeps the
+// entry and its history.state, so the app's ScrollManager restores the entry's last position
+// as on a reload; going through about:blank gives the chat a new entry, as a typed URL does.
+async function visit(page, width) {
+  await page.send('Page.navigate', { url: 'about:blank' });
+  await sleep(200);
+  await page.goto(CHAT, CHAT_READY, width);
+}
+// The page's scroll position once it has stopped moving (keyboard scrolling is animated).
+async function settledScroll(page) {
+  let y = -1;
+  for (let i = 0, same = 0; i < 40 && same < 4; i++) {
+    await sleep(100);
+    const now = await page.eval('Math.round(window.scrollY)');
+    same = now === y ? same + 1 : 0;
+    y = now;
+  }
+  return y;
+}
+
+async function runTextSize({ cust, big, admin }) {
+  const token = await signIn(cust, CHAT, 'hoa@gradstudio.test', CHAT_READY, 1280);
+  const before = await inspectApi(`/api/conversations/${CONV}`, token);
+  const conv0 = before.body?.conversation;
+  const fresh =
+    before.status === 200 &&
+    conv0.currentProposal?.proposalId === OLD_PROPOSAL &&
+    conv0.currentProposal?.status === 'accepted' &&
+    !conv0.bookingCode &&
+    conv0.messages.length === 3;
+  check(
+    'setup',
+    `${CONV}: accepted ${OLD_PROPOSAL}, no booking, 3 messages (fresh seed)`,
+    fresh,
+    before.status,
+  );
+  if (!fresh) throw new Error('Run setup.mjs (fresh seed) and restart Express first');
+  await signIn(big, CHAT, 'hoa@gradstudio.test', CHAT_READY, 360);
+  const font = await big.eval(`getComputedStyle(document.documentElement).fontSize`);
+  check('env', 'text-200 profile: root font size 32px (Chrome setting)', font === '32px', font);
+  const answers = () =>
+    network.filter((n) => n.method === 'POST' && n.path.endsWith('/proposal-answers'));
+  const messagePosts = () =>
+    network.filter((n) => n.method === 'POST' && n.path === '/api/conversations/messages');
+
+  // Every profile and width at one state: a direct visit, then the layout, the box at the
+  // newest message, Tab from the top to the box and Shift+Tab from the box back to the pane
+  // header, every stop on screen and not covered.
+  const matrix = async (state) => {
+    for (const [page, tag] of [
+      [cust, ''],
+      [big, 'text-200-'],
+    ]) {
+      for (const width of [360, 768, 1280]) {
+        const name = `${state}-${tag}${width}`;
+        await visit(page, width);
+        await sleep(300);
+        const open = await page.eval(VIEW);
+        save(`ui/view-${name}.json`, open);
+        check(
+          'ui',
+          `${name}: opens at the newest message, the box on screen and not covered, no horizontal scroll`,
+          open.box?.inView && !open.box.coveredBy && open.last?.inView && open.page.over <= 0,
+          JSON.stringify(open),
+        );
+        await capture(page, name, { h1: 'Tin nhắn với studio' });
+        const down = await tabTo(page, IN_BOX, { fromTop: true, limit: 140 });
+        save(`keyboard/${name}-tab.json`, down.stops);
+        check(
+          'ui',
+          `${name}: Tab from the top reaches the box (${down.stops.length} stops), every stop on screen and not covered`,
+          down.reached && badStops(down.stops).length === 0,
+          JSON.stringify(badStops(down.stops).slice(0, 3)),
+        );
+        const up = await tabTo(page, IN_HEAD, { shift: true, limit: 140 });
+        save(`keyboard/${name}-shift-tab.json`, up.stops);
+        check(
+          'ui',
+          `${name}: Shift+Tab from the box back to the pane header (${up.stops.length} stops), every stop on screen and not covered`,
+          up.reached && badStops(up.stops).length === 0,
+          JSON.stringify(badStops(up.stops).slice(0, 3)),
+        );
+        if (state === 'pending') {
+          const stops = down.stops.filter(Boolean);
+          check(
+            'ui',
+            `${name}: Đồng ý and Từ chối were Tab stops on the way, on screen and not covered`,
+            ['Đồng ý', 'Từ chối'].every((t) =>
+              stops.some((f) => f.name === t && f.inView && !f.coveredBy),
+            ),
+            JSON.stringify(stops.filter((f) => ['Đồng ý', 'Từ chối'].includes(f.name))),
+          );
+        }
+      }
+    }
+  };
+
+  // 1. Hoa changes her request (Tab + Enter on the chat's link, the form with keys, 1280 px).
+  await cust.goto(CHAT, CHAT_READY, 1280);
+  const toLink = await tabTo(
+    cust,
+    `e.innerText?.includes('Gửi yêu cầu đặt lịch') && e.tagName === 'A' && e.closest('.cu-pane')`,
+    { fromTop: true, limit: 80 },
+  );
+  await cust.key('Enter');
+  if (!toLink.reached || !(await cust.waitFor(FORM_READY)))
+    throw new Error('the request form did not open from the chat');
+  await fillRequestByKeyboard(cust, 'text-size-1280', {
+    day: '10272026',
+    time: '0900A',
+    extras: ['Trang điểm'],
+    text: 'Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.',
+  });
+  const post = await submitTwice(cust, 'text-size-1280');
+  check(
+    'ui',
+    `the request change: 201, ${OLD_PROPOSAL} invalidated with "${REASON}"`,
+    post?.status === 201 &&
+      post.response?.currentProposal?.status === 'invalidated' &&
+      post.response.currentProposal.invalidationReason === REASON,
+    JSON.stringify({ status: post?.status, cp: post?.response?.currentProposal?.status }),
+  );
+  await matrix('invalidated');
+
+  // 2. Thảo's new proposal; the chat while it waits for Hoa.
+  await signIn(admin, A1, 'thao@gradstudio.test', A1_READY, 1280);
+  await adminSendProposal(admin);
+  await matrix('pending');
+
+  // 3. A successful Đồng ý with keys at 32 px and 360 px.
+  await visit(big, 360);
+  const walk = await tabTo(big, isText('Đồng ý'), { fromTop: true, limit: 80 });
+  save('keyboard/accept-text-200-360-tab-stops.json', walk.stops);
+  check(
+    'ui',
+    `keyboard text-200 360: Tab reaches Đồng ý of the pending proposal (${walk.stops.length} stops), every stop on screen and not covered`,
+    walk.reached && badStops(walk.stops).length === 0,
+    JSON.stringify(badStops(walk.stops).slice(0, 3)),
+  );
+  await big.shot('keyboard/accept-text-200-360-before');
+  const a0 = answers().length;
+  await big.key('Enter');
+  await big.waitFor(
+    `[...document.querySelectorAll('[role=log] .cu-card')].some(c => c.innerText.includes('Bạn đã đồng ý') && c.querySelector('.cu-card-title') === document.activeElement)`,
+  );
+  await sleep(500);
+  const ans = answers().at(-1);
+  const focusCard = await big.eval(FOCUS_CARD);
+  const focusGeom = await big.eval(FOCUS);
+  save('ui/accept-text-200-360.json', {
+    ...(await big.eval(CHAT_STATE)),
+    focusCard,
+    focusGeom,
+    answer: { request: ans?.requestBody, status: ans?.status },
+  });
+  check(
+    'ui',
+    'keyboard text-200 360: Enter on Đồng ý sends one POST (accepted), 201, Đã chốt lịch',
+    answers().length === a0 + 1 &&
+      ans?.requestBody?.decision === 'accepted' &&
+      ans.status === 201 &&
+      ans.response?.currentProposal?.status === 'accepted' &&
+      ans.response?.status === 'Đã chốt lịch',
+    JSON.stringify({ posts: answers().length - a0, status: ans?.status }),
+  );
+  check(
+    'ui',
+    'keyboard text-200 360: after Đồng ý the focus is on the heading of the card just accepted (Bạn đã đồng ý), on screen and not covered',
+    focusCard?.tag === 'h3' &&
+      focusCard.cardPill === 'Bạn đã đồng ý' &&
+      focusCard.index === focusCard.count - 1 &&
+      focusGeom?.inView &&
+      !focusGeom.coveredBy,
+    JSON.stringify({ focusCard, focusGeom }),
+  );
+  await big.shot('keyboard/accept-text-200-360-after');
+  await matrix('accepted');
+
+  // 4. At 32 px: PageDown through the whole thread, then a message sent with keys (360 px).
+  for (const width of [360, 768, 1280]) {
+    await visit(big, width);
+    await big.eval(
+      `(document.activeElement?.blur?.(), window.scrollTo(0, 0), document.body.focus(), true)`,
+    );
+    const ys = [await settledScroll(big)];
+    const boxSeen = [];
+    let end;
+    for (let i = 0; i < 80; i++) {
+      await big.key('PageDown', { pause: 0 });
+      const y = await settledScroll(big);
+      end = await big.eval(VIEW);
+      if (end.box?.inView && !end.box.coveredBy) boxSeen.push(y);
+      if (y === ys.at(-1)) break;
+      ys.push(y);
+    }
+    const steps = ys.slice(1).map((y, i) => y - ys[i]);
+    // The part of the screen below the shared sticky site header: a longer step would move
+    // a line from under the header to above the screen without ever showing it.
+    const readable = end.page.vh - Math.max(0, end.siteHeaderBottom ?? 0);
+    save(`keyboard/pagedown-text-200-${width}.json`, { ys, steps, readable, boxSeen, end });
+    check(
+      'ui',
+      `PageDown text-200 ${width}: from the top to the end of the page in ${steps.length} steps, each step no longer than the screen below the site header, the box on screen and not covered on the way`,
+      steps.length > 0 &&
+        end.page.scrollY >= end.page.max - 1 &&
+        steps.every((s) => s > 0 && s <= readable) &&
+        boxSeen.length > 0,
+      JSON.stringify({ steps, readable, max: end.page.max, boxSeen }),
+    );
+  }
+  await visit(big, 360);
+  const toBox = await tabTo(big, `e.tagName === 'TEXTAREA'`, { fromTop: true, limit: 140 });
+  const TEXT = 'Em cảm ơn studio, hẹn gặp ngày 27/10 ạ.';
+  await big.insertText(TEXT);
+  const m0 = messagePosts().length;
+  await big.key('Enter');
+  await big.waitFor(
+    `[...document.querySelectorAll('[role=log] .cu-bubble')].some(b => b.innerText.includes(${JSON.stringify(TEXT)}))`,
+  );
+  await sleep(500);
+  const sentPost = messagePosts().at(-1);
+  const afterSend = await big.eval(VIEW);
+  const sendFocus = await big.eval(FOCUS);
+  save('ui/send-text-200-360.json', { afterSend, sendFocus, status: sentPost?.status });
+  check(
+    'ui',
+    'send text-200 360: Tab reaches the box, Enter sends one POST (kind text), 201; the new message ends on screen just above the box, below the site header; the focused box on screen and not covered',
+    toBox.reached &&
+      badStops(toBox.stops).length === 0 &&
+      messagePosts().length === m0 + 1 &&
+      sentPost?.requestBody?.kind === 'text' &&
+      sentPost.status === 201 &&
+      (await big.eval(
+        `[...document.querySelectorAll('[role=log] .cu-messages > li')].at(-1)?.innerText.includes(${JSON.stringify(TEXT)})`,
+      )) &&
+      afterSend.last?.bottom > afterSend.siteHeaderBottom &&
+      afterSend.last.bottom <= afterSend.box?.top &&
+      sendFocus?.tag === 'textarea' &&
+      sendFocus.inView &&
+      !sendFocus.coveredBy,
+    JSON.stringify({
+      stops: badStops(toBox.stops).slice(0, 2),
+      posts: messagePosts().length - m0,
+      status: sentPost?.status,
+      last: afterSend.last,
+      sendFocus,
+    }),
+  );
+  await big.shot('keyboard/send-text-200-360');
+
+  // 5. Thảo creates the booking; the booked chat.
+  const code = await adminCreateBooking(admin);
+  await matrix('booked');
+  // A reload keeps the position the page had (the app's ScrollManager): here the newest
+  // message, where the direct visit opened it.
+  await visit(big, 360);
+  await big.reload(CHAT_READY);
+  await sleep(300);
+  const reloaded = await big.eval(VIEW);
+  const reloadState = await big.eval(CHAT_STATE);
+  check(
+    'ui',
+    `reload text-200 360: the booked thread (${code}) at its newest message, the box on screen and not covered, no horizontal scroll, the page scrolls`,
+    code &&
+      reloadState.bookingLink === `/lich-chup/${code}` &&
+      reloaded.box?.inView &&
+      !reloaded.box.coveredBy &&
+      reloaded.page.over <= 0 &&
+      reloaded.page.max > 0,
+    JSON.stringify({ link: reloadState.bookingLink, view: reloaded }),
+  );
+  const toDetails = await tabTo(big, isText('Chi tiết'), { fromTop: true, limit: 40 });
+  await big.key('Enter');
+  await big.waitFor(`document.getElementById('cu-details')?.open`);
+  await sleep(300);
+  const inDetails = await big.eval(FOCUS);
+  const sheet = await big.eval(`(() => {
+    const d = document.getElementById('cu-details');
+    const r = d.getBoundingClientRect();
+    return { open: d.open, top: Math.round(r.top), bottom: Math.round(r.bottom), scrolls: d.scrollHeight > d.clientHeight, focusInside: d.contains(document.activeElement), link: d.querySelector('a[href^="/lich-chup/"]')?.getAttribute('href') ?? null };
+  })()`);
+  await big.shot('keyboard/details-text-200-360');
+  check(
+    'ui',
+    `Chi tiết text-200 360 (Tab + Enter): the sheet opens with focus inside, on screen and not covered, Xem chi tiết booking ${code}`,
+    toDetails.reached &&
+      badStops(toDetails.stops).length === 0 &&
+      sheet.open &&
+      sheet.focusInside &&
+      inDetails?.inView &&
+      !inDetails.coveredBy &&
+      sheet.link === `/lich-chup/${code}`,
+    JSON.stringify({ sheet, inDetails }),
+  );
+  await big.key('Escape');
+  await sleep(300);
+  const back = await big.eval(FOCUS);
+  check(
+    'ui',
+    'Chi tiết text-200 360: Esc closes it, focus back on Chi tiết, on screen and not covered',
+    back?.name === 'Chi tiết' && back.inView && !back.coveredBy,
+    JSON.stringify(back),
+  );
+}
+
 // ---------- Nu ----------
 function runVnu() {
   if (!args.vnu) {
@@ -1560,7 +1905,8 @@ async function main() {
       admin: await browsers.admin.newPage(),
     };
     if (SCENARIO === 'change') await runChange(pages);
-    else await runCostume(pages);
+    else if (SCENARIO === 'costume') await runCostume(pages);
+    else await runTextSize(pages);
   } catch (err) {
     check('env', 'run completed', false, err.stack ?? err.message);
   } finally {

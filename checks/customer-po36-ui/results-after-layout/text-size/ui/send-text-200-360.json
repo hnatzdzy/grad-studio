@@ -1,0 +1,43 @@
+{
+  "afterSend": {
+    "box": {
+      "top": 489,
+      "bottom": 619,
+      "inView": true,
+      "coveredBy": null
+    },
+    "last": {
+      "top": -144,
+      "bottom": 328,
+      "inView": true,
+      "coveredBy": "div.pub-header-inner"
+    },
+    "siteHeaderBottom": 209,
+    "page": {
+      "scrollY": 13631,
+      "max": 15721,
+      "over": 0,
+      "vh": 900
+    },
+    "log": {
+      "scrollTop": 0,
+      "max": 0
+    }
+  },
+  "sendFocus": {
+    "tag": "textarea",
+    "id": "cu-thread-text",
+    "type": null,
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 57,
+      "y": 489,
+      "w": 231,
+      "h": 130
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  "status": 201
+}
