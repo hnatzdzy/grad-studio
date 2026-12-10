@@ -1,0 +1,97 @@
+{
+  "environment": {
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/381921166771/scratchpad/pr77/build",
+    "buildIndexSha256": "08e8cb7db81e8c4c4d2e49695397e218519ed8161bbc8c68249447d1580efbd0",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 13,
+  "total": 13,
+  "results": [
+    {
+      "name": "setup: conv-offer-accepted accepted with no booking (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "customer form: opens with the stored extras",
+      "ok": true,
+      "detail": "[\"Trang điểm\"]"
+    },
+    {
+      "name": "customer form: Thuê áo dài, the message and Gửi yêu cầu reached with Tab; nothing else edited",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "customer form: sends and returns to the chat",
+      "ok": true,
+      "detail": "/chat"
+    },
+    {
+      "name": "stored request: only Thuê áo dài added (package, time, shoot type, headcount unchanged)",
+      "ok": true,
+      "detail": "{\"old\":{\"extras\":[\"Trang điểm\"],\"package\":null,\"packageId\":null,\"shootType\":\"Tốt nghiệp cá nhân\",\"preferredStart\":\"2026-10-26T09:00:00+07:00\"},\"new\":{\"extras\":[\"Trang điểm\",\"Thuê áo dài\"],\"package\":null,\"packageId\":null,\"shootType\":\"Tốt nghiệp cá nhân\",\"preferredStart\":\"2026-10-26T09:00:00+07:00\"}}"
+    },
+    {
+      "name": "agreement: the same proposal stays accepted, conversation Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"status\":\"Đã chốt lịch\",\"proposal\":\"accepted\"}"
+    },
+    {
+      "name": "admin: staff chosen with keys, Tạo booking reached and enabled",
+      "ok": true,
+      "detail": "{\"a1-makeup\":true,\"a1-shoot\":true,\"a1-edit\":true}"
+    },
+    {
+      "name": "admin: the booking code is shown",
+      "ok": true,
+      "detail": "Mã booking GS-1025"
+    },
+    {
+      "name": "booking: extras = accepted non-costume extras + latest costume extras",
+      "ok": true,
+      "detail": "{\"booking\":[\"Trang điểm\",\"Thuê áo dài\"],\"expected\":[\"Trang điểm\",\"Thuê áo dài\"],\"accepted\":[\"Trang điểm\"]}"
+    },
+    {
+      "name": "booking: accepted price, deposit, makeupRequired, headcount and milestones kept; status Chờ cọc 30%",
+      "ok": true,
+      "detail": "{\"price\":1800000,\"deposit\":540000,\"makeup\":true,\"status\":\"Chờ cọc 30%\"}"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Nu: 3 rendered documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "admin focus after Tạo booking (recorded only; #86 not merged)",
+      "value": "body"
+    }
+  ],
+  "rendered": [
+    {
+      "name": "customer-form-before-send",
+      "sha256": "018568777ee485b0c87a0d6a965324b1522614e9a400c7a33cce9592dcf87924"
+    },
+    {
+      "name": "customer-chat-after-send",
+      "sha256": "febe66477d98ad2d7bb98e5b3579e987b56e926a89e22fc6c22c063cf1b079e2"
+    },
+    {
+      "name": "admin-after-create",
+      "sha256": "49d886606f8efc3b7e4ed6a141c9ee2595f9585bc024fbd72ba6d990824f5463"
+    }
+  ]
+}
