@@ -1,0 +1,37 @@
+{
+  "path": "/chat?conversationId=conv-offer-accepted",
+  "h1": "Tin nhắn với studio",
+  "title": "Gói Tốt nghiệp Premium",
+  "statusChip": "Đang tư vấn",
+  "headerLine": "Studio GradStudio",
+  "bookingLink": null,
+  "notice": "",
+  "cards": [
+    {
+      "title": "Yêu cầu đặt lịch",
+      "pill": null,
+      "text": "YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Hai, 26/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10.",
+      "buttons": [],
+      "error": null
+    },
+    {
+      "title": "Đề xuất lịch chụp",
+      "pill": "Đã có đề xuất mới",
+      "text": "ĐỀ XUẤT LỊCH CHỤP Đã có đề xuất mới Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B. Ngày Thứ Hai, 26/10/2026 Trang điểm 13:00–14:00 Chụp ảnh 14:00–16:00 Gói Gói Tốt nghiệp Premium Tổng giá 1.800.000đ Ảnh chỉnh 30 ảnh Dịch vụ thêm Trang điểm",
+      "buttons": [],
+      "error": null
+    },
+    {
+      "title": "Yêu cầu đặt lịch",
+      "pill": null,
+      "text": "YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ba, 27/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.",
+      "buttons": [],
+      "error": null
+    }
+  ],
+  "bubbles": ["Bạn: Dạ em chốt lịch 14:00 ạ."],
+  "agreedNote": null,
+  "listRow": "Gói Tốt nghiệp PremiumChưa có đề xuất lịchĐang tư vấn",
+  "paneText": "← Gói Tốt nghiệp Premium Studio GradStudio ↻ Chi tiết Đang hỏi về: Gói Tốt nghiệp Premium Đang tư vấn Thứ Hai, 19/10/2026 YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Hai, 26/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10. 09:00 Studio ĐỀ XUẤT LỊCH CHỤP Đã có đề xuất mới Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B. Ngày Thứ Hai, 26/10/2026 Trang điểm 13:00–14:00 Chụp ảnh 14:00–16:00 Gói Gói Tốt nghiệp Premium Tổng giá 1.800.000đ Ảnh chỉnh 30 ảnh Dịch vụ thêm Trang điểm 09:01 Bạn: Dạ em chốt lịch 14:00 ạ. 09:02 Thứ Sáu, 23/10/2026 YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ba, 27/10/2026 Giờ bắt đầu 09:00 Dịch vụ thêm Trang điểm Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ. 14:00 Tin nhắn cho studio Gửi + Gửi yêu cầu đặt lịch",
+  "focus": null
+}
