@@ -149,3 +149,7 @@ Vy subsequently confirmed the policy through Hằng: use the business clock for 
 After Hằng approved separate red-test, record and brief commit groups, Codex ran `npm run check` successfully and committed the two reviewed test files as `264646233de83e0f1f9fc2961275d8cc8293b02a` (`Add regressions for gallery and staff payment expiry`). Both blobs match the correction table, and staged whitespace checks passed. The two HTTP tests remain intentionally red until the source fix. Codex did not rerun the DB tests; their 6-test/4-pass/2-fail execution remains Claude's reported result. No production source or published #84 head changed in this commit turn, and no push was performed.
 
 The source-fix scope is in `docs/brief/entries/pa4/2026-12-10T14-30-hang-expiry-clock-source-fix.md`, to be committed before its handoff. F5 and O1 of the customer UI, and Yến's legacy-extras/focus changes, remain separate.
+
+## Update (10 December 2026, 15:01)
+
+The source fix of brief `docs/brief/entries/pa4/2026-12-10T14-30-hang-expiry-clock-source-fix.md` (committed in `b0f6aff`) is in the working tree, not committed. On the committed tree `b0f6aff` the two committed regressions ran red again (6 tests, 4 pass, 2 fail); after the fix all 6 pass. Results, new controls, the boundary-test setup change and limits are in `checks/expiry-clock-source-fix-20261210.md`. The sections above stay as the record of the audit.
