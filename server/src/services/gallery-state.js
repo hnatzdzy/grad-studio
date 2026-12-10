@@ -5,10 +5,10 @@
 // "Paid" (PO 34, 35) is `bookingFacts().remainingPaid`: a remaining payment `Đã thanh toán`. A
 // verified success received after its deadline is stored `Thất bại` (PO 35), so it is never paid;
 // a payment paid before its deadline stays paid whatever the time now. "Live" is a remaining
-// payment `Chờ thanh toán` that has reached no expiry condition: its business deadline on the app's
-// clock, or, for a real gateway attempt, its stored gateway deadline on the database's actual time
-// (repositories/gallery.js `expired`). At and after the deadline it counts as failed without any
-// write.
+// payment `Chờ thanh toán` that has reached no expiry condition of Vy's `paymentExpired`: its
+// business deadline on the app's clock, or its gateway deadline (stored, or from a trusted stored
+// VNPay URL) on the actual time captured in `loadState` (repositories/gallery.js `expired`). At and
+// after the deadline it counts as failed without any write.
 import { AppError } from '../errors.js';
 import * as repository from '../repositories/gallery.js';
 import { vnIso } from '../time.js';
@@ -22,22 +22,29 @@ const FAILED = 'Thất bại';
 /**
  * Reads everything about one booking. With `lock`, the booking row is locked first (the order of
  * locks of this resource: booking, then jobs, then the choice and editing rows).
+ *
+ * The actual time for gateway deadlines is captured here, after the booking lock is held when
+ * `lock` is set (a request that waited for the lock decides with the time it got it), otherwise
+ * when the payments are checked. `realNow` lets a caller (a test) give that time explicitly.
+ * `liveUntil` is the latest deadline of a live attempt as the payment side names it.
  * @param {import('pg').Pool | import('pg').PoolClient} q
  * @param {string} code
  * @param {Date} now the app's clock
- * @param {{ lock?: boolean }} [options]
+ * @param {{ lock?: boolean, realNow?: Date }} [options]
  * @returns {Promise<object | null>} null when there is no such booking
  */
-export async function loadState(q, code, now, { lock = false } = {}) {
+export async function loadState(q, code, now, { lock = false, realNow } = {}) {
   const booking = lock
     ? await repository.lockBooking(q, code)
     : await repository.findBooking(q, code);
   if (!booking) return null;
+  const lockedAt = lock ? new Date() : null;
   const facts = await bookingFacts({ db: q }, code);
-  const payments = await repository.remainingPayments(q, code, now);
+  const actualNow = realNow ?? lockedAt ?? new Date();
+  const payments = await repository.remainingPayments(q, code, now, actualNow);
   const live = payments.filter((p) => p.status === PENDING && !p.expired);
   const liveUntil = live.length
-    ? new Date(Math.max(...live.map((p) => p.expires_at.getTime())))
+    ? new Date(Math.max(...live.map((p) => p.deadline.getTime())))
     : null;
   return {
     booking,
