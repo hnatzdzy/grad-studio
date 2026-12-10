@@ -486,6 +486,20 @@ const FOCUS = `(() => {
     inView, coveredBy,
   };
 })()`;
+// Added after the baseline (fix run): the focused element and the card that holds it, to check
+// where focus goes after an answer. index: the card's position among the proposal cards.
+const FOCUS_CARD = `(() => {
+  const e = document.activeElement;
+  if (!e || e === document.body || e === document.documentElement) return null;
+  const card = e.closest('.cu-card');
+  const proposals = [...document.querySelectorAll('[role=log] .cu-card')].filter((c) => (c.querySelector('.cu-card-title')?.textContent ?? '').trim() === 'Đề xuất lịch chụp');
+  return {
+    tag: e.tagName.toLowerCase(), role: e.getAttribute('role'), className: e.className || null,
+    text: (e.textContent ?? '').trim().replace(/\\s+/g, ' ').slice(0, 80),
+    cardPill: card ? (card.querySelector('.cu-pill')?.textContent ?? '').trim() : null,
+    index: card ? proposals.indexOf(card) : -1, count: proposals.length,
+  };
+})()`;
 const OVERFLOW = `(() => { const cw = document.documentElement.clientWidth; return { cw, over: document.documentElement.scrollWidth - cw }; })()`;
 // Cards whose content is wider than the card (text cut or pushed out).
 const CLIPPED = `[...document.querySelectorAll('.cu-card, .cu-pane-head, .cu-notice')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.className.split(' ')[0])`;
@@ -917,6 +931,13 @@ async function runChange({ cust, big, admin }) {
       st.paneText.includes(REASON),
       `pill: ${proposal[0]?.pill}`,
     );
+    // Added after the baseline (fix run): the reason is on the current proposal's own card.
+    check(
+      'ui',
+      `${where}: the reason is on the current (invalidated) proposal card itself`,
+      proposal.length === 1 && proposal[0].text.includes(REASON),
+      proposal[0]?.text.slice(0, 160),
+    );
     check(
       'ui',
       `${where}: the old card does not claim a new proposal exists (there is none yet)`,
@@ -1057,6 +1078,13 @@ async function runChange({ cust, big, admin }) {
     }),
   );
   observe('old card label once a new proposal exists', proposals[0]?.pill);
+  // Added after the baseline (fix run): the reason belongs to the current proposal only.
+  check(
+    'ui',
+    'after the replacement: neither card carries the old invalidation reason (the new current proposal is pending)',
+    proposals.length === 2 && proposals.every((c) => !c.text.includes(REASON)),
+    JSON.stringify(proposals.map((c) => c.pill)),
+  );
   await capture(cust, 'pending-1280', { h1: 'Tin nhắn với studio' });
   const api2 = await inspectApi(`/api/conversations/${CONV}`, token);
   const newId = api2.body?.conversation?.currentProposal?.proposalId;
@@ -1146,6 +1174,18 @@ async function runChange({ cust, big, admin }) {
     focusAfter !== null,
     JSON.stringify(focusAfter),
   );
+  // Added after the baseline (fix run): the focus is the accepted proposal's own heading.
+  const focusCard = await cust.eval(FOCUS_CARD);
+  check(
+    'ui',
+    'keyboard 360: after Đồng ý the focus is on the heading of the proposal just accepted (the new card, Bạn đã đồng ý), on screen and not covered',
+    focusCard?.tag === 'h3' &&
+      focusCard.cardPill === 'Bạn đã đồng ý' &&
+      focusCard.index === focusCard.count - 1 &&
+      focusAfter?.inView &&
+      !focusAfter.coveredBy,
+    JSON.stringify({ focusCard, focusAfter }),
+  );
   await capture(cust, 'accepted-new-360', { h1: 'Tin nhắn với studio' });
 
   // 8. The stale tab answers on its old view: the server's refusal and the reread.
@@ -1173,6 +1213,18 @@ async function runChange({ cust, big, admin }) {
       error: staleCard?.error,
       focus: staleFocus,
     });
+    // Added after the baseline (fix run): was an observation only.
+    const staleFocusCard = await stale.eval(FOCUS_CARD);
+    check(
+      'ui',
+      'stale tab 409: focus on the alert of the card that was answered, with its message, on screen and not covered',
+      staleFocusCard?.role === 'alert' &&
+        staleFocusCard.text === staleCard?.error &&
+        staleFocusCard.index === staleFocusCard.count - 1 &&
+        staleFocus?.inView &&
+        !staleFocus.coveredBy,
+      JSON.stringify({ staleFocusCard, staleFocus }),
+    );
     await stale.shot('shots/stale-tab-409-1280');
   } else {
     check(
@@ -1181,6 +1233,50 @@ async function runChange({ cust, big, admin }) {
       false,
       JSON.stringify(staleBefore.cards.map((c) => c.pill)),
     );
+  }
+
+  // 8b. Added after the baseline (fix run): the text-200 tab, still showing the pending
+  // proposal it loaded before Hoa's answer, answers with keys only at 360 px.
+  const bigBefore = await big.eval(CHAT_STATE);
+  if (bigBefore.cards.some((c) => c.buttons.some((b) => b.text === 'Đồng ý'))) {
+    const b0 = answers().length;
+    const walkBig = await tabTo(big, isText('Đồng ý'), { fromTop: true, limit: 80 });
+    save('keyboard/stale-text-200-360-tab-stops.json', walkBig.stops);
+    check(
+      'ui',
+      `keyboard text-200 360: Tab reaches Đồng ý on the stale view (${walkBig.stops.length} stops), every stop on screen and not covered`,
+      walkBig.reached && badStops(walkBig.stops).length === 0,
+      JSON.stringify(badStops(walkBig.stops).slice(0, 3)),
+    );
+    await big.key('Enter');
+    await big.waitFor(`document.querySelector('.cu-card-error')`);
+    await sleep(500);
+    const bigFocus = await big.eval(FOCUS_CARD);
+    const bigGeom = await big.eval(FOCUS);
+    save('ui/4b-stale-text-200-409-360.json', {
+      ...(await big.eval(CHAT_STATE)),
+      bigFocus,
+      bigGeom,
+    });
+    check(
+      'ui',
+      'keyboard text-200 360: one POST answered 409; focus on the alert of that card, on screen and not covered',
+      answers().length === b0 + 1 &&
+        answers().at(-1)?.status === 409 &&
+        bigFocus?.role === 'alert' &&
+        bigFocus.index === bigFocus.count - 1 &&
+        bigGeom?.inView &&
+        !bigGeom.coveredBy,
+      JSON.stringify({
+        posts: answers().length - b0,
+        status: answers().at(-1)?.status,
+        bigFocus,
+        bigGeom,
+      }),
+    );
+    await big.shot('keyboard/stale-text-200-360-409-focus');
+  } else {
+    check('ui', 'text-200 tab still showed Đồng ý before the answer', false);
   }
 
   // 9. Thảo creates the booking; Hoa reloads.

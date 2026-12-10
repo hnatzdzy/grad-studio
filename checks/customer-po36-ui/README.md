@@ -7,6 +7,7 @@ Hoa (`conv-offer-accepted`, an accepted proposal and no booking on the fresh see
 - `setup.mjs` erases the test database and loads the shared seed. It refuses to run while another session is connected.
 - `customer-po36-ui.browser.mjs` is the browser harness. Node built-ins only; headless Chrome over the DevTools protocol.
 - `results/<scenario>/` holds the output of the last run of that scenario. Every run replaces it.
+- `results/` is the baseline (red) run of the brief of 11:49. `results-after-fix/` is the run after the customer-chat fix of the brief of 13:41 ([report](../customer-po36-ui-fix-20261210.md)), written with `--out`; the harness then had 8 more checks (marked *Added after the baseline* in the code).
   - `results.json`: checks (each tagged `ui`, `api-inspect`, `setup` or `env`), observations, environment.
   - `network.json`: every `/api` request of the two customer profiles, in order, with status. Only the conversation writes keep their body and a summary of their answer. No header, no sign-in body, no token.
   - `api/*.json`: the request the form sent and its answer, the answer of **Đồng ý**, and the thread as read by the harness's own GETs (for the history comparison).
