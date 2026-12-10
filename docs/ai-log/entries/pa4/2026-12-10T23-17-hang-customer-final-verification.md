@@ -1,0 +1,40 @@
+### 2026-12-10 23:17 — Hằng — Verify the remaining customer focus and catalogue notice cases
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T23-09-hang-customer-final-verification-gaps.md`, committed in `6b573f0`.
+- **Git state before:**
+  - HEAD `6b573f0`, with baseline `7d945ff` as an ancestor; tracked files and index clean, no `MERGE_HEAD`.
+  - Only `client/dist/` untracked (99 files, the same hashes at the start and the end).
+- **Added (untracked, not staged):**
+  - `checks/customer-final-verification/`:
+    - `README.md`;
+    - `customer-final-verification.browser.mjs`, the harness. Its CDP driver, sign-in, keyboard, capture and Nu code are copied from the customer harness, which is unchanged;
+    - `catalogue-fixture.mjs`, test database only;
+    - `results/decline/`, `results/pending-leave/` and `results/catalogue-32/`.
+  - `checks/customer-final-verification-20261210.md`, the report.
+  - This entry.
+- **Not changed:**
+  - product source, server, contract, mock, seed and shared helpers;
+  - the earlier harnesses and evidence (`setup.mjs` was run, not edited);
+  - root `AI-LOG.md` and `brief.md`.
+- **Checks run by the assistant (Claude Code):** each scenario from a fresh seed, with Express on the test database, in headless Chrome.
+  - `decline`: **70/70**. Six times (360, 768, 1280 px; text 16 and 32 px), Thảo sent a proposal on A1 (Admin UI setup), then Phúc used Tab and Enter on Từ chối. Each time: one declined POST for that ID, 201, no answer button left, and focus on that card's heading. The focused heading was on screen and not covered, and Chrome's AX node was a heading described by *Bạn đã từ chối*.
+  - `pending-leave`: **38/38**. The real 201 answer was held at the response stage over CDP and released unchanged after Linh left by a header link, another thread in the list, or Đăng xuất. Nothing moved in the new view. Coming back read the truth with a GET, and no POST was sent again.
+  - `catalogue-32`: **67/69**. The real trigger was **Tải lại danh sách gói** on the same document.
+    - The notice at 32 px: every line inside the screen and on top.
+    - The send was refused (no POST, focus on Bỏ …). After the removal, focus went to the note and the draft stayed.
+    - The extra came back as the captured rows: it is offered unticked, the note goes, and the draft stays.
+  - Nu (local 26.12.9): 18 documents, 0 errors and 0 warnings.
+  - `npm run check`, `node --check` of the two modules and `git diff --check`: passed.
+- **Findings, reported and not fixed:**
+  - **F1, medium:** at 360 px and 32 px, Shift+Tab puts the focused extra checkbox under the sticky site header on `/yeu-cau`. The cause: the scroll padding of `customer.css:543-550` is scoped to the chat.
+  - **F2, low:** with the removed-extra notice at 360 px and 32 px, the extras fieldset content is 38 px wider than its box. The text is still readable and the page does not scroll sideways.
+  - **Observation:** after a thread switch, the list row of the left thread keeps its old state until that thread is opened again.
+- **Not my checks:** the earlier customer counts and CI. Codex has not reviewed this turn.
+- **Manual checks not done:** screen reader, Accessibility pane, contrast, zoom, other browsers and touch.
+- **Environment at the end:**
+  - Express, preview and Chrome are stopped, the ports are free, and the temp profiles and uploads are removed.
+  - The container `gradstudio-hang-pg17-test` is stopped again, after 0 other sessions were checked.
+- **Went wrong:** two harness errors, both found by a red check and fixed in the harness, then rerun from a fresh seed.
+  - The AX focus check took the document root. It now reads the AX node of the focused element.
+  - Two checks expected the gone-package notice to name the package, which it does not. They now check that the notice shows.
