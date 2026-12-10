@@ -1,0 +1,27 @@
+### 2026-12-10 16:55 — Hằng — Keep customer chat usable with enlarged browser text
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T16-15-hang-customer-chat-text-size-layout.md`, committed in `7691fb0`.
+- **Git state:**
+  - HEAD `7691fb0`, baseline `f0a56ed` verified as its ancestor, empty index, no `MERGE_HEAD`.
+  - `client/dist/` untracked: SHA-256 of its 99 files taken at the start and compared at the end, unchanged.
+  - Nothing was staged, committed or pushed.
+- **Changed (working tree):**
+  - `client/src/components/customer/customer.css` (+18 −19):
+    - `.cu-pane-head`, `.cu-composer`, `.cu-readonly-foot` no longer sticky; the 80rem `position: static` override removed;
+    - `:root:has(.cu-chat) { scroll-padding-top: calc(2 * var(--space-8)) }`, so Shift+Tab and PageDown keep content below the shared sticky site header;
+    - `.cu-pane-heading p` wraps instead of cutting with an ellipsis (the booking code link was cut at 360 px).
+  - `checks/customer-po36-ui/customer-po36-ui.browser.mjs` (+348 −2): new `text-size` scenario and `PageDown` key; `change` and `costume` checks unchanged. `checks/customer-po36-ui/README.md`: the new scenario and output folder.
+- **Added (untracked):** `checks/customer-po36-ui/results-after-layout/` (`change`, `costume`, `text-size`), `checks/customer-chat-text-size-layout-20261210.md`, this entry.
+- **Not changed:** `results/`, `results-after-fix/` and their reports, JSX and every other source file, `public.css`, `studio-chrome.css`, shared components and hooks, server, contracts, mock, seed, schema, root `AI-LOG.md`/`brief.md`, `client/dist/`.
+- **Checks run by the assistant (Claude Code).** Automated only: no person, no screen reader, no DevTools pane.
+  - Setup: DB `127.0.0.1:55437/gradstudio_test`, Express stopped and fresh seed (`setup.mjs`, 0 other sessions) before each scenario. Express with a random JWT secret, no gateway or SMTP, `APP_NOW=2026-10-23T14:00`. Temp build (`index.html` `c588f0a8…`) and uploads outside the repo. Chrome 158 headless; Nu 26.12.9, OpenJDK 21.0.8.
+  - Final runs, sequential: `costume` **31/31**, `change` **93/93** (was 91/93; same 93 check names and order, the two F5 checks now pass), `text-size` **152/152**. Nu: 11 + 3 + 12 documents, 0 errors, 0 warnings.
+  - `text-size`: invalidated, pending, accepted, booked × 16/32 px × 360/768/1280 px: box at the newest message, layout, AX, Tab and Shift+Tab with every stop on screen and not covered. At 32 px: a successful **Đồng ý** with keys at 360 px with focus on the accepted card's heading, PageDown at three widths, a message sent with keys, a reload, **Chi tiết** with keys.
+  - Customer actions went through the UI; the harness only sent GETs.
+  - `npm run check`: passed. `git diff --check`: clean. New evidence: LF, final newline; trailing whitespace only on line 12 of the 26 rendered `.html.txt` files, kept byte for byte, their SHA-256 matching the Nu manifests.
+- **Went wrong:**
+  - The first `text-size` run gave 141/151. Seven of the ten failures were mistakes of the new checks: two opens at 32 px/360 px (Chrome keeps the history entry on a navigation to the URL already open, so the app restored the old scroll position); three PageDown checks (read before the animated scroll ended); the send check (it required the middle of a 472 px message to be uncovered) and the reload check (it compared the scroll with a page end that includes the footer). Found by reading each failure's detail and by probes; fixed in the harness (new entry through `about:blank`, settled reads, box-based conditions).
+  - Three were real: Shift+Tab under the sticky site header at 768/1280 px with 32 px text, and the cut booking link at 360 px with 16 px text. The probes also showed PageDown pages longer than the screen below the header, now a check. Fixed by the scroll-padding and the wrapping line, then the three scenarios were run again from fresh seeds.
+- **Not run:** the 80rem layout with 32 px text (2560 px and wider), other text sizes and heights, focus after **Từ chối**, `Thuê áo dài`, screen reader, touch, other browsers; Admin/F9 and the full server/PA3/PA4 suites (CSS-only change).
+- **Open:** below 80rem the box no longer stays at the bottom while reading older messages (Hằng to accept the design change); `ThreadWorkspace.jsx` comments still mention the sticky box; the scroll-padding fits the header measured here only; O1, Admin focus and Yến's legacy extras outside this brief.
