@@ -84,7 +84,7 @@ function NotificationList({ state, unreadOnly, onFollow, onRetry }) {
   );
 }
 
-export default function AdminNotifications() {
+export default function AdminNotifications({ onReadError }) {
   const [open, setOpen] = useState(false);
   const menu = useRef(null);
   const panel = useRef(null);
@@ -125,16 +125,16 @@ export default function AdminNotifications() {
         await markNotificationRead(notice.id);
         state.reload();
       } catch (err) {
-        setError(err.message);
+        if (sameTab && onReadError) onReadError(err.message);
+        else setError(err.message);
       } finally {
         pending.current.delete(notice.id);
       }
     }
     if (!sameTab) return;
-    navigate(to);
-
     menu.current.open = false;
     menu.current.querySelector('summary').focus();
+    navigate(to);
   }
 
   return (

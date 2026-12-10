@@ -350,6 +350,10 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+.studio-notification-error-inline {
+  position: static;
+  margin-block-end: var(--space-4);
+}
 .studio-notice-copy > * {
   display: block;
 }
