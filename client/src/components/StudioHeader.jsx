@@ -12,6 +12,7 @@ const roleNames = {
 };
 export default function StudioHeader({
   onSignOut,
+  onNotificationReadError,
   adminLinks = [],
   superadminLinks = [],
   staffLinks = [],
@@ -97,7 +98,9 @@ export default function StudioHeader({
         <div className="studio-header-actions">
           {signedIn && (
             <>
-              {user.role === 'admin' && <AdminNotifications />}
+              {user.role === 'admin' && (
+                <AdminNotifications onReadError={onNotificationReadError} />
+              )}
               <details name="studio-header-menu" className="studio-popover studio-account">
                 <summary aria-label={'Tài khoản ' + user.name}>
                   <span className="studio-avatar" aria-hidden="true">
