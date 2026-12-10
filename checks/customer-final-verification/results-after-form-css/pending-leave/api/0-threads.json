@@ -1,0 +1,157 @@
+{
+  "conv-linh-pending": {
+    "conversationId": "conv-linh-pending",
+    "status": "Đang tư vấn",
+    "bookingCode": null,
+    "currentProposal": {
+      "proposalId": "prop-linh-pending",
+      "packageId": "pkg-tot-nghiep-premium",
+      "package": "Gói Tốt nghiệp Premium",
+      "price": 1800000,
+      "editedPhotos": 30,
+      "extras": ["Trang điểm"],
+      "items": [
+        {
+          "end": "2026-10-24T14:00:00+07:00",
+          "label": "Trang điểm",
+          "start": "2026-10-24T13:00:00+07:00",
+          "resources": ["staff:mai"]
+        },
+        {
+          "end": "2026-10-24T16:00:00+07:00",
+          "label": "Chụp ảnh",
+          "start": "2026-10-24T14:00:00+07:00",
+          "resources": ["staff:tuan", "room:phong-b"]
+        }
+      ],
+      "makeupRequired": true,
+      "status": "pending"
+    },
+    "messages": [
+      {
+        "messageId": "msg-linh-pending-1",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-18T09:00:00+07:00",
+        "kind": "bookingRequest",
+        "text": "Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 24/10.",
+        "request": {
+          "extras": ["Trang điểm"],
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium",
+          "shootType": "Tốt nghiệp cá nhân",
+          "preferredStart": "2026-10-24T09:00:00+07:00"
+        }
+      },
+      {
+        "messageId": "msg-linh-pending-2",
+        "senderId": "u-thao",
+        "sentAt": "2026-10-18T09:01:00+07:00",
+        "kind": "proposal",
+        "text": "Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B.",
+        "proposalId": "prop-linh-pending",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-24T14:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-24T13:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-24T16:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-24T14:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true
+      }
+    ]
+  },
+  "conv-linh-1024": {
+    "conversationId": "conv-linh-1024",
+    "status": "Đã chốt lịch",
+    "bookingCode": "GS-1024",
+    "currentProposal": {
+      "proposalId": "prop-linh-afternoon",
+      "packageId": "pkg-tot-nghiep-premium",
+      "package": "Gói Tốt nghiệp Premium",
+      "price": 1800000,
+      "editedPhotos": 30,
+      "extras": ["Trang điểm"],
+      "items": [
+        {
+          "end": "2026-10-24T14:00:00+07:00",
+          "label": "Trang điểm",
+          "start": "2026-10-24T13:00:00+07:00",
+          "resources": ["staff:mai"]
+        },
+        {
+          "end": "2026-10-24T16:00:00+07:00",
+          "label": "Chụp ảnh",
+          "start": "2026-10-24T14:00:00+07:00",
+          "resources": ["staff:tuan", "room:phong-b"]
+        }
+      ],
+      "makeupRequired": true,
+      "status": "accepted"
+    },
+    "messages": [
+      {
+        "messageId": "msg-linh-1024-1",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-19T09:00:00+07:00",
+        "kind": "bookingRequest",
+        "text": "Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 24/10.",
+        "request": {
+          "extras": ["Trang điểm"],
+          "package": "Gói Tốt nghiệp Premium",
+          "packageId": "pkg-tot-nghiep-premium",
+          "shootType": "Tốt nghiệp cá nhân",
+          "preferredStart": "2026-10-24T09:00:00+07:00"
+        }
+      },
+      {
+        "messageId": "msg-linh-1024-2",
+        "senderId": "u-thao",
+        "sentAt": "2026-10-19T09:01:00+07:00",
+        "kind": "proposal",
+        "text": "Mai bận 08:00–12:00. Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B.",
+        "proposalId": "prop-linh-afternoon",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-24T14:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-24T13:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-24T16:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-24T14:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true
+      },
+      {
+        "messageId": "msg-linh-1024-3",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-19T09:02:00+07:00",
+        "kind": "proposalAnswer",
+        "text": "Dạ em chốt lịch 14:00 ạ.",
+        "proposalId": "prop-linh-afternoon",
+        "decision": "accepted"
+      }
+    ]
+  }
+}

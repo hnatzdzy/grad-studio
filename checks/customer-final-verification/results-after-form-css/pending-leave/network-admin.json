@@ -1,0 +1,134 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 5919
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 6047
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 6047
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 6119
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 6119
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 6178
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 12446
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 12468
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 12469
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 12554
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 12554
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 12616
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 12865
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-linh-pending/proposals",
+    "status": 201,
+    "ms": 13048
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 19565
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 19606
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 19606
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 19699
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 19699
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 19777
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 20028
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-linh-pending/proposals",
+    "status": 201,
+    "ms": 20209
+  }
+]

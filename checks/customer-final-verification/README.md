@@ -65,3 +65,17 @@ Options: `--out <dir>`; `--port` (preview, default 5311); `--cdp-port` (default 
 - A1 proposals and the catalogue fixture are setup (`setup`), not customer UI.
 - A held answer is released with `Fetch.continueResponse` and no override.
 - No `history.pushState`, no call into a hook, no page reload in the middle of a form.
+
+## Update (2026-12-10, CSS fix of the request form)
+
+For the brief `docs/brief/entries/pa4/2026-12-10T23-38-hang-customer-request-large-text-css-fix.md` (commit `6de78fa`), see [the report](../customer-request-large-text-css-fix-20261210.md).
+
+- **New scenario `catalogue-16`:** the steps of `catalogue-32` with the form in the 16 px profile, as a control. With 32 px, every check name, file name and step of `catalogue-32` is unchanged.
+- **Added checks, each named `(added)`:**
+  - a Tab or Shift+Tab stop outside the site header must start below the header's bottom;
+  - so must the focused button after a refused send;
+  - the first line of the focused left-out note must be below the header and on top at its middle.
+- **`FOCUS` also records:**
+  - whether a stop is inside the header (`inHeader`);
+  - the viewport height (`vh`).
+- **Output:** `results-after-form-css/`, with `before-css/` for the build before the fix. `results/` is kept as it was.

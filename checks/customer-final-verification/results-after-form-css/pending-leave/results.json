@@ -1,0 +1,262 @@
+{
+  "environment": {
+    "scenario": "pending-leave",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/705065786546/scratchpad/build-after",
+    "buildIndexSha256": "167e69b32583706e1e86a1af127b8727c2207318b04407191398338e713e1347",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T16:54:35.821Z",
+  "passed": 38,
+  "total": 38,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-linh-pending → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-linh-pending",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-linh-pending\",\"now\":\"/chat?conversationId=conv-linh-pending\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-linh-pending: prop-linh-pending pending, no booking, 2 messages; conv-linh-1024: GS-1024 (fresh seed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in admin: /admin/hoi-thoai?conversationId=conv-linh-pending → /dang-nhap?next=… → UI form → back to /admin/hoi-thoai?conversationId=conv-linh-pending",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-linh-pending\",\"now\":\"/admin/hoi-thoai?conversationId=conv-linh-pending\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "leave-route: GET shows the pending proposal prop-linh-pending on conv-linh-pending",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "cdp",
+      "name": "leave-route: the answer of POST …/proposal-answers (accepted, Enter on Đồng ý) is held at the response stage, the server's status 201; the card's buttons wait",
+      "ok": true,
+      "detail": "{\"heldInfo\":[{\"path\":\"/api/conversations/conv-linh-pending/proposal-answers\",\"method\":\"POST\",\"stage\":\"Response\",\"status\":201}],\"whileHeld\":{\"index\":0,\"count\":1,\"pill\":\"Chờ bạn trả lời\",\"buttons\":[{\"text\":\"Đang gửi…\",\"disabled\":true},{\"text\":\"Từ chối\",\"disabled\":true}],\"error\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-route: header link Thông báo (mouse): the app navigates to /thong-bao, before the answer is released",
+      "ok": true,
+      "detail": "{\"path\":\"/thong-bao\",\"h1\":\"Thông báo\",\"threadTitle\":null,\"notice\":null,\"focus\":{\"tag\":\"h1\",\"id\":null,\"text\":\"Thông báo\"},\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":false,\"signedIn\":true,\"listRowA\":null,\"scrollY\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-route: after the held answer is released (1 released unchanged), nothing moves: same URL, focus, heading, notice and scroll; no card, alert or notice of conv-linh-pending",
+      "ok": true,
+      "detail": "{\"beforeRelease\":{\"path\":\"/thong-bao\",\"h1\":\"Thông báo\",\"threadTitle\":null,\"notice\":null,\"focus\":{\"tag\":\"h1\",\"id\":null,\"text\":\"Thông báo\"},\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":false,\"signedIn\":true,\"listRowA\":null,\"scrollY\":0},\"afterRelease\":{\"path\":\"/thong-bao\",\"h1\":\"Thông báo\",\"threadTitle\":null,\"notice\":null,\"focus\":{\"tag\":\"h1\",\"id\":null,\"text\":\"Thông báo\"},\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":false,\"signedIn\":true,\"listRowA\":null,\"scrollY\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-route: one POST …/proposal-answers {proposalId: prop-linh-pending, decision: accepted}, status 201 once released",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-route: back on conv-linh-pending (browser Back (history) to the chat entry): the thread is read again (GET), the card reads Bạn đã đồng ý, no answer button, no new POST, focus not on that card",
+      "ok": true,
+      "detail": "{\"backCard\":{\"index\":0,\"count\":1,\"pill\":\"Bạn đã đồng ý\",\"buttons\":[],\"error\":null},\"backFocus\":null,\"gets\":1}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout leave-route-back-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX leave-route-back-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (3)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "leave-route: GET conv-linh-pending: prop-linh-pending accepted, its proposalAnswer stored once",
+      "ok": true,
+      "detail": "\"accepted\""
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) leave-thread: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-linh-pending/proposals\",\"status\":201,\"checked\":\"Người và phòng đều trống ở giờ đã chọn. Lịch có thể gửi 13:00–14:00 Trang điểm Mai 14:00–16:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "leave-thread: GET shows the pending proposal prop-1 on conv-linh-pending",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "cdp",
+      "name": "leave-thread: the answer of POST …/proposal-answers (declined, Enter on Từ chối) is held at the response stage, the server's status 201; the card's buttons wait",
+      "ok": true,
+      "detail": "{\"heldInfo\":[{\"path\":\"/api/conversations/conv-linh-pending/proposal-answers\",\"method\":\"POST\",\"stage\":\"Response\",\"status\":201}],\"whileHeld\":{\"index\":1,\"count\":2,\"pill\":\"Chờ bạn trả lời\",\"buttons\":[{\"text\":\"Đồng ý\",\"disabled\":true},{\"text\":\"Đang gửi…\",\"disabled\":true}],\"error\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-thread: the row of conv-linh-1024 in the thread list (mouse), same mounted /chat page, before the answer is released",
+      "ok": true,
+      "detail": "{\"path\":\"/chat?conversationId=conv-linh-1024\",\"h1\":\"Tin nhắn với studio\",\"threadTitle\":\"Gói Tốt nghiệp Premium\",\"notice\":null,\"focus\":{\"tag\":\"h2\",\"id\":\"cu-thread-title\",\"text\":\"Gói Tốt nghiệp Premium\"},\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":true,\"signedIn\":true,\"listRowA\":\"Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang tư vấn\",\"scrollY\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-thread: after the held answer is released (1 released unchanged), nothing moves: same URL, focus, heading, notice and scroll; no card, alert or notice of conv-linh-pending",
+      "ok": true,
+      "detail": "{\"beforeRelease\":{\"path\":\"/chat?conversationId=conv-linh-1024\",\"h1\":\"Tin nhắn với studio\",\"threadTitle\":\"Gói Tốt nghiệp Premium\",\"notice\":null,\"focus\":{\"tag\":\"h2\",\"id\":\"cu-thread-title\",\"text\":\"Gói Tốt nghiệp Premium\"},\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":true,\"signedIn\":true,\"listRowA\":\"Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang tư vấn\",\"scrollY\":0},\"afterRelease\":{\"path\":\"/chat?conversationId=conv-linh-1024\",\"h1\":\"Tin nhắn với studio\",\"threadTitle\":\"Gói Tốt nghiệp Premium\",\"notice\":null,\"focus\":{\"tag\":\"h2\",\"id\":\"cu-thread-title\",\"text\":\"Gói Tốt nghiệp Premium\"},\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":true,\"signedIn\":true,\"listRowA\":\"Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-thread: one POST …/proposal-answers {proposalId: prop-1, decision: declined}, status 201 once released",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-thread: back on conv-linh-pending (the row of conv-linh-pending in the thread list (mouse)): the thread is read again (GET), the card reads Bạn đã từ chối, no answer button, no new POST, focus not on that card",
+      "ok": true,
+      "detail": "{\"backCard\":{\"index\":1,\"count\":2,\"pill\":\"Bạn đã từ chối\",\"buttons\":[],\"error\":null},\"backFocus\":{\"tag\":\"h2\",\"id\":\"cu-thread-title\",\"className\":\"\",\"text\":\"Gói Tốt nghiệp Premium\",\"proposalId\":null,\"describedBy\":[]},\"gets\":1}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout leave-thread-back-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX leave-thread-back-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (3)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "leave-thread: GET conv-linh-pending: prop-1 declined, its proposalAnswer stored once",
+      "ok": true,
+      "detail": "\"declined\""
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) leave-sign-out: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-linh-pending/proposals\",\"status\":201,\"checked\":\"Trùng lịch tài nguyên Mốc trang điểm Mai bận 08:00–12:00 ngày 24/10/2026. Gợi ý giờ trống Mai bận đến 12:00. Giờ trống cho cả ba: trang điểm 13:00–14:00 với Mai, chụp 14:00–16:00 với Tuấn ở Phòng B. 13:00–14:00 Trang điểm Mai 14:00–16:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "leave-sign-out: GET shows the pending proposal prop-2 on conv-linh-pending",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "cdp",
+      "name": "leave-sign-out: the answer of POST …/proposal-answers (accepted, Enter on Đồng ý) is held at the response stage, the server's status 201; the card's buttons wait",
+      "ok": true,
+      "detail": "{\"heldInfo\":[{\"path\":\"/api/conversations/conv-linh-pending/proposal-answers\",\"method\":\"POST\",\"stage\":\"Response\",\"status\":201}],\"whileHeld\":{\"index\":2,\"count\":3,\"pill\":\"Chờ bạn trả lời\",\"buttons\":[{\"text\":\"Đang gửi…\",\"disabled\":true},{\"text\":\"Từ chối\",\"disabled\":true}],\"error\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-sign-out: Đăng xuất in the site header (mouse): the app signs out and moves to /dang-nhap, before the answer is released",
+      "ok": true,
+      "detail": "{\"path\":\"/dang-nhap\",\"h1\":\"Đăng nhập\",\"threadTitle\":null,\"notice\":null,\"focus\":null,\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":false,\"signedIn\":false,\"listRowA\":null,\"scrollY\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-sign-out: after the held answer is released (1 released unchanged), nothing moves: same URL, focus, heading, notice and scroll; no card, alert or notice of conv-linh-pending",
+      "ok": true,
+      "detail": "{\"beforeRelease\":{\"path\":\"/dang-nhap\",\"h1\":\"Đăng nhập\",\"threadTitle\":null,\"notice\":null,\"focus\":null,\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":false,\"signedIn\":false,\"listRowA\":null,\"scrollY\":0},\"afterRelease\":{\"path\":\"/dang-nhap\",\"h1\":\"Đăng nhập\",\"threadTitle\":null,\"notice\":null,\"focus\":null,\"cardOfP\":false,\"cardError\":null,\"alerts\":[],\"chatPane\":false,\"signedIn\":false,\"listRowA\":null,\"scrollY\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-sign-out: one POST …/proposal-answers {proposalId: prop-2, decision: accepted}, status 201 once released",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201}"
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-linh-pending → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-linh-pending",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-linh-pending\",\"now\":\"/chat?conversationId=conv-linh-pending\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "leave-sign-out: back on conv-linh-pending (/chat?conversationId=conv-linh-pending typed, the route guard, the sign-in form (keys), back to the thread): the thread is read again (GET), the card reads Bạn đã đồng ý, no answer button, no new POST, focus not on that card",
+      "ok": true,
+      "detail": "{\"backCard\":{\"index\":2,\"count\":3,\"pill\":\"Bạn đã đồng ý\",\"buttons\":[],\"error\":null},\"backFocus\":null,\"gets\":1}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout leave-sign-out-back-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX leave-sign-out-back-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (3)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "leave-sign-out: GET conv-linh-pending: prop-2 accepted, its proposalAnswer stored once",
+      "ok": true,
+      "detail": "\"accepted\""
+    },
+    {
+      "kind": "ui",
+      "name": "pending-leave: 3 POST …/proposal-answers in all, none sent again",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 3 rendered customer documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "leave-thread: the list row of conv-linh-pending after the release (not re-read)",
+      "value": "Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang tư vấn"
+    }
+  ],
+  "rendered": [
+    {
+      "name": "leave-route-back-1280",
+      "sha256": "2013a6d6c01e0f3c3b1d0c5b1de63ee0764db2c2863ae43410ce66e52b6bef0f"
+    },
+    {
+      "name": "leave-thread-back-1280",
+      "sha256": "eb3b8f1eeabe588ef0b6a5896472ba085fe2c43949a149efe01fd3799320b00f"
+    },
+    {
+      "name": "leave-sign-out-back-1280",
+      "sha256": "044a85360d27486f2a4f51a4ccef7435066064740eee706257ff704a4c72b73a"
+    }
+  ]
+}

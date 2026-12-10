@@ -59,7 +59,7 @@ const { values: args } = parseArgs({
   },
 });
 const SCENARIO = args.scenario;
-const SCENARIOS = ['decline', 'pending-leave', 'catalogue-32'];
+const SCENARIOS = ['decline', 'pending-leave', 'catalogue-32', 'catalogue-16'];
 if (!SCENARIOS.includes(SCENARIO)) throw new Error(`--scenario ${SCENARIOS.join('|')}`);
 if (!args.build || !isAbsolute(args.build) || !existsSync(join(args.build, 'index.html')))
   throw new Error('--build must be the absolute folder of a vite build (index.html inside)');
@@ -522,6 +522,8 @@ const FOCUS = `(() => {
     name: (e.getAttribute('aria-label') || e.innerText || e.value || '').trim().replace(/\\s+/g, ' ').slice(0, 60),
     rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) },
     inView, coveredBy,
+    // Added for the CSS fix brief of 23:38: a stop inside the site header itself.
+    inHeader: Boolean(e.closest('.pub-header')), vh,
   };
 })()`;
 const OVERFLOW = `(() => { const cw = document.documentElement.clientWidth; return { cw, over: document.documentElement.scrollWidth - cw }; })()`;
@@ -551,6 +553,17 @@ async function tabTo(page, until, { limit = 60, shift = false, fromTop = false, 
   return { stops, reached: false };
 }
 const badStops = (stops) => stops.filter(Boolean).filter((f) => !f.inView || f.coveredBy);
+// Added for the CSS fix brief of 23:38: stops outside the site header that would fit below it
+// but whose top edge is above its bottom (part of the control or its focus ring hidden). The
+// centre test of badStops misses a control that is only partly under the header. (A first
+// version also required the bottom on the screen; Chrome scrolls a focused textarea only to its
+// caret, so that part measured the browser, not the header, and was dropped.)
+const underHeader = (stops, header) =>
+  stops
+    .filter(Boolean)
+    .filter((f) => !f.inHeader && f.rect.h <= f.vh - header)
+    .filter((f) => f.rect.y < header - 1);
+const HEADER_BOTTOM = `Math.round(document.querySelector('.pub-header')?.getBoundingClientRect().bottom ?? 0)`;
 const isId = (id) => `e.id === ${JSON.stringify(id)}`;
 const isText = (text) => `e.innerText?.trim() === ${JSON.stringify(text)}`;
 
@@ -1462,7 +1475,13 @@ async function runPendingLeave({ cust, admin }) {
 }
 
 // ---------- cases 3 and 4: the removed extra at 32 px, then put back (Bảo) ----------
-async function runCatalogue32({ cust, big }) {
+// Changed for the CSS fix brief of 23:38: the same steps can run with the form in the 16 px
+// profile (scenario catalogue-16, a control). With px = 32 every check name, file name and step
+// is the one of the first run (scenario catalogue-32).
+async function runCatalogue({ cust, big }, px) {
+  const C = `cat${px}`;
+  const TX = `text-${px}`;
+  const fp = px === 32 ? big : cust;
   const T = 'conv-first-reply';
   const chat = `/chat?conversationId=${T}`;
   const formT = `/yeu-cau?conversationId=${T}`;
@@ -1503,7 +1522,7 @@ async function runCatalogue32({ cust, big }) {
 
   // Bảo's stored request (16 px profile, keys, 1280 px).
   await cust.goto(formT, FORM_READY, 1280);
-  await fillRequestByKeyboard(cust, 'cat32-first-request', {
+  await fillRequestByKeyboard(cust, `${C}-first-request`, {
     pkg: 'pkg-thu-nghiem-mot',
     headcount: '12',
     day: '10282026',
@@ -1511,7 +1530,7 @@ async function runCatalogue32({ cust, big }) {
     extras: ['Trang điểm', 'Thuê áo cử nhân', 'Thuê áo dài'],
     text: 'Lớp em 12 người, cần trang điểm và thuê áo ạ.',
   });
-  const first = await submitTwice(cust, 'cat32-first-request', chat);
+  const first = await submitTwice(cust, `${C}-first-request`, chat);
   save('api/1-first-request-post.json', { request: first?.requestBody, status: first?.status });
   const saved = latestRequestOf(
     (await inspectApi(`/api/conversations/${T}`, token)).body?.conversation,
@@ -1528,30 +1547,32 @@ async function runCatalogue32({ cust, big }) {
     JSON.stringify(saved),
   );
 
-  // The 32 px profile opens the form from that request and keeps it open from here on.
-  await signIn(big, formT, BAO, FORM_READY, 1280);
-  const font = await big.eval(`getComputedStyle(document.documentElement).fontSize`);
-  check('env', 'text-32 profile: root font size 32px (Chrome setting)', font === '32px', font);
+  // The 32 px profile opens the form from that request and keeps it open from here on (with
+  // px = 16, the same 16 px page as the first request, by a typed URL).
+  if (px === 32) await signIn(fp, formT, BAO, FORM_READY, 1280);
+  else await fp.goto(formT, FORM_READY, 1280);
+  const font = await fp.eval(`getComputedStyle(document.documentElement).fontSize`);
+  check('env', `${TX} profile: root font size ${px}px (Chrome setting)`, font === `${px}px`, font);
   await sleep(500);
-  await big.eval(`(window.__sameDocument = 'cat32', true)`);
-  await checkPrefill(big, 'cat32: the form at 32 px opens from the stored request', saved, {
+  await fp.eval(`(window.__sameDocument = '${C}', true)`);
+  await checkPrefill(fp, `${C}: the form at ${px} px opens from the stored request`, saved, {
     perPerson: true,
   });
-  const toDate = await tabTo(big, isId('yc-date'), { fromTop: true, limit: 60 });
+  const toDate = await tabTo(fp, isId('yc-date'), { fromTop: true, limit: 60 });
   if (!toDate.reached) throw new Error('Tab did not reach Ngày');
-  await big.typeKeys('10292026');
+  await fp.typeKeys('10292026');
   const message = 'Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.';
-  await toggleAndSend(big, 'cat32-draft', ['Thuê áo cử nhân'], message);
+  await toggleAndSend(fp, `${C}-draft`, ['Thuê áo cử nhân'], message);
   const draftOf = (f) => ({
     date: f?.date,
     time: f?.time,
     text: f?.text,
     extras: [...(f?.extras ?? [])].sort(),
   });
-  const draft = draftOf(await big.eval(FORM_STATE));
+  const draft = draftOf(await fp.eval(FORM_STATE));
   check(
     'ui',
-    'cat32: the draft (29/10 06:30, Thuê áo dài + Trang điểm, the message), keys only at 32 px',
+    `${C}: the draft (29/10 06:30, Thuê áo dài + Trang điểm, the message), keys only at ${px} px`,
     deepEqual(draft, {
       date: '2026-10-29',
       time: '06:30',
@@ -1566,9 +1587,9 @@ async function runCatalogue32({ cust, big }) {
     const posts0 = postCount();
     const cat = network.filter((n) => n.method === 'GET' && n.path === '/api/catalogue').length;
     const conv = getsOf(T);
-    const toSend = await tabTo(big, isText('Gửi yêu cầu'), { fromTop: true, limit: 80 });
-    await big.key('Enter');
-    const shown = await big.waitFor(
+    const toSend = await tabTo(fp, isText('Gửi yêu cầu'), { fromTop: true, limit: 80 });
+    await fp.key('Enter');
+    const shown = await fp.waitFor(
       `[...document.querySelectorAll('button')].some((b) => b.innerText.trim() === 'Tải lại danh sách gói')`,
     );
     await sleep(400);
@@ -1588,17 +1609,17 @@ async function runCatalogue32({ cust, big }) {
         postCount() === posts0 + 1 &&
         refused?.status === 400 &&
         'request.packageId' in (refused.response?.error?.details?.fields ?? {}) &&
-        (await big.path()) === formT,
+        (await fp.path()) === formT,
       JSON.stringify({
         status: refused?.status,
         fields: refused?.response?.error?.details?.fields,
       }),
     );
-    const toReload = await tabTo(big, isText('Tải lại danh sách gói'), { limit: 40 });
-    await big.key('Enter');
-    await big.waitFor(FORM_READY);
+    const toReload = await tabTo(fp, isText('Tải lại danh sách gói'), { limit: 40 });
+    await fp.key('Enter');
+    await fp.waitFor(FORM_READY);
     await sleep(600);
-    const same = await big.eval(`window.__sameDocument === 'cat32'`);
+    const same = await fp.eval(`window.__sameDocument === '${C}'`);
     check(
       'ui',
       `${tag}: Tải lại danh sách gói (keys) sends one GET /api/catalogue on the same document (marker kept), no new read of the thread`,
@@ -1609,20 +1630,20 @@ async function runCatalogue32({ cust, big }) {
         getsOf(T) === conv,
       JSON.stringify({ same, conv: getsOf(T) - conv }),
     );
-    return big.eval(FORM_STATE);
+    return fp.eval(FORM_STATE);
   };
   const choose = async (value) => {
-    await tabTo(big, `e.name === 'packageId'`, { fromTop: true, limit: 60 });
+    await tabTo(fp, `e.name === 'packageId'`, { fromTop: true, limit: 60 });
     for (let i = 0; i < 10; i++) {
       if (
-        await big.eval(
+        await fp.eval(
           `document.activeElement.value === ${JSON.stringify(value)} && document.activeElement.checked`,
         )
       )
         break;
-      await big.key('ArrowDown');
+      await fp.key('ArrowDown');
     }
-    return big.eval(FORM_STATE);
+    return fp.eval(FORM_STATE);
   };
 
   // ---- case 3: Trang điểm removed while chosen ----
@@ -1636,14 +1657,14 @@ async function runCatalogue32({ cust, big }) {
       cat1.packages?.includes('pkg-thu-nghiem-hai') &&
       !cat1.extras?.some((e) => e.name === 'Trang điểm'),
   );
-  const r1 = await reloadRound('cat32-round-1');
-  const dropButton = await big.eval(
+  const r1 = await reloadRound(`${C}-round-1`);
+  const dropButton = await fp.eval(
     `(() => { const b = document.getElementById('yc-extras-drop'); return b ? { text: b.innerText.trim(), describedBy: b.getAttribute('aria-describedby') } : null; })()`,
   );
-  save('ui/cat32-round-1-after-reload.json', { form: r1, dropButton });
+  save(`ui/${C}-round-1-after-reload.json`, { form: r1, dropButton });
   check(
     'ui',
-    'cat32-round-1: the notice names Trang điểm and what leaving it out changes; the button reads Bỏ Trang điểm khỏi yêu cầu',
+    `${C}-round-1: the notice names Trang điểm and what leaving it out changes; the button reads Bỏ Trang điểm khỏi yêu cầu`,
     Boolean(r1.notices['yc-extras-missing']?.includes('Trang điểm')) &&
       r1.notices['yc-extras-missing'].includes('studio có thể phải đề xuất lại') &&
       dropButton?.text === 'Bỏ Trang điểm khỏi yêu cầu',
@@ -1651,7 +1672,7 @@ async function runCatalogue32({ cust, big }) {
   );
   check(
     'ui',
-    'cat32-round-1: the draft stays (29/10 06:30, message, Thuê áo dài), Thuê áo cử nhân not brought back, no package selected and the gone-package notice shown',
+    `${C}-round-1: the draft stays (29/10 06:30, message, Thuê áo dài), Thuê áo cử nhân not brought back, no package selected and the gone-package notice shown`,
     r1.date === '2026-10-29' &&
       r1.time === '06:30' &&
       r1.text === message &&
@@ -1663,7 +1684,7 @@ async function runCatalogue32({ cust, big }) {
   const picked = await choose('pkg-thu-nghiem-hai');
   check(
     'ui',
-    'cat32: Bảo chooses Gói thử nghiệm hai with the arrow keys; the head count 12 and the draft stay',
+    `${C}: Bảo chooses Gói thử nghiệm hai with the arrow keys; the head count 12 and the draft stay`,
     picked.packageId === 'pkg-thu-nghiem-hai' &&
       picked.headcount === '12' &&
       picked.date === '2026-10-29' &&
@@ -1672,22 +1693,22 @@ async function runCatalogue32({ cust, big }) {
   );
 
   for (const width of [1280, 768, 360]) {
-    await big.size(width);
+    await fp.size(width);
     await sleep(500);
-    const lines = await textLines(big, 'yc-extras-missing-text');
-    const callout = await big.eval(GEOM(`document.getElementById('yc-extras-missing')`));
-    const drop = await big.eval(GEOM(`document.getElementById('yc-extras-drop')`));
-    await big.shot(`shots/cat32-notice-drop-${width}`);
-    await big.eval(
+    const lines = await textLines(fp, 'yc-extras-missing-text');
+    const callout = await fp.eval(GEOM(`document.getElementById('yc-extras-missing')`));
+    const drop = await fp.eval(GEOM(`document.getElementById('yc-extras-drop')`));
+    await fp.shot(`shots/${C}-notice-drop-${width}`);
+    await fp.eval(
       `(() => { const c = document.getElementById('yc-extras-missing'); const h = document.querySelector('.pub-header'); window.scrollBy(0, c.getBoundingClientRect().top - (h ? h.getBoundingClientRect().bottom : 0) - 8); return true; })()`,
     );
-    await big.shot(`shots/cat32-notice-top-${width}`);
-    const ov = await big.eval(OVERFLOW);
-    const clipped = await big.eval(FORM_CLIPPED);
-    save(`ui/cat32-notice-${width}.json`, { lines, callout, drop, ov, clipped });
+    await fp.shot(`shots/${C}-notice-top-${width}`);
+    const ov = await fp.eval(OVERFLOW);
+    const clipped = await fp.eval(FORM_CLIPPED);
+    save(`ui/${C}-notice-${width}.json`, { lines, callout, drop, ov, clipped });
     check(
       'ui',
-      `cat32 text-32 ${width}: the notice names Trang điểm and its effect; each of its ${lines?.lines.length} line boxes inside the screen width and on top at its middle (elementFromPoint); no horizontal scroll, no cut callout or field`,
+      `${C} ${TX} ${width}: the notice names Trang điểm and its effect; each of its ${lines?.lines.length} line boxes inside the screen width and on top at its middle (elementFromPoint); no horizontal scroll, no cut callout or field`,
       lines?.text.includes('Trang điểm') &&
         lines.text.includes('studio có thể phải đề xuất lại') &&
         lines.outside === 0 &&
@@ -1705,62 +1726,70 @@ async function runCatalogue32({ cust, big }) {
     );
     check(
       'ui',
-      `cat32 text-32 ${width}: Bỏ Trang điểm khỏi yêu cầu brought to the middle: on screen, not covered, not cut`,
+      `${C} ${TX} ${width}: Bỏ Trang điểm khỏi yêu cầu brought to the middle: on screen, not covered, not cut`,
       drop?.inView && !drop.coveredBy && !drop.cut && !drop.outside,
       JSON.stringify(drop),
     );
-    const t1 = await tabTo(big, isId('yc-extras-drop'), {
+    const t1 = await tabTo(fp, isId('yc-extras-drop'), {
       fromTop: true,
       limit: 100,
-      shotOnBad: `keyboard/cat32-${width}-tab`,
+      shotOnBad: `keyboard/${C}-${width}-tab`,
     });
-    const t2 = await tabTo(big, isText('Gửi yêu cầu'), {
+    const t2 = await tabTo(fp, isText('Gửi yêu cầu'), {
       limit: 40,
-      shotOnBad: `keyboard/cat32-${width}-tab-on`,
+      shotOnBad: `keyboard/${C}-${width}-tab-on`,
     });
-    const t3 = await tabTo(big, isId('yc-extras-drop'), {
+    const t3 = await tabTo(fp, isId('yc-extras-drop'), {
       shift: true,
       limit: 40,
-      shotOnBad: `keyboard/cat32-${width}-shift-tab`,
+      shotOnBad: `keyboard/${C}-${width}-shift-tab`,
     });
-    const header = await big.eval(
+    const header = await fp.eval(
       `Math.round(document.querySelector('.pub-header')?.getBoundingClientRect().bottom ?? 0)`,
     );
     observe(
-      `cat32 text-32 ${width}: Shift+Tab stops whose top is above the site header's bottom (${header}px), centre test aside`,
+      `${C} ${TX} ${width}: Shift+Tab stops whose top is above the site header's bottom (${header}px), centre test aside`,
       t3.stops
         .filter((f) => f && f.rect.y < header)
         .map((f) => ({ name: f.name, y: f.rect.y, h: f.rect.h })),
     );
-    save(`keyboard/cat32-${width}-tab.json`, {
+    save(`keyboard/${C}-${width}-tab.json`, {
       toDrop: t1.stops,
       toSend: t2.stops,
       back: t3.stops,
     });
     check(
       'ui',
-      `cat32 text-32 ${width}: Tab from the top to Bỏ Trang điểm khỏi yêu cầu (${t1.stops.length} stops), then to Gửi yêu cầu (${t2.stops.length}), Shift+Tab back to it (${t3.stops.length}): every stop on screen and not covered by the header`,
+      `${C} ${TX} ${width}: Tab from the top to Bỏ Trang điểm khỏi yêu cầu (${t1.stops.length} stops), then to Gửi yêu cầu (${t2.stops.length}), Shift+Tab back to it (${t3.stops.length}): every stop on screen and not covered by the header`,
       t1.reached &&
         t2.reached &&
         t3.reached &&
         badStops([...t1.stops, ...t2.stops, ...t3.stops]).length === 0,
       JSON.stringify(badStops([...t1.stops, ...t2.stops, ...t3.stops]).slice(0, 3)),
     );
+    // Added for the CSS fix brief of 23:38.
+    const partly = underHeader([...t1.stops, ...t2.stops, ...t3.stops], header);
+    check(
+      'ui',
+      `${C} ${TX} ${width} (added): the same Tab and Shift+Tab stops outside the header start below the header's bottom (${header}px)`,
+      partly.length === 0,
+      JSON.stringify(partly.slice(0, 3)),
+    );
     // Sending while Trang điểm is chosen and gone: refused in the form.
-    const t4 = await tabTo(big, isText('Gửi yêu cầu'), { limit: 40 });
+    const t4 = await tabTo(fp, isText('Gửi yêu cầu'), { limit: 40 });
     const p0 = postCount();
-    await big.key('Enter');
+    await fp.key('Enter');
     await sleep(1200);
-    const blocked = await big.eval(`({
+    const blocked = await fp.eval(`({
       path: location.pathname + location.search,
       focus: document.activeElement?.id ?? null,
       error: document.getElementById('yc-extras-error')?.innerText.trim() ?? null,
     })`);
-    const focusGeom = await big.eval(FOCUS);
-    save(`ui/cat32-blocked-${width}.json`, { blocked, focusGeom });
+    const focusGeom = await fp.eval(FOCUS);
+    save(`ui/${C}-blocked-${width}.json`, { blocked, focusGeom });
     check(
       'ui',
-      `cat32 text-32 ${width}: Gửi yêu cầu (keys) while Trang điểm is chosen and gone: no POST, focus on Bỏ Trang điểm khỏi yêu cầu, on screen and not covered, the error names Trang điểm`,
+      `${C} ${TX} ${width}: Gửi yêu cầu (keys) while Trang điểm is chosen and gone: no POST, focus on Bỏ Trang điểm khỏi yêu cầu, on screen and not covered, the error names Trang điểm`,
       t4.reached &&
         postCount() === p0 &&
         blocked.path === formT &&
@@ -1770,19 +1799,26 @@ async function runCatalogue32({ cust, big }) {
         !focusGeom.coveredBy,
       JSON.stringify({ blocked, focusGeom }),
     );
-    await big.shot(`keyboard/cat32-blocked-${width}`);
-    await capture(big, `cat32-blocked-text-32-${width}`, { h1: FORM_H1 });
+    // Added for the CSS fix brief of 23:38.
+    check(
+      'ui',
+      `${C} ${TX} ${width} (added): after the refused send the focused Bỏ Trang điểm khỏi yêu cầu starts below the header's bottom (${header}px) and ends on the screen`,
+      underHeader([focusGeom], header).length === 0,
+      JSON.stringify({ rect: focusGeom?.rect, header }),
+    );
+    await fp.shot(`keyboard/${C}-blocked-${width}`);
+    await capture(fp, `${C}-blocked-${TX}-${width}`, { h1: FORM_H1 });
   }
 
-  // Bảo takes it out himself: Enter on the focused button (360 px, 32 px text).
-  await big.key('Enter');
+  // Bảo takes it out himself: Enter on the focused button (360 px).
+  await fp.key('Enter');
   await sleep(600);
-  const dropped = await big.eval(FORM_STATE);
-  const noteFocus = await big.eval(FOCUS);
-  save('ui/cat32-dropped.json', { dropped, noteFocus });
+  const dropped = await fp.eval(FORM_STATE);
+  const noteFocus = await fp.eval(FOCUS);
+  save(`ui/${C}-dropped.json`, { dropped, noteFocus });
   check(
     'ui',
-    'cat32 text-32 360: Enter on Bỏ Trang điểm khỏi yêu cầu: the notice goes, the left-out note names Trang điểm and has focus, on screen and not covered',
+    `${C} ${TX} 360: Enter on Bỏ Trang điểm khỏi yêu cầu: the notice goes, the left-out note names Trang điểm and has focus, on screen and not covered`,
     !dropped.notices['yc-extras-missing'] &&
       dropped.notices['yc-extras-saved']?.includes('Trang điểm') &&
       noteFocus?.id === 'yc-extras-saved' &&
@@ -1792,7 +1828,7 @@ async function runCatalogue32({ cust, big }) {
   );
   check(
     'ui',
-    'cat32: after the removal the draft stays: 29/10 06:30, Gói thử nghiệm hai, 12 people, Thuê áo dài, the message',
+    `${C}: after the removal the draft stays: 29/10 06:30, Gói thử nghiệm hai, 12 people, Thuê áo dài, the message`,
     dropped.date === '2026-10-29' &&
       dropped.time === '06:30' &&
       dropped.packageId === 'pkg-thu-nghiem-hai' &&
@@ -1801,24 +1837,43 @@ async function runCatalogue32({ cust, big }) {
       dropped.text === message,
     JSON.stringify(dropped),
   );
-  await big.shot('keyboard/cat32-dropped-360');
+  // Added for the CSS fix brief of 23:38: the first line of the focused note, where reading
+  // starts, below the header and on top at its middle (the centre test above passes even
+  // when that line is under the header).
+  const firstLine = await fp.eval(`(() => {
+    const p = document.getElementById('yc-extras-saved');
+    if (!p) return null;
+    const range = document.createRange();
+    range.selectNodeContents(p);
+    const r = [...range.getClientRects()].find((x) => x.width > 0 && x.height > 0);
+    const hit = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+    return { top: Math.round(r?.top ?? -1), height: Math.round(r?.height ?? 0), own: Boolean(hit && p.contains(hit)), hit: hit && !p.contains(hit) ? hit.tagName.toLowerCase() + '.' + String(hit.className).split(' ')[0] : null, header: ${HEADER_BOTTOM}, focused: document.activeElement === p };
+  })()`);
+  save(`ui/${C}-dropped-first-line.json`, firstLine);
+  check(
+    'ui',
+    `${C} ${TX} 360 (added): the first line of the focused left-out note starts below the header's bottom and is on top at its middle`,
+    firstLine?.focused && firstLine.own && firstLine.top >= firstLine.header - 1,
+    JSON.stringify(firstLine),
+  );
+  await fp.shot(`keyboard/${C}-dropped-360`);
   for (const width of [360, 768, 1280]) {
-    await big.size(width);
+    await fp.size(width);
     await sleep(500);
-    const lines = await textLines(big, 'yc-extras-saved');
-    const clippedNow = await big.eval(FORM_CLIPPED);
-    save(`ui/cat32-left-out-${width}.json`, { lines, clipped: clippedNow });
+    const lines = await textLines(fp, 'yc-extras-saved');
+    const clippedNow = await fp.eval(FORM_CLIPPED);
+    save(`ui/${C}-left-out-${width}.json`, { lines, clipped: clippedNow });
     observe(
-      `cat32 text-32 ${width} after the removal: wider-than-box form parts (same measure)`,
+      `${C} ${TX} ${width} after the removal: wider-than-box form parts (same measure)`,
       clippedNow,
     );
     check(
       'ui',
-      `cat32 text-32 ${width}: the left-out note's ${lines?.lines.length} line boxes inside the screen width and on top at their middle`,
+      `${C} ${TX} ${width}: the left-out note's ${lines?.lines.length} line boxes inside the screen width and on top at their middle`,
       lines?.text.includes('Trang điểm') && lines.outside === 0 && lines.notOwn === 0,
       JSON.stringify({ outside: lines?.outside, notOwn: lines?.lines.filter((l) => !l.own) }),
     );
-    await capture(big, `cat32-dropped-text-32-${width}`, { h1: FORM_H1 });
+    await capture(fp, `${C}-dropped-${TX}-${width}`, { h1: FORM_H1 });
   }
 
   // ---- case 4: the same extra put back, then a second reload on the same form ----
@@ -1836,16 +1891,16 @@ async function runCatalogue32({ cust, big }) {
       !cat2.packages?.includes('pkg-thu-nghiem-hai'),
     JSON.stringify({ before, again }),
   );
-  await big.size(1280);
+  await fp.size(1280);
   await sleep(400);
-  const r2 = await reloadRound('cat32-round-2');
-  const box = await big.eval(
+  const r2 = await reloadRound(`${C}-round-2`);
+  const box = await fp.eval(
     `(() => { const b = [...document.querySelectorAll('input[name=extras]')].find((e) => e.value === 'Trang điểm'); return b ? { id: b.id, checked: b.checked } : null; })()`,
   );
-  save('ui/cat32-round-2-after-reload.json', { form: r2, box });
+  save(`ui/${C}-round-2-after-reload.json`, { form: r2, box });
   check(
     'ui',
-    'cat32-round-2: Trang điểm is offered again, its box not ticked; no removed-extra notice and no left-out note',
+    `${C}-round-2: Trang điểm is offered again, its box not ticked; no removed-extra notice and no left-out note`,
     box &&
       !box.checked &&
       !r2.notices['yc-extras-missing'] &&
@@ -1855,7 +1910,7 @@ async function runCatalogue32({ cust, big }) {
   );
   check(
     'ui',
-    'cat32-round-2: the draft stays (29/10 06:30, Thuê áo dài, the message), no package selected and the gone-package notice shown',
+    `${C}-round-2: the draft stays (29/10 06:30, Thuê áo dài, the message), no package selected and the gone-package notice shown`,
     r2.date === '2026-10-29' &&
       r2.time === '06:30' &&
       r2.text === message &&
@@ -1867,7 +1922,7 @@ async function runCatalogue32({ cust, big }) {
   const none = await choose('none');
   check(
     'ui',
-    'cat32-round-2: after Chưa chọn gói the shoot type (Kỷ yếu lớp) and head count (12) are there, Trang điểm still not ticked',
+    `${C}-round-2: after Chưa chọn gói the shoot type (Kỷ yếu lớp) and head count (12) are there, Trang điểm still not ticked`,
     none.packageId === 'none' &&
       none.shootType === 'Kỷ yếu lớp' &&
       none.headcount === '12' &&
@@ -1875,29 +1930,38 @@ async function runCatalogue32({ cust, big }) {
     JSON.stringify(none),
   );
   for (const width of [1280, 768, 360]) {
-    await big.size(width);
+    await fp.size(width);
     await sleep(500);
-    const toBox = await tabTo(big, `e.type === 'checkbox' && e.value === 'Trang điểm'`, {
+    const toBox = await tabTo(fp, `e.type === 'checkbox' && e.value === 'Trang điểm'`, {
       fromTop: true,
       limit: 100,
     });
-    const boxFocus = await big.eval(FOCUS);
-    save(`keyboard/cat32-restored-${width}-tab.json`, toBox.stops);
-    const clippedNow = await big.eval(FORM_CLIPPED);
-    save(`ui/cat32-restored-${width}-layout.json`, { clipped: clippedNow });
+    const boxFocus = await fp.eval(FOCUS);
+    save(`keyboard/${C}-restored-${width}-tab.json`, toBox.stops);
+    // Added for the CSS fix brief of 23:38.
+    const headerNow = await fp.eval(HEADER_BOTTOM);
+    const partlyNow = underHeader(toBox.stops, headerNow);
+    check(
+      'ui',
+      `${C} ${TX} ${width} (added): those Tab stops outside the header start below the header's bottom (${headerNow}px)`,
+      partlyNow.length === 0,
+      JSON.stringify(partlyNow.slice(0, 3)),
+    );
+    const clippedNow = await fp.eval(FORM_CLIPPED);
+    save(`ui/${C}-restored-${width}-layout.json`, { clipped: clippedNow });
     observe(
-      `cat32 text-32 ${width} after the restore: wider-than-box form parts (same measure)`,
+      `${C} ${TX} ${width} after the restore: wider-than-box form parts (same measure)`,
       clippedNow,
     );
     check(
       'ui',
-      `cat32 text-32 ${width}: Tab from the top reaches the Trang điểm box (unticked), every stop on screen and not covered`,
+      `${C} ${TX} ${width}: Tab from the top reaches the Trang điểm box (unticked), every stop on screen and not covered`,
       toBox.reached &&
         badStops(toBox.stops).length === 0 &&
-        !(await big.eval(`document.activeElement.checked`)),
+        !(await fp.eval(`document.activeElement.checked`)),
       JSON.stringify({ bad: badStops(toBox.stops).slice(0, 3), boxFocus }),
     );
-    await capture(big, `cat32-restored-text-32-${width}`, { h1: FORM_H1 });
+    await capture(fp, `${C}-restored-${TX}-${width}`, { h1: FORM_H1 });
   }
   const conv = (await inspectApi(`/api/conversations/${T}`, token)).body?.conversation;
   save('api/3-thread-after.json', shape(conv));
@@ -1909,7 +1973,7 @@ async function runCatalogue32({ cust, big }) {
   );
   check(
     'ui',
-    'catalogue-32: 3 POSTs in all (1 sent, 2 refused by the server), none while the extra was missing',
+    `catalogue-${px}: 3 POSTs in all (1 sent, 2 refused by the server), none while the extra was missing`,
     postCount() === 3,
     postCount(),
   );
@@ -2021,7 +2085,8 @@ async function main() {
     };
     if (SCENARIO === 'decline') await runDecline(pages);
     else if (SCENARIO === 'pending-leave') await runPendingLeave(pages);
-    else await runCatalogue32(pages);
+    else if (SCENARIO === 'catalogue-32') await runCatalogue(pages, 32);
+    else await runCatalogue(pages, 16);
   } catch (err) {
     check('env', 'run completed', false, err.stack ?? err.message);
   } finally {

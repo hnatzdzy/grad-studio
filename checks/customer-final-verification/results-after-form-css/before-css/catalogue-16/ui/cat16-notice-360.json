@@ -1,0 +1,128 @@
+{
+  "lines": {
+    "text": "Studio vừa gỡ khỏi danh mục: Trang điểm. Dịch vụ này đang có trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó; nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn cần, bạn ghi trong lời nhắn.",
+    "fontSize": "16px",
+    "vw": 345,
+    "lines": [
+      {
+        "left": 49,
+        "right": 278,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 137,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 137,
+        "right": 279,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 246,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 290,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 283,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 251,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 271,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 277,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 49,
+        "right": 160,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      }
+    ],
+    "outside": 0,
+    "notOwn": 0
+  },
+  "callout": {
+    "rect": {
+      "x": 33,
+      "y": 329,
+      "w": 279,
+      "h": 322
+    },
+    "inView": true,
+    "coveredBy": null,
+    "vw": 345,
+    "vh": 900,
+    "headerBottom": 65,
+    "fontSize": "16px",
+    "cut": false,
+    "outside": false
+  },
+  "drop": {
+    "rect": {
+      "x": 49,
+      "y": 457,
+      "w": 247,
+      "h": 66
+    },
+    "inView": true,
+    "coveredBy": null,
+    "vw": 345,
+    "vh": 900,
+    "headerBottom": 65,
+    "fontSize": "16px",
+    "cut": false,
+    "outside": false
+  },
+  "ov": {
+    "cw": 345,
+    "over": 0
+  },
+  "clipped": []
+}

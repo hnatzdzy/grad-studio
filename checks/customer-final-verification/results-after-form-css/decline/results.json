@@ -1,0 +1,461 @@
+{
+  "environment": {
+    "scenario": "decline",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/705065786546/scratchpad/build-after",
+    "buildIndexSha256": "167e69b32583706e1e86a1af127b8727c2207318b04407191398338e713e1347",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T16:53:48.492Z",
+  "passed": 70,
+  "total": 70,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-reschedule-offer → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-reschedule-offer",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-reschedule-offer\",\"now\":\"/chat?conversationId=conv-reschedule-offer\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-reschedule-offer: prop-reschedule-offer declined, no booking, 3 messages (fresh seed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in customer-text-32: /chat?conversationId=conv-reschedule-offer → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-reschedule-offer",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-reschedule-offer\",\"now\":\"/chat?conversationId=conv-reschedule-offer\"}"
+    },
+    {
+      "kind": "env",
+      "name": "text-32 profile: root font size 32px (Chrome setting)",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in admin: /admin/hoi-thoai?conversationId=conv-reschedule-offer → /dang-nhap?next=… → UI form → back to /admin/hoi-thoai?conversationId=conv-reschedule-offer",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-reschedule-offer\",\"now\":\"/admin/hoi-thoai?conversationId=conv-reschedule-offer\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) decline-text-16-360: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-reschedule-offer/proposals\",\"status\":201,\"checked\":\"Người và phòng đều trống ở giờ đã chọn. Lịch có thể gửi 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-16-360: GET shows a new pending proposal (prop-1), one per decline",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-360: Tab from the top reaches Từ chối of prop-1 (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-360: Enter sends one POST …/proposal-answers {proposalId: prop-1, decision: declined}, 201, the answer has prop-1 declined",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201,\"conversation\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-360: the card reads Bạn đã từ chối, no Đồng ý or Từ chối left in the thread",
+      "ok": true,
+      "detail": "{\"after\":{\"index\":1,\"count\":2,\"pill\":\"Bạn đã từ chối\",\"buttons\":[],\"error\":null},\"left\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-360: focus on the heading of prop-1 (the card just declined, the last proposal card), described by Bạn đã từ chối, on screen and not covered",
+      "ok": true,
+      "detail": "{\"info\":{\"tag\":\"h3\",\"id\":\"msg-1-title\",\"className\":\"cu-card-title\",\"text\":\"Đề xuất lịch chụp\",\"proposalId\":\"prop-1\",\"describedBy\":[\"Bạn đã từ chối\"]},\"geom\":{\"tag\":\"h3\",\"id\":\"msg-1-title\",\"type\":null,\"role\":null,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"rect\":{\"x\":50,\"y\":544,\"w\":196,\"h\":19},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-360: Chrome's AX tree: the focused node is a heading with a name, its description has Bạn đã từ chối",
+      "ok": true,
+      "detail": "{\"role\":\"heading\",\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"description\":\"Bạn đã từ chối\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout declined-text-16-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX declined-text-16-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-16-360: GET: prop-1 declined, the last message is its proposalAnswer (declined), no booking",
+      "ok": true,
+      "detail": "{\"status\":\"Đang tư vấn\",\"last\":\"proposalAnswer\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) decline-text-16-768: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-reschedule-offer/proposals\",\"status\":201,\"checked\":\"Người và phòng đều trống ở giờ đã chọn. Lịch có thể gửi 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-16-768: GET shows a new pending proposal (prop-2), one per decline",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-768: Tab from the top reaches Từ chối of prop-2 (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-768: Enter sends one POST …/proposal-answers {proposalId: prop-2, decision: declined}, 201, the answer has prop-2 declined",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201,\"conversation\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-768: the card reads Bạn đã từ chối, no Đồng ý or Từ chối left in the thread",
+      "ok": true,
+      "detail": "{\"after\":{\"index\":2,\"count\":3,\"pill\":\"Bạn đã từ chối\",\"buttons\":[],\"error\":null},\"left\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-768: focus on the heading of prop-2 (the card just declined, the last proposal card), described by Bạn đã từ chối, on screen and not covered",
+      "ok": true,
+      "detail": "{\"info\":{\"tag\":\"h3\",\"id\":\"msg-3-title\",\"className\":\"cu-card-title\",\"text\":\"Đề xuất lịch chụp\",\"proposalId\":\"prop-2\",\"describedBy\":[\"Bạn đã từ chối\"]},\"geom\":{\"tag\":\"h3\",\"id\":\"msg-3-title\",\"type\":null,\"role\":null,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"rect\":{\"x\":74,\"y\":545,\"w\":196,\"h\":19},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-768: Chrome's AX tree: the focused node is a heading with a name, its description has Bạn đã từ chối",
+      "ok": true,
+      "detail": "{\"role\":\"heading\",\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"description\":\"Bạn đã từ chối\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout declined-text-16-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX declined-text-16-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-16-768: GET: prop-2 declined, the last message is its proposalAnswer (declined), no booking",
+      "ok": true,
+      "detail": "{\"status\":\"Đang tư vấn\",\"last\":\"proposalAnswer\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) decline-text-16-1280: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-reschedule-offer/proposals\",\"status\":201,\"checked\":\"Người và phòng đều trống ở giờ đã chọn. Lịch có thể gửi 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-16-1280: GET shows a new pending proposal (prop-3), one per decline",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-1280: Tab from the top reaches Từ chối of prop-3 (16 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-1280: Enter sends one POST …/proposal-answers {proposalId: prop-3, decision: declined}, 201, the answer has prop-3 declined",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201,\"conversation\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-1280: the card reads Bạn đã từ chối, no Đồng ý or Từ chối left in the thread",
+      "ok": true,
+      "detail": "{\"after\":{\"index\":3,\"count\":4,\"pill\":\"Bạn đã từ chối\",\"buttons\":[],\"error\":null},\"left\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-1280: focus on the heading of prop-3 (the card just declined, the last proposal card), described by Bạn đã từ chối, on screen and not covered",
+      "ok": true,
+      "detail": "{\"info\":{\"tag\":\"h3\",\"id\":\"msg-5-title\",\"className\":\"cu-card-title\",\"text\":\"Đề xuất lịch chụp\",\"proposalId\":\"prop-3\",\"describedBy\":[\"Bạn đã từ chối\"]},\"geom\":{\"tag\":\"h3\",\"id\":\"msg-5-title\",\"type\":null,\"role\":null,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"rect\":{\"x\":418,\"y\":530,\"w\":196,\"h\":19},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-16-1280: Chrome's AX tree: the focused node is a heading with a name, its description has Bạn đã từ chối",
+      "ok": true,
+      "detail": "{\"role\":\"heading\",\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"description\":\"Bạn đã từ chối\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout declined-text-16-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX declined-text-16-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-16-1280: GET: prop-3 declined, the last message is its proposalAnswer (declined), no booking",
+      "ok": true,
+      "detail": "{\"status\":\"Đang tư vấn\",\"last\":\"proposalAnswer\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) decline-text-32-360: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-reschedule-offer/proposals\",\"status\":201,\"checked\":\"Người và phòng đều trống ở giờ đã chọn. Lịch có thể gửi 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-32-360: GET shows a new pending proposal (prop-4), one per decline",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-360: Tab from the top reaches Từ chối of prop-4 (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-360: Enter sends one POST …/proposal-answers {proposalId: prop-4, decision: declined}, 201, the answer has prop-4 declined",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201,\"conversation\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-360: the card reads Bạn đã từ chối, no Đồng ý or Từ chối left in the thread",
+      "ok": true,
+      "detail": "{\"after\":{\"index\":4,\"count\":5,\"pill\":\"Bạn đã từ chối\",\"buttons\":[],\"error\":null},\"left\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-360: focus on the heading of prop-4 (the card just declined, the last proposal card), described by Bạn đã từ chối, on screen and not covered",
+      "ok": true,
+      "detail": "{\"info\":{\"tag\":\"h3\",\"id\":\"msg-7-title\",\"className\":\"cu-card-title\",\"text\":\"Đề xuất lịch chụp\",\"proposalId\":\"prop-4\",\"describedBy\":[\"Bạn đã từ chối\"]},\"geom\":{\"tag\":\"h3\",\"id\":\"msg-7-title\",\"type\":null,\"role\":null,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"rect\":{\"x\":98,\"y\":581,\"w\":149,\"h\":154},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-360: Chrome's AX tree: the focused node is a heading with a name, its description has Bạn đã từ chối",
+      "ok": true,
+      "detail": "{\"role\":\"heading\",\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"description\":\"Bạn đã từ chối\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout declined-text-32-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX declined-text-32-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-32-360: GET: prop-4 declined, the last message is its proposalAnswer (declined), no booking",
+      "ok": true,
+      "detail": "{\"status\":\"Đang tư vấn\",\"last\":\"proposalAnswer\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) decline-text-32-768: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-reschedule-offer/proposals\",\"status\":201,\"checked\":\"Người và phòng đều trống ở giờ đã chọn. Lịch có thể gửi 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-32-768: GET shows a new pending proposal (prop-5), one per decline",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-768: Tab from the top reaches Từ chối of prop-5 (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-768: Enter sends one POST …/proposal-answers {proposalId: prop-5, decision: declined}, 201, the answer has prop-5 declined",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201,\"conversation\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-768: the card reads Bạn đã từ chối, no Đồng ý or Từ chối left in the thread",
+      "ok": true,
+      "detail": "{\"after\":{\"index\":5,\"count\":6,\"pill\":\"Bạn đã từ chối\",\"buttons\":[],\"error\":null},\"left\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-768: focus on the heading of prop-5 (the card just declined, the last proposal card), described by Bạn đã từ chối, on screen and not covered",
+      "ok": true,
+      "detail": "{\"info\":{\"tag\":\"h3\",\"id\":\"msg-9-title\",\"className\":\"cu-card-title\",\"text\":\"Đề xuất lịch chụp\",\"proposalId\":\"prop-5\",\"describedBy\":[\"Bạn đã từ chối\"]},\"geom\":{\"tag\":\"h3\",\"id\":\"msg-9-title\",\"type\":null,\"role\":null,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"rect\":{\"x\":98,\"y\":638,\"w\":391,\"h\":38},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-768: Chrome's AX tree: the focused node is a heading with a name, its description has Bạn đã từ chối",
+      "ok": true,
+      "detail": "{\"role\":\"heading\",\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"description\":\"Bạn đã từ chối\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout declined-text-32-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX declined-text-32-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-32-768: GET: prop-5 declined, the last message is its proposalAnswer (declined), no booking",
+      "ok": true,
+      "detail": "{\"status\":\"Đang tư vấn\",\"last\":\"proposalAnswer\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "A1 (Admin UI, Thảo) decline-text-32-1280: Kiểm tra lịch, Gửi đề xuất vào chat: POST …/proposals 201",
+      "ok": true,
+      "detail": "{\"path\":\"/api/admin/conversations/conv-reschedule-offer/proposals\",\"status\":201,\"checked\":\"Người và phòng đều trống ở giờ đã chọn. Lịch có thể gửi 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B Gửi đề xuất vào chat\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-32-1280: GET shows a new pending proposal (prop-6), one per decline",
+      "ok": true,
+      "detail": "\"pending\""
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-1280: Tab from the top reaches Từ chối of prop-6 (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-1280: Enter sends one POST …/proposal-answers {proposalId: prop-6, decision: declined}, 201, the answer has prop-6 declined",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201,\"conversation\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-1280: the card reads Bạn đã từ chối, no Đồng ý or Từ chối left in the thread",
+      "ok": true,
+      "detail": "{\"after\":{\"index\":6,\"count\":7,\"pill\":\"Bạn đã từ chối\",\"buttons\":[],\"error\":null},\"left\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-1280: focus on the heading of prop-6 (the card just declined, the last proposal card), described by Bạn đã từ chối, on screen and not covered",
+      "ok": true,
+      "detail": "{\"info\":{\"tag\":\"h3\",\"id\":\"msg-11-title\",\"className\":\"cu-card-title\",\"text\":\"Đề xuất lịch chụp\",\"proposalId\":\"prop-6\",\"describedBy\":[\"Bạn đã từ chối\"]},\"geom\":{\"tag\":\"h3\",\"id\":\"msg-11-title\",\"type\":null,\"role\":null,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"rect\":{\"x\":98,\"y\":639,\"w\":391,\"h\":38},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline text-32-1280: Chrome's AX tree: the focused node is a heading with a name, its description has Bạn đã từ chối",
+      "ok": true,
+      "detail": "{\"role\":\"heading\",\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"description\":\"Bạn đã từ chối\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout declined-text-32-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX declined-text-32-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "decline text-32-1280: GET: prop-6 declined, the last message is its proposalAnswer (declined), no booking",
+      "ok": true,
+      "detail": "{\"status\":\"Đang tư vấn\",\"last\":\"proposalAnswer\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "decline: 6 POST …/proposal-answers in all, each declined, each from Enter on Từ chối",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 6 rendered customer documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [],
+  "rendered": [
+    {
+      "name": "declined-text-16-360",
+      "sha256": "0bc38c9f105ea184e754b1528de8c56d9ea9dc016bbc582700892e6233bbe44e"
+    },
+    {
+      "name": "declined-text-16-768",
+      "sha256": "086fa64a4be46a3fe2eee91196c45dd393caf1771ebb29550d36f431e20cef4d"
+    },
+    {
+      "name": "declined-text-16-1280",
+      "sha256": "a01c029a1ae007a1393eeb89ab50afbb02fd66e3106e1b9fe953dc0b78a0b266"
+    },
+    {
+      "name": "declined-text-32-360",
+      "sha256": "f22a33696441d9103a91c08ebc6286f7aae7eb103ef4f93671bcb4fa68831346"
+    },
+    {
+      "name": "declined-text-32-768",
+      "sha256": "a8d390341a4418910da31eae49103fea925ec00e513139e2f34b4edb00d4c290"
+    },
+    {
+      "name": "declined-text-32-1280",
+      "sha256": "64d4129d1b6016d512a928d3628c7bcee690d10454c74707f367f582db355229"
+    }
+  ]
+}

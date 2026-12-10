@@ -1,0 +1,199 @@
+[
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 1822
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 2493
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-first-reply",
+    "status": 200,
+    "ms": 2650
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 2651
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 2651
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 2988
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 2989
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-first-reply",
+    "status": 200,
+    "ms": 3018
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/conversations/messages",
+    "status": 201,
+    "requestBody": {
+      "kind": "bookingRequest",
+      "text": "Lớp em 12 người, cần trang điểm và thuê áo ạ.",
+      "request": {
+        "packageId": "pkg-thu-nghiem-mot",
+        "preferredStart": "2026-10-28T06:30:00+07:00",
+        "extras": ["Trang điểm", "Thuê áo cử nhân", "Thuê áo dài"],
+        "headcount": 12
+      },
+      "conversationId": "conv-first-reply"
+    },
+    "response": {
+      "conversationId": "conv-first-reply",
+      "status": "Chưa trả lời",
+      "bookingCode": null,
+      "currentProposal": null,
+      "messageCount": 2,
+      "lastMessage": {
+        "messageId": "msg-1",
+        "senderId": "u-bao",
+        "sentAt": "2026-10-23T14:00:00+07:00",
+        "kind": "bookingRequest",
+        "text": "Lớp em 12 người, cần trang điểm và thuê áo ạ.",
+        "request": {
+          "extras": ["Trang điểm", "Thuê áo cử nhân", "Thuê áo dài"],
+          "package": "Gói thử nghiệm một",
+          "headcount": 12,
+          "packageId": "pkg-thu-nghiem-mot",
+          "shootType": "Kỷ yếu lớp",
+          "preferredStart": "2026-10-28T06:30:00+07:00"
+        }
+      }
+    },
+    "ms": 6012
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 6054
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 6648
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 6648
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-first-reply",
+    "status": 200,
+    "ms": 6665
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/conversations/messages",
+    "status": 400,
+    "requestBody": {
+      "kind": "bookingRequest",
+      "text": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+      "request": {
+        "packageId": "pkg-thu-nghiem-mot",
+        "preferredStart": "2026-10-29T06:30:00+07:00",
+        "extras": ["Trang điểm", "Thuê áo dài"],
+        "headcount": 12
+      },
+      "conversationId": "conv-first-reply"
+    },
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Dữ liệu chưa hợp lệ.",
+        "details": {
+          "fields": {
+            "request.packageId": "Chọn gói chụp có trong danh mục.",
+            "request.extras": "Dịch vụ thêm không hợp lệ."
+          }
+        }
+      }
+    },
+    "ms": 12268
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 12907
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/conversations/messages",
+    "status": 400,
+    "requestBody": {
+      "kind": "bookingRequest",
+      "text": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+      "request": {
+        "packageId": "pkg-thu-nghiem-hai",
+        "preferredStart": "2026-10-29T06:30:00+07:00",
+        "extras": ["Thuê áo dài"],
+        "headcount": 12
+      },
+      "conversationId": "conv-first-reply"
+    },
+    "response": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Dữ liệu chưa hợp lệ.",
+        "details": {
+          "fields": {
+            "request.packageId": "Chọn gói chụp có trong danh mục."
+          }
+        }
+      }
+    },
+    "ms": 32073
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 32694
+  }
+]

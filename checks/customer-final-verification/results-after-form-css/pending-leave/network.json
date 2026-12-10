@@ -1,0 +1,341 @@
+[
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 4080
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 4756
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 4909
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 4909
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 4910
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 6570
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 6570
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 6613
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 6613
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/conversations/conv-linh-pending/proposal-answers",
+    "status": 201,
+    "requestBody": {
+      "proposalId": "prop-linh-pending",
+      "decision": "accepted"
+    },
+    "response": {
+      "conversationId": "conv-linh-pending",
+      "status": "Đã chốt lịch",
+      "bookingCode": null,
+      "currentProposal": {
+        "proposalId": "prop-linh-pending",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-24T14:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-24T13:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-24T16:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-24T14:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true,
+        "status": "accepted"
+      },
+      "messageCount": 3,
+      "lastMessage": {
+        "messageId": "msg-1",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-23T14:00:00+07:00",
+        "kind": "proposalAnswer",
+        "text": "Đã đồng ý lịch đề xuất.",
+        "proposalId": "prop-linh-pending",
+        "decision": "accepted"
+      }
+    },
+    "ms": 8367
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/reminders",
+    "status": 200,
+    "ms": 8459
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 10775
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 10777
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 13779
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 13779
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 13824
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 13825
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/conversations/conv-linh-pending/proposal-answers",
+    "status": 201,
+    "requestBody": {
+      "proposalId": "prop-1",
+      "decision": "declined"
+    },
+    "response": {
+      "conversationId": "conv-linh-pending",
+      "status": "Đang tư vấn",
+      "bookingCode": null,
+      "currentProposal": {
+        "proposalId": "prop-1",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-24T14:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-24T13:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-24T16:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-24T14:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true,
+        "status": "declined"
+      },
+      "messageCount": 5,
+      "lastMessage": {
+        "messageId": "msg-3",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-23T14:00:00+07:00",
+        "kind": "proposalAnswer",
+        "text": "Đã từ chối lịch đề xuất.",
+        "proposalId": "prop-1",
+        "decision": "declined"
+      }
+    },
+    "ms": 15736
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-1024",
+    "status": 200,
+    "ms": 15838
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 18188
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 20980
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 20980
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 21026
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 21026
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/conversations/conv-linh-pending/proposal-answers",
+    "status": 201,
+    "requestBody": {
+      "proposalId": "prop-2",
+      "decision": "accepted"
+    },
+    "response": {
+      "conversationId": "conv-linh-pending",
+      "status": "Đã chốt lịch",
+      "bookingCode": null,
+      "currentProposal": {
+        "proposalId": "prop-2",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-24T14:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-24T13:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-24T16:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-24T14:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true,
+        "status": "accepted"
+      },
+      "messageCount": 7,
+      "lastMessage": {
+        "messageId": "msg-5",
+        "senderId": "u-linh",
+        "sentAt": "2026-10-23T14:00:00+07:00",
+        "kind": "proposalAnswer",
+        "text": "Đã đồng ý lịch đề xuất.",
+        "proposalId": "prop-2",
+        "decision": "accepted"
+      }
+    },
+    "ms": 22921
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 25705
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 26568
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-linh-pending",
+    "status": 200,
+    "ms": 26760
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 26761
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 26761
+  }
+]
