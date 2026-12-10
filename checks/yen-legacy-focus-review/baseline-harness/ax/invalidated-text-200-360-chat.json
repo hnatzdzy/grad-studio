@@ -1,0 +1,44 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Phần hội thoại"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": [],
+    "form": [""]
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Hội thoại & xếp lịch"
+    },
+    {
+      "level": 2,
+      "name": "Hoa"
+    }
+  ],
+  "fields": [
+    {
+      "role": "textbox",
+      "name": "Trả lời khách",
+      "description": null,
+      "disabled": false,
+      "invalid": "false",
+      "required": false
+    }
+  ],
+  "labelled": [],
+  "options": [],
+  "unnamed": [],
+  "createBooking": null,
+  "log": {
+    "name": "Nội dung hội thoại",
+    "focusable": true
+  },
+  "logText": "Thứ Hai, 19/10/2026 Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10. Hoa 09:00 Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B. ĐỀ XUẤT LỊCH Đề xuất đã vô hiệu Khách đã gửi yêu cầu đổi giờ Thứ Hai, 26/10/2026 13:00 – 14:00 Trang điểm Mai 14:00 – 16:00 Chụp ảnh Tuấn, Phòng B Studio 09:01 Dạ em chốt lịch 14:00 ạ. Hoa 09:02 Thứ Sáu, 23/10/2026 Em muốn đổi sang 09:00 ngày 27/10. Hoa 14:00",
+  "statuses": [],
+  "pressed": ["Chat=true", "Lịch=false", "Booking=false"],
+  "menus": ["DisclosureTriangleGrouped:expanded=false"],
+  "expandedButtons": ["Chọn hội thoại=false"]
+}

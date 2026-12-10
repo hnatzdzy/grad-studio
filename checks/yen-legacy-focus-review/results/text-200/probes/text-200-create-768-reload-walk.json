@@ -1,0 +1,11 @@
+{
+  "stops": [
+    {
+      "tag": "a",
+      "id": null,
+      "text": "Xem booking",
+      "inView": true
+    }
+  ],
+  "reached": true
+}
