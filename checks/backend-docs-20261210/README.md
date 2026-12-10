@@ -48,3 +48,13 @@ These random local signing credentials exercise contract behavior only. The know
 - Yến should refresh the old legacy-extras/R2 description now that `f5c34b2` is integrated, and review the remaining DB/Node clock mixture and missing legacy URL fallback in Admin reschedule/cancel. This task does not change her source or reproduce a new HTTP failure there.
 - Hằng should refresh local-only expiry/CI wording for the final integration head. Her existing execution results retain their original attribution and limitations.
 - #87 focus/navigation fixes and #89 extra S4 tests remain separate from this source. Whole PA#4 remains unconfirmed because the strict binary check is red and manual gateway acceptance is incomplete.
+
+## Subsequent human confirmation, 10 December 2026
+
+Vy subsequently confirmed ZaloPay sandbox QR scanning works and the VNPay bank-card-entry path works. The source messages are quoted in `docs/brief/entries/pa4/2026-12-10T23-51-vy-backend-docs-pr.md`. BACKEND.md now separates that human report from the automated checks above. No tested SHA, payment/booking IDs or final app statuses were supplied. No assistant sandbox call or new automated rerun occurred for this wording update; no VNPay QR or whole-flow success is inferred. Previous execution counts and their source SHA remain unchanged.
+
+## Subsequent integration review, 10 December 2026
+
+At the user's request to check new teammate PR messages, Codex reviewed published #84 head `7d945ff` and verified that #77 head `7503ebf` and #86 head `4d2495d` are ancestors. Seven existing files were rerun on the same Node 22/PostgreSQL 17 environment with a separate `gradstudio_pr84_final_review_test` database: `gallery-expiry-clock-regression`, `gallery-expiry-clock-controls`, `gallery-gateway-expiry-boundary`, `gallery-staff-payment-expiry`, `R2-PO36-bookings-admin-legacy-extras`, `integration-po36-admin-customer` and `S5-upload` (all `.test.js`). Result: **46/46 in 24.587 seconds**, zero failed/cancelled/skipped/todo; raw transcript `pr84-review-tests.tap`.
+
+CI run `48585957060` on that exact head reports server 652/652 and successful gates, but the backend job fails the same strict binary example. These full-suite counts are read from GitHub CI, not a new local full-suite run. Source review covered legacy costume extras, shared gallery/staff expiry and the Admin focus guard. The reported Express browser guard 48/48 remains Hằng's execution; Codex did not rerun browser acceptance. Review posted as [#84 review 6284419875](https://github.com/NhatVy177/grad-studio/pull/84#pullrequestreview-6284419875). No new source blocker was confirmed in this limited review; no approval, merge or checker change was performed.
