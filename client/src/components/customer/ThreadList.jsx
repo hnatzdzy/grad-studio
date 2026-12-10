@@ -40,6 +40,8 @@ function stateLine(thread) {
       return 'Bạn đã đồng ý đề xuất';
     case 'declined':
       return 'Bạn đã từ chối đề xuất';
+    case 'invalidated':
+      return 'Đề xuất không còn hiệu lực';
     default:
       return 'Chưa có đề xuất lịch';
   }
