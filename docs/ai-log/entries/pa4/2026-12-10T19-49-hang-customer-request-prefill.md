@@ -1,0 +1,46 @@
+### 2026-12-10 19:49 — Hằng — Start a chat booking request from the customer's latest request
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T18-45-hang-customer-request-prefill.md`, committed in `d8367f4`.
+- **Git state:** HEAD `d8367f4`, baseline `aeffe7c` verified as its ancestor, empty index, no `MERGE_HEAD`. `client/dist/` untracked: its 99 files hashed at the start and at the end, unchanged. Nothing was staged, committed or pushed.
+- **Changed (working tree):**
+  - `client/src/pages/customer/BookingRequestPage.jsx` (+183 −12):
+    - With `?conversationId=`, the form reads the thread with `getMyConversation` through `useApi`. It is filled once, per thread and session, from the customer's last stored `bookingRequest` (`packageId` or Chưa chọn gói, shoot type, head count, the Vietnam day and time of `preferredStart`, extras). The message starts empty. `?packageId=` is ignored with a thread.
+    - Notices for a saved package, extra or time that cannot be carried over.
+    - Loading, error with **Thử lại**, and a link for 403/404.
+  - `checks/customer-po36-ui/customer-po36-ui.browser.mjs` (+1011 −21):
+    - New scenarios `prefill-before`, `prefill`, `prefill-race`, `prefill-gone`, and CDP helpers (select-all, Fetch hold/release/fail, time zone).
+    - The keyboard form helper now sets each value whatever the form starts with.
+    - A prefill check before each regression fill.
+    - The `change` check of Back now expects the request just sent instead of an empty form.
+  - `checks/customer-po36-ui/README.md` (+3).
+- **Added (untracked):** `checks/customer-request-prefill/` (README, the fixture `catalogue-gone.mjs`, `results-before/`, `results/`, `regression/`), `checks/customer-request-prefill-20261210.md`, this entry.
+- **Not changed:**
+  - `ThreadWorkspace.jsx`, API wrappers, shared hooks and components, CSS;
+  - server, contracts, mock, seed, schema;
+  - Yến's and Vy's files, `FRONTEND.md`;
+  - `results/`, `results-after-fix/`, `results-after-layout/` and the earlier reports;
+  - root `AI-LOG.md`/`brief.md`, `client/dist/`.
+- **Checks run by the assistant (Claude Code).** Automated only: no person, no screen reader, no DevTools pane. Codex review, GitHub CI and a person's check have not happened yet.
+  - Setup:
+    - DB `127.0.0.1:55437/gradstudio_test`; before each scenario, Express stopped, then a fresh seed (`setup.mjs`, 0 other sessions).
+    - Express with a random JWT secret, no gateway or SMTP, `APP_NOW=2026-10-23T14:00`.
+    - Temp builds outside the repo (before `c588f0a8…`, after `9aca9e58…`).
+    - Chrome 158 headless; Nu 26.12.9, OpenJDK 21.0.8.
+  - Final runs, sequential: `prefill-before` **6/11** on the old build (the 5 failures reproduce O1: Premium preselected, day, time and extras empty), `prefill` **86/86**, `prefill-race` **17/17**, `prefill-gone` **34/34**, `change` **94/94**, `costume` **33/33**, `text-size` **153/153**.
+    - The regression checks of `results-after-layout/` are kept in the same order, plus 4 prefill checks, with the Back check of `change` renamed as above.
+    - Nu: 36 documents, 0 errors; 3 warnings in `prefill-gone` (`aria-invalid` on radios, an attribute already in the form).
+  - `prefill-race` held real GET answers over CDP and released them unchanged. One history entry was added with `history.pushState`. `prefill` failed one GET with CDP to show the network error.
+  - The customer's writes went through the UI; the harness sent GETs only, except the fixture that removed `pkg-ky-yeu` and `Thuê áo dài` from the test catalogue.
+  - `npm run check`: passed. `git diff --check`: clean. Evidence: LF and a final newline; trailing whitespace only on line 12 of the 36 rendered `.html.txt` files, kept byte for byte, with SHA-256 matching the Nu manifests.
+- **Went wrong:**
+  - Two harness mistakes, found in the exploratory runs and fixed in the harness:
+    - *Nu: output readable* failed when a scenario saved no document;
+    - the POST counter of `prefill` counted the 32 px profile's sign-in (85/86).
+  - No source failure was found after the change.
+- **Not run:** a catalogue refresh after the form was filled; a stored time without an offset; other browsers, touch, screen reader; full server, PA3 and PA4 suites, Admin.
+- **Open:**
+  - the radio `aria-invalid` warning;
+  - typed text is cleared when Back/Forward moves the same form to another thread;
+  - the chat link still carries the proposal's `packageId` (ignored by the form) and `FRONTEND.md` still describes it;
+  - expiry, F5, Admin focus and legacy extras are outside this brief.
