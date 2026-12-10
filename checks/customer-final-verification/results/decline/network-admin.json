@@ -1,0 +1,326 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 4652
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 4775
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 4775
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-reschedule-offer",
+    "status": 200,
+    "ms": 4844
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 4845
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": null,
+    "ms": 4902
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 5297
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 5337
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 5338
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-reschedule-offer",
+    "status": 200,
+    "ms": 5432
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 5433
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 5511
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 5964
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-reschedule-offer/proposals",
+    "status": 201,
+    "ms": 6140
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 9460
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 9506
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 9506
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-reschedule-offer",
+    "status": 200,
+    "ms": 9582
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 9582
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 9695
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 9970
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-reschedule-offer/proposals",
+    "status": 201,
+    "ms": 10141
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 13759
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 13800
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 13801
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-reschedule-offer",
+    "status": 200,
+    "ms": 13913
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 13914
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 13992
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 14247
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-reschedule-offer/proposals",
+    "status": 201,
+    "ms": 14450
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 18577
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 18609
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 18610
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-reschedule-offer",
+    "status": 200,
+    "ms": 18726
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 18726
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 18851
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 19081
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-reschedule-offer/proposals",
+    "status": 201,
+    "ms": 19255
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 22727
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 22762
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 22762
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-reschedule-offer",
+    "status": 200,
+    "ms": 22827
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 22827
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 22885
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 23140
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-reschedule-offer/proposals",
+    "status": 201,
+    "ms": 23321
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 26582
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/notifications",
+    "status": 200,
+    "ms": 26606
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations",
+    "status": 200,
+    "ms": 26606
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/conversations/conv-reschedule-offer",
+    "status": 200,
+    "ms": 26687
+  },
+  {
+    "method": "GET",
+    "path": "/api/availability/resources",
+    "status": 200,
+    "ms": 26688
+  },
+  {
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 26756
+  },
+  {
+    "method": "POST",
+    "path": "/api/availability/check",
+    "status": 200,
+    "ms": 27006
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/conversations/conv-reschedule-offer/proposals",
+    "status": 201,
+    "ms": 27175
+  }
+]
