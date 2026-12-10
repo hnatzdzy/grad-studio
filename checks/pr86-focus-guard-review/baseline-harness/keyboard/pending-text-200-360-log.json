@@ -1,0 +1,267 @@
+{
+  "stops": [
+    {
+      "tag": "a",
+      "id": null,
+      "role": null,
+      "name": "Grad Studio",
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 241,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "role": null,
+      "name": "Thông báo, 14 chưa đọc",
+      "rect": {
+        "x": 33,
+        "y": 136,
+        "w": 88,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "role": null,
+      "name": "Tài khoản Thảo",
+      "rect": {
+        "x": 129,
+        "y": 136,
+        "w": 88,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "role": null,
+      "name": "Menu",
+      "rect": {
+        "x": 225,
+        "y": 136,
+        "w": 88,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "▤ Chọn hội thoại",
+      "rect": {
+        "x": 16,
+        "y": 289,
+        "w": 309,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": "false",
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Chat",
+      "rect": {
+        "x": 25,
+        "y": 434,
+        "w": 144,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Lịch",
+      "rect": {
+        "x": 177,
+        "y": 434,
+        "w": 144,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Booking",
+      "rect": {
+        "x": 25,
+        "y": 530,
+        "w": 295,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Cập nhật phản hồi",
+      "rect": {
+        "x": 224,
+        "y": 406,
+        "w": 88,
+        "h": 88
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "div",
+      "id": null,
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "rect": {
+        "x": 17,
+        "y": 180,
+        "w": 311,
+        "h": 720
+      },
+      "viewport": {
+        "w": 345,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    }
+  ],
+  "steps": [
+    {
+      "top": 0,
+      "max": 3071,
+      "view": 720
+    },
+    {
+      "top": 630,
+      "max": 3071,
+      "view": 720
+    },
+    {
+      "top": 1260,
+      "max": 3071,
+      "view": 720
+    },
+    {
+      "top": 1890,
+      "max": 3071,
+      "view": 720
+    },
+    {
+      "top": 2520,
+      "max": 3071,
+      "view": 720
+    },
+    {
+      "top": 3071,
+      "max": 3071,
+      "view": 720
+    }
+  ],
+  "cards": [863, 759]
+}
