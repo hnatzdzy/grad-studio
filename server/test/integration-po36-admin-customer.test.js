@@ -282,7 +282,8 @@ describe('PO36 integration: customer and Admin production endpoints', () => {
       });
       assert.equal(proposed.status, 201, proposed.text);
       const fresh = proposed.body.conversation.currentProposal;
-      assert.equal(Object.hasOwn(fresh, 'invalidationReason'), false);
+      assert.equal(fresh.invalidationReason, null);
+      assert.equal(fresh.invalidatedAt, null);
       const answered = await call('POST', `/api/conversations/${ID}/proposal-answers`, 'linh', {
         proposalId: fresh.proposalId,
         decision: 'accepted',
