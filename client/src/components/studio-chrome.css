@@ -331,6 +331,25 @@
 .studio-notice-copy {
   min-width: 0;
 }
+.studio-notification-error {
+  position: fixed;
+  inset-inline: var(--space-4);
+  inset-block-start: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.studio-notification-error p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .studio-notice-copy > * {
   display: block;
 }

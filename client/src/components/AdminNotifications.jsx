@@ -58,7 +58,7 @@ function Notice({ notice, onFollow }) {
   );
 }
 
-// Mounted only while the popover is open, so every opening asks the API once.
+// The bell loads the count on mount and refreshes on opening; this list renders while open.
 function NotificationList({ state, unreadOnly, onFollow, onRetry }) {
   const notices = state.data?.notifications ?? [];
   const visible = unreadOnly ? notices.filter((notice) => notice.readAt === null) : notices;
@@ -100,6 +100,7 @@ export default function AdminNotifications() {
   const pending = useRef(new Set());
   async function markAll() {
     if (markingAll || !state.data) return;
+    panel.current?.focus();
     setMarkingAll(true);
     setError('');
     try {
@@ -125,7 +126,6 @@ export default function AdminNotifications() {
         state.reload();
       } catch (err) {
         setError(err.message);
-        return;
       } finally {
         pending.current.delete(notice.id);
       }
@@ -138,75 +138,85 @@ export default function AdminNotifications() {
   }
 
   return (
-    <details
-      name="studio-header-menu"
-      className="studio-popover studio-notifications"
-      ref={menu}
-      onToggle={(event) => {
-        const opened = event.currentTarget.open;
-        setOpen(opened);
-        if (opened) {
-          setError('');
-          setUnreadOnly(false);
-          state.reload();
-        }
-      }}
-    >
-      <summary
-        className="studio-icon-button"
-        aria-label={count ? 'Thông báo, ' + count + ' chưa đọc' : 'Thông báo'}
+    <>
+      <details
+        name="studio-header-menu"
+        className="studio-popover studio-notifications"
+        ref={menu}
+        onToggle={(event) => {
+          const opened = event.currentTarget.open;
+          setOpen(opened);
+          if (opened) {
+            setError('');
+            setUnreadOnly(false);
+            state.reload();
+          }
+        }}
       >
-        <UiIcon name="bell" />
-        {count > 0 && (
-          <span className="studio-unread-count" aria-hidden="true">
-            {count}
-          </span>
-        )}
-      </summary>
-      {/* Focusable so that the keyboard can scroll a long list. Thử lại leaves the screen
+        <summary
+          className="studio-icon-button"
+          aria-label={count ? 'Thông báo, ' + count + ' chưa đọc' : 'Thông báo'}
+        >
+          <UiIcon name="bell" />
+          {count > 0 && (
+            <span className="studio-unread-count" aria-hidden="true">
+              {count}
+            </span>
+          )}
+        </summary>
+        {/* Focusable so that the keyboard can scroll a long list. Thử lại leaves the screen
           while the list loads again, so the focus moves here. */}
-      <div
-        className="studio-popover-panel"
-        role="region"
-        aria-label="Danh sách thông báo"
-        tabIndex={0}
-        ref={panel}
-      >
-        <div className="studio-notice-heading">
-          <strong>Thông báo</strong>
-          {state.data?.notifications.some((n) => n.readAt !== undefined) && (
-            <button
-              type="button"
-              className="studio-mark-all"
-              aria-label="Đánh dấu tất cả là đã đọc"
-              title="Đánh dấu tất cả là đã đọc"
-              disabled={markingAll || count === 0}
-              onClick={markAll}
-            >
-              <span aria-hidden="true">✓</span>
-            </button>
+        <div
+          className="studio-popover-panel"
+          role="region"
+          aria-label="Danh sách thông báo"
+          tabIndex={0}
+          ref={panel}
+        >
+          <div className="studio-notice-heading">
+            <strong>Thông báo</strong>
+            {state.data?.notifications.some((n) => n.readAt !== undefined) && (
+              <button
+                type="button"
+                className="studio-mark-all"
+                aria-label="Đánh dấu tất cả là đã đọc"
+                title="Đánh dấu tất cả là đã đọc"
+                disabled={markingAll || count === 0}
+                onClick={markAll}
+              >
+                <span aria-hidden="true">✓</span>
+              </button>
+            )}
+          </div>
+          {state.data && !state.data.notifications.some((n) => n.readAt === undefined) && (
+            <div role="group" aria-label="Lọc thông báo" className="studio-notice-filters">
+              <button type="button" aria-pressed={!unreadOnly} onClick={() => setUnreadOnly(false)}>
+                Tất cả
+              </button>
+              <button type="button" aria-pressed={unreadOnly} onClick={() => setUnreadOnly(true)}>
+                Chưa đọc
+              </button>
+            </div>
+          )}
+          {error && <p role="alert">{error}</p>}
+          {open && (
+            <NotificationList
+              unreadOnly={unreadOnly}
+              state={state}
+              onFollow={follow}
+              onRetry={() => panel.current.focus()}
+            />
           )}
         </div>
-        {state.data && !state.data.notifications.some((n) => n.readAt === undefined) && (
-          <div role="group" aria-label="Lọc thông báo" className="studio-notice-filters">
-            <button type="button" aria-pressed={!unreadOnly} onClick={() => setUnreadOnly(false)}>
-              Tất cả
-            </button>
-            <button type="button" aria-pressed={unreadOnly} onClick={() => setUnreadOnly(true)}>
-              Chưa đọc
-            </button>
-          </div>
-        )}
-        {error && <p role="alert">{error}</p>}
-        {open && (
-          <NotificationList
-            unreadOnly={unreadOnly}
-            state={state}
-            onFollow={follow}
-            onRetry={() => panel.current.focus()}
-          />
-        )}
-      </div>
-    </details>
+      </details>
+      {!open && error && (
+        <div className="studio-notification-error" role="alert">
+          <p>Chưa lưu được trạng thái đã đọc. {error}</p>
+          <button type="button" className="button button-secondary" onClick={() => setError('')}>
+            Đóng
+          </button>
+        </div>
+      )}
+    </>
   );
 }
