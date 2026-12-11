@@ -1,0 +1,203 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": [
+      "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+      "OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)",
+      "OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)"
+    ]
+  },
+  "command": "<java> -jar vnu.jar --format json --html <26 paths below>",
+  "exitCode": 0,
+  "documents": 26,
+  "errors": 0,
+  "warnings": 0,
+  "totalMessages": 0,
+  "unmatchedMessages": [],
+  "files": [
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-blocked-text-32-1280.html.txt",
+      "sha256": "fcf34d81bb78f07d892d378f70468cb973bdedafc4bfe964fd5d6b4b202e669a",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-blocked-text-32-360.html.txt",
+      "sha256": "fcf34d81bb78f07d892d378f70468cb973bdedafc4bfe964fd5d6b4b202e669a",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-blocked-text-32-768.html.txt",
+      "sha256": "fcf34d81bb78f07d892d378f70468cb973bdedafc4bfe964fd5d6b4b202e669a",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-dropped-text-32-1280.html.txt",
+      "sha256": "d4c55a47754cdecf1654cc169026611ff26e38b7d462bc70c049bf6859cee1e1",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-dropped-text-32-360.html.txt",
+      "sha256": "d4c55a47754cdecf1654cc169026611ff26e38b7d462bc70c049bf6859cee1e1",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-dropped-text-32-768.html.txt",
+      "sha256": "d4c55a47754cdecf1654cc169026611ff26e38b7d462bc70c049bf6859cee1e1",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-restored-text-32-1280.html.txt",
+      "sha256": "bec40ddaaada41509911de06a5804bd42cc01e2cbf1a9d3455a7c4f30c112827",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-restored-text-32-360.html.txt",
+      "sha256": "bec40ddaaada41509911de06a5804bd42cc01e2cbf1a9d3455a7c4f30c112827",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-32/html/cat32-restored-text-32-768.html.txt",
+      "sha256": "bec40ddaaada41509911de06a5804bd42cc01e2cbf1a9d3455a7c4f30c112827",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-blocked-text-16-1280.html.txt",
+      "sha256": "fcf34d81bb78f07d892d378f70468cb973bdedafc4bfe964fd5d6b4b202e669a",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-blocked-text-16-360.html.txt",
+      "sha256": "fcf34d81bb78f07d892d378f70468cb973bdedafc4bfe964fd5d6b4b202e669a",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-blocked-text-16-768.html.txt",
+      "sha256": "fcf34d81bb78f07d892d378f70468cb973bdedafc4bfe964fd5d6b4b202e669a",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-dropped-text-16-1280.html.txt",
+      "sha256": "d4c55a47754cdecf1654cc169026611ff26e38b7d462bc70c049bf6859cee1e1",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-dropped-text-16-360.html.txt",
+      "sha256": "d4c55a47754cdecf1654cc169026611ff26e38b7d462bc70c049bf6859cee1e1",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-dropped-text-16-768.html.txt",
+      "sha256": "d4c55a47754cdecf1654cc169026611ff26e38b7d462bc70c049bf6859cee1e1",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-restored-text-16-1280.html.txt",
+      "sha256": "bec40ddaaada41509911de06a5804bd42cc01e2cbf1a9d3455a7c4f30c112827",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-restored-text-16-360.html.txt",
+      "sha256": "bec40ddaaada41509911de06a5804bd42cc01e2cbf1a9d3455a7c4f30c112827",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/customer/catalogue-16/html/cat16-restored-text-16-768.html.txt",
+      "sha256": "bec40ddaaada41509911de06a5804bd42cc01e2cbf1a9d3455a7c4f30c112827",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-create-1280-moved.html.txt",
+      "sha256": "0544c3fe45b6c5505bab12fb761d9797cac80d68ec35dce253903254487a517e",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-create-1280-wait.html.txt",
+      "sha256": "503349e63057f1f51410208d83b938f005ce6158eaccc71fcf4c534056be3b6f",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-create-360-moved.html.txt",
+      "sha256": "e55bb4d84427c06ac52258850118c2b7980d95470cfa459426fa56f0df86397d",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-create-360-wait.html.txt",
+      "sha256": "51ea8d3c1a81077688b0a51d02e329e234837780df09d3b2a66c9137ece23093",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-send-1280-moved.html.txt",
+      "sha256": "b522b549becde751fd386cce5640d6a21c7e85549bcbd9fb5487459b8c0a3bd6",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-send-1280-wait.html.txt",
+      "sha256": "d3278e82f484f0a095d66b64b25d5aff87937ee6f6784fe314ebd6bb9766bb7d",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-send-360-moved.html.txt",
+      "sha256": "2d6285ebef66e3d71acc02dd9d0e4d927d736a5dd27ec389ff21e2d7adebc26e",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    },
+    {
+      "path": "checks/pa4-integration-20261211/focus-guard/guard/html/guard-send-360-wait.html.txt",
+      "sha256": "adfcfe1558b52bbb5f3a7ff3caa7ef02c3362b9875ba54c47364994e0e6f6fe5",
+      "errors": 0,
+      "warnings": 0,
+      "messages": 0
+    }
+  ]
+}

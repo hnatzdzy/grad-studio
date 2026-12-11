@@ -1,0 +1,2 @@
+[with-test-env] db=127.0.0.1:55437/gradstudio_test APP_NOW=2026-10-23T14:00 UPLOAD_DIR=C:\Users\DELL\AppData\Local\Temp\claude\s\741959583246\scratchpad\int\uploads-catalogue-32
+conv-offer-accepted after the seed: {"status":"Đã chốt lịch","proposal":"accepted","messages":3,"booking":null}
