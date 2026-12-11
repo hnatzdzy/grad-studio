@@ -10,7 +10,10 @@ import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
-const out = dirname(fileURLToPath(import.meta.url));
+const starEntryOnly = process.argv.includes('--star-entry');
+const here = dirname(fileURLToPath(import.meta.url));
+const out = starEntryOnly ? join(here, 'star-entry') : here;
+mkdirSync(out, { recursive: true });
 const base = 'http://127.0.0.1:5187';
 const profile = mkdtempSync(join(tmpdir(), 'gradstudio-reviews-chrome-'));
 const chrome = spawn(
@@ -90,6 +93,7 @@ async function paused(event) {
   const { requestId, request } = event;
   if (request.method === 'POST') {
     postCount++;
+    if (starEntryOnly) return failResponse(requestId);
     if (policy === 'post-error') return failResponse(requestId);
     if (policy === 'hold-post') {
       held = requestId;
@@ -164,149 +168,251 @@ try {
   await rpc('Fetch.enable', {
     patterns: [{ urlPattern: '*/api/bookings/GS-1022/review', requestStage: 'Request' }],
   });
-  for (const width of [360, 768, 1280]) {
-    await rpc('Emulation.setDeviceMetricsOverride', {
-      width,
-      height: 1000,
-      deviceScaleFactor: 1,
-      mobile: false,
-    });
-    policy = width === 360 ? 'get-error' : 'none';
-    await rpc('Page.navigate', { url: `${base}/lich-chup/GS-1022` });
-    if (width === 360) {
-      await wait('document.querySelector(".booking-review-card .async-error")');
+  if (starEntryOnly) {
+    for (const width of [360, 768, 1280]) {
+      await rpc('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await rpc('Page.navigate', { url: `${base}/lich-chup/GS-1022` });
+      await wait('document.querySelector(".booking-review-empty")');
       check(
-        'Review GET error leaves booking details visible',
+        `${width}: five labelled star buttons are available`,
         await evaluate(
-          `Boolean(document.querySelector('h1') && [...document.querySelectorAll('h2')].some(e => e.textContent === 'Lịch sử thanh toán'))`,
+          `document.querySelectorAll('.booking-review-empty button[aria-label^="Đánh giá "]').length === 5`,
         ),
       );
-      await evaluate(`document.querySelector('.booking-review-card .async-error button').click()`);
+      const spacing = await evaluate(`(() => {
+        const grid = document.querySelector('.f7-grid');
+        const review = document.querySelector('.booking-review-card');
+        const cards = [...grid.querySelector('.f7-stack').children];
+        return { reviewGap: review.getBoundingClientRect().top - grid.getBoundingClientRect().bottom,
+          cardGap: cards[1].getBoundingClientRect().top - cards[0].getBoundingClientRect().bottom };
+      })()`);
+      check(
+        `${width}: review spacing matches the existing card spacing`,
+        Math.abs(spacing.reviewGap - spacing.cardGap) < 1,
+        { spacing },
+      );
+      check(
+        `${width}: no horizontal scroll`,
+        await evaluate('document.documentElement.scrollWidth <= innerWidth'),
+      );
+      for (const rating of [3, 1, 5, 2, 4]) {
+        await evaluate(
+          `(() => { const b = document.querySelector('.booking-review-empty button[aria-label="Đánh giá ${rating} sao"]'); b.scrollIntoView({block:'center'}); b.focus(); b.click(); })()`,
+        );
+        await wait('document.querySelector(".booking-review-dialog:modal")');
+        check(
+          `${width}: selecting ${rating} opens the dialog with the same rating`,
+          await evaluate(
+            `document.querySelector('.booking-review-dialog input[value="${rating}"]').checked && document.querySelectorAll('.booking-review-dialog input:checked').length === 1`,
+          ),
+        );
+        if (rating === 3) {
+          await shot(`star-entry-modal-${width}`);
+          check(
+            `${width}: prefilled modal fits the viewport`,
+            await evaluate(
+              `(() => { const d = document.querySelector('.booking-review-dialog'); return d.scrollWidth <= d.clientWidth; })()`,
+            ),
+          );
+        }
+        check(`${width}: opening with ${rating} stars does not submit`, postCount === 0);
+        await key('Escape');
+        await wait('!document.querySelector(".booking-review-dialog")');
+        check(
+          `${width}: closing returns focus to the ${rating}-star button`,
+          await evaluate(
+            `document.activeElement.getAttribute('aria-label') === 'Đánh giá ${rating} sao'`,
+          ),
+        );
+      }
+      await evaluate(
+        `document.querySelector('.booking-review-empty .cu-button').focus(); document.querySelector('.booking-review-empty .cu-button').click()`,
+      );
+      await wait('document.querySelector(".booking-review-dialog:modal")');
+      check(
+        `${width}: the write-review button keeps its original unselected entry`,
+        await evaluate(
+          `document.querySelectorAll('.booking-review-dialog input:checked').length === 0`,
+        ),
+      );
+      await key('Escape');
+      await wait('!document.querySelector(".booking-review-dialog")');
+      check(
+        `${width}: closing returns focus to the write-review button`,
+        await evaluate(`document.activeElement.textContent === 'Viết đánh giá'`),
+      );
+      const ax = await rpc('Accessibility.getFullAXTree');
+      check(
+        `${width}: each star action has a distinct accessible name`,
+        ax.nodes.filter(
+          (n) => n.role?.value === 'button' && /^Đánh giá [1-5] sao$/.test(n.name?.value),
+        ).length === 5,
+      );
+      await evaluate(
+        `document.querySelector('.booking-review-card').scrollIntoView({block:'center'})`,
+      );
+      await shot(`star-entry-card-${width}`);
     }
-    await wait('document.querySelector(".booking-review-empty button")');
-    check(
-      `${width}: no page horizontal scroll`,
-      await evaluate('document.documentElement.scrollWidth <= innerWidth'),
-    );
-    await evaluate(
-      `document.querySelector('.booking-review-card').scrollIntoView({block:'center'})`,
-    );
-    await shot(`review-empty-${width}`);
-    await evaluate(`document.querySelector('.booking-review-empty button').click()`);
-    await wait('document.querySelector("dialog.booking-review-dialog:modal")');
-    const before = postCount;
-    await evaluate(`document.querySelector('.booking-review-dialog button[type=submit]').click()`);
-    check(
-      `${width}: empty form validates without POST`,
-      postCount === before &&
-        (await evaluate(
-          'document.querySelectorAll(".booking-review-dialog .booking-review-error").length >= 2',
-        )),
-    );
-    await evaluate(
-      `document.querySelector('.booking-review-dialog input[value="5"]').click(); document.querySelector('.booking-review-dialog textarea').focus()`,
-    );
-    const draft = `Ảnh đẹp, studio tư vấn nhiệt tình. Kiểm tra ${width}.`;
-    await rpc('Input.insertText', { text: draft });
-    check(
-      `${width}: modal fits and radio targets are accessible`,
-      await evaluate(`(() => {
+    check('No review POST was sent', postCount === 0);
+    check('No JavaScript runtime exceptions', failures.length === 0, { failures });
+  } else {
+    for (const width of [360, 768, 1280]) {
+      await rpc('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      policy = width === 360 ? 'get-error' : 'none';
+      await rpc('Page.navigate', { url: `${base}/lich-chup/GS-1022` });
+      if (width === 360) {
+        await wait('document.querySelector(".booking-review-card .async-error")');
+        check(
+          'Review GET error leaves booking details visible',
+          await evaluate(
+            `Boolean(document.querySelector('h1') && [...document.querySelectorAll('h2')].some(e => e.textContent === 'Lịch sử thanh toán'))`,
+          ),
+        );
+        await evaluate(
+          `document.querySelector('.booking-review-card .async-error button').click()`,
+        );
+      }
+      await wait('document.querySelector(".booking-review-empty button")');
+      check(
+        `${width}: no page horizontal scroll`,
+        await evaluate('document.documentElement.scrollWidth <= innerWidth'),
+      );
+      await evaluate(
+        `document.querySelector('.booking-review-card').scrollIntoView({block:'center'})`,
+      );
+      await shot(`review-empty-${width}`);
+      await evaluate(`document.querySelector('.booking-review-empty button').click()`);
+      await wait('document.querySelector("dialog.booking-review-dialog:modal")');
+      const before = postCount;
+      await evaluate(
+        `document.querySelector('.booking-review-dialog button[type=submit]').click()`,
+      );
+      check(
+        `${width}: empty form validates without POST`,
+        postCount === before &&
+          (await evaluate(
+            'document.querySelectorAll(".booking-review-dialog .booking-review-error").length >= 2',
+          )),
+      );
+      await evaluate(
+        `document.querySelector('.booking-review-dialog input[value="5"]').click(); document.querySelector('.booking-review-dialog textarea').focus()`,
+      );
+      const draft = `Ảnh đẹp, studio tư vấn nhiệt tình. Kiểm tra ${width}.`;
+      await rpc('Input.insertText', { text: draft });
+      check(
+        `${width}: modal fits and radio targets are accessible`,
+        await evaluate(`(() => {
       const d = document.querySelector('.booking-review-dialog');
       return d.scrollWidth <= d.clientWidth && [...d.querySelectorAll('.booking-review-star')].every(e => e.getBoundingClientRect().height >= 44 && e.getBoundingClientRect().width >= 44);
     })()`),
-    );
-    await shot(`review-modal-${width}`);
-    const modalAx = await rpc('Accessibility.getFullAXTree');
-    check(
-      `${width}: dialog and star controls have accessible names`,
-      modalAx.nodes.some(
-        (n) => n.role?.value === 'dialog' && n.name?.value === 'Đánh giá buổi chụp',
-      ) &&
-        modalAx.nodes.filter((n) => n.role?.value === 'radio' && /sao$/.test(n.name?.value))
-          .length === 5,
-    );
-    await evaluate(`document.querySelector('.booking-review-dialog button[type=submit]').focus()`);
-    await key('Tab');
-    check(
-      `${width}: keyboard focus stays in modal`,
-      await evaluate(`document.activeElement.getAttribute('aria-label') === 'Đóng đánh giá'`),
-    );
-    policy = 'post-error';
-    await evaluate(`document.querySelector('.booking-review-dialog button[type=submit]').click()`);
-    await wait('document.querySelector(".booking-review-dialog [role=alert]")');
-    check(
-      `${width}: failed POST preserves draft and rating`,
+      );
+      await shot(`review-modal-${width}`);
+      const modalAx = await rpc('Accessibility.getFullAXTree');
+      check(
+        `${width}: dialog and star controls have accessible names`,
+        modalAx.nodes.some(
+          (n) => n.role?.value === 'dialog' && n.name?.value === 'Đánh giá buổi chụp',
+        ) &&
+          modalAx.nodes.filter((n) => n.role?.value === 'radio' && /sao$/.test(n.name?.value))
+            .length === 5,
+      );
       await evaluate(
-        `document.querySelector('.booking-review-dialog textarea').value === ${JSON.stringify(draft)} && document.querySelector('.booking-review-dialog input[value="5"]').checked`,
+        `document.querySelector('.booking-review-dialog button[type=submit]').focus()`,
+      );
+      await key('Tab');
+      check(
+        `${width}: keyboard focus stays in modal`,
+        await evaluate(`document.activeElement.getAttribute('aria-label') === 'Đóng đánh giá'`),
+      );
+      policy = 'post-error';
+      await evaluate(
+        `document.querySelector('.booking-review-dialog button[type=submit]').click()`,
+      );
+      await wait('document.querySelector(".booking-review-dialog [role=alert]")');
+      check(
+        `${width}: failed POST preserves draft and rating`,
+        await evaluate(
+          `document.querySelector('.booking-review-dialog textarea').value === ${JSON.stringify(draft)} && document.querySelector('.booking-review-dialog input[value="5"]').checked`,
+        ),
+      );
+      policy = 'hold-post';
+      held = null;
+      const oldCount = postCount;
+      await evaluate(
+        `document.querySelector('.booking-review-dialog form').requestSubmit(); document.querySelector('.booking-review-dialog form').requestSubmit()`,
+      );
+      for (let i = 0; !held && i < 100; i++) await sleep(20);
+      check(
+        `${width}: in-flight guard sends one POST and disables actions`,
+        held &&
+          postCount === oldCount + 1 &&
+          (await evaluate(
+            `document.querySelector('.booking-review-dialog button[type=submit]').disabled && document.querySelector('.booking-review-close').disabled`,
+          )),
+      );
+      await failResponse(held);
+      held = null;
+      await wait(
+        'document.querySelector(".booking-review-dialog button[type=submit]:not(:disabled)")',
+      );
+      await key('Escape');
+      await wait('!document.querySelector(".booking-review-dialog")');
+      check(
+        `${width}: Escape restores the write-review trigger`,
+        await evaluate(`document.activeElement.textContent === 'Viết đánh giá'`),
+      );
+    }
+    policy = 'none';
+    await evaluate(`document.querySelector('.booking-review-empty button').click()`);
+    await wait('document.querySelector(".booking-review-dialog:modal")');
+    await evaluate(
+      `document.querySelector('.booking-review-dialog input[value="5"]').click(); document.querySelector('.booking-review-dialog textarea').focus()`,
+    );
+    await rpc('Input.insertText', {
+      text: 'Ảnh đẹp, studio tư vấn nhiệt tình và giao ảnh đúng hẹn.',
+    });
+    await evaluate(`document.querySelector('.booking-review-dialog button[type=submit]').click()`);
+    await wait('document.querySelector(".booking-review-saved")');
+    check(
+      'Actual POST persists a review and focuses its heading',
+      await evaluate(
+        `document.activeElement.id === 'booking-review-heading' && !document.querySelector('.booking-review-dialog')`,
       ),
     );
-    policy = 'hold-post';
-    held = null;
-    const oldCount = postCount;
-    await evaluate(
-      `document.querySelector('.booking-review-dialog form').requestSubmit(); document.querySelector('.booking-review-dialog form').requestSubmit()`,
-    );
-    for (let i = 0; !held && i < 100; i++) await sleep(20);
+    await shot('review-saved-1280');
+    await rpc('Page.reload');
+    await wait('document.querySelector(".booking-review-saved")');
     check(
-      `${width}: in-flight guard sends one POST and disables actions`,
-      held &&
-        postCount === oldCount + 1 &&
-        (await evaluate(
-          `document.querySelector('.booking-review-dialog button[type=submit]').disabled && document.querySelector('.booking-review-close').disabled`,
-        )),
+      'Reload retains saved text and removes the create action',
+      await evaluate(
+        `document.querySelector('.booking-review-text').textContent === 'Ảnh đẹp, studio tư vấn nhiệt tình và giao ảnh đúng hẹn.' && !document.querySelector('.booking-review-empty button')`,
+      ),
     );
-    await failResponse(held);
-    held = null;
-    await wait(
-      'document.querySelector(".booking-review-dialog button[type=submit]:not(:disabled)")',
+    const publicFields = await evaluate(
+      `(async () => { const d = await (await fetch('/api/reviews')).json(); return Object.keys(d.reviews[0]).sort(); })()`,
     );
-    await key('Escape');
-    await wait('!document.querySelector(".booking-review-dialog")');
     check(
-      `${width}: Escape restores the write-review trigger`,
-      await evaluate(`document.activeElement.textContent === 'Viết đánh giá'`),
+      'Public API exposes only approved fields',
+      JSON.stringify(publicFields) ===
+        JSON.stringify(['authorName', 'createdAt', 'rating', 'reviewId', 'serviceId', 'text']),
     );
+    const ax = await rpc('Accessibility.getFullAXTree');
+    check(
+      'Accessibility tree contains one main landmark',
+      ax.nodes.filter((n) => n.role?.value === 'main').length === 1,
+    );
+    check('No JavaScript runtime exceptions', failures.length === 0, { failures });
   }
-  policy = 'none';
-  await evaluate(`document.querySelector('.booking-review-empty button').click()`);
-  await wait('document.querySelector(".booking-review-dialog:modal")');
-  await evaluate(
-    `document.querySelector('.booking-review-dialog input[value="5"]').click(); document.querySelector('.booking-review-dialog textarea').focus()`,
-  );
-  await rpc('Input.insertText', {
-    text: 'Ảnh đẹp, studio tư vấn nhiệt tình và giao ảnh đúng hẹn.',
-  });
-  await evaluate(`document.querySelector('.booking-review-dialog button[type=submit]').click()`);
-  await wait('document.querySelector(".booking-review-saved")');
-  check(
-    'Actual POST persists a review and focuses its heading',
-    await evaluate(
-      `document.activeElement.id === 'booking-review-heading' && !document.querySelector('.booking-review-dialog')`,
-    ),
-  );
-  await shot('review-saved-1280');
-  await rpc('Page.reload');
-  await wait('document.querySelector(".booking-review-saved")');
-  check(
-    'Reload retains saved text and removes the create action',
-    await evaluate(
-      `document.querySelector('.booking-review-text').textContent === 'Ảnh đẹp, studio tư vấn nhiệt tình và giao ảnh đúng hẹn.' && !document.querySelector('.booking-review-empty button')`,
-    ),
-  );
-  const publicFields = await evaluate(
-    `(async () => { const d = await (await fetch('/api/reviews')).json(); return Object.keys(d.reviews[0]).sort(); })()`,
-  );
-  check(
-    'Public API exposes only approved fields',
-    JSON.stringify(publicFields) ===
-      JSON.stringify(['authorName', 'createdAt', 'rating', 'reviewId', 'serviceId', 'text']),
-  );
-  const ax = await rpc('Accessibility.getFullAXTree');
-  check(
-    'Accessibility tree contains one main landmark',
-    ax.nodes.filter((n) => n.role?.value === 'main').length === 1,
-  );
-  check('No JavaScript runtime exceptions', failures.length === 0, { failures });
 } catch (error) {
   failures.push(error.message);
   console.error(error.message);
@@ -320,7 +426,9 @@ try {
         base,
         results,
         failures,
-        note: 'Real built app/API; read/write error responses and request holding injected only in this browser via CDP. Demo must be reseeded/reprepared after this run.',
+        note: starEntryOnly
+          ? 'Read-only star-entry checks against the real built app/API. Any unexpected POST is blocked in this browser; no review or demo database is changed.'
+          : 'Real built app/API; read/write error responses and request holding injected only in this browser via CDP. Demo must be reseeded/reprepared after this run.',
       },
       null,
       2,

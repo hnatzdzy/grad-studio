@@ -1,0 +1,15 @@
+{
+  "base": "http://127.0.0.1:5187",
+  "results": [
+    {
+      "name": "Sign in as existing An account",
+      "ok": true
+    },
+    {
+      "name": "360: five labelled star buttons are available",
+      "ok": false
+    }
+  ],
+  "failures": ["360: five labelled star buttons are available"],
+  "note": "Read-only star-entry checks against the real built app/API. Any unexpected POST is blocked in this browser; no review or demo database is changed."
+}
