@@ -1,5 +1,7 @@
 # PA4 binary response compatibility, 11 December 2026
 
+**Archived experiment at commit `29d84483`.** The 196/196 report and its green CI run below used a modified checker through an adapter. PR #91 subsequently removed the adapter and restored the original course checker. The commands and descriptions below describe that historical commit only.
+
 This repair is part of PR #91 on `vy/booking-reviews`, after feature head `311a1df`. It changes the team's harness, not the reviews API or the image-serving API.
 
 ## Cause and scope

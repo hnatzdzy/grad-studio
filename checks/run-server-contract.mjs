@@ -85,7 +85,7 @@ async function main() {
           const json = join(view.path, `${name}.json`);
           return await runChecker({
             args: [
-              join(root, 'checks/contract-check-compat.mjs'),
+              join(root, 'docs/requires/contract-check.mjs'),
               '--repo',
               view.path,
               '--base',
