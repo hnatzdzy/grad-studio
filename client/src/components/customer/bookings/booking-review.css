@@ -1,0 +1,181 @@
+.booking-review-card {
+  margin-block-start: var(--space-6);
+}
+
+.booking-review-muted {
+  color: var(--muted);
+}
+
+.booking-review-empty,
+.booking-review-saved,
+.booking-review-dialog form,
+.booking-review-field {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.booking-review-empty .cu-button {
+  justify-self: start;
+}
+
+.booking-review-score,
+.booking-review-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--brand);
+}
+
+.booking-review-score svg {
+  inline-size: var(--space-6);
+  block-size: var(--space-6);
+}
+
+.booking-review-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.booking-review-dialog {
+  inline-size: min(calc(100% - var(--space-6)), 38rem);
+  max-block-size: calc(100dvh - var(--space-6));
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  overflow-y: auto;
+}
+
+.booking-review-dialog::backdrop {
+  background: var(--overlay);
+}
+
+.booking-review-dialog-head,
+.booking-review-booking {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.booking-review-dialog-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+.booking-review-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-inline-size: var(--tap-size);
+  min-block-size: var(--tap-size);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-xl);
+  cursor: pointer;
+}
+
+.booking-review-booking {
+  flex-wrap: wrap;
+  margin-block: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--sand);
+}
+
+.booking-review-booking p {
+  margin: 0;
+}
+
+.booking-review-booking strong {
+  color: var(--brand);
+}
+
+.booking-review-rating {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-review-rating legend {
+  margin-block-end: var(--space-3);
+}
+
+.booking-review-star {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--tap-size);
+  min-block-size: var(--tap-size);
+  cursor: pointer;
+}
+
+.booking-review-star input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: pointer;
+}
+
+.booking-review-star svg {
+  display: block;
+  inline-size: var(--space-6);
+  block-size: var(--space-6);
+}
+
+.booking-review-star:has(input:focus-visible),
+.booking-review-close:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-1);
+  border-radius: var(--radius);
+}
+
+.booking-review-field textarea {
+  inline-size: 100%;
+  box-sizing: border-box;
+  min-block-size: var(--space-8);
+  padding: var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.booking-review-field textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.booking-review-error {
+  color: var(--danger);
+}
+
+.booking-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+
+.booking-review-dialog :disabled {
+  cursor: wait;
+}
+
+@media (min-width: 48rem) {
+  .booking-review-dialog {
+    padding: var(--space-6);
+  }
+}
