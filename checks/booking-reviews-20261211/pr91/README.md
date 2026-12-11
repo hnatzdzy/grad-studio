@@ -1,4 +1,4 @@
-﻿# PR 91 review follow-up on the integrated base
+# PR 91 review follow-up on the integrated base
 
 Branch: `vy/booking-reviews`. Merge commit `bd0f48d2` includes #84 at `1a01e62873d93edc6ba41e574c43bf34fecf96f9` without conflicts. Contract notes were corrected first in `367464bb`; browser regression `802fbdac` precedes source `82eaf46b`.
 
@@ -9,4 +9,4 @@ Branch: `vy/booking-reviews`. Merge commit `bd0f48d2` includes #84 at `1a01e6287
 - Root tests: 224/224, zero fail/cancel/skip/todo, 45.141 seconds. Production build passed with the existing chunk-size warning.
 - The first container copy omitted client/src/api/payments.js, imported by the ZaloPay test. Its 691-pass/1-fail report is retained as incomplete-copy-server.tap and excluded from acceptance. The full suite is rerun after copying client/src and client/package.json. Initial contract setup also lacked FRONTEND.md/BACKEND.md; they were copied before the recorded checker run. Docker port forwarding was unavailable after restart; a temporary OS-temp TCP relay connected the browser QA API to its isolated PostgreSQL, without repository infrastructure changes.
 
-Final full-server result: pending.
+Final full-server result: 699/699, zero fail/cancel/skip/todo, 197.178 seconds, Node 22.23.5/PostgreSQL 17. Original runner tests: 7/7. The source copy includes client imports; see server.tap and tooling.tap.
