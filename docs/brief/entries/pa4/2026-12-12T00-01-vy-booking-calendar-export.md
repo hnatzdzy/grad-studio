@@ -1,0 +1,9 @@
+### 2026-12-12 00:01 — Vy — Booking calendar file export
+
+Tool: Codex, GPT-6.1 Sol.
+
+Request: Create vy/booking-calendar-export from the latest published integration. Read Hằng's .ics proposal and the booking contract. Add only the calendar-download control to booking detail. Only the authenticated owner of a booking Đã đặt lịch may download, enforced on the server. One event per real makeup/shoot milestone, exact times/room, stable UIDs, valid iCalendar escaping and no private account/payment/photo fields. The API must only read. Display the explicit import/no-sync notice and brief desktop Google Calendar instructions. No OAuth/synchronisation, new dependencies, seed/checker changes, PR creation or merge. Contract before tests/code; failing test commit before implementation; factual AI-LOG and checks, commit/push and run a human demo. If actual Google import cannot be performed, mark it unverified.
+
+Base: #84 published integration 1a01e62873d93edc6ba41e574c43bf34fecf96f9 in a separate worktree. #91/#93 are not edited or included. Hằng's proposal was read from C:/Users/NGUYỄNNHẬTVY/Downloads/DE-XUAT-THEM-LICH-CHUP.md. User scope is a download/import snapshot; the calendar does not promise automatic updates, app-specific deduplication or reminder delivery. Existing email/account reminders remain unchanged.
+
+UI scope was sent to Hằng on #84: add a separate component after Milestones inside the agreed-schedule card in BookingDetailPage.jsx, preserving existing sections. Use a separate calendar resource and a single-snapshot read, avoiding the booking-detail service that may expire payments. No migration is needed. Successful non-JSON examples remain in the contract even though the original strict checker has the known nonempty-body limitation. The checker/gate will not be modified or bypassed.

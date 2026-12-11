@@ -161,6 +161,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/vnpay/confirm` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/zalopay/confirm` | customer | [payments.md](payments.md) |
+| GET | `/api/bookings/{code}/calendar` | customer | [calendar.md](calendar.md) |
 | GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
 | GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |
 | GET | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
