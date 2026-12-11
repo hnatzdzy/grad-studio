@@ -71,7 +71,7 @@ async function check(name, expression) {
   assert.ok(ok, name);
   console.info('PASS ' + name);
 }
-async function login(name) {
+async function login(name, route = '/thong-bao') {
   await evaluate(
     `(() => { try { localStorage.removeItem('gradstudio.token'); } catch { /* blank origin */ } })()`,
   );
@@ -81,12 +81,20 @@ async function login(name) {
     `(async()=>{ const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'${name}@gradstudio.test',password:'demo1234'})});const d=await r.json();if(r.ok)localStorage.setItem('gradstudio.token',d.token);return r.status;})()`,
   );
   assert.equal(status, 200);
-  await rpc('Page.navigate', { url: base + '/thong-bao' });
-  await wait('document.querySelector("h1")?.textContent === "Thông báo"');
+  await rpc('Page.navigate', { url: base + route });
+  await wait(
+    route === '/thong-bao'
+      ? 'document.querySelector("h1")?.textContent === "Thông báo"'
+      : 'document.querySelector("h1")',
+  );
 }
 async function shot(name) {
   const r = await rpc('Page.captureScreenshot', { format: 'png' });
   writeFileSync(new URL(name + '.png', out), Buffer.from(r.data, 'base64'));
+  writeFileSync(
+    new URL(name + '.html.txt', out),
+    await evaluate(`'<!doctype html>' + document.documentElement.outerHTML`),
+  );
 }
 async function key(key) {
   for (const type of ['keyDown', 'keyUp'])
@@ -216,6 +224,12 @@ try {
       'document.documentElement.scrollWidth<=innerWidth',
     );
     await shot('bell-' + width);
+    const ax = await rpc('Accessibility.getFullAXTree');
+    await check(
+      `${width}: one main landmark and labelled notification region`,
+      ax.nodes.filter((n) => n.role?.value === 'main').length === 1 &&
+        ax.nodes.some((n) => n.role?.value === 'region' && n.name?.value === 'Danh sách thông báo'),
+    );
     await key('Escape');
     await check(
       `${width}: bell restores focus on Escape`,
@@ -312,6 +326,17 @@ try {
   );
   await wait('location.pathname==="/dang-nhap"');
   await check('Sign-out clears session', `!localStorage.getItem('gradstudio.token')`);
+  await login('thao', '/goi');
+  await check(
+    'Admin public header keeps its original account link and direct sign-out',
+    `!document.querySelector('.customer-account-menu') && !!document.querySelector('.pub-account .pub-user[href="/admin/hoi-thoai"]') && !!document.querySelector('.pub-account > button.pub-text-action')`,
+  );
+  await rpc('Page.navigate', { url: base + '/admin/hoi-thoai' });
+  await wait('document.querySelector(".studio-notifications summary")');
+  await check(
+    'Admin keeps its existing bell and account menu',
+    `!!document.querySelector('.studio-account summary') && !document.querySelector('.customer-notifications')`,
+  );
 } catch (error) {
   failure = error.message;
   console.error(failure);
