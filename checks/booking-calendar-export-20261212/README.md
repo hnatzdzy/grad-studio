@@ -43,3 +43,5 @@ The first client build caught an accidental name collision with the existing Boo
 Preview http://127.0.0.1:5220/lich-chup/GS-1020, Express 3050, PostgreSQL gradstudio_calendar_demo. Sign in as linh@gradstudio.test / demo1234. This dedicated database was reseeded after browser tests so GS-1020 is Đã đặt lịch again and can export; shared demo/review/bell databases were not reset. The temporary OS-temp DB relay established for this session is used because Docker host forwarding was unavailable; no repository infrastructure was changed.
 
 Brief: 2026-12-12 00:01. AI-LOG: 2026-12-12 00:17. No PR creation or merge is authorised.
+
+The green folder's .gitattributes preserves the original .ics CRLF bytes in Git (`*.ics -text`), matching the real HTTP/browser downloads. The rule is local to these evidence files; it does not affect source, checker or gates. Staged blobs were compared against raw local file hashes before the preservation commit.

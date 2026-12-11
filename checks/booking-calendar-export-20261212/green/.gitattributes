@@ -1,0 +1,2 @@
+# Preserve the actual downloaded iCalendar octets, including RFC 5545 CRLF.
+*.ics -text
