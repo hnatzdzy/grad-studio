@@ -6,9 +6,15 @@ import { seededTestDb, startTestServer, tokenFor } from './helpers/index.js';
 const base = '/api/customer/notifications';
 let db;
 let server;
+let anToken;
 before(async () => {
   db = await seededTestDb();
   server = await startTestServer({ db, now: () => new Date('2026-10-23T14:00:00+07:00') });
+  const login = await server.request('POST', '/api/auth/login', {
+    body: { email: 'an@gradstudio.test', password: 'demo1234' },
+  });
+  assert.equal(login.status, 200, login.text);
+  anToken = login.body.token;
 });
 after(async () => {
   await server?.close();
@@ -19,7 +25,7 @@ beforeEach(async () => {
 });
 const call = (method, path = '', name = 'linh', body) =>
   server.request(method, base + path, {
-    token: name ? tokenFor(name) : undefined,
+    token: name === 'an' ? anToken : name ? tokenFor(name) : undefined,
     body,
   });
 
