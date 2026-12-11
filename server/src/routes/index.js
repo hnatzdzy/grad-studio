@@ -13,6 +13,7 @@ import { staffJobsBodyErrors, staffJobsRouter } from './staff-jobs.js';
 import { bookingsCustomerRouter } from './bookings-customer.js';
 import { paymentsRouter } from './payments.js';
 import { remindersRouter } from './reminders.js';
+import { bookingReviewsRouter, publicReviewsRouter } from './booking-reviews.js';
 
 /** @param {import('express').Express} app */
 export function registerRoutes(app) {
@@ -26,7 +27,9 @@ export function registerRoutes(app) {
   // Two routers share /api/bookings. The gallery router checks the token and role on each of its
   // three routes only, so it goes first and passes every other path on to the bookings router.
   app.use('/api/bookings', galleryRouter);
+  app.use('/api/bookings', bookingReviewsRouter);
   app.use('/api/bookings', bookingsCustomerRouter);
+  app.use('/api/reviews', publicReviewsRouter);
   app.use('/api/payments', paymentsRouter);
   app.use('/api/reminders', remindersRouter);
   app.use('/api/previews', previewsRouter);
