@@ -1,0 +1,12 @@
+﻿# PR 91 review follow-up on the integrated base
+
+Branch: `vy/booking-reviews`. Merge commit `bd0f48d2` includes #84 at `1a01e62873d93edc6ba41e574c43bf34fecf96f9` without conflicts. Contract notes were corrected first in `367464bb`; browser regression `802fbdac` precedes source `82eaf46b`.
+
+- Cancelled GS-1023 is prepared through the Admin cancel API. The red capture shows the misleading review card. The source now omits BookingReview for status Đã hủy without changing the other booking-detail sections.
+- Browser `green/browser-results.json`: 41 checks passed, no failures, at 360/768/1280. Cancelled detail and reload, completed GS-1022 prepared through final-link/receive APIs, empty validation, POST errors with draft retention, one in-flight POST, focus restoration, real submission and saved review after reload are covered. A separate PostgreSQL database was used; the human demo database was not reset. Screenshots were captured; cancelled-360 and saved-1280 were visually inspected. These are headless checks, not a manual screen-reader/cross-browser audit.
+- `intermediate-selector` retains the failed browser attempt: the older empty-form scenario selected the first star after star-entry UI was added, so the rating was already populated. The selector now explicitly clicks the write-review button; all assertions remain unchanged. REVIEW_QA_BASE supports the isolated preview port.
+- Original checker: 195/196 examples, 14/15 files, reviews 21/21. The only failure remains gallery.md:443 (expected/actual HTTP 200 with JPEG body). Runner and course checker match 311a1df; checker SHA256 e50c242f1f99c6547d46adc4eee08f39c27d26f7bf3244a5cdfa032a2b441a34. No adapter or gate change.
+- Root tests: 224/224, zero fail/cancel/skip/todo, 45.141 seconds. Production build passed with the existing chunk-size warning.
+- The first container copy omitted client/src/api/payments.js, imported by the ZaloPay test. Its 691-pass/1-fail report is retained as incomplete-copy-server.tap and excluded from acceptance. The full suite is rerun after copying client/src and client/package.json. Initial contract setup also lacked FRONTEND.md/BACKEND.md; they were copied before the recorded checker run. Docker port forwarding was unavailable after restart; a temporary OS-temp TCP relay connected the browser QA API to its isolated PostgreSQL, without repository infrastructure changes.
+
+Final full-server result: pending.

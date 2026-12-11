@@ -19,7 +19,8 @@ const out = pr91
     ? join(here, 'star-entry')
     : here;
 mkdirSync(out, { recursive: true });
-const base = pr91 ? 'http://127.0.0.1:5189' : 'http://127.0.0.1:5187';
+const base =
+  process.env.REVIEW_QA_BASE || (pr91 ? 'http://127.0.0.1:5189' : 'http://127.0.0.1:5187');
 const profile = mkdtempSync(join(tmpdir(), 'gradstudio-reviews-chrome-'));
 const chrome = spawn(
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -337,7 +338,7 @@ try {
         `document.querySelector('.booking-review-card').scrollIntoView({block:'center'})`,
       );
       await shot(`review-empty-${width}`);
-      await evaluate(`document.querySelector('.booking-review-empty button').click()`);
+      await evaluate(`document.querySelector('.booking-review-empty .cu-button').click()`);
       await wait('document.querySelector("dialog.booking-review-dialog:modal")');
       const before = postCount;
       await evaluate(
@@ -419,7 +420,7 @@ try {
       );
     }
     policy = 'none';
-    await evaluate(`document.querySelector('.booking-review-empty button').click()`);
+    await evaluate(`document.querySelector('.booking-review-empty .cu-button').click()`);
     await wait('document.querySelector(".booking-review-dialog:modal")');
     await evaluate(
       `document.querySelector('.booking-review-dialog input[value="5"]').click(); document.querySelector('.booking-review-dialog textarea').focus()`,
