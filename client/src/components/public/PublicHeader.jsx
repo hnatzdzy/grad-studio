@@ -3,7 +3,8 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../../auth/roles.js';
 import { keepDialogTabFocus } from '../keepDialogTabFocus.js';
-import UiIcon from '../UiIcon.jsx';
+import CustomerAccountMenu from '../customer/CustomerAccountMenu.jsx';
+import CustomerNotifications from '../customer/CustomerNotifications.jsx';
 import Logo from './Logo.jsx';
 
 // The header of the export (components/customer/Header.tsx) on the F1 pages.
@@ -63,6 +64,7 @@ export default function PublicHeader() {
   const [open, setOpen] = useState(false);
   const drawer = useRef(null);
   const toggle = useRef(null);
+  const header = useRef(null);
 
   const signedIn = status === 'signedIn';
   const isCustomer = signedIn && user.role === 'customer';
@@ -82,6 +84,35 @@ export default function PublicHeader() {
       ]
     : NAV;
   const drawerLinks = isCustomer ? [...links, REMINDERS] : links;
+
+  useEffect(() => {
+    if (!isCustomer) return undefined;
+    function close(event) {
+      header.current?.querySelectorAll('.customer-popover[open]').forEach((menu) => {
+        if (event.type === 'keydown' && event.key !== 'Escape') return;
+        if (event.type !== 'keydown' && menu.contains(event.target)) return;
+        menu.open = false;
+        const interactive = event.target.closest?.('button, a, input, summary, select, textarea');
+        if (event.type === 'keydown' || !interactive) {
+          // Prevent a background pointer's native default from blurring the restored trigger.
+          if (event.type === 'pointerdown') event.preventDefault();
+          menu.querySelector('summary').focus();
+        }
+      });
+    }
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [isCustomer]);
+
+  useEffect(() => {
+    header.current?.querySelectorAll('.customer-popover[open]').forEach((menu) => {
+      menu.open = false;
+    });
+  }, [pathname, search]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
@@ -126,7 +157,7 @@ export default function PublicHeader() {
   ].join(' ');
 
   return (
-    <header className={className}>
+    <header className={className} ref={header}>
       <div className="pub-header-inner">
         <Logo />
 
@@ -142,24 +173,22 @@ export default function PublicHeader() {
           </ul>
         </nav>
 
-        <div className="pub-account">
+        <div className={'pub-account' + (isCustomer ? ' customer-header-actions' : '')}>
           {signedIn && (
             <>
-              {isCustomer && (
-                <NavLink
-                  to={REMINDERS.to}
-                  end={REMINDERS.end}
-                  className="pub-icon-button pub-reminders-link"
-                  aria-label={REMINDERS.label}
-                  title={REMINDERS.label}
-                >
-                  <UiIcon name="bell" />
-                </NavLink>
+              {isCustomer ? (
+                <>
+                  <CustomerNotifications />
+                  <CustomerAccountMenu user={user} onSignOut={handleSignOut} />
+                </>
+              ) : (
+                <>
+                  <UserChip user={user} />
+                  <button type="button" className="pub-text-action" onClick={handleSignOut}>
+                    Đăng xuất
+                  </button>
+                </>
               )}
-              <UserChip user={user} />
-              <button type="button" className="pub-text-action" onClick={handleSignOut}>
-                Đăng xuất
-              </button>
             </>
           )}
           {status === 'signedOut' && (
