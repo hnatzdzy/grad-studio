@@ -17,7 +17,7 @@ Read AGENTS.md, plan §10, PO-DECISIONS and the ten required BACKEND.md items in
 | Focused server tests, 15 existing files | 89/89, 31.805 seconds, no fail/cancel/skip/todo | `focused-tests.tap` |
 | Clock/backfill and suggestion wording, two more existing files | 8/8, 3.309 seconds, no fail/cancel/skip/todo | `clock-tests.tap` |
 | Full PA#4 strict contract, fresh seed and Express per file | 13/14 files, 174/175 examples, one failing binary example; process exit 1 | `contract-results.json` |
-| Root mock/log tests | 224/224, 46.764 seconds, Windows Node 24.12.0; no fail/cancel/skip/todo | `root-tests.tap` |
+| Root mock/log tests | 224/224, 46.764 seconds, Windows Node 24.12.0; no fail/cancel/skip/todo | `root-tests.tap` is the retained historical filename; its contents are Node's spec-reporter text, not TAP |
 
 The 15 focused files are `auth`, `require-auth`, `config`, `S1-injection`, `S2-secret`, `S3-cors`, `S4-ownership`, `R1-clash`, `availability-api`, `f7-api`, `R8-PO37-live-checkout`, `R8-provider-policy`, `admin`, `admin-status` and `admin-notifications` (all `.test.js` under `server/test/`). The additional two are `R8-clock-backfill.test.js` and `R1-suggestion-note.test.js`. These are selected tests, not a complete server suite or a new constrained benchmark.
 
@@ -25,13 +25,15 @@ The smoke check uses API-issued JWTs for Linh, customer2, Thảo and Superadmin.
 
 ## Reproduction
 
-In a Linux Node 22 source copy with locked server dependencies installed, point DATABASE_URL at a **disposable** PostgreSQL 17 database ending in `_test`, then run from the repository root:
+In a clean Linux Node 22 source copy **without `server/.env`**, with locked server dependencies installed, point DATABASE_URL at your own **disposable** PostgreSQL 17 database ending in `_test`, then run from the repository root:
 
 ```sh
 node checks/backend-docs-20261210/smoke.mjs
 ```
 
-This script **reseeds the database**. It copies `.env.example` into its temporary folder to check the copy step, and runs npm seed/migrate/start in `server/` with explicit shell environment overrides. It does not read or validate anyone's real private environment file. Its process-group shutdown is Linux-specific; the PowerShell application commands in BACKEND.md remain ordinary npm commands.
+This script **reseeds the database**. Copying `.env.example` into its temporary folder proves that the example exists and is readable; npm does not load that copied file, so this does not validate configuration from the example. npm seed/migrate/start run in `server/` with explicit shell environment overrides. Their `--env-file-if-exists=.env` resolves to `server/.env`: if that private file exists, unset variables (including SMTP and gateway settings) can be loaded from it. The recorded run used an archived source copy without that file; reproduce under that same condition rather than claiming the helper always avoids private files. Its process-group shutdown is Linux-specific; the PowerShell application commands in BACKEND.md remain ordinary npm commands.
+
+The helper's guard checks only the database name suffix `_test`; it does **not** restrict the hostname or prove the database is disposable. Inspect DATABASE_URL and use your own local or isolated Docker database. A shared database ending in `_test` would also pass the guard and be erased. This is a documented limitation of the unchanged helper, not an added host allowlist.
 
 For the contract run, set a random JWT_SECRET, random VNP_HASH_SECRET, `VNP_TMN_CODE=CONTRACTCHECK`, `APP_NOW=2026-10-23T14:00`, an absolute temporary UPLOAD_DIR and the disposable DATABASE_URL, then:
 
@@ -39,7 +41,7 @@ For the contract run, set a random JWT_SECRET, random VNP_HASH_SECRET, `VNP_TMN_
 node checks/run-server-contract.mjs --output /tmp/backend-docs-contract.json
 ```
 
-These random local signing credentials exercise contract behavior only. The known binary preview case (historically called `gallery.md:442`, now `gallery.md:443` in the scoped checker view) returns 200 and correct image headers, but strict checking reports the non-JSON bytes where the example omits a body. Source request is currently line 444; line numbers change as documentation grows. The original course checker and runner are unchanged. No bypass or marking exception was applied.
+These random local signing credentials exercise contract behavior only. The known binary preview case (historically called `gallery.md:442`) is `gallery.md:443` in both the cited full CI run and this recorded checker run. The source fence opens at 443 and the request is at 444; line numbers change as documentation grows. It returns 200 and correct image headers, but strict checking reports the non-JSON bytes where the example omits a body. The original course checker and runner are unchanged. No bypass or marking exception was applied.
 
 ## Limits and owner handoff
 
