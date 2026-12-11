@@ -30,6 +30,8 @@ let failure = null;
 let writes = 0;
 let refuseWrite = false;
 let refuseRead = false;
+let holdRead = false;
+let heldRead;
 function rpc(method, params = {}) {
   const id = ++serial;
   return new Promise((resolve, reject) => {
@@ -70,6 +72,9 @@ async function check(name, expression) {
   console.info('PASS ' + name);
 }
 async function login(name) {
+  await evaluate(
+    `(() => { try { localStorage.removeItem('gradstudio.token'); } catch { /* blank origin */ } })()`,
+  );
   await rpc('Page.navigate', { url: base + '/dang-nhap' });
   await wait('document.querySelector("input")');
   const status = await evaluate(
@@ -90,6 +95,7 @@ async function key(key) {
       key,
       code: key,
       windowsVirtualKeyCode: key === 'Escape' ? 27 : key === 'Enter' ? 13 : 9,
+      ...(key === 'Enter' && type === 'keyDown' ? { text: '\r', unmodifiedText: '\r' } : {}),
     });
 }
 try {
@@ -121,6 +127,10 @@ try {
     } else if (m.method === 'Fetch.requestPaused') {
       const { requestId, request } = m.params;
       if (request.method === 'PUT') writes++;
+      if (request.method === 'GET' && holdRead) {
+        heldRead = requestId;
+        return;
+      }
       const fail = request.method === 'PUT' ? refuseWrite : refuseRead;
       const args = fail
         ? {
@@ -161,6 +171,11 @@ try {
       `${width}: menu contains customer identity and sign-out`,
       `document.querySelector('.customer-account-menu').textContent.includes('Linh') && !!document.querySelector('.customer-account-menu button')`,
     );
+    await key('Tab');
+    await check(
+      `${width}: Tab reaches the sign-out action`,
+      `document.activeElement === document.querySelector('.customer-account-menu button')`,
+    );
     await key('Escape');
     await check(
       `${width}: Escape closes account menu and restores focus`,
@@ -184,6 +199,10 @@ try {
     await check(
       `${width}: outside pointer closes account menu`,
       `!document.querySelector('.customer-account-menu').open`,
+    );
+    await check(
+      `${width}: outside background restores trigger focus`,
+      `document.activeElement === document.querySelector('.customer-account-menu summary')`,
     );
     await evaluate(`document.querySelector('.customer-notifications summary').click()`);
     await wait('document.querySelector(".customer-notification-link")');
@@ -280,6 +299,14 @@ try {
   await evaluate(`document.querySelector('.customer-notifications summary').click()`);
   await wait('document.querySelector(".customer-notice-panel .async-empty")');
   await check('Customer with no reminders sees empty state', true);
+  await key('Escape');
+  holdRead = true;
+  await evaluate(`document.querySelector('.customer-notifications summary').click()`);
+  await wait('document.querySelector(".customer-notice-panel [data-loading]")');
+  await check('Slow real list request shows loading state', true);
+  holdRead = false;
+  await rpc('Fetch.continueRequest', { requestId: heldRead });
+  await wait('document.querySelector(".customer-notice-panel .async-empty")');
   await evaluate(
     `document.querySelector('.customer-account-menu summary').click(); document.querySelector('.customer-account-menu button').click()`,
   );
