@@ -1,0 +1,26 @@
+{
+  "landmarks": {
+    "banner": [],
+    "navigation": [],
+    "main": [],
+    "contentinfo": [],
+    "complementary": [],
+    "region": []
+  },
+  "headings": [
+    {
+      "level": 2,
+      "name": "Chọn phương thức thanh toán"
+    }
+  ],
+  "unnamed": [],
+  "controls": [
+    "dialog: Chọn phương thức thanh toán",
+    "button: Đóng",
+    "button: VNPay Chưa cấu hình",
+    "button: ZaloPay Chưa cấu hình"
+  ],
+  "live": [],
+  "menuButtons": [],
+  "domHeadings": [1, 2, 2, 2, 2, 2, 2]
+}

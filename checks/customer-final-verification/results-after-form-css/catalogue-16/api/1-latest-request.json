@@ -1,0 +1,8 @@
+{
+  "extras": ["Trang điểm", "Thuê áo cử nhân", "Thuê áo dài"],
+  "package": "Gói thử nghiệm một",
+  "headcount": 12,
+  "packageId": "pkg-thu-nghiem-mot",
+  "shootType": "Kỷ yếu lớp",
+  "preferredStart": "2026-10-28T06:30:00+07:00"
+}

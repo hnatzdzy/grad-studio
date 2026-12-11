@@ -1,0 +1,290 @@
+{
+  "lines": {
+    "text": "Studio vừa gỡ khỏi danh mục: Trang điểm. Dịch vụ này đang có trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó; nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn cần, bạn ghi trong lời nhắn.",
+    "fontSize": "32px",
+    "vw": 345,
+    "lines": [
+      {
+        "left": 97,
+        "right": 265,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 211,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 259,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 273,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 273,
+        "right": 282,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 277,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 226,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 244,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 222,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 260,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 251,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 252,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 276,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 274,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 257,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 207,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 267,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 207,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 204,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 242,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 274,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 221,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 222,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 233,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 281,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 182,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      }
+    ],
+    "outside": 0,
+    "notOwn": 0
+  },
+  "callout": {
+    "rect": {
+      "x": 65,
+      "y": -271,
+      "w": 253,
+      "h": 1602
+    },
+    "inView": true,
+    "coveredBy": null,
+    "vw": 345,
+    "vh": 900,
+    "headerBottom": 209,
+    "fontSize": "32px",
+    "cut": false,
+    "outside": false
+  },
+  "drop": {
+    "rect": {
+      "x": 97,
+      "y": 369,
+      "w": 189,
+      "h": 322
+    },
+    "inView": true,
+    "coveredBy": null,
+    "vw": 345,
+    "vh": 900,
+    "headerBottom": 209,
+    "fontSize": "32px",
+    "cut": false,
+    "outside": false
+  },
+  "ov": {
+    "cw": 345,
+    "over": 0
+  },
+  "clipped": [
+    {
+      "el": "cu-fieldset",
+      "legend": "Dịch vụ thêm (không bắt buộc)",
+      "scrollWidth": 253,
+      "clientWidth": 215,
+      "right": 280,
+      "out": [
+        {
+          "tag": "p",
+          "cls": "cu-hint",
+          "by": 38,
+          "text": "Không tính thêm tiền vào giá gói. Studio"
+        },
+        {
+          "tag": "div",
+          "cls": "cu-callout",
+          "by": 38,
+          "text": "Studio vừa gỡ khỏi danh mục: Trang điểm."
+        },
+        {
+          "tag": "p",
+          "cls": "",
+          "by": 6,
+          "text": "Studio vừa gỡ khỏi danh mục: Trang điểm."
+        },
+        {
+          "tag": "button",
+          "cls": "cu-button",
+          "by": 6,
+          "text": "Bỏ Trang điểm khỏi yêu cầu"
+        }
+      ]
+    }
+  ]
+}

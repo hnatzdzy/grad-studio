@@ -1,0 +1,66 @@
+PASS w1280-h600: the bar is hidden here — {"display":"none","position":"sticky","isStatic":false,"offsetHeight":0,"top":0,"bottom":0,"shown":false,"sticking":false}
+PASS w1280-h600: Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[269,269],"box":[311,311],"bar":{"display":"none","position":"sticky","isStatic":false,"offsetHeight":0,"top":0,"bottom":0,"shown":false,"sticking":false},"room":null}
+PASS w1280-h600: Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[269,269],"box":[228,228]}
+PASS w1280-h600: Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[49,73],"after":[65,89],"headerBottom":65}
+PASS w1280-h600: a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[176,176],"focusedChecked":[true,false,true]}
+PASS w768: the bar is sticking here — {"display":"block","position":"sticky","isStatic":false,"offsetHeight":97,"top":803,"bottom":900,"shown":true,"sticking":true}
+PASS w768: Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[417,417],"box":[412,412],"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":97,"top":474,"bottom":571,"shown":true,"sticking":false},"room":"97px"}
+PASS w768: Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[417,417],"box":[294,294]}
+PASS w768: Tab to a zoom button under the sticking bar brings it wholly above the bar — {"before":[795,839],"after":[759,803],"barTop":803}
+PASS w768: Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[49,73],"after":[65,89],"headerBottom":65}
+PASS w768: a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[289,289],"focusedChecked":[true,false,true]}
+PASS text200-w768: the bar is sticking here — {"display":"block","position":"sticky","isStatic":false,"offsetHeight":241,"top":659,"bottom":900,"shown":true,"sticking":true}
+PASS text200-w768: Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[1045,1045],"box":[350,350],"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":241,"top":659,"bottom":900,"shown":true,"sticking":true},"room":"241px"}
+PASS text200-w768: Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[1045,1045],"box":[231,231]}
+PASS text200-w768: Tab to a zoom button under the sticking bar brings it wholly above the bar — {"before":[651,739],"after":[571,659],"barTop":659}
+PASS text200-w768: Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[89,137],"after":[129,177],"headerBottom":129}
+PASS text200-w768: a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[1141,1141],"focusedChecked":[true,false,true]}
+PASS text200-w360: the bar is static here — {"display":"block","position":"static","isStatic":true,"offsetHeight":443,"top":4832,"bottom":5275,"shown":true,"sticking":false}
+PASS text200-w360: Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[3309,3309],"box":[510,510],"bar":{"display":"block","position":"static","isStatic":true,"offsetHeight":443,"top":1523,"bottom":1966,"shown":true,"sticking":false},"room":null}
+PASS text200-w360: Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[3309,3309],"box":[329,329]}
+PASS text200-w360: Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[169,217],"after":[209,257],"headerBottom":209}
+PASS text200-w360: a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[3405,3405],"focusedChecked":[true,false,true]}
+PASS resize-16 step 1 (768 px): the bar is sticking; --cu-g-bar-room is the bar's height; --cu-g-header-room is the header's height — {"kind":"sticking","room":"97px","headerRoom":"65px","headerBottom":65,"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":97,"top":503,"bottom":600,"shown":true,"sticking":true}}
+PASS resize-16 step 1 (768 px): Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[567,567],"box":[262,262],"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":97,"top":324,"bottom":421,"shown":true,"sticking":false},"room":"97px"}
+PASS resize-16 step 1 (768 px): Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[567,567],"box":[144,144]}
+PASS resize-16 step 1 (768 px): Tab to a zoom button under the sticking bar brings it wholly above the bar — {"before":[495,539],"after":[459,503],"barTop":503}
+PASS resize-16 step 1 (768 px): Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[49,73],"after":[65,89],"headerBottom":65}
+PASS resize-16 step 1 (768 px): a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[439,439],"focusedChecked":[true,false,true]}
+PASS resize-16 step 2 (1280 px): the bar is hidden; --cu-g-bar-room is unset or 0px; --cu-g-header-room is the header's height — {"kind":"hidden","room":null,"headerRoom":"65px","headerBottom":65,"bar":{"display":"none","position":"sticky","isStatic":false,"offsetHeight":0,"top":0,"bottom":0,"shown":false,"sticking":false}}
+PASS resize-16 step 2 (1280 px): Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[269,269],"box":[311,311],"bar":{"display":"none","position":"sticky","isStatic":false,"offsetHeight":0,"top":0,"bottom":0,"shown":false,"sticking":false},"room":null}
+PASS resize-16 step 2 (1280 px): Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[269,269],"box":[228,228]}
+PASS resize-16 step 2 (1280 px): Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[49,73],"after":[65,89],"headerBottom":65}
+PASS resize-16 step 2 (1280 px): a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[176,176],"focusedChecked":[true,false,true]}
+PASS resize-16 step 3 (768 px): the bar is sticking; --cu-g-bar-room is the bar's height; --cu-g-header-room is the header's height — {"kind":"sticking","room":"97px","headerRoom":"65px","headerBottom":65,"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":97,"top":503,"bottom":600,"shown":true,"sticking":true}}
+PASS resize-16 step 3 (768 px): Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[567,567],"box":[262,262],"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":97,"top":324,"bottom":421,"shown":true,"sticking":false},"room":"97px"}
+PASS resize-16 step 3 (768 px): Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[567,567],"box":[144,144]}
+PASS resize-16 step 3 (768 px): Tab to a zoom button under the sticking bar brings it wholly above the bar — {"before":[495,539],"after":[459,503],"barTop":503}
+PASS resize-16 step 3 (768 px): Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[49,73],"after":[65,89],"headerBottom":65}
+PASS resize-16 step 3 (768 px): a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[439,439],"focusedChecked":[true,false,true]}
+PASS resize-32 step 1 (360 px): the bar is static; --cu-g-bar-room is unset or 0px; --cu-g-header-room is the header's height — {"kind":"static","room":null,"headerRoom":"209px","headerBottom":209,"bar":{"display":"block","position":"static","isStatic":true,"offsetHeight":443,"top":4832,"bottom":5275,"shown":true,"sticking":false}}
+PASS resize-32 step 1 (360 px): Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[3309,3309],"box":[510,510],"bar":{"display":"block","position":"static","isStatic":true,"offsetHeight":443,"top":1523,"bottom":1966,"shown":true,"sticking":false},"room":null}
+PASS resize-32 step 1 (360 px): Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[3309,3309],"box":[329,329]}
+PASS resize-32 step 1 (360 px): Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[169,217],"after":[209,257],"headerBottom":209}
+PASS resize-32 step 1 (360 px): a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[3405,3405],"focusedChecked":[true,false,true]}
+PASS resize-32 step 2 (768 px): the bar is sticking; --cu-g-bar-room is the bar's height; --cu-g-header-room is the header's height — {"kind":"sticking","room":"241px","headerRoom":"129px","headerBottom":129,"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":241,"top":659,"bottom":900,"shown":true,"sticking":true}}
+PASS resize-32 step 2 (768 px): Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[1045,1045],"box":[350,350],"bar":{"display":"block","position":"sticky","isStatic":false,"offsetHeight":241,"top":659,"bottom":900,"shown":true,"sticking":true},"room":"241px"}
+PASS resize-32 step 2 (768 px): Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[1045,1045],"box":[231,231]}
+PASS resize-32 step 2 (768 px): Tab to a zoom button under the sticking bar brings it wholly above the bar — {"before":[651,739],"after":[571,659],"barTop":659}
+PASS resize-32 step 2 (768 px): Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[89,137],"after":[129,177],"headerBottom":129}
+PASS resize-32 step 2 (768 px): a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[1141,1141],"focusedChecked":[true,false,true]}
+PASS resize-32 step 3 (360 px): the bar is static; --cu-g-bar-room is unset or 0px; --cu-g-header-room is the header's height — {"kind":"static","room":null,"headerRoom":"209px","headerBottom":209,"bar":{"display":"block","position":"static","isStatic":true,"offsetHeight":443,"top":1923,"bottom":2366,"shown":true,"sticking":false}}
+PASS resize-32 step 3 (360 px): Tab to a wholly visible zoom button does not scroll the page — {"scrollY":[3309,3309],"box":[510,510],"bar":{"display":"block","position":"static","isStatic":true,"offsetHeight":443,"top":1523,"bottom":1966,"shown":true,"sticking":false},"room":null}
+PASS resize-32 step 3 (360 px): Shift+Tab to a wholly visible check box does not scroll the page — {"scrollY":[3309,3309],"box":[329,329]}
+PASS resize-32 step 3 (360 px): Shift+Tab to a check box under the sticky header brings it wholly below the header — {"before":[169,217],"after":[209,257],"headerBottom":209}
+PASS resize-32 step 3 (360 px): a mouse click on a wholly visible check box does not scroll the page — {"scrollY":[3405,3405],"focusedChecked":[true,false,true]}
+PASS route change F9 -> /chat (768 px): the F9 properties are removed and /chat keeps its own scroll padding — {"onF9":["97px","65px"],"onChat":["/chat",null,null,"128px","0px"],"chatDirect":"128px"}
+PASS F1 w360: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[109,824],[153,824],[197,824],[241,824],[285,824]],"play":[159,772,170,44],"playOverText":false,"groupOverText":false}
+PASS F1 w768: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[469,553],[513,553],[557,553],[601,553],[645,553]],"play":[519,501,170,44],"playOverText":false,"groupOverText":false}
+PASS F1 w1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[981,728],[1025,728],[1069,728],[1113,728],[1157,728]],"play":[1031,676,170,44],"playOverText":false,"groupOverText":false}
+PASS F1 text200-w360: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[49,2534],[137,2534],[225,2534],[137,2622],[225,2622]],"play":[32,2430,281,88],"playOverText":false,"groupOverText":false}
+PASS F1 text200-w768: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[281,1464],[369,1464],[457,1464],[545,1464],[633,1464]],"play":[384,1360,337,88],"playOverText":false,"groupOverText":false}
+PASS F1 text200-w1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[793,1233],[881,1233],[969,1233],[1057,1233],[1145,1233]],"play":[896,1129,337,88],"playOverText":false,"groupOverText":false}
+PASS F1 zoom200-1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[389,824],[433,824],[477,824],[521,824],[565,824]],"play":[439,772,170,44],"playOverText":false,"groupOverText":false}
+PASS F1 zoom400-1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll — {"dots":[[69,824],[113,824],[157,824],[201,824],[245,824]],"play":[119,772,170,44],"playOverText":false,"groupOverText":false}
+PASS no exception and no request outside the app — []
+65/65 passed

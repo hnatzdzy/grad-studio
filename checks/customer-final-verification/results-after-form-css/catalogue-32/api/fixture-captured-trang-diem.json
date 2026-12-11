@@ -1,0 +1,26 @@
+{
+  "extras": [
+    {
+      "name": "Trang điểm",
+      "description": "Trang điểm trước giờ chụp.",
+      "position": 0
+    }
+  ],
+  "packageExtras": [
+    {
+      "package_id": "pkg-chan-dung-cv",
+      "extra_name": "Trang điểm",
+      "position": 0
+    },
+    {
+      "package_id": "pkg-ky-yeu",
+      "extra_name": "Trang điểm",
+      "position": 0
+    },
+    {
+      "package_id": "pkg-tot-nghiep-premium",
+      "extra_name": "Trang điểm",
+      "position": 0
+    }
+  ]
+}

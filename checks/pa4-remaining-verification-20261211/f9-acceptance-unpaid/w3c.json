@@ -1,0 +1,46 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "renderedDocuments": [
+    {
+      "name": "k12-unpaid-1280.html.txt",
+      "sha256": "b37ebed0b4f2c08fab30314ae1843435c3c8dfebe07877cde0a88f9b9f1b331b"
+    },
+    {
+      "name": "k12-error-360.html.txt",
+      "sha256": "9f3e754afc3fc0df07711b0a85817008b0e3acb6c31524d2bcd358d5619bd94b"
+    },
+    {
+      "name": "k12-paid-no-link-1280.html.txt",
+      "sha256": "fbd3337dd36291bbad4458392acb7562f30286e495289978b6aea4b395ea9c3f"
+    },
+    {
+      "name": "k12-unpaid-360.html.txt",
+      "sha256": "b37ebed0b4f2c08fab30314ae1843435c3c8dfebe07877cde0a88f9b9f1b331b"
+    },
+    {
+      "name": "k11-grid-360.html.txt",
+      "sha256": "d33eeac6cd51504c2856aed10ee48b344a70e2905af3c01dc445e86052646ec7"
+    },
+    {
+      "name": "k11-grid-1280.html.txt",
+      "sha256": "69065ab21188399927dc804fb3184a1ed9de352c557d6057d75115c5996bd8bf"
+    },
+    {
+      "name": "k11-dialog-1280.html.txt",
+      "sha256": "0816ce91e7e01d188713b6b3606b6437c32edf8f590472d292645ec1d2c514be"
+    },
+    {
+      "name": "k11-stack-360.html.txt",
+      "sha256": "ea3c2f14da7005dd4a2d721257d33c09ac99b2f434e583ef4afe7e31d6faf34d"
+    }
+  ]
+}

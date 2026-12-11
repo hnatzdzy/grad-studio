@@ -1,0 +1,67 @@
+{
+  "proposalId": "prop-2",
+  "decision": "accepted",
+  "leaveBy": "Đăng xuất in the site header (mouse): the app signs out and moves to /dang-nhap",
+  "held": [
+    {
+      "path": "/api/conversations/conv-linh-pending/proposal-answers",
+      "method": "POST",
+      "stage": "Response",
+      "status": 201
+    }
+  ],
+  "whileHeld": {
+    "index": 2,
+    "count": 3,
+    "pill": "Chờ bạn trả lời",
+    "buttons": [
+      {
+        "text": "Đang gửi…",
+        "disabled": true
+      },
+      {
+        "text": "Từ chối",
+        "disabled": true
+      }
+    ],
+    "error": null
+  },
+  "beforeRelease": {
+    "path": "/dang-nhap",
+    "h1": "Đăng nhập",
+    "threadTitle": null,
+    "notice": null,
+    "focus": null,
+    "cardOfP": false,
+    "cardError": null,
+    "alerts": [],
+    "chatPane": false,
+    "signedIn": false,
+    "listRowA": null,
+    "scrollY": 0
+  },
+  "released": ["/api/conversations/conv-linh-pending/proposal-answers"],
+  "afterRelease": {
+    "path": "/dang-nhap",
+    "h1": "Đăng nhập",
+    "threadTitle": null,
+    "notice": null,
+    "focus": null,
+    "cardOfP": false,
+    "cardError": null,
+    "alerts": [],
+    "chatPane": false,
+    "signedIn": false,
+    "listRowA": null,
+    "scrollY": 0
+  },
+  "focusGeom": null,
+  "post": {
+    "path": "/api/conversations/conv-linh-pending/proposal-answers",
+    "request": {
+      "proposalId": "prop-2",
+      "decision": "accepted"
+    },
+    "status": 201
+  }
+}

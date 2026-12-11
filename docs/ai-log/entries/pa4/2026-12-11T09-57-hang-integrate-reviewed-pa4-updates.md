@@ -1,0 +1,49 @@
+### 2026-12-11 09:57 — Hằng — Integrate reviewed PA#4 updates and verify the final local tree
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-11T09-31-hang-integrate-reviewed-pa4-updates.md`, committed in `7169561`.
+- **Changed (merge commits, author Truc Hang, `npm run check` exit 0 before each):**
+  - `39035d2` merges #77 `c0ce349` (Yến's Admin expiry fix `8a4602e`, test `60f7b7b`);
+  - `04e1268` merges #89 `8788605`;
+  - `c03373b` merges #90 `e63351b`;
+  - `5a9d40d` merges main `1ace55b` (#87).
+  - No conflict. Each staged blob equals its target's blob, and each index tree equals `git merge-tree`. Not pushed.
+- **Added, not staged:** `checks/pa4-integration-20261211.md`, evidence `checks/pa4-integration-20261211/`, a dated note in `BACKEND.md`, and this entry.
+- **Checks run by the assistant on tree `6b80fd3`:**
+  - root 224/224;
+  - runner 6/7 (Windows `SIGTERM` limitation);
+  - PA#3 normal 162/162;
+  - client build to a temp folder;
+  - ten targeted server files 86/86;
+  - full server suite once, 679/680. One lock-wait setup assertion in `R7-admin-payment-expiry.test.js` failed; three reruns of that file passed 21/21;
+  - PA#4 strict 174/175, 13/14 files, only `gallery.md:443` (FAIL);
+  - Admin bell 9/9;
+  - #86 guard 47/48, with the Nu step failing on Java 11;
+  - request form `catalogue-32` 78/78 and `catalogue-16` 77/77, Nu not run;
+  - `client/dist/` 99 per-file hashes identical at start and end.
+  - Environment: Node 22.20.0, PostgreSQL 17.11, `127.0.0.1:55437/gradstudio_test`. Only `DATABASE_URL` was taken from `server/.env`; no gateway or SMTP keys were loaded.
+- **Read, not run:**
+  - Codex posted Approve reviews `6291917880` (#89) and `6291918239` (#90) with Hằng's approval.
+  - Earlier results of Vy, Yến and CI are cited only for comparison.
+- **Environment actions:** Docker Desktop was not running. The assistant asked, Hằng approved, and the assistant launched it. The test container started with the engine. Afterwards the assistant stopped the mock and Express it had started, then the container and Docker Desktop.
+- **Went wrong:**
+  - The first Nu attempt failed because vnu 26.12.9 needs Java 17+ and only Java 11 is installed. The harness check caught it. The customer runs were then made without `--vnu`, and the report marks Nu as not run.
+  - `grep` read the PA#3 log as binary because of ANSI codes, and `grep -a` was needed.
+  - The first name comparison for `catalogue-16` read the wrong JSON key; the comparison was rerun on `results`.
+- **Rejected:** editing Yến's test to remove the race, or her brief's blank line at EOF; both were reported instead.
+- **Update (2026-12-11 10:16):** corrections after Codex's review, and a supplementary Nu run.
+  - Request: `docs/brief/entries/pa4/2026-12-11T10-08-hang-correct-integration-record-and-complete-nu.md`, committed in `4f357a2`.
+  - **Corrected cause:** the report and the `BACKEND.md` note stated a clock-resolution race as the cause and called it "not a product failure". That was too firm.
+    - The facts stay: full suite **FAIL 679/680**; the failure is at `R7-admin-payment-expiry.test.js:173`, inside the lock-held callback, before release; targeted 86/86; three reruns of that file 21/21.
+    - The timing cause is a hypothesis.
+    - The `observed − deadline` margins (612 µs to 19.3 ms, 14 lines) are now computed from the saved TAP lines.
+    - The "−0.4…+0.7 ms offset" came from a one-off script whose console output was not saved. It is withdrawn as unverified.
+  - **Corrected count:** the 30 raw files with trailing blanks are 18 customer HTML, 8 guard HTML and 4 tool outputs, not "26 customer HTML". The report now lists the exact 30 paths to exclude.
+  - **Posted:** one issue comment on #77 tagging @liberosis121 and @NhatVy177, read back with matching body and author `TrucHang676`: https://github.com/NhatVy177/grad-studio/pull/77#issuecomment-7608524281. Yến's test was not changed.
+  - **Nu, run separately:**
+    - Runtime: Java 17+ was not found in the usual tool folders. The assistant downloaded the Temurin JRE 21.0.13.1+2 zip from Adoptium's GitHub release into the scratchpad. Its SHA-256 `e15ee1e5…` equals both the API checksum and the release `.sha256.txt`. No install, and no PATH or JAVA_HOME change.
+    - Checker: the same `vnu.jar` 26.12.9 (`92b0cb70…`).
+    - Result on the 26 saved HTML files: exit 0, 0 errors, 0 warnings. A control file with three deliberate errors gave exit 1 and 3 errors.
+    - Saved in `checks/pa4-integration-20261211/nu-supplementary/`. The browser results stay 47/48, 78/78 and 77/77.
+  - **Preserved:** the 224 original evidence files and the 99 `client/dist/` files keep their hashes. No DB or Docker was used.
+  - **Went wrong in this turn:** the first copy of `run-nu.mjs` used `console.log`, which the repo's ESLint refuses. It was changed to `console.info` and Nu was run again from the saved copy. The first figure for the margin lines (13) was miscounted and corrected to 14 before handover.

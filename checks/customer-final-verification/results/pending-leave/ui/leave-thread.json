@@ -1,0 +1,89 @@
+{
+  "proposalId": "prop-1",
+  "decision": "declined",
+  "leaveBy": "the row of conv-linh-1024 in the thread list (mouse), same mounted /chat page",
+  "held": [
+    {
+      "path": "/api/conversations/conv-linh-pending/proposal-answers",
+      "method": "POST",
+      "stage": "Response",
+      "status": 201
+    }
+  ],
+  "whileHeld": {
+    "index": 1,
+    "count": 2,
+    "pill": "Chờ bạn trả lời",
+    "buttons": [
+      {
+        "text": "Đồng ý",
+        "disabled": true
+      },
+      {
+        "text": "Đang gửi…",
+        "disabled": true
+      }
+    ],
+    "error": null
+  },
+  "beforeRelease": {
+    "path": "/chat?conversationId=conv-linh-1024",
+    "h1": "Tin nhắn với studio",
+    "threadTitle": "Gói Tốt nghiệp Premium",
+    "notice": null,
+    "focus": {
+      "tag": "h2",
+      "id": "cu-thread-title",
+      "text": "Gói Tốt nghiệp Premium"
+    },
+    "cardOfP": false,
+    "cardError": null,
+    "alerts": [],
+    "chatPane": true,
+    "signedIn": true,
+    "listRowA": "Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang tư vấn",
+    "scrollY": 0
+  },
+  "released": ["/api/conversations/conv-linh-pending/proposal-answers"],
+  "afterRelease": {
+    "path": "/chat?conversationId=conv-linh-1024",
+    "h1": "Tin nhắn với studio",
+    "threadTitle": "Gói Tốt nghiệp Premium",
+    "notice": null,
+    "focus": {
+      "tag": "h2",
+      "id": "cu-thread-title",
+      "text": "Gói Tốt nghiệp Premium"
+    },
+    "cardOfP": false,
+    "cardError": null,
+    "alerts": [],
+    "chatPane": true,
+    "signedIn": true,
+    "listRowA": "Gói Tốt nghiệp PremiumĐang chờ bạn trả lời đề xuấtĐề xuất đang chờ bạn trả lờiĐang tư vấn",
+    "scrollY": 0
+  },
+  "focusGeom": {
+    "tag": "h2",
+    "id": "cu-thread-title",
+    "type": null,
+    "role": null,
+    "name": "Gói Tốt nghiệp Premium",
+    "rect": {
+      "x": 437,
+      "y": 190,
+      "w": 413,
+      "h": 32
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  "post": {
+    "path": "/api/conversations/conv-linh-pending/proposal-answers",
+    "request": {
+      "proposalId": "prop-1",
+      "decision": "declined"
+    },
+    "status": 201
+  }
+}

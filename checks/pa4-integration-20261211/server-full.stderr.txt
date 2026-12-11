@@ -1,0 +1,1 @@
+[with-test-env] db=127.0.0.1:55437/gradstudio_test APP_NOW=2026-10-23T14:00 UPLOAD_DIR=C:\Users\DELL\AppData\Local\Temp\gradstudio-int-uploads-1kDqCz

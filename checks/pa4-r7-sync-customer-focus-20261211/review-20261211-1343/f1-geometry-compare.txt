@@ -1,0 +1,20 @@
+w360: original vs after DIFFER in content | before(review) vs after content
+   original {"hero":[0,0,345,900],"last":763,"dots":[[109,824,44,44],[153,824,44,44],[197,824,44,44],[241,824,44,44],[285,824,44,44]],"play":[159,772,170,44]}
+   after    {"hero":[0,0,345,900],"last":763,"dots":[[109,824,44,44],[153,824,44,44],[197,824,44,44],[241,824,44,44],[285,824,44,44]],"play":[159,772,170,44]}
+w768: original vs after identical | before(review) vs after identical
+w1280: original vs after identical | before(review) vs after identical
+text200-w360: original vs after DIFFER in hero,content,dots,play | before(review) vs after content
+   original {"hero":[0,0,345,2686],"last":2426,"dots":[[-127,2534,88,88],[-39,2534,88,88],[49,2534,88,88],[137,2534,88,88],[225,2534,88,88]],"play":[-24,2430,337,88]}
+   after    {"hero":[0,0,345,2774],"last":2426,"dots":[[49,2534,88,88],[137,2534,88,88],[225,2534,88,88],[137,2622,88,88],[225,2622,88,88]],"play":[32,2430,281,88]}
+text200-w768: original vs after DIFFER in content | before(review) vs after content
+   original {"hero":[0,0,753,1616],"last":1356,"dots":[[281,1464,88,88],[369,1464,88,88],[457,1464,88,88],[545,1464,88,88],[633,1464,88,88]],"play":[384,1360,337,88]}
+   after    {"hero":[0,0,753,1616],"last":1356,"dots":[[281,1464,88,88],[369,1464,88,88],[457,1464,88,88],[545,1464,88,88],[633,1464,88,88]],"play":[384,1360,337,88]}
+text200-w1280: original vs after DIFFER in content | before(review) vs after content
+   original {"hero":[0,0,1265,1385],"last":1125,"dots":[[793,1233,88,88],[881,1233,88,88],[969,1233,88,88],[1057,1233,88,88],[1145,1233,88,88]],"play":[896,1129,337,88]}
+   after    {"hero":[0,0,1265,1385],"last":1125,"dots":[[793,1233,88,88],[881,1233,88,88],[969,1233,88,88],[1057,1233,88,88],[1145,1233,88,88]],"play":[896,1129,337,88]}
+zoom200-1280: original vs after DIFFER in content | before(review) vs after content
+   original {"hero":[0,0,625,900],"last":667,"dots":[[389,824,44,44],[433,824,44,44],[477,824,44,44],[521,824,44,44],[565,824,44,44]],"play":[439,772,170,44]}
+   after    {"hero":[0,0,625,900],"last":667,"dots":[[389,824,44,44],[433,824,44,44],[477,824,44,44],[521,824,44,44],[565,824,44,44]],"play":[439,772,170,44]}
+zoom400-1280: original vs after DIFFER in content | before(review) vs after content
+   original {"hero":[0,0,305,900],"last":763,"dots":[[69,824,44,44],[113,824,44,44],[157,824,44,44],[201,824,44,44],[245,824,44,44]],"play":[119,772,170,44]}
+   after    {"hero":[0,0,305,900],"last":763,"dots":[[69,824,44,44],[113,824,44,44],[157,824,44,44],[201,824,44,44],[245,824,44,44]],"play":[119,772,170,44]}

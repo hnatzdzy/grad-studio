@@ -1,0 +1,53 @@
+{
+  "info": {
+    "tag": "h3",
+    "id": "msg-7-title",
+    "className": "cu-card-title",
+    "text": "Đề xuất lịch chụp",
+    "proposalId": "prop-4",
+    "describedBy": ["Bạn đã từ chối"]
+  },
+  "geom": {
+    "tag": "h3",
+    "id": "msg-7-title",
+    "type": null,
+    "role": null,
+    "name": "ĐỀ XUẤT LỊCH CHỤP",
+    "rect": {
+      "x": 98,
+      "y": 581,
+      "w": 149,
+      "h": 154
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  "ax": {
+    "role": "heading",
+    "name": "ĐỀ XUẤT LỊCH CHỤP",
+    "description": "Bạn đã từ chối"
+  },
+  "cardBefore": {
+    "index": 4,
+    "count": 5,
+    "pill": "Chờ bạn trả lời",
+    "buttons": [
+      {
+        "text": "Đồng ý",
+        "disabled": false
+      },
+      {
+        "text": "Từ chối",
+        "disabled": false
+      }
+    ],
+    "error": null
+  },
+  "cardAfter": {
+    "index": 4,
+    "count": 5,
+    "pill": "Bạn đã từ chối",
+    "buttons": [],
+    "error": null
+  }
+}

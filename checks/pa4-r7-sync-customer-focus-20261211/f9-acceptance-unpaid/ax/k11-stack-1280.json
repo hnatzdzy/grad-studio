@@ -1,0 +1,69 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Điều hướng chính"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": ["ĐÃ CHỌN"],
+    "region": ["GHI CHÚ CHO STUDIO"]
+  },
+  "headings": [
+    {
+      "level": 2,
+      "name": "DỊCH VỤ"
+    },
+    {
+      "level": 2,
+      "name": "TÀI KHOẢN"
+    },
+    {
+      "level": 2,
+      "name": "LIÊN HỆ"
+    },
+    {
+      "level": 1,
+      "name": "Chọn ảnh cần chỉnh"
+    },
+    {
+      "level": 2,
+      "name": "GHI CHÚ CHO STUDIO"
+    },
+    {
+      "level": 2,
+      "name": "ĐÃ CHỌN"
+    }
+  ],
+  "unnamed": [],
+  "controls": [
+    "link: Grad Studio",
+    "link: Thông báo",
+    "link: Lịch chụp của tôi, Linh",
+    "button: Đăng xuất",
+    "button: Về lưới",
+    "button: Ảnh trước",
+    "button: Ảnh sau",
+    "link: Grad Studio",
+    "link: ← Xem chi tiết booking",
+    "button: Tất cả 12",
+    "button: Đã chọn 3",
+    "button: Lưới",
+    "button: Từng ảnh",
+    "checkbox: Chọn ảnh 003",
+    "textbox: Ghi chú ảnh ph-GS-1020-001",
+    "textbox: Ghi chú ảnh ph-GS-1020-002",
+    "textbox: Ghi chú ảnh ph-GS-1020-003",
+    "button: Lưu lựa chọn",
+    "button: Thanh toán 70% (483.000đ)",
+    "link: Tin nhắn",
+    "link: Thông báo nhắc lịch",
+    "link: Lịch chụp của tôi",
+    "button: Đăng xuất",
+    "link: Trang chủ",
+    "link: Gói chụp",
+    "link: Tin nhắn",
+    "link: Lịch chụp của tôi"
+  ],
+  "live": ["status: "],
+  "menuButtons": [],
+  "domHeadings": [1, 2, 2, 2, 2, 2]
+}

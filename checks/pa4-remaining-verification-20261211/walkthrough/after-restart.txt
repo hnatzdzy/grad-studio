@@ -1,0 +1,8 @@
+PASS restart without seed: GS-1024 is still Hoàn thành for Linh (200)
+PASS restart: the final link and the saved choice are still in the gallery (200)
+PASS restart: the uploaded preview file is still served from UPLOAD_DIR (200)
+PASS restart: the reminder of GS-1024 is still listed (200)
+PASS restart: GS-1025 is still Đã hủy for Thảo (200)
+PASS restart: Tuấn’s GS-1024 jobs are all Hoàn thành (200)
+
+6/6 steps passed

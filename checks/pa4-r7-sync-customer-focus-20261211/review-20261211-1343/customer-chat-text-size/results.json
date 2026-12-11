@@ -1,0 +1,1001 @@
+{
+  "environment": {
+    "scenario": "text-size",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/224816407564/scratchpad/r7/build-review-after",
+    "buildIndexSha256": "9caa51bd96d102471955f0abf851117d7c37e346e464a7c1d74ace2a3f0a412d",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-11T07:15:59.353Z",
+  "passed": 153,
+  "total": 153,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-offer-accepted: accepted prop-offer-accepted, no booking, 3 messages (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in customer-text-200: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "env",
+      "name": "text-200 profile: root font size 32px (Chrome setting)",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "kind": "ui",
+      "name": "text-size-1280 opened from the chat: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard text-size-1280: every Tab stop of the form on screen and not covered (13 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "submit text-size-1280: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "the request change: 201, prop-offer-accepted invalidated with \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"status\":201,\"cp\":\"invalidated\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":347,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":1138,\"max\":2012,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-360: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-360: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":420,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":830,\"max\":1392,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-768: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-768: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":784,\"bottom\":828,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":409,\"bottom\":727,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":0,\"max\":387,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":881,\"max\":881}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-1280: Tab from the top reaches the box (15 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-1280: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":489,\"bottom\":619,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-1749,\"bottom\":328,\"inView\":true,\"coveredBy\":\"div.pub-header-inner\"},\"siteHeaderBottom\":209,\"page\":{\"scrollY\":9099,\"max\":11189,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-360: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-360: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-151,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":2919,\"max\":4665,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-text-200-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-text-200-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-768: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-768: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-56,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":2529,\"max\":4275,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-text-200-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-text-200-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-1280: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated-text-200-1280: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in admin: /admin/hoi-thoai?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /admin/hoi-thoai?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/admin/hoi-thoai?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "A1 before the new proposal: the history says the proposal is void; Tạo booking gives the PO 36 reason; the form starts at 27/10 09:00",
+      "ok": true,
+      "detail": "{\"reason\":\"Khách đã gửi yêu cầu đổi giờ\",\"when\":{\"day\":\"2026-10-27\",\"time\":\"09:00\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "A1: Thảo checks 27/10 (free) and sends the new proposal; A1 shows it pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "pending-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":80,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":1752,\"max\":2626,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-360: Tab from the top reaches the box (9 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-360: Shift+Tab from the box back to the pane header (4 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-360: Đồng ý and Từ chối were Tab stops on the way, on screen and not covered",
+      "ok": true,
+      "detail": "[{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Đồng ý\",\"rect\":{\"x\":50,\"y\":492,\"w\":245,\"h\":44},\"inView\":true,\"coveredBy\":null},{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Từ chối\",\"rect\":{\"x\":50,\"y\":544,\"w\":245,\"h\":44},\"inView\":true,\"coveredBy\":null}]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":207,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":1341,\"max\":1903,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-768: Tab from the top reaches the box (9 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-768: Shift+Tab from the box back to the pane header (4 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-768: Đồng ý and Từ chối were Tab stops on the way, on screen and not covered",
+      "ok": true,
+      "detail": "[{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Đồng ý\",\"rect\":{\"x\":74,\"y\":492,\"w\":199,\"h\":44},\"inView\":true,\"coveredBy\":null},{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Từ chối\",\"rect\":{\"x\":281,\"y\":492,\"w\":199,\"h\":44},\"inView\":true,\"coveredBy\":null}]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":784,\"bottom\":828,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":196,\"bottom\":727,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":0,\"max\":387,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":1392,\"max\":1392}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-1280: Tab from the top reaches the box (17 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-1280: Shift+Tab from the box back to the pane header (4 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-1280: Đồng ý and Từ chối were Tab stops on the way, on screen and not covered",
+      "ok": true,
+      "detail": "[{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Đồng ý\",\"rect\":{\"x\":418,\"y\":578,\"w\":199,\"h\":44},\"inView\":true,\"coveredBy\":null},{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Từ chối\",\"rect\":{\"x\":625,\"y\":578,\"w\":199,\"h\":44},\"inView\":true,\"coveredBy\":null}]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":489,\"bottom\":619,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-3544,\"bottom\":328,\"inView\":true,\"coveredBy\":\"div.pub-header-inner\"},\"siteHeaderBottom\":209,\"page\":{\"scrollY\":12699,\"max\":14789,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-360: Tab from the top reaches the box (9 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-360: Shift+Tab from the box back to the pane header (4 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-360: Đồng ý and Từ chối were Tab stops on the way, on screen and not covered",
+      "ok": true,
+      "detail": "[{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Đồng ý\",\"rect\":{\"x\":98,\"y\":513,\"w\":149,\"h\":130},\"inView\":true,\"coveredBy\":null},{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Từ chối\",\"rect\":{\"x\":98,\"y\":659,\"w\":149,\"h\":130},\"inView\":true,\"coveredBy\":null}]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-688,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":4145,\"max\":5891,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-text-200-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-text-200-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-768: Tab from the top reaches the box (9 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-768: Shift+Tab from the box back to the pane header (4 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-768: Đồng ý and Từ chối were Tab stops on the way, on screen and not covered",
+      "ok": true,
+      "detail": "[{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Đồng ý\",\"rect\":{\"x\":98,\"y\":534,\"w\":557,\"h\":88},\"inView\":true,\"coveredBy\":null},{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Từ chối\",\"rect\":{\"x\":98,\"y\":638,\"w\":557,\"h\":88},\"inView\":true,\"coveredBy\":null}]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-585,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":3652,\"max\":5398,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-text-200-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-text-200-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-1280: Tab from the top reaches the box (9 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-1280: Shift+Tab from the box back to the pane header (4 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "pending-text-200-1280: Đồng ý and Từ chối were Tab stops on the way, on screen and not covered",
+      "ok": true,
+      "detail": "[{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Đồng ý\",\"rect\":{\"x\":98,\"y\":534,\"w\":814,\"h\":88},\"inView\":true,\"coveredBy\":null},{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Từ chối\",\"rect\":{\"x\":98,\"y\":638,\"w\":814,\"h\":88},\"inView\":true,\"coveredBy\":null}]"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard text-200 360: Tab reaches Đồng ý of the pending proposal (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard text-200 360: Enter on Đồng ý sends one POST (accepted), 201, Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"posts\":1,\"status\":201}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard text-200 360: after Đồng ý the focus is on the heading of the card just accepted (Bạn đã đồng ý), on screen and not covered",
+      "ok": true,
+      "detail": "{\"focusCard\":{\"tag\":\"h3\",\"role\":null,\"className\":\"cu-card-title\",\"text\":\"Đề xuất lịch chụp\",\"cardPill\":\"Bạn đã đồng ý\",\"index\":1,\"count\":2},\"focusGeom\":{\"tag\":\"h3\",\"id\":\"msg-2-title\",\"type\":null,\"role\":null,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\",\"rect\":{\"x\":98,\"y\":582,\"w\":149,\"h\":154},\"inView\":true,\"coveredBy\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":542,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":1768,\"max\":2642,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-360: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-360: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":590,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":1385,\"max\":1947,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-768: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-768: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":784,\"bottom\":828,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":579,\"bottom\":727,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":0,\"max\":387,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":1436,\"max\":1436}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-1280: Tab from the top reaches the box (15 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-1280: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":489,\"bottom\":619,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-784,\"bottom\":328,\"inView\":true,\"coveredBy\":\"div.pub-header-inner\"},\"siteHeaderBottom\":209,\"page\":{\"scrollY\":13127,\"max\":15217,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-360: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-360: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":186,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":4225,\"max\":5971,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-text-200-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-text-200-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-768: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-768: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":282,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":3636,\"max\":5382,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-text-200-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-text-200-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-1280: Tab from the top reaches the box (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "accepted-text-200-1280: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "PageDown text-200 360: from the top to the end of the page in 28 steps, each step no longer than the screen below the site header, the box on screen and not covered on the way",
+      "ok": true,
+      "detail": "{\"steps\":[563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,563,16],\"readable\":691,\"max\":15217,\"boxSeen\":[12949]}"
+    },
+    {
+      "kind": "ui",
+      "name": "PageDown text-200 768: from the top to the end of the page in 11 steps, each step no longer than the screen below the site header, the box on screen and not covered on the way",
+      "ok": true,
+      "detail": "{\"steps\":[563,563,563,563,563,563,563,563,563,563,341],\"readable\":771,\"max\":5971,\"boxSeen\":[4504]}"
+    },
+    {
+      "kind": "ui",
+      "name": "PageDown text-200 1280: from the top to the end of the page in 10 steps, each step no longer than the screen below the site header, the box on screen and not covered on the way",
+      "ok": true,
+      "detail": "{\"steps\":[563,563,563,563,563,563,563,563,563,315],\"readable\":771,\"max\":5382,\"boxSeen\":[3941]}"
+    },
+    {
+      "kind": "ui",
+      "name": "send text-200 360: Tab reaches the box, Enter sends one POST (kind text), 201; the new message ends on screen just above the box, below the site header; the focused box on screen and not covered",
+      "ok": true,
+      "detail": "{\"stops\":[],\"posts\":1,\"status\":201,\"last\":{\"top\":-144,\"bottom\":328,\"inView\":true,\"coveredBy\":\"div.pub-header-inner\"},\"sendFocus\":{\"tag\":\"textarea\",\"id\":\"cu-thread-text\",\"type\":null,\"role\":null,\"name\":\"\",\"rect\":{\"x\":57,\"y\":489,\"w\":231,\"h\":130},\"inView\":true,\"coveredBy\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "A1 after a reload: Khách đã đồng ý in the history, Tạo booking enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "A1: Thảo creates the booking from the new agreement",
+      "ok": true,
+      "detail": "GS-1025"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":646,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":1724,\"max\":2598,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-360: Tab from the top reaches the box (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-360: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":795,\"bottom\":839,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":670,\"bottom\":738,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":1389,\"max\":1951,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-768: Tab from the top reaches the box (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-768: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":784,\"bottom\":828,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":659,\"bottom\":727,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":65,\"page\":{\"scrollY\":0,\"max\":387,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":1440,\"max\":1440}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-1280: Tab from the top reaches the box (16 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-1280: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-360: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":489,\"bottom\":619,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-144,\"bottom\":328,\"inView\":true,\"coveredBy\":\"div.pub-header-inner\"},\"siteHeaderBottom\":209,\"page\":{\"scrollY\":12799,\"max\":14889,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-360: Tab from the top reaches the box (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-360: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-768: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":394,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":4185,\"max\":5931,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-text-200-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-text-200-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-768: Tab from the top reaches the box (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-768: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-1280: opens at the newest message, the box on screen and not covered, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"box\":{\"top\":691,\"bottom\":779,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":442,\"bottom\":578,\"inView\":true,\"coveredBy\":null},\"siteHeaderBottom\":129,\"page\":{\"scrollY\":3644,\"max\":5390,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-text-200-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-text-200-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-1280: Tab from the top reaches the box (8 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "booked-text-200-1280: Shift+Tab from the box back to the pane header (2 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "reload text-200 360: the booked thread (GS-1025) at its newest message, the box on screen and not covered, no horizontal scroll, the page scrolls",
+      "ok": true,
+      "detail": "{\"link\":\"/lich-chup/GS-1025\",\"view\":{\"box\":{\"top\":489,\"bottom\":619,\"inView\":true,\"coveredBy\":null},\"last\":{\"top\":-144,\"bottom\":328,\"inView\":true,\"coveredBy\":\"div.pub-header-inner\"},\"siteHeaderBottom\":209,\"page\":{\"scrollY\":12799,\"max\":14889,\"over\":0,\"vh\":900},\"log\":{\"scrollTop\":0,\"max\":0}}}"
+    },
+    {
+      "kind": "ui",
+      "name": "Chi tiết text-200 360 (Tab + Enter): the sheet opens with focus inside, on screen and not covered, Xem chi tiết booking GS-1025",
+      "ok": true,
+      "detail": "{\"sheet\":{\"open\":true,\"top\":135,\"bottom\":900,\"scrolls\":true,\"focusInside\":true,\"link\":\"/lich-chup/GS-1025\"},\"inDetails\":{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Đóng chi tiết\",\"rect\":{\"x\":210,\"y\":236,\"w\":88,\"h\":88},\"inView\":true,\"coveredBy\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "Chi tiết text-200 360: Esc closes it, focus back on Chi tiết, on screen and not covered",
+      "ok": true,
+      "detail": "{\"tag\":\"button\",\"id\":null,\"type\":\"button\",\"role\":null,\"name\":\"Chi tiết\",\"rect\":{\"x\":57,\"y\":674,\"w\":182,\"h\":88},\"inView\":true,\"coveredBy\":null}"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 12 rendered customer documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "form text-size-1280 before sending",
+      "value": {
+        "packageId": "none",
+        "shootType": "Tốt nghiệp cá nhân",
+        "headcount": "",
+        "date": "2026-10-27",
+        "time": "09:00",
+        "extras": ["Trang điểm"],
+        "text": "Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.",
+        "none": true
+      }
+    },
+    {
+      "name": "submit text-size-1280: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    }
+  ],
+  "rendered": [
+    {
+      "name": "invalidated-360",
+      "sha256": "ae7fb3ebfdaea38e5bffc409217c681bfb859cfa1e4edbc39f00d8796033f67c"
+    },
+    {
+      "name": "invalidated-768",
+      "sha256": "ae7fb3ebfdaea38e5bffc409217c681bfb859cfa1e4edbc39f00d8796033f67c"
+    },
+    {
+      "name": "invalidated-1280",
+      "sha256": "ae7fb3ebfdaea38e5bffc409217c681bfb859cfa1e4edbc39f00d8796033f67c"
+    },
+    {
+      "name": "pending-360",
+      "sha256": "3cd57c0bee69f7a2f2569969146f0046218cc7ea3b7258a68ad148eb57b44882"
+    },
+    {
+      "name": "pending-768",
+      "sha256": "3cd57c0bee69f7a2f2569969146f0046218cc7ea3b7258a68ad148eb57b44882"
+    },
+    {
+      "name": "pending-1280",
+      "sha256": "3cd57c0bee69f7a2f2569969146f0046218cc7ea3b7258a68ad148eb57b44882"
+    },
+    {
+      "name": "accepted-360",
+      "sha256": "239c6872834e68f2698393c36d6fa018e80afe7001504e1ebdb00cff7bbf61e1"
+    },
+    {
+      "name": "accepted-768",
+      "sha256": "239c6872834e68f2698393c36d6fa018e80afe7001504e1ebdb00cff7bbf61e1"
+    },
+    {
+      "name": "accepted-1280",
+      "sha256": "239c6872834e68f2698393c36d6fa018e80afe7001504e1ebdb00cff7bbf61e1"
+    },
+    {
+      "name": "booked-360",
+      "sha256": "58a43717bdffeaf11e912b249140e60d7098edfd23b0dd820006681045d6003c"
+    },
+    {
+      "name": "booked-768",
+      "sha256": "58a43717bdffeaf11e912b249140e60d7098edfd23b0dd820006681045d6003c"
+    },
+    {
+      "name": "booked-1280",
+      "sha256": "58a43717bdffeaf11e912b249140e60d7098edfd23b0dd820006681045d6003c"
+    }
+  ]
+}

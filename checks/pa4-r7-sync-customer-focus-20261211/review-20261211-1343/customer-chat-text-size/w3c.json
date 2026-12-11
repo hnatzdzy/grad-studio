@@ -1,0 +1,63 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "invalidated-360",
+      "sha256": "ae7fb3ebfdaea38e5bffc409217c681bfb859cfa1e4edbc39f00d8796033f67c"
+    },
+    {
+      "name": "invalidated-768",
+      "sha256": "ae7fb3ebfdaea38e5bffc409217c681bfb859cfa1e4edbc39f00d8796033f67c"
+    },
+    {
+      "name": "invalidated-1280",
+      "sha256": "ae7fb3ebfdaea38e5bffc409217c681bfb859cfa1e4edbc39f00d8796033f67c"
+    },
+    {
+      "name": "pending-360",
+      "sha256": "3cd57c0bee69f7a2f2569969146f0046218cc7ea3b7258a68ad148eb57b44882"
+    },
+    {
+      "name": "pending-768",
+      "sha256": "3cd57c0bee69f7a2f2569969146f0046218cc7ea3b7258a68ad148eb57b44882"
+    },
+    {
+      "name": "pending-1280",
+      "sha256": "3cd57c0bee69f7a2f2569969146f0046218cc7ea3b7258a68ad148eb57b44882"
+    },
+    {
+      "name": "accepted-360",
+      "sha256": "239c6872834e68f2698393c36d6fa018e80afe7001504e1ebdb00cff7bbf61e1"
+    },
+    {
+      "name": "accepted-768",
+      "sha256": "239c6872834e68f2698393c36d6fa018e80afe7001504e1ebdb00cff7bbf61e1"
+    },
+    {
+      "name": "accepted-1280",
+      "sha256": "239c6872834e68f2698393c36d6fa018e80afe7001504e1ebdb00cff7bbf61e1"
+    },
+    {
+      "name": "booked-360",
+      "sha256": "58a43717bdffeaf11e912b249140e60d7098edfd23b0dd820006681045d6003c"
+    },
+    {
+      "name": "booked-768",
+      "sha256": "58a43717bdffeaf11e912b249140e60d7098edfd23b0dd820006681045d6003c"
+    },
+    {
+      "name": "booked-1280",
+      "sha256": "58a43717bdffeaf11e912b249140e60d7098edfd23b0dd820006681045d6003c"
+    }
+  ]
+}
