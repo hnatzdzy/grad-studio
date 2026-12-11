@@ -2,7 +2,7 @@
 
 Owner: Vy. Shared conventions, authentication and errors: [README.md](README.md).
 
-**Approved by Vy on 2026-12-11; implemented on `vy/booking-reviews`, not yet merged.** The original contract-only commit is `dbcde73`; implementation was authorised afterwards. The three endpoints pass this file's 21 strict examples on a fresh seed. Evidence is in [the review verification record](../../checks/booking-reviews-20261211/README.md). This is a resource-only result, not a claim that all PA#4 gates pass. The runner, checker and preserved PA#3 set remain unchanged. No PR or merge is authorised yet.
+**Approved by Vy on 2026-12-11; implemented on `vy/booking-reviews`, not yet merged.** The original contract-only commit is `dbcde73`; implementation was authorised afterwards. The three endpoints pass this file's 21 strict examples on a fresh seed. Evidence is in [the review verification record](../../checks/booking-reviews-20261211/README.md). This is a resource-only result, not a claim that all PA#4 gates pass. The runner, checker and preserved PA#3 set remain unchanged. PR #91 is open for review by Hằng; merging still requires approval and the required checks.
 
 ## Scope and interface boundary
 
@@ -15,7 +15,7 @@ Owner: Vy. Shared conventions, authentication and errors: [README.md](README.md)
 
 Keep **Chi tiết booking** unchanged. The UI adds only **Trải nghiệm của bạn** and the approved second-image modal. Load eligibility/saved review independently of gallery loading; after a successful POST show the API's review, and after a reload fetch the stored review again. Preserve typed text on failure and prevent repeated submission while pending.
 
-Public reads use a separate endpoint owned by Vy. [catalogue.md](catalogue.md), Hằng's catalogue source/UI and its legacy seed quotes remain unchanged. This proposal does not wire reviews into F1; any later F1 display requires a separate handoff to Hằng. The new public list contains only submitted booking reviews, not legacy catalogue quotes without a verified booking/rating.
+Public reads use a separate endpoint owned by Vy. The approved public UI integration displays reviews on the home, package list and package detail pages (c7602fa). The catalogue API contract and legacy seed quotes remain unchanged; the public UI scope was handed off to Hằng. The new public list contains only submitted booking reviews, not legacy catalogue quotes without a verified booking/rating.
 
 ## Response objects
 
@@ -387,6 +387,8 @@ The examples specify behaviour; the linked verification record distinguishes act
 6. This file from a fresh seed, with no seed edit or forged payment result. Preserve PA#3 examples and existing gates; report missing implementation as failures until it works.
 
 ## Changes
+
+- 2026-12-11: Correct the stale PR authorisation and F1 public-display notes following review of PR #91. Endpoint behaviour and examples are unchanged.
 
 - 2026-12-11: Vy approved implementation after `dbcde73`. Record the implemented branch, strict example result and verification link; endpoint behaviour, validation, errors and scope are unchanged. No catalogue change or PR/merge.
 
