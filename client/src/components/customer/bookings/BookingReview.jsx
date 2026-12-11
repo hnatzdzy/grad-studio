@@ -30,11 +30,11 @@ function Star({ filled = false }) {
   );
 }
 
-function ReviewDialog({ booking, authorName, onSubmit, onCancel }) {
+function ReviewDialog({ booking, authorName, initialRating = 0, onSubmit, onCancel }) {
   const dialog = useRef(null);
   const inFlight = useRef(false);
   const id = useId();
-  const [rating, setRating] = useState(0);
+  const [rating, setRating] = useState(initialRating);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [attempted, setAttempted] = useState(false);
@@ -201,6 +201,7 @@ export default function BookingReview({ booking }) {
   const key = `${user?.id}:${booking.code}`;
   const [saved, setSaved] = useState(null);
   const [open, setOpen] = useState(false);
+  const [initialRating, setInitialRating] = useState(0);
   const heading = useRef(null);
   const button = useRef(null);
   const focusSaved = useRef(false);
@@ -221,6 +222,11 @@ export default function BookingReview({ booking }) {
     restoreTrigger.current = true;
     setOpen(false);
   };
+  function beginReview(event, rating = 0) {
+    button.current = event.currentTarget;
+    setInitialRating(rating);
+    setOpen(true);
+  }
   async function submit(body) {
     let result;
     try {
@@ -277,17 +283,25 @@ export default function BookingReview({ booking }) {
             </p>
             {data?.canReview && (
               <>
-                <div className="booking-review-score" aria-hidden="true">
+                <div
+                  className="booking-review-score"
+                  role="group"
+                  aria-label="Chọn số sao để viết đánh giá"
+                >
                   {[1, 2, 3, 4, 5].map((value) => (
-                    <Star key={value} />
+                    <button
+                      key={value}
+                      type="button"
+                      className="booking-review-star-trigger"
+                      aria-label={`Đánh giá ${value} sao`}
+                      title={`${value} sao`}
+                      onClick={(event) => beginReview(event, value)}
+                    >
+                      <Star />
+                    </button>
                   ))}
                 </div>
-                <button
-                  ref={button}
-                  type="button"
-                  className="cu-button cu-button-outline"
-                  onClick={() => setOpen(true)}
-                >
+                <button type="button" className="cu-button cu-button-outline" onClick={beginReview}>
                   Viết đánh giá
                 </button>
               </>
@@ -300,6 +314,7 @@ export default function BookingReview({ booking }) {
           key={key}
           booking={booking}
           authorName={user.name}
+          initialRating={initialRating}
           onSubmit={submit}
           onCancel={close}
         />
