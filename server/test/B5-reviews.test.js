@@ -27,7 +27,10 @@ describe('B5 booking reviews', () => {
     await server?.close();
     await db?.end();
   });
-  beforeEach(() => seed(db));
+  beforeEach(async () => {
+    await seed(db);
+    server.app.locals.now = () => new Date(NOW);
+  });
 
   const read = (code = 'GS-1022', token = an) =>
     server.request('GET', `/api/bookings/${code}/review`, { token });
@@ -111,7 +114,10 @@ describe('B5 booking reviews', () => {
 
   for (const status of ['Chờ cọc 30%', 'Đã đặt lịch', 'Đã hủy']) {
     test(`B5 refuses review in ${status}, even with the seeded payments`, async () => {
-      await db.query('UPDATE bookings SET status = $1 WHERE code = $2', [status, 'GS-1022']);
+      await db.query(
+        "UPDATE bookings SET status = $1, cancelled_at = CASE WHEN $1 = 'Đã hủy' THEN $2::timestamptz ELSE NULL END WHERE code = $3",
+        [status, NOW, 'GS-1022'],
+      );
       const before = await snapshot();
       const res = await post();
       assert.equal(res.status, 409, res.text);
@@ -152,7 +158,7 @@ describe('B5 booking reviews', () => {
         (key) => ({ ...INPUT, [key]: 'forged' }),
       ),
     ]) {
-      const res = await post(body);
+      const res = await server.request('POST', PATH, { token: an, body });
       assert.equal(res.status, 400, JSON.stringify({ body, answer: res.body }));
       assert.equal(res.body.error.code, 'VALIDATION_FAILED');
       assert.ok(Object.keys(res.body.error.details.fields).length);
@@ -333,11 +339,10 @@ describe('B5 booking reviews', () => {
     await complete();
     const first = await created();
     // A private test fixture, never a shared seed edit: the second historical booking is complete.
-    await db.query('UPDATE bookings SET customer_id = $1, status = $2 WHERE code = $3', [
-      'u-an',
-      'Hoàn thành',
-      'GS-1020',
-    ]);
+    await db.query(
+      'UPDATE bookings SET customer_id = $1, status = $2, completed_at = $3 WHERE code = $4',
+      ['u-an', 'Hoàn thành', NOW, 'GS-1020'],
+    );
     const next = await post({ rating: 3, text: 'Buổi chụp khác.' }, an, 'GS-1020');
     assert.equal(next.status, 201, next.text);
     const second = next.body.review;
