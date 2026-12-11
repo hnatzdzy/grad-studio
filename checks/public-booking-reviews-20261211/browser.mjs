@@ -258,6 +258,30 @@ try {
   held = null;
   await wait('document.querySelector(".public-booking-reviews .async-empty")');
 
+  await open('/');
+  await wait('document.querySelector(".f1-reviews .async-empty")');
+  check(
+    'Home also shows a real empty state instead of catalogue quotes',
+    await evaluate(
+      `document.querySelector('.f1-reviews').querySelectorAll('blockquote').length === 0`,
+    ),
+  );
+  policy = { type: 'error', serviceId: pkg.serviceId };
+  await open('/');
+  await wait('document.querySelector(".f1-reviews .async-error")');
+  check(
+    'Home review error leaves service cards visible',
+    await evaluate(`document.querySelectorAll('.f1-service').length > 0`),
+  );
+  await evaluate(`document.querySelector('.f1-reviews .async-error button').click()`);
+  await wait('document.querySelector(".f1-reviews .async-empty")');
+  check(
+    'Home review Retry recovers without replacing catalogue content',
+    await evaluate(`document.querySelectorAll('.f1-service').length > 0`),
+  );
+  await open(detailPath);
+  await wait('document.querySelector(".public-booking-reviews .async-empty")');
+
   const saved = (
     await http('/api/bookings/GS-1022/review', {
       method: 'POST',
@@ -265,6 +289,18 @@ try {
       body: { rating: 4, text: reviewText },
     })
   ).review;
+  await evaluate(`document.querySelector('.f1-back').click()`);
+  await wait(`document.getElementById(${JSON.stringify(`goi-${pkg.packageId}`)})`);
+  await evaluate(
+    `document.getElementById(${JSON.stringify(`goi-${pkg.packageId}`)}).querySelector('a').click()`,
+  );
+  await wait('document.querySelector(".public-booking-reviews blockquote")');
+  check(
+    'SPA revisit fetches the newly submitted review without a full page reload',
+    await evaluate(
+      `document.querySelector('.public-booking-reviews blockquote').textContent.includes(${JSON.stringify(saved.text)})`,
+    ),
+  );
   await rpc('Page.reload');
   await wait('document.querySelector(".public-booking-reviews blockquote")');
   check(
