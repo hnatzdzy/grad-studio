@@ -1,0 +1,12 @@
+{
+  "base": "http://127.0.0.1:5210",
+  "results": [
+    {
+      "name": "360: confirmed booking offers the calendar download",
+      "ok": false
+    }
+  ],
+  "failure": "360: confirmed booking offers the calendar download",
+  "errors": [],
+  "googleCalendarImport": "Not verified: no authorised Google Calendar account in this test browser."
+}
