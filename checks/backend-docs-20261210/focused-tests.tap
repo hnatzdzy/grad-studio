@@ -1,0 +1,649 @@
+TAP version 13
+# Subtest: R1 clash check by person and room
+    # Subtest: R1 make-up with Mai at 09:00 on 24/10/2026 clashes, names Mai and 08:00–12:00, and offers a free time
+    ok 1 - R1 make-up with Mai at 09:00 on 24/10/2026 clashes, names Mai and 08:00–12:00, and offers a free time
+      ---
+      duration_ms: 263.338754
+      type: 'test'
+      ...
+    # Subtest: R1 make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free
+    ok 2 - R1 make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free
+      ---
+      duration_ms: 236.066547
+      type: 'test'
+      ...
+    # Subtest: R1 12:00–13:00 does not clash with Mai’s 08:00–12:00 (half-open ranges)
+    ok 3 - R1 12:00–13:00 does not clash with Mai’s 08:00–12:00 (half-open ranges)
+      ---
+      duration_ms: 189.808928
+      type: 'test'
+      ...
+    # Subtest: R1 a booking in Đã đặt lịch blocks its people and room; one in Chờ cọc 30% does not
+    ok 4 - R1 a booking in Đã đặt lịch blocks its people and room; one in Chờ cọc 30% does not
+      ---
+      duration_ms: 316.211823
+      type: 'test'
+      ...
+    1..4
+ok 1 - R1 clash check by person and room
+  ---
+  duration_ms: 1518.815536
+  type: 'suite'
+  ...
+# Subtest: R8 PO37 concurrent provider switches serialize one live deposit checkout
+ok 2 - R8 PO37 concurrent provider switches serialize one live deposit checkout
+  ---
+  duration_ms: 834.81736
+  type: 'test'
+  ...
+# Subtest: R8 PO37 concurrent provider switches serialize one live remaining checkout
+ok 3 - R8 PO37 concurrent provider switches serialize one live remaining checkout
+  ---
+  duration_ms: 314.689085
+  type: 'test'
+  ...
+# Subtest: R8 PO37 a verified terminal result releases checkout, but an unanswered ZaloPay order stays live
+ok 4 - R8 PO37 a verified terminal result releases checkout, but an unanswered ZaloPay order stays live
+  ---
+  duration_ms: 282.172116
+  type: 'test'
+  ...
+# Subtest: R8 provider lifetimes are independently validated without a shared fifteen minute cap
+ok 5 - R8 provider lifetimes are independently validated without a shared fifteen minute cap
+  ---
+  duration_ms: 742.935862
+  type: 'test'
+  ...
+# Subtest: R8 vnpay persists exactly its provider timestamps and remains usable after fifteen minutes
+ok 6 - R8 vnpay persists exactly its provider timestamps and remains usable after fifteen minutes
+  ---
+  duration_ms: 275.348762
+  type: 'test'
+  ...
+# Subtest: R8 PO35 vnpay records a late deposit once even after another attempt has paid
+ok 7 - R8 PO35 vnpay records a late deposit once even after another attempt has paid
+  ---
+  duration_ms: 283.862958
+  type: 'test'
+  ...
+# Subtest: R8 PO35 vnpay late remaining payment never pays or locks photos and allows a new attempt
+ok 8 - R8 PO35 vnpay late remaining payment never pays or locks photos and allows a new attempt
+  ---
+  duration_ms: 242.958861
+  type: 'test'
+  ...
+# Subtest: R8 PO35 vnpay late success does not resurrect a cancelled booking
+ok 9 - R8 PO35 vnpay late success does not resurrect a cancelled booking
+  ---
+  duration_ms: 228.249742
+  type: 'test'
+  ...
+# Subtest: R8 zalopay persists exactly its provider timestamps and remains usable after fifteen minutes
+ok 10 - R8 zalopay persists exactly its provider timestamps and remains usable after fifteen minutes
+  ---
+  duration_ms: 337.312971
+  type: 'test'
+  ...
+# Subtest: R8 PO35 zalopay records a late deposit once even after another attempt has paid
+ok 11 - R8 PO35 zalopay records a late deposit once even after another attempt has paid
+  ---
+  duration_ms: 349.87363
+  type: 'test'
+  ...
+# Subtest: R8 PO35 zalopay late remaining payment never pays or locks photos and allows a new attempt
+ok 12 - R8 PO35 zalopay late remaining payment never pays or locks photos and allows a new attempt
+  ---
+  duration_ms: 303.427333
+  type: 'test'
+  ...
+# Subtest: R8 PO35 zalopay late success does not resurrect a cancelled booking
+ok 13 - R8 PO35 zalopay late success does not resurrect a cancelled booking
+  ---
+  duration_ms: 215.080273
+  type: 'test'
+  ...
+# Subtest: R8 PO35 forged and wrong amount VNPay returns never create a late receipt
+ok 14 - R8 PO35 forged and wrong amount VNPay returns never create a late receipt
+  ---
+  duration_ms: 242.741544
+  type: 'test'
+  ...
+# Subtest: R8 PO34 F7 eligibility is recomputed after shoot rollback and API refuses remaining checkout
+ok 15 - R8 PO34 F7 eligibility is recomputed after shoot rollback and API refuses remaining checkout
+  ---
+  duration_ms: 255.07467
+  type: 'test'
+  ...
+# Subtest: S1 query built from strings
+    # Subtest: S1 sign-in: injection in the password fails like a wrong password, never 500
+    ok 1 - S1 sign-in: injection in the password fails like a wrong password, never 500
+      ---
+      duration_ms: 254.650554
+      type: 'test'
+      ...
+    # Subtest: S1 sign-in: injection in an e-mail of a valid form finds no account, never 500
+    ok 2 - S1 sign-in: injection in an e-mail of a valid form finds no account, never 500
+      ---
+      duration_ms: 417.538725
+      type: 'test'
+      ...
+    # Subtest: S1 sign-in: an object instead of a string ({"$ne": null}) is refused by validation
+    ok 3 - S1 sign-in: an object instead of a string ({"$ne": null}) is refused by validation
+      ---
+      duration_ms: 3.103869
+      type: 'test'
+      ...
+    # Subtest: S1 sign-in: after all of these the users table is intact and linh still signs in
+    ok 4 - S1 sign-in: after all of these the users table is intact and linh still signs in
+      ---
+      duration_ms: 112.457854
+      type: 'test'
+      ...
+    # Subtest: the clash check
+        # Subtest: S1 availability: injection in resources, start and end is refused by validation, never 500
+        ok 1 - S1 availability: injection in resources, start and end is refused by validation, never 500
+          ---
+          duration_ms: 49.775923
+          type: 'test'
+          ...
+        # Subtest: S1 availability: a key of the right form that does not exist is 404, and lists show nothing more
+        ok 2 - S1 availability: a key of the right form that does not exist is 404, and lists show nothing more
+          ---
+          duration_ms: 20.987513
+          type: 'test'
+          ...
+        1..2
+    ok 5 - the clash check
+      ---
+      duration_ms: 71.223818
+      type: 'suite'
+      ...
+    1..5
+ok 16 - S1 query built from strings
+  ---
+  duration_ms: 1536.617042
+  type: 'suite'
+  ...
+# Subtest: S2 secret in the code
+    # Subtest: S2 without JWT_SECRET the server stops with a message instead of starting
+    ok 1 - S2 without JWT_SECRET the server stops with a message instead of starting
+      ---
+      duration_ms: 251.459217
+      type: 'test'
+      ...
+    # Subtest: S2 with a JWT_SECRET the same server starts and signs a demo account in
+    ok 2 - S2 with a JWT_SECRET the same server starts and signs a demo account in
+      ---
+      duration_ms: 492.112379
+      type: 'test'
+      ...
+    # Subtest: S2 only src/config.js reads process.env, and no value falls back to a literal
+    ok 3 - S2 only src/config.js reads process.env, and no value falls back to a literal
+      ---
+      duration_ms: 39.058693
+      type: 'test'
+      ...
+    # Subtest: S2 .env.example lists every variable src/config.js reads
+    ok 4 - S2 .env.example lists every variable src/config.js reads
+      ---
+      duration_ms: 2.259574
+      type: 'test'
+      ...
+    1..4
+ok 17 - S2 secret in the code
+  ---
+  duration_ms: 1225.042136
+  type: 'suite'
+  ...
+# Subtest: S3 cors open to every origin
+    # Subtest: without CORS_ORIGIN (the Vite proxy needs no CORS)
+        # Subtest: S3 a request from another origin gets no Access-Control-Allow-Origin, and still works
+        ok 1 - S3 a request from another origin gets no Access-Control-Allow-Origin, and still works
+          ---
+          duration_ms: 184.117488
+          type: 'test'
+          ...
+        # Subtest: S3 a preflight from another origin is not allowed
+        ok 2 - S3 a preflight from another origin is not allowed
+          ---
+          duration_ms: 5.676422
+          type: 'test'
+          ...
+        1..2
+    ok 1 - without CORS_ORIGIN (the Vite proxy needs no CORS)
+      ---
+      duration_ms: 197.127938
+      type: 'suite'
+      ...
+    # Subtest: with CORS_ORIGIN set
+        # Subtest: S3 only the origin in CORS_ORIGIN is allowed, by name, never *
+        ok 1 - S3 only the origin in CORS_ORIGIN is allowed, by name, never *
+          ---
+          duration_ms: 21.560687
+          type: 'test'
+          ...
+        1..1
+    ok 2 - with CORS_ORIGIN set
+      ---
+      duration_ms: 24.433592
+      type: 'suite'
+      ...
+    1..2
+ok 18 - S3 cors open to every origin
+  ---
+  duration_ms: 633.433549
+  type: 'suite'
+  ...
+# Subtest: S4 customer conversation ownership
+    # Subtest: S4 customer2 lists only their own conversations and Linh still lists hers
+    ok 1 - S4 customer2 lists only their own conversations and Linh still lists hers
+      ---
+      duration_ms: 272.826012
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 cannot read Linh chat and Linh cannot read customer2 chat
+    ok 2 - S4 customer2 cannot read Linh chat and Linh cannot read customer2 chat
+      ---
+      duration_ms: 225.404511
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 can send to their own chat but cannot append to Linh chat
+    ok 3 - S4 customer2 can send to their own chat but cannot append to Linh chat
+      ---
+      duration_ms: 218.44888
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 cannot answer Linh proposal while Linh can answer that same pending proposal
+    ok 4 - S4 customer2 cannot answer Linh proposal while Linh can answer that same pending proposal
+      ---
+      duration_ms: 222.840999
+      type: 'test'
+      ...
+    1..4
+ok 19 - S4 customer conversation ownership
+  ---
+  duration_ms: 1366.189578
+  type: 'suite'
+  ...
+# Subtest: Only authenticated Admins may read the studio feed
+ok 20 - Only authenticated Admins may read the studio feed
+  ---
+  duration_ms: 792.069577
+  type: 'test'
+  ...
+# Subtest: Fresh events retain stable IDs, ties, booking links and actual amounts
+ok 21 - Fresh events retain stable IDs, ties, booking links and actual amounts
+  ---
+  duration_ms: 258.04472
+  type: 'test'
+  ...
+# Subtest: The editing report appears once with its author, count and timestamp and disappears on reopen
+ok 22 - The editing report appears once with its author, count and timestamp and disappears on reopen
+  ---
+  duration_ms: 263.466298
+  type: 'test'
+  ...
+# Subtest: Reading one notice is explicit, durable, idempotent and private to its Admin
+ok 23 - Reading one notice is explicit, durable, idempotent and private to its Admin
+  ---
+  duration_ms: 377.961586
+  type: 'test'
+  ...
+# Subtest: F11 S4 bulk status requires Superadmin and refuses non-Admin or unknown targets atomically
+ok 24 - F11 S4 bulk status requires Superadmin and refuses non-Admin or unknown targets atomically
+  ---
+  duration_ms: 738.579539
+  type: 'test'
+  ...
+# Subtest: F11 bulk lock and unlock persist actual Admin status and immediately affect existing tokens and sign-in
+ok 25 - F11 bulk lock and unlock persist actual Admin status and immediately affect existing tokens and sign-in
+  ---
+  duration_ms: 478.556519
+  type: 'test'
+  ...
+# Subtest: F11 bulk status rejects invalid IDs, duplicates, excessive selection and unknown fields without writing
+ok 26 - F11 bulk status rejects invalid IDs, duplicates, excessive selection and unknown fields without writing
+  ---
+  duration_ms: 227.182393
+  type: 'test'
+  ...
+# Subtest: F11 S4 every endpoint refuses missing authentication and every non-superadmin role before validation
+ok 27 - F11 S4 every endpoint refuses missing authentication and every non-superadmin role before validation
+  ---
+  duration_ms: 999.69633
+  type: 'test'
+  ...
+# Subtest: F11 lists Admins only, creates a hashed Admin that signs in, and records its actual last login
+ok 28 - F11 lists Admins only, creates a hashed Admin that signs in, and records its actual last login
+  ---
+  duration_ms: 586.192342
+  type: 'test'
+  ...
+# Subtest: F11 rejects invalid and unknown account fields including prototype names and duplicate email races
+ok 29 - F11 rejects invalid and unknown account fields including prototype names and duplicate email races
+  ---
+  duration_ms: 583.352119
+  type: 'test'
+  ...
+# Subtest: F11 settings retain legacy and seven-day shapes, replace weekly overrides and preserve omitted windows
+ok 30 - F11 settings retain legacy and seven-day shapes, replace weekly overrides and preserve omitted windows
+  ---
+  duration_ms: 268.966581
+  type: 'test'
+  ...
+# Subtest: F11 rejects malformed, partial, mixed, nested unknown and invalid settings without partial writes
+ok 31 - F11 rejects malformed, partial, mixed, nested unknown and invalid settings without partial writes
+  ---
+  duration_ms: 327.360208
+  type: 'test'
+  ...
+# Subtest: F11 saves affect future reminder scheduling through the existing R9 fields without rewriting history
+ok 32 - F11 saves affect future reminder scheduling through the existing R9 fields without rewriting history
+  ---
+  duration_ms: 268.620271
+  type: 'test'
+  ...
+# Subtest: F11 saved accounts and settings survive closing and rebuilding the HTTP application
+ok 33 - F11 saved accounts and settings survive closing and rebuilding the HTTP application
+  ---
+  duration_ms: 327.308399
+  type: 'test'
+  ...
+# Subtest: auth
+    # Subtest: POST /api/auth/login
+        # Subtest: auth: linh signs in with demo1234 and gets a token that expires within 24 hours
+        ok 1 - auth: linh signs in with demo1234 and gets a token that expires within 24 hours
+          ---
+          duration_ms: 393.811721
+          type: 'test'
+          ...
+        # Subtest: auth: each of the seven demo accounts signs in with its role
+        ok 2 - auth: each of the seven demo accounts signs in with its role
+          ---
+          duration_ms: 1084.10374
+          type: 'test'
+          ...
+        # Subtest: auth: a wrong password and an e-mail that does not exist get exactly the same 401
+        ok 3 - auth: a wrong password and an e-mail that does not exist get exactly the same 401
+          ---
+          duration_ms: 519.391714
+          type: 'test'
+          ...
+        # Subtest: auth: a locked Admin gets the same 401 as a wrong password
+        ok 4 - auth: a locked Admin gets the same 401 as a wrong password
+          ---
+          duration_ms: 356.411601
+          type: 'test'
+          ...
+        # Subtest: auth: a successful sign-in records last_login_at; a failed one does not
+        ok 5 - auth: a successful sign-in records last_login_at; a failed one does not
+          ---
+          duration_ms: 421.483547
+          type: 'test'
+          ...
+        # Subtest: auth: a body that breaks the limits gets one message per field
+        ok 6 - auth: a body that breaks the limits gets one message per field
+          ---
+          duration_ms: 255.917175
+          type: 'test'
+          ...
+        # Subtest: auth: a body that is not valid JSON is refused with its own message
+        ok 7 - auth: a body that is not valid JSON is refused with its own message
+          ---
+          duration_ms: 278.052568
+          type: 'test'
+          ...
+        1..7
+    ok 1 - POST /api/auth/login
+      ---
+      duration_ms: 3310.799949
+      type: 'suite'
+      ...
+    # Subtest: POST /api/auth/register
+        # Subtest: auth: a new customer is created, stored with a bcrypt hash, and can sign in
+        ok 1 - auth: a new customer is created, stored with a bcrypt hash, and can sign in
+          ---
+          duration_ms: 578.774703
+          type: 'test'
+          ...
+        # Subtest: auth: names, e-mails and phones are trimmed and the e-mail is stored lower case
+        ok 2 - auth: names, e-mails and phones are trimmed and the e-mail is stored lower case
+          ---
+          duration_ms: 294.975207
+          type: 'test'
+          ...
+        # Subtest: auth: an e-mail already used, whatever its case, is refused
+        ok 3 - auth: an e-mail already used, whatever its case, is refused
+          ---
+          duration_ms: 328.047139
+          type: 'test'
+          ...
+        # Subtest: auth: the role never comes from the body, and nothing is created when it is sent
+        ok 4 - auth: the role never comes from the body, and nothing is created when it is sent
+          ---
+          duration_ms: 211.199451
+          type: 'test'
+          ...
+        # Subtest: auth: every field message of the register table
+        ok 5 - auth: every field message of the register table
+          ---
+          duration_ms: 198.023546
+          type: 'test'
+          ...
+        # Subtest: auth: a body that is not an object, not JSON, only spaces or too large is refused
+        ok 6 - auth: a body that is not an object, not JSON, only spaces or too large is refused
+          ---
+          duration_ms: 235.556521
+          type: 'test'
+          ...
+        1..6
+    ok 2 - POST /api/auth/register
+      ---
+      duration_ms: 1847.371749
+      type: 'suite'
+      ...
+    # Subtest: GET /api/auth/me
+        # Subtest: auth: me answers who the token belongs to
+        ok 1 - auth: me answers who the token belongs to
+          ---
+          duration_ms: 197.536609
+          type: 'test'
+          ...
+        # Subtest: auth: no token, an unknown token, a locked account or an account that is gone get the same 401
+        ok 2 - auth: no token, an unknown token, a locked account or an account that is gone get the same 401
+          ---
+          duration_ms: 204.124905
+          type: 'test'
+          ...
+        1..2
+    ok 3 - GET /api/auth/me
+      ---
+      duration_ms: 401.91109
+      type: 'suite'
+      ...
+    1..3
+ok 34 - auth
+  ---
+  duration_ms: 6035.673566
+  type: 'suite'
+  ...
+# Subtest: availability endpoints
+    # Subtest: availability: the people and rooms of the schedule, in the order of the seed
+    ok 1 - availability: the people and rooms of the schedule, in the order of the seed
+      ---
+      duration_ms: 37.41356
+      type: 'test'
+      ...
+    # Subtest: availability: only an Admin may read the resources or run the check
+    ok 2 - availability: only an Admin may read the resources or run the check
+      ---
+      duration_ms: 49.363795
+      type: 'test'
+      ...
+    # Subtest: availability: a query parameter other than mode is refused on both endpoints
+    ok 3 - availability: a query parameter other than mode is refused on both endpoints
+      ---
+      duration_ms: 8.995941
+      type: 'test'
+      ...
+    # Subtest: availability: a free time answers available, and mode is accepted on the check
+    ok 4 - availability: a free time answers available, and mode is accepted on the check
+      ---
+      duration_ms: 8.240731
+      type: 'test'
+      ...
+    # Subtest: availability: items missing, empty, not a list or more than 10
+    ok 5 - availability: items missing, empty, not a list or more than 10
+      ---
+      duration_ms: 15.11089
+      type: 'test'
+      ...
+    # Subtest: availability: the messages of the resources of an item
+    ok 6 - availability: the messages of the resources of an item
+      ---
+      duration_ms: 23.564293
+      type: 'test'
+      ...
+    # Subtest: availability: the messages of the times of an item
+    ok 7 - availability: the messages of the times of an item
+      ---
+      duration_ms: 4.082064
+      type: 'test'
+      ...
+    # Subtest: availability: a field not in the contract is refused, at the top and inside an item
+    ok 8 - availability: a field not in the contract is refused, at the top and inside an item
+      ---
+      duration_ms: 4.716483
+      type: 'test'
+      ...
+    # Subtest: availability: a body that is not valid JSON gets its own message
+    ok 9 - availability: a body that is not valid JSON gets its own message
+      ---
+      duration_ms: 3.524035
+      type: 'test'
+      ...
+    # Subtest: availability: a resource that does not exist is 404 naming it
+    ok 10 - availability: a resource that does not exist is 404 naming it
+      ---
+      duration_ms: 4.171957
+      type: 'test'
+      ...
+    1..10
+ok 35 - availability endpoints
+  ---
+  duration_ms: 736.972017
+  type: 'suite'
+  ...
+# Subtest: skeleton: config
+    # Subtest: skeleton: loadConfig reads the variables and gives the documented defaults
+    ok 1 - skeleton: loadConfig reads the variables and gives the documented defaults
+      ---
+      duration_ms: 1.824988
+      type: 'test'
+      ...
+    # Subtest: skeleton: without JWT_SECRET loadConfig stops and names the variable, with no fallback
+    ok 2 - skeleton: without JWT_SECRET loadConfig stops and names the variable, with no fallback
+      ---
+      duration_ms: 1.164195
+      type: 'test'
+      ...
+    # Subtest: skeleton: without DATABASE_URL loadConfig stops and names the variable
+    ok 3 - skeleton: without DATABASE_URL loadConfig stops and names the variable
+      ---
+      duration_ms: 0.45142
+      type: 'test'
+      ...
+    # Subtest: skeleton: a PORT that is not a port, or an APP_NOW that is not a time, stops the server
+    ok 4 - skeleton: a PORT that is not a port, or an APP_NOW that is not a time, stops the server
+      ---
+      duration_ms: 0.507183
+      type: 'test'
+      ...
+    # Subtest: skeleton: the server process exits with a message when JWT_SECRET is missing
+    ok 5 - skeleton: the server process exits with a message when JWT_SECRET is missing
+      ---
+      duration_ms: 274.714632
+      type: 'test'
+      ...
+    1..5
+ok 36 - skeleton: config
+  ---
+  duration_ms: 281.131856
+  type: 'suite'
+  ...
+# Subtest: F7 lists only caller bookings, newest code first, with historical snapshots and no internal data
+ok 37 - F7 lists only caller bookings, newest code first, with historical snapshots and no internal data
+  ---
+  duration_ms: 779.024498
+  type: 'test'
+  ...
+# Subtest: F7 reminders preserve historical sent records and exclude cancelled/replaced bookings
+ok 38 - F7 reminders preserve historical sent records and exclude cancelled/replaced bookings
+  ---
+  duration_ms: 266.340427
+  type: 'test'
+  ...
+# Subtest: F7 reads and payments enforce role and ownership before changing data
+ok 39 - F7 reads and payments enforce role and ownership before changing data
+  ---
+  duration_ms: 349.563066
+  type: 'test'
+  ...
+# Subtest: F7 validates query, path, missing records and malformed JSON; mode is accepted and ignored
+ok 40 - F7 validates query, path, missing records and malformed JSON; mode is accepted and ignored
+  ---
+  duration_ms: 220.288752
+  type: 'test'
+  ...
+# Subtest: F7 a customer read rejects a JSON body and expires only their own pending attempts
+ok 41 - F7 a customer read rejects a JSON body and expires only their own pending attempts
+  ---
+  duration_ms: 209.198709
+  type: 'test'
+  ...
+# Subtest: F7 missing gateway configuration returns a safe error and creates no attempt
+ok 42 - F7 missing gateway configuration returns a safe error and creates no attempt
+  ---
+  duration_ms: 192.218294
+  type: 'test'
+  ...
+# Subtest: requireAuth reads the account
+    # Subtest: requireAuth: an active Admin gets through
+    ok 1 - requireAuth: an active Admin gets through
+      ---
+      duration_ms: 36.583445
+      type: 'test'
+      ...
+    # Subtest: requireAuth: the valid token of a locked Admin gets 401 on any protected route
+    ok 2 - requireAuth: the valid token of a locked Admin gets 401 on any protected route
+      ---
+      duration_ms: 8.48656
+      type: 'test'
+      ...
+    # Subtest: requireAuth: the valid token of an account that no longer exists gets 401
+    ok 3 - requireAuth: the valid token of an account that no longer exists gets 401
+      ---
+      duration_ms: 7.064941
+      type: 'test'
+      ...
+    # Subtest: requireAuth: an account locked after its token was made is refused from then on
+    ok 4 - requireAuth: an account locked after its token was made is refused from then on
+      ---
+      duration_ms: 16.440665
+      type: 'test'
+      ...
+    1..4
+ok 43 - requireAuth reads the account
+  ---
+  duration_ms: 807.340804
+  type: 'suite'
+  ...
+1..43
+# tests 89
+# suites 15
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31805.439445
