@@ -7,6 +7,7 @@ import { useBookingData } from '../../components/customer/bookings/useBookingDat
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
 import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
+import BookingCalendarExport from '../../components/customer/bookings/BookingCalendarExport.jsx';
 import {
   ActionError,
   DepositHoldNotice,
@@ -179,6 +180,7 @@ function BookingDetail({ booking: b, reminders, onRefresh }) {
             <h2>Lịch đã thống nhất</h2>
             <p>{b.shootType}</p>
             <Milestones booking={b} />
+            <BookingCalendarExport key={b.code} booking={b} />
             <dl className="f7-rows">
               <div>
                 <dt>Ảnh chỉnh</dt>
