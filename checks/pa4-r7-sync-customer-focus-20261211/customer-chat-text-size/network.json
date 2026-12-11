@@ -1,0 +1,1144 @@
+[
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 1790
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 2476
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 2670
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 2670
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 2670
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 2930
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "ms": 3606
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 3728
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 3729
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 3729
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 3863
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 3863
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 3889
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 3889
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 5490
+  },
+  {
+    "profile": "customer",
+    "method": "POST",
+    "path": "/api/conversations/messages",
+    "status": 201,
+    "requestBody": {
+      "kind": "bookingRequest",
+      "text": "Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.",
+      "request": {
+        "packageId": null,
+        "preferredStart": "2026-10-27T09:00:00+07:00",
+        "extras": ["Trang điểm"],
+        "shootType": "Tốt nghiệp cá nhân"
+      },
+      "conversationId": "conv-offer-accepted"
+    },
+    "response": {
+      "conversationId": "conv-offer-accepted",
+      "status": "Đang tư vấn",
+      "bookingCode": null,
+      "currentProposal": {
+        "proposalId": "prop-offer-accepted",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-26T14:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-26T13:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-26T16:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-26T14:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true,
+        "status": "invalidated",
+        "invalidationReason": "Khách đã gửi yêu cầu đổi giờ"
+      },
+      "messageCount": 4,
+      "lastMessage": {
+        "messageId": "msg-1",
+        "senderId": "u-hoa",
+        "sentAt": "2026-10-23T14:00:00+07:00",
+        "kind": "bookingRequest",
+        "text": "Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.",
+        "request": {
+          "extras": ["Trang điểm"],
+          "package": null,
+          "packageId": null,
+          "shootType": "Tốt nghiệp cá nhân",
+          "preferredStart": "2026-10-27T09:00:00+07:00"
+        }
+      }
+    },
+    "ms": 7402
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 7455
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 8358
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 8359
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 8396
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 8397
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 10075
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 10075
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 10122
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 10122
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 11798
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 11798
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 11851
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 11852
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 14173
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 14174
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 14209
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 14209
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 15922
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 15923
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 15982
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 15983
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 17690
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 17691
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 17738
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 17738
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 23974
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 23975
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 24032
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 24033
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 26151
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 26152
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 26191
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 26191
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 28187
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 28187
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 28222
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 28223
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 30850
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 30850
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 30904
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 30905
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 32891
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 32892
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 32929
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 32929
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 34972
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 34972
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 35006
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 35006
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 36973
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 36973
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 37011
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 37011
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "POST",
+    "path": "/api/conversations/conv-offer-accepted/proposal-answers",
+    "status": 201,
+    "requestBody": {
+      "proposalId": "prop-1",
+      "decision": "accepted"
+    },
+    "response": {
+      "conversationId": "conv-offer-accepted",
+      "status": "Đã chốt lịch",
+      "bookingCode": null,
+      "currentProposal": {
+        "proposalId": "prop-1",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-27T09:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-27T08:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-27T11:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-27T09:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true,
+        "status": "accepted"
+      },
+      "messageCount": 6,
+      "lastMessage": {
+        "messageId": "msg-3",
+        "senderId": "u-hoa",
+        "sentAt": "2026-10-23T14:00:00+07:00",
+        "kind": "proposalAnswer",
+        "text": "Đã đồng ý lịch đề xuất.",
+        "proposalId": "prop-1",
+        "decision": "accepted"
+      }
+    },
+    "ms": 37826
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 38805
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 38805
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 38839
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 38839
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 40615
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 40615
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 40642
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 40643
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 42424
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 42424
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 42461
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 42462
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 44845
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 44845
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 44880
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 44880
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 46636
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 46637
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 46687
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 46688
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 48434
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 48435
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 48490
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 48490
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 50266
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 50266
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 50292
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 50292
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 70435
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 70435
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 70485
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 70486
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 79581
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 79581
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 79620
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 79621
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 87997
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 87997
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 88064
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 88064
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "POST",
+    "path": "/api/conversations/messages",
+    "status": 201,
+    "requestBody": {
+      "kind": "text",
+      "text": "Em cảm ơn studio, hẹn gặp ngày 27/10 ạ.",
+      "conversationId": "conv-offer-accepted"
+    },
+    "response": {
+      "conversationId": "conv-offer-accepted",
+      "status": "Đã chốt lịch",
+      "bookingCode": null,
+      "currentProposal": {
+        "proposalId": "prop-1",
+        "packageId": "pkg-tot-nghiep-premium",
+        "package": "Gói Tốt nghiệp Premium",
+        "price": 1800000,
+        "editedPhotos": 30,
+        "extras": ["Trang điểm"],
+        "items": [
+          {
+            "end": "2026-10-27T09:00:00+07:00",
+            "label": "Trang điểm",
+            "start": "2026-10-27T08:00:00+07:00",
+            "resources": ["staff:mai"]
+          },
+          {
+            "end": "2026-10-27T11:00:00+07:00",
+            "label": "Chụp ảnh",
+            "start": "2026-10-27T09:00:00+07:00",
+            "resources": ["staff:tuan", "room:phong-b"]
+          }
+        ],
+        "makeupRequired": true,
+        "status": "accepted"
+      },
+      "messageCount": 7,
+      "lastMessage": {
+        "messageId": "msg-4",
+        "senderId": "u-hoa",
+        "sentAt": "2026-10-23T14:00:00+07:00",
+        "kind": "text",
+        "text": "Em cảm ơn studio, hẹn gặp ngày 27/10 ạ."
+      }
+    },
+    "ms": 88955
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 93351
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 93352
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 93405
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 93405
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 95181
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 95181
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 95210
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 95210
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 96992
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 96992
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 97075
+  },
+  {
+    "profile": "customer",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 97075
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 99470
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 99470
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 99508
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 99508
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 101270
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 101270
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 101318
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 101318
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 103020
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 103020
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 103065
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 103065
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 104783
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 104783
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 104807
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 104808
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/catalogue",
+    "status": 200,
+    "ms": 105112
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ms": 105112
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations/conv-offer-accepted",
+    "status": 200,
+    "ms": 105128
+  },
+  {
+    "profile": "customer-text-200",
+    "method": "GET",
+    "path": "/api/conversations",
+    "status": 200,
+    "ms": 105128
+  }
+]

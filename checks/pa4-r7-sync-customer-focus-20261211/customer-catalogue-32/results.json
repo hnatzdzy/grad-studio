@@ -1,0 +1,581 @@
+{
+  "environment": {
+    "scenario": "catalogue-32",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/224816407564/scratchpad/r7/build-after",
+    "buildIndexSha256": "53c405e57f554549ce9ac931f5afa99f38f896a10655beb8cd6eb3a35684fa0b",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-11T06:35:30.702Z",
+  "passed": 79,
+  "total": 79,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-first-reply → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-first-reply",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-first-reply\",\"now\":\"/chat?conversationId=conv-first-reply\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-first-reply: Bảo's thread, 1 text message, no request (fresh seed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "setup",
+      "name": "fixture DB test: add-test-packages",
+      "ok": true,
+      "detail": "{\"step\":\"add-test-packages\",\"packagesAdded\":2}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard cat32-first-request: every Tab stop of the form on screen and not covered (20 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "submit cat32-first-request: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-first-reply",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-first-reply\"}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "the stored request: pkg-thu-nghiem-mot, 12 people, 2026-10-28T06:30:00+07:00, the three extras",
+      "ok": true,
+      "detail": "{\"extras\":[\"Trang điểm\",\"Thuê áo cử nhân\",\"Thuê áo dài\"],\"package\":\"Gói thử nghiệm một\",\"headcount\":12,\"packageId\":\"pkg-thu-nghiem-mot\",\"shootType\":\"Kỷ yếu lớp\",\"preferredStart\":\"2026-10-28T06:30:00+07:00\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in customer-text-32: /yeu-cau?conversationId=conv-first-reply → /dang-nhap?next=… → UI form → back to /yeu-cau?conversationId=conv-first-reply",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fyeu-cau%3FconversationId%3Dconv-first-reply\",\"now\":\"/yeu-cau?conversationId=conv-first-reply\"}"
+    },
+    {
+      "kind": "env",
+      "name": "text-32 profile: root font size 32px (Chrome setting)",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32: the form at 32 px opens from the stored request: the form starts from the latest stored request (pkg-thu-nghiem-mot, 2026-10-28 06:30, Thuê áo cử nhân + Thuê áo dài + Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard cat32-draft: every Tab stop on screen and not covered (10 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32: the draft (29/10 06:30, Thuê áo dài + Trang điểm, the message), keys only at 32 px",
+      "ok": true,
+      "detail": "{\"date\":\"2026-10-29\",\"time\":\"06:30\",\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"extras\":[\"Thuê áo dài\",\"Trang điểm\"]}"
+    },
+    {
+      "kind": "setup",
+      "name": "fixture DB test: drop-first",
+      "ok": true,
+      "detail": "{\"step\":\"drop-first\",\"packagesRemoved\":1,\"packageExtrasRemoved\":3,\"extrasRemoved\":1,\"packageExtrasCaptured\":3}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET /api/catalogue after drop-first: no pkg-thu-nghiem-mot, no Trang điểm, pkg-thu-nghiem-hai there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-1: Gửi yêu cầu (keys) with the removed package: one POST answered 400 request.packageId, the form stays with Tải lại danh sách gói",
+      "ok": true,
+      "detail": "{\"status\":400,\"fields\":{\"request.packageId\":\"Chọn gói chụp có trong danh mục.\",\"request.extras\":\"Dịch vụ thêm không hợp lệ.\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-1: Tải lại danh sách gói (keys) sends one GET /api/catalogue on the same document (marker kept), no new read of the thread",
+      "ok": true,
+      "detail": "{\"same\":true,\"conv\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-1: the notice names Trang điểm and what leaving it out changes; the button reads Bỏ Trang điểm khỏi yêu cầu",
+      "ok": true,
+      "detail": "{\"notice\":\"Studio vừa gỡ khỏi danh mục: Trang điểm. Dịch vụ này đang có trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó; nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn cần, bạn ghi trong lời nhắn. Bỏ Trang điểm khỏi yêu cầu\",\"dropButton\":{\"text\":\"Bỏ Trang điểm khỏi yêu cầu\",\"describedBy\":\"yc-extras-missing-text yc-extras-error\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-1: the draft stays (29/10 06:30, message, Thuê áo dài), Thuê áo cử nhân not brought back, no package selected and the gone-package notice shown",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":null,\"shootType\":null,\"headcount\":null,\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":\"Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.\",\"yc-extras-missing\":\"Studio vừa gỡ khỏi danh mục: Trang điểm. Dịch vụ này đang có trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó; nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn cần, bạn ghi trong lời nhắ"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32: Bảo chooses Gói thử nghiệm hai with the arrow keys; the head count 12 and the draft stay",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":\"pkg-thu-nghiem-hai\",\"shootType\":null,\"headcount\":\"12\",\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":\"Studio vừa gỡ khỏi danh mục: Trang điểm. Dịch vụ này đang có trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó; nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn cần, bạn ghi trong lời nhắn. Bỏ Trang điểm khỏi yêu cầu\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280: the notice names Trang điểm and its effect; each of its 6 line boxes inside the screen width and on top at its middle (elementFromPoint); no horizontal scroll, no cut callout or field",
+      "ok": true,
+      "detail": "{\"fontSize\":\"32px\",\"outside\":0,\"notOwn\":[],\"ov\":{\"cw\":1265,\"over\":0},\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280: Bỏ Trang điểm khỏi yêu cầu brought to the middle: on screen, not covered, not cut",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":97,\"y\":614,\"w\":482,\"h\":88},\"inView\":true,\"coveredBy\":null,\"vw\":1265,\"vh\":900,\"headerBottom\":129,\"fontSize\":\"32px\",\"cut\":false,\"outside\":false}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280: Tab from the top to Bỏ Trang điểm khỏi yêu cầu (24 stops), then to Gửi yêu cầu (4), Shift+Tab back to it (4): every stop on screen and not covered by the header",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280 (added): the same Tab and Shift+Tab stops outside the header start below the header's bottom (129px)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280: Gửi yêu cầu (keys) while Trang điểm is chosen and gone: no POST, focus on Bỏ Trang điểm khỏi yêu cầu, on screen and not covered, the error names Trang điểm",
+      "ok": true,
+      "detail": "{\"blocked\":{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"focus\":\"yc-extras-drop\",\"error\":\"Bỏ Trang điểm khỏi yêu cầu trước khi gửi, vì danh mục không còn dịch vụ này.\"},\"focusGeom\":{\"tag\":\"button\",\"id\":\"yc-extras-drop\",\"type\":\"button\",\"role\":null,\"name\":\"Bỏ Trang điểm khỏi yêu cầu\",\"rect\":{\"x\":97,\"y\":614,\"w\":482,\"h\":88},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280 (added): after the refused send the focused Bỏ Trang điểm khỏi yêu cầu starts below the header's bottom (129px) and ends on the screen",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":97,\"y\":614,\"w\":482,\"h\":88},\"header\":129}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-blocked-text-32-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-blocked-text-32-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768: the notice names Trang điểm and its effect; each of its 10 line boxes inside the screen width and on top at its middle (elementFromPoint); no horizontal scroll, no cut callout or field",
+      "ok": true,
+      "detail": "{\"fontSize\":\"32px\",\"outside\":0,\"notOwn\":[],\"ov\":{\"cw\":753,\"over\":0},\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768: Bỏ Trang điểm khỏi yêu cầu brought to the middle: on screen, not covered, not cut",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":97,\"y\":614,\"w\":482,\"h\":88},\"inView\":true,\"coveredBy\":null,\"vw\":753,\"vh\":900,\"headerBottom\":129,\"fontSize\":\"32px\",\"cut\":false,\"outside\":false}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768: Tab from the top to Bỏ Trang điểm khỏi yêu cầu (24 stops), then to Gửi yêu cầu (4), Shift+Tab back to it (4): every stop on screen and not covered by the header",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768 (added): the same Tab and Shift+Tab stops outside the header start below the header's bottom (129px)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768: Gửi yêu cầu (keys) while Trang điểm is chosen and gone: no POST, focus on Bỏ Trang điểm khỏi yêu cầu, on screen and not covered, the error names Trang điểm",
+      "ok": true,
+      "detail": "{\"blocked\":{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"focus\":\"yc-extras-drop\",\"error\":\"Bỏ Trang điểm khỏi yêu cầu trước khi gửi, vì danh mục không còn dịch vụ này.\"},\"focusGeom\":{\"tag\":\"button\",\"id\":\"yc-extras-drop\",\"type\":\"button\",\"role\":null,\"name\":\"Bỏ Trang điểm khỏi yêu cầu\",\"rect\":{\"x\":97,\"y\":614,\"w\":482,\"h\":88},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768 (added): after the refused send the focused Bỏ Trang điểm khỏi yêu cầu starts below the header's bottom (129px) and ends on the screen",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":97,\"y\":614,\"w\":482,\"h\":88},\"header\":129}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-blocked-text-32-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-blocked-text-32-768: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360: the notice names Trang điểm and its effect; each of its 34 line boxes inside the screen width and on top at its middle (elementFromPoint); no horizontal scroll, no cut callout or field",
+      "ok": true,
+      "detail": "{\"fontSize\":\"32px\",\"outside\":0,\"notOwn\":[],\"ov\":{\"cw\":345,\"over\":0},\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360: Bỏ Trang điểm khỏi yêu cầu brought to the middle: on screen, not covered, not cut",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":97,\"y\":497,\"w\":151,\"h\":322},\"inView\":true,\"coveredBy\":null,\"vw\":345,\"vh\":900,\"headerBottom\":209,\"fontSize\":\"32px\",\"cut\":false,\"outside\":false}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360: Tab from the top to Bỏ Trang điểm khỏi yêu cầu (24 stops), then to Gửi yêu cầu (4), Shift+Tab back to it (4): every stop on screen and not covered by the header",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360 (added): the same Tab and Shift+Tab stops outside the header start below the header's bottom (209px)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360: Gửi yêu cầu (keys) while Trang điểm is chosen and gone: no POST, focus on Bỏ Trang điểm khỏi yêu cầu, on screen and not covered, the error names Trang điểm",
+      "ok": true,
+      "detail": "{\"blocked\":{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"focus\":\"yc-extras-drop\",\"error\":\"Bỏ Trang điểm khỏi yêu cầu trước khi gửi, vì danh mục không còn dịch vụ này.\"},\"focusGeom\":{\"tag\":\"button\",\"id\":\"yc-extras-drop\",\"type\":\"button\",\"role\":null,\"name\":\"Bỏ Trang điểm khỏi yêu cầu\",\"rect\":{\"x\":97,\"y\":497,\"w\":151,\"h\":322},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360 (added): after the refused send the focused Bỏ Trang điểm khỏi yêu cầu starts below the header's bottom (209px) and ends on the screen",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":97,\"y\":497,\"w\":151,\"h\":322},\"header\":209}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-blocked-text-32-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-blocked-text-32-360: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360: Enter on Bỏ Trang điểm khỏi yêu cầu: the notice goes, the left-out note names Trang điểm and has focus, on screen and not covered",
+      "ok": true,
+      "detail": "{\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":\"Không còn trong danh mục nên không có trong yêu cầu này: Trang điểm. Nếu vẫn cần, bạn ghi trong lời nhắn để studio tư vấn.\",\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null},\"noteFocus\":{\"tag\":\"p\",\"id\":\"yc-extras-saved\",\"type\":null,\"role\":null,\"name\":\"Không còn trong danh mục nên không có trong yêu cầu này: Tra\",\"rect\":{\"x\":65,\"y\":274,\"w\":215,\"h\":768},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32: after the removal the draft stays: 29/10 06:30, Gói thử nghiệm hai, 12 people, Thuê áo dài, the message",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":\"pkg-thu-nghiem-hai\",\"shootType\":null,\"headcount\":\"12\",\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":\"Không còn trong danh mục nên không có trong yêu cầu này: Trang điểm. Nếu vẫn cần, bạn ghi trong lời nhắn để studio tư vấn.\",\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360 (added): the first line of the focused left-out note starts below the header's bottom and is on top at its middle",
+      "ok": true,
+      "detail": "{\"top\":302,\"height\":40,\"own\":true,\"hit\":null,\"header\":209,\"focused\":true}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360: the left-out note's 15 line boxes inside the screen width and on top at their middle",
+      "ok": true,
+      "detail": "{\"outside\":0,\"notOwn\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-dropped-text-32-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-dropped-text-32-360: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768: the left-out note's 7 line boxes inside the screen width and on top at their middle",
+      "ok": true,
+      "detail": "{\"outside\":0,\"notOwn\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-dropped-text-32-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-dropped-text-32-768: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280: the left-out note's 5 line boxes inside the screen width and on top at their middle",
+      "ok": true,
+      "detail": "{\"outside\":0,\"notOwn\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-dropped-text-32-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-dropped-text-32-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "setup",
+      "name": "fixture DB test: restore-extra",
+      "ok": true,
+      "detail": "{\"step\":\"restore-extra\",\"extrasRestored\":1,\"packageExtrasRestored\":3,\"packageExtrasCaptured\":3,\"packagesRemoved\":1}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET /api/catalogue after restore-extra: Trang điểm back exactly as before (name, description, place), pkg-thu-nghiem-hai gone",
+      "ok": true,
+      "detail": "{\"before\":{\"name\":\"Trang điểm\",\"description\":\"Trang điểm trước giờ chụp.\"},\"again\":{\"name\":\"Trang điểm\",\"description\":\"Trang điểm trước giờ chụp.\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-2: Gửi yêu cầu (keys) with the removed package: one POST answered 400 request.packageId, the form stays with Tải lại danh sách gói",
+      "ok": true,
+      "detail": "{\"status\":400,\"fields\":{\"request.packageId\":\"Chọn gói chụp có trong danh mục.\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-2: Tải lại danh sách gói (keys) sends one GET /api/catalogue on the same document (marker kept), no new read of the thread",
+      "ok": true,
+      "detail": "{\"same\":true,\"conv\":0}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-2: Trang điểm is offered again, its box not ticked; no removed-extra notice and no left-out note",
+      "ok": true,
+      "detail": "{\"box\":{\"id\":\"yc-extra-0\",\"checked\":false},\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":\"Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.\",\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-2: the draft stays (29/10 06:30, Thuê áo dài, the message), no package selected and the gone-package notice shown",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":null,\"shootType\":null,\"headcount\":null,\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":\"Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.\",\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32-round-2: after Chưa chọn gói the shoot type (Kỷ yếu lớp) and head count (12) are there, Trang điểm still not ticked",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-first-reply\",\"packageId\":\"none\",\"shootType\":\"Kỷ yếu lớp\",\"headcount\":\"12\",\"date\":\"2026-10-29\",\"time\":\"06:30\",\"extras\":[\"Thuê áo dài\"],\"text\":\"Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null,\"yc-pkg-gone\":null,\"yc-extras-missing\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280 (added): those Tab stops outside the header start below the header's bottom (129px)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 1280: Tab from the top reaches the Trang điểm box (unticked), every stop on screen and not covered",
+      "ok": true,
+      "detail": "{\"bad\":[],\"boxFocus\":{\"tag\":\"input\",\"id\":\"yc-extra-0\",\"type\":\"checkbox\",\"role\":null,\"name\":\"Trang điểm\",\"rect\":{\"x\":98,\"y\":638,\"w\":40,\"h\":40},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-restored-text-32-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-restored-text-32-1280: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768 (added): those Tab stops outside the header start below the header's bottom (129px)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 768: Tab from the top reaches the Trang điểm box (unticked), every stop on screen and not covered",
+      "ok": true,
+      "detail": "{\"bad\":[],\"boxFocus\":{\"tag\":\"input\",\"id\":\"yc-extra-0\",\"type\":\"checkbox\",\"role\":null,\"name\":\"Trang điểm\",\"rect\":{\"x\":98,\"y\":638,\"w\":40,\"h\":40},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-restored-text-32-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-restored-text-32-768: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360 (added): those Tab stops outside the header start below the header's bottom (209px)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "cat32 text-32 360: Tab from the top reaches the Trang điểm box (unticked), every stop on screen and not covered",
+      "ok": true,
+      "detail": "{\"bad\":[],\"boxFocus\":{\"tag\":\"input\",\"id\":\"yc-extra-0\",\"type\":\"checkbox\",\"role\":null,\"name\":\"Trang điểm\",\"rect\":{\"x\":98,\"y\":638,\"w\":40,\"h\":40},\"inView\":true,\"coveredBy\":null,\"inHeader\":false,\"vh\":900}}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout cat32-restored-text-32-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX cat32-restored-text-32-360: one main, one h1 \"Gửi yêu cầu đặt lịch\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Gửi yêu cầu đặt lịch\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"GIÁ THAM KHẢO\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET: 2 messages (the text and the first request); the two refused POSTs appended nothing",
+      "ok": true,
+      "detail": "{\"n\":2}"
+    },
+    {
+      "kind": "ui",
+      "name": "catalogue-32: 3 POSTs in all (1 sent, 2 refused by the server), none while the extra was missing",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 9 rendered customer documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "form cat32-first-request before sending",
+      "value": {
+        "packageId": "pkg-thu-nghiem-mot",
+        "shootType": null,
+        "headcount": "12",
+        "date": "2026-10-28",
+        "time": "06:30",
+        "extras": ["Trang điểm", "Thuê áo cử nhân", "Thuê áo dài"],
+        "text": "Lớp em 12 người, cần trang điểm và thuê áo ạ.",
+        "none": true
+      }
+    },
+    {
+      "name": "submit cat32-first-request: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    },
+    {
+      "name": "cat32 text-32 1280: Shift+Tab stops whose top is above the site header's bottom (129px), centre test aside",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 768: Shift+Tab stops whose top is above the site header's bottom (129px), centre test aside",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 360: Shift+Tab stops whose top is above the site header's bottom (209px), centre test aside",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 360 after the removal: wider-than-box form parts (same measure)",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 768 after the removal: wider-than-box form parts (same measure)",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 1280 after the removal: wider-than-box form parts (same measure)",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 1280 after the restore: wider-than-box form parts (same measure)",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 768 after the restore: wider-than-box form parts (same measure)",
+      "value": []
+    },
+    {
+      "name": "cat32 text-32 360 after the restore: wider-than-box form parts (same measure)",
+      "value": []
+    }
+  ],
+  "rendered": [
+    {
+      "name": "cat32-blocked-text-32-1280",
+      "sha256": "7aa4a26e46caaa53c667d771ad762e395009fe6745cb501164cfcd63db4cbca4"
+    },
+    {
+      "name": "cat32-blocked-text-32-768",
+      "sha256": "7aa4a26e46caaa53c667d771ad762e395009fe6745cb501164cfcd63db4cbca4"
+    },
+    {
+      "name": "cat32-blocked-text-32-360",
+      "sha256": "7aa4a26e46caaa53c667d771ad762e395009fe6745cb501164cfcd63db4cbca4"
+    },
+    {
+      "name": "cat32-dropped-text-32-360",
+      "sha256": "ef4f992fcdf206aac3ec00caae34efaaa0de0e682054edf46289c8e8860cd450"
+    },
+    {
+      "name": "cat32-dropped-text-32-768",
+      "sha256": "ef4f992fcdf206aac3ec00caae34efaaa0de0e682054edf46289c8e8860cd450"
+    },
+    {
+      "name": "cat32-dropped-text-32-1280",
+      "sha256": "ef4f992fcdf206aac3ec00caae34efaaa0de0e682054edf46289c8e8860cd450"
+    },
+    {
+      "name": "cat32-restored-text-32-1280",
+      "sha256": "5923d55d8d1ac79ee1bbe4ceff15ec161ebd102d69ca19f3db17d6fb8a324ef2"
+    },
+    {
+      "name": "cat32-restored-text-32-768",
+      "sha256": "5923d55d8d1ac79ee1bbe4ceff15ec161ebd102d69ca19f3db17d6fb8a324ef2"
+    },
+    {
+      "name": "cat32-restored-text-32-360",
+      "sha256": "5923d55d8d1ac79ee1bbe4ceff15ec161ebd102d69ca19f3db17d6fb8a324ef2"
+    }
+  ]
+}

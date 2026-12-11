@@ -1,0 +1,52 @@
+{
+  "lines": {
+    "text": "Không còn trong danh mục nên không có trong yêu cầu này: Trang điểm. Nếu vẫn cần, bạn ghi trong lời nhắn để studio tư vấn.",
+    "fontSize": "32px",
+    "vw": 1265,
+    "lines": [
+      {
+        "left": 97,
+        "right": 1024,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 1024,
+        "right": 1032,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 1032,
+        "right": 1121,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 97,
+        "right": 185,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 185,
+        "right": 1003,
+        "top": 430,
+        "height": 40,
+        "own": true,
+        "hit": null
+      }
+    ],
+    "outside": 0,
+    "notOwn": 0
+  },
+  "clipped": []
+}
