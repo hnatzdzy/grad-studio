@@ -1,0 +1,32 @@
+{
+  "vnu": "26.12.9 (e927f78)",
+  "vnuSha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+  "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+  "documents": [
+    {
+      "name": "text-200-send-360-after-send",
+      "sha256": "adfcfe1558b52bbb5f3a7ff3caa7ef02c3362b9875ba54c47364994e0e6f6fe5"
+    },
+    {
+      "name": "text-200-send-768-after-send",
+      "sha256": "e5157795d04659eb380e97d0f799c73ee8e445c8a2ce8dadfd69155ead24c952"
+    },
+    {
+      "name": "text-200-send-1280-after-send",
+      "sha256": "bf19abe2b29147ea353d1ffd5836f27f3a621f033374057fc25b8743d8cf485e"
+    },
+    {
+      "name": "text-200-create-360-after-create",
+      "sha256": "de83af3a87638ba9e055f87205492802173ede54d37b8b13c9fbd82a20c45f78"
+    },
+    {
+      "name": "text-200-create-768-after-create",
+      "sha256": "c50bf5180bc0ca5bc36fa62cbb442284846f23f15e7e58859ba0afb8ff887062"
+    },
+    {
+      "name": "text-200-create-1280-after-create",
+      "sha256": "8b142370abe5e5568d66f5a991d65ba0384eba1a2102cc96cd4b19d98ef17c14"
+    }
+  ],
+  "messages": []
+}

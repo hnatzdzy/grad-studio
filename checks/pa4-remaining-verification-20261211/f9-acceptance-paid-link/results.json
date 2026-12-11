@@ -1,0 +1,247 @@
+{
+  "mode": "acceptance",
+  "phase": "paid-link",
+  "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/062839650137/scratchpad/build-01944cf",
+  "passed": 38,
+  "total": 38,
+  "results": [
+    {
+      "name": "K12 link (helper setup): the final link from the gallery, Nhận ảnh enabled",
+      "ok": true,
+      "extra": "{\"card\":\"Ảnh của bạn đã sẵn sàng\\n\\nMở link để tải file về, rồi bấm Nhận ảnh để hoàn thành buổi chụp.\\n\\nLink tải file cuối của GS-1020\\n\\nhttps://example.com/anh-cuoi/GS-1020\\n\\nMở link ảnh\\n(mở trong thẻ mới)\\nSao chép link\\nNhận ảnh\\n\\nBấm khi bạn đã tải đủ file. Booking GS-1020 sẽ chuyển sang Hoàn thành.\",\"href\":\"https://example.com/anh-cuoi/GS-1020\",\"target\":\"_blank\",\"receive\":false}"
+    },
+    {
+      "name": "K12 link reload: the same card, one gallery GET",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "AX k12-link-1280: one main, banner, navigation (or its menu button) and contentinfo",
+      "ok": true,
+      "extra": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"menuButtons\":[]}"
+    },
+    {
+      "name": "AX k12-link-1280: exactly one h1, no skipped heading level",
+      "ok": true,
+      "extra": "[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Nhận ảnh\"},{\"level\":2,\"name\":\"Ảnh của bạn đã sẵn sàng\"}]"
+    },
+    {
+      "name": "AX k12-link-1280: every button, link, checkbox, field and dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "rendered k12-link-1280: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard k12-link-1280: 17 Tab stops, each visible with a focus indicator",
+      "ok": true,
+      "extra": "[]"
+    },
+    {
+      "name": "keyboard K12 link: Mở link ảnh, Sao chép link and Nhận ảnh are Tab stops",
+      "ok": true,
+      "extra": "[\"Grad\\nStudio\",\"Trang chủ\",\"Gói chụp\",\"Tin nhắn\",\"Lịch chụp của tôi\",\"Thông báo\",\"L\\nLịch chụp của tôi,\\nLinh\",\"Đăng xuất\",\"← Xem chi tiết booking\",\"Mở link ảnh\\n(mở trong thẻ mới)\",\"Sao chép link\",\"Nhận ảnh\",\"Grad\\nStudio\",\"Tin nhắn\",\"Thông báo nhắc lịch\",\"Lịch chụp của tôi\",\"Đăng xuất\"]"
+    },
+    {
+      "name": "K12 link 360px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 link 360px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44,44,44]"
+    },
+    {
+      "name": "K12 link 768px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":753,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 link 768px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44,44,44]"
+    },
+    {
+      "name": "K12 link 1280px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 link 1280px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44,44,44]"
+    },
+    {
+      "name": "K12 link 360px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 link 360px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[96,178,178,130]"
+    },
+    {
+      "name": "K12 link 768px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":753,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 link 768px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88,88,88]"
+    },
+    {
+      "name": "K12 link 1280px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 link 1280px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88,88,88]"
+    },
+    {
+      "name": "rendered k12-link-360: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 Nhận ảnh (keyboard Enter): Express answers, Hoàn thành shown as a status",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 Nhận ảnh: one POST receive",
+      "ok": true,
+      "extra": "GET /api/catalogue, GET /api/auth/me, GET /api/bookings/GS-1020/gallery, POST /api/bookings/GS-1020/receive"
+    },
+    {
+      "name": "K12 done reload: Hoàn thành read again from the API",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "AX k12-done-1280: one main, banner, navigation (or its menu button) and contentinfo",
+      "ok": true,
+      "extra": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"menuButtons\":[]}"
+    },
+    {
+      "name": "AX k12-done-1280: exactly one h1, no skipped heading level",
+      "ok": true,
+      "extra": "[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Nhận ảnh\"}]"
+    },
+    {
+      "name": "AX k12-done-1280: every button, link, checkbox, field and dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "rendered k12-done-1280: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 done 360px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 done 360px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44,44]"
+    },
+    {
+      "name": "K12 done 1280px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 done 1280px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44,44]"
+    },
+    {
+      "name": "K12 done 360px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 done 360px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[96,178,178]"
+    },
+    {
+      "name": "K12 done 1280px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 done 1280px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88,88]"
+    },
+    {
+      "name": "W3C: 3 rendered documents, 0 errors (0 warnings)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "extra": ""
+    }
+  ],
+  "requests": [
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "POST /api/bookings/GS-1020/receive",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery"
+  ]
+}

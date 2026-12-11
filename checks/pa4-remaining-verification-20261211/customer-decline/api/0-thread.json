@@ -1,0 +1,82 @@
+{
+  "conversationId": "conv-reschedule-offer",
+  "status": "Đang tư vấn",
+  "bookingCode": null,
+  "currentProposal": {
+    "proposalId": "prop-reschedule-offer",
+    "packageId": "pkg-tot-nghiep-premium",
+    "package": "Gói Tốt nghiệp Premium",
+    "price": 1800000,
+    "editedPhotos": 30,
+    "extras": ["Trang điểm"],
+    "items": [
+      {
+        "end": "2026-10-26T14:00:00+07:00",
+        "label": "Trang điểm",
+        "start": "2026-10-26T13:00:00+07:00",
+        "resources": ["staff:mai"]
+      },
+      {
+        "end": "2026-10-26T16:00:00+07:00",
+        "label": "Chụp ảnh",
+        "start": "2026-10-26T14:00:00+07:00",
+        "resources": ["staff:tuan", "room:phong-b"]
+      }
+    ],
+    "makeupRequired": true,
+    "status": "declined"
+  },
+  "messages": [
+    {
+      "messageId": "msg-reschedule-offer-1",
+      "senderId": "u-phuc",
+      "sentAt": "2026-10-19T09:00:00+07:00",
+      "kind": "bookingRequest",
+      "text": "Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10.",
+      "request": {
+        "extras": ["Trang điểm"],
+        "package": "Gói Tốt nghiệp Premium",
+        "packageId": "pkg-tot-nghiep-premium",
+        "shootType": "Tốt nghiệp cá nhân",
+        "preferredStart": "2026-10-26T09:00:00+07:00"
+      }
+    },
+    {
+      "messageId": "msg-reschedule-offer-2",
+      "senderId": "u-thao",
+      "sentAt": "2026-10-19T09:01:00+07:00",
+      "kind": "proposal",
+      "text": "Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B.",
+      "proposalId": "prop-reschedule-offer",
+      "packageId": "pkg-tot-nghiep-premium",
+      "package": "Gói Tốt nghiệp Premium",
+      "price": 1800000,
+      "editedPhotos": 30,
+      "extras": ["Trang điểm"],
+      "items": [
+        {
+          "end": "2026-10-26T14:00:00+07:00",
+          "label": "Trang điểm",
+          "start": "2026-10-26T13:00:00+07:00",
+          "resources": ["staff:mai"]
+        },
+        {
+          "end": "2026-10-26T16:00:00+07:00",
+          "label": "Chụp ảnh",
+          "start": "2026-10-26T14:00:00+07:00",
+          "resources": ["staff:tuan", "room:phong-b"]
+        }
+      ],
+      "makeupRequired": true
+    },
+    {
+      "messageId": "msg-reschedule-offer-3",
+      "senderId": "u-phuc",
+      "sentAt": "2026-10-19T09:02:00+07:00",
+      "kind": "proposalAnswer",
+      "text": "Em chưa đi được giờ này ạ.",
+      "proposalId": "prop-reschedule-offer",
+      "decision": "declined"
+    }
+  ]
+}

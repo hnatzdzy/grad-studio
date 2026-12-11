@@ -1,0 +1,42 @@
+{
+  "probe": {
+    "lost": false,
+    "page": {
+      "narrow": false,
+      "tab": "Chat",
+      "card": null,
+      "notice": "",
+      "alerts": [],
+      "success": null,
+      "overflowX": 0,
+      "rootFont": "16px"
+    },
+    "tag": "button",
+    "id": null,
+    "role": null,
+    "ariaLabel": "Khách demo 2 Đang tư vấn",
+    "href": null,
+    "text": "2 Khách demo 2 Đang tư vấn",
+    "rect": {
+      "x": 0,
+      "y": 390,
+      "w": 306,
+      "h": 80
+    },
+    "viewport": {
+      "w": 1265,
+      "h": 900
+    },
+    "inView": true,
+    "shownFraction": 1,
+    "covered": [],
+    "headerOverlap": false,
+    "outline": "none 3px"
+  },
+  "ax": {
+    "role": "button",
+    "name": "Khách demo 2 Đang tư vấn",
+    "ignored": false,
+    "focused": true
+  }
+}

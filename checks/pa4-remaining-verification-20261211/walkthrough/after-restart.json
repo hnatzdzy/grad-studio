@@ -1,0 +1,57 @@
+{
+  "phase": "after-restart",
+  "base": "http://127.0.0.1:3001",
+  "gateway": "offline VNPay return stub signed with a random per-run key; not a sandbox payment",
+  "passed": 6,
+  "total": 6,
+  "state": {
+    "suggestion": "Mai bận đến 12:00. Giờ trống cho cả ba: trang điểm 13:00–14:00 với Mai, chụp 14:00–16:00 với Tuấn ở Phòng B.",
+    "second": "GS-1025",
+    "jobs": ["job-GS-1024-shoot:Chưa bắt đầu", "job-GS-1024-edit:Chưa bắt đầu"],
+    "photos": ["ph-GS-1024-001", "ph-GS-1024-002"]
+  },
+  "steps": [
+    {
+      "step": "restart without seed: GS-1024 is still Hoàn thành for Linh",
+      "ok": true,
+      "request": "GET /api/bookings/GS-1024",
+      "account": "linh",
+      "status": 200
+    },
+    {
+      "step": "restart: the final link and the saved choice are still in the gallery",
+      "ok": true,
+      "request": "GET /api/bookings/GS-1024/gallery",
+      "account": "linh",
+      "status": 200
+    },
+    {
+      "step": "restart: the uploaded preview file is still served from UPLOAD_DIR",
+      "ok": true,
+      "request": "GET /api/previews/ph-GS-1024-001",
+      "account": "linh",
+      "status": 200
+    },
+    {
+      "step": "restart: the reminder of GS-1024 is still listed",
+      "ok": true,
+      "request": "GET /api/reminders",
+      "account": "linh",
+      "status": 200
+    },
+    {
+      "step": "restart: GS-1025 is still Đã hủy for Thảo",
+      "ok": true,
+      "request": "GET /api/admin/bookings/GS-1025",
+      "account": "thao",
+      "status": 200
+    },
+    {
+      "step": "restart: Tuấn’s GS-1024 jobs are all Hoàn thành",
+      "ok": true,
+      "request": "GET /api/staff/jobs",
+      "account": "tuan",
+      "status": 200
+    }
+  ]
+}

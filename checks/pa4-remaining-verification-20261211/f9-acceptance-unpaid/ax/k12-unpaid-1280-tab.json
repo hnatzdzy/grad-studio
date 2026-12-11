@@ -1,0 +1,122 @@
+[
+  {
+    "tag": "a",
+    "text": "Grad\nStudio",
+    "w": 114,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Trang chủ",
+    "w": 77,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Gói chụp",
+    "w": 70,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Tin nhắn",
+    "w": 66,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Lịch chụp của tôi",
+    "w": 134,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Thông báo",
+    "w": 44,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "L\nLịch chụp của tôi,\nLinh",
+    "w": 93,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Đăng xuất",
+    "w": 81,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "← Xem chi tiết booking",
+    "w": 179,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Chọn ảnh cần chỉnh",
+    "w": 204,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Grad\nStudio",
+    "w": 114,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Tin nhắn",
+    "w": 66,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Thông báo nhắc lịch",
+    "w": 158,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "a",
+    "text": "Lịch chụp của tôi",
+    "w": 134,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  },
+  {
+    "tag": "button",
+    "text": "Đăng xuất",
+    "w": 81,
+    "h": 44,
+    "ring": true,
+    "hidden": false
+  }
+]

@@ -1,0 +1,1 @@
+conv-offer-accepted after the seed: {"status":"Đã chốt lịch","proposal":"accepted","messages":3,"booking":null}
