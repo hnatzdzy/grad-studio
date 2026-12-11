@@ -6,7 +6,6 @@ import { gatewayEnv } from './helpers/f7.js';
 import {
   setGatewayDeadline,
   shapeLegacyVnpayAttempt,
-  waitUntilActualTimePasses,
   withBookingLockHeld,
 } from './fixtures/gallery-expiry-clock-regression.js';
 
@@ -143,6 +142,31 @@ async function refused(action, scenario, id) {
   }
 }
 
+// This file owns its synchronization. The shared fixture waits for PostgreSQL only; Node's
+// millisecond clock can still be behind. Compare Node's ISO value in PostgreSQL so the deadline's
+// original microseconds are retained (new Date(deadline) would truncate them).
+async function waitForBothClocks(holder, deadline) {
+  const limit = performance.now() + 2000;
+  let observed;
+  for (;;) {
+    const nodeObserved = new Date().toISOString();
+    observed = (
+      await holder.query(
+        `SELECT t::text AS pg_observed, $2::text AS node_observed,
+           t >= $1::timestamptz AS pg_past, $2::timestamptz >= $1::timestamptz AS node_past
+         FROM (SELECT clock_timestamp() AS t) AS clock`,
+        [deadline, nodeObserved],
+      )
+    ).rows[0];
+    if (observed.pg_past && observed.node_past) return observed;
+    if (performance.now() >= limit) {
+      throw new Error(`Both-clock wait timed out: ${JSON.stringify({ deadline, ...observed })}`);
+    }
+    // Poll an observable condition, never release after an assumed fixed delay.
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+}
+
 async function afterLockWait(action, id) {
   let pending;
   try {
@@ -166,12 +190,22 @@ async function afterLockWait(action, id) {
         if (!blocked) await new Promise((resolve) => setTimeout(resolve, 5));
       }
       const deadline = await setGatewayDeadline(holder, CODE, id, blocked.started, 500);
-      assert.ok(new Date() < new Date(deadline), 'request is already waiting before the deadline');
-      const observed = await waitUntilActualTimePasses(holder, deadline);
-      assert.ok(new Date(deadline) > new Date(blocked.started));
-      assert.ok(new Date(observed) >= new Date(deadline));
-      assert.ok(new Date() >= new Date(deadline), 'Node actual clock also passed before release');
+      const before = (
+        await holder.query(
+          `SELECT $1::timestamptz < $2::timestamptz AS started_before,
+             clock_timestamp() < $2::timestamptz AS pg_before,
+             $3::timestamptz < $2::timestamptz AS node_before`,
+          [blocked.started, deadline, new Date().toISOString()],
+        )
+      ).rows[0];
+      assert.ok(
+        before.started_before && before.pg_before && before.node_before,
+        `request is already waiting before the deadline: ${JSON.stringify({ blocked, deadline, before })}`,
+      );
+      const observed = await waitForBothClocks(holder, deadline);
       console.info(JSON.stringify({ action, blocked, deadline, observed }));
+      assert.ok(observed.pg_past, 'PostgreSQL actual clock also passed before release');
+      assert.ok(observed.node_past, 'Node actual clock also passed before release');
     });
   } finally {
     await pending;
