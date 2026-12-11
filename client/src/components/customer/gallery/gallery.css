@@ -834,6 +834,15 @@
   background: var(--surface);
 }
 
+/* Keyboard focus scrolling (Tab, Shift+Tab) keeps the focused control below the sticky site
+   header and above the sticking bar: useBarSticks measures both and sets --cu-g-header-room and
+   --cu-g-bar-room (the latter only while the bar sticks and shows), and removes them when the
+   page goes (then 0). Only on the page with the bar. */
+:root:has(.cu-g-bar) {
+  scroll-padding-top: var(--cu-g-header-room, 0);
+  scroll-padding-bottom: var(--cu-g-bar-room, 0);
+}
+
 /* Too tall to stick (useBarSticks): the bar stays where it stands in the page, same box. */
 .cu-g-bar.is-static {
   position: static;
