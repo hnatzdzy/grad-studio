@@ -11,10 +11,15 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const starEntryOnly = process.argv.includes('--star-entry');
+const pr91 = process.argv.includes('--pr91');
 const here = dirname(fileURLToPath(import.meta.url));
-const out = starEntryOnly ? join(here, 'star-entry') : here;
+const out = pr91
+  ? join(here, 'pr91', process.argv.includes('--red') ? 'red' : 'green')
+  : starEntryOnly
+    ? join(here, 'star-entry')
+    : here;
 mkdirSync(out, { recursive: true });
-const base = 'http://127.0.0.1:5187';
+const base = pr91 ? 'http://127.0.0.1:5189' : 'http://127.0.0.1:5187';
 const profile = mkdtempSync(join(tmpdir(), 'gradstudio-reviews-chrome-'));
 const chrome = spawn(
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -165,6 +170,47 @@ try {
     const data = await r.json(); if (r.status === 200) localStorage.setItem('gradstudio.token', data.token); return r.status;
   })()`);
   check('Sign in as existing An account', signedIn === 200);
+  if (pr91) {
+    const cancelled = await evaluate(`(async () => {
+      const login = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'thao@gradstudio.test', password: 'demo1234' }) });
+      const { token } = await login.json();
+      const response = await fetch('/api/admin/bookings/GS-1023/cancel', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+      return { status: response.status, body: await response.json() };
+    })()`);
+    check(
+      'Prepare cancelled booking through Admin API',
+      cancelled.status === 200 && cancelled.body.booking.status === 'Đã hủy',
+    );
+    for (const width of [360, 768, 1280]) {
+      await rpc('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await rpc('Page.navigate', { url: `${base}/lich-chup/GS-1023` });
+      await wait('document.querySelector(".f7-grid")');
+      await wait('!document.querySelector(".booking-review-card .async-loading")');
+      await sleep(400);
+      await shot(`cancelled-${width}`);
+      check(
+        `${width}: cancelled booking keeps its detail and has no review invitation`,
+        await evaluate(
+          `document.body.textContent.includes('Đã hủy') && !document.querySelector('.booking-review-card')`,
+        ),
+      );
+      check(
+        `${width}: cancelled detail has no horizontal scroll`,
+        await evaluate('document.documentElement.scrollWidth <= innerWidth'),
+      );
+      await rpc('Page.reload');
+      await wait('document.querySelector(".f7-grid")');
+      check(
+        `${width}: reloading cancelled booking does not restore the invitation`,
+        await evaluate(`!document.querySelector('.booking-review-card')`),
+      );
+    }
+  }
   await rpc('Fetch.enable', {
     patterns: [{ urlPattern: '*/api/bookings/GS-1022/review', requestStage: 'Request' }],
   });
