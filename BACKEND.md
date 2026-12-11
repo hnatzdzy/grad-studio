@@ -618,6 +618,19 @@ This branch only refreshes documentation; it neither merges the integration nor 
 
 The R9 mail command is already in main via #79. Hằng/Yến retain ownership of their sections and acceptance records; this task has not rewritten them or declared all ten rubric items complete.
 
+### Local integration note (11 December 2026 09:57, Hằng; corrected 10:16)
+
+The Admin reschedule/cancel rows in the two tables of this section (“still review `services/bookings-admin.js:isExpired` …” and the last sentence of “One clock for gateway deadlines”) describe published #84 at `7d945ff`, before Yến's fix. The local branch `hang/pa4-staff-gallery-api` now contains that fix. These rows are kept as written; this note supersedes them for the local tree only.
+
+- Local merge commits: #77 `c0ce349` in `39035d2`, #89 `8788605` in `04e1268`, #90 `e63351b` in `c03373b`, main `1ace55b` (#87) in `5a9d40d`. They are **not pushed**; published #84 is still `7d945ff`, so its CI does not cover them.
+- Yến's source `8a4602e`: `assertNoLivePayment` captures one actual time after the booking lock and passes it to the shared `paymentExpired` for both the decision and `repositories/bookings-admin.js:expirePayments`, which updates the computed IDs instead of comparing with `CURRENT_TIMESTAMP`. A legacy VNPay attempt with `gateway_expires_at = NULL` uses its trusted stored URL through `gatewayDeadline`; the refusal names `gatewayDeadline ?? expires_at`. Tests: `server/test/R7-admin-payment-expiry.test.js` (21 cases).
+- Checks on tree `6b80fd3` (Claude Code, local Windows, Node 22.20.0, PostgreSQL 17.11 test database), evidence in [`checks/pa4-integration-20261211/`](checks/pa4-integration-20261211/):
+  - ten targeted server files **86/86**;
+  - full server suite **FAIL, 679/680**: `R7 Admin cancel deposit persists expiry after waiting across the gateway deadline` failed at `Node actual clock also passed before release` (`R7-admin-payment-expiry.test.js:173`), while the lock was still held and before the Admin request was released. Three later runs of that file passed 21/21. A timing issue in the test setup is suspected but not proven, and no product defect is ruled out. Reported to Yến on #77 (comment `7608524281`);
+  - PA#4 strict contract **174/175 examples, 13/14 files**, only `gallery.md:443`, still FAIL;
+  - PA#3 normal 162/162, root 224/224, runner 6/7 (Windows signal limitation).
+- No real gateway, SMTP or manual GS-1024 acceptance is claimed.
+
 ### Historical owner snapshot
 
 State of tree `6c63ec9` on 9 December 2026. PA#4 and PR #84 are not ready to merge, and no green CI run covers this tree.
