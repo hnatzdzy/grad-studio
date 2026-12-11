@@ -1,6 +1,7 @@
 // SQL of docs/api/bookings-admin.md. Every query takes its values as parameters. The clash check,
 // the money rules, the steps of a booking, the jobs and the reminders are Vy's shared functions;
 // this file only reads and writes the rows of a booking.
+import { paymentExpired } from '../gateway-deadline.js';
 
 /**
  * Locks a conversation for the rest of the transaction, so two creations from it run one after
@@ -179,15 +180,20 @@ export async function paymentsOf(db, codes) {
 /**
  * payments.md: a payment still `Chờ thanh toán` at its `expiresAt` (story clock) or at its real
  * gateway deadline (actual clock) counts as `Thất bại` from then on, settled at `expiresAt`, the
- * same condition as the payments repository. Recorded before a schedule or cancel write so the
- * stored rows match the answer.
+ * same condition as the payments repository, including its read-only legacy VNPay URL fallback.
+ * The caller supplies one actual time captured after the booking lock, never transaction-start
+ * CURRENT_TIMESTAMP. Recorded before a schedule or cancel write so stored rows match the answer.
  */
-export async function expirePayments(q, code, now) {
+export async function expirePayments(q, code, now, realNow) {
+  const expired = (await paymentsOf(q, [code]))
+    .filter((p) => p.status === 'Chờ thanh toán' && paymentExpired(p, now, realNow))
+    .map((p) => p.id);
+  if (expired.length === 0) return;
   await q.query(
     `UPDATE payments SET status = 'Thất bại', settled_at = expires_at
      WHERE booking_code = $1 AND status = 'Chờ thanh toán'
-       AND (expires_at <= $2 OR gateway_expires_at <= CURRENT_TIMESTAMP)`,
-    [code, now],
+       AND id = ANY($2::text[])`,
+    [code, expired],
   );
 }
 
