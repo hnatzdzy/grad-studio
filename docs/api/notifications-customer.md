@@ -44,17 +44,17 @@ Customer only. JSON body `{ "ids": ["rem-2"] }`: distinct reminder IDs, at most 
 
 ```http
 PUT /api/customer/notifications/read HTTP/1.1
-Authorization: Bearer {{token:an}}
+Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
-{ "ids": ["rem-1"] }
+{ "ids": ["rem-2"] }
 ```
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "notifications": [{ "id": "rem-1", "bookingCode": "GS-1022", "message": "Trang điểm 13:00 ngày 22/10/2026", "at": "2026-10-22T08:05:00+07:00", "readAt": "…" }] }
+{ "notifications": [{ "id": "rem-2", "bookingCode": "GS-1020", "message": "Trang điểm 08:30 ngày 17/10/2026", "at": "2026-10-16T08:30:00+07:00", "readAt": "…" }] }
 ```
 
 ## Errors for all endpoints
@@ -89,5 +89,7 @@ Content-Type: application/json
 Keep /thong-bao and its mobile navigation item. Unread has a dot, bold message and accessible read-state text. Following opens the owned booking even when marking fails; a dismissible warning persists outside the header across navigation. Sign-out/account changes discard that warning. Loading/error/Retry/empty are explicit. Read failure never fakes success. The customer avatar/name opens its name/sign-out menu; Escape and outside interaction close it, with focus returned to the trigger when appropriate without stealing focus from an outside interactive target. Other roles and the Admin bell are unchanged.
 
 ## Changes
+
+- 2026-12-11: Correct the batch example to the declared checker demo identity Linh and her existing rem-2 reminder. An is an additional seeded account, not a checker token alias. Ownership/isolation tests still authenticate An through the real login API; endpoint behaviour and expectations are unchanged.
 
 - 2026-12-11: Define the customer-only notification resource and explicit persisted single/batch read actions before test and implementation, as approved in Vy's customer header task. Preserve reminders and Admin API contracts.
