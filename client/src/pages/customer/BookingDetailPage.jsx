@@ -231,7 +231,7 @@ function BookingDetail({ booking: b, reminders, onRefresh }) {
           </section>
         </div>
       </div>
-      <BookingReview key={b.code} booking={b} />
+      {b.status !== 'Đã hủy' && <BookingReview key={b.code} booking={b} />}
     </>
   );
 }
