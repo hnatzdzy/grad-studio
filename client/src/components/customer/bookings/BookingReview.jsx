@@ -204,18 +204,22 @@ export default function BookingReview({ booking }) {
   const heading = useRef(null);
   const button = useRef(null);
   const focusSaved = useRef(false);
+  const restoreTrigger = useRef(false);
   const data = saved?.key === key ? { canReview: false, review: saved.review } : state.data;
   const review = data?.review;
   useEffect(() => {
     if (focusSaved.current && review) {
       focusSaved.current = false;
       heading.current?.focus();
+    } else if (!open && restoreTrigger.current) {
+      restoreTrigger.current = false;
+      button.current?.focus();
     }
-  }, [review]);
+  }, [review, open]);
 
   const close = () => {
+    restoreTrigger.current = true;
     setOpen(false);
-    button.current?.focus();
   };
   async function submit(body) {
     let result;
