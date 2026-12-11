@@ -1,0 +1,128 @@
+{
+  "base": "http://127.0.0.1:5220",
+  "results": [
+    {
+      "name": "360: confirmed booking offers the calendar download",
+      "ok": true
+    },
+    {
+      "name": "360: export is inside the existing agreed-schedule card",
+      "ok": true
+    },
+    {
+      "name": "360: snapshot/no-sync notice is explicit",
+      "ok": true
+    },
+    {
+      "name": "360: desktop Google import guidance and official link are available",
+      "ok": true
+    },
+    {
+      "name": "360: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "Pending export prevents duplicate requests",
+      "ok": true
+    },
+    {
+      "name": "360: actual download has the booking filename and iCalendar content",
+      "ok": true
+    },
+    {
+      "name": "360: repeated downloads keep two stable milestone UIDs",
+      "ok": true
+    },
+    {
+      "name": "360: one main landmark and named download button",
+      "ok": true
+    },
+    {
+      "name": "768: confirmed booking offers the calendar download",
+      "ok": true
+    },
+    {
+      "name": "768: export is inside the existing agreed-schedule card",
+      "ok": true
+    },
+    {
+      "name": "768: snapshot/no-sync notice is explicit",
+      "ok": true
+    },
+    {
+      "name": "768: desktop Google import guidance and official link are available",
+      "ok": true
+    },
+    {
+      "name": "768: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "409 displays the API message and keeps booking detail",
+      "ok": true
+    },
+    {
+      "name": "768: actual download has the booking filename and iCalendar content",
+      "ok": true
+    },
+    {
+      "name": "768: repeated downloads keep two stable milestone UIDs",
+      "ok": true
+    },
+    {
+      "name": "768: one main landmark and named download button",
+      "ok": true
+    },
+    {
+      "name": "1280: confirmed booking offers the calendar download",
+      "ok": true
+    },
+    {
+      "name": "1280: export is inside the existing agreed-schedule card",
+      "ok": true
+    },
+    {
+      "name": "1280: snapshot/no-sync notice is explicit",
+      "ok": true
+    },
+    {
+      "name": "1280: desktop Google import guidance and official link are available",
+      "ok": true
+    },
+    {
+      "name": "1280: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "1280: actual download has the booking filename and iCalendar content",
+      "ok": true
+    },
+    {
+      "name": "1280: repeated downloads keep two stable milestone UIDs",
+      "ok": true
+    },
+    {
+      "name": "1280: one main landmark and named download button",
+      "ok": true
+    },
+    {
+      "name": "Pending-deposit booking has no download button",
+      "ok": true
+    },
+    {
+      "name": "Cancelled booking has no download button",
+      "ok": true
+    },
+    {
+      "name": "Completed booking has no download button",
+      "ok": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "ok": true
+    }
+  ],
+  "failure": null,
+  "errors": [],
+  "googleCalendarImport": "Not verified: no authorised Google Calendar account in this test browser."
+}
