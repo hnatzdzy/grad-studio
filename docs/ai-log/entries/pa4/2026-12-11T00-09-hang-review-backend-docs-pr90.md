@@ -38,3 +38,11 @@
   - A 500 was seen only for calls 5, 6, 7 and 9, plus the GraphQL error of call 8. Calls 1–4 showed only gh's `unexpected end of JSON input`.
   - The number of HTTP requests in calls 1–4 is not verified, so no total of HTTP requests is given.
   - The report's **Who** line also said "posted"; it now says the review was prepared but not posted. Nothing was posted, there is no review URL, and this turn did not try again.
+- **Update (2026-12-11 00:32):** the review is now posted.
+  - Request: Hằng's message in the session to continue the brief `docs/brief/entries/pa4/2026-12-11T00-06-hang-review-backend-docs-pr90.md` (committed in `75cce91`), after the record was committed in `545509a` and `0afecf3`.
+  - Before posting, the assistant checked PR #90: head still `8bfd59c`, 0 reviews and 0 comments.
+  - One `POST …/pulls/90/reviews` with the unchanged `review.json` at 00:31:54 answered HTTP 200.
+  - Read back by the assistant: review `6284912483`, `COMMENTED`, by `TrucHang676` on `8bfd59c`, with the body and 3 inline comments equal to the payload.
+  - URL: https://github.com/NhatVy177/grad-studio/pull/90#pullrequestreview-6284912483
+  - No probe, no second post, no Approve or merge.
+  - The statements above that say "not posted" and "no review URL" describe 00:13–00:24 and are kept unchanged.

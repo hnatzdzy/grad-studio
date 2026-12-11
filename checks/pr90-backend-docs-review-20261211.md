@@ -2,8 +2,8 @@
 
 - **Brief:** `docs/brief/entries/pa4/2026-12-11T00-06-hang-review-backend-docs-pr90.md`, committed in `75cce91`.
 - **PR:** [NhatVy177/grad-studio#90](https://github.com/NhatVy177/grad-studio/pull/90), *Refresh backend documentation with verified integration and sandbox scope*, by NhatVy177. OPEN, not Draft.
-- **Who:** reviewed by the assistant (Claude Code, Claude Opus 5.5) on Hằng's machine. The review content was prepared for posting from Hằng's GitHub account, as she asked, but it was **not posted**. No review URL exists.
-- **Review status:** not posted; see [Publication](#publication) and [Correction](#correction-11-december-2026-0024).
+- **Who:** reviewed by the assistant (Claude Code, Claude Opus 5.5) on Hằng's machine, and posted from Hằng's GitHub account (`TrucHang676`) at 00:31 on 11 December, on the retry she asked for.
+- **Review:** posted as a COMMENT, <https://github.com/NhatVy177/grad-studio/pull/90#pullrequestreview-6284912483>. See [Retry](#retry-11-december-2026-0031). The first attempts, between 00:13 and 00:16, failed; see [Publication](#publication) and [Correction](#correction-11-december-2026-0024).
 
 ## Target
 
@@ -100,7 +100,7 @@ All counts in the TAP, JSON and reports above are Vy's/Codex's runs or CI. They 
 
 ## Publication
 
-**Not posted.** GitHub refused to create the review. No URL exists.
+**First attempts, 00:13–00:16: not posted.** GitHub refused to create the review, and no URL existed then. The retry at 00:31 succeeded; see [Retry](#retry-11-december-2026-0031).
 
 - **Prepared:** a COMMENT review with one Vietnamese summary that tags @NhatVy177 and thanks her, plus 3 inline comments (`BACKEND.md:20`, `smoke.mjs:55`, `smoke.mjs:17`), with `commit_id` `8bfd59c`.
   - Kept as `checks/pr90-backend-docs-review-20261211/review.json`, the exact payload, and `review-body.md`.
@@ -131,6 +131,21 @@ All counts in the TAP, JSON and reports above are Vy's/Codex's runs or CI. They 
   - The attempts list said the full request "was sent four times" and then listed a last attempt at 00:16, which with the other items made 8. The handover and the AI-LOG entry said "six attempts". Both counts were wrong: the third call (output redirected to files) was missed, and "six" matched neither list.
 - **How it was recounted:** from the `tool_use` and `tool_result` records of the Claude Code session transcript for this conversation, keeping each call that tried to create a review and its printed result. The recount script itself is not counted.
 - **Unchanged:** the findings, `review.json` and `review-body.md`. Nothing was posted again, and no probe was sent.
+
+## Retry (11 December 2026, 00:31)
+
+- **Request:** Hằng's message in the session, continuing the brief `docs/brief/entries/pa4/2026-12-11T00-06-hang-review-backend-docs-pr90.md` (committed in `75cce91`), after this record was committed in `545509a` and `0afecf3`.
+- **Checked before posting (00:31):** PR #90 OPEN, not Draft, head `8bfd59cd6dbe5cc9d8ecb7390a428346689feaa3`, the same as reviewed. 0 reviews, 0 review comments and 0 issue comments, so there was nothing to duplicate.
+- **One attempt:** `gh api --verbose --method POST repos/NhatVy177/grad-studio/pulls/90/reviews --input checks/pr90-backend-docs-review-20261211/review.json`, at 00:31:54. One request was logged and answered `HTTP/2.0 200 OK` (request id `D57C:1BE50F:A01151:106F6B5:6B1AE20A`). The payload was unchanged (SHA-256 `02a57362…335a7e`).
+- **Read back from the API:**
+  - 1 review: id `6284912483`, state `COMMENTED`, by `TrucHang676`, commit `8bfd59c`, submitted `2026-12-10T17:31:54Z`. Its body equals the payload's `body`, and it has no agent attribution words.
+  - URL: <https://github.com/NhatVy177/grad-studio/pull/90#pullrequestreview-6284912483>
+  - 3 inline comments of that review, each equal to the payload, on the RIGHT side at commit `8bfd59c`:
+    - `BACKEND.md:20`: <https://github.com/NhatVy177/grad-studio/pull/90#discussion_r4876413834>
+    - `checks/backend-docs-20261210/smoke.mjs:55`: <https://github.com/NhatVy177/grad-studio/pull/90#discussion_r4876413860>
+    - `checks/backend-docs-20261210/smoke.mjs:17`: <https://github.com/NhatVy177/grad-studio/pull/90#discussion_r4876413877>
+  - 0 issue comments. The PR is still OPEN with head `8bfd59c`; `reviewDecision` is empty.
+- **Not done:** no probe, no second post, no Approve, Request changes or merge, no push.
 
 ## Local state
 
