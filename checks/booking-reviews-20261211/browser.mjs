@@ -105,6 +105,9 @@ async function paused(event) {
 async function shot(name) {
   const r = await rpc('Page.captureScreenshot', { format: 'png' });
   writeFileSync(join(out, `${name}.png`), Buffer.from(r.data, 'base64'));
+  const html = await evaluate(`'<!doctype html>\\n' + document.documentElement.outerHTML`);
+  assert.ok(!html.includes('Bearer ') && !html.includes('gradstudio.token'));
+  writeFileSync(join(out, `${name}.html.txt`), html);
 }
 async function key(name, shift = false) {
   const codes = { Tab: 9, Escape: 27 };
@@ -213,6 +216,15 @@ try {
     })()`),
     );
     await shot(`review-modal-${width}`);
+    const modalAx = await rpc('Accessibility.getFullAXTree');
+    check(
+      `${width}: dialog and star controls have accessible names`,
+      modalAx.nodes.some(
+        (n) => n.role?.value === 'dialog' && n.name?.value === 'Đánh giá buổi chụp',
+      ) &&
+        modalAx.nodes.filter((n) => n.role?.value === 'radio' && /sao$/.test(n.name?.value))
+          .length === 5,
+    );
     await evaluate(`document.querySelector('.booking-review-dialog button[type=submit]').focus()`);
     await key('Tab');
     check(

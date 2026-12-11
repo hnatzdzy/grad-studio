@@ -2,7 +2,7 @@
 
 Owner: Vy. Shared conventions, authentication and errors: [README.md](README.md).
 
-**Contract proposal for Vy's approval, 2026-12-11. Not implemented.** This commit defines the API only; no runtime contract pass or working B5 feature is claimed. The PA#4 runner discovers this file and must report missing endpoints as failures until implementation is approved and completed. Do not skip this file, invent responses or change the checker. Keep this work on the feature branch; no PR yet. The preserved PA#3 contract set is unchanged.
+**Approved by Vy on 2026-12-11; implemented on `vy/booking-reviews`, not yet merged.** The original contract-only commit is `dbcde73`; implementation was authorised afterwards. The three endpoints pass this file's 21 strict examples on a fresh seed. Evidence is in [the review verification record](../../checks/booking-reviews-20261211/README.md). This is a resource-only result, not a claim that all PA#4 gates pass. The runner, checker and preserved PA#3 set remain unchanged. No PR or merge is authorised yet.
 
 ## Scope and interface boundary
 
@@ -13,7 +13,7 @@ Owner: Vy. Shared conventions, authentication and errors: [README.md](README.md)
 - Submission publishes the rating, text and account display name. The future modal must say `Đánh giá sẽ hiển thị công khai với tên <authorName>.`, using the actual signed-in account name. No email, phone, customer ID, booking code, schedule, payment or final-file link is public.
 - No editing, deletion, uploads, Admin replies, moderation, notifications or new dependency is included.
 
-Keep **Chi tiết booking** unchanged. Later UI work adds only **Trải nghiệm của bạn** and the approved second-image modal. Load eligibility/saved review independently of gallery loading; after a successful POST show the API's review, and after a reload fetch the stored review again. Preserve typed text on failure and prevent repeated submission while pending.
+Keep **Chi tiết booking** unchanged. The UI adds only **Trải nghiệm của bạn** and the approved second-image modal. Load eligibility/saved review independently of gallery loading; after a successful POST show the API's review, and after a reload fetch the stored review again. Preserve typed text on failure and prevent repeated submission while pending.
 
 Public reads use a separate endpoint owned by Vy. [catalogue.md](catalogue.md), Hằng's catalogue source/UI and its legacy seed quotes remain unchanged. This proposal does not wire reviews into F1; any later F1 display requires a separate handoff to Hằng. The new public list contains only submitted booking reviews, not legacy catalogue quotes without a verified booking/rating.
 
@@ -375,9 +375,9 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "serviceId": "Mã dịch vụ chưa hợp lệ." } } } }
 ```
 
-## Verification required after contract approval
+## Verification requirements
 
-These examples specify behaviour; they are not runtime evidence. Future HTTP/database tests must cover:
+The examples specify behaviour; the linked verification record distinguishes actual execution from these requirements. HTTP/database tests must cover:
 
 1. Owner success, ratings 1 and 5, text length/trim/Unicode boundaries, rejected forged fields and safe rendering of HTML-like plain text.
 2. Missing/expired token, every wrong role, another customer, invalid code/body, unknown/repeated query and GET body, with correct-owner success as the control. A missing route is not a successful permission check.
@@ -387,5 +387,7 @@ These examples specify behaviour; they are not runtime evidence. Future HTTP/dat
 6. This file from a fresh seed, with no seed edit or forged payment result. Preserve PA#3 examples and existing gates; report missing implementation as failures until it works.
 
 ## Changes
+
+- 2026-12-11: Vy approved implementation after `dbcde73`. Record the implemented branch, strict example result and verification link; endpoint behaviour, validation, errors and scope are unchanged. No catalogue change or PR/merge.
 
 - 2026-12-11: Propose B5 review submission, owner reload/eligibility and a separate public read before tests/API/UI, for Vy's approval. Keep Hằng's catalogue unchanged and prepare success through existing final-link/receipt endpoints instead of changing seed. Implementation and runtime verification are pending.
