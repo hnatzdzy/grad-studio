@@ -5,13 +5,9 @@ import { useApi } from '../../api/useApi.js';
 import { useAuth } from '../../auth/useAuth.js';
 import AsyncView from '../../components/AsyncView.jsx';
 import { offersCustomerChat } from '../../components/customer/customerAccess.js';
-import {
-  AI_NOTE,
-  formatDuration,
-  formatPrice,
-  initials,
-} from '../../components/catalogue/format.js';
+import { AI_NOTE, formatDuration, formatPrice } from '../../components/catalogue/format.js';
 import { CROPS } from '../../components/catalogue/homeAssets.js';
+import PublicBookingReviews from '../../components/catalogue/PublicBookingReviews.jsx';
 import '../../components/catalogue/catalogue.css';
 
 // K3: one package of GET /api/catalogue/packages/{packageId}. Every value on the page is
@@ -217,29 +213,7 @@ function Detail({ pkg }) {
           </Section>
 
           <Section id="danh-gia" title="Khách đã chụp nói gì">
-            {pkg.reviews.length ? (
-              <ul className="f1-detail-reviews">
-                {pkg.reviews.map((review, i) => (
-                  <li key={review.reviewId}>
-                    <blockquote>“{review.text}”</blockquote>
-                    <div className="f1-detail-review-by">
-                      <span
-                        className={`f1-initials${i % 2 ? ' f1-initials-soft' : ''}`}
-                        aria-hidden="true"
-                      >
-                        {initials(review.authorName)}
-                      </span>
-                      <span>
-                        <span className="f1-review-name">{review.authorName}</span>
-                        <span className="f1-review-service">{pkg.serviceName}</span>
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="f1-dashed">Gói này chưa có đánh giá.</p>
-            )}
+            <PublicBookingReviews serviceId={pkg.serviceId} serviceName={pkg.serviceName} />
           </Section>
         </div>
       </div>

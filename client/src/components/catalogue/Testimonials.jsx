@@ -4,9 +4,9 @@ import AsyncView from '../AsyncView.jsx';
 import { offersCustomerChat } from '../customer/customerAccess.js';
 import MaskHeading from './MaskHeading.jsx';
 import Reveal from './Reveal.jsx';
-import { initials } from './format.js';
+import { ReviewAuthor, ReviewRating } from './PublicBookingReviews.jsx';
 
-// Reviews of GET /api/catalogue as quote cards, then the dark call-to-action band
+// Submitted booking reviews, filtered by API-provided service IDs, then the dark call-to-action band
 // (export: Testimonials). A review shows its author's name and initials, never a photo.
 // The band's link goes to the customer chat (/chat, F3) for a visitor or a customer, as in
 // the export; another signed-in role keeps the link to the packages.
@@ -45,20 +45,14 @@ export default function Testimonials({ state, serviceNames }) {
                 <li key={review.reviewId}>
                   <Reveal delay={(i % 3) * 100} className="f1-fill">
                     <figure className="f1-review">
-                      <blockquote>“{review.text}”</blockquote>
+                      <ReviewRating rating={review.rating} />
+                      <blockquote className="public-review-text">“{review.text}”</blockquote>
                       <figcaption>
-                        <span
-                          className={`f1-initials${i % 2 ? ' f1-initials-soft' : ''}`}
-                          aria-hidden="true"
-                        >
-                          {initials(review.authorName)}
-                        </span>
-                        <span>
-                          <span className="f1-review-name">{review.authorName}</span>
-                          <span className="f1-review-service">
-                            {serviceNames.get(review.serviceId)}
-                          </span>
-                        </span>
+                        <ReviewAuthor
+                          review={review}
+                          serviceName={serviceNames.get(review.serviceId)}
+                          alternate={i % 2 === 1}
+                        />
                       </figcaption>
                     </figure>
                   </Reveal>
