@@ -1,0 +1,29 @@
+{
+  "note": "Probe fixture only. Not a team decision and not used by any runner or workflow.",
+  "checkerSha256": "e50c242f1f99c6547d46adc4eee08f39c27d26f7bf3244a5cdfa032a2b441a34",
+  "maxEntries": 2,
+  "entries": [
+    {
+      "file": "probe.md",
+      "request": "GET /api/previews/ph-GS-1020-001",
+      "mediaType": "image/jpeg",
+      "signature": "jpeg",
+      "exampleSha256": "2667248e5b3bb13e63b1c17119042549ec8a9710584174569462a8f83c76692c",
+      "reason": "bodyless non-JSON example; README line 54 compares the status only",
+      "httpTests": ["fixture domain assertion: status, image/jpeg, exact bytes"],
+      "approvedBy": "probe fixture (no team decision)",
+      "expires": "2026-12-16"
+    },
+    {
+      "file": "probe.md",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "mediaType": "text/calendar",
+      "signature": "ics",
+      "exampleSha256": "8fe09a652648beaefe43a8665633f631301bd8e47119f5865bcf8ef4d471e573",
+      "reason": "bodyless non-JSON example; README line 54 compares the status only",
+      "httpTests": ["fixture domain assertion: status, text/calendar, DTSTART, exact text"],
+      "approvedBy": "probe fixture (no team decision)",
+      "expires": "2026-12-16"
+    }
+  ]
+}

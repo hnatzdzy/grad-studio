@@ -1,0 +1,6 @@
+contract-check — 6 example(s) in 2 file(s) of probe\fixture-repo\docs\api, sent to http://127.0.0.1:59542
+sign-in example: POST /api/auth/login (README.md:10)
+
+PASS  README.md:10  POST /api/auth/login → 200 (58 ms)
+PASS  probe.md:5  GET /api/bookings/GS-1024 → 200 (3 ms)
+PASS  probe.md:19  GET /api/bookings/GS-1024 → 403 (4 ms)

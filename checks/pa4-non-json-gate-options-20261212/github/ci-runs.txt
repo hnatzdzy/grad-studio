@@ -1,0 +1,6 @@
+# CI check runs read with gh api repos/NhatVy177/grad-studio/commits/<sha>/check-runs on 2026-12-12 ~15:40 +07
+# (the API answers under hnatzdzy/grad-studio; the repository is private; this account: pull/push/triage, not admin)
+af941c69e8152016dc17c4eebdc07bc4edb9085f  vy/booking-calendar-export (no PR)  run 48835518171  gates success, backend failure (job 150161080371)
+1a01e62873d93edc6ba41e574c43bf34fecf96f9  #84 hang/pa4-staff-gallery-api (Draft)  runs 48737320667 / 48737319814  gates success, backend failure (job 149820816963 read)
+66302b995f31217bf4631d3d6a3528782840d943  #91 vy/booking-reviews  run 48822202596  gates success, backend failure (job 150113801681)
+1ace55b6a31abda883b072bff6515f0f76e6b971  main  run 48604780507  gates success (main's ci.yml has no backend job)

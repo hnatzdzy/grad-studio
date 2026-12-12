@@ -1,0 +1,39 @@
+base                         default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+json-amount                  default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+json-missing                 default exit 1 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+json-extra                   default exit 1 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+json-status                  default exit 1 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+perm-200                     default exit 1 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+perm-code                    default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+json-html                    default exit 1 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+json-text                    default exit 1 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+json-wrong-ctype             default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics PASS
+jpeg-404                     default exit 1 | strict exit 1 | classifier FAIL | domain jpeg FAIL ics PASS
+jpeg-empty                   default exit 0 | strict exit 1 | classifier FAIL | domain jpeg FAIL ics PASS
+jpeg-html                    default exit 0 | strict exit 1 | classifier FAIL | domain jpeg FAIL ics PASS
+jpeg-json                    default exit 0 | strict exit 1 | classifier FAIL | domain jpeg FAIL ics PASS
+jpeg-other-bytes             default exit 0 | strict exit 1 | classifier FAIL | domain jpeg FAIL ics PASS
+jpeg-wrong-ctype             default exit 0 | strict exit 1 | classifier FAIL | domain jpeg FAIL ics PASS
+ics-404                      default exit 1 | strict exit 1 | classifier FAIL | domain jpeg PASS ics FAIL
+ics-empty                    default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics FAIL
+ics-json                     default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics FAIL
+ics-wrong-content            default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics FAIL
+ics-wrong-ctype              default exit 0 | strict exit 1 | classifier FAIL | domain jpeg PASS ics FAIL
+ics-body-example             default exit 1 | strict exit 1 | classifier FAIL
+extra-pdf                    default exit 0 | strict exit 1 | classifier FAIL
+stale-edit                   default exit 0 | strict exit 1 | classifier FAIL
+json-declared                default exit 0 | strict exit 1 | classifier FAIL
+jpeg-hang-checker-timeout    default exit 1 | strict exit 1 | classifier FAIL
+jpeg-hang-driver-kill        default exit null | strict exit null | classifier FAIL
+checker-crash                default exit 2 | strict exit 2 | classifier FAIL
+allowlist-expired (today 2026-12-17)                 classifier FAIL
+allowlist-no-approval                                classifier FAIL
+allowlist-over-cap (cap 1)                           classifier FAIL
+allowlist-other-checker-fingerprint                  classifier FAIL
+allowlist-wrong-signature (jpeg entry expects ics)   classifier FAIL
+report-missing                                       classifier FAIL
+report-fails-tampered-to-0 with exit 0               classifier FAIL
+report-extra-unexplained-FAIL-line                   classifier FAIL
+checker-exit-2 with a report                         classifier FAIL
+checker-signal SIGKILL                               classifier FAIL
+fixture processes started: 56; still alive: 0
