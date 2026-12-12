@@ -1,3 +1,4 @@
+import { BookingInvitation } from '../../components/CalendarInvitation.jsx';
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
 import { bookingContext } from '../../api/customerBookings.js';
@@ -178,6 +179,7 @@ function BookingDetail({ booking: b, reminders, onRefresh }) {
           <section className="f7-card">
             <h2>Lịch đã thống nhất</h2>
             <p>{b.shootType}</p>
+            <BookingInvitation key={b.code} code={b.code} />
             <Milestones booking={b} />
             <dl className="f7-rows">
               <div>
