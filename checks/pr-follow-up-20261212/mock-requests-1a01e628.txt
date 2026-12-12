@@ -1,0 +1,13 @@
+GradStudio mock on http://localhost:3001 (mode normal)
+GET /api/catalogue 200
+GET /api/catalogue/packages/pkg-ky-yeu 200
+GET /api/catalogue 200
+GET /api/auth/me 200
+GET /api/catalogue/packages/pkg-ky-yeu 200
+GET /api/catalogue 200
+GET /api/auth/me 200
+GET /api/bookings 200
+GET /api/catalogue 200
+GET /api/catalogue 200
+GET /api/catalogue 200
+GET /api/auth/me 200
