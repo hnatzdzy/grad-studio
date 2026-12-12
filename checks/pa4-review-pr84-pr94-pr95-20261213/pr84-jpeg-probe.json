@@ -1,0 +1,54 @@
+{
+  "sha": "8074641c9439e2bb9ee87d50f4e55f78901c6c49",
+  "request": "GET /api/previews/ph-GS-1020-001",
+  "sample": {
+    "bytes": 51139,
+    "sha256": "f4cace546d54a53eb701d1b3829ea231ef1becb3215090d2906453c70d4c821f"
+  },
+  "results": [
+    {
+      "caller": "linh",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "contentLength": "51139",
+      "bytes": 51139,
+      "sha256": "f4cace546d54a53eb701d1b3829ea231ef1becb3215090d2906453c70d4c821f",
+      "identicalToSample": true,
+      "markers": ["ffd8", "ffd9"]
+    },
+    {
+      "caller": "tuan",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "contentLength": "51139",
+      "bytes": 51139,
+      "sha256": "f4cace546d54a53eb701d1b3829ea231ef1becb3215090d2906453c70d4c821f",
+      "identicalToSample": true,
+      "markers": ["ffd8", "ffd9"]
+    },
+    {
+      "caller": "(none)",
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "contentLength": "75",
+      "bytes": 75,
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "caller": "customer2",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "contentLength": "73",
+      "bytes": 73,
+      "error": "NOT_FOUND"
+    },
+    {
+      "caller": "thao",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "contentLength": "97",
+      "bytes": 97,
+      "error": "FORBIDDEN"
+    }
+  ]
+}

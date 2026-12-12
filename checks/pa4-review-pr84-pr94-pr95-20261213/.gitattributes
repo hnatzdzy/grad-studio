@@ -1,0 +1,2 @@
+# Keep the downloaded iCalendar octets (CRLF) byte-for-byte.
+*.ics -text
