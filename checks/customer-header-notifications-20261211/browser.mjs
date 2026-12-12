@@ -330,6 +330,8 @@ try {
   await wait('location.pathname==="/dang-nhap"');
   await check('Sign-out clears session', `!localStorage.getItem('gradstudio.token')`);
   await login('thao', '/goi');
+  // The public catalogue heading can render before the stored session is verified.
+  await wait('document.querySelector(".pub-account .pub-user")');
   await check(
     'Admin public header keeps its original account link and direct sign-out',
     `!document.querySelector('.customer-account-menu') && !!document.querySelector('.pub-account .pub-user[href="/admin/hoi-thoai"]') && !!document.querySelector('.pub-account > button.pub-text-action')`,
