@@ -5,12 +5,12 @@ import { listCustomerNotifications } from '../../api/customerNotifications.js';
 import './customer-notifications.css';
 
 const CustomerNotificationsContext = createContext(null);
-export const useCustomerNotifications = () => useContext(CustomerNotificationsContext);
 
-function Provider({ children }) {
+// Only the customer bell mounts this hook. Its key resets the list on account changes.
+export function useCustomerNotifications() {
+  const { setWarning } = useContext(CustomerNotificationsContext);
   const state = useApi(listCustomerNotifications);
   const [reads, setReads] = useState({});
-  const [warning, setWarning] = useState('');
   const notifications =
     state.data?.notifications.map((n) => ({ ...n, readAt: reads[n.id] ?? n.readAt })) ?? [];
   function remember(items) {
@@ -19,24 +19,26 @@ function Provider({ children }) {
       ...Object.fromEntries(items.filter((n) => n.readAt).map((n) => [n.id, n.readAt])),
     }));
   }
+  return { state, notifications, remember, setWarning };
+}
+
+// Keep the same layout while auth resolves. Only a failed write needs to survive navigation.
+export function CustomerNotificationsBoundary({ children }) {
+  const { user } = useAuth();
+  const [notice, setNotice] = useState(null);
+  const warning = notice && notice.user === user ? notice.message : '';
+  function setWarning(message) {
+    setNotice(message ? { user, message } : null);
+  }
   return (
-    <CustomerNotificationsContext.Provider
-      value={{ state, notifications, remember, warning, setWarning }}
-    >
+    <CustomerNotificationsContext.Provider value={{ warning, setWarning }}>
       {children}
     </CustomerNotificationsContext.Provider>
   );
 }
-export function CustomerNotificationsBoundary({ children }) {
-  const { user, status } = useAuth();
-  return status === 'signedIn' && user.role === 'customer' ? (
-    <Provider key={user.id}>{children}</Provider>
-  ) : (
-    children
-  );
-}
+
 export function CustomerNotificationWarning() {
-  const context = useCustomerNotifications();
+  const context = useContext(CustomerNotificationsContext);
   if (!context?.warning) return null;
   return (
     <div className="customer-notification-warning" role="alert">

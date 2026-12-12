@@ -56,7 +56,7 @@ export default function CustomerNotifications() {
     } finally {
       inFlight.current = false;
     }
-    if (sameTab) {
+    if (sameTab && menu.current) {
       menu.current.open = false;
       menu.current.querySelector('summary').focus();
       navigate(to);

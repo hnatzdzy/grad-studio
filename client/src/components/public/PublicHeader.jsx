@@ -88,10 +88,12 @@ export default function PublicHeader() {
   useEffect(() => {
     if (!isCustomer) return undefined;
     function close(event) {
+      if (event.type === 'keydown' && event.key !== 'Escape') return;
       header.current?.querySelectorAll('.customer-popover[open]').forEach((menu) => {
-        if (event.type === 'keydown' && event.key !== 'Escape') return;
         if (event.type !== 'keydown' && menu.contains(event.target)) return;
         menu.open = false;
+        // Tab and Shift+Tab already chose the next target. Let it keep focus.
+        if (event.type === 'focusin') return;
         const interactive = event.target.closest?.('button, a, input, summary, select, textarea');
         if (event.type === 'keydown' || !interactive) {
           // Prevent a background pointer's native default from blurring the restored trigger.
@@ -101,9 +103,11 @@ export default function PublicHeader() {
       });
     }
     document.addEventListener('pointerdown', close);
+    document.addEventListener('focusin', close);
     document.addEventListener('keydown', close);
     return () => {
       document.removeEventListener('pointerdown', close);
+      document.removeEventListener('focusin', close);
       document.removeEventListener('keydown', close);
     };
   }, [isCustomer]);
@@ -178,7 +182,7 @@ export default function PublicHeader() {
             <>
               {isCustomer ? (
                 <>
-                  <CustomerNotifications />
+                  <CustomerNotifications key={user.id} />
                   <CustomerAccountMenu user={user} onSignOut={handleSignOut} />
                 </>
               ) : (
