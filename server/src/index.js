@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { startCalendar } from './services/calendar-worker.js';
 import { createApp } from './app.js';
 import { loadConfig } from './config.js';
 import { createDb } from './db.js';
@@ -26,7 +27,9 @@ server.listen(config.port, () => {
 
 // Stops taking requests, closes idle keep-alive connections (which would keep server.close
 // waiting), then the pool.
+const stopCalendar = startCalendar(db, config.calendar);
 function shutdown() {
+  stopCalendar();
   server.close(() => db.end().finally(() => process.exit(0)));
   server.closeIdleConnections();
 }

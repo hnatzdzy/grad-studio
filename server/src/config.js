@@ -51,6 +51,14 @@ export function loadConfig(env = process.env) {
     uploadDir: env.UPLOAD_DIR || null,
     appNow: env.APP_NOW || null,
     mailFrom: env.MAIL_FROM || null,
+    calendar: {
+      clientId: env.CALENDAR_CLIENT_ID,
+      secret: env.CALENDAR_CLIENT_SECRET,
+      key: env.CALENDAR_TOKEN_KEY,
+      studio: env.CALENDAR_STUDIO,
+      redirect: env.CALENDAR_REDIRECT_URI,
+      recipient: env.CALENDAR_APPROVED_RECIPIENT,
+    },
     gateway: {
       paymentTtlSeconds: readSeconds(env.VNP_PAYMENT_TTL_SECONDS, 'VNP_PAYMENT_TTL_SECONDS', 900),
       tmnCode: env.VNP_TMN_CODE || null,
