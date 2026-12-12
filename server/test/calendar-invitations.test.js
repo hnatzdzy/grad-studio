@@ -146,3 +146,60 @@ test('B5 real booking transitions, Google failure, retry, uncertain insert, resc
   assert.equal(await status(), 'cancelled');
   assert.deepEqual(writes, ['POST', 'PATCH', 'DELETE']);
 });
+
+test('B5 rollback removes the task and disconnect blocks an outstanding consent', async () => {
+  studio();
+  assert.equal((await (await authorize())()).status, 303);
+  const client = await f.db.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query("UPDATE bookings SET status='Đã đặt lịch' WHERE code='GS-1024'");
+    assert.equal((await client.query('SELECT 1 FROM calendar_outbox')).rowCount, 1);
+    assert.equal(await status(), null);
+  } finally {
+    await client.query('ROLLBACK');
+    client.release();
+  }
+  assert.equal(await status(), null);
+  const pending = await authorize();
+  assert.equal((await call('DELETE')).status, 200);
+  assert.equal((await pending()).status, 400);
+});
+test('B5 unapproved addresses and expired access are safe, cancelled work supersedes a stale job', async () => {
+  const { cfg, writes } = studio();
+  assert.equal((await (await authorize())()).status, 303);
+  assert.equal((await f.confirm(signedReturn((await f.create()).redirectUrl))).status, 200);
+  const { deliverNext } = await import('../src/services/calendar-worker.js');
+  const run = () => deliverNext(f.db, cfg);
+  const mock = cfg.fetch;
+  const approved = cfg.recipient;
+  cfg.recipient = 'different@example.test';
+  let calls = 0;
+  cfg.fetch = async () => {
+    calls++;
+    return Response.json({}, { status: 401 });
+  };
+  await run();
+  assert.equal(calls, 0);
+  assert.equal(await status(), 'error');
+  cfg.recipient = approved;
+  assert.equal((await call('POST', path + '/retry', 'linh')).status, 202);
+  await run();
+  assert.equal(calls, 1);
+  assert.equal(await status(), 'pending');
+  await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+  let cancelled = false;
+  cfg.fetch = async (url, opts) => {
+    if (!cancelled && url.includes('/events/')) {
+      const response = await call('POST', '/api/admin/bookings/GS-1024/cancel', 'thao');
+      cancelled = response.status === 200;
+    }
+    return mock(url, opts);
+  };
+  await run();
+  assert.equal(cancelled, true);
+  assert.equal(await status(), 'pending');
+  await run();
+  assert.equal(await status(), 'cancelled');
+  assert.deepEqual(writes, []);
+});
