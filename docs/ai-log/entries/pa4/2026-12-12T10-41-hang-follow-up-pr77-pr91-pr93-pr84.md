@@ -1,0 +1,36 @@
+### 2026-12-12 10:41 — Hằng — Follow up PRs 77, 91, 93 and 84 and the binary decision
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** [the brief](../../../brief/entries/pa4/2026-12-12T10-19-hang-follow-up-pr77-pr91-pr93-pr84.md), committed in `8c1c1c972e4f8a579144f946d4546c1afed2556b`.
+- **State at start (10:26 +07):** branch `hang/pa4-staff-gallery-api`, HEAD `8c1c1c9`, ahead of `origin` (`1a01e62`) by 5; tracked tree and index clean. Untracked: `client/dist/` (99 files) and 360 PNG under `checks/pa4-r7-sync-customer-focus-20261211/`, SHA-256 of all 459 taken.
+- **Targets (rechecked just before posting, unchanged):** #77 `b325a1f` (Draft); #91 `66302b9`, base `1a01e62`; #93 `953a3c2`, base `1a01e62`; #84 `1a01e62` (Draft).
+- **Posted on GitHub (Vietnamese, as TrucHang676, tagging the people concerned, with thanks, no AI attribution line):**
+  - #77: reply to Yến's request to merge `b325a1f` and rerun, tagging Yến and Vy. It cites merge `365673b`, the earlier local 680/680 run (marked as run by Claude on 11/12) and CI 48737320667 — [issuecomment-7643612112](https://github.com/NhatVy177/grad-studio/pull/77#issuecomment-7643612112).
+  - #91: review COMMENT on `66302b9`. The four earlier points are fixed, with no new finding; CI 699/699 and PA#4 195/196 (`gallery.md:443` only) — [pullrequestreview-6310332416](https://github.com/NhatVy177/grad-studio/pull/91#pullrequestreview-6310332416).
+  - #93: review COMMENT on `953a3c2` with two inline comments. Medium: `CustomerNotificationsBoundary` remounts the PublicLayout subtree when auth leaves `checking`, so K3 requests its package twice. Low: Escape pulls focus back to the header after the user has tabbed out of the popover — [pullrequestreview-6310333105](https://github.com/NhatVy177/grad-studio/pull/93#pullrequestreview-6310333105).
+  - #84: reply to Vy's 7626378887 confirming Draft, the manual checks still open and the binary search result — [issuecomment-7643618097](https://github.com/NhatVy177/grad-studio/pull/84#issuecomment-7643618097). The `.ics` scope notice (7628079191) was not answered; a question for Hằng is drafted in the report.
+  - Each post was read back: author, `COMMENTED` state, commit, body equal to the saved file, inline lines 31–36 and 96–100.
+- **Changed (not staged or committed):**
+  - `checks/pr-follow-up-20261212.md`: the report.
+  - `checks/pr-follow-up-20261212/`: `remount-probe.mjs`, `escape-probe.mjs`, their JSON results (`remount-1a01e628.json`, `remount-953a3c25.json`, `escape-953a3c25.json`), the mock request logs (`mock-requests-*.txt`) and `posted/` (the six texts exactly as posted).
+  - this entry.
+- **Binary `gallery.md:443`:** no decision found in #77/#84/#91/#93, #80, the issues or the commits since 11/12. Vy's 09/12 exception is still a proposal. Vy's adapter was withdrawn (`e90ef2b8`). `docs/requires/contract-check.mjs` has the same blob `803f58a` on `main` and all three heads. Backend CI remains FAILURE.
+- **Checks run by the assistant** (Markdown is in `.prettierignore`; a one-off `prettier --ignore-path= --check` flags only table padding in the report and a blank line after a list in three `posted/` texts, kept as posted):
+  - Ancestry and `merge-tree` checks (report §7).
+  - CI job logs read for #91 (48822202596), #93 (48831083026) and #84 (48737320667), with the per-file example counts added up: 195/196, 179/180 and 174/175.
+  - Builds of `953a3c25` and `1a01e628` in the scratchpad, `vite preview` with the PA#3 mock, headless Chrome through CDP. Remount: `953a3c25` inserts `<header>`/`<main>` twice and sends the K3 package request twice with Linh's token; the base does each once. Escape: focus moves from "Xem gói chụp" in `main` back to the header trigger.
+  - Prettier `--check` and ESLint on the new `.mjs`/`.json`; `npm run check`; `git diff --no-index --check` on the new files; SHA-256 of the 459 untracked files at the end, identical to the start.
+- **Read, not run:** Vy's local 699/699, 41/41 (#91); 685/685, 5/5, 48/48 and Nu (#93); the earlier local 680/680 (Claude, 11/12).
+- **Not run:** server suite, contract runner, F9 focus regression, bell against Express. Docker Desktop was not running (`127.0.0.1:55437` closed) and was not started. No SMTP, gateway or author database.
+- **Went wrong → caught by → corrected:**
+  - The first remount probe requested `/packages/undefined` (wrong catalogue field). Caught by reading its output. Fixed to `packages[0].packageId` and run again; only the corrected run is evidence.
+  - The copied probe scripts failed ESLint (Node globals, an empty `catch`, `console.log`). Caught by ESLint. Fixed with the repository's `/* global … */` header and `console.info`, then run again: the output was identical.
+  - The start-of-turn hash split used `' client/dist/'`, but Windows `sha256sum` writes `*client/dist`, so the subtotal was the empty hash. Caught by the `e3b0c442…` value and recomputed.
+  - Tooling gaps: `jq` is missing (used Node); `gh` refused the logs because of escape sequences (used `--allow-escape-sequences` and stripped ANSI); `mklink` from Git Bash failed (used PowerShell; junctions removed at the end); Git Bash mangled `rev:path` (used `MSYS_NO_PATHCONV=1`).
+- **Rejected:**
+  - Repeating #91's old "no combined CI" point: `1a01e62` is now an ancestor of the head.
+  - Calling the archived `checks/binary-contract-ci-20261211/` a finding: it is labelled historical.
+  - Answering Vy's `.ics` notice on Hằng's behalf.
+  - Posting on #92.
+  - Reporting the not-yet-due reminders in the bell as a #93 bug: they match `GET /api/reminders`.
+- **Not done:** no stage, commit, push, Approve, Request changes, merge, Ready, retarget, PR edit or thread resolution. No source, test, contract, seed, checker, runner, workflow, `client/dist/` or earlier evidence change.
