@@ -1,0 +1,146 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { useF7, signedReturn } from './helpers/f7.js';
+import { tokenFor } from './helpers/index.js';
+
+const f = useF7();
+const admin = '/api/admin/calendar';
+const path = '/api/bookings/GS-1024/invitation';
+const call = (method, url = admin, user = 'superadmin', body) =>
+  f.server.request(method, url, { token: tokenFor(user), body });
+const status = async () => (await f.read(path)).body.status;
+const authorize = async () => {
+  const response = await call('POST', admin + '/connect');
+  assert.equal(response.status, 200);
+  const params = new URL(response.body.url).searchParams;
+  assert.equal(params.get('scope'), 'https://www.googleapis.com/auth/calendar.events.owned');
+  assert.equal(params.get('code_challenge_method'), 'S256');
+  const cookie = response.headers.get('set-cookie').split(';')[0];
+  const url = f.server.url + admin + '/callback?code=test&state=' + params.get('state');
+  return (value = cookie) => fetch(url, { headers: { cookie: value }, redirect: 'manual' });
+};
+
+function studio() {
+  const writes = [];
+  let event;
+  const cfg = {
+    clientId: 'test',
+    secret: 'test',
+    studio: 'studio@example.test',
+    key: randomBytes(32).toString('hex'),
+    redirect: 'http://localhost:5173/api/admin/calendar/callback',
+    recipient: 'linh@gradstudio.test',
+    fetch: async (url, opts) => {
+      if (url.includes('oauth2.googleapis.com'))
+        return Response.json({ access_token: 'temporary', refresh_token: 'refresh-fixture' });
+      if (url.includes('accessRole')) return Response.json({ accessRole: 'owner' });
+      if (!opts.method || opts.method === 'GET')
+        return event ? Response.json(event) : new Response(null, { status: 404 });
+      assert.ok(url.includes('sendUpdates=all'));
+      writes.push(opts.method);
+      if (opts.method === 'DELETE') {
+        event = null;
+        return new Response(null, { status: 204 });
+      }
+      event = { ...event, ...JSON.parse(opts.body), etag: 'v' + writes.length };
+      if (writes.length === 1) throw Error('Lost response');
+      return Response.json(event);
+    },
+  };
+  f.server.app.locals.config.calendar = cfg;
+  return { cfg, writes, current: () => event };
+}
+test('B5 restricts settings and retries and rejects missing configuration', async () => {
+  f.server.app.locals.config.calendar = null;
+  assert.equal((await f.server.request('GET', admin)).status, 401);
+  for (const role of ['thao', 'linh', 'tuan'])
+    for (const [m, p] of [
+      ['GET', ''],
+      ['POST', '/connect'],
+      ['DELETE', ''],
+    ])
+      assert.equal((await call(m, admin + p, role)).status, 403);
+  assert.equal((await call('POST', admin + '/connect')).status, 409);
+  assert.equal((await f.read(path, 'customer2')).status, 403);
+  assert.equal((await call('POST', path + '/retry', 'customer2')).status, 403);
+  assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
+});
+test('B5 binds one-use consent to the initiating browser, expires and encrypts it', async () => {
+  studio();
+  const first = await authorize();
+  assert.equal((await first('bad=1')).status, 400);
+  await f.db.query("UPDATE calendar_grants SET expires_at=now()-interval '1 minute'");
+  assert.equal((await first()).status, 400);
+  const done = await authorize();
+  assert.equal((await done()).status, 303);
+  assert.equal((await done()).status, 400);
+  assert.equal((await call('GET')).body.connected, true);
+  const rows = (await f.db.query('SELECT * FROM calendar_connection')).rows;
+  assert.equal(rows.length, 1);
+  assert.doesNotMatch(JSON.stringify(rows), /refresh-fixture|temporary/);
+  assert.equal((await call('DELETE')).body.connected, false);
+});
+for (const kind of ['failed', 'late', 'clash'])
+  test('B5 no event on ' + kind + ' deposit', async () => {
+    const p = await f.create();
+    assert.equal(await status(), null);
+    if (kind === 'late')
+      await f.db.query(
+        "UPDATE payments SET gateway_expires_at=now()-interval '1 second' WHERE id=$1",
+        [p.payment.id],
+      );
+    if (kind === 'clash')
+      await f.db.query(
+        "INSERT INTO busy_blocks(resource,start_at,end_at,note) VALUES('staff:mai','2026-10-24T13:00:00+07:00','2026-10-24T14:00:00+07:00','Busy')",
+      );
+    const res = await f.confirm(
+      signedReturn(
+        p.redirectUrl,
+        kind === 'failed' ? { vnp_ResponseCode: '24', vnp_TransactionStatus: '02' } : {},
+      ),
+    );
+    assert.ok([200, 409].includes(res.status));
+    assert.equal(await status(), null);
+  });
+test('B5 real booking transitions, Google failure, retry, uncertain insert, reschedule and cancellation', async () => {
+  const { cfg, writes, current } = studio();
+  assert.equal((await (await authorize())()).status, 303);
+  const parameters = signedReturn((await f.create()).redirectUrl);
+  assert.equal((await f.confirm(parameters)).status, 200);
+  assert.equal((await f.confirm(parameters)).status, 409);
+  assert.equal(await status(), 'pending');
+  const { deliverNext } = await import('../src/services/calendar-worker.js');
+  const run = () => deliverNext(f.db, cfg);
+  const mock = cfg.fetch;
+  cfg.fetch = async () => Response.json({ error: 'invalid_grant' }, { status: 400 });
+  await run();
+  assert.equal(await status(), 'error');
+  cfg.fetch = mock;
+  assert.equal((await call('POST', path + '/retry', 'linh')).status, 202);
+  await Promise.all([run(), run()]);
+  assert.deepEqual(writes, ['POST']);
+  assert.deepEqual(current().attendees, [{ email: 'linh@gradstudio.test' }]);
+  assert.match(current().description, /13:00.*14:00/);
+  const id = current().id;
+  await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+  await run();
+  assert.equal(await status(), 'sent');
+  assert.deepEqual(writes, ['POST']);
+  const base = '/api/admin/bookings/GS-1024';
+  const at = (h) => '2026-10-26T' + h + ':00:00+07:00';
+  const moved = await call('PATCH', base + '/schedule', 'thao', {
+    items: [
+      { resources: ['staff:mai'], start: at(13), end: at(14) },
+      { resources: ['staff:tuan', 'room:phong-b'], start: at(14), end: at(16) },
+    ],
+  });
+  assert.equal(moved.status, 200);
+  await run();
+  assert.equal(current().id, id);
+  assert.equal(Date.parse(current().start.dateTime), Date.parse(at(13)));
+  assert.equal((await call('POST', base + '/cancel', 'thao')).status, 200);
+  await run();
+  assert.equal(await status(), 'cancelled');
+  assert.deepEqual(writes, ['POST', 'PATCH', 'DELETE']);
+});
