@@ -83,6 +83,8 @@ test('B5 binds one-use consent to the initiating browser, expires and encrypts i
 });
 for (const kind of ['failed', 'late', 'clash'])
   test('B5 no event on ' + kind + ' deposit', async () => {
+    studio();
+    assert.equal((await (await authorize())()).status, 303);
     const p = await f.create();
     assert.equal(await status(), null);
     if (kind === 'late')
@@ -100,7 +102,7 @@ for (const kind of ['failed', 'late', 'clash'])
         kind === 'failed' ? { vnp_ResponseCode: '24', vnp_TransactionStatus: '02' } : {},
       ),
     );
-    assert.ok([200, 409].includes(res.status));
+    assert.equal(res.status, kind === 'failed' ? 402 : 409);
     assert.equal(await status(), null);
   });
 test('B5 real booking transitions, Google failure, retry, uncertain insert, reschedule and cancellation', async () => {
