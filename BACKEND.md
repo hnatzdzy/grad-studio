@@ -415,4 +415,9 @@ SMTP acceptance and the PostgreSQL commit are separate operations. A process or 
 
 ## Not done
 
+**PA#4 strict contract on [integration PR #84](https://github.com/hnatzdzy/grad-studio/pull/84), 12 December 2026.** The original checker reports `value: the example shows no body, the answer has …` for the JPEG bytes returned by `GET /api/previews/ph-GS-1020-001` (`gallery.md:443`). The example expects HTTP 200 and omits the binary body.
+
+- [Historical run 48737320667](https://github.com/hnatzdzy/grad-studio/actions/runs/48737320667) at `1a01e62` had 680/680 server tests and 13/14 contract files passing. [Yến’s HTTP evidence](https://github.com/hnatzdzy/grad-studio/pull/84#issuecomment-7649791542) covers that revision only.
+- [Push run 48970972339](https://github.com/hnatzdzy/grad-studio/actions/runs/48970972339) at `8074641c` had green gates, 680 server tests passing, zero failures or skips and 13/14 contract files passing. [Backend FAIL](https://github.com/hnatzdzy/grad-studio/actions/runs/48970972339/job/150621474087) records HTTP 200 and the JPEG body mismatch. The [manual review procedure](AGENTS.md#7-git) still requires HTTP evidence and independent approval for that exact SHA. This record establishes no calendar result or merge approval.
+
 Cancelling through the API waits for the cancel endpoint of `yen/bookings-admin`; `sendReminders` already skips bookings not in `Đã đặt lịch` (tested by `R9 sends no mail for a cancelled booking with a due reminder`).

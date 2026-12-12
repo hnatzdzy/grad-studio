@@ -225,6 +225,7 @@ Phải **chạy qua API và có trong `docs/api/`** mới được trọn 4 đi�
 
 - Một việc = một nhánh `<tên>/<việc>` = một PR = **ít nhất một commit dưới tên người làm** + **một file entry AI-LOG cùng PR** (`docs/ai-log/entries/pa4/…`, xem `docs/ai-log/README.md`). Trong PR tính năng **không sửa** `AI-LOG.md` và `brief.md` ở gốc; hai file đó được dựng lại từ các file entry lúc nộp.
 - Mọi PR cần **một người khác tác giả duyệt** và **CI xanh** mới merge, kể cả PR chỉ đổi tài liệu. Vy review và merge PR của Hằng và Yến; PR của Vy do Hằng hoặc Yến review, rồi Hằng hoặc Yến merge được. Không ai push thẳng vào `main`.
+- Ngày 12/12/2026, nhóm chốt ngoại lệ tạm thời cho điều kiện CI xanh tại [AGENTS.md §7](../../AGENTS.md#7-git). Chỉ xét khi quyết định merge nếu lỗi duy nhất là so sánh nội dung JPEG đã xác minh. Tệp lịch cần PR và bằng chứng riêng. Backend vẫn ghi FAIL. Mỗi SHA phải được kiểm lại và có người khác tác giả duyệt. Dừng khi có hướng dẫn từ môn học hoặc lúc 22:00 ngày 16/12/2026 giờ Việt Nam, tùy mốc nào đến trước.
 - Làm nối tiếp: được tạo nhánh từ nhánh PR chưa merge của đồng đội (tối đa 3 bậc) để không phải chờ; người làm tiếp review luôn phần trước; chỉ mở PR vào `main` sau khi PR trước đã merge.
 - Contract đổi → sửa `docs/api/` **trong commit riêng, trước** commit code.
 - Không `push --force`, không rebase nhánh đã push, không gộp/tách lịch sử sau khi làm xong (rubric không tính).
