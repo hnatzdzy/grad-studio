@@ -1,0 +1,19 @@
+# B5 studio calendar handoff
+
+Branch base: #84 at b0490791. Apply migration 014 using `npm run migrate` in server before starting the API. The [HTTP contract](../api/calendar-invitations.md) is separate from the downloadable snapshot on #95. Check the two booking-page additions together after both land. R9 still owns reminder email. No guest authorization or file upload is needed.
+
+## Local setup
+
+1. Enable the Calendar API. Use a separate Web OAuth client from Google Login. Add only the studio organizer to the testing audience. Register the exact callback under **Authorized redirect URIs**, for example `http://localhost:5173/api/admin/calendar/callback`. Use that same origin for Vite, including the port. Proxy /api to Express. Do not log request query strings at the proxy.
+2. Use the six CALENDAR entries from server/.env.example in the private server environment. Set CLIENT_ID and CLIENT_SECRET from the Web client, STUDIO to the primary Gmail calendar ID, REDIRECT_URI to the callback, and TOKEN_KEY to 32 random bytes encoded as 64 hexadecimal characters. Keep the key stable across restarts. Reconnect after key rotation. Leave CALENDAR_APPROVED_RECIPIENT blank until the human operator approves the exact test guest. Never use real credentials in CI.
+3. Open /he-thong/cai-dat as superadmin. Connect and authorize the studio account. The only requested scope is calendar.events.owned. The server verifies owner access on the configured calendar. An unconfigured server continues serving ordinary bookings. Disconnect erases local credentials and pauses the queue. An already dispatched request can still complete. Revoke the app separately in Google to withdraw consent.
+4. In a dedicated demo database, verify the stored customer's address privately before enabling delivery. Only after approval set CALENDAR_APPROVED_RECIPIENT to that exact lowercase address, restart the server, then confirm a future booking through a valid sandbox deposit. The variable restricts delivery and cannot override the recipient. Leave it set for subsequent changes and cancellation. Other recipients fail closed. Do not use a shared production calendar for the demo.
+5. Inspect the studio event, guest inbox, time, room and milestones. Move the booking, check the same event, cancel and check cancellation. Attendee settings control calendar display. A sent status means Google accepted the request. A real inbox check remains required.
+
+## Recovery and limits
+
+- Confirmation while connected inserts the job. No historical import. Moving or cancelling a tracked booking updates the desired revision even while disconnected. Reconnect the same studio to resume.
+- One worker polls every five seconds with a PostgreSQL session advisory lock. A new access token is requested for each attempt. Network, stale access and contention failures back off for 15, 30, 60 and 120 seconds. A 400 or 403 or fifth failure needs manual retry. Reconnect after invalid grant, then use the booking owner's retry button.
+- One booking ID maps to one event per studio. Read before writing. The private revision marker recovers an accepted write after a lost response. ETag conditions protect against competing writes. The local revision prevents stale workers from clearing newer work. Delivery to inboxes and exactly-once email are outside the application's control.
+- External Testing permits up to 100 test users and the Calendar offline grant expires after seven days. Reconnect before presenting. See [Google testing restrictions](https://support.google.com/cloud/answer/15549945?hl=en), [Web OAuth](https://developers.google.com/identity/protocols/oauth2/web-server) and [event invitations](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert).
+- Offline test from server with a disposable test database: `node --test test/calendar-invitations.test.js`. The provider is injected in process. No real Google token or mail is used.
