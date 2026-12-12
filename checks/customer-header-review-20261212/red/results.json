@@ -1,0 +1,225 @@
+{
+  "base": "http://127.0.0.1:5210",
+  "results": [
+    {
+      "name": "360: / keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "360: / loads each resource once",
+      "ok": true,
+      "details": ["/api/catalogue", "/api/auth/me", "/api/customer/notifications"]
+    },
+    {
+      "name": "360: /goi keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "360: /goi loads each resource once",
+      "ok": true,
+      "details": ["/api/catalogue", "/api/auth/me", "/api/customer/notifications"]
+    },
+    {
+      "name": "360: /goi/pkg-ky-yeu keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "360: /goi/pkg-ky-yeu loads each resource once",
+      "ok": false,
+      "details": [
+        "/api/catalogue/packages/pkg-ky-yeu",
+        "/api/catalogue",
+        "/api/auth/me",
+        "/api/catalogue/packages/pkg-ky-yeu",
+        "/api/customer/notifications"
+      ]
+    },
+    {
+      "name": "360: .customer-account-menu closes on Tab out",
+      "ok": false
+    },
+    {
+      "name": "360: .customer-account-menu Escape preserves outside focus",
+      "ok": false
+    },
+    {
+      "name": "360: .customer-notifications closes on Tab out",
+      "ok": false
+    },
+    {
+      "name": "360: .customer-notifications Escape preserves outside focus",
+      "ok": false
+    },
+    {
+      "name": "360: F9 .customer-notifications touch keeps header height and page width",
+      "ok": true
+    },
+    {
+      "name": "360: F9 .customer-account-menu touch keeps header height and page width",
+      "ok": true
+    },
+    {
+      "name": "360: F9 retains draft and one gallery load",
+      "ok": true
+    },
+    {
+      "name": "768: / keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "768: / loads each resource once",
+      "ok": true,
+      "details": ["/api/catalogue", "/api/auth/me", "/api/customer/notifications"]
+    },
+    {
+      "name": "768: /goi keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "768: /goi loads each resource once",
+      "ok": true,
+      "details": ["/api/catalogue", "/api/auth/me", "/api/customer/notifications"]
+    },
+    {
+      "name": "768: /goi/pkg-ky-yeu keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "768: /goi/pkg-ky-yeu loads each resource once",
+      "ok": false,
+      "details": [
+        "/api/catalogue/packages/pkg-ky-yeu",
+        "/api/catalogue",
+        "/api/auth/me",
+        "/api/catalogue/packages/pkg-ky-yeu",
+        "/api/customer/notifications"
+      ]
+    },
+    {
+      "name": "768: .customer-account-menu closes on Tab out",
+      "ok": false
+    },
+    {
+      "name": "768: .customer-account-menu Escape preserves outside focus",
+      "ok": false
+    },
+    {
+      "name": "768: .customer-notifications closes on Tab out",
+      "ok": false
+    },
+    {
+      "name": "768: .customer-notifications Escape preserves outside focus",
+      "ok": false
+    },
+    {
+      "name": "768: F9 .customer-notifications touch keeps header height and page width",
+      "ok": true
+    },
+    {
+      "name": "768: F9 .customer-account-menu touch keeps header height and page width",
+      "ok": true
+    },
+    {
+      "name": "768: F9 retains draft and one gallery load",
+      "ok": true
+    },
+    {
+      "name": "1280: / keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "1280: / loads each resource once",
+      "ok": true,
+      "details": ["/api/catalogue", "/api/auth/me", "/api/customer/notifications"]
+    },
+    {
+      "name": "1280: /goi keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "1280: /goi loads each resource once",
+      "ok": true,
+      "details": ["/api/catalogue", "/api/auth/me", "/api/customer/notifications"]
+    },
+    {
+      "name": "1280: /goi/pkg-ky-yeu keeps the original header and main",
+      "ok": false,
+      "details": {
+        "headers": 2,
+        "mains": 2
+      }
+    },
+    {
+      "name": "1280: /goi/pkg-ky-yeu loads each resource once",
+      "ok": false,
+      "details": [
+        "/api/catalogue/packages/pkg-ky-yeu",
+        "/api/catalogue",
+        "/api/auth/me",
+        "/api/catalogue/packages/pkg-ky-yeu",
+        "/api/customer/notifications"
+      ]
+    },
+    {
+      "name": "1280: .customer-account-menu closes on Tab out",
+      "ok": false
+    },
+    {
+      "name": "1280: .customer-account-menu Escape preserves outside focus",
+      "ok": false
+    },
+    {
+      "name": "1280: .customer-notifications closes on Tab out",
+      "ok": false
+    },
+    {
+      "name": "1280: .customer-notifications Escape preserves outside focus",
+      "ok": false
+    },
+    {
+      "name": "1280: F9 .customer-notifications touch keeps header height and page width",
+      "ok": true
+    },
+    {
+      "name": "1280: F9 .customer-account-menu touch keeps header height and page width",
+      "ok": true
+    },
+    {
+      "name": "1280: F9 retains draft and one gallery load",
+      "ok": true
+    }
+  ],
+  "failure": "360: / keeps the original header and main, 360: /goi keeps the original header and main, 360: /goi/pkg-ky-yeu keeps the original header and main, 360: /goi/pkg-ky-yeu loads each resource once, 360: .customer-account-menu closes on Tab out, 360: .customer-account-menu Escape preserves outside focus, 360: .customer-notifications closes on Tab out, 360: .customer-notifications Escape preserves outside focus, 768: / keeps the original header and main, 768: /goi keeps the original header and main, 768: /goi/pkg-ky-yeu keeps the original header and main, 768: /goi/pkg-ky-yeu loads each resource once, 768: .customer-account-menu closes on Tab out, 768: .customer-account-menu Escape preserves outside focus, 768: .customer-notifications closes on Tab out, 768: .customer-notifications Escape preserves outside focus, 1280: / keeps the original header and main, 1280: /goi keeps the original header and main, 1280: /goi/pkg-ky-yeu keeps the original header and main, 1280: /goi/pkg-ky-yeu loads each resource once, 1280: .customer-account-menu closes on Tab out, 1280: .customer-account-menu Escape preserves outside focus, 1280: .customer-notifications closes on Tab out, 1280: .customer-notifications Escape preserves outside focus\n\n24 !== 0\n"
+}

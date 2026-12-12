@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const base = process.env.BELL_QA_BASE || 'http://127.0.0.1:5210';
-const out = new URL(process.argv.includes('--red') ? './red/' : './green/', import.meta.url);
+const phase = process.argv.includes('--red') ? 'red' : 'green';
+const out = new URL('../customer-header-review-20261212/' + phase + '/', import.meta.url);
 mkdirSync(out, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'customer-bell-browser-'));
 const chrome = spawn(
@@ -158,6 +159,8 @@ try {
   await rpc('Page.enable');
   await rpc('Runtime.enable');
   await login('linh');
+  const { checkHeader } = await import('../customer-header-review-20261212/header.mjs');
+  await checkHeader({ base, rpc, evaluate, wait, key, results });
   await rpc('Fetch.enable', {
     patterns: [{ urlPattern: '*/api/customer/notifications*', requestStage: 'Request' }],
   });
