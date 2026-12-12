@@ -45,6 +45,7 @@ Add a row **the day it happens**: every red CI run, every time an assistant brok
 | Date | Gate / reviewer | What was wrong | How it was fixed (commit) | Link to run or PR |
 | --- | --- | --- | --- | --- |
 | 2026-11-21 | Prettier, local `npm run check` before the gates commit | 15 archived PA#2 files in `docs/pa2/` (HTML, CSS, `app.js`, check JSON) failed `prettier --check` after the move | Not reformatted (the PA#2 W3C receipts are tied to file hashes): `docs/pa1/`, `docs/pa2/`, `docs/requires/` added to `.prettierignore` and the ESLint ignores in efbda0f | local run, no CI yet |
+| 2026-12-12 | PA#4 backend, strict contract | On #84, `GET /api/previews/ph-GS-1020-001` returned 200. The example specifies no body and the original checker compares it with JPEG bytes. | **FAIL remains.** The team documented a temporary manual merge decision in [§7](AGENTS.md#7-git) at `52d0f680`. Inspect every diagnostic and verify permissions, headers and bytes on the exact SHA. A wrong status can fail the same example. Calendar evidence requires separate review. | [Historical 1a01e62](https://github.com/hnatzdzy/grad-studio/actions/runs/48737320667), [8074641c](https://github.com/hnatzdzy/grad-studio/actions/runs/48970972339/job/150621474087) |
 
 F7 observations from 5–6 December 2026 (work on `vy/f7-real-payments`; no PR yet):
 
