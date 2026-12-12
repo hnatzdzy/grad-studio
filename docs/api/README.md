@@ -155,6 +155,12 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
 | GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
 | PUT | `/api/admin/notifications/{id}/read` | admin | [notifications-admin.md](notifications-admin.md) |
+| GET | `/api/admin/calendar` | superadmin | [calendar-invitations.md](calendar-invitations.md) |
+| POST | `/api/admin/calendar/connect` | superadmin | [calendar-invitations.md](calendar-invitations.md) |
+| GET | `/api/admin/calendar/callback` | OAuth state | [calendar-invitations.md](calendar-invitations.md) |
+| DELETE | `/api/admin/calendar` | superadmin | [calendar-invitations.md](calendar-invitations.md) |
+| GET | `/api/bookings/{code}/invitation` | customer | [calendar-invitations.md](calendar-invitations.md) |
+| POST | `/api/bookings/{code}/invitation/retry` | customer | [calendar-invitations.md](calendar-invitations.md) |
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/providers` | customer | [payments.md](payments.md) |
