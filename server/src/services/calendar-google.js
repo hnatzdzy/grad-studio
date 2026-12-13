@@ -77,14 +77,23 @@ function open(c, value) {
   return Buffer.concat([cipher.update(data.subarray(12, -16)), cipher.final()]).toString();
 }
 
+export class RevokedGrant extends Error {}
 export async function google(c, url, options) {
   const response = await (c.fetch ?? fetch)(url, {
     ...options,
     redirect: 'error',
     signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok)
+  if (!response.ok) {
+    if (
+      url === 'https://oauth2.googleapis.com/token' &&
+      options.body.get('grant_type') === 'refresh_token'
+    ) {
+      const data = await response.json().catch(() => null);
+      if (data?.error === 'invalid_grant') throw new RevokedGrant();
+    }
     throw Object.assign(new Error('Calendar request failed'), { status: response.status });
+  }
   return response.status === 204 ? null : response.json();
 }
 export const eventsUrl = (c) =>
@@ -104,29 +113,29 @@ export async function access(c, ciphertext) {
   });
   return tokens.access_token;
 }
-export async function finish(db, c, req) {
+export async function finish(db, c, req, res) {
   const { state, code } = req.query;
   const browser = req.headers.cookie?.match(/(?:^|; *)studioGrant=([\w-]+)/)?.[1];
-  if (
-    !browser ||
-    typeof state !== 'string' ||
-    !state ||
-    typeof code !== 'string' ||
-    !code ||
-    req.query.error ||
-    Object.keys(req.query).some(
-      (k) => !['code', 'state', 'scope', 'authuser', 'hd', 'prompt', 'iss'].includes(k),
-    )
-  )
+  if (!browser || typeof state !== 'string' || !state || !/^[\w-]+$/.test(state))
     throw validationFailed();
   if (!ready(c)) throw unavailable();
   const digest = hash(state);
   const grant = await db.query(
     `UPDATE calendar_grants SET consumed=true WHERE state_hash=$1 AND browser_hash=$2
- AND NOT consumed AND expires_at>clock_timestamp() AND EXISTS(SELECT 1 FROM users WHERE id=owner_id AND role='superadmin' AND status='active')`,
+ AND NOT consumed AND EXISTS(SELECT 1 FROM users WHERE id=owner_id AND role='superadmin' AND status='active') RETURNING expires_at>clock_timestamp() AS valid`,
     [digest, hash(browser)],
   );
   if (!grant.rowCount) throw validationFailed();
+  res.clearCookie('studioGrant', { path: '/api/admin/calendar/callback' });
+  if (
+    !grant.rows[0].valid ||
+    typeof code !== 'string' ||
+    !code ||
+    Object.keys(req.query).some(
+      (k) => !['code', 'state', 'scope', 'authuser', 'hd', 'prompt', 'iss'].includes(k),
+    )
+  )
+    throw validationFailed();
   let encrypted;
   try {
     const tokens = await exchange(c, {
@@ -149,7 +158,7 @@ export async function finish(db, c, req) {
       `WITH g AS (DELETE FROM calendar_grants WHERE state_hash=$1 AND expires_at>clock_timestamp() RETURNING owner_id)
  INSERT INTO calendar_connection(owner_id,studio,ciphertext)
  SELECT owner_id,$2,$3 FROM g JOIN users ON id=owner_id WHERE role='superadmin' AND status='active'
- ON CONFLICT(singleton) DO UPDATE SET owner_id=excluded.owner_id,studio=$2,ciphertext=$3`,
+ ON CONFLICT(singleton) DO UPDATE SET owner_id=excluded.owner_id,studio=$2,ciphertext=$3,reconnect_required=false`,
       [digest, c.studio, encrypted],
     );
     if (!saved.rowCount) throw unavailable();
