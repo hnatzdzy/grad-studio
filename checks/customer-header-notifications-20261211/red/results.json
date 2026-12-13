@@ -1,0 +1,10 @@
+{
+  "base": "http://127.0.0.1:5190",
+  "results": [
+    {
+      "name": "360: customer account is a menu, not a direct logout",
+      "ok": false
+    }
+  ],
+  "failure": "360: customer account is a menu, not a direct logout"
+}

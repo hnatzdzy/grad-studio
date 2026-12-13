@@ -1,0 +1,198 @@
+{
+  "base": "http://127.0.0.1:5210",
+  "results": [
+    {
+      "name": "360: customer account is a menu, not a direct logout",
+      "ok": true
+    },
+    {
+      "name": "360: menu contains customer identity and sign-out",
+      "ok": true
+    },
+    {
+      "name": "360: Tab reaches the sign-out action",
+      "ok": true
+    },
+    {
+      "name": "360: Escape closes account menu and restores focus",
+      "ok": true
+    },
+    {
+      "name": "360: outside pointer closes account menu",
+      "ok": true
+    },
+    {
+      "name": "360: outside background restores trigger focus",
+      "ok": true
+    },
+    {
+      "name": "360: unread filter and dot are available",
+      "ok": true
+    },
+    {
+      "name": "360: opening/filtering never writes read state",
+      "ok": true
+    },
+    {
+      "name": "360: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "360: one main landmark and labelled notification region",
+      "ok": true
+    },
+    {
+      "name": "360: bell restores focus on Escape",
+      "ok": true
+    },
+    {
+      "name": "360: mobile menu retains notifications",
+      "ok": true
+    },
+    {
+      "name": "768: customer account is a menu, not a direct logout",
+      "ok": true
+    },
+    {
+      "name": "768: menu contains customer identity and sign-out",
+      "ok": true
+    },
+    {
+      "name": "768: Tab reaches the sign-out action",
+      "ok": true
+    },
+    {
+      "name": "768: Escape closes account menu and restores focus",
+      "ok": true
+    },
+    {
+      "name": "768: outside pointer closes account menu",
+      "ok": true
+    },
+    {
+      "name": "768: outside background restores trigger focus",
+      "ok": true
+    },
+    {
+      "name": "768: unread filter and dot are available",
+      "ok": true
+    },
+    {
+      "name": "768: opening/filtering never writes read state",
+      "ok": true
+    },
+    {
+      "name": "768: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "768: one main landmark and labelled notification region",
+      "ok": true
+    },
+    {
+      "name": "768: bell restores focus on Escape",
+      "ok": true
+    },
+    {
+      "name": "768: mobile menu retains notifications",
+      "ok": true
+    },
+    {
+      "name": "1280: customer account is a menu, not a direct logout",
+      "ok": true
+    },
+    {
+      "name": "1280: menu contains customer identity and sign-out",
+      "ok": true
+    },
+    {
+      "name": "1280: Tab reaches the sign-out action",
+      "ok": true
+    },
+    {
+      "name": "1280: Escape closes account menu and restores focus",
+      "ok": true
+    },
+    {
+      "name": "1280: outside pointer closes account menu",
+      "ok": true
+    },
+    {
+      "name": "1280: outside background restores trigger focus",
+      "ok": true
+    },
+    {
+      "name": "1280: unread filter and dot are available",
+      "ok": true
+    },
+    {
+      "name": "1280: opening/filtering never writes read state",
+      "ok": true
+    },
+    {
+      "name": "1280: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "1280: one main landmark and labelled notification region",
+      "ok": true
+    },
+    {
+      "name": "1280: bell restores focus on Escape",
+      "ok": true
+    },
+    {
+      "name": "Failed read still navigates with a persistent warning",
+      "ok": true
+    },
+    {
+      "name": "Destination warning can be dismissed",
+      "ok": true
+    },
+    {
+      "name": "Mark all retains keyboard focus inside the bell",
+      "ok": true
+    },
+    {
+      "name": "Read state survives page reload",
+      "ok": true
+    },
+    {
+      "name": "Unread filter has its empty state",
+      "ok": true
+    },
+    {
+      "name": "An reading does not mark Linh read; failed write stays unread",
+      "ok": true
+    },
+    {
+      "name": "List error offers Retry and recovers",
+      "ok": true
+    },
+    {
+      "name": "Single notification read persists after navigation and login",
+      "ok": true
+    },
+    {
+      "name": "Customer with no reminders sees empty state",
+      "ok": true
+    },
+    {
+      "name": "Slow real list request shows loading state",
+      "ok": true
+    },
+    {
+      "name": "Sign-out clears session",
+      "ok": true
+    },
+    {
+      "name": "Admin public header keeps its original account link and direct sign-out",
+      "ok": true
+    },
+    {
+      "name": "Admin keeps its existing bell and account menu",
+      "ok": true
+    }
+  ],
+  "failure": null
+}
