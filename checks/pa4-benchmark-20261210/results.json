@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "cpuMax": "100000 100000",
+    "memoryMax": "1073741824",
+    "swapMax": "0",
+    "pidsMax": "256"
+  },
+  "results": [
+    {
+      "suite": "server",
+      "command": "npm test",
+      "startedAt": "2026-12-10T08:09:49.873Z",
+      "wallSeconds": 265.77012067600003,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "counts": {
+        "tests": 643,
+        "suites": 80,
+        "pass": 643,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cpuBefore": "usage_usec 12202480\nuser_usec 6690469\nsystem_usec 5512010\nnr_periods 134\nnr_throttled 104\nthrottled_usec 9438686\nnr_bursts 0\nburst_usec 0",
+      "cpuAfter": "usage_usec 231584725\nuser_usec 199587230\nsystem_usec 31997495\nnr_periods 2792\nnr_throttled 1047\nthrottled_usec 37165027\nnr_bursts 0\nburst_usec 0",
+      "memoryBefore": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memoryAfter": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memoryPeakBytesSinceContainerStart": 378146816
+    },
+    {
+      "suite": "root",
+      "command": "npm test",
+      "startedAt": "2026-12-10T08:14:27.527Z",
+      "wallSeconds": 257.32081662900003,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "counts": {
+        "tests": 224,
+        "suites": 17,
+        "pass": 224,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cpuBefore": "usage_usec 231589960\nuser_usec 199592314\nsystem_usec 31997645\nnr_periods 2792\nnr_throttled 1047\nthrottled_usec 37165027\nnr_bursts 0\nburst_usec 0",
+      "cpuAfter": "usage_usec 285722434\nuser_usec 242924861\nsystem_usec 42797573\nnr_periods 5287\nnr_throttled 1307\nthrottled_usec 143421200\nnr_bursts 0\nburst_usec 0",
+      "memoryBefore": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memoryAfter": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memoryPeakBytesSinceContainerStart": 635019264
+    }
+  ]
+}
