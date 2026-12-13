@@ -1,6 +1,6 @@
 # B5 studio calendar handoff
 
-Branch base: #84 at b0490791. Apply migration 014 using `npm run migrate` in server before starting the API. The [HTTP contract](../api/calendar-invitations.md) is separate from the downloadable snapshot on #95. Check the two booking-page additions together after both land. R9 still owns reminder email. No guest authorization or file upload is needed.
+PR #96 targets main after #84, #93 and #88. Apply migrations 014 and 015 using `npm run migrate` in server before starting the API. The [HTTP contract](../api/calendar-invitations.md) is separate from the downloadable snapshot on #95. Check the two booking-page additions together after both land. R9 still owns reminder email. No guest authorization or file upload is needed.
 
 ## Local setup
 
@@ -13,7 +13,12 @@ Branch base: #84 at b0490791. Apply migration 014 using `npm run migrate` in ser
 ## Recovery and limits
 
 - Confirmation while connected inserts the job. No historical import. Moving or cancelling a tracked booking updates the desired revision even while disconnected. Reconnect the same studio to resume.
-- One worker polls every five seconds with a PostgreSQL session advisory lock. A new access token is requested for each attempt. Network, stale access and contention failures back off for 15, 30, 60 and 120 seconds. A 400 or 403 or fifth failure needs manual retry. Reconnect after invalid grant, then use the booking owner's retry button.
+- One worker polls every five seconds with a PostgreSQL session advisory lock. A new access token is requested for each attempt. Network, stale access and contention failures back off for 15, 30, 60 and 120 seconds. After five transient failures the booking owner may retry. On refresh-token invalid_grant, sign in as Superadmin and reconnect the original studio. Queued work resumes automatically using the current revision. The customer cannot retry while authorization or recipient approval is missing. Reload the booking to see recovery from a pause.
+- The approved recipient is an exact filter, never a substitute address. Blank or mismatched approval prevents delivery without spending retries. Restoring approval can release existing pending work for that address. Check the dedicated test database before enabling it.
+- Jobs stay bound to the original calendar. If the studio changes, reconnect the original account to resume its jobs. A new studio does not inherit pending jobs. On reconciliation, a cancelled remote event, a missing previously confirmed event, an unrecognized marker, an unexpected attendee or a permanent 400/403 needs studio inspection. Check the original calendar and handle the affected schedule manually. There is no background scan for external edits to already sent events, automatic recreation or manual override in the app.
+- A matching callback consumes its browser grant and clears the cookie even after consent denial. The callback still returns JSON errors with HTTP 400 or 409. Start a fresh connection from Settings.
 - One booking ID maps to one event per studio. Read before writing. The private revision marker recovers an accepted write after a lost response. ETag conditions protect against competing writes. The local revision prevents stale workers from clearing newer work. Delivery to inboxes and exactly-once email are outside the application's control.
 - External Testing permits up to 100 test users and the Calendar offline grant expires after seven days. Reconnect before presenting. See [Google testing restrictions](https://support.google.com/cloud/answer/15549945?hl=en), [Web OAuth](https://developers.google.com/identity/protocols/oauth2/web-server) and [event invitations](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert).
 - Offline test from server with a disposable test database: `node --test test/calendar-invitations.test.js`. The provider is injected in process. No real Google token or mail is used.
+
+- Browser regression: serve a local client build backed by the PA3 mock, then run `node checks/calendar-invitations.browser.mjs http://127.0.0.1:5196` from the repository root. Replace the port as needed. Set CHROME_BIN to a local Chrome executable outside Windows. The probe simulates the invitation endpoints and uses a new browser profile.
