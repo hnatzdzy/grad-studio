@@ -1,0 +1,37 @@
+{
+  "sha": "8d6b841c1af64092d07b16dde59be70954af42c8",
+  "ci_run": 49112444739,
+  "gates": "success",
+  "server": {
+    "tests": 716,
+    "pass": 716,
+    "fail": 0,
+    "duration_ms": 159175.128436
+  },
+  "strict": {
+    "passed": 204,
+    "total": 206,
+    "failed": [
+      {
+        "where": "calendar.md:35",
+        "request": "GET /api/bookings/GS-1020/calendar",
+        "expected": 200,
+        "status": 200,
+        "problems": [],
+        "notes": [
+          "the example shows no body, the answer has BEGIN:VCALENDAR VERSION:2.0 PRODID:-//GradStudio//Booking Ca"
+        ]
+      },
+      {
+        "where": "gallery.md:443",
+        "request": "GET /api/previews/ph-GS-1020-001",
+        "expected": 200,
+        "status": 200,
+        "problems": [],
+        "notes": [
+          "the example shows no body, the answer has \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u0000C\u0000\u0006\u0004\u0005\u0006\u0005\u0004\u0006\u0006\u0005\u0006\u0007\u0007\u0006\b \u0010 \u0014\u000e\u000f \u0010\u0017\u0014\u0018\u0018\u0017\u0014\u0016\u0016\u001a\u001d%\u001f\u001a"
+        ]
+      }
+    ]
+  }
+}
