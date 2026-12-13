@@ -43,7 +43,8 @@ export async function exportCalendar(ctx, code) {
   if (b.status !== 'Đã đặt lịch')
     throw new AppError(409, 'INVALID_STATUS', 'Chỉ có thể tải lịch khi booking Đã đặt lịch.');
   if (
-    b.items.length !== (b.makeup_required ? 2 : 1) ||
+    b.items.length < 1 ||
+    b.items.length > 10 ||
     b.items.some(
       (i) =>
         !Number.isFinite(Date.parse(i.start)) ||
@@ -60,15 +61,14 @@ export async function exportCalendar(ctx, code) {
     'PRODID:-//GradStudio//Booking Calendar//VI',
     'CALSCALE:GREGORIAN',
   ];
-  b.items.forEach((item, index) => {
-    const makeup = b.makeup_required && index === 0;
+  b.items.forEach((item) => {
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${b.code}-${makeup ? 'makeup' : 'shoot'}@gradstudio.local`,
+      `UID:${b.code}-m${item.position}@gradstudio.local`,
       `DTSTAMP:${generated}`,
       `DTSTART:${stamp(item.start)}`,
       `DTEND:${stamp(item.end)}`,
-      `SUMMARY:${text(b.code + ': ' + (makeup ? 'Trang điểm' : 'Chụp ảnh'))}`,
+      `SUMMARY:${text(b.code + ': ' + item.label)}`,
       `LOCATION:${text(item.rooms.length ? item.rooms.join(', ') : 'GradStudio')}`,
       `DESCRIPTION:${text('Lịch chụp tại GradStudio. Lịch đã nhập không tự cập nhật khi studio đổi giờ.')}`,
       'END:VEVENT',

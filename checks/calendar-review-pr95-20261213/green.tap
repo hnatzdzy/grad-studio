@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: Calendar requires a valid owner session and customer role, with a successful owner control
+ok 1 - Calendar requires a valid owner session and customer role, with a successful owner control
+  ---
+  duration_ms: 2318.157
+  type: 'test'
+  ...
+# Subtest: Calendar exports both GS-1024 milestones at the exact Vietnam instants
+ok 2 - Calendar exports both GS-1024 milestones at the exact Vietnam instants
+  ---
+  duration_ms: 614.8125
+  type: 'test'
+  ...
+# Subtest: Calendar refuses every other persisted status and incomplete schedule data
+ok 3 - Calendar refuses every other persisted status and incomplete schedule data
+  ---
+  duration_ms: 669.3909
+  type: 'test'
+  ...
+# Subtest: Calendar without makeup exports one shoot, preserving its milestone UID
+ok 4 - Calendar without makeup exports one shoot, preserving its milestone UID
+  ---
+  duration_ms: 532.9782
+  type: 'test'
+  ...
+# Subtest: Calendar reads one snapshot, follows committed schedule edits and never changes database records
+ok 5 - Calendar reads one snapshot, follows committed schedule edits and never changes database records
+  ---
+  duration_ms: 592.143
+  type: 'test'
+  ...
+# Subtest: Calendar escapes text and folds UTF-8 octets without property injection or private data
+ok 6 - Calendar escapes text and folds UTF-8 octets without property injection or private data
+  ---
+  duration_ms: 631.6144
+  type: 'test'
+  ...
+# Subtest: Calendar validates codes, queries and real GET bodies without weakening authentication
+ok 7 - Calendar validates codes, queries and real GET bodies without weakening authentication
+  ---
+  duration_ms: 787.7507
+  type: 'test'
+  ...
+# Subtest: Calendar exports the exact 1 stored milestones of a confirmed booking
+ok 8 - Calendar exports the exact 1 stored milestones of a confirmed booking
+  ---
+  duration_ms: 468.4698
+  type: 'test'
+  ...
+# Subtest: Calendar exports the exact 3 stored milestones of a confirmed booking
+ok 9 - Calendar exports the exact 3 stored milestones of a confirmed booking
+  ---
+  duration_ms: 424.8372
+  type: 'test'
+  ...
+# Subtest: Calendar exports the exact 10 stored milestones of a confirmed booking
+ok 10 - Calendar exports the exact 10 stored milestones of a confirmed booking
+  ---
+  duration_ms: 531.8051
+  type: 'test'
+  ...
+# Subtest: Customer bell lists real owned reminders without marking them read
+ok 11 - Customer bell lists real owned reminders without marking them read
+  ---
+  duration_ms: 2433.1272
+  type: 'test'
+  ...
+# Subtest: Customer bell requires customer role on every read and write
+ok 12 - Customer bell requires customer role on every read and write
+  ---
+  duration_ms: 666.9319
+  type: 'test'
+  ...
+# Subtest: Customer bell single read is concurrent-safe, durable and private
+ok 13 - Customer bell single read is concurrent-safe, durable and private
+  ---
+  duration_ms: 527.8786
+  type: 'test'
+  ...
+# Subtest: Customer bell rejects foreign and hidden IDs atomically without changing email delivery
+ok 14 - Customer bell rejects foreign and hidden IDs atomically without changing email delivery
+  ---
+  duration_ms: 600.7847
+  type: 'test'
+  ...
+# Subtest: Customer bell validates bodies, IDs and queries and supports empty lists
+ok 15 - Customer bell validates bodies, IDs and queries and supports empty lists
+  ---
+  duration_ms: 585.865
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13945.6115
