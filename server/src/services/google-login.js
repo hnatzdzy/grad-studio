@@ -40,7 +40,10 @@ export async function authenticate(ctx, browser, input) {
         if (account) {
           if (input.name !== undefined) throw stale();
           if (input.password === undefined) return { step: 'link' };
-          if (!(await bcrypt.compare(input.password, account.password_hash))) throw rejected();
+          if (!(await bcrypt.compare(input.password, account.password_hash))) {
+            const message = 'Mật khẩu không đúng.';
+            throw new AppError(401, 'UNAUTHENTICATED', message, { fields: { password: message } });
+          }
         } else {
           if (input.password !== undefined) throw stale();
           if (input.name === undefined) return { step: 'profile' };

@@ -32,14 +32,13 @@ async function signingKeys(config) {
       expires: Date.now() + Math.max(0, Math.min(86400, seconds - age)) * 1000,
     });
     return keys;
-  })();
-  caches.set(config, { loading });
-  try {
-    return await loading;
-  } catch {
+  })().catch(() => {
+    // Every waiter must observe the same service error, including on network failure.
     caches.delete(config);
     throw unavailable();
-  }
+  });
+  caches.set(config, { loading });
+  return loading;
 }
 
 export async function verifyGoogle(config, credential, nonce) {
