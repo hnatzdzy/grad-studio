@@ -166,6 +166,9 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/vnpay/confirm` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/zalopay/confirm` | customer | [payments.md](payments.md) |
+| GET | `/api/customer/notifications` | customer | [notifications-customer.md](notifications-customer.md) |
+| PUT | `/api/customer/notifications/{id}/read` | customer | [notifications-customer.md](notifications-customer.md) |
+| PUT | `/api/customer/notifications/read` | customer | [notifications-customer.md](notifications-customer.md) |
 | GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
 | GET | `/api/reviews` | public | [reviews.md](reviews.md) |
 | GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |

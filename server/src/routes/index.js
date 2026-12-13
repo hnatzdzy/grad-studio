@@ -14,6 +14,7 @@ import { bookingsCustomerRouter } from './bookings-customer.js';
 import { paymentsRouter } from './payments.js';
 import { remindersRouter } from './reminders.js';
 import { bookingReviewsRouter, publicReviewsRouter } from './booking-reviews.js';
+import { customerNotificationsRouter } from './notifications-customer.js';
 
 /** @param {import('express').Express} app */
 export function registerRoutes(app) {
@@ -32,6 +33,7 @@ export function registerRoutes(app) {
   app.use('/api/reviews', publicReviewsRouter);
   app.use('/api/payments', paymentsRouter);
   app.use('/api/reminders', remindersRouter);
+  app.use('/api/customer/notifications', customerNotificationsRouter);
   app.use('/api/previews', previewsRouter);
   app.use('/api/staff/jobs', staffJobsBodyErrors, staffJobsRouter);
 }
