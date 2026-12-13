@@ -1,0 +1,340 @@
+PA#4 FRESH SEED / FRESH EXPRESS: README.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56880
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  README.md:74  POST /api/auth/login ΓåÆ 200 (215 ms)
+PASS  README.md:90  POST /api/auth/login ΓåÆ 401 (109 ms)
+
+
+2/2 examples answered as written; 0 FAIL line(s)
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
+PA#4 RESULT README.md: FAIL
+PA#4 FRESH SEED / FRESH EXPRESS: admin.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56889
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  admin.md:21  PATCH /api/admin/accounts/status ΓåÆ 200 (23 ms)
+PASS  admin.md:36  PATCH /api/admin/accounts/status ΓåÆ 200 (17 ms)
+PASS  admin.md:82  GET /api/admin/accounts ΓåÆ 200 (8 ms)
+PASS  admin.md:135  POST /api/admin/accounts ΓåÆ 201 (119 ms)
+PASS  admin.md:152  POST /api/admin/accounts ΓåÆ 400 (117 ms)
+PASS  admin.md:169  POST /api/admin/accounts ΓåÆ 400 (19 ms)
+PASS  admin.md:186  POST /api/admin/accounts ΓåÆ 403 (6 ms)
+PASS  admin.md:219  GET /api/admin/settings ΓåÆ 200 (8 ms)
+PASS  admin.md:279  PUT /api/admin/settings ΓåÆ 200 (11 ms)
+PASS  admin.md:296  PUT /api/admin/settings ΓåÆ 400 (6 ms)
+PASS  admin.md:313  GET /api/admin/settings ΓåÆ 403 (4 ms)
+PASS  admin.md:329  PUT /api/admin/settings ΓåÆ 200 (10 ms)
+PASS  admin.md:426  PUT /api/admin/settings ΓåÆ 200 (14 ms)
+PASS  admin.md:441  PUT /api/admin/settings ΓåÆ 400 (6 ms)
+
+
+14/14 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: auth.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56899
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  auth.md:48  POST /api/auth/register ΓåÆ 201 (288 ms)
+PASS  auth.md:62  POST /api/auth/login ΓåÆ 200 (121 ms)
+PASS  auth.md:76  POST /api/auth/register ΓåÆ 400 (8 ms)
+PASS  auth.md:90  POST /api/auth/register ΓåÆ 400 (3 ms)
+PASS  auth.md:147  POST /api/auth/login ΓåÆ 200 (116 ms)
+PASS  auth.md:163  POST /api/auth/login ΓåÆ 400 (3 ms)
+PASS  auth.md:179  POST /api/auth/login ΓåÆ 401 (104 ms)
+PASS  auth.md:195  POST /api/auth/login ΓåÆ 401 (210 ms)
+PASS  auth.md:234  GET /api/auth/me ΓåÆ 200 (8 ms)
+PASS  auth.md:248  GET /api/auth/me ΓåÆ 401 (2 ms)
+PASS  auth.md:261  GET /api/auth/me ΓåÆ 401 (2 ms)
+
+
+11/11 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT auth.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: availability.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56905
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  availability.md:43  GET /api/availability/resources ΓåÆ 200 (10 ms)
+PASS  availability.md:63  GET /api/availability/resources ΓåÆ 401 (3 ms)
+PASS  availability.md:76  GET /api/availability/resources ΓåÆ 403 (2 ms)
+PASS  availability.md:154  POST /api/availability/check ΓåÆ 200 (14 ms)
+PASS  availability.md:185  POST /api/availability/check ΓåÆ 200 (8 ms)
+PASS  availability.md:205  POST /api/availability/check ΓåÆ 200 (6 ms)
+PASS  availability.md:224  POST /api/availability/check ΓåÆ 200 (9 ms)
+PASS  availability.md:249  POST /api/availability/check ΓåÆ 200 (6 ms)
+PASS  availability.md:273  POST /api/availability/check ΓåÆ 200 (7 ms)
+PASS  availability.md:292  POST /api/availability/check ΓåÆ 400 (3 ms)
+PASS  availability.md:311  POST /api/availability/check ΓåÆ 403 (3 ms)
+
+
+11/11 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT availability.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: bookings-admin.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56912
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  bookings-admin.md:93  POST /api/admin/bookings ΓåÆ 409 (24 ms)
+PASS  bookings-admin.md:116  POST /api/admin/bookings ΓåÆ 201 (110 ms)
+PASS  bookings-admin.md:179  POST /api/admin/bookings ΓåÆ 409 (16 ms)
+PASS  bookings-admin.md:204  POST /api/admin/bookings ΓåÆ 400 (6 ms)
+PASS  bookings-admin.md:223  GET /api/admin/bookings ΓåÆ 200 (29 ms)
+PASS  bookings-admin.md:239  GET /api/admin/bookings/GS-1022 ΓåÆ 200 (29 ms)
+PASS  bookings-admin.md:259  GET /api/admin/bookings/GS-1023 ΓåÆ 200 (27 ms)
+PASS  bookings-admin.md:284  PATCH /api/admin/bookings/GS-1023/schedule ΓåÆ 409 (28 ms)
+PASS  bookings-admin.md:327  PATCH /api/admin/bookings/GS-1023/schedule ΓåÆ 200 (70 ms)
+PASS  bookings-admin.md:382  POST /api/admin/bookings/GS-1023/cancel ΓåÆ 200 (43 ms)
+PASS  bookings-admin.md:396  POST /api/admin/bookings/GS-1021/cancel ΓåÆ 409 (15 ms)
+PASS  bookings-admin.md:414  PUT /api/admin/bookings/GS-1022/final-link ΓåÆ 200 (42 ms)
+
+
+12/12 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT bookings-admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: bookings-customer.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56916
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  bookings-customer.md:64  GET /api/bookings ΓåÆ 200 (50 ms)
+PASS  bookings-customer.md:76  GET /api/bookings ΓåÆ 401 (4 ms)
+PASS  bookings-customer.md:87  GET /api/bookings ΓåÆ 403 (7 ms)
+PASS  bookings-customer.md:99  GET /api/bookings?owner=u-an ΓåÆ 400 (7 ms)
+PASS  bookings-customer.md:117  GET /api/bookings/GS-1024 ΓåÆ 200 (30 ms)
+PASS  bookings-customer.md:129  GET /api/bookings/GS-1022 ΓåÆ 403 (7 ms)
+PASS  bookings-customer.md:141  GET /api/bookings/GS-9999 ΓåÆ 404 (7 ms)
+PASS  bookings-customer.md:153  GET /api/bookings/not-a-code ΓåÆ 400 (4 ms)
+PASS  bookings-customer.md:184  GET /api/bookings/GS-1020 ΓåÆ 200 (24 ms)
+
+
+9/9 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT bookings-customer.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: calendar.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56920
+sign-in example: POST /api/auth/login (README.md:74)
+
+FAIL  calendar.md:35  GET /api/bookings/GS-1020/calendar ΓåÆ 200 (19 ms)
+        value: the example shows no body, the answer has BEGIN:VCALENDAR VERSION:2.0 PRODID:-//GradStudio//Booking Ca
+PASS  calendar.md:48  GET /api/bookings/GS-1024/calendar ΓåÆ 409 (19 ms)
+PASS  calendar.md:60  GET /api/bookings/GS-1020/calendar ΓåÆ 403 (8 ms)
+PASS  calendar.md:72  GET /api/bookings/GS-1020/calendar ΓåÆ 403 (5 ms)
+PASS  calendar.md:84  GET /api/bookings/GS-1020/calendar ΓåÆ 401 (1 ms)
+
+
+4/5 examples answered as written; 1 FAIL line(s)
+PA#4 RESULT calendar.md: FAIL
+PA#4 FRESH SEED / FRESH EXPRESS: catalogue.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56924
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  catalogue.md:153  GET /api/catalogue ΓåÆ 200 (75 ms)
+PASS  catalogue.md:228  GET /api/catalogue/packages/pkg-tot-nghiep-premium ΓåÆ 200 (12 ms)
+PASS  catalogue.md:253  GET /api/catalogue/packages/pkg-ky-yeu ΓåÆ 200 (8 ms)
+PASS  catalogue.md:281  GET /api/catalogue/packages/pkg-khong-co ΓåÆ 404 (7 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
+PA#4 RESULT catalogue.md: FAIL
+PA#4 FRESH SEED / FRESH EXPRESS: conversations-admin.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56931
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  conversations-admin.md:59  GET /api/admin/conversations ΓåÆ 200 (93 ms)
+PASS  conversations-admin.md:75  GET /api/admin/conversations/conv-linh-1024 ΓåÆ 200 (27 ms)
+PASS  conversations-admin.md:111  GET /api/admin/conversations/conv-linh-pending ΓåÆ 200 (23 ms)
+PASS  conversations-admin.md:124  GET /api/admin/conversations/conv-reschedule-offer ΓåÆ 200 (24 ms)
+PASS  conversations-admin.md:141  POST /api/admin/conversations/conv-first-reply/messages ΓåÆ 201 (53 ms)
+PASS  conversations-admin.md:173  POST /api/admin/conversations/conv-reschedule-offer/proposals ΓåÆ 201 (91 ms)
+PASS  conversations-admin.md:231  POST /api/admin/conversations/conv-offer-accepted/proposals ΓåÆ 409 (35 ms)
+PASS  conversations-admin.md:246  POST /api/admin/conversations/conv-offer-accepted/proposals ΓåÆ 201 (67 ms)
+
+
+8/8 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT conversations-admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: conversations-customer.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56935
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  conversations-customer.md:283  GET /api/conversations ΓåÆ 200 (23 ms)
+PASS  conversations-customer.md:301  GET /api/conversations ΓåÆ 401 (3 ms)
+PASS  conversations-customer.md:314  GET /api/conversations ΓåÆ 403 (4 ms)
+PASS  conversations-customer.md:328  GET /api/conversations/conv-linh-pending ΓåÆ 200 (10 ms)
+PASS  conversations-customer.md:357  GET /api/conversations/conv-first-reply ΓåÆ 403 (5 ms)
+PASS  conversations-customer.md:371  GET /api/conversations/conv-khong-co ΓåÆ 404 (4 ms)
+PASS  conversations-customer.md:385  POST /api/conversations/messages ΓåÆ 201 (23 ms)
+PASS  conversations-customer.md:408  POST /api/conversations/messages ΓåÆ 201 (31 ms)
+PASS  conversations-customer.md:431  POST /api/conversations/messages ΓåÆ 201 (30 ms)
+PASS  conversations-customer.md:459  POST /api/conversations/messages ΓåÆ 201 (33 ms)
+PASS  conversations-customer.md:484  POST /api/conversations/messages ΓåÆ 400 (9 ms)
+PASS  conversations-customer.md:501  POST /api/conversations/conv-linh-1024/proposal-answers ΓåÆ 409 (12 ms)
+PASS  conversations-customer.md:518  POST /api/conversations/conv-linh-pending/proposal-answers ΓåÆ 404 (13 ms)
+PASS  conversations-customer.md:535  POST /api/conversations/conv-linh-pending/proposal-answers ΓåÆ 400 (5 ms)
+PASS  conversations-customer.md:552  POST /api/conversations/messages ΓåÆ 201 (28 ms)
+PASS  conversations-customer.md:578  POST /api/conversations/conv-linh-pending/proposal-answers ΓåÆ 409 (13 ms)
+PASS  conversations-customer.md:595  POST /api/conversations/conv-linh-pending/proposal-answers ΓåÆ 409 (11 ms)
+PASS  conversations-customer.md:612  POST /api/admin/conversations/conv-linh-pending/proposals ΓåÆ 201 (59 ms)
+PASS  conversations-customer.md:629  POST /api/conversations/conv-linh-pending/proposal-answers ΓåÆ 409 (12 ms)
+
+
+19/19 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT conversations-customer.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: gallery.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56939
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  gallery.md:239  GET /api/bookings/GS-1020/gallery ΓåÆ 200 (29 ms)
+PASS  gallery.md:258  GET /api/bookings/GS-1020/gallery ΓåÆ 401 (2 ms)
+PASS  gallery.md:271  GET /api/bookings/GS-1020/gallery ΓåÆ 403 (4 ms)
+PASS  gallery.md:285  GET /api/bookings/GS-1022/gallery ΓåÆ 403 (16 ms)
+PASS  gallery.md:299  GET /api/bookings/GS-9999/gallery ΓåÆ 404 (7 ms)
+PASS  gallery.md:313  GET /api/bookings/GS-1024/gallery ΓåÆ 200 (14 ms)
+PASS  gallery.md:327  PUT /api/bookings/GS-1024/selection ΓåÆ 409 (19 ms)
+PASS  gallery.md:344  PUT /api/bookings/GS-1020/selection ΓåÆ 400 (21 ms)
+PASS  gallery.md:361  PUT /api/bookings/GS-1020/selection ΓåÆ 400 (21 ms)
+PASS  gallery.md:378  PUT /api/bookings/GS-1020/selection ΓåÆ 422 (22 ms)
+PASS  gallery.md:395  PUT /api/bookings/GS-1020/selection ΓåÆ 200 (57 ms)
+PASS  gallery.md:412  PUT /api/bookings/GS-1020/selection ΓåÆ 200 (46 ms)
+PASS  gallery.md:429  POST /api/bookings/GS-1020/receive ΓåÆ 409 (27 ms)
+FAIL  gallery.md:443  GET /api/previews/ph-GS-1020-001 ΓåÆ 200 (12 ms)
+        value: the example shows no body, the answer has ∩┐╜∩┐╜∩┐╜∩┐╜ JFIF      ∩┐╜∩┐╜ C    %
+PASS  gallery.md:456  GET /api/previews/ph-GS-1020-001 ΓåÆ 401 (2 ms)
+PASS  gallery.md:469  GET /api/previews/ph-GS-1020-001 ΓåÆ 404 (10 ms)
+PASS  gallery.md:483  GET /api/previews/ph-GS-1020-001 ΓåÆ 403 (5 ms)
+PASS  gallery.md:544  PUT /api/bookings/GS-1020/selection ΓåÆ 200 (67 ms)
+
+
+17/18 examples answered as written; 1 FAIL line(s)
+PA#4 RESULT gallery.md: FAIL
+PA#4 FRESH SEED / FRESH EXPRESS: notifications-admin.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56943
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  notifications-admin.md:71  GET /api/admin/notifications ΓåÆ 200 (24 ms)
+PASS  notifications-admin.md:86  GET /api/admin/notifications ΓåÆ 403 (5 ms)
+PASS  notifications-admin.md:100  GET /api/admin/notifications ΓåÆ 401 (2 ms)
+PASS  notifications-admin.md:118  PUT /api/admin/notifications/ntf-pay-9003/read ΓåÆ 200 (14 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT notifications-admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: notifications-customer.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56949
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  notifications-customer.md:13  GET /api/customer/notifications ΓåÆ 200 (29 ms)
+PASS  notifications-customer.md:29  PUT /api/customer/notifications/rem-2/read ΓåÆ 200 (31 ms)
+PASS  notifications-customer.md:45  PUT /api/customer/notifications/read ΓåÆ 200 (25 ms)
+PASS  notifications-customer.md:64  GET /api/customer/notifications ΓåÆ 401 (6 ms)
+PASS  notifications-customer.md:75  GET /api/customer/notifications ΓåÆ 403 (5 ms)
+
+
+5/5 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT notifications-customer.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: payments.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56953
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  payments.md:25  GET /api/payments/providers ΓåÆ 200 (10 ms)
+PASS  payments.md:49  POST /api/payments ΓåÆ 409 (22 ms)
+PASS  payments.md:64  POST /api/payments ΓåÆ 400 (6 ms)
+FAIL  payments.md:79  POST /api/payments ΓåÆ 503 (21 ms)
+        status: the example shows 201, the answer is 503
+        $.payment: in the example, missing from the answer
+        $.redirectUrl: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  payments.md:96  POST /api/payments ΓåÆ 503 (18 ms)
+        status: the example shows 409, the answer is 503
+        $.error.details: in the example, missing from the answer
+        value: $.error.code: example "INVALID_STATUS", answer "INTERNAL"
+FAIL  payments.md:117  GET /api/payments/pay-1 ΓåÆ 404 (9 ms)
+        status: the example shows 200, the answer is 404
+        $.payment: in the example, missing from the answer
+        $.booking: in the example, missing from the answer
+        $.provider: in the example, missing from the answer
+        $.redirectUrl: in the example, missing from the answer
+        $.error: in the answer, not in the example
+PASS  payments.md:150  POST /api/payments/vnpay/confirm ΓåÆ 400 (6 ms)
+PASS  payments.md:173  POST /api/payments/zalopay/confirm ΓåÆ 400 (6 ms)
+
+
+5/8 examples answered as written; 3 FAIL line(s)
+PA#4 RESULT payments.md: FAIL
+PA#4 FRESH SEED / FRESH EXPRESS: reminders.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56957
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  reminders.md:44  GET /api/reminders ΓåÆ 200 (17 ms)
+PASS  reminders.md:59  GET /api/reminders ΓåÆ 403 (6 ms)
+PASS  reminders.md:73  GET /api/reminders ΓåÆ 401 (2 ms)
+
+
+3/3 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT reminders.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: staff-jobs.md
+contract-check ΓÇö 185 example(s) in 16 file(s) of C:\Users\NGUYNN~1\AppData\Local\Temp\gradstudio-contract-view-rMjfPa\docs\api, sent to http://127.0.0.1:56965
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  staff-jobs.md:244  GET /api/staff/jobs ΓåÆ 200 (151 ms)
+PASS  staff-jobs.md:263  GET /api/staff/jobs ΓåÆ 401 (4 ms)
+PASS  staff-jobs.md:276  GET /api/staff/jobs ΓåÆ 403 (7 ms)
+PASS  staff-jobs.md:290  GET /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (26 ms)
+PASS  staff-jobs.md:310  GET /api/staff/jobs/job-GS-1020-makeup ΓåÆ 403 (10 ms)
+PASS  staff-jobs.md:324  GET /api/staff/jobs/job-GS-9999-shoot ΓåÆ 404 (6 ms)
+PASS  staff-jobs.md:338  PATCH /api/staff/jobs/job-GS-1022-shoot ΓåÆ 409 (33 ms)
+PASS  staff-jobs.md:355  PATCH /api/staff/jobs/job-GS-1022-makeup ΓåÆ 409 (32 ms)
+PASS  staff-jobs.md:372  PATCH /api/staff/jobs/job-GS-1020-edit ΓåÆ 409 (35 ms)
+PASS  staff-jobs.md:389  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 400 (7 ms)
+PASS  staff-jobs.md:406  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (52 ms)
+PASS  staff-jobs.md:423  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (56 ms)
+PASS  staff-jobs.md:440  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (51 ms)
+PASS  staff-jobs.md:455  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (51 ms)
+PASS  staff-jobs.md:472  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (46 ms)
+PASS  staff-jobs.md:489  PATCH /api/staff/jobs/job-GS-1022-shoot ΓåÆ 409 (26 ms)
+PASS  staff-jobs.md:506  PATCH /api/staff/jobs/job-GS-1020-makeup ΓåÆ 200 (48 ms)
+PASS  staff-jobs.md:521  PATCH /api/staff/jobs/job-GS-1020-makeup ΓåÆ 200 (95 ms)
+PASS  staff-jobs.md:538  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 201 (102 ms)
+PASS  staff-jobs.md:553  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 201 (65 ms)
+PASS  staff-jobs.md:568  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 201 (61 ms)
+PASS  staff-jobs.md:583  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 413 (34 ms)
+PASS  staff-jobs.md:598  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 400 (22 ms)
+PASS  staff-jobs.md:613  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 400 (28 ms)
+PASS  staff-jobs.md:628  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 403 (8 ms)
+PASS  staff-jobs.md:643  POST /api/staff/jobs/job-GS-1020-edit/photos ΓåÆ 403 (25 ms)
+PASS  staff-jobs.md:658  POST /api/staff/jobs/job-GS-1022-shoot/photos ΓåÆ 409 (26 ms)
+PASS  staff-jobs.md:673  GET /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (25 ms)
+PASS  staff-jobs.md:693  GET /api/staff/jobs/job-GS-1020-edit ΓåÆ 200 (28 ms)
+PASS  staff-jobs.md:709  PUT /api/bookings/GS-1020/selection ΓåÆ 200 (68 ms)
+PASS  staff-jobs.md:726  GET /api/staff/jobs/job-GS-1020-edit ΓåÆ 200 (38 ms)
+FAIL  staff-jobs.md:751  POST /api/payments ΓåÆ 503 (27 ms)
+        status: the example shows 201, the answer is 503
+        $.payment: in the example, missing from the answer
+FAIL  staff-jobs.md:768  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (68 ms)
+        status: the example shows 409, the answer is 200
+        $.error: in the example, missing from the answer
+        $.job: in the answer, not in the example
+FAIL  staff-jobs.md:785  PATCH /api/staff/jobs/job-GS-1020-makeup ΓåÆ 200 (59 ms)
+        status: the example shows 409, the answer is 200
+        $.error: in the example, missing from the answer
+        $.job: in the answer, not in the example
+FAIL  staff-jobs.md:802  PATCH /api/staff/jobs/job-GS-1020-shoot ΓåÆ 200 (53 ms)
+        value: $.job.allowedStatuses: the example shows [], the answer has 2 item(s)
+PASS  staff-jobs.md:819  POST /api/staff/jobs/job-GS-1020-shoot/photos ΓåÆ 201 (70 ms)
+PASS  staff-jobs.md:834  PATCH /api/staff/jobs/job-GS-1020-edit ΓåÆ 409 (34 ms)
+PASS  staff-jobs.md:996  GET /api/staff/jobs/job-GS-1022-edit ΓåÆ 200 (39 ms)
+PASS  staff-jobs.md:1012  PATCH /api/staff/jobs/job-GS-1022-edit/editing ΓåÆ 200 (77 ms)
+PASS  staff-jobs.md:1029  PATCH /api/staff/jobs/job-GS-1022-edit/editing ΓåÆ 200 (61 ms)
+PASS  staff-jobs.md:1046  POST /api/staff/jobs/job-GS-1022-edit/editing/report ΓåÆ 200 (70 ms)
+PASS  staff-jobs.md:1063  POST /api/staff/jobs/job-GS-1022-edit/editing/report ΓåÆ 200 (68 ms)
+PASS  staff-jobs.md:1080  PATCH /api/staff/jobs/job-GS-1022-edit/editing ΓåÆ 200 (65 ms)
+PASS  staff-jobs.md:1097  POST /api/staff/jobs/job-GS-1022-edit/editing/report ΓåÆ 409 (32 ms)
+PASS  staff-jobs.md:1114  POST /api/staff/jobs/job-GS-1022-edit/editing/report ΓåÆ 409 (33 ms)
+PASS  staff-jobs.md:1131  POST /api/staff/jobs/job-GS-1022-edit/editing/report ΓåÆ 200 (64 ms)
+PASS  staff-jobs.md:1152  GET /api/admin/bookings/GS-1022 ΓåÆ 200 (39 ms)
+PASS  staff-jobs.md:1166  PUT /api/admin/bookings/GS-1022/final-link ΓåÆ 200 (40 ms)
+PASS  staff-jobs.md:1183  PATCH /api/staff/jobs/job-GS-1022-edit ΓåÆ 409 (29 ms)
+PASS  staff-jobs.md:1200  PATCH /api/admin/bookings/GS-1023/schedule ΓåÆ 200 (97 ms)
+PASS  staff-jobs.md:1215  POST /api/admin/bookings/GS-1023/cancel ΓåÆ 200 (47 ms)
+PASS  staff-jobs.md:1229  PATCH /api/staff/jobs/job-GS-1023-shoot ΓåÆ 409 (30 ms)
+
+
+48/52 examples answered as written; 4 FAIL line(s)
+PA#4 RESULT staff-jobs.md: FAIL
+PA#4 ALL FILES: 10/16 files passed; 1 failing example(s); 1 failing example(s); 3 failing example(s); 4 failing example(s)

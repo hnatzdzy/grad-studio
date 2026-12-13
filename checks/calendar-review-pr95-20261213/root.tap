@@ -1,0 +1,1473 @@
+TAP version 13
+# Subtest: build AI-LOG.md and brief.md from entry files
+    # Subtest: puts the entries of a phase between its markers, ordered by file name and not by creation order
+    ok 1 - puts the entries of a phase between its markers, ordered by file name and not by creation order
+      ---
+      duration_ms: 34.4266
+      type: 'test'
+      ...
+    # Subtest: keeps every byte outside the markers, including hand-written text
+    ok 2 - keeps every byte outside the markers, including hand-written text
+      ---
+      duration_ms: 20.8768
+      type: 'test'
+      ...
+    # Subtest: builds AI-LOG.md and brief.md independently
+    ok 3 - builds AI-LOG.md and brief.md independently
+      ---
+      duration_ms: 25.0411
+      type: 'test'
+      ...
+    # Subtest: gives the same file when built twice
+    ok 4 - gives the same file when built twice
+      ---
+      duration_ms: 103.0671
+      type: 'test'
+      ...
+    # Subtest: removes an entry that no longer has a file
+    ok 5 - removes an entry that no longer has a file
+      ---
+      duration_ms: 97.0536
+      type: 'test'
+      ...
+    # Subtest: accepts a file written with Windows line endings
+    ok 6 - accepts a file written with Windows line endings
+      ---
+      duration_ms: 39.0511
+      type: 'test'
+      ...
+    1..6
+ok 1 - build AI-LOG.md and brief.md from entry files
+  ---
+  duration_ms: 322.0006
+  type: 'suite'
+  ...
+# Subtest: check mode
+    # Subtest: fails while the file is behind the entries and passes after the build
+    ok 1 - fails while the file is behind the entries and passes after the build
+      ---
+      duration_ms: 71.636
+      type: 'test'
+      ...
+    # Subtest: fails when someone edited the generated part by hand
+    ok 2 - fails when someone edited the generated part by hand
+      ---
+      duration_ms: 231.4568
+      type: 'test'
+      ...
+    1..2
+ok 2 - check mode
+  ---
+  duration_ms: 304.6412
+  type: 'suite'
+  ...
+# Subtest: wrong entries are refused and nothing is written
+    # Subtest: a file name without a date and time
+    ok 1 - a file name without a date and time
+      ---
+      duration_ms: 60.978
+      type: 'test'
+      ...
+    # Subtest: a heading time that differs from the file name
+    ok 2 - a heading time that differs from the file name
+      ---
+      duration_ms: 113.6088
+      type: 'test'
+      ...
+    # Subtest: a heading without the time (the old format)
+    ok 3 - a heading without the time (the old format)
+      ---
+      duration_ms: 26.6607
+      type: 'test'
+      ...
+    # Subtest: two entries with the same heading
+    ok 4 - two entries with the same heading
+      ---
+      duration_ms: 85.2088
+      type: 'test'
+      ...
+    # Subtest: a leftover merge conflict marker
+    ok 5 - a leftover merge conflict marker
+      ---
+      duration_ms: 175.1422
+      type: 'test'
+      ...
+    # Subtest: an entry file outside a phase folder, or in an unknown phase
+    ok 6 - an entry file outside a phase folder, or in an unknown phase
+      ---
+      duration_ms: 14.3492
+      type: 'test'
+      ...
+    # Subtest: a target file whose markers are missing
+    ok 7 - a target file whose markers are missing
+      ---
+      duration_ms: 14.425
+      type: 'test'
+      ...
+    1..7
+ok 3 - wrong entries are refused and nothing is written
+  ---
+  duration_ms: 491.6752
+  type: 'suite'
+  ...
+# Subtest: an earlier milestone outside the hours answers before a later unknown resource
+ok 4 - an earlier milestone outside the hours answers before a later unknown resource
+  ---
+  duration_ms: 2446.0123
+  type: 'test'
+  ...
+# Subtest: an earlier unknown resource answers before a later milestone outside the hours
+ok 5 - an earlier unknown resource answers before a later milestone outside the hours
+  ---
+  duration_ms: 952.2769
+  type: 'test'
+  ...
+# Subtest: one milestone with an unknown resource and outside the hours answers 404
+ok 6 - one milestone with an unknown resource and outside the hours answers 404
+  ---
+  duration_ms: 1072.2255
+  type: 'test'
+  ...
+# Subtest: an unknown resource or closed hour later on answers before an earlier clash
+ok 7 - an unknown resource or closed hour later on answers before an earlier clash
+  ---
+  duration_ms: 1046.3119
+  type: 'test'
+  ...
+# Subtest: a clash alone answers 409 SLOT_CLASH with the busy block
+ok 8 - a clash alone answers 409 SLOT_CLASH with the busy block
+  ---
+  duration_ms: 860.4848
+  type: 'test'
+  ...
+# Subtest: a proposal and its booking may end exactly at closing time
+ok 9 - a proposal and its booking may end exactly at closing time
+  ---
+  duration_ms: 1354.5995
+  type: 'test'
+  ...
+# Subtest: creating a booking rechecks the agreed times against the current opening hours
+ok 10 - creating a booking rechecks the agreed times against the current opening hours
+  ---
+  duration_ms: 1002.2192
+  type: 'test'
+  ...
+# Subtest: a booked schedule may move over its own old times but not over another booking
+ok 11 - a booked schedule may move over its own old times but not over another booking
+  ---
+  duration_ms: 1514.0451
+  type: 'test'
+  ...
+# Subtest: a fresh mock links LinhΓÇÖs accepted conversation to exactly one paid booking and reminder
+ok 12 - a fresh mock links LinhΓÇÖs accepted conversation to exactly one paid booking and reminder
+  ---
+  duration_ms: 7878.4121
+  type: 'test'
+  ...
+# Subtest: a slot taken during payment keeps the deposit for a new time on the same booking
+ok 13 - a slot taken during payment keeps the deposit for a new time on the same booking
+  ---
+  duration_ms: 1812.7429
+  type: 'test'
+  ...
+# Subtest: an abandoned deposit attempt does not lock the booking once another attempt pays
+ok 14 - an abandoned deposit attempt does not lock the booking once another attempt pays
+  ---
+  duration_ms: 1694.4693
+  type: 'test'
+  ...
+# Subtest: a stored payment deadline controls both writes and an expired attempt releases the lock
+ok 15 - a stored payment deadline controls both writes and an expired attempt releases the lock
+  ---
+  duration_ms: 15.6171
+  type: 'test'
+  ...
+# Subtest: a retained deposit confirms the new slot, preserves sent reminders and keeps cancelled jobs
+ok 16 - a retained deposit confirms the new slot, preserves sent reminders and keeps cancelled jobs
+  ---
+  duration_ms: 4.1058
+  type: 'test'
+  ...
+# Subtest: historical CV booking hydrates the jobs and sent reminder on fresh starts
+ok 17 - historical CV booking hydrates the jobs and sent reminder on fresh starts
+  ---
+  duration_ms: 1716.8152
+  type: 'test'
+  ...
+# Subtest: Admin confirms integer class sizes and ignores the package suggested in the request
+ok 18 - Admin confirms integer class sizes and ignores the package suggested in the request
+  ---
+  duration_ms: 2417.969
+  type: 'test'
+  ...
+# Subtest: booking keeps the accepted 30-person total after a catalogue price change
+ok 19 - booking keeps the accepted 30-person total after a catalogue price change
+  ---
+  duration_ms: 22.4825
+  type: 'test'
+  ...
+# Subtest: fixed Premium proposals and bookings keep the seed limits and reject client limits
+ok 20 - fixed Premium proposals and bookings keep the seed limits and reject client limits
+  ---
+  duration_ms: 1395.2056
+  type: 'test'
+  ...
+# Subtest: incomplete legacy pricing cannot append a proposal with an undefined total
+ok 21 - incomplete legacy pricing cannot append a proposal with an undefined total
+  ---
+  duration_ms: 1055.7957
+  type: 'test'
+  ...
+# Subtest: a missing catalogue photo limit leaves the conversation untouched
+ok 22 - a missing catalogue photo limit leaves the conversation untouched
+  ---
+  duration_ms: 1039.197
+  type: 'test'
+  ...
+# Subtest: historical proposal messages and booking details expose the saved limits
+ok 23 - historical proposal messages and booking details expose the saved limits
+  ---
+  duration_ms: 1387.4738
+  type: 'test'
+  ...
+# Subtest: seeded job IDs are unique and stable across fresh loader processes
+ok 24 - seeded job IDs are unique and stable across fresh loader processes
+  ---
+  duration_ms: 240.6025
+  type: 'test'
+  ...
+# Subtest: the list and detail expose display names and persisted photo progress on a fresh mock
+ok 25 - the list and detail expose display names and persisted photo progress on a fresh mock
+  ---
+  duration_ms: 1502.1672
+  type: 'test'
+  ...
+# Subtest: editing counts and job states reflect stored work rather than the appointment date
+ok 26 - editing counts and job states reflect stored work rather than the appointment date
+  ---
+  duration_ms: 2.909
+  type: 'test'
+  ...
+# Subtest: Admin conversations name the resources of every proposal and the customer view stays unchanged
+ok 27 - Admin conversations name the resources of every proposal and the customer view stays unchanged
+  ---
+  duration_ms: 1245.8067
+  type: 'test'
+  ...
+# Subtest: registration creates a customer usable by existing login, me and booking APIs
+ok 28 - registration creates a customer usable by existing login, me and booking APIs
+  ---
+  duration_ms: 2305.3329
+  type: 'test'
+  ...
+# Subtest: duplicate e-mail is rejected across all roles, ignoring case, without changing credentials
+ok 29 - duplicate e-mail is rejected across all roles, ignoring case, without changing credentials
+  ---
+  duration_ms: 793.7383
+  type: 'test'
+  ...
+# Subtest: invalid registration fields and privilege injection never create an account
+ok 30 - invalid registration fields and privilege injection never create an account
+  ---
+  duration_ms: 3313.0081
+  type: 'test'
+  ...
+# Subtest: simultaneous registration of one address creates only one customer
+ok 31 - simultaneous registration of one address creates only one customer
+  ---
+  duration_ms: 157.5263
+  type: 'test'
+  ...
+# Subtest: error creates nothing, empty keeps the object and slow delays registration
+ok 32 - error creates nothing, empty keeps the object and slow delays registration
+  ---
+  duration_ms: 2486.0275
+  type: 'test'
+  ...
+# Subtest: the existing demo roles and generic credential failure remain unchanged
+ok 33 - the existing demo roles and generic credential failure remain unchanged
+  ---
+  duration_ms: 1871.9657
+  type: 'test'
+  ...
+# Subtest: the resources list is for the Admin only and names every person and room
+ok 34 - the resources list is for the Admin only and names every person and room
+  ---
+  duration_ms: 2277.9902
+  type: 'test'
+  ...
+# Subtest: an item before opening or after closing is outside the hours, with the reason in words
+ok 35 - an item before opening or after closing is outside the hours, with the reason in words
+  ---
+  duration_ms: 1327.3633
+  type: 'test'
+  ...
+# Subtest: weekday and weekend hours differ, and a change of the setting applies to the next check
+ok 36 - weekday and weekend hours differ, and a change of the setting applies to the next check
+  ---
+  duration_ms: 1608.0523
+  type: 'test'
+  ...
+# Subtest: 24/10/2026 is checked like any day, and clashes and opening hours are both reported
+ok 37 - 24/10/2026 is checked like any day, and clashes and opening hours are both reported
+  ---
+  duration_ms: 1044.3619
+  type: 'test'
+  ...
+# Subtest: suggestion hours: omit a free afternoon outside the current weekend hours
+ok 38 - suggestion hours: omit a free afternoon outside the current weekend hours
+  ---
+  duration_ms: 1169.15
+  type: 'test'
+  ...
+# Subtest: suggestion hours: the afternoon becomes usable when settings reopen until 20:00
+ok 39 - suggestion hours: the afternoon becomes usable when settings reopen until 20:00
+  ---
+  duration_ms: 1316.3849
+  type: 'test'
+  ...
+# Subtest: suggestion hours: an alternative ending exactly at closing time remains valid
+ok 40 - suggestion hours: an alternative ending exactly at closing time remains valid
+  ---
+  duration_ms: 1188.566
+  type: 'test'
+  ...
+# Subtest: leaving the processing tile predicts two waiting bookings and all five bookings
+ok 41 - leaving the processing tile predicts two waiting bookings and all five bookings
+  ---
+  duration_ms: 3.8313
+  type: 'test'
+  ...
+# Subtest: every status count predicts the rows after leaving any summary tile
+ok 42 - every status count predicts the rows after leaving any summary tile
+  ---
+  duration_ms: 8.6569
+  type: 'test'
+  ...
+# Subtest: status choices retain search, payment and shoot dates while leaving a tile
+ok 43 - status choices retain search, payment and shoot dates while leaving a tile
+  ---
+  duration_ms: 0.9743
+  type: 'test'
+  ...
+# Subtest: clearing filters restores all bookings and counts without changing API data
+ok 44 - clearing filters restores all bookings and counts without changing API data
+  ---
+  duration_ms: 0.7805
+  type: 'test'
+  ...
+# Subtest: a booked booking whose shoot is not finished is upcoming, even long after its date
+ok 45 - a booked booking whose shoot is not finished is upcoming, even long after its date
+  ---
+  duration_ms: 2.9084
+  type: 'test'
+  ...
+# Subtest: only a finished shoot puts a booked booking in the processing tile, whatever the date
+ok 46 - only a finished shoot puts a booked booking in the processing tile, whatever the date
+  ---
+  duration_ms: 0.629
+  type: 'test'
+  ...
+# Subtest: waiting for the deposit, cancelled and completed bookings are in no shoot tile
+ok 47 - waiting for the deposit, cancelled and completed bookings are in no shoot tile
+  ---
+  duration_ms: 0.7088
+  type: 'test'
+  ...
+# Subtest: a booking without progress is never counted as shot
+ok 48 - a booking without progress is never counted as shot
+  ---
+  duration_ms: 0.4577
+  type: 'test'
+  ...
+# Subtest: seed inclusion is explicit and does not mean the optional extras menu is selected
+ok 49 - seed inclusion is explicit and does not mean the optional extras menu is selected
+  ---
+  duration_ms: 4.772
+  type: 'test'
+  ...
+# Subtest: CV without selected makeup books at 09:00 despite Mai busy; two jobs and shoot reminder
+ok 50 - CV without selected makeup books at 09:00 despite Mai busy; two jobs and shoot reminder
+  ---
+  duration_ms: 3788.9313
+  type: 'test'
+  ...
+# Subtest: CV selected makeup is required, rejects the busy time and creates all three jobs at the free time
+ok 51 - CV selected makeup is required, rejects the busy time and creates all three jobs at the free time
+  ---
+  duration_ms: 2263.8393
+  type: 'test'
+  ...
+# Subtest: Premium includes makeup even with no selected extras
+ok 52 - Premium includes makeup even with no selected extras
+  ---
+  duration_ms: 1019.5601
+  type: 'test'
+  ...
+# Subtest: a class booking without makeup keeps its total and photo limit with only two assignments
+ok 53 - a class booking without makeup keeps its total and photo limit with only two assignments
+  ---
+  duration_ms: 884.1046
+  type: 'test'
+  ...
+# Subtest: accepted makeup snapshot survives later catalogue and request changes
+ok 54 - accepted makeup snapshot survives later catalogue and request changes
+  ---
+  duration_ms: 1314.952
+  type: 'test'
+  ...
+# Subtest: an included-makeup snapshot survives removing inclusion from the catalogue
+ok 55 - an included-makeup snapshot survives removing inclusion from the catalogue
+  ---
+  duration_ms: 1049.1863
+  type: 'test'
+  ...
+# Subtest: invalid metadata, a missing accepted snapshot and client overrides cannot write a booking
+ok 56 - invalid metadata, a missing accepted snapshot and client overrides cannot write a booking
+  ---
+  duration_ms: 1672.2472
+  type: 'test'
+  ...
+# Subtest: unneeded makeup resources and missing required makeup are refused before scheduling
+ok 57 - unneeded makeup resources and missing required makeup are refused before scheduling
+  ---
+  duration_ms: 1212.3221
+  type: 'test'
+  ...
+# Subtest: the original GS-1024 makeup story and historical makeup jobs stay unchanged
+ok 58 - the original GS-1024 makeup story and historical makeup jobs stay unchanged
+  ---
+  duration_ms: 876.8175
+  type: 'test'
+  ...
+# Subtest: customer list and detail use the Admin booking snapshot and only the caller records
+ok 59 - customer list and detail use the Admin booking snapshot and only the caller records
+  ---
+  duration_ms: 2396.0251
+  type: 'test'
+  ...
+# Subtest: customer booking routes reject missing tokens, wrong roles and foreign bookings
+ok 60 - customer booking routes reject missing tokens, wrong roles and foreign bookings
+  ---
+  duration_ms: 2639.6619
+  type: 'test'
+  ...
+# Subtest: GET input validation covers decoded codes, unknown queries and all nonempty bodies
+ok 61 - GET input validation covers decoded codes, unknown queries and all nonempty bodies
+  ---
+  duration_ms: 3226.5001
+  type: 'test'
+  ...
+# Subtest: deposit failure and retry update the same payment history and earliest-milestone reminder
+ok 62 - deposit failure and retry update the same payment history and earliest-milestone reminder
+  ---
+  duration_ms: 1831.9187
+  type: 'test'
+  ...
+# Subtest: a slot taken while paying retains one deposit without confirming the appointment
+ok 63 - a slot taken while paying retains one deposit without confirming the appointment
+  ---
+  duration_ms: 1369.3314
+  type: 'test'
+  ...
+# Subtest: remaining payment is the same saved-selection flow and receipt becomes visible on F7
+ok 64 - remaining payment is the same saved-selection flow and receipt becomes visible on F7
+  ---
+  duration_ms: 1439.0706
+  type: 'test'
+  ...
+# Subtest: cancelled bookings remain visible without active reminders
+ok 65 - cancelled bookings remain visible without active reminders
+  ---
+  duration_ms: 1055.5244
+  type: 'test'
+  ...
+# Subtest: slow, error with Retry and empty modes preserve stored booking data
+ok 66 - slow, error with Retry and empty modes preserve stored booking data
+  ---
+  duration_ms: 3263.8056
+  type: 'test'
+  ...
+# Subtest: GET booking body: /bookings rejects JSON containing only spaces
+ok 67 - GET booking body: /bookings rejects JSON containing only spaces
+  ---
+  duration_ms: 450.6312
+  type: 'test'
+  ...
+# Subtest: GET booking body: /bookings rejects JSON containing only tabs and newlines
+ok 68 - GET booking body: /bookings rejects JSON containing only tabs and newlines
+  ---
+  duration_ms: 404.9683
+  type: 'test'
+  ...
+# Subtest: GET booking body: /bookings/GS-1020 rejects JSON containing only spaces
+ok 69 - GET booking body: /bookings/GS-1020 rejects JSON containing only spaces
+  ---
+  duration_ms: 350.3341
+  type: 'test'
+  ...
+# Subtest: GET booking body: /bookings/GS-1020 rejects JSON containing only tabs and newlines
+ok 70 - GET booking body: /bookings/GS-1020 rejects JSON containing only tabs and newlines
+  ---
+  duration_ms: 443.909
+  type: 'test'
+  ...
+# Subtest: GET booking body: empty bodies, explicit JSON and auth priority retain their behavior
+ok 71 - GET booking body: empty bodies, explicit JSON and auth priority retain their behavior
+  ---
+  duration_ms: 7058.7116
+  type: 'test'
+  ...
+# Subtest: the catalogue keeps the contract order, units and from-prices
+ok 72 - the catalogue keeps the contract order, units and from-prices
+  ---
+  duration_ms: 5.411
+  type: 'test'
+  ...
+# Subtest: fromPrice is the lowest price of the service
+ok 73 - fromPrice is the lowest price of the service
+  ---
+  duration_ms: 1.1676
+  type: 'test'
+  ...
+# Subtest: a package answer adds the service name, its extras in catalogue order and its reviews
+ok 74 - a package answer adds the service name, its extras in catalogue order and its reviews
+  ---
+  duration_ms: 4.0177
+  type: 'test'
+  ...
+# Subtest: an unknown package ID answers the catalogue 404
+ok 75 - an unknown package ID answers the catalogue 404
+  ---
+  duration_ms: 0.4061
+  type: 'test'
+  ...
+# Subtest: a seed without a contract field throws instead of guessing
+ok 76 - a seed without a contract field throws instead of guessing
+  ---
+  duration_ms: 3.808
+  type: 'test'
+  ...
+# Subtest: the mock answers an unknown package with the catalogue 404, with or without a token
+ok 77 - the mock answers an unknown package with the catalogue 404, with or without a token
+  ---
+  duration_ms: 2255.8361
+  type: 'test'
+  ...
+# Subtest: the mock serves catalogue photos as JPEG and nothing outside their folder
+ok 78 - the mock serves catalogue photos as JPEG and nothing outside their folder
+  ---
+  duration_ms: 907.8104
+  type: 'test'
+  ...
+# Subtest: error mode answers 500 on both catalogue endpoints
+ok 79 - error mode answers 500 on both catalogue endpoints
+  ---
+  duration_ms: 687.6852
+  type: 'test'
+  ...
+# Subtest: the mock answers the catalogue publicly, with the agreed prices
+ok 80 - the mock answers the catalogue publicly, with the agreed prices
+  ---
+  duration_ms: 778.3547
+  type: 'test'
+  ...
+# Subtest: empty mode empties the four lists and the lists inside a package
+ok 81 - empty mode empties the four lists and the lists inside a package
+  ---
+  duration_ms: 579.8888
+  type: 'test'
+  ...
+# Subtest: customer conversations
+    # Subtest: a customer message reaches Admin and an Admin reply reaches the customer
+    ok 1 - a customer message reaches Admin and an Admin reply reaches the customer
+      ---
+      duration_ms: 1727.1857
+      type: 'test'
+      ...
+    # Subtest: the list holds only her threads, latest message first, as the Admin summaries
+    ok 2 - the list holds only her threads, latest message first, as the Admin summaries
+      ---
+      duration_ms: 2173.1406
+      type: 'test'
+      ...
+    # Subtest: auth, role, owner, IDs and query parameters are checked and refusals write nothing
+    ok 3 - auth, role, owner, IDs and query parameters are checked and refusals write nothing
+      ---
+      duration_ms: 7609.9854
+      type: 'test'
+      ...
+    # Subtest: message validation refuses field by field, nested fields too, and adds nothing
+    ok 4 - message validation refuses field by field, nested fields too, and adds nothing
+      ---
+      duration_ms: 9661.7818
+      type: 'test'
+      ...
+    # Subtest: booking requests store catalogue names, keep past times and add no price
+    ok 5 - booking requests store catalogue names, keep past times and add no price
+      ---
+      duration_ms: 2262.0904
+      type: 'test'
+      ...
+    # Subtest: routing on the fresh seed: two unbooked threads, the latest is chosen
+    ok 6 - routing on the fresh seed: two unbooked threads, the latest is chosen
+      ---
+      duration_ms: 2371.2844
+      type: 'test'
+      ...
+    # Subtest: routing with an open thread A and a booked thread B
+    ok 7 - routing with an open thread A and a booked thread B
+      ---
+      duration_ms: 2664.2061
+      type: 'test'
+      ...
+    # Subtest: routing without an open thread opens one new thread for booking requests
+    ok 8 - routing without an open thread opens one new thread for booking requests
+      ---
+      duration_ms: 4216.9735
+      type: 'test'
+      ...
+    # Subtest: a customer with no thread at all gets one new thread for any first message
+    ok 9 - a customer with no thread at all gets one new thread for any first message
+      ---
+      duration_ms: 2633.4383
+      type: 'test'
+      ...
+    # Subtest: a text from a Ho├án th├ánh thread goes to the open thread (harness status)
+    ok 10 - a text from a Ho├án th├ánh thread goes to the open thread (harness status)
+      ---
+      duration_ms: 2505.6588
+      type: 'test'
+      ...
+    # Subtest: a text from a Ho├án th├ánh thread with no open thread opens a new one, never B
+    ok 11 - a text from a Ho├án th├ánh thread with no open thread opens a new one, never B
+      ---
+      duration_ms: 3906.3441
+      type: 'test'
+      ...
+    # Subtest: a bookingRequest from a Ho├án th├ánh thread goes to the open thread (harness status)
+    ok 12 - a bookingRequest from a Ho├án th├ánh thread goes to the open thread (harness status)
+      ---
+      duration_ms: 2789.8653
+      type: 'test'
+      ...
+    # Subtest: a bookingRequest from a Ho├án th├ánh thread with no open thread opens a new one, never B
+    ok 13 - a bookingRequest from a Ho├án th├ánh thread with no open thread opens a new one, never B
+      ---
+      duration_ms: 3946.5362
+      type: 'test'
+      ...
+    # Subtest: accepting a proposal sent by Admin lets Admin create the booking, once
+    ok 14 - accepting a proposal sent by Admin lets Admin create the booking, once
+      ---
+      duration_ms: 4093.5433
+      type: 'test'
+      ...
+    # Subtest: declining keeps ─Éang t╞░ vß║Ñn; a replaced proposal cannot be answered
+    ok 15 - declining keeps ─Éang t╞░ vß║Ñn; a replaced proposal cannot be answered
+      ---
+      duration_ms: 4160.9125
+      type: 'test'
+      ...
+    # Subtest: proposal answers check the body, then the thread, then the proposal
+    ok 16 - proposal answers check the body, then the thread, then the proposal
+      ---
+      duration_ms: 5740.7911
+      type: 'test'
+      ...
+    # Subtest: mock modes: slow, error with Retry, empty without emptying the data
+    ok 17 - mock modes: slow, error with Retry, empty without emptying the data
+      ---
+      duration_ms: 5746.5273
+      type: 'test'
+      ...
+    # Subtest: a restart resets the seed and the old token still works
+    ok 18 - a restart resets the seed and the old token still works
+      ---
+      duration_ms: 3090.8249
+      type: 'test'
+      ...
+    1..18
+ok 82 - customer conversations
+  ---
+  duration_ms: 9706.2903
+  type: 'suite'
+  ...
+# Subtest: only customer-saved notes appear on the assigned editing photos
+ok 83 - only customer-saved notes appear on the assigned editing photos
+  ---
+  duration_ms: 1895.8598
+  type: 'test'
+  ...
+# Subtest: invalid notes reject the entire selection and the exact 500-character limit is allowed
+ok 84 - invalid notes reject the entire selection and the exact 500-character limit is allowed
+  ---
+  duration_ms: 2942.7526
+  type: 'test'
+  ...
+# Subtest: legacy saves retain kept notes, removed photos lose notes, and explicit empty notes clear them
+ok 85 - legacy saves retain kept notes, removed photos lose notes, and explicit empty notes clear them
+  ---
+  duration_ms: 1673.8765
+  type: 'test'
+  ...
+# Subtest: the latest customer notes lock with the paid selection and obey authentication and ownership
+ok 86 - the latest customer notes lock with the paid selection and obey authentication and ownership
+  ---
+  duration_ms: 2251.1633
+  type: 'test'
+  ...
+# Subtest: handoff stays internal until Admin explicitly publishes the final link
+ok 87 - handoff stays internal until Admin explicitly publishes the final link
+  ---
+  duration_ms: 4924.8752
+  type: 'test'
+  ...
+# Subtest: a legacy completed job can add and replace a candidate with versioned retry safety
+ok 88 - a legacy completed job can add and replace a candidate with versioned retry safety
+  ---
+  duration_ms: 2019.8051
+  type: 'test'
+  ...
+# Subtest: invalid links and forbidden callers cannot write a handoff
+ok 89 - invalid links and forbidden callers cannot write a handoff
+  ---
+  duration_ms: 3555.5819
+  type: 'test'
+  ...
+# Subtest: payment and unfinished-photo rules still gate reporting
+ok 90 - payment and unfinished-photo rules still gate reporting
+  ---
+  duration_ms: 1481.0662
+  type: 'test'
+  ...
+# Subtest: due-date changes retain the candidate; reopening removes it and the completion notification
+ok 91 - due-date changes retain the candidate; reopening removes it and the completion notification
+  ---
+  duration_ms: 2429.6248
+  type: 'test'
+  ...
+# Subtest: cancelled jobs reject later handoffs without changing the saved candidate
+ok 92 - cancelled jobs reject later handoffs without changing the saved candidate
+  ---
+  duration_ms: 1637.2227
+  type: 'test'
+  ...
+# Subtest: simultaneous different candidates commit only one version
+ok 93 - simultaneous different candidates commit only one version
+  ---
+  duration_ms: 1324.6798
+  type: 'test'
+  ...
+# Subtest: gallery: reading and access
+    # Subtest: GS-1020: every field, the 12 seeded previews and their real bytes
+    ok 1 - GS-1020: every field, the 12 seeded previews and their real bytes
+      ---
+      duration_ms: 3675.5527
+      type: 'test'
+      ...
+    # Subtest: token, role, code, query, owner and existence, on all three endpoints
+    ok 2 - token, role, code, query, owner and existence, on all three endpoints
+      ---
+      duration_ms: 4576.4303
+      type: 'test'
+      ...
+    # Subtest: GS-1024 waiting for its deposit: empty, no jobs, nothing possible
+    ok 3 - GS-1024 waiting for its deposit: empty, no jobs, nothing possible
+      ---
+      duration_ms: 890.0089
+      type: 'test'
+      ...
+    1..3
+ok 94 - gallery: reading and access
+  ---
+  duration_ms: 9144.2729
+  type: 'suite'
+  ...
+# Subtest: gallery: saving the choice
+    # Subtest: wrong bodies are refused field by field and leave the choice as it was
+    ok 1 - wrong bodies are refused field by field and leave the choice as it was
+      ---
+      duration_ms: 1826.4887
+      type: 'test'
+      ...
+    # Subtest: 1, then exactly 10, then 11 for a limit of 10: the 422 keeps the 10
+    ok 2 - 1, then exactly 10, then 11 for a limit of 10: the 422 keeps the 10
+      ---
+      duration_ms: 1458.4853
+      type: 'test'
+      ...
+    # Subtest: a later save replaces the choice as a whole, in its order
+    ok 3 - a later save replaces the choice as a whole, in its order
+      ---
+      duration_ms: 692.5151
+      type: 'test'
+      ...
+    # Subtest: a booking whose remaining is paid keeps its seeded choice locked
+    ok 4 - a booking whose remaining is paid keeps its seeded choice locked
+      ---
+      duration_ms: 846.6185
+      type: 'test'
+      ...
+    1..4
+ok 95 - gallery: saving the choice
+  ---
+  duration_ms: 4825.1376
+  type: 'suite'
+  ...
+# Subtest: gallery: photo limits come from the booking snapshot
+    # Subtest: Premium GS-1024: 31 refused, 30 saved; a catalogue change does not move the limit
+    ok 1 - Premium GS-1024: 31 refused, 30 saved; a catalogue change does not move the limit
+      ---
+      duration_ms: 6573.4648
+      type: 'test'
+      ...
+    # Subtest: a class booking of 60: 61 refused, 60 saved (fixture in this mock only)
+    ok 2 - a class booking of 60: 61 refused, 60 saved (fixture in this mock only)
+      ---
+      duration_ms: 832.0998
+      type: 'test'
+      ...
+    1..2
+ok 96 - gallery: photo limits come from the booking snapshot
+  ---
+  duration_ms: 7406.2816
+  type: 'suite'
+  ...
+# Subtest: gallery: a booking without a snapshot
+    # Subtest: Nhß║¡n ß║únh with a wrong body: the snapshot answers 500 before the body
+    ok 1 - Nhß║¡n ß║únh with a wrong body: the snapshot answers 500 before the body
+      ---
+      duration_ms: 3459.4193
+      type: 'test'
+      ...
+    # Subtest: missing editedPhotos: 500 on all three, nothing written, previews still readable
+    ok 2 - missing editedPhotos: 500 on all three, nothing written, previews still readable
+      ---
+      duration_ms: 2734.1478
+      type: 'test'
+      ...
+    # Subtest: a snapshot of 0, or missing in the seed, answers 500; another owner still gets 403
+    ok 3 - a snapshot of 0, or missing in the seed, answers 500; another owner still gets 403
+      ---
+      duration_ms: 694.2799
+      type: 'test'
+      ...
+    # Subtest: GS-1022 without its seed snapshot keeps its locked choice and booking (owner Linh)
+    ok 4 - GS-1022 without its seed snapshot keeps its locked choice and booking (owner Linh)
+      ---
+      duration_ms: 875.831
+      type: 'test'
+      ...
+    1..4
+ok 97 - gallery: a booking without a snapshot
+  ---
+  duration_ms: 7764.7947
+  type: 'suite'
+  ...
+# Subtest: gallery: the remaining 70%
+    # Subtest: without a saved choice the 70% is refused
+    ok 1 - without a saved choice the 70% is refused
+      ---
+      duration_ms: 502.4438
+      type: 'test'
+      ...
+    # Subtest: a choice saved over HTTP opens the 70%
+    ok 2 - a choice saved over HTTP opens the 70%
+      ---
+      duration_ms: 527.6386
+      type: 'test'
+      ...
+    # Subtest: saves go on while pending or failed; the success locks the last one
+    ok 3 - saves go on while pending or failed; the success locks the last one
+      ---
+      duration_ms: 1801.1283
+      type: 'test'
+      ...
+    # Subtest: a save and the payment success sent together never write after the lock
+    ok 4 - a save and the payment success sent together never write after the lock
+      ---
+      duration_ms: 3731.7517
+      type: 'test'
+      ...
+    1..4
+ok 98 - gallery: the remaining 70%
+  ---
+  duration_ms: 6563.7352
+  type: 'suite'
+  ...
+# Subtest: gallery: Nhß║¡n ß║únh
+    # Subtest: refused before the 70% is paid
+    ok 1 - refused before the 70% is paid
+      ---
+      duration_ms: 679.4998
+      type: 'test'
+      ...
+    # Subtest: paid but no final link, then the link, Nhß║¡n ß║únh, and a second press (GS-1022 owned by Linh)
+    ok 2 - paid but no final link, then the link, Nhß║¡n ß║únh, and a second press (GS-1022 owned by Linh)
+      ---
+      duration_ms: 1846.6083
+      type: 'test'
+      ...
+    # Subtest: GS-1020 from the choice saved over HTTP to Nhß║¡n ß║únh
+    ok 3 - GS-1020 from the choice saved over HTTP to Nhß║¡n ß║únh
+      ---
+      duration_ms: 1993.8802
+      type: 'test'
+      ...
+    # Subtest: a cancelled booking cannot be received
+    ok 4 - a cancelled booking cannot be received
+      ---
+      duration_ms: 1014.7359
+      type: 'test'
+      ...
+    1..4
+ok 99 - gallery: Nhß║¡n ß║únh
+  ---
+  duration_ms: 5535.7385
+  type: 'suite'
+  ...
+# Subtest: gallery: modes and restart
+    # Subtest: error answers 500 on the four endpoints and saves nothing
+    ok 1 - error answers 500 on the four endpoints and saves nothing
+      ---
+      duration_ms: 1115.9778
+      type: 'test'
+      ...
+    # Subtest: empty only empties the lists of the answer; a save keeps the real list
+    ok 2 - empty only empties the lists of the answer; a save keeps the real list
+      ---
+      duration_ms: 1018.5737
+      type: 'test'
+      ...
+    # Subtest: slow answers after about 2 s
+    ok 3 - slow answers after about 2 s
+      ---
+      duration_ms: 2218.8456
+      type: 'test'
+      ...
+    # Subtest: a restart goes back to the seed
+    ok 4 - a restart goes back to the seed
+      ---
+      duration_ms: 1275.2376
+      type: 'test'
+      ...
+    1..4
+ok 100 - gallery: modes and restart
+  ---
+  duration_ms: 5629.5028
+  type: 'suite'
+  ...
+# Subtest: a fresh mock: seeded conversations, payments and previews, newest first
+ok 101 - a fresh mock: seeded conversations, payments and previews, newest first
+  ---
+  duration_ms: 1788.462
+  type: 'test'
+  ...
+# Subtest: the 200 example of the contract, after the steps the files before it take
+ok 102 - the 200 example of the contract, after the steps the files before it take
+  ---
+  duration_ms: 1155.8338
+  type: 'test'
+  ...
+# Subtest: a failed deposit, then a paid one, change the list on the next request
+ok 103 - a failed deposit, then a paid one, change the list on the next request
+  ---
+  duration_ms: 1570.8834
+  type: 'test'
+  ...
+# Subtest: 403 for the other roles, 401 without a valid token
+ok 104 - 403 for the other roles, 401 without a valid token
+  ---
+  duration_ms: 1044.7705
+  type: 'test'
+  ...
+# Subtest: mode empty answers an empty list, mode error answers 500
+ok 105 - mode empty answers an empty list, mode error answers 500
+  ---
+  duration_ms: 563.5553
+  type: 'test'
+  ...
+# Subtest: a deposit paid by another attempt is not paid again after the booking is cancelled
+ok 106 - a deposit paid by another attempt is not paid again after the booking is cancelled
+  ---
+  duration_ms: 3556.6523
+  type: 'test'
+  ...
+# Subtest: a deposit kept after SLOT_CLASH is not paid again after the booking is cancelled
+ok 107 - a deposit kept after SLOT_CLASH is not paid again after the booking is cancelled
+  ---
+  duration_ms: 2734.1981
+  type: 'test'
+  ...
+# Subtest: selection reconciliation and payment locks use shared customer records
+ok 108 - selection reconciliation and payment locks use shared customer records
+  ---
+  duration_ms: 3335.0704
+  type: 'test'
+  ...
+# Subtest: batches validate all fields and IDs before writing; deadlines are optional and historical
+ok 109 - batches validate all fields and IDs before writing; deadlines are optional and historical
+  ---
+  duration_ms: 4527.1439
+  type: 'test'
+  ...
+# Subtest: same-version concurrent changes admit one atomic writer and no lost update
+ok 110 - same-version concurrent changes admit one atomic writer and no lost update
+  ---
+  duration_ms: 1358.5914
+  type: 'test'
+  ...
+# Subtest: report is explicit, versioned, idempotent and visible once in the Admin bell
+ok 111 - report is explicit, versioned, idempotent and visible once in the Admin bell
+  ---
+  duration_ms: 2784.9527
+  type: 'test'
+  ...
+# Subtest: PO26 whole-job jumps synchronize photos, reopen reports, and final links lock every mutation
+ok 112 - PO26 whole-job jumps synchronize photos, reopen reports, and final links lock every mutation
+  ---
+  duration_ms: 2572.6222
+  type: 'test'
+  ...
+# Subtest: cancellation preserves saved photos and blocks every editing mutation
+ok 113 - cancellation preserves saved photos and blocks every editing mutation
+  ---
+  duration_ms: 2095.1377
+  type: 'test'
+  ...
+# Subtest: authentication, ownership, job types, error/empty modes and legacy seed timestamps
+ok 114 - authentication, ownership, job types, error/empty modes and legacy seed timestamps
+  ---
+  duration_ms: 2151.4611
+  type: 'test'
+  ...
+# Subtest: the store exports what the staff and gallery handlers of the source branch import
+ok 115 - the store exports what the staff and gallery handlers of the source branch import
+  ---
+  duration_ms: 2.4101
+  type: 'test'
+  ...
+# Subtest: GS-1022 has its seeded choice, locked by its paid remaining payment
+ok 116 - GS-1022 has its seeded choice, locked by its paid remaining payment
+  ---
+  duration_ms: 51.9242
+  type: 'test'
+  ...
+# Subtest: the seed holds the 12 GS-1020 previews without a choice and the 3 GS-1022 previews
+ok 117 - the seed holds the 12 GS-1020 previews without a choice and the 3 GS-1022 previews
+  ---
+  duration_ms: 30.9537
+  type: 'test'
+  ...
+# Subtest: a booking without a saved choice is not chosen, even when photosChosen is true
+ok 118 - a booking without a saved choice is not chosen, even when photosChosen is true
+  ---
+  duration_ms: 0.551
+  type: 'test'
+  ...
+# Subtest: a caller changing the list it read does not change the store
+ok 119 - a caller changing the list it read does not change the store
+  ---
+  duration_ms: 0.5094
+  type: 'test'
+  ...
+# Subtest: saveSelection replaces the record, keeps the order and copies the list
+ok 120 - saveSelection replaces the record, keeps the order and copies the list
+  ---
+  duration_ms: 590.8618
+  type: 'test'
+  ...
+# Subtest: a new process starts from the seed and forgets changes made in memory
+ok 121 - a new process starts from the seed and forgets changes made in memory
+  ---
+  duration_ms: 601.7475
+  type: 'test'
+  ...
+# Subtest: payment-rules.mjs can import the store in either order without a cycle
+ok 122 - payment-rules.mjs can import the store in either order without a cycle
+  ---
+  duration_ms: 499.415
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with the file is missing
+ok 123 - the store refuses a seed with the file is missing
+  ---
+  duration_ms: 162.537
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with an unknown field
+ok 124 - the store refuses a seed with an unknown field
+  ---
+  duration_ms: 186.0599
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a list that is not a list
+ok 125 - the store refuses a seed with a list that is not a list
+  ---
+  duration_ms: 231.3224
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a photo listed twice
+ok 126 - the store refuses a seed with a photo listed twice
+  ---
+  duration_ms: 252.887
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a photo ID of another booking
+ok 127 - the store refuses a seed with a photo ID of another booking
+  ---
+  duration_ms: 280.3431
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a booking that does not exist
+ok 128 - the store refuses a seed with a booking that does not exist
+  ---
+  duration_ms: 329.995
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a malformed photo ID
+ok 129 - the store refuses a seed with a malformed photo ID
+  ---
+  duration_ms: 173.3732
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a malformed uploadedAt
+ok 130 - the store refuses a seed with a malformed uploadedAt
+  ---
+  duration_ms: 175.5372
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a photo without bytes
+ok 131 - the store refuses a seed with a photo without bytes
+  ---
+  duration_ms: 179.9033
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with bytes that are not an image
+ok 132 - the store refuses a seed with bytes that are not an image
+  ---
+  duration_ms: 148.2563
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with an empty choice
+ok 133 - the store refuses a seed with an empty choice
+  ---
+  duration_ms: 173.7477
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a choice that lists a photo twice
+ok 134 - the store refuses a seed with a choice that lists a photo twice
+  ---
+  duration_ms: 165.692
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a choice of an ID without a preview
+ok 135 - the store refuses a seed with a choice of an ID without a preview
+  ---
+  duration_ms: 198.6835
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a choice of another booking's photo
+ok 136 - the store refuses a seed with a choice of another booking's photo
+  ---
+  duration_ms: 167.2078
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a booking with two choices
+ok 137 - the store refuses a seed with a booking with two choices
+  ---
+  duration_ms: 170.8257
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a malformed savedAt
+ok 138 - the store refuses a seed with a malformed savedAt
+  ---
+  duration_ms: 133.8381
+  type: 'test'
+  ...
+# Subtest: the store refuses a seed with a choice saved before its photo was uploaded
+ok 139 - the store refuses a seed with a choice saved before its photo was uploaded
+  ---
+  duration_ms: 147.4619
+  type: 'test'
+  ...
+# Subtest: a choice saved again after a failed remaining payment still loads
+ok 140 - a choice saved again after a failed remaining payment still loads
+  ---
+  duration_ms: 161.8372
+  type: 'test'
+  ...
+# Subtest: a cancelled booking still loads its saved choice
+ok 141 - a cancelled booking still loads its saved choice
+  ---
+  duration_ms: 144.7365
+  type: 'test'
+  ...
+# Subtest: the rule reads the saved choice, not the photosChosen flag
+ok 142 - the rule reads the saved choice, not the photosChosen flag
+  ---
+  duration_ms: 6.1417
+  type: 'test'
+  ...
+# Subtest: a saved choice does not replace the other conditions
+ok 143 - a saved choice does not replace the other conditions
+  ---
+  duration_ms: 0.5862
+  type: 'test'
+  ...
+# Subtest: POST /api/payments refuses the remaining without a saved choice, even with the flag true
+ok 144 - POST /api/payments refuses the remaining without a saved choice, even with the flag true
+  ---
+  duration_ms: 1242.1043
+  type: 'test'
+  ...
+# Subtest: POST /api/payments takes the remaining after a saved choice, even with the flag false
+ok 145 - POST /api/payments takes the remaining after a saved choice, even with the flag false
+  ---
+  duration_ms: 1460.9368
+  type: 'test'
+  ...
+# Subtest: Reminder sending window: GS-1024 unchanged inside the window
+ok 146 - Reminder sending window: GS-1024 unchanged inside the window
+  ---
+  duration_ms: 2341.4047
+  type: 'test'
+  ...
+# Subtest: Reminder sending window: before start uses preceding day end
+ok 147 - Reminder sending window: before start uses preceding day end
+  ---
+  duration_ms: 1159.9873
+  type: 'test'
+  ...
+# Subtest: Reminder sending window: after end uses same day end
+ok 148 - Reminder sending window: after end uses same day end
+  ---
+  duration_ms: 1170.8018
+  type: 'test'
+  ...
+# Subtest: Reminder sending window: start boundary stays valid
+ok 149 - Reminder sending window: start boundary stays valid
+  ---
+  duration_ms: 1072.5109
+  type: 'test'
+  ...
+# Subtest: Reminder sending window: end boundary stays valid
+ok 150 - Reminder sending window: end boundary stays valid
+  ---
+  duration_ms: 998.5112
+  type: 'test'
+  ...
+# Subtest: Sending window validation is field-specific and atomic
+ok 151 - Sending window validation is field-specific and atomic
+  ---
+  duration_ms: 2288.0707
+  type: 'test'
+  ...
+# Subtest: Legacy settings preserve a saved window and only Superadmin can change it
+ok 152 - Legacy settings preserve a saved window and only Superadmin can change it
+  ---
+  duration_ms: 1029.3337
+  type: 'test'
+  ...
+# Subtest: Saving a new window does not rewrite existing reminders; rescheduling applies it
+ok 153 - Saving a new window does not rewrite existing reminders; rescheduling applies it
+  ---
+  duration_ms: 1708.181
+  type: 'test'
+  ...
+# Subtest: jobs: list and detail
+    # Subtest: each staff member sees only their jobs, in the contract order, without contact or payment data
+    ok 1 - each staff member sees only their jobs, in the contract order, without contact or payment data
+      ---
+      duration_ms: 1969.1443
+      type: 'test'
+      ...
+    # Subtest: token, role, unknown and foreign jobs, query and body are refused in the contract order
+    ok 2 - token, role, unknown and foreign jobs, query and body are refused in the contract order
+      ---
+      duration_ms: 5881.7599
+      type: 'test'
+      ...
+    1..2
+ok 154 - jobs: list and detail
+  ---
+  duration_ms: 7853.4517
+  type: 'suite'
+  ...
+# Subtest: jobs: the same records as Admin and payments
+    # Subtest: confirmed GS-1024 gets its jobs; the IDs stay after a schedule change and a cancellation
+    ok 1 - confirmed GS-1024 gets its jobs; the IDs stay after a schedule change and a cancellation
+      ---
+      duration_ms: 2806.6948
+      type: 'test'
+      ...
+    # Subtest: seed locks: GS-1022 paid remaining locks make-up and shoot; GS-1020 shoot moves freely
+    ok 2 - seed locks: GS-1022 paid remaining locks make-up and shoot; GS-1020 shoot moves freely
+      ---
+      duration_ms: 2437.8409
+      type: 'test'
+      ...
+    1..2
+ok 155 - jobs: the same records as Admin and payments
+  ---
+  duration_ms: 5245.241
+  type: 'suite'
+  ...
+# Subtest: jobs: remaining payments, the shoot lock and the edit start
+    # Subtest: pending payments lock the shoot until they fail or expire; a paid one locks every job but edit
+    ok 1 - pending payments lock the shoot until they fail or expire; a paid one locks every job but edit
+      ---
+      duration_ms: 5529.2906
+      type: 'test'
+      ...
+    # Subtest: failing every pending payment lifts the shoot lock
+    ok 2 - failing every pending payment lifts the shoot lock
+      ---
+      duration_ms: 1149.208
+      type: 'test'
+      ...
+    # Subtest: a paid remaining without a saved choice does not start the edit
+    ok 3 - a paid remaining without a saved choice does not start the edit
+      ---
+      duration_ms: 512.0309
+      type: 'test'
+      ...
+    # Subtest: the edit detail follows the one saved choice record until it is locked
+    ok 4 - the edit detail follows the one saved choice record until it is locked
+      ---
+      duration_ms: 1224.768
+      type: 'test'
+      ...
+    1..4
+ok 156 - jobs: remaining payments, the shoot lock and the edit start
+  ---
+  duration_ms: 8416.5126
+  type: 'suite'
+  ...
+# Subtest: upload
+    # Subtest: real JPEG and PNG are typed by their bytes, read back byte for byte with the private headers
+    ok 1 - real JPEG and PNG are typed by their bytes, read back byte for byte with the private headers
+      ---
+      duration_ms: 1783.4815
+      type: 'test'
+      ...
+    # Subtest: the 2 MiB limit, the signature and every malformed request; nothing is kept
+    ok 2 - the 2 MiB limit, the signature and every malformed request; nothing is kept
+      ---
+      duration_ms: 3845.1997
+      type: 'test'
+      ...
+    # Subtest: job, owner, job type and booking checks come before any file error
+    ok 3 - job, owner, job type and booking checks come before any file error
+      ---
+      duration_ms: 3171.6882
+      type: 'test'
+      ...
+    # Subtest: uploads sent at the same time get distinct consecutive IDs
+    ok 4 - uploads sent at the same time get distinct consecutive IDs
+      ---
+      duration_ms: 413.9747
+      type: 'test'
+      ...
+    # Subtest: a photo part must be a file, and only a real delimiter ends it
+    ok 5 - a photo part must be a file, and only a real delimiter ends it
+      ---
+      duration_ms: 3435.9111
+      type: 'test'
+      ...
+    1..5
+ok 157 - upload
+  ---
+  duration_ms: 12651.8812
+  type: 'suite'
+  ...
+# Subtest: preview bytes: who may read
+    # Subtest: owner, shoot and edit assignees read; make-up only and others 404; Admin 403; no token 401
+    ok 1 - owner, shoot and edit assignees read; make-up only and others 404; Admin 403; no token 401
+      ---
+      duration_ms: 5559.8159
+      type: 'test'
+      ...
+    1..1
+ok 158 - preview bytes: who may read
+  ---
+  duration_ms: 5561.4125
+  type: 'suite'
+  ...
+# Subtest: modes and restart
+    # Subtest: empty empties every JSON list without changing data; error answers JSON 500 and Retry works
+    ok 1 - empty empties every JSON list without changing data; error answers JSON 500 and Retry works
+      ---
+      duration_ms: 2725.9229
+      type: 'test'
+      ...
+    # Subtest: slow delays the bytes and keeps them
+    ok 2 - slow delays the bytes and keeps them
+      ---
+      duration_ms: 2331.8902
+      type: 'test'
+      ...
+    # Subtest: a restart drops uploads and brings back the 12 seeded previews; the old token still works
+    ok 3 - a restart drops uploads and brings back the 12 seeded previews; the old token still works
+      ---
+      duration_ms: 1280.519
+      type: 'test'
+      ...
+    1..3
+ok 159 - modes and restart
+  ---
+  duration_ms: 6339.0053
+  type: 'suite'
+  ...
+# Subtest: Admin status and last login are real, locked credentials and tokens are refused
+ok 160 - Admin status and last login are real, locked credentials and tokens are refused
+  ---
+  duration_ms: 2176.3758
+  type: 'test'
+  ...
+# Subtest: only Superadmin reads account metadata and changes weekly settings
+ok 161 - only Superadmin reads account metadata and changes weekly settings
+  ---
+  duration_ms: 1681.4356
+  type: 'test'
+  ...
+# Subtest: daily settings persist independently, past dates work and closing is half-open
+ok 162 - daily settings persist independently, past dates work and closing is half-open
+  ---
+  duration_ms: 1354.406
+  type: 'test'
+  ...
+# Subtest: suggestions, proposals and booking creation all honor the saved Saturday rule
+ok 163 - suggestions, proposals and booking creation all honor the saved Saturday rule
+  ---
+  duration_ms: 1014.4711
+  type: 'test'
+  ...
+# Subtest: closing a day keeps booked data but refuses rescheduling into that closed day
+ok 164 - closing a day keeps booked data but refuses rescheduling into that closed day
+  ---
+  duration_ms: 1315.3025
+  type: 'test'
+  ...
+# Subtest: weekly validation rejects partial, mixed and malformed data atomically
+ok 165 - weekly validation rejects partial, mixed and malformed data atomically
+  ---
+  duration_ms: 1952.6394
+  type: 'test'
+  ...
+# Subtest: legacy settings still roundtrip and replace the weekly configuration deliberately
+ok 166 - legacy settings still roundtrip and replace the weekly configuration deliberately
+  ---
+  duration_ms: 1332.5824
+  type: 'test'
+  ...
+1..166
+# tests 224
+# suites 17
+# pass 224
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47320.1273

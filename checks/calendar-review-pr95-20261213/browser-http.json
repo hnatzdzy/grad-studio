@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "width": 360,
+      "labelsAndTimes": true,
+      "accessibleLinkName": true,
+      "download": "GS-1020.ics",
+      "bytes": 716,
+      "events": 2,
+      "overflow": false,
+      "vietnameseNewTabNotice": true
+    },
+    {
+      "width": 768,
+      "labelsAndTimes": true,
+      "accessibleLinkName": true,
+      "download": "GS-1020.ics",
+      "bytes": 716,
+      "events": 2,
+      "overflow": false,
+      "vietnameseNewTabNotice": true
+    },
+    {
+      "width": 1280,
+      "labelsAndTimes": true,
+      "accessibleLinkName": true,
+      "download": "GS-1020.ics",
+      "bytes": 716,
+      "events": 2,
+      "overflow": false,
+      "vietnameseNewTabNotice": true
+    }
+  ],
+  "headers": {
+    "status": 200,
+    "type": "text/calendar; charset=utf-8",
+    "cache": "private, no-store",
+    "disposition": "attachment; filename=\"GS-1020.ics\"",
+    "nosniff": "nosniff"
+  },
+  "jpeg": {
+    "status": 200,
+    "type": "image/jpeg",
+    "bytes": 51139,
+    "sha256": "f4cace546d54a53eb701d1b3829ea231ef1becb3215090d2906453c70d4c821f"
+  },
+  "scope": {
+    "calendar": [401, 403, 403, 409],
+    "jpeg": [401, 404, 403]
+  },
+  "depositPendingControlHidden": true,
+  "keyboardPendingErrorRetry": true
+}
