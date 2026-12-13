@@ -78,6 +78,8 @@ function open(c, value) {
 }
 
 export class RevokedGrant extends Error {}
+const rateLimits = new Set(['rateLimitExceeded', 'userRateLimitExceeded']);
+
 export async function google(c, url, options) {
   const response = await (c.fetch ?? fetch)(url, {
     ...options,
@@ -92,7 +94,19 @@ export async function google(c, url, options) {
       const data = await response.json().catch(() => null);
       if (data?.error === 'invalid_grant') throw new RevokedGrant();
     }
-    throw Object.assign(new Error('Calendar request failed'), { status: response.status });
+    const failure = Object.assign(new Error('Calendar request failed'), {
+      status: response.status,
+    });
+    if (response.status === 403 && url.startsWith('https://www.googleapis.com/calendar/')) {
+      // Retain only the retry decision. A mixed or unknown reason needs studio review.
+      const data = await response.json().catch(() => null);
+      const reasons = data?.error?.errors;
+      failure.rateLimited =
+        Array.isArray(reasons) &&
+        reasons.length > 0 &&
+        reasons.every((entry) => rateLimits.has(entry?.reason));
+    }
+    throw failure;
   }
   return response.status === 204 ? null : response.json();
 }

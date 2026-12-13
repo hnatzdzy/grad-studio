@@ -64,8 +64,7 @@ async function reconcile(db, c, job) {
     existing = await google(c, base + '/' + id, { headers });
   } catch (error) {
     if (![404, 410].includes(error.status)) throw error;
-    if ((job.remote_seen || error.status === 410) && job.booking_status !== 'Đã hủy')
-      return 'attention';
+    if (error.status === 410 && job.booking_status !== 'Đã hủy') return 'attention';
   }
   const cancel = job.booking_status === 'Đã hủy';
   if (existing?.status === 'cancelled') {
@@ -82,6 +81,8 @@ async function reconcile(db, c, job) {
     headers['If-Match'] = existing.etag;
   }
   if (!existing && cancel) return 'cancelled';
+  // Only a known first delivery may create an event after a lookup misses.
+  if (!existing && (job.remote_seen || job.legacy_unverified)) return 'attention';
   if (!cancel && job.booking_status !== 'Đã đặt lịch') throw new Error('Inactive booking');
   const fresh = await db.query(
     `SELECT 1 FROM calendar_outbox j JOIN calendar_connection c ON c.studio=j.studio
@@ -130,7 +131,8 @@ export async function deliverNext(pool, c) {
         );
         return;
       }
-      if ([400, 403].includes(error.status)) outcome = 'attention';
+      if (error.status === 400 || (error.status === 403 && !error.rateLimited))
+        outcome = 'attention';
       else outcome = job.attempts >= 4 ? 'error' : 'pending';
     }
     // A newer schedule needs to know the remote event exists even if the old
@@ -138,6 +140,7 @@ export async function deliverNext(pool, c) {
     await db.query(
       `UPDATE calendar_outbox SET
       remote_seen=remote_seen OR $3='sent',
+      legacy_unverified=legacy_unverified AND $3 NOT IN ('sent','cancelled'),
       needs_attention=$3='attention' AND revision=$2,
       status=CASE WHEN revision<>$2 THEN status WHEN $3='attention' THEN 'error' ELSE $3 END,
       attempts=CASE WHEN revision=$2 THEN attempts+1 ELSE attempts END,
