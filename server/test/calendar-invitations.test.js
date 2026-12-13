@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
+import { migrate } from '../src/db.js';
 import { useF7, signedReturn } from './helpers/f7.js';
 import { tokenFor } from './helpers/index.js';
 
@@ -340,3 +341,156 @@ test('OAuth denial consumes the matching grant and clears its cookie, not the cu
   assert.match(denied.headers.get('set-cookie') ?? '', /studioGrant=;/);
   assert.equal((await send()).status, 400);
 });
+
+// Only the disposable test pool is used here. Restore the historical columns
+// before changing the schedule so the real trigger produces the legacy row.
+async function legacyJob(version) {
+  const env = await confirmed();
+  await env.run();
+  await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+  await env.run();
+  assert.equal(await status(), 'sent');
+  await f.db.query('ALTER TABLE calendar_outbox DROP COLUMN IF EXISTS legacy_unverified');
+  await f.db.query("DELETE FROM schema_migrations WHERE name = '016-calendar-history.sql'");
+  if (version === 14) {
+    await f.db.query('ALTER TABLE calendar_connection DROP COLUMN reconnect_required');
+    await f.db.query(
+      'ALTER TABLE calendar_outbox DROP COLUMN remote_seen, DROP COLUMN needs_attention',
+    );
+    await f.db.query("DELETE FROM schema_migrations WHERE name = '015-calendar-recovery.sql'");
+  }
+  await f.db.query(
+    "UPDATE booking_items SET end_at=end_at+interval '1 minute' WHERE booking_code='GS-1024' AND position=1",
+  );
+  if (version === 15) {
+    // A 014 pending row already upgraded by 015 before this release.
+    await f.db.query('UPDATE calendar_outbox SET remote_seen=false');
+  }
+  const snapshot = async () =>
+    (
+      await f.db.query(
+        'SELECT booking_code,studio,recipient,status,revision,attempts,due_at FROM calendar_outbox',
+      )
+    ).rows;
+  const before = await snapshot();
+  assert.equal(before[0].status, 'pending');
+  assert.equal(Number(before[0].revision), 2);
+  await migrate(f.db);
+  assert.deepEqual(await migrate(f.db), []);
+  assert.deepEqual(await snapshot(), before);
+  assert.equal(
+    (await f.db.query('SELECT remote_seen FROM calendar_outbox')).rows[0].remote_seen,
+    false,
+  );
+  return env;
+}
+
+for (const version of [14, 15]) {
+  test('Upgrade from 0' + version + ' never recreates a missing rescheduled event', async () => {
+    const { cfg, current, run, writes } = await legacyJob(version);
+    const original = cfg.fetch;
+    const reads = [];
+    cfg.fetch = async (url, opts) => {
+      if (url.includes('/events/') && !opts.method) {
+        reads.push(url);
+        return new Response(null, { status: 404 });
+      }
+      return original(url, opts);
+    };
+    await run();
+    await run();
+    assert.deepEqual(
+      reads.map((url) => url.split('/').at(-1)),
+      [current().id],
+    );
+    assert.deepEqual(writes, ['POST']);
+    assert.equal(await status(), 'attention');
+    assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
+  });
+}
+
+test('An existing 014 event is patched in place after upgrade', async () => {
+  const { current, run, writes } = await legacyJob(14);
+  const id = current().id;
+  await run();
+  assert.equal(await status(), 'sent');
+  assert.equal(current().id, id);
+  assert.equal(current().end.dateTime, '2026-10-24T09:01:00.000Z');
+  assert.deepEqual(writes, ['POST', 'PATCH']);
+  assert.equal(
+    (await f.db.query('SELECT remote_seen FROM calendar_outbox')).rows[0].remote_seen,
+    true,
+  );
+});
+
+test('A first delivery after a fresh schedule change still creates one event', async () => {
+  const { run, writes } = await confirmed();
+  await f.db.query(
+    "UPDATE booking_items SET end_at=end_at+interval '1 minute' WHERE booking_code='GS-1024' AND position=1",
+  );
+  await run();
+  await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+  await run();
+  assert.deepEqual(writes, ['POST']);
+  assert.equal(await status(), 'sent');
+});
+
+function forbidCalendar(cfg, reasons) {
+  const original = cfg.fetch;
+  cfg.fetch = (url, opts) => {
+    if (!url.includes('/events')) return original(url, opts);
+    if (!reasons) return new Response('not JSON', { status: 403 });
+    return Response.json(
+      { error: { errors: reasons.map((reason) => ({ reason })) } },
+      { status: 403 },
+    );
+  };
+  return original;
+}
+
+for (const reason of ['rateLimitExceeded', 'userRateLimitExceeded']) {
+  test('Calendar 403 ' + reason + ' backs off, stops and recovers on owner retry', async () => {
+    const { run, cfg, writes } = await confirmed();
+    const original = forbidCalendar(cfg, [reason]);
+    for (let i = 0; i < 5; i++) {
+      await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+      const {
+        rows: [{ start }],
+      } = await f.db.query('SELECT clock_timestamp() AS start');
+      await run();
+      const {
+        rows: [row],
+      } = await f.db.query(
+        'SELECT attempts,due_at,clock_timestamp() AS finish FROM calendar_outbox',
+      );
+      assert.equal(row.attempts, i + 1);
+      assert.equal(await status(), i === 4 ? 'error' : 'pending');
+      if (i < 4) {
+        const delay = 15000 * 2 ** i;
+        assert.ok(row.due_at - start >= delay && row.due_at - row.finish <= delay);
+      }
+    }
+    cfg.fetch = original;
+    await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+    await run();
+    assert.deepEqual(writes, []);
+    assert.equal((await call('POST', path + '/retry', 'linh')).status, 202);
+    await run();
+    await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+    await run();
+    assert.deepEqual(writes, ['POST']);
+    assert.equal(await status(), 'sent');
+  });
+}
+
+for (const reasons of [['forbidden'], ['unknown'], [], null, ['rateLimitExceeded', 'forbidden']]) {
+  test('Non-retryable Calendar 403 requires attention: ' + JSON.stringify(reasons), async () => {
+    const { run, cfg, writes } = await confirmed();
+    forbidCalendar(cfg, reasons);
+    await run();
+    assert.equal(await status(), 'attention');
+    assert.equal((await call('GET')).body.needsAttention, true);
+    assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
+    assert.deepEqual(writes, []);
+  });
+}
