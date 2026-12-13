@@ -168,3 +168,51 @@ test('B5 Google key service outage fails closed', async () => {
     await isolated.close();
   }
 });
+
+test('B5 Google concurrent key outage maps both waiters to 503 and permits recovery', async () => {
+  const isolated = await startTestServer({ db, env: { GOOGLE_LOGIN_CLIENT_ID: clientId } });
+  let requests = 0;
+  isolated.app.locals.config.googleKeysFetch = async () => {
+    requests++;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    throw new TypeError('fetch failed');
+  };
+  try {
+    const attempts = await Promise.all([challenge(), challenge()]);
+    const attempt = ({ headers, nonce }) =>
+      isolated.request('POST', path, {
+        headers,
+        body: {
+          credential: credential(nonce, { sub: 'recovery', email: 'recovery@gradstudio.test' }),
+        },
+      });
+    const replies = await Promise.all(attempts.map(attempt));
+    assert.equal(requests, 1);
+    assert.deepEqual(
+      replies.map((r) => r.status),
+      [503, 503],
+    );
+    assert.deepEqual(
+      replies.map((r) => r.body.error.code),
+      ['INTERNAL', 'INTERNAL'],
+    );
+    assert.equal(isolated.errors.length, 0);
+    isolated.app.locals.config.googleKeysFetch = keys;
+    assert.deepEqual((await attempt(attempts[0])).body, { step: 'profile' });
+  } finally {
+    await isolated.close();
+  }
+});
+test('B5 Google link reports wrong password and reuses the verified challenge for correction', async () => {
+  const { headers, nonce } = await challenge();
+  const token = credential(nonce, { sub: 'an-proof', email: 'an@gradstudio.test' });
+  assert.deepEqual((await send(headers, token)).body, { step: 'link' });
+  const wrong = await send(headers, token, { password: 'wrong' });
+  assert.equal(wrong.status, 401);
+  assert.equal(wrong.body.error.code, 'UNAUTHENTICATED');
+  assert.equal(wrong.body.error.details?.fields?.password, 'Mật khẩu không đúng.');
+  const ok = await send(headers, token, { password: 'demo1234' });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.user.id, 'u-an');
+  assert.equal((await send(headers, token)).status, 401);
+});
