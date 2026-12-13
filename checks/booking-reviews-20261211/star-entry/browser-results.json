@@ -1,0 +1,296 @@
+{
+  "base": "http://127.0.0.1:5187",
+  "results": [
+    {
+      "name": "Sign in as existing An account",
+      "ok": true
+    },
+    {
+      "name": "360: five labelled star buttons are available",
+      "ok": true
+    },
+    {
+      "name": "360: review spacing matches the existing card spacing",
+      "ok": true,
+      "spacing": {
+        "reviewGap": 24,
+        "cardGap": 24
+      }
+    },
+    {
+      "name": "360: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "360: selecting 3 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "360: prefilled modal fits the viewport",
+      "ok": true
+    },
+    {
+      "name": "360: opening with 3 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "360: closing returns focus to the 3-star button",
+      "ok": true
+    },
+    {
+      "name": "360: selecting 1 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "360: opening with 1 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "360: closing returns focus to the 1-star button",
+      "ok": true
+    },
+    {
+      "name": "360: selecting 5 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "360: opening with 5 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "360: closing returns focus to the 5-star button",
+      "ok": true
+    },
+    {
+      "name": "360: selecting 2 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "360: opening with 2 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "360: closing returns focus to the 2-star button",
+      "ok": true
+    },
+    {
+      "name": "360: selecting 4 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "360: opening with 4 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "360: closing returns focus to the 4-star button",
+      "ok": true
+    },
+    {
+      "name": "360: the write-review button keeps its original unselected entry",
+      "ok": true
+    },
+    {
+      "name": "360: closing returns focus to the write-review button",
+      "ok": true
+    },
+    {
+      "name": "360: each star action has a distinct accessible name",
+      "ok": true
+    },
+    {
+      "name": "768: five labelled star buttons are available",
+      "ok": true
+    },
+    {
+      "name": "768: review spacing matches the existing card spacing",
+      "ok": true,
+      "spacing": {
+        "reviewGap": 24,
+        "cardGap": 24
+      }
+    },
+    {
+      "name": "768: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "768: selecting 3 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "768: prefilled modal fits the viewport",
+      "ok": true
+    },
+    {
+      "name": "768: opening with 3 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "768: closing returns focus to the 3-star button",
+      "ok": true
+    },
+    {
+      "name": "768: selecting 1 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "768: opening with 1 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "768: closing returns focus to the 1-star button",
+      "ok": true
+    },
+    {
+      "name": "768: selecting 5 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "768: opening with 5 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "768: closing returns focus to the 5-star button",
+      "ok": true
+    },
+    {
+      "name": "768: selecting 2 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "768: opening with 2 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "768: closing returns focus to the 2-star button",
+      "ok": true
+    },
+    {
+      "name": "768: selecting 4 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "768: opening with 4 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "768: closing returns focus to the 4-star button",
+      "ok": true
+    },
+    {
+      "name": "768: the write-review button keeps its original unselected entry",
+      "ok": true
+    },
+    {
+      "name": "768: closing returns focus to the write-review button",
+      "ok": true
+    },
+    {
+      "name": "768: each star action has a distinct accessible name",
+      "ok": true
+    },
+    {
+      "name": "1280: five labelled star buttons are available",
+      "ok": true
+    },
+    {
+      "name": "1280: review spacing matches the existing card spacing",
+      "ok": true,
+      "spacing": {
+        "reviewGap": 24,
+        "cardGap": 24
+      }
+    },
+    {
+      "name": "1280: no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "1280: selecting 3 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "1280: prefilled modal fits the viewport",
+      "ok": true
+    },
+    {
+      "name": "1280: opening with 3 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "1280: closing returns focus to the 3-star button",
+      "ok": true
+    },
+    {
+      "name": "1280: selecting 1 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "1280: opening with 1 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "1280: closing returns focus to the 1-star button",
+      "ok": true
+    },
+    {
+      "name": "1280: selecting 5 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "1280: opening with 5 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "1280: closing returns focus to the 5-star button",
+      "ok": true
+    },
+    {
+      "name": "1280: selecting 2 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "1280: opening with 2 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "1280: closing returns focus to the 2-star button",
+      "ok": true
+    },
+    {
+      "name": "1280: selecting 4 opens the dialog with the same rating",
+      "ok": true
+    },
+    {
+      "name": "1280: opening with 4 stars does not submit",
+      "ok": true
+    },
+    {
+      "name": "1280: closing returns focus to the 4-star button",
+      "ok": true
+    },
+    {
+      "name": "1280: the write-review button keeps its original unselected entry",
+      "ok": true
+    },
+    {
+      "name": "1280: closing returns focus to the write-review button",
+      "ok": true
+    },
+    {
+      "name": "1280: each star action has a distinct accessible name",
+      "ok": true
+    },
+    {
+      "name": "No review POST was sent",
+      "ok": true
+    },
+    {
+      "name": "No JavaScript runtime exceptions",
+      "ok": true,
+      "failures": []
+    }
+  ],
+  "failures": [],
+  "note": "Read-only star-entry checks against the real built app/API. Any unexpected POST is blocked in this browser; no review or demo database is changed."
+}

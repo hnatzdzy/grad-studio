@@ -1,0 +1,63 @@
+{
+  "base": "http://127.0.0.1:5190",
+  "results": [
+    {
+      "name": "Sign in as existing An account",
+      "ok": true
+    },
+    {
+      "name": "Prepare cancelled booking through Admin API",
+      "ok": true
+    },
+    {
+      "name": "360: cancelled booking keeps its detail and has no review invitation",
+      "ok": true
+    },
+    {
+      "name": "360: cancelled detail has no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "360: reloading cancelled booking does not restore the invitation",
+      "ok": true
+    },
+    {
+      "name": "768: cancelled booking keeps its detail and has no review invitation",
+      "ok": true
+    },
+    {
+      "name": "768: cancelled detail has no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "768: reloading cancelled booking does not restore the invitation",
+      "ok": true
+    },
+    {
+      "name": "1280: cancelled booking keeps its detail and has no review invitation",
+      "ok": true
+    },
+    {
+      "name": "1280: cancelled detail has no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "1280: reloading cancelled booking does not restore the invitation",
+      "ok": true
+    },
+    {
+      "name": "Review GET error leaves booking details visible",
+      "ok": true
+    },
+    {
+      "name": "360: no page horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "360: empty form validates without POST",
+      "ok": false
+    }
+  ],
+  "failures": ["360: empty form validates without POST"],
+  "note": "Real built app/API; read/write error responses and request holding injected only in this browser via CDP. Demo must be reseeded/reprepared after this run."
+}

@@ -12,20 +12,25 @@ import Reveal from '../../components/catalogue/Reveal.jsx';
 import ServiceCard from '../../components/catalogue/ServiceCard.jsx';
 import Testimonials from '../../components/catalogue/Testimonials.jsx';
 import YearbookGravity from '../../components/catalogue/YearbookGravity.jsx';
+import { useServiceReviews } from '../../components/catalogue/usePublicReviews.js';
 import { AI_NOTE } from '../../components/catalogue/format.js';
 import '../../components/catalogue/catalogue.css';
 
 const NO_REVIEWS = [];
 
 // K1, step G1: the home page of the full prototype. One GET /api/catalogue (loaded once by
-// PublicLayout, read through useCatalogue) feeds the services and the reviews; the rest of the page is decoration and stays whatever that
-// request does. Its loading, error (with Thử lại) and empty states show inside the
-// sections that need the data.
+// PublicLayout, read through useCatalogue) feeds the services. Booking reviews have independent
+// filtered reads, shared by the testimonials and reviewer-initial tiles. The rest is decoration.
+// Catalogue and review loading, error (with Thử lại) and empty states stay inside the
+// sections that need their respective data.
 export default function PublicHome() {
   const state = useCatalogue();
   const services = state.data?.services ?? [];
   const packages = state.data?.packages ?? [];
-  const reviews = state.data?.reviews ?? NO_REVIEWS;
+  const publicReviews = useServiceReviews(services);
+  const reviewState = state.status === 'ready' ? publicReviews : state;
+  const reviews =
+    reviewState.status === 'ready' ? (reviewState.data?.reviews ?? NO_REVIEWS) : NO_REVIEWS;
   const serviceNames = useMemo(
     () => new Map((state.data?.services ?? []).map((s) => [s.serviceId, s.name])),
     [state.data],
@@ -102,7 +107,7 @@ export default function PublicHome() {
       <Process />
       <YearbookGravity />
       <FacesGrid reviews={reviews} serviceNames={serviceNames} />
-      <Testimonials state={state} serviceNames={serviceNames} />
+      <Testimonials state={reviewState} serviceNames={serviceNames} />
     </div>
   );
 }

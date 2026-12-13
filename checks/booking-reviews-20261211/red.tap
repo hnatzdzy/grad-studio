@@ -1,0 +1,470 @@
+TAP version 13
+# Subtest: B5 booking reviews
+    # Subtest: B5 an owned incomplete booking is readable but cannot be reviewed
+    not ok 1 - B5 an owned incomplete booking is readable but cannot be reviewed
+      ---
+      duration_ms: 228.721232
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:61:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:63:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: B5 GET requires a valid customer session and correct ownership
+    not ok 2 - B5 GET requires a valid customer session and correct ownership
+      ---
+      duration_ms: 292.277711
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:69:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        linh: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:83:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 POST requires a valid customer session and correct ownership
+    not ok 3 - B5 POST requires a valid customer session and correct ownership
+      ---
+      duration_ms: 245.801155
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:69:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        linh: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 403
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 403
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:83:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 missing booking and malformed or undecodable code follow the contract
+    not ok 4 - B5 missing booking and malformed or undecodable code follow the contract
+      ---
+      duration_ms: 216.632854
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:106:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 refuses review in Chờ cọc 30%, even with the seeded payments
+    not ok 5 - B5 refuses review in Chờ cọc 30%, even with the seeded payments
+      ---
+      duration_ms: 203.50071
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:113:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:117:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 refuses review in Đã đặt lịch, even with the seeded payments
+    not ok 6 - B5 refuses review in Đã đặt lịch, even with the seeded payments
+      ---
+      duration_ms: 199.837491
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:113:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:117:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 refuses review in Đã hủy, even with the seeded payments
+    not ok 7 - B5 refuses review in Đã hủy, even with the seeded payments
+      ---
+      duration_ms: 206.370749
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:113:5'
+      failureType: 'testCodeFailure'
+      error: 'new row for relation "bookings" violates check constraint "bookings_check1"'
+      code: '23514'
+      name: 'error'
+      stack: |-
+        /tmp/booking-reviews-20261211/server/node_modules/pg-pool/index.js:45:11
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:114:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 completion enables creation with server-derived identity, service and clock
+    not ok 8 - B5 completion enables creation with server-derived identity, service and clock
+      ---
+      duration_ms: 288.228577
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:123:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   error: {
+        +     code: 'NOT_FOUND',
+        +     message: 'Không tìm thấy nội dung này.'
+        +   }
+        -   canReview: true,
+        -   review: null
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        canReview: true
+        review: ~
+      actual:
+        error:
+          code: 'NOT_FOUND'
+          message: 'Không tìm thấy nội dung này.'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:125:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 validates missing, non-object, forged and unknown fields without storing a review
+    not ok 9 - B5 validates missing, non-object, forged and unknown fields without storing a review
+      ---
+      duration_ms: 257.049343
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:140:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"answer":{"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}}
+        
+        404 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:156:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 rejects rating types, fractional/out-of-range values and invalid text
+    not ok 10 - B5 rejects rating types, fractional/out-of-range values and invalid text
+      ---
+      duration_ms: 243.675133
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:163:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:167:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 accepts lower rating bound and 1000 Unicode code points after trimming
+    not ok 11 - B5 accepts lower rating bound and 1000 Unicode code points after trimming
+      ---
+      duration_ms: 219.194125
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:179:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:183:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 sequential duplicate refuses overwrite and reads the original review
+    not ok 12 - B5 sequential duplicate refuses overwrite and reads the original review
+      ---
+      duration_ms: 246.506251
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:188:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        created (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:57:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:190:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 simultaneous submissions commit exactly one row
+    not ok 13 - B5 simultaneous submissions commit exactly one row
+      ---
+      duration_ms: 250.457481
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:197:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        0 !== 1
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 1
+      actual: 0
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:202:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services
+    not ok 14 - B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services
+      ---
+      duration_ms: 221.442638
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:211:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:213:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 rejects query keys, repeated/empty service filters and GET bodies over real HTTP
+    not ok 15 - B5 rejects query keys, repeated/empty service filters and GET bodies over real HTTP
+      ---
+      duration_ms: 187.561974
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:232:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:242:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 a stored review survives an app restart and account-name changes
+    not ok 16 - B5 a stored review survives an app restart and account-name changes
+      ---
+      duration_ms: 138.405994
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:273:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        created (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:57:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:275:20)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 database uniqueness and transaction rollback prevent partial publication
+    not ok 17 - B5 database uniqueness and transaction rollback prevent partial publication
+      ---
+      duration_ms: 133.879047
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:282:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:284:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 an actual insert failure returns a safe error and publishes nothing
+    not ok 18 - B5 an actual insert failure returns a safe error and publishes nothing
+      ---
+      duration_ms: 125.959157
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:309:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:311:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: B5 one customer may review separate completed bookings with deterministic public ordering
+    not ok 19 - B5 one customer may review separate completed bookings with deterministic public ordering
+      ---
+      duration_ms: 139.699729
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:332:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+        
+        404 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        created (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:57:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:334:19)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..19
+not ok 1 - B5 booking reviews
+  ---
+  duration_ms: 4901.940902
+  type: 'suite'
+  location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:13:1'
+  failureType: 'subtestsFailed'
+  error: '19 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 19
+# suites 1
+# pass 0
+# fail 19
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5303.686971

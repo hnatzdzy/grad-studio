@@ -14,6 +14,7 @@ import { bookingsCustomerRouter } from './bookings-customer.js';
 import { paymentsRouter } from './payments.js';
 import { remindersRouter } from './reminders.js';
 import { calendarRouter } from './calendar.js';
+import { bookingReviewsRouter, publicReviewsRouter } from './booking-reviews.js';
 import { customerNotificationsRouter } from './notifications-customer.js';
 
 /** @param {import('express').Express} app */
@@ -29,7 +30,9 @@ export function registerRoutes(app) {
   // three routes only, so it goes first and passes every other path on to the bookings router.
   app.use('/api/bookings', galleryRouter);
   app.use('/api/bookings', calendarRouter);
+  app.use('/api/bookings', bookingReviewsRouter);
   app.use('/api/bookings', bookingsCustomerRouter);
+  app.use('/api/reviews', publicReviewsRouter);
   app.use('/api/payments', paymentsRouter);
   app.use('/api/reminders', remindersRouter);
   app.use('/api/customer/notifications', customerNotificationsRouter);

@@ -1,0 +1,19 @@
+{
+  "base": "http://127.0.0.1:5189",
+  "results": [
+    {
+      "name": "Sign in as existing An account",
+      "ok": true
+    },
+    {
+      "name": "Prepare cancelled booking through Admin API",
+      "ok": true
+    },
+    {
+      "name": "360: cancelled booking keeps its detail and has no review invitation",
+      "ok": false
+    }
+  ],
+  "failures": ["360: cancelled booking keeps its detail and has no review invitation"],
+  "note": "Real built app/API; read/write error responses and request holding injected only in this browser via CDP. Demo must be reseeded/reprepared after this run."
+}
