@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: B5 booking reviews
+    # Subtest: B5 an owned incomplete booking is readable but cannot be reviewed
+    ok 1 - B5 an owned incomplete booking is readable but cannot be reviewed
+      ---
+      duration_ms: 229.573977
+      type: 'test'
+      ...
+    # Subtest: B5 GET requires a valid customer session and correct ownership
+    ok 2 - B5 GET requires a valid customer session and correct ownership
+      ---
+      duration_ms: 327.620503
+      type: 'test'
+      ...
+    # Subtest: B5 POST requires a valid customer session and correct ownership
+    ok 3 - B5 POST requires a valid customer session and correct ownership
+      ---
+      duration_ms: 371.751179
+      type: 'test'
+      ...
+    # Subtest: B5 missing booking and malformed or undecodable code follow the contract
+    ok 4 - B5 missing booking and malformed or undecodable code follow the contract
+      ---
+      duration_ms: 254.922099
+      type: 'test'
+      ...
+    # Subtest: B5 refuses review in Chờ cọc 30%, even with the seeded payments
+    ok 5 - B5 refuses review in Chờ cọc 30%, even with the seeded payments
+      ---
+      duration_ms: 219.510578
+      type: 'test'
+      ...
+    # Subtest: B5 refuses review in Đã đặt lịch, even with the seeded payments
+    ok 6 - B5 refuses review in Đã đặt lịch, even with the seeded payments
+      ---
+      duration_ms: 268.414607
+      type: 'test'
+      ...
+    # Subtest: B5 refuses review in Đã hủy, even with the seeded payments
+    ok 7 - B5 refuses review in Đã hủy, even with the seeded payments
+      ---
+      duration_ms: 206.674781
+      type: 'test'
+      ...
+    # Subtest: B5 completion enables creation with server-derived identity, service and clock
+    ok 8 - B5 completion enables creation with server-derived identity, service and clock
+      ---
+      duration_ms: 306.077515
+      type: 'test'
+      ...
+    # Subtest: B5 validates missing, non-object, forged and unknown fields without storing a review
+    ok 9 - B5 validates missing, non-object, forged and unknown fields without storing a review
+      ---
+      duration_ms: 292.433089
+      type: 'test'
+      ...
+    # Subtest: B5 rejects rating types, fractional/out-of-range values and invalid text
+    ok 10 - B5 rejects rating types, fractional/out-of-range values and invalid text
+      ---
+      duration_ms: 279.120462
+      type: 'test'
+      ...
+    # Subtest: B5 accepts lower rating bound and 1000 Unicode code points after trimming
+    ok 11 - B5 accepts lower rating bound and 1000 Unicode code points after trimming
+      ---
+      duration_ms: 247.182171
+      type: 'test'
+      ...
+    # Subtest: B5 sequential duplicate refuses overwrite and reads the original review
+    ok 12 - B5 sequential duplicate refuses overwrite and reads the original review
+      ---
+      duration_ms: 299.573641
+      type: 'test'
+      ...
+    # Subtest: B5 simultaneous submissions commit exactly one row
+    ok 13 - B5 simultaneous submissions commit exactly one row
+      ---
+      duration_ms: 279.92154
+      type: 'test'
+      ...
+    # Subtest: B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services
+    ok 14 - B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services
+      ---
+      duration_ms: 294.680158
+      type: 'test'
+      ...
+    # Subtest: B5 rejects query keys, repeated/empty service filters and GET bodies over real HTTP
+    ok 15 - B5 rejects query keys, repeated/empty service filters and GET bodies over real HTTP
+      ---
+      duration_ms: 219.171403
+      type: 'test'
+      ...
+    # Subtest: B5 a stored review survives an app restart and account-name changes
+    ok 16 - B5 a stored review survives an app restart and account-name changes
+      ---
+      duration_ms: 263.478172
+      type: 'test'
+      ...
+    # Subtest: B5 database uniqueness and transaction rollback prevent partial publication
+    ok 17 - B5 database uniqueness and transaction rollback prevent partial publication
+      ---
+      duration_ms: 310.42478
+      type: 'test'
+      ...
+    # Subtest: B5 an actual insert failure returns a safe error and publishes nothing
+    ok 18 - B5 an actual insert failure returns a safe error and publishes nothing
+      ---
+      duration_ms: 291.741498
+      type: 'test'
+      ...
+    # Subtest: B5 one customer may review separate completed bookings with deterministic public ordering
+    not ok 19 - B5 one customer may review separate completed bookings with deterministic public ordering
+      ---
+      duration_ms: 258.95699
+      type: 'test'
+      location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:335:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'rvw-339465c2-7d71-4f19-99bf-378285bdc407'
+        - 'rvw-7e7d7661-7290-4b51-8773-ba137b0c489b'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'rvw-7e7d7661-7290-4b51-8773-ba137b0c489b'
+      actual: 'rvw-339465c2-7d71-4f19-99bf-378285bdc407'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:357:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..19
+not ok 1 - B5 booking reviews
+  ---
+  duration_ms: 5934.82228
+  type: 'suite'
+  location: '/tmp/booking-reviews-20261211/server/test/B5-reviews.test.js:13:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 19
+# suites 1
+# pass 18
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6417.125051

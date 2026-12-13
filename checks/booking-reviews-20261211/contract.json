@@ -1,0 +1,265 @@
+{
+  "target": "pa4",
+  "partial": true,
+  "runs": [
+    {
+      "base": "http://127.0.0.1:45781",
+      "examples": [
+        {
+          "where": "reviews.md:85",
+          "request": "GET /api/bookings/GS-1024/review",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:97",
+          "request": "GET /api/bookings/GS-1024/review",
+          "expected": 401,
+          "status": 401,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:108",
+          "request": "GET /api/bookings/GS-1024/review",
+          "expected": 403,
+          "status": 403,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:120",
+          "request": "GET /api/bookings/GS-1024/review",
+          "expected": 403,
+          "status": 403,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:132",
+          "request": "GET /api/bookings/GS-9999/review",
+          "expected": 404,
+          "status": 404,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:144",
+          "request": "GET /api/bookings/not-a-code/review",
+          "expected": 400,
+          "status": 400,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:168",
+          "request": "POST /api/bookings/GS-1024/review",
+          "expected": 409,
+          "status": 409,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:183",
+          "request": "POST /api/bookings/GS-1024/review",
+          "expected": 403,
+          "status": 403,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:198",
+          "request": "POST /api/bookings/GS-1024/review",
+          "expected": 400,
+          "status": 400,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:213",
+          "request": "POST /api/bookings/GS-1024/review",
+          "expected": 400,
+          "status": 400,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:232",
+          "request": "PUT /api/admin/bookings/GS-1022/final-link",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:247",
+          "request": "POST /api/bookings/GS-1022/receive",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:259",
+          "request": "GET /api/bookings/GS-1022/review",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:271",
+          "request": "POST /api/bookings/GS-1022/review",
+          "expected": 201,
+          "status": 201,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:286",
+          "request": "GET /api/bookings/GS-1022/review",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:298",
+          "request": "POST /api/bookings/GS-1022/review",
+          "expected": 409,
+          "status": 409,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:323",
+          "request": "GET /api/reviews?serviceId=svc-tot-nghiep",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:334",
+          "request": "GET /api/reviews",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:345",
+          "request": "GET /api/reviews?serviceId=svc-chan-dung",
+          "expected": 200,
+          "status": 200,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:356",
+          "request": "GET /api/reviews?serviceId=svc-not-found",
+          "expected": 404,
+          "status": 404,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        },
+        {
+          "where": "reviews.md:367",
+          "request": "GET /api/reviews?serviceId=",
+          "expected": 400,
+          "status": 400,
+          "ok": true,
+          "problems": [],
+          "notes": []
+        }
+      ],
+      "endpoints": [
+        "POST /api/auth/login",
+        "POST /api/auth/register",
+        "GET /api/auth/me",
+        "GET /api/availability/resources",
+        "POST /api/availability/check",
+        "POST /api/admin/bookings",
+        "GET /api/admin/bookings",
+        "GET /api/admin/bookings/{code}",
+        "PATCH /api/admin/bookings/{code}/schedule",
+        "POST /api/admin/bookings/{code}/cancel",
+        "PUT /api/admin/bookings/{code}/final-link",
+        "GET /api/bookings",
+        "GET /api/bookings/{code}",
+        "GET /api/catalogue",
+        "GET /api/catalogue/packages/{packageId}",
+        "GET /api/admin/conversations",
+        "GET /api/admin/conversations/{conversationId}",
+        "POST /api/admin/conversations/{conversationId}/messages",
+        "POST /api/admin/conversations/{conversationId}/proposals",
+        "GET /api/conversations",
+        "GET /api/conversations/{conversationId}",
+        "POST /api/conversations/messages",
+        "POST /api/conversations/{conversationId}/proposal-answers",
+        "GET /api/admin/accounts",
+        "POST /api/admin/accounts",
+        "PATCH /api/admin/accounts/status",
+        "GET /api/admin/settings",
+        "PUT /api/admin/settings",
+        "GET /api/bookings/{code}/gallery",
+        "GET /api/bookings/{code}/review",
+        "POST /api/bookings/{code}/review",
+        "PUT /api/bookings/{code}/selection",
+        "POST /api/bookings/{code}/receive",
+        "GET /api/previews/{photoId}",
+        "PUT /api/admin/notifications/{id}/read",
+        "GET /api/admin/notifications",
+        "POST /api/payments",
+        "GET /api/payments/providers",
+        "GET /api/payments/{id}",
+        "POST /api/payments/vnpay/confirm",
+        "POST /api/payments/zalopay/confirm",
+        "GET /api/reminders",
+        "GET /api/reviews",
+        "GET /api/staff/jobs",
+        "GET /api/staff/jobs/{jobId}",
+        "PATCH /api/staff/jobs/{jobId}",
+        "PATCH /api/staff/jobs/{jobId}/editing",
+        "POST /api/staff/jobs/{jobId}/editing/report",
+        "POST /api/staff/jobs/{jobId}/photos"
+      ],
+      "covered": [
+        "GET /api/bookings/{code}/review",
+        "POST /api/bookings/{code}/review",
+        "PUT /api/admin/bookings/{code}/final-link",
+        "POST /api/bookings/{code}/receive",
+        "GET /api/reviews"
+      ],
+      "fails": 0,
+      "file": "reviews.md",
+      "exit": 0,
+      "signal": null,
+      "failed": false
+    }
+  ],
+  "coverageFailures": [],
+  "failed": false
+}

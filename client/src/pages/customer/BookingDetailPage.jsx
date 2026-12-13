@@ -7,6 +7,7 @@ import { useBookingData } from '../../components/customer/bookings/useBookingDat
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
 import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
+import BookingReview from '../../components/customer/bookings/BookingReview.jsx';
 import {
   ActionError,
   DepositHoldNotice,
@@ -230,6 +231,7 @@ function BookingDetail({ booking: b, reminders, onRefresh }) {
           </section>
         </div>
       </div>
+      {b.status !== 'Đã hủy' && <BookingReview key={b.code} booking={b} />}
     </>
   );
 }
