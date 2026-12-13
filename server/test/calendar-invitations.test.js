@@ -18,7 +18,11 @@ const authorize = async () => {
   assert.equal(params.get('code_challenge_method'), 'S256');
   const cookie = response.headers.get('set-cookie').split(';')[0];
   const url = f.server.url + admin + '/callback?code=test&state=' + params.get('state');
-  return (value = cookie) => fetch(url, { headers: { cookie: value }, redirect: 'manual' });
+  return (value = cookie, denied = false) =>
+    fetch(denied ? url.replace('code=test', 'error=access_denied') : url, {
+      headers: { cookie: value },
+      redirect: 'manual',
+    });
 };
 
 function studio() {
@@ -103,6 +107,10 @@ for (const kind of ['failed', 'late', 'clash'])
       ),
     );
     assert.equal(res.status, kind === 'failed' ? 402 : 409);
+    assert.equal(
+      res.body.error.code,
+      { failed: 'PAYMENT_FAILED', late: 'INVALID_STATUS', clash: 'SLOT_CLASH' }[kind],
+    );
     assert.equal(await status(), null);
   });
 test('B5 real booking transitions, Google failure, retry, uncertain insert, reschedule and cancellation', async () => {
@@ -115,7 +123,8 @@ test('B5 real booking transitions, Google failure, retry, uncertain insert, resc
   const { deliverNext } = await import('../src/services/calendar-worker.js');
   const run = () => deliverNext(f.db, cfg);
   const mock = cfg.fetch;
-  cfg.fetch = async () => Response.json({ error: 'invalid_grant' }, { status: 400 });
+  await f.db.query('UPDATE calendar_outbox SET attempts=4');
+  cfg.fetch = async () => new Response(null, { status: 503 });
   await run();
   assert.equal(await status(), 'error');
   cfg.fetch = mock;
@@ -181,9 +190,10 @@ test('B5 unapproved addresses and expired access are safe, cancelled work supers
   };
   await run();
   assert.equal(calls, 0);
-  assert.equal(await status(), 'error');
+  assert.equal(await status(), 'paused');
+  assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
   cfg.recipient = approved;
-  assert.equal((await call('POST', path + '/retry', 'linh')).status, 202);
+  assert.equal(await status(), 'pending');
   await run();
   assert.equal(calls, 1);
   assert.equal(await status(), 'pending');
@@ -202,4 +212,131 @@ test('B5 unapproved addresses and expired access are safe, cancelled work supers
   await run();
   assert.equal(await status(), 'cancelled');
   assert.deepEqual(writes, []);
+});
+
+async function confirmed() {
+  const env = studio();
+  assert.equal((await (await authorize())()).status, 303);
+  assert.equal((await f.confirm(signedReturn((await f.create()).redirectUrl))).status, 200);
+  const { deliverNext } = await import('../src/services/calendar-worker.js');
+  return { ...env, run: () => deliverNext(f.db, env.cfg) };
+}
+
+test('Invitation text keeps the outer bounds of overlapping and multi-day milestones', async () => {
+  const { current, run } = await confirmed();
+  await f.db.query(
+    "UPDATE booking_items SET end_at='2026-10-24T17:00+07' WHERE booking_code='GS-1024' AND position=0",
+  );
+  await run();
+  assert.doesNotMatch(current().summary + current().description, /[·•|]/);
+  assert.match(current().description, /Trang điểm: 13:00–17:00/);
+  assert.equal(current().start.dateTime, '2026-10-24T06:00:00.000Z');
+  assert.equal(current().end.dateTime, '2026-10-24T10:00:00.000Z');
+  await f.db.query(
+    "UPDATE booking_items SET start_at=start_at+interval '2 days',end_at=end_at+interval '2 days' WHERE booking_code='GS-1024' AND position=1",
+  );
+  await run();
+  assert.match(current().description, /24\/10\/2026.*13:00.*17:00\n.*26\/10\/2026.*14:00.*16:00/);
+  assert.equal(current().end.dateTime, '2026-10-26T09:00:00.000Z');
+});
+
+test('Missing approval pauses jobs before any Google call and does not allow a customer retry', async () => {
+  const { cfg, run } = await confirmed();
+  cfg.recipient = '';
+  let calls = 0;
+  cfg.fetch = async () => {
+    calls++;
+    throw Error('offline');
+  };
+  await run();
+  assert.equal(calls, 0);
+  assert.equal((await call('GET')).body.recipientConfigured, false);
+  assert.equal(await status(), 'paused');
+  assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
+  assert.equal((await f.db.query('SELECT attempts FROM calendar_outbox')).rows[0].attempts, 0);
+});
+
+test('Revocation blocks refresh until reauthorization and reconciles a lost response without another POST', async () => {
+  const { cfg, writes, run } = await confirmed();
+  await run();
+  await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+  const original = cfg.fetch;
+  let calls = 0;
+  cfg.fetch = async () => {
+    calls++;
+    return Response.json({ error: 'invalid_grant' }, { status: 400 });
+  };
+  await run();
+  await run();
+  assert.equal(calls, 1);
+  const state = (await call('GET')).body;
+  assert.equal(state.reconnectRequired, true);
+  assert.equal(state.connected, false);
+  assert.equal(await status(), 'paused');
+  assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
+  cfg.fetch = original;
+  assert.equal((await (await authorize())()).status, 303);
+  assert.equal((await call('GET')).body.connected, true);
+  await Promise.all([run(), run()]);
+  assert.equal(await status(), 'sent');
+  assert.deepEqual(writes, ['POST']);
+});
+
+test('An old refresh response cannot revoke a newer authorization', async () => {
+  const { cfg, run } = await confirmed();
+  const original = cfg.fetch;
+  cfg.fetch = async () => {
+    cfg.fetch = original;
+    await (
+      await authorize()
+    )();
+    return Response.json({ error: 'invalid_grant' }, { status: 400 });
+  };
+  await run();
+  assert.equal((await call('GET')).body.connected, true);
+  assert.equal(await status(), 'pending');
+  assert.equal((await f.db.query('SELECT attempts FROM calendar_outbox')).rows[0].attempts, 0);
+});
+
+test('Changing studio cannot transfer jobs to a new calendar', async () => {
+  const { cfg, run, writes } = await confirmed();
+  cfg.studio = 'other@example.test';
+  assert.equal((await (await authorize())()).status, 303);
+  await run();
+  assert.deepEqual(writes, []);
+  assert.equal((await call('GET')).body.needsAttention, true);
+  assert.equal(await status(), 'paused');
+  assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
+});
+for (const code of [404, 410, 'cancelled'])
+  test('External event removal needs studio intervention: ' + code, async () => {
+    const { cfg, writes, run } = await confirmed();
+    await run();
+    await f.db.query('UPDATE calendar_outbox SET due_at=now()');
+    await run();
+    assert.equal(await status(), 'sent');
+    await f.db.query(
+      "UPDATE booking_items SET end_at=end_at+interval '1 minute' WHERE booking_code='GS-1024'",
+    );
+    const original = cfg.fetch;
+    cfg.fetch = (url, opts) =>
+      url.includes('/events/') && !opts.method
+        ? code === 'cancelled'
+          ? Response.json({ status: code })
+          : new Response(null, { status: code })
+        : original(url, opts);
+    await run();
+    assert.equal(await status(), 'attention');
+    assert.equal((await call('GET')).body.needsAttention, true);
+    assert.equal((await call('POST', path + '/retry', 'linh')).status, 409);
+    assert.deepEqual(writes, ['POST']);
+  });
+
+test('OAuth denial consumes the matching grant and clears its cookie, not the current connection', async () => {
+  studio();
+  const send = await authorize();
+  const denied = await send(undefined, true);
+  assert.equal(denied.status, 400);
+  assert.match(denied.headers.get('set-cookie') ?? '', /studioGrant=;/);
+  assert.equal((await send()).status, 400);
 });

@@ -1,0 +1,153 @@
+/* global process, console, fetch, WebSocket */
+// Usage: node checks/calendar-invitations.browser.mjs http://127.0.0.1:5196
+// Local built app backed by the PA3 mock. Calendar API calls stay in this page.
+import { spawn } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+const base = process.argv[2];
+if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw Error('Use a local QA server');
+const chrome = spawn(
+  process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  [
+    '--headless=new',
+    '--no-first-run',
+    '--disable-extensions',
+    '--remote-debugging-port=9396',
+    '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'cal96-')),
+    'about:blank',
+  ],
+  { stdio: 'ignore' },
+);
+let ws,
+  seq = 0;
+const errors = [];
+const check = (condition, msg) => {
+  if (!condition) errors.push(msg);
+};
+try {
+  let page;
+  for (let i = 0; i < 60 && !page; i++) {
+    await sleep(150);
+    try {
+      page = (await (await fetch('http://127.0.0.1:9396/json/list')).json()).find(
+        (p) => p.type === 'page',
+      );
+    } catch {
+      continue;
+    }
+  }
+  ws = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((r) => (ws.onopen = r));
+  const rpc = (method, params = {}) =>
+    new Promise((resolve, reject) => {
+      const id = ++seq;
+      ws.onmessage = (e) => {
+        const m = JSON.parse(e.data);
+        if (m.id === id) m.error ? reject(Error(m.error.message)) : resolve(m.result);
+      };
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+  async function evaluate(expression) {
+    const x = await rpc('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+    });
+    if (x.exceptionDetails) throw Error(x.exceptionDetails.text);
+    return x.result.value;
+  }
+  const wait = async (condition) => {
+    for (let i = 0; i < 120; i++) {
+      try {
+        if (await evaluate('!!(' + condition + ')')) return;
+      } catch (e) {
+        if (!/context|navigat/i.test(e.message)) throw e;
+      }
+      await sleep(75);
+    }
+    throw Error(
+      condition + (await evaluate('location.pathname + document.body.innerText.slice(0,130)')),
+    );
+  };
+  await rpc('Page.enable');
+  await rpc('Page.addScriptToEvaluateOnNewDocument', {
+    source: `
+const studio=location.pathname.includes('cai-dat');
+localStorage.setItem('gradstudio.token',studio?'token-u-superadmin':'token-u-linh');
+const realFetch=window.fetch;
+window.requests=0;
+window.fetch=async(url,opt)=>{
+ const path=String(url);
+ if(path==='/api/admin/calendar')return Response.json({configured:true,connected:false,recipientConfigured:true});
+ if(path.endsWith('/invitation/retry')){
+ window.requests++; await new Promise(r=>setTimeout(r,100));return Response.json({status:'pending'},{status:202})
+ }
+ if(path.endsWith('/invitation')){
+ if(!window.requests)return Response.json({status:'error'});
+ await new Promise(r=>setTimeout(r,400));
+ return Response.json({status:window.deliver?'sent':'pending'})
+ }
+ return realFetch(url,opt)
+};
+`,
+  });
+  for (const width of [360, 768, 1280])
+    for (const font of [16, 32]) {
+      const label = width + 'px ' + font + 'px';
+      await rpc('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 850,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      for (const [path, selector] of [
+        ['/he-thong/cai-dat', '#studio-calendar'],
+        ['/lich-chup/GS-1020', 'aside[aria-label="Lời mời Google Calendar"]'],
+      ]) {
+        await rpc('Page.navigate', { url: base + path });
+        await wait(`location.pathname==='${path}' && document.querySelector('${selector}')`);
+        await evaluate(
+          `document.documentElement.style.fontSize='${font}px';window.panel=document.querySelector('${selector}').closest('section,aside');true`,
+        );
+        await wait('window.panel.querySelector("button")');
+        check(
+          await evaluate(
+            'document.documentElement.scrollWidth<=innerWidth && panel.querySelector("button").getBoundingClientRect().height>=44',
+          ),
+          label + path + ' size',
+        );
+        if (path.includes('cai-dat')) {
+          check(
+            await evaluate(
+              `(()=>{const b=panel.querySelector('button'),r=document.createRange();return [...b.textContent.matchAll(/\\S+/gu)].every(m=>{r.setStart(b.firstChild,m.index);r.setEnd(b.firstChild,m.index+m[0].length);return r.getClientRects().length===1})})()`,
+            ),
+            label + ' broken word',
+          );
+        } else {
+          await evaluate('const b=panel.querySelector("button"); b.focus(); b.click(); b.click()');
+          await wait('panel.textContent.includes("Đang chờ")');
+          check(
+            await evaluate('panel.contains(document.activeElement)&&requests===1'),
+            label + ' retry focus or duplicate',
+          );
+          if (width === 360 && font === 16) {
+            await evaluate(
+              'window.deliver=true;window.flicker=false;new MutationObserver(()=>{if(panel.querySelector("[data-loading]"))window.flicker=true}).observe(panel,{subtree:true,childList:true})',
+            );
+            await sleep(11000);
+            check(
+              await evaluate('!flicker&&panel.textContent.includes("Đã gửi")'),
+              label + ' polling',
+            );
+          }
+        }
+      }
+      console.info('Checked ' + label);
+    }
+  if (errors.length) throw Error(errors.join(', '));
+} finally {
+  ws?.close();
+  chrome.kill();
+}
