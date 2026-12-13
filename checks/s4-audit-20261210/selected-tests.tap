@@ -1,0 +1,2110 @@
+TAP version 13
+# Subtest: R5 photo choice
+    # Subtest: GET /api/bookings/{code}/gallery
+        # Subtest: R5 Linh reads GS-1020: twelve previews oldest first, no choice, limit 10 from the booking
+        ok 1 - R5 Linh reads GS-1020: twelve previews oldest first, no choice, limit 10 from the booking
+          ---
+          duration_ms: 253.629975
+          type: 'test'
+          ...
+        # Subtest: R5 only the owning customer: 401, 403 for staff and Admin and another customer, 404, 400
+        ok 2 - R5 only the owning customer: 401, 403 for staff and Admin and another customer, 404, 400
+          ---
+          duration_ms: 304.43206
+          type: 'test'
+          ...
+        # Subtest: R5 a booking waiting for its deposit has an empty gallery and no jobs
+        ok 3 - R5 a booking waiting for its deposit has an empty gallery and no jobs
+          ---
+          duration_ms: 221.024824
+          type: 'test'
+          ...
+        1..3
+    ok 1 - GET /api/bookings/{code}/gallery
+      ---
+      duration_ms: 780.399456
+      type: 'suite'
+      ...
+    # Subtest: PUT /api/bookings/{code}/selection
+        # Subtest: R5 exactly ten is saved in her order; a later save replaces the whole choice
+        ok 1 - R5 exactly ten is saved in her order; a later save replaces the whole choice
+          ---
+          duration_ms: 256.226552
+          type: 'test'
+          ...
+        # Subtest: R5 eleven for a limit of ten is 422 with details, and the previous choice stays
+        ok 2 - R5 eleven for a limit of ten is 422 with details, and the previous choice stays
+          ---
+          duration_ms: 234.570506
+          type: 'test'
+          ...
+        # Subtest: R5 each wrong ID gets its own message, together, and nothing is saved
+        ok 3 - R5 each wrong ID gets its own message, together, and nothing is saved
+          ---
+          duration_ms: 233.052082
+          type: 'test'
+          ...
+        # Subtest: R5 a missing, non-list or empty choice and an unknown field are 400; nothing is saved
+        ok 4 - R5 a missing, non-list or empty choice and an unknown field are 400; nothing is saved
+          ---
+          duration_ms: 243.348488
+          type: 'test'
+          ...
+        # Subtest: R5 the owner only, in the contract order: 401/403 role, 400 code, 404, 403 owner
+        ok 5 - R5 the owner only, in the contract order: 401/403 role, 400 code, 404, 403 owner
+          ---
+          duration_ms: 221.299795
+          type: 'test'
+          ...
+        # Subtest: R5 only while Đã đặt lịch: waiting, cancelled and completed bookings are 409
+        ok 6 - R5 only while Đã đặt lịch: waiting, cancelled and completed bookings are 409
+          ---
+          duration_ms: 243.678726
+          type: 'test'
+          ...
+        # Subtest: the limit comes from the booking’s snapshot (30/31, 60/61)
+            # Subtest: R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it
+            ok 1 - R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it
+              ---
+              duration_ms: 376.230408
+              type: 'test'
+              ...
+            # Subtest: R5 class booking: 60 saved, 61 refused, also after the catalogue raises the count
+            ok 2 - R5 class booking: 60 saved, 61 refused, also after the catalogue raises the count
+              ---
+              duration_ms: 501.810547
+              type: 'test'
+              ...
+            1..2
+        ok 7 - the limit comes from the booking’s snapshot (30/31, 60/61)
+          ---
+          duration_ms: 878.553506
+          type: 'suite'
+          ...
+        # Subtest: per-photo notes
+            # Subtest: R5 a note is trimmed and read back; a blank one is dropped; {} clears them
+            ok 1 - R5 a note is trimmed and read back; a blank one is dropped; {} clears them
+              ---
+              duration_ms: 249.608113
+              type: 'test'
+              ...
+            # Subtest: R5 a wrong note fails the whole save: choice and notes stay as they were
+            ok 2 - R5 a wrong note fails the whole save: choice and notes stay as they were
+              ---
+              duration_ms: 229.157312
+              type: 'test'
+              ...
+            1..2
+        ok 8 - per-photo notes
+          ---
+          duration_ms: 479.005369
+          type: 'suite'
+          ...
+        # Subtest: the lock (PO 9, 28, 34, 35)
+            # Subtest: R5 once the remaining is paid the choice is locked: 409, nothing saved, notes too
+            ok 1 - R5 once the remaining is paid the choice is locked: 409, nothing saved, notes too
+              ---
+              duration_ms: 217.183537
+              type: 'test'
+              ...
+            # Subtest: R5 a live payment locks nothing: the choice can still be replaced
+            ok 2 - R5 a live payment locks nothing: the choice can still be replaced
+              ---
+              duration_ms: 235.578616
+              type: 'test'
+              ...
+            # Subtest: R5 a payment past its deadline, a failed one or a late success stored Thất bại lock nothing
+            ok 3 - R5 a payment past its deadline, a failed one or a late success stored Thất bại lock nothing
+              ---
+              duration_ms: 285.14618
+              type: 'test'
+              ...
+            1..3
+        ok 9 - the lock (PO 9, 28, 34, 35)
+          ---
+          duration_ms: 738.204353
+          type: 'suite'
+          ...
+        1..9
+    ok 2 - PUT /api/bookings/{code}/selection
+      ---
+      duration_ms: 3529.063772
+      type: 'suite'
+      ...
+    1..2
+ok 1 - R5 photo choice
+  ---
+  duration_ms: 4934.929915
+  type: 'suite'
+  ...
+# Subtest: R6 steps
+    # Subtest: R6 gallery
+        # Subtest: what the gallery says comes next
+            # Subtest: R6 the 70% can be paid only when booked, deposit paid, shoot done and a choice saved
+            ok 1 - R6 the 70% can be paid only when booked, deposit paid, shoot done and a choice saved
+              ---
+              duration_ms: 288.712688
+              type: 'test'
+              ...
+            # Subtest: R6 a live, failed or late-and-failed payment changes nothing; a paid one ends it
+            ok 2 - R6 a live, failed or late-and-failed payment changes nothing; a paid one ends it
+              ---
+              duration_ms: 266.290794
+              type: 'test'
+              ...
+            # Subtest: R6 a cancelled booking says so
+            ok 3 - R6 a cancelled booking says so
+              ---
+              duration_ms: 206.649361
+              type: 'test'
+              ...
+            1..3
+        ok 1 - what the gallery says comes next
+          ---
+          duration_ms: 762.84841
+          type: 'suite'
+          ...
+        # Subtest: POST /api/bookings/{code}/receive
+            # Subtest: R6 paid and linked: the booking and its conversation become Hoàn thành together
+            ok 1 - R6 paid and linked: the booking and its conversation become Hoàn thành together
+              ---
+              duration_ms: 232.530177
+              type: 'test'
+              ...
+            # Subtest: R6 refused before the 70% is paid, also with the link, a live payment or a late result
+            ok 2 - R6 refused before the 70% is paid, also with the link, a live payment or a late result
+              ---
+              duration_ms: 279.140415
+              type: 'test'
+              ...
+            # Subtest: R6 refused without the final link, even when paid
+            ok 3 - R6 refused without the final link, even when paid
+              ---
+              duration_ms: 222.279689
+              type: 'test'
+              ...
+            # Subtest: R6 refused for a booking waiting for its deposit or cancelled
+            ok 4 - R6 refused for a booking waiting for its deposit or cancelled
+              ---
+              duration_ms: 226.464838
+              type: 'test'
+              ...
+            # Subtest: R6 who may press it: 401, 403 role and owner, 404, 400 for a code or a body field
+            ok 5 - R6 who may press it: 401, 403 role and owner, 404, 400 for a code or a body field
+              ---
+              duration_ms: 297.194802
+              type: 'test'
+              ...
+            # Subtest: R6 atomic: when the conversation cannot be completed, the booking does not move either
+            ok 6 - R6 atomic: when the conversation cannot be completed, the booking does not move either
+              ---
+              duration_ms: 256.590756
+              type: 'test'
+              ...
+            1..6
+        ok 2 - POST /api/bookings/{code}/receive
+          ---
+          duration_ms: 1515.014783
+          type: 'suite'
+          ...
+        # Subtest: R6 the edit job starts only after the 70% is paid (PO 29, 34)
+        ok 3 - R6 the edit job starts only after the 70% is paid (PO 29, 34)
+          ---
+          duration_ms: 255.419543
+          type: 'test'
+          ...
+        1..3
+    ok 1 - R6 gallery
+      ---
+      duration_ms: 2533.916602
+      type: 'suite'
+      ...
+    # Subtest: R6 with POST /api/payments
+        # Subtest: R6 the 70% is refused before the photo choice is saved
+        ok 1 - R6 the 70% is refused before the photo choice is saved
+          ---
+          duration_ms: 211.189517
+          type: 'test'
+          ...
+        # Subtest: R6 the 70% is refused while the shoot job is not Hoàn thành
+        ok 2 - R6 the 70% is refused while the shoot job is not Hoàn thành
+          ---
+          duration_ms: 253.606596
+          type: 'test'
+          ...
+        # Subtest: R6 the control: shoot done and a choice saved, the 70% is created for the remaining amount
+        ok 3 - R6 the control: shoot done and a choice saved, the 70% is created for the remaining amount
+          ---
+          duration_ms: 248.715995
+          type: 'test'
+          ...
+        1..3
+    ok 2 - R6 with POST /api/payments
+      ---
+      duration_ms: 713.939024
+      type: 'suite'
+      ...
+    1..2
+ok 2 - R6 steps
+  ---
+  duration_ms: 3678.910428
+  type: 'suite'
+  ...
+# Subtest: R8 PO37 concurrent provider switches serialize one live deposit checkout
+ok 3 - R8 PO37 concurrent provider switches serialize one live deposit checkout
+  ---
+  duration_ms: 785.307865
+  type: 'test'
+  ...
+# Subtest: R8 PO37 concurrent provider switches serialize one live remaining checkout
+ok 4 - R8 PO37 concurrent provider switches serialize one live remaining checkout
+  ---
+  duration_ms: 302.574072
+  type: 'test'
+  ...
+# Subtest: R8 PO37 a verified terminal result releases checkout, but an unanswered ZaloPay order stays live
+ok 5 - R8 PO37 a verified terminal result releases checkout, but an unanswered ZaloPay order stays live
+  ---
+  duration_ms: 248.614131
+  type: 'test'
+  ...
+# Subtest: R8 provider lifetimes are independently validated without a shared fifteen minute cap
+ok 6 - R8 provider lifetimes are independently validated without a shared fifteen minute cap
+  ---
+  duration_ms: 665.443807
+  type: 'test'
+  ...
+# Subtest: R8 vnpay persists exactly its provider timestamps and remains usable after fifteen minutes
+ok 7 - R8 vnpay persists exactly its provider timestamps and remains usable after fifteen minutes
+  ---
+  duration_ms: 371.638135
+  type: 'test'
+  ...
+# Subtest: R8 PO35 vnpay records a late deposit once even after another attempt has paid
+ok 8 - R8 PO35 vnpay records a late deposit once even after another attempt has paid
+  ---
+  duration_ms: 334.673853
+  type: 'test'
+  ...
+# Subtest: R8 PO35 vnpay late remaining payment never pays or locks photos and allows a new attempt
+ok 9 - R8 PO35 vnpay late remaining payment never pays or locks photos and allows a new attempt
+  ---
+  duration_ms: 237.000969
+  type: 'test'
+  ...
+# Subtest: R8 PO35 vnpay late success does not resurrect a cancelled booking
+ok 10 - R8 PO35 vnpay late success does not resurrect a cancelled booking
+  ---
+  duration_ms: 231.290424
+  type: 'test'
+  ...
+# Subtest: R8 zalopay persists exactly its provider timestamps and remains usable after fifteen minutes
+ok 11 - R8 zalopay persists exactly its provider timestamps and remains usable after fifteen minutes
+  ---
+  duration_ms: 273.015606
+  type: 'test'
+  ...
+# Subtest: R8 PO35 zalopay records a late deposit once even after another attempt has paid
+ok 12 - R8 PO35 zalopay records a late deposit once even after another attempt has paid
+  ---
+  duration_ms: 265.975164
+  type: 'test'
+  ...
+# Subtest: R8 PO35 zalopay late remaining payment never pays or locks photos and allows a new attempt
+ok 13 - R8 PO35 zalopay late remaining payment never pays or locks photos and allows a new attempt
+  ---
+  duration_ms: 214.098382
+  type: 'test'
+  ...
+# Subtest: R8 PO35 zalopay late success does not resurrect a cancelled booking
+ok 14 - R8 PO35 zalopay late success does not resurrect a cancelled booking
+  ---
+  duration_ms: 214.081227
+  type: 'test'
+  ...
+# Subtest: R8 PO35 forged and wrong amount VNPay returns never create a late receipt
+ok 15 - R8 PO35 forged and wrong amount VNPay returns never create a late receipt
+  ---
+  duration_ms: 253.775781
+  type: 'test'
+  ...
+# Subtest: R8 PO34 F7 eligibility is recomputed after shoot rollback and API refuses remaining checkout
+ok 16 - R8 PO34 F7 eligibility is recomputed after shoot rollback and API refuses remaining checkout
+  ---
+  duration_ms: 312.039625
+  type: 'test'
+  ...
+# Subtest: R8 lists configured providers and signs a ZaloPay QR order for the agreed deposit
+ok 17 - R8 lists configured providers and signs a ZaloPay QR order for the agreed deposit
+  ---
+  duration_ms: 678.9634
+  type: 'test'
+  ...
+# Subtest: R8 refuses a foreign or malformed ZaloPay result and credits only a verified exact amount once
+ok 18 - R8 refuses a foreign or malformed ZaloPay result and credits only a verified exact amount once
+  ---
+  duration_ms: 297.492309
+  type: 'test'
+  ...
+# Subtest: R8 keeps a processing ZaloPay order open and records verified money received after expiry separately
+ok 19 - R8 keeps a processing ZaloPay order open and records verified money received after expiry separately
+  ---
+  duration_ms: 235.491334
+  type: 'test'
+  ...
+# Subtest: R8 rejects unsafe ZaloPay redirects and prevents applying a result to the other provider
+ok 20 - R8 rejects unsafe ZaloPay redirects and prevents applying a result to the other provider
+  ---
+  duration_ms: 291.153098
+  type: 'test'
+  ...
+# Subtest: R8 uses the same server rules for a verified ZaloPay remaining payment
+ok 21 - R8 uses the same server rules for a verified ZaloPay remaining payment
+  ---
+  duration_ms: 222.394939
+  type: 'test'
+  ...
+# Subtest: S4 customer conversation ownership
+    # Subtest: S4 customer2 lists only their own conversations and Linh still lists hers
+    ok 1 - S4 customer2 lists only their own conversations and Linh still lists hers
+      ---
+      duration_ms: 264.726415
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 cannot read Linh chat and Linh cannot read customer2 chat
+    ok 2 - S4 customer2 cannot read Linh chat and Linh cannot read customer2 chat
+      ---
+      duration_ms: 238.042229
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 can send to their own chat but cannot append to Linh chat
+    ok 3 - S4 customer2 can send to their own chat but cannot append to Linh chat
+      ---
+      duration_ms: 260.703493
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 cannot answer Linh proposal while Linh can answer that same pending proposal
+    ok 4 - S4 customer2 cannot answer Linh proposal while Linh can answer that same pending proposal
+      ---
+      duration_ms: 215.455951
+      type: 'test'
+      ...
+    1..4
+ok 22 - S4 customer conversation ownership
+  ---
+  duration_ms: 1420.895997
+  type: 'suite'
+  ...
+# Subtest: S4 staff3 cannot update GS-1024 while its actual assignee succeeds
+ok 23 - S4 staff3 cannot update GS-1024 while its actual assignee succeeds
+  ---
+  duration_ms: 806.147566
+  type: 'test'
+  ...
+# Subtest: S4 staff3 cannot upload to GS-1024 or create a file while the assignee can
+ok 24 - S4 staff3 cannot upload to GS-1024 or create a file while the assignee can
+  ---
+  duration_ms: 298.565953
+  type: 'test'
+  ...
+# Subtest: S4 an existing GS-1024 preview is private to its customer and assignees
+ok 25 - S4 an existing GS-1024 preview is private to its customer and assignees
+  ---
+  duration_ms: 379.71009
+  type: 'test'
+  ...
+# Subtest: S4 payment provider discovery requires a customer session and has a successful control
+ok 26 - S4 payment provider discovery requires a customer session and has a successful control
+  ---
+  duration_ms: 254.985966
+  type: 'test'
+  ...
+# Subtest: S4 customer2 cannot choose GS-1024 photos while Linh saves the same valid choice
+ok 27 - S4 customer2 cannot choose GS-1024 photos while Linh saves the same valid choice
+  ---
+  duration_ms: 329.933369
+  type: 'test'
+  ...
+# Subtest: S4 ZaloPay confirmation rejects unauthenticated and wrong-role callers before validation
+ok 28 - S4 ZaloPay confirmation rejects unauthenticated and wrong-role callers before validation
+  ---
+  duration_ms: 238.667134
+  type: 'test'
+  ...
+# Subtest: S4 editing reports require the assigned staff and have a successful report control
+ok 29 - S4 editing reports require the assigned staff and have a successful report control
+  ---
+  duration_ms: 266.99605
+  type: 'test'
+  ...
+# Subtest: S5 preview upload
+    # Subtest: accepted uploads
+        # Subtest: S5 a real JPEG: 201, a server-made name in UPLOAD_DIR, the same bytes read back
+        ok 1 - S5 a real JPEG: 201, a server-made name in UPLOAD_DIR, the same bytes read back
+          ---
+          duration_ms: 310.72483
+          type: 'test'
+          ...
+        # Subtest: S5 a real PNG is stored and served as image/png; both previews are listed in order
+        ok 2 - S5 a real PNG is stored and served as image/png; both previews are listed in order
+          ---
+          duration_ms: 473.553221
+          type: 'test'
+          ...
+        # Subtest: S5 the file name ../../index.js and a declared text/html type are ignored
+        ok 3 - S5 the file name ../../index.js and a declared text/html type are ignored
+          ---
+          duration_ms: 261.064011
+          type: 'test'
+          ...
+        # Subtest: S5 exactly 2 097 152 bytes is accepted
+        ok 4 - S5 exactly 2 097 152 bytes is accepted
+          ---
+          duration_ms: 248.789289
+          type: 'test'
+          ...
+        # Subtest: S5 a live remaining payment, or only failed ones, does not stop uploads
+        ok 5 - S5 a live remaining payment, or only failed ones, does not stop uploads
+          ---
+          duration_ms: 283.86708
+          type: 'test'
+          ...
+        1..5
+    ok 1 - accepted uploads
+      ---
+      duration_ms: 1579.268593
+      type: 'suite'
+      ...
+    # Subtest: refused uploads leave no file and no row
+        # Subtest: S5 one byte over the limit is 413 with details
+        ok 1 - S5 one byte over the limit is 413 with details
+          ---
+          duration_ms: 226.069126
+          type: 'test'
+          ...
+        # Subtest: S5 HTML sent as a JPEG is refused by its first bytes
+        ok 2 - S5 HTML sent as a JPEG is refused by its first bytes
+          ---
+          duration_ms: 209.288396
+          type: 'test'
+          ...
+        # Subtest: S5 each wrong form gets its field message; then a valid upload is the first number
+        ok 3 - S5 each wrong form gets its field message; then a valid upload is the first number
+          ---
+          duration_ms: 304.325492
+          type: 'test'
+          ...
+        # Subtest: S5 who may upload, checked before the file: 401, 403 role, 404, 403 owner and job type
+        ok 4 - S5 who may upload, checked before the file: 401, 403 role, 404, 403 owner and job type
+          ---
+          duration_ms: 293.827027
+          type: 'test'
+          ...
+        # Subtest: S5 a cancelled or completed booking, or a paid remaining, takes no more previews
+        ok 5 - S5 a cancelled or completed booking, or a paid remaining, takes no more previews
+          ---
+          duration_ms: 310.498094
+          type: 'test'
+          ...
+        1..5
+    ok 2 - refused uploads leave no file and no row
+      ---
+      duration_ms: 1344.976338
+      type: 'suite'
+      ...
+    # Subtest: GET /api/previews/{photoId}: who may read the bytes
+        # Subtest: S5 the owner and the shoot or edit assignee read it; others get 404, Admin 403, no token 401
+        ok 1 - S5 the owner and the shoot or edit assignee read it; others get 404, Admin 403, no token 401
+          ---
+          duration_ms: 241.36917
+          type: 'test'
+          ...
+        # Subtest: S5 a token in the query string is not accepted
+        ok 2 - S5 a token in the query string is not accepted
+          ---
+          duration_ms: 197.5472
+          type: 'test'
+          ...
+        # Subtest: S5 previews stay readable by the same people after the booking is cancelled
+        ok 3 - S5 previews stay readable by the same people after the booking is cancelled
+          ---
+          duration_ms: 198.300555
+          type: 'test'
+          ...
+        1..3
+    ok 3 - GET /api/previews/{photoId}: who may read the bytes
+      ---
+      duration_ms: 637.483333
+      type: 'suite'
+      ...
+    1..3
+ok 30 - S5 preview upload
+  ---
+  duration_ms: 4022.546667
+  type: 'suite'
+  ...
+# Subtest: Only authenticated Admins may read the studio feed
+ok 31 - Only authenticated Admins may read the studio feed
+  ---
+  duration_ms: 684.876358
+  type: 'test'
+  ...
+# Subtest: Fresh events retain stable IDs, ties, booking links and actual amounts
+ok 32 - Fresh events retain stable IDs, ties, booking links and actual amounts
+  ---
+  duration_ms: 218.630773
+  type: 'test'
+  ...
+# Subtest: The editing report appears once with its author, count and timestamp and disappears on reopen
+ok 33 - The editing report appears once with its author, count and timestamp and disappears on reopen
+  ---
+  duration_ms: 265.940407
+  type: 'test'
+  ...
+# Subtest: Reading one notice is explicit, durable, idempotent and private to its Admin
+ok 34 - Reading one notice is explicit, durable, idempotent and private to its Admin
+  ---
+  duration_ms: 370.251931
+  type: 'test'
+  ...
+# Subtest: F11 S4 bulk status requires Superadmin and refuses non-Admin or unknown targets atomically
+ok 35 - F11 S4 bulk status requires Superadmin and refuses non-Admin or unknown targets atomically
+  ---
+  duration_ms: 881.182455
+  type: 'test'
+  ...
+# Subtest: F11 bulk lock and unlock persist actual Admin status and immediately affect existing tokens and sign-in
+ok 36 - F11 bulk lock and unlock persist actual Admin status and immediately affect existing tokens and sign-in
+  ---
+  duration_ms: 507.511182
+  type: 'test'
+  ...
+# Subtest: F11 bulk status rejects invalid IDs, duplicates, excessive selection and unknown fields without writing
+ok 37 - F11 bulk status rejects invalid IDs, duplicates, excessive selection and unknown fields without writing
+  ---
+  duration_ms: 217.946826
+  type: 'test'
+  ...
+# Subtest: F11 S4 every endpoint refuses missing authentication and every non-superadmin role before validation
+ok 38 - F11 S4 every endpoint refuses missing authentication and every non-superadmin role before validation
+  ---
+  duration_ms: 822.265697
+  type: 'test'
+  ...
+# Subtest: F11 lists Admins only, creates a hashed Admin that signs in, and records its actual last login
+ok 39 - F11 lists Admins only, creates a hashed Admin that signs in, and records its actual last login
+  ---
+  duration_ms: 614.792991
+  type: 'test'
+  ...
+# Subtest: F11 rejects invalid and unknown account fields including prototype names and duplicate email races
+ok 40 - F11 rejects invalid and unknown account fields including prototype names and duplicate email races
+  ---
+  duration_ms: 567.301683
+  type: 'test'
+  ...
+# Subtest: F11 settings retain legacy and seven-day shapes, replace weekly overrides and preserve omitted windows
+ok 41 - F11 settings retain legacy and seven-day shapes, replace weekly overrides and preserve omitted windows
+  ---
+  duration_ms: 242.402625
+  type: 'test'
+  ...
+# Subtest: F11 rejects malformed, partial, mixed, nested unknown and invalid settings without partial writes
+ok 42 - F11 rejects malformed, partial, mixed, nested unknown and invalid settings without partial writes
+  ---
+  duration_ms: 317.730331
+  type: 'test'
+  ...
+# Subtest: F11 saves affect future reminder scheduling through the existing R9 fields without rewriting history
+ok 43 - F11 saves affect future reminder scheduling through the existing R9 fields without rewriting history
+  ---
+  duration_ms: 218.358308
+  type: 'test'
+  ...
+# Subtest: F11 saved accounts and settings survive closing and rebuilding the HTTP application
+ok 44 - F11 saved accounts and settings survive closing and rebuilding the HTTP application
+  ---
+  duration_ms: 333.328772
+  type: 'test'
+  ...
+# Subtest: auth
+    # Subtest: POST /api/auth/login
+        # Subtest: auth: linh signs in with demo1234 and gets a token that expires within 24 hours
+        ok 1 - auth: linh signs in with demo1234 and gets a token that expires within 24 hours
+          ---
+          duration_ms: 350.496441
+          type: 'test'
+          ...
+        # Subtest: auth: each of the seven demo accounts signs in with its role
+        ok 2 - auth: each of the seven demo accounts signs in with its role
+          ---
+          duration_ms: 1004.163337
+          type: 'test'
+          ...
+        # Subtest: auth: a wrong password and an e-mail that does not exist get exactly the same 401
+        ok 3 - auth: a wrong password and an e-mail that does not exist get exactly the same 401
+          ---
+          duration_ms: 564.755749
+          type: 'test'
+          ...
+        # Subtest: auth: a locked Admin gets the same 401 as a wrong password
+        ok 4 - auth: a locked Admin gets the same 401 as a wrong password
+          ---
+          duration_ms: 310.584892
+          type: 'test'
+          ...
+        # Subtest: auth: a successful sign-in records last_login_at; a failed one does not
+        ok 5 - auth: a successful sign-in records last_login_at; a failed one does not
+          ---
+          duration_ms: 415.873199
+          type: 'test'
+          ...
+        # Subtest: auth: a body that breaks the limits gets one message per field
+        ok 6 - auth: a body that breaks the limits gets one message per field
+          ---
+          duration_ms: 323.126146
+          type: 'test'
+          ...
+        # Subtest: auth: a body that is not valid JSON is refused with its own message
+        ok 7 - auth: a body that is not valid JSON is refused with its own message
+          ---
+          duration_ms: 270.64402
+          type: 'test'
+          ...
+        1..7
+    ok 1 - POST /api/auth/login
+      ---
+      duration_ms: 3241.233491
+      type: 'suite'
+      ...
+    # Subtest: POST /api/auth/register
+        # Subtest: auth: a new customer is created, stored with a bcrypt hash, and can sign in
+        ok 1 - auth: a new customer is created, stored with a bcrypt hash, and can sign in
+          ---
+          duration_ms: 532.989417
+          type: 'test'
+          ...
+        # Subtest: auth: names, e-mails and phones are trimmed and the e-mail is stored lower case
+        ok 2 - auth: names, e-mails and phones are trimmed and the e-mail is stored lower case
+          ---
+          duration_ms: 310.592048
+          type: 'test'
+          ...
+        # Subtest: auth: an e-mail already used, whatever its case, is refused
+        ok 3 - auth: an e-mail already used, whatever its case, is refused
+          ---
+          duration_ms: 318.927856
+          type: 'test'
+          ...
+        # Subtest: auth: the role never comes from the body, and nothing is created when it is sent
+        ok 4 - auth: the role never comes from the body, and nothing is created when it is sent
+          ---
+          duration_ms: 261.437911
+          type: 'test'
+          ...
+        # Subtest: auth: every field message of the register table
+        ok 5 - auth: every field message of the register table
+          ---
+          duration_ms: 252.705284
+          type: 'test'
+          ...
+        # Subtest: auth: a body that is not an object, not JSON, only spaces or too large is refused
+        ok 6 - auth: a body that is not an object, not JSON, only spaces or too large is refused
+          ---
+          duration_ms: 249.964692
+          type: 'test'
+          ...
+        1..6
+    ok 2 - POST /api/auth/register
+      ---
+      duration_ms: 1927.539446
+      type: 'suite'
+      ...
+    # Subtest: GET /api/auth/me
+        # Subtest: auth: me answers who the token belongs to
+        ok 1 - auth: me answers who the token belongs to
+          ---
+          duration_ms: 272.585734
+          type: 'test'
+          ...
+        # Subtest: auth: no token, an unknown token, a locked account or an account that is gone get the same 401
+        ok 2 - auth: no token, an unknown token, a locked account or an account that is gone get the same 401
+          ---
+          duration_ms: 296.768103
+          type: 'test'
+          ...
+        1..2
+    ok 3 - GET /api/auth/me
+      ---
+      duration_ms: 569.717207
+      type: 'suite'
+      ...
+    1..3
+ok 45 - auth
+  ---
+  duration_ms: 6157.513606
+  type: 'suite'
+  ...
+# Subtest: availability endpoints
+    # Subtest: availability: the people and rooms of the schedule, in the order of the seed
+    ok 1 - availability: the people and rooms of the schedule, in the order of the seed
+      ---
+      duration_ms: 39.905384
+      type: 'test'
+      ...
+    # Subtest: availability: only an Admin may read the resources or run the check
+    ok 2 - availability: only an Admin may read the resources or run the check
+      ---
+      duration_ms: 48.199021
+      type: 'test'
+      ...
+    # Subtest: availability: a query parameter other than mode is refused on both endpoints
+    ok 3 - availability: a query parameter other than mode is refused on both endpoints
+      ---
+      duration_ms: 10.741522
+      type: 'test'
+      ...
+    # Subtest: availability: a free time answers available, and mode is accepted on the check
+    ok 4 - availability: a free time answers available, and mode is accepted on the check
+      ---
+      duration_ms: 10.368266
+      type: 'test'
+      ...
+    # Subtest: availability: items missing, empty, not a list or more than 10
+    ok 5 - availability: items missing, empty, not a list or more than 10
+      ---
+      duration_ms: 22.530503
+      type: 'test'
+      ...
+    # Subtest: availability: the messages of the resources of an item
+    ok 6 - availability: the messages of the resources of an item
+      ---
+      duration_ms: 30.91225
+      type: 'test'
+      ...
+    # Subtest: availability: the messages of the times of an item
+    ok 7 - availability: the messages of the times of an item
+      ---
+      duration_ms: 4.532425
+      type: 'test'
+      ...
+    # Subtest: availability: a field not in the contract is refused, at the top and inside an item
+    ok 8 - availability: a field not in the contract is refused, at the top and inside an item
+      ---
+      duration_ms: 4.386662
+      type: 'test'
+      ...
+    # Subtest: availability: a body that is not valid JSON gets its own message
+    ok 9 - availability: a body that is not valid JSON gets its own message
+      ---
+      duration_ms: 3.913989
+      type: 'test'
+      ...
+    # Subtest: availability: a resource that does not exist is 404 naming it
+    ok 10 - availability: a resource that does not exist is 404 naming it
+      ---
+      duration_ms: 4.925946
+      type: 'test'
+      ...
+    1..10
+ok 46 - availability endpoints
+  ---
+  duration_ms: 594.389363
+  type: 'suite'
+  ...
+# Subtest: create rejects missing or invalid tokens and all non-admin accounts
+ok 47 - create rejects missing or invalid tokens and all non-admin accounts
+  ---
+  duration_ms: 866.965994
+  type: 'test'
+  ...
+# Subtest: create rejects an unknown query field
+ok 48 - create rejects an unknown query field
+  ---
+  duration_ms: 244.251933
+  type: 'test'
+  ...
+# Subtest: list rejects missing or invalid tokens and all non-admin accounts
+ok 49 - list rejects missing or invalid tokens and all non-admin accounts
+  ---
+  duration_ms: 300.638435
+  type: 'test'
+  ...
+# Subtest: list rejects an unknown query field
+ok 50 - list rejects an unknown query field
+  ---
+  duration_ms: 220.132762
+  type: 'test'
+  ...
+# Subtest: detail rejects missing or invalid tokens and all non-admin accounts
+ok 51 - detail rejects missing or invalid tokens and all non-admin accounts
+  ---
+  duration_ms: 248.890019
+  type: 'test'
+  ...
+# Subtest: detail rejects an unknown query field
+ok 52 - detail rejects an unknown query field
+  ---
+  duration_ms: 301.389437
+  type: 'test'
+  ...
+# Subtest: detail distinguishes a malformed code from an unknown booking
+ok 53 - detail distinguishes a malformed code from an unknown booking
+  ---
+  duration_ms: 253.997241
+  type: 'test'
+  ...
+# Subtest: schedule rejects missing or invalid tokens and all non-admin accounts
+ok 54 - schedule rejects missing or invalid tokens and all non-admin accounts
+  ---
+  duration_ms: 563.909937
+  type: 'test'
+  ...
+# Subtest: schedule rejects an unknown query field
+ok 55 - schedule rejects an unknown query field
+  ---
+  duration_ms: 215.186541
+  type: 'test'
+  ...
+# Subtest: schedule distinguishes a malformed code from an unknown booking
+ok 56 - schedule distinguishes a malformed code from an unknown booking
+  ---
+  duration_ms: 347.412058
+  type: 'test'
+  ...
+# Subtest: cancel rejects missing or invalid tokens and all non-admin accounts
+ok 57 - cancel rejects missing or invalid tokens and all non-admin accounts
+  ---
+  duration_ms: 310.629743
+  type: 'test'
+  ...
+# Subtest: cancel rejects an unknown query field
+ok 58 - cancel rejects an unknown query field
+  ---
+  duration_ms: 225.378907
+  type: 'test'
+  ...
+# Subtest: cancel distinguishes a malformed code from an unknown booking
+ok 59 - cancel distinguishes a malformed code from an unknown booking
+  ---
+  duration_ms: 197.986101
+  type: 'test'
+  ...
+# Subtest: final-link rejects missing or invalid tokens and all non-admin accounts
+ok 60 - final-link rejects missing or invalid tokens and all non-admin accounts
+  ---
+  duration_ms: 336.925224
+  type: 'test'
+  ...
+# Subtest: final-link rejects an unknown query field
+ok 61 - final-link rejects an unknown query field
+  ---
+  duration_ms: 168.186758
+  type: 'test'
+  ...
+# Subtest: final-link distinguishes a malformed code from an unknown booking
+ok 62 - final-link distinguishes a malformed code from an unknown booking
+  ---
+  duration_ms: 204.616436
+  type: 'test'
+  ...
+# Subtest: create returns the accepted Premium snapshot, stores assignments and defers jobs
+ok 63 - create returns the accepted Premium snapshot, stores assignments and defers jobs
+  ---
+  duration_ms: 207.696761
+  type: 'test'
+  ...
+# Subtest: create copies the agreed class total, headcount and shoot-only assignments
+ok 64 - create copies the agreed class total, headcount and shoot-only assignments
+  ---
+  duration_ms: 268.808187
+  type: 'test'
+  ...
+# Subtest: create validates missing conversation
+ok 65 - create validates missing conversation
+  ---
+  duration_ms: 202.021577
+  type: 'test'
+  ...
+# Subtest: create validates blank conversation
+ok 66 - create validates blank conversation
+  ---
+  duration_ms: 179.587172
+  type: 'test'
+  ...
+# Subtest: create validates overlong conversation
+ok 67 - create validates overlong conversation
+  ---
+  duration_ms: 195.96276
+  type: 'test'
+  ...
+# Subtest: create validates missing assignments
+ok 68 - create validates missing assignments
+  ---
+  duration_ms: 246.219968
+  type: 'test'
+  ...
+# Subtest: create validates missing makeup
+ok 69 - create validates missing makeup
+  ---
+  duration_ms: 203.882994
+  type: 'test'
+  ...
+# Subtest: create validates missing shoot
+ok 70 - create validates missing shoot
+  ---
+  duration_ms: 189.608716
+  type: 'test'
+  ...
+# Subtest: create validates missing edit
+ok 71 - create validates missing edit
+  ---
+  duration_ms: 218.107783
+  type: 'test'
+  ...
+# Subtest: create validates pending proposal without editor
+ok 72 - create validates pending proposal without editor
+  ---
+  duration_ms: 278.782191
+  type: 'test'
+  ...
+# Subtest: create validates ineligible shooter
+ok 73 - create validates ineligible shooter
+  ---
+  duration_ms: 214.65966
+  type: 'test'
+  ...
+# Subtest: create validates unexpected assignment
+ok 74 - create validates unexpected assignment
+  ---
+  duration_ms: 173.553429
+  type: 'test'
+  ...
+# Subtest: create validates price
+ok 75 - create validates price
+  ---
+  duration_ms: 165.324504
+  type: 'test'
+  ...
+# Subtest: create validates status
+ok 76 - create validates status
+  ---
+  duration_ms: 179.203754
+  type: 'test'
+  ...
+# Subtest: create validates editedPhotos
+ok 77 - create validates editedPhotos
+  ---
+  duration_ms: 207.497477
+  type: 'test'
+  ...
+# Subtest: create validates makeupRequired
+ok 78 - create validates makeupRequired
+  ---
+  duration_ms: 224.636184
+  type: 'test'
+  ...
+# Subtest: create validates headcount
+ok 79 - create validates headcount
+  ---
+  duration_ms: 162.693047
+  type: 'test'
+  ...
+# Subtest: create validates extras
+ok 80 - create validates extras
+  ---
+  duration_ms: 157.399927
+  type: 'test'
+  ...
+# Subtest: create validates unexpected
+ok 81 - create validates unexpected
+  ---
+  duration_ms: 176.454767
+  type: 'test'
+  ...
+# Subtest: create distinguishes unknown conversations and staff from a valid creation
+ok 82 - create distinguishes unknown conversations and staff from a valid creation
+  ---
+  duration_ms: 192.790519
+  type: 'test'
+  ...
+# Subtest: create checks accepted times against current opening hours and resource holds
+ok 83 - create checks accepted times against current opening hours and resource holds
+  ---
+  duration_ms: 259.599264
+  type: 'test'
+  ...
+# Subtest: list returns the five seeded bookings in descending order with full detail
+ok 84 - list returns the five seeded bookings in descending order with full detail
+  ---
+  duration_ms: 219.575895
+  type: 'test'
+  ...
+# Subtest: detail returns ordered payments, resource names and actual job and photo progress
+ok 85 - detail returns ordered payments, resource names and actual job and photo progress
+  ---
+  duration_ms: 181.27008
+  type: 'test'
+  ...
+# Subtest: schedule validates missing items
+ok 86 - schedule validates missing items
+  ---
+  duration_ms: 186.036683
+  type: 'test'
+  ...
+# Subtest: schedule validates milestone count
+ok 87 - schedule validates milestone count
+  ---
+  duration_ms: 176.936173
+  type: 'test'
+  ...
+# Subtest: schedule validates changed resources
+ok 88 - schedule validates changed resources
+  ---
+  duration_ms: 191.987449
+  type: 'test'
+  ...
+# Subtest: schedule validates invalid start
+ok 89 - schedule validates invalid start
+  ---
+  duration_ms: 171.168293
+  type: 'test'
+  ...
+# Subtest: schedule validates invalid end
+ok 90 - schedule validates invalid end
+  ---
+  duration_ms: 164.21405
+  type: 'test'
+  ...
+# Subtest: schedule validates changed duration
+ok 91 - schedule validates changed duration
+  ---
+  duration_ms: 186.169802
+  type: 'test'
+  ...
+# Subtest: schedule validates unexpected milestone field
+ok 92 - schedule validates unexpected milestone field
+  ---
+  duration_ms: 172.521575
+  type: 'test'
+  ...
+# Subtest: schedule validates locked package
+ok 93 - schedule validates locked package
+  ---
+  duration_ms: 181.065364
+  type: 'test'
+  ...
+# Subtest: schedule validates unknown field
+ok 94 - schedule validates unknown field
+  ---
+  duration_ms: 179.789794
+  type: 'test'
+  ...
+# Subtest: cancel rejects unexpected body fields and accepts a bodyless request
+ok 95 - cancel rejects unexpected body fields and accepts a bodyless request
+  ---
+  duration_ms: 184.137477
+  type: 'test'
+  ...
+# Subtest: final-link stores and replaces an HTTPS link until receipt
+ok 96 - final-link stores and replaces an HTTPS link until receipt
+  ---
+  duration_ms: 207.240256
+  type: 'test'
+  ...
+# Subtest: final-link validates missing URL
+ok 97 - final-link validates missing URL
+  ---
+  duration_ms: 209.44619
+  type: 'test'
+  ...
+# Subtest: final-link validates HTTP URL
+ok 98 - final-link validates HTTP URL
+  ---
+  duration_ms: 159.346297
+  type: 'test'
+  ...
+# Subtest: final-link validates relative URL
+ok 99 - final-link validates relative URL
+  ---
+  duration_ms: 176.085323
+  type: 'test'
+  ...
+# Subtest: final-link validates missing host
+ok 100 - final-link validates missing host
+  ---
+  duration_ms: 190.908502
+  type: 'test'
+  ...
+# Subtest: final-link validates overlong URL
+ok 101 - final-link validates overlong URL
+  ---
+  duration_ms: 185.983919
+  type: 'test'
+  ...
+# Subtest: final-link validates unknown field
+ok 102 - final-link validates unknown field
+  ---
+  duration_ms: 203.967207
+  type: 'test'
+  ...
+# Subtest: final-link requires deposit
+ok 103 - final-link requires deposit
+  ---
+  duration_ms: 229.565717
+  type: 'test'
+  ...
+# Subtest: final-link requires remaining
+ok 104 - final-link requires remaining
+  ---
+  duration_ms: 190.316013
+  type: 'test'
+  ...
+# Subtest: final-link requires finished edit
+ok 105 - final-link requires finished edit
+  ---
+  duration_ms: 204.911498
+  type: 'test'
+  ...
+# Subtest: final-link requires booked status
+ok 106 - final-link requires booked status
+  ---
+  duration_ms: 180.657494
+  type: 'test'
+  ...
+# Subtest: create rejects malformed JSON and accepts the valid payload
+ok 107 - create rejects malformed JSON and accepts the valid payload
+  ---
+  duration_ms: 194.91265
+  type: 'test'
+  ...
+# Subtest: list returns an empty array when there are no bookings
+ok 108 - list returns an empty array when there are no bookings
+  ---
+  duration_ms: 204.831834
+  type: 'test'
+  ...
+# Subtest: detail exposes an editor handoff to the admin without publishing it
+ok 109 - detail exposes an editor handoff to the admin without publishing it
+  ---
+  duration_ms: 191.69186
+  type: 'test'
+  ...
+# Subtest: F4 PO36 detail exposes an invalidated accepted proposal and retains history
+ok 110 - F4 PO36 detail exposes an invalidated accepted proposal and retains history
+  ---
+  duration_ms: 858.670528
+  type: 'test'
+  ...
+# Subtest: F4 PO36 replaces an invalidated accepted proposal at the different time
+ok 111 - F4 PO36 replaces an invalidated accepted proposal at the different time
+  ---
+  duration_ms: 381.528223
+  type: 'test'
+  ...
+# Subtest: F4 PO36 replaces an invalidated accepted proposal at the same time
+ok 112 - F4 PO36 replaces an invalidated accepted proposal at the same time
+  ---
+  duration_ms: 367.892546
+  type: 'test'
+  ...
+# Subtest: F4 PO36 list exposes the invalidated accepted proposal metadata
+ok 113 - F4 PO36 list exposes the invalidated accepted proposal metadata
+  ---
+  duration_ms: 362.407071
+  type: 'test'
+  ...
+# Subtest: F4 PO36 costume-only additions and removals preserve the accepted proposal
+ok 114 - F4 PO36 costume-only additions and removals preserve the accepted proposal
+  ---
+  duration_ms: 497.365355
+  type: 'test'
+  ...
+# Subtest: F4 PO36 detail exposes an invalidated pending proposal and retains history
+ok 115 - F4 PO36 detail exposes an invalidated pending proposal and retains history
+  ---
+  duration_ms: 299.332151
+  type: 'test'
+  ...
+# Subtest: F4 PO36 replaces an invalidated pending proposal at the different time
+ok 116 - F4 PO36 replaces an invalidated pending proposal at the different time
+  ---
+  duration_ms: 396.063695
+  type: 'test'
+  ...
+# Subtest: F4 PO36 replaces an invalidated pending proposal at the same time
+ok 117 - F4 PO36 replaces an invalidated pending proposal at the same time
+  ---
+  duration_ms: 401.48355
+  type: 'test'
+  ...
+# Subtest: F4 PO36 list exposes the invalidated pending proposal metadata
+ok 118 - F4 PO36 list exposes the invalidated pending proposal metadata
+  ---
+  duration_ms: 412.807724
+  type: 'test'
+  ...
+# Subtest: F4 PO36 costume-only additions and removals preserve the pending proposal
+ok 119 - F4 PO36 costume-only additions and removals preserve the pending proposal
+  ---
+  duration_ms: 454.22009
+  type: 'test'
+  ...
+# Subtest: F4 PO36 fresh-seed summaries and proposal history expose null invalidation metadata
+ok 120 - F4 PO36 fresh-seed summaries and proposal history expose null invalidation metadata
+  ---
+  duration_ms: 263.473164
+  type: 'test'
+  ...
+# Subtest: F4 PO36 S4 invalidated detail remains Admin-only and refusals preserve the thread
+ok 121 - F4 PO36 S4 invalidated detail remains Admin-only and refusals preserve the thread
+  ---
+  duration_ms: 384.747893
+  type: 'test'
+  ...
+# Subtest: F4 PO36 Admin text preserves an invalidated proposal and its metadata
+ok 122 - F4 PO36 Admin text preserves an invalidated proposal and its metadata
+  ---
+  duration_ms: 310.5335
+  type: 'test'
+  ...
+# Subtest: F4 PO36 changing only package invalidates the pending proposal
+ok 123 - F4 PO36 changing only package invalidates the pending proposal
+  ---
+  duration_ms: 323.743452
+  type: 'test'
+  ...
+# Subtest: F4 PO36 changing only unclassified extra invalidates the pending proposal
+ok 124 - F4 PO36 changing only unclassified extra invalidates the pending proposal
+  ---
+  duration_ms: 341.576484
+  type: 'test'
+  ...
+# Subtest: F4 PO36 changing only makeup removal invalidates the pending proposal
+ok 125 - F4 PO36 changing only makeup removal invalidates the pending proposal
+  ---
+  duration_ms: 377.287022
+  type: 'test'
+  ...
+# Subtest: F4 PO36 refuses the invalidated answer and accepts fresh agreement after replacement
+ok 126 - F4 PO36 refuses the invalidated answer and accepts fresh agreement after replacement
+  ---
+  duration_ms: 471.133917
+  type: 'test'
+  ...
+# Subtest: F4 PO36 a replacement refused for outside hours preserves invalidation and history
+ok 127 - F4 PO36 a replacement refused for outside hours preserves invalidation and history
+  ---
+  duration_ms: 371.149018
+  type: 'test'
+  ...
+# Subtest: F4 PO36 a replacement refused for clash preserves invalidation and history
+ok 128 - F4 PO36 a replacement refused for clash preserves invalidation and history
+  ---
+  duration_ms: 333.421716
+  type: 'test'
+  ...
+# Subtest: F4 PO36 changing shootType without a chosen package invalidates the accepted proposal
+ok 129 - F4 PO36 changing shootType without a chosen package invalidates the accepted proposal
+  ---
+  duration_ms: 327.716199
+  type: 'test'
+  ...
+# Subtest: F4 PO36 a first booking request invalidates a proposal with no earlier request
+ok 130 - F4 PO36 a first booking request invalidates a proposal with no earlier request
+  ---
+  duration_ms: 427.183501
+  type: 'test'
+  ...
+# Subtest: F4 PO36 a new request preserves a declined proposal
+ok 131 - F4 PO36 a new request preserves a declined proposal
+  ---
+  duration_ms: 300.525268
+  type: 'test'
+  ...
+# Subtest: F4 lists every seeded summary in ascending ID order
+ok 132 - F4 lists every seeded summary in ascending ID order
+  ---
+  duration_ms: 768.474818
+  type: 'test'
+  ...
+# Subtest: F4 returns an empty list when there are no conversations
+ok 133 - F4 returns an empty list when there are no conversations
+  ---
+  duration_ms: 276.396914
+  type: 'test'
+  ...
+# Subtest: F4 opens the selected thread with its booking, decision and ordered history
+ok 134 - F4 opens the selected thread with its booking, decision and ordered history
+  ---
+  duration_ms: 240.359853
+  type: 'test'
+  ...
+# Subtest: F4 trims the first reply and preserves the proposal and booking on later replies
+ok 135 - F4 trims the first reply and preserves the proposal and booking on later replies
+  ---
+  duration_ms: 309.769335
+  type: 'test'
+  ...
+# Subtest: F4 sends a first offer and replaces pending, declined and accepted offers without reserving the slot
+ok 136 - F4 sends a first offer and replaces pending, declined and accepted offers without reserving the slot
+  ---
+  duration_ms: 359.200686
+  type: 'test'
+  ...
+# Subtest: F4 only the replacement sent over HTTP can be accepted or declined
+ok 137 - F4 only the replacement sent over HTTP can be accepted or declined
+  ---
+  duration_ms: 271.287492
+  type: 'test'
+  ...
+# Subtest: F4 snapshots class prices at both headcount limits and keeps historical prices and photo limits
+ok 138 - F4 snapshots class prices at both headcount limits and keeps historical prices and photo limits
+  ---
+  duration_ms: 357.643125
+  type: 'test'
+  ...
+# Subtest: F4 snapshots selected makeup for a package that does not include it
+ok 139 - F4 snapshots selected makeup for a package that does not include it
+  ---
+  duration_ms: 218.126156
+  type: 'test'
+  ...
+# Subtest: F4 accepts same-day and past proposals within opening hours
+ok 140 - F4 accepts same-day and past proposals within opening hours
+  ---
+  duration_ms: 224.962928
+  type: 'test'
+  ...
+# Subtest: F4 protects the list endpoint and rejects business query fields
+ok 141 - F4 protects the list endpoint and rejects business query fields
+  ---
+  duration_ms: 216.755171
+  type: 'test'
+  ...
+# Subtest: F4 protects the detail endpoint and rejects business query fields
+ok 142 - F4 protects the detail endpoint and rejects business query fields
+  ---
+  duration_ms: 204.702849
+  type: 'test'
+  ...
+# Subtest: F4 protects the reply endpoint and rejects business query fields
+ok 143 - F4 protects the reply endpoint and rejects business query fields
+  ---
+  duration_ms: 297.755174
+  type: 'test'
+  ...
+# Subtest: F4 protects the proposal endpoint and rejects business query fields
+ok 144 - F4 protects the proposal endpoint and rejects business query fields
+  ---
+  duration_ms: 291.764632
+  type: 'test'
+  ...
+# Subtest: F4 rejects bodies on both GET endpoints
+ok 145 - F4 rejects bodies on both GET endpoints
+  ---
+  duration_ms: 222.725487
+  type: 'test'
+  ...
+# Subtest: F4 validates the conversation ID and returns 404 for an unknown thread on detail
+ok 146 - F4 validates the conversation ID and returns 404 for an unknown thread on detail
+  ---
+  duration_ms: 191.812277
+  type: 'test'
+  ...
+# Subtest: F4 validates the conversation ID and returns 404 for an unknown thread on reply
+ok 147 - F4 validates the conversation ID and returns 404 for an unknown thread on reply
+  ---
+  duration_ms: 182.571157
+  type: 'test'
+  ...
+# Subtest: F4 validates the conversation ID and returns 404 for an unknown thread on proposal
+ok 148 - F4 validates the conversation ID and returns 404 for an unknown thread on proposal
+  ---
+  duration_ms: 258.774871
+  type: 'test'
+  ...
+# Subtest: F4 rejects malformed JSON and non-object bodies on both writes
+ok 149 - F4 rejects malformed JSON and non-object bodies on both writes
+  ---
+  duration_ms: 196.238773
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid reply text and unexpected reply fields
+ok 150 - F4 rejects invalid reply text and unexpected reply fields
+  ---
+  duration_ms: 218.795566
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid packageId without changing the offer
+ok 151 - F4 rejects invalid packageId without changing the offer
+  ---
+  duration_ms: 195.44762
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid item count without changing the offer
+ok 152 - F4 rejects invalid item count without changing the offer
+  ---
+  duration_ms: 210.676069
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid milestone label without changing the offer
+ok 153 - F4 rejects invalid milestone label without changing the offer
+  ---
+  duration_ms: 226.776552
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid milestone resources without changing the offer
+ok 154 - F4 rejects invalid milestone resources without changing the offer
+  ---
+  duration_ms: 212.645065
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid milestone start without changing the offer
+ok 155 - F4 rejects invalid milestone start without changing the offer
+  ---
+  duration_ms: 199.701182
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid milestone end without changing the offer
+ok 156 - F4 rejects invalid milestone end without changing the offer
+  ---
+  duration_ms: 180.519802
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid milestone order without changing the offer
+ok 157 - F4 rejects invalid milestone order without changing the offer
+  ---
+  duration_ms: 211.463649
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid class headcount without changing the offer
+ok 158 - F4 rejects invalid class headcount without changing the offer
+  ---
+  duration_ms: 259.245633
+  type: 'test'
+  ...
+# Subtest: F4 rejects invalid fixed-price headcount without changing the offer
+ok 159 - F4 rejects invalid fixed-price headcount without changing the offer
+  ---
+  duration_ms: 230.853183
+  type: 'test'
+  ...
+# Subtest: F4 rejects unexpected proposal and milestone fields including server-owned snapshots
+ok 160 - F4 rejects unexpected proposal and milestone fields including server-owned snapshots
+  ---
+  duration_ms: 239.425849
+  type: 'test'
+  ...
+# Subtest: F4 returns 404 for an unknown catalogue package or schedule resource
+ok 161 - F4 returns 404 for an unknown catalogue package or schedule resource
+  ---
+  duration_ms: 180.729786
+  type: 'test'
+  ...
+# Subtest: F4 validates makeup staffing before opening hours or clashes
+ok 162 - F4 validates makeup staffing before opening hours or clashes
+  ---
+  duration_ms: 267.639778
+  type: 'test'
+  ...
+# Subtest: F4 refuses a booked proposal and both writes on a completed thread
+ok 163 - F4 refuses a booked proposal and both writes on a completed thread
+  ---
+  duration_ms: 242.334262
+  type: 'test'
+  ...
+# Subtest: F4 preserves agreement when a proposal falls outside current weekday or weekend hours
+ok 164 - F4 preserves agreement when a proposal falls outside current weekday or weekend hours
+  ---
+  duration_ms: 182.820284
+  type: 'test'
+  ...
+# Subtest: F4 reports the first schedule clash and preserves the accepted proposal
+ok 165 - F4 reports the first schedule clash and preserves the accepted proposal
+  ---
+  duration_ms: 153.256187
+  type: 'test'
+  ...
+# Subtest: F4 returns a safe 500 on a database failure for each endpoint
+ok 166 - F4 returns a safe 500 on a database failure for each endpoint
+  ---
+  duration_ms: 154.794465
+  type: 'test'
+  ...
+# Subtest: F4 resolves distinct resource names in first-use order and keeps unlabelled legacy resources
+ok 167 - F4 resolves distinct resource names in first-use order and keeps unlabelled legacy resources
+  ---
+  duration_ms: 166.895666
+  type: 'test'
+  ...
+# Subtest: S4 customer2 cannot read Linh through the admin list, detail or either write response
+ok 168 - S4 customer2 cannot read Linh through the admin list, detail or either write response
+  ---
+  duration_ms: 174.705073
+  type: 'test'
+  ...
+# Subtest: customer conversations
+    # Subtest: GET /api/conversations and /api/conversations/{conversationId}
+        # Subtest: F3 Linh lists her three threads only, latest message first, as summaries
+        ok 1 - F3 Linh lists her three threads only, latest message first, as summaries
+          ---
+          duration_ms: 206.059422
+          type: 'test'
+          ...
+        # Subtest: F3 another customer sees only her own thread, without a proposal
+        ok 2 - F3 another customer sees only her own thread, without a proposal
+          ---
+          duration_ms: 205.044773
+          type: 'test'
+          ...
+        # Subtest: F3 the list follows the latest message
+        ok 3 - F3 the list follows the latest message
+          ---
+          duration_ms: 221.035144
+          type: 'test'
+          ...
+        # Subtest: F3 the detail has the summary and every message oldest first, with its kind fields
+        ok 4 - F3 the detail has the summary and every message oldest first, with its kind fields
+          ---
+          duration_ms: 187.758782
+          type: 'test'
+          ...
+        # Subtest: F3 no token or a bad token is 401, another role is 403, for the list and a detail
+        ok 5 - F3 no token or a bad token is 401, another role is 403, for the list and a detail
+          ---
+          duration_ms: 242.628039
+          type: 'test'
+          ...
+        # Subtest: F3 a detail: 404 for no thread, 403 for another customer, 400 for an invalid ID, in that order
+        ok 6 - F3 a detail: 404 for no thread, 403 for another customer, 400 for an invalid ID, in that order
+          ---
+          duration_ms: 228.35528
+          type: 'test'
+          ...
+        # Subtest: F3 a query parameter other than mode is refused; mode changes nothing on the server
+        ok 7 - F3 a query parameter other than mode is refused; mode changes nothing on the server
+          ---
+          duration_ms: 186.020999
+          type: 'test'
+          ...
+        1..7
+    ok 1 - GET /api/conversations and /api/conversations/{conversationId}
+      ---
+      duration_ms: 1478.019564
+      type: 'suite'
+      ...
+    # Subtest: POST /api/conversations/messages
+        # Subtest: F3 a text in a thread of hers is added last, stored, and read back
+        ok 1 - F3 a text in a thread of hers is added last, stored, and read back
+          ---
+          duration_ms: 192.997449
+          type: 'test'
+          ...
+        # Subtest: F3 a booking request: the server adds the package name and shoot type, and stores it
+        ok 2 - F3 a booking request: the server adds the package name and shoot type, and stores it
+          ---
+          duration_ms: 177.899679
+          type: 'test'
+          ...
+        # Subtest: F3 a per-person request keeps its head count; one without a package keeps her shoot type
+        ok 3 - F3 a per-person request keeps its head count; one without a package keeps her shoot type
+          ---
+          duration_ms: 268.626391
+          type: 'test'
+          ...
+        # Subtest: F3 a past or today preferred time is accepted: it is a wish, not a schedule
+        ok 4 - F3 a past or today preferred time is accepted: it is a wish, not a schedule
+          ---
+          duration_ms: 395.519734
+          type: 'test'
+          ...
+        # Subtest: which thread a message goes to
+            # Subtest: F3 with an open thread: the services page, a booked thread and a finished thread
+            ok 1 - F3 with an open thread: the services page, a booked thread and a finished thread
+              ---
+              duration_ms: 487.698364
+              type: 'test'
+              ...
+            # Subtest: F3 without an open thread: a text from the services page joins the latest unfinished thread
+            ok 2 - F3 without an open thread: a text from the services page joins the latest unfinished thread
+              ---
+              duration_ms: 211.334374
+              type: 'test'
+              ...
+            # Subtest: F3 without an open thread: a booking request opens a new thread, then it is the open one
+            ok 3 - F3 without an open thread: a booking request opens a new thread, then it is the open one
+              ---
+              duration_ms: 309.943038
+              type: 'test'
+              ...
+            # Subtest: F3 without an open thread: a message from a finished thread opens a new thread, never a booked one
+            ok 4 - F3 without an open thread: a message from a finished thread opens a new thread, never a booked one
+              ---
+              duration_ms: 343.981114
+              type: 'test'
+              ...
+            # Subtest: F3 a customer with no unfinished thread gets a new thread for a text
+            ok 5 - F3 a customer with no unfinished thread gets a new thread for a text
+              ---
+              duration_ms: 177.036443
+              type: 'test'
+              ...
+            1..5
+        ok 5 - which thread a message goes to
+          ---
+          duration_ms: 1530.676993
+          type: 'suite'
+          ...
+        # Subtest: refusals change nothing
+            # Subtest: F3 401 and 403 before anything else
+            ok 1 - F3 401 and 403 before anything else
+              ---
+              duration_ms: 239.826108
+              type: 'test'
+              ...
+            # Subtest: F3 each wrong field gets its message, together, and nothing is added
+            ok 2 - F3 each wrong field gets its message, together, and nothing is added
+              ---
+              duration_ms: 254.15185
+              type: 'test'
+              ...
+            # Subtest: F3 each wrong field of a booking request gets its message, and nothing is added
+            ok 3 - F3 each wrong field of a booking request gets its message, and nothing is added
+              ---
+              duration_ms: 358.106271
+              type: 'test'
+              ...
+            # Subtest: F3 broken JSON is 400 and adds nothing
+            ok 4 - F3 broken JSON is 400 and adds nothing
+              ---
+              duration_ms: 246.386902
+              type: 'test'
+              ...
+            # Subtest: F3 400 before 404 before 403 for the thread in the body, and nothing is added
+            ok 5 - F3 400 before 404 before 403 for the thread in the body, and nothing is added
+              ---
+              duration_ms: 257.661711
+              type: 'test'
+              ...
+            1..5
+        ok 6 - refusals change nothing
+          ---
+          duration_ms: 1356.632909
+          type: 'suite'
+          ...
+        # Subtest: a text changes no agreement (PO 36)
+            # Subtest: F3 "em đồng ý" does not accept a pending proposal
+            ok 1 - F3 "em đồng ý" does not accept a pending proposal
+              ---
+              duration_ms: 197.414429
+              type: 'test'
+              ...
+            # Subtest: F3 asking for another time in a text does not end an accepted proposal
+            ok 2 - F3 asking for another time in a text does not end an accepted proposal
+              ---
+              duration_ms: 278.996756
+              type: 'test'
+              ...
+            1..2
+        ok 7 - a text changes no agreement (PO 36)
+          ---
+          duration_ms: 476.700099
+          type: 'suite'
+          ...
+        1..7
+    ok 2 - POST /api/conversations/messages
+      ---
+      duration_ms: 4399.797409
+      type: 'suite'
+      ...
+    # Subtest: POST /api/conversations/{conversationId}/proposal-answers
+        # Subtest: F6 accepting the pending proposal: Đã chốt lịch, accepted, a proposalAnswer message, stored
+        ok 1 - F6 accepting the pending proposal: Đã chốt lịch, accepted, a proposalAnswer message, stored
+          ---
+          duration_ms: 219.549851
+          type: 'test'
+          ...
+        # Subtest: F6 declining keeps Đang tư vấn; answering again is 409 and adds no second answer
+        ok 2 - F6 declining keeps Đang tư vấn; answering again is 409 and adds no second answer
+          ---
+          duration_ms: 223.123883
+          type: 'test'
+          ...
+        # Subtest: F6 two answers sent at the same time: one succeeds, one is 409, one answer is stored
+        ok 3 - F6 two answers sent at the same time: one succeeds, one is 409, one answer is stored
+          ---
+          duration_ms: 194.691016
+          type: 'test'
+          ...
+        # Subtest: F6 a replaced proposal is 409; the new one can be answered
+        ok 4 - F6 a replaced proposal is 409; the new one can be answered
+          ---
+          duration_ms: 221.269959
+          type: 'test'
+          ...
+        # Subtest: F6 a booked or finished thread cannot answer a proposal any more
+        ok 5 - F6 a booked or finished thread cannot answer a proposal any more
+          ---
+          duration_ms: 235.072807
+          type: 'test'
+          ...
+        # Subtest: F6 a proposal not in the thread is 404; no thread 404; another customer 403
+        ok 6 - F6 a proposal not in the thread is 404; no thread 404; another customer 403
+          ---
+          duration_ms: 201.576817
+          type: 'test'
+          ...
+        # Subtest: F6 401, 403 and every 400 of the body and the path, before the thread is looked up
+        ok 7 - F6 401, 403 and every 400 of the body and the path, before the thread is looked up
+          ---
+          duration_ms: 213.876577
+          type: 'test'
+          ...
+        1..7
+    ok 3 - POST /api/conversations/{conversationId}/proposal-answers
+      ---
+      duration_ms: 1509.740749
+      type: 'suite'
+      ...
+    1..3
+ok 169 - customer conversations
+  ---
+  duration_ms: 7826.293781
+  type: 'suite'
+  ...
+# Subtest: F7 lists only caller bookings, newest code first, with historical snapshots and no internal data
+ok 170 - F7 lists only caller bookings, newest code first, with historical snapshots and no internal data
+  ---
+  duration_ms: 824.726647
+  type: 'test'
+  ...
+# Subtest: F7 reminders preserve historical sent records and exclude cancelled/replaced bookings
+ok 171 - F7 reminders preserve historical sent records and exclude cancelled/replaced bookings
+  ---
+  duration_ms: 274.097497
+  type: 'test'
+  ...
+# Subtest: F7 reads and payments enforce role and ownership before changing data
+ok 172 - F7 reads and payments enforce role and ownership before changing data
+  ---
+  duration_ms: 381.837328
+  type: 'test'
+  ...
+# Subtest: F7 validates query, path, missing records and malformed JSON; mode is accepted and ignored
+ok 173 - F7 validates query, path, missing records and malformed JSON; mode is accepted and ignored
+  ---
+  duration_ms: 226.790699
+  type: 'test'
+  ...
+# Subtest: F7 a customer read rejects a JSON body and expires only their own pending attempts
+ok 174 - F7 a customer read rejects a JSON body and expires only their own pending attempts
+  ---
+  duration_ms: 214.876015
+  type: 'test'
+  ...
+# Subtest: F7 missing gateway configuration returns a safe error and creates no attempt
+ok 175 - F7 missing gateway configuration returns a safe error and creates no attempt
+  ---
+  duration_ms: 213.598075
+  type: 'test'
+  ...
+# Subtest: requireAuth reads the account
+    # Subtest: requireAuth: an active Admin gets through
+    ok 1 - requireAuth: an active Admin gets through
+      ---
+      duration_ms: 31.675084
+      type: 'test'
+      ...
+    # Subtest: requireAuth: the valid token of a locked Admin gets 401 on any protected route
+    ok 2 - requireAuth: the valid token of a locked Admin gets 401 on any protected route
+      ---
+      duration_ms: 7.925462
+      type: 'test'
+      ...
+    # Subtest: requireAuth: the valid token of an account that no longer exists gets 401
+    ok 3 - requireAuth: the valid token of an account that no longer exists gets 401
+      ---
+      duration_ms: 5.28546
+      type: 'test'
+      ...
+    # Subtest: requireAuth: an account locked after its token was made is refused from then on
+    ok 4 - requireAuth: an account locked after its token was made is refused from then on
+      ---
+      duration_ms: 13.109183
+      type: 'test'
+      ...
+    1..4
+ok 176 - requireAuth reads the account
+  ---
+  duration_ms: 502.636653
+  type: 'suite'
+  ...
+# Subtest: staff jobs
+    # Subtest: GET /api/staff/jobs
+        # Subtest: F8 Tuấn lists his jobs only: dated jobs earliest first, then edit jobs by booking code
+        ok 1 - F8 Tuấn lists his jobs only: dated jobs earliest first, then edit jobs by booking code
+          ---
+          duration_ms: 324.180018
+          type: 'test'
+          ...
+        # Subtest: F8 Mai sees only her make-up jobs; a staff member with no job gets an empty list
+        ok 2 - F8 Mai sees only her make-up jobs; a staff member with no job gets an empty list
+          ---
+          duration_ms: 304.867428
+          type: 'test'
+          ...
+        # Subtest: F8 jobs of a cancelled booking stay listed, locked by rule 5 (PO 26)
+        ok 3 - F8 jobs of a cancelled booking stay listed, locked by rule 5 (PO 26)
+          ---
+          duration_ms: 251.061414
+          type: 'test'
+          ...
+        # Subtest: F8 401 without a valid token, 403 for every other role, 400 for a query parameter
+        ok 4 - F8 401 without a valid token, 403 for every other role, 400 for a query parameter
+          ---
+          duration_ms: 395.765037
+          type: 'test'
+          ...
+        1..4
+    ok 1 - GET /api/staff/jobs
+      ---
+      duration_ms: 1277.585497
+      type: 'suite'
+      ...
+    # Subtest: GET /api/staff/jobs/{jobId}
+        # Subtest: F8 the shoot job of GS-1024 as in the contract example, with an empty preview list
+        ok 1 - F8 the shoot job of GS-1024 as in the contract example, with an empty preview list
+          ---
+          duration_ms: 230.76387
+          type: 'test'
+          ...
+        # Subtest: F8 the make-up job has no preview, selection or editing part
+        ok 2 - F8 the make-up job has no preview, selection or editing part
+          ---
+          duration_ms: 274.866436
+          type: 'test'
+          ...
+        # Subtest: F8 the edit job before any choice: empty unlocked choice, cannot start
+        ok 3 - F8 the edit job before any choice: empty unlocked choice, cannot start
+          ---
+          duration_ms: 219.645512
+          type: 'test'
+          ...
+        # Subtest: F8 the editor sees the saved choice and its notes in order, before and after the lock
+        ok 4 - F8 the editor sees the saved choice and its notes in order, before and after the lock
+          ---
+          duration_ms: 241.734815
+          type: 'test'
+          ...
+        # Subtest: F8 another staff member’s job is 403, an unknown or malformed ID 404, other roles 403
+        ok 5 - F8 another staff member’s job is 403, an unknown or malformed ID 404, other roles 403
+          ---
+          duration_ms: 282.072104
+          type: 'test'
+          ...
+        1..5
+    ok 2 - GET /api/staff/jobs/{jobId}
+      ---
+      duration_ms: 1250.336823
+      type: 'suite'
+      ...
+    # Subtest: PATCH /api/staff/jobs/{jobId}
+        # Subtest: F8 any order of statuses, and naming the current one answers 200 unchanged (PO 26)
+        ok 1 - F8 any order of statuses, and naming the current one answers 200 unchanged (PO 26)
+          ---
+          duration_ms: 309.46125
+          type: 'test'
+          ...
+        # Subtest: F8 400 for a bad body: unknown status, missing, another field, broken JSON; nothing changes
+        ok 2 - F8 400 for a bad body: unknown status, missing, another field, broken JSON; nothing changes
+          ---
+          duration_ms: 239.686776
+          type: 'test'
+          ...
+        # Subtest: F8 checked in order: 401/403 role, then 400 body, then 404 job, then 403 owner
+        ok 3 - F8 checked in order: 401/403 role, then 400 body, then 404 job, then 403 owner
+          ---
+          duration_ms: 242.521561
+          type: 'test'
+          ...
+        # Subtest: F8 rule 5: a cancelled booking’s job is refused, also naming its current status
+        ok 4 - F8 rule 5: a cancelled booking’s job is refused, also naming its current status
+          ---
+          duration_ms: 262.070735
+          type: 'test'
+          ...
+        # Subtest: F8 rule 6: shoot and make-up locked once the remaining is paid, also the same status
+        ok 5 - F8 rule 6: shoot and make-up locked once the remaining is paid, also the same status
+          ---
+          duration_ms: 235.002324
+          type: 'test'
+          ...
+        # Subtest: F8 rule 8: the edit job is locked as a whole once Admin set the final link
+        ok 6 - F8 rule 8: the edit job is locked as a whole once Admin set the final link
+          ---
+          duration_ms: 225.089565
+          type: 'test'
+          ...
+        # Subtest: rule 9: the edit job starts only with a saved choice and the remaining paid
+            # Subtest: F8 refused with no choice, with a choice but nothing paid, a live payment or a failed one
+            ok 1 - F8 refused with no choice, with a choice but nothing paid, a live payment or a failed one
+              ---
+              duration_ms: 353.240064
+              type: 'test'
+              ...
+            # Subtest: F8 allowed once the choice is saved and the remaining paid; back to Chưa bắt đầu is never held
+            ok 2 - F8 allowed once the choice is saved and the remaining paid; back to Chưa bắt đầu is never held
+              ---
+              duration_ms: 313.122026
+              type: 'test'
+              ...
+            1..2
+        ok 7 - rule 9: the edit job starts only with a saved choice and the remaining paid
+          ---
+          duration_ms: 666.717159
+          type: 'suite'
+          ...
+        # Subtest: rule 7: shoot and make-up held at Hoàn thành while a remaining payment is live (PO 34)
+            # Subtest: PO34 moving either job back is 409 with its own sentence and details.expiresAt
+            ok 1 - PO34 moving either job back is 409 with its own sentence and details.expiresAt
+              ---
+              duration_ms: 262.585918
+              type: 'test'
+              ...
+            # Subtest: PO34 naming Hoàn thành again answers 200 unchanged; the detail shows the hold
+            ok 2 - PO34 naming Hoàn thành again answers 200 unchanged; the detail shows the hold
+              ---
+              duration_ms: 254.346957
+              type: 'test'
+              ...
+            # Subtest: PO34 several payments: the latest live deadline counts, a failed one does not unlock
+            ok 3 - PO34 several payments: the latest live deadline counts, a failed one does not unlock
+              ---
+              duration_ms: 244.034996
+              type: 'test'
+              ...
+            # Subtest: PO34 the hold ends by itself at the latest expiresAt, by the app’s clock, with no write
+            ok 4 - PO34 the hold ends by itself at the latest expiresAt, by the app’s clock, with no write
+              ---
+              duration_ms: 243.567984
+              type: 'test'
+              ...
+            # Subtest: PO34 PO35 only failed payments, or a late success stored Thất bại, hold nothing
+            ok 5 - PO34 PO35 only failed payments, or a late success stored Thất bại, hold nothing
+              ---
+              duration_ms: 235.249434
+              type: 'test'
+              ...
+            # Subtest: PO34 a job that is not Hoàn thành is not held: it can take any status during a payment
+            ok 6 - PO34 a job that is not Hoàn thành is not held: it can take any status during a payment
+              ---
+              duration_ms: 221.128346
+              type: 'test'
+              ...
+            # Subtest: PO34 once paid, rule 6 replaces rule 7 for both jobs, same status included
+            ok 7 - PO34 once paid, rule 6 replaces rule 7 for both jobs, same status included
+              ---
+              duration_ms: 238.156887
+              type: 'test'
+              ...
+            # Subtest: PO34 a cancelled booking stays locked by rule 5 whatever its payments
+            ok 8 - PO34 a cancelled booking stays locked by rule 5 whatever its payments
+              ---
+              duration_ms: 220.854651
+              type: 'test'
+              ...
+            1..8
+        ok 8 - rule 7: shoot and make-up held at Hoàn thành while a remaining payment is live (PO 34)
+          ---
+          duration_ms: 1920.508757
+          type: 'suite'
+          ...
+        1..8
+    ok 3 - PATCH /api/staff/jobs/{jobId}
+      ---
+      duration_ms: 4101.735271
+      type: 'suite'
+      ...
+    # Subtest: detailed editing: PATCH …/editing and POST …/editing/report
+        # Subtest: F8 the edit job’s detail carries editing; other job types answer editing: null
+        ok 1 - F8 the edit job’s detail carries editing; other job types answer editing: null
+          ---
+          duration_ms: 256.244629
+          type: 'test'
+          ...
+        # Subtest: F8 before the remaining is paid the editor reads but cannot change editing
+        ok 2 - F8 before the remaining is paid the editor reads but cannot change editing
+          ---
+          duration_ms: 212.171883
+          type: 'test'
+          ...
+        # Subtest: F8 a batch of changes and a due date: Đang làm, version 2, counts, stored together
+        ok 3 - F8 a batch of changes and a due date: Đang làm, version 2, counts, stored together
+          ---
+          duration_ms: 220.190104
+          type: 'test'
+          ...
+        # Subtest: F8 every body error is 400 and nothing of the batch is written
+        ok 4 - F8 every body error is 400 and nothing of the batch is written
+          ---
+          duration_ms: 335.134853
+          type: 'test'
+          ...
+        # Subtest: F8 a stale version is 409 and changes nothing
+        ok 5 - F8 a stale version is 409 and changes nothing
+          ---
+          duration_ms: 212.279288
+          type: 'test'
+          ...
+        # Subtest: F8 who and which job: 401, 403 role and owner, 404, 409 for a job that is not edit
+        ok 6 - F8 who and which job: 401, 403 role and owner, 404, 409 for a job that is not edit
+          ---
+          duration_ms: 265.15586
+          type: 'test'
+          ...
+        # Subtest: F8 the final link and a cancellation lock editing and the report
+        ok 7 - F8 the final link and a cancellation lock editing and the report
+          ---
+          duration_ms: 203.988737
+          type: 'test'
+          ...
+        # Subtest: F8 report: refused while photos are unfinished, then done, with a hand-off link
+        ok 8 - F8 report: refused while photos are unfinished, then done, with a hand-off link
+          ---
+          duration_ms: 231.921169
+          type: 'test'
+          ...
+        # Subtest: F8 report retry: after a due-date-only edit, the preceding input version is stale
+        ok 9 - F8 report retry: after a due-date-only edit, the preceding input version is stale
+          ---
+          duration_ms: 293.928259
+          type: 'test'
+          ...
+        # Subtest: F8 PO26 compatibility: Hoàn thành marks every photo done, Chưa bắt đầu resets them
+        ok 10 - F8 PO26 compatibility: Hoàn thành marks every photo done, Chưa bắt đầu resets them
+          ---
+          duration_ms: 196.767552
+          type: 'test'
+          ...
+        1..10
+    ok 4 - detailed editing: PATCH …/editing and POST …/editing/report
+      ---
+      duration_ms: 2428.461083
+      type: 'suite'
+      ...
+    1..4
+ok 177 - staff jobs
+  ---
+  duration_ms: 9556.279674
+  type: 'suite'
+  ...
+1..177
+# tests 308
+# suites 36
+# pass 308
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94227.568683

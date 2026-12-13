@@ -1,0 +1,1 @@
+GS-1020 ready (paid-link): {"status":"Đã đặt lịch","previews":12,"remaining":1,"final_link":"https://example.com/anh-cuoi/GS-1020","edit":"Chưa bắt đầu"}

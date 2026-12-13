@@ -1,0 +1,622 @@
+{
+  "environment": {
+    "scenario": "change",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/841541421962/scratchpad/build",
+    "buildIndexSha256": "7f3be18330a67c1a671d30bac928456c4ce6e01b50c4a1a4e209c3d1680a26ff",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T06:29:38.672Z",
+  "passed": 75,
+  "total": 85,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-offer-accepted: accepted prop-offer-accepted, no booking, 3 messages (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "kind": "ui",
+      "name": "initial chat: the proposal card says Bạn đã đồng ý with no answer button, the agreed note is shown, status Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"cards\":[null,\"Bạn đã đồng ý\"],\"note\":\"Bạn đã đồng ý giờ đề xuất. Đây chưa phải booking: studio kiểm tra lại thợ chụp, makeup và phòng rồi mới tạo booking.\",\"chip\":\"Đã chốt lịch\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "chat → Gửi yêu cầu đặt lịch opens /yeu-cau with this thread (conversationId in the query)",
+      "ok": true,
+      "detail": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-offer-accepted"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard change-1280: every Tab stop of the form on screen and not covered (13 stops)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "form before sending: Chưa chọn gói, Tốt nghiệp cá nhân, 2026-10-27 09:00, Trang điểm (only the day differs from the latest request)",
+      "ok": true,
+      "detail": "{\"packageId\":\"none\",\"shootType\":\"Tốt nghiệp cá nhân\",\"headcount\":\"\",\"date\":\"2026-10-27\",\"time\":\"09:00\",\"extras\":[\"Trang điểm\"],\"text\":\"Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "submit change-1280: two Enter presses send one POST /api/conversations/messages and the app moves to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"posts\":1,\"path\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "the POST the form sent: kind bookingRequest, conversationId conv-offer-accepted, packageId null, 2026-10-27T09:00:00+07:00, extras [Trang điểm]",
+      "ok": true,
+      "detail": "{\"kind\":\"bookingRequest\",\"text\":\"Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.\",\"request\":{\"packageId\":null,\"preferredStart\":\"2026-10-27T09:00:00+07:00\",\"extras\":[\"Trang điểm\"],\"shootType\":\"Tốt nghiệp cá nhân\"},\"conversationId\":\"conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "its answer: 201, receiving conversationId = sent conversationId, Đang tư vấn, prop-offer-accepted invalidated with \"Khách đã gửi yêu cầu đổi giờ\"",
+      "ok": true,
+      "detail": "{\"status\":201,\"conv\":\"conv-offer-accepted\",\"cp\":\"invalidated\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "after submit: the chat shows the thread (not blank), the notice of the request, focus on that notice",
+      "ok": true,
+      "detail": "{\"h1\":\"Tin nhắn với studio\",\"notice\":\"Đã gửi yêu cầu đặt lịch. Studio sẽ trả lời trong cuộc trò chuyện này.\",\"focus\":{\"tag\":\"p\",\"id\":null,\"role\":\"status\",\"text\":\"Đã gửi yêu cầu đặt lịch. Studio sẽ trả lời trong cuộc trò chuyện này.\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 1280: the old proposal has no Đồng ý/Từ chối, no card says Bạn đã đồng ý, no agreed note, status Đang tư vấn",
+      "ok": true,
+      "detail": "{\"pills\":[\"Đã có đề xuất mới\"],\"note\":null,\"chip\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 1280: the reason \"Khách đã gửi yêu cầu đổi giờ\" is shown in words",
+      "ok": false,
+      "detail": "pill: Đã có đề xuất mới"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 1280: the old card does not claim a new proposal exists (there is none yet)",
+      "ok": false,
+      "detail": "pill: Đã có đề xuất mới"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 1280: history kept: the 26/10 09:00 request, the 26/10 13:00–14:00 and 14:00–16:00 proposal, \"Dạ em chốt lịch 14:00 ạ.\", and the new 27/10 request",
+      "ok": true,
+      "detail": "[\"YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ha\",\"ĐỀ XUẤT LỊCH CHỤP Đã có đề xuất mới Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 vớ\",\"YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ba\"]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 1280: the list row does not say there is no proposal (there is one, ended)",
+      "ok": false,
+      "detail": "Gói Tốt nghiệp Premium Chưa có đề xuất lịch Đang tư vấn"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET after the UI request: the first 3 messages are byte-equal to before; 4 messages; the proposal invalidated with the exact reason and the same snapshot",
+      "ok": true,
+      "detail": "{\"n\":4,\"cp\":\"invalidated\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "reload: same thread, still invalidated, no POST",
+      "ok": true,
+      "detail": "/chat?conversationId=conv-offer-accepted"
+    },
+    {
+      "kind": "ui",
+      "name": "Back: the request form again, empty, nothing sent again",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-offer-accepted\",\"date\":\"\",\"text\":\"\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "Forward: the thread again, still invalidated, no POST",
+      "ok": true,
+      "detail": "/chat?conversationId=conv-offer-accepted"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 360 (direct visit): the old proposal has no Đồng ý/Từ chối, no card says Bạn đã đồng ý, no agreed note, status Đang tư vấn",
+      "ok": true,
+      "detail": "{\"pills\":[\"Đã có đề xuất mới\"],\"note\":null,\"chip\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 360 (direct visit): the reason \"Khách đã gửi yêu cầu đổi giờ\" is shown in words",
+      "ok": false,
+      "detail": "pill: Đã có đề xuất mới"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 360 (direct visit): the old card does not claim a new proposal exists (there is none yet)",
+      "ok": false,
+      "detail": "pill: Đã có đề xuất mới"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 360 (direct visit): history kept: the 26/10 09:00 request, the 26/10 13:00–14:00 and 14:00–16:00 proposal, \"Dạ em chốt lịch 14:00 ạ.\", and the new 27/10 request",
+      "ok": true,
+      "detail": "[\"YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ha\",\"ĐỀ XUẤT LỊCH CHỤP Đã có đề xuất mới Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 vớ\",\"YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ba\"]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 360 (direct visit): the list row does not say there is no proposal (there is one, ended)",
+      "ok": false,
+      "detail": "Gói Tốt nghiệp PremiumChưa có đề xuất lịchĐang tư vấn"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 768 (direct visit): the old proposal has no Đồng ý/Từ chối, no card says Bạn đã đồng ý, no agreed note, status Đang tư vấn",
+      "ok": true,
+      "detail": "{\"pills\":[\"Đã có đề xuất mới\"],\"note\":null,\"chip\":\"Đang tư vấn\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 768 (direct visit): the reason \"Khách đã gửi yêu cầu đổi giờ\" is shown in words",
+      "ok": false,
+      "detail": "pill: Đã có đề xuất mới"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 768 (direct visit): the old card does not claim a new proposal exists (there is none yet)",
+      "ok": false,
+      "detail": "pill: Đã có đề xuất mới"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 768 (direct visit): history kept: the 26/10 09:00 request, the 26/10 13:00–14:00 and 14:00–16:00 proposal, \"Dạ em chốt lịch 14:00 ạ.\", and the new 27/10 request",
+      "ok": true,
+      "detail": "[\"YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ha\",\"ĐỀ XUẤT LỊCH CHỤP Đã có đề xuất mới Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 vớ\",\"YÊU CẦU ĐẶT LỊCH Loại buổi chụp Tốt nghiệp cá nhân Gói Chưa chọn gói Ngày mong muốn Thứ Ba\"]"
+    },
+    {
+      "kind": "ui",
+      "name": "invalidated 768 (direct visit): the list row does not say there is no proposal (there is one, ended)",
+      "ok": false,
+      "detail": "Gói Tốt nghiệp PremiumChưa có đề xuất lịchĐang tư vấn"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "direct visits: no POST",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in customer-text-200: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "env",
+      "name": "text-200 profile: root font size 32px (Chrome setting)",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-text-200-768: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":753,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-text-200-768: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout invalidated-text-200-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX invalidated-text-200-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "sign-in admin: /admin/hoi-thoai?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /admin/hoi-thoai?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fadmin%2Fhoi-thoai%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/admin/hoi-thoai?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "A1 before the new proposal: the history says the proposal is void; Tạo booking gives the PO 36 reason; the form starts at 27/10 09:00",
+      "ok": true,
+      "detail": "{\"reason\":\"Khách đã gửi yêu cầu đổi giờ\",\"when\":{\"day\":\"2026-10-27\",\"time\":\"09:00\"}}"
+    },
+    {
+      "kind": "ui",
+      "name": "A1: Thảo checks 27/10 (free) and sends the new proposal; A1 shows it pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "before Tải tin mới: the open chat still shows one proposal and no answer button (no polling)",
+      "ok": true,
+      "detail": "[null,\"Đã có đề xuất mới\",null]"
+    },
+    {
+      "kind": "ui",
+      "name": "Tải tin mới (Tab + Enter): one GET; the new proposal says Chờ bạn trả lời with Đồng ý and Từ chối; the old one has no button",
+      "ok": true,
+      "detail": "{\"gets\":1,\"pills\":[\"Đã có đề xuất mới\",\"Chờ bạn trả lời\"],\"buttons\":[0,2]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET: the current proposal is a new ID, pending, no invalidationReason",
+      "ok": true,
+      "detail": "prop-1"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout pending-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX pending-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard 360: Tab reaches Đồng ý of the new proposal (7 stops), every stop on screen and not covered",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "kind": "ui",
+      "name": "Đồng ý pressed twice: one POST proposal-answers with the new proposal ID and accepted; 201; the answer has it accepted and Đã chốt lịch",
+      "ok": true,
+      "detail": "{\"posts\":1,\"body\":{\"proposalId\":\"prop-1\",\"decision\":\"accepted\"},\"status\":201}"
+    },
+    {
+      "kind": "ui",
+      "name": "after Đồng ý: new card Bạn đã đồng ý, old card unchanged without buttons, agreed note, Đã chốt lịch, no answer button left",
+      "ok": true,
+      "detail": "{\"pills\":[\"Đã có đề xuất mới\",\"Bạn đã đồng ý\"],\"note\":true,\"chip\":\"Đã chốt lịch\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "keyboard 360: after Đồng ý the focus is on an element of the page (not lost to the document)",
+      "ok": false,
+      "detail": "null"
+    },
+    {
+      "kind": "ui",
+      "name": "layout accepted-new-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX accepted-new-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "stale tab Đồng ý: 409 shown on the card in words, the thread reread (Bạn đã đồng ý), no button left",
+      "ok": true,
+      "detail": "{\"status\":409,\"error\":\"Bạn đã trả lời đề xuất này.\",\"pill\":\"Bạn đã đồng ý\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "A1 after a reload: Khách đã đồng ý in the history, Tạo booking enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "A1: Thảo creates the booking from the new agreement",
+      "ok": true,
+      "detail": "GS-1025"
+    },
+    {
+      "kind": "ui",
+      "name": "booked, after a reload: the header links /lich-chup/GS-1025, the list row names it, no answer button, no agreed note",
+      "ok": true,
+      "detail": "{\"link\":\"/lich-chup/GS-1025\",\"row\":\"Gói Tốt nghiệp Premium Booking GS-1025 đã được tạo Đã chốt lịch GS-1025\",\"note\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-1280: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-1280: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "booked: Chi tiết names Booking GS-1025 with Xem chi tiết booking",
+      "ok": true,
+      "detail": "{\"link\":\"/lich-chup/GS-1025\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-1280-details-open: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":1265,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-1280-details-open: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":2,\"name\":\"Trò chuyện (1)\"},{\"level\":3,\"name\":\"Đang mở\"},{\"level\":2,\"name\":\"CHI TIẾT CUỘC TRÒ CHUYỆN\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "Esc closes Chi tiết and focus returns to it",
+      "ok": true,
+      "detail": "Chi tiết"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "layout booked-text-200-360: no horizontal scroll, no cut card",
+      "ok": true,
+      "detail": "{\"cw\":345,\"over\":0,\"clipped\":[]}"
+    },
+    {
+      "kind": "ui",
+      "name": "AX booked-text-200-360: one main, one h1 \"Tin nhắn với studio\", no skipped heading level, every control named",
+      "ok": true,
+      "detail": "{\"main\":[\"\"],\"headings\":[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Tin nhắn với studio\"},{\"level\":2,\"name\":\"Gói Tốt nghiệp Premium\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"},{\"level\":3,\"name\":\"YÊU CẦU ĐẶT LỊCH\"},{\"level\":3,\"name\":\"ĐỀ XUẤT LỊCH CHỤP\"}],\"unnamed\":[]}"
+    },
+    {
+      "kind": "api-inspect",
+      "name": "GET after booking: bookingCode set, current proposal is the new accepted one, the first 4 messages unchanged",
+      "ok": true,
+      "detail": "{\"code\":\"GS-1025\"}"
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "Nu: 11 rendered customer documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "the form as opened from the chat (what is preselected)",
+      "value": {
+        "checked": "pkg-tot-nghiep-premium",
+        "date": ""
+      }
+    },
+    {
+      "name": "form change-1280 before sending",
+      "value": {
+        "packageId": "none",
+        "shootType": "Tốt nghiệp cá nhân",
+        "headcount": "",
+        "date": "2026-10-27",
+        "time": "09:00",
+        "extras": ["Trang điểm"],
+        "text": "Em muốn đổi sang 09:00 ngày 27/10, còn lại giữ nguyên ạ.",
+        "none": true
+      }
+    },
+    {
+      "name": "submit change-1280: the button right after two Enter presses",
+      "value": "Đang gửi yêu cầu…"
+    },
+    {
+      "name": "history entries: before the link, after the request",
+      "value": {
+        "histBefore": 2,
+        "histAfter": 4
+      }
+    },
+    {
+      "name": "old card label once a new proposal exists",
+      "value": "Đã có đề xuất mới"
+    },
+    {
+      "name": "the answer buttons right after two Enter presses",
+      "value": ["Đang gửi… (disabled)", "Từ chối (disabled)"]
+    },
+    {
+      "name": "focus after Đồng ý (360)",
+      "value": null
+    },
+    {
+      "name": "stale tab: message and focus after the 409",
+      "value": {
+        "error": "Bạn đã trả lời đề xuất này.",
+        "focus": null
+      }
+    }
+  ],
+  "rendered": [
+    {
+      "name": "accepted-1280",
+      "sha256": "44386a1cdd5bee16330eecc3f1e28472725b05bb2e66dbf4c081ffaba3e771aa"
+    },
+    {
+      "name": "accepted-360",
+      "sha256": "44386a1cdd5bee16330eecc3f1e28472725b05bb2e66dbf4c081ffaba3e771aa"
+    },
+    {
+      "name": "invalidated-1280",
+      "sha256": "c3dabce24a0cdccf185b4eba694b1650d538f4ebc3290eb03792db1d9852645f"
+    },
+    {
+      "name": "invalidated-360",
+      "sha256": "dbc336b4d96ff09574a1991fd735314e7d21d3cc69834750632b86f94742cd06"
+    },
+    {
+      "name": "invalidated-768",
+      "sha256": "dbc336b4d96ff09574a1991fd735314e7d21d3cc69834750632b86f94742cd06"
+    },
+    {
+      "name": "pending-1280",
+      "sha256": "73b83490a8a8c61131238568399b617f3ba037e41f1c2c435ee9fadff5215976"
+    },
+    {
+      "name": "pending-360",
+      "sha256": "73b83490a8a8c61131238568399b617f3ba037e41f1c2c435ee9fadff5215976"
+    },
+    {
+      "name": "accepted-new-360",
+      "sha256": "522b3a2e592503fac3285155d78f554af068deec09e6fd17d25166ff82e8dedc"
+    },
+    {
+      "name": "booked-1280",
+      "sha256": "b0594c1ea3987b6b6e808a72c612fef86a8f2fbdeafbf5ee32713556d4d00476"
+    },
+    {
+      "name": "booked-1280-details-open",
+      "sha256": "a64075fd2e8a74510e4a142698611259080d45885561981d1394573ca357262e"
+    },
+    {
+      "name": "booked-360",
+      "sha256": "b0594c1ea3987b6b6e808a72c612fef86a8f2fbdeafbf5ee32713556d4d00476"
+    }
+  ]
+}

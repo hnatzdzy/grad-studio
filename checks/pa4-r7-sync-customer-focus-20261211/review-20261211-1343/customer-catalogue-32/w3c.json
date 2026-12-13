@@ -1,0 +1,51 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "cat32-blocked-text-32-1280",
+      "sha256": "fc630f28f492024c14bc1a390ec81148031d49673fdb78afe9b67c5a2f7fcb7a"
+    },
+    {
+      "name": "cat32-blocked-text-32-768",
+      "sha256": "fc630f28f492024c14bc1a390ec81148031d49673fdb78afe9b67c5a2f7fcb7a"
+    },
+    {
+      "name": "cat32-blocked-text-32-360",
+      "sha256": "fc630f28f492024c14bc1a390ec81148031d49673fdb78afe9b67c5a2f7fcb7a"
+    },
+    {
+      "name": "cat32-dropped-text-32-360",
+      "sha256": "edceb3ba29f4a3951382a0f38301a2cd95002cd3e8cb638c3c082f46f6eadb0b"
+    },
+    {
+      "name": "cat32-dropped-text-32-768",
+      "sha256": "edceb3ba29f4a3951382a0f38301a2cd95002cd3e8cb638c3c082f46f6eadb0b"
+    },
+    {
+      "name": "cat32-dropped-text-32-1280",
+      "sha256": "edceb3ba29f4a3951382a0f38301a2cd95002cd3e8cb638c3c082f46f6eadb0b"
+    },
+    {
+      "name": "cat32-restored-text-32-1280",
+      "sha256": "55d2d3d9ef8a1cc750fa7a28d54fc176204f28833f968c70d07ca701f0b04bac"
+    },
+    {
+      "name": "cat32-restored-text-32-768",
+      "sha256": "55d2d3d9ef8a1cc750fa7a28d54fc176204f28833f968c70d07ca701f0b04bac"
+    },
+    {
+      "name": "cat32-restored-text-32-360",
+      "sha256": "55d2d3d9ef8a1cc750fa7a28d54fc176204f28833f968c70d07ca701f0b04bac"
+    }
+  ]
+}

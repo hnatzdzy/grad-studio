@@ -1,0 +1,2 @@
+{"ref":"a05d6192","answerExamples":175,"bodyless":1,"withLiteralValues":173,"literalValueLeaves":1392,"errorCodeLiterals":85,"unparsed":0}
+{"ref":"af941c69","answerExamples":180,"bodyless":2,"withLiteralValues":177,"literalValueLeaves":1400,"errorCodeLiterals":89,"unparsed":0}

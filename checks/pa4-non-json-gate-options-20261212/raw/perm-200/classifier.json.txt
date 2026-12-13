@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "errors": [
+    "probe.md:19 GET /api/bookings/GS-1024: not allow-listed [notes: ]"
+  ],
+  "allowed": [
+    "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+    "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+  ]
+}

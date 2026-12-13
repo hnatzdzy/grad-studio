@@ -1,0 +1,89 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Điều hướng chính", "Trò chuyện (3)"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": ["Gói Tốt nghiệp Premium", "Đang mở"],
+    "form": [""]
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Tin nhắn với studio"
+    },
+    {
+      "level": 2,
+      "name": "DỊCH VỤ"
+    },
+    {
+      "level": 2,
+      "name": "TÀI KHOẢN"
+    },
+    {
+      "level": 2,
+      "name": "LIÊN HỆ"
+    },
+    {
+      "level": 2,
+      "name": "Trò chuyện (3)"
+    },
+    {
+      "level": 3,
+      "name": "Đang mở"
+    },
+    {
+      "level": 2,
+      "name": "Gói Tốt nghiệp Premium"
+    },
+    {
+      "level": 3,
+      "name": "YÊU CẦU ĐẶT LỊCH"
+    },
+    {
+      "level": 3,
+      "name": "ĐỀ XUẤT LỊCH CHỤP"
+    },
+    {
+      "level": 3,
+      "name": "ĐỀ XUẤT LỊCH CHỤP"
+    }
+  ],
+  "buttons": [
+    {
+      "name": "Đăng xuất",
+      "disabled": false
+    },
+    {
+      "name": "Thu gọn danh sách",
+      "disabled": false,
+      "expanded": true
+    },
+    {
+      "name": "Tải tin mới",
+      "disabled": false
+    },
+    {
+      "name": "Chi tiết",
+      "disabled": false,
+      "expanded": false
+    },
+    {
+      "name": "Gửi",
+      "disabled": false
+    },
+    {
+      "name": "Đăng xuất",
+      "disabled": false
+    }
+  ],
+  "log": [
+    {
+      "name": "Tin nhắn trong cuộc trò chuyện",
+      "focusable": true
+    }
+  ],
+  "statuses": ["status: "],
+  "unnamed": []
+}

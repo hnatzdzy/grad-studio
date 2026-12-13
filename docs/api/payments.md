@@ -10,7 +10,7 @@ Express uses VNPay sandbox 2.1.0, HMAC-SHA512, amount multiplied by 100, a rando
 
 The PA#3 mock keeps `/thanh-toan-thu/<id>` and its local `POST /api/payments/{id}/result` with `{outcome}`. That simulation is not an Express endpoint or proof of a real payment. The current Express contract follows. Each file runs on a fresh seed, with GS-1024 already in Chờ cọc 30%.
 
-For both real sandbox providers, the server persists the actual gateway deadline as the payment deadline. Existing pending linked attempts normalize their old business-clock deadline to the actual gateway deadline; old VNPay links recover it from the persisted URL. Terminal outcomes are not reset. The original seed attempts with no real gateway link retain their business-clock deadline, as does the separate PA#3 mock. Reading the appointment list or payment applies expiry and never returns an expired checkout as resumable. The appointment UI rechecks pending attempts while open and on tab return, then permits a new payment after expiry.
+For both real sandbox providers, the server persists the actual gateway deadline as the payment deadline. Migration `010-backfill-gateway-deadlines.sql` normalizes existing pending linked attempts once; old VNPay links recover it from the persisted URL. Terminal outcomes and reconciliation data are not reset. Reads and confirmations do not repair stored deadline metadata. A legacy VNPay URL may still supply a read-only fallback deadline. The original seed attempts with no real gateway link retain their business-clock deadline, as does the separate PA#3 mock. Expiry receives the application clock and actual gateway clock explicitly, with no implicit database wall clock; settlement reuses the captured verified receipt time. Reading the appointment list or payment applies expiry and never returns an expired checkout as resumable. The appointment UI rechecks pending attempts while open and on tab return, then permits a new payment after expiry.
 
 PO 35 applies to both providers and both payment types. Compare the time the server receives the verified result against the stored deadline, never the gateway's claimed payment time. A verified success at/past the deadline records `gateway_response.lateReceipt` once, with provider, integer đồng amount, transactionId, receivedAt and label `nhận sau hạn`. The attempt stays Thất bại; no booking, job, reminder or photo-selection state is changed, even when another attempt has already paid or the booking was cancelled. Replays return 409 without changing the receipt. Invalid signatures, wrong amounts, foreign owners and unverified upstream errors record no receipt. Admin reconciliation is implemented by the owner of F10 using this record; studio refunds remain outside the application.
 
@@ -43,6 +43,8 @@ Field messages: missing bookingCode: `Chọn booking cần thanh toán.`; malfor
 Success 201: `{ payment: Payment, redirectUrl: string }`. VNPay returns its signed sandbox URL. For ZaloPay the server creates an order at `https://sb-openapi.zalopay.vn/v2/create`, in đồng, with its configured expire_duration_seconds and the wallet QR method. It returns the sandbox checkout URL from that order. A missing provider configuration returns 503 INTERNAL, `Chưa cấu hình cổng thanh toán. Vui lòng liên hệ studio.`. A rejected order, unsafe checkout URL or unavailable ZaloPay upstream returns 503 INTERNAL, `Chưa mở được ZaloPay. Vui lòng thử lại hoặc chọn cổng khác.`. These failures create no local attempt.
 
 After validation: missing booking: 404 NOT_FOUND, `Không tìm thấy booking này.`; other owner: 403 FORBIDDEN. Deposit needs Chờ cọc 30% (otherwise 409 INVALID_STATUS, `Booking này không còn ở trạng thái chờ cọc.`) and no paid deposit (otherwise 409 INVALID_STATUS, `Booking đã nhận tiền cọc. Không cần thanh toán lại.`). Remaining needs Đã đặt lịch, paid deposit, completed shoot, nonempty saved selection and no paid remaining; otherwise 409 INVALID_STATUS, `Chưa thể thanh toán phần còn lại ở bước này.`.
+
+PO 37 (Express): If the same booking and payment type already have a pending attempt before its expiry, return 409 INVALID_STATUS before contacting either provider for a new order. The message is `Bạn đang có một giao dịch chờ thanh toán đến HH:MM.` (Vietnam time). Details contain `{ paymentId, expiresAt }` for the owned attempt. Fetch it through GET /api/payments/{id} to resolve its current status, original gateway and checkout URL. Concurrent requests and provider switches are subject to the same lock. Expiry at the deadline or a verified terminal failure/cancellation releases the attempt; closing a tab or losing the connection leaves it pending.
 
 ```http
 POST /api/payments HTTP/1.1
@@ -87,6 +89,23 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "redirectUrl": "…" }
+```
+
+While that attempt is live, choosing another provider still returns the existing payment ID:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit", "provider": "zalopay" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "…", "details": { "paymentId": "pay-1", "expiresAt": "…" } } }
 ```
 
 ## GET /api/payments/{id}
@@ -167,6 +186,10 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-09: PO 37 rejects a second live checkout for the same booking and payment type, including across providers. PO 38 retains the paid deposit when resources clash and keeps duplicate deposits blocked.
+
+- 2026-12-08: Clarify one-time pending deadline backfill and explicit application/receipt clocks following PR80 and PR76 review. API fields, errors and business rules remain unchanged.
 
 - 2026-12-07: Align each real provider's stored deadline with its configured gateway deadline, independent of the booking demo clock. Apply PO 35 verified late receipt reconciliation to both providers, with no booking credit, and document PO 34 live remaining-payment eligibility in the customer booking progress.
 

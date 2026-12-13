@@ -1,0 +1,25 @@
+{
+  "form": {
+    "path": "/yeu-cau?conversationId=conv-first-reply",
+    "packageId": null,
+    "shootType": null,
+    "headcount": null,
+    "date": "2026-10-29",
+    "time": "06:30",
+    "extras": ["Thuê áo dài"],
+    "text": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+    "notices": {
+      "yc-source": "Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.",
+      "yc-pkg-saved": null,
+      "yc-extras-saved": null,
+      "yc-when-saved": null,
+      "yc-pkg-query": null,
+      "yc-pkg-gone": "Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.",
+      "yc-extras-missing": "Studio vừa gỡ khỏi danh mục: Trang điểm. Dịch vụ này đang có trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó; nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn cần, bạn ghi trong lời nhắn. Bỏ Trang điểm khỏi yêu cầu"
+    }
+  },
+  "dropButton": {
+    "text": "Bỏ Trang điểm khỏi yêu cầu",
+    "describedBy": "yc-extras-missing-text yc-extras-error"
+  }
+}

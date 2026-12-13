@@ -1,0 +1,38 @@
+### 2026-12-09 15:59 — Hằng — Define the customer PO36 contract before endpoint integration
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T15-55-hang-po36-customer-contract.md`, committed in `a0db7d3`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `a0db7d3`.
+- **Changed (not staged or committed):**
+  - `docs/api/conversations-customer.md`:
+    - `currentProposal.status` gains `invalidated`, with `invalidationReason` `Khách đã gửi yêu cầu đổi giờ` only in that state; snapshot and messages kept.
+    - The six open points of PO 36 are replaced by the rules: compare with the latest stored request of the receiving thread, what counts as a change, the server-owned costume list (`Thuê áo cử nhân`, `Thuê áo dài`), pending and accepted, repeated requests, lock and transaction, both orders with booking creation, and the booking rule for a costume-only change handed to Yến.
+    - `POST …/proposal-answers`: a 409 row for an invalidated proposal, between "replaced" and "already answered".
+    - Examples: a new áo dài request that keeps `prop-linh-pending` pending; the routed request now invalidates it; the services-page request and the text show it invalidated; the decline and the later accept now answer 409 with the PO 36 reason. A table in the file explains each changed expectation. The routing test plan's "nothing else moves" names the PO 36 outcome. A `Changes` line.
+  - `checks/po36-customer-admin-handoff-20261209.md` (new): what exists in Vy's migration and helpers, the customer decisions, items A–G for Yến, a message to Yến (not sent), and the regression plan.
+  - This entry.
+- **Not changed:**
+  - source, mock, tests, workflow, seed;
+  - Vy's and Yến's files (`conversations-admin.md`, `bookings-admin.md`, `po36-conversation-core.md`, `conversation-core.js`, `PO-DECISIONS.md`);
+  - `docs/api/mock/pa3/` and its manifest;
+  - root `AI-LOG.md` and `brief.md`; `client/dist/`.
+  - No stage, commit or push.
+- **Rejected:**
+  - Keeping the successful decline as a static example: it and the invalidation both need the only pending seed ID, `prop-linh-pending`. The brief asks for an invalidation example with a real seed ID, so the decline and "already answered" stay covered by the existing server tests (`F6 declining keeps Đang tư vấn…`), which start from a fresh seed.
+  - Adding a seed or fixture for the agreed case: not allowed by the brief. The agreed case is in the regression plan.
+- **Checks run by the assistant in this turn:**
+  - `npm run check`: passed (Prettier and ESLint).
+  - `git diff --check`: no output.
+  - `node --test checks/contract-targets.test.mjs`: 4/4.
+  - `git diff --stat -- docs/api/mock mock`: empty, so the PA#3 snapshot is unchanged (its checksums are also read by the contract-targets PA3 test above).
+  - A one-off `node -e` script:
+    - it counted 19 request/response pairs in the customer contract, and every request body parses as JSON;
+    - it checked that the 8 seed `bookingRequest` messages have the shape that `invalidateProposalForRequest` compares.
+- **Not run:**
+  - The PA4 server contract runner and the server tests. The production endpoint does not implement PO 36 yet, so the new examples are expected to fail on Express. Running the runner or resetting the DB would not show anything new for this turn.
+- **Read, not run by us:**
+  - GitHub run `48263380039` (gates SUCCESS, backend FAILURE, PA4 8/14 files, 136/172) is Codex's reading, quoted in the brief.
+  - Vy's 22/22 helper tests come from `checks/po36-conversation-core-20261208.md`.
+
+- **Update (2026-12-09 16:07, Asia/Saigon; Codex review):** Corrected handoff item E: request-side invalidation compares consecutive persisted customer requests, not the latest request's preferred time directly with accepted proposal milestones. The previous wording incorrectly implied that any non-costume difference between a request and its accepted proposal must already have been rejected; 09:00 requested versus 13:00/14:00 agreed is legitimate. Clarified that `withBookableProposal` checks proposal state, not request-field compatibility. Codex read the helper and the existing decline/already-answered regression, and independently ran `checks/contract-targets.test.mjs` (4/4) and diff check. Codex did not run server/DB suites or the PA4 contract runner during this review.

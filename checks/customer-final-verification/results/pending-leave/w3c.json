@@ -1,0 +1,27 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "leave-route-back-1280",
+      "sha256": "f817e138227c8fbbff8d5a2ccfe8c99a647531f18ea73b7b3248066c91d83ba0"
+    },
+    {
+      "name": "leave-thread-back-1280",
+      "sha256": "58642ff4f434ec8c5d4709b959ec175d6a59d49957ec4a29cc55ce31a8b61575"
+    },
+    {
+      "name": "leave-sign-out-back-1280",
+      "sha256": "1ea1039443b108a797f645366db74d0ff56ebc8fdf5b2087270f7aa9f9c3d824"
+    }
+  ]
+}

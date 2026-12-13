@@ -1,0 +1,40 @@
+{
+  "vnu": "26.12.9 (e927f78)",
+  "vnuSha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+  "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+  "documents": [
+    {
+      "name": "guard-send-360-wait",
+      "sha256": "aef2cc4e7935881b0081c879612524128b3da5dca5c781268068e11eb3586bd7"
+    },
+    {
+      "name": "guard-send-360-moved",
+      "sha256": "e813c5aa04a75e8acee05a040726dfd9d2c8e8b7c336d336d141b19dbd74ed2b"
+    },
+    {
+      "name": "guard-send-1280-wait",
+      "sha256": "e72f247f52e30a79a0273b3d6905e1077f6c8dd7d305ad678b66352c2ef0c0bc"
+    },
+    {
+      "name": "guard-send-1280-moved",
+      "sha256": "854ea6aeb1b2385137193a0628642d99ee7f5d97c1aafc602e9e23d7e4e09d00"
+    },
+    {
+      "name": "guard-create-360-wait",
+      "sha256": "59f86d0dc73728a3d5ed07c8f1e704f7c32c7def3f160239c886b18a063a1d92"
+    },
+    {
+      "name": "guard-create-360-moved",
+      "sha256": "782e76f2eb5c5aebbe8778bd44376a85209840e971567fbb48a34536b3f5308c"
+    },
+    {
+      "name": "guard-create-1280-wait",
+      "sha256": "bfa9631e387969781ab7e115dd104223c6679e2a96a60bfa7248d4a346dc815c"
+    },
+    {
+      "name": "guard-create-1280-moved",
+      "sha256": "6e99d58c8b4c14de16e504f033843a941259d5624030f205579e063960d49686"
+    }
+  ],
+  "messages": []
+}

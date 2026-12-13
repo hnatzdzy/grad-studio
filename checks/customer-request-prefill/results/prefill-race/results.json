@@ -1,0 +1,123 @@
+{
+  "environment": {
+    "scenario": "prefill-race",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/219645850974/scratchpad/build-after",
+    "buildIndexSha256": "9aca9e584d92f0cac087eb650920651d6adb44512b8f164a5a95ce27e1e02518",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T12:31:51.277Z",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /yeu-cau?conversationId=conv-linh-pending → /dang-nhap?next=… → UI form → back to /yeu-cau?conversationId=conv-linh-pending",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fyeu-cau%3FconversationId%3Dconv-linh-pending\",\"now\":\"/yeu-cau?conversationId=conv-linh-pending\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "Linh's two threads hold different requests (pkg-tot-nghiep-premium 2026-10-24T09:00:00+07:00; pkg-chan-dung-cv 2026-10-17T09:00:00+07:00)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "ui",
+      "name": "race: conv-linh-pending opened directly: the form starts from the latest stored request (pkg-tot-nghiep-premium, 2026-10-24 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "race: Back to the same thread on the same form keeps what was typed (not filled again)",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-linh-pending\",\"packageId\":\"pkg-tot-nghiep-premium\",\"shootType\":null,\"headcount\":null,\"date\":\"2026-10-24\",\"time\":\"09:00\",\"extras\":[\"Trang điểm\"],\"text\":\"Nháp trong form của cuộc trò chuyện đang tư vấn\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "race (held answer): Forward to conv-linh-1020 shows \"Đang tải yêu cầu trước của bạn\", no form and no submit button while its answer is held",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-linh-1020\",\"form\":false,\"submit\":false,\"status\":[\"Đang tải yêu cầu trước của bạn\"],\"alert\":null,\"retry\":false,\"unbound\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "race (held answer): Back to conv-linh-pending while conv-linh-1020's answer is held: the form starts from the latest stored request (pkg-tot-nghiep-premium, 2026-10-24 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "race (held answer): conv-linh-1020's late answer changes nothing in conv-linh-pending's form (package, day, extras, the new draft)",
+      "ok": true,
+      "detail": "{\"path\":\"/yeu-cau?conversationId=conv-linh-pending\",\"packageId\":\"pkg-tot-nghiep-premium\",\"shootType\":null,\"headcount\":null,\"date\":\"2026-10-24\",\"time\":\"09:00\",\"extras\":[\"Trang điểm\"],\"text\":\"Nháp mới ở A\",\"notices\":{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}}"
+    },
+    {
+      "kind": "ui",
+      "name": "race: Forward to conv-linh-1020 on the same form (no answer held): the form starts from the latest stored request (pkg-chan-dung-cv, 2026-10-17 09:00, Trang điểm), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":\"Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.\",\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "race: the link to a request without a thread (/yeu-cau): the form starts from the latest stored request (none: empty form), message empty",
+      "ok": true,
+      "detail": "{\"yc-source\":null,\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}"
+    },
+    {
+      "kind": "ui",
+      "name": "race: that link stays on the same page at /yeu-cau",
+      "ok": true,
+      "detail": "/yeu-cau"
+    },
+    {
+      "kind": "ui",
+      "name": "race (held answer): the late 404 of the earlier entry shows no error on /yeu-cau and fills nothing",
+      "ok": true,
+      "detail": "{\"plainPage\":{\"path\":\"/yeu-cau\",\"form\":true,\"submit\":true,\"status\":[],\"alert\":null,\"retry\":false,\"unbound\":null},\"plain\":{\"path\":\"/yeu-cau\",\"packageId\":null,\"shootType\":null,\"headcount\":null,\"date\":\"\",\"time\":\"\",\"extras\":[],\"text\":\"\",\"notices\":{\"yc-source\":null,\"yc-pkg-saved\":null,\"yc-extras-saved\":null,\"yc-when-saved\":null,\"yc-pkg-query\":null}}}"
+    },
+    {
+      "kind": "ui",
+      "name": "race (held answer): Back to the chat before the form had its answer; the late answer moves nothing and shows no form",
+      "ok": true,
+      "detail": "{\"onForm\":\"/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-linh-pending\",\"leftPath\":\"/chat?conversationId=conv-linh-pending\"}"
+    },
+    {
+      "kind": "ui",
+      "name": "race (held answer): Đăng xuất before the answer; the late answer opens no form and moves nowhere",
+      "ok": true,
+      "detail": "{\"outPath\":\"/dang-nhap\",\"outState\":{\"path\":\"/dang-nhap\",\"form\":false,\"token\":false}}"
+    },
+    {
+      "kind": "ui",
+      "name": "prefill-race: no POST",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "Nu HTML Checker",
+      "value": "not run: this scenario saves no rendered document"
+    }
+  ],
+  "rendered": []
+}

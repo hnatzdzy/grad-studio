@@ -1,0 +1,35 @@
+### 2026-12-09 19:45 — Hằng — Wire customer PO36 invalidation with the shared costume source
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - Continue the brief `docs/brief/entries/pa4/2026-12-09T17-12-hang-po36-customer-implementation.md`, committed in `d3f7fa3`.
+  - Branch `hang/pa4-staff-gallery-api`, HEAD `7e68350`; the mapper part is already committed in `7bd5860`.
+- **Costume source (handed over by Vy through Hằng):**
+  - path `server/src/services/costume-extras.js`, export `COSTUME_EXTRAS` (frozen array), owner Hằng;
+  - not committed yet, blob `ed3fd55df3928c2defdd009b24786d398e250c6b`;
+  - Yến's booking creation does not import it yet; that is Yến's part.
+- **Changed (not staged or committed):**
+  - `server/src/services/costume-extras.js` (new): the list above.
+  - `server/src/services/conversations-customer.js`:
+    - new `receivingThread`: after the routing lock, the receiving thread is chosen on rows read under the lock. For a `bookingRequest` into an existing thread, Vy's `invalidateProposalForRequest` is called with the same transaction client `q`, `ctx.now`, `ctx.user` and `{ costumeExtras: COSTUME_EXTRAS }`, before the append. Text messages and new threads do not call it.
+    - If the helper returns a `bookingCode`, the routing rule runs again on rows read anew, and the booked thread is not written to; a second booked answer throws and rolls back. Under the customer routing lock this branch is not expected to run, and no test reaches it.
+    - Helper, append and `readDetail` stay in the one `inTransaction` of `sendMessage`; the comment that said PO 36 was not wired is replaced.
+  - This entry.
+- **Not changed:** Vy's `conversation-core.js` and its tests; every test assertion (the PO36 comments of `conversations-customer.test.js` were already in `7bd5860`); contract, schema, migration, seed, mock, workflow, checker; Yến's Admin endpoints; client and `client/dist/`. F9 not worked on in this turn. No stage, commit or push.
+- **Checks run by the assistant in this turn** (sequential, test concurrency 1, DB `127.0.0.1:55437/gradstudio_test`, random `JWT_SECRET` and `VNP_HASH_SECRET`, `VNP_TMN_CODE=CONTRACTCHECK`, `APP_NOW=2026-10-23T14:00`, no gateway called):
+  - `npm run check` passed; `git diff --check` gave no output.
+  - `R2-PO36-customer-endpoints.test.js`: 47 tests, **47 pass**, 0 fail, 0 skipped or cancelled (23/24 before the wiring, entry 17:26).
+  - `conversations-customer.test.js` 30/30, `R2-PO36-proposal-invalidation.test.js` 22/22, `conversation-core.test.js` 8/8 (one run, 60/60).
+  - Full server suite: 444 tests, **444 pass**, 0 fail, 0 skipped or cancelled.
+  - Cleanup query after the runs: 0 `po36_test` triggers, 0 functions, 0 `Thuê vest` extras.
+  - PA4 contract runner (`checks/run-server-contract.mjs`, report outside the repo): 8/14 files pass, exit 1.
+    - `conversations-customer.md`: 17/19. The PO36 customer examples (requests, invalidated answers) pass. The 2 failures are the Admin dependency: `POST /api/admin/conversations/conv-linh-pending/proposals` is 404 (Yến's endpoint is not in this branch), so the next answer gets the invalidated message instead of the replacement one.
+    - `bookings-admin.md` 0/11, `conversations-admin.md` 0/8, `notifications-admin.md` 0/3: Admin endpoints 404.
+    - `staff-jobs.md` 46/52: 4 Admin endpoints 404, and 2 staff examples that follow the missing Admin schedule/cancel steps.
+    - `gallery.md` 17/18: `GET /api/previews/ph-GS-1020-001` returns the image body while the example shows none. This change does not touch gallery; the cause was not investigated in this turn.
+  - `docs/`, `mock/`, `checks/`, `.github/`, `server/db/`, `server/test/` and `conversation-core.js` have no diff, so the PA3 snapshot is unchanged.
+  - No build: the client did not change.
+- **Not established:** the race tests use Vy's shared booking guard with a SQL insert, not Yến's Admin endpoint end to end. Booking creation does not yet read `COSTUME_EXTRAS`.
+- **Codex / GitHub:** none in this turn.
+
+- **Update (2026-12-09 19:58, Asia/Saigon; Codex review):** Codex reviewed the source diff, transaction/lock ordering, module contents and blob hash, then independently ran the 47 customer PO36 tests and 30 existing customer tests together with concurrency 1: 77/77, 0 failures/skips/cancellations. Cleanup was verified: 0 po36_test triggers/functions and 0 Thuê vest extras. Codex also ran npm run check and diff check successfully. Own test report: `C:/Users/DELL/AppData/Local/Temp/gradstudio-po36-wiring-review-e6ea77768bb647529a0791dad67cea38.tap`. The 444/444 full suite and PA4 runner above remain Claude's results; Codex did not rerun them. The unexercised defensive rerouting branch is disclosed and is not claimed as tested. The binary-body checker limitation was already documented in `checks/replacement-pr80-readiness-20261209.md` (gallery 17/18 with UPLOAD_DIR configured), so there is earlier evidence for that limitation; no new gallery regression was reproduced here. Before committing this new entry, the duplicate coordination paragraph was removed from Request because the same facts are already recorded under Costume source, keeping Request limited to brief/commit references.

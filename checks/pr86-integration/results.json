@@ -1,0 +1,179 @@
+{
+  "results": [
+    {
+      "name": "fixture: accepted proposal, no booking",
+      "ok": true,
+      "status": "Đã chốt lịch",
+      "proposal": "prop-offer-accepted"
+    },
+    {
+      "name": "customer endpoint invalidates the accepted proposal",
+      "ok": true,
+      "status": 201,
+      "proposal": "invalidated",
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "newStart": "2026-10-27T09:00:00+07:00"
+    },
+    {
+      "name": "invalidated-360-text-100: badge, reason, booking locked, no horizontal scroll",
+      "ok": true,
+      "badge": true,
+      "reasonInCard": true,
+      "exists": true,
+      "disabled": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "describedBy": "a1-booking-reason",
+      "scrollWidth": 345
+    },
+    {
+      "name": "invalidated-360-text-200: badge, reason, booking locked, no horizontal scroll",
+      "ok": true,
+      "badge": true,
+      "reasonInCard": true,
+      "exists": true,
+      "disabled": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "describedBy": "a1-booking-reason",
+      "scrollWidth": 345
+    },
+    {
+      "name": "invalidated-768-text-100: badge, reason, booking locked, no horizontal scroll",
+      "ok": true,
+      "badge": true,
+      "reasonInCard": true,
+      "exists": true,
+      "disabled": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "describedBy": "a1-booking-reason",
+      "scrollWidth": 753
+    },
+    {
+      "name": "invalidated-768-text-200: badge, reason, booking locked, no horizontal scroll",
+      "ok": true,
+      "badge": true,
+      "reasonInCard": true,
+      "exists": true,
+      "disabled": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "describedBy": "a1-booking-reason",
+      "scrollWidth": 753
+    },
+    {
+      "name": "invalidated-1280-text-100: badge, reason, booking locked, no horizontal scroll",
+      "ok": true,
+      "badge": true,
+      "reasonInCard": true,
+      "exists": true,
+      "disabled": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "describedBy": "a1-booking-reason",
+      "scrollWidth": 1265
+    },
+    {
+      "name": "invalidated-1280-text-200: badge, reason, booking locked, no horizontal scroll",
+      "ok": true,
+      "badge": true,
+      "reasonInCard": true,
+      "exists": true,
+      "disabled": true,
+      "reason": "Khách đã gửi yêu cầu đổi giờ",
+      "describedBy": "a1-booking-reason",
+      "scrollWidth": 1265
+    },
+    {
+      "name": "reload keeps the invalidated state",
+      "ok": true
+    },
+    {
+      "name": "Tab reaches the chat log and PageDown scrolls it (1280px, 200%)",
+      "ok": true,
+      "tabsToLog": 23,
+      "scrollable": true,
+      "scrollTopAfter": 1041,
+      "maxScroll": 1041,
+      "card": {
+        "cardHeight": 599,
+        "logHeight": 720
+      }
+    },
+    {
+      "name": "Tab reaches the chat log and PageDown scrolls it (360px, 200%)",
+      "ok": true,
+      "tabsToLog": 10,
+      "scrollable": true,
+      "scrollTopAfter": 1737,
+      "maxScroll": 1737,
+      "card": {
+        "cardHeight": 863,
+        "logHeight": 720
+      }
+    },
+    {
+      "name": "A1 form sends a new proposal; booking stays locked until the customer agrees",
+      "ok": true,
+      "form": {
+        "pkg": "",
+        "day": "2026-10-27",
+        "time": "09:00",
+        "chosenPackage": "Gói Tốt nghiệp Premium"
+      },
+      "checkText": "Người và phòng đều trống ở giờ đã chọn.",
+      "proposal": "prop-1",
+      "lock": {
+        "exists": true,
+        "disabled": true,
+        "reason": "Khách chưa đồng ý giờ đề xuất.",
+        "describedBy": "a1-booking-reason"
+      }
+    },
+    {
+      "name": "history keeps the invalidated offer and shows the new one pending",
+      "ok": true,
+      "history": ["Đề xuất đã vô hiệu", "Đang chờ khách trả lời"]
+    },
+    {
+      "name": "reload keeps the pending proposal and the lock",
+      "ok": true,
+      "exists": true,
+      "disabled": true,
+      "reason": "Khách chưa đồng ý giờ đề xuất.",
+      "describedBy": "a1-booking-reason"
+    },
+    {
+      "name": "customer endpoint accepts the new proposal",
+      "ok": true,
+      "status": 201
+    },
+    {
+      "name": "after agreement Tạo booking is enabled and creates the booking",
+      "ok": true,
+      "choose": {
+        "makeup": "Mai",
+        "shoot": "Tuấn",
+        "edit": "Tuấn"
+      },
+      "lockAccepted": {
+        "exists": true,
+        "disabled": false,
+        "reason": null,
+        "describedBy": null
+      },
+      "code": "GS-1025",
+      "apiBookingCode": "GS-1025"
+    },
+    {
+      "name": "reload keeps the booking code",
+      "ok": true
+    },
+    {
+      "name": "booking copies the newly accepted proposal",
+      "ok": true,
+      "status": 200,
+      "items": ["Trang điểm 2026-10-27T08:00:00+07:00", "Chụp ảnh 2026-10-27T09:00:00+07:00"]
+    }
+  ],
+  "pageErrors": [],
+  "apiRequests": 86,
+  "passed": 18,
+  "total": 18
+}

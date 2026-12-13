@@ -1,0 +1,10 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/conversations/messages"
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/bookings"
+  }
+]

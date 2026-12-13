@@ -1,0 +1,209 @@
+[
+  {
+    "tag": "a",
+    "id": null,
+    "role": null,
+    "name": "Grad Studio",
+    "rect": {
+      "x": 16,
+      "y": 8,
+      "w": 120,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": null,
+    "activedescendant": null
+  },
+  {
+    "tag": "summary",
+    "id": null,
+    "role": null,
+    "name": "Thông báo, 14 chưa đọc",
+    "rect": {
+      "x": 165,
+      "y": 8,
+      "w": 44,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": null,
+    "activedescendant": null
+  },
+  {
+    "tag": "summary",
+    "id": null,
+    "role": null,
+    "name": "Tài khoản Thảo",
+    "rect": {
+      "x": 217,
+      "y": 8,
+      "w": 60,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": null,
+    "activedescendant": null
+  },
+  {
+    "tag": "summary",
+    "id": null,
+    "role": null,
+    "name": "Menu",
+    "rect": {
+      "x": 285,
+      "y": 8,
+      "w": 44,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": null,
+    "activedescendant": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "role": null,
+    "name": "▤ Chọn hội thoại",
+    "rect": {
+      "x": 16,
+      "y": 85,
+      "w": 188,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": "false",
+    "activedescendant": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "role": null,
+    "name": "Chat",
+    "rect": {
+      "x": 21,
+      "y": 158,
+      "w": 98,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": null,
+    "activedescendant": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "role": null,
+    "name": "Lịch",
+    "rect": {
+      "x": 123,
+      "y": 158,
+      "w": 98,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": null,
+    "activedescendant": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "role": null,
+    "name": "Booking",
+    "rect": {
+      "x": 226,
+      "y": 158,
+      "w": 98,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": null,
+    "activedescendant": null
+  },
+  {
+    "tag": "button",
+    "id": "a1-offer-package",
+    "role": "combobox",
+    "name": "Chọn gói",
+    "rect": {
+      "x": 33,
+      "y": 456,
+      "w": 279,
+      "h": 44
+    },
+    "viewport": {
+      "w": 345,
+      "h": 900
+    },
+    "inView": true,
+    "coveredBy": null,
+    "headerOverlap": false,
+    "outline": "solid 3px",
+    "boxShadow": false,
+    "expanded": "false",
+    "activedescendant": null
+  }
+]

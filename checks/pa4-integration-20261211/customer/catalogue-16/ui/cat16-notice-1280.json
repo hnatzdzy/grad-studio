@@ -1,0 +1,88 @@
+{
+  "lines": {
+    "text": "Studio vừa gỡ khỏi danh mục: Trang điểm. Dịch vụ này đang có trong yêu cầu của bạn nhưng không gửi được nữa. Yêu cầu gửi đi sẽ không có nó; nếu bạn đã thống nhất lịch với studio, studio có thể phải đề xuất lại. Nếu vẫn cần, bạn ghi trong lời nhắn.",
+    "fontSize": "16px",
+    "vw": 1265,
+    "lines": [
+      {
+        "left": 73,
+        "right": 306,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 306,
+        "right": 394,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 394,
+        "right": 840,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 73,
+        "right": 818,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      },
+      {
+        "left": 73,
+        "right": 478,
+        "top": 440,
+        "height": 20,
+        "own": true,
+        "hit": null
+      }
+    ],
+    "outside": 0,
+    "notOwn": 0
+  },
+  "callout": {
+    "rect": {
+      "x": 57,
+      "y": 476,
+      "w": 807,
+      "h": 156
+    },
+    "inView": true,
+    "coveredBy": null,
+    "vw": 1265,
+    "vh": 900,
+    "headerBottom": 65,
+    "fontSize": "16px",
+    "cut": false,
+    "outside": false
+  },
+  "drop": {
+    "rect": {
+      "x": 73,
+      "y": 532,
+      "w": 242,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "vw": 1265,
+    "vh": 900,
+    "headerBottom": 65,
+    "fontSize": "16px",
+    "cut": false,
+    "outside": false
+  },
+  "ov": {
+    "cw": 1265,
+    "over": 0
+  },
+  "clipped": []
+}

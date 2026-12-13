@@ -1,0 +1,142 @@
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 330 modules transformed.
+rendering chunks...
+computing gzip size...
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/index.html                                    0.54 kB │ gzip:   0.36 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-6-BtkWUzhZ.jpg                 13.51 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-m-4-ugSZEpZo.jpg             14.41 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-13-s1fkBx0t.jpg                   15.72 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/mat-13.jpg                         15.72 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mf-5-vxIwUSH1.jpg              16.98 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-ceremony-3-CabCjImh.jpg          17.27 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/grad-ceremony-3.jpg                17.27 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-m-1-C-vgTaIg.jpg             17.72 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/portrait-m-1.jpg                   17.72 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-1-DBaJaEhh.jpg                 18.14 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-family-4-CLNGoOLW.jpg            19.17 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-8-Ck8B16UW.jpg                    19.56 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-5-BbEswRKh.jpg                    19.71 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/mat-5.jpg                          19.71 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-family-3-OneC7J5Q.jpg            20.05 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/grad-family-3.jpg                  20.05 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/goi-mu-igDu6N_F.jpg                   20.81 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/gallery-chan-dung-3.jpg            20.82 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-f-3-Cq2Rmf3S.jpg             21.29 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-f-6-DyG0ZLci.jpg             21.40 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-2-B0nbiGtn.jpg                 21.49 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-f-4-CPnIAErX.jpg             21.92 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/portrait-f-4.jpg                   21.92 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-m-2-DUOChsvP.jpg             22.54 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-m-3-Bn65Wl9_.jpg             22.68 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-f-2-BarRWBnS.jpg             22.95 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-f-5-Bcsyj76u.jpg             23.71 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-f-1-7Yy71p9X.jpg             23.84 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mf-4-QFCm93j_.jpg              24.27 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-pet-5-Dx-p4VEc.jpg             24.33 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-4-DOcvp4SQ.jpg                    25.67 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/dich-vu-chan-dung-CExyaRgL.jpg        25.77 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/dich-vu-chan-dung.jpg              25.77 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-pet-2-Dmbm9myd.jpg             25.86 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-1-Bqgov2_S.jpg                    26.31 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mm-2-Bn-YEe7Q.jpg              26.69 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-m-5-BxqpxOAj.jpg             26.81 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/thiet-bi-1-Cyy3GGDS.jpg               26.82 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/vnpay-Cm4_J16v.svg                    27.00 kB │ gzip:   7.99 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-5-B1Kb-fSp.jpg                 27.09 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-family-1-CRcb_8yp.jpg            27.27 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-pet-3-BfHVOLmY.jpg             27.45 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-ff-2-CkF5Fcx8.jpg              27.67 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-creative-2-B8v6zNAX.jpg          28.01 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/goi-ao-cu-nhan-BvVM4NAA.jpg           28.40 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-pet-4-BzGwnlaD.jpg             28.65 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-ff-3-B9tjGUhv.jpg              28.65 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-pet-1-Tb3z7WWm.jpg             28.95 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/portrait-m-6-Db7Gkd4L.jpg             29.19 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/goi-hoa-BKPxn2i3.jpg                  29.91 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-creative-4-DrBA_8Bo.jpg          30.14 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/grad-creative-4.jpg                30.14 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/phu-kien-hoa-mai-ByAl3e4Q.jpg         30.15 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mm-3-BT_w6F3j.jpg              30.23 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-pet-6-BuVlQ6Ht.jpg             30.49 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/goi-studio-CIrVfcEL.jpg               30.73 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-11-DW9dAJP9.jpg                   30.76 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/mat-11.jpg                         30.76 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/gallery-tot-nghiep-4-BPSn1Jt4.jpg     31.64 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mf-6-Bx7PjgyB.jpg              31.64 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-ceremony-1-Mwxrq1hK.jpg          31.90 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-creative-1-BsnlzN6V.jpg          32.41 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/grad-creative-1.jpg                32.41 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-2-CiLI-7RM.jpg                    32.43 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-stair-2-CvPWI9tH.jpg           33.78 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-class-1-B0VOCWf1.jpg           33.86 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/gallery-ky-yeu-1.jpg               33.87 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/mau-tot-nghiep-1.jpg               34.08 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-outdoor-1-CUDdWS-2.jpg         34.47 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-class-4-BJu0q0I5.jpg           34.57 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mf-1-CEXfp3os.jpg              34.83 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-3-B8VaQ4mh.jpg                    35.15 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/dich-vu-tot-nghiep-BxpIGXM4.jpg       36.73 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/dich-vu-tot-nghiep.jpg             36.73 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-class-3-BwPFZJ5G.jpg           37.36 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-class-2-Wqq2hzhb.jpg           37.89 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/ky-yeu-class-2.jpg                 37.89 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mf-3-B6MKtjhD.jpg              38.81 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-6-rD88gpYe.jpg                    39.14 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-7-Bm6BObsU.jpg                    39.18 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-ceremony-2-mzmju_Ar.jpg          39.35 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/family-4-ChFA1azf.jpg                 39.87 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-stair-3-Cr5wBKcx.jpg           39.94 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-ceremony-4-BMy54fuy.jpg          40.07 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-stair-1-CWQBFgIA.jpg           41.55 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/ky-yeu-stair-1.jpg                 41.55 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-stair-4-DuMJHq6z.jpg           42.13 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/ky-yeu-stair-4.jpg                 42.13 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-ff-1-CnCSAcxe.jpg              42.58 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/goi-polaroid-LCBt1OGI.jpg             42.72 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-14-DpALrKCy.jpg                   43.58 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-10-hvzH1Wt3.jpg                   44.74 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-family-2-peYCw7_j.jpg            46.00 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/grad-family-2.jpg                  46.00 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mat-12-ByNT7kAX.jpg                   49.85 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-outdoor-3-6PgYSyeY.jpg         50.74 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-outdoor-4-DA1gqw3l.jpg         51.15 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mau-ky-yeu-1-CbcMjmCh.jpg             51.58 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/mau-ky-yeu-1.jpg                   51.58 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/mau-ky-yeu-2-DzSvHJf7.jpg             54.32 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/dich-vu-ky-yeu-wi1r4DGT.jpg           56.77 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/dich-vu-ky-yeu.jpg                 56.77 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/couple-mf-2-CWtLmd-f.jpg              60.39 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/ky-yeu-outdoor-2-B5GmUs5Y.jpg         60.96 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/ky-yeu-outdoor-2.jpg               60.96 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/may-anh.jpg                        63.01 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/grad-creative-3-BH5nQN_f.jpg          64.30 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/mu-tot-nghiep.jpg                  64.80 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/bouquet-BN5YuuLE.jpg                  65.12 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/hero-4-BlyPrNgD.jpg                   74.53 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/hero-3-Cfax7-DJ.jpg                   77.81 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/bia-tot-nghiep-premium.jpg        103.86 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/hero-1-37IdMiUf.jpg                  108.58 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/bia-chan-dung-cv.jpg              115.46 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/hero-5-IpeVfPVW.jpg                  120.24 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/BeVietnamPro-Regular-DxE1rDs9.ttf    132.94 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/BeVietnamPro-Medium-zLP32ZWI.ttf     135.98 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/BeVietnamPro-SemiBold-DEWu8_st.ttf   136.73 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/hero-2-CLymgSB0.jpg                  148.88 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/bo-hoa.jpg                        156.74 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/studio.jpg                        186.86 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/khuon-vien-truong.jpg             229.29 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/catalogue/bia-ky-yeu-co-ban.jpg             251.93 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/PlayfairDisplay-Italic-BxR_GMez.ttf  278.68 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/PlayfairDisplay-TAkk4TxC.ttf         300.72 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/index-CJnS8Y3q.css                   165.82 kB │ gzip:  27.26 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/matter-C8txQtAy.js                    83.75 kB │ gzip:  26.22 kB
+C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/int/build/assets/index-CTbOHAm_.js                    635.13 kB │ gzip: 185.06 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 721ms[39m
+build=0

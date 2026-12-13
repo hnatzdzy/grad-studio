@@ -58,6 +58,8 @@ Update (6 December 2026): Vy approved the explicit PA#3 payment overlay and CI r
 
 ## 4. Human gates
 
+Update (8 December 2026): Vy explicitly authorized separating milestone contract checks. `docs/api/mock/pa3/` preserves all 14 files of the previously working PA#3 view, with checksums and source commit recorded in its manifest. The PA#3 runner still sends every preserved example to one freshly started mock. PA#4 runs the flat contracts through `checks/run-server-contract.mjs`, resetting/seeding a guarded test database and restarting Express for each file. It aggregates endpoint coverage across the per-file checker reports; missing routes remain failures. Only explicitly scoped examples differ by milestone; the course checker, mock implementation and seed are unchanged. CI has independent `gates` and `backend` jobs, and runs PA#4 contracts even when server tests fail. The booking mock-error example remains in PA#3; PA#4 checks a normal 200 read. Current commands and limitations: [BACKEND.md](BACKEND.md#contract-targets-8-december-2026). Earlier dated gate results above remain historical evidence.
+
 | Gate | Rule | Evidence |
 | --- | --- | --- |
 | Pull-request review and merge | Every PR into `main` is approved by a member other than its author, whatever it changes. Vy reviews and merges the PRs of Hằng and Yến; Hằng or Yến review the PRs of Vy, and either of them may merge them after the approval. Nobody merges a PR that no other member approved (`AGENTS.md` §7, `docs/team/KE-HOACH.md` §6) | PR list on GitHub: the reviews, and the author of each merge commit |

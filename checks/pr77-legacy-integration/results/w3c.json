@@ -1,0 +1,20 @@
+{
+  "vnu": "26.12.9 (e927f78)",
+  "vnuSha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+  "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+  "documents": [
+    {
+      "name": "customer-form-before-send",
+      "sha256": "018568777ee485b0c87a0d6a965324b1522614e9a400c7a33cce9592dcf87924"
+    },
+    {
+      "name": "customer-chat-after-send",
+      "sha256": "febe66477d98ad2d7bb98e5b3579e987b56e926a89e22fc6c22c063cf1b079e2"
+    },
+    {
+      "name": "admin-after-create",
+      "sha256": "49d886606f8efc3b7e4ed6a141c9ee2595f9585bc024fbd72ba6d990824f5463"
+    }
+  ],
+  "messages": []
+}

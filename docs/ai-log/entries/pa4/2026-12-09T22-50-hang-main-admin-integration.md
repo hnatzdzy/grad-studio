@@ -1,0 +1,61 @@
+### 2026-12-09 22:50 — Hằng — Merge main (#78, #79) into the staff gallery branch before #77
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T22-33-hang-main-admin-integration.md`, committed in `2edd278`.
+  - Hằng approved a local merge of main `4239197898bc8e597bc9faee8e18beb17b60e6e7` with `--no-ff --no-commit`, keeping both sides' routes and dependencies.
+  - #77 is not merged in this turn.
+- **Git state:**
+  - Before the merge: branch `hang/pa4-staff-gallery-api`, HEAD `2edd278`, clean index, no `MERGE_HEAD`, only `client/dist/` untracked.
+  - `git fetch` found `origin/main` at the same `4239197`, and #78 head `97b54a5` and #79 head `51cbde7` are both its ancestors.
+  - After the merge: HEAD `2edd278`, `MERGE_HEAD` `4239197`, 82 files staged.
+  - Not committed or pushed.
+  - This entry and `client/dist/` stay outside the index.
+- **Conflicts and how they were resolved:**
+  - `server/src/routes/index.js`: the imports of both sides are kept (customer conversations, gallery, previews, staff jobs, and `conversationsAdminRouter`). The mounts merged without conflict: `/api/admin/conversations` comes before `/api/admin`, as on main.
+  - `server/package.json`: both scripts (`migrate`, `reminders`) and both dependencies (`multer` ^2.5.0, `nodemailer` ^10.6.4) are kept.
+  - `server/package-lock.json`:
+    - only the root dependency list conflicted, and both entries are kept;
+    - `node_modules/nodemailer` 10.6.4 had merged in without conflict;
+    - `npm install --package-lock-only --ignore-scripts` left the file byte for byte unchanged;
+    - `npm ci --ignore-scripts` in `server/` then installed it (nodemailer 10.6.4, multer 2.5.0).
+    - No other dependency was added or upgraded.
+  - `checks/run-mock-contract.mjs`: this branch's version, which reads the frozen PA3 view `docs/api/mock/pa3/` through `createContractView('pa3')`.
+    - Main's version substituted `docs/api/mock/notifications-admin.md` and removed the PA4 `PUT …/read` row.
+    - That file is identical to `docs/api/mock/pa3/notifications-admin.md`, so the frozen view already covers main's change.
+    - The PA3 runner below confirms it.
+    - Main's `docs/api/mock/notifications-admin.md` is kept, unused by this runner. `docs/api/mock/pa3/` and the mock are unchanged.
+  - Line endings: the resolution script wrote CRLF, and the three server files were converted back to LF before staging.
+- **Not changed:** Vy's helpers and hooks, Yến's booking part, the workflow, the mock, the PO36 DTOs.
+- **Checks run by the assistant in this turn (sequential):**
+  - `npm run check` passed.
+  - `git diff --check` (unstaged) gave no output.
+  - `git diff --cached --check` reports one line: trailing whitespace in `docs/ai-log/entries/pa4/2026-12-08T23-02-yen-r9-smtp-error-message.md:14`. That is Yến's entry, brought in by main as is, and it was not edited.
+  - `node --test checks/*.test.mjs`: 7 tests, 6 pass, 1 fail.
+    - The failing test is `checker crashes, signals, …` (`null !== 'SIGTERM'`).
+    - The same test fails on `2edd278` in a temporary worktree outside the repo, which was removed afterwards.
+    - That file is not touched by the merge. It is a Windows limitation (no POSIX signal), and CI runs on Ubuntu.
+  - Root `npm test`: 224/224.
+  - Main's new `client/test/notification-reads.test.mjs`: 2/2. CI does not run it.
+  - PA3 preserved contracts on a fresh mock (`checks/run-mock-contract.mjs`): **162/162 examples**, and 45/45 endpoints have an example. The mock was stopped afterwards.
+  - Client: `vite build` to a temp folder passed. F9 simulated smoke on that build: 102/102 (fixtures, not Express). Main changed only Admin notification files on the client.
+  - Database `127.0.0.1:55437/gradstudio_test`: no other session and no Express running before the runs.
+    - Full server suite (test concurrency 1, random secrets, fake merchant, SMTP empty): **494 tests, 494 pass**, 0 skipped or cancelled.
+    - Migrations: after a reset, the first `migrate` applied 13 files ending with `011-admin-notification-reads.sql` (main) and `100-editing-report-version.sql`; a second run applied 0.
+  - PA4 contract on Express (`checks/run-server-contract.mjs`, `UPLOAD_DIR` and the report in a temp folder): **11/14 files pass**, exit 1.
+    - **New from main:** `conversations-admin.md` 8/8 and `notifications-admin.md` 4/4. `conversations-customer.md` is now 19/19; before main its 2 Admin proposal examples failed.
+    - **Still red, waiting for #77:**
+      - `bookings-admin.md` 0/11 (`/api/admin/bookings…` 404);
+      - `staff-jobs.md` 46/52 (4 Admin booking routes 404, and 2 staff examples that depend on them).
+    - **Still red, already known:** `gallery.md:442`. The binary preview body differs from the example, which shows no body.
+- **Plan for #77 (read only, head `1f58a92`; nothing implemented or run):**
+  - **Routes:**
+    - #77 adds `bookingsAdminRouter` at `/api/admin/bookings` before `/api/admin`.
+    - The merge must keep that line with `/api/admin/conversations` and the customer, gallery and staff routers.
+  - **Costumes:** #77 builds the booking with the latest request's extras (`latestRequestExtras` ?? the proposal's) under `withBookableProposal`. It does not import `COSTUME_EXTRAS` from `server/src/services/costume-extras.js`, the source agreed with Vy. Yến should import that source, or show that it is equivalent.
+  - **Races:** the PO36 customer tests race against the shared guard plus a SQL insert. After #77, the race should be run against the real `POST /api/admin/bookings` in both orders, and the same for selection/payment against Admin changes.
+  - **Final link:** #77 adds `PUT /api/admin/bookings/{code}/final-link`. The F9 `paid-link` setup can then use it instead of the test helper.
+- **Codex / GitHub:** none in this turn. #84's remote CI does not cover this local tree.
+
+- **Update (2026-12-09 22:53 Asia/Saigon, Codex review):** Codex reviewed the actual merge index: HEAD 2edd278, MERGE_HEAD 4239197, 82 staged paths, no unmerged entries. Of the staged paths, 77 are identical to main; the five differing paths are BACKEND.md, docs/api/README.md, server/package.json, server/package-lock.json and server/src/routes/index.js, retaining the branch's documentation, routes, migrate script and multer dependency alongside main's additions. The runner and customer PO36/F9 source are unchanged from HEAD. Both PR heads #78/#79 are ancestors of MERGE_HEAD, and the added notification mock file matches the frozen PA3 file. Codex independently ran npm run check and the notification-read plus contract-target tests (6/6), all passing. The staged whitespace warning is exactly the inherited Yến log line documented above; Codex left that file unchanged. Codex did not rerun the server suite, migrations, PA3/PA4 runner, build or browser harness; those results remain attributed to Claude. No commit, push or #77 merge during this review.
+- **Update (2026-12-09 22:57 Asia/Saigon, Codex commit):** Following user approval, Codex reran npm run check successfully and committed exactly the reviewed 82-path merge index as 975f73cc7af3972281d128016724859085123292. Its parents are 2edd278bfefff9ab370a96cd7af56fc1ab98a3af and 4239197898bc8e597bc9faee8e18beb17b60e6e7. The staged diff check passed excluding only the documented inherited Yến log; that entry was independently verified byte-identical to MERGE_HEAD. This new integration log was kept outside the merge index. No push or merge of #77 was performed; client/dist remained untouched.

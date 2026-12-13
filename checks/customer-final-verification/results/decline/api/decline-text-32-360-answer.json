@@ -1,0 +1,47 @@
+{
+  "path": "/api/conversations/conv-reschedule-offer/proposal-answers",
+  "request": {
+    "proposalId": "prop-4",
+    "decision": "declined"
+  },
+  "status": 201,
+  "response": {
+    "conversationId": "conv-reschedule-offer",
+    "status": "Đang tư vấn",
+    "bookingCode": null,
+    "currentProposal": {
+      "proposalId": "prop-4",
+      "packageId": "pkg-tot-nghiep-premium",
+      "package": "Gói Tốt nghiệp Premium",
+      "price": 1800000,
+      "editedPhotos": 30,
+      "extras": ["Trang điểm"],
+      "items": [
+        {
+          "end": "2026-10-26T09:00:00+07:00",
+          "label": "Trang điểm",
+          "start": "2026-10-26T08:00:00+07:00",
+          "resources": ["staff:mai"]
+        },
+        {
+          "end": "2026-10-26T11:00:00+07:00",
+          "label": "Chụp ảnh",
+          "start": "2026-10-26T09:00:00+07:00",
+          "resources": ["staff:tuan", "room:phong-b"]
+        }
+      ],
+      "makeupRequired": true,
+      "status": "declined"
+    },
+    "messageCount": 11,
+    "lastMessage": {
+      "messageId": "msg-8",
+      "senderId": "u-phuc",
+      "sentAt": "2026-10-23T14:00:00+07:00",
+      "kind": "proposalAnswer",
+      "text": "Đã từ chối lịch đề xuất.",
+      "proposalId": "prop-4",
+      "decision": "declined"
+    }
+  }
+}

@@ -1,6 +1,67 @@
 # BACKEND.md — PA#4
 
-## Integrated F7 and F11 preview (8 December 2026)
+## Current scope and evidence (10 December 2026, Vy)
+
+This documentation branch, `vy/backend-docs-refresh`, starts from the published integration tree `7d945ffed266e9f2ed2a0d7e9045bf84a65113a7` ([PR #84](https://github.com/NhatVy177/grad-studio/pull/84)). The main branch inspected is `4239197898bc8e597bc9faee8e18beb17b60e6e7`. These are different releases. Historical results below retain their original date and runner; they do not establish that a later tree passed.
+
+| Vy's part | In main at the inspected SHA | Additional integration work in #84 |
+| --- | --- | --- |
+| F2 | Sign-in/register, signed JWT, role and active-account guards ([#72](https://github.com/NhatVy177/grad-studio/pull/72)) | Uses the same guards for teammate endpoints |
+| F5 | Clash checking, opening hours and resource/time-based suggestion wording ([#73](https://github.com/NhatVy177/grad-studio/pull/73), [#83](https://github.com/NhatVy177/grad-studio/pull/83)) | Called by booking creation, rescheduling and deposit confirmation |
+| F7 | Customer bookings, VNPay/ZaloPay checkout and verification, account reminders ([#76](https://github.com/NhatVy177/grad-studio/pull/76)) | PO 37 one-live-attempt guard (`e2af9da`); explicit expiry clocks and migration 010 (`c544f2f`); F9 opt-out of automatic 409 navigation (`0d5e3c1`) |
+| F11 | Superadmin accounts, bulk lock/unlock, lock confirmation and settings ([#75](https://github.com/NhatVy177/grad-studio/pull/75)) | Available alongside the integrated customer/staff/Admin APIs |
+| Admin bell | GET notifications and per-Admin PUT read receipt, All/Unread filters and mark-all ([#85](https://github.com/NhatVy177/grad-studio/pull/85), merge `4427cc8`) | The focus/navigation follow-up is separate [#87](https://github.com/NhatVy177/grad-studio/pull/87), head `e38834f`; it is in neither inspected main nor this integration tree |
+| Shared core and security | PO 36 proposal invalidation and migration 009 ([#82](https://github.com/NhatVy177/grad-studio/pull/82)); F2/F5/F7/F11 security tests | URI-decoding 400 fix, reminder replacement including failed sends, complete customer S4 routes and separate PA#3/PA#4 runners from [#80](https://github.com/NhatVy177/grad-studio/pull/80) and teammate integration |
+
+Fresh setup and HTTP diagnostics for this tree are recorded in [checks/backend-docs-20261210/README.md](checks/backend-docs-20261210/README.md). Earlier broad checks have separate sources:
+
+- The one-CPU, 1 GiB benchmark in [#88, commit `e476d06`](https://github.com/NhatVy177/grad-studio/blob/e476d06/checks/pa4-benchmark-20261210/README.md) tested **`7503ebf`**: server 643/643 in 265.770 seconds, root 224/224 separately in 257.321 seconds. It predates the later gallery/staff expiry fix and is not a timing result for `7d945ff`.
+- The S4 audit in [#89, commit `e878b4e`](https://github.com/NhatVy177/grad-studio/blob/e878b4e/checks/s4-audit-20261210/README.md) tested **`aeffe7c` plus its seven new coverage cases**: 308/308 across 20 relevant files. Its matrix maps 46 endpoints (42 protected, four public) to concrete tests. Those seven cases are on #89, not yet in this tree or main. The four existing conversation ownership tests now pass with Hằng's API.
+- [GitHub Actions run `48585957060`](https://github.com/NhatVy177/grad-studio/actions/runs/48585957060) reports PA#4 **13/14 files**, with the strict binary preview example `gallery.md:443` still failing (older records call it `:442`). The backend job exits nonzero. Do not report whole PA#4 or CI as green from partial tests.
+
+The customer/staff, R2/R7/R9, editing and upload records by Hằng/Yến below remain intact. See the dated owner notes under [Not done](#not-done) before using their earlier local-only wording as current release status. The automated checks above do not establish end-to-end GS-1024 acceptance or a full PA#4 pass. The subsequent human report is recorded separately below.
+
+**Human sandbox update (10 December, Vy's chat confirmation).** Vy confirmed that ZaloPay sandbox QR scanning works and that the VNPay bank-card-entry path works. Source: the quoted user messages in `docs/brief/entries/pa4/2026-12-10T23-51-vy-backend-docs-pr.md`. This supersedes the blanket statement that QR scanning is unavailable for both providers. It is human-reported evidence, not a new sandbox run by the assistant. The tested SHA, payment/booking IDs and final app statuses were not supplied, so this update does not establish every gateway failure/expiry/replay path or full integrated G1–G11 acceptance. It does not claim VNPay QR scanning.
+
+## Integrated status of the customer and staff APIs (tree `6c63ec9`, 9 December 2026)
+
+This section describes branch `hang/pa4-staff-gallery-api` at `6c63ec9`. The sections dated 5–8 December below are earlier snapshots and keep their own results. Nothing in this section was rerun when it was written: every count below is a historical result, with the person or tool that ran it.
+
+**What the tree contains.** Main is integrated at `975f73c`. The head of PR #77 (`89a992c`, Yến's Admin bookings) is merged locally in `4a73a50`. The integration tests and the legacy-extras probe are in `b004b5f`, the K12 `final-link` harness and evidence in `f5f8762`, and the report and log in `1a152f8`. PR #84 on GitHub was still at `9a251cf` when this was written. Its CI result does not cover this tree, and none of the local results below is a CI result.
+
+**Historical results on this tree** ([checks/admin-booking-integration-20261209.md](checks/admin-booking-integration-20261209.md), and the entry `2026-12-09T23-22-hang-admin-booking-integration.md` in `docs/ai-log/entries/pa4/`):
+
+| Who ran it | What | Result |
+| --- | --- | --- |
+| Claude Code (Claude Opus 5.5), for Hằng | Full server suite on `127.0.0.1:55437/gradstudio_test` | 619/619, 0 skipped or cancelled |
+| the same | PA#3 preserved contract on a fresh mock | 162/162 examples, 45/45 endpoints |
+| the same | PA#4 strict contract on Express, `UPLOAD_DIR` in a temp folder | 13/14 files; the only failure is `gallery.md:442` (see *Not done*) |
+| the same | K12 browser phase `final-link` on the merged client | 40/40; Nu HTML Checker 26.12.9: 0 errors, 0 warnings on 3 documents |
+| the same | Migrations after a reset, then again | 13 files applied, then 0 |
+| Codex | `npm run check`; both integration files plus the 47 PO36 customer regressions | passed; 60/60 |
+| Codex | Stored browser result and the hashes of the rendered HTML against the W3C records | 40/40 recorded; hashes match. Codex did not rerun the browser, Nu, the full suite or the contracts |
+
+PA#4 and PR #84 are **not** ready to merge, and CI is not known to be green: see [Not done](#not-done).
+
+## Contract targets (8 December 2026)
+
+PA#3 uses the preserved complete set in `docs/api/mock/pa3/`, including the mock payment flow and `mode=error` returning 500. Start one fresh mock, then run `node checks/run-mock-contract.mjs --base http://localhost:3001`. Do not restart the mock between its files. Provenance and checksums are in `docs/api/mock/pa3/manifest.json`; snapshot changes require explicit review.
+
+PA#4 uses the current flat `docs/api/*.md`. Milestone scope comments select the appropriate examples; the original course checker is unchanged. The booking mock-error example is PA#3-only, and a normal historical-booking read is the PA#4 200 case. This is Vy's authorized scope clarification, without an Express behavior change. Older dated 8/9 results below describe the earlier contract.
+
+Install the locked server dependencies with `npm ci --ignore-scripts --prefix server`. Set `DATABASE_URL` to a disposable PostgreSQL database whose name ends in `_test`, set a random `JWT_SECRET`, and use `APP_NOW=2026-10-23T14:00` for the seeded story. The runner refuses a non-test database because it resets and seeds before every file. With sandbox configuration already in the environment, run:
+
+```sh
+node --env-file-if-exists=server/.env checks/run-server-contract.mjs --output checks/server-contract-results.json
+```
+
+The runner starts a fresh Express process per file, runs every resource with strict values, checks aggregate endpoint-table coverage and exits nonzero for failures or absent endpoints. `--only bookings-customer.md` is a partial diagnostic, not a full pass. CI uses no resource filter. Mock gates and backend checks are independent jobs; server test failures do not suppress the separate PA#4 contract step, whose JSON report is uploaded even when examples fail. CI's randomly generated gateway signing key and `CONTRACTCHECK` merchant label exercise local contract responses/refusals only; they do not prove a live sandbox charge.
+
+All four conversation S4 tests remain required and now run against Hằng's integrated customer API in #84. The S4 audit linked above verifies their success; they are no longer waiting for missing routes on this tree. A missing route is still a contract failure, never proof of access control.
+
+## Historical F7 and F11 preview (8 December 2026)
+
+This is the earlier preview record, not a server address guaranteed to be running now. F11 and F7 subsequently merged into main in #75 and #76. The booking 8/9 and cross-file mock failures described here were superseded by the milestone-specific examples and runners described above; the remaining complete PA#4 failure is the binary preview check.
 
 `vy/f7-real-payments` now includes main through the merged F11 PR #75. The shared route registry retains authentication, availability, Superadmin accounts/settings, customer bookings, payments and account reminders. The shared header/page gutter changes are included in the same branch. No migration or reseed was needed to restart the existing F7 preview on port 4176; F11 is available there too. The configured APP_NOW remains the rubric's October story time.
 
@@ -8,7 +69,7 @@ Combined verification: format/lint, client build, root tests 224/224 and server 
 
 Three integrated Chromium groups at 360/768/1280 exercised the F7 headings and both configured payment options, cancelled the choice without creating a payment, and checked F11 account lock confirmation/cancellation and settings. The payment-option and Admin-status mutations were blocked by the temporary smoke harness so it could prove that these cancellation paths sent no request. The existing demo data was preserved.
 
-Human completion of a sandbox QR payment remains unverified. These integration checks did not perform a new gateway charge. The Express catalogue, gallery and other teammates' endpoints are still separate work; their actual errors are not replaced with mock success. The requested PR includes the full F7 implementation and shared frame changes; Hằng is to review and merge only after approval and green CI. The assistant does not merge or enable auto-merge.
+Human completion of a sandbox QR payment remains unverified. These preview checks did not perform a new gateway charge. Catalogue/gallery were not part of that preview; they are present in the current #84 integration. The F7/shared-frame PR #76 has since merged; no further F7 PR is being requested by this historical record.
 
 ## F11 Express implementation (7 December 2026)
 
@@ -22,7 +83,7 @@ Bulk status updates accept 1–100 distinct Admin IDs and are atomic: an unknown
 
 Verification before integration: full server tests 149/149, strict F11 contract 14/14, mock contract 160/160 and root tests 224/224 passed, as did format/lint and client build. With Vy's approval, the new GET-with-body test uses node:http to send its actual request and retains the expected 400; the shared helper is unchanged. Six initial Chromium groups exercised account creation/settings at 360/768/1280. Six further groups verified bulk and row actions at those widths, real pointer hover and keyboard focus, failed PATCH selection retention, browser-injected loading/error/empty responses with retry, basic accessibility-tree landmarks/heading, and no horizontal overflow. This is not a complete accessibility or W3C audit. The isolated F11 demo at localhost:4177 has separate data from F7. F11 was merged in PR #75; combined F7/F11 verification is recorded above.
 
-> To be completed in sprint 3 (by 15/12), after the PA#4 assignment gives the exact sections.
+The PA#4 rubric now defines ten required documentation items. The sections below cover them, with unresolved checks and owner follow-ups listed explicitly at the end.
 
 ## Team
 
@@ -41,11 +102,11 @@ Needs Node 22.9 or later and PostgreSQL 17. Everything below is run in `server/`
 **1. PostgreSQL 17.** With Docker (no password; the container listens on your machine only):
 
 ```sh
-docker run -d --name gradstudio-pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=gradstudio -p 5432:5432 postgres:17
+docker run -d --name gradstudio-pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=gradstudio -p 127.0.0.1:55437:5432 postgres:17
 docker exec gradstudio-pg createdb -U postgres gradstudio_test
 ```
 
-Without Docker, install PostgreSQL 17 and run `createdb gradstudio` and `createdb gradstudio_test`. Keep two databases: **`npm test` erases the database in `DATABASE_URL`**, so run the tests against `gradstudio_test`, never against the one you demo with. It refuses a database that has tables, whose name does not end in `_test` and that the tests never used (the demo database after `npm run seed`); an empty database is accepted, whatever its name.
+Without Docker, install PostgreSQL 17 and run `createdb gradstudio` and `createdb gradstudio_test`. Keep two databases: **`npm test` erases the database in `DATABASE_URL`**, so run the tests against `gradstudio_test`, never against the one you demo with. It refuses a database that has tables, whose name does not end in `_test` and that the tests never used (the demo database after `npm run seed`); an empty database is accepted, whatever its name. The examples in this file use `127.0.0.1:55437`, the port the recorded checks used; any local port works if every URL agrees.
 
 **2. Install and configure.**
 
@@ -54,22 +115,28 @@ npm ci --ignore-scripts
 cp .env.example .env
 ```
 
-Edit `.env`: `JWT_SECRET` has no default and the server does not start without it; `DATABASE_URL` is `postgres://postgres@localhost:5432/gradstudio`. `.env` is never committed. A variable already set in your shell wins over `.env`, which is how the tests use the other database:
+Edit `.env`: `JWT_SECRET` has no default and the server does not start without it; `DATABASE_URL` is `postgres://postgres@127.0.0.1:55437/gradstudio`. Set `UPLOAD_DIR` to an absolute folder outside the repository (see the table below). `.env` is never committed. A variable already set in your shell wins over `.env`, which is how the tests use the other database:
 
 ```sh
-DATABASE_URL=postgres://postgres@localhost:5432/gradstudio_test npm test          # bash
-$env:DATABASE_URL = 'postgres://postgres@localhost:5432/gradstudio_test'; npm test   # PowerShell
+DATABASE_URL=postgres://postgres@127.0.0.1:55437/gradstudio_test npm test          # bash
+$env:DATABASE_URL = 'postgres://postgres@127.0.0.1:55437/gradstudio_test'; npm test   # PowerShell
 ```
 
 **3. Run.**
 
-| Command | What it does |
-| --- | --- |
-| `npm start` | Starts the API on `PORT`, reading `.env` when there is one |
-| `npm test` | Runs `test/*.test.js` one file at a time, against an empty database in `DATABASE_URL` |
-| `npm run seed` | Recreates GS-1024 and the demo accounts (written in V2; until then it says so and stops) |
+| Command | What it does | Data |
+| --- | --- | --- |
+| `npm start` | Starts the API on `PORT`, reading `.env` when there is one | kept |
+| `npm test` | Runs `test/*.test.js` one file at a time; the tests drop the schema of `DATABASE_URL`, migrate and seed it as they need (`server/test/helpers/db.js`) | **erased** (test database only) |
+| `npm run seed` | Applies the pending migrations, then deletes and recreates the story data (GS-1024 and the demo accounts) in one transaction, and copies the seed previews into `UPLOAD_DIR` | **erased and recreated** |
+| `npm run migrate` | Applies only the pending files of `db/migrations/`, in name order, and prints them, or `No pending migrations` | kept |
+| `npm run reminders` | Sends the due reminder e-mails once and exits (see [Reminders](#reminders)) | kept |
+
+**Seed or migrate.** For a new or demo database that may be reset, `npm run seed` is enough. For a database whose bookings must be kept, stop the server, run `npm run migrate` with the same environment, then start it again; never seed it. Both use `migrate()` in `server/src/db.js`, which records each file in `schema_migrations`, so a second run applies nothing.
 
 For the reminder e-mails, Mailpit catches the mail on `SMTP_PORT` and shows it on <http://localhost:8025>: `docker run -d --name gradstudio-mail -p 1025:1025 -p 8025:8025 axllent/mailpit`.
+
+For the client, use a second terminal from the repository root: `npm ci --ignore-scripts --prefix client`, `npm run build --prefix client`, then `npm run preview --prefix client -- --host 127.0.0.1`. The default preview is 4173 and proxies `/api` to 3001. For Vite development use `npm run dev --prefix client`; set both gateway return URLs to `http://localhost:5173/ket-qua-thanh-toan` for that session. A custom API port also requires matching proxy configuration. Stop the mock before starting Express on the same port. These client commands were checked against `client/package.json` and `client/vite.config.js`; no fresh browser/build acceptance was run for this documentation change.
 
 **Variables** (all read in `src/config.js`, all in `.env.example`):
 
@@ -79,17 +146,22 @@ For the reminder e-mails, Mailpit catches the mail on `SMTP_PORT` and shows it o
 | `DATABASE_URL` | yes | PostgreSQL 17 connection string, the only way the server reaches the database |
 | `JWT_SECRET` | yes | Signs the sign-in tokens; the server stops with a message when it is missing |
 | `CORS_ORIGIN` | no | The one origin allowed to call the API from a browser; empty means none (the Vite proxy needs none) |
-| `UPLOAD_DIR` | for uploads | Folder where preview photos are stored, outside `src/`, never committed |
+| `UPLOAD_DIR` | for previews | Folder of the preview photos. `npm run seed` copies the seed previews there, `GET /api/previews/{photoId}` reads from it and the staff upload writes to it; without it the seed skips the copy and both endpoints answer `500`. Use an **absolute path outside the repository** (not under `server/src/`); a relative value such as `uploads` in `.env.example` is resolved from the folder the command runs in, so seed and server can disagree. The folder is never committed |
 | `SMTP_HOST` | for e-mail | SMTP server of the reminder e-mails |
 | `SMTP_PORT` | for e-mail | Its port (Mailpit: 1025) |
 | `SMTP_USER` | no | SMTP user, empty for Mailpit |
 | `SMTP_PASS` | no | SMTP password, empty for Mailpit |
 | `MAIL_FROM` | for e-mail | The sender address of the reminders |
-| `APP_NOW` | no | "Now" for every comparison with a date, Vietnam time, e.g. `2026-10-23T14:00`; the real time when empty |
-| `VNP_TMN_CODE` | for payments | Terminal code of the payment gateway sandbox, from its registration e-mail (read in the F7 branch) |
-| `VNP_HASH_SECRET` | for payments | Key that signs and checks the gateway's results (read in the F7 branch); never in a commit or a chat |
-| `VNP_URL` | for payments | Address of the gateway's payment page in its sandbox (read in the F7 branch) |
-| `VNP_RETURN_URL` | for payments | Where the browser comes back after paying: the client's `/ket-qua-thanh-toan` page (read in the F7 branch) |
+| `APP_NOW` | no | The business "now" of the story, Vietnam time, e.g. `2026-10-23T14:00` (`server/src/clock.js`); the real time when empty. It decides story dates: due reminders, the business deadline of a payment, the times written by the app. It is **not** every clock: a real gateway deadline is compared with the actual time (see [Clocks](#clocks-of-the-gallery-and-staff-jobs)) |
+| `VNP_TMN_CODE` | for payments | Terminal code of the payment gateway sandbox, from its registration e-mail |
+| `VNP_HASH_SECRET` | for payments | Key that signs and checks the gateway's results; never in a commit or a chat |
+| `VNP_URL` | for payments | Address of the gateway's payment page in its sandbox; the sandbox URL by default |
+| `VNP_RETURN_URL` | for payments | Where the browser comes back after paying: the client's `/ket-qua-thanh-toan` page |
+| `VNP_PAYMENT_TTL_SECONDS` | no | VNPay lifetime, integer seconds from 1 to 2147483647, default 900; sent as `vnp_ExpireDate` |
+| `ZALOPAY_PAYMENT_TTL_SECONDS` | no | Independent ZaloPay lifetime, integer seconds from 300 to 2592000, default 900; sent as `expire_duration_seconds` |
+| `ZALOPAY_APP_ID` | for ZaloPay | Positive merchant App ID; leave empty to leave this provider unavailable |
+| `ZALOPAY_KEY_ONE` | for ZaloPay | Merchant Key1 for create/query MACs; Key2 is not used by this query-based integration. Never commit either secret |
+| `ZALOPAY_RETURN_URL` | for ZaloPay | Absolute client `/ket-qua-thanh-toan` URL, default `http://localhost:4173/ket-qua-thanh-toan` |
 
 ## Demo accounts
 
@@ -109,7 +181,7 @@ The seed also has the locked Admin `khoi@gradstudio.test` and the customers An, 
 
 ## Data model
 
-PostgreSQL 17. The schema is `server/db/migrations/000-…sql` to `007-…sql`, applied in file-name order by `migrate()` (`src/db.js`) and recorded in `schema_migrations`; `npm run seed` applies them first. Times are `timestamptz`, shown with `+07:00`; money is `integer` đồng; ranges are half-open `[start, end)`.
+PostgreSQL 17. The schema is `server/db/migrations/000-…sql` to `011-…sql` plus `100-editing-report-version.sql`, 13 files, applied in file-name order by `migrate()` (`src/db.js`) and recorded in `schema_migrations`; `npm run seed` and `npm run migrate` apply the pending ones first. The files after 007 change the tables below: 008 adds `payments.provider` and `gateway_expires_at`; 009 adds the proposal status `invalidated` with `invalidated_at` and `invalidation_reason` (PO 36); 010 backfills the gateway deadline of pending VNPay attempts once; 011 adds `admin_notification_reads`; 100 adds `editing_records.report_version`. Times are `timestamptz`, shown with `+07:00`; money is `integer` đồng; ranges are half-open `[start, end)`.
 
 | Table | Main fields | Links | Serves |
 | --- | --- | --- | --- |
@@ -121,36 +193,73 @@ PostgreSQL 17. The schema is `server/db/migrations/000-…sql` to `007-…sql`, 
 | `busy_blocks` | `resource`, `start_at`, `end_at`, `note` | → resources | `availability.md` (R1) |
 | `settings` | one row: `opening_hours` (the shape of `admin.md`), `reminder_lead_hours` (24), `reminder_send_window` | — | `admin.md`, `availability.md`, `reminders.md` |
 | `conversations` | `id` (`conv-…`), `status` (`Chưa trả lời` … `Hoàn thành`), `current_proposal_id` | `customer_id` → users, `current_proposal_id` → proposals | `conversations-customer.md`, `conversations-admin.md` |
-| `proposals` | `id` (`prop-…`), `status` (`pending`, `accepted`, `declined`), snapshot of package, `price`, `edited_photos`, `extras`, `headcount`, `makeup_required`, `items` (milestones, JSON) | → conversations, packages, users | the same, and booking creation (R2) |
+| `proposals` | `id` (`prop-…`), `status` (`pending`, `accepted`, `declined`, `invalidated`), `invalidated_at`, `invalidation_reason`, snapshot of package, `price`, `edited_photos`, `extras`, `headcount`, `makeup_required`, `items` (milestones, JSON) | → conversations, packages, users | the same, and booking creation (R2) |
 | `messages` | `id` (`msg-…`), `kind` (`text`, `bookingRequest`, `proposal`, `proposalAnswer`), `text`, `request`, `decision`, `sent_at` | → conversations, users, proposals | the same; `notifications-admin.md` |
 | `bookings` | `code` (`GS-1024`), `status`, snapshot of package, `price`, `deposit`, `remaining` (`deposit + remaining = price`), `edited_photos`, `extras`, `final_link` | `conversation_id` (unique) → conversations, `proposal_id` → proposals, `customer_id`, `created_by` → users | `bookings-admin.md`, `bookings-customer.md` |
 | `booking_items`, `booking_item_resources` | the milestones of a booking (`label`, `start_at`, `end_at`) and the people and room of each | → bookings, resources | the clash check (only bookings in `Đã đặt lịch` count), staff jobs, reminders |
 | `booking_assignments` | the staff chosen at creation: `job_type` → `user_id` | → bookings, users | `bookings-admin.md` |
 | `jobs` | `id` (`job-GS-1024-shoot`), `type`, `status` (`Chưa bắt đầu`, `Đang làm`, `Hoàn thành`) | → bookings, users | `staff-jobs.md` |
-| `payments` | `id` (`pay-1`), `type` (`deposit`, `remaining`), `amount`, `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`), `expires_at`, `settled_at`, `gateway_ref` (unique), `gateway_response` | → bookings | `payments.md` (R3, R4, R8), `gallery.md` |
+| `payments` | `id` (`pay-1`), `type` (`deposit`, `remaining`), `amount`, `status` (`Chờ thanh toán`, `Đã thanh toán`, `Thất bại`), `expires_at` (business deadline), `settled_at`, `gateway_ref` (unique), `gateway_response`, `provider` (`vnpay`, `zalopay`), `gateway_expires_at` (the deadline sent to the gateway) | → bookings | `payments.md` (R3, R4, R8), `gallery.md` |
 | `previews` | `id` (`ph-GS-1020-001`), `file_name` (made up by the server, in `UPLOAD_DIR`), `content_type`, `size_bytes` | → bookings, users | `gallery.md`, `staff-jobs.md` (S5) |
 | `photo_selections`, `selection_photos` | the saved choice of a booking, its photos in order with `note` and `edit_status` | → bookings, previews | `gallery.md` (R5), `staff-jobs.md` |
-| `editing_records` | the editor's `due_date`, report and hand-off link | → bookings, users | `staff-jobs.md` |
+| `editing_records` | the editor's `due_date`, report (`reported_at`, `reported_by`, `report_version`) and hand-off link (`handoff_url`, `handoff_at`, `handoff_by`) | → bookings, users | `staff-jobs.md` |
+| `admin_notification_reads` | which Admin has read which notification | → users | `notifications-admin.md` |
 | `reminders` | `id` (`rem-…`), `milestone`, `milestone_at`, `send_at`, `channels`, `email_status`, `replaced_at` | → bookings | `reminders.md` (R4, R9) |
 
 New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `msg-1`, `u-1` are the first ones the API gives on a fresh seed.
 
 ## Structure
 
+`server/src/routes/index.js` mounts one router per resource of `docs/api/`. Each request goes route → controller (body and parameter checks) → service (rules and transactions) → repository (parameterised SQL). Shared rules live in services of their own: `conversation-core.js` (proposals, PO 36), `transitions.js` (which step may follow), `jobs-core.js`, `money.js`, `availability.js`.
+
 ## Database and seed
+
+See *How to run* for `npm run seed` (destructive) and `npm run migrate` (keeps data). The seed files in `server/db/seed/` each delete their own rows and add them again in one transaction, so a seeded and an empty database end in the same state. The preview images are copied into `UPLOAD_DIR` under names the seed makes up.
+
+**Release scope.** Inspected main has migrations 000–009 and 011 (11 files). Integration #84 additionally has 010 and Hằng's 100 (13 files). Migration 010 is applied once through `schema_migrations`, never by an ordinary payment read. It backfills pending attempts from an existing persisted deadline or a trusted stored VNPay URL, keeps terminal payments and reconciliation JSON unchanged, and does not turn a processed attempt pending. Migration 009 preserves invalidated proposal history/reason; 011 stores first-read timestamps per Admin. Source: `server/db/migrations/`, `server/src/db.js` and `server/test/R8-clock-backfill.test.js`.
 
 ## Sign-in, JWT and roles
 
 - `POST /api/auth/login` (`server/src/services/auth.js`) checks the password with `bcryptjs` against the hash in `users.password_hash`. A wrong password, an unknown e-mail and a locked account get the same `401` with the same message, and an unknown e-mail is compared against a dummy hash so it takes as long. A successful sign-in records `users.last_login_at`.
 - The token is a JWT signed with `JWT_SECRET` (HS256), holding only the account id (`sub`) and its `role`, and it **expires after 12 hours**. `requireAuth` (`server/src/middleware/auth.js`) accepts only HS256 tokens with an expiry, and reads the account on every request: the token of a locked or deleted account gets `401` on every protected route; the role always comes from the token, never from the body, the query or another header. `requireRole(...roles)` answers `403` to any other role.
 - `POST /api/auth/register` only creates a `customer`; any other field, `role` included, is refused.
-- **Where the front end keeps the token, and why:** in `localStorage` under `gradstudio.token`, with a copy in memory for the tab when storage is blocked (`client/src/api/tokenStore.js`); every call sends it as `Authorization: Bearer <token>`. It survives a page reload, which the screens need (each one loads its data from the API after a reload), and because it is sent in a header rather than a cookie, another site cannot make the browser send it (no CSRF). The cost is that a script injected into the page could read it: the app renders no HTML from the API, and the token expires after 12 hours. Signing out forgets it.
+- **Where the front end keeps the token, and why:** in `localStorage` under `gradstudio.token`, with a copy in memory for the tab when storage is blocked (`client/src/api/tokenStore.js`); API calls attach it as `Authorization: Bearer <token>`. It survives a page reload, which the screens need. The browser does not automatically attach this bearer token to another site's request as it would a cookie. This does not remove XSS risk: an injected script could read localStorage. The app renders no HTML from the API, and the token expires after 12 hours. Signing out forgets it.
+
+### Admin bell (Vy)
+
+`GET /api/admin/notifications` requires the **admin** role, including for Superadmin (403). `server/src/repositories/admin-notifications.js` derives the feed from PostgreSQL in one query, including `editingCompleted`; `services/admin-notifications.js` formats messages and sorts by descending `at`, then stable ascending ID. Opening the bell only reads. Clicking a notice calls `PUT /api/admin/notifications/{id}/read`; migration 011 keys the first read by `(admin_id, notification_id)`, so Thảo and Khôi do not share read state. A repeat preserves the first timestamp; an unknown ID is 404. The current unread list can be marked through the existing individual PUTs; there is no separate bulk endpoint. All/Unread filters and counts are client views of the same feed. Stable conversation/preview IDs mean a later message or extra upload does not automatically create a new unread event.
+
+The contract contains complete examples in [notifications-admin.md](docs/api/notifications-admin.md), including 401/403, fresh-seed feed and repeat reads. `server/test/admin-notifications.test.js` covers the Admin-only feed, stable ordering/IDs, editing event and per-Admin durable/idempotent read; this task reran those cases as part of the focused evidence linked above. The missing-focus and failed-read-navigation fixes remain on #87; do not describe them as released in main.
+
+<a id="customer-staff-apis"></a>
+
+## Customer and staff APIs (Hằng)
+
+The contract of each resource is the reference; this is a map into the code. Paths are under `server/src/`.
+
+| Feature | Endpoints (contract) | Who | Route → service → repository |
+| --- | --- | --- | --- |
+| F1 Catalogue | `GET /api/catalogue`, `GET /api/catalogue/packages/{packageId}` ([catalogue.md](docs/api/catalogue.md)) | public | `routes/catalogue.js` → `services/catalogue.js` (`getCatalogue`, `getPackage`) → `repositories/catalogue.js` |
+| F3, F6 Customer conversations | `GET /api/conversations`, `GET /api/conversations/{conversationId}`, `POST /api/conversations/messages`, `POST /api/conversations/{conversationId}/proposal-answers` ([conversations-customer.md](docs/api/conversations-customer.md)) | customer | `routes/conversations-customer.js` → `services/conversations-customer.js` (`sendMessage`, `answer`), which calls Vy's `invalidateProposalForRequest` and `answerProposal` in `services/conversation-core.js` → `repositories/conversations-customer.js` |
+| F9 Gallery, choice, Nhận ảnh | `GET /api/bookings/{code}/gallery`, `PUT /api/bookings/{code}/selection`, `POST /api/bookings/{code}/receive`, `GET /api/previews/{photoId}` ([gallery.md](docs/api/gallery.md)) | customer; previews also staff | `routes/gallery.js` → `services/gallery.js` (`saveSelection`, `receive`, `readPreview`) and `services/gallery-state.js` (`loadState`) → `repositories/gallery.js` |
+| F8 Staff jobs, editing, upload | `GET /api/staff/jobs`, `GET`/`PATCH /api/staff/jobs/{jobId}`, `POST …/photos`, `PATCH …/editing`, `POST …/editing/report` ([staff-jobs.md](docs/api/staff-jobs.md)) | staff | `routes/staff-jobs.js` → `services/staff-jobs.js` (`setStatus`, `checkUpload`, `addPreview`, `updateEditing`, `report`) → `repositories/staff-jobs.js`, `repositories/gallery.js`; Multer in `middleware/upload.js` |
+
+`server/src/services/costume-extras.js` (`COSTUME_EXTRAS`: `Thuê áo cử nhân`, `Thuê áo dài`) is the one server list of the extras that may change without ending an agreed time (PO 36). The customer request passes it to the shared invalidation; it is never read from a request body.
+
+<a id="clocks-of-the-gallery-and-staff-jobs"></a>
+
+**Clocks of the gallery and staff jobs** (updated 10 December 2026, Vy's policy passed on by Hằng). A remaining payment `Chờ thanh toán` stops counting as live when Vy's `paymentExpired` in `server/src/gateway-deadline.js` says so, the same helper the payment endpoints call: its business `expires_at` against the app clock (`APP_NOW` when set), or its gateway deadline (`gatewayDeadline`: the persisted `gateway_expires_at`, or for a VNPay attempt without it the deadline of its stored checkout URL, recognised only through `vnpayDeadline`'s trusted sandbox origin and path) against the actual time in Node. `remainingPayments` in `repositories/gallery.js` takes that actual time as a parameter; `loadState` in `services/gallery-state.js` captures it right after the booking lock is held on the locking paths (staff `PATCH` of a status, editing and report, preview upload, the selection save and `Nhận ảnh`), so a request that waited for the lock decides with the time it got it, and at the check on read-only paths (gallery `GET`, staff list and detail). The database's `CURRENT_TIMESTAMP` is no longer used for this decision. Reads write nothing: no payment status, receipt, URL or backfilled column; migration 010 still owns the persisted backfill. A malformed or untrusted URL gives no gateway deadline, so the business clock decides. The hold of staff rule 7 (`liveUntil`, its sentence and `details.expiresAt`) names the latest live deadline as the payment side names it, `gatewayDeadline ?? expires_at`; for a real attempt that is its `expiresAt`, for an unbackfilled legacy VNPay attempt its URL deadline, the same instant `POST /api/payments` names in its PO 37 refusal. The payment objects keep their stored `expiresAt`. The settlement rule is unchanged: a gateway result is classified on time or late by the receipt time captured before the transaction and its locks (`services/payments.js`, Vy). Tests: `server/test/gallery-expiry-clock-regression.test.js` (the two regressions, red before the fix), `server/test/gallery-expiry-clock-controls.test.js`, `server/test/gallery-gateway-expiry-boundary.test.js` (explicit actual time), `server/test/gallery-staff-payment-expiry.test.js`. Results and limits: [`checks/expiry-clock-source-fix-20261210.md`](checks/expiry-clock-source-fix-20261210.md). Before 10 December the gallery compared `gateway_expires_at` with the database's `CURRENT_TIMESTAMP` and did not read legacy URLs; that description and its audit stay in [`checks/expiry-clock-regression-audit-20261210.md`](checks/expiry-clock-regression-audit-20261210.md).
 
 ## Rules R1–R9: where each is enforced and tested
 
 | Rule | Enforced in | Failure-case test |
 | --- | --- | --- |
 | R1 — Clash check by person and room | `checkClash` in `server/src/services/availability.js`: busy blocks and the milestones of bookings in `Đã đặt lịch` only, half-open ranges, items of one request against each other, opening hours, a free time offered. Endpoint `POST /api/availability/check` (`server/src/controllers/availability.js`); booking creation, rescheduling and the deposit re-check call the same function | `server/test/R1-clash.test.js`, and `server/test/availability.test.js` for the function |
+| R2 — A booking only after the customer agreed | `create` in `server/src/services/bookings-admin.js`, endpoint `POST /api/admin/bookings`: in one transaction it uses `withBookableProposal` in `server/src/services/conversation-core.js` to hold the conversation lock, refuses a conversation that already has a booking (`409 INVALID_STATUS`), and creates only when the conversation is `Đã chốt lịch` and its **current** proposal is `accepted` (`409 NOT_AGREED` for a pending, declined, replaced or absent proposal). An invalidated current proposal is refused with `409 INVALID_STATUS` and the PO36 reason before `NOT_AGREED`. It copies package, price, photo limit and milestones from that proposal, never from the body; extras currently come from the latest stored request, falling back to the proposal when absent (the legacy-extras finding remains open in [Not done](#not-done)). It rechecks them with `checkClash`, computes the amounts with `depositFor`/`remainingFor`, and stores the staff with `createJobsForBooking` | `server/test/R2-agreement.test.js`: `R2 refuses creation when the proposal is pending / declined / absent and creates only from current agreement`, `R2 two concurrent creates yield one booking and one duplicate refusal`, `R2 cancellation preserves the conversation link and prevents another creation`, `R2 an older acceptance cannot authorize a replacement proposal`, `R2 a conversation that already has a booking is refused with the contract message` |
+| R2 / PO 36 — customer side: a changed request ends the agreement | `sendMessage` in `server/src/services/conversations-customer.js`, endpoint `POST /api/conversations/messages`. One transaction takes the customer's routing lock and thread rows (`lockCustomerThreads`: an advisory lock, then the threads `FOR UPDATE`), chooses the receiving thread on the locked rows, and for a `bookingRequest` calls `invalidateProposalForRequest` **before** the message is appended. A material change against the thread's latest stored request (package, preferred start, headcount, shoot type, or adding or removing `Trang điểm` or any other extra not in `COSTUME_EXTRAS`) sets the pending or accepted proposal `invalidated` with its reason; a change of `COSTUME_EXTRAS` only keeps it. A request from a booked or `Hoàn thành` thread goes to the open thread or a new one, never into the booked thread. Any failure rolls back the invalidation and the message together. `answer` refuses an invalidated proposal with `409` and the reason | `server/test/R2-PO36-customer-endpoints.test.js` (47 tests, among them the routing cases and `R2 PO36 customer a failure after the append rolls back the invalidation and the message`); its two race tests use the shared booking guard and SQL, not the Admin endpoint. Real Admin endpoint: `server/test/integration-po36-admin-customer.test.js` (9 tests, below). Vy's helper: `server/test/R2-PO36-proposal-invalidation.test.js` |
+| R5 — At most the package's photo count | `saveSelection` in `server/src/services/gallery.js`, endpoint `PUT /api/bookings/{code}/selection`: locks the booking row, accepts only `Đã đặt lịch`, refuses once the 70 % is paid, checks each photo ID and note, and limits the choice to the booking's own `editedPhotos` snapshot (`photoLimitOf`), never the catalogue. A changed choice clears the editor's report | `server/test/R5-photo-choice.test.js`: `R5 eleven for a limit of ten is 422 with details, and the previous choice stays`, `R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it`, `R5 class booking: 60 saved, 61 refused, also after the catalogue raises the count`, the lock cases `R5 once the remaining is paid the choice is locked: 409, nothing saved, notes too`, `R5 a live payment locks nothing: the choice can still be replaced` |
+| R6 / PO 34–37 — The steps after the shoot | `loadState` (`server/src/services/gallery-state.js`) works out paid, live and expired remaining payments; `receive` in `server/src/services/gallery.js`, endpoint `POST /api/bookings/{code}/receive`, locks the booking, lets Vy's `assertTransition(…, 'receive')` decide (70 % paid and the final link stored) and sets the booking and its conversation `Hoàn thành` in one transaction. Staff status changes keep shoot and make-up held at `Hoàn thành` while a remaining payment is live, and the edit job starts only with a saved choice and the 70 % paid (`setStatus` in `server/src/services/staff-jobs.js`). A late receipt stored `Thất bại` (PO 35) never counts as paid. The 70 % itself and its single live attempt (PO 37) are Vy's payment endpoints | `server/test/R6-steps.test.js` (`R6 refused before the 70% is paid, also with the link, a live payment or a late result`, `R6 refused without the final link, even when paid`, `R6 atomic: when the conversation cannot be completed, the booking does not move either`, `R6 the edit job starts only after the 70% is paid (PO 29, 34)`), `server/test/R6-remaining-payment.test.js`, `server/test/staff-jobs.test.js` (rules 7 and 9), `server/test/gallery-staff-payment-expiry.test.js`, `server/test/R6-PO37-remaining-checkout.test.js` (against Vy's payment endpoints) |
+| R7 — Rescheduling and cancelling | `reschedule` and `cancel` in `server/src/services/bookings-admin.js`, endpoints `PATCH /api/admin/bookings/{code}/schedule` and `POST /api/admin/bookings/{code}/cancel`. Both lock the booking and check its step with `bookingFacts`/`assertTransition`, then `assertNoLivePayment` refuses while a deposit or remaining attempt that can still settle is live, naming its local expiry (PO 20, 21). A `Chờ thanh toán` attempt with a real gateway deadline locks only while `gateway_expires_at` is still ahead on the actual clock, not on `APP_NOW`; once it has passed, `isExpired` lets the change through and `expirePayments` in `server/src/repositories/bookings-admin.js` stores the attempt as `Thất bại`. A move keeps milestones, people, rooms and lengths (`checkSameShape`), refuses a shoot job `Đang làm` or `Hoàn thành`, and rechecks the new times with `checkClash` excluding the booking itself (`assertSchedulable`): out of hours gives `409 INVALID_STATUS`, a clash `409 SLOT_CLASH` with who is busy and when, and nothing changes. A paid waiting booking is confirmed at the new time (`assignStaff`, `scheduleReminders`); a booked one gets its reminder recomputed. A cancel sets `Đã hủy`, which frees people and room because only `Đã đặt lịch` holds a slot, and drops the unsent reminder; jobs, payments and the conversation link stay | `server/test/R7-change-cancel.test.js`: `R7 a clash at the proposed time names Mai and the busy interval and preserves the booking`, `R7 moving into another appointment succeeds while it awaits deposit and clashes once booked`, `R7 cancelling releases both staff and the room and keeps jobs, payment and conversation`, `R7 a paid deposit confirms the new slot once and moves the unsent reminder`, `R7 moving a booked appointment keeps its sent reminder and uses the current lead hours`, `R7 reschedule / cancel locks a live deposit / remaining until its local expiry`, `R7 outside-hours moves identify the interval and hours and allow an in-hours past date`, `R7 a shoot marked Đang làm / Hoàn thành prevents rescheduling`, `R7 a booking marked Đã hủy / Hoàn thành refuses a move and a cancellation`, `R7 reschedule / cancel ignores an abandoned attempt when the deposit is already paid`; `server/test/R7-gateway-expiry.test.js`: `R7 reschedule is allowed once a real gateway deadline has passed`, `R7 cancel is allowed once a real gateway deadline has passed`, `R7 reschedule stays locked while the real gateway deadline is ahead`, `R7 cancel stays locked while the real gateway deadline is ahead` |
 | R9 — Reminder e-mails | `sendReminders` in `server/src/services/reminder-mail.js` via `npm run reminders`. Sends due current reminders through SMTP, persists success or failure, retries failures and excludes cancelled bookings | `server/test/R9-reminder-mail.test.js` |
 
 **R1.** Make-up with Mai at 09:00 on 24/10/2026 clashes; the answer names Mai and 08:00–12:00 and offers make-up 13:00, shoot 14:00:
@@ -177,6 +286,44 @@ Content-Type: application/json
       { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" },
       { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" } ],
     "note": "…" } }
+```
+
+**R2.** Linh has not answered the proposal of `conv-linh-pending`, so no booking is created and no booking code is used:
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "NOT_AGREED", "message": "Khách chưa đồng ý giờ đề xuất." } }
+```
+
+**R7.** Moving GS-1023 to make-up 08:00 on 24/10/2026 clashes with Mai's busy block; the answer names Mai and the interval, and GS-1023 keeps its time on 23/10:
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-24T08:00:00+07:00", "end": "2026-10-24T09:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T09:00:00+07:00", "end": "2026-10-24T11:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "SLOT_CLASH", "message": "Mai bận 08:00–12:00 ngày 24/10/2026.",
+  "details": { "resource": "staff:mai", "busyFrom": "2026-10-24T08:00:00+07:00", "busyTo": "2026-10-24T12:00:00+07:00" } } }
 ```
 
 Make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free, since GS-1024 is still in `Chờ cọc 30%` on a fresh seed:
@@ -259,13 +406,47 @@ Content-Type: application/json
 
 Run npm run reminders again in server/. It prints {"sent":0,"failed":0}; Mailpit receives no new messages.
 
+### R2/PO 36, R5 and R6: locks and failure cases
+
+- **Request against booking.** The customer request takes the customer's advisory lock and thread rows; `POST /api/admin/bookings` (Yến) locks the conversation row in `withBookableProposal` and reads the current proposal again under that lock. Whichever commits first decides:
+  - the request first: the proposal is `invalidated` before the request's message is appended, and the Admin booking is refused `409 INVALID_STATUS` with `Khách đã gửi yêu cầu đổi giờ`; no booking is created and the conversation is `Đang tư vấn`;
+  - the booking first: the request is routed again on rows read anew, so it goes to a new thread (`Chưa trả lời`, no proposal); the booked thread, its proposals and messages are not changed, and the booking keeps the accepted proposal's snapshot.
+- **Costume-only changes** keep the proposal `accepted` with no `invalidationReason`. Booking creation then uses the time, price, photos and make-up of the proposal, with the latest costumes.
+- **Selection against payment.** `saveSelection` and the payment confirmation both lock the booking row. A remaining attempt that is only `Chờ thanh toán` locks nothing: the choice can still be replaced. Once a confirmation records `Đã thanh toán`, a later save is `409 INVALID_STATUS` `Bạn đã thanh toán 70%, danh sách ảnh đã khóa.`, and the paid choice stays.
+- **Nhận ảnh** is the only step that completes a booking from the customer side: the 70 % paid and the final link stored, then booking and conversation become `Hoàn thành` together, or neither does.
+
+**Integration tests on the real endpoints** (added in `b004b5f`). Both run against production routes only; SQL is used only as named setup or control (a test trigger that holds one transaction on an advisory lock so the order is proven by lock waits in `pg_stat_activity`, the helpers' booked state, and the edit job's `Hoàn thành`). Triggers and functions are dropped in `finally`. Payments are confirmed with a test-signed VNPay return from `server/test/helpers/f7.js`; no gateway is called.
+
+| File | What it proves |
+| --- | --- |
+| `server/test/integration-po36-admin-customer.test.js` (9) | Both race orders between `POST /api/conversations/messages` and `POST /api/admin/bookings`; four costume add/remove cases; two `Trang điểm` changes that invalidate; booking after a new proposal is accepted again |
+| `server/test/integration-selection-payment-final-link.test.js` (4) | Pending attempt does not lock, a confirmed one does; both race orders between the save and the signed 70 % confirmation; `PUT /api/admin/bookings/{code}/final-link` refused before the 70 % and while the edit job is open, accepted after it, then `POST …/receive`, a second read and the Admin detail agree, and a later PUT is `409` |
+
+The earlier races in `server/test/R2-PO36-customer-endpoints.test.js` use the production customer endpoint against the shared booking guard plus a SQL insert. `server/test/R2-PO36-proposal-invalidation.test.js` instead exercises the shared operations through test-only HTTP adapters and SQL. Both stay as regressions; neither establishes the production Admin booking endpoint race.
+
+**Checking F9/K12 by hand.** Follow [checks/f9-browser-acceptance-20261209.md](checks/f9-browser-acceptance-20261209.md) and the final-link part of [checks/admin-booking-integration-20261209.md](checks/admin-booking-integration-20261209.md). `node --env-file=server/.env checks/f9-payment-ui.express-setup.mjs <absolute upload dir> <stage>` **erases** the test database and prepares GS-1020:
+
+| Stage | Setup (not product path) | Then, through the real API |
+| --- | --- | --- |
+| `unpaid` | seed, saved choice of three photos, booking `Đã đặt lịch` (test helpers) | the gallery and preview reads of K11/K12 before the 70 % |
+| `paid-link` | the same, plus a paid remaining row and an example final link (`setBookingState`) | `POST …/receive` (Nhận ảnh) |
+| `paid-edited` | the paid remaining row (`setBookingState`) and the edit job `Hoàn thành` (one SQL update), no link | `PUT /api/admin/bookings/GS-1020/final-link` as Thảo, then `POST …/receive` |
+
+The paid row of `paid-link` and `paid-edited` is helper data, and the signed return in the server tests is a test signature: neither is a gateway payment. The staff endpoint completing the edit job is not part of this acceptance. Start Express with `UPLOAD_DIR` set to the same absolute folder and `APP_NOW=2026-10-23T14:00`, then run `checks/f9-payment-ui.browser.mjs --mode acceptance --phase <unpaid|paid-link|final-link>` as the report shows. The recorded artifacts are in `checks/f9-payment-ui/acceptance-*/`.
+
 ## Security flaws S1–S5: how each is closed
+
+**Vy's current coverage.** The S4 audit linked at the top maps every protected endpoint to missing-authentication, wrong-role, foreign-owner (where applicable) and legitimate-success checks. In particular, `auth.test.js` and `require-auth.test.js` cover altered/expired/wrong-secret/unsigned tokens, token-role mismatch and locked/deleted users; `f7-api.test.js` covers booking/payment ownership; `admin.test.js` and `admin-status.test.js` cover Superadmin boundaries and atomic account changes. `S1-injection.test.js`, `S2-secret.test.js` and `S3-cors.test.js` cover the three shared security flaws. Undecodable route parameters such as `/api/bookings/%ZZ` are `400 VALIDATION_FAILED` on the integration tree (`bf8da48`, `server/src/middleware/error.js`); no raw Express 500 is intended for this invalid URL. The setup smoke reran this request and the focused tests listed in its report. These statements do not substitute for Hằng's S5 file-content/upload tests below. The dated S2 history search is historical evidence, not a fresh full-history secret audit.
 
 | Flaw | Fix | Test |
 | --- | --- | --- |
 | S1 — A query built from strings | Every query in `server/src/` and `server/db/` takes request data as `$n` parameters (`server/src/repositories/`); no SQL is a template string with request data or joined with `+`. Sign-in fields, and the `resources`, `start` and `end` of the clash check, are checked against their form first, so injection strings and `{"$ne": null}` are refused by validation; a query parameter other than `mode` is refused on the availability endpoints | `server/test/S1-injection.test.js` (sign-in and the clash check so far; each search, filter and sort parameter adds its cases there) |
 | S2 — A secret in the code | `server/src/config.js` is the only module that reads `process.env`; without `JWT_SECRET` the server prints a message and exits with 1; no fallback value. `.env` and `marking.env` are in `.gitignore`; `.env.example` has placeholders only. Tests sign with `JWT_SECRET` from the environment or a random key made for the run; CI makes one per run | `server/test/S2-secret.test.js`, `server/test/config.test.js` |
 | S3 — `cors()` open to every origin | No CORS by default (the Vite proxy needs none). `server/src/middleware/cors.js` answers with `Access-Control-Allow-Origin` only for the one origin in `CORS_ORIGIN`, by name; never `*`, never an echo. No `cors` package | `server/test/S3-cors.test.js` |
+| S4 — Another user's data (customer and staff APIs) | Role in middleware before any handler (`requireAuth`, `requireRole('customer')` on conversations and gallery routes, `requireRole('staff')` on staff jobs). Then ownership in the service before reading or writing: `ownThread` (`services/conversations-customer.js`) for a conversation, `ownedState` (`services/gallery.js`) for a booking's gallery, `ownJob` (`services/staff-jobs.js`) for a job assigned to the caller. A preview is read only by the booking's customer or its shoot or edit assignee; anyone else gets the same `404` as a missing photo | `server/test/S4-ownership.test.js` (4 conversation tests), `R5 only the owning customer: 401, 403 for staff and Admin and another customer, 404, 400` (`R5-photo-choice.test.js`), `R6 who may press it: 401, 403 role and owner, 404, 400 for a code or a body field` (`R6-steps.test.js`), the who-and-which-job cases of `server/test/staff-jobs.test.js` |
+| S5 — Upload | `previewUpload` in `server/src/middleware/upload.js`: Multer in memory, one file, at most 2 MiB (`413 FILE_TOO_LARGE`), type from the first bytes only (JPEG or PNG), client name and declared type ignored, unknown fields refused. `checkUpload` checks role, owner, shoot job and booking state **before** the body is read; `addPreview` checks again with the booking locked, writes a random UUID name into `UPLOAD_DIR` and removes the file if the transaction fails. `readPreview` answers only the stored content type and refuses a stored name that is not a bare file name | `server/test/S5-upload.test.js`: `S5 HTML sent as a JPEG is refused by its first bytes`, `S5 one byte over the limit is 413 with details`, `S5 exactly 2 097 152 bytes is accepted`, `S5 the file name ../../index.js and a declared text/html type are ignored`, `S5 who may upload, checked before the file: 401, 403 role, 404, 403 owner and job type`, `S5 a token in the query string is not accepted` |
+
+**Editing report (F8).** `PATCH /api/staff/jobs/{jobId}/editing` and `POST …/editing/report` carry the editing `version`: a stale version is `409` and changes nothing. A report is accepted only when every chosen photo is `Đã xong`; it records `reportedAt`, `reportedBy` and an optional hand-off link with its time and author, and `report_version` (migration 100) so a retry with the preceding input version is answered unchanged only while nothing changed after the report. A changed photo choice clears the report; the final link or a cancellation locks editing. Tests: `server/test/staff-jobs.test.js`, `describe('detailed editing: …')`, e.g. `F8 a stale version is 409 and changes nothing`, `F8 report retry: after a due-date-only edit, the preceding input version is stale`.
 
 **S1.** Injection in the sign-in fields fails like a wrong password, never `500`:
 
@@ -328,24 +509,26 @@ The answer has no `Access-Control-Allow-Origin` header, so a page on `attacker.e
 
 ## F7 — Customer bookings, payments and account reminders
 
-Status on 2026-12-06: implementation and live sandbox checks exist, but this branch is **not ready for a PR**. The retained mock-mode booking example and the PA#3 cross-file mock contract sequence remain unmet. Full gallery integration is also pending. Evidence and limitations: [checks/f7-real-payments/README.md](checks/f7-real-payments/README.md).
+Core F7 is merged in main through #76 (`6a0a1a1`). Integration #84 adds the PO 37 guard, migration 010 and teammate gallery/staff flows. [checks/f7-real-payments/README.md](checks/f7-real-payments/README.md) is the preserved **5–6 December** record, including its then-unresolved PR/contract/gallery items. Its recorded NCB test-card confirmations do not establish later integration acceptance; the separate human ZaloPay QR/VNPay card report is at the top of this document. Current contract scope is described above; the former booking 8/9 is no longer an open discrepancy on this tree.
 
 | Rule | Enforced in | HTTP failure-case test |
 | --- | --- | --- |
 | R3 — Server decides money | `server/src/services/payments.js` uses the agreed booking price with `depositFor`/`remainingFor`; request amounts/prices are refused | `server/test/R3-money.test.js` |
 | R4 — Deposit reserves only after re-check | `services/payments.js`, `repositories/payments.js`: one transaction locks booking/payment and resource rows, records received money even on a clash, and calls `checkClash`, `assignStaff`, `scheduleReminders` | `server/test/R4-deposit.test.js` |
 | R8 — Verified real gateway | `services/gateway.js` verifies sorted encoded HMAC-SHA512 fields, merchant/reference/amount; `services/payments.js` applies once. Unsigned PA#3 outcomes are not accepted by Express | `server/test/R8-gateway.test.js` |
-| S4 — F7 ownership only | Role middleware and booking-owner checks before returning or changing data; lists filter by caller | `server/test/f7-api.test.js`; whole-server S4 remains a later task |
+| S4 — F7 ownership only | Role middleware and booking-owner checks before returning or changing data; lists filter by caller | `server/test/f7-api.test.js`; whole-server mapping and added coverage are in the #89 S4 audit cited above |
 
 **Gateway.** VNPay sandbox 2.1.0. Official [integration reference](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html) and [published sandbox test card](https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/): NCB, `9704198526191432198`, `NGUYEN VAN A`, issue `07/15`, OTP `123456`. These are public test data, not real card details. `VNP_TMN_CODE`/`VNP_HASH_SECRET` are private merchant credentials; configure them in `.env` and the hand-in `marking.env`, never git/chat. `VNP_URL` defaults to the sandbox payment URL; `VNP_RETURN_URL` defaults to `http://localhost:4173/ket-qua-thanh-toan`. `config.js` reads all four variables. There is no fallback credential and no new package.
 
 **Flow.** Start the server and the client preview with the normal `/api` proxy. Sign in as Linh, create a payment, follow `redirectUrl`, select NCB and use the public test card. The browser return page forwards the untouched VNPay query to `POST /api/payments/vnpay/confirm`, then reads the identified payment again. Replay errors contain the owned payment ID, so a network retry can recover by reading, without applying another payment.
 
-**VNPay limitation: no IPN.** This implementation has no server-to-server VNPay IPN endpoint or independent VNPay status-query job. Confirmation depends on the signed return query reaching the customer's authenticated browser and then the confirmation endpoint. If the customer closes the tab after the gateway collects money, loses the return query, or never completes authenticated confirmation, the application may not learn that the gateway collected the money. A later expiry check can mark the attempt `Thất bại` without crediting the booking. That application status does not prove that no money was collected. If a valid result is eventually verified after the deadline, PO 35's late-receipt reconciliation applies; it does not credit the booking automatically. The sandbox browser-return path is supported, but successful human QR payment remains unverified.
+**VNPay limitation: no IPN.** This implementation has no server-to-server VNPay IPN endpoint or independent VNPay status-query job. Confirmation depends on the signed return query reaching the customer's authenticated browser and then the confirmation endpoint. If the customer closes the tab after the gateway collects money, loses the return query, or never completes authenticated confirmation, the application may not learn that the gateway collected the money. A later expiry check can mark the attempt `Thất bại` without crediting the booking. That application status does not prove that no money was collected. If a valid result is eventually verified after the deadline, PO 35's late-receipt reconciliation applies; it does not credit the booking automatically. The human report covers VNPay's bank-card path, not VNPay QR or lost-return recovery.
 
-**Payment review follow-ups (8 December).** Hằng's [PR #76 review](https://github.com/NhatVy177/grad-studio/pull/76#issuecomment-7510286781) also identified mixed expiry clocks (`expires_at` versus app time, `gateway_expires_at` versus the database's CURRENT_TIMESTAMP) and per-read legacy recovery in `restoreGatewayDeadlines`. These are follow-ups, not runtime changes in this documentation commit. Reconcile business-clock and real gateway-clock semantics under APP_NOW before changing expiry logic, and evaluate a one-time migration/backfill for existing VNPay links instead of repeating recovery on reads. Keep late-receipt and actual gateway-deadline regressions when addressing them. The retained booking `mode=error` example remains explicitly 8/9, accepted as an open item for this merge under Vy's prior decision; no example or gate is removed.
+**Payment review follow-ups.** Hằng's [PR #76 review](https://github.com/NhatVy177/grad-studio/pull/76#issuecomment-7510286781) identified mixed expiry clocks and per-read legacy recovery. Commit `c544f2f` from #80, now in #84, uses explicit app/actual clocks and migration 010 instead. Main does not yet have that commit. Stop the server and run `npm run migrate` against its existing database before restarting to upgrade without reseeding. Reads recognize trusted legacy VNPay deadlines without metadata writes. Migration 009 is the separate PO 36 change. The original PA#3 mock-error example remains intact; the PA#4 ordinary-booking example is separate. Current complete-contract failures are reported under Not done, not hidden as missing teammate work.
 
 **ZaloPay sandbox.** Apply the migrations, set the merchant App ID as `ZALOPAY_APP_ID` and the merchant Key1 as `ZALOPAY_KEY_ONE` in `server/.env` or the private marking attachment, and set `ZALOPAY_RETURN_URL` to `/ket-qua-thanh-toan` on the client preview origin. The customer chooses ZaloPay or VNPay before creating an attempt. ZaloPay opens the sandbox wallet QR checkout. On return, or when the customer presses **Kiểm tra thanh toán** on an existing attempt, Express queries the sandbox over HTTPS and checks the confirmed amount before applying it. A reachable webhook is unnecessary for those two paths. A merchant sandbox account and the sandbox app are required to demonstrate a QR payment. [Create order](https://docs.zalopay.vn/docs/specs/order-create/) and [integration guide](https://docs.zalopay.vn/docs/developer-tools/integration-guide/).
+
+**Sandbox hosts and test access.** The configured VNPay checkout host is `sandbox.vnpayment.vn`; its confirmation is local HMAC verification. ZaloPay's server-to-server create/query host is `sb-openapi.zalopay.vn`, with checkout URLs restricted to `sbgateway.zalopay.vn` and `qcgateway.zalopay.vn` (`services/zalopay.js`). Use HTTPS to these sandbox hosts for the marking proxy allowlist. Private merchant credentials belong in marking.env; they are separate from a customer's test-wallet login. Vy has now reported a working ZaloPay QR scan; reproducible wallet access for the marker still needs a private handoff. The earlier public NCB card is recorded above; it is not an instruction to scan a sandbox QR with a real-money banking app. No Key2/callback is required by the current signed-query path.
 
 ```http
 POST /api/payments HTTP/1.1
@@ -379,17 +562,21 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
 ```
 
-For an eligible remaining payment the same flow uses `type: remaining`, amount 1.260.000đ, and does not complete the booking: Nhận ảnh remains F9. The actual sandbox check here prepared the completed shoot and saved selection with the existing test helper; it did not exercise Hằng's gallery/staff endpoints. The normal operator flow through those endpoints still needs checking once implemented.
+For an eligible remaining payment the same flow uses `type: remaining`, amount 1.260.000đ, and does not complete the booking: Nhận ảnh remains F9. The original NCB sandbox check prepared the completed shoot and saved selection with a test helper. Gallery/staff are now implemented in #84, with separate integration records by Hằng below; their offline test signatures/helper-paid rows do not prove a new real gateway settlement through that whole flow.
 
-**Clocks and expiry (updated 07/12).** APP_NOW controls the booking story dates. New real payment createdAt/expiresAt use the actual provider order clock: the persisted expiry is exactly the expiry sent to that provider. `VNP_PAYMENT_TTL_SECONDS` and `ZALOPAY_PAYMENT_TTL_SECONDS` are independent (both default to 900); ZaloPay accepts 300–2592000 seconds. The repository adds no shared 15-minute limit. For example, configure VNPay at 1200 and ZaloPay at 1800 to use separate 20- and 30-minute windows. Reopening an attempt never extends its original deadline. Existing linked pending attempts recover their actual gateway deadline; terminal outcomes and seed attempts without a real gateway link are preserved. Do not use the frozen October story clock as the actual payment gateway timestamp.
+**Two clocks and expiry.** `ctx.now()` is the business clock from `server/src/clock.js` (`APP_NOW`, otherwise actual time); it drives story eligibility, reminders and seeded business deadlines. Actual Node time drives external gateway order timestamps and deadlines. New real `createdAt`/`expiresAt` are the actual provider timestamps, with `gateway_expires_at` equal to the sent expiry. `gateway-deadline.js:paymentExpired(payment, appNow, realNow)` considers an attempt expired when its business deadline is reached **or** its gateway deadline is reached. The gateway deadline is persisted metadata, falling back only to a trusted server-stored VNPay sandbox URL for a legacy row. It does not accept an arbitrary URL from a caller. No implicit database `CURRENT_TIMESTAMP` is used by the F7 expiry repository. Migration 010 owns persisted legacy backfill.
 
-**PO 35 reconciliation.** Both providers verify the signature/query and exact amount before recording anything. A verified success received at/past the deadline leaves the attempt failed and stores `payments.gateway_response.lateReceipt`: provider, integer đồng amount, transactionId, receivedAt and label `nhận sau hạn`. It does not credit the booking, assign staff, create reminders or lock photos, even if a newer attempt already paid. Repeated confirmations do not overwrite the saved receipt. F10's owner can expose this internal receipt to Admin for reconciliation; the studio refunds outside the application. This change does not add an Admin endpoint or alter that member's files.
+`VNP_PAYMENT_TTL_SECONDS` and `ZALOPAY_PAYMENT_TTL_SECONDS` are independent (both default to 900); ZaloPay accepts 300–2592000 seconds. There is no shared 15-minute cap. For example, VNPay 1200 and ZaloPay 1800 give separate 20- and 30-minute windows. Reopening does not extend a deadline. The PO 37 create check captures clocks after taking the booking lock. Gallery/staff also use fresh clocks after their booking lock (Hằng's `9940703`, details below). **Settlement differs deliberately:** receipt clocks are captured immediately after signature/query verification and before waiting for database locks; processing delay must not turn an on-time receipt into a late one (`8a1b0b6`, `R8-provider-policy.test.js`). Do not replace both clocks with frozen APP_NOW or a database transaction-start time.
+
+**PO 37 retry and PO 38 retained deposit.** In `services/payments.js:create`, lock the booking, validate ownership/eligibility and check `repositories/payments.js:liveAttempt` before calling either provider. A live attempt for the same booking and payment type returns `409 INVALID_STATUS`, `details.paymentId` and `details.expiresAt`. Multiple tabs or changing provider cannot create a second live attempt. The client refreshes from the API and offers continuation of that attempt, without another POST. Hằng's F9 uses `usePaymentStart(code, { navigateOnConflict: false })` to retain its draft and render the full error/link; the default remains automatic navigation. After expiry or a verified terminal failure, a new attempt is allowed. Closing a tab or losing connectivity is not a verified failure. A valid deposit followed by a resource clash records received money, keeps the booking `Chờ cọc 30%`, displays the retained amount/studio-change-time notice and refuses another deposit. Tests: `R8-PO37-live-checkout.test.js`, `R4-deposit.test.js`, `R8-provider-policy.test.js`; controlled UI evidence for the F9 option is in commit `0d5e3c1`, not a human sandbox scan.
+
+**PO 35 reconciliation.** Both providers verify the signature/query and exact amount before recording anything. A verified success received at/past the deadline leaves the attempt failed and stores `payments.gateway_response.lateReceipt`: provider, integer đồng amount, transactionId, receivedAt and label `nhận sau hạn`. It does not credit the booking, assign staff, create reminders or lock photos, even if a newer attempt already paid. Repeated confirmations do not overwrite the saved receipt. Yến exposes the amount/label/refund note in Admin detail and list for PO 39 (`61d14b1`, `dfeabd6`, present in #84, not inspected main); see her R7/Admin records. The studio refunds outside the application.
 
 **PO 34 F7 eligibility.** Customer booking reads calculate `progress.canPayRemaining` from the paid deposit, completed shoot, nonempty saved selection, booking status and lack of a paid remaining payment. The payment endpoint repeats the checks inside its transaction. The F7 client respects false even if an older gallery response still says true, and can use the current F7 decision independently when the gallery endpoint is unavailable. Staff rollback/editing guards and gallery selection locking remain with Hằng.
 
-Provider references: [VNPay expiry parameter](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html), [ZaloPay order lifetime](https://docs.zalopay.vn/docs/specs/order-create/). Defaults are our explicit configuration; they are not a claim that every transaction on either provider must last 15 minutes. Real QR scanning/settlement remains unverified while the team waits for sandbox support.
+Provider references: [VNPay expiry parameter](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html), [ZaloPay order lifetime](https://docs.zalopay.vn/docs/specs/order-create/). Defaults are our explicit configuration; they are not a claim that every transaction on either provider must last 15 minutes. See the dated human report for ZaloPay QR and VNPay bank-card access; complete integrated settlement/booking acceptance remains separately scoped.
 
-**Concurrency.** Payment confirmation locks booking then payment, then resource keys in stable order before its fresh check. Other reservation writers need the same resource-lock discipline inside their transaction; concurrent rescheduling is not claimed tested before Yến's endpoints exist. A paid remaining payment is the gallery contract's lock on the saved selection.
+**Concurrency.** Payment confirmation locks booking then payment, then resource keys in stable order before its fresh check. Other reservation writers use the same resource-lock discipline in their transaction. Integration tests now exist against teammate endpoints; their exact setup/limits are recorded under R2/PO 36, R5 and R6, not inferred from the earlier F7-only tests. A paid remaining payment is the gallery contract's lock on the saved selection.
 
 **Earlier F7 checks (05/12).** In `server/`, `npm test` runs all tests offline with a separate database; the earlier full run was 166/166, 78.1 s on Windows Node 24.12.0 and PostgreSQL 17.12. Root mock/log tests were 224/224. Native Windows Node 24 sometimes aborted after the payment contract checker printed 5/5; unchanged checker in a Linux Node 22 container exited 0 with payments 5/5 and reminders 3/3. Customer booking examples were 8/9 because Vy chose to retain the `mode=error` example. Whole mock examples were 129/151 after that contract transition.
 
@@ -415,9 +602,50 @@ SMTP acceptance and the PostgreSQL commit are separate operations. A process or 
 
 ## Not done
 
+### Current release notes (10 December 2026, Vy)
+
+This branch only refreshes documentation; it neither merges the integration nor resolves its remaining failures. The table below is a preserved **9–10 December historical owner record**, including statements that were true before those commits were pushed. Current deltas, verified against published Git refs and code:
+
+| Item | Current status and owner follow-up |
+| --- | --- |
+| Mandatory PA#4 strict binary example | Still fails at `gallery.md:443` in the cited CI run; older records use `:442`. The course README allows non-JSON examples without a body, while strict checker code rejects the returned bytes. Keep the real image response and unchanged checker/runner. No course-issued correction or approved marking exception is recorded here. A partial result cannot be called a complete pass |
+| CI upload directory | Vy's `6eb01ff` is already integrated and published in #84. Workflow sets and creates a temporary `UPLOAD_DIR`; the Actions run linked at the top now reaches staff-jobs 52/52 and PA#4 13/14. The older “not verified in CI” line no longer describes the published workflow |
+| Legacy extras | Yến's `f5c34b2` and test `f9dbc33` are in this integration ancestry. `bookings-admin.js` now imports `COSTUME_EXTRAS` and preserves accepted non-costume extras when applying latest costumes. **Yến:** refresh your R2 description and old open-finding row after final branch integration; this documentation change leaves them intact |
+| Gallery/staff expiry | `41376d0`, `9940703`, `499480a` are published in #84. **Hằng:** update your local-only wording and test/CI evidence for the final integrated head. Existing local 650/650 remains attributed to its original runner/tree, not a fresh full-suite run by this task |
+| Admin reschedule/cancel expiry | **Yến:** still review `services/bookings-admin.js:isExpired` and `repositories/bookings-admin.js:expirePayments` against the shared clock policy. Source still combines Node actual time and database `CURRENT_TIMESTAMP`, with no trusted legacy URL fallback. No source change or newly reproduced HTTP failure is claimed here |
+| Main versus integration | #80/#84 shared fixes and #77/#86 endpoint changes are not merged into inspected main. #87 UI follow-up, #88 benchmark report and #89 added S4 coverage also remain separate PRs. Source is pinned at the top; recheck refs before release |
+| Live sandbox/manual acceptance | Vy reports ZaloPay QR and VNPay bank-card access working (see the dated human update). VNPay QR, final app statuses and complete integrated GS-1024 acceptance are not established by that report. Old NCB test-card evidence retains its earlier F7 scope. Supply working private merchant credentials and reproducible sandbox access in the private handoff, not git |
+
+The R9 mail command is already in main via #79. Hằng/Yến retain ownership of their sections and acceptance records; this task has not rewritten them or declared all ten rubric items complete.
+
+### Local integration note (11 December 2026 09:57, Hằng; corrected 10:16)
+
+The Admin reschedule/cancel rows in the two tables of this section (“still review `services/bookings-admin.js:isExpired` …” and the last sentence of “One clock for gateway deadlines”) describe published #84 at `7d945ff`, before Yến's fix. The local branch `hang/pa4-staff-gallery-api` now contains that fix. These rows are kept as written; this note supersedes them for the local tree only.
+
+- Local merge commits: #77 `c0ce349` in `39035d2`, #89 `8788605` in `04e1268`, #90 `e63351b` in `c03373b`, main `1ace55b` (#87) in `5a9d40d`. They are **not pushed**; published #84 is still `7d945ff`, so its CI does not cover them.
+- Yến's source `8a4602e`: `assertNoLivePayment` captures one actual time after the booking lock and passes it to the shared `paymentExpired` for both the decision and `repositories/bookings-admin.js:expirePayments`, which updates the computed IDs instead of comparing with `CURRENT_TIMESTAMP`. A legacy VNPay attempt with `gateway_expires_at = NULL` uses its trusted stored URL through `gatewayDeadline`; the refusal names `gatewayDeadline ?? expires_at`. Tests: `server/test/R7-admin-payment-expiry.test.js` (21 cases).
+- Checks on tree `6b80fd3` (Claude Code, local Windows, Node 22.20.0, PostgreSQL 17.11 test database), evidence in [`checks/pa4-integration-20261211/`](checks/pa4-integration-20261211/):
+  - ten targeted server files **86/86**;
+  - full server suite **FAIL, 679/680**: `R7 Admin cancel deposit persists expiry after waiting across the gateway deadline` failed at `Node actual clock also passed before release` (`R7-admin-payment-expiry.test.js:173`), while the lock was still held and before the Admin request was released. Three later runs of that file passed 21/21. A timing issue in the test setup is suspected but not proven, and no product defect is ruled out. Reported to Yến on #77 (comment `7608524281`);
+  - PA#4 strict contract **174/175 examples, 13/14 files**, only `gallery.md:443`, still FAIL;
+  - PA#3 normal 162/162, root 224/224, runner 6/7 (Windows signal limitation).
+- No real gateway, SMTP or manual GS-1024 acceptance is claimed.
+
+### Historical owner snapshot
+
+State of tree `6c63ec9` on 9 December 2026. PA#4 and PR #84 are not ready to merge, and no green CI run covers this tree.
+
+| Open item | Owner | State |
+| --- | --- | --- |
+| Legacy extras in booking creation | Yến | `create` in `server/src/services/bookings-admin.js` copies `latestRequestExtras(...) ?? proposal.extras` whole and does not import `COSTUME_EXTRAS`. A request stored without the PO 36 check (inserted by SQL in `checks/po36-legacy-extras-probe.mjs`) can put non-costume extras on the booking, which then disagrees with its own make-up snapshot. Two cases are recorded in [the integration report](checks/admin-booking-integration-20261209.md). Yến is fixing it; PO 36 is not complete until then, and the green costume tests do not cover this path |
+| `UPLOAD_DIR` in CI | Vy | Configured locally: Vy's `6eb01ff` (`vy/ci-pa4-uploads`, head `2f6631a`) is integrated in merge commit `268f260` (10 December 2026). The PA#4 contract step sets `UPLOAD_DIR` to `${{ runner.temp }}/gradstudio-pa4-uploads` and creates it before `checks/run-server-contract.mjs`, which seeds with that folder and passes it to each forked Express. **Not verified in CI:** no GitHub Actions run exists on the integrated tree until it is published and run. Vy's own check was a narrow staff-jobs diagnostic on the published `9a251cf`, not this tree |
+| `gallery.md:442` in the PA#4 checker | — | The example of `GET /api/previews/{photoId}` shows no body for binary image bytes, so the strict checker reports a body mismatch. A checker limit, not changed to turn the run green |
+| One clock for gateway deadlines | Vy (payments), Hằng (gallery) | **Gallery and staff side committed locally on 10 December 2026:** contract clarification `41376d0`, source and boundary setup `9940703`, extra controls `499480a`. They call `paymentExpired`/`gatewayDeadline` with actual time captured after the booking lock or at a read-only check (see [Clocks](#clocks-of-the-gallery-and-staff-jobs)). Claude's local full server run passed650/650; this fix has not been pushed or verified in GitHub CI. Still open: a real difference between database and Node clocks was not produced in a test (nothing on this path reads the database clock any more); the `Nhận ảnh` lock wait is not exercised (its rule reads only paid, not live); no real pre-`3344ebe` row from a deployed database was examined. Admin reschedule and cancel (Yến) are outside this change: `isExpired` in `services/bookings-admin.js` compares `gateway_expires_at` with Node time, while `expirePayments` in `repositories/bookings-admin.js` writes with the database's `CURRENT_TIMESTAMP`; neither reads a legacy URL |
+| Real gateway and manual acceptance | team | The integrated F9 checks do not establish a fresh gateway payment or a manual walk-through of the whole GS-1024 story on Express. Earlier F7 VNPay sandbox evidence is recorded separately in [checks/f7-real-payments/README.md](checks/f7-real-payments/README.md); it does not establish the later gallery/staff integration. In these F9 checks the 70 % is helper data or a test-signed return, and the edit job completion is SQL setup, not the staff endpoint. Human ZaloPay QR completion is not established by these F9 records |
+
+Cancelling is available through Yến's `POST /api/admin/bookings/{code}/cancel` (see R7); `sendReminders` skips bookings not in `Đã đặt lịch` (tested by `R9 sends no mail for a cancelled booking with a due reminder`).
+
 **PA#4 strict contract on [integration PR #84](https://github.com/hnatzdzy/grad-studio/pull/84), 12 December 2026.** The original checker reports `value: the example shows no body, the answer has …` for the JPEG bytes returned by `GET /api/previews/ph-GS-1020-001` (`gallery.md:443`). The example expects HTTP 200 and omits the binary body.
 
 - [Historical run 48737320667](https://github.com/hnatzdzy/grad-studio/actions/runs/48737320667) at `1a01e62` had 680/680 server tests and 13/14 contract files passing. [Yến’s HTTP evidence](https://github.com/hnatzdzy/grad-studio/pull/84#issuecomment-7649791542) covers that revision only.
 - [Push run 48970972339](https://github.com/hnatzdzy/grad-studio/actions/runs/48970972339) at `8074641c` had green gates, 680 server tests passing, zero failures or skips and 13/14 contract files passing. [Backend FAIL](https://github.com/hnatzdzy/grad-studio/actions/runs/48970972339/job/150621474087) records HTTP 200 and the JPEG body mismatch. The [manual review procedure](AGENTS.md#7-git) still requires HTTP evidence and independent approval for that exact SHA. This record establishes no calendar result or merge approval.
-
-Cancelling through the API waits for the cancel endpoint of `yen/bookings-admin`; `sendReminders` already skips bookings not in `Đã đặt lịch` (tested by `R9 sends no mail for a cancelled booking with a due reminder`).

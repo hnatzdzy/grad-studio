@@ -1,0 +1,65 @@
+### 2026-12-09 23:22 — Hằng — Merge #77 locally and check the real customer and Admin endpoint boundaries
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:**
+  - The brief is `docs/brief/entries/pa4/2026-12-09T23-00-hang-admin-booking-integration.md`, committed in `57dc26d`.
+  - Hằng approved a local merge of #77 head `89a992c317e854b927f7ec39cbc242dd5bb7f398` with `--no-ff --no-commit`.
+  - The legacy extras are Yến's to fix: record evidence only.
+- **Git state:**
+  - Before the merge: branch `hang/pa4-staff-gallery-api`, HEAD `57dc26d`, clean index, no `MERGE_HEAD`.
+  - `git fetch` found `refs/pull/77/head` at `89a992c`; both `1f58a92` and main `4239197` are its ancestors.
+  - The merge had no conflicts. 66 files are staged, all from #77.
+  - Routes: `/api/admin/bookings`, `/api/admin/conversations` and `/api/admin` in that order, gallery before bookings-customer, and the staff jobs body-error middleware are all kept. Scripts, dependencies and the lockfile are unchanged by #77.
+  - `MERGE_HEAD` is `89a992c`. Not committed or pushed. The GitHub PR is unchanged.
+- **Outside the merge index (new, unstaged):**
+  - `server/test/integration-po36-admin-customer.test.js` (9 tests);
+  - `server/test/integration-selection-payment-final-link.test.js` (4 tests);
+  - `checks/po36-legacy-extras-probe.mjs`;
+  - in `checks/f9-payment-ui.browser.mjs` and `checks/f9-payment-ui.express-setup.mjs`: setup stage `paid-edited` and phase `final-link`;
+  - `checks/f9-payment-ui/acceptance-final-link/`;
+  - the report `checks/admin-booking-integration-20261209.md`;
+  - this entry.
+  - `client/dist/` is untouched.
+- **Not changed:** Yến's service, repository and tests; Vy's helpers and hooks; the workflow; the mock and the frozen PA3 view; the earlier F9 artifacts.
+- **Checks run by the assistant in this turn:**
+  - Setup:
+    - DB `127.0.0.1:55437/gradstudio_test`; no other session and no Express before each reset;
+    - everything sequential, Express stopped after the browser phase;
+    - random secrets, SMTP empty, test-signed VNPay returns only.
+  - **PO36 integration (production endpoints only):** 9/9.
+    - Both race orders proven by advisory and row lock waits.
+    - Request first: Admin booking `409 Khách đã gửi yêu cầu đổi giờ`, no booking.
+    - Booking first: the request goes to a new thread, and the booking and snapshot are unchanged (answer and a second Admin read).
+    - Four costume add/remove cases keep the agreement, and the booking copies the proposal with the new costumes.
+    - Two Trang điểm changes invalidate.
+    - A new proposal after an invalidation can be booked.
+  - **Selection, payment and final link:** 4/4.
+    - A pending attempt does not lock the choice; a confirmed one does.
+    - Save first: 4 photos saved, then paid and locked.
+    - Confirmation first: the save is refused 409 and the 3 photos stay.
+    - The real final-link PUT is refused before payment and before the edit is done, and accepted after the edit (SQL setup). Then Nhận ảnh gives `Hoàn thành`, a second read and the Admin detail agree, and a late PUT gets 409.
+  - **Browser phase `final-link`** on the merged client built to temp: 40/40.
+    - Thảo's real PUT through the preview proxy to Express.
+    - The paid row comes from the helper, not a gateway payment.
+    - W3C: Nu 26.12.9, 3 rendered documents, 0 errors and 0 warnings.
+  - **Legacy-extras probe:** booking creation gets 201 in both cases. Premium: extras `[Thuê áo dài]` with `makeupRequired: true`. CV: extras `[Trang điểm, Thuê áo cử nhân]` with `makeupRequired: false`.
+    - Cause: `latestRequestExtras` is taken whole, and `COSTUME_EXTRAS` is not imported.
+    - This matches the two red cases in Yến's draft `2026-12-09T22-46-yen-bookings-admin-vy-review.md`. Her draft was not copied.
+  - **Repo checks:**
+    - `npm run check` passed.
+    - `git diff --check` (unstaged) gave no output.
+    - `git diff --cached --check` reports two lines in Yến's brief files from #77, which were not edited.
+    - `node --test checks/*.test.mjs` 6/7: the known Windows SIGTERM test.
+    - Root `npm test` 224/224, `client/test` 2/2.
+  - **PA3** on a fresh mock: 162/162 examples, 45/45 endpoints.
+  - **Full server suite:** 619/619, 0 skipped or cancelled.
+  - **Migrations:** 13 applied after a reset, 0 on the second run.
+  - **PA4 on Express** (`UPLOAD_DIR` in temp): 13/14 files.
+    - `bookings-admin.md` 12/12 and `staff-jobs.md` 52/52 now pass.
+    - Only `gallery.md:442` fails, the known binary-body checker limit.
+    - The workflow sets no `UPLOAD_DIR` for this step. Owner Vy; not changed.
+- **Not established:** a real gateway payment; the staff endpoint completing the edit job (SQL setup); the legacy-extras fix (Yến).
+- **Codex / GitHub:** none in this turn.
+
+- **Update (2026-12-09 23:28 Asia/Saigon, Codex review):** Codex reviewed the actual merge index (66 paths, HEAD 57dc26d, MERGE_HEAD 89a992c, no unresolved entries), the two integration test files, legacy-extras probe and F9 harness/setup changes. Of the staged paths, 64 match the source head; BACKEND.md and the route registry retain this branch's existing content. Codex independently ran npm run check and, sequentially on 127.0.0.1:55437/gradstudio_test, both new integration files plus the 47 customer regressions: 60/60, no skips/cancellations. A read-only cleanup query found zero temporary integration/PO36 triggers or functions. The initial Docker access attempt was denied by the sandbox before any test ran; the authorized retry completed successfully without printing credentials. Codex verified the stored browser result has 40/40 passes and all three rendered HTML hashes match the W3C records, but did not rerun browser/Nu, the full suite or PA3/PA4 contracts. Artifact scanning found no JWT-like token. The three raw HTML snapshots also retain trailing spaces on line 12; preserve their bytes and hashes, as with the earlier evidence. The two inherited Yến-brief whitespace warnings remain unchanged. The legacy-extras finding is still unresolved and owned by Yến; the green integration controls do not cover its defensive fix. No commit, push or further merge during this review.
+- **Update (2026-12-09 23:35 Asia/Saigon, Codex commits):** Following user approval, Codex ran npm run check successfully before each of the first three commits: merge 4a73a507dd36d45dd176bb4dccc2b0241408e86c (parents 57dc26d and 89a992c; exactly 66 reviewed paths), tests/probe b004b5f, and F9 harness/evidence f5f8762. The new integration files stayed outside the merge commit. The staged whitespace check passed with only the two documented inherited Yến brief files excluded from the merge check; both files were verified identical to the merge source. Test/probe staged checks were clean. For evidence, only blank-at-eol in the three raw HTML snapshots was excluded per command, retaining their bytes and W3C hashes without changing Git configuration. No push or GitHub PR merge was performed; the legacy-extras finding remains open with Yến and client/dist remains untouched.

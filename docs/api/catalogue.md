@@ -178,8 +178,9 @@ Content-Type: application/json
 }
 ```
 
-An empty catalogue. `?mode=empty` exists on the mock only (README, *Mock modes*); the real server ignores it:
+An empty catalogue. `?mode=empty` exists on the mock only (README, *Mock modes*); the real server ignores it. PA#3 only: this pair is checked against the mock and is not an Express example; PA#4 keeps the ordinary read above.
 
+<!-- contract:pa3:start -->
 ```http
 GET /api/catalogue?mode=empty HTTP/1.1
 ```
@@ -190,6 +191,7 @@ Content-Type: application/json
 
 { "services": [], "packages": [], "extras": [], "reviews": [] }
 ```
+<!-- contract:pa3:end -->
 
 ## GET /api/catalogue/packages/{packageId}
 
@@ -259,8 +261,9 @@ Content-Type: application/json
 { "package": { "packageId": "pkg-ky-yeu", "serviceId": "svc-ky-yeu-lop", "serviceName": "Kỷ yếu lớp", "name": "Gói Kỷ yếu lớp", "shootType": "Kỷ yếu lớp", "pricing": "perPerson", "price": 350000, "headcountLimits": { "min": 1, "max": 100 }, "durationMinutes": 240, "editedPhotos": 60, "cover": { "url": "…", "alt": "…" }, "description": "…", "highlights": […], "extras": […], "samples": […], "reviews": […] } }
 ```
 
-In mock `empty` mode the lists inside the package are empty:
+In mock `empty` mode the lists inside the package are empty. PA#3 only: the real server ignores `?mode=empty`, so this pair is checked against the mock and is not an Express example; PA#4 keeps the two ordinary package reads above and the `404` below.
 
+<!-- contract:pa3:start -->
 ```http
 GET /api/catalogue/packages/pkg-chan-dung-cv?mode=empty HTTP/1.1
 ```
@@ -271,6 +274,7 @@ Content-Type: application/json
 
 { "package": { "packageId": "pkg-chan-dung-cv", "serviceId": "svc-chan-dung", "serviceName": "Chân dung", "name": "Gói Chân dung CV", "shootType": "Chân dung CV", "pricing": "fixed", "price": 690000, "headcountLimits": null, "durationMinutes": 60, "editedPhotos": 10, "cover": { "url": "…", "alt": "…" }, "description": "…", "highlights": [], "extras": [], "samples": [], "reviews": [] } }
 ```
+<!-- contract:pa3:end -->
 
 A link to a package that does not exist:
 
@@ -286,6 +290,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-09: Scope the two `?mode=empty` examples (`GET /api/catalogue?mode=empty`, `GET /api/catalogue/packages/pkg-chan-dung-cv?mode=empty`) to PA#3 with the `contract:pa3` markers of [README.md](README.md), *Contract targets*. They describe the mock's `empty` mode, which Express does not simulate; they are a contract-target distinction, not an API change. Endpoints, fields, semantics and the ordinary examples are unchanged and still apply to both targets; the preserved PA#3 set in `mock/pa3/` is unchanged.
 
 - 2026-12-02: Include the catalogue JPEGs at the same `/catalogue/` URLs in the production build so deployment only needs to proxy `/api`. The mock source, endpoint responses and photo URLs stay the same (`4977519`).
 - 2026-11-28: Point the catalogue seed to the selected generated illustrations and retain the same URL prefix and fields, so catalogue cards and details use the approved imagery (`4b45c15`).

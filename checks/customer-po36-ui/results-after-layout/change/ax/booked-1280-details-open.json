@@ -1,0 +1,63 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Điều hướng chính", "Trò chuyện (1)"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": ["", "Đang mở"],
+    "form": []
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Tin nhắn với studio"
+    },
+    {
+      "level": 2,
+      "name": "DỊCH VỤ"
+    },
+    {
+      "level": 2,
+      "name": "TÀI KHOẢN"
+    },
+    {
+      "level": 2,
+      "name": "LIÊN HỆ"
+    },
+    {
+      "level": 2,
+      "name": "Trò chuyện (1)"
+    },
+    {
+      "level": 3,
+      "name": "Đang mở"
+    },
+    {
+      "level": 2,
+      "name": "CHI TIẾT CUỘC TRÒ CHUYỆN"
+    }
+  ],
+  "buttons": [
+    {
+      "name": "Đăng xuất",
+      "disabled": false
+    },
+    {
+      "name": "Thu gọn danh sách",
+      "disabled": false,
+      "expanded": true
+    },
+    {
+      "name": "Đóng chi tiết",
+      "disabled": false
+    },
+    {
+      "name": "Đăng xuất",
+      "disabled": false
+    }
+  ],
+  "log": [],
+  "statuses": [],
+  "unnamed": []
+}

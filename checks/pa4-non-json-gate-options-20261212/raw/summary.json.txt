@@ -1,0 +1,1059 @@
+{
+  "generated": "2026-12-12T08:52:40.792Z",
+  "node": "v22.20.0",
+  "checker": {
+    "path": "docs/requires/contract-check.mjs",
+    "sha256": "e50c242f1f99c6547d46adc4eee08f39c27d26f7bf3244a5cdfa032a2b441a34"
+  },
+  "today": "2026-12-12",
+  "rows": [
+    {
+      "id": "base",
+      "group": "control",
+      "what": "everything as the contract says",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": true,
+        "errors": [],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "json-amount",
+      "group": "JSON",
+      "what": "deposit 54000 instead of 540000",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:5",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:5 GET /api/bookings/GS-1024: not allow-listed [notes: 47 chars, sha256 2836e1fd203c]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "json-missing",
+      "group": "JSON",
+      "what": "field remaining missing",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:5"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:5",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:5 GET /api/bookings/GS-1024: not allow-listed [notes: ]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "json-extra",
+      "group": "JSON",
+      "what": "extra field internalNote",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:5"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:5",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:5 GET /api/bookings/GS-1024: not allow-listed [notes: ]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "json-status",
+      "group": "JSON",
+      "what": "status 202 instead of 200",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:5"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:5",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:5 GET /api/bookings/GS-1024: not allow-listed [notes: ]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "perm-200",
+      "group": "JSON",
+      "what": "another customer's booking answered 200 with the booking",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:19"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:19",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:19 GET /api/bookings/GS-1024: not allow-listed [notes: ]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "perm-code",
+      "group": "JSON",
+      "what": "403 with error code NOT_FOUND instead of FORBIDDEN",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:19",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:19 GET /api/bookings/GS-1024: not allow-listed [notes: 53 chars, sha256 9d2e91b6b6f7]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "json-html",
+      "group": "JSON",
+      "what": "HTML instead of JSON",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:5"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:5",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:5 GET /api/bookings/GS-1024: not allow-listed [notes: ]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "json-text",
+      "group": "JSON",
+      "what": "plain text instead of JSON",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:5"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:5",
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:5 GET /api/bookings/GS-1024: not allow-listed [notes: ]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "json-wrong-ctype",
+      "group": "JSON",
+      "what": "right JSON body sent as text/html",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": true,
+        "errors": [],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "jpeg-404",
+      "group": "JPEG",
+      "what": "404 JSON error instead of the image",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:33"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: status 404, example 200; 1 other problem(s); first bytes do not look like jpeg [notes: 102 chars, sha256 50edf0fc47a9]"
+        ],
+        "allowed": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "FAIL: status 404; content-type application/json; charset=utf-8; bytes differ (86 bytes)",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "jpeg-empty",
+      "group": "JPEG",
+      "what": "200 image/jpeg with an empty body",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:33: allow-listed, but no body note (empty body?)"
+        ],
+        "allowed": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "FAIL: bytes differ (0 bytes)",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "jpeg-html",
+      "group": "JPEG",
+      "what": "200 text/html page instead of the image",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: first bytes do not look like jpeg [notes: 92 chars, sha256 736a379cbcae]"
+        ],
+        "allowed": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "FAIL: content-type text/html; charset=utf-8; bytes differ (50 bytes)",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "jpeg-json",
+      "group": "JPEG",
+      "what": "200 JSON instead of the image",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: first bytes do not look like jpeg [notes: 95 chars, sha256 4cc690065469]"
+        ],
+        "allowed": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "FAIL: content-type application/json; charset=utf-8; bytes differ (53 bytes)",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "jpeg-other-bytes",
+      "group": "JPEG",
+      "what": "200 image/jpeg, other JPEG bytes",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": true,
+        "errors": [],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 67 chars, sha256 de15b9782990]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "FAIL: bytes differ (25 bytes)",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "jpeg-wrong-ctype",
+      "group": "JPEG",
+      "what": "right bytes as application/octet-stream",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": true,
+        "errors": [],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "FAIL: content-type application/octet-stream",
+        "ics": "PASS"
+      }
+    },
+    {
+      "id": "ics-404",
+      "group": "ICS",
+      "what": "404 JSON error instead of the file",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:46"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: status 404, example 200; 1 other problem(s); first bytes do not look like ics [notes: 102 chars, sha256 9e340d8330ca]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "FAIL: status 404; content-type application/json; charset=utf-8; not an iCalendar text"
+      }
+    },
+    {
+      "id": "ics-empty",
+      "group": "ICS",
+      "what": "200 text/calendar with an empty body",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:33"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:46: allow-listed, but no body note (empty body?)"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "FAIL: not an iCalendar text"
+      }
+    },
+    {
+      "id": "ics-json",
+      "group": "ICS",
+      "what": "200 JSON instead of the file",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: first bytes do not look like ics [notes: 73 chars, sha256 cf4d11e33e17]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "FAIL: content-type application/json; charset=utf-8; not an iCalendar text"
+      }
+    },
+    {
+      "id": "ics-wrong-content",
+      "group": "ICS",
+      "what": "200 text/calendar, wrong DTSTART",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": true,
+        "errors": [],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "FAIL: DTSTART differs from the booking"
+      }
+    },
+    {
+      "id": "ics-wrong-ctype",
+      "group": "ICS",
+      "what": "right text as text/plain",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": true,
+        "errors": [],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      },
+      "domain": {
+        "jpeg": "PASS",
+        "ics": "FAIL: content-type text/plain; charset=utf-8"
+      }
+    },
+    {
+      "id": "ics-body-example",
+      "group": "contract",
+      "what": "the ICS text written as the example body",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:46"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: not allow-listed (an entry has this label but other example text: stale?) [notes: ]",
+          "allowlist entry probe.md GET /api/bookings/GS-1020/calendar matched no example (stale)"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]"
+        ]
+      }
+    },
+    {
+      "id": "extra-pdf",
+      "group": "contract",
+      "what": "a new bodyless PDF example that is not allow-listed",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 3,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46",
+          "probe.md:61"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:61 GET /api/receipts/GS-1024: not allow-listed [notes: 65 chars, sha256 1638a4e6d310]"
+        ],
+        "allowed": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]",
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      }
+    },
+    {
+      "id": "stale-edit",
+      "group": "contract",
+      "what": "approved example edited after approval",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:47"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: not allow-listed (an entry has this label but other example text: stale?) [notes: 76 chars, sha256 5c78675a007c]",
+          "allowlist entry probe.md GET /api/previews/ph-GS-1020-001 matched no example (stale)"
+        ],
+        "allowed": [
+          "probe.md:47 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      }
+    },
+    {
+      "id": "json-declared",
+      "group": "contract",
+      "what": "approved example now declares application/json",
+      "default": {
+        "exit": 0,
+        "signal": null,
+        "report": true,
+        "fails": 0,
+        "failing": []
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: not allow-listed (an entry has this label but other example text: stale?) [notes: 76 chars, sha256 5c78675a007c]",
+          "allowlist entry probe.md GET /api/previews/ph-GS-1020-001 matched no example (stale)"
+        ],
+        "allowed": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      }
+    },
+    {
+      "id": "jpeg-hang-checker-timeout",
+      "group": "runtime",
+      "what": "preview never answers; checker --timeout 3000",
+      "default": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 1,
+        "failing": [
+          "probe.md:33"
+        ]
+      },
+      "strict": {
+        "exit": 1,
+        "signal": null,
+        "report": true,
+        "fails": 2,
+        "failing": [
+          "probe.md:33",
+          "probe.md:46"
+        ]
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "probe.md:33 GET /api/previews/ph-GS-1020-001: status null, example 200; 1 other problem(s); 0 note(s), not exactly the body note [notes: ]"
+        ],
+        "allowed": [
+          "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+        ]
+      }
+    },
+    {
+      "id": "jpeg-hang-driver-kill",
+      "group": "runtime",
+      "what": "preview never answers; checker --timeout 60000, killed after 8 s",
+      "default": {
+        "exit": null,
+        "signal": "SIGTERM",
+        "report": false,
+        "fails": null,
+        "failing": null
+      },
+      "strict": {
+        "exit": null,
+        "signal": "SIGTERM",
+        "report": false,
+        "fails": null,
+        "failing": null
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "checker stopped by signal SIGTERM",
+          "checker exit null is not a comparison result",
+          "no usable checker report"
+        ],
+        "allowed": []
+      }
+    },
+    {
+      "id": "checker-crash",
+      "group": "runtime",
+      "what": "no docs/api: checker cannot run",
+      "default": {
+        "exit": 2,
+        "signal": null,
+        "report": false,
+        "fails": null,
+        "failing": null
+      },
+      "strict": {
+        "exit": 2,
+        "signal": null,
+        "report": false,
+        "fails": null,
+        "failing": null
+      },
+      "classifier": {
+        "ok": false,
+        "errors": [
+          "checker exit 2 is not a comparison result",
+          "no usable checker report"
+        ],
+        "allowed": []
+      }
+    }
+  ],
+  "controls": {
+    "allowlist-expired (today 2026-12-17)": {
+      "ok": false,
+      "errors": [
+        "probe.md:33 GET /api/previews/ph-GS-1020-001: approval expired 2026-12-16 [notes: 76 chars, sha256 5c78675a007c]",
+        "probe.md:46 GET /api/bookings/GS-1020/calendar: approval expired 2026-12-16 [notes: 102 chars, sha256 84936354e64f]"
+      ]
+    },
+    "allowlist-no-approval": {
+      "ok": false,
+      "errors": [
+        "probe.md:33 GET /api/previews/ph-GS-1020-001: no recorded approval [notes: 76 chars, sha256 5c78675a007c]",
+        "probe.md:46 GET /api/bookings/GS-1020/calendar: no recorded approval [notes: 102 chars, sha256 84936354e64f]"
+      ]
+    },
+    "allowlist-over-cap (cap 1)": {
+      "ok": false,
+      "errors": [
+        "allowlist has 2 entries, more than its cap 1"
+      ]
+    },
+    "allowlist-other-checker-fingerprint": {
+      "ok": false,
+      "errors": [
+        "checker fingerprint differs from the allowlist: review before use"
+      ]
+    },
+    "allowlist-wrong-signature (jpeg entry expects ics)": {
+      "ok": false,
+      "errors": [
+        "probe.md:33 GET /api/previews/ph-GS-1020-001: first bytes do not look like ics [notes: 76 chars, sha256 5c78675a007c]"
+      ]
+    },
+    "allowlist-entry-claims-json-type": {
+      "ok": false,
+      "errors": [
+        "probe.md:33 GET /api/previews/ph-GS-1020-001: declared type image/jpeg is not the approved non-JSON type [notes: 76 chars, sha256 5c78675a007c]"
+      ]
+    },
+    "report-missing": {
+      "ok": false,
+      "errors": [
+        "no usable checker report"
+      ]
+    },
+    "report-fails-tampered-to-0 with exit 0": {
+      "ok": false,
+      "errors": [
+        "unexplained FAIL lines: report says 0, examples explain 2"
+      ]
+    },
+    "report-extra-unexplained-FAIL-line": {
+      "ok": false,
+      "errors": [
+        "unexplained FAIL lines: report says 3, examples explain 2"
+      ]
+    },
+    "checker-exit-2 with a report": {
+      "ok": false,
+      "errors": [
+        "checker exit 2 is not a comparison result"
+      ]
+    },
+    "checker-signal SIGKILL": {
+      "ok": false,
+      "errors": [
+        "checker stopped by signal SIGKILL"
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"step\":\"restore-extra\",\"extrasRestored\":1,\"packageExtrasRestored\":3,\"packageExtrasCaptured\":3,\"packagesRemoved\":1}"
+}

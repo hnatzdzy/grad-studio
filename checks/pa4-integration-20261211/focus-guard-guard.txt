@@ -1,0 +1,59 @@
+PASS setup: conv-offer-accepted is accepted with no booking (fresh seed) — 200
+PASS text size: root font size is 16 px from the Chrome profile — 16px
+PASS setup: Hoa moves her request (customer API) and the accepted proposal is invalidated — 201
+PASS guard-send-360-wait: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys
+PASS guard-send-360-wait: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-send-360-wait: the API has the new proposal as current and pending — pending
+PASS guard-send-360-wait: waiting at the action, focus goes to the chat log — {"during":{"lost":true},"tag":"div","role":"log","href":null,"ax":{"role":"log","name":"Nội dung hội thoại","ignored":false,"focused":true}}
+PASS guard-send-360-wait: the focused target is on screen, not covered at five points, not under a fixed header — {"rect":{"x":17,"y":0,"w":311,"h":720},"viewport":{"w":345,"h":900},"covered":[],"header":false}
+NOTE guard-send-360-wait: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/conversations/conv-offer-accepted/proposals","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":true}},"focus":{"tag":"div","id":null,"role":"log","ax":{"rol
+PASS guard-send-360-moved: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys
+PASS guard-send-360-moved: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-send-360-moved: the API has the new proposal as current and pending — pending
+PASS guard-send-360-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives "Linh" with no second click — {"during":{"lost":true},"after":{"tag":"input","id":"a1-search","role":null},"value":"Linh"}
+NOTE guard-send-360-moved: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/conversations/conv-offer-accepted/proposals","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":false,"id":"a1-search"}},"focus":{"tag":"input","id":"a1-sear
+PASS guard-send-1280-wait: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys
+PASS guard-send-1280-wait: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-send-1280-wait: the API has the new proposal as current and pending — pending
+PASS guard-send-1280-wait: waiting at the action, focus goes to the chat log — {"during":{"lost":true},"tag":"div","role":"log","href":null,"ax":{"role":"log","name":"Nội dung hội thoại","ignored":false,"focused":true}}
+PASS guard-send-1280-wait: the focused target is on screen, not covered at five points, not under a fixed header — {"rect":{"x":307,"y":90,"w":558,"h":720},"viewport":{"w":1265,"h":900},"covered":[],"header":false}
+NOTE guard-send-1280-wait: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/conversations/conv-offer-accepted/proposals","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":true}},"focus":{"tag":"div","id":null,"role":"log","ax":{"rol
+PASS guard-send-1280-moved: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys
+PASS guard-send-1280-moved: Express answered 201 to the held POST /api/admin/conversations/conv-offer-accepted/proposals, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-send-1280-moved: the API has the new proposal as current and pending — pending
+PASS guard-send-1280-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives "Linh" with no second click — {"during":{"lost":true},"after":{"tag":"input","id":"a1-search","role":null},"value":"Linh"}
+NOTE guard-send-1280-moved: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/conversations/conv-offer-accepted/proposals","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":false,"id":"a1-search"}},"focus":{"tag":"input","id":"a1-sear
+PASS setup: hoa accepts conv-offer-accepted through the customer API — 201
+PASS setup: linh accepts conv-linh-pending through the customer API — 201
+PASS setup: Thảo proposes on conv-first-reply (API) — 201
+PASS setup: bao accepts conv-first-reply through the customer API — 201
+PASS setup: Thảo proposes on conv-reschedule-offer (API) — 201
+PASS setup: phuc accepts conv-reschedule-offer through the customer API — 201
+PASS guard-create-360-wait: staff chosen with keys, Tạo booking reached and enabled — {"a1-makeup":true,"a1-shoot":true,"a1-edit":true}
+PASS guard-create-360-wait: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-create-360-wait: the API links conv-offer-accepted to the code shown — {"shown":"GS-1025","api":"GS-1025"}
+PASS guard-create-360-wait: waiting at the action, focus goes to Xem booking of the new booking — {"during":{"lost":true},"tag":"a","role":null,"href":"/admin/booking/GS-1025","ax":{"role":"link","name":"Xem booking","ignored":false,"focused":true}}
+PASS guard-create-360-wait: the focused target is on screen, not covered at five points, not under a fixed header — {"rect":{"x":33,"y":629,"w":154,"h":44},"viewport":{"w":345,"h":900},"covered":[],"header":false}
+NOTE guard-create-360-wait: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/bookings","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":true}},"focus":{"tag":"a","id":null,"role":null,"ax":{"role":"link","name":"Xem booking","ignore
+PASS guard-create-360-moved: staff chosen with keys, Tạo booking reached and enabled — {"a1-makeup":true,"a1-shoot":true,"a1-edit":true}
+PASS guard-create-360-moved: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-create-360-moved: the API links conv-linh-pending to the code shown — {"shown":"GS-1026","api":"GS-1026"}
+PASS guard-create-360-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives "Linh" with no second click — {"during":{"lost":true},"after":{"tag":"input","id":"a1-search","role":null},"value":"Linh"}
+NOTE guard-create-360-moved: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/bookings","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":false,"id":"a1-search"}},"focus":{"tag":"input","id":"a1-search","role":null,"ax":{"role":"searc
+PASS guard-create-1280-wait: staff chosen with keys, Tạo booking reached and enabled — {"a1-shoot":true,"a1-edit":true}
+PASS guard-create-1280-wait: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-create-1280-wait: the API links conv-first-reply to the code shown — {"shown":"GS-1027","api":"GS-1027"}
+PASS guard-create-1280-wait: waiting at the action, focus goes to Xem booking of the new booking — {"during":{"lost":true},"tag":"a","role":null,"href":"/admin/booking/GS-1027","ax":{"role":"link","name":"Xem booking","ignored":false,"focused":true}}
+PASS guard-create-1280-wait: the focused target is on screen, not covered at five points, not under a fixed header — {"rect":{"x":356,"y":608,"w":154,"h":44},"viewport":{"w":1265,"h":900},"covered":[],"header":false}
+NOTE guard-create-1280-wait: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/bookings","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":true}},"focus":{"tag":"a","id":null,"role":null,"ax":{"role":"link","name":"Xem booking","ignore
+PASS guard-create-1280-moved: staff chosen with keys, Tạo booking reached and enabled — {"a1-makeup":true,"a1-shoot":true,"a1-edit":true}
+PASS guard-create-1280-moved: Express answered 201 to the held POST /api/admin/bookings, released unchanged, and the result is shown — {"status":201,"released":"Fetch.continueResponse","done":true}
+PASS guard-create-1280-moved: the API links conv-reschedule-offer to the code shown — {"shown":"GS-1028","api":"GS-1028"}
+PASS guard-create-1280-moved: focus moved to Tìm khách hàng during the request stays there; typing on gives "Linh" with no second click — {"during":{"lost":true},"after":{"tag":"input","id":"a1-search","role":null},"value":"Linh"}
+NOTE guard-create-1280-moved: hold and result: {"hold":{"stage":"response","method":"POST","path":"/api/admin/bookings","status":201,"released":"Fetch.continueResponse","during":{"lost":true},"afterAct":{"lost":false,"id":"a1-search"}},"focus":{"tag":"input","id":"a1-search","role":null,"ax":{"role":"searc
+PASS no page exceptions
+PASS no request to another host
+FAIL Nu: output readable — Exception in thread "main" java.lang.UnsupportedClassVersionError: org/eclipse/jetty/client/HttpClientTransport has been compiled by a more recent version of the Java Runtime (class file version 61.0), this version of the Java Runtime only recognizes class fil
+
+47/48 checks passed
+guard=1

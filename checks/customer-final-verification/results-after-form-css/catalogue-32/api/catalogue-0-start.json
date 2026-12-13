@@ -1,0 +1,23 @@
+{
+  "packages": [
+    "pkg-ky-yeu",
+    "pkg-thu-nghiem-mot",
+    "pkg-thu-nghiem-hai",
+    "pkg-tot-nghiep-premium",
+    "pkg-chan-dung-cv"
+  ],
+  "extras": [
+    {
+      "name": "Trang điểm",
+      "description": "Trang điểm trước giờ chụp."
+    },
+    {
+      "name": "Thuê áo cử nhân",
+      "description": "Áo, mũ và dây tua theo màu khoa."
+    },
+    {
+      "name": "Thuê áo dài",
+      "description": "Nhiều màu và kích cỡ, studio chuẩn bị sẵn."
+    }
+  ]
+}

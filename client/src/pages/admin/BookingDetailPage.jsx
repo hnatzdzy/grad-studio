@@ -8,7 +8,7 @@ import BookingActions from './BookingActions.jsx';
 import CancelDialog from './CancelDialog.jsx';
 import FinalFileCard from './FinalFileCard.jsx';
 import RescheduleDialog from './RescheduleDialog.jsx';
-import { dateLabel, dayOf, money, resourceNames, stamp } from './bookingFormat.js';
+import { dateLabel, dayOf, money, providerName, resourceNames, stamp } from './bookingFormat.js';
 import './booking-detail.css';
 import './booking-change.css';
 
@@ -64,6 +64,16 @@ function PaymentPart({ booking, type, label, amount }) {
               )}
               {p.status !== 'Chờ thanh toán' && p.settledAt && (
                 <small>Có kết quả ngày {stamp(p.settledAt)}</small>
+              )}
+              {p.lateReceipt && (
+                <div className="a3-late-receipt">
+                  <span className="a3-badge">Nhận sau hạn</span>
+                  <strong>Đã nhận sau hạn: {money(p.lateReceipt.amount)}</strong>
+                  <p>{p.lateReceipt.note}</p>
+                  <p>Cổng: {providerName(p.lateReceipt.provider)}</p>
+                  <p>Mã giao dịch: {p.lateReceipt.transactionId}</p>
+                  <p>Giờ nhận: {stamp(p.lateReceipt.receivedAt)}</p>
+                </div>
               )}
             </li>
           ))}

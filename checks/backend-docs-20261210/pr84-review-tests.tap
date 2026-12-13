@@ -1,0 +1,398 @@
+TAP version 13
+# Subtest: R2 PO36 legacy request removing makeup preserves the proposal extra and replaces costume choices
+ok 1 - R2 PO36 legacy request removing makeup preserves the proposal extra and replaces costume choices
+  ---
+  duration_ms: 1139.476508
+  type: 'test'
+  ...
+# Subtest: R2 PO36 legacy request adding makeup retains the shoot-only snapshot and takes the latest costume
+ok 2 - R2 PO36 legacy request adding makeup retains the shoot-only snapshot and takes the latest costume
+  ---
+  duration_ms: 537.060037
+  type: 'test'
+  ...
+# Subtest: S5 preview upload
+    # Subtest: accepted uploads
+        # Subtest: S5 a real JPEG: 201, a server-made name in UPLOAD_DIR, the same bytes read back
+        ok 1 - S5 a real JPEG: 201, a server-made name in UPLOAD_DIR, the same bytes read back
+          ---
+          duration_ms: 331.845131
+          type: 'test'
+          ...
+        # Subtest: S5 a real PNG is stored and served as image/png; both previews are listed in order
+        ok 2 - S5 a real PNG is stored and served as image/png; both previews are listed in order
+          ---
+          duration_ms: 315.627375
+          type: 'test'
+          ...
+        # Subtest: S5 the file name ../../index.js and a declared text/html type are ignored
+        ok 3 - S5 the file name ../../index.js and a declared text/html type are ignored
+          ---
+          duration_ms: 280.417672
+          type: 'test'
+          ...
+        # Subtest: S5 exactly 2 097 152 bytes is accepted
+        ok 4 - S5 exactly 2 097 152 bytes is accepted
+          ---
+          duration_ms: 429.29733
+          type: 'test'
+          ...
+        # Subtest: S5 a live remaining payment, or only failed ones, does not stop uploads
+        ok 5 - S5 a live remaining payment, or only failed ones, does not stop uploads
+          ---
+          duration_ms: 277.869703
+          type: 'test'
+          ...
+        1..5
+    ok 1 - accepted uploads
+      ---
+      duration_ms: 1636.253934
+      type: 'suite'
+      ...
+    # Subtest: refused uploads leave no file and no row
+        # Subtest: S5 one byte over the limit is 413 with details
+        ok 1 - S5 one byte over the limit is 413 with details
+          ---
+          duration_ms: 313.063516
+          type: 'test'
+          ...
+        # Subtest: S5 HTML sent as a JPEG is refused by its first bytes
+        ok 2 - S5 HTML sent as a JPEG is refused by its first bytes
+          ---
+          duration_ms: 245.915469
+          type: 'test'
+          ...
+        # Subtest: S5 each wrong form gets its field message; then a valid upload is the first number
+        ok 3 - S5 each wrong form gets its field message; then a valid upload is the first number
+          ---
+          duration_ms: 328.13473
+          type: 'test'
+          ...
+        # Subtest: S5 who may upload, checked before the file: 401, 403 role, 404, 403 owner and job type
+        ok 4 - S5 who may upload, checked before the file: 401, 403 role, 404, 403 owner and job type
+          ---
+          duration_ms: 477.773997
+          type: 'test'
+          ...
+        # Subtest: S5 a cancelled or completed booking, or a paid remaining, takes no more previews
+        ok 5 - S5 a cancelled or completed booking, or a paid remaining, takes no more previews
+          ---
+          duration_ms: 461.867009
+          type: 'test'
+          ...
+        1..5
+    ok 2 - refused uploads leave no file and no row
+      ---
+      duration_ms: 1827.685688
+      type: 'suite'
+      ...
+    # Subtest: GET /api/previews/{photoId}: who may read the bytes
+        # Subtest: S5 the owner and the shoot or edit assignee read it; others get 404, Admin 403, no token 401
+        ok 1 - S5 the owner and the shoot or edit assignee read it; others get 404, Admin 403, no token 401
+          ---
+          duration_ms: 395.009852
+          type: 'test'
+          ...
+        # Subtest: S5 a token in the query string is not accepted
+        ok 2 - S5 a token in the query string is not accepted
+          ---
+          duration_ms: 224.910657
+          type: 'test'
+          ...
+        # Subtest: S5 previews stay readable by the same people after the booking is cancelled
+        ok 3 - S5 previews stay readable by the same people after the booking is cancelled
+          ---
+          duration_ms: 208.402462
+          type: 'test'
+          ...
+        1..3
+    ok 3 - GET /api/previews/{photoId}: who may read the bytes
+      ---
+      duration_ms: 828.797046
+      type: 'suite'
+      ...
+    1..3
+ok 3 - S5 preview upload
+  ---
+  duration_ms: 4864.772483
+  type: 'suite'
+  ...
+# Subtest: gallery and staff expiry controls for the shared payment clock
+    # Subtest: 1. a live attempt still holds the shoot job after the PATCH waited for the lock
+    ok 1 - 1. a live attempt still holds the shoot job after the PATCH waited for the lock
+      ---
+      duration_ms: 398.203043
+      type: 'test'
+      ...
+    # Subtest: 2. the selection save answers with an attempt that expired while it waited for the lock
+    ok 2 - 2. the selection save answers with an attempt that expired while it waited for the lock
+      ---
+      duration_ms: 327.994602
+      type: 'test'
+      ...
+    # Subtest: 3. a legacy URL-only VNPay attempt still ahead is live, held to its URL deadline
+    ok 3 - 3. a legacy URL-only VNPay attempt still ahead is live, held to its URL deadline
+      ---
+      duration_ms: 444.221496
+      type: 'test'
+      ...
+    1..3
+ok 4 - gallery and staff expiry controls for the shared payment clock
+  ---
+  duration_ms: 1691.639778
+  type: 'suite'
+  ...
+# Subtest: gallery and staff expiry against the payment clock
+    # Subtest: 1. capture point: a staff PATCH that waited for the booking lock
+        # Subtest: a deadline passed after the PATCH began but before it read is expired (expected red)
+        ok 1 - a deadline passed after the PATCH began but before it read is expired (expected red)
+          ---
+          duration_ms: 633.886479
+          type: 'test'
+          ...
+        # Subtest: control: a deadline before the PATCH began is expired after the same lock wait
+        ok 2 - control: a deadline before the PATCH began is expired after the same lock wait
+          ---
+          duration_ms: 541.992474
+          type: 'test'
+          ...
+        1..2
+    ok 1 - 1. capture point: a staff PATCH that waited for the booking lock
+      ---
+      duration_ms: 1178.403653
+      type: 'suite'
+      ...
+    # Subtest: 2. legacy VNPay attempt with only its checkout URL deadline
+        # Subtest: before migration 010 gallery and staff agree with the payment read (expected red)
+        ok 1 - before migration 010 gallery and staff agree with the payment read (expected red)
+          ---
+          duration_ms: 588.594384
+          type: 'test'
+          ...
+        # Subtest: control: after migration 010 backfills the stored deadline, gallery and staff see it expired
+        ok 2 - control: after migration 010 backfills the stored deadline, gallery and staff see it expired
+          ---
+          duration_ms: 648.831134
+          type: 'test'
+          ...
+        # Subtest: control: a malformed vnp_ExpireDate is not trusted; both sides follow the business clock
+        ok 3 - control: a malformed vnp_ExpireDate is not trusted; both sides follow the business clock
+          ---
+          duration_ms: 338.495443
+          type: 'test'
+          ...
+        # Subtest: control: an untrusted host is not trusted; both sides follow the business clock
+        ok 4 - control: an untrusted host is not trusted; both sides follow the business clock
+          ---
+          duration_ms: 418.530733
+          type: 'test'
+          ...
+        1..4
+    ok 2 - 2. legacy VNPay attempt with only its checkout URL deadline
+      ---
+      duration_ms: 1995.803282
+      type: 'suite'
+      ...
+    1..2
+ok 5 - gallery and staff expiry against the payment clock
+  ---
+  duration_ms: 3743.815988
+  type: 'suite'
+  ...
+# Subtest: gallery remaining payments at the gateway deadline
+    # Subtest: a pending gateway attempt is expired at its deadline exactly, and after it, not before
+    ok 1 - a pending gateway attempt is expired at its deadline exactly, and after it, not before
+      ---
+      duration_ms: 438.192061
+      type: 'test'
+      ...
+    # Subtest: with only an expired gateway attempt nothing is live
+    ok 2 - with only an expired gateway attempt nothing is live
+      ---
+      duration_ms: 251.866163
+      type: 'test'
+      ...
+    # Subtest: a paid gateway attempt stays paid with its own settledAt after the deadline
+    ok 3 - a paid gateway attempt stays paid with its own settledAt after the deadline
+      ---
+      duration_ms: 160.405659
+      type: 'test'
+      ...
+    # Subtest: without a gateway deadline the business deadline decides, at its instant exactly
+    ok 4 - without a gateway deadline the business deadline decides, at its instant exactly
+      ---
+      duration_ms: 232.237569
+      type: 'test'
+      ...
+    1..4
+ok 6 - gallery remaining payments at the gateway deadline
+  ---
+  duration_ms: 1689.991114
+  type: 'suite'
+  ...
+# Subtest: gallery and staff holds with a real gateway deadline
+    # Subtest: gateway deadline past, business clock before it
+        # Subtest: direct gallery read: the attempt is Thất bại, nothing is locked or received
+        ok 1 - direct gallery read: the attempt is Thất bại, nothing is locked or received
+          ---
+          duration_ms: 422.994991
+          type: 'test'
+          ...
+        # Subtest: staff read of the shoot job: no hold
+        ok 2 - staff read of the shoot job: no hold
+          ---
+          duration_ms: 325.966883
+          type: 'test'
+          ...
+        # Subtest: staff PATCH of the shoot job from Hoàn thành to Đang làm is accepted
+        ok 3 - staff PATCH of the shoot job from Hoàn thành to Đang làm is accepted
+          ---
+          duration_ms: 444.68078
+          type: 'test'
+          ...
+        # Subtest: staff read of the makeup job: no hold
+        ok 4 - staff read of the makeup job: no hold
+          ---
+          duration_ms: 450.162682
+          type: 'test'
+          ...
+        # Subtest: staff PATCH of the makeup job from Hoàn thành to Đang làm is accepted
+        ok 5 - staff PATCH of the makeup job from Hoàn thành to Đang làm is accepted
+          ---
+          duration_ms: 373.357322
+          type: 'test'
+          ...
+        1..5
+    ok 1 - gateway deadline past, business clock before it
+      ---
+      duration_ms: 2018.34388
+      type: 'suite'
+      ...
+    # Subtest: controls
+        # Subtest: a real attempt before its gateway deadline is live: pending in the gallery, both jobs held
+        ok 1 - a real attempt before its gateway deadline is live: pending in the gallery, both jobs held
+          ---
+          duration_ms: 414.538007
+          type: 'test'
+          ...
+        # Subtest: paid before its deadline, then the gateway deadline passes: still paid, locked, rule 6
+        ok 2 - paid before its deadline, then the gateway deadline passes: still paid, locked, rule 6
+          ---
+          duration_ms: 391.019367
+          type: 'test'
+          ...
+        # Subtest: a seed attempt with no gateway link follows the business clock, expired at its deadline exactly
+        ok 3 - a seed attempt with no gateway link follows the business clock, expired at its deadline exactly
+          ---
+          duration_ms: 322.165787
+          type: 'test'
+          ...
+        1..3
+    ok 2 - controls
+      ---
+      duration_ms: 1128.281769
+      type: 'suite'
+      ...
+    # Subtest: several remaining payments
+        # Subtest: an expired gateway attempt neither holds nor sets the deadline; the latest truly live one does
+        ok 1 - an expired gateway attempt neither holds nor sets the deadline; the latest truly live one does
+          ---
+          duration_ms: 340.352435
+          type: 'test'
+          ...
+        1..1
+    ok 3 - several remaining payments
+      ---
+      duration_ms: 340.883369
+      type: 'suite'
+      ...
+    1..3
+ok 7 - gallery and staff holds with a real gateway deadline
+  ---
+  duration_ms: 3934.850947
+  type: 'suite'
+  ...
+# Subtest: PO36 integration: customer and Admin production endpoints
+    # Subtest: race between the request and the booking (order proven by locks)
+        # Subtest: the request commits first: POST /api/admin/bookings is refused with the PO36 reason, no booking
+        ok 1 - the request commits first: POST /api/admin/bookings is refused with the PO36 reason, no booking
+          ---
+          duration_ms: 639.455907
+          type: 'test'
+          ...
+        # Subtest: the booking commits first: the request goes to a new thread, the booking and its snapshot stay
+        ok 2 - the booking commits first: the request goes to a new thread, the booking and its snapshot stay
+          ---
+          duration_ms: 538.227642
+          type: 'test'
+          ...
+        1..2
+    ok 1 - race between the request and the booking (order proven by locks)
+      ---
+      duration_ms: 1178.922486
+      type: 'suite'
+      ...
+    # Subtest: costume-only changes keep the agreement; Trang điểm does not
+        # Subtest: Thuê áo cử nhân added: the proposal stays accepted and the booking keeps time, price, photos and make-up
+        ok 1 - Thuê áo cử nhân added: the proposal stays accepted and the booking keeps time, price, photos and make-up
+          ---
+          duration_ms: 377.375008
+          type: 'test'
+          ...
+        # Subtest: Thuê áo dài added: the proposal stays accepted and the booking keeps time, price, photos and make-up
+        ok 2 - Thuê áo dài added: the proposal stays accepted and the booking keeps time, price, photos and make-up
+          ---
+          duration_ms: 290.622122
+          type: 'test'
+          ...
+        # Subtest: Thuê áo cử nhân removed: the proposal stays accepted and the booking keeps time, price, photos and make-up
+        ok 3 - Thuê áo cử nhân removed: the proposal stays accepted and the booking keeps time, price, photos and make-up
+          ---
+          duration_ms: 330.91721
+          type: 'test'
+          ...
+        # Subtest: Thuê áo dài removed: the proposal stays accepted and the booking keeps time, price, photos and make-up
+        ok 4 - Thuê áo dài removed: the proposal stays accepted and the booking keeps time, price, photos and make-up
+          ---
+          duration_ms: 425.882166
+          type: 'test'
+          ...
+        # Subtest: Trang điểm removed: the proposal is invalidated and POST /api/admin/bookings is refused
+        ok 5 - Trang điểm removed: the proposal is invalidated and POST /api/admin/bookings is refused
+          ---
+          duration_ms: 287.362722
+          type: 'test'
+          ...
+        # Subtest: Trang điểm removed while a costume is added: the proposal is invalidated and POST /api/admin/bookings is refused
+        ok 6 - Trang điểm removed while a costume is added: the proposal is invalidated and POST /api/admin/bookings is refused
+          ---
+          duration_ms: 356.43162
+          type: 'test'
+          ...
+        # Subtest: after an invalidation a new Admin proposal, accepted again, can be booked
+        ok 7 - after an invalidation a new Admin proposal, accepted again, can be booked
+          ---
+          duration_ms: 310.948056
+          type: 'test'
+          ...
+        1..7
+    ok 2 - costume-only changes keep the agreement; Trang điểm does not
+      ---
+      duration_ms: 2380.98339
+      type: 'suite'
+      ...
+    1..2
+ok 8 - PO36 integration: customer and Admin production endpoints
+  ---
+  duration_ms: 4278.497927
+  type: 'suite'
+  ...
+1..8
+# tests 46
+# suites 16
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24587.042272

@@ -30,7 +30,15 @@ export function createErrorHandler(logger) {
   return (err, _req, res, next) => {
     if (res.headersSent) return next(err);
 
-    const known = err instanceof AppError ? err : fromBodyParser(err);
+    // Express tags an undecodable route parameter with 400 before the route can validate it.
+    // An application URIError without that status is still an unexpected server failure.
+    const invalidPath = err instanceof URIError && err.status === 400;
+    const known =
+      err instanceof AppError
+        ? err
+        : invalidPath
+          ? validationFailed({}, 'Đường dẫn không hợp lệ.')
+          : fromBodyParser(err);
     if (known) {
       const error = { code: known.code, message: known.message };
       if (known.details !== undefined) error.details = known.details;

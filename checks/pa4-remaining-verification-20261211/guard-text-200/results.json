@@ -1,0 +1,343 @@
+{
+  "environment": {
+    "run": "text-200",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/062839650137/scratchpad/build-01944cf",
+    "buildIndexSha256": "27c038bf26a6b872c3ee0d68f5134f29d536ef5d9d3ca8fdac4d8bb4b8002d71",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 49,
+  "total": 49,
+  "results": [
+    {
+      "name": "setup: conv-offer-accepted is accepted with no booking (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "text size: root font size is 32 px from the Chrome profile",
+      "ok": true,
+      "detail": "32px"
+    },
+    {
+      "name": "setup: Hoa moves her request (customer API) and the accepted proposal is invalidated",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "text-200-send-360: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "text-200-send-360: the new proposal is in the chat",
+      "ok": true,
+      "detail": "ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Ba, 27/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B"
+    },
+    {
+      "name": "text-200-send-360: after a successful send the focus is on the chat log (role log, AX name \"Nội dung hội thoại\")",
+      "ok": true,
+      "detail": "{\"tag\":\"div\",\"role\":\"log\",\"ax\":{\"role\":\"log\",\"name\":\"Nội dung hội thoại\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "text-200-send-360: the focused log is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":17,\"y\":90,\"w\":311,\"h\":720},\"viewport\":{\"w\":345,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "text-200-send-360: the new pending proposal card is visible inside the focused log",
+      "ok": true,
+      "detail": "{\"text\":\"ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Ba, 27/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B\",\"shownPx\":609,\"heightPx\":759}"
+    },
+    {
+      "name": "text-200-send-360: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "text-200-send-768: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "text-200-send-768: the new proposal is in the chat",
+      "ok": true,
+      "detail": "ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Ba, 27/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B"
+    },
+    {
+      "name": "text-200-send-768: after a successful send the focus is on the chat log (role log, AX name \"Nội dung hội thoại\")",
+      "ok": true,
+      "detail": "{\"tag\":\"div\",\"role\":\"log\",\"ax\":{\"role\":\"log\",\"name\":\"Nội dung hội thoại\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "text-200-send-768: the focused log is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":33,\"y\":90,\"w\":687,\"h\":720},\"viewport\":{\"w\":753,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "text-200-send-768: the new pending proposal card is visible inside the focused log",
+      "ok": true,
+      "detail": "{\"text\":\"ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Ba, 27/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B\",\"shownPx\":592,\"heightPx\":592}"
+    },
+    {
+      "name": "text-200-send-768: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "text-200-send-1280: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "text-200-send-1280: the new proposal is in the chat",
+      "ok": true,
+      "detail": "ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Ba, 27/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B"
+    },
+    {
+      "name": "text-200-send-1280: after a successful send the focus is on the chat log (role log, AX name \"Nội dung hội thoại\")",
+      "ok": true,
+      "detail": "{\"tag\":\"div\",\"role\":\"log\",\"ax\":{\"role\":\"log\",\"name\":\"Nội dung hội thoại\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "text-200-send-1280: the focused log is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":33,\"y\":90,\"w\":1199,\"h\":720},\"viewport\":{\"w\":1265,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "text-200-send-1280: the new pending proposal card is visible inside the focused log",
+      "ok": true,
+      "detail": "{\"text\":\"ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Ba, 27/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B\",\"shownPx\":543,\"heightPx\":543}"
+    },
+    {
+      "name": "text-200-send-1280: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "setup: hoa accepts conv-offer-accepted through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: linh accepts conv-linh-pending through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: Thảo proposes on conv-first-reply (API)",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "setup: bao accepts conv-first-reply through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "text-200-create-360: staff chosen with keys and Tạo booking reached, enabled",
+      "ok": true,
+      "detail": "{\"picks\":{\"a1-makeup\":true,\"a1-shoot\":true,\"a1-edit\":true},\"reached\":true}"
+    },
+    {
+      "name": "text-200-create-360: the booking code is shown",
+      "ok": true,
+      "detail": "Mã booking GS-1025"
+    },
+    {
+      "name": "text-200-create-360: after a successful create the focus is on the Xem booking link of that booking",
+      "ok": true,
+      "detail": "{\"tag\":\"a\",\"href\":\"/admin/booking/GS-1025\",\"ax\":{\"role\":\"link\",\"name\":\"Xem booking\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "text-200-create-360: the focused link is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":33,\"y\":335,\"w\":242,\"h\":88},\"viewport\":{\"w\":345,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "text-200-create-360: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "text-200-create-360: the API links conv-offer-accepted to the code shown",
+      "ok": true,
+      "detail": "{\"code\":\"GS-1025\",\"api\":\"GS-1025\"}"
+    },
+    {
+      "name": "text-200-create-360: after a reload Tab reaches Xem booking (1 stops), on screen and not covered",
+      "ok": true,
+      "detail": "{\"reached\":true,\"covered\":[],\"inView\":true}"
+    },
+    {
+      "name": "text-200-create-768: staff chosen with keys and Tạo booking reached, enabled",
+      "ok": true,
+      "detail": "{\"picks\":{\"a1-makeup\":true,\"a1-shoot\":true,\"a1-edit\":true},\"reached\":true}"
+    },
+    {
+      "name": "text-200-create-768: the booking code is shown",
+      "ok": true,
+      "detail": "Mã booking GS-1026"
+    },
+    {
+      "name": "text-200-create-768: after a successful create the focus is on the Xem booking link of that booking",
+      "ok": true,
+      "detail": "{\"tag\":\"a\",\"href\":\"/admin/booking/GS-1026\",\"ax\":{\"role\":\"link\",\"name\":\"Xem booking\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "text-200-create-768: the focused link is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":65,\"y\":361,\"w\":306,\"h\":88},\"viewport\":{\"w\":753,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "text-200-create-768: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "text-200-create-768: the API links conv-linh-pending to the code shown",
+      "ok": true,
+      "detail": "{\"code\":\"GS-1026\",\"api\":\"GS-1026\"}"
+    },
+    {
+      "name": "text-200-create-768: after a reload Tab reaches Xem booking (1 stops), on screen and not covered",
+      "ok": true,
+      "detail": "{\"reached\":true,\"covered\":[],\"inView\":true}"
+    },
+    {
+      "name": "text-200-create-1280: staff chosen with keys and Tạo booking reached, enabled",
+      "ok": true,
+      "detail": "{\"picks\":{\"a1-shoot\":true,\"a1-edit\":true},\"reached\":true}"
+    },
+    {
+      "name": "text-200-create-1280: the booking code is shown",
+      "ok": true,
+      "detail": "Mã booking GS-1027"
+    },
+    {
+      "name": "text-200-create-1280: after a successful create the focus is on the Xem booking link of that booking",
+      "ok": true,
+      "detail": "{\"tag\":\"a\",\"href\":\"/admin/booking/GS-1027\",\"ax\":{\"role\":\"link\",\"name\":\"Xem booking\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "text-200-create-1280: the focused link is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":65,\"y\":361,\"w\":306,\"h\":88},\"viewport\":{\"w\":1265,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "text-200-create-1280: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "text-200-create-1280: the API links conv-first-reply to the code shown",
+      "ok": true,
+      "detail": "{\"code\":\"GS-1027\",\"api\":\"GS-1027\"}"
+    },
+    {
+      "name": "text-200-create-1280: after a reload Tab reaches Xem booking (1 stops), on screen and not covered",
+      "ok": true,
+      "detail": "{\"reached\":true,\"covered\":[],\"inView\":true}"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Nu: 6 rendered documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "text-200-send-360: result after send",
+      "value": {
+        "focusedName": "Nội dung hội thoại",
+        "narrow": true,
+        "tab": "Chat",
+        "notice": "Đã gửi đề xuất vào chat.",
+        "shownFraction": 1
+      }
+    },
+    {
+      "name": "text-200-send-768: result after send",
+      "value": {
+        "focusedName": "Nội dung hội thoại",
+        "narrow": true,
+        "tab": "Chat",
+        "notice": "Đã gửi đề xuất vào chat.",
+        "shownFraction": 1
+      }
+    },
+    {
+      "name": "text-200-send-1280: result after send",
+      "value": {
+        "focusedName": "Nội dung hội thoại",
+        "narrow": true,
+        "tab": "Chat",
+        "notice": "Đã gửi đề xuất vào chat.",
+        "shownFraction": 1
+      }
+    },
+    {
+      "name": "text-200-create-360: result after create",
+      "value": {
+        "code": "GS-1025",
+        "narrow": true,
+        "tab": "Booking",
+        "success": "Mã booking GS-1025"
+      }
+    },
+    {
+      "name": "text-200-create-768: result after create",
+      "value": {
+        "code": "GS-1026",
+        "narrow": true,
+        "tab": "Booking",
+        "success": "Mã booking GS-1026"
+      }
+    },
+    {
+      "name": "text-200-create-1280: result after create",
+      "value": {
+        "code": "GS-1027",
+        "narrow": true,
+        "tab": "Booking",
+        "success": "Mã booking GS-1027"
+      }
+    }
+  ],
+  "rendered": [
+    {
+      "name": "text-200-send-360-after-send",
+      "sha256": "adfcfe1558b52bbb5f3a7ff3caa7ef02c3362b9875ba54c47364994e0e6f6fe5"
+    },
+    {
+      "name": "text-200-send-768-after-send",
+      "sha256": "e5157795d04659eb380e97d0f799c73ee8e445c8a2ce8dadfd69155ead24c952"
+    },
+    {
+      "name": "text-200-send-1280-after-send",
+      "sha256": "bf19abe2b29147ea353d1ffd5836f27f3a621f033374057fc25b8743d8cf485e"
+    },
+    {
+      "name": "text-200-create-360-after-create",
+      "sha256": "de83af3a87638ba9e055f87205492802173ede54d37b8b13c9fbd82a20c45f78"
+    },
+    {
+      "name": "text-200-create-768-after-create",
+      "sha256": "c50bf5180bc0ca5bc36fa62cbb442284846f23f15e7e58859ba0afb8ff887062"
+    },
+    {
+      "name": "text-200-create-1280-after-create",
+      "sha256": "8b142370abe5e5568d66f5a991d65ba0384eba1a2102cc96cd4b19d98ef17c14"
+    }
+  ]
+}

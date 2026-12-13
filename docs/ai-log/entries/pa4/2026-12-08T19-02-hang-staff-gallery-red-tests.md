@@ -1,0 +1,113 @@
+### 2026-12-08 19:02 — Hằng — Write failing staff and gallery HTTP tests
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-08T18-48-hang-staff-gallery-red-tests.md` (brief commit `bd83b6b`), on `hang/pa4-staff-gallery-api`.
+- **Committed before the tests (checked with `git log`):** contract PO 34/35 in `bbf4e29` (`docs/api/staff-jobs.md`, `docs/api/gallery.md`), Multer in `04fe39b`, the preparation record and this brief in `bd83b6b`.
+- **Read first:** the whole of `docs/api/staff-jobs.md` (including `PATCH …/editing` and `POST …/editing/report`), `docs/api/gallery.md`, the `POST /api/payments` part of `docs/api/payments.md`, PO 34 and 35, KE-HOACH §10.2, migrations `000`–`007`, the seed files, `server/test/helpers/*`, `server/src/services/transitions.js`, `jobs-core.js`, `app.js`, `config.js`, `clock.js` and the error handler.
+- **Changed, group 1: fixtures.** `server/test/fixtures/staff-gallery.js` (new). Commit pending.
+  - Hằng's own fixture file. Every write is parameterised SQL. Vy's helpers in `server/test/helpers/` and the seed are unchanged and only called.
+  - `addRemainingPayment(db, code, { status, createdAt, expiresAt, settledAt })` adds a remaining payment for the booking's `remaining` without `POST /api/payments`. It covers live, paid, failed and still-pending-after-the-deadline payments.
+  - A late success (PO 35) is stored `Thất bại` with `settled_at` at its `expiresAt`, as `payments.md` says for a payment that ran out of time. `settled_at` is never set to the moment a verified result is received, because that meaning is not agreed with Vy. The reconciliation data (amount received, `nhận sau hạn`) has no column and is not invented.
+  - Other fixtures:
+    - `setJobStatus`, `saveSelectionRows` (a saved choice with notes and edit statuses) and `addPreviewRows` (preview rows without files, for the limits).
+    - `addClassBooking`: GS-1090, a `pkg-ky-yeu` booking of Linh with its own conversation and accepted proposal. Its `edited_photos` 60 is copied from the catalogue as Admin does, and it is booked with `setBookingState`.
+    - `makePng` (a real 1×1 PNG built with `node:zlib`, no binary file added) and `pngStandIn(size)`.
+    - `multipart` (a hand-written body, so a part without `filename`, two files or a path as a name can be sent), `upload` and `readPreview` (bytes through `fetch`).
+- **Changed, group 2: tests.** Commit pending. Each file opens the app once (`startTestServer`) on `seededTestDb()` and reseeds before each test. The clock is the app's (`now`), a mutable value that a test moves to reach a deadline, never the machine clock.
+  - **`server/test/staff-jobs.test.js` (new, 34 tests), the staff resource of F8.**
+    - List (4): Tuấn's order (dated jobs earliest first, then edit jobs by booking code) and the contract example rows. Mai sees only her jobs, and `staff3` gets `[]`. A cancelled booking's job is still listed, locked by rule 5. 401, 403 for `linh`, `thao` and `superadmin`, and 400 for a query parameter, with a success control.
+    - Detail (5):
+      - The GS-1024 shoot example exactly, `editing: null` included.
+      - The make-up job with `null` detail parts.
+      - The edit job with no choice.
+      - The editor's view of a saved choice with a note, before and after the lock (`locked`, `notice`, `allowedStatuses`).
+      - 403 for another person's job, and 404 for unknown and malformed IDs.
+    - `PATCH` (16):
+      - PO 26 any order and the same-status 200, with the booking status unchanged.
+      - Every 400 of the body, broken JSON included.
+      - The order 401/403 → 400 → 404 → 403.
+      - Rules 5, 6 (shoot and make-up, same status included) and 8.
+      - Rule 9 (2): refused with no choice, with a choice but nothing paid, with a live payment and with a `Thất bại` one. Allowed after paid, and moving back to `Chưa bắt đầu` is never held. The edit job done moves neither the booking nor `conv-linh-1020`.
+      - Rule 7, PO 34 (8):
+        - Shoot and make-up each get their own sentence and `details.expiresAt`.
+        - The same-status request answers 200, and the detail shows `readOnly: false`, `allowedStatuses: []`.
+        - With several payments the latest live deadline counts, also after the first one runs out (clock 14:06 and 14:11).
+        - The hold ends at `expiresAt` 14:12 by the clock alone, and the payment row is checked unchanged.
+        - Failed payments, or a late success stored `Thất bại`, hold nothing.
+        - A job that is not `Hoàn thành` is not held.
+        - Paid hands over to rule 6.
+        - A cancelled booking stays rule 5.
+    - Editing (9):
+      - The `editing` object, with `version` 1, photos with notes, `counts`, `canUpdate`, `photoLimit` 10 and `shootStart`.
+      - Before paid it can be read but not changed (409 with the rule 9 sentence).
+      - The contract batch example: `Đang làm`, version 2, DB rows. A no-op keeps the version.
+      - Twelve body errors leave nothing written, and a past due date is accepted.
+      - A stale version is 409.
+      - 401/403/404, and 409 for a non-edit job (including the report).
+      - The final link and cancellation locks.
+      - The report: unfinished 409; four bad `handoffUrl` values and an unknown field 400; success with `reportedBy`; the same retry with the same time and version; a stale retry with another link 409; `final_link` stays `null`.
+      - PO 26 compatibility (`Hoàn thành` marks every photo done, `Chưa bắt đầu` resets).
+  - **`server/test/R5-photo-choice.test.js` (new, 16 tests).**
+    - GET (3): the GS-1020 gallery field by field. Only the owner: 401, 403 for `tuan`, `mai`, `thao`, `superadmin` and `customer2`, 403 for GS-1022, 404, 400 for the code and for a query parameter. GS-1024 waiting with `null` job statuses.
+    - PUT (13):
+      - 10 saved in order and replaced by 3. 11 → 422 with `details`, and the previous choice kept.
+      - The contract's repeat/unknown/foreign example, a non-string ID, and a body error answered before the limit.
+      - Missing, non-list, empty and unknown field.
+      - The owner and the check order.
+      - Only `Đã đặt lịch`: waiting, cancelled and completed bookings are 409.
+      - **30/31** on GS-1024 with 31 fixture previews after the catalogue Premium count is changed to 5, and **60/61** on GS-1090 after the catalogue class count is changed to 100. `photoLimit` follows the snapshot.
+      - Notes: trimmed, blank dropped, kept for retained IDs, dropped for removed ones, cleared by `{}`. A wrong note type, a note for a photo not chosen and 501 characters each fail the whole save; 500 is accepted.
+      - The lock: paid → 409 for the choice and for notes. Not locked by a live payment, a payment past its deadline, a failed one or a late success stored `Thất bại`.
+  - **`server/test/R6-steps.test.js` (new, 13 tests), in two groups.**
+    - **R6 gallery (10), for Hằng to make green.**
+      - `canPayRemaining` and each notice in order: not confirmed, shoot not done, no choice, ready, paid, cancelled. A live or failed payment changes nothing.
+      - `Nhận ảnh`: paid and linked → 200, with the booking `Hoàn thành` (with `completed_at`) and `conv-linh-1020` `Hoàn thành`. Payments, jobs, the choice and other conversations are unchanged. A second press is 409, and nothing changes.
+      - Refused before paid, with the link, a live payment and a late success stored `Thất bại`; the paid control is 200.
+      - Refused with no link, for a waiting booking and for a cancelled one.
+      - 401, 403 (`tuan`, `thao`, `customer2`), 404, 400 for the code and for a body field. `{}` is accepted.
+      - Atomicity: a trigger made by the test refuses `conversations.status = 'Hoàn thành'`, the request must be 500 with nothing changed, the trigger is dropped in `finally`, and the request then answers 200.
+      - The edit job starts only after paid, through `PATCH`.
+    - **R6 with `POST /api/payments` (3), waiting for Vy's endpoint.** The remaining is refused before the choice and while the shoot job is `Đang làm` (409 `Chưa thể thanh toán phần còn lại ở bước này.`, no payment row). The control is shoot done plus a choice: `canPayRemaining` is `true` and the endpoint answers 201 for 483 000đ. This group is not skipped and will stay red until `payments.md` is implemented.
+  - **`server/test/S5-upload.test.js` (new, 13 tests).** `UPLOAD_DIR` is a folder from `mkdtemp` in the system temp folder. It is emptied and reseeded (the seed copies the 15 previews) before each test and removed in `after`; nothing is written in the repository.
+    - Accepted (5):
+      - A real JPEG (`mock/data/previews/ph-GS-1020-001.jpg`): 201 with the exact object, a server-made `file_name` holding the same bytes, read back by Tuấn and Linh with `image/jpeg`, `Content-Length`, `private, no-store` and `nosniff`.
+      - A real PNG as `image/png`, both listed in the shoot job and the gallery.
+      - `../../index.js` with `text/html`: one new file in `UPLOAD_DIR`, its name the row's `file_name` with no `..`, slash or `index.js`; nothing appears at `../../index.js`; served as `image/jpeg`.
+      - Exactly 2 097 152 bytes.
+      - Uploads with a failed and then a live remaining payment, with `canUpload` `true`.
+    - Refused (5), each comparing the files and rows before and after:
+      - 2 097 153 bytes → 413 with `details`.
+      - HTML as a JPEG.
+      - Seven form errors with their field messages: empty, two files, another field, a text field beside the photo, no `filename`, JSON, no body. Then the control upload gets `ph-GS-1024-001`.
+      - 401, 403 by role, 404, 403 owner (also with an oversize file), 403 for the edit and make-up jobs, then the control.
+      - Paid GS-1022 (also oversize), cancelled and completed.
+    - Previews (3): Linh and Tuấn 200 with the bytes; `mai`, `staff3` and `customer2` 404; `thao` and `superadmin` 403; no token 401; an unknown ID 404. A token in the query string is not 200 and not an image (400 or 401, as the contract sets no status). Still readable after cancellation.
+  - No endpoint, stub, source, contract, seed, shared helper, mock or earlier test was changed. No dependency added and nothing skipped.
+- **Changed, group 3: record.** This file, and an `Update` line at the end of `2026-12-08T18-46-hang-staff-gallery-prep.md` correcting its blocking statements, as the brief asked.
+- **Rejected / not written:**
+  - *A booking without a snapshot* (gallery test plan 7): the schema makes `bookings.edited_photos` `NOT NULL CHECK (> 0)`, so the state cannot exist on the server.
+  - Mock modes (`empty`, `error`): mock-only.
+  - *Save and pay close together* (gallery test plan 2) and the success of a remaining payment locking the last choice saved: these need Vy's payment result endpoint, and no fixture can stand in for the ordering.
+  - The editing reconciliation after a changed choice, and the `progress.editing` counts seen by Admin. On the server a choice can no longer change once editing is allowed, and there is no server Admin booking endpoint in this branch.
+  - The PO 35 reconciliation data: no column. Tested only as "stored `Thất bại`, unlocks nothing".
+- **Went wrong → caught by → follow-up:** in this turn only Prettier, run by `npm run check`, which reformatted the five new files (`prettier --write`) before the final run. No test was changed after its red run except by that formatting.
+- **For the endpoint turn (not changed here):**
+  - `staff-jobs.md` row 2 gives `Dữ liệu chưa hợp lệ.` for broken JSON, but the shared JSON parser answers `Nội dung gửi lên không phải JSON hợp lệ.` before any route. The test asserts the contract. Either the endpoint answers it, or the contract changes in its own commit first.
+- **Checks (run by the assistant):**
+  - Database `gradstudio_test` from `server/.env` (container `gradstudio-hang-pg17-test`).
+  - `node --env-file-if-exists=.env --test --test-concurrency=1 test/<file>` in `server/`, file by file, with the TAP output searched for the actual values:
+
+    | File | Tests | Pass | Fail | Why |
+    | --- | --- | --- | --- | --- |
+    | `staff-jobs.test.js` | 34 | 0 | 34 | Every failure is the catch-all `404 NOT_FOUND` `Không tìm thấy nội dung này.` |
+    | `R5-photo-choice.test.js` | 16 | 0 | 16 | The same |
+    | `R6-steps.test.js` | 13 | 0 | 13 | The same: 10 for the gallery routes, 3 for `POST /api/payments` (Vy) |
+    | `S5-upload.test.js` | 13 | 0 | 13 | The same. In one test the assertion reads `false` (`[400, 401].includes(404)`) |
+
+  - No setup, import, connection or fixture error: the fixtures that run before the first request (payments, choices, job statuses, 31 and 61 preview rows, GS-1090, the trigger, `makePng`, the seed into `UPLOAD_DIR`) all completed. The temp `UPLOAD_DIR` was gone after the run.
+  - `multipart` was checked with `busboy` (from Multer) in a throw-away script, deleted afterwards: a path name arrives as a file, a part without `filename` as a field, and a 2 097 153-byte file is counted. `makePng`'s IHDR CRC is `907753de`.
+  - `npm run check` (Prettier, ESLint `--max-warnings 0`): passed. `git diff --check`: clean. The full suite was not run, as the brief says.
+- **Remaining:**
+  - Hằng reviews and commits the fixtures and tests (one commit per rule or resource), then this record.
+  - Next: the endpoints in a separate request, without changing these tests. Afterwards the integration group of R6 stays red until Vy's `POST /api/payments`.
+  - The `http` examples of PO 34 and the mock still need their own turn before acceptance, as the brief says.

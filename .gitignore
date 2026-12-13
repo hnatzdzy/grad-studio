@@ -13,6 +13,7 @@ coverage/
 .DS_Store
 Thumbs.db
 *.log
+/checks/server-contract-results.json
 # client/dist/ is NOT ignored: PA#3 hands it in
 
 # Local tooling left from PA#2

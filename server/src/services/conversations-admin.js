@@ -1,6 +1,6 @@
 import { inTransaction } from '../db.js';
 import { AppError, notFound, validationFailed } from '../errors.js';
-import { proposeTime, setConversationStatus } from './conversation-core.js';
+import { proposeTime, setConversationStatus, withConversationLock } from './conversation-core.js';
 import { checkClash } from './availability.js';
 import * as repo from '../repositories/conversations-admin.js';
 
@@ -29,6 +29,7 @@ export async function read(db, id, withMessages = true) {
 }
 export async function list(db) {
   return inTransaction(db, async (q) => {
+    await q.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
     const rows = await repo.summaries(q);
     const result = [];
     for (const row of rows) result.push(await read(q, row.id, false));
@@ -43,19 +44,18 @@ export async function detail(db, id) {
   });
 }
 export async function reply(ctx, id, text) {
-  return inTransaction(ctx.db, async (db) => {
-    await repo.lock(db, id);
+  return withConversationLock(ctx, id, async (locked) => {
+    const db = locked.db;
     const previous = await read(db, id);
     if (previous.status === 'Hoàn thành') throw invalid('Hội thoại đã hoàn thành.');
-    await repo.appendReply(db, id, ctx.user.id, ctx.now(), text.trim());
-    if (previous.status === 'Chưa trả lời')
-      await setConversationStatus({ ...ctx, db }, id, 'Đang tư vấn');
+    await repo.appendReply(db, id, locked.user.id, locked.now(), text.trim());
+    if (previous.status === 'Chưa trả lời') await setConversationStatus(locked, id, 'Đang tư vấn');
     return read(db, id);
   });
 }
 export async function propose(ctx, id, body) {
-  return inTransaction(ctx.db, async (db) => {
-    await repo.lock(db, id);
+  return withConversationLock(ctx, id, async (locked) => {
+    const db = locked.db;
     const previous = await read(db, id);
     const pkg = await repo.packageRow(db, body.packageId);
     if (!pkg) throw notFound('Không tìm thấy gói chụp này.');
@@ -90,7 +90,7 @@ export async function propose(ctx, id, body) {
       const { resource, busyFrom, busyTo, message } = check.clashes[0];
       throw new AppError(409, 'SLOT_CLASH', message, { resource, busyFrom, busyTo });
     }
-    await proposeTime({ ...ctx, db }, id, {
+    await proposeTime(locked, id, {
       ...body,
       items: body.items.map((i) => ({ ...i, label: i.label.trim() })),
     });

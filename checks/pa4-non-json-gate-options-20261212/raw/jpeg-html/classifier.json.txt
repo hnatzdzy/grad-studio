@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "errors": [
+    "probe.md:33 GET /api/previews/ph-GS-1020-001: first bytes do not look like jpeg [notes: 92 chars, sha256 736a379cbcae]"
+  ],
+  "allowed": [
+    "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+  ]
+}

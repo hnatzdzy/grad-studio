@@ -1,0 +1,560 @@
+{
+  "mode": "acceptance",
+  "phase": "unpaid",
+  "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/224816407564/scratchpad/r7/build-review-after",
+  "passed": 80,
+  "total": 80,
+  "results": [
+    {
+      "name": "K12 direct: the card renders from the gallery",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 direct: one gallery GET, answered by Express",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 unpaid: Chưa tới bước nhận ảnh, the server notice, no final link, no Nhận ảnh",
+      "ok": true,
+      "extra": "{\"card\":\"Chưa tới bước nhận ảnh\\n\\nSau buổi chụp, bạn chọn tối đa 10 ảnh cần chỉnh và thanh toán phần còn lại. Studio chỉnh xong sẽ gắn link file cuối ở đây.\\n\\nBạn cần thanh toán 70% trước khi nhận ảnh.\\n\\nChọn ảnh cần chỉnh\",\"status\":\"Đã đặt lịch\",\"receive\":false,\"link\":false,\"notice\":\"Bạn cần thanh toán 70% trước khi nhận ảnh.\",\"choose\":true}"
+    },
+    {
+      "name": "K12 reload: the same card, one gallery GET",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "AX k12-unpaid-1280: one main, banner, navigation (or its menu button) and contentinfo",
+      "ok": true,
+      "extra": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"menuButtons\":[]}"
+    },
+    {
+      "name": "AX k12-unpaid-1280: exactly one h1, no skipped heading level",
+      "ok": true,
+      "extra": "[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Nhận ảnh\"},{\"level\":2,\"name\":\"Chưa tới bước nhận ảnh\"}]"
+    },
+    {
+      "name": "AX k12-unpaid-1280: every button, link, checkbox, field and dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "rendered k12-unpaid-1280: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard k12-unpaid-1280: 15 Tab stops, each visible with a focus indicator",
+      "ok": true,
+      "extra": "[]"
+    },
+    {
+      "name": "keyboard K12: the booking backlink and Chọn ảnh cần chỉnh are Tab stops",
+      "ok": true,
+      "extra": "[\"Grad\\nStudio\",\"Trang chủ\",\"Gói chụp\",\"Tin nhắn\",\"Lịch chụp của tôi\",\"Thông báo\",\"L\\nLịch chụp của tôi,\\nLinh\",\"Đăng xuất\",\"← Xem chi tiết booking\",\"Chọn ảnh cần chỉnh\",\"Grad\\nStudio\",\"Tin nhắn\",\"Thông báo nhắc lịch\",\"Lịch chụp của tôi\",\"Đăng xuất\"]"
+    },
+    {
+      "name": "keyboard K12: Enter on Chọn ảnh cần chỉnh opens K11",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 loading (request held by the harness): Đang tải… is a status",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 loading: the card follows the held answer",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 error (500 injected by the harness): alert with Thử lại",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "AX k12-error-360: one main, banner, navigation (or its menu button) and contentinfo",
+      "ok": true,
+      "extra": "{\"banner\":[\"\"],\"navigation\":[],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"menuButtons\":[\"Mở menu (expanded: false)\"]}"
+    },
+    {
+      "name": "AX k12-error-360: exactly one h1, no skipped heading level",
+      "ok": true,
+      "extra": "[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Nhận ảnh\"}]"
+    },
+    {
+      "name": "AX k12-error-360: every button, link, checkbox, field and dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "rendered k12-error-360: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 Thử lại (keyboard Enter): Express answers, the card shows, no page reload",
+      "ok": true,
+      "extra": "GET /api/catalogue, GET /api/auth/me, GET /api/bookings/GS-1020/gallery, INJECTED 500 GET /api/bookings/GS-1020/gallery, GET /api/bookings/GS-1020/gallery"
+    },
+    {
+      "name": "K12 GS-1022 (An, seed): paid and edited, waiting for the final link, no Nhận ảnh",
+      "ok": true,
+      "extra": "{\"card\":\"Studio đã chỉnh xong ảnh\\n\\nTrạng thái chỉnh ảnh: Hoàn thành\\n\\nBạn đã chọn 2 ảnh để studio chỉnh.\\n\\nĐang chờ studio gắn link file cuối. Khi có link, bạn tải ảnh và bấm Nhận ảnh tại đây.\\n\\nStudio chưa gửi link ảnh cuối.\",\"receive\":false,\"link\":false}"
+    },
+    {
+      "name": "AX k12-paid-no-link-1280: one main, banner, navigation (or its menu button) and contentinfo",
+      "ok": true,
+      "extra": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[],\"region\":[],\"menuButtons\":[]}"
+    },
+    {
+      "name": "AX k12-paid-no-link-1280: exactly one h1, no skipped heading level",
+      "ok": true,
+      "extra": "[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Nhận ảnh\"},{\"level\":2,\"name\":\"Studio đã chỉnh xong ảnh\"}]"
+    },
+    {
+      "name": "AX k12-paid-no-link-1280: every button, link, checkbox, field and dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "rendered k12-paid-no-link-1280: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K12 unpaid 360px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 unpaid 360px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "K12 unpaid 768px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":753,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 unpaid 768px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "K12 unpaid 1280px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 unpaid 1280px: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[44,44]"
+    },
+    {
+      "name": "K12 unpaid 360px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 unpaid 360px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[96,178]"
+    },
+    {
+      "name": "K12 unpaid 768px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":753,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 unpaid 768px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88]"
+    },
+    {
+      "name": "K12 unpaid 1280px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":1265,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K12 unpaid 1280px text 200%: visible actions ≥ 44 px",
+      "ok": true,
+      "extra": "[88,88]"
+    },
+    {
+      "name": "rendered k12-unpaid-360: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K11 grid 360px: all 12 previews loaded and decoded after scrolling (object URLs, alt text)",
+      "ok": true,
+      "extra": "{\"frames\":12,\"states\":{\"ready\":12},\"imgs\":12,\"loaded\":12,\"decoded\":12,\"blob\":true,\"alt\":true,\"errors\":0,\"sizes\":[\"800x800\"]}"
+    },
+    {
+      "name": "K11 grid 360px: photo numbers inside their tiles, clear of Xem lớn and the tick",
+      "ok": true,
+      "extra": "{\"tiles\":12,\"columns\":3,\"tile\":99,\"bad\":[]}"
+    },
+    {
+      "name": "K11 grid 360px: previews on screen are decoded images",
+      "ok": true,
+      "extra": "{\"n\":12,\"ok\":12}"
+    },
+    {
+      "name": "rendered k11-grid-360: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K11 grid 768px: all 12 previews loaded and decoded after scrolling (object URLs, alt text)",
+      "ok": true,
+      "extra": "{\"frames\":12,\"states\":{\"ready\":12},\"imgs\":12,\"loaded\":12,\"decoded\":12,\"blob\":true,\"alt\":true,\"errors\":0,\"sizes\":[\"800x800\"]}"
+    },
+    {
+      "name": "K11 grid 768px: photo numbers inside their tiles, clear of Xem lớn and the tick",
+      "ok": true,
+      "extra": "{\"tiles\":12,\"columns\":4,\"tile\":170,\"bad\":[]}"
+    },
+    {
+      "name": "K11 grid 768px: previews on screen are decoded images",
+      "ok": true,
+      "extra": "{\"n\":12,\"ok\":12}"
+    },
+    {
+      "name": "K11 grid 1280px: all 12 previews loaded and decoded after scrolling (object URLs, alt text)",
+      "ok": true,
+      "extra": "{\"frames\":12,\"states\":{\"ready\":12},\"imgs\":12,\"loaded\":12,\"decoded\":12,\"blob\":true,\"alt\":true,\"errors\":0,\"sizes\":[\"800x800\"]}"
+    },
+    {
+      "name": "K11 grid 1280px: photo numbers inside their tiles, clear of Xem lớn and the tick",
+      "ok": true,
+      "extra": "{\"tiles\":12,\"columns\":6,\"tile\":135,\"bad\":[]}"
+    },
+    {
+      "name": "K11 grid 1280px: previews on screen are decoded images",
+      "ok": true,
+      "extra": "{\"n\":12,\"ok\":12}"
+    },
+    {
+      "name": "rendered k11-grid-1280: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K11 grid 360px text 200%: all 12 previews loaded and decoded after scrolling (object URLs, alt text)",
+      "ok": true,
+      "extra": "{\"frames\":12,\"states\":{\"ready\":12},\"imgs\":12,\"loaded\":12,\"decoded\":12,\"blob\":true,\"alt\":true,\"errors\":0,\"sizes\":[\"800x800\"]}"
+    },
+    {
+      "name": "K11 grid 360px text 200%: photo numbers inside their tiles, clear of Xem lớn and the tick",
+      "ok": true,
+      "extra": "{\"tiles\":12,\"columns\":1,\"tile\":281,\"bad\":[]}"
+    },
+    {
+      "name": "K11 grid 360px text 200%: previews on screen are decoded images",
+      "ok": true,
+      "extra": "{\"n\":3,\"ok\":3}"
+    },
+    {
+      "name": "K11 grid 360px text 200%: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "K11 grid before AX: all 12 previews loaded and decoded after scrolling (object URLs, alt text)",
+      "ok": true,
+      "extra": "{\"frames\":12,\"states\":{\"ready\":12},\"imgs\":12,\"loaded\":12,\"decoded\":12,\"blob\":true,\"alt\":true,\"errors\":0,\"sizes\":[\"800x800\"]}"
+    },
+    {
+      "name": "K11 grid before AX: photo numbers inside their tiles, clear of Xem lớn and the tick",
+      "ok": true,
+      "extra": "{\"tiles\":12,\"columns\":6,\"tile\":135,\"bad\":[]}"
+    },
+    {
+      "name": "K11 grid before AX: previews on screen are decoded images",
+      "ok": true,
+      "extra": "{\"n\":12,\"ok\":12}"
+    },
+    {
+      "name": "AX k11-grid-1280: one main, banner, navigation (or its menu button) and contentinfo",
+      "ok": true,
+      "extra": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[\"ĐÃ CHỌN\"],\"region\":[\"GHI CHÚ CHO STUDIO\"],\"menuButtons\":[]}"
+    },
+    {
+      "name": "AX k11-grid-1280: exactly one h1, no skipped heading level",
+      "ok": true,
+      "extra": "[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Chọn ảnh cần chỉnh\"},{\"level\":2,\"name\":\"GHI CHÚ CHO STUDIO\"},{\"level\":2,\"name\":\"ĐÃ CHỌN\"}]"
+    },
+    {
+      "name": "AX k11-grid-1280: every button, link, checkbox, field and dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard k11-grid-1280: 46 Tab stops, each visible with a focus indicator",
+      "ok": true,
+      "extra": "[]"
+    },
+    {
+      "name": "keyboard K11: filters, views, photo checkboxes, notes and pay are Tab stops",
+      "ok": true,
+      "extra": "[\"a:Grad\\nStudio\",\"a:Trang chủ\",\"a:Gói chụp\",\"a:Tin nhắn\",\"a:Lịch chụp của tôi\",\"a:Thông báo\",\"a:L\\nLịch chụp của tôi,\\nLinh\",\"button:Đăng xuất\",\"a:← Xem chi tiết booking\",\"button:Tất cả\\n12\",\"button:Đã chọn\\n3\",\"button:Lưới\",\"button:Từng ảnh\",\"input:on\",\"button:Xem lớn ảnh 001\",\"input:on\",\"button:Xem lớn ảnh 002\",\"input:on\",\"button:Xem lớn ảnh 003\",\"input:on\",\"button:Xem lớn ảnh 004\",\"input:on\",\""
+    },
+    {
+      "name": "keyboard K11: Space ticks and unticks a photo, no request",
+      "ok": true,
+      "extra": "{\"before\":\"3\",\"ticked\":\"4\",\"back\":\"3\"}"
+    },
+    {
+      "name": "keyboard dialog: Enter on Thanh toán 70% opens it",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard dialog: focus moves inside",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "AX k11-dialog-1280: the modal dialog is the only content in the tree, named, with a heading",
+      "ok": true,
+      "extra": "{\"dialog\":[\"Chọn phương thức thanh toán\"],\"headings\":[{\"level\":2,\"name\":\"Chọn phương thức thanh toán\"}]}"
+    },
+    {
+      "name": "AX k11-dialog-1280: every control in the dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "AX dialog: a named dialog with its provider buttons",
+      "ok": true,
+      "extra": "dialog: Chọn phương thức thanh toán | button: VNPay Chưa cấu hình"
+    },
+    {
+      "name": "rendered k11-dialog-1280: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard dialog: Tab and Shift+Tab stay inside",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard dialog: ESC closes, focus returns to Thanh toán 70%, no POST",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard K11: Enter on Từng ảnh opens the one-photo view",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K11 one-photo view: the top preview is decoded",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "keyboard K11 one-photo view: ArrowRight moves on, each top preview decoded",
+      "ok": true,
+      "extra": "[\"Ảnh 001, 1 trên 12\",{\"where\":\"Ảnh 002, 2 trên 12\",\"decoded\":true},{\"where\":\"Ảnh 003, 3 trên 12\",\"decoded\":true},{\"where\":\"Ảnh 004, 4 trên 12\",\"decoded\":true}]"
+    },
+    {
+      "name": "keyboard K11 one-photo view: ArrowLeft goes back",
+      "ok": true,
+      "extra": "Ảnh 003, 3 trên 12"
+    },
+    {
+      "name": "AX k11-stack-1280: one main, banner, navigation (or its menu button) and contentinfo",
+      "ok": true,
+      "extra": "{\"banner\":[\"\"],\"navigation\":[\"Điều hướng chính\"],\"main\":[\"\"],\"contentinfo\":[\"\"],\"complementary\":[\"ĐÃ CHỌN\"],\"region\":[\"GHI CHÚ CHO STUDIO\"],\"menuButtons\":[]}"
+    },
+    {
+      "name": "AX k11-stack-1280: exactly one h1, no skipped heading level",
+      "ok": true,
+      "extra": "[{\"level\":2,\"name\":\"DỊCH VỤ\"},{\"level\":2,\"name\":\"TÀI KHOẢN\"},{\"level\":2,\"name\":\"LIÊN HỆ\"},{\"level\":1,\"name\":\"Chọn ảnh cần chỉnh\"},{\"level\":2,\"name\":\"GHI CHÚ CHO STUDIO\"},{\"level\":2,\"name\":\"ĐÃ CHỌN\"}]"
+    },
+    {
+      "name": "AX k11-stack-1280: every button, link, checkbox, field and dialog has a name",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "rendered k11-stack-360: no token in the HTML",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "K11 one-photo view 360px: no horizontal overflow",
+      "ok": true,
+      "extra": "{\"cw\":345,\"over\":0,\"wide\":[]}"
+    },
+    {
+      "name": "W3C: 8 rendered documents, 0 errors (0 warnings)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "extra": ""
+    }
+  ],
+  "requests": [
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "INJECTED 500 GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1022/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-012",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/payments/providers",
+    "GET /api/catalogue",
+    "GET /api/auth/me",
+    "GET /api/bookings/GS-1020/gallery",
+    "GET /api/bookings/GS-1020",
+    "GET /api/previews/ph-GS-1020-002",
+    "GET /api/previews/ph-GS-1020-008",
+    "GET /api/previews/ph-GS-1020-009",
+    "GET /api/previews/ph-GS-1020-005",
+    "GET /api/previews/ph-GS-1020-011",
+    "GET /api/previews/ph-GS-1020-004",
+    "GET /api/previews/ph-GS-1020-006",
+    "GET /api/previews/ph-GS-1020-007",
+    "GET /api/previews/ph-GS-1020-001",
+    "GET /api/previews/ph-GS-1020-003",
+    "GET /api/previews/ph-GS-1020-010",
+    "GET /api/previews/ph-GS-1020-012"
+  ]
+}

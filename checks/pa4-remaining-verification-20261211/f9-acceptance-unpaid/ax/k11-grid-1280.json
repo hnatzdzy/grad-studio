@@ -1,0 +1,89 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Điều hướng chính"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": ["ĐÃ CHỌN"],
+    "region": ["GHI CHÚ CHO STUDIO"]
+  },
+  "headings": [
+    {
+      "level": 2,
+      "name": "DỊCH VỤ"
+    },
+    {
+      "level": 2,
+      "name": "TÀI KHOẢN"
+    },
+    {
+      "level": 2,
+      "name": "LIÊN HỆ"
+    },
+    {
+      "level": 1,
+      "name": "Chọn ảnh cần chỉnh"
+    },
+    {
+      "level": 2,
+      "name": "GHI CHÚ CHO STUDIO"
+    },
+    {
+      "level": 2,
+      "name": "ĐÃ CHỌN"
+    }
+  ],
+  "unnamed": [],
+  "controls": [
+    "link: Grad Studio",
+    "link: Thông báo",
+    "link: Lịch chụp của tôi, Linh",
+    "button: Đăng xuất",
+    "link: Grad Studio",
+    "link: ← Xem chi tiết booking",
+    "button: Tất cả 12",
+    "button: Đã chọn 3",
+    "button: Lưới",
+    "button: Từng ảnh",
+    "textbox: Ghi chú ảnh ph-GS-1020-001",
+    "textbox: Ghi chú ảnh ph-GS-1020-002",
+    "textbox: Ghi chú ảnh ph-GS-1020-003",
+    "button: Lưu lựa chọn",
+    "button: Thanh toán 70% (483.000đ)",
+    "button: Xem lớn ảnh 001",
+    "button: Xem lớn ảnh 002",
+    "button: Xem lớn ảnh 003",
+    "button: Xem lớn ảnh 004",
+    "button: Xem lớn ảnh 005",
+    "button: Xem lớn ảnh 006",
+    "button: Xem lớn ảnh 007",
+    "button: Xem lớn ảnh 008",
+    "button: Xem lớn ảnh 009",
+    "button: Xem lớn ảnh 010",
+    "button: Xem lớn ảnh 011",
+    "button: Xem lớn ảnh 012",
+    "link: Tin nhắn",
+    "link: Thông báo nhắc lịch",
+    "link: Lịch chụp của tôi",
+    "button: Đăng xuất",
+    "link: Trang chủ",
+    "link: Gói chụp",
+    "link: Tin nhắn",
+    "link: Lịch chụp của tôi",
+    "checkbox: Chọn ảnh 001. Ảnh xem trước 001 của booking GS-1020 Ảnh xem trước 001 của booking GS-1020",
+    "checkbox: Chọn ảnh 002. Ảnh xem trước 002 của booking GS-1020 Ảnh xem trước 002 của booking GS-1020",
+    "checkbox: Chọn ảnh 003. Ảnh xem trước 003 của booking GS-1020 Ảnh xem trước 003 của booking GS-1020",
+    "checkbox: Chọn ảnh 004. Ảnh xem trước 004 của booking GS-1020 Ảnh xem trước 004 của booking GS-1020",
+    "checkbox: Chọn ảnh 005. Ảnh xem trước 005 của booking GS-1020 Ảnh xem trước 005 của booking GS-1020",
+    "checkbox: Chọn ảnh 006. Ảnh xem trước 006 của booking GS-1020 Ảnh xem trước 006 của booking GS-1020",
+    "checkbox: Chọn ảnh 007. Ảnh xem trước 007 của booking GS-1020 Ảnh xem trước 007 của booking GS-1020",
+    "checkbox: Chọn ảnh 008. Ảnh xem trước 008 của booking GS-1020 Ảnh xem trước 008 của booking GS-1020",
+    "checkbox: Chọn ảnh 009. Ảnh xem trước 009 của booking GS-1020 Ảnh xem trước 009 của booking GS-1020",
+    "checkbox: Chọn ảnh 010. Ảnh xem trước 010 của booking GS-1020 Ảnh xem trước 010 của booking GS-1020",
+    "checkbox: Chọn ảnh 011. Ảnh xem trước 011 của booking GS-1020 Ảnh xem trước 011 của booking GS-1020",
+    "checkbox: Chọn ảnh 012. Ảnh xem trước 012 của booking GS-1020 Ảnh xem trước 012 của booking GS-1020"
+  ],
+  "live": ["status: "],
+  "menuButtons": [],
+  "domHeadings": [1, 2, 2, 2, 2, 2]
+}

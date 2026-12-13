@@ -6,7 +6,8 @@ import { useViewToken } from '../useViewToken.js';
 
 // A ref guards the POST even before React has rendered the disabled button. Never
 // redirect a later visit/session using an answer from the one that started the payment.
-export function usePaymentStart(code) {
+// F9 opts out of conflict navigation to render the original ApiError beside its draft.
+export function usePaymentStart(code, { navigateOnConflict = true } = {}) {
   const { key } = useLocation();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -54,8 +55,21 @@ export function usePaymentStart(code) {
         throw new Error('Chưa mở được trang thanh toán. Vui lòng tải lại booking.');
       navigate(redirectUrl);
     } catch (error) {
-      if (error.name !== 'AbortError' && view.isCurrent(token))
-        setState({ key, user, code, status: 'error', error });
+      if (controller.signal.aborted || error.name === 'AbortError' || !view.isCurrent(token))
+        return;
+      const { paymentId, expiresAt } = error.details ?? {};
+      if (
+        navigateOnConflict &&
+        error.status === 409 &&
+        /^pay-[0-9]+$/.test(paymentId) &&
+        expiresAt
+      ) {
+        // The payment page fetches the attempt again before offering its checkout link.
+        // Use the local route so a conflicting provider selection cannot redirect the browser.
+        navigate(`/thanh-toan-thu/${paymentId}`);
+        return;
+      }
+      setState({ key, user, code, status: 'error', error });
     } finally {
       if (pending.current === controller) pending.current = null;
     }

@@ -1,0 +1,140 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": [],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": ["Booking mới"],
+    "form": ["", "", ""]
+  },
+  "headings": [
+    {
+      "level": 1,
+      "name": "Hội thoại & xếp lịch"
+    },
+    {
+      "level": 2,
+      "name": "Hoa"
+    },
+    {
+      "level": 2,
+      "name": "Chụp ảnh tốt nghiệp cá nhân"
+    },
+    {
+      "level": 2,
+      "name": "Thứ Ba, 27/10"
+    }
+  ],
+  "fields": [
+    {
+      "role": "textbox",
+      "name": "Trả lời khách",
+      "description": null,
+      "disabled": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "combobox",
+      "name": "Gói chụp",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "checkbox",
+      "name": "Có mốc trang điểm",
+      "description": null,
+      "disabled": false,
+      "invalid": "false"
+    },
+    {
+      "role": "combobox",
+      "name": "Người trang điểm và thời lượng",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "combobox",
+      "name": "Người chụp và phòng",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "combobox",
+      "name": "Mốc tính giờ",
+      "description": null,
+      "disabled": false,
+      "expanded": false,
+      "invalid": "false",
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Month Month",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Day Day",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Year Year",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Hours Hours",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "Minutes Minutes",
+      "description": null,
+      "disabled": false,
+      "required": false
+    },
+    {
+      "role": "spinbutton",
+      "name": "AM/PM AM/PM",
+      "description": null,
+      "disabled": false,
+      "required": false
+    }
+  ],
+  "labelled": ["term:Ngày chụp", "Date:Ngày chụp", "InputTime:Giờ bắt đầu"],
+  "options": [],
+  "unnamed": [],
+  "createBooking": {
+    "disabled": true,
+    "description": "Khách đã gửi yêu cầu đổi giờ"
+  },
+  "log": {
+    "name": "Nội dung hội thoại",
+    "focusable": true
+  },
+  "logText": "Thứ Hai, 19/10/2026 Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10. Hoa 09:00 Studio đề xuất trang điểm 13:00 với Mai, chụp 14:00 với Tuấn tại Phòng B. ĐỀ XUẤT LỊCH Đề xuất đã vô hiệu Khách đã gửi yêu cầu đổi giờ Thứ Hai, 26/10/2026 13:00 – 14:00 Trang điểm Mai 14:00 – 16:00 Chụp ảnh Tuấn, Phòng B Studio 09:01 Dạ em chốt lịch 14:00 ạ. Hoa 09:02 Thứ Sáu, 23/10/2026 Em muốn đổi sang 09:00 ngày 27/10. Hoa 14:00",
+  "statuses": ["status: Đề xuất đã vô hiệu", "status: Khách đã gửi yêu cầu đổi giờ"],
+  "pressed": [],
+  "menus": ["DisclosureTriangleGrouped:expanded=false"],
+  "expandedButtons": ["Chọn hội thoại=false"]
+}

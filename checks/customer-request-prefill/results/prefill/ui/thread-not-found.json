@@ -1,0 +1,9 @@
+{
+  "path": "/yeu-cau?conversationId=conv-khong-co",
+  "form": false,
+  "submit": false,
+  "status": [],
+  "alert": "Chưa tải được yêu cầu trước của bạn trong cuộc trò chuyện này. Không tìm thấy hội thoại này. Thử lại",
+  "retry": true,
+  "unbound": "Gửi yêu cầu không gắn với cuộc trò chuyện này"
+}

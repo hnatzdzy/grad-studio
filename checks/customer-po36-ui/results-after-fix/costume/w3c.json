@@ -1,0 +1,27 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "costume-start-360",
+      "sha256": "a9548136dc3560d42f17b63d062c06bbefe42b629d0227286a26b56c8d31c730"
+    },
+    {
+      "name": "costume-add-360-chat",
+      "sha256": "6fb2fb8de3767e2c3ce21d346723fb0a8c45bcc6756de4a48c409bf92b10f861"
+    },
+    {
+      "name": "costume-remove-1280-chat",
+      "sha256": "59881993f915d1fd88ee186f7cea8f506c423747d5d15996632c341a552cc810"
+    }
+  ]
+}

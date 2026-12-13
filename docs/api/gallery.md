@@ -13,7 +13,7 @@ The customer sees the preview photos the staff have uploaded for her booking, sa
 
 There is no payment endpoint here, no price and no "remaining paid" flag of its own. The gallery reads the same booking, jobs and payments as [bookings-admin.md](bookings-admin.md), [staff-jobs.md](staff-jobs.md) and [payments.md](payments.md). Uploading, deleting or reordering previews is not part of this file: staff upload them through [staff-jobs.md](staff-jobs.md), and nothing deletes them.
 
-Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11, 26, 27, 28, 29 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); Yến's confirmation of the `editedPhotos` snapshot, passed on by Hằng on 27/11/2026 and written in Yến's contracts [conversations-admin.md](conversations-admin.md) and [bookings-admin.md](bookings-admin.md) (*The money and the limit*), and her confirmation that the gallery reads `photoLimit` from `booking.editedPhotos` with no catalogue fallback; Vy's confirmations on pending remaining payments, written in [staff-jobs.md](staff-jobs.md#the-shoot-lock-and-remaining-payments). Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026; they are marked *(Hằng's decision)* and listed under *Design decisions*. They are not PO decisions.
+Sources: F9, R5, R6 in [`docs/team/YEU-CAU.md`](../team/YEU-CAU.md); PO 4, 9, 11, 26, 27, 28, 29, 34, 35 in [`docs/team/PO-DECISIONS.md`](../team/PO-DECISIONS.md); Yến's confirmation of the `editedPhotos` snapshot, passed on by Hằng on 27/11/2026 and written in Yến's contracts [conversations-admin.md](conversations-admin.md) and [bookings-admin.md](bookings-admin.md) (*The money and the limit*), and her confirmation that the gallery reads `photoLimit` from `booking.editedPhotos` with no catalogue fallback; Vy's confirmations on pending remaining payments and PO 34, written in [staff-jobs.md](staff-jobs.md#the-shoot-and-make-up-lock-and-remaining-payments). Design choices that no PO decision or teammate makes were decided by Hằng for this contract on 27/11/2026; they are marked *(Hằng's decision)* and listed under *Design decisions*. They are not PO decisions.
 
 ## The money and the limit
 
@@ -52,22 +52,37 @@ The shared seed has no booking without a snapshot, so there is no `http` example
 | `shootStatus`, `editStatus` | string or `null` | The actual `status` of the booking's `shoot` and `edit` jobs ([staff-jobs.md](staff-jobs.md)). `null` only when the booking has no such job: the jobs are created when it becomes `Đã đặt lịch`, so a booking still `Chờ cọc 30%`, or cancelled before that, has none. Once the jobs exist the real status is returned, also after `Đã hủy` or `Hoàn thành`; the time of the shoot does not change it |
 | `remaining` | integer | The booking's remaining amount in đồng |
 | `remainingPayments` | list | The booking's payments of type `remaining`, oldest first, each the payment object of [payments.md](payments.md) |
-| `canPayRemaining` | boolean | Whether `POST /api/payments` with `type: "remaining"` would be accepted now |
+| `canPayRemaining` | boolean | Whether the booking is at the step where the remaining can be paid (*When the 70% can be paid*). It does not promise that a new `POST /api/payments` is accepted: while a remaining attempt is live, Express refuses a new one (PO 37) and the customer resumes the live attempt |
 | `payRemainingNotice` | string or `null` | Why not, in Vietnamese; `null` when `canPayRemaining` is `true` |
 | `finalFileUrl` | string or `null` | The booking's final link, set by Admin |
 | `canReceive` | boolean | Whether `Nhận ảnh` would be accepted now |
 | `receiveNotice` | string or `null` | Why not; `null` when `canReceive` is `true` |
 
-A choice that was never saved has `savedAt: null` and `photoIds: []`. A saved choice always has 1 to `photoLimit` IDs. `locked` is `true` once a remaining payment is `Đã thanh toán`.
+A choice that was never saved has `savedAt: null` and `photoIds: []`. A saved choice always has 1 to `photoLimit` IDs. `locked` is `true` once the remaining is paid.
+
+### Live, expired and paid (PO 34, 35)
+
+This file reads the remaining payments with the definitions of [staff-jobs.md § Remaining payments: live, expired and paid](staff-jobs.md#remaining-payments-live-expired-and-paid), so the gallery, the staff jobs and their locks never disagree:
+
+- deadlines are decided by the server, never with the client's clock. [payments.md](payments.md) gives each attempt one of two deadlines:
+  - an attempt with no real gateway link (the seed's attempts and legacy ones): its business deadline, `expiresAt`, compared with the business clock (`APP_NOW` when it is set);
+  - an attempt opened at a real sandbox gateway: the gateway deadline stored when it was created, which is the `expiresAt` it is served with (actual time, not a time on the `APP_NOW` clock), compared with the actual current time;
+- expiry on reads: every read of the gallery and every check of the staff lock decides expiry by itself at that moment. It does not wait for a confirmation, for `GET /api/payments/{id}` or for a booking read to run first. A payment `Chờ thanh toán` is **live** only while no expiry condition of [payments.md](payments.md) has been reached. At its deadline exactly, and after it, the payment is expired and counts as `Thất bại`;
+- actual-time capture and legacy VNPay (Vy's clarification, 10 December 2026): a read-only gallery check captures actual time when checking the data; an operation that waits for the booking lock captures it after acquiring that lock. Business deadlines remain on the business clock. A VNPay attempt with a trusted server-stored checkout URL but no persisted gateway-deadline column still has a gateway link: its URL deadline is recovered through the same validation and expiry rules as [payments.md](payments.md). Malformed or untrusted URLs supply no gateway deadline. Reads do not backfill, rewrite payment fields or record receipts. Payment objects retain their stored `expiresAt`, which can differ from the recovered URL deadline in that historical shape. This documents compatibility, not evidence of such a row in a deployed database;
+- receiving a verified result is a different step, done only by the confirmation endpoints of [payments.md](payments.md): the time the server receives that result is compared with the deadline, and a success at or after it is recorded as a late receipt (PO 35). A gallery read or a staff lock check never records a receipt;
+- the remaining is **paid** when a remaining payment is `Đã thanh toán` and the server received its verified result before that payment's `expiresAt`;
+- a success received at or after the deadline (PO 35, `nhận sau hạn`) is not paid here: `locked` stays `false`, the customer may still save a new choice, `canReceive` stays `false`, and the remaining can be paid again with a new payment. `remainingPayments` lists it as [payments.md](payments.md) records it (Vy); the refund is made outside GradStudio.
+
+In the tables below, "the remaining is paid" and a remaining payment "`Đã thanh toán`" mean **paid** as defined here.
 
 ### When the 70% can be paid
 
-`canPayRemaining` is the same condition [payments.md](payments.md) checks when the customer asks to pay the remaining, so the screen and the server never disagree. The shared helper exists: `readyForRemaining` in `mock/payment-rules.mjs` (Vy), called by `POST /api/payments`; the gallery calls the same helper and keeps no copy. Since Vy's #29 (merged into `main` in `82535e5`, and into `hang/customer-staff-mock` in `442a640`) its last check reads condition 5 below from the saved choice record (`hasSavedSelection` of the store `mock/previews.mjs`), never the seed flag `booking.photosChosen`. It is true when all hold (PO 11, R6):
+`canPayRemaining` is the step condition that [payments.md](payments.md) also checks when the customer asks to pay the remaining, so the screen and the server agree on the step. It is not the whole check of `POST /api/payments`: that request is also refused while a remaining attempt of the booking is live (PO 37, below). The shared helper exists: `readyForRemaining` in `mock/payment-rules.mjs` (Vy), called by `POST /api/payments`; the gallery calls the same helper and keeps no copy. Since Vy's #29 (merged into `main` in `82535e5`, and into `hang/customer-staff-mock` in `442a640`) its last check reads condition 5 below from the saved choice record (`hasSavedSelection` of the store `mock/previews.mjs`), never the seed flag `booking.photosChosen`. It is true when all hold (PO 11, R6):
 
 1. the booking is `Đã đặt lịch`;
 2. the deposit is `Đã thanh toán`;
-3. no remaining payment is `Đã thanh toán`;
-4. the `shoot` job is `Hoàn thành` (the job status, not the clock);
+3. the remaining is not paid (a success received after its deadline does not count, PO 35);
+4. the `shoot` job is `Hoàn thành` (the job status, not the clock). If staff move it back, which they may only when no remaining payment is live, the 70% cannot be paid again until it is `Hoàn thành` (PO 34);
 5. a choice is saved (`savedAt` not `null`).
 
 `payRemainingNotice`, the first that applies:
@@ -80,7 +95,14 @@ A choice that was never saved has `savedAt: null` and `photoIds: []`. A saved ch
 | Shoot job not `Hoàn thành` | `Studio chưa cập nhật buổi chụp đã xong.` |
 | No saved choice | `Hãy lưu danh sách ảnh chọn trước khi thanh toán 70%.` |
 
-A remaining payment `Chờ thanh toán` does not change `canPayRemaining`: [payments.md](payments.md) allows another attempt. While at least one such payment is pending and within its deadline, the shoot job cannot be moved back from `Hoàn thành`, and once one is `Đã thanh toán` it cannot be moved at all; both rules, confirmed by Vy, are in [staff-jobs.md](staff-jobs.md#the-shoot-lock-and-remaining-payments), not here. Staff may still upload previews while a remaining payment is pending, and the customer may still save a new choice; uploads and saves stop once a remaining payment succeeds.
+A remaining payment `Chờ thanh toán` does not change `canPayRemaining` or `payRemainingNotice`, and it is not a reason to create another attempt. Under PO 37, Express refuses a new remaining `POST /api/payments` for the same booking while one is live, whatever the provider: `409 INVALID_STATUS` with the message and `details: { paymentId, expiresAt }` of [payments.md](payments.md). The source of this is Vy's payment contract commit `eb6aa4d` on `vy/f7-po37-payment-guard`, not yet merged into this branch. The PA#3 mock does not apply PO 37.
+
+What the customer screen does with it (F9):
+
+- A live attempt listed in `remainingPayments` is offered as **Tiếp tục thanh toán**. It goes to `/thanh-toan-thu/{id}`, which reads the attempt again with `GET /api/payments/{id}` (its status, original provider and checkout). It never sends a new `POST`, never offers another provider, and never decides from the browser's clock that the attempt has expired: it reads the gallery again. A pending attempt never locks the choice.
+- When `POST /api/payments` answers `409`, the screen shows `error.message` as sent and keeps the draft. For the PO 37 conflict with the `details` above, it also links to `/thanh-toan-thu/{details.paymentId}`. It does not retry the `POST` and does not switch provider. Other `409` answers (not ready, already paid, cancelled) show their message only.
+
+While at least one remaining payment is live, the shoot job and the make-up job cannot be moved back from `Hoàn thành`, and once the remaining is paid they cannot be moved at all (PO 34); both rules are in [staff-jobs.md](staff-jobs.md#the-shoot-and-make-up-lock-and-remaining-payments), not here. Staff may still upload previews while a remaining payment is live, and the customer may still save a new choice; uploads and saves stop once the remaining is paid.
 
 ## Common rules
 
@@ -115,7 +137,7 @@ Checked in this order; the first failure answers and nothing is saved:
 | 3 | 404, 403 | | No such booking; another customer's | As in *Common rules* |
 | 3a | 500 | `INTERNAL` | The booking has no `editedPhotos` snapshot, or not a positive integer (*A booking without a snapshot*). The previous choice stays as it was | `Có lỗi xảy ra, vui lòng thử lại.` |
 | 4 | 409 | `INVALID_STATUS` | The booking is not `Đã đặt lịch` (waiting for the deposit, cancelled or completed) | `Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch.` |
-| 5 | 409 | `INVALID_STATUS` | A remaining payment is `Đã thanh toán` (PO 9, 28) | `Bạn đã thanh toán 70%, danh sách ảnh đã khóa.` |
+| 5 | 409 | `INVALID_STATUS` | The remaining is paid (PO 9, 28, 34). A live payment or a success received after its deadline (PO 35) does not lock the choice | `Bạn đã thanh toán 70%, danh sách ảnh đã khóa.` |
 | 6 | 400 | `VALIDATION_FAILED` | The body is wrong, see the field messages | `Dữ liệu chưa hợp lệ.` |
 | 7 | 422 | `PHOTO_LIMIT_EXCEEDED` | More distinct valid IDs than `photoLimit` (R5). `details`: `{ "limit": <photoLimit>, "chosen": <count> }` | `Gói này cho chọn tối đa <limit> ảnh, bạn đang chọn <count> ảnh.` |
 
@@ -135,11 +157,12 @@ Success `200`: `{ "gallery": { … } }` with the new `selection` (`savedAt` set)
 
 ### Saving and paying at the same moment
 
-The choice that is locked is the one **saved last before the remaining payment succeeds** (PO 28), not the one on screen when the payment was created or opened. The server handles a save and the success of a remaining payment for the same booking one after the other, never interleaved:
+The choice that is locked is the one **saved last before the server records the remaining as paid** (PO 28, 34), not the one on screen when the payment was created or opened. The server handles a save and the success of a remaining payment for the same booking one after the other, never interleaved:
 
 - a save handled before the success is the locked choice;
 - a save handled after it answers `409` (row 5) and changes nothing;
-- a payment that is only `Chờ thanh toán` locks nothing.
+- a payment that is only `Chờ thanh toán` locks nothing;
+- a success received at or after the payment's deadline, by the server's clocks of *Live, expired and paid*, locks nothing (PO 35): the choice stays changeable and no choice is frozen for it.
 
 A remaining payment needs a saved choice to be created, and a later save always has 1 to `photoLimit` photos, so the locked choice is never empty.
 
@@ -155,7 +178,7 @@ Checked in this order:
 | 3a | 500 | `INTERNAL` | As for `PUT …/selection` row 3a. The booking and its conversation do not change | `Có lỗi xảy ra, vui lòng thử lại.` |
 | 4 | 409 | `INVALID_STATUS` | The booking is `Hoàn thành` already *(Hằng's decision: a second press is refused, not repeated as a success)* | `Bạn đã nhận ảnh cho booking này.` |
 | 5 | 409 | `INVALID_STATUS` | The booking is `Đã hủy` or still `Chờ cọc 30%` | `Booking này không thể nhận ảnh.` |
-| 6 | 409 | `INVALID_STATUS` | No remaining payment is `Đã thanh toán` (R6) | `Bạn cần thanh toán 70% trước khi nhận ảnh.` |
+| 6 | 409 | `INVALID_STATUS` | The remaining is not paid (R6, PO 35) | `Bạn cần thanh toán 70% trước khi nhận ảnh.` |
 | 7 | 409 | `INVALID_STATUS` | `finalFileUrl` is `null` (R6) | `Studio chưa gửi link ảnh cuối.` |
 
 Admin can only set the final link once the remaining is paid and the edit job is `Hoàn thành` (PO 29, [bookings-admin.md](bookings-admin.md)), so rule 7 also covers an unfinished edit.
@@ -480,6 +503,7 @@ Not static examples, because they need a payment ID, a deadline or bytes from an
 5. **Limits 10/11, 30/31 and 60/61.** GS-1020 has 12 previews and a limit of 10, so it covers only 10/11. The limits come from each booking's `editedPhotos` snapshot; the test also changes the catalogue's `editedPhotos` after the booking is created and checks that `photoLimit` does not move. The test needs a Premium booking with at least 31 previews and a class booking with at least 61; it creates them in its own mock (for example by uploading through `staff-jobs.md` after confirming a booking, as the Admin tests do), never in the shared seed used by the examples.
 6. **Modes.** `empty` keeps the gallery object with empty lists; `error` answers `500` on all four endpoints.
 7. **A booking without a snapshot.** In a mock of its own, a booking of Linh with previews and a saved choice has its `editedPhotos` removed (and, separately, set to `0`) in memory, never in the shared seed: `GET …/gallery`, `PUT …/selection` with a valid body and with a wrong one, and `POST …/receive` each answer `500 INTERNAL`; the saved choice, its `savedAt`, the booking status and the conversation are unchanged; another customer still gets `403` and no token `401`; `GET /api/previews/{photoId}` still answers `200` for Linh.
+8. **Deadlines and late results (PO 34, 35).** On the server, with the clocks of *Live, expired and paid* moved by the test (the business clock, and the receipt clock of a gateway attempt), never the machine clock or the client's: a remaining payment still `Chờ thanh toán` after its `expiresAt` locks nothing and the customer may save again; a success received after the deadline, once [payments.md](payments.md) records it, leaves `locked` `false`, refuses `Nhận ảnh` (`409`, row 6) and lets a new remaining payment be created; a success received before the deadline locks the choice saved last before it.
 
 ## Dependencies
 
@@ -496,6 +520,7 @@ Still to do:
 | Who | What |
 | --- | --- |
 | Vy | The remaining-payment success and a save are handled one after the other, as in *Saving and paying at the same moment* (in the mock both handlers are synchronous); `bookings-customer.md` will use the same `/api/bookings/{code}` prefix |
+| Vy | PO 35 in [payments.md](payments.md) and the schema: how a verified success received after the deadline is stored (amount, `nhận sau hạn`) so that it is never read as paid. Until then the shared `bookingFacts().remainingPaid` (`server/src/services/transitions.js`) reads any `Đã thanh toán` remaining payment as paid; it needs the same "received before `expiresAt`" condition as *Live, expired and paid* |
 
 ## Design decisions
 
@@ -518,7 +543,7 @@ Save a request on one of the same three selected photos. No staff-created note i
 
 ```http
 PUT /api/bookings/GS-1020/selection HTTP/1.1
-Authorization: Bearer token-u-linh
+Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
 { "photoIds": ["ph-GS-1020-012", "ph-GS-1020-004", "ph-GS-1020-007"], "notes": { "ph-GS-1020-012": "Làm mịn da nhẹ, giữ tông tự nhiên." } }
@@ -533,6 +558,13 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-10: Clarify Vy's approved read-time/post-booking-lock actual-time capture and validated server-stored VNPay URL fallback for unbackfilled legacy attempts. Payment DTO fields and executable HTTP examples are unchanged; settlement still uses the verified receipt time captured before its transaction and locks.
+
+- 2026-12-09: PO 37 (Vy's payment contract commit `eb6aa4d`, not yet merged into this branch). The `canPayRemaining` field and *When the 70% can be paid* now say it is the step condition, not every check of `POST /api/payments`. Removed the sentence that a pending remaining payment allows another attempt. A live attempt is resumed by its ID through `/thanh-toan-thu/{id}`, and a `409` shows its message, with a resume link for the PO 37 conflict. *Live, expired and paid*, selection and test plan 8 no longer say that every Express deadline is on the `APP_NOW` clock: a real gateway attempt has its actual gateway deadline and the receipt clock of `payments.md`. *Live, expired and paid* also says how a read decides expiry: a seed or legacy attempt by its business deadline, a real gateway attempt by its stored gateway deadline against the actual time, at every gallery read and staff lock check without waiting for another request, and never by recording a receipt, which only the confirmation endpoints do. Fields, values, messages, endpoints and `http` examples unchanged.
+
+- 2026-12-09: The *Customer editing notes example* request sends `Authorization: Bearer {{token:linh}}` instead of the literal `token-u-linh`, as `AGENTS.md` §4.6 requires; the literal is the PA#3 mock token form and Express answered it `401`. Request body, expected response, endpoint and semantics unchanged.
+
+- 2026-12-08: PO 34 and 35. New *Live, expired and paid*, pointing to the shared definitions of `staff-jobs.md`: deadlines are compared with the server's clock (`APP_NOW` when set), and a success received after its deadline is not paid, so it locks no choice, does not allow `Nhận ảnh` and lets a new remaining payment be created. `locked`, `canPayRemaining` condition 3, selection row 5, *Saving and paying at the same moment* and `Nhận ảnh` row 6 read "paid" from it; condition 4 notes that the 70% locks again if the shoot job leaves `Hoàn thành`; the pending-payment note names the make-up job too, with the renamed `staff-jobs.md` anchor. Test plan 8 and a Vy dependency (PO 35 storage, `bookingFacts().remainingPaid`) added. Endpoints, fields, messages and `http` examples unchanged. No server code yet.
 - 2026-12-02: Vy corrected the Figma note meaning to the customer's editing request. Add optional per-selected-photo notes to the existing selection save/read flow, shared with the assigned editor and locked with the paid selection. Staff cannot edit customer notes.
 
 - 2026-11-27: first version, four endpoints. No mock handler or front-end code calls them yet.

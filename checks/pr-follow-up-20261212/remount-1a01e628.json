@@ -1,0 +1,54 @@
+{
+  "label": "1a01e628",
+  "runs": [
+    {
+      "name": "K3 package detail, signed-out control",
+      "url": "/goi/pkg-ky-yeu",
+      "signedIn": false,
+      "apiRequests": ["GET /api/catalogue/packages/pkg-ky-yeu", "GET /api/catalogue"],
+      "inserted": {
+        "header": 1,
+        "main": 1
+      },
+      "headerAccount": "Đăng nhập"
+    },
+    {
+      "name": "K3 package detail, Linh token",
+      "url": "/goi/pkg-ky-yeu",
+      "signedIn": true,
+      "apiRequests": [
+        "GET /api/catalogue/packages/pkg-ky-yeu",
+        "GET /api/catalogue",
+        "GET /api/auth/me"
+      ],
+      "inserted": {
+        "header": 1,
+        "main": 1
+      },
+      "headerAccount": "LLịch chụp của tôi, LinhĐăng xuất"
+    },
+    {
+      "name": "K1 home, signed-out control",
+      "url": "/",
+      "signedIn": false,
+      "apiRequests": ["GET /api/catalogue"],
+      "inserted": {
+        "header": 1,
+        "main": 1
+      },
+      "headerAccount": "Đăng nhập"
+    },
+    {
+      "name": "K1 home, Linh token",
+      "url": "/",
+      "signedIn": true,
+      "apiRequests": ["GET /api/catalogue", "GET /api/auth/me"],
+      "inserted": {
+        "header": 1,
+        "main": 1
+      },
+      "headerAccount": "LLịch chụp của tôi, LinhĐăng xuất"
+    }
+  ],
+  "packageId": "pkg-ky-yeu"
+}

@@ -1,0 +1,24 @@
+### 2026-12-11 11:34 — Hằng — Complete the remaining PA#4 verification and readiness work
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-11T10-26-hang-complete-remaining-pa4-verification.md`, committed in `01944cf`.
+- **Added, not staged or committed:**
+  - `checks/pa4-remaining-verification-20261211.md` (the one report: matrices, findings, manual checklist, sandbox packet, release checklist, push/CI preparation, drafts for Vy and Yến, proposed commits);
+  - `checks/pa4-binary-checker-decision-20261211.md` (binary `gallery.md:443` packet with a draft question to the course);
+  - `checks/pa4-self-assessment-draft-20261211.md` (provisional bands, no total);
+  - `checks/pa4-remaining-verification-20261211/`: README, two new scripts (`shell-matrix.browser.mjs`, `gs1024-walkthrough.mjs`) and the run outputs;
+  - this entry.
+  - Nothing pushed; nothing written to GitHub; no message sent. No product source, test, fixture, helper, contract, seed, checker, runner, CI, `client/dist/` or root log changed.
+- **Checks run by the assistant** (local Windows, Node 22.20.0, headless Chrome 158, PostgreSQL 17.11 at `127.0.0.1:55437/gradstudio_test`, build of `01944cf` in the scratchpad; Express through a wrapper that takes only `DATABASE_URL` from `server/.env` and strips gateway/SMTP/JWT keys):
+  - read-only GitHub: remote heads of #77/#84/#88/#89/#90 and `main` equal the brief's snapshot; no reply from Yến after the #77 comment of 10:15, so it is recorded as waiting;
+  - guard harness `main` 49/49, `text-200` 49/49, `extra` 29/29; customer `decline` 70/70, `pending-leave` 38/38; F9 acceptance `unpaid` 80/80, `paid-link` 38/38, `final-link` 40/40. Same check names as their earlier runs. Nu (vnu 26.12.9 with the OpenJDK 21.0.8 already on disk) 0 errors on the newly rendered documents only;
+  - new shared-shell matrix: **FAIL 431/447**. Focus hidden under the K11 bottom bar (5 configurations), native date/time inputs without a measured ring (10, needs a person), one hero dot outside the viewport at text 200 %/360 px. Flow checks (guard/next, Back, reload, wrong role, menus with Escape, sign-out clears the token) all pass;
+  - new offline HTTP walk-through of GS-1024 on Express: 80/80, then 6/6 after a restart without seed. The VNPay return was signed by the script with a random per-run key (offline stub, not a sandbox payment);
+  - Prettier, ESLint, `node --check` on the two scripts; `logs:build`/`logs:check` only in a temporary `git archive` export; dossier commit IDs of today exist; `client/dist/` 99 and the 3285 earlier `checks/` files have identical per-file SHA-256 at start and end; `npm run check` exit 0 after the last file.
+- **Read, not run:** full suite FAIL 679/680, strict 174/175, #88 benchmark (`7503ebf`, 265.770 s), Vy's smoke and human sandbox report, CI on `7d945ff`. Cited with their own SHA and runner.
+- **Environment actions:** with the brief's permission, the assistant launched Docker Desktop and the test container, checked 0 other sessions before each reset, ran one scenario at a time, then stopped Express, the container and Docker Desktop (no other container was running).
+- **Went wrong → caught by → corrected:**
+  - The first four drafts of the shell matrix gave false failures: wrong header selectors and API field names, a stop key that moved with the sticky header, visually hidden text in the contrast probe, “covered” judged by one point, and tall boxes failed for starting under the header. Caught by reading each failure against the source and the screenshots. Fixed in the script and rerun; the drafts are kept as `shell-matrix-calibration-1…4` and marked as not results.
+  - The first walk-through passed its R7 reschedule step on a `400` caused by a body with an extra `label` field, because the check accepted 400 or 409. Caught by reading every status in `flow.json`. Fixed to the contract's body and a strict `409`, plus a clash and a free-time move; `walkthrough-try1/` is kept as superseded.
+  - A token search matched random bytes in a PNG; rerun on text files only (`grep -I`), nothing found.
+- **Rejected:** fixing the K11 focus issue, the hero dot or Yến's F2/F3/F4 in this turn (verification only; source owners decide); rerunning the full suite or the benchmark while the R7 failure is open; validating the 26 earlier HTML documents again.

@@ -9,6 +9,7 @@ import { usePendingPaymentRefresh } from '../../components/customer/bookings/use
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
 import {
   ActionError,
+  DepositHoldNotice,
   F7Frame,
   Milestones,
   Missing,
@@ -41,13 +42,7 @@ function PaymentActions({ booking, gallery, onRefresh }) {
   return (
     <>
       <Prices booking={booking} />
-      {booking.status === 'Chờ cọc 30%' && (
-        <p className="f7-alert">
-          {depositPaid
-            ? 'Studio đã nhận cọc nhưng lịch chưa được giữ. Bạn không cần trả cọc lần nữa; hãy nhắn studio để đổi sang giờ trống.'
-            : 'Lịch chưa được giữ. Studio kiểm tra lại tài nguyên khi nhận cọc.'}
-        </p>
-      )}
+      <DepositHoldNotice booking={booking} />
       <ActionError error={payment.error} id="booking-payment-error" />
       <PaymentRetryNotice booking={booking} type={type} />
       {refreshError && (

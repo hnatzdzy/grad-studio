@@ -1,0 +1,41 @@
+### 2026-12-09 09:25 — Hằng — Correct catalogue and gallery contract examples
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-09T09-07-hang-contract-example-corrections.md` (brief commit `89466ff`), on `hang/pa4-staff-gallery-api`, after the merge `6d8e3d5` and the S4/R6 correction `d76c23f`. Change only the documentation in scope. Check the environment before using the database. No commit or push.
+- **Environment:**
+  - Docker Desktop's WSL engine had stopped on 8/12 (`0x40010004`). Hằng ran `wsl --shutdown` and `wsl --update` (WSL `3.0.5`).
+  - Container `gradstudio-hang-pg17-test` (`127.0.0.1:55437`, `gradstudio_test`) was started by the assistant. It recovered its WAL and accepted connections before any run.
+  - Node `v22.20.0`.
+- **Changed (not committed):**
+  - `docs/api/catalogue.md`: the two `?mode=empty` pairs are wrapped in `contract:pa3` markers, with a note that they are mock-only. A Changes line (2026-12-09) records this as a target distinction, not an API change. Ordinary examples, endpoints and semantics are unchanged.
+  - `docs/api/gallery.md`: the editing-notes request uses `Authorization: Bearer {{token:linh}}` instead of `token-u-linh`. Changes line added. Body and expected answer are unchanged. The preview JPEG example is unchanged.
+  - `checks/pa4-contract-diagnosis-20261209.md` (new): results before and after, the supplemental binary verification, the runner proposal for Vy, and the diagnosis of `conversations-customer.md` and `staff-jobs.md` by seed state, dependency chain, missing endpoint and real alternative.
+  - `docs/ai-log/entries/pa4/2026-12-08T20-37-hang-pr80-api-integration.md`: one `Update (2026-12-09)` line about who started the merge.
+  - This entry.
+- **Not changed:**
+  - `staff-jobs.md`, `conversations-customer.md`, `docs/api/mock/pa3/` and its manifest.
+  - Source, mock, tests, seed, helpers, runners, course checker, CI, dependencies.
+  - Root `AI-LOG.md`/`brief.md`, `client/dist/`.
+- **Checks (run by the assistant, sequentially, CI-like env):**
+  - Env setup: a random `JWT_SECRET`/`VNP_HASH_SECRET`, `VNP_TMN_CODE=CONTRACTCHECK`, `APP_NOW=2026-10-23T14:00`. Reports were written to the session scratchpad, outside the repo. No secret was printed, and no live sandbox was called.
+  - `--only catalogue.md`: 4/6 before, **4/4 PASS** after.
+  - `--only gallery.md`: 16/18 before, 17/18 after. The remaining failure is line 432, the preview bytes against an example with no body. It is a known limit of the checker and is **not** a pass.
+  - Supplemental binary verification (own HTTP script, fresh seed):
+    - Linh and Tuấn: `200 image/jpeg`, magic `ffd8ffe0`, length equals `Content-Length`, `private, no-store`, `nosniff`.
+    - Mai, staff3 and customer2: `404`. Thảo: `403`. No token or token in the query string: `401`.
+    - `server/test/S5-upload.test.js`: 13/13.
+  - Full PA4 runner: **7/14 files**, 154 examples, 54 failing, exit 1. Codex's baseline was 6/14, 156 examples, 57 failing. No endpoint lost coverage.
+  - Markers: `selectTargetExamples` blanks exactly the 4 blocks of the two pairs in PA4 and keeps the line numbers. The PA3 view checksums match. `node --test checks/contract-targets.test.mjs`: 4/4.
+  - PA3 on a fresh mock (`PORT=3191`): 162/162, 45/45 endpoints, exit 0.
+  - Diagnostic probe of `staff-jobs` alternatives on a fresh seed, existing APIs only. Results are in the diagnosis file.
+  - `npm run check`: passed. `git diff --check`: clean.
+- **Still red / not verified:**
+  - `gallery.md` binary example (runner handling proposed to Vy, not implemented).
+  - `staff-jobs.md` 26: GS-1024 has no jobs on a fresh seed; GS-1023 cancellation and the GS-1022 final link need Yến's endpoints; the GS-1020 choice and the PA3 `pay-3/result` need prerequisites.
+  - `conversations-customer.md` 3: Yến's admin proposal endpoint.
+  - `bookings-admin`, `conversations-admin`, `notifications-admin` (Yến); `availability` wording (Vy).
+  - The contract fixes for `staff-jobs.md` and `conversations-customer.md` are not written yet. They need a separate contract commit before any code.
+  - Ways to verify PO 34 expiry: clock control in a test.
+  - Not run: the full server test suite, browser checks.
+- **What went wrong:** nothing was caught by a check in this turn.
+- **Update (2026-12-09):** The failing-example totals above were miscounted. Recounted from the same JSON reports (Codex `full.json` and the 09:25 full run), they are 56 before and 53 after, not 57 and 54. The file and example counts are unchanged. The correction is also recorded in `checks/pa4-contract-diagnosis-20261209.md`, *Follow-up: fresh-seed examples*.

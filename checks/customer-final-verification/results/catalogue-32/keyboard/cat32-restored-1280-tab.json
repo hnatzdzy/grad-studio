@@ -1,0 +1,167 @@
+[
+  {
+    "tag": "input",
+    "id": "yc-shoot",
+    "type": null,
+    "role": null,
+    "name": "Kỷ yếu lớp",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-headcount",
+    "type": "number",
+    "role": null,
+    "name": "12",
+    "rect": {
+      "x": 65,
+      "y": 766,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-29",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-29",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-29",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-29",
+    "rect": {
+      "x": 65,
+      "y": 486,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "06:30",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "06:30",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "06:30",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "06:30",
+    "rect": {
+      "x": 65,
+      "y": 686,
+      "w": 1135,
+      "h": 88
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-extra-0",
+    "type": "checkbox",
+    "role": null,
+    "name": "Trang điểm",
+    "rect": {
+      "x": 98,
+      "y": 510,
+      "w": 40,
+      "h": 40
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

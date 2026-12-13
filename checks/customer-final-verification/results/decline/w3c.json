@@ -1,0 +1,39 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "declined-text-16-360",
+      "sha256": "ac2d75fc612a8bb7ef90a1c1f51ed10ba0a892afbdcb94cf443326a0adb851fb"
+    },
+    {
+      "name": "declined-text-16-768",
+      "sha256": "4264d617169d4b5cd7f764b05211955df275dfcf17b8e44ca749b34f0226a0c8"
+    },
+    {
+      "name": "declined-text-16-1280",
+      "sha256": "13efeefd49829503ceda770558ff184130e0f359cd4084c82618f8350faf48fc"
+    },
+    {
+      "name": "declined-text-32-360",
+      "sha256": "89c4fae6c1d9a02bed2b5173169194d7318c35025746706817cf9eb64fbd822f"
+    },
+    {
+      "name": "declined-text-32-768",
+      "sha256": "2b56a3af982d987d4f56e0c5017f77cb942baa1380896b64edda31ad80505108"
+    },
+    {
+      "name": "declined-text-32-1280",
+      "sha256": "c58c8bd966e68126a1433a8840f2544802e60bed75bc90467e6969ba9a09f5a2"
+    }
+  ]
+}

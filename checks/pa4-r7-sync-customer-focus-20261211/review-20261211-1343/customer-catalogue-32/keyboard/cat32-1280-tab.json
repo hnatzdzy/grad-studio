@@ -1,0 +1,536 @@
+{
+  "toDrop": [
+    {
+      "tag": "input",
+      "id": "yc-extra-0",
+      "type": "checkbox",
+      "role": null,
+      "name": "Thuê áo cử nhân",
+      "rect": {
+        "x": 98,
+        "y": 638,
+        "w": 40,
+        "h": 40
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-extra-1",
+      "type": "checkbox",
+      "role": null,
+      "name": "Thuê áo dài",
+      "rect": {
+        "x": 98,
+        "y": 800,
+        "w": 40,
+        "h": 40
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "textarea",
+      "id": "yc-text",
+      "type": null,
+      "role": null,
+      "name": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+      "rect": {
+        "x": 65,
+        "y": 537,
+        "w": 1135,
+        "h": 226
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "type": "submit",
+      "role": null,
+      "name": "Gửi yêu cầu",
+      "rect": {
+        "x": 65,
+        "y": 812,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "type": null,
+      "role": null,
+      "name": "Grad Studio",
+      "rect": {
+        "x": 32,
+        "y": 534,
+        "w": 229,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "type": null,
+      "role": null,
+      "name": "Tin nhắn",
+      "rect": {
+        "x": 32,
+        "y": 534,
+        "w": 131,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "type": null,
+      "role": null,
+      "name": "Thông báo nhắc lịch",
+      "rect": {
+        "x": 32,
+        "y": 622,
+        "w": 316,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "type": null,
+      "role": null,
+      "name": "Lịch chụp của tôi",
+      "rect": {
+        "x": 32,
+        "y": 710,
+        "w": 269,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "type": "button",
+      "role": null,
+      "name": "Đăng xuất",
+      "rect": {
+        "x": 32,
+        "y": 798,
+        "w": 162,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    null,
+    {
+      "tag": "a",
+      "id": null,
+      "type": null,
+      "role": null,
+      "name": "Grad Studio",
+      "rect": {
+        "x": 32,
+        "y": 20,
+        "w": 229,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": true,
+      "vh": 900
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "type": "button",
+      "role": null,
+      "name": "Mở menu",
+      "rect": {
+        "x": 1145,
+        "y": 20,
+        "w": 88,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": true,
+      "vh": 900
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "type": null,
+      "role": null,
+      "name": "← Về cuộc trò chuyện",
+      "rect": {
+        "x": 32,
+        "y": 193,
+        "w": 345,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-pkg-1",
+      "type": "radio",
+      "role": null,
+      "name": "pkg-thu-nghiem-hai",
+      "rect": {
+        "x": 98,
+        "y": 638,
+        "w": 40,
+        "h": 40
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-headcount",
+      "type": "number",
+      "role": null,
+      "name": "12",
+      "rect": {
+        "x": 65,
+        "y": 614,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-date",
+      "type": "date",
+      "role": null,
+      "name": "2026-10-29",
+      "rect": {
+        "x": 65,
+        "y": 614,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-date",
+      "type": "date",
+      "role": null,
+      "name": "2026-10-29",
+      "rect": {
+        "x": 65,
+        "y": 614,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-date",
+      "type": "date",
+      "role": null,
+      "name": "2026-10-29",
+      "rect": {
+        "x": 65,
+        "y": 614,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-date",
+      "type": "date",
+      "role": null,
+      "name": "2026-10-29",
+      "rect": {
+        "x": 65,
+        "y": 614,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-time",
+      "type": "time",
+      "role": null,
+      "name": "06:30",
+      "rect": {
+        "x": 65,
+        "y": 812,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-time",
+      "type": "time",
+      "role": null,
+      "name": "06:30",
+      "rect": {
+        "x": 65,
+        "y": 812,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-time",
+      "type": "time",
+      "role": null,
+      "name": "06:30",
+      "rect": {
+        "x": 65,
+        "y": 812,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-time",
+      "type": "time",
+      "role": null,
+      "name": "06:30",
+      "rect": {
+        "x": 65,
+        "y": 812,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "button",
+      "id": "yc-extras-drop",
+      "type": "button",
+      "role": null,
+      "name": "Bỏ Trang điểm khỏi yêu cầu",
+      "rect": {
+        "x": 97,
+        "y": 614,
+        "w": 482,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    }
+  ],
+  "toSend": [
+    {
+      "tag": "input",
+      "id": "yc-extra-0",
+      "type": "checkbox",
+      "role": null,
+      "name": "Thuê áo cử nhân",
+      "rect": {
+        "x": 98,
+        "y": 783,
+        "w": 40,
+        "h": 40
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-extra-1",
+      "type": "checkbox",
+      "role": null,
+      "name": "Thuê áo dài",
+      "rect": {
+        "x": 98,
+        "y": 638,
+        "w": 40,
+        "h": 40
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "textarea",
+      "id": "yc-text",
+      "type": null,
+      "role": null,
+      "name": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+      "rect": {
+        "x": 65,
+        "y": 537,
+        "w": 1135,
+        "h": 226
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "type": "submit",
+      "role": null,
+      "name": "Gửi yêu cầu",
+      "rect": {
+        "x": 65,
+        "y": 812,
+        "w": 1135,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    }
+  ],
+  "back": [
+    {
+      "tag": "textarea",
+      "id": "yc-text",
+      "type": null,
+      "role": null,
+      "name": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+      "rect": {
+        "x": 65,
+        "y": 457,
+        "w": 1135,
+        "h": 226
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-extra-1",
+      "type": "checkbox",
+      "role": null,
+      "name": "Thuê áo dài",
+      "rect": {
+        "x": 98,
+        "y": 638,
+        "w": 40,
+        "h": 40
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "input",
+      "id": "yc-extra-0",
+      "type": "checkbox",
+      "role": null,
+      "name": "Thuê áo cử nhân",
+      "rect": {
+        "x": 98,
+        "y": 476,
+        "w": 40,
+        "h": 40
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    },
+    {
+      "tag": "button",
+      "id": "yc-extras-drop",
+      "type": "button",
+      "role": null,
+      "name": "Bỏ Trang điểm khỏi yêu cầu",
+      "rect": {
+        "x": 97,
+        "y": 416,
+        "w": 482,
+        "h": 88
+      },
+      "inView": true,
+      "coveredBy": null,
+      "inHeader": false,
+      "vh": 900
+    }
+  ]
+}

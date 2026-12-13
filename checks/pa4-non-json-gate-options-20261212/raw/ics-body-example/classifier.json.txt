@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "errors": [
+    "probe.md:46 GET /api/bookings/GS-1020/calendar: not allow-listed (an entry has this label but other example text: stale?) [notes: ]",
+    "allowlist entry probe.md GET /api/bookings/GS-1020/calendar matched no example (stale)"
+  ],
+  "allowed": [
+    "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]"
+  ]
+}

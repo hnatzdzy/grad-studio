@@ -1,0 +1,162 @@
+TAP version 13
+# {"action":"schedule","scenario":"live","type":"deposit","http":409,"body":{"error":{"code":"INVALID_STATUS","message":"Khách đang thanh toán. Bạn có thể đổi giờ sau 10:07 ngày 11/12/2026."}},"storedPayment":{"status":"Chờ thanh toán","settledAt":null},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin schedule deposit refuses a live gateway attempt without changing data
+ok 1 - R7 Admin schedule deposit refuses a live gateway attempt without changing data
+  ---
+  duration_ms: 1449.448
+  type: 'test'
+  ...
+# {"action":"schedule","scenario":"business equality","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Chờ cọc 30%","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-25T13:00:00+07:00","end":"2026-10-25T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-25T14:00:00+07:00","end":"2026-10-25T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-10-23T13:45:00+07:00","expiresAt":"2026-10-23T14:00:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-10-23T07:00:00.000Z"},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin schedule deposit expires exactly at the business deadline
+ok 2 - R7 Admin schedule deposit expires exactly at the business deadline
+  ---
+  duration_ms: 555.4073
+  type: 'test'
+  ...
+# {"action":"schedule","scenario":"gateway past","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Chờ cọc 30%","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-25T13:00:00+07:00","end":"2026-10-25T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-25T14:00:00+07:00","end":"2026-10-25T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-12-11T09:36:03+07:00","expiresAt":"2026-12-11T09:51:03+07:00","settledAt":"2026-12-11T09:51:03+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:51:03.005Z"},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin schedule deposit expires a gateway attempt already past its actual deadline
+ok 3 - R7 Admin schedule deposit expires a gateway attempt already past its actual deadline
+  ---
+  duration_ms: 529.4513
+  type: 'test'
+  ...
+# (node:36772) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"action":"schedule","scenario":"gateway equality (Date-only mock)","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Chờ cọc 30%","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-25T13:00:00+07:00","end":"2026-10-25T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-25T14:00:00+07:00","end":"2026-10-25T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-12-11T09:38:04+07:00","expiresAt":"2026-12-11T09:53:04+07:00","settledAt":"2026-12-11T09:53:04+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:53:04.000Z"},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin schedule deposit expires exactly at the captured gateway deadline
+ok 4 - R7 Admin schedule deposit expires exactly at the captured gateway deadline
+  ---
+  duration_ms: 465.1039
+  type: 'test'
+  ...
+# {"action":"schedule","blocked":{"pid":226,"started":"2026-12-11 02:52:03.970016+00"},"deadline":"2026-12-11 02:52:04.470016+00","observed":"2026-12-11 02:52:04.474498+00"}
+# {"action":"schedule","scenario":"lock crossing","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Chờ cọc 30%","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-25T13:00:00+07:00","end":"2026-10-25T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-25T14:00:00+07:00","end":"2026-10-25T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-12-11T09:37:04+07:00","expiresAt":"2026-12-11T09:52:04+07:00","settledAt":"2026-12-11T09:52:04+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:52:04.470Z"},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin schedule deposit persists expiry after waiting across the gateway deadline
+ok 5 - R7 Admin schedule deposit persists expiry after waiting across the gateway deadline
+  ---
+  duration_ms: 1006.7327
+  type: 'test'
+  ...
+# {"action":"schedule","scenario":"legacy expired","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Chờ cọc 30%","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-25T13:00:00+07:00","end":"2026-10-25T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-25T14:00:00+07:00","end":"2026-10-25T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:15:00+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-10-23T07:15:00.000Z"},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin schedule deposit expires a legacy attempt using its trusted VNPay URL
+ok 6 - R7 Admin schedule deposit expires a legacy attempt using its trusted VNPay URL
+  ---
+  duration_ms: 464.3408
+  type: 'test'
+  ...
+# {"action":"schedule","scenario":"legacy live","type":"deposit","http":409,"body":{"error":{"code":"INVALID_STATUS","message":"Khách đang thanh toán. Bạn có thể đổi giờ sau 09:00 ngày 01/12/2099."}},"storedPayment":{"status":"Chờ thanh toán","settledAt":null},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin schedule deposit refuses a live legacy URL without changing data
+ok 7 - R7 Admin schedule deposit refuses a live legacy URL without changing data
+  ---
+  duration_ms: 410.055
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"live","type":"deposit","http":409,"body":{"error":{"code":"INVALID_STATUS","message":"Khách đang thanh toán. Bạn có thể hủy booking sau 10:07 ngày 11/12/2026."}},"storedPayment":{"status":"Chờ thanh toán","settledAt":null},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin cancel deposit refuses a live gateway attempt without changing data
+ok 8 - R7 Admin cancel deposit refuses a live gateway attempt without changing data
+  ---
+  duration_ms: 385.6151
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"business equality","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-10-23T13:45:00+07:00","expiresAt":"2026-10-23T14:00:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-10-23T07:00:00.000Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel deposit expires exactly at the business deadline
+ok 9 - R7 Admin cancel deposit expires exactly at the business deadline
+  ---
+  duration_ms: 437.7504
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"gateway past","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-12-11T09:36:06+07:00","expiresAt":"2026-12-11T09:51:06+07:00","settledAt":"2026-12-11T09:51:06+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:51:06.588Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel deposit expires a gateway attempt already past its actual deadline
+ok 10 - R7 Admin cancel deposit expires a gateway attempt already past its actual deadline
+  ---
+  duration_ms: 387.5367
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"gateway equality (Date-only mock)","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-12-11T09:38:07+07:00","expiresAt":"2026-12-11T09:53:07+07:00","settledAt":"2026-12-11T09:53:07+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:53:07.000Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel deposit expires exactly at the captured gateway deadline
+ok 11 - R7 Admin cancel deposit expires exactly at the captured gateway deadline
+  ---
+  duration_ms: 397.0925
+  type: 'test'
+  ...
+# {"action":"cancel","blocked":{"pid":227,"started":"2026-12-11 02:52:07.37489+00"},"deadline":"2026-12-11 02:52:07.87489+00","observed":"2026-12-11 02:52:07.876587+00"}
+# {"action":"cancel","scenario":"lock crossing","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-12-11T09:37:07+07:00","expiresAt":"2026-12-11T09:52:07+07:00","settledAt":"2026-12-11T09:52:07+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:52:07.874Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel deposit persists expiry after waiting across the gateway deadline
+ok 12 - R7 Admin cancel deposit persists expiry after waiting across the gateway deadline
+  ---
+  duration_ms: 943.4534
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"legacy expired","type":"deposit","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":null,"editStatus":null,"previewsUploaded":null,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Thất bại","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:15:00+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-10-23T07:15:00.000Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel deposit expires a legacy attempt using its trusted VNPay URL
+ok 13 - R7 Admin cancel deposit expires a legacy attempt using its trusted VNPay URL
+  ---
+  duration_ms: 505.7158
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"legacy live","type":"deposit","http":409,"body":{"error":{"code":"INVALID_STATUS","message":"Khách đang thanh toán. Bạn có thể hủy booking sau 09:00 ngày 01/12/2099."}},"storedPayment":{"status":"Chờ thanh toán","settledAt":null},"storedBooking":"Chờ cọc 30%"}
+# Subtest: R7 Admin cancel deposit refuses a live legacy URL without changing data
+ok 14 - R7 Admin cancel deposit refuses a live legacy URL without changing data
+  ---
+  duration_ms: 537.9343
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"live","type":"remaining","http":409,"body":{"error":{"code":"INVALID_STATUS","message":"Khách đang thanh toán. Bạn có thể hủy booking sau 10:07 ngày 11/12/2026."}},"storedPayment":{"status":"Chờ thanh toán","settledAt":null},"storedBooking":"Đã đặt lịch"}
+# Subtest: R7 Admin cancel remaining refuses a live gateway attempt without changing data
+ok 15 - R7 Admin cancel remaining refuses a live gateway attempt without changing data
+  ---
+  duration_ms: 499.5832
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"business equality","type":"remaining","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":"Hoàn thành","editStatus":"Chưa bắt đầu","previewsUploaded":true,"editing":null},"payments":[{"id":"pay-2","bookingCode":"GS-1024","type":"remaining","amount":1260000,"status":"Thất bại","createdAt":"2026-10-23T13:45:00+07:00","expiresAt":"2026-10-23T14:00:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null},{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-10-23T07:00:00.000Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel remaining expires exactly at the business deadline
+ok 16 - R7 Admin cancel remaining expires exactly at the business deadline
+  ---
+  duration_ms: 459.292
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"gateway past","type":"remaining","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":"Hoàn thành","editStatus":"Chưa bắt đầu","previewsUploaded":true,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null},{"id":"pay-2","bookingCode":"GS-1024","type":"remaining","amount":1260000,"status":"Thất bại","createdAt":"2026-12-11T09:36:10+07:00","expiresAt":"2026-12-11T09:51:10+07:00","settledAt":"2026-12-11T09:51:10+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:51:10.363Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel remaining expires a gateway attempt already past its actual deadline
+ok 17 - R7 Admin cancel remaining expires a gateway attempt already past its actual deadline
+  ---
+  duration_ms: 434.5386
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"gateway equality (Date-only mock)","type":"remaining","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":"Hoàn thành","editStatus":"Chưa bắt đầu","previewsUploaded":true,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null},{"id":"pay-2","bookingCode":"GS-1024","type":"remaining","amount":1260000,"status":"Thất bại","createdAt":"2026-12-11T09:38:11+07:00","expiresAt":"2026-12-11T09:53:11+07:00","settledAt":"2026-12-11T09:53:11+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:53:11.000Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel remaining expires exactly at the captured gateway deadline
+ok 18 - R7 Admin cancel remaining expires exactly at the captured gateway deadline
+  ---
+  duration_ms: 435.5463
+  type: 'test'
+  ...
+# {"action":"cancel","blocked":{"pid":225,"started":"2026-12-11 02:52:11.221844+00"},"deadline":"2026-12-11 02:52:11.721844+00","observed":"2026-12-11 02:52:11.725493+00"}
+# {"action":"cancel","scenario":"lock crossing","type":"remaining","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":"Hoàn thành","editStatus":"Chưa bắt đầu","previewsUploaded":true,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null},{"id":"pay-2","bookingCode":"GS-1024","type":"remaining","amount":1260000,"status":"Thất bại","createdAt":"2026-12-11T09:37:11+07:00","expiresAt":"2026-12-11T09:52:11+07:00","settledAt":"2026-12-11T09:52:11+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-12-11T02:52:11.721Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel remaining persists expiry after waiting across the gateway deadline
+ok 19 - R7 Admin cancel remaining persists expiry after waiting across the gateway deadline
+  ---
+  duration_ms: 948.6928
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"legacy expired","type":"remaining","http":200,"body":{"booking":{"code":"GS-1024","conversationId":"conv-linh-1024","customerId":"u-linh","customerName":"Nguyễn Thùy Linh","createdBy":"u-thao","status":"Đã hủy","shootType":"Tốt nghiệp cá nhân","package":"Gói Tốt nghiệp Premium","packageId":"pkg-tot-nghiep-premium","price":1800000,"editedPhotos":30,"makeupRequired":true,"deposit":540000,"remaining":1260000,"extras":["Trang điểm"],"assignments":{"makeup":"u-mai","shoot":"u-tuan","edit":"u-tuan"},"items":[{"label":"Trang điểm","resources":["staff:mai"],"start":"2026-10-24T13:00:00+07:00","end":"2026-10-24T14:00:00+07:00"},{"label":"Chụp ảnh","resources":["staff:tuan","room:phong-b"],"start":"2026-10-24T14:00:00+07:00","end":"2026-10-24T16:00:00+07:00"}],"resourceDetails":[{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],"progress":{"shootStatus":"Hoàn thành","editStatus":"Chưa bắt đầu","previewsUploaded":true,"editing":null},"payments":[{"id":"pay-1","bookingCode":"GS-1024","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:00:00+07:00","lateReceipt":null},{"id":"pay-2","bookingCode":"GS-1024","type":"remaining","amount":1260000,"status":"Thất bại","createdAt":"2026-10-23T14:00:00+07:00","expiresAt":"2026-10-23T14:15:00+07:00","settledAt":"2026-10-23T14:15:00+07:00","lateReceipt":null}],"finalFileUrl":null}},"storedPayment":{"status":"Thất bại","settledAt":"2026-10-23T07:15:00.000Z"},"storedBooking":"Đã hủy"}
+# Subtest: R7 Admin cancel remaining expires a legacy attempt using its trusted VNPay URL
+ok 20 - R7 Admin cancel remaining expires a legacy attempt using its trusted VNPay URL
+  ---
+  duration_ms: 517.7231
+  type: 'test'
+  ...
+# {"action":"cancel","scenario":"legacy live","type":"remaining","http":409,"body":{"error":{"code":"INVALID_STATUS","message":"Khách đang thanh toán. Bạn có thể hủy booking sau 09:00 ngày 01/12/2099."}},"storedPayment":{"status":"Chờ thanh toán","settledAt":null},"storedBooking":"Đã đặt lịch"}
+# Subtest: R7 Admin cancel remaining refuses a live legacy URL without changing data
+ok 21 - R7 Admin cancel remaining refuses a live legacy URL without changing data
+  ---
+  duration_ms: 507.2857
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13245.7751

@@ -1,0 +1,36 @@
+# Excerpt of: gh run view --job <id> --log -R NhatVy177/grad-studio (read 2026-12-12 ~15:40 +07)
+backend	Set up job	﻿2026-12-11T07:33:38.8862469Z Current runner version: '2.338.2'
+# tests 680
+# pass 680
+# fail 0
+2/2 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT README.md: PASS
+14/14 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT admin.md: PASS
+11/11 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT auth.md: PASS
+11/11 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT availability.md: PASS
+12/12 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT bookings-admin.md: PASS
+9/9 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT bookings-customer.md: PASS
+4/4 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT catalogue.md: PASS
+8/8 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT conversations-admin.md: PASS
+19/19 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT conversations-customer.md: PASS
+FAIL  gallery.md:443  GET /api/previews/ph-GS-1020-001 → 200 (4 ms)
+        value: the example shows no body, the answer has ����^@^PJFIF^@^A^A^@^@^A^@^A^@^@��^@C^@^F^D^E^F^E^D^F^F^E^F^G^G^F^H ^P ^T^N^O ^P^W^T^X^X^W^T^V^V^Z^]%^_^Z
+17/18 examples answered as written; 1 FAIL line(s)
+PA#4 RESULT gallery.md: FAIL
+4/4 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT notifications-admin.md: PASS
+8/8 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT payments.md: PASS
+3/3 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT reminders.md: PASS
+52/52 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT staff-jobs.md: PASS
+PA#4 ALL FILES: 13/14 files passed; 1 failing example(s)

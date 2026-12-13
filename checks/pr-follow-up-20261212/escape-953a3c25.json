@@ -1,0 +1,12 @@
+{
+  "label": "953a3c25",
+  "steps": [
+    ["focus account trigger", "SUMMARY Tài khoản Nguyễn Thùy Linh [in header]"],
+    ["Enter", "SUMMARY Tài khoản Nguyễn Thùy Linh [in header]", "menu open=true"],
+    ["Tab 1", "BUTTON Đăng xuất [in header]", "menu open=true"],
+    ["Tab 2", "BUTTON Mở menu [in header]", "menu open=true"],
+    ["Tab 3", "A Xem gói chụp [outside header]", "menu open=true"],
+    ["focus first control in main", "A Xem gói chụp [outside header]", "menu open=true"],
+    ["Escape", "SUMMARY Tài khoản Nguyễn Thùy Linh [in header]", "menu open=false"]
+  ]
+}

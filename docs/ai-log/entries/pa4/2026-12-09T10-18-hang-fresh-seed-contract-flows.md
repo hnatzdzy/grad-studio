@@ -1,0 +1,38 @@
+### 2026-12-09 10:18 — Hằng — Make staff and conversation examples follow fresh Express state
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-09T10-02-hang-fresh-seed-contract-flows.md` (records commit `46874f7`, after the contract commit `193fb99`), on `hang/pa4-staff-gallery-api`. Change only the contracts and records. No commit or push.
+- **Changed (not committed):**
+  - `docs/api/staff-jobs.md`: *Examples* rewritten for a fresh seed and a fresh Express per file.
+    - GS-1020 is used for the list, detail and permissions, the PO 26 transitions and the uploads. The jump from `Chưa bắt đầu` to `Hoàn thành` first reaches `Chưa bắt đầu` with a real `PATCH`.
+    - Uploads: `ph-GS-1020-013` PNG stand-in, `-014` a real JPEG from `mock/data/previews/`, `-015` 2 MiB. All refused uploads are kept: 413, wrong bytes, wrong field, Mai, edit job, GS-1022 paid.
+    - The empty choice is read first, then Linh's choice is saved with `PUT …/selection` and read back with its note.
+    - PO 34 hold: a real remaining payment is left `Chờ thanh toán`. Shoot and make-up answer `409` (message and `expiresAt` written `…`), the same status `200`, an upload `201` and the edit job rule 9 `409`.
+    - The `pay-3/result` sequence is wrapped in `contract:pa3`. A GS-1022 editing/report sequence replaces it for PA#4: real photo changes, report with an HTTPS hand-off, an immediate retry, a due-date-only change keeping the report, stale versions 4 and 3 both `409`, the current version idempotent.
+    - The Admin hand-off read, the final-link lock and the GS-1023 reschedule/cancel → rule 5 examples are moved last, with Yến's requests as prerequisites.
+    - One Changes line.
+  - `docs/api/conversations-customer.md`:
+    - The chat message that leaves a proposal pending moves before the decline (checks `prop-linh-pending` `pending`, five messages).
+    - The decline example now has six messages.
+    - The Admin replacement chain is kept last as a Yến dependency.
+    - A PA#4 note and one Changes line. PO 36 is not claimed as implemented.
+  - `checks/pa4-contract-diagnosis-20261209.md`: section *Follow-up: fresh-seed examples*, with the correction below.
+  - `docs/ai-log/entries/pa4/2026-12-09T09-25-hang-contract-example-corrections.md`: an Update line correcting the failing totals.
+  - This entry.
+- **Not changed:** source, mock, tests, seed, helpers, runners, course checker, CI, dependencies, `docs/api/mock/pa3/`, root `AI-LOG.md`/`brief.md`, `client/dist/`.
+- **How the expected values were set:** a scratchpad script ran the planned request order on one fresh seed and Express, using existing APIs only, and printed every answer. The expected values follow those answers. Generated IDs, times and the gateway deadline are written `…`. The version numbers follow from the mutation order, explained in the contract.
+- **Checks (run by the assistant, sequentially):**
+  - Env: CI-like (random secrets, `VNP_TMN_CODE=CONTRACTCHECK`, `APP_NOW=2026-10-23T14:00`). DB `127.0.0.1:55437/gradstudio_test`. Reports outside the repo. No sandbox call.
+  - Baseline at `46874f7`: the two files were stashed, run and restored byte-identical. Results: staff-jobs 9/35, conversations-customer 15/18.
+  - After the changes: staff-jobs **46/52**, conversations-customer **16/18**. All 8 failures need Yến's Admin endpoints (404).
+  - Full PA4 runner: 7/14 files, 171 examples, 32 failing, exit 1 (before: 7/14, 154, 53). No endpoint lost coverage.
+  - Server tests, one at a time: `staff-jobs` 35/35, `R5-photo-choice` 16/16, `R6-steps` 13/13, `S5-upload` 13/13, `conversations-customer` 30/30, `S4-ownership` 4/4.
+  - `contract-targets.test.mjs` 4/4, PA3 checksums match, PA3 mock on port 3192 162/162.
+  - `npm run check` passed, `git diff --check` clean.
+  - Not run: the full server suite, browser checks.
+- **What was wrong:** the 09:25 entry and diagnosis gave 57 → 54 failing examples. Recounting the JSON reports this turn gave 56 → 53. Corrected with an Update line, not by rewriting.
+- **Still red / limits:**
+  - Yến: `bookings-admin`, `conversations-admin`, `notifications-admin`, and the 8 dependent examples above. While the final link is missing, the last GS-1022 example reopens the edit job (answer 200); it is placed last for that reason.
+  - Vy: the `availability` wording; the gallery binary runner proposal (not implemented).
+  - Static examples do not check the PO 34 expiry, several payments, the paid lock after a signed result or the equality of the retried `reportedAt`; `server/test/staff-jobs.test.js` does.
+  - PO 36 for a booking request, and proposal invalidation, are still not implemented.

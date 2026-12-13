@@ -1,0 +1,24 @@
+{
+  "blocked": {
+    "path": "/yeu-cau?conversationId=conv-first-reply",
+    "focus": "yc-extras-drop",
+    "error": "Bỏ Trang điểm khỏi yêu cầu trước khi gửi, vì danh mục không còn dịch vụ này."
+  },
+  "focusGeom": {
+    "tag": "button",
+    "id": "yc-extras-drop",
+    "type": "button",
+    "role": null,
+    "name": "Bỏ Trang điểm khỏi yêu cầu",
+    "rect": {
+      "x": 49,
+      "y": 80,
+      "w": 247,
+      "h": 66
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  }
+}
