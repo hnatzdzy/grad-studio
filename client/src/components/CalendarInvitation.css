@@ -1,0 +1,12 @@
+/* Leave room for whole words when text is enlarged inside a settings card. */
+.settings-card[aria-labelledby='studio-calendar'] {
+  padding-inline: var(--space-3);
+}
+
+.settings-card[aria-labelledby='studio-calendar'] .button {
+  max-width: 100%;
+  padding-inline: var(--space-2);
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   calendarSettings,
   connectCalendar,
@@ -7,12 +7,16 @@ import {
   retryInvitation,
 } from '../api/calendarInvitations.js';
 import { useApi } from '../api/useApi.js';
+import './CalendarInvitation.css';
 import AsyncView from './AsyncView.jsx';
 
 function CalendarAction({ label, action, reload }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const inFlight = useRef(false);
   async function perform() {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setError('');
     try {
@@ -22,6 +26,7 @@ function CalendarAction({ label, action, reload }) {
     } catch (e) {
       setError(e.message);
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }
@@ -40,7 +45,8 @@ function CalendarAction({ label, action, reload }) {
 }
 export function CalendarSettings() {
   const state = useApi(calendarSettings);
-  const connected = state.data?.connected;
+  const { connected, configured, recipientConfigured, reconnectRequired, needsAttention } =
+    state.data ?? {};
   return (
     <section className="settings-card" aria-labelledby="studio-calendar">
       <h2 className="card-label" id="studio-calendar">
@@ -54,15 +60,37 @@ export function CalendarSettings() {
         emptyMessage="Chưa có thông tin kết nối."
       >
         <p className="card-note">
-          {connected
-            ? 'Đã kết nối. Studio gửi lời mời khi lịch chụp được xác nhận. Ngắt kết nối sẽ tạm dừng cập nhật, các sự kiện đã gửi vẫn còn.'
-            : state.data?.configured
-              ? 'Kết nối lịch của studio để mời khách khi đặt lịch và báo khi đổi giờ hoặc hủy.'
-              : 'Chưa cấu hình Google Calendar trên máy chủ.'}
+          {!configured
+            ? 'Chưa cấu hình Google Calendar trên máy chủ.'
+            : reconnectRequired
+              ? 'Cần kết nối lại Google Calendar. Sau khi kết nối đúng tài khoản studio, các lời mời đang chờ sẽ tiếp tục được xử lý.'
+              : connected
+                ? 'Đã kết nối. Ngắt kết nối sẽ tạm dừng cập nhật, các sự kiện đã gửi vẫn còn.'
+                : 'Kết nối lịch của studio để quản lý lời mời.'}
         </p>
-        {state.data?.configured && (
+        {configured && !recipientConfigured && (
+          <p className="card-note">
+            Chưa cấu hình người nhận được duyệt. Studio đang tạm dừng gửi lời mời.
+          </p>
+        )}
+        {connected && recipientConfigured && (
+          <p className="card-note">Studio chỉ gửi lời mời cho người nhận đã được duyệt.</p>
+        )}
+        {needsAttention && (
+          <p className="card-note">
+            Có lời mời cần kiểm tra. Hãy kiểm tra sự kiện trên lịch gốc và tài khoản studio đã kết
+            nối.
+          </p>
+        )}
+        {configured && (
           <CalendarAction
-            label={connected ? 'Ngắt kết nối' : 'Kết nối Google Calendar'}
+            label={
+              connected
+                ? 'Ngắt kết nối'
+                : reconnectRequired
+                  ? 'Kết nối lại Google Calendar'
+                  : 'Kết nối Google Calendar'
+            }
             action={connected ? disconnectCalendar : connectCalendar}
             reload={state.reload}
           />
@@ -72,6 +100,9 @@ export function CalendarSettings() {
   );
 }
 const labels = {
+  paused: 'Studio đang tạm dừng cập nhật lời mời. Vui lòng theo dõi lịch trong booking.',
+  attention:
+    'Studio cần kiểm tra sự kiện trên Google Calendar. Vui lòng theo dõi lịch trong booking.',
   sent: 'Đã gửi lời mời',
   pending: 'Đang chờ cập nhật lời mời',
   cancelled: 'Đã hủy lời mời',
@@ -80,20 +111,45 @@ const labels = {
 export function BookingInvitation({ code }) {
   const load = useCallback(() => getInvitation(code), [code]);
   const state = useApi(load);
-  const status = state.data?.status;
-  const reload = state.reload;
+  const heading = useRef(null);
+  const [updated, setUpdated] = useState(null);
+  const status = (updated ?? state.data)?.status;
   useEffect(() => {
     if (status !== 'pending') return;
-    const timer = setTimeout(reload, 10000);
-    return () => clearTimeout(timer);
-  }, [status, reload]);
+    let active = true;
+    let timer;
+    async function poll() {
+      try {
+        const next = await load();
+        if (!active) return;
+        if (next.status !== 'pending') {
+          setUpdated(next);
+          return;
+        }
+      } catch {
+        // Keep the last known status during a background network failure.
+      }
+      if (active) timer = setTimeout(poll, 10000);
+    }
+    timer = setTimeout(poll, 10000);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [status, load]);
+  function retried() {
+    setUpdated({ status: 'pending' });
+    heading.current?.focus();
+  }
   if (state.status === 'ready' && !status) return null;
   return (
     <aside aria-label="Lời mời Google Calendar">
-      <strong>Google Calendar</strong>
+      <strong tabIndex={-1} ref={heading}>
+        Google Calendar
+      </strong>
       <AsyncView
         {...state}
-        onRetry={reload}
+        onRetry={state.reload}
         loadingMessage="Đang tải lời mời…"
         isEmpty={!status}
         emptyMessage="Chưa có lời mời."
@@ -101,7 +157,7 @@ export function BookingInvitation({ code }) {
         <p role="status">{labels[status]}</p>
         {status === 'sent' && <p>Bạn có thể xác nhận tham dự trong email mời của studio.</p>}
         {status === 'error' && (
-          <CalendarAction label="Thử lại" action={() => retryInvitation(code)} reload={reload} />
+          <CalendarAction label="Thử lại" action={() => retryInvitation(code)} reload={retried} />
         )}
       </AsyncView>
     </aside>
