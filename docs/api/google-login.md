@@ -29,7 +29,7 @@ Anyone using the browser that started the challenge. JSON with one of these exac
 
 Resubmit the credential in memory for completion. Validate Google's RS256 signature against Google's rotating public keys, issuer, exact Login client audience, expiry, verified email, subject and browser nonce at each call. Use real time regardless of APP_NOW. The unique Google subject identifies a linked customer even if Google changes their email. Never silently reassign an existing link or change a stored address. A successful transaction consumes the challenge, records sign-in and commits any new customer and unique binding together. Return 200 with `{"token":"…","user":{"id":"…","name":"…","role":"customer"}}` using the ordinary GradStudio session lifetime. Never persist or log credentials. Cancelling the chooser creates no session.
 
-Errors follow [README.md](README.md). Invalid shape, unknown fields or invalid profile return 400 VALIDATION_FAILED with details.fields. Missing, expired, reused or mismatched browser challenge, invalid token, wrong password, inactive or privileged account and conflicting identity return 401 UNAUTHENTICATED. A stale completion step or concurrent conflicting link returns 409 INVALID_STATUS. Missing configuration or unavailable verification keys return 503 INTERNAL. Unexpected failures use 500 INTERNAL.
+Errors follow [README.md](README.md). Invalid shape, unknown fields or invalid profile return 400 VALIDATION_FAILED with details.fields. Missing, expired, reused or mismatched browser challenge, invalid token, wrong password, inactive or privileged account and conflicting identity return 401 UNAUTHENTICATED. Only a verified Google challenge matching an active unlinked customer with an incorrect password receives `details.fields.password` and message `Mật khẩu không đúng.`. This 401 keeps the current challenge valid for correction until its original expiry. Other authentication refusals remain generic. Concurrent callers sharing a failed key request all receive 503. A stale completion step or concurrent conflicting link returns 409 INVALID_STATUS. Missing configuration or unavailable verification keys return 503 INTERNAL. Unexpected failures use 500 INTERNAL.
 
 Offline example with no credential. Successful exchanges require signed credentials and are tested via offline HTTP with a test key pair.
 
@@ -48,5 +48,7 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-14: Specify safe password correction and shared key lookup failures after Hằng's review of #97.
 
 - 2026-12-13: Specify separate customer identity and browser challenge handling. No Calendar scopes or change to password endpoints.
