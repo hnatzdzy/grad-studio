@@ -3,6 +3,10 @@ import { getCatalogue } from '../../api/catalogue.js';
 import { useApi } from '../../api/useApi.js';
 import PublicFooter from './PublicFooter.jsx';
 import PublicHeader from './PublicHeader.jsx';
+import {
+  CustomerNotificationsBoundary,
+  CustomerNotificationWarning,
+} from '../customer/CustomerNotificationsContext.jsx';
 import './public.css';
 
 // The shell of the three F1 catalogue pages (/, /goi, /goi/:packageId) and of the two F3
@@ -18,12 +22,15 @@ import './public.css';
 export default function PublicLayout() {
   const catalogue = useApi(getCatalogue);
   return (
-    <div className="pub">
-      <PublicHeader />
-      <main className="pub-main">
-        <Outlet context={catalogue} />
-      </main>
-      <PublicFooter catalogue={catalogue} />
-    </div>
+    <CustomerNotificationsBoundary>
+      <div className="pub">
+        <PublicHeader />
+        <main className="pub-main" tabIndex={-1}>
+          <CustomerNotificationWarning />
+          <Outlet context={catalogue} />
+        </main>
+        <PublicFooter catalogue={catalogue} />
+      </div>
+    </CustomerNotificationsBoundary>
   );
 }

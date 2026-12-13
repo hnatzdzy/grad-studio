@@ -1,0 +1,16 @@
+{
+  "nodeImage": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "npmVersion": "10.9.9",
+  "postgresImage": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+  "internalNetwork": "true",
+  "sourceCommit": "7503ebfa94cb0902bba904cffeb307304c8eef7e",
+  "sourceBranch": "yen/bookings-admin",
+  "postgresVersion": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1)",
+  "nodeLimits": {
+    "NanoCpus": 1000000000,
+    "Memory": 1073741824,
+    "MemorySwap": 1073741824,
+    "PidsLimit": 256
+  },
+  "integratedPR84Commit": "a8f6a806da03dff62ba7b2909d19d77fe9c2ae0c"
+}

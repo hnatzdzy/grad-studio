@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "errors": [
+    "checker exit 2 is not a comparison result",
+    "no usable checker report"
+  ],
+  "allowed": []
+}
