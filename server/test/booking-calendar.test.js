@@ -97,8 +97,8 @@ test('Calendar exports both GS-1024 milestones at the exact Vietnam instants', a
     ['GS-1024: Trang điểm', 'GS-1024: Chụp ảnh'],
   );
   assert.equal(field(e[1], 'LOCATION'), 'Phòng B');
-  for (const x of e) {
-    assert.match(field(x, 'UID'), /^GS-1024-(makeup|shoot)@gradstudio\.local$/);
+  for (const [position, x] of e.entries()) {
+    assert.equal(field(x, 'UID'), `GS-1024-m${position}@gradstudio.local`);
     assert.equal(field(x, 'DTSTAMP'), '20261023T070000Z');
   }
 });
@@ -221,3 +221,45 @@ test('Calendar validates codes, queries and real GET bodies without weakening au
   assert.equal(body.body.error.code, 'VALIDATION_FAILED');
   assert.equal((await read()).status, 200);
 });
+
+for (const count of [1, 3, 10]) {
+  test(`Calendar exports the exact ${count} stored milestones of a confirmed booking`, async () => {
+    await db.query("DELETE FROM booking_items WHERE booking_code = 'GS-1020'");
+    const expected = [];
+    for (let position = 0; position < count; position++) {
+      const label =
+        ['Trang điểm và làm tóc', 'Chụp ảnh gia đình', 'Chụp ngoại cảnh'][position] ??
+        `Mốc ${position}`;
+      const start = new Date(Date.UTC(2026, 9, 17, position, 10));
+      const end = new Date(Date.UTC(2026, 9, 17, position, 40));
+      await db.query(
+        "INSERT INTO booking_items (booking_code, position, label, start_at, end_at) VALUES ('GS-1020', $1, $2, $3, $4)",
+        [position, label, start, end],
+      );
+      const hour = String(position).padStart(2, '0');
+      expected.push([
+        `GS-1020-m${position}@gradstudio.local`,
+        `GS-1020: ${label}`,
+        `20261017T${hour}1000Z`,
+        `20261017T${hour}4000Z`,
+      ]);
+    }
+    const response = await read();
+    assert.equal(response.status, 200, response.text);
+    assert.deepEqual(
+      events(response.text).map((event) =>
+        ['UID', 'SUMMARY', 'DTSTART', 'DTEND'].map((key) => field(event, key)),
+      ),
+      expected,
+    );
+    await db.query(
+      "UPDATE booking_items SET label = 'Lịch mới', start_at = start_at + interval '1 day', end_at = end_at + interval '1 day' WHERE booking_code = 'GS-1020'",
+    );
+    const revised = await read();
+    assert.equal(revised.status, 200, revised.text);
+    assert.deepEqual(
+      events(revised.text).map((event) => field(event, 'UID')),
+      expected.map(([uid]) => uid),
+    );
+  });
+}
