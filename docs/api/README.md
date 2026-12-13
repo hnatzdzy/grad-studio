@@ -60,7 +60,7 @@ A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong
 | 413 | `FILE_TOO_LARGE` | An uploaded file is larger than the limit of its endpoint (`details.field`, `details.maxBytes`) |
 | 402 | `PAYMENT_FAILED` | The test gateway declined the payment |
 | 500 | `INTERNAL` | Unexpected server error (message is generic) |
-| 503 | `INTERNAL` | Payment gateway has not been configured; no payment is created |
+| 503 | `INTERNAL` | Payment gateway or Google identity verification unavailable |
 
 Add a code here in the same commit that first uses it.
 
@@ -125,6 +125,8 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 
 | Method | Path | Roles | File |
 | --- | --- | --- | --- |
+| GET | `/api/auth/google` | public | [google-login.md](google-login.md) |
+| POST | `/api/auth/google` | public (customer sessions only) | [google-login.md](google-login.md) |
 | POST | `/api/auth/login` | public | [auth.md](auth.md) |
 | POST | `/api/auth/register` | public (creates customer only) | [auth.md](auth.md) |
 | GET | `/api/auth/me` | customer, staff, admin, superadmin | [auth.md](auth.md) |
@@ -204,6 +206,8 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-13: Add Google sign-in and registration for customer accounts.
 
 - 2026-12-11: Record Vy's subsequent approval/implementation on the review branch and remove obsolete planned-only labels. No endpoint behaviour changed; full integration/merge remains separate from the passing review-only diagnostic.
 
