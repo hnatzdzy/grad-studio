@@ -34,7 +34,9 @@ function GoogleAttempt({ restart }) {
         else acceptSession(data);
       } catch (e) {
         if (!alive.current) return;
-        if (e.status === 400 && values) {
+        const wrongPassword =
+          e.status === 401 && values?.password !== undefined && e.fields?.password;
+        if (values && (e.status === 400 || wrongPassword)) {
           setFields(e.fields);
           form.current?.elements.namedItem(Object.keys(e.fields)[0])?.focus();
         } else {
@@ -102,7 +104,7 @@ function GoogleAttempt({ restart }) {
     };
   }, [submit]);
   useEffect(() => {
-    form.current?.querySelector('input,button')?.focus();
+    if (step === 'profile' || step === 'link') form.current?.querySelector('input')?.focus();
   }, [step]);
   if (step === 'disabled') return null;
   const profile = step === 'profile';
@@ -141,7 +143,7 @@ function GoogleAttempt({ restart }) {
         </p>
       )}
       {error && (
-        <div ref={form}>
+        <div>
           <AuthNotice error>
             <p>{error}</p>
             <button className="auth-retry" type="button" onClick={restart}>
