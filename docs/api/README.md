@@ -164,6 +164,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PUT | `/api/admin/notifications/{id}/read` | admin | [notifications-admin.md](notifications-admin.md) |
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
+| GET | `/api/bookings/{code}/receipts` | customer owner, admin | [payment-receipts.md](payment-receipts.md) |
 | GET | `/api/payments/providers` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/vnpay/confirm` | customer | [payments.md](payments.md) |
@@ -206,6 +207,8 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-13: Document read-only payment receipts for the owner and Admin.
 
 - 2026-12-13: Add Google sign-in and registration for customer accounts.
 
