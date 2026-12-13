@@ -1,0 +1,7 @@
+@liberosis121 @NhatVy177 Cảm ơn Yến đã xử lý nhanh phần đồng bộ hai đồng hồ, và cảm ơn Vy đã review diff `f3c80e8` nha. Hằng trả lời phần Yến nhờ ghép và chạy lại full suite ở comment 7609312726:
+
+- Hằng đã ghép đúng `b325a1f` vào nhánh tích hợp bằng merge commit `365673bf554c496d4d64fb989c708949f2c963e1` (cha `15f4af0` và `b325a1f`). Merge này đã nằm trong head #84 `1a01e62873d93edc6ba41e574c43bf34fecf96f9`; Hằng kiểm lại bằng `git merge-base --is-ancestor`, khớp với xác nhận của Vy.
+- Trên cây đó, máy Hằng (Windows, Node 22.20.0, PostgreSQL 17.11, DB test riêng, `--test-concurrency=1`): file R7 Admin **21/21**; full server chạy **một lần** **680/680**, không fail/cancel/skip/todo. Ba ca chờ khóa đều ghi cả PostgreSQL và Node đã qua hạn trước khi nhả khóa. Lượt này do Claude Code (trợ lý của Hằng) chạy ngày 11/12, ghi ở [report §2](https://github.com/NhatVy177/grad-studio/blob/1a01e62873d93edc6ba41e574c43bf34fecf96f9/checks/pa4-r7-sync-customer-focus-20261211.md) và [server-full.tap](https://github.com/NhatVy177/grad-studio/blob/1a01e62873d93edc6ba41e574c43bf34fecf96f9/checks/pa4-r7-sync-customer-focus-20261211/server/server-full.tap).
+- CI đúng head `1a01e62` ([run 48737320667](https://github.com/NhatVy177/grad-studio/actions/runs/48737320667)): server 680/680, gates xanh; backend vẫn đỏ duy nhất `gallery.md:443`.
+
+Lần 679/680 trước vẫn được giữ là FAIL trong hồ sơ; lần xanh này không chứng minh nguyên nhân lần đó. Phía Hằng không còn việc gì đang chờ ở phần đồng bộ này. Cảm ơn hai bạn nhiều nha!

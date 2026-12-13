@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GradStudio//Booking Calendar//VI
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:GS-1020-makeup@gradstudio.local
+DTSTAMP:20261023T070000Z
+DTSTART:20261017T013000Z
+DTEND:20261017T020000Z
+SUMMARY:GS-1020: Trang điểm
+LOCATION:GradStudio
+DESCRIPTION:Lịch chụp tại GradStudio. Lịch đã nhập không tự 
+ cập nhật khi studio đổi giờ.
+END:VEVENT
+BEGIN:VEVENT
+UID:GS-1020-shoot@gradstudio.local
+DTSTAMP:20261023T070000Z
+DTSTART:20261017T020000Z
+DTEND:20261017T030000Z
+SUMMARY:GS-1020: Chụp ảnh
+LOCATION:Phòng B
+DESCRIPTION:Lịch chụp tại GradStudio. Lịch đã nhập không tự 
+ cập nhật khi studio đổi giờ.
+END:VEVENT
+END:VCALENDAR

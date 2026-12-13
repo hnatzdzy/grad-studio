@@ -1,0 +1,936 @@
+{
+  "label": "1a01e628",
+  "base": "http://127.0.0.1:5194",
+  "at": "2026-12-12T09:24:56.175Z",
+  "A": [
+    {
+      "session": "none",
+      "path": "/",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue"]
+    },
+    {
+      "session": "none",
+      "path": "/goi",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue"]
+    },
+    {
+      "session": "none",
+      "path": "/goi/pkg-ky-yeu",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue/packages/pkg-ky-yeu", "GET /api/catalogue"]
+    },
+    {
+      "session": "Linh token",
+      "path": "/",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue", "GET /api/auth/me"]
+    },
+    {
+      "session": "Linh token",
+      "path": "/goi",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue", "GET /api/auth/me"]
+    },
+    {
+      "session": "Linh token",
+      "path": "/goi/pkg-ky-yeu",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue/packages/pkg-ky-yeu", "GET /api/catalogue", "GET /api/auth/me"]
+    }
+  ],
+  "B": [],
+  "C": [
+    {
+      "name": "page loaded, top",
+      "innerHeight": 850,
+      "scrollY": 0,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 753,
+        "bottom": 850,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "BODY",
+      "focusVisible": false,
+      "check": {
+        "top": 711,
+        "bottom": 735,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 97,
+      "number": {
+        "top": 845,
+        "bottom": 869,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 5,
+      "zoom": {
+        "top": 829,
+        "bottom": 873,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 21,
+      "tile": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 97,
+      "hitAtLabelBottom": null
+    },
+    {
+      "name": "scripted focus() on the last check box, no prior key",
+      "innerHeight": 850,
+      "scrollY": 0,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 753,
+        "bottom": 850,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last check",
+      "focusVisible": false,
+      "check": {
+        "top": 711,
+        "bottom": 735,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 97,
+      "number": {
+        "top": 845,
+        "bottom": 869,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 5,
+      "zoom": {
+        "top": 829,
+        "bottom": 873,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 21,
+      "tile": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 97,
+      "hitAtLabelBottom": null
+    },
+    {
+      "name": "Tab 1 from the second-last check box",
+      "innerHeight": 850,
+      "scrollY": 402,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 489,
+        "bottom": 586,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "cu-g-zoom",
+      "focusVisible": true,
+      "check": {
+        "top": 309,
+        "bottom": 333,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 0,
+      "number": {
+        "top": 443,
+        "bottom": 467,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 0,
+      "zoom": {
+        "top": 427,
+        "bottom": 471,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 0,
+      "tile": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 0,
+      "hitAtLabelBottom": "label"
+    },
+    {
+      "name": "Tab 2 (expected: last check box)",
+      "innerHeight": 850,
+      "scrollY": 402,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 489,
+        "bottom": 586,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last check",
+      "focusVisible": true,
+      "check": {
+        "top": 309,
+        "bottom": 333,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 0,
+      "number": {
+        "top": 443,
+        "bottom": 467,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 0,
+      "zoom": {
+        "top": 427,
+        "bottom": 471,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 0,
+      "tile": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 0,
+      "hitAtLabelBottom": "label"
+    },
+    {
+      "name": "Tab 3 (expected: last zoom button)",
+      "innerHeight": 850,
+      "scrollY": 402,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 489,
+        "bottom": 586,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last zoom",
+      "focusVisible": true,
+      "check": {
+        "top": 309,
+        "bottom": 333,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 0,
+      "number": {
+        "top": 443,
+        "bottom": 467,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 0,
+      "zoom": {
+        "top": 427,
+        "bottom": 471,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 0,
+      "tile": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 0,
+      "hitAtLabelBottom": "label"
+    },
+    {
+      "name": "scripted focus() on the last check box after key use",
+      "innerHeight": 850,
+      "scrollY": 0,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 753,
+        "bottom": 850,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last check",
+      "focusVisible": true,
+      "check": {
+        "top": 711,
+        "bottom": 735,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 97,
+      "number": {
+        "top": 845,
+        "bottom": 869,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 5,
+      "zoom": {
+        "top": 829,
+        "bottom": 873,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 21,
+      "tile": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 97,
+      "hitAtLabelBottom": null
+    },
+    {
+      "name": "Tab walk through the grid",
+      "width": 768,
+      "height": 850,
+      "stops": [
+        {
+          "tile": 1,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 1,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [711, 735],
+          "tile_box": [705, 875],
+          "barTop": 753,
+          "tileShown": 49,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "check",
+          "scrollY": 402,
+          "control_box": [309, 333],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "check",
+          "scrollY": 402,
+          "control_box": [309, 333],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "check",
+          "scrollY": 402,
+          "control_box": [309, 333],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        }
+      ]
+    },
+    {
+      "name": "Tab walk through the grid",
+      "width": 360,
+      "height": 800,
+      "stops": [
+        {
+          "tile": 1,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [430, 454],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 1,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [482, 526],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [430, 454],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [482, 526],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [430, 454],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [482, 526],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [542, 566],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [594, 638],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [542, 566],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [594, 638],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [542, 566],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [594, 638],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [654, 678],
+          "tile_box": [648, 752],
+          "barTop": 679,
+          "tileShown": 31,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [390, 434],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [338, 362],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [390, 434],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [338, 362],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [390, 434],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [450, 474],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [502, 546],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [450, 474],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [502, 546],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [450, 474],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [502, 546],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        }
+      ]
+    },
+    {
+      "name": "touch on both triggers",
+      "headerBefore": 65,
+      "touch": []
+    }
+  ],
+  "D": {}
+}

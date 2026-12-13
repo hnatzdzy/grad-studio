@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "errors": [
+    "probe.md:33: allow-listed, but no body note (empty body?)"
+  ],
+  "allowed": [
+    "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+  ]
+}

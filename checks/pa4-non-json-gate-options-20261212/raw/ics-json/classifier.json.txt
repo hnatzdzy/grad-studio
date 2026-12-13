@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "errors": [
+    "probe.md:46 GET /api/bookings/GS-1020/calendar: first bytes do not look like ics [notes: 73 chars, sha256 cf4d11e33e17]"
+  ],
+  "allowed": [
+    "probe.md:33 GET /api/previews/ph-GS-1020-001: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 76 chars, sha256 5c78675a007c]"
+  ]
+}
