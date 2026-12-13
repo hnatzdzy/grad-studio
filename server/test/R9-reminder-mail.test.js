@@ -259,3 +259,129 @@ test('R9 records SMTP failure and retries that reminder on the next run', async 
   assert.match(mailText(box.messages[0].data), /\bGS-1024\b/);
   assert.equal((await accountRow('u-linh')).email_status, 'Đã gửi');
 });
+
+// PA4 10b integration coverage. Reuse this file's real SMTP receiver and npm CLI runner.
+// Only the starting fixture uses SQL/shared setup: the cancellation and move under test must
+// happen through Admin HTTP, with a success assertion before any mail check.
+async function adminReminderPair(t) {
+  const previousClock = app.app.locals.now;
+  app.app.locals.now = now;
+  t.after(() => {
+    app.app.locals.now = previousClock;
+  });
+  await setBookingState(db, 'GS-1023', 'Đã đặt lịch', { now });
+  // An's independent starting appointment is 25 October; Linh's remains 24 October.
+  await db.query(
+    "UPDATE booking_items SET start_at = start_at + interval '2 days', end_at = end_at + interval '2 days' WHERE booking_code = $1",
+    ['GS-1023'],
+  );
+  const other = await scheduleReminders({ db, now }, { code: 'GS-1023' });
+  assert.equal(other.sendAt, '2026-10-24T13:00:00+07:00');
+  const an = (await db.query('SELECT email FROM users WHERE id = $1', ['u-an'])).rows[0].email;
+  return { other, an };
+}
+
+async function storedReminder(id) {
+  return (await db.query('SELECT * FROM reminders WHERE id = $1', [id])).rows[0];
+}
+
+test('R9 Admin HTTP cancellation sends zero mail at the cancelled deadline while another booking still delivers', async (t) => {
+  const { other, an } = await adminReminderPair(t);
+  const box = await startMailbox(t);
+  const cancelled = await app.request('POST', '/api/admin/bookings/GS-1024/cancel', {
+    token: tokenFor('thao'),
+  });
+  assert.equal(cancelled.status, 200, cancelled.text);
+  assert.equal(cancelled.body.booking.status, 'Đã hủy');
+  const removed = await storedReminder(reminder.id);
+  assert.ok(removed.replaced_at, 'HTTP cancellation removes the pending reminder');
+  assert.equal(removed.sent_at, null);
+
+  await runReminders(box, '2026-10-23T13:00');
+  assert.equal(box.messages.length, 0, 'cancelled booking sends no email at its deadline');
+  await runReminders(box, '2026-10-24T13:00');
+  assert.equal(
+    box.messages.length,
+    1,
+    'SMTP and CLI still deliver the independent eligible booking',
+  );
+  assert.deepEqual(box.messages[0].recipients, [an]);
+  const text = mailText(box.messages[0].data);
+  assert.match(text, /\bGS-1023\b/);
+  assert.doesNotMatch(text, /\bGS-1024\b/);
+  assert.equal((await storedReminder(other.id)).email_status, 'Đã gửi');
+  assert.equal((await storedReminder(reminder.id)).sent_at, null);
+  await runReminders(box, '2026-10-24T13:00');
+  assert.equal(box.messages.length, 1);
+});
+
+test('R9 Admin HTTP reschedule replaces the old reminder and sends the new makeup time exactly once', async (t) => {
+  const { other, an } = await adminReminderPair(t);
+  const box = await startMailbox(t);
+  const cancelled = await app.request('POST', '/api/admin/bookings/GS-1024/cancel', {
+    token: tokenFor('thao'),
+  });
+  assert.equal(cancelled.status, 200, cancelled.text);
+  assert.equal(cancelled.body.booking.status, 'Đã hủy');
+  const items = [
+    {
+      resources: ['staff:mai'],
+      start: '2026-10-26T10:00:00+07:00',
+      end: '2026-10-26T11:00:00+07:00',
+    },
+    {
+      resources: ['staff:tuan', 'room:phong-b'],
+      start: '2026-10-26T11:00:00+07:00',
+      end: '2026-10-26T13:00:00+07:00',
+    },
+  ];
+  const moved = await app.request('PATCH', '/api/admin/bookings/GS-1023/schedule', {
+    token: tokenFor('thao'),
+    body: { items },
+  });
+  assert.equal(moved.status, 200, moved.text);
+  assert.equal(moved.body.booking.status, 'Đã đặt lịch');
+  assert.deepEqual(
+    moved.body.booking.items.map(({ resources, start, end }) => ({ resources, start, end })),
+    items,
+  );
+  const current = (
+    await db.query('SELECT * FROM reminders WHERE booking_code = $1 AND replaced_at IS NULL', [
+      'GS-1023',
+    ])
+  ).rows;
+  assert.equal(current.length, 1);
+  const next = current[0];
+  assert.notEqual(next.id, other.id);
+  assert.equal(next.milestone_at.toISOString(), '2026-10-26T03:00:00.000Z');
+  assert.equal(
+    next.send_at.toISOString(),
+    '2026-10-25T03:00:00.000Z',
+    '24 hours before makeup, not the later shoot',
+  );
+  assert.equal(next.email_status, 'Chưa gửi');
+  assert.equal(next.sent_at, null);
+  assert.ok((await storedReminder(other.id)).replaced_at);
+
+  for (const at of ['2026-10-23T13:00', '2026-10-24T13:00', '2026-10-25T09:59']) {
+    await runReminders(box, at);
+    assert.equal(box.messages.length, 0, `no cancelled, old-time or premature email at ${at}`);
+    assert.equal((await storedReminder(next.id)).email_status, 'Chưa gửi');
+  }
+  await runReminders(box, '2026-10-25T10:00');
+  assert.equal(box.messages.length, 1);
+  assert.deepEqual(box.messages[0].recipients, [an]);
+  const text = mailText(box.messages[0].data);
+  assert.match(text, /\bGS-1023\b/);
+  assert.match(text, /Trang điểm 10:00–11:00 ngày 26\/10\/2026/);
+  assert.match(text, /Chụp ảnh 11:00–13:00 ngày 26\/10\/2026 tại Phòng B/);
+  assert.doesNotMatch(text, /GS-1024|25\/10\/2026|Trang điểm 13:00|Chụp ảnh 14:00/);
+  const sent = await storedReminder(next.id);
+  assert.equal(sent.email_status, 'Đã gửi');
+  assert.equal(sent.sent_at.toISOString(), '2026-10-25T03:00:00.000Z');
+  await runReminders(box, '2026-10-25T10:00');
+  assert.equal(box.messages.length, 1, 'running the real CLI again never duplicates delivery');
+  assert.deepEqual(await storedReminder(next.id), sent);
+  assert.equal((await storedReminder(other.id)).sent_at, null);
+  assert.equal((await storedReminder(reminder.id)).sent_at, null);
+});
