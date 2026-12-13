@@ -1,0 +1,30 @@
+{
+  "base": "http://127.0.0.1:5210",
+  "results": [
+    {
+      "name": "360: customer account is a menu, not a direct logout",
+      "ok": true
+    },
+    {
+      "name": "360: menu contains customer identity and sign-out",
+      "ok": true
+    },
+    {
+      "name": "360: Tab reaches the sign-out action",
+      "ok": true
+    },
+    {
+      "name": "360: Escape closes account menu and restores focus",
+      "ok": true
+    },
+    {
+      "name": "360: outside pointer closes account menu",
+      "ok": true
+    },
+    {
+      "name": "360: outside background restores trigger focus",
+      "ok": false
+    }
+  ],
+  "failure": "360: outside background restores trigger focus"
+}
