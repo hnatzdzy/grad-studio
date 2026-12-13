@@ -64,11 +64,11 @@ export default function BookingCalendarExport({ booking }) {
           có thể tạo sự kiện trùng tùy ứng dụng lịch.
         </p>
         <a
-          href="https://support.google.com/calendar/answer/37118?hl=en"
+          href="https://support.google.com/calendar/answer/37118?hl=vi"
           target="_blank"
           rel="noreferrer"
         >
-          Xem hướng dẫn của Google
+          Xem hướng dẫn của Google (mở trong thẻ mới)
         </a>
       </details>
     </div>
