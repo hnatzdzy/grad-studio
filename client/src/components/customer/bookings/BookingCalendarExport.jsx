@@ -3,7 +3,8 @@ import { getBookingCalendar } from '../../../api/bookingCalendar.js';
 import './booking-calendar-export.css';
 
 export default function BookingCalendarExport({ booking }) {
-  const [busy, setBusy] = useState(false);
+  const [phase, setPhase] = useState('idle');
+  const busy = phase === 'loading';
   const [error, setError] = useState(null);
   const request = useRef(null);
   useEffect(() => () => request.current?.abort(), []);
@@ -13,7 +14,7 @@ export default function BookingCalendarExport({ booking }) {
     if (request.current) return;
     const controller = new AbortController();
     request.current = controller;
-    setBusy(true);
+    setPhase('loading');
     setError(null);
     try {
       const blob = await getBookingCalendar(booking.code, controller.signal);
@@ -25,12 +26,13 @@ export default function BookingCalendarExport({ booking }) {
       document.body.append(link);
       link.click();
       link.remove();
+      setPhase('started');
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (failure) {
+      setPhase('idle');
       if (failure.name !== 'AbortError') setError(failure);
     } finally {
       request.current = null;
-      setBusy(false);
     }
   }
   return (
@@ -39,11 +41,14 @@ export default function BookingCalendarExport({ booking }) {
         type="button"
         className="cu-button cu-button-outline booking-calendar-download"
         onClick={download}
-        disabled={busy}
+        aria-disabled={busy}
         aria-describedby="booking-calendar-note"
       >
         {busy ? 'Đang tải lịch…' : error ? 'Thử tải lại lịch (.ics)' : 'Tải lịch chụp (.ics)'}
       </button>
+      <span className="visually-hidden" role="status">
+        {busy ? 'Đang tải lịch…' : phase === 'started' ? 'Đã yêu cầu trình duyệt tải lịch.' : ''}
+      </span>
       {error && (
         <p className="f7-alert" role="alert">
           {error.message}
