@@ -72,6 +72,68 @@ try {
     );
   };
   await rpc('Page.enable');
+  async function enter() {
+    for (const type of ['keyDown', 'keyUp']) {
+      await rpc('Input.dispatchKeyEvent', {
+        type,
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        ...(type === 'keyDown' ? { text: '\r' } : {}),
+      });
+    }
+  }
+  async function checkRetryFocus(label, font) {
+    // Reload after the original success and polling checks to start with a new error.
+    await evaluate('window.leaving = true');
+    await rpc('Page.reload');
+    await wait(
+      `!window.leaving && document.querySelector('aside[aria-label="Lời mời Google Calendar"] button')`,
+    );
+    await evaluate(`
+      document.documentElement.style.fontSize = '${font}px';
+      window.panel = document.querySelector('aside[aria-label="Lời mời Google Calendar"]');
+      window.retry = panel.querySelector('button');
+      window.hold = true;
+      retry.focus();
+    `);
+    await enter();
+    await wait('window.release && retry.textContent.includes("Đang xử lý")');
+    await evaluate(
+      'new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))',
+    );
+    check(await evaluate('document.activeElement === retry'), label + ' focus while sending');
+    await enter();
+    await evaluate('retry.click()');
+    check(await evaluate('requests === 1'), label + ' duplicate keyboard retry');
+    await evaluate('release(409)');
+    await wait('panel.querySelector("[role=alert]")');
+    check(await evaluate('document.activeElement === retry'), label + ' focus after 409');
+    check(
+      await evaluate(
+        'retry.textContent === "Thử lại" && panel.querySelector("[role=alert]").textContent === "Không thể thử lại."',
+      ),
+      label + ' retry after error',
+    );
+    await evaluate('retry.focus()');
+    await enter();
+    await wait('requests === 2 && window.release');
+    await evaluate('document.querySelector(".pub-logo").focus()');
+    check(
+      await evaluate('document.activeElement.matches(".pub-logo")'),
+      label + ' focus left invitation',
+    );
+    await evaluate('release(202)');
+    await wait('panel.textContent.includes("Đang chờ")');
+    check(
+      await evaluate('document.activeElement.matches(".pub-logo")'),
+      label + ' outside focus after 202',
+    );
+    check(
+      await evaluate('!panel.querySelector("[role=alert]") && requests === 2'),
+      label + ' recovered',
+    );
+  }
   await rpc('Page.addScriptToEvaluateOnNewDocument', {
     source: `
 const studio=location.pathname.includes('cai-dat');
@@ -82,7 +144,13 @@ window.fetch=async(url,opt)=>{
  const path=String(url);
  if(path==='/api/admin/calendar')return Response.json({configured:true,connected:false,recipientConfigured:true});
  if(path.endsWith('/invitation/retry')){
- window.requests++; await new Promise(r=>setTimeout(r,100));return Response.json({status:'pending'},{status:202})
+ window.requests++;
+ if(window.hold) {
+   const status=await new Promise(resolve=>{window.release=resolve});
+   window.release=null;
+   if(status===409)return Response.json({error:{code:'INVALID_STATUS',message:'Không thể thử lại.'}},{status});
+ } else await new Promise(r=>setTimeout(r,100));
+ return Response.json({status:'pending'},{status:202})
  }
  if(path.endsWith('/invitation')){
  if(!window.requests)return Response.json({status:'error'});
@@ -142,6 +210,7 @@ window.fetch=async(url,opt)=>{
               label + ' polling',
             );
           }
+          await checkRetryFocus(label, font);
         }
       }
       console.info('Checked ' + label);
