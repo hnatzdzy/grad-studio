@@ -1,0 +1,8 @@
+# node missing-report-probe.mjs (started 2026-12-12 16:33:50 +0700, node v22.20.0)
+full report (6 examples)                               examples  6  classifier PASS
+only the failing examples kept (2)                     examples  2  classifier PASS
+one passing JSON example dropped (5)                   examples  5  classifier PASS
+failing examples only, endpoints and covered emptied   examples  2  classifier PASS
+covered emptied, endpoints kept                        examples  6  classifier FAIL
+no examples, fails 0, exit 0                           examples  0  classifier FAIL
+# exit=0

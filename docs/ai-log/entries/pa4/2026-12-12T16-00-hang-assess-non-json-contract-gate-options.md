@@ -1,0 +1,43 @@
+### 2026-12-12 16:00 — Hằng — Assess the non-JSON contract gate options
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** [the brief](../../../brief/entries/pa4/2026-12-12T16-33-hang-assess-non-json-contract-gate-options.md), committed in `0f6b0906cd776462591ec84d61ff17a0ffc70769`. The brief's file name and heading say 16:33, but the commit time is 15:36:32 +07 and this turn started at 15:38. The brief was not changed.
+- **State at start (15:38 +07):** branch `hang/pa4-staff-gallery-api`, HEAD `a05d6192` (the brief's commit plus one later brief commit, no code change), ahead of `origin` (`1a01e62`) by 10. Index empty. Untracked: `client/dist/` (99 files) and 360 PNG. SHA-256 of all 99 dist files and all 2,045 PNG files in the tree taken, plus `git status` with every untracked file. The manual-test mock (`:3001`, PID 31112) and preview (`127.0.0.1:4173`, PID 31820) were already running.
+- **Changed (not staged or committed):**
+  - `checks/pa4-non-json-gate-options-20261212.md`: the report.
+  - `checks/pa4-non-json-gate-options-20261212/`:
+    - `README.md`;
+    - `probe/`: fixture server and data, fixture contract, driver, `classify-report.mjs` (option-3 proof of concept, not wired anywhere), `allowlist.json` (fixture), `count-strict-values.mjs`, `list-bodyless.mjs`;
+    - `raw/`: stdout, stderr, JSON and exit code of every checker run, classifier verdicts, summary, counts;
+    - `attempt-1-label-only/`: the failed first run;
+    - `github/`: CI and branch-protection excerpts.
+  - This entry.
+- **Read:** `../CODEX.md` (rules from 11/12), `AGENTS.md`, `CLAUDE.md`, `docs/requires/contract-check-README.md`, `contract-check.mjs`, the PA#3/PA#4/PA#5 rubrics and the milestones page, `checks/run-server-contract.mjs`, `contract-execution.mjs`, `contract-view.mjs`, `run-mock-contract.mjs`, `.github/workflows/ci.yml`, `HARNESS.md`, `BACKEND.md`, `checks/pa4-binary-checker-decision-20261211.md`, the removed adapter (`e90ef2b8`, `29d84483` README, Vy's 16:18 brief), `calendar.md` and `booking-calendar.test.js` at `af941c69`, `S5-upload.test.js`, and #84 comments 7560237944 and 7626378887.
+- **Read on GitHub (read-only):**
+  - Check runs and backend job logs: #84 `1a01e62` (680/680, PA#4 only `gallery.md:443`), #91 `66302b9` (699/699, same), `vy/booking-calendar-export` `af941c69` (no PR; 687/687, `calendar.md:35` and `gallery.md:443`), `main` `1ace55b` (no backend job).
+  - Branch protection 404, rulesets `[]`, `main` `protected: false`.
+- **Checks run by the assistant:**
+  - The probe (report §4). Unchanged course checker (SHA-256 `e50c242f…a34`, checked first), default and `--strict-values`, against a `node:http` fixture on random `127.0.0.1` ports, a fresh process per run: 28 scenarios plus 11 classifier-only controls. Final run started 15:52:40, driver exit 0, 56 fixture processes started, 0 left alive.
+  - Results:
+    - Strict fails the correct JPEG and ICS answers and passes only an empty body.
+    - A 404, HTML or JSON in place of the image gives the same failing-example list as the correct server.
+    - Default mode lets a wrong amount and a wrong error code through.
+    - The classifier passes the control, fails every negative control, and passes other bytes, a wrong content type and wrong ICS content. Only the fixture domain assertions catch those three.
+  - Static count on the PA#4 view: `a05d6192` 175 answer examples, 1 bodyless, about 1,392 literal values (85 error codes). `af941c69` 180, 2 bodyless.
+  - Prettier `--check` and ESLint on the new files; `node --check` on the 6 scripts; `npm run check` (passed); `git diff --no-index --check` on the new files (clean). Markdown is in `.prettierignore` and was **not** format-checked.
+  - End of turn: the 99 dist hashes and the 2,045 PNG hashes are identical to the start. `git status` differs only by the new files. Index empty, HEAD unchanged. Ports 3001 and 4173 are still owned by PIDs 31112 and 31820. No probe process is left.
+- **Not run:** server tests, the contract runner, Express, PostgreSQL, Docker, browser, gateway, SMTP. No dependency was installed.
+- **Went wrong → caught by → corrected:**
+  - The first classifier matched allowlist entries by method and path. Caught by the base control (FAIL): the 401 example shares the label of the approved 200 example. Fixed by binding an entry to the SHA-256 of its exact request and answer blocks, then running everything again. The failed run is kept in `attempt-1-label-only/`.
+  - The probe scripts failed ESLint (undeclared `URL`, `fetch`, `AbortController`; useless assignments; a `throw` in `finally`). Caught by ESLint. Fixed, formatted with Prettier, then the whole probe was run again. Only that run is in `raw/`.
+  - `gh api …/logs` refused output with escape sequences. `gh run view --job … --log` was used instead.
+  - Two figures in the first draft of the report were wrong ("130-line" fixture, "about 150 lines" classifier). Caught by `wc -l`. Corrected to 127 and about 190.
+- **Rejected:** editing or adapting the checker; dropping strict or adding `continue-on-error`; excluding `gallery.md` or `calendar.md`; a hard-coded expected total; writing the ICS text as the example body (shown to fail in both modes); option 2 as the recommendation; wiring the proof-of-concept classifier into the runner.
+- **Not done:** no stage, commit, push, comment, review, Approve or merge. No message sent to Vy, Yến or the course: the course question in the report is a draft. No source, test, contract, seed, checker, runner, workflow, AGENTS, GitHub setting, `client/dist/` or earlier evidence change. No exception was applied.
+- **Update (2026-12-12, 16:35):** correction turn. Request: [the correction brief](../../../brief/entries/pa4/2026-12-12T16-08-hang-correct-non-json-gate-assessment.md), committed in `9c30723684068e92036b8914faea7441be44741c`. Started 16:32 after checking that the #93 re-review session had stopped: its files were last written 16:30:20 and no process of it was running. HEAD was `9c30723`. Codex's review found three errors in the report; Claude corrected them:
+  - **C1.** The proof-of-concept classifier was described as failing closed on a missing report. It trusts the report's own example and endpoint lists. Codex found this by keeping only the failing examples (Codex's run). Claude reproduced it in `checks/pa4-non-json-gate-options-20261212/correction-20261212/` (`missing-report-probe.mjs`, results, stdout). These variants still PASS: failing-only, one passing example removed, and coverage lists emptied. These FAIL: `covered` emptied with `endpoints` kept, and no examples at all. The report now names an independent check of the example set and the coverage as a precondition for option 3. The classifier was not changed.
+  - **C2.** "PA#4 risk: none from the gate" and "no gate is changed" were too firm. They were rewritten as conditional: the marking mode is unknown, and option 1 changes the merge policy through an exception. The recommendation (option 1 tightened) is kept and marked as not approved by the team.
+  - **C3.** The note on the 1,392 value count misread `contract-check.mjs:222`. Only answer items past the number the example shows are compared by name only. The count is now called an approximate static count of literal leaves, with no upper-bound claim.
+  - **Where:** each correction was edited in place in the report, and a dated *Corrections* section quotes the original sentences. The evidence README got the same C3 fix with an Update line and a description of `correction-20261212/`. Nothing in `raw/` was changed.
+  - **Checks run by the assistant:** the correction probe (exit 0); Prettier and ESLint on the new script; `node --check`; `npm run check`; `git diff --no-index --check` on the new and edited files. Markdown is in `.prettierignore` and was not format-checked. At the end, the 99 `client/dist/` hashes, the 2,045 PNG hashes and the hashes of the earlier evidence other than the two edited Markdown files were identical to the start, including the untracked #93 re-review files and its AI-LOG entry. Ports 3001 and 4173 were still owned by PIDs 31112 and 31820.
+  - **Not done:** no stage, commit, push, post or message, and no gate, checker, runner, workflow, contract, test or exception change.

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Calendar requires a valid owner session and customer role, with a successful owner control
+ok 1 - Calendar requires a valid owner session and customer role, with a successful owner control
+  ---
+  duration_ms: 1790.2128
+  type: 'test'
+  ...
+# Subtest: Calendar exports both GS-1024 milestones at the exact Vietnam instants
+ok 2 - Calendar exports both GS-1024 milestones at the exact Vietnam instants
+  ---
+  duration_ms: 715.9795
+  type: 'test'
+  ...
+# Subtest: Calendar refuses every other persisted status and incomplete schedule data
+ok 3 - Calendar refuses every other persisted status and incomplete schedule data
+  ---
+  duration_ms: 486.7572
+  type: 'test'
+  ...
+# Subtest: Calendar without makeup exports one shoot, preserving its milestone UID
+ok 4 - Calendar without makeup exports one shoot, preserving its milestone UID
+  ---
+  duration_ms: 535.7694
+  type: 'test'
+  ...
+# Subtest: Calendar reads one snapshot, follows committed schedule edits and never changes database records
+ok 5 - Calendar reads one snapshot, follows committed schedule edits and never changes database records
+  ---
+  duration_ms: 971.0834
+  type: 'test'
+  ...
+# Subtest: Calendar escapes text and folds UTF-8 octets without property injection or private data
+ok 6 - Calendar escapes text and folds UTF-8 octets without property injection or private data
+  ---
+  duration_ms: 610.9034
+  type: 'test'
+  ...
+# Subtest: Calendar validates codes, queries and real GET bodies without weakening authentication
+ok 7 - Calendar validates codes, queries and real GET bodies without weakening authentication
+  ---
+  duration_ms: 552.689
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10988.4956
