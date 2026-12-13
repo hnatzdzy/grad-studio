@@ -14,6 +14,10 @@ Status is null without a job, pending while queued, sent when Google accepts the
 - Return "attention" when reconciliation detects a removed or unmanaged event or an unexpected attendee. Do not recreate a removed event or invite a different guest. A changed studio must never inherit another studio's jobs. Report issues at reconciliation time, without claiming to monitor edits on Google continuously.
 - Only "error" offers customer retry. Neither "paused" nor "attention" allows retry. No sensitive reason, grant or address appears in the booking response.
 
+When upgrading from 014 or 015, pending and failed jobs without a recorded Google confirmation have uncertain delivery history. A revision counts schedule changes and cannot prove delivery. Reconcile by the original studio and stable event ID before writing. If the event is missing, return "attention" without creating it again. A missing event for a cancelled booking still completes cancellation. A matching managed event can be confirmed or updated. New jobs created after the upgrade retain normal first delivery.
+
+For a Google Calendar 403 response, retry only when the nonempty list of reasons in `error.errors` consists entirely of `rateLimitExceeded` or `userRateLimitExceeded`. Retry after 15, 30, 60 and 120 seconds, then return "error" on the fifth failed attempt. An owner retry starts another bounded cycle with the same event ID. Permission errors, unknown or mixed permanent reasons and unreadable 403 responses require "attention". This policy does not affect GradStudio's own 403 authorization checks.
+
 ## GET /api/admin/calendar
 
 superadmin. 200 returns { configured, connected } booleans. configured indicates OAuth settings are present. Additionally return recipientConfigured (boolean) when configured, reconnectRequired: true when the current grant needs renewal (connected is false), and needsAttention: true when unfinished work belongs to another studio or requires manual intervention. Never expose credentials or email addresses.
@@ -113,6 +117,8 @@ Success examples for a configured, isolated studio (illustrative only, never ini
 - POST /api/bookings/GS-1024/invitation/retry for an eligible owner returns HTTP 202 and JSON { "status": "pending" }.
 
 ## Changes
+
+- 2026-12-13: Clarify missing legacy events and bounded retries for Google rate limits after the PR #96 review.
 
 - 2026-12-13: Clarify milestone boundaries, delivery restrictions, recovery and retry after review of PR #96. Preserve callback HTTP errors and single-event identity.
 
