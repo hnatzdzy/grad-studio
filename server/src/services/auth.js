@@ -36,6 +36,10 @@ export async function signIn(ctx, { email, password }) {
   );
   if (!user || !matches || user.status !== 'active') throw wrongCredentials();
 
+  return issueSession(ctx, user);
+}
+
+export async function issueSession(ctx, user) {
   await users.recordSignIn(ctx.db, user.id, ctx.now());
   const token = jwt.sign({ sub: user.id, role: user.role }, ctx.config.jwtSecret, {
     algorithm: 'HS256',

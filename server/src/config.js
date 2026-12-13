@@ -51,6 +51,10 @@ export function loadConfig(env = process.env) {
     uploadDir: env.UPLOAD_DIR || null,
     appNow: env.APP_NOW || null,
     mailFrom: env.MAIL_FROM || null,
+    googleLoginClientId:
+      env.GOOGLE_LOGIN_CLIENT_ID?.trim() === env.CALENDAR_CLIENT_ID?.trim()
+        ? null
+        : env.GOOGLE_LOGIN_CLIENT_ID?.trim() || null,
     gateway: {
       paymentTtlSeconds: readSeconds(env.VNP_PAYMENT_TTL_SECONDS, 'VNP_PAYMENT_TTL_SECONDS', 900),
       tmnCode: env.VNP_TMN_CODE || null,
