@@ -10,19 +10,24 @@ import { useApi } from '../api/useApi.js';
 import './CalendarInvitation.css';
 import AsyncView from './AsyncView.jsx';
 
-function CalendarAction({ label, action, reload }) {
+function CalendarAction({ label, action, reload, successFocusRef }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const inFlight = useRef(false);
-  async function perform() {
+  async function perform(event) {
     if (inFlight.current) return;
+    const trigger = event.currentTarget;
     inFlight.current = true;
     setBusy(true);
     setError('');
     try {
       const result = await action();
       if (result.url) window.location.assign(result.url);
-      else reload();
+      else {
+        // Retry disappears on success. Only move focus if it is still on that button.
+        if (document.activeElement === trigger) successFocusRef?.current?.focus();
+        reload();
+      }
     } catch (e) {
       setError(e.message);
     } finally {
@@ -32,7 +37,13 @@ function CalendarAction({ label, action, reload }) {
   }
   return (
     <div>
-      <button type="button" className="button button-secondary" disabled={busy} onClick={perform}>
+      <button
+        type="button"
+        className="button button-secondary"
+        disabled={busy && !successFocusRef}
+        aria-disabled={successFocusRef ? busy : undefined}
+        onClick={perform}
+      >
         {busy ? 'Đang xử lý…' : label}
       </button>
       {error && (
@@ -139,7 +150,6 @@ export function BookingInvitation({ code }) {
   }, [status, load]);
   function retried() {
     setUpdated({ status: 'pending' });
-    heading.current?.focus();
   }
   if (state.status === 'ready' && !status) return null;
   return (
@@ -157,7 +167,12 @@ export function BookingInvitation({ code }) {
         <p role="status">{labels[status]}</p>
         {status === 'sent' && <p>Bạn có thể xác nhận tham dự trong email mời của studio.</p>}
         {status === 'error' && (
-          <CalendarAction label="Thử lại" action={() => retryInvitation(code)} reload={retried} />
+          <CalendarAction
+            label="Thử lại"
+            action={() => retryInvitation(code)}
+            reload={retried}
+            successFocusRef={heading}
+          />
         )}
       </AsyncView>
     </aside>
