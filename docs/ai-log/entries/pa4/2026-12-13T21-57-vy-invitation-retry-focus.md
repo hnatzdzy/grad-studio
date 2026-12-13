@@ -1,0 +1,8 @@
+### 2026-12-13 21:57 — Vy — Invitation retry keyboard focus on PR #96
+
+- **Who / Tool:** Nguyễn Nhật Vy / OpenAI Codex, GPT-6.
+- **Request:** See docs/brief/entries/pa4/2026-12-13T21-50-vy-invitation-retry-focus.md.
+- **Changed:** 3622f41b records the brief and adds held responses and keyboard regressions in checks/calendar-invitations.browser.mjs. 0997f091 updates client/src/components/CalendarInvitation.jsx. Retry remains focusable while the existing in-flight guard blocks repeated activation. Success moves focus to the heading only if the disappearing button still has focus.
+- **Rejected:** Unconditional refocusing would interrupt navigation. Migration 015 and Google 403 handling await separate decisions.
+- **Checks:** Chrome headless reproduced all three findings before the fix at 360, 768 and 1280px with 16px and 32px text. All six combinations passed after the fix, including duplicate activation, 409, recovery, outside focus on 202 and the existing polling check. A separate local probe covered Tab, network failure and outside focus on error. npm run check, build (existing chunk warning), 224/224 root tests and 17/17 invitation tests passed. The latter used a new temporary PostgreSQL 17 instance, Node 22.23.5, no external network and mocked Google. No real invitations, OAuth or manual accessibility tests.
+- **Correction:** The extra local probe initially expected two requests after I expanded its scenario to four intentional attempts. The recovery assertion exposed that mismatch. The corrected four-attempt probe passed. No repository assertion was changed to resolve it.
