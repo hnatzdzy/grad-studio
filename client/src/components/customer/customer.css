@@ -371,6 +371,21 @@
   border: 0;
 }
 
+/* The request form's column shrinks to the fieldset: without this the grid track takes the
+   min-content width of its widest item (the removed-extra notice with its button, at large
+   browser text on a narrow screen) and that item sticks out of the form. */
+.cu-request .cu-fieldset {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A button inside a notice of the request form wraps inside the notice: a narrower side
+   padding, and a word breaks only when it cannot fit on a line of its own. */
+.cu-request .cu-callout .cu-button {
+  max-width: 100%;
+  padding-inline: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
 .cu-fieldset legend {
   margin-bottom: var(--space-2);
   padding: 0;
@@ -538,6 +553,22 @@
 
   max-width: 90rem;
   padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+/* The site header (public.css, shared) sticks to the top of the page. Browser focus
+   scrolling (Shift+Tab) and PageDown use the page's scroll-padding, so they keep what they
+   show below it. The header is --space-8 high and takes a second row for the menu with the
+   browser text at 32 px on a narrow screen (209 px at 360 px), hence twice --space-8. Only on
+   the chat page. */
+:root:has(.cu-chat) {
+  scroll-padding-top: calc(2 * var(--space-8));
+}
+
+/* The request form has the same sticky site header, so keyboard focus scrolling (Shift+Tab)
+   and the focus moved by the form (a refused send, the left-out note) keep the control and the
+   first line of a note below it, for the same reason and with the same value as the chat. */
+:root:has(.cu-request) {
+  scroll-padding-top: calc(2 * var(--space-8));
 }
 
 .cu-chat-intro .cu-lead {
@@ -886,11 +917,12 @@
 }
 
 /* The buttons move to a second line only when the title would be narrower than
-   --cu-heading-min (enlarged browser text); before, the title was squeezed to 0 px. */
+   --cu-heading-min (enlarged browser text); before, the title was squeezed to 0 px.
+   In the page's flow, not sticky: with the browser text at 32 px the sticky header and box
+   took most of a 360 px screen and covered the focused Đồng ý and the 409 message (F5).
+   Media queries in rem follow the browser text size, so 32 px text keeps this layout up to
+   2560 px wide. The thread opens at its newest message, so the box is on screen then. */
 .cu-pane-head {
-  position: sticky;
-  top: var(--pub-header-h);
-  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -920,12 +952,12 @@
   white-space: nowrap;
 }
 
+/* Wraps rather than cutting: cut with an ellipsis, the booking code link lost its end under
+   the buttons at 360 px (Booking: GS-…). */
 .cu-pane-heading p {
   margin: 0;
-  overflow: hidden;
   color: var(--muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .cu-pane-status {
@@ -1242,10 +1274,8 @@
 
 /* The box at the bottom (export: the form under the thread). */
 
+/* In the page's flow, as .cu-pane-head (F5). */
 .cu-composer {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
@@ -1319,9 +1349,6 @@
 }
 
 .cu-readonly-foot {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
   padding: var(--space-4);
   border-top: var(--border);
   border-radius: 0 0 var(--cu-card-radius) var(--cu-card-radius);
@@ -1625,12 +1652,6 @@
 
   .cu-pane-back {
     display: none;
-  }
-
-  .cu-pane-head,
-  .cu-composer,
-  .cu-readonly-foot {
-    position: static;
   }
 
   .cu-pane-status {

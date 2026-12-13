@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "errors": [
+    "probe.md:33 GET /api/previews/ph-GS-1020-001: status 404, example 200; 1 other problem(s); first bytes do not look like jpeg [notes: 102 chars, sha256 50edf0fc47a9]"
+  ],
+  "allowed": [
+    "probe.md:46 GET /api/bookings/GS-1020/calendar: allowed (bodyless non-JSON example; README line 54 compares the status only) [note: 102 chars, sha256 84936354e64f]"
+  ]
+}

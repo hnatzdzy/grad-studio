@@ -1,0 +1,35 @@
+PASS setup: conv-offer-accepted is accepted with no booking (fresh seed) — 200
+PASS text size: root font size is 16 px from the Chrome profile — 16px
+PASS extra-o1: the form opens with the stored extras — {"prefill":["Trang điểm"],"stored":["Trang điểm"]}
+PASS extra-o1: Hoa reaches Thuê áo dài, the message and Gửi yêu cầu with Tab
+PASS extra-o1: the form sends and returns to the chat — /chat
+PASS extra-o1: the stored request differs only by Thuê áo dài added (same package, time, shoot type, headcount) — {"old":{"extras":["Trang điểm"],"package":null,"packageId":null,"shootType":"Tốt nghiệp cá nhân","preferredStart":"2026-10-26T09:00:00+07:00"},"new":{"extras":["Trang điểm","Thuê áo dài"],"package":null,"packageId":null,"shootType":"Tốt nghiệp cá nhân","prefer
+PASS extra-o1: the accepted proposal stays accepted (costume-only change) — "accepted"
+PASS extra-o1-create-1280: staff chosen with keys and Tạo booking reached, enabled — {"picks":{"a1-makeup":true,"a1-shoot":true,"a1-edit":true},"reached":true}
+PASS extra-o1-create-1280: the booking code is shown — Mã booking GS-1025
+PASS extra-o1-create-1280: after a successful create the focus is on the Xem booking link of that booking — {"tag":"a","href":"/admin/booking/GS-1025","ax":{"role":"link","name":"Xem booking","ignored":false,"focused":true}}
+PASS extra-o1-create-1280: the focused link is on screen, not covered at five points, not under a fixed header — {"rect":{"x":356,"y":609,"w":154,"h":44},"viewport":{"w":1265,"h":900},"covered":[],"header":false}
+PASS extra-o1-create-1280: no horizontal overflow
+NOTE extra-o1-create-1280: result after create: {"code":"GS-1025","narrow":false,"tab":"Booking","success":"Mã booking GS-1025"}
+PASS extra-o1: booking extras = accepted non-costume extras + latest costume extras — {"booking":["Trang điểm","Thuê áo dài"],"expected":["Trang điểm","Thuê áo dài"]}
+PASS extra-o1: booking keeps the accepted price, makeupRequired, headcount and milestones — {"price":1800000,"makeup":true}
+PASS setup: linh accepts conv-linh-pending through the customer API — 201
+PASS extra-fail-create: Linh moves her request (API), proposal invalidated — {"status":201}
+PASS extra-fail-create: Tạo booking reached with keys and the refusal is shown — ["Khách đã gửi yêu cầu đổi giờ"]
+PASS extra-fail-create: no booking link exists and focus did not move to one — {"lost":true}
+NOTE extra-fail-create: focus after the 409: {"lost":true,"ax":{"role":"none","name":null,"ignored":true,"focused":false},"alerts":["Khách đã gửi yêu cầu đổi giờ"]}
+PASS extra-fail-create: a later move to the Chat tab keeps focus on that tab (no stale focus target) — {"tag":"button","text":"Chat","role":null}
+PASS extra-moved-1280: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys
+PASS extra-moved-1280: the held POST was released unchanged and the proposal is in the chat
+PASS extra-moved-1280: focus the Admin moved to Tìm khách hàng during the request stays there — {"during":{"id":"a1-search"},"after":{"tag":"input","id":"a1-search","role":null,"ax":{"role":"searchbox","name":"Tìm khách hàng","ignored":false,"focused":true}}}
+PASS extra-network-1280: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys
+PASS extra-network-1280: after a failed send no proposal is added and focus is not moved to the chat log — {"lost":true,"alerts":["Không kết nối được máy chủ. Vui lòng thử lại."]}
+NOTE extra-network-1280: focus after the failure: {"lost":true,"ax":{"role":"none","name":null,"ignored":true,"focused":false}}
+PASS extra-switch-1280: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys
+PASS extra-switch-1280: after release, focus is not pulled into the newly selected conversation — {"now":"?conversationId=conv-customer2-question","tag":"button","role":null,"text":"2 Khách demo 2 Đang tư vấn","lost":false}
+NOTE extra-switch-1280: focus after release: {"now":"?conversationId=conv-customer2-question","lost":false,"tag":"button","ariaLabel":"Khách demo 2 Đang tư vấn","ax":{"role":"button","name":"Khách demo 2 Đang tư vấn","ignored":false,"focused":true}}
+PASS no page exceptions
+PASS no request to another host
+PASS Nu: 6 rendered documents, 0 errors (0 warnings)
+
+29/29 checks passed

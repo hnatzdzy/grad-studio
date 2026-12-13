@@ -1,0 +1,52 @@
+{
+  "landmarks": {
+    "banner": [""],
+    "navigation": ["Điều hướng chính"],
+    "main": [""],
+    "contentinfo": [""],
+    "complementary": [],
+    "region": []
+  },
+  "headings": [
+    {
+      "level": 2,
+      "name": "DỊCH VỤ"
+    },
+    {
+      "level": 2,
+      "name": "TÀI KHOẢN"
+    },
+    {
+      "level": 2,
+      "name": "LIÊN HỆ"
+    },
+    {
+      "level": 1,
+      "name": "Nhận ảnh"
+    },
+    {
+      "level": 2,
+      "name": "Studio đã chỉnh xong ảnh"
+    }
+  ],
+  "unnamed": [],
+  "controls": [
+    "link: Grad Studio",
+    "link: Thông báo",
+    "link: Lịch chụp của tôi, An",
+    "button: Đăng xuất",
+    "link: Grad Studio",
+    "link: ← Xem chi tiết booking",
+    "link: Tin nhắn",
+    "link: Thông báo nhắc lịch",
+    "link: Lịch chụp của tôi",
+    "button: Đăng xuất",
+    "link: Trang chủ",
+    "link: Gói chụp",
+    "link: Tin nhắn",
+    "link: Lịch chụp của tôi"
+  ],
+  "live": [],
+  "menuButtons": [],
+  "domHeadings": [1, 2, 2, 2, 2]
+}

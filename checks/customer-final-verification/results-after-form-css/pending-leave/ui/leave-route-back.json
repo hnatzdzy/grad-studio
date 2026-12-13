@@ -1,0 +1,12 @@
+{
+  "backBy": "browser Back (history) to the chat entry",
+  "backCard": {
+    "index": 0,
+    "count": 1,
+    "pill": "Bạn đã đồng ý",
+    "buttons": [],
+    "error": null
+  },
+  "backFocus": null,
+  "path": "/chat?conversationId=conv-linh-pending"
+}

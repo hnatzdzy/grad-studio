@@ -1,0 +1,23 @@
+{
+  "err": {
+    "summary": "Còn 1 chỗ cần sửa, xem ghi chú đỏ dưới từng ô.",
+    "message": "Nhập lời nhắn cho studio.",
+    "invalid": "true",
+    "describedBy": "yc-text-hint yc-text-error"
+  },
+  "focus": {
+    "tag": "textarea",
+    "id": "yc-text",
+    "type": null,
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 33,
+      "y": 677,
+      "w": 279,
+      "h": 114
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+}

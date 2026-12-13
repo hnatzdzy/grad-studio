@@ -1,0 +1,42 @@
+PASS K12 before the final link (paid, edited; helper/SQL setup): waits for the link, no Nhận ảnh — {"card":"Studio đã chỉnh xong ảnh\n\nTrạng thái chỉnh ảnh: Hoàn thành\n\nBạn đã chọn 3 ảnh để studio chỉnh.\n\nĐang chờ studio gắn link file cuối. Khi có link, bạn tải ảnh và bấm Nhận ảnh tại đây.\n\nStudio chưa gửi link ảnh cuối.","link":false,"receive":false}
+PASS Admin PUT /api/admin/bookings/GS-1020/final-link (Express, real endpoint): 200 with the link — 200 https://example.com/anh-cuoi/GS-1020
+PASS K12 link (Admin endpoint): the final link from the gallery, Nhận ảnh enabled — {"card":"Ảnh của bạn đã sẵn sàng\n\nMở link để tải file về, rồi bấm Nhận ảnh để hoàn thành buổi chụp.\n\nLink tải file cuối của GS-1020\n\nhttps://example.com/anh-cuoi/GS-1020\n\nMở link ảnh\n(mở trong thẻ mới)\nSao chép link\nNhận ảnh\n\nBấm khi bạn đã tải đủ file. Booking GS-1020 sẽ chuyển sang Ho
+PASS K12 link reload: the same card, one gallery GET
+PASS AX k12-link-1280: one main, banner, navigation (or its menu button) and contentinfo — {"banner":[""],"navigation":["Điều hướng chính"],"main":[""],"contentinfo":[""],"complementary":[],"region":[],"menuButtons":[]}
+PASS AX k12-link-1280: exactly one h1, no skipped heading level — [{"level":2,"name":"DỊCH VỤ"},{"level":2,"name":"TÀI KHOẢN"},{"level":2,"name":"LIÊN HỆ"},{"level":1,"name":"Nhận ảnh"},{"level":2,"name":"Ảnh của bạn đã sẵn sàng"}]
+PASS AX k12-link-1280: every button, link, checkbox, field and dialog has a name
+PASS rendered k12-link-1280: no token in the HTML
+PASS keyboard k12-link-1280: 17 Tab stops, each visible with a focus indicator — []
+PASS keyboard K12 link: Mở link ảnh, Sao chép link and Nhận ảnh are Tab stops — ["Grad\nStudio","Trang chủ","Gói chụp","Tin nhắn","Lịch chụp của tôi","Thông báo","L\nLịch chụp của tôi,\nLinh","Đăng xuất","← Xem chi tiết booking","Mở link ảnh\n(mở trong thẻ mới)","Sao chép link","Nhận ảnh","Grad\nStudio","Tin nhắn","Thông báo nhắc lịch","Lịch chụp của tôi","Đăng xuất"]
+PASS K12 link 360px: no horizontal overflow — {"cw":345,"over":0,"wide":[]}
+PASS K12 link 360px: visible actions ≥ 44 px — [44,44,44,44]
+PASS K12 link 768px: no horizontal overflow — {"cw":753,"over":0,"wide":[]}
+PASS K12 link 768px: visible actions ≥ 44 px — [44,44,44,44]
+PASS K12 link 1280px: no horizontal overflow — {"cw":1265,"over":0,"wide":[]}
+PASS K12 link 1280px: visible actions ≥ 44 px — [44,44,44,44]
+PASS K12 link 360px text 200%: no horizontal overflow — {"cw":345,"over":0,"wide":[]}
+PASS K12 link 360px text 200%: visible actions ≥ 44 px — [96,178,178,130]
+PASS K12 link 768px text 200%: no horizontal overflow — {"cw":753,"over":0,"wide":[]}
+PASS K12 link 768px text 200%: visible actions ≥ 44 px — [88,88,88,88]
+PASS K12 link 1280px text 200%: no horizontal overflow — {"cw":1265,"over":0,"wide":[]}
+PASS K12 link 1280px text 200%: visible actions ≥ 44 px — [88,88,88,88]
+PASS rendered k12-link-360: no token in the HTML
+PASS K12 Nhận ảnh (keyboard Enter): Express answers, Hoàn thành shown as a status
+PASS K12 Nhận ảnh: one POST receive — GET /api/catalogue, GET /api/auth/me, GET /api/bookings/GS-1020/gallery, POST /api/bookings/GS-1020/receive
+PASS K12 done reload: Hoàn thành read again from the API
+PASS AX k12-done-1280: one main, banner, navigation (or its menu button) and contentinfo — {"banner":[""],"navigation":["Điều hướng chính"],"main":[""],"contentinfo":[""],"complementary":[],"region":[],"menuButtons":[]}
+PASS AX k12-done-1280: exactly one h1, no skipped heading level — [{"level":2,"name":"DỊCH VỤ"},{"level":2,"name":"TÀI KHOẢN"},{"level":2,"name":"LIÊN HỆ"},{"level":1,"name":"Nhận ảnh"}]
+PASS AX k12-done-1280: every button, link, checkbox, field and dialog has a name
+PASS rendered k12-done-1280: no token in the HTML
+PASS K12 done 360px: no horizontal overflow — {"cw":345,"over":0,"wide":[]}
+PASS K12 done 360px: visible actions ≥ 44 px — [44,44,44]
+PASS K12 done 1280px: no horizontal overflow — {"cw":1265,"over":0,"wide":[]}
+PASS K12 done 1280px: visible actions ≥ 44 px — [44,44,44]
+PASS K12 done 360px text 200%: no horizontal overflow — {"cw":345,"over":0,"wide":[]}
+PASS K12 done 360px text 200%: visible actions ≥ 44 px — [96,178,178]
+PASS K12 done 1280px text 200%: no horizontal overflow — {"cw":1265,"over":0,"wide":[]}
+PASS K12 done 1280px text 200%: visible actions ≥ 44 px — [88,88,88]
+PASS W3C: 3 rendered documents, 0 errors (0 warnings)
+PASS no page exceptions
+
+acceptance final-link: 40/40 checks passed

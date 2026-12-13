@@ -1,0 +1,91 @@
+{
+  "proposalId": "prop-linh-pending",
+  "decision": "accepted",
+  "leaveBy": "header link Thông báo (mouse): the app navigates to /thong-bao",
+  "held": [
+    {
+      "path": "/api/conversations/conv-linh-pending/proposal-answers",
+      "method": "POST",
+      "stage": "Response",
+      "status": 201
+    }
+  ],
+  "whileHeld": {
+    "index": 0,
+    "count": 1,
+    "pill": "Chờ bạn trả lời",
+    "buttons": [
+      {
+        "text": "Đang gửi…",
+        "disabled": true
+      },
+      {
+        "text": "Từ chối",
+        "disabled": true
+      }
+    ],
+    "error": null
+  },
+  "beforeRelease": {
+    "path": "/thong-bao",
+    "h1": "Thông báo",
+    "threadTitle": null,
+    "notice": null,
+    "focus": {
+      "tag": "h1",
+      "id": null,
+      "text": "Thông báo"
+    },
+    "cardOfP": false,
+    "cardError": null,
+    "alerts": [],
+    "chatPane": false,
+    "signedIn": true,
+    "listRowA": null,
+    "scrollY": 0
+  },
+  "released": ["/api/conversations/conv-linh-pending/proposal-answers"],
+  "afterRelease": {
+    "path": "/thong-bao",
+    "h1": "Thông báo",
+    "threadTitle": null,
+    "notice": null,
+    "focus": {
+      "tag": "h1",
+      "id": null,
+      "text": "Thông báo"
+    },
+    "cardOfP": false,
+    "cardError": null,
+    "alerts": [],
+    "chatPane": false,
+    "signedIn": true,
+    "listRowA": null,
+    "scrollY": 0
+  },
+  "focusGeom": {
+    "tag": "h1",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Thông báo",
+    "rect": {
+      "x": 32,
+      "y": 97,
+      "w": 1201,
+      "h": 40
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  "post": {
+    "path": "/api/conversations/conv-linh-pending/proposal-answers",
+    "request": {
+      "proposalId": "prop-linh-pending",
+      "decision": "accepted"
+    },
+    "status": 201
+  }
+}

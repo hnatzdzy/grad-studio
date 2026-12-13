@@ -1,0 +1,2967 @@
+{
+  "environment": {
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/224816407564/scratchpad/r7/build-before",
+    "indexSha256": "27c038bf26a6b872c3ee0d68f5134f29d536ef5d9d3ca8fdac4d8bb4b8002d71",
+    "matrixHarnessSha256": "78fc3eae4611c128d0e584c6950ba61c390649cad9febb4975be15f483f8c651",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 55,
+  "total": 86,
+  "results": [
+    {
+      "name": "f9-w360: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":121,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"16px\",\"innerHeight\":900,\"innerWidth\":360,\"overflow\":0}"
+    },
+    {
+      "name": "f9-w360: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": false,
+      "detail": "[{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 010\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by span.\",\"not wholly between the header (65) and the bar (779): 69,798,44,44\",\"overlaps the sticking bar (top 779)\"],\"rect\":[69,798,44,44],\"barTop\":779,\"scrollY\":0,\"file\":\"001-f9-w360-Tab-Xem-l-n-nh-010.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 011\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by button.cu-button cu-button-block\",\"not wholly between the header (65) and the bar (779): 176,798,44,44\",\"overlaps the sticking bar (top 779)\"],\"rect\":[176,798,44,44],\"barTop\":779,\"scrollY\":0,\"file\":\"002-f9-w360-Tab-Xem-l-n-nh-011.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 012\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by button.cu-button cu-button-block\",\"not wholly between the header (65) and the bar (779): 283,798,44,44\",\"overlaps the sticking bar (top 779)\"],\"rect\":[283,798,44,44],\"barTop\":779,\"scrollY\":0,\"file\":\"003-f9-w360-Tab-Xem-l-n-nh-012.png\"}]"
+    },
+    {
+      "name": "f9-w360: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Từng ảnh\",\"cls\":\"cu-g-view\",\"bad\":[\"under header (top 20 < 65)\",\"entirely obscured by div.pub-header-inner\"],\"rect\":[111,20,127,44],\"barTop\":530,\"scrollY\":330,\"file\":\"004-f9-w360-Shift-Tab-T-ng-nh.png\"},{\"dir\":\"Shift+Tab\",\"name\":\"Lưới\",\"cls\":\"cu-g-view\",\"bad\":[\"under header (top 20 < 65)\",\"entirely obscured by span.pub-logo-italic\"],\"rect\":[21,20,90,44],\"barTop\":530,\"scrollY\":330,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Đã chọn 0\",\"cls\":\"cu-g-filter\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by div.pub-header-inner\"],\"rect\":[115,0,84,44],\"barTop\":567,\"scrollY\":293,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Tất cả 12\",\"cls\":\"cu-g-filter\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by a.pub-logo\"],\"rect\":[16,0,75,44],\"barTop\":567,\"scrollY\":293,\"file\":null}]}"
+    },
+    {
+      "name": "f9-w360: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": false,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by button.cu-button cu-button-block\",\"not wholly between the header (65) and the bar (779): 176,798,44,44\",\"overlaps the sticking bar (top 779)\"],\"rect\":[176,798,44,44],\"barTop\":779},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[299,751,24,24],\"barTop\":779},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[\"entirely obscured by button.cu-button cu-button-block\",\"not wholly between the header (65) and the bar (779): 283,798,44,44\",\"overlaps the sticking bar (top 779)\"],\"rect\":[283,798,44,44],\"barTop\":779}],\"shot\":\"005-f9-w360-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-w360: after the limit message makes the bar taller, the focused check box is fully shown above it",
+      "ok": false,
+      "detail": "{\"barBefore\":101,\"barAfter\":207,\"barRoom\":null,\"focused\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (65) and the bar (693): 192,751,24,24\",\"overlaps the sticking bar (top 693)\"],\"rect\":[192,751,24,24],\"barTop\":693,\"shot\":\"006-f9-w360-bar-grown.png\"}"
+    },
+    {
+      "name": "f9-w360: with the taller bar, Tab and Shift+Tab stops are still shown",
+      "ok": false,
+      "detail": "[{\"shift\":false,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (65) and the bar (693): 176,798,44,44\",\"overlaps the sticking bar (top 693)\"]},{\"shift\":false,\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (65) and the bar (693): 299,751,24,24\",\"overlaps the sticking bar (top 693)\"]},{\"shift\":true,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (65) and the bar (693): 176,798,44,44\",\"overlaps the sticking bar (top 693)\"]},{\"shift\":true,\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (65) and the bar (693): 192,751,24,24\",\"overlaps the sticking bar (top 693)\"]},{\"shift\":true,\"name\":\"Xem lớn ảnh 010\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (65) and the bar (693): 69,798,44,44\",\"overlaps the sticking bar (top 693)\"]}]"
+    },
+    {
+      "name": "f9-w768: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":97,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"16px\",\"innerHeight\":900,\"innerWidth\":768,\"overflow\":0}"
+    },
+    {
+      "name": "f9-w768: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": false,
+      "detail": "[{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 009\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (65) and the bar (803): 148,829,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[148,829,44,44],\"barTop\":803,\"scrollY\":0,\"file\":\"007-f9-w768-Tab-Xem-l-n-nh-009.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 010\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (65) and the bar (803): 327,829,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[327,829,44,44],\"barTop\":803,\"scrollY\":0,\"file\":\"008-f9-w768-Tab-Xem-l-n-nh-010.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 011\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (65) and the bar (803): 505,829,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[505,829,44,44],\"barTop\":803,\"scrollY\":0,\"file\":\"009-f9-w768-Tab-Xem-l-n-nh-011.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 012\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by button.cu-button cu-button-block\",\"not wholly between the header (65) and the bar (803): 683,829,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[683,829,44,44],\"barTop\":803,\"scrollY\":0,\"file\":\"010-f9-w768-Tab-Xem-l-n-nh-012.png\"}]"
+    },
+    {
+      "name": "f9-w768: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 004. Ảnh xem trước 004 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by button.pub-menu-button\",\"not wholly between the header (65) and the bar (537): 699,0,24,24\"],\"rect\":[699,0,24,24],\"barTop\":537,\"scrollY\":354,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 003. Ảnh xem trước 003 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (65) and the bar (537): 521,0,24,24\"],\"rect\":[521,0,24,24],\"barTop\":537,\"scrollY\":354,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 002. Ảnh xem trước 002 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (65) and the bar (537): 343,0,24,24\"],\"rect\":[343,0,24,24],\"barTop\":537,\"scrollY\":354,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 001. Ảnh xem trước 001 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (65) and the bar (537): 164,0,24,24\"],\"rect\":[164,0,24,24],\"barTop\":537,\"scrollY\":354,\"file\":null}]}"
+    },
+    {
+      "name": "f9-w768: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": false,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (65) and the bar (803): 505,829,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[505,829,44,44],\"barTop\":803},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[699,711,24,24],\"barTop\":803},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[\"entirely obscured by button.cu-button cu-button-block\",\"not wholly between the header (65) and the bar (803): 683,829,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[683,829,44,44],\"barTop\":803}],\"shot\":\"011-f9-w768-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-w768: after the limit message makes the bar taller, the focused check box is fully shown above it",
+      "ok": true,
+      "detail": "{\"barBefore\":69,\"barAfter\":127,\"barRoom\":null,\"focused\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[],\"rect\":[521,711,24,24],\"barTop\":773,\"shot\":\"012-f9-w768-bar-grown.png\"}"
+    },
+    {
+      "name": "f9-w768: with the taller bar, Tab and Shift+Tab stops are still shown",
+      "ok": false,
+      "detail": "[{\"shift\":false,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (65) and the bar (773): 505,829,44,44\",\"overlaps the sticking bar (top 773)\"]},{\"shift\":false,\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (65) and the bar (773): 505,829,44,44\",\"overlaps the sticking bar (top 773)\"]},{\"shift\":true,\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 010\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (65) and the bar (773): 327,829,44,44\",\"overlaps the sticking bar (top 773)\"]}]"
+    },
+    {
+      "name": "f9-w1280: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":0,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"16px\",\"innerHeight\":900,\"innerWidth\":1280,\"overflow\":0}"
+    },
+    {
+      "name": "f9-w1280: Tab through the whole page (42 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "f9-w1280: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":41,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 006. Ảnh xem trước 006 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (65) and the bar (none): 851,0,24,24\"],\"rect\":[851,0,24,24],\"barTop\":null,\"scrollY\":354,\"file\":\"013-f9-w1280-Shift-Tab-Ch-n-nh-006-nh-.png\"},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 005. Ảnh xem trước 005 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by a.pub-nav-link\",\"not wholly between the header (65) and the bar (none): 708,0,24,24\"],\"rect\":[708,0,24,24],\"barTop\":null,\"scrollY\":354,\"file\":\"014-f9-w1280-Shift-Tab-Ch-n-nh-005-nh-.png\"},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 004. Ảnh xem trước 004 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by a.pub-nav-link\",\"not wholly between the header (65) and the bar (none): 565,0,24,24\"],\"rect\":[565,0,24,24],\"barTop\":null,\"scrollY\":354,\"file\":\"015-f9-w1280-Shift-Tab-Ch-n-nh-004-nh-.png\"},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 003. Ảnh xem trước 003 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by ul.\",\"not wholly between the header (65) and the bar (none): 422,0,24,24\"],\"rect\":[422,0,24,24],\"barTop\":null,\"scrollY\":354,\"file\":\"016-f9-w1280-Shift-Tab-Ch-n-nh-003-nh-.png\"}]}"
+    },
+    {
+      "name": "f9-w1280: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": true,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[],\"rect\":[692,580,44,44],\"barTop\":null},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[851,497,24,24],\"barTop\":null},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[],\"rect\":[835,580,44,44],\"barTop\":null}],\"shot\":\"017-f9-w1280-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-w1280: the bar does not stick here (hidden), so it covers nothing; --cu-g-bar-room is unset or 0px",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":0,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"16px\",\"innerHeight\":900,\"innerWidth\":1280,\"overflow\":0}"
+    },
+    {
+      "name": "f9-text200-w360: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":443,\"barPosition\":\"static\",\"barStatic\":true,\"rootFont\":\"32px\",\"innerHeight\":900,\"innerWidth\":360,\"overflow\":0}"
+    },
+    {
+      "name": "f9-text200-w360: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "f9-text200-w360: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Xem lớn ảnh 011\",\"cls\":\"cu-g-zoom\",\"bad\":[\"under header (top 189 < 209)\",\"not wholly between the header (209) and the bar (608): 223,189,88,88\"],\"rect\":[223,189,88,88],\"barTop\":608,\"scrollY\":4224,\"file\":\"018-f9-text200-w360-Shift-Tab-Xem-l-n-nh-011.png\"},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 8 < 209)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (209) and the bar (608): 255,8,48,48\"],\"rect\":[255,8,48,48],\"barTop\":608,\"scrollY\":4224,\"file\":\"019-f9-text200-w360-Shift-Tab-Ch-n-nh-011-nh-.png\"},{\"dir\":\"Shift+Tab\",\"name\":\"Xem lớn ảnh 009\",\"cls\":\"cu-g-zoom\",\"bad\":[\"under header (top 189 < 209)\",\"not wholly between the header (209) and the bar (1202): 223,189,88,88\"],\"rect\":[223,189,88,88],\"barTop\":1202,\"scrollY\":3630,\"file\":\"020-f9-text200-w360-Shift-Tab-Xem-l-n-nh-009.png\"},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 009. Ảnh xem trước 009 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 8 < 209)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (209) and the bar (1202): 255,8,48,48\"],\"rect\":[255,8,48,48],\"barTop\":1202,\"scrollY\":3630,\"file\":\"021-f9-text200-w360-Shift-Tab-Ch-n-nh-009-nh-.png\"}]}"
+    },
+    {
+      "name": "f9-text200-w360: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": true,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[],\"rect\":[223,486,88,88],\"barTop\":905},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[255,602,48,48],\"barTop\":905},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[],\"rect\":[223,783,88,88],\"barTop\":905}],\"shot\":\"022-f9-text200-w360-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-text200-w360: the bar does not stick here (static, is-static), so it covers nothing; --cu-g-bar-room is unset or 0px",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":443,\"barPosition\":\"static\",\"barStatic\":true,\"rootFont\":\"32px\",\"innerHeight\":900,\"innerWidth\":360,\"overflow\":0}"
+    },
+    {
+      "name": "f9-text200-w768: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":241,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"32px\",\"innerHeight\":900,\"innerWidth\":768,\"overflow\":0}"
+    },
+    {
+      "name": "f9-text200-w768: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": false,
+      "detail": "[{\"dir\":\"Tab\",\"name\":\"Lưới\",\"cls\":\"cu-g-view\",\"bad\":[\"entirely obscured by div.cu-g-bar\"],\"rect\":[41,650,180,88],\"barTop\":659,\"scrollY\":0,\"file\":\"023-f9-text200-w768-Tab-L-i.png\"},{\"dir\":\"Tab\",\"name\":\"Từng ảnh\",\"cls\":\"cu-g-view\",\"bad\":[\"entirely obscured by div.cu-g-bar\"],\"rect\":[221,650,254,88],\"barTop\":659,\"scrollY\":0,\"file\":\"024-f9-text200-w768-Tab-T-ng-nh.png\"},{\"dir\":\"Tab\",\"name\":\"Chọn ảnh 001. Ảnh xem trước 001 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"entirely obscured by p.cu-g-why\",\"not wholly between the header (129) and the bar (659): 193,806,48,48\",\"overlaps the sticking bar (top 659)\"],\"rect\":[193,806,48,48],\"barTop\":659,\"scrollY\":0,\"file\":\"025-f9-text200-w768-Tab-Ch-n-nh-001-nh-.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 004\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by strong.\",\"not wholly between the header (129) and the bar (659): 161,721,88,88\",\"overlaps the sticking bar (top 659)\"],\"rect\":[161,721,88,88],\"barTop\":659,\"scrollY\":439,\"file\":\"026-f9-text200-w768-Tab-Xem-l-n-nh-004.png\"}]"
+    },
+    {
+      "name": "f9-text200-w768: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 006. Ảnh xem trước 006 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 41 < 129)\",\"entirely obscured by button.pub-menu-button\",\"not wholly between the header (129) and the bar (659): 663,41,48,48\"],\"rect\":[663,41,48,48],\"barTop\":659,\"scrollY\":1000,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 005. Ảnh xem trước 005 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 41 < 129)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (129) and the bar (659): 428,41,48,48\"],\"rect\":[428,41,48,48],\"barTop\":659,\"scrollY\":1000,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 004. Ảnh xem trước 004 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 41 < 129)\",\"entirely obscured by span.pub-logo-italic\",\"not wholly between the header (129) and the bar (659): 193,41,48,48\"],\"rect\":[193,41,48,48],\"barTop\":659,\"scrollY\":1000,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 003. Ảnh xem trước 003 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 41 < 129)\",\"entirely obscured by button.pub-menu-button\",\"not wholly between the header (129) and the bar (659): 663,41,48,48\"],\"rect\":[663,41,48,48],\"barTop\":659,\"scrollY\":765,\"file\":null}]}"
+    },
+    {
+      "name": "f9-text200-w768: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": true,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[],\"rect\":[396,486,88,88],\"barTop\":608},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[663,367,48,48],\"barTop\":608},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[],\"rect\":[631,486,88,88],\"barTop\":608}],\"shot\":\"027-f9-text200-w768-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-text200-w768: after the limit message makes the bar taller, the focused check box is fully shown above it",
+      "ok": false,
+      "detail": "{\"barBefore\":201,\"barAfter\":363,\"barRoom\":null,\"focused\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (129) and the bar (537): 428,602,48,48\",\"overlaps the sticking bar (top 537)\"],\"rect\":[428,602,48,48],\"barTop\":537,\"shot\":\"028-f9-text200-w768-bar-grown.png\"}"
+    },
+    {
+      "name": "f9-text200-w768: with the taller bar, Tab and Shift+Tab stops are still shown",
+      "ok": false,
+      "detail": "[{\"shift\":false,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (129) and the bar (537): 396,721,88,88\",\"overlaps the sticking bar (top 537)\"]},{\"shift\":false,\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (129) and the bar (537): 663,602,48,48\",\"overlaps the sticking bar (top 537)\"]},{\"shift\":true,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (129) and the bar (537): 396,721,88,88\",\"overlaps the sticking bar (top 537)\"]},{\"shift\":true,\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (129) and the bar (537): 428,602,48,48\",\"overlaps the sticking bar (top 537)\"]},{\"shift\":true,\"name\":\"Xem lớn ảnh 010\",\"bad\":[\"entirely obscured by span.\",\"not wholly between the header (129) and the bar (537): 161,721,88,88\",\"overlaps the sticking bar (top 537)\"]}]"
+    },
+    {
+      "name": "f9-text200-w1280: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":193,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"32px\",\"innerHeight\":900,\"innerWidth\":1280,\"overflow\":0}"
+    },
+    {
+      "name": "f9-text200-w1280: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": false,
+      "detail": "[{\"dir\":\"Tab\",\"name\":\"Chọn ảnh 001. Ảnh xem trước 001 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (707): 364,702,48,48\",\"overlaps the sticking bar (top 707)\"],\"rect\":[364,702,48,48],\"barTop\":707,\"scrollY\":0,\"file\":\"029-f9-text200-w1280-Tab-Ch-n-nh-001-nh-.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 004\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (707): 332,812,88,88\",\"overlaps the sticking bar (top 707)\"],\"rect\":[332,812,88,88],\"barTop\":707,\"scrollY\":585,\"file\":\"030-f9-text200-w1280-Tab-Xem-l-n-nh-004.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 005\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (707): 737,812,88,88\",\"overlaps the sticking bar (top 707)\"],\"rect\":[737,812,88,88],\"barTop\":707,\"scrollY\":585,\"file\":\"031-f9-text200-w1280-Tab-Xem-l-n-nh-005.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 006\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (707): 1143,812,88,88\",\"overlaps the sticking bar (top 707)\"],\"rect\":[1143,812,88,88],\"barTop\":707,\"scrollY\":585,\"file\":\"032-f9-text200-w1280-Tab-Xem-l-n-nh-006.png\"}]"
+    },
+    {
+      "name": "f9-text200-w1280: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Xem lớn ảnh 008\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (707): 737,716,88,88\",\"overlaps the sticking bar (top 707)\"],\"rect\":[737,716,88,88],\"barTop\":707,\"scrollY\":1087,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Xem lớn ảnh 007\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (707): 332,716,88,88\",\"overlaps the sticking bar (top 707)\"],\"rect\":[332,716,88,88],\"barTop\":707,\"scrollY\":1087,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 006. Ảnh xem trước 006 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 21 < 129)\",\"entirely obscured by button.pub-menu-button\",\"not wholly between the header (129) and the bar (707): 1175,21,48,48\"],\"rect\":[1175,21,48,48],\"barTop\":707,\"scrollY\":1087,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 005. Ảnh xem trước 005 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 21 < 129)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (129) and the bar (707): 769,21,48,48\"],\"rect\":[769,21,48,48],\"barTop\":707,\"scrollY\":1087,\"file\":null}]}"
+    },
+    {
+      "name": "f9-text200-w1280: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": true,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[],\"rect\":[737,486,88,88],\"barTop\":608},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[1175,196,48,48],\"barTop\":608},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[],\"rect\":[1143,486,88,88],\"barTop\":608}],\"shot\":\"033-f9-text200-w1280-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-text200-w1280: after the limit message makes the bar taller, the focused check box is fully shown above it",
+      "ok": true,
+      "detail": "{\"barBefore\":137,\"barAfter\":299,\"barRoom\":null,\"focused\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[],\"rect\":[769,196,48,48],\"barTop\":601,\"shot\":\"034-f9-text200-w1280-bar-grown.png\"}"
+    },
+    {
+      "name": "f9-text200-w1280: with the taller bar, Tab and Shift+Tab stops are still shown",
+      "ok": true,
+      "detail": "[{\"shift\":false,\"name\":\"Xem lớn ảnh 011\",\"bad\":[]},{\"shift\":false,\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 011\",\"bad\":[]},{\"shift\":true,\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 010\",\"bad\":[]}]"
+    },
+    {
+      "name": "f9-zoom200-1280: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":97,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"16px\",\"innerHeight\":900,\"innerWidth\":640,\"overflow\":0}"
+    },
+    {
+      "name": "f9-zoom200-1280: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": false,
+      "detail": "[{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 007\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by p.cu-g-why\",\"not wholly between the header (65) and the bar (803): 162,856,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[162,856,44,44],\"barTop\":803,\"scrollY\":39,\"file\":\"035-f9-zoom200-1280-Tab-Xem-l-n-nh-007.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 008\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by p.cu-g-why\",\"not wholly between the header (65) and the bar (803): 363,856,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[363,856,44,44],\"barTop\":803,\"scrollY\":39,\"file\":\"036-f9-zoom200-1280-Tab-Xem-l-n-nh-008.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 009\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by p.cu-g-why\",\"not wholly between the header (65) and the bar (803): 563,856,44,44\",\"overlaps the sticking bar (top 803)\"],\"rect\":[563,856,44,44],\"barTop\":803,\"scrollY\":39,\"file\":\"037-f9-zoom200-1280-Tab-Xem-l-n-nh-009.png\"}]"
+    },
+    {
+      "name": "f9-zoom200-1280: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"← Xem chi tiết booking\",\"cls\":\"cu-back cu-back-always\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by a.pub-logo\"],\"rect\":[16,0,179,44],\"barTop\":803,\"scrollY\":97,\"file\":\"038-f9-zoom200-1280-Shift-Tab-Xem-chi-ti-t-boo.png\"}]}"
+    },
+    {
+      "name": "f9-zoom200-1280: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": true,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[],\"rect\":[363,468,44,44],\"barTop\":530},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[579,328,24,24],\"barTop\":530},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[],\"rect\":[563,468,44,44],\"barTop\":530}],\"shot\":\"039-f9-zoom200-1280-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-zoom200-1280: after the limit message makes the bar taller, the focused check box is fully shown above it",
+      "ok": true,
+      "detail": "{\"barBefore\":69,\"barAfter\":151,\"barRoom\":null,\"focused\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[],\"rect\":[379,438,24,24],\"barTop\":749,\"shot\":\"040-f9-zoom200-1280-bar-grown.png\"}"
+    },
+    {
+      "name": "f9-zoom200-1280: with the taller bar, Tab and Shift+Tab stops are still shown",
+      "ok": true,
+      "detail": "[{\"shift\":false,\"name\":\"Xem lớn ảnh 011\",\"bad\":[]},{\"shift\":false,\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 011\",\"bad\":[]},{\"shift\":true,\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 010\",\"bad\":[]}]"
+    },
+    {
+      "name": "f9-zoom400-1280: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":153,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"16px\",\"innerHeight\":900,\"innerWidth\":320,\"overflow\":0}"
+    },
+    {
+      "name": "f9-zoom400-1280: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": false,
+      "detail": "[{\"dir\":\"Tab\",\"name\":\"Chọn ảnh 005. Ảnh xem trước 005 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (65) and the bar (747): 119,751,24,24\",\"overlaps the sticking bar (top 747)\"],\"rect\":[119,751,24,24],\"barTop\":747,\"scrollY\":0,\"file\":\"041-f9-zoom400-1280-Tab-Ch-n-nh-005-nh-.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 005\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by p.cu-g-why\",\"not wholly between the header (65) and the bar (747): 103,832,44,44\",\"overlaps the sticking bar (top 747)\"],\"rect\":[103,832,44,44],\"barTop\":747,\"scrollY\":0,\"file\":\"042-f9-zoom400-1280-Tab-Xem-l-n-nh-005.png\"},{\"dir\":\"Tab\",\"name\":\"Chọn ảnh 006. Ảnh xem trước 006 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"entirely obscured by div.cu-g-bar-row\",\"not wholly between the header (65) and the bar (747): 259,751,24,24\",\"overlaps the sticking bar (top 747)\"],\"rect\":[259,751,24,24],\"barTop\":747,\"scrollY\":0,\"file\":\"043-f9-zoom400-1280-Tab-Ch-n-nh-006-nh-.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 006\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by p.cu-g-why\",\"not wholly between the header (65) and the bar (747): 243,832,44,44\",\"overlaps the sticking bar (top 747)\"],\"rect\":[243,832,44,44],\"barTop\":747,\"scrollY\":0,\"file\":\"044-f9-zoom400-1280-Tab-Xem-l-n-nh-006.png\"}]"
+    },
+    {
+      "name": "f9-zoom400-1280: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 006. Ảnh xem trước 006 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by button.pub-menu-button\",\"not wholly between the header (65) and the bar (564): 259,0,24,24\"],\"rect\":[259,0,24,24],\"barTop\":564,\"scrollY\":751,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 005. Ảnh xem trước 005 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 0 < 65)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (65) and the bar (564): 119,0,24,24\"],\"rect\":[119,0,24,24],\"barTop\":564,\"scrollY\":751,\"file\":null}]}"
+    },
+    {
+      "name": "f9-zoom400-1280: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": true,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[],\"rect\":[103,468,44,44],\"barTop\":530},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[],\"rect\":[259,388,24,24],\"barTop\":530},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[],\"rect\":[243,468,44,44],\"barTop\":530}],\"shot\":\"045-f9-zoom400-1280-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-zoom400-1280: after the limit message makes the bar taller, the focused check box is fully shown above it",
+      "ok": true,
+      "detail": "{\"barBefore\":101,\"barAfter\":207,\"barRoom\":null,\"focused\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[],\"rect\":[119,669,24,24],\"barTop\":693,\"shot\":\"046-f9-zoom400-1280-bar-grown.png\"}"
+    },
+    {
+      "name": "f9-zoom400-1280: with the taller bar, Tab and Shift+Tab stops are still shown",
+      "ok": false,
+      "detail": "[{\"shift\":false,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (65) and the bar (693): 103,749,44,44\",\"overlaps the sticking bar (top 693)\"]},{\"shift\":false,\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"entirely obscured by p.cu-g-alert\",\"not wholly between the header (65) and the bar (693): 103,749,44,44\",\"overlaps the sticking bar (top 693)\"]},{\"shift\":true,\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[]},{\"shift\":true,\"name\":\"Xem lớn ảnh 010\",\"bad\":[]}]"
+    },
+    {
+      "name": "f9-text200-w1280-h600: page opens, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":193,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"32px\",\"innerHeight\":600,\"innerWidth\":1280,\"overflow\":0}"
+    },
+    {
+      "name": "f9-text200-w1280-h600: Tab through the whole page (36 stops, 24 photo controls), each stop shown, photo controls fully shown and clear of the sticking bar",
+      "ok": false,
+      "detail": "[{\"dir\":\"Tab\",\"name\":\"Tất cả 12\",\"cls\":\"cu-g-filter\",\"bad\":[\"entirely obscured by div.cu-g-bar\"],\"rect\":[32,512,150,88],\"barTop\":510,\"scrollY\":59,\"file\":\"047-f9-text200-w1280-h600-Tab-T-t-c-12.png\"},{\"dir\":\"Tab\",\"name\":\"Đã chọn 0\",\"cls\":\"cu-g-filter\",\"bad\":[\"entirely obscured by div.cu-g-bar\"],\"rect\":[230,512,169,88],\"barTop\":510,\"scrollY\":59,\"file\":\"048-f9-text200-w1280-h600-Tab-ch-n-0.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 001\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (407): 332,512,88,88\",\"overlaps the sticking bar (top 407)\"],\"rect\":[332,512,88,88],\"barTop\":407,\"scrollY\":480,\"file\":\"049-f9-text200-w1280-h600-Tab-Xem-l-n-nh-001.png\"},{\"dir\":\"Tab\",\"name\":\"Xem lớn ảnh 002\",\"cls\":\"cu-g-zoom\",\"bad\":[\"entirely obscured by div.cu-g-bar\",\"not wholly between the header (129) and the bar (407): 737,512,88,88\",\"overlaps the sticking bar (top 407)\"],\"rect\":[737,512,88,88],\"barTop\":407,\"scrollY\":480,\"file\":\"050-f9-text200-w1280-h600-Tab-Xem-l-n-nh-002.png\"}]"
+    },
+    {
+      "name": "f9-text200-w1280-h600: Shift+Tab back from the last stop to the first, same conditions",
+      "ok": false,
+      "detail": "{\"back\":35,\"order\":true,\"fails\":[{\"dir\":\"Shift+Tab\",\"name\":\"Xem lớn ảnh 012\",\"cls\":\"cu-g-zoom\",\"bad\":[\"not wholly between the header (129) and the bar (407): 1143,336,88,88\",\"overlaps the sticking bar (top 407)\"],\"rect\":[1143,336,88,88],\"barTop\":407,\"scrollY\":1873,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 46 < 129)\",\"entirely obscured by svg.[object SVGAnimatedString]\",\"not wholly between the header (129) and the bar (407): 1175,46,48,48\"],\"rect\":[1175,46,48,48],\"barTop\":407,\"scrollY\":1873,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Xem lớn ảnh 011\",\"cls\":\"cu-g-zoom\",\"bad\":[\"not wholly between the header (129) and the bar (407): 737,336,88,88\",\"overlaps the sticking bar (top 407)\"],\"rect\":[737,336,88,88],\"barTop\":407,\"scrollY\":1873,\"file\":null},{\"dir\":\"Shift+Tab\",\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"cls\":\"cu-g-check\",\"bad\":[\"under header (top 46 < 129)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (129) and the bar (407): 769,46,48,48\"],\"rect\":[769,46,48,48],\"barTop\":407,\"scrollY\":1873,\"file\":null}]}"
+    },
+    {
+      "name": "f9-text200-w1280-h600: end of the grid, the last photo controls reached by Tab are fully shown",
+      "ok": false,
+      "detail": "{\"checks\":12,\"zooms\":12,\"endStops\":[{\"name\":\"Xem lớn ảnh 011\",\"bad\":[\"not wholly between the header (129) and the bar (407): 737,336,88,88\",\"overlaps the sticking bar (top 407)\"],\"rect\":[737,336,88,88],\"barTop\":407},{\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[\"under header (top 46 < 129)\",\"entirely obscured by svg.[object SVGAnimatedString]\",\"not wholly between the header (129) and the bar (407): 1175,46,48,48\"],\"rect\":[1175,46,48,48],\"barTop\":407},{\"name\":\"Xem lớn ảnh 012\",\"bad\":[\"not wholly between the header (129) and the bar (407): 1143,336,88,88\",\"overlaps the sticking bar (top 407)\"],\"rect\":[1143,336,88,88],\"barTop\":407}],\"shot\":\"051-f9-text200-w1280-h600-end-of-grid.png\"}"
+    },
+    {
+      "name": "f9-text200-w1280-h600: after the limit message makes the bar taller, the focused check box is fully shown above it",
+      "ok": false,
+      "detail": "{\"barBefore\":137,\"barAfter\":299,\"barRoom\":null,\"focused\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[\"under header (top 46 < 129)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (129) and the bar (2904): 769,46,48,48\"],\"rect\":[769,46,48,48],\"barTop\":2904,\"shot\":\"052-f9-text200-w1280-h600-bar-grown.png\"}"
+    },
+    {
+      "name": "f9-text200-w1280-h600: with the taller bar, Tab and Shift+Tab stops are still shown",
+      "ok": false,
+      "detail": "[{\"shift\":false,\"name\":\"Xem lớn ảnh 011\",\"bad\":[]},{\"shift\":false,\"name\":\"Chọn ảnh 012. Ảnh xem trước 012 của book\",\"bad\":[\"under header (top 46 < 129)\",\"entirely obscured by svg.[object SVGAnimatedString]\",\"not wholly between the header (129) and the bar (2904): 1175,46,48,48\"]},{\"shift\":true,\"name\":\"Xem lớn ảnh 011\",\"bad\":[]},{\"shift\":true,\"name\":\"Chọn ảnh 011. Ảnh xem trước 011 của book\",\"bad\":[\"under header (top 46 < 129)\",\"entirely obscured by div.pub-header-inner\",\"not wholly between the header (129) and the bar (2904): 769,46,48,48\"]},{\"shift\":true,\"name\":\"Xem lớn ảnh 010\",\"bad\":[]}]"
+    },
+    {
+      "name": "nav-text200-w360: /chat after F9 (link): no --cu-g-bar-room, same scroll-padding as opened directly",
+      "ok": true,
+      "detail": "{\"chatDirect\":[\"256px\",\"0px\"],\"chatAfter\":[\"256px\",\"0px\",null]}"
+    },
+    {
+      "name": "nav-text200-w360: Back to F9 sets the bar room again to the bar's height when it sticks",
+      "ok": true,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":443,\"barPosition\":\"static\",\"barStatic\":true,\"rootFont\":\"32px\",\"innerHeight\":900,\"innerWidth\":360,\"overflow\":0}"
+    },
+    {
+      "name": "nav-text200-w360: /yeu-cau after F9 (popstate): no --cu-g-bar-room, same scroll-padding as opened directly",
+      "ok": true,
+      "detail": "{\"requestDirect\":[\"256px\",\"0px\"],\"requestAfter\":[\"256px\",\"0px\",null]}"
+    },
+    {
+      "name": "nav-text200-w768: /chat after F9 (link): no --cu-g-bar-room, same scroll-padding as opened directly",
+      "ok": true,
+      "detail": "{\"chatDirect\":[\"256px\",\"0px\"],\"chatAfter\":[\"256px\",\"0px\",null]}"
+    },
+    {
+      "name": "nav-text200-w768: Back to F9 sets the bar room again to the bar's height when it sticks",
+      "ok": false,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":241,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"32px\",\"innerHeight\":900,\"innerWidth\":768,\"overflow\":0}"
+    },
+    {
+      "name": "nav-text200-w768: /yeu-cau after F9 (popstate): no --cu-g-bar-room, same scroll-padding as opened directly",
+      "ok": true,
+      "detail": "{\"requestDirect\":[\"256px\",\"0px\"],\"requestAfter\":[\"256px\",\"0px\",null]}"
+    },
+    {
+      "name": "nav-w768: /chat after F9 (link): no --cu-g-bar-room, same scroll-padding as opened directly",
+      "ok": true,
+      "detail": "{\"chatDirect\":[\"128px\",\"0px\"],\"chatAfter\":[\"128px\",\"0px\",null]}"
+    },
+    {
+      "name": "nav-w768: Back to F9 sets the bar room again to the bar's height when it sticks",
+      "ok": false,
+      "detail": "{\"path\":\"/chon-anh/GS-1020\",\"barRoomInline\":null,\"scrollPaddingTop\":\"auto\",\"scrollPaddingBottom\":\"0px\",\"barHeight\":97,\"barPosition\":\"sticky\",\"barStatic\":false,\"rootFont\":\"16px\",\"innerHeight\":900,\"innerWidth\":768,\"overflow\":0}"
+    },
+    {
+      "name": "nav-w768: /yeu-cau after F9 (popstate): no --cu-g-bar-room, same scroll-padding as opened directly",
+      "ok": true,
+      "detail": "{\"requestDirect\":[\"128px\",\"0px\"],\"requestAfter\":[\"128px\",\"0px\",null]}"
+    },
+    {
+      "name": "f1-w360: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[159,772,170,44],\"bad\":[]},{\"name\":\"Ảnh 1\",\"rect\":[109,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 2\",\"rect\":[153,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 3\",\"rect\":[197,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[241,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[285,824,44,44],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-w360: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-w360: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": true,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[155,772,174,44],\"insideX\":true,\"overDot\":false}"
+    },
+    {
+      "name": "f1-w768: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[519,501,170,44],\"bad\":[]},{\"name\":\"Ảnh 1\",\"rect\":[469,553,44,44],\"bad\":[]},{\"name\":\"Ảnh 2\",\"rect\":[513,553,44,44],\"bad\":[]},{\"name\":\"Ảnh 3\",\"rect\":[557,553,44,44],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[601,553,44,44],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[645,553,44,44],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-w768: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-w768: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": true,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[515,501,174,44],\"insideX\":true,\"overDot\":false}"
+    },
+    {
+      "name": "f1-w1280: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[1031,676,170,44],\"bad\":[]},{\"name\":\"Ảnh 1\",\"rect\":[981,728,44,44],\"bad\":[]},{\"name\":\"Ảnh 2\",\"rect\":[1025,728,44,44],\"bad\":[]},{\"name\":\"Ảnh 3\",\"rect\":[1069,728,44,44],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[1113,728,44,44],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[1157,728,44,44],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-w1280: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-w1280: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": true,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[1027,676,174,44],\"insideX\":true,\"overDot\":false}"
+    },
+    {
+      "name": "f1-text200-w360: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": false,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[-24,406,337,88],\"bad\":[\"not wholly between the header (209) and the bar (none): -24,406,337,88\",\"not inside the window sideways\"]},{\"name\":\"Ảnh 1\",\"rect\":[-127,510,88,88],\"bad\":[\"outside the viewport sideways\",\"not wholly between the header (209) and the bar (none): -127,510,88,88\",\"not inside the window sideways\"]},{\"name\":\"Ảnh 2\",\"rect\":[-39,510,88,88],\"bad\":[\"not wholly between the header (209) and the bar (none): -39,510,88,88\",\"not inside the window sideways\"]},{\"name\":\"Ảnh 3\",\"rect\":[49,510,88,88],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[137,510,88,88],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[225,510,88,88],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-text200-w360: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-text200-w360: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": false,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[-32,406,345,88],\"insideX\":false,\"overDot\":false}"
+    },
+    {
+      "name": "f1-text200-w768: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[384,769,337,88],\"bad\":[]},{\"name\":\"Ảnh 1\",\"rect\":[281,812,88,88],\"bad\":[]},{\"name\":\"Ảnh 2\",\"rect\":[369,812,88,88],\"bad\":[]},{\"name\":\"Ảnh 3\",\"rect\":[457,812,88,88],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[545,812,88,88],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[633,812,88,88],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-text200-w768: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-text200-w768: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": true,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[376,708,345,88],\"insideX\":true,\"overDot\":false}"
+    },
+    {
+      "name": "f1-text200-w1280: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[896,406,337,88],\"bad\":[]},{\"name\":\"Ảnh 1\",\"rect\":[793,510,88,88],\"bad\":[]},{\"name\":\"Ảnh 2\",\"rect\":[881,510,88,88],\"bad\":[]},{\"name\":\"Ảnh 3\",\"rect\":[969,510,88,88],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[1057,510,88,88],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[1145,510,88,88],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-text200-w1280: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-text200-w1280: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": true,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[888,406,345,88],\"insideX\":true,\"overDot\":false}"
+    },
+    {
+      "name": "f1-zoom200-1280: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[439,772,170,44],\"bad\":[]},{\"name\":\"Ảnh 1\",\"rect\":[389,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 2\",\"rect\":[433,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 3\",\"rect\":[477,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[521,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[565,824,44,44],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-zoom200-1280: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-zoom200-1280: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": true,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[435,772,174,44],\"insideX\":true,\"overDot\":false}"
+    },
+    {
+      "name": "f1-zoom400-1280: pause/play and the dots get focus in order, each inside the window, fully shown, ring, >= 44 px, named, one current dot",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"rect\":[119,772,170,44],\"bad\":[]},{\"name\":\"Ảnh 1\",\"rect\":[69,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 2\",\"rect\":[113,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 3\",\"rect\":[157,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 4\",\"rect\":[201,824,44,44],\"bad\":[]},{\"name\":\"Ảnh 5\",\"rect\":[245,824,44,44],\"bad\":[]}]"
+    },
+    {
+      "name": "f1-zoom400-1280: the dots group and focused controls do not cover the hero text",
+      "ok": true,
+      "detail": "[{\"name\":\"Phát trình chiếu ảnh\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 1\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 2\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 3\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 4\",\"overText\":false,\"groupOverText\":false},{\"name\":\"Ảnh 5\",\"overText\":false,\"groupOverText\":false}]"
+    },
+    {
+      "name": "f1-zoom400-1280: Enter on pause/play toggles its name and keeps focus, still inside the window and off the dots",
+      "ok": true,
+      "detail": "{\"p0\":\"Phát trình chiếu ảnh\",\"p1\":\"Dừng trình chiếu ảnh\",\"p2\":\"Phát trình chiếu ảnh\",\"rect\":[115,772,174,44],\"insideX\":true,\"overDot\":false}"
+    },
+    {
+      "name": "no exception and no request outside the app",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "observations": [
+    {
+      "config": "w360",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 121,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "w360",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 010",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by span.",
+            "not wholly between the header (65) and the bar (779): 69,798,44,44",
+            "overlaps the sticking bar (top 779)"
+          ],
+          "rect": [69, 798, 44, 44],
+          "barTop": 779,
+          "scrollY": 0,
+          "file": "001-f9-w360-Tab-Xem-l-n-nh-010.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 011",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by button.cu-button cu-button-block",
+            "not wholly between the header (65) and the bar (779): 176,798,44,44",
+            "overlaps the sticking bar (top 779)"
+          ],
+          "rect": [176, 798, 44, 44],
+          "barTop": 779,
+          "scrollY": 0,
+          "file": "002-f9-w360-Tab-Xem-l-n-nh-011.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 012",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by button.cu-button cu-button-block",
+            "not wholly between the header (65) and the bar (779): 283,798,44,44",
+            "overlaps the sticking bar (top 779)"
+          ],
+          "rect": [283, 798, 44, 44],
+          "barTop": 779,
+          "scrollY": 0,
+          "file": "003-f9-w360-Tab-Xem-l-n-nh-012.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Từng ảnh",
+          "cls": "cu-g-view",
+          "bad": ["under header (top 20 < 65)", "entirely obscured by div.pub-header-inner"],
+          "rect": [111, 20, 127, 44],
+          "barTop": 530,
+          "scrollY": 330,
+          "file": "004-f9-w360-Shift-Tab-T-ng-nh.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Lưới",
+          "cls": "cu-g-view",
+          "bad": ["under header (top 20 < 65)", "entirely obscured by span.pub-logo-italic"],
+          "rect": [21, 20, 90, 44],
+          "barTop": 530,
+          "scrollY": 330,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Đã chọn 0",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 0 < 65)", "entirely obscured by div.pub-header-inner"],
+          "rect": [115, 0, 84, 44],
+          "barTop": 567,
+          "scrollY": 293,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Tất cả 12",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 0 < 65)", "entirely obscured by a.pub-logo"],
+          "rect": [16, 0, 75, 44],
+          "barTop": 567,
+          "scrollY": 293,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "w360",
+      "page": "F9 bar grown",
+      "ticks": 11,
+      "count": "Đã chọn 10/10 Chưa lưu",
+      "grown": {
+        "barBefore": 101,
+        "barAfter": 207,
+        "barRoom": null,
+        "focused": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+        "bad": [
+          "entirely obscured by p.cu-g-alert",
+          "not wholly between the header (65) and the bar (693): 192,751,24,24",
+          "overlaps the sticking bar (top 693)"
+        ],
+        "rect": [192, 751, 24, 24],
+        "barTop": 693,
+        "shot": "006-f9-w360-bar-grown.png"
+      }
+    },
+    {
+      "config": "w768",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 97,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "w768",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 009",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar-row",
+            "not wholly between the header (65) and the bar (803): 148,829,44,44",
+            "overlaps the sticking bar (top 803)"
+          ],
+          "rect": [148, 829, 44, 44],
+          "barTop": 803,
+          "scrollY": 0,
+          "file": "007-f9-w768-Tab-Xem-l-n-nh-009.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 010",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar-row",
+            "not wholly between the header (65) and the bar (803): 327,829,44,44",
+            "overlaps the sticking bar (top 803)"
+          ],
+          "rect": [327, 829, 44, 44],
+          "barTop": 803,
+          "scrollY": 0,
+          "file": "008-f9-w768-Tab-Xem-l-n-nh-010.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 011",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar-row",
+            "not wholly between the header (65) and the bar (803): 505,829,44,44",
+            "overlaps the sticking bar (top 803)"
+          ],
+          "rect": [505, 829, 44, 44],
+          "barTop": 803,
+          "scrollY": 0,
+          "file": "009-f9-w768-Tab-Xem-l-n-nh-011.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 012",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by button.cu-button cu-button-block",
+            "not wholly between the header (65) and the bar (803): 683,829,44,44",
+            "overlaps the sticking bar (top 803)"
+          ],
+          "rect": [683, 829, 44, 44],
+          "barTop": 803,
+          "scrollY": 0,
+          "file": "010-f9-w768-Tab-Xem-l-n-nh-012.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 004. Ảnh xem trước 004 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by button.pub-menu-button",
+            "not wholly between the header (65) and the bar (537): 699,0,24,24"
+          ],
+          "rect": [699, 0, 24, 24],
+          "barTop": 537,
+          "scrollY": 354,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 003. Ảnh xem trước 003 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (65) and the bar (537): 521,0,24,24"
+          ],
+          "rect": [521, 0, 24, 24],
+          "barTop": 537,
+          "scrollY": 354,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 002. Ảnh xem trước 002 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (65) and the bar (537): 343,0,24,24"
+          ],
+          "rect": [343, 0, 24, 24],
+          "barTop": 537,
+          "scrollY": 354,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 001. Ảnh xem trước 001 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (65) and the bar (537): 164,0,24,24"
+          ],
+          "rect": [164, 0, 24, 24],
+          "barTop": 537,
+          "scrollY": 354,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "w768",
+      "page": "F9 bar grown",
+      "ticks": 11,
+      "count": "Đã chọn 10/10 Chưa lưu",
+      "grown": {
+        "barBefore": 69,
+        "barAfter": 127,
+        "barRoom": null,
+        "focused": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+        "bad": [],
+        "rect": [521, 711, 24, 24],
+        "barTop": 773,
+        "shot": "012-f9-w768-bar-grown.png"
+      }
+    },
+    {
+      "config": "w1280",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 0,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 1280,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "w1280",
+      "page": "F9 walk",
+      "stops": 42,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 006. Ảnh xem trước 006 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (65) and the bar (none): 851,0,24,24"
+          ],
+          "rect": [851, 0, 24, 24],
+          "barTop": null,
+          "scrollY": 354,
+          "file": "013-f9-w1280-Shift-Tab-Ch-n-nh-006-nh-.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 005. Ảnh xem trước 005 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by a.pub-nav-link",
+            "not wholly between the header (65) and the bar (none): 708,0,24,24"
+          ],
+          "rect": [708, 0, 24, 24],
+          "barTop": null,
+          "scrollY": 354,
+          "file": "014-f9-w1280-Shift-Tab-Ch-n-nh-005-nh-.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 004. Ảnh xem trước 004 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by a.pub-nav-link",
+            "not wholly between the header (65) and the bar (none): 565,0,24,24"
+          ],
+          "rect": [565, 0, 24, 24],
+          "barTop": null,
+          "scrollY": 354,
+          "file": "015-f9-w1280-Shift-Tab-Ch-n-nh-004-nh-.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 003. Ảnh xem trước 003 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by ul.",
+            "not wholly between the header (65) and the bar (none): 422,0,24,24"
+          ],
+          "rect": [422, 0, 24, 24],
+          "barTop": null,
+          "scrollY": 354,
+          "file": "016-f9-w1280-Shift-Tab-Ch-n-nh-003-nh-.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 002. Ảnh xem trước 002 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (65) and the bar (none): 280,0,24,24"
+          ],
+          "rect": [280, 0, 24, 24],
+          "barTop": null,
+          "scrollY": 354,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 001. Ảnh xem trước 001 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (65) and the bar (none): 137,0,24,24"
+          ],
+          "rect": [137, 0, 24, 24],
+          "barTop": null,
+          "scrollY": 354,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "text200-w360",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 443,
+        "barPosition": "static",
+        "barStatic": true,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "text200-w360",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 011",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "under header (top 189 < 209)",
+            "not wholly between the header (209) and the bar (608): 223,189,88,88"
+          ],
+          "rect": [223, 189, 88, 88],
+          "barTop": 608,
+          "scrollY": 4224,
+          "file": "018-f9-text200-w360-Shift-Tab-Xem-l-n-nh-011.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 8 < 209)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (209) and the bar (608): 255,8,48,48"
+          ],
+          "rect": [255, 8, 48, 48],
+          "barTop": 608,
+          "scrollY": 4224,
+          "file": "019-f9-text200-w360-Shift-Tab-Ch-n-nh-011-nh-.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 009",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "under header (top 189 < 209)",
+            "not wholly between the header (209) and the bar (1202): 223,189,88,88"
+          ],
+          "rect": [223, 189, 88, 88],
+          "barTop": 1202,
+          "scrollY": 3630,
+          "file": "020-f9-text200-w360-Shift-Tab-Xem-l-n-nh-009.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 009. Ảnh xem trước 009 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 8 < 209)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (209) and the bar (1202): 255,8,48,48"
+          ],
+          "rect": [255, 8, 48, 48],
+          "barTop": 1202,
+          "scrollY": 3630,
+          "file": "021-f9-text200-w360-Shift-Tab-Ch-n-nh-009-nh-.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 007",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "under header (top 189 < 209)",
+            "not wholly between the header (209) and the bar (1796): 223,189,88,88"
+          ],
+          "rect": [223, 189, 88, 88],
+          "barTop": 1796,
+          "scrollY": 3036,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 007. Ảnh xem trước 007 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 8 < 209)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (209) and the bar (1796): 255,8,48,48"
+          ],
+          "rect": [255, 8, 48, 48],
+          "barTop": 1796,
+          "scrollY": 3036,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 005",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "under header (top 189 < 209)",
+            "not wholly between the header (209) and the bar (2390): 223,189,88,88"
+          ],
+          "rect": [223, 189, 88, 88],
+          "barTop": 2390,
+          "scrollY": 2442,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 005. Ảnh xem trước 005 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 8 < 209)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (209) and the bar (2390): 255,8,48,48"
+          ],
+          "rect": [255, 8, 48, 48],
+          "barTop": 2390,
+          "scrollY": 2442,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 003",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "under header (top 189 < 209)",
+            "not wholly between the header (209) and the bar (2984): 223,189,88,88"
+          ],
+          "rect": [223, 189, 88, 88],
+          "barTop": 2984,
+          "scrollY": 1848,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 003. Ảnh xem trước 003 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 8 < 209)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (209) and the bar (2984): 255,8,48,48"
+          ],
+          "rect": [255, 8, 48, 48],
+          "barTop": 2984,
+          "scrollY": 1848,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 001",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "under header (top 189 < 209)",
+            "not wholly between the header (209) and the bar (3578): 223,189,88,88"
+          ],
+          "rect": [223, 189, 88, 88],
+          "barTop": 3578,
+          "scrollY": 1254,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 001. Ảnh xem trước 001 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 8 < 209)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (209) and the bar (3578): 255,8,48,48"
+          ],
+          "rect": [255, 8, 48, 48],
+          "barTop": 3578,
+          "scrollY": 1254,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Đã chọn 0",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 197 < 209)"],
+          "rect": [190, 197, 123, 96],
+          "barTop": 4132,
+          "scrollY": 700,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Tất cả 12",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 197 < 209)"],
+          "rect": [32, 197, 110, 96],
+          "barTop": 4132,
+          "scrollY": 700,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "text200-w768",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 241,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "text200-w768",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Tab",
+          "name": "Lưới",
+          "cls": "cu-g-view",
+          "bad": ["entirely obscured by div.cu-g-bar"],
+          "rect": [41, 650, 180, 88],
+          "barTop": 659,
+          "scrollY": 0,
+          "file": "023-f9-text200-w768-Tab-L-i.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Từng ảnh",
+          "cls": "cu-g-view",
+          "bad": ["entirely obscured by div.cu-g-bar"],
+          "rect": [221, 650, 254, 88],
+          "barTop": 659,
+          "scrollY": 0,
+          "file": "024-f9-text200-w768-Tab-T-ng-nh.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Chọn ảnh 001. Ảnh xem trước 001 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (129) and the bar (659): 193,806,48,48",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [193, 806, 48, 48],
+          "barTop": 659,
+          "scrollY": 0,
+          "file": "025-f9-text200-w768-Tab-Ch-n-nh-001-nh-.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 004",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by strong.",
+            "not wholly between the header (129) and the bar (659): 161,721,88,88",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [161, 721, 88, 88],
+          "barTop": 659,
+          "scrollY": 439,
+          "file": "026-f9-text200-w768-Tab-Xem-l-n-nh-004.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 005",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by button.cu-button cu-button-block",
+            "not wholly between the header (129) and the bar (659): 396,721,88,88",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [396, 721, 88, 88],
+          "barTop": 659,
+          "scrollY": 439,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 006",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by button.cu-button cu-button-block",
+            "not wholly between the header (129) and the bar (659): 631,721,88,88",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [631, 721, 88, 88],
+          "barTop": 659,
+          "scrollY": 439,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Chọn ảnh 007. Ảnh xem trước 007 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (129) and the bar (659): 193,837,48,48",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [193, 837, 48, 48],
+          "barTop": 659,
+          "scrollY": 439,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 010",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by strong.",
+            "not wholly between the header (129) and the bar (659): 161,721,88,88",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [161, 721, 88, 88],
+          "barTop": 659,
+          "scrollY": 909,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 011",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by button.cu-button cu-button-block",
+            "not wholly between the header (129) and the bar (659): 396,721,88,88",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [396, 721, 88, 88],
+          "barTop": 659,
+          "scrollY": 909,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 012",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by button.cu-button cu-button-block",
+            "not wholly between the header (129) and the bar (659): 631,721,88,88",
+            "overlaps the sticking bar (top 659)"
+          ],
+          "rect": [631, 721, 88, 88],
+          "barTop": 659,
+          "scrollY": 909,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 006. Ảnh xem trước 006 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 41 < 129)",
+            "entirely obscured by button.pub-menu-button",
+            "not wholly between the header (129) and the bar (659): 663,41,48,48"
+          ],
+          "rect": [663, 41, 48, 48],
+          "barTop": 659,
+          "scrollY": 1000,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 005. Ảnh xem trước 005 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 41 < 129)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (129) and the bar (659): 428,41,48,48"
+          ],
+          "rect": [428, 41, 48, 48],
+          "barTop": 659,
+          "scrollY": 1000,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 004. Ảnh xem trước 004 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 41 < 129)",
+            "entirely obscured by span.pub-logo-italic",
+            "not wholly between the header (129) and the bar (659): 193,41,48,48"
+          ],
+          "rect": [193, 41, 48, 48],
+          "barTop": 659,
+          "scrollY": 1000,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 003. Ảnh xem trước 003 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 41 < 129)",
+            "entirely obscured by button.pub-menu-button",
+            "not wholly between the header (129) and the bar (659): 663,41,48,48"
+          ],
+          "rect": [663, 41, 48, 48],
+          "barTop": 659,
+          "scrollY": 765,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 002. Ảnh xem trước 002 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 41 < 129)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (129) and the bar (659): 428,41,48,48"
+          ],
+          "rect": [428, 41, 48, 48],
+          "barTop": 659,
+          "scrollY": 765,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 001. Ảnh xem trước 001 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 41 < 129)",
+            "entirely obscured by span.pub-logo-italic",
+            "not wholly between the header (129) and the bar (659): 193,41,48,48"
+          ],
+          "rect": [193, 41, 48, 48],
+          "barTop": 659,
+          "scrollY": 765,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "← Xem chi tiết booking",
+          "cls": "cu-back cu-back-always",
+          "bad": ["under header (top 0 < 129)", "entirely obscured by div.pub-header-inner"],
+          "rect": [32, 0, 359, 88],
+          "barTop": 659,
+          "scrollY": 193,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "text200-w768",
+      "page": "F9 bar grown",
+      "ticks": 11,
+      "count": "Đã chọn 10/10 Chưa lưu",
+      "grown": {
+        "barBefore": 201,
+        "barAfter": 363,
+        "barRoom": null,
+        "focused": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+        "bad": [
+          "entirely obscured by p.cu-g-alert",
+          "not wholly between the header (129) and the bar (537): 428,602,48,48",
+          "overlaps the sticking bar (top 537)"
+        ],
+        "rect": [428, 602, 48, 48],
+        "barTop": 537,
+        "shot": "028-f9-text200-w768-bar-grown.png"
+      }
+    },
+    {
+      "config": "text200-w1280",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 193,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 1280,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "text200-w1280",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Tab",
+          "name": "Chọn ảnh 001. Ảnh xem trước 001 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 364,702,48,48",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [364, 702, 48, 48],
+          "barTop": 707,
+          "scrollY": 0,
+          "file": "029-f9-text200-w1280-Tab-Ch-n-nh-001-nh-.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 004",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 332,812,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [332, 812, 88, 88],
+          "barTop": 707,
+          "scrollY": 585,
+          "file": "030-f9-text200-w1280-Tab-Xem-l-n-nh-004.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 005",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 737,812,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [737, 812, 88, 88],
+          "barTop": 707,
+          "scrollY": 585,
+          "file": "031-f9-text200-w1280-Tab-Xem-l-n-nh-005.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 006",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 1143,812,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [1143, 812, 88, 88],
+          "barTop": 707,
+          "scrollY": 585,
+          "file": "032-f9-text200-w1280-Tab-Xem-l-n-nh-006.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 007",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 332,716,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [332, 716, 88, 88],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 008",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 737,716,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [737, 716, 88, 88],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 009",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 1143,716,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [1143, 716, 88, 88],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Chọn ảnh 010. Ảnh xem trước 010 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (129) and the bar (707): 364,832,48,48",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [364, 832, 48, 48],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 008",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 737,716,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [737, 716, 88, 88],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 007",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (707): 332,716,88,88",
+            "overlaps the sticking bar (top 707)"
+          ],
+          "rect": [332, 716, 88, 88],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 006. Ảnh xem trước 006 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 21 < 129)",
+            "entirely obscured by button.pub-menu-button",
+            "not wholly between the header (129) and the bar (707): 1175,21,48,48"
+          ],
+          "rect": [1175, 21, 48, 48],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 005. Ảnh xem trước 005 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 21 < 129)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (129) and the bar (707): 769,21,48,48"
+          ],
+          "rect": [769, 21, 48, 48],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 004. Ảnh xem trước 004 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 21 < 129)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (129) and the bar (707): 364,21,48,48"
+          ],
+          "rect": [364, 21, 48, 48],
+          "barTop": 707,
+          "scrollY": 1087,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Từng ảnh",
+          "cls": "cu-g-view",
+          "bad": ["under header (top 40 < 129)", "entirely obscured by div.pub-header-inner"],
+          "rect": [970, 40, 254, 88],
+          "barTop": 707,
+          "scrollY": 506,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Lưới",
+          "cls": "cu-g-view",
+          "bad": ["under header (top 40 < 129)", "entirely obscured by div.pub-header-inner"],
+          "rect": [790, 40, 180, 88],
+          "barTop": 707,
+          "scrollY": 506,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Đã chọn 0",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 65 < 129)"],
+          "rect": [230, 65, 169, 88],
+          "barTop": 707,
+          "scrollY": 506,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Tất cả 12",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 65 < 129)"],
+          "rect": [32, 65, 150, 88],
+          "barTop": 707,
+          "scrollY": 506,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "text200-w1280",
+      "page": "F9 bar grown",
+      "ticks": 11,
+      "count": "Đã chọn 10/10 Chưa lưu",
+      "grown": {
+        "barBefore": 137,
+        "barAfter": 299,
+        "barRoom": null,
+        "focused": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+        "bad": [],
+        "rect": [769, 196, 48, 48],
+        "barTop": 601,
+        "shot": "034-f9-text200-w1280-bar-grown.png"
+      }
+    },
+    {
+      "config": "zoom200-1280",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 97,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 640,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "zoom200-1280",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 007",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (65) and the bar (803): 162,856,44,44",
+            "overlaps the sticking bar (top 803)"
+          ],
+          "rect": [162, 856, 44, 44],
+          "barTop": 803,
+          "scrollY": 39,
+          "file": "035-f9-zoom200-1280-Tab-Xem-l-n-nh-007.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 008",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (65) and the bar (803): 363,856,44,44",
+            "overlaps the sticking bar (top 803)"
+          ],
+          "rect": [363, 856, 44, 44],
+          "barTop": 803,
+          "scrollY": 39,
+          "file": "036-f9-zoom200-1280-Tab-Xem-l-n-nh-008.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 009",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (65) and the bar (803): 563,856,44,44",
+            "overlaps the sticking bar (top 803)"
+          ],
+          "rect": [563, 856, 44, 44],
+          "barTop": 803,
+          "scrollY": 39,
+          "file": "037-f9-zoom200-1280-Tab-Xem-l-n-nh-009.png"
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "← Xem chi tiết booking",
+          "cls": "cu-back cu-back-always",
+          "bad": ["under header (top 0 < 65)", "entirely obscured by a.pub-logo"],
+          "rect": [16, 0, 179, 44],
+          "barTop": 803,
+          "scrollY": 97,
+          "file": "038-f9-zoom200-1280-Shift-Tab-Xem-chi-ti-t-boo.png"
+        }
+      ]
+    },
+    {
+      "config": "zoom200-1280",
+      "page": "F9 bar grown",
+      "ticks": 11,
+      "count": "Đã chọn 10/10 Chưa lưu",
+      "grown": {
+        "barBefore": 69,
+        "barAfter": 151,
+        "barRoom": null,
+        "focused": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+        "bad": [],
+        "rect": [379, 438, 24, 24],
+        "barTop": 749,
+        "shot": "040-f9-zoom200-1280-bar-grown.png"
+      }
+    },
+    {
+      "config": "zoom400-1280",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 153,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 320,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "zoom400-1280",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Tab",
+          "name": "Chọn ảnh 005. Ảnh xem trước 005 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "entirely obscured by div.cu-g-bar-row",
+            "not wholly between the header (65) and the bar (747): 119,751,24,24",
+            "overlaps the sticking bar (top 747)"
+          ],
+          "rect": [119, 751, 24, 24],
+          "barTop": 747,
+          "scrollY": 0,
+          "file": "041-f9-zoom400-1280-Tab-Ch-n-nh-005-nh-.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 005",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (65) and the bar (747): 103,832,44,44",
+            "overlaps the sticking bar (top 747)"
+          ],
+          "rect": [103, 832, 44, 44],
+          "barTop": 747,
+          "scrollY": 0,
+          "file": "042-f9-zoom400-1280-Tab-Xem-l-n-nh-005.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Chọn ảnh 006. Ảnh xem trước 006 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "entirely obscured by div.cu-g-bar-row",
+            "not wholly between the header (65) and the bar (747): 259,751,24,24",
+            "overlaps the sticking bar (top 747)"
+          ],
+          "rect": [259, 751, 24, 24],
+          "barTop": 747,
+          "scrollY": 0,
+          "file": "043-f9-zoom400-1280-Tab-Ch-n-nh-006-nh-.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 006",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (65) and the bar (747): 243,832,44,44",
+            "overlaps the sticking bar (top 747)"
+          ],
+          "rect": [243, 832, 44, 44],
+          "barTop": 747,
+          "scrollY": 0,
+          "file": "044-f9-zoom400-1280-Tab-Xem-l-n-nh-006.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Chọn ảnh 007. Ảnh xem trước 007 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "entirely obscured by p.cu-g-why",
+            "not wholly between the header (65) and the bar (747): 119,876,24,24",
+            "overlaps the sticking bar (top 747)"
+          ],
+          "rect": [119, 876, 24, 24],
+          "barTop": 747,
+          "scrollY": 16,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 011",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (65) and the bar (747): 103,749,44,44",
+            "overlaps the sticking bar (top 747)"
+          ],
+          "rect": [103, 749, 44, 44],
+          "barTop": 747,
+          "scrollY": 504,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 012",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (65) and the bar (747): 243,749,44,44",
+            "overlaps the sticking bar (top 747)"
+          ],
+          "rect": [243, 749, 44, 44],
+          "barTop": 747,
+          "scrollY": 504,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 006. Ảnh xem trước 006 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by button.pub-menu-button",
+            "not wholly between the header (65) and the bar (564): 259,0,24,24"
+          ],
+          "rect": [259, 0, 24, 24],
+          "barTop": 564,
+          "scrollY": 751,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 005. Ảnh xem trước 005 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 0 < 65)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (65) and the bar (564): 119,0,24,24"
+          ],
+          "rect": [119, 0, 24, 24],
+          "barTop": 564,
+          "scrollY": 751,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "zoom400-1280",
+      "page": "F9 bar grown",
+      "ticks": 11,
+      "count": "Đã chọn 10/10 Chưa lưu",
+      "grown": {
+        "barBefore": 101,
+        "barAfter": 207,
+        "barRoom": null,
+        "focused": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+        "bad": [],
+        "rect": [119, 669, 24, 24],
+        "barTop": 693,
+        "shot": "046-f9-zoom400-1280-bar-grown.png"
+      }
+    },
+    {
+      "config": "text200-w1280-h600",
+      "page": "F9 open",
+      "root": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 193,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "32px",
+        "innerHeight": 600,
+        "innerWidth": 1280,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "text200-w1280-h600",
+      "page": "F9 walk",
+      "stops": 36,
+      "gridStops": 24,
+      "fails": [
+        {
+          "dir": "Tab",
+          "name": "Tất cả 12",
+          "cls": "cu-g-filter",
+          "bad": ["entirely obscured by div.cu-g-bar"],
+          "rect": [32, 512, 150, 88],
+          "barTop": 510,
+          "scrollY": 59,
+          "file": "047-f9-text200-w1280-h600-Tab-T-t-c-12.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Đã chọn 0",
+          "cls": "cu-g-filter",
+          "bad": ["entirely obscured by div.cu-g-bar"],
+          "rect": [230, 512, 169, 88],
+          "barTop": 510,
+          "scrollY": 59,
+          "file": "048-f9-text200-w1280-h600-Tab-ch-n-0.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 001",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 332,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": "049-f9-text200-w1280-h600-Tab-Xem-l-n-nh-001.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 002",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 737,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": "050-f9-text200-w1280-h600-Tab-Xem-l-n-nh-002.png"
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 003",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 1143,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [1143, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 004",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 332,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 885,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 005",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 737,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 885,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 006",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 1143,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [1143, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 885,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 007",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 332,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1291,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 008",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 737,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1291,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 009",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 1143,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [1143, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1291,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 010",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 332,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1697,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 011",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 737,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1697,
+          "file": null
+        },
+        {
+          "dir": "Tab",
+          "name": "Xem lớn ảnh 012",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 1143,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [1143, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1697,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 012",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "not wholly between the header (129) and the bar (407): 1143,336,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [1143, 336, 88, 88],
+          "barTop": 407,
+          "scrollY": 1873,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 012. Ảnh xem trước 012 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 46 < 129)",
+            "entirely obscured by svg.[object SVGAnimatedString]",
+            "not wholly between the header (129) and the bar (407): 1175,46,48,48"
+          ],
+          "rect": [1175, 46, 48, 48],
+          "barTop": 407,
+          "scrollY": 1873,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 011",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "not wholly between the header (129) and the bar (407): 737,336,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 336, 88, 88],
+          "barTop": 407,
+          "scrollY": 1873,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 46 < 129)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (129) and the bar (407): 769,46,48,48"
+          ],
+          "rect": [769, 46, 48, 48],
+          "barTop": 407,
+          "scrollY": 1873,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 010",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "not wholly between the header (129) and the bar (407): 332,336,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 336, 88, 88],
+          "barTop": 407,
+          "scrollY": 1873,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Chọn ảnh 010. Ảnh xem trước 010 của book",
+          "cls": "cu-g-check",
+          "bad": [
+            "under header (top 46 < 129)",
+            "entirely obscured by div.pub-header-inner",
+            "not wholly between the header (129) and the bar (407): 364,46,48,48"
+          ],
+          "rect": [364, 46, 48, 48],
+          "barTop": 407,
+          "scrollY": 1873,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 008",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 737,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1291,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 007",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 332,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 1291,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 005",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 737,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 885,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 004",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 332,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 885,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 002",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 737,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [737, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Xem lớn ảnh 001",
+          "cls": "cu-g-zoom",
+          "bad": [
+            "entirely obscured by div.cu-g-bar",
+            "not wholly between the header (129) and the bar (407): 332,512,88,88",
+            "overlaps the sticking bar (top 407)"
+          ],
+          "rect": [332, 512, 88, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Từng ảnh",
+          "cls": "cu-g-view",
+          "bad": ["under header (top 66 < 129)"],
+          "rect": [970, 66, 254, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Lưới",
+          "cls": "cu-g-view",
+          "bad": ["under header (top 66 < 129)"],
+          "rect": [790, 66, 180, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Đã chọn 0",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 91 < 129)"],
+          "rect": [230, 91, 169, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": null
+        },
+        {
+          "dir": "Shift+Tab",
+          "name": "Tất cả 12",
+          "cls": "cu-g-filter",
+          "bad": ["under header (top 91 < 129)"],
+          "rect": [32, 91, 150, 88],
+          "barTop": 407,
+          "scrollY": 480,
+          "file": null
+        }
+      ]
+    },
+    {
+      "config": "text200-w1280-h600",
+      "page": "F9 bar grown",
+      "ticks": 11,
+      "count": "Đã chọn 10/10 Chưa lưu",
+      "grown": {
+        "barBefore": 137,
+        "barAfter": 299,
+        "barRoom": null,
+        "focused": "Chọn ảnh 011. Ảnh xem trước 011 của book",
+        "bad": [
+          "under header (top 46 < 129)",
+          "entirely obscured by div.pub-header-inner",
+          "not wholly between the header (129) and the bar (2904): 769,46,48,48"
+        ],
+        "rect": [769, 46, 48, 48],
+        "barTop": 2904,
+        "shot": "052-f9-text200-w1280-h600-bar-grown.png"
+      }
+    },
+    {
+      "config": "text200-w360",
+      "page": "navigation",
+      "chatDirect": {
+        "path": "/chat",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      },
+      "requestDirect": {
+        "path": "/yeu-cau",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      },
+      "f9Open": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 443,
+        "barPosition": "static",
+        "barStatic": true,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      },
+      "toChat": "link",
+      "chatAfter": {
+        "path": "/chat",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      },
+      "backF9": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 443,
+        "barPosition": "static",
+        "barStatic": true,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      },
+      "toRequest": "popstate",
+      "requestAfter": {
+        "path": "/yeu-cau",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 360,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "text200-w768",
+      "page": "navigation",
+      "chatDirect": {
+        "path": "/chat",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "requestDirect": {
+        "path": "/yeu-cau",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "f9Open": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 241,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "toChat": "link",
+      "chatAfter": {
+        "path": "/chat",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "backF9": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 241,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "toRequest": "popstate",
+      "requestAfter": {
+        "path": "/yeu-cau",
+        "barRoomInline": null,
+        "scrollPaddingTop": "256px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "32px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "w768",
+      "page": "navigation",
+      "chatDirect": {
+        "path": "/chat",
+        "barRoomInline": null,
+        "scrollPaddingTop": "128px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "requestDirect": {
+        "path": "/yeu-cau",
+        "barRoomInline": null,
+        "scrollPaddingTop": "128px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "f9Open": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 97,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "toChat": "link",
+      "chatAfter": {
+        "path": "/chat",
+        "barRoomInline": null,
+        "scrollPaddingTop": "128px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "backF9": {
+        "path": "/chon-anh/GS-1020",
+        "barRoomInline": null,
+        "scrollPaddingTop": "auto",
+        "scrollPaddingBottom": "0px",
+        "barHeight": 97,
+        "barPosition": "sticky",
+        "barStatic": false,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      },
+      "toRequest": "popstate",
+      "requestAfter": {
+        "path": "/yeu-cau",
+        "barRoomInline": null,
+        "scrollPaddingTop": "128px",
+        "scrollPaddingBottom": "0px",
+        "barHeight": null,
+        "barPosition": null,
+        "barStatic": null,
+        "rootFont": "16px",
+        "innerHeight": 900,
+        "innerWidth": 768,
+        "overflow": 0
+      }
+    },
+    {
+      "config": "w360",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [159, 772, 170, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "053-f1-w360-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [109, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "054-f1-w360-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [153, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "055-f1-w360-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [197, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "056-f1-w360-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [241, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "057-f1-w360-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [285, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "058-f1-w360-nh-5.png"
+        }
+      ]
+    },
+    {
+      "config": "w768",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [519, 501, 170, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "059-f1-w768-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [469, 553, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "060-f1-w768-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [513, 553, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "061-f1-w768-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [557, 553, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "062-f1-w768-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [601, 553, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "063-f1-w768-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [645, 553, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "064-f1-w768-nh-5.png"
+        }
+      ]
+    },
+    {
+      "config": "w1280",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [1031, 676, 170, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "065-f1-w1280-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [981, 728, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "066-f1-w1280-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [1025, 728, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "067-f1-w1280-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [1069, 728, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "068-f1-w1280-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [1113, 728, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "069-f1-w1280-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [1157, 728, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "070-f1-w1280-nh-5.png"
+        }
+      ]
+    },
+    {
+      "config": "text200-w360",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [-24, 406, 337, 88],
+          "bad": [
+            "not wholly between the header (209) and the bar (none): -24,406,337,88",
+            "not inside the window sideways"
+          ],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "071-f1-text200-w360-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [-127, 510, 88, 88],
+          "bad": [
+            "outside the viewport sideways",
+            "not wholly between the header (209) and the bar (none): -127,510,88,88",
+            "not inside the window sideways"
+          ],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "072-f1-text200-w360-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [-39, 510, 88, 88],
+          "bad": [
+            "not wholly between the header (209) and the bar (none): -39,510,88,88",
+            "not inside the window sideways"
+          ],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "073-f1-text200-w360-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [49, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "074-f1-text200-w360-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [137, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "075-f1-text200-w360-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [225, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "076-f1-text200-w360-nh-5.png"
+        }
+      ]
+    },
+    {
+      "config": "text200-w768",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [384, 769, 337, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "077-f1-text200-w768-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [281, 812, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "078-f1-text200-w768-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [369, 812, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "079-f1-text200-w768-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [457, 812, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "080-f1-text200-w768-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [545, 812, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "081-f1-text200-w768-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [633, 812, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "082-f1-text200-w768-nh-5.png"
+        }
+      ]
+    },
+    {
+      "config": "text200-w1280",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [896, 406, 337, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "083-f1-text200-w1280-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [793, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "084-f1-text200-w1280-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [881, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "085-f1-text200-w1280-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [969, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "086-f1-text200-w1280-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [1057, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "087-f1-text200-w1280-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [1145, 510, 88, 88],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "088-f1-text200-w1280-nh-5.png"
+        }
+      ]
+    },
+    {
+      "config": "zoom200-1280",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [439, 772, 170, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "089-f1-zoom200-1280-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [389, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "090-f1-zoom200-1280-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [433, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "091-f1-zoom200-1280-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [477, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "092-f1-zoom200-1280-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [521, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "093-f1-zoom200-1280-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [565, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "094-f1-zoom200-1280-nh-5.png"
+        }
+      ]
+    },
+    {
+      "config": "zoom400-1280",
+      "page": "F1 hero controls",
+      "seen": [
+        {
+          "name": "Phát trình chiếu ảnh",
+          "rect": [119, 772, 170, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "095-f1-zoom400-1280-play.png"
+        },
+        {
+          "name": "Ảnh 1",
+          "rect": [69, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "096-f1-zoom400-1280-nh-1.png"
+        },
+        {
+          "name": "Ảnh 2",
+          "rect": [113, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "097-f1-zoom400-1280-nh-2.png"
+        },
+        {
+          "name": "Ảnh 3",
+          "rect": [157, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "098-f1-zoom400-1280-nh-3.png"
+        },
+        {
+          "name": "Ảnh 4",
+          "rect": [201, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "099-f1-zoom400-1280-nh-4.png"
+        },
+        {
+          "name": "Ảnh 5",
+          "rect": [245, 824, 44, 44],
+          "bad": [],
+          "overText": false,
+          "groupOverText": false,
+          "shot": "100-f1-zoom400-1280-nh-5.png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "conv-linh-pending": {
+    "extras": ["Trang điểm"],
+    "package": "Gói Tốt nghiệp Premium",
+    "packageId": "pkg-tot-nghiep-premium",
+    "shootType": "Tốt nghiệp cá nhân",
+    "preferredStart": "2026-10-24T09:00:00+07:00"
+  },
+  "conv-linh-1020": {
+    "extras": ["Trang điểm"],
+    "package": "Chân dung CV",
+    "packageId": "pkg-chan-dung-cv",
+    "shootType": "Chân dung CV",
+    "preferredStart": "2026-10-17T09:00:00+07:00"
+  }
+}

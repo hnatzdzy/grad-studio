@@ -1,0 +1,118 @@
+﻿{
+  "node": "v22.23.5",
+  "startupMs": 410,
+  "commands": [
+    {
+      "args": ["run", "seed"],
+      "exit": 0,
+      "stdout": "> gradstudio-server@0.1.0 seed\n> node --env-file-if-exists=.env db/seed/index.js\n\nSeed done: GS-1024 and the demo accounts are in place."
+    },
+    {
+      "args": ["run", "migrate"],
+      "exit": 0,
+      "stdout": "> gradstudio-server@0.1.0 migrate\n> node --env-file-if-exists=.env db/migrate.js\n\nNo pending migrations"
+    },
+    {
+      "args": ["run", "seed"],
+      "exit": 0,
+      "stdout": "> gradstudio-server@0.1.0 seed\n> node --env-file-if-exists=.env db/seed/index.js\n\nSeed done: GS-1024 and the demo accounts are in place."
+    },
+    {
+      "args": ["run", "migrate"],
+      "exit": 0,
+      "stdout": "> gradstudio-server@0.1.0 migrate\n> node --env-file-if-exists=.env db/migrate.js\n\nNo pending migrations"
+    }
+  ],
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/GS-1024?mode=error",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/availability/check",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/settings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/settings",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/notifications",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/providers",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reminders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/bookings/%ZZ",
+      "status": 400
+    }
+  ]
+}

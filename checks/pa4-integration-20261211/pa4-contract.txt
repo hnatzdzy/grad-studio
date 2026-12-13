@@ -1,0 +1,291 @@
+[with-test-env] db=127.0.0.1:55437/gradstudio_test APP_NOW=2026-10-23T14:00 UPLOAD_DIR=C:\Users\DELL\AppData\Local\Temp\gradstudio-int-uploads-2m7S2M
+PA#4 FRESH SEED / FRESH EXPRESS: README.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57316
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  README.md:74  POST /api/auth/login → 200 (198 ms)
+PASS  README.md:90  POST /api/auth/login → 401 (85 ms)
+
+
+2/2 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT README.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: admin.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57320
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  admin.md:21  PATCH /api/admin/accounts/status → 200 (18 ms)
+PASS  admin.md:36  PATCH /api/admin/accounts/status → 200 (14 ms)
+PASS  admin.md:82  GET /api/admin/accounts → 200 (7 ms)
+PASS  admin.md:135  POST /api/admin/accounts → 201 (88 ms)
+PASS  admin.md:152  POST /api/admin/accounts → 400 (90 ms)
+PASS  admin.md:169  POST /api/admin/accounts → 400 (21 ms)
+PASS  admin.md:186  POST /api/admin/accounts → 403 (6 ms)
+PASS  admin.md:219  GET /api/admin/settings → 200 (6 ms)
+PASS  admin.md:279  PUT /api/admin/settings → 200 (9 ms)
+PASS  admin.md:296  PUT /api/admin/settings → 400 (4 ms)
+PASS  admin.md:313  GET /api/admin/settings → 403 (3 ms)
+PASS  admin.md:329  PUT /api/admin/settings → 200 (7 ms)
+PASS  admin.md:426  PUT /api/admin/settings → 200 (5 ms)
+PASS  admin.md:441  PUT /api/admin/settings → 400 (3 ms)
+
+
+14/14 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: auth.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57325
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  auth.md:48  POST /api/auth/register → 201 (182 ms)
+PASS  auth.md:62  POST /api/auth/login → 200 (109 ms)
+PASS  auth.md:76  POST /api/auth/register → 400 (6 ms)
+PASS  auth.md:90  POST /api/auth/register → 400 (3 ms)
+PASS  auth.md:147  POST /api/auth/login → 200 (88 ms)
+PASS  auth.md:163  POST /api/auth/login → 400 (3 ms)
+PASS  auth.md:179  POST /api/auth/login → 401 (82 ms)
+PASS  auth.md:195  POST /api/auth/login → 401 (162 ms)
+PASS  auth.md:234  GET /api/auth/me → 200 (6 ms)
+PASS  auth.md:248  GET /api/auth/me → 401 (1 ms)
+PASS  auth.md:261  GET /api/auth/me → 401 (1 ms)
+
+
+11/11 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT auth.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: availability.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57329
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  availability.md:43  GET /api/availability/resources → 200 (11 ms)
+PASS  availability.md:63  GET /api/availability/resources → 401 (2 ms)
+PASS  availability.md:76  GET /api/availability/resources → 403 (4 ms)
+PASS  availability.md:154  POST /api/availability/check → 200 (14 ms)
+PASS  availability.md:185  POST /api/availability/check → 200 (10 ms)
+PASS  availability.md:205  POST /api/availability/check → 200 (10 ms)
+PASS  availability.md:224  POST /api/availability/check → 200 (11 ms)
+PASS  availability.md:249  POST /api/availability/check → 200 (11 ms)
+PASS  availability.md:273  POST /api/availability/check → 200 (8 ms)
+PASS  availability.md:292  POST /api/availability/check → 400 (5 ms)
+PASS  availability.md:311  POST /api/availability/check → 403 (3 ms)
+
+
+11/11 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT availability.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: bookings-admin.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57333
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  bookings-admin.md:93  POST /api/admin/bookings → 409 (19 ms)
+PASS  bookings-admin.md:116  POST /api/admin/bookings → 201 (61 ms)
+PASS  bookings-admin.md:179  POST /api/admin/bookings → 409 (11 ms)
+PASS  bookings-admin.md:204  POST /api/admin/bookings → 400 (4 ms)
+PASS  bookings-admin.md:223  GET /api/admin/bookings → 200 (22 ms)
+PASS  bookings-admin.md:239  GET /api/admin/bookings/GS-1022 → 200 (20 ms)
+PASS  bookings-admin.md:259  GET /api/admin/bookings/GS-1023 → 200 (18 ms)
+PASS  bookings-admin.md:284  PATCH /api/admin/bookings/GS-1023/schedule → 409 (26 ms)
+PASS  bookings-admin.md:327  PATCH /api/admin/bookings/GS-1023/schedule → 200 (64 ms)
+PASS  bookings-admin.md:382  POST /api/admin/bookings/GS-1023/cancel → 200 (35 ms)
+PASS  bookings-admin.md:396  POST /api/admin/bookings/GS-1021/cancel → 409 (13 ms)
+PASS  bookings-admin.md:414  PUT /api/admin/bookings/GS-1022/final-link → 200 (35 ms)
+
+
+12/12 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT bookings-admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: bookings-customer.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57337
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  bookings-customer.md:64  GET /api/bookings → 200 (37 ms)
+PASS  bookings-customer.md:76  GET /api/bookings → 401 (3 ms)
+PASS  bookings-customer.md:87  GET /api/bookings → 403 (4 ms)
+PASS  bookings-customer.md:99  GET /api/bookings?owner=u-an → 400 (3 ms)
+PASS  bookings-customer.md:117  GET /api/bookings/GS-1024 → 200 (16 ms)
+PASS  bookings-customer.md:129  GET /api/bookings/GS-1022 → 403 (6 ms)
+PASS  bookings-customer.md:141  GET /api/bookings/GS-9999 → 404 (7 ms)
+PASS  bookings-customer.md:153  GET /api/bookings/not-a-code → 400 (5 ms)
+PASS  bookings-customer.md:184  GET /api/bookings/GS-1020 → 200 (21 ms)
+
+
+9/9 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT bookings-customer.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: catalogue.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57341
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  catalogue.md:153  GET /api/catalogue → 200 (73 ms)
+PASS  catalogue.md:228  GET /api/catalogue/packages/pkg-tot-nghiep-premium → 200 (12 ms)
+PASS  catalogue.md:253  GET /api/catalogue/packages/pkg-ky-yeu → 200 (7 ms)
+PASS  catalogue.md:281  GET /api/catalogue/packages/pkg-khong-co → 404 (5 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT catalogue.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: conversations-admin.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57348
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  conversations-admin.md:59  GET /api/admin/conversations → 200 (64 ms)
+PASS  conversations-admin.md:75  GET /api/admin/conversations/conv-linh-1024 → 200 (17 ms)
+PASS  conversations-admin.md:111  GET /api/admin/conversations/conv-linh-pending → 200 (14 ms)
+PASS  conversations-admin.md:124  GET /api/admin/conversations/conv-reschedule-offer → 200 (15 ms)
+PASS  conversations-admin.md:141  POST /api/admin/conversations/conv-first-reply/messages → 201 (43 ms)
+PASS  conversations-admin.md:173  POST /api/admin/conversations/conv-reschedule-offer/proposals → 201 (50 ms)
+PASS  conversations-admin.md:231  POST /api/admin/conversations/conv-offer-accepted/proposals → 409 (24 ms)
+PASS  conversations-admin.md:246  POST /api/admin/conversations/conv-offer-accepted/proposals → 201 (38 ms)
+
+
+8/8 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT conversations-admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: conversations-customer.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57352
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  conversations-customer.md:283  GET /api/conversations → 200 (20 ms)
+PASS  conversations-customer.md:301  GET /api/conversations → 401 (5 ms)
+PASS  conversations-customer.md:314  GET /api/conversations → 403 (6 ms)
+PASS  conversations-customer.md:328  GET /api/conversations/conv-linh-pending → 200 (21 ms)
+PASS  conversations-customer.md:357  GET /api/conversations/conv-first-reply → 403 (13 ms)
+PASS  conversations-customer.md:371  GET /api/conversations/conv-khong-co → 404 (14 ms)
+PASS  conversations-customer.md:385  POST /api/conversations/messages → 201 (55 ms)
+PASS  conversations-customer.md:408  POST /api/conversations/messages → 201 (69 ms)
+PASS  conversations-customer.md:431  POST /api/conversations/messages → 201 (47 ms)
+PASS  conversations-customer.md:459  POST /api/conversations/messages → 201 (37 ms)
+PASS  conversations-customer.md:484  POST /api/conversations/messages → 400 (11 ms)
+PASS  conversations-customer.md:501  POST /api/conversations/conv-linh-1024/proposal-answers → 409 (12 ms)
+PASS  conversations-customer.md:518  POST /api/conversations/conv-linh-pending/proposal-answers → 404 (14 ms)
+PASS  conversations-customer.md:535  POST /api/conversations/conv-linh-pending/proposal-answers → 400 (4 ms)
+PASS  conversations-customer.md:552  POST /api/conversations/messages → 201 (25 ms)
+PASS  conversations-customer.md:578  POST /api/conversations/conv-linh-pending/proposal-answers → 409 (14 ms)
+PASS  conversations-customer.md:595  POST /api/conversations/conv-linh-pending/proposal-answers → 409 (15 ms)
+PASS  conversations-customer.md:612  POST /api/admin/conversations/conv-linh-pending/proposals → 201 (51 ms)
+PASS  conversations-customer.md:629  POST /api/conversations/conv-linh-pending/proposal-answers → 409 (10 ms)
+
+
+19/19 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT conversations-customer.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: gallery.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57356
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  gallery.md:239  GET /api/bookings/GS-1020/gallery → 200 (22 ms)
+PASS  gallery.md:258  GET /api/bookings/GS-1020/gallery → 401 (3 ms)
+PASS  gallery.md:271  GET /api/bookings/GS-1020/gallery → 403 (5 ms)
+PASS  gallery.md:285  GET /api/bookings/GS-1022/gallery → 403 (16 ms)
+PASS  gallery.md:299  GET /api/bookings/GS-9999/gallery → 404 (6 ms)
+PASS  gallery.md:313  GET /api/bookings/GS-1024/gallery → 200 (12 ms)
+PASS  gallery.md:327  PUT /api/bookings/GS-1024/selection → 409 (22 ms)
+PASS  gallery.md:344  PUT /api/bookings/GS-1020/selection → 400 (19 ms)
+PASS  gallery.md:361  PUT /api/bookings/GS-1020/selection → 400 (19 ms)
+PASS  gallery.md:378  PUT /api/bookings/GS-1020/selection → 422 (18 ms)
+PASS  gallery.md:395  PUT /api/bookings/GS-1020/selection → 200 (50 ms)
+PASS  gallery.md:412  PUT /api/bookings/GS-1020/selection → 200 (39 ms)
+PASS  gallery.md:429  POST /api/bookings/GS-1020/receive → 409 (17 ms)
+FAIL  gallery.md:443  GET /api/previews/ph-GS-1020-001 → 200 (8 ms)
+        value: the example shows no body, the answer has ���� JFIF      �� C    %
+PASS  gallery.md:456  GET /api/previews/ph-GS-1020-001 → 401 (1 ms)
+PASS  gallery.md:469  GET /api/previews/ph-GS-1020-001 → 404 (6 ms)
+PASS  gallery.md:483  GET /api/previews/ph-GS-1020-001 → 403 (3 ms)
+PASS  gallery.md:544  PUT /api/bookings/GS-1020/selection → 200 (37 ms)
+
+
+17/18 examples answered as written; 1 FAIL line(s)
+PA#4 RESULT gallery.md: FAIL
+PA#4 FRESH SEED / FRESH EXPRESS: notifications-admin.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57360
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  notifications-admin.md:71  GET /api/admin/notifications → 200 (18 ms)
+PASS  notifications-admin.md:86  GET /api/admin/notifications → 403 (5 ms)
+PASS  notifications-admin.md:100  GET /api/admin/notifications → 401 (3 ms)
+PASS  notifications-admin.md:118  PUT /api/admin/notifications/ntf-pay-9003/read → 200 (14 ms)
+
+
+4/4 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT notifications-admin.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: payments.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57365
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  payments.md:25  GET /api/payments/providers → 200 (9 ms)
+PASS  payments.md:49  POST /api/payments → 409 (15 ms)
+PASS  payments.md:64  POST /api/payments → 400 (6 ms)
+PASS  payments.md:79  POST /api/payments → 201 (21 ms)
+PASS  payments.md:96  POST /api/payments → 409 (13 ms)
+PASS  payments.md:117  GET /api/payments/pay-1 → 200 (10 ms)
+PASS  payments.md:150  POST /api/payments/vnpay/confirm → 400 (5 ms)
+PASS  payments.md:173  POST /api/payments/zalopay/confirm → 400 (7 ms)
+
+
+8/8 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT payments.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: reminders.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57369
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  reminders.md:44  GET /api/reminders → 200 (13 ms)
+PASS  reminders.md:59  GET /api/reminders → 403 (5 ms)
+PASS  reminders.md:73  GET /api/reminders → 401 (3 ms)
+
+
+3/3 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT reminders.md: PASS
+PA#4 FRESH SEED / FRESH EXPRESS: staff-jobs.md
+contract-check — 175 example(s) in 14 file(s) of C:\Users\DELL\AppData\Local\Temp\gradstudio-contract-view-88USec\docs\api, sent to http://127.0.0.1:57373
+sign-in example: POST /api/auth/login (README.md:74)
+
+PASS  staff-jobs.md:244  GET /api/staff/jobs → 200 (69 ms)
+PASS  staff-jobs.md:263  GET /api/staff/jobs → 401 (3 ms)
+PASS  staff-jobs.md:276  GET /api/staff/jobs → 403 (5 ms)
+PASS  staff-jobs.md:290  GET /api/staff/jobs/job-GS-1020-shoot → 200 (16 ms)
+PASS  staff-jobs.md:310  GET /api/staff/jobs/job-GS-1020-makeup → 403 (5 ms)
+PASS  staff-jobs.md:324  GET /api/staff/jobs/job-GS-9999-shoot → 404 (5 ms)
+PASS  staff-jobs.md:338  PATCH /api/staff/jobs/job-GS-1022-shoot → 409 (25 ms)
+PASS  staff-jobs.md:355  PATCH /api/staff/jobs/job-GS-1022-makeup → 409 (19 ms)
+PASS  staff-jobs.md:372  PATCH /api/staff/jobs/job-GS-1020-edit → 409 (19 ms)
+PASS  staff-jobs.md:389  PATCH /api/staff/jobs/job-GS-1020-shoot → 400 (5 ms)
+PASS  staff-jobs.md:406  PATCH /api/staff/jobs/job-GS-1020-shoot → 200 (31 ms)
+PASS  staff-jobs.md:423  PATCH /api/staff/jobs/job-GS-1020-shoot → 200 (33 ms)
+PASS  staff-jobs.md:440  PATCH /api/staff/jobs/job-GS-1020-shoot → 200 (33 ms)
+PASS  staff-jobs.md:455  PATCH /api/staff/jobs/job-GS-1020-shoot → 200 (31 ms)
+PASS  staff-jobs.md:472  PATCH /api/staff/jobs/job-GS-1020-shoot → 200 (28 ms)
+PASS  staff-jobs.md:489  PATCH /api/staff/jobs/job-GS-1022-shoot → 409 (16 ms)
+PASS  staff-jobs.md:506  PATCH /api/staff/jobs/job-GS-1020-makeup → 200 (35 ms)
+PASS  staff-jobs.md:521  PATCH /api/staff/jobs/job-GS-1020-makeup → 200 (32 ms)
+PASS  staff-jobs.md:538  POST /api/staff/jobs/job-GS-1020-shoot/photos → 201 (35 ms)
+PASS  staff-jobs.md:553  POST /api/staff/jobs/job-GS-1020-shoot/photos → 201 (29 ms)
+PASS  staff-jobs.md:568  POST /api/staff/jobs/job-GS-1020-shoot/photos → 201 (42 ms)
+PASS  staff-jobs.md:583  POST /api/staff/jobs/job-GS-1020-shoot/photos → 413 (21 ms)
+PASS  staff-jobs.md:598  POST /api/staff/jobs/job-GS-1020-shoot/photos → 400 (14 ms)
+PASS  staff-jobs.md:613  POST /api/staff/jobs/job-GS-1020-shoot/photos → 400 (15 ms)
+PASS  staff-jobs.md:628  POST /api/staff/jobs/job-GS-1020-shoot/photos → 403 (4 ms)
+PASS  staff-jobs.md:643  POST /api/staff/jobs/job-GS-1020-edit/photos → 403 (11 ms)
+PASS  staff-jobs.md:658  POST /api/staff/jobs/job-GS-1022-shoot/photos → 409 (13 ms)
+PASS  staff-jobs.md:673  GET /api/staff/jobs/job-GS-1020-shoot → 200 (13 ms)
+PASS  staff-jobs.md:693  GET /api/staff/jobs/job-GS-1020-edit → 200 (14 ms)
+PASS  staff-jobs.md:709  PUT /api/bookings/GS-1020/selection → 200 (36 ms)
+PASS  staff-jobs.md:726  GET /api/staff/jobs/job-GS-1020-edit → 200 (16 ms)
+PASS  staff-jobs.md:751  POST /api/payments → 201 (18 ms)
+PASS  staff-jobs.md:768  PATCH /api/staff/jobs/job-GS-1020-shoot → 409 (20 ms)
+PASS  staff-jobs.md:785  PATCH /api/staff/jobs/job-GS-1020-makeup → 409 (19 ms)
+PASS  staff-jobs.md:802  PATCH /api/staff/jobs/job-GS-1020-shoot → 200 (52 ms)
+PASS  staff-jobs.md:819  POST /api/staff/jobs/job-GS-1020-shoot/photos → 201 (61 ms)
+PASS  staff-jobs.md:834  PATCH /api/staff/jobs/job-GS-1020-edit → 409 (22 ms)
+PASS  staff-jobs.md:996  GET /api/staff/jobs/job-GS-1022-edit → 200 (19 ms)
+PASS  staff-jobs.md:1012  PATCH /api/staff/jobs/job-GS-1022-edit/editing → 200 (59 ms)
+PASS  staff-jobs.md:1029  PATCH /api/staff/jobs/job-GS-1022-edit/editing → 200 (40 ms)
+PASS  staff-jobs.md:1046  POST /api/staff/jobs/job-GS-1022-edit/editing/report → 200 (46 ms)
+PASS  staff-jobs.md:1063  POST /api/staff/jobs/job-GS-1022-edit/editing/report → 200 (40 ms)
+PASS  staff-jobs.md:1080  PATCH /api/staff/jobs/job-GS-1022-edit/editing → 200 (41 ms)
+PASS  staff-jobs.md:1097  POST /api/staff/jobs/job-GS-1022-edit/editing/report → 409 (20 ms)
+PASS  staff-jobs.md:1114  POST /api/staff/jobs/job-GS-1022-edit/editing/report → 409 (20 ms)
+PASS  staff-jobs.md:1131  POST /api/staff/jobs/job-GS-1022-edit/editing/report → 200 (38 ms)
+PASS  staff-jobs.md:1152  GET /api/admin/bookings/GS-1022 → 200 (18 ms)
+PASS  staff-jobs.md:1166  PUT /api/admin/bookings/GS-1022/final-link → 200 (26 ms)
+PASS  staff-jobs.md:1183  PATCH /api/staff/jobs/job-GS-1022-edit → 409 (21 ms)
+PASS  staff-jobs.md:1200  PATCH /api/admin/bookings/GS-1023/schedule → 200 (67 ms)
+PASS  staff-jobs.md:1215  POST /api/admin/bookings/GS-1023/cancel → 200 (38 ms)
+PASS  staff-jobs.md:1229  PATCH /api/staff/jobs/job-GS-1023-shoot → 409 (19 ms)
+
+
+52/52 examples answered as written; 0 FAIL line(s)
+PA#4 RESULT staff-jobs.md: PASS
+PA#4 ALL FILES: 13/14 files passed; 1 failing example(s)
+exit=1 seconds=25

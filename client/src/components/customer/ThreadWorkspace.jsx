@@ -23,6 +23,11 @@ import { isNewer, versionOf } from './freshness.js';
 //   with no booking that is not Hoàn thành. Both wait while one is out. A refusal is told on
 //   the card; a 404 or 409 (replaced, already answered, booked) reads the thread again, so
 //   the card shows the real state. Nothing is added to the thread but the server's answer.
+//   Once the outcome is on screen, focus moves to that proposal's card: its heading after a
+//   successful answer (the buttons are gone), its alert after a refusal, the thread's heading
+//   if the card is not there. Only from the page itself (the document or that card): focus
+//   the user moved elsewhere stays. The request lives in this workspace's state, so leaving
+//   the thread, the page or the session (each unmounts it) drops it.
 // - A Hoàn thành thread is read only. With an open thread in the list (no booking, not
 //   Hoàn thành, the first in the API's order) it offers Tiếp tục there; without one, its box
 //   sends with the finished thread's ID, so the server applies the contract's branch for a
@@ -310,6 +315,9 @@ export default function ThreadWorkspace({
   const [refreshError, setRefreshError] = useState(null);
   const [answer, setAnswer] = useState(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  // { proposalId, target: 'title' | 'error' }: set in the same update as the outcome it
+  // follows, so the effect below runs after that DOM commit.
+  const [answerFocus, setAnswerFocus] = useState(null);
   const busy = useRef('');
   const alive = useRef(false);
   // The version of what is on screen, and the start of the latest load: only that load may
@@ -427,6 +435,31 @@ export default function ThreadWorkspace({
     else headingRef.current?.focus({ preventScroll: true });
   }, [state.status, takeFocus, noticeRef]);
 
+  useEffect(() => {
+    if (!answerFocus) return;
+    const pane = paneRef.current;
+    if (!pane) return;
+    const card = [...pane.querySelectorAll('article[data-proposal-id]')].find(
+      (el) => el.dataset.proposalId === answerFocus.proposalId,
+    );
+    const active = document.activeElement;
+    const free =
+      !active ||
+      active === document.body ||
+      active === document.documentElement ||
+      Boolean(card?.contains(active));
+    if (!free) return;
+    const target =
+      (answerFocus.target === 'error' && card?.querySelector('.cu-card-error')) ||
+      card?.querySelector('.cu-card-title') ||
+      headingRef.current;
+    if (!target) return;
+    // The sticky header and box of the pane would cover a target scrolled only to the edge
+    // (browser focus scrolling ignores them): bring it to the middle of its scroller.
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  }, [answerFocus]);
+
   // Tải tin mới, Gửi and an answer to a proposal do not run together (each waits for the
   // other); answers from elsewhere are not held back by them.
   async function run(name, action) {
@@ -465,12 +498,14 @@ export default function ThreadWorkspace({
         pinned.current = true;
         accept(conversation, versionOf('write', from, stamp()));
         setAnswer(null);
+        setAnswerFocus({ proposalId, target: 'title' });
       } catch (error) {
         if (!alive.current) return;
         setAnswer({ proposalId, pending: null, error: error.message });
         // The proposal was replaced, answered or the thread was booked meanwhile: read the
         // thread so the card shows what the server has now.
         if (error.status === 409 || error.status === 404) await load();
+        if (alive.current) setAnswerFocus({ proposalId, target: 'error' });
       }
     });
 

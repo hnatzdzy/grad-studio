@@ -1,0 +1,377 @@
+{
+  "sha": "af941c69e8152016dc17c4eebdc07bc4edb9085f",
+  "now": "2026-10-23T07:00:00.000Z",
+  "results": [
+    {
+      "label": "owner GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "linh",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar; charset=utf-8",
+        "content-disposition": "attachment; filename=\"GS-1020.ics\"",
+        "cache-control": "private, no-store",
+        "x-content-type-options": "nosniff",
+        "content-length": "723"
+      },
+      "bytes": 723,
+      "sha256": "d7af858161e53e9fed052d1638b626263400081efabbbcab1b17e29aca2a2400"
+    },
+    {
+      "label": "access GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "(none)",
+      "status": 401,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "75"
+      },
+      "bytes": 75,
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Bạn cần đăng nhập."
+      }
+    },
+    {
+      "label": "access GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "customer2",
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "97"
+      },
+      "bytes": 97,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Bạn không có quyền thực hiện thao tác này."
+      }
+    },
+    {
+      "label": "access GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "thao",
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "97"
+      },
+      "bytes": 97,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Bạn không có quyền thực hiện thao tác này."
+      }
+    },
+    {
+      "label": "access GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "mai",
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "97"
+      },
+      "bytes": 97,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Bạn không có quyền thực hiện thao tác này."
+      }
+    },
+    {
+      "label": "access GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "tuan",
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "97"
+      },
+      "bytes": 97,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Bạn không có quyền thực hiện thao tác này."
+      }
+    },
+    {
+      "label": "access GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "superadmin",
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "97"
+      },
+      "bytes": 97,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Bạn không có quyền thực hiện thao tác này."
+      }
+    },
+    {
+      "label": "pending deposit GS-1024",
+      "request": "GET /api/bookings/GS-1024/calendar",
+      "caller": "linh",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "108"
+      },
+      "bytes": 108,
+      "error": {
+        "code": "INVALID_STATUS",
+        "message": "Chỉ có thể tải lịch khi booking Đã đặt lịch."
+      }
+    },
+    {
+      "label": "unknown code",
+      "request": "GET /api/bookings/GS-99999/calendar",
+      "caller": "linh",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "75"
+      },
+      "bytes": 75,
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Không tìm thấy booking này."
+      }
+    },
+    {
+      "label": "malformed code",
+      "request": "GET /api/bookings/bad/calendar",
+      "caller": "linh",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "154"
+      },
+      "bytes": 154,
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Dữ liệu chưa hợp lệ.",
+        "details": {
+          "fields": {
+            "code": "Mã booking không đúng định dạng."
+          }
+        }
+      }
+    },
+    {
+      "label": "unknown query",
+      "request": "GET /api/bookings/GS-1020/calendar?x=1",
+      "caller": "linh",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "152"
+      },
+      "bytes": 152,
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "Dữ liệu chưa hợp lệ.",
+        "details": {
+          "fields": {
+            "x": "Trường này không được hỗ trợ."
+          }
+        }
+      }
+    },
+    {
+      "label": "status Đã hủy GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "linh",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "108"
+      },
+      "bytes": 108,
+      "error": {
+        "code": "INVALID_STATUS",
+        "message": "Chỉ có thể tải lịch khi booking Đã đặt lịch."
+      }
+    },
+    {
+      "label": "status Hoàn thành GS-1020",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "linh",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "108"
+      },
+      "bytes": 108,
+      "error": {
+        "code": "INVALID_STATUS",
+        "message": "Chỉ có thể tải lịch khi booking Đã đặt lịch."
+      }
+    },
+    {
+      "label": "jpeg preview",
+      "request": "GET /api/previews/ph-GS-1020-001",
+      "caller": "linh",
+      "status": 500,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "84"
+      },
+      "bytes": 84,
+      "error": {
+        "code": "INTERNAL",
+        "message": "Có lỗi xảy ra, vui lòng thử lại."
+      }
+    },
+    {
+      "label": "jpeg preview",
+      "request": "GET /api/previews/ph-GS-1020-001",
+      "caller": "(none)",
+      "status": 401,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "75"
+      },
+      "bytes": 75,
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Bạn cần đăng nhập."
+      }
+    },
+    {
+      "label": "jpeg preview",
+      "request": "GET /api/previews/ph-GS-1020-001",
+      "caller": "customer2",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "73"
+      },
+      "bytes": 73,
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Không tìm thấy ảnh này."
+      }
+    },
+    {
+      "label": "jpeg preview",
+      "request": "GET /api/previews/ph-GS-1020-001",
+      "caller": "thao",
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "97"
+      },
+      "bytes": 97,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Bạn không có quyền thực hiện thao tác này."
+      }
+    },
+    {
+      "label": "SQL fixture: makeup booking with 3 labelled milestones",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "linh",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-disposition": null,
+        "cache-control": null,
+        "x-content-type-options": null,
+        "content-length": "106"
+      },
+      "bytes": 106,
+      "error": {
+        "code": "INVALID_STATUS",
+        "message": "Lịch chụp chưa có đủ các mốc giờ hợp lệ."
+      }
+    },
+    {
+      "label": "SQL fixture: stored label differs",
+      "request": "GET /api/bookings/GS-1020/calendar",
+      "caller": "linh",
+      "status": 200,
+      "headers": {
+        "content-type": "text/calendar; charset=utf-8",
+        "content-disposition": "attachment; filename=\"GS-1020.ics\"",
+        "cache-control": "private, no-store",
+        "x-content-type-options": "nosniff",
+        "content-length": "723"
+      },
+      "bytes": 723,
+      "sha256": "d7af858161e53e9fed052d1638b626263400081efabbbcab1b17e29aca2a2400"
+    }
+  ],
+  "icsChecks": {
+    "identicalToEvidence": true,
+    "evidenceSha256": "d7af858161e53e9fed052d1638b626263400081efabbbcab1b17e29aca2a2400",
+    "validUtf8": true,
+    "endsWithCrlf": true,
+    "bareLf": false,
+    "maxLineOctets": 75,
+    "lines": 25
+  },
+  "labels": [
+    {
+      "position": 0,
+      "label": "Trang điểm"
+    },
+    {
+      "position": 1,
+      "label": "Chụp ảnh"
+    },
+    {
+      "position": 2,
+      "label": "Chụp ngoại cảnh"
+    }
+  ],
+  "relabelSummaries": ["SUMMARY:GS-1020: Trang điểm", "SUMMARY:GS-1020: Chụp ảnh"],
+  "bookingCustomerLabels": ["\"label\":\"Trang điểm và làm tóc\"", "\"label\":\"Chụp ảnh\""]
+}

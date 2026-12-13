@@ -1,0 +1,25 @@
+{
+  "box": {
+    "top": 489,
+    "bottom": 619,
+    "inView": true,
+    "coveredBy": null
+  },
+  "last": {
+    "top": -144,
+    "bottom": 328,
+    "inView": true,
+    "coveredBy": "div.pub-header-inner"
+  },
+  "siteHeaderBottom": 209,
+  "page": {
+    "scrollY": 12799,
+    "max": 14889,
+    "over": 0,
+    "vh": 900
+  },
+  "log": {
+    "scrollTop": 0,
+    "max": 0
+  }
+}

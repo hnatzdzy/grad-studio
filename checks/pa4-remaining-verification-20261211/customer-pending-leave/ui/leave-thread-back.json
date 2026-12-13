@@ -1,0 +1,19 @@
+{
+  "backBy": "the row of conv-linh-pending in the thread list (mouse)",
+  "backCard": {
+    "index": 1,
+    "count": 2,
+    "pill": "Bạn đã từ chối",
+    "buttons": [],
+    "error": null
+  },
+  "backFocus": {
+    "tag": "h2",
+    "id": "cu-thread-title",
+    "className": "",
+    "text": "Gói Tốt nghiệp Premium",
+    "proposalId": null,
+    "describedBy": []
+  },
+  "path": "/chat?conversationId=conv-linh-pending"
+}

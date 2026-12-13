@@ -1,0 +1,27 @@
+### 2026-12-10 10:50 — Hằng — Audit gallery/staff expiry clocks and add focused regressions
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T10-38-hang-expiry-clock-regression-audit.md`, committed in `b63d52d`.
+- **Git state:** branch `hang/pa4-staff-gallery-api`, HEAD `b63d52d`, empty index, no `MERGE_HEAD`, only `client/dist/` untracked before the work. Nothing staged, committed or pushed.
+- **Changed (untracked, new):**
+  - `server/test/gallery-expiry-clock-regression.test.js` (7 tests: 3 intended red regressions, 4 controls);
+  - `server/test/fixtures/gallery-expiry-clock-regression.js` (legacy VNPay shape of `create` before `3344ebe`, booking-lock holder, wait on `pg_stat_activity`, deadline mover);
+  - `checks/expiry-clock-regression-audit-20261210.md` (clock matrix, commands, results, red assertions, provenance, limits);
+  - this entry. `client/dist/` untouched.
+- **Not changed:** production source, `gateway-deadline.js`, payments repository/services, migrations, seed, contracts, `test/helpers/*`, existing fixtures and tests, Yến's source, root `AI-LOG.md`/`brief.md`.
+- **Findings:**
+  - Staff PATCH reads `CURRENT_TIMESTAMP` (its transaction start) after waiting for the booking lock: with the stored deadline between the two, the PATCH answered `409` with a hold whose deadline had passed, while Vy's `liveAttempt`/`paymentExpired` and a following gallery read said expired.
+  - Pending VNPay attempt with `gateway_expires_at` NULL and a past `vnp_ExpireDate` in its stored URL (constructed pre-`3344ebe` shape): gallery `Chờ thanh toán`, staff held until 14:15 on the business clock, PATCH `409`; `GET /api/payments/{id}` `Thất bại`. After migration 010 all agree.
+  - Repository level: `remainingPayments` has no actual-time parameter; with a deadline 1 s after the transaction start and that later time given to `paymentExpired`, the two disagree.
+- **Checks run by the assistant** (DB `127.0.0.1:55437/gradstudio_test`, sequential, 0 other sessions before each run, no gateway or SMTP):
+  - New file: 7 tests, 4 pass, 3 fail (the intended reds), exit 1; same outcome in three runs, the last on the final formatted bytes.
+  - `gallery-gateway-expiry-boundary` 4/4, `gallery-staff-payment-expiry` 9/9, `R8-clock-backfill` 5/5, `R8-vnpay-deadline` 3/3.
+  - `npm run check` passed; explicit whitespace checks on the two new test files clean.
+- **Went wrong (test, not product):**
+  - The first run of section 1 never saw the blocked PATCH: `pg_stat_activity` is snapshotted inside the holder's transaction. Fixed with `pg_stat_clear_snapshot()` before each poll.
+  - The first `npm run check` failed on Prettier formatting of the two new files; fixed with `prettier --write`.
+  - The first whitespace grep used `grep -P`, which failed on the locale; redone with `LC_ALL=C grep -E` and `git diff --no-index --check`.
+- **Environment:** Docker Desktop was not running; the assistant started it and the existing container came up.
+- **Not run:** full server suite, PA4/PA3 runners, browser, CI, a real database/Node clock skew (needs a clock change or a source seam).
+- **Open:** clock capture point and legacy URL semantics to agree with Vy before any source change; no fix made.
+- **Update (2026-12-10):** after Codex's review (`docs/brief/entries/pa4/2026-12-10T10-54-hang-expiry-regression-review-follow-up.md`, `bc28d64`), the third red test (repository level) was removed and reclassified as a diagnostic: it gave a chosen later time only to `paymentExpired`, so it did not compare two reads at one observed time. The "3 intended red regressions" above are 2 HTTP regressions plus that diagnostic. The lock fixture now waits for the database clock to pass the deadline before releasing, and releases its client once. See the entry `2026-12-10 11:02 — Hằng — Correct expiry regression evidence and make lock fixtures reliable` and the dated correction in `checks/expiry-clock-regression-audit-20261210.md`.

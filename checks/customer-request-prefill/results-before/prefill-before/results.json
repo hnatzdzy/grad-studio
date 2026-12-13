@@ -1,0 +1,101 @@
+{
+  "environment": {
+    "scenario": "prefill-before",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/219645850974/scratchpad/build-before",
+    "buildIndexSha256": "c588f0a861ee12dab1a70e2d8ddee2f7e9dfef176ae9438785b6b3fca57c84d6",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "started": "2026-12-10T12:30:10.579Z",
+  "passed": 6,
+  "total": 11,
+  "results": [
+    {
+      "kind": "ui",
+      "name": "sign-in customer: /chat?conversationId=conv-offer-accepted → /dang-nhap?next=… → UI form → back to /chat?conversationId=conv-offer-accepted",
+      "ok": true,
+      "detail": "{\"atLogin\":\"/dang-nhap?next=%2Fchat%3FconversationId%3Dconv-offer-accepted\",\"now\":\"/chat?conversationId=conv-offer-accepted\"}"
+    },
+    {
+      "kind": "setup",
+      "name": "conv-offer-accepted: accepted Premium proposal, latest request without a package, no booking, 3 messages (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "kind": "ui",
+      "name": "from the chat link: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": false,
+      "detail": "packageId: \"pkg-tot-nghiep-premium\" ≠ \"none\"; shootType: null ≠ \"Tốt nghiệp cá nhân\"; headcount: null ≠ \"\"; date: \"\" ≠ \"2026-10-26\"; time: \"\" ≠ \"09:00\"; extras: [] ≠ [\"Trang điểm\"]"
+    },
+    {
+      "kind": "ui",
+      "name": "after a reload: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": false,
+      "detail": "packageId: \"pkg-tot-nghiep-premium\" ≠ \"none\"; shootType: null ≠ \"Tốt nghiệp cá nhân\"; headcount: null ≠ \"\"; date: \"\" ≠ \"2026-10-26\"; time: \"\" ≠ \"09:00\"; extras: [] ≠ [\"Trang điểm\"]"
+    },
+    {
+      "kind": "ui",
+      "name": "direct URL with conversationId: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": false,
+      "detail": "packageId: null ≠ \"none\"; shootType: null ≠ \"Tốt nghiệp cá nhân\"; headcount: null ≠ \"\"; date: \"\" ≠ \"2026-10-26\"; time: \"\" ≠ \"09:00\"; extras: [] ≠ [\"Trang điểm\"]"
+    },
+    {
+      "kind": "ui",
+      "name": "direct URL with packageId=Premium and conversationId: the form starts from the latest stored request (none, 2026-10-26 09:00, Trang điểm), message empty",
+      "ok": false,
+      "detail": "packageId: \"pkg-tot-nghiep-premium\" ≠ \"none\"; shootType: null ≠ \"Tốt nghiệp cá nhân\"; headcount: null ≠ \"\"; date: \"\" ≠ \"2026-10-26\"; time: \"\" ≠ \"09:00\"; extras: [] ≠ [\"Trang điểm\"]"
+    },
+    {
+      "kind": "ui",
+      "name": "with packageId=Premium and conversationId: Premium is not selected and no package-query notice",
+      "ok": false,
+      "detail": "\"pkg-tot-nghiep-premium\""
+    },
+    {
+      "kind": "ui",
+      "name": "prefill-before: no POST (this scenario only reads)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "env",
+      "name": "network.json holds no token",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "the chat link opens",
+      "value": {
+        "path": "/yeu-cau?packageId=pkg-tot-nghiep-premium&conversationId=conv-offer-accepted",
+        "query": {
+          "packageId": "pkg-tot-nghiep-premium",
+          "conversationId": "conv-offer-accepted"
+        }
+      }
+    },
+    {
+      "name": "GET of the thread while the form opened from the chat",
+      "value": 0
+    },
+    {
+      "name": "Nu HTML Checker",
+      "value": "not run: this scenario saves no rendered document"
+    }
+  ],
+  "rendered": []
+}

@@ -1,0 +1,38 @@
+{
+  "dropped": {
+    "path": "/yeu-cau?conversationId=conv-first-reply",
+    "packageId": "pkg-thu-nghiem-hai",
+    "shootType": null,
+    "headcount": "12",
+    "date": "2026-10-29",
+    "time": "06:30",
+    "extras": ["Thuê áo dài"],
+    "text": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+    "notices": {
+      "yc-source": "Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.",
+      "yc-pkg-saved": null,
+      "yc-extras-saved": "Không còn trong danh mục nên không có trong yêu cầu này: Trang điểm. Nếu vẫn cần, bạn ghi trong lời nhắn để studio tư vấn.",
+      "yc-when-saved": null,
+      "yc-pkg-query": null,
+      "yc-pkg-gone": null,
+      "yc-extras-missing": null
+    }
+  },
+  "noteFocus": {
+    "tag": "p",
+    "id": "yc-extras-saved",
+    "type": null,
+    "role": null,
+    "name": "Không còn trong danh mục nên không có trong yêu cầu này: Tra",
+    "rect": {
+      "x": 65,
+      "y": 274,
+      "w": 215,
+      "h": 768
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  }
+}

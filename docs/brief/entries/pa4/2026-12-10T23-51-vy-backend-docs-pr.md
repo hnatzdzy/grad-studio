@@ -1,0 +1,5 @@
+### 2026-12-10 23:51 — Vy — Prepare backend documentation review
+
+- **Request:** Open the backend documentation PR for Hằng and read recent teammate PR discussions for review/fix requests. The user additionally confirmed: “mình quét sandbox và được rùi nhen”, then clarified “zalopay á, vnpay làm được cái nhập thẻ ngân hàng á”.
+- **Scope:** Continue `vy/backend-docs-refresh`; update only Vy's manual-check status in BACKEND.md and its report, preserving previous automated/historical results. ZaloPay QR is user-confirmed usable; VNPay's card-entry path is user-confirmed usable. The user did not specify payment/booking IDs, tested SHA, final API/booking status or a full G1–G11 check; do not invent these.
+- **Acceptance:** Run check before commit, push, open one focused PR against the still-unmerged #84 integration branch and request Hằng. Read teammate PR descriptions, reviews and inline discussions, separating actionable current requests from superseded ones. Do not merge a Draft/red PR, change course checker policy, or implement unrelated #87/#89 fixes in this branch.

@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "errors": [
+    "checker stopped by signal SIGTERM",
+    "checker exit null is not a comparison result",
+    "no usable checker report"
+  ],
+  "allowed": []
+}

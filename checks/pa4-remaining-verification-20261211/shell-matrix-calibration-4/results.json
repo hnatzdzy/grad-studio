@@ -1,0 +1,3606 @@
+{
+  "environment": {
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/062839650137/scratchpad/build-01944cf",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 430,
+  "total": 447,
+  "results": [
+    {
+      "name": "setup: ids discovered through the API (package, a job of Tuấn)",
+      "ok": true,
+      "detail": "{\"packageId\":\"pkg-ky-yeu\",\"shootJob\":\"job-GS-1020-shoot\"}"
+    },
+    {
+      "name": "guard: signed-out /lich-chup goes to /dang-nhap?next=/lich-chup",
+      "ok": true,
+      "detail": "/dang-nhap?next=%2Flich-chup"
+    },
+    {
+      "name": "guard: after the sign-in form, back on /lich-chup",
+      "ok": true,
+      "detail": "/lich-chup"
+    },
+    {
+      "name": "Back: link to a booking, then Back, shows the list again",
+      "ok": true,
+      "detail": "{\"detail\":\"/lich-chup/GS-1024\",\"back\":\"/lich-chup\"}"
+    },
+    {
+      "name": "reload: /lich-chup/GS-1020 shows the same h1 after a reload",
+      "ok": true,
+      "detail": "Booking GS-1020"
+    },
+    {
+      "name": "wrong role: Linh on /admin/booking sees the no-access screen and sends no Admin request",
+      "ok": true,
+      "detail": "no Admin request"
+    },
+    {
+      "name": "customer drawer 360 (/lich-chup): Enter opens, Tab stays inside, Escape closes and focus returns to the menu button",
+      "ok": true,
+      "detail": "{\"opened\":true,\"inside\":true,\"open\":false,\"focusOnButton\":true}"
+    },
+    {
+      "name": "sign-out (customer header 1280): a click on Đăng xuất clears the stored token and shows /dang-nhap",
+      "ok": true,
+      "detail": "{\"href\":\"/dang-nhap\",\"tokenCleared\":true}"
+    },
+    {
+      "name": "studio menu 360 (/staff/viec-cua-toi): Enter opens, Tab stays inside, Escape closes and focus returns to the menu button",
+      "ok": true,
+      "detail": "{\"opened\":true,\"inside\":true,\"open\":false,\"focusOnButton\":true}"
+    },
+    {
+      "name": "sign-out (studio header 1280): a click on Đăng xuất clears the stored token and shows /dang-nhap",
+      "ok": true,
+      "detail": "{\"href\":\"/dang-nhap\",\"tokenCleared\":true}"
+    },
+    {
+      "name": "public / w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lưu lại ngày ra trường theo cách của bạn\",\"errs\":[]}"
+    },
+    {
+      "name": "public / w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "public / w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public / w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lưu lại ngày ra trường theo cách của bạn\",\"errs\":[]}"
+    },
+    {
+      "name": "public / w768: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "public / w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public / w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lưu lại ngày ra trường theo cách của bạn\",\"errs\":[]}"
+    },
+    {
+      "name": "public / w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "public / w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public / w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "132 measured, 0 skipped"
+    },
+    {
+      "name": "public / w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "public / zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lưu lại ngày ra trường theo cách của bạn\",\"errs\":[]}"
+    },
+    {
+      "name": "public / zoom200-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "public / zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public / zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lưu lại ngày ra trường theo cách của bạn\",\"errs\":[]}"
+    },
+    {
+      "name": "public / zoom400-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "public / zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói chụp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi w360: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "7 stops"
+    },
+    {
+      "name": "public /goi w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói chụp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi w768: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "7 stops"
+    },
+    {
+      "name": "public /goi w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói chụp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi w1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "public /goi w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "63 measured, 0 skipped"
+    },
+    {
+      "name": "public /goi w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "public /goi zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói chụp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi zoom200-1280: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "7 stops"
+    },
+    {
+      "name": "public /goi zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói chụp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi zoom400-1280: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "7 stops"
+    },
+    {
+      "name": "public /goi zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói Kỷ yếu lớp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói Kỷ yếu lớp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w768: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói Kỷ yếu lớp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "55 measured, 0 skipped"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói Kỷ yếu lớp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu zoom200-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói Kỷ yếu lớp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu zoom400-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /dang-nhap w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng nhập\",\"errs\":[]}"
+    },
+    {
+      "name": "public /dang-nhap w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /dang-nhap w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /dang-nhap w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng nhập\",\"errs\":[]}"
+    },
+    {
+      "name": "public /dang-nhap w768: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /dang-nhap w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /dang-nhap w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng nhập\",\"errs\":[]}"
+    },
+    {
+      "name": "public /dang-nhap w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /dang-nhap w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /dang-nhap w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "2 measured, 10 skipped"
+    },
+    {
+      "name": "public /dang-nhap w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "public /dang-nhap zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng nhập\",\"errs\":[]}"
+    },
+    {
+      "name": "public /dang-nhap zoom200-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /dang-nhap zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /dang-nhap zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng nhập\",\"errs\":[]}"
+    },
+    {
+      "name": "public /dang-nhap zoom400-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /dang-nhap zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /khong-co-trang-nay w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Không tìm thấy trang\",\"errs\":[]}"
+    },
+    {
+      "name": "public /khong-co-trang-nay w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "public /khong-co-trang-nay w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /khong-co-trang-nay w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Không tìm thấy trang\",\"errs\":[]}"
+    },
+    {
+      "name": "public /khong-co-trang-nay w768: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "public /khong-co-trang-nay w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /khong-co-trang-nay w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Không tìm thấy trang\",\"errs\":[]}"
+    },
+    {
+      "name": "public /khong-co-trang-nay w1280: Tab walk 5 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "5 stops"
+    },
+    {
+      "name": "public /khong-co-trang-nay w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /khong-co-trang-nay w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "11 measured, 0 skipped"
+    },
+    {
+      "name": "public /khong-co-trang-nay w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "public /khong-co-trang-nay zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Không tìm thấy trang\",\"errs\":[]}"
+    },
+    {
+      "name": "public /khong-co-trang-nay zoom200-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "public /khong-co-trang-nay zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /khong-co-trang-nay zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Không tìm thấy trang\",\"errs\":[]}"
+    },
+    {
+      "name": "public /khong-co-trang-nay zoom400-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "public /khong-co-trang-nay zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public / text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lưu lại ngày ra trường theo cách của bạn\",\"errs\":[]}"
+    },
+    {
+      "name": "public / text200-w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "entirely obscured: button.f1-hero-dot \"Ảnh 1\" by button.f1-hero-dot; under header: button.f1-slice is-on \"\" top 60 < 209"
+    },
+    {
+      "name": "public / text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public / text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lưu lại ngày ra trường theo cách của bạn\",\"errs\":[]}"
+    },
+    {
+      "name": "public / text200-w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "under header: button.f1-slice is-on \"\" top 60 < 129"
+    },
+    {
+      "name": "public / text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói chụp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi text200-w360: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "7 stops"
+    },
+    {
+      "name": "public /goi text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói chụp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi text200-w1280: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "7 stops"
+    },
+    {
+      "name": "public /goi text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói Kỷ yếu lớp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu text200-w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gói Kỷ yếu lớp\",\"errs\":[]}"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu text200-w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /goi/pkg-ky-yeu text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /dang-nhap text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng nhập\",\"errs\":[]}"
+    },
+    {
+      "name": "public /dang-nhap text200-w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /dang-nhap text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /dang-nhap text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng nhập\",\"errs\":[]}"
+    },
+    {
+      "name": "public /dang-nhap text200-w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "public /dang-nhap text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /khong-co-trang-nay text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Không tìm thấy trang\",\"errs\":[]}"
+    },
+    {
+      "name": "public /khong-co-trang-nay text200-w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "public /khong-co-trang-nay text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "public /khong-co-trang-nay text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Không tìm thấy trang\",\"errs\":[]}"
+    },
+    {
+      "name": "public /khong-co-trang-nay text200-w1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "public /khong-co-trang-nay text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chat w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Tin nhắn với studio\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chat w360: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "11 stops"
+    },
+    {
+      "name": "linh /chat w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chat w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Tin nhắn với studio\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chat w768: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "11 stops"
+    },
+    {
+      "name": "linh /chat w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chat w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Tin nhắn với studio\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chat w1280: Tab walk 24 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "24 stops"
+    },
+    {
+      "name": "linh /chat w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chat w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "54 measured, 0 skipped"
+    },
+    {
+      "name": "linh /chat w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "linh /chat zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Tin nhắn với studio\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chat zoom200-1280: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "11 stops"
+    },
+    {
+      "name": "linh /chat zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chat zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Tin nhắn với studio\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chat zoom400-1280: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "11 stops"
+    },
+    {
+      "name": "linh /chat zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /yeu-cau w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gửi yêu cầu đặt lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /yeu-cau w360: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "linh /yeu-cau w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /yeu-cau w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gửi yêu cầu đặt lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /yeu-cau w768: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "linh /yeu-cau w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /yeu-cau w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gửi yêu cầu đặt lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /yeu-cau w1280: Tab walk 28 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "linh /yeu-cau w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /yeu-cau w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "62 measured, 0 skipped"
+    },
+    {
+      "name": "linh /yeu-cau w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "linh /yeu-cau zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gửi yêu cầu đặt lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /yeu-cau zoom200-1280: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "linh /yeu-cau zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /yeu-cau zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gửi yêu cầu đặt lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /yeu-cau zoom400-1280: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "linh /yeu-cau zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lịch chụp của tôi\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /lich-chup w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lịch chụp của tôi\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup w768: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /lich-chup w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lịch chụp của tôi\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /lich-chup w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "76 measured, 1 skipped"
+    },
+    {
+      "name": "linh /lich-chup w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "linh /lich-chup zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lịch chụp của tôi\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup zoom200-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /lich-chup zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lịch chụp của tôi\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup zoom400-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /lich-chup zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w360: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w768: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "90 measured, 0 skipped"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 zoom200-1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 zoom400-1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /thong-bao w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Thông báo\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /thong-bao w360: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "6 stops"
+    },
+    {
+      "name": "linh /thong-bao w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /thong-bao w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Thông báo\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /thong-bao w768: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "6 stops"
+    },
+    {
+      "name": "linh /thong-bao w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /thong-bao w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Thông báo\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /thong-bao w1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "6 stops"
+    },
+    {
+      "name": "linh /thong-bao w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /thong-bao w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "39 measured, 0 skipped"
+    },
+    {
+      "name": "linh /thong-bao w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "linh /thong-bao zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Thông báo\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /thong-bao zoom200-1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "6 stops"
+    },
+    {
+      "name": "linh /thong-bao zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /thong-bao zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Thông báo\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /thong-bao zoom400-1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "6 stops"
+    },
+    {
+      "name": "linh /thong-bao zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chọn ảnh cần chỉnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 010\" by span.; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 011\" by button.cu-button cu-button-block"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chọn ảnh cần chỉnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w768: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 009\" by div.cu-g-bar-row; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 010\" by div.cu-g-bar-row; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 011\" by div.cu-g-bar-row"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chọn ảnh cần chỉnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "44 measured, 2 skipped"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chọn ảnh cần chỉnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 zoom200-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 007\" by p.cu-g-why; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 008\" by p.cu-g-why; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 009\" by p.cu-g-why"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chọn ảnh cần chỉnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 zoom400-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "entirely obscured: input.cu-g-check \"Chọn ảnh 005. Ảnh xem trước 005 của book\" by div.cu-g-bar-row; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 005\" by p.cu-g-why; entirely obscured: input.cu-g-check \"Chọn ảnh 006. Ảnh xem trước 006 của book\" by div.cu-g-bar-row; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 006\" by p.cu-g-why; entirely obscured: input.cu-g-check \"Chọn ảnh 007. Ảnh xem trước 007 của book\" by p.cu-g-why; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 011\" by div.cu-g-bar"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Nhận ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w360: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Nhận ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w768: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Nhận ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "39 measured, 0 skipped"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"body\",\"mainTabIndex\":null,\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Nhận ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 zoom200-1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Nhận ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 zoom400-1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chat text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Tin nhắn với studio\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chat text200-w360: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "11 stops"
+    },
+    {
+      "name": "linh /chat text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chat text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Tin nhắn với studio\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chat text200-w1280: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "11 stops"
+    },
+    {
+      "name": "linh /chat text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /yeu-cau text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gửi yêu cầu đặt lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /yeu-cau text200-w360: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "linh /yeu-cau text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /yeu-cau text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Gửi yêu cầu đặt lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /yeu-cau text200-w1280: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "linh /yeu-cau text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lịch chụp của tôi\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup text200-w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /lich-chup text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Lịch chụp của tôi\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup text200-w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "linh /lich-chup text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 text200-w360: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 text200-w1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "10 stops"
+    },
+    {
+      "name": "linh /lich-chup/GS-1020 text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /thong-bao text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Thông báo\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /thong-bao text200-w360: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "6 stops"
+    },
+    {
+      "name": "linh /thong-bao text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /thong-bao text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Thông báo\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /thong-bao text200-w1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "6 stops"
+    },
+    {
+      "name": "linh /thong-bao text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chọn ảnh cần chỉnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 text200-w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chọn ảnh cần chỉnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 text200-w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "entirely obscured: input.cu-g-check \"Chọn ảnh 001. Ảnh xem trước 001 của book\" by div.cu-g-bar; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 004\" by div.cu-g-bar; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 005\" by div.cu-g-bar; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 006\" by div.cu-g-bar; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 007\" by div.cu-g-bar; entirely obscured: button.cu-g-zoom \"Xem lớn ảnh 008\" by div.cu-g-bar"
+    },
+    {
+      "name": "linh /chon-anh/GS-1020 text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Nhận ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 text200-w360: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Nhận ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 text200-w1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "linh /nhan-anh/GS-1020 text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chào Tuấn\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w360: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "17 stops"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chào Tuấn\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w768: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "17 stops"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chào Tuấn\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "17 stops"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "52 measured, 0 skipped"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chào Tuấn\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi zoom200-1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "17 stops"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chào Tuấn\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi zoom400-1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "17 stops"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chi tiết công việc\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chi tiết công việc\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w768: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chi tiết công việc\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "47 measured, 0 skipped"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chi tiết công việc\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot zoom200-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chi tiết công việc\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot zoom400-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "tuan /staff/anh w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh w768: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "tuan /staff/anh w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "tuan /staff/anh w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "46 measured, 0 skipped"
+    },
+    {
+      "name": "tuan /staff/anh w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "tuan /staff/anh zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh zoom200-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "tuan /staff/anh zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh zoom400-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "tuan /staff/anh zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng ảnh xem trước GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng ảnh xem trước GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w768: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng ảnh xem trước GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "54 measured, 0 skipped"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng ảnh xem trước GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom200-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng ảnh xem trước GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom400-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chào Tuấn\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi text200-w360: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "17 stops"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chào Tuấn\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi text200-w1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "17 stops"
+    },
+    {
+      "name": "tuan /staff/viec-cua-toi text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chi tiết công việc\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot text200-w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chi tiết công việc\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot text200-w1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "4 stops"
+    },
+    {
+      "name": "tuan /staff/cong-viec/job-GS-1020-shoot text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh text200-w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "tuan /staff/anh text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Ảnh\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh text200-w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "15 stops"
+    },
+    {
+      "name": "tuan /staff/anh text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng ảnh xem trước GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Đăng ảnh xem trước GS-1020\",\"errs\":[]}"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Hội thoại & xếp lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w360: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "13 stops"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Hội thoại & xếp lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w768: Tab walk 24 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Ngày chụp\"; no ring: input. \"Giờ bắt đầu\""
+    },
+    {
+      "name": "thao /admin/hoi-thoai w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Hội thoại & xếp lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "30 stops"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "135 measured, 1 skipped"
+    },
+    {
+      "name": "thao /admin/hoi-thoai w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Hội thoại & xếp lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai zoom200-1280: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "13 stops"
+    },
+    {
+      "name": "thao /admin/hoi-thoai zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/hoi-thoai zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Hội thoại & xếp lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai zoom400-1280: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "13 stops"
+    },
+    {
+      "name": "thao /admin/hoi-thoai zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "thao /admin/booking w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking w768: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Từ ngày chụp\"; no ring: input. \"Đến ngày chụp\""
+    },
+    {
+      "name": "thao /admin/booking w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": false,
+      "detail": "no ring: input. \"Từ ngày chụp\"; no ring: input. \"Đến ngày chụp\""
+    },
+    {
+      "name": "thao /admin/booking w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "148 measured, 0 skipped"
+    },
+    {
+      "name": "thao /admin/booking w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "thao /admin/booking zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking zoom200-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "thao /admin/booking zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking zoom400-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "thao /admin/booking zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chụp chân dung CV của Nguyễn Thùy Linh\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chụp chân dung CV của Nguyễn Thùy Linh\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w768: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w768: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chụp chân dung CV của Nguyễn Thùy Linh\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "9 stops"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable",
+      "ok": true,
+      "detail": "84 measured, 2 skipped"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 w1280: a mouse click on empty space in main draws no focus ring",
+      "ok": true,
+      "detail": "{\"active\":\"main\",\"mainTabIndex\":\"-1\",\"focusVisible\":false,\"ring\":false}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chụp chân dung CV của Nguyễn Thùy Linh\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 zoom200-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chụp chân dung CV của Nguyễn Thùy Linh\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 zoom400-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/hoi-thoai text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Hội thoại & xếp lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai text200-w360: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "13 stops"
+    },
+    {
+      "name": "thao /admin/hoi-thoai text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/hoi-thoai text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Hội thoại & xếp lịch\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/hoi-thoai text200-w1280: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "13 stops"
+    },
+    {
+      "name": "thao /admin/hoi-thoai text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking text200-w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "thao /admin/booking text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Booking\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking text200-w1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "16 stops"
+    },
+    {
+      "name": "thao /admin/booking text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chụp chân dung CV của Nguyễn Thùy Linh\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 text200-w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 text200-w360: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request",
+      "ok": true,
+      "detail": "{\"overflow\":0,\"h1\":1,\"main\":1,\"h1Text\":\"Chụp chân dung CV của Nguyễn Thùy Linh\",\"errs\":[]}"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 text200-w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured",
+      "ok": true,
+      "detail": "8 stops"
+    },
+    {
+      "name": "thao /admin/booking/GS-1020 text200-w1280: Shift+Tab returns to the previous stop",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "observations": [
+    {
+      "catalogueStatus": 200,
+      "jobsStatus": 200,
+      "packageId": "pkg-ky-yeu",
+      "tuanJobs": ["job-GS-1020-shoot", "job-GS-1022-shoot", "job-GS-1020-edit", "job-GS-1022-edit"]
+    },
+    {
+      "partlyObscured": "public / w360",
+      "stops": [
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by span.f1-polaroid-photo",
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid"
+      ]
+    },
+    {
+      "partlyObscured": "public / w768",
+      "stops": [
+        "button.f1-polaroid \"\" 0.22 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by span.f1-polaroid-photo",
+        "button.f1-polaroid \"\" 0.22 visible, by span.f1-polaroid-photo",
+        "button.f1-polaroid \"\" 0.33 visible, by span.f1-polaroid-photo"
+      ]
+    },
+    {
+      "partlyObscured": "public / w1280",
+      "stops": [
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by span.f1-polaroid-photo"
+      ]
+    },
+    {
+      "contrast": "public / w1280",
+      "measured": 132,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "public / w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "partlyObscured": "public / zoom200-1280",
+      "stops": [
+        "button.f1-polaroid \"\" 0.22 visible, by span.f1-polaroid-photo",
+        "button.f1-polaroid \"\" 0.22 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.33 visible, by span.f1-polaroid-photo"
+      ]
+    },
+    {
+      "partlyObscured": "public / zoom400-1280",
+      "stops": [
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.33 visible, by span.f1-polaroid-photo"
+      ]
+    },
+    {
+      "contrast": "public /goi w1280",
+      "measured": 63,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "public /goi w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "public /goi/pkg-ky-yeu w1280",
+      "measured": 55,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "public /goi/pkg-ky-yeu w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "public /dang-nhap w1280",
+      "measured": 2,
+      "skipped": 10,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "public /dang-nhap w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "public /khong-co-trang-nay w1280",
+      "measured": 11,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "public /khong-co-trang-nay w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "001-public-text200-w360.png",
+      "label": "public / text200-w360",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "f1-hero-dot",
+        "name": "Ảnh 1",
+        "visibleFraction": 0,
+        "coverBy": "button.f1-hero-dot",
+        "top": 510,
+        "headerBottom": 209,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(250, 246, 240)",
+      "boxShadow": "none",
+      "rect": [-127, 510, 88, 88],
+      "viewport": [360, 900],
+      "scrollY": 2024
+    },
+    {
+      "stopShot": "002-public-text200-w360.png",
+      "label": "public / text200-w360",
+      "why": ["under header"],
+      "stop": {
+        "tag": "button",
+        "cls": "f1-slice is-on",
+        "name": "",
+        "visibleFraction": 0.67,
+        "coverBy": "span.pub-logo-italic",
+        "top": 60,
+        "headerBottom": 209,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(250, 246, 240)",
+      "boxShadow": "none",
+      "rect": [75, 60, 207, 840],
+      "viewport": [360, 900],
+      "scrollY": 13421
+    },
+    {
+      "partlyObscured": "public / text200-w360",
+      "stops": [
+        "button.f1-slice is-on \"\" 0.67 visible, by span.pub-logo-italic",
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.22 visible, by span.f1-polaroid-photo",
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid"
+      ]
+    },
+    {
+      "stopShot": "003-public-text200-w1280.png",
+      "label": "public / text200-w1280",
+      "why": ["under header"],
+      "stop": {
+        "tag": "button",
+        "cls": "f1-slice is-on",
+        "name": "",
+        "visibleFraction": 1,
+        "coverBy": "div.pub-header-inner",
+        "top": 60,
+        "headerBottom": 129,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(250, 246, 240)",
+      "boxShadow": "none",
+      "rect": [483, 60, 380, 840],
+      "viewport": [1280, 900],
+      "scrollY": 10756
+    },
+    {
+      "partlyObscured": "public / text200-w1280",
+      "stops": [
+        "button.f1-polaroid \"\" 0.33 visible, by button.f1-polaroid",
+        "button.f1-polaroid \"\" 0.44 visible, by span.f1-polaroid-photo",
+        "button.f1-polaroid \"\" 0.33 visible, by span.f1-polaroid-photo",
+        "button.f1-polaroid \"\" 0.33 visible, by span.f1-polaroid-photo"
+      ]
+    },
+    {
+      "contrast": "linh /chat w1280",
+      "measured": 54,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "linh /chat w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "004-linh-yeu-cau-w360.png",
+      "label": "linh /yeu-cau w360",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 532,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [33, 532, 279, 44],
+      "viewport": [360, 900],
+      "scrollY": 522
+    },
+    {
+      "stopShot": "005-linh-yeu-cau-w360.png",
+      "label": "linh /yeu-cau w360",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 632,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [33, 632, 279, 44],
+      "viewport": [360, 900],
+      "scrollY": 522
+    },
+    {
+      "stopShot": "006-linh-yeu-cau-w768.png",
+      "label": "linh /yeu-cau w768",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 532,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [49, 532, 322, 44],
+      "viewport": [768, 900],
+      "scrollY": 410
+    },
+    {
+      "stopShot": "007-linh-yeu-cau-w768.png",
+      "label": "linh /yeu-cau w768",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 532,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [383, 532, 322, 44],
+      "viewport": [768, 900],
+      "scrollY": 410
+    },
+    {
+      "stopShot": "008-linh-yeu-cau-w1280.png",
+      "label": "linh /yeu-cau w1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 532,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [57, 532, 398, 44],
+      "viewport": [1280, 900],
+      "scrollY": 410
+    },
+    {
+      "stopShot": "009-linh-yeu-cau-w1280.png",
+      "label": "linh /yeu-cau w1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 532,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [467, 532, 398, 44],
+      "viewport": [1280, 900],
+      "scrollY": 410
+    },
+    {
+      "contrast": "linh /yeu-cau w1280",
+      "measured": 62,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "linh /yeu-cau w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "010-linh-yeu-cau-zoom200-1280.png",
+      "label": "linh /yeu-cau zoom200-1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 532,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [33, 532, 559, 44],
+      "viewport": [640, 900],
+      "scrollY": 402
+    },
+    {
+      "stopShot": "011-linh-yeu-cau-zoom200-1280.png",
+      "label": "linh /yeu-cau zoom200-1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 632,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [33, 632, 559, 44],
+      "viewport": [640, 900],
+      "scrollY": 402
+    },
+    {
+      "stopShot": "012-linh-yeu-cau-zoom400-1280.png",
+      "label": "linh /yeu-cau zoom400-1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 532,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [33, 532, 239, 44],
+      "viewport": [320, 900],
+      "scrollY": 730
+    },
+    {
+      "stopShot": "013-linh-yeu-cau-zoom400-1280.png",
+      "label": "linh /yeu-cau zoom400-1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 632,
+        "headerBottom": 65,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [33, 632, 239, 44],
+      "viewport": [320, 900],
+      "scrollY": 730
+    },
+    {
+      "contrast": "linh /lich-chup w1280",
+      "measured": 76,
+      "skipped": 1,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "linh /lich-chup w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "linh /lich-chup/GS-1020 w1280",
+      "measured": 90,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "linh /lich-chup/GS-1020 w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "linh /thong-bao w1280",
+      "measured": 39,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "linh /thong-bao w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "014-linh-chon-anh-GS-1020-w360.png",
+      "label": "linh /chon-anh/GS-1020 w360",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 010",
+        "visibleFraction": 0,
+        "coverBy": "span.",
+        "top": 798,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [69, 798, 44, 44],
+      "viewport": [360, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "015-linh-chon-anh-GS-1020-w360.png",
+      "label": "linh /chon-anh/GS-1020 w360",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 011",
+        "visibleFraction": 0,
+        "coverBy": "button.cu-button cu-button-block",
+        "top": 798,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [176, 798, 44, 44],
+      "viewport": [360, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "016-linh-chon-anh-GS-1020-w768.png",
+      "label": "linh /chon-anh/GS-1020 w768",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 009",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar-row",
+        "top": 829,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [148, 829, 44, 44],
+      "viewport": [768, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "017-linh-chon-anh-GS-1020-w768.png",
+      "label": "linh /chon-anh/GS-1020 w768",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 010",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar-row",
+        "top": 829,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [327, 829, 44, 44],
+      "viewport": [768, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "018-linh-chon-anh-GS-1020-w768.png",
+      "label": "linh /chon-anh/GS-1020 w768",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 011",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar-row",
+        "top": 829,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [505, 829, 44, 44],
+      "viewport": [768, 900],
+      "scrollY": 0
+    },
+    {
+      "partlyObscured": "linh /chon-anh/GS-1020 w768",
+      "stops": [
+        "input.cu-g-check \"Chọn ảnh 001. Ảnh xem trước 001 của book\" 0.89 visible, by null",
+        "button.cu-g-zoom \"Xem lớn ảnh 001\" 0.89 visible, by null",
+        "input.cu-g-check \"Chọn ảnh 005. Ảnh xem trước 005 của book\" 0.89 visible, by null",
+        "input.cu-g-check \"Chọn ảnh 008. Ảnh xem trước 008 của book\" 0.89 visible, by null"
+      ]
+    },
+    {
+      "partlyObscured": "linh /chon-anh/GS-1020 w1280",
+      "stops": [
+        "input.cu-g-check \"Chọn ảnh 003. Ảnh xem trước 003 của book\" 0.89 visible, by null",
+        "input.cu-g-check \"Chọn ảnh 004. Ảnh xem trước 004 của book\" 0.89 visible, by null",
+        "input.cu-g-check \"Chọn ảnh 009. Ảnh xem trước 009 của book\" 0.89 visible, by null"
+      ]
+    },
+    {
+      "contrast": "linh /chon-anh/GS-1020 w1280",
+      "measured": 44,
+      "skipped": 2,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "linh /chon-anh/GS-1020 w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "019-linh-chon-anh-GS-1020-zoom200-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom200-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 007",
+        "visibleFraction": 0,
+        "coverBy": "p.cu-g-why",
+        "top": 856,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [162, 856, 44, 44],
+      "viewport": [640, 900],
+      "scrollY": 39
+    },
+    {
+      "stopShot": "020-linh-chon-anh-GS-1020-zoom200-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom200-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 008",
+        "visibleFraction": 0,
+        "coverBy": "p.cu-g-why",
+        "top": 856,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [363, 856, 44, 44],
+      "viewport": [640, 900],
+      "scrollY": 39
+    },
+    {
+      "stopShot": "021-linh-chon-anh-GS-1020-zoom200-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom200-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 009",
+        "visibleFraction": 0,
+        "coverBy": "p.cu-g-why",
+        "top": 856,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [563, 856, 44, 44],
+      "viewport": [640, 900],
+      "scrollY": 39
+    },
+    {
+      "partlyObscured": "linh /chon-anh/GS-1020 zoom200-1280",
+      "stops": [
+        "input.cu-g-check \"Chọn ảnh 001. Ảnh xem trước 001 của book\" 0.89 visible, by null",
+        "button.cu-g-zoom \"Xem lớn ảnh 001\" 0.89 visible, by null",
+        "input.cu-g-check \"Chọn ảnh 004. Ảnh xem trước 004 của book\" 0.89 visible, by null",
+        "input.cu-g-check \"Chọn ảnh 006. Ảnh xem trước 006 của book\" 0.89 visible, by null",
+        "input.cu-g-check \"Chọn ảnh 010. Ảnh xem trước 010 của book\" 0.89 visible, by null",
+        "button.cu-g-zoom \"Xem lớn ảnh 010\" 0.89 visible, by null"
+      ]
+    },
+    {
+      "stopShot": "022-linh-chon-anh-GS-1020-zoom400-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom400-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "input",
+        "cls": "cu-g-check",
+        "name": "Chọn ảnh 005. Ảnh xem trước 005 của book",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar-row",
+        "top": 751,
+        "headerBottom": 65,
+        "carrier": "parent",
+        "focusVisible": true
+      },
+      "type": "checkbox",
+      "outline": "none 3px rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "rect": [119, 751, 24, 24],
+      "viewport": [320, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "023-linh-chon-anh-GS-1020-zoom400-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom400-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 005",
+        "visibleFraction": 0,
+        "coverBy": "p.cu-g-why",
+        "top": 832,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [103, 832, 44, 44],
+      "viewport": [320, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "024-linh-chon-anh-GS-1020-zoom400-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom400-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "input",
+        "cls": "cu-g-check",
+        "name": "Chọn ảnh 006. Ảnh xem trước 006 của book",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar-row",
+        "top": 751,
+        "headerBottom": 65,
+        "carrier": "parent",
+        "focusVisible": true
+      },
+      "type": "checkbox",
+      "outline": "none 3px rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "rect": [259, 751, 24, 24],
+      "viewport": [320, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "025-linh-chon-anh-GS-1020-zoom400-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom400-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 006",
+        "visibleFraction": 0,
+        "coverBy": "p.cu-g-why",
+        "top": 832,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [243, 832, 44, 44],
+      "viewport": [320, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "026-linh-chon-anh-GS-1020-zoom400-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom400-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "input",
+        "cls": "cu-g-check",
+        "name": "Chọn ảnh 007. Ảnh xem trước 007 của book",
+        "visibleFraction": 0,
+        "coverBy": "p.cu-g-why",
+        "top": 876,
+        "headerBottom": 65,
+        "carrier": "parent",
+        "focusVisible": true
+      },
+      "type": "checkbox",
+      "outline": "none 3px rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "rect": [119, 876, 24, 24],
+      "viewport": [320, 900],
+      "scrollY": 16
+    },
+    {
+      "stopShot": "027-linh-chon-anh-GS-1020-zoom400-1280.png",
+      "label": "linh /chon-anh/GS-1020 zoom400-1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 011",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 749,
+        "headerBottom": 65,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [103, 749, 44, 44],
+      "viewport": [320, 900],
+      "scrollY": 504
+    },
+    {
+      "contrast": "linh /nhan-anh/GS-1020 w1280",
+      "measured": 39,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "linh /nhan-anh/GS-1020 w1280",
+      "active": "body",
+      "mainTabIndex": null,
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "028-linh-yeu-cau-text200-w360.png",
+      "label": "linh /yeu-cau text200-w360",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 614,
+        "headerBottom": 209,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [65, 614, 215, 88],
+      "viewport": [360, 900],
+      "scrollY": 5084
+    },
+    {
+      "stopShot": "029-linh-yeu-cau-text200-w360.png",
+      "label": "linh /yeu-cau text200-w360",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 812,
+        "headerBottom": 209,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [65, 812, 215, 88],
+      "viewport": [360, 900],
+      "scrollY": 5086
+    },
+    {
+      "stopShot": "030-linh-yeu-cau-text200-w1280.png",
+      "label": "linh /yeu-cau text200-w1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 614,
+        "headerBottom": 129,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [65, 614, 1135, 88],
+      "viewport": [1280, 900],
+      "scrollY": 1244
+    },
+    {
+      "stopShot": "031-linh-yeu-cau-text200-w1280.png",
+      "label": "linh /yeu-cau text200-w1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 812,
+        "headerBottom": 129,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [65, 812, 1135, 88],
+      "viewport": [1280, 900],
+      "scrollY": 1246
+    },
+    {
+      "stopShot": "032-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "input",
+        "cls": "cu-g-check",
+        "name": "Chọn ảnh 001. Ảnh xem trước 001 của book",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 702,
+        "headerBottom": 129,
+        "carrier": "parent",
+        "focusVisible": true
+      },
+      "type": "checkbox",
+      "outline": "none 3px rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "rect": [364, 702, 48, 48],
+      "viewport": [1280, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "033-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 004",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 812,
+        "headerBottom": 129,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [332, 812, 88, 88],
+      "viewport": [1280, 900],
+      "scrollY": 585
+    },
+    {
+      "stopShot": "034-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 005",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 812,
+        "headerBottom": 129,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [737, 812, 88, 88],
+      "viewport": [1280, 900],
+      "scrollY": 585
+    },
+    {
+      "stopShot": "035-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 006",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 812,
+        "headerBottom": 129,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [1143, 812, 88, 88],
+      "viewport": [1280, 900],
+      "scrollY": 585
+    },
+    {
+      "stopShot": "036-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 007",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 716,
+        "headerBottom": 129,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [332, 716, 88, 88],
+      "viewport": [1280, 900],
+      "scrollY": 1087
+    },
+    {
+      "stopShot": "037-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 008",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 716,
+        "headerBottom": 129,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [737, 716, 88, 88],
+      "viewport": [1280, 900],
+      "scrollY": 1087
+    },
+    {
+      "stopShot": "038-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "button",
+        "cls": "cu-g-zoom",
+        "name": "Xem lớn ảnh 009",
+        "visibleFraction": 0,
+        "coverBy": "div.cu-g-bar",
+        "top": 716,
+        "headerBottom": 129,
+        "carrier": "self",
+        "focusVisible": true
+      },
+      "type": "button",
+      "outline": "solid 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [1143, 716, 88, 88],
+      "viewport": [1280, 900],
+      "scrollY": 1087
+    },
+    {
+      "stopShot": "039-linh-chon-anh-GS-1020-text200-w1280.png",
+      "label": "linh /chon-anh/GS-1020 text200-w1280",
+      "why": ["entirely obscured"],
+      "stop": {
+        "tag": "input",
+        "cls": "cu-g-check",
+        "name": "Chọn ảnh 010. Ảnh xem trước 010 của book",
+        "visibleFraction": 0,
+        "coverBy": "p.cu-g-why",
+        "top": 832,
+        "headerBottom": 129,
+        "carrier": "parent",
+        "focusVisible": true
+      },
+      "type": "checkbox",
+      "outline": "none 3px rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "rect": [364, 832, 48, 48],
+      "viewport": [1280, 900],
+      "scrollY": 1087
+    },
+    {
+      "partlyObscured": "linh /chon-anh/GS-1020 text200-w1280",
+      "stops": [
+        "input.cu-g-check \"Chọn ảnh 008. Ảnh xem trước 008 của book\" 0.89 visible, by null"
+      ]
+    },
+    {
+      "contrast": "tuan /staff/viec-cua-toi w1280",
+      "measured": 52,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "tuan /staff/viec-cua-toi w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "tuan /staff/cong-viec/job-GS-1020-shoot w1280",
+      "measured": 47,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "tuan /staff/cong-viec/job-GS-1020-shoot w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "tuan /staff/anh w1280",
+      "measured": 46,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "tuan /staff/anh w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280",
+      "measured": 54,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "040-thao-admin-hoi-thoai-w768.png",
+      "label": "thao /admin/hoi-thoai w768",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Ngày chụp",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 457,
+        "headerBottom": 0,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [25, 457, 704, 44],
+      "viewport": [768, 900],
+      "scrollY": 2220
+    },
+    {
+      "stopShot": "041-thao-admin-hoi-thoai-w768.png",
+      "label": "thao /admin/hoi-thoai w768",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Giờ bắt đầu",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 557,
+        "headerBottom": 0,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "time",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [25, 557, 704, 44],
+      "viewport": [768, 900],
+      "scrollY": 2220
+    },
+    {
+      "contrast": "thao /admin/hoi-thoai w1280",
+      "measured": 135,
+      "skipped": 1,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "thao /admin/hoi-thoai w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "stopShot": "042-thao-admin-booking-w768.png",
+      "label": "thao /admin/booking w768",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Từ ngày chụp",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 627,
+        "headerBottom": 0,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [216, 627, 155, 44],
+      "viewport": [768, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "043-thao-admin-booking-w768.png",
+      "label": "thao /admin/booking w768",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Đến ngày chụp",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 627,
+        "headerBottom": 0,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [383, 627, 155, 44],
+      "viewport": [768, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "044-thao-admin-booking-w1280.png",
+      "label": "thao /admin/booking w1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Từ ngày chụp",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 530,
+        "headerBottom": 0,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [348, 530, 279, 44],
+      "viewport": [1280, 900],
+      "scrollY": 0
+    },
+    {
+      "stopShot": "045-thao-admin-booking-w1280.png",
+      "label": "thao /admin/booking w1280",
+      "why": ["no ring"],
+      "stop": {
+        "tag": "input",
+        "cls": "",
+        "name": "Đến ngày chụp",
+        "visibleFraction": 1,
+        "coverBy": null,
+        "top": 530,
+        "headerBottom": 0,
+        "carrier": null,
+        "focusVisible": false
+      },
+      "type": "date",
+      "outline": "none 3px rgb(43, 33, 24)",
+      "boxShadow": "none",
+      "rect": [639, 530, 279, 44],
+      "viewport": [1280, 900],
+      "scrollY": 0
+    },
+    {
+      "contrast": "thao /admin/booking w1280",
+      "measured": 148,
+      "skipped": 0,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "thao /admin/booking w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    },
+    {
+      "contrast": "thao /admin/booking/GS-1020 w1280",
+      "measured": 84,
+      "skipped": 2,
+      "low": [],
+      "lowCount": 0
+    },
+    {
+      "mainClick": "thao /admin/booking/GS-1020 w1280",
+      "active": "main",
+      "mainTabIndex": "-1",
+      "focusVisible": false,
+      "ring": false
+    }
+  ]
+}

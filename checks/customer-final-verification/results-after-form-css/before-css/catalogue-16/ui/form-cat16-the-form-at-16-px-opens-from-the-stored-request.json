@@ -1,0 +1,31 @@
+{
+  "form": {
+    "path": "/yeu-cau?conversationId=conv-first-reply",
+    "packageId": "pkg-thu-nghiem-mot",
+    "shootType": null,
+    "headcount": "12",
+    "date": "2026-10-28",
+    "time": "06:30",
+    "extras": ["Trang điểm", "Thuê áo cử nhân", "Thuê áo dài"],
+    "text": "",
+    "notices": {
+      "yc-source": "Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.",
+      "yc-pkg-saved": null,
+      "yc-extras-saved": null,
+      "yc-when-saved": null,
+      "yc-pkg-query": null,
+      "yc-pkg-gone": null,
+      "yc-extras-missing": null
+    }
+  },
+  "want": {
+    "packageId": "pkg-thu-nghiem-mot",
+    "shootType": null,
+    "headcount": "12",
+    "date": "2026-10-28",
+    "time": "06:30",
+    "extras": ["Thuê áo cử nhân", "Thuê áo dài", "Trang điểm"],
+    "text": ""
+  },
+  "diff": []
+}

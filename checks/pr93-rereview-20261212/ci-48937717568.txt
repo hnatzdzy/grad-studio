@@ -1,0 +1,42 @@
+# CI run 48937717568 (push, 36bfe80499bf604a9957a1ba89a8f059f8b5ed25), read 2026-12-12 by gh api
+
+## Attempt 1 (05:43:15Z, triggered by NhatVy177): no runner, no steps
+job 150514967767 backend: failure. Annotation: The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings
+job 150514968073 gates: failure. Same annotation.
+
+## Attempt 2 (08:38:22Z, triggered by NhatVy177)
+### gates, job 150565428043: success (log excerpt, ANSI stripped)
+All matched files use Prettier code style!
+> eslint . --max-warnings 0
+# tests 7
+# pass 7
+# fail 0
+162/162 examples answered as written; 0 FAIL line(s)
+# tests 224
+# pass 224
+# fail 0
+✓ built in 345ms
+
+### backend, job 150565428231: failure (log excerpt, ANSI stripped)
+# tests 685
+# pass 685
+# fail 0
+2/2 examples answered as written; 0 FAIL line(s)
+14/14 examples answered as written; 0 FAIL line(s)
+11/11 examples answered as written; 0 FAIL line(s)
+11/11 examples answered as written; 0 FAIL line(s)
+12/12 examples answered as written; 0 FAIL line(s)
+9/9 examples answered as written; 0 FAIL line(s)
+4/4 examples answered as written; 0 FAIL line(s)
+8/8 examples answered as written; 0 FAIL line(s)
+19/19 examples answered as written; 0 FAIL line(s)
+FAIL  gallery.md:443  GET /api/previews/ph-GS-1020-001 → 200 (4 ms)
+17/18 examples answered as written; 1 FAIL line(s)
+PA#4 RESULT gallery.md: FAIL
+4/4 examples answered as written; 0 FAIL line(s)
+5/5 examples answered as written; 0 FAIL line(s)
+8/8 examples answered as written; 0 FAIL line(s)
+3/3 examples answered as written; 0 FAIL line(s)
+52/52 examples answered as written; 0 FAIL line(s)
+PA#4 ALL FILES: 14/15 files passed; 1 failing example(s)
+##[error]Process completed with exit code 1.

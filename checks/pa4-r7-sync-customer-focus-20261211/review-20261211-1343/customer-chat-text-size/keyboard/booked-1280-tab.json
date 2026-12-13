@@ -1,0 +1,242 @@
+[
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Grad Studio",
+    "rect": {
+      "x": 32,
+      "y": 10,
+      "w": 114,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Trang chủ",
+    "rect": {
+      "x": 343,
+      "y": 10,
+      "w": 77,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Gói chụp",
+    "rect": {
+      "x": 452,
+      "y": 10,
+      "w": 70,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Tin nhắn",
+    "rect": {
+      "x": 554,
+      "y": 10,
+      "w": 67,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Lịch chụp của tôi",
+    "rect": {
+      "x": 653,
+      "y": 10,
+      "w": 134,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Thông báo",
+    "rect": {
+      "x": 984,
+      "y": 10,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "H Lịch chụp của tôi, Hoa",
+    "rect": {
+      "x": 1044,
+      "y": 10,
+      "w": 92,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Đăng xuất",
+    "rect": {
+      "x": 1152,
+      "y": 10,
+      "w": 81,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "+ Mới",
+    "rect": {
+      "x": 206,
+      "y": 194,
+      "w": 81,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Thu gọn danh sách",
+    "rect": {
+      "x": 291,
+      "y": 194,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Gói Tốt nghiệp Premium Booking GS-1025 đã được tạo Đã chốt l",
+    "rect": {
+      "x": 41,
+      "y": 295,
+      "w": 302,
+      "h": 110
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "GS-1025",
+    "rect": {
+      "x": 509,
+      "y": 224,
+      "w": 70,
+      "h": 20
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Tải tin mới",
+    "rect": {
+      "x": 997,
+      "y": 196,
+      "w": 115,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Chi tiết",
+    "rect": {
+      "x": 1124,
+      "y": 196,
+      "w": 92,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "div",
+    "id": null,
+    "type": null,
+    "role": "log",
+    "name": "Tin nhắn trong cuộc trò chuyện",
+    "rect": {
+      "x": 369,
+      "y": 255,
+      "w": 863,
+      "h": 488
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "textarea",
+    "id": "cu-thread-text",
+    "type": null,
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 393,
+      "y": 784,
+      "w": 729,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

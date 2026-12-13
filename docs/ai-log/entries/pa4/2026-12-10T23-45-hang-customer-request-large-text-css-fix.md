@@ -1,0 +1,39 @@
+### 2026-12-10 23:45 — Hằng — Keep request-form focus and catalogue notices inside the large-text layout
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng; Claude Code, Claude Opus 5.5.
+- **Request:** `docs/brief/entries/pa4/2026-12-10T23-38-hang-customer-request-large-text-css-fix.md`, committed in `6de78fa`.
+- **Git state before:**
+  - HEAD `6de78fa`, with `6b573f0` and `7d945ff` as ancestors; index clean, no `MERGE_HEAD`.
+  - Only `client/dist/` untracked (99 files, the same hashes at the start and the end).
+- **Changed (not staged):**
+  - `client/src/components/customer/customer.css`: +22, CSS only.
+    - F1: `:root:has(.cu-request)` gets the chat's `scroll-padding-top` (the chat rule is kept).
+    - F2: `.cu-request .cu-fieldset` gets `grid-template-columns: minmax(0, 1fr)`, and the button inside a request notice gets `max-width: 100%`, `padding-inline: var(--space-3)` and `overflow-wrap: anywhere`.
+  - `checks/customer-final-verification/customer-final-verification.browser.mjs`: the catalogue scenario now takes the text size (new control `catalogue-16`), with 10 added checks named `(added)` that test whether controls and the first line of the note sit below the header. No first-run check was changed or removed.
+  - `checks/customer-final-verification/README.md`: a dated Update section.
+- **Added (untracked):**
+  - `checks/customer-final-verification/results-after-form-css/`, with `before-css/` for the build before the fix;
+  - `checks/customer-request-large-text-css-fix-20261210.md`;
+  - this entry.
+- **Not changed:**
+  - `results/` and the first report;
+  - the fixture;
+  - JSX, JS, server, contract, mock and seed;
+  - `public.css` and the shared header;
+  - root `AI-LOG.md` and `brief.md`.
+- **Checks run by the assistant (Claude Code):** each scenario from a fresh seed, with Express on the test database, in headless Chrome.
+  - Before the fix: `catalogue-32` 75/79 (the 2 first-run reds, plus 2 added checks red); `catalogue-16` 78/78.
+  - After the fix: `catalogue-32` **79/79**, `catalogue-16` **78/78**, `decline` **70/70**, `pending-leave` **38/38**. All 177 first-run checks are present and pass. One F2 check name has its measured line count changed from 26 to 34.
+  - Nu (local): 0 errors and 0 warnings.
+  - `npm run check`, `node --check` and `git diff --check`: passed.
+- **Not my checks:**
+  - Codex's review of the first run;
+  - GitHub CI and #84, which do not include this change.
+- **Not rerun:** the chat `text-size` scenario, O1, Admin, the full server, PA3 and PA4.
+- **Manual checks not done:** screen reader, Accessibility pane, contrast, zoom, other browsers and phone.
+- **Environment at the end:**
+  - Express, preview and Chrome are stopped, and the temp profiles and uploads are removed.
+  - The container `gradstudio-hang-pg17-test` is stopped, after 0 other sessions were checked.
+- **Went wrong:**
+  - My first added stop check also required the stop to end on the screen. It went red on a 16 px textarea that Chrome scrolls only to its caret, which is not a header problem.
+  - The condition was removed, and both before-css runs were repeated from a fresh seed.

@@ -1,0 +1,76 @@
+{
+ "base": "http://127.0.0.1:59536",
+ "examples": [
+  {
+   "where": "README.md:10",
+   "request": "POST /api/auth/login",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "probe.md:5",
+   "request": "GET /api/bookings/GS-1024",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "probe.md:19",
+   "request": "GET /api/bookings/GS-1024",
+   "expected": 403,
+   "status": 403,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "probe.md:33",
+   "request": "GET /api/previews/ph-GS-1020-001",
+   "expected": 200,
+   "status": null,
+   "ok": false,
+   "problems": [
+    "no answer: no answer within 3 s"
+   ],
+   "notes": []
+  },
+  {
+   "where": "probe.md:46",
+   "request": "GET /api/bookings/GS-1020/calendar",
+   "expected": 200,
+   "status": 200,
+   "ok": false,
+   "problems": [],
+   "notes": [
+    "the example shows no body, the answer has BEGIN:VCALENDAR VERSION:2.0 PRODID:-//GradStudio//Booking Ca"
+   ]
+  },
+  {
+   "where": "probe.md:61",
+   "request": "GET /api/bookings/GS-1020/calendar",
+   "expected": 401,
+   "status": 401,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ ],
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/bookings/:code",
+  "GET /api/previews/:photoId",
+  "GET /api/bookings/:code/calendar"
+ ],
+ "covered": [
+  "POST /api/auth/login",
+  "GET /api/bookings/:code",
+  "GET /api/previews/:photoId",
+  "GET /api/bookings/:code/calendar"
+ ],
+ "fails": 2
+}

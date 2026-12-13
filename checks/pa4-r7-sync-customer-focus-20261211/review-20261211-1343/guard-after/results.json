@@ -1,0 +1,4389 @@
+{
+  "environment": {
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/224816407564/scratchpad/r7/build-review-after",
+    "indexSha256": "9caa51bd96d102471955f0abf851117d7c37e346e464a7c1d74ace2a3f0a412d",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 65,
+  "total": 65,
+  "results": [
+    {
+      "name": "w1280-h600: the bar is hidden here",
+      "ok": true,
+      "detail": "{\"display\":\"none\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":0,\"top\":0,\"bottom\":0,\"shown\":false,\"sticking\":false}"
+    },
+    {
+      "name": "w1280-h600: Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[269,269],\"box\":[311,311],\"bar\":{\"display\":\"none\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":0,\"top\":0,\"bottom\":0,\"shown\":false,\"sticking\":false},\"room\":null}"
+    },
+    {
+      "name": "w1280-h600: Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[269,269],\"box\":[228,228]}"
+    },
+    {
+      "name": "w1280-h600: Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[49,73],\"after\":[65,89],\"headerBottom\":65}"
+    },
+    {
+      "name": "w1280-h600: a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[176,176],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "w768: the bar is sticking here",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":97,\"top\":803,\"bottom\":900,\"shown\":true,\"sticking\":true}"
+    },
+    {
+      "name": "w768: Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[417,417],\"box\":[412,412],\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":97,\"top\":474,\"bottom\":571,\"shown\":true,\"sticking\":false},\"room\":\"97px\"}"
+    },
+    {
+      "name": "w768: Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[417,417],\"box\":[294,294]}"
+    },
+    {
+      "name": "w768: Tab to a zoom button under the sticking bar brings it wholly above the bar",
+      "ok": true,
+      "detail": "{\"before\":[795,839],\"after\":[759,803],\"barTop\":803}"
+    },
+    {
+      "name": "w768: Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[49,73],\"after\":[65,89],\"headerBottom\":65}"
+    },
+    {
+      "name": "w768: a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[289,289],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "text200-w768: the bar is sticking here",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":241,\"top\":659,\"bottom\":900,\"shown\":true,\"sticking\":true}"
+    },
+    {
+      "name": "text200-w768: Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[1045,1045],\"box\":[350,350],\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":241,\"top\":659,\"bottom\":900,\"shown\":true,\"sticking\":true},\"room\":\"241px\"}"
+    },
+    {
+      "name": "text200-w768: Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[1045,1045],\"box\":[231,231]}"
+    },
+    {
+      "name": "text200-w768: Tab to a zoom button under the sticking bar brings it wholly above the bar",
+      "ok": true,
+      "detail": "{\"before\":[651,739],\"after\":[571,659],\"barTop\":659}"
+    },
+    {
+      "name": "text200-w768: Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[89,137],\"after\":[129,177],\"headerBottom\":129}"
+    },
+    {
+      "name": "text200-w768: a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[1141,1141],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "text200-w360: the bar is static here",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"position\":\"static\",\"isStatic\":true,\"offsetHeight\":443,\"top\":4832,\"bottom\":5275,\"shown\":true,\"sticking\":false}"
+    },
+    {
+      "name": "text200-w360: Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3309,3309],\"box\":[510,510],\"bar\":{\"display\":\"block\",\"position\":\"static\",\"isStatic\":true,\"offsetHeight\":443,\"top\":1523,\"bottom\":1966,\"shown\":true,\"sticking\":false},\"room\":null}"
+    },
+    {
+      "name": "text200-w360: Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3309,3309],\"box\":[329,329]}"
+    },
+    {
+      "name": "text200-w360: Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[169,217],\"after\":[209,257],\"headerBottom\":209}"
+    },
+    {
+      "name": "text200-w360: a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3405,3405],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "resize-16 step 1 (768 px): the bar is sticking; --cu-g-bar-room is the bar's height; --cu-g-header-room is the header's height",
+      "ok": true,
+      "detail": "{\"kind\":\"sticking\",\"room\":\"97px\",\"headerRoom\":\"65px\",\"headerBottom\":65,\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":97,\"top\":503,\"bottom\":600,\"shown\":true,\"sticking\":true}}"
+    },
+    {
+      "name": "resize-16 step 1 (768 px): Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[567,567],\"box\":[262,262],\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":97,\"top\":324,\"bottom\":421,\"shown\":true,\"sticking\":false},\"room\":\"97px\"}"
+    },
+    {
+      "name": "resize-16 step 1 (768 px): Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[567,567],\"box\":[144,144]}"
+    },
+    {
+      "name": "resize-16 step 1 (768 px): Tab to a zoom button under the sticking bar brings it wholly above the bar",
+      "ok": true,
+      "detail": "{\"before\":[495,539],\"after\":[459,503],\"barTop\":503}"
+    },
+    {
+      "name": "resize-16 step 1 (768 px): Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[49,73],\"after\":[65,89],\"headerBottom\":65}"
+    },
+    {
+      "name": "resize-16 step 1 (768 px): a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[439,439],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "resize-16 step 2 (1280 px): the bar is hidden; --cu-g-bar-room is unset or 0px; --cu-g-header-room is the header's height",
+      "ok": true,
+      "detail": "{\"kind\":\"hidden\",\"room\":null,\"headerRoom\":\"65px\",\"headerBottom\":65,\"bar\":{\"display\":\"none\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":0,\"top\":0,\"bottom\":0,\"shown\":false,\"sticking\":false}}"
+    },
+    {
+      "name": "resize-16 step 2 (1280 px): Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[269,269],\"box\":[311,311],\"bar\":{\"display\":\"none\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":0,\"top\":0,\"bottom\":0,\"shown\":false,\"sticking\":false},\"room\":null}"
+    },
+    {
+      "name": "resize-16 step 2 (1280 px): Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[269,269],\"box\":[228,228]}"
+    },
+    {
+      "name": "resize-16 step 2 (1280 px): Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[49,73],\"after\":[65,89],\"headerBottom\":65}"
+    },
+    {
+      "name": "resize-16 step 2 (1280 px): a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[176,176],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "resize-16 step 3 (768 px): the bar is sticking; --cu-g-bar-room is the bar's height; --cu-g-header-room is the header's height",
+      "ok": true,
+      "detail": "{\"kind\":\"sticking\",\"room\":\"97px\",\"headerRoom\":\"65px\",\"headerBottom\":65,\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":97,\"top\":503,\"bottom\":600,\"shown\":true,\"sticking\":true}}"
+    },
+    {
+      "name": "resize-16 step 3 (768 px): Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[567,567],\"box\":[262,262],\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":97,\"top\":324,\"bottom\":421,\"shown\":true,\"sticking\":false},\"room\":\"97px\"}"
+    },
+    {
+      "name": "resize-16 step 3 (768 px): Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[567,567],\"box\":[144,144]}"
+    },
+    {
+      "name": "resize-16 step 3 (768 px): Tab to a zoom button under the sticking bar brings it wholly above the bar",
+      "ok": true,
+      "detail": "{\"before\":[495,539],\"after\":[459,503],\"barTop\":503}"
+    },
+    {
+      "name": "resize-16 step 3 (768 px): Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[49,73],\"after\":[65,89],\"headerBottom\":65}"
+    },
+    {
+      "name": "resize-16 step 3 (768 px): a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[439,439],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "resize-32 step 1 (360 px): the bar is static; --cu-g-bar-room is unset or 0px; --cu-g-header-room is the header's height",
+      "ok": true,
+      "detail": "{\"kind\":\"static\",\"room\":null,\"headerRoom\":\"209px\",\"headerBottom\":209,\"bar\":{\"display\":\"block\",\"position\":\"static\",\"isStatic\":true,\"offsetHeight\":443,\"top\":4832,\"bottom\":5275,\"shown\":true,\"sticking\":false}}"
+    },
+    {
+      "name": "resize-32 step 1 (360 px): Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3309,3309],\"box\":[510,510],\"bar\":{\"display\":\"block\",\"position\":\"static\",\"isStatic\":true,\"offsetHeight\":443,\"top\":1523,\"bottom\":1966,\"shown\":true,\"sticking\":false},\"room\":null}"
+    },
+    {
+      "name": "resize-32 step 1 (360 px): Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3309,3309],\"box\":[329,329]}"
+    },
+    {
+      "name": "resize-32 step 1 (360 px): Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[169,217],\"after\":[209,257],\"headerBottom\":209}"
+    },
+    {
+      "name": "resize-32 step 1 (360 px): a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3405,3405],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "resize-32 step 2 (768 px): the bar is sticking; --cu-g-bar-room is the bar's height; --cu-g-header-room is the header's height",
+      "ok": true,
+      "detail": "{\"kind\":\"sticking\",\"room\":\"241px\",\"headerRoom\":\"129px\",\"headerBottom\":129,\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":241,\"top\":659,\"bottom\":900,\"shown\":true,\"sticking\":true}}"
+    },
+    {
+      "name": "resize-32 step 2 (768 px): Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[1045,1045],\"box\":[350,350],\"bar\":{\"display\":\"block\",\"position\":\"sticky\",\"isStatic\":false,\"offsetHeight\":241,\"top\":659,\"bottom\":900,\"shown\":true,\"sticking\":true},\"room\":\"241px\"}"
+    },
+    {
+      "name": "resize-32 step 2 (768 px): Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[1045,1045],\"box\":[231,231]}"
+    },
+    {
+      "name": "resize-32 step 2 (768 px): Tab to a zoom button under the sticking bar brings it wholly above the bar",
+      "ok": true,
+      "detail": "{\"before\":[651,739],\"after\":[571,659],\"barTop\":659}"
+    },
+    {
+      "name": "resize-32 step 2 (768 px): Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[89,137],\"after\":[129,177],\"headerBottom\":129}"
+    },
+    {
+      "name": "resize-32 step 2 (768 px): a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[1141,1141],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "resize-32 step 3 (360 px): the bar is static; --cu-g-bar-room is unset or 0px; --cu-g-header-room is the header's height",
+      "ok": true,
+      "detail": "{\"kind\":\"static\",\"room\":null,\"headerRoom\":\"209px\",\"headerBottom\":209,\"bar\":{\"display\":\"block\",\"position\":\"static\",\"isStatic\":true,\"offsetHeight\":443,\"top\":1923,\"bottom\":2366,\"shown\":true,\"sticking\":false}}"
+    },
+    {
+      "name": "resize-32 step 3 (360 px): Tab to a wholly visible zoom button does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3309,3309],\"box\":[510,510],\"bar\":{\"display\":\"block\",\"position\":\"static\",\"isStatic\":true,\"offsetHeight\":443,\"top\":1523,\"bottom\":1966,\"shown\":true,\"sticking\":false},\"room\":null}"
+    },
+    {
+      "name": "resize-32 step 3 (360 px): Shift+Tab to a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3309,3309],\"box\":[329,329]}"
+    },
+    {
+      "name": "resize-32 step 3 (360 px): Shift+Tab to a check box under the sticky header brings it wholly below the header",
+      "ok": true,
+      "detail": "{\"before\":[169,217],\"after\":[209,257],\"headerBottom\":209}"
+    },
+    {
+      "name": "resize-32 step 3 (360 px): a mouse click on a wholly visible check box does not scroll the page",
+      "ok": true,
+      "detail": "{\"scrollY\":[3405,3405],\"focusedChecked\":[true,false,true]}"
+    },
+    {
+      "name": "route change F9 -> /chat (768 px): the F9 properties are removed and /chat keeps its own scroll padding",
+      "ok": true,
+      "detail": "{\"onF9\":[\"97px\",\"65px\"],\"onChat\":[\"/chat\",null,null,\"128px\",\"0px\"],\"chatDirect\":\"128px\"}"
+    },
+    {
+      "name": "F1 w360: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[109,824],[153,824],[197,824],[241,824],[285,824]],\"play\":[159,772,170,44],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "F1 w768: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[469,553],[513,553],[557,553],[601,553],[645,553]],\"play\":[519,501,170,44],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "F1 w1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[981,728],[1025,728],[1069,728],[1113,728],[1157,728]],\"play\":[1031,676,170,44],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "F1 text200-w360: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[49,2534],[137,2534],[225,2534],[137,2622],[225,2622]],\"play\":[32,2430,281,88],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "F1 text200-w768: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[281,1464],[369,1464],[457,1464],[545,1464],[633,1464]],\"play\":[384,1360,337,88],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "F1 text200-w1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[793,1233],[881,1233],[969,1233],[1057,1233],[1145,1233]],\"play\":[896,1129,337,88],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "F1 zoom200-1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[389,824],[433,824],[477,824],[521,824],[565,824]],\"play\":[439,772,170,44],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "F1 zoom400-1280: the dots and the focused pause/play stay inside the window, over no hero text and no dot, no horizontal scroll",
+      "ok": true,
+      "detail": "{\"dots\":[[69,824],[113,824],[157,824],[201,824],[245,824]],\"play\":[119,772,170,44],\"playOverText\":false,\"groupOverText\":false}"
+    },
+    {
+      "name": "no exception and no request outside the app",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "observations": [
+    {
+      "label": "w1280-h600",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 0,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      }
+    },
+    {
+      "label": "w1280-h600",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 310.671875,
+        "bottom": 354.671875,
+        "left": 406.484375,
+        "right": 450.484375,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 310.671875,
+        "bottom": 354.671875,
+        "left": 406.484375,
+        "right": 450.484375,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "w1280-h600",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 227.84375,
+        "bottom": 251.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 227.84375,
+        "bottom": 251.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "w1280-h600",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 448,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 448,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 432,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 48.84375,
+        "bottom": 72.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 64.84375,
+        "bottom": 88.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": [
+        {
+          "cls": "cu-g-check",
+          "arg": {
+            "block": "start"
+          },
+          "scrollY": 432
+        }
+      ]
+    },
+    {
+      "label": "w1280-h600",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 176,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 176,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "w768",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 0,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 803,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      }
+    },
+    {
+      "label": "w768",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 417,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 474,
+          "bottom": 571,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 417,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 474,
+          "bottom": 571,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 417,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 474,
+          "bottom": 571,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 411.75,
+        "bottom": 455.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 411.75,
+        "bottom": 455.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "w768",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 417,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 474,
+          "bottom": 571,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 417,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 474,
+          "bottom": 571,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 417,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 474,
+          "bottom": 571,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 293.5,
+        "bottom": 317.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 293.5,
+        "bottom": 317.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "w768",
+      "case": "under bar Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 34,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 803,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 34,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 803,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 70,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 803,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 794.75,
+        "bottom": 838.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 758.75,
+        "bottom": 802.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "w768",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 662,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 229,
+          "bottom": 326,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 662,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 229,
+          "bottom": 326,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 646,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 245,
+          "bottom": 342,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 48.5,
+        "bottom": 72.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 64.5,
+        "bottom": 88.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": [
+        {
+          "cls": "cu-g-check",
+          "arg": {
+            "block": "start"
+          },
+          "scrollY": 646
+        }
+      ]
+    },
+    {
+      "label": "w768",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 289,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 602,
+          "bottom": 699,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 289,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 69,
+          "top": 831,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "69px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "69px",
+        "headerBottom": 65
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "text200-w768",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 0,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      }
+    },
+    {
+      "label": "text200-w768",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 350,
+        "bottom": 438,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 350,
+        "bottom": 438,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "text200-w768",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 231,
+        "bottom": 279,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 231,
+        "bottom": 279,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "text200-w768",
+      "case": "under bar Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 744,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 744,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 824,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 651,
+        "bottom": 739,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 571,
+        "bottom": 659,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "text200-w768",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1187,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 565,
+          "bottom": 806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1187,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 565,
+          "bottom": 806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1147,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 605,
+          "bottom": 846,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 89,
+        "bottom": 137,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 129,
+        "bottom": 177,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "text200-w768",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1141,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 611,
+          "bottom": 852,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1141,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 201,
+          "top": 699,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "201px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "201px",
+        "headerBottom": 129
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "text200-w360",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 0,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 4832,
+          "bottom": 5275,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      }
+    },
+    {
+      "label": "text200-w360",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 510,
+        "bottom": 598,
+        "left": 223,
+        "right": 311,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 510,
+        "bottom": 598,
+        "left": 223,
+        "right": 311,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "text200-w360",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 329,
+        "bottom": 377,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 329,
+        "bottom": 377,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "text200-w360",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3469,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1363,
+          "bottom": 1806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3469,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1363,
+          "bottom": 1806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3429,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1403,
+          "bottom": 1846,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 169,
+        "bottom": 217,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 209,
+        "bottom": 257,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "text200-w360",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3405,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1427,
+          "bottom": 1870,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3405,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 291,
+          "top": 2602,
+          "bottom": 2893,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "resize-16 step 1 (768 px)",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 0,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      }
+    },
+    {
+      "label": "resize-16 step 1 (768 px)",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 261.75,
+        "bottom": 305.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 261.75,
+        "bottom": 305.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 1 (768 px)",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 143.5,
+        "bottom": 167.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 143.5,
+        "bottom": 167.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 1 (768 px)",
+      "case": "under bar Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 334,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 334,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 370,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 494.75,
+        "bottom": 538.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 458.75,
+        "bottom": 502.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 1 (768 px)",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 662,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 229,
+          "bottom": 326,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 662,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 229,
+          "bottom": 326,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 646,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 245,
+          "bottom": 342,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 48.5,
+        "bottom": 72.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 64.5,
+        "bottom": 88.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": [
+        {
+          "cls": "cu-g-check",
+          "arg": {
+            "block": "start"
+          },
+          "scrollY": 646
+        }
+      ]
+    },
+    {
+      "label": "resize-16 step 1 (768 px)",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 439,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 452,
+          "bottom": 549,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 439,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 69,
+          "top": 531,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "69px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "69px",
+        "headerBottom": 65
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "resize-16 step 2 (1280 px)",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 439,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      }
+    },
+    {
+      "label": "resize-16 step 2 (1280 px)",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 310.671875,
+        "bottom": 354.671875,
+        "left": 406.484375,
+        "right": 450.484375,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 310.671875,
+        "bottom": 354.671875,
+        "left": 406.484375,
+        "right": 450.484375,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 2 (1280 px)",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 269,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 227.84375,
+        "bottom": 251.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 227.84375,
+        "bottom": 251.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 2 (1280 px)",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 448,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 448,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 432,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 48.84375,
+        "bottom": 72.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 64.84375,
+        "bottom": 88.84375,
+        "left": 422.484375,
+        "right": 446.484375,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": [
+        {
+          "cls": "cu-g-check",
+          "arg": {
+            "block": "start"
+          },
+          "scrollY": 432
+        }
+      ]
+    },
+    {
+      "label": "resize-16 step 2 (1280 px)",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 176,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 1280,
+        "innerHeight": 600,
+        "scrollY": 176,
+        "bar": {
+          "display": "none",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 0,
+          "top": 0,
+          "bottom": 0,
+          "shown": false,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "0px",
+        "headerBottom": 65
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "resize-16 step 3 (768 px)",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 176,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      }
+    },
+    {
+      "label": "resize-16 step 3 (768 px)",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 261.75,
+        "bottom": 305.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 261.75,
+        "bottom": 305.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 3 (768 px)",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 567,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 324,
+          "bottom": 421,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 143.5,
+        "bottom": 167.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 143.5,
+        "bottom": 167.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 3 (768 px)",
+      "case": "under bar Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 334,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 334,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 370,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 503,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 494.75,
+        "bottom": 538.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 458.75,
+        "bottom": 502.75,
+        "left": 148.25,
+        "right": 192.25,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-16 step 3 (768 px)",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 662,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 229,
+          "bottom": 326,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 662,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 229,
+          "bottom": 326,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 646,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 245,
+          "bottom": 342,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "boxBefore": {
+        "top": 48.5,
+        "bottom": 72.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 64.5,
+        "bottom": 88.5,
+        "left": 164.25,
+        "right": 188.25,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": [
+        {
+          "cls": "cu-g-check",
+          "arg": {
+            "block": "start"
+          },
+          "scrollY": 646
+        }
+      ]
+    },
+    {
+      "label": "resize-16 step 3 (768 px)",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 439,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 97,
+          "top": 452,
+          "bottom": 549,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "97px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "97px",
+        "headerBottom": 65
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 600,
+        "scrollY": 439,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 69,
+          "top": 531,
+          "bottom": 600,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "69px",
+        "headerRoom": "65px",
+        "paddingTop": "65px",
+        "paddingBottom": "69px",
+        "headerBottom": 65
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "resize-32 step 1 (360 px)",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 0,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 4832,
+          "bottom": 5275,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      }
+    },
+    {
+      "label": "resize-32 step 1 (360 px)",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 510,
+        "bottom": 598,
+        "left": 223,
+        "right": 311,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 510,
+        "bottom": 598,
+        "left": 223,
+        "right": 311,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 1 (360 px)",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 329,
+        "bottom": 377,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 329,
+        "bottom": 377,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 1 (360 px)",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3469,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1363,
+          "bottom": 1806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3469,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1363,
+          "bottom": 1806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3429,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1403,
+          "bottom": 1846,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 169,
+        "bottom": 217,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 209,
+        "bottom": 257,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 1 (360 px)",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3405,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1427,
+          "bottom": 1870,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3405,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 291,
+          "top": 2602,
+          "bottom": 2893,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "resize-32 step 2 (768 px)",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1043,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      }
+    },
+    {
+      "label": "resize-32 step 2 (768 px)",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 350,
+        "bottom": 438,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 350,
+        "bottom": 438,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 2 (768 px)",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1045,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 231,
+        "bottom": 279,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 231,
+        "bottom": 279,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 2 (768 px)",
+      "case": "under bar Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 744,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 744,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 824,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 659,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 651,
+        "bottom": 739,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 571,
+        "bottom": 659,
+        "left": 631,
+        "right": 719,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 2 (768 px)",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1187,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 565,
+          "bottom": 806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1187,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 565,
+          "bottom": 806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1147,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 605,
+          "bottom": 846,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "boxBefore": {
+        "top": 89,
+        "bottom": 137,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 129,
+        "bottom": 177,
+        "left": 663,
+        "right": 711,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 2 (768 px)",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1141,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 241,
+          "top": 611,
+          "bottom": 852,
+          "shown": true,
+          "sticking": false
+        },
+        "room": "241px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "241px",
+        "headerBottom": 129
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 768,
+        "innerHeight": 900,
+        "scrollY": 1141,
+        "bar": {
+          "display": "block",
+          "position": "sticky",
+          "isStatic": false,
+          "offsetHeight": 201,
+          "top": 699,
+          "bottom": 900,
+          "shown": true,
+          "sticking": true
+        },
+        "room": "201px",
+        "headerRoom": "129px",
+        "paddingTop": "129px",
+        "paddingBottom": "201px",
+        "headerBottom": 129
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "label": "resize-32 step 3 (360 px)",
+      "state": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 2909,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1923,
+          "bottom": 2366,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      }
+    },
+    {
+      "label": "resize-32 step 3 (360 px)",
+      "case": "visible Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 510,
+        "bottom": 598,
+        "left": 223,
+        "right": 311,
+        "name": "Xem lớn ảnh 009"
+      },
+      "boxAfter": {
+        "top": 510,
+        "bottom": 598,
+        "left": 223,
+        "right": 311,
+        "name": "Xem lớn ảnh 009"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 3 (360 px)",
+      "case": "visible Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3309,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1523,
+          "bottom": 1966,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 329,
+        "bottom": 377,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 329,
+        "bottom": 377,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 3 (360 px)",
+      "case": "under header Shift+Tab",
+      "placed": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3469,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1363,
+          "bottom": 1806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3469,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1363,
+          "bottom": 1806,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3429,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1403,
+          "bottom": 1846,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "boxBefore": {
+        "top": 169,
+        "bottom": 217,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "boxAfter": {
+        "top": 209,
+        "bottom": 257,
+        "left": 255,
+        "right": 303,
+        "name": "Chọn ảnh 009. Ảnh xem trước 00"
+      },
+      "onTarget": true,
+      "focusVisible": true,
+      "scrollIntoViewCalls": []
+    },
+    {
+      "label": "resize-32 step 3 (360 px)",
+      "case": "mouse click",
+      "before": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3405,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 443,
+          "top": 1427,
+          "bottom": 1870,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "after": {
+        "path": "/chon-anh/GS-1020",
+        "innerWidth": 360,
+        "innerHeight": 900,
+        "scrollY": 3405,
+        "bar": {
+          "display": "block",
+          "position": "static",
+          "isStatic": true,
+          "offsetHeight": 291,
+          "top": 2602,
+          "bottom": 2893,
+          "shown": true,
+          "sticking": false
+        },
+        "room": null,
+        "headerRoom": "209px",
+        "paddingTop": "209px",
+        "paddingBottom": "0px",
+        "headerBottom": 209
+      },
+      "focus": [true, false, true]
+    },
+    {
+      "f1": "w360",
+      "rest": {
+        "hero": [0, 0, 345, 900],
+        "content": [0, 7, 345, 811],
+        "text": [16, 103, 313, 663],
+        "lastTextBottom": 763,
+        "dots": [
+          [109, 824, 44, 44],
+          [153, 824, 44, 44],
+          [197, 824, 44, 44],
+          [241, 824, 44, 44],
+          [285, 824, 44, 44]
+        ],
+        "group": [109, 824, 220, 44],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 345, 900],
+        "content": [0, 7, 345, 811],
+        "text": [16, 103, 313, 663],
+        "lastTextBottom": 763,
+        "dots": [
+          [109, 824, 44, 44],
+          [153, 824, 44, 44],
+          [197, 824, 44, 44],
+          [241, 824, 44, 44],
+          [285, 824, 44, 44]
+        ],
+        "group": [109, 824, 220, 44],
+        "play": [159, 772, 170, 44],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    },
+    {
+      "f1": "w768",
+      "rest": {
+        "hero": [0, 0, 753, 725],
+        "content": [0, 0, 753, 725],
+        "text": [24, 96, 640, 533],
+        "lastTextBottom": 627,
+        "dots": [
+          [469, 553, 44, 44],
+          [513, 553, 44, 44],
+          [557, 553, 44, 44],
+          [601, 553, 44, 44],
+          [645, 553, 44, 44]
+        ],
+        "group": [469, 553, 220, 44],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 753, 725],
+        "content": [0, 0, 753, 725],
+        "text": [24, 96, 640, 533],
+        "lastTextBottom": 627,
+        "dots": [
+          [469, 553, 44, 44],
+          [513, 553, 44, 44],
+          [557, 553, 44, 44],
+          [601, 553, 44, 44],
+          [645, 553, 44, 44]
+        ],
+        "group": [469, 553, 220, 44],
+        "play": [519, 501, 170, 44],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    },
+    {
+      "f1": "w1280",
+      "rest": {
+        "hero": [0, 0, 1265, 900],
+        "content": [0, 91, 1265, 718],
+        "text": [32, 187, 672, 526],
+        "lastTextBottom": 711,
+        "dots": [
+          [981, 728, 44, 44],
+          [1025, 728, 44, 44],
+          [1069, 728, 44, 44],
+          [1113, 728, 44, 44],
+          [1157, 728, 44, 44]
+        ],
+        "group": [981, 728, 220, 44],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 1265, 900],
+        "content": [0, 91, 1265, 718],
+        "text": [32, 187, 672, 526],
+        "lastTextBottom": 711,
+        "dots": [
+          [981, 728, 44, 44],
+          [1025, 728, 44, 44],
+          [1069, 728, 44, 44],
+          [1113, 728, 44, 44],
+          [1157, 728, 44, 44]
+        ],
+        "group": [981, 728, 220, 44],
+        "play": [1031, 676, 170, 44],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    },
+    {
+      "f1": "text200-w360",
+      "rest": {
+        "hero": [0, 0, 345, 2774],
+        "content": [0, 0, 345, 2534],
+        "text": [32, 192, 281, 2238],
+        "lastTextBottom": 2426,
+        "dots": [
+          [49, 2534, 88, 88],
+          [137, 2534, 88, 88],
+          [225, 2534, 88, 88],
+          [137, 2622, 88, 88],
+          [225, 2622, 88, 88]
+        ],
+        "group": [32, 2534, 281, 176],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 345, 2774],
+        "content": [0, 0, 345, 2534],
+        "text": [32, 192, 281, 2238],
+        "lastTextBottom": 2426,
+        "dots": [
+          [49, 2534, 88, 88],
+          [137, 2534, 88, 88],
+          [225, 2534, 88, 88],
+          [137, 2622, 88, 88],
+          [225, 2622, 88, 88]
+        ],
+        "group": [32, 2534, 281, 176],
+        "play": [32, 2430, 281, 88],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    },
+    {
+      "f1": "text200-w768",
+      "rest": {
+        "hero": [0, 0, 753, 1616],
+        "content": [0, 0, 753, 1464],
+        "text": [32, 192, 689, 1168],
+        "lastTextBottom": 1356,
+        "dots": [
+          [281, 1464, 88, 88],
+          [369, 1464, 88, 88],
+          [457, 1464, 88, 88],
+          [545, 1464, 88, 88],
+          [633, 1464, 88, 88]
+        ],
+        "group": [281, 1464, 440, 88],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 753, 1616],
+        "content": [0, 0, 753, 1464],
+        "text": [32, 192, 689, 1168],
+        "lastTextBottom": 1356,
+        "dots": [
+          [281, 1464, 88, 88],
+          [369, 1464, 88, 88],
+          [457, 1464, 88, 88],
+          [545, 1464, 88, 88],
+          [633, 1464, 88, 88]
+        ],
+        "group": [281, 1464, 440, 88],
+        "play": [384, 1360, 337, 88],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    },
+    {
+      "f1": "text200-w1280",
+      "rest": {
+        "hero": [0, 0, 1265, 1385],
+        "content": [0, 0, 1265, 1233],
+        "text": [32, 192, 1201, 937],
+        "lastTextBottom": 1125,
+        "dots": [
+          [793, 1233, 88, 88],
+          [881, 1233, 88, 88],
+          [969, 1233, 88, 88],
+          [1057, 1233, 88, 88],
+          [1145, 1233, 88, 88]
+        ],
+        "group": [793, 1233, 440, 88],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 1265, 1385],
+        "content": [0, 0, 1265, 1233],
+        "text": [32, 192, 1201, 937],
+        "lastTextBottom": 1125,
+        "dots": [
+          [793, 1233, 88, 88],
+          [881, 1233, 88, 88],
+          [969, 1233, 88, 88],
+          [1057, 1233, 88, 88],
+          [1145, 1233, 88, 88]
+        ],
+        "group": [793, 1233, 440, 88],
+        "play": [896, 1129, 337, 88],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    },
+    {
+      "f1": "zoom200-1280",
+      "rest": {
+        "hero": [0, 0, 625, 900],
+        "content": [0, 103, 625, 617],
+        "text": [16, 199, 593, 469],
+        "lastTextBottom": 667,
+        "dots": [
+          [389, 824, 44, 44],
+          [433, 824, 44, 44],
+          [477, 824, 44, 44],
+          [521, 824, 44, 44],
+          [565, 824, 44, 44]
+        ],
+        "group": [389, 824, 220, 44],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 625, 900],
+        "content": [0, 103, 625, 617],
+        "text": [16, 199, 593, 469],
+        "lastTextBottom": 667,
+        "dots": [
+          [389, 824, 44, 44],
+          [433, 824, 44, 44],
+          [477, 824, 44, 44],
+          [521, 824, 44, 44],
+          [565, 824, 44, 44]
+        ],
+        "group": [389, 824, 220, 44],
+        "play": [439, 772, 170, 44],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    },
+    {
+      "f1": "zoom400-1280",
+      "rest": {
+        "hero": [0, 0, 305, 900],
+        "content": [0, 7, 305, 811],
+        "text": [16, 103, 273, 663],
+        "lastTextBottom": 763,
+        "dots": [
+          [69, 824, 44, 44],
+          [113, 824, 44, 44],
+          [157, 824, 44, 44],
+          [201, 824, 44, 44],
+          [245, 824, 44, 44]
+        ],
+        "group": [69, 824, 220, 44],
+        "play": null,
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      },
+      "focused": {
+        "hero": [0, 0, 305, 900],
+        "content": [0, 7, 305, 811],
+        "text": [16, 103, 273, 663],
+        "lastTextBottom": 763,
+        "dots": [
+          [69, 824, 44, 44],
+          [113, 824, 44, 44],
+          [157, 824, 44, 44],
+          [201, 824, 44, 44],
+          [245, 824, 44, 44]
+        ],
+        "group": [69, 824, 220, 44],
+        "play": [119, 772, 170, 44],
+        "playOverText": false,
+        "playOverDot": false,
+        "dotsInside": true,
+        "playInside": true,
+        "groupOverText": false,
+        "overflow": 0
+      }
+    }
+  ]
+}

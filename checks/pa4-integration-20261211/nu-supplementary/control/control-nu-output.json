@@ -1,0 +1,38 @@
+{
+  "version": "26.12.9 (e927f78)",
+  "messages": [
+    {
+      "type": "error",
+      "url": "file:/C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/nu/control-bad.html.txt",
+      "lastLine": 1,
+      "lastColumn": 84,
+      "firstColumn": 78,
+      "message": "Stray end tag “span”.",
+      "extract": "div><p>bad</span></body",
+      "hiliteStart": 10,
+      "hiliteLength": 7
+    },
+    {
+      "type": "error",
+      "url": "file:/C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/nu/control-bad.html.txt",
+      "lastLine": 1,
+      "lastColumn": 91,
+      "firstColumn": 85,
+      "message": "End tag for  “body” seen, but there were unclosed elements.",
+      "extract": "bad</span></body></html",
+      "hiliteStart": 10,
+      "hiliteLength": 7
+    },
+    {
+      "type": "error",
+      "url": "file:/C:/Users/DELL/AppData/Local/Temp/claude/s/741959583246/scratchpad/nu/control-bad.html.txt",
+      "lastLine": 1,
+      "lastColumn": 71,
+      "firstColumn": 67,
+      "message": "Unclosed element “div”.",
+      "extract": "ead><body><div><p>bad",
+      "hiliteStart": 10,
+      "hiliteLength": 5
+    }
+  ]
+}

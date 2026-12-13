@@ -5,7 +5,12 @@ import { dayKey, formatDay, formatTime } from './format.js';
 // ChatPage.tsx). Everything shown is the message's own snapshot from the API:
 // - a proposal shows the package, total, headcount, photo count, extras and milestones it
 //   was sent with, never today's catalogue; editedPhotos and headcount only when present;
-// - its state comes from comparing its proposalId with the thread's currentProposal;
+// - its state comes from comparing its proposalId with the thread's currentProposal: the
+//   current one shows its status (an invalidated one with the reason the API gives for
+//   it), any other one was replaced by a later proposal. The reason belongs to the current
+//   proposal only; an older card never borrows it;
+// - the card's heading can take focus (tabIndex -1) and is described by its state, so the
+//   thread can move focus there after an answer (ThreadWorkspace);
 // - resources are keys (staff:mai, room:phong-b) and the customer API has no names for
 //   them, so a milestone shows its label and time; the studio's text above carries names;
 // - every text is rendered as text (React escapes it, white-space keeps the line breaks).
@@ -16,6 +21,7 @@ const STATE = {
   pending: { text: 'Chờ bạn trả lời', tone: 'is-waiting' },
   accepted: { text: 'Bạn đã đồng ý', tone: 'is-agreed' },
   declined: { text: 'Bạn đã từ chối', tone: 'is-talking' },
+  invalidated: { text: 'Đề xuất không còn hiệu lực', tone: 'is-talking' },
 };
 const REPLACED = { text: 'Đã có đề xuất mới', tone: 'is-talking' };
 
@@ -85,15 +91,37 @@ function ProposalCard({ message, current, answerable, answer, onAnswer }) {
   const canAnswer = answerable && isCurrent && current.status === 'pending';
   const titleId = `${message.messageId}-title`;
   const errorId = `${message.messageId}-error`;
+  const stateId = `${message.messageId}-state`;
+  const reasonId = `${message.messageId}-reason`;
+  const reason =
+    isCurrent && current.status === 'invalidated' && typeof current.invalidationReason === 'string'
+      ? current.invalidationReason.trim()
+      : '';
   const busy = Boolean(answer?.pending);
   return (
-    <article className="cu-card is-studio" aria-labelledby={titleId}>
+    <article
+      className="cu-card is-studio"
+      aria-labelledby={titleId}
+      data-proposal-id={message.proposalId}
+    >
       <div className="cu-card-head">
-        <h3 id={titleId} className="cu-card-title">
+        <h3
+          id={titleId}
+          className="cu-card-title"
+          tabIndex={-1}
+          aria-describedby={reason ? `${stateId} ${reasonId}` : stateId}
+        >
           Đề xuất lịch chụp
         </h3>
-        <span className={`cu-pill ${state.tone}`}>{state.text}</span>
+        <span id={stateId} className={`cu-pill ${state.tone}`}>
+          {state.text}
+        </span>
       </div>
+      {reason && (
+        <p id={reasonId} className="cu-card-hint">
+          Lý do: {reason}
+        </p>
+      )}
       {message.text && <p className="cu-card-reason">{message.text}</p>}
       <dl className="cu-rows cu-rows-ruled">
         {milestoneRows(items).map(([label, value], i) => (

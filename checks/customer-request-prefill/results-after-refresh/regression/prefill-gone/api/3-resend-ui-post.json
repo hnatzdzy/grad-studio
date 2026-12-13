@@ -1,0 +1,15 @@
+{
+  "request": {
+    "kind": "bookingRequest",
+    "text": "Em gửi lại yêu cầu ạ.",
+    "request": {
+      "packageId": null,
+      "preferredStart": "2026-10-28T06:30:00+07:00",
+      "extras": ["Trang điểm"],
+      "shootType": "Kỷ yếu lớp",
+      "headcount": 12
+    },
+    "conversationId": "conv-first-reply"
+  },
+  "status": 201
+}

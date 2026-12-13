@@ -1,0 +1,16 @@
+$ git merge-tree --write-tree --name-only 8074641c 16230b79
+3dec62829309da649bfe3082b31dc46ddb9c8570
+BACKEND.md
+
+Auto-merging BACKEND.md
+CONFLICT (content): Merge conflict in BACKEND.md
+Auto-merging HARNESS.md
+exit=1
+
+$ git merge-tree --write-tree --name-only 8074641c af941c69
+adf6d72a49569bc2f24e78134eaf273e69ffda9e
+exit=0
+
+merge-base(af941c69, 8074641c) = 1a01e62873d93edc6ba41e574c43bf34fecf96f9
+commits only in 8074641c: 14; files outside checks/ and docs/*/entries/: 0
+files changed by both sides: 0

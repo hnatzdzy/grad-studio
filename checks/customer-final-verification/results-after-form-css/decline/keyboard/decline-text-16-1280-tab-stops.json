@@ -1,0 +1,274 @@
+[
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Grad Studio",
+    "rect": {
+      "x": 32,
+      "y": 10,
+      "w": 114,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Trang chủ",
+    "rect": {
+      "x": 340,
+      "y": 10,
+      "w": 77,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Gói chụp",
+    "rect": {
+      "x": 449,
+      "y": 10,
+      "w": 70,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Tin nhắn",
+    "rect": {
+      "x": 550,
+      "y": 10,
+      "w": 67,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Lịch chụp của tôi",
+    "rect": {
+      "x": 649,
+      "y": 10,
+      "w": 134,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Thông báo",
+    "rect": {
+      "x": 976,
+      "y": 10,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "P Lịch chụp của tôi, Phúc",
+    "rect": {
+      "x": 1036,
+      "y": 10,
+      "w": 99,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Đăng xuất",
+    "rect": {
+      "x": 1152,
+      "y": 10,
+      "w": 81,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": true,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "+ Mới",
+    "rect": {
+      "x": 206,
+      "y": 194,
+      "w": 81,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Thu gọn danh sách",
+    "rect": {
+      "x": 291,
+      "y": 194,
+      "w": 44,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "Gói Tốt nghiệp Premium Đang chờ bạn trả lời đề xuất Đề xuất ",
+    "rect": {
+      "x": 41,
+      "y": 295,
+      "w": 302,
+      "h": 108
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Tải tin mới",
+    "rect": {
+      "x": 997,
+      "y": 196,
+      "w": 115,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Chi tiết",
+    "rect": {
+      "x": 1124,
+      "y": 196,
+      "w": 92,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  {
+    "tag": "div",
+    "id": null,
+    "type": null,
+    "role": "log",
+    "name": "Tin nhắn trong cuộc trò chuyện",
+    "rect": {
+      "x": 369,
+      "y": 255,
+      "w": 863,
+      "h": 488
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Đồng ý",
+    "rect": {
+      "x": 418,
+      "y": 578,
+      "w": 199,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Từ chối",
+    "rect": {
+      "x": 625,
+      "y": 578,
+      "w": 199,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null,
+    "inHeader": false,
+    "vh": 900
+  }
+]

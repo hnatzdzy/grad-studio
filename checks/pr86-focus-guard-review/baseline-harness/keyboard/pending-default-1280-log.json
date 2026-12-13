@@ -1,0 +1,546 @@
+{
+  "stops": [
+    {
+      "tag": "a",
+      "id": null,
+      "role": null,
+      "name": "Grad Studio",
+      "rect": {
+        "x": 32,
+        "y": 8,
+        "w": 120,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "role": null,
+      "name": "Hội thoại",
+      "rect": {
+        "x": 537,
+        "y": 8,
+        "w": 87,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": true,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "role": null,
+      "name": "Booking",
+      "rect": {
+        "x": 627,
+        "y": 8,
+        "w": 81,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "role": null,
+      "name": "Thông báo, 14 chưa đọc",
+      "rect": {
+        "x": 1016,
+        "y": 8,
+        "w": 44,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "role": null,
+      "name": "Tài khoản Thảo",
+      "rect": {
+        "x": 1068,
+        "y": 8,
+        "w": 165,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "input",
+      "id": "a1-search",
+      "role": null,
+      "name": "",
+      "rect": {
+        "x": 20,
+        "y": 174,
+        "w": 266,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Tất cả 10",
+      "rect": {
+        "x": 20,
+        "y": 234,
+        "w": 86,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Chưa trả lời 1",
+      "rect": {
+        "x": 110,
+        "y": 234,
+        "w": 111,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Đang tư vấn 4",
+      "rect": {
+        "x": 20,
+        "y": 282,
+        "w": 117,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Đã chốt lịch 5",
+      "rect": {
+        "x": 141,
+        "y": 282,
+        "w": 117,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Hoàn thành 0",
+      "rect": {
+        "x": 20,
+        "y": 330,
+        "w": 114,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Khách demo 2 Đang tư vấn",
+      "rect": {
+        "x": 0,
+        "y": 390,
+        "w": 306,
+        "h": 80
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Bảo Chưa trả lời",
+      "rect": {
+        "x": 0,
+        "y": 469,
+        "w": 306,
+        "h": 80
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1020",
+      "rect": {
+        "x": 0,
+        "y": 549,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Nguyễn Thùy Linh Đã chốt lịch GS-1024",
+      "rect": {
+        "x": 0,
+        "y": 652,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Nguyễn Thùy Linh Đang tư vấn",
+      "rect": {
+        "x": 0,
+        "y": 755,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Hoa Đang tư vấn",
+      "rect": {
+        "x": 0,
+        "y": 797,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": true,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Phúc Đang tư vấn",
+      "rect": {
+        "x": 0,
+        "y": 797,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "An Đã chốt lịch GS-1021",
+      "rect": {
+        "x": 0,
+        "y": 797,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "An Đã chốt lịch GS-1022",
+      "rect": {
+        "x": 0,
+        "y": 797,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "An Đã chốt lịch GS-1023",
+      "rect": {
+        "x": 0,
+        "y": 797,
+        "w": 306,
+        "h": 103
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "role": null,
+      "name": "Cập nhật phản hồi",
+      "rect": {
+        "x": 797,
+        "y": 77,
+        "w": 44,
+        "h": 44
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    },
+    {
+      "tag": "div",
+      "id": null,
+      "role": "log",
+      "name": "Nội dung hội thoại",
+      "rect": {
+        "x": 307,
+        "y": 180,
+        "w": 558,
+        "h": 720
+      },
+      "viewport": {
+        "w": 1265,
+        "h": 900
+      },
+      "inView": true,
+      "coveredBy": null,
+      "headerOverlap": false,
+      "outline": "solid 3px",
+      "boxShadow": false,
+      "expanded": null,
+      "activedescendant": null
+    }
+  ],
+  "steps": [
+    {
+      "top": 0,
+      "max": 602,
+      "view": 720
+    },
+    {
+      "top": 601,
+      "max": 602,
+      "view": 720
+    }
+  ],
+  "cards": [301, 273]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "div",
+    "id": null,
+    "type": null,
+    "role": "log",
+    "name": "Tin nhắn trong cuộc trò chuyện",
+    "rect": {
+      "x": 17,
+      "y": -773,
+      "w": 311,
+      "h": 1673
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "button",
+    "role": null,
+    "name": "Chi tiết",
+    "rect": {
+      "x": 224,
+      "y": 140,
+      "w": 92,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

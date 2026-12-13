@@ -1,0 +1,51 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "cat16-blocked-text-16-1280",
+      "sha256": "6263c598da341eba8eaa7886f0f9cace1dbc1ae373578b4977559379c3fd357b"
+    },
+    {
+      "name": "cat16-blocked-text-16-768",
+      "sha256": "6263c598da341eba8eaa7886f0f9cace1dbc1ae373578b4977559379c3fd357b"
+    },
+    {
+      "name": "cat16-blocked-text-16-360",
+      "sha256": "6263c598da341eba8eaa7886f0f9cace1dbc1ae373578b4977559379c3fd357b"
+    },
+    {
+      "name": "cat16-dropped-text-16-360",
+      "sha256": "2519c5a23097ce475734642ec0569628346b28e476fb82e7669b88a09ff1fba8"
+    },
+    {
+      "name": "cat16-dropped-text-16-768",
+      "sha256": "2519c5a23097ce475734642ec0569628346b28e476fb82e7669b88a09ff1fba8"
+    },
+    {
+      "name": "cat16-dropped-text-16-1280",
+      "sha256": "2519c5a23097ce475734642ec0569628346b28e476fb82e7669b88a09ff1fba8"
+    },
+    {
+      "name": "cat16-restored-text-16-1280",
+      "sha256": "c4dc2562813153338ab315b538c31a8ef22f358946e34fb22afe2af74eb3d97b"
+    },
+    {
+      "name": "cat16-restored-text-16-768",
+      "sha256": "c4dc2562813153338ab315b538c31a8ef22f358946e34fb22afe2af74eb3d97b"
+    },
+    {
+      "name": "cat16-restored-text-16-360",
+      "sha256": "c4dc2562813153338ab315b538c31a8ef22f358946e34fb22afe2af74eb3d97b"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+contract-check — 6 example(s) in 2 file(s) of probe\fixture-repo\docs\api, sent to http://127.0.0.1:59536
+sign-in example: POST /api/auth/login (README.md:10)
+
+PASS  README.md:10  POST /api/auth/login → 200 (47 ms)
+PASS  probe.md:5  GET /api/bookings/GS-1024 → 200 (4 ms)
+PASS  probe.md:19  GET /api/bookings/GS-1024 → 403 (2 ms)
+FAIL  probe.md:33  GET /api/previews/ph-GS-1020-001 → —
+        no answer: no answer within 3 s
+FAIL  probe.md:46  GET /api/bookings/GS-1020/calendar → 200 (6 ms)
+        value: the example shows no body, the answer has BEGIN:VCALENDAR VERSION:2.0 PRODID:-//GradStudio//Booking Ca
+PASS  probe.md:61  GET /api/bookings/GS-1020/calendar → 401 (7 ms)
+
+PASS  README.md  every endpoint in the table has an example (4/4)
+
+4/6 examples answered as written; 2 FAIL line(s)

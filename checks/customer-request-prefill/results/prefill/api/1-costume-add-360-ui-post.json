@@ -1,0 +1,58 @@
+{
+  "request": {
+    "kind": "bookingRequest",
+    "text": "Em chỉ đổi áo (Trang điểm, Thuê áo cử nhân), còn lại giữ nguyên ạ.",
+    "request": {
+      "packageId": null,
+      "preferredStart": "2026-10-26T09:00:00+07:00",
+      "extras": ["Trang điểm", "Thuê áo cử nhân"],
+      "shootType": "Tốt nghiệp cá nhân"
+    },
+    "conversationId": "conv-offer-accepted"
+  },
+  "status": 201,
+  "response": {
+    "conversationId": "conv-offer-accepted",
+    "status": "Đã chốt lịch",
+    "bookingCode": null,
+    "currentProposal": {
+      "proposalId": "prop-offer-accepted",
+      "packageId": "pkg-tot-nghiep-premium",
+      "package": "Gói Tốt nghiệp Premium",
+      "price": 1800000,
+      "editedPhotos": 30,
+      "extras": ["Trang điểm"],
+      "items": [
+        {
+          "end": "2026-10-26T14:00:00+07:00",
+          "label": "Trang điểm",
+          "start": "2026-10-26T13:00:00+07:00",
+          "resources": ["staff:mai"]
+        },
+        {
+          "end": "2026-10-26T16:00:00+07:00",
+          "label": "Chụp ảnh",
+          "start": "2026-10-26T14:00:00+07:00",
+          "resources": ["staff:tuan", "room:phong-b"]
+        }
+      ],
+      "makeupRequired": true,
+      "status": "accepted"
+    },
+    "messageCount": 4,
+    "lastMessage": {
+      "messageId": "msg-1",
+      "senderId": "u-hoa",
+      "sentAt": "2026-10-23T14:00:00+07:00",
+      "kind": "bookingRequest",
+      "text": "Em chỉ đổi áo (Trang điểm, Thuê áo cử nhân), còn lại giữ nguyên ạ.",
+      "request": {
+        "extras": ["Trang điểm", "Thuê áo cử nhân"],
+        "package": null,
+        "packageId": null,
+        "shootType": "Tốt nghiệp cá nhân",
+        "preferredStart": "2026-10-26T09:00:00+07:00"
+      }
+    }
+  }
+}

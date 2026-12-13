@@ -1,0 +1,161 @@
+{
+  "stops": [
+    {
+      "tag": "a",
+      "id": null,
+      "text": "Grad Studio",
+      "inView": true
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "text": "Hội thoại",
+      "inView": true
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "text": "Booking",
+      "inView": true
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "text": "16",
+      "inView": true
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "text": "T Thảo Quản lý studio",
+      "inView": true
+    },
+    {
+      "tag": "input",
+      "id": "a1-search",
+      "text": "",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "Tất cả 10",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "Chưa trả lời 0",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "Đang tư vấn 2",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "Đã chốt lịch 8",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "Hoàn thành 0",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "2 Khách demo 2 Đang tư vấn",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "B Bảo GS-1027 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "L Nguyễn Thùy Linh GS-1020 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "L Nguyễn Thùy Linh GS-1024 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "L Nguyễn Thùy Linh GS-1026 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "H Hoa GS-1025 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "P Phúc Gói Tốt nghiệp Premium Đang tư vấn",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "A An GS-1021 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "A An GS-1022 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "A An GS-1023 Đã chốt lịch",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "↻",
+      "inView": true
+    },
+    {
+      "tag": "div",
+      "id": null,
+      "text": "Thứ Hai, 19/10/2026 Studio còn lịch chụp tốt nghiệp không ạ? Bảo 09:00 Thứ Sáu, ",
+      "inView": true
+    },
+    {
+      "tag": "textarea",
+      "id": "a1-message",
+      "text": "",
+      "inView": true
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "text": "Gửi",
+      "inView": true
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "text": "Xem booking",
+      "inView": true
+    }
+  ],
+  "reached": true
+}

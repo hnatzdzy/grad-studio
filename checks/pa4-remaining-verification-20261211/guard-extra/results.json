@@ -1,0 +1,235 @@
+{
+  "environment": {
+    "run": "extra",
+    "node": "v22.20.0",
+    "build": "C:/Users/DELL/AppData/Local/Temp/claude/s/062839650137/scratchpad/build-01944cf",
+    "buildIndexSha256": "27c038bf26a6b872c3ee0d68f5134f29d536ef5d9d3ca8fdac4d8bb4b8002d71",
+    "chrome": "Chrome/158.0.8127.108"
+  },
+  "passed": 29,
+  "total": 29,
+  "results": [
+    {
+      "name": "setup: conv-offer-accepted is accepted with no booking (fresh seed)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "text size: root font size is 16 px from the Chrome profile",
+      "ok": true,
+      "detail": "16px"
+    },
+    {
+      "name": "extra-o1: the form opens with the stored extras",
+      "ok": true,
+      "detail": "{\"prefill\":[\"Trang điểm\"],\"stored\":[\"Trang điểm\"]}"
+    },
+    {
+      "name": "extra-o1: Hoa reaches Thuê áo dài, the message and Gửi yêu cầu with Tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extra-o1: the form sends and returns to the chat",
+      "ok": true,
+      "detail": "/chat"
+    },
+    {
+      "name": "extra-o1: the stored request differs only by Thuê áo dài added (same package, time, shoot type, headcount)",
+      "ok": true,
+      "detail": "{\"old\":{\"extras\":[\"Trang điểm\"],\"package\":null,\"packageId\":null,\"shootType\":\"Tốt nghiệp cá nhân\",\"preferredStart\":\"2026-10-26T09:00:00+07:00\"},\"new\":{\"extras\":[\"Trang điểm\",\"Thuê áo dài\"],\"package\":null,\"packageId\":null,\"shootType\":\"Tốt nghiệp cá nhân\",\"preferredStart\":\"2026-10-26T09:00:00+07:00\"}}"
+    },
+    {
+      "name": "extra-o1: the accepted proposal stays accepted (costume-only change)",
+      "ok": true,
+      "detail": "\"accepted\""
+    },
+    {
+      "name": "extra-o1-create-1280: staff chosen with keys and Tạo booking reached, enabled",
+      "ok": true,
+      "detail": "{\"picks\":{\"a1-makeup\":true,\"a1-shoot\":true,\"a1-edit\":true},\"reached\":true}"
+    },
+    {
+      "name": "extra-o1-create-1280: the booking code is shown",
+      "ok": true,
+      "detail": "Mã booking GS-1025"
+    },
+    {
+      "name": "extra-o1-create-1280: after a successful create the focus is on the Xem booking link of that booking",
+      "ok": true,
+      "detail": "{\"tag\":\"a\",\"href\":\"/admin/booking/GS-1025\",\"ax\":{\"role\":\"link\",\"name\":\"Xem booking\",\"ignored\":false,\"focused\":true}}"
+    },
+    {
+      "name": "extra-o1-create-1280: the focused link is on screen, not covered at five points, not under a fixed header",
+      "ok": true,
+      "detail": "{\"rect\":{\"x\":356,\"y\":609,\"w\":154,\"h\":44},\"viewport\":{\"w\":1265,\"h\":900},\"covered\":[],\"header\":false}"
+    },
+    {
+      "name": "extra-o1-create-1280: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "extra-o1: booking extras = accepted non-costume extras + latest costume extras",
+      "ok": true,
+      "detail": "{\"booking\":[\"Trang điểm\",\"Thuê áo dài\"],\"expected\":[\"Trang điểm\",\"Thuê áo dài\"]}"
+    },
+    {
+      "name": "extra-o1: booking keeps the accepted price, makeupRequired, headcount and milestones",
+      "ok": true,
+      "detail": "{\"price\":1800000,\"makeup\":true}"
+    },
+    {
+      "name": "setup: linh accepts conv-linh-pending through the customer API",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "extra-fail-create: Linh moves her request (API), proposal invalidated",
+      "ok": true,
+      "detail": "{\"status\":201}"
+    },
+    {
+      "name": "extra-fail-create: Tạo booking reached with keys and the refusal is shown",
+      "ok": true,
+      "detail": "[\"Khách đã gửi yêu cầu đổi giờ\"]"
+    },
+    {
+      "name": "extra-fail-create: no booking link exists and focus did not move to one",
+      "ok": true,
+      "detail": "{\"lost\":true}"
+    },
+    {
+      "name": "extra-fail-create: a later move to the Chat tab keeps focus on that tab (no stale focus target)",
+      "ok": true,
+      "detail": "{\"tag\":\"button\",\"text\":\"Chat\",\"role\":null}"
+    },
+    {
+      "name": "extra-moved-1280: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extra-moved-1280: the held POST was released unchanged and the proposal is in the chat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extra-moved-1280: focus the Admin moved to Tìm khách hàng during the request stays there",
+      "ok": true,
+      "detail": "{\"during\":{\"id\":\"a1-search\"},\"after\":{\"tag\":\"input\",\"id\":\"a1-search\",\"role\":null,\"ax\":{\"role\":\"searchbox\",\"name\":\"Tìm khách hàng\",\"ignored\":false,\"focused\":true}}}"
+    },
+    {
+      "name": "extra-network-1280: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extra-network-1280: after a failed send no proposal is added and focus is not moved to the chat log",
+      "ok": true,
+      "detail": "{\"lost\":true,\"alerts\":[\"Không kết nối được máy chủ. Vui lòng thử lại.\"]}"
+    },
+    {
+      "name": "extra-switch-1280: package chosen, Kiểm tra lịch and Gửi đề xuất vào chat reached with keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extra-switch-1280: after release, focus is not pulled into the newly selected conversation",
+      "ok": true,
+      "detail": "{\"now\":\"?conversationId=conv-customer2-question\",\"tag\":\"button\",\"role\":null,\"text\":\"2 Khách demo 2 Đang tư vấn\",\"lost\":false}"
+    },
+    {
+      "name": "no page exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no request to another host",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Nu: 6 rendered documents, 0 errors (0 warnings)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "name": "extra-o1-create-1280: result after create",
+      "value": {
+        "code": "GS-1025",
+        "narrow": false,
+        "tab": "Booking",
+        "success": "Mã booking GS-1025"
+      }
+    },
+    {
+      "name": "extra-fail-create: focus after the 409",
+      "value": {
+        "lost": true,
+        "ax": {
+          "role": "none",
+          "name": null,
+          "ignored": true,
+          "focused": false
+        },
+        "alerts": ["Khách đã gửi yêu cầu đổi giờ"]
+      }
+    },
+    {
+      "name": "extra-network-1280: focus after the failure",
+      "value": {
+        "lost": true,
+        "ax": {
+          "role": "none",
+          "name": null,
+          "ignored": true,
+          "focused": false
+        }
+      }
+    },
+    {
+      "name": "extra-switch-1280: focus after release",
+      "value": {
+        "now": "?conversationId=conv-customer2-question",
+        "lost": false,
+        "tag": "button",
+        "ariaLabel": "Khách demo 2 Đang tư vấn",
+        "ax": {
+          "role": "button",
+          "name": "Khách demo 2 Đang tư vấn",
+          "ignored": false,
+          "focused": true
+        }
+      }
+    }
+  ],
+  "rendered": [
+    {
+      "name": "extra-o1-form-before-send",
+      "sha256": "212e5c42b8b1fbcd6817c76b31cb15c86888d9d0bc9f00a0d3924c4f927751a0"
+    },
+    {
+      "name": "extra-o1-create-1280-after-create",
+      "sha256": "32b7b9e21713ef2241ae0143d250b9df4da273c6f19ad7d27a840ed3583c52f6"
+    },
+    {
+      "name": "extra-fail-create-360",
+      "sha256": "3ad78972126aaa5f693e4e4b7ff837c575eea3234dc26825ce2eb5160106f652"
+    },
+    {
+      "name": "extra-moved-1280-after-release",
+      "sha256": "4cb3dff7391fbc519dd16223c1a592304585a643994e46acdcef0e8cf0717a1c"
+    },
+    {
+      "name": "extra-network-1280-after-failure",
+      "sha256": "4141158ad2b0ffc6f1f27566a94cc3bdc7a0731f6ed0cde0504e65f123372fdd"
+    },
+    {
+      "name": "extra-switch-1280-after-release",
+      "sha256": "ef4cff52e414890be2f967c26c59ad7fd2a1988e376db50b56ad7ae95d44d456"
+    }
+  ]
+}

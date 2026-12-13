@@ -1,0 +1,449 @@
+PASS setup: ids discovered through the API (package, a job of Tuấn) — {"packageId":"pkg-ky-yeu","shootJob":"job-GS-1020-shoot"}
+PASS guard: signed-out /lich-chup goes to /dang-nhap?next=/lich-chup — /dang-nhap?next=%2Flich-chup
+PASS guard: after the sign-in form, back on /lich-chup — /lich-chup
+PASS Back: link to a booking, then Back, shows the list again — {"detail":"/lich-chup/GS-1024","back":"/lich-chup"}
+PASS reload: /lich-chup/GS-1020 shows the same h1 after a reload — Booking GS-1020
+PASS wrong role: Linh on /admin/booking sees the no-access screen and sends no Admin request — no Admin request
+PASS customer drawer 360 (/lich-chup): Enter opens, Tab stays inside, Escape closes and focus returns to the menu button — {"opened":true,"inside":true,"open":false,"focusOnButton":true}
+PASS sign-out (customer header 1280): a click on Đăng xuất clears the stored token and shows /dang-nhap — {"href":"/dang-nhap","tokenCleared":true}
+PASS studio menu 360 (/staff/viec-cua-toi): Enter opens, Tab stays inside, Escape closes and focus returns to the menu button — {"opened":true,"inside":true,"open":false,"focusOnButton":true}
+PASS sign-out (studio header 1280): a click on Đăng xuất clears the stored token and shows /dang-nhap — {"href":"/dang-nhap","tokenCleared":true}
+PASS public / w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lưu lại ngày ra trường theo cách của bạn","errs":[]}
+PASS public / w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS public / w360: Shift+Tab returns to the previous stop — ok
+PASS public / w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lưu lại ngày ra trường theo cách của bạn","errs":[]}
+PASS public / w768: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS public / w768: Shift+Tab returns to the previous stop — ok
+PASS public / w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lưu lại ngày ra trường theo cách của bạn","errs":[]}
+PASS public / w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS public / w1280: Shift+Tab returns to the previous stop — ok
+PASS public / w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 132 measured, 0 skipped
+PASS public / w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS public / zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lưu lại ngày ra trường theo cách của bạn","errs":[]}
+PASS public / zoom200-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS public / zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS public / zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lưu lại ngày ra trường theo cách của bạn","errs":[]}
+PASS public / zoom400-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS public / zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói chụp","errs":[]}
+PASS public /goi w360: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured — 7 stops
+PASS public /goi w360: Shift+Tab returns to the previous stop — ok
+PASS public /goi w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói chụp","errs":[]}
+PASS public /goi w768: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured — 7 stops
+PASS public /goi w768: Shift+Tab returns to the previous stop — ok
+PASS public /goi w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói chụp","errs":[]}
+PASS public /goi w1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS public /goi w1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 63 measured, 0 skipped
+PASS public /goi w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS public /goi zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói chụp","errs":[]}
+PASS public /goi zoom200-1280: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured — 7 stops
+PASS public /goi zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói chụp","errs":[]}
+PASS public /goi zoom400-1280: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured — 7 stops
+PASS public /goi zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi/pkg-ky-yeu w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói Kỷ yếu lớp","errs":[]}
+PASS public /goi/pkg-ky-yeu w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /goi/pkg-ky-yeu w360: Shift+Tab returns to the previous stop — ok
+PASS public /goi/pkg-ky-yeu w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói Kỷ yếu lớp","errs":[]}
+PASS public /goi/pkg-ky-yeu w768: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /goi/pkg-ky-yeu w768: Shift+Tab returns to the previous stop — ok
+PASS public /goi/pkg-ky-yeu w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói Kỷ yếu lớp","errs":[]}
+PASS public /goi/pkg-ky-yeu w1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS public /goi/pkg-ky-yeu w1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi/pkg-ky-yeu w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 55 measured, 0 skipped
+PASS public /goi/pkg-ky-yeu w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS public /goi/pkg-ky-yeu zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói Kỷ yếu lớp","errs":[]}
+PASS public /goi/pkg-ky-yeu zoom200-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /goi/pkg-ky-yeu zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi/pkg-ky-yeu zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói Kỷ yếu lớp","errs":[]}
+PASS public /goi/pkg-ky-yeu zoom400-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /goi/pkg-ky-yeu zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS public /dang-nhap w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng nhập","errs":[]}
+PASS public /dang-nhap w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /dang-nhap w360: Shift+Tab returns to the previous stop — ok
+PASS public /dang-nhap w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng nhập","errs":[]}
+PASS public /dang-nhap w768: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /dang-nhap w768: Shift+Tab returns to the previous stop — ok
+PASS public /dang-nhap w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng nhập","errs":[]}
+PASS public /dang-nhap w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /dang-nhap w1280: Shift+Tab returns to the previous stop — ok
+PASS public /dang-nhap w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 2 measured, 10 skipped
+PASS public /dang-nhap w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS public /dang-nhap zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng nhập","errs":[]}
+PASS public /dang-nhap zoom200-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /dang-nhap zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS public /dang-nhap zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng nhập","errs":[]}
+PASS public /dang-nhap zoom400-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /dang-nhap zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS public /khong-co-trang-nay w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Không tìm thấy trang","errs":[]}
+PASS public /khong-co-trang-nay w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS public /khong-co-trang-nay w360: Shift+Tab returns to the previous stop — ok
+PASS public /khong-co-trang-nay w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Không tìm thấy trang","errs":[]}
+PASS public /khong-co-trang-nay w768: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS public /khong-co-trang-nay w768: Shift+Tab returns to the previous stop — ok
+PASS public /khong-co-trang-nay w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Không tìm thấy trang","errs":[]}
+PASS public /khong-co-trang-nay w1280: Tab walk 5 stops, each with a focus ring, not under the header, not entirely obscured — 5 stops
+PASS public /khong-co-trang-nay w1280: Shift+Tab returns to the previous stop — ok
+PASS public /khong-co-trang-nay w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 11 measured, 0 skipped
+PASS public /khong-co-trang-nay w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS public /khong-co-trang-nay zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Không tìm thấy trang","errs":[]}
+PASS public /khong-co-trang-nay zoom200-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS public /khong-co-trang-nay zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS public /khong-co-trang-nay zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Không tìm thấy trang","errs":[]}
+PASS public /khong-co-trang-nay zoom400-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS public /khong-co-trang-nay zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS public / text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lưu lại ngày ra trường theo cách của bạn","errs":[]}
+PASS public / text200-w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS public / text200-w360: Shift+Tab returns to the previous stop — ok
+PASS public / text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lưu lại ngày ra trường theo cách của bạn","errs":[]}
+PASS public / text200-w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS public / text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói chụp","errs":[]}
+PASS public /goi text200-w360: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured — 7 stops
+PASS public /goi text200-w360: Shift+Tab returns to the previous stop — ok
+PASS public /goi text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói chụp","errs":[]}
+PASS public /goi text200-w1280: Tab walk 7 stops, each with a focus ring, not under the header, not entirely obscured — 7 stops
+PASS public /goi text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS public /goi/pkg-ky-yeu text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói Kỷ yếu lớp","errs":[]}
+PASS public /goi/pkg-ky-yeu text200-w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /goi/pkg-ky-yeu text200-w360: Shift+Tab returns to the previous stop — ok
+PASS public /goi/pkg-ky-yeu text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gói Kỷ yếu lớp","errs":[]}
+PASS public /goi/pkg-ky-yeu text200-w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /goi/pkg-ky-yeu text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS public /dang-nhap text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng nhập","errs":[]}
+PASS public /dang-nhap text200-w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /dang-nhap text200-w360: Shift+Tab returns to the previous stop — ok
+PASS public /dang-nhap text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng nhập","errs":[]}
+PASS public /dang-nhap text200-w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS public /dang-nhap text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS public /khong-co-trang-nay text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Không tìm thấy trang","errs":[]}
+PASS public /khong-co-trang-nay text200-w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS public /khong-co-trang-nay text200-w360: Shift+Tab returns to the previous stop — ok
+PASS public /khong-co-trang-nay text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Không tìm thấy trang","errs":[]}
+PASS public /khong-co-trang-nay text200-w1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS public /khong-co-trang-nay text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chat w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Tin nhắn với studio","errs":[]}
+PASS linh /chat w360: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured — 11 stops
+PASS linh /chat w360: Shift+Tab returns to the previous stop — ok
+PASS linh /chat w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Tin nhắn với studio","errs":[]}
+PASS linh /chat w768: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured — 11 stops
+PASS linh /chat w768: Shift+Tab returns to the previous stop — ok
+PASS linh /chat w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Tin nhắn với studio","errs":[]}
+PASS linh /chat w1280: Tab walk 24 stops, each with a focus ring, not under the header, not entirely obscured — 24 stops
+PASS linh /chat w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chat w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 54 measured, 0 skipped
+PASS linh /chat w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS linh /chat zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Tin nhắn với studio","errs":[]}
+PASS linh /chat zoom200-1280: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured — 11 stops
+PASS linh /chat zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chat zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Tin nhắn với studio","errs":[]}
+PASS linh /chat zoom400-1280: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured — 11 stops
+PASS linh /chat zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /yeu-cau w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gửi yêu cầu đặt lịch","errs":[]}
+FAIL linh /yeu-cau w360: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày"; no ring: input. "Giờ bắt đầu"
+PASS linh /yeu-cau w360: Shift+Tab returns to the previous stop — ok
+PASS linh /yeu-cau w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gửi yêu cầu đặt lịch","errs":[]}
+FAIL linh /yeu-cau w768: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày"; no ring: input. "Giờ bắt đầu"
+PASS linh /yeu-cau w768: Shift+Tab returns to the previous stop — ok
+PASS linh /yeu-cau w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gửi yêu cầu đặt lịch","errs":[]}
+FAIL linh /yeu-cau w1280: Tab walk 28 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày"; no ring: input. "Giờ bắt đầu"
+PASS linh /yeu-cau w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /yeu-cau w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 62 measured, 0 skipped
+PASS linh /yeu-cau w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS linh /yeu-cau zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gửi yêu cầu đặt lịch","errs":[]}
+FAIL linh /yeu-cau zoom200-1280: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày"; no ring: input. "Giờ bắt đầu"
+PASS linh /yeu-cau zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /yeu-cau zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gửi yêu cầu đặt lịch","errs":[]}
+FAIL linh /yeu-cau zoom400-1280: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày"; no ring: input. "Giờ bắt đầu"
+PASS linh /yeu-cau zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lịch chụp của tôi","errs":[]}
+PASS linh /lich-chup w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /lich-chup w360: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lịch chụp của tôi","errs":[]}
+PASS linh /lich-chup w768: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /lich-chup w768: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lịch chụp của tôi","errs":[]}
+PASS linh /lich-chup w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /lich-chup w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 76 measured, 1 skipped
+PASS linh /lich-chup w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS linh /lich-chup zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lịch chụp của tôi","errs":[]}
+PASS linh /lich-chup zoom200-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /lich-chup zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lịch chụp của tôi","errs":[]}
+PASS linh /lich-chup zoom400-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /lich-chup zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking GS-1020","errs":[]}
+PASS linh /lich-chup/GS-1020 w360: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS linh /lich-chup/GS-1020 w360: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking GS-1020","errs":[]}
+PASS linh /lich-chup/GS-1020 w768: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS linh /lich-chup/GS-1020 w768: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking GS-1020","errs":[]}
+PASS linh /lich-chup/GS-1020 w1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS linh /lich-chup/GS-1020 w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 90 measured, 0 skipped
+PASS linh /lich-chup/GS-1020 w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS linh /lich-chup/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking GS-1020","errs":[]}
+PASS linh /lich-chup/GS-1020 zoom200-1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS linh /lich-chup/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking GS-1020","errs":[]}
+PASS linh /lich-chup/GS-1020 zoom400-1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS linh /lich-chup/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /thong-bao w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Thông báo","errs":[]}
+PASS linh /thong-bao w360: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured — 6 stops
+PASS linh /thong-bao w360: Shift+Tab returns to the previous stop — ok
+PASS linh /thong-bao w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Thông báo","errs":[]}
+PASS linh /thong-bao w768: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured — 6 stops
+PASS linh /thong-bao w768: Shift+Tab returns to the previous stop — ok
+PASS linh /thong-bao w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Thông báo","errs":[]}
+PASS linh /thong-bao w1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured — 6 stops
+PASS linh /thong-bao w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /thong-bao w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 39 measured, 0 skipped
+PASS linh /thong-bao w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS linh /thong-bao zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Thông báo","errs":[]}
+PASS linh /thong-bao zoom200-1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured — 6 stops
+PASS linh /thong-bao zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /thong-bao zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Thông báo","errs":[]}
+PASS linh /thong-bao zoom400-1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured — 6 stops
+PASS linh /thong-bao zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chon-anh/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chọn ảnh cần chỉnh","errs":[]}
+PASS linh /chon-anh/GS-1020 w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS linh /chon-anh/GS-1020 w360: Shift+Tab returns to the previous stop — ok
+PASS linh /chon-anh/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chọn ảnh cần chỉnh","errs":[]}
+PASS linh /chon-anh/GS-1020 w768: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS linh /chon-anh/GS-1020 w768: Shift+Tab returns to the previous stop — ok
+PASS linh /chon-anh/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chọn ảnh cần chỉnh","errs":[]}
+PASS linh /chon-anh/GS-1020 w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS linh /chon-anh/GS-1020 w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chon-anh/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 44 measured, 2 skipped
+PASS linh /chon-anh/GS-1020 w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS linh /chon-anh/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chọn ảnh cần chỉnh","errs":[]}
+PASS linh /chon-anh/GS-1020 zoom200-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS linh /chon-anh/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chon-anh/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chọn ảnh cần chỉnh","errs":[]}
+PASS linh /chon-anh/GS-1020 zoom400-1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS linh /chon-anh/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /nhan-anh/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Nhận ảnh","errs":[]}
+PASS linh /nhan-anh/GS-1020 w360: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS linh /nhan-anh/GS-1020 w360: Shift+Tab returns to the previous stop — ok
+PASS linh /nhan-anh/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Nhận ảnh","errs":[]}
+PASS linh /nhan-anh/GS-1020 w768: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS linh /nhan-anh/GS-1020 w768: Shift+Tab returns to the previous stop — ok
+PASS linh /nhan-anh/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Nhận ảnh","errs":[]}
+PASS linh /nhan-anh/GS-1020 w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /nhan-anh/GS-1020 w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /nhan-anh/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 39 measured, 0 skipped
+PASS linh /nhan-anh/GS-1020 w1280: a mouse click on empty space in main draws no focus ring — {"active":"body","mainTabIndex":null,"focusVisible":false,"ring":false}
+PASS linh /nhan-anh/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Nhận ảnh","errs":[]}
+PASS linh /nhan-anh/GS-1020 zoom200-1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS linh /nhan-anh/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /nhan-anh/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Nhận ảnh","errs":[]}
+PASS linh /nhan-anh/GS-1020 zoom400-1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS linh /nhan-anh/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chat text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Tin nhắn với studio","errs":[]}
+PASS linh /chat text200-w360: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured — 11 stops
+PASS linh /chat text200-w360: Shift+Tab returns to the previous stop — ok
+PASS linh /chat text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Tin nhắn với studio","errs":[]}
+PASS linh /chat text200-w1280: Tab walk 11 stops, each with a focus ring, not under the header, not entirely obscured — 11 stops
+PASS linh /chat text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /yeu-cau text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gửi yêu cầu đặt lịch","errs":[]}
+FAIL linh /yeu-cau text200-w360: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày"; no ring: input. "Giờ bắt đầu"
+PASS linh /yeu-cau text200-w360: Shift+Tab returns to the previous stop — ok
+PASS linh /yeu-cau text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Gửi yêu cầu đặt lịch","errs":[]}
+FAIL linh /yeu-cau text200-w1280: Tab walk 22 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày"; no ring: input. "Giờ bắt đầu"
+PASS linh /yeu-cau text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lịch chụp của tôi","errs":[]}
+PASS linh /lich-chup text200-w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /lich-chup text200-w360: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Lịch chụp của tôi","errs":[]}
+PASS linh /lich-chup text200-w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS linh /lich-chup text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking GS-1020","errs":[]}
+PASS linh /lich-chup/GS-1020 text200-w360: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS linh /lich-chup/GS-1020 text200-w360: Shift+Tab returns to the previous stop — ok
+PASS linh /lich-chup/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking GS-1020","errs":[]}
+PASS linh /lich-chup/GS-1020 text200-w1280: Tab walk 10 stops, each with a focus ring, not under the header, not entirely obscured — 10 stops
+PASS linh /lich-chup/GS-1020 text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /thong-bao text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Thông báo","errs":[]}
+PASS linh /thong-bao text200-w360: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured — 6 stops
+PASS linh /thong-bao text200-w360: Shift+Tab returns to the previous stop — ok
+PASS linh /thong-bao text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Thông báo","errs":[]}
+PASS linh /thong-bao text200-w1280: Tab walk 6 stops, each with a focus ring, not under the header, not entirely obscured — 6 stops
+PASS linh /thong-bao text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /chon-anh/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chọn ảnh cần chỉnh","errs":[]}
+PASS linh /chon-anh/GS-1020 text200-w360: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS linh /chon-anh/GS-1020 text200-w360: Shift+Tab returns to the previous stop — ok
+PASS linh /chon-anh/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chọn ảnh cần chỉnh","errs":[]}
+PASS linh /chon-anh/GS-1020 text200-w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS linh /chon-anh/GS-1020 text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS linh /nhan-anh/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Nhận ảnh","errs":[]}
+PASS linh /nhan-anh/GS-1020 text200-w360: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS linh /nhan-anh/GS-1020 text200-w360: Shift+Tab returns to the previous stop — ok
+PASS linh /nhan-anh/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Nhận ảnh","errs":[]}
+PASS linh /nhan-anh/GS-1020 text200-w1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS linh /nhan-anh/GS-1020 text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/viec-cua-toi w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chào Tuấn","errs":[]}
+PASS tuan /staff/viec-cua-toi w360: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured — 17 stops
+PASS tuan /staff/viec-cua-toi w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/viec-cua-toi w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chào Tuấn","errs":[]}
+PASS tuan /staff/viec-cua-toi w768: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured — 17 stops
+PASS tuan /staff/viec-cua-toi w768: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/viec-cua-toi w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chào Tuấn","errs":[]}
+PASS tuan /staff/viec-cua-toi w1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured — 17 stops
+PASS tuan /staff/viec-cua-toi w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/viec-cua-toi w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 52 measured, 0 skipped
+PASS tuan /staff/viec-cua-toi w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS tuan /staff/viec-cua-toi zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chào Tuấn","errs":[]}
+PASS tuan /staff/viec-cua-toi zoom200-1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured — 17 stops
+PASS tuan /staff/viec-cua-toi zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/viec-cua-toi zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chào Tuấn","errs":[]}
+PASS tuan /staff/viec-cua-toi zoom400-1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured — 17 stops
+PASS tuan /staff/viec-cua-toi zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chi tiết công việc","errs":[]}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chi tiết công việc","errs":[]}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w768: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w768: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chi tiết công việc","errs":[]}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 47 measured, 0 skipped
+PASS tuan /staff/cong-viec/job-GS-1020-shoot w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chi tiết công việc","errs":[]}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot zoom200-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS tuan /staff/cong-viec/job-GS-1020-shoot zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/cong-viec/job-GS-1020-shoot zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chi tiết công việc","errs":[]}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot zoom400-1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS tuan /staff/cong-viec/job-GS-1020-shoot zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Ảnh","errs":[]}
+PASS tuan /staff/anh w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS tuan /staff/anh w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Ảnh","errs":[]}
+PASS tuan /staff/anh w768: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS tuan /staff/anh w768: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Ảnh","errs":[]}
+PASS tuan /staff/anh w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS tuan /staff/anh w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 46 measured, 0 skipped
+PASS tuan /staff/anh w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS tuan /staff/anh zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Ảnh","errs":[]}
+PASS tuan /staff/anh zoom200-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS tuan /staff/anh zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Ảnh","errs":[]}
+PASS tuan /staff/anh zoom400-1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS tuan /staff/anh zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng ảnh xem trước GS-1020","errs":[]}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng ảnh xem trước GS-1020","errs":[]}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w768: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w768: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng ảnh xem trước GS-1020","errs":[]}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 54 measured, 0 skipped
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng ảnh xem trước GS-1020","errs":[]}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom200-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng ảnh xem trước GS-1020","errs":[]}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom400-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/viec-cua-toi text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chào Tuấn","errs":[]}
+PASS tuan /staff/viec-cua-toi text200-w360: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured — 17 stops
+PASS tuan /staff/viec-cua-toi text200-w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/viec-cua-toi text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chào Tuấn","errs":[]}
+PASS tuan /staff/viec-cua-toi text200-w1280: Tab walk 17 stops, each with a focus ring, not under the header, not entirely obscured — 17 stops
+PASS tuan /staff/viec-cua-toi text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/cong-viec/job-GS-1020-shoot text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chi tiết công việc","errs":[]}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot text200-w360: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS tuan /staff/cong-viec/job-GS-1020-shoot text200-w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/cong-viec/job-GS-1020-shoot text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chi tiết công việc","errs":[]}
+PASS tuan /staff/cong-viec/job-GS-1020-shoot text200-w1280: Tab walk 4 stops, each with a focus ring, not under the header, not entirely obscured — 4 stops
+PASS tuan /staff/cong-viec/job-GS-1020-shoot text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Ảnh","errs":[]}
+PASS tuan /staff/anh text200-w360: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS tuan /staff/anh text200-w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Ảnh","errs":[]}
+PASS tuan /staff/anh text200-w1280: Tab walk 15 stops, each with a focus ring, not under the header, not entirely obscured — 15 stops
+PASS tuan /staff/anh text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng ảnh xem trước GS-1020","errs":[]}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w360: Shift+Tab returns to the previous stop — ok
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Đăng ảnh xem trước GS-1020","errs":[]}
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS tuan /staff/anh-xem-truoc/job-GS-1020-shoot text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/hoi-thoai w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Hội thoại & xếp lịch","errs":[]}
+PASS thao /admin/hoi-thoai w360: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured — 13 stops
+PASS thao /admin/hoi-thoai w360: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/hoi-thoai w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Hội thoại & xếp lịch","errs":[]}
+FAIL thao /admin/hoi-thoai w768: Tab walk 24 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Ngày chụp"; no ring: input. "Giờ bắt đầu"
+PASS thao /admin/hoi-thoai w768: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/hoi-thoai w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Hội thoại & xếp lịch","errs":[]}
+PASS thao /admin/hoi-thoai w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — 30 stops
+PASS thao /admin/hoi-thoai w1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/hoi-thoai w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 135 measured, 1 skipped
+PASS thao /admin/hoi-thoai w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS thao /admin/hoi-thoai zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Hội thoại & xếp lịch","errs":[]}
+PASS thao /admin/hoi-thoai zoom200-1280: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured — 13 stops
+PASS thao /admin/hoi-thoai zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/hoi-thoai zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Hội thoại & xếp lịch","errs":[]}
+PASS thao /admin/hoi-thoai zoom400-1280: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured — 13 stops
+PASS thao /admin/hoi-thoai zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking","errs":[]}
+PASS thao /admin/booking w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS thao /admin/booking w360: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking","errs":[]}
+FAIL thao /admin/booking w768: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Từ ngày chụp"; no ring: input. "Đến ngày chụp"
+PASS thao /admin/booking w768: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking","errs":[]}
+FAIL thao /admin/booking w1280: Tab walk 30 stops, each with a focus ring, not under the header, not entirely obscured — no ring: input. "Từ ngày chụp"; no ring: input. "Đến ngày chụp"
+PASS thao /admin/booking w1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 148 measured, 0 skipped
+PASS thao /admin/booking w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS thao /admin/booking zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking","errs":[]}
+PASS thao /admin/booking zoom200-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS thao /admin/booking zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking","errs":[]}
+PASS thao /admin/booking zoom400-1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS thao /admin/booking zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking/GS-1020 w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chụp chân dung CV của Nguyễn Thùy Linh","errs":[]}
+PASS thao /admin/booking/GS-1020 w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS thao /admin/booking/GS-1020 w360: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking/GS-1020 w768: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chụp chân dung CV của Nguyễn Thùy Linh","errs":[]}
+PASS thao /admin/booking/GS-1020 w768: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS thao /admin/booking/GS-1020 w768: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking/GS-1020 w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chụp chân dung CV của Nguyễn Thùy Linh","errs":[]}
+PASS thao /admin/booking/GS-1020 w1280: Tab walk 9 stops, each with a focus ring, not under the header, not entirely obscured — 9 stops
+PASS thao /admin/booking/GS-1020 w1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking/GS-1020 w1280: computed text contrast ≥ 4.5:1 (3:1 large) where measurable — 84 measured, 2 skipped
+PASS thao /admin/booking/GS-1020 w1280: a mouse click on empty space in main draws no focus ring — {"active":"main","mainTabIndex":"-1","focusVisible":false,"ring":false}
+PASS thao /admin/booking/GS-1020 zoom200-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chụp chân dung CV của Nguyễn Thùy Linh","errs":[]}
+PASS thao /admin/booking/GS-1020 zoom200-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS thao /admin/booking/GS-1020 zoom200-1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking/GS-1020 zoom400-1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chụp chân dung CV của Nguyễn Thùy Linh","errs":[]}
+PASS thao /admin/booking/GS-1020 zoom400-1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS thao /admin/booking/GS-1020 zoom400-1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/hoi-thoai text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Hội thoại & xếp lịch","errs":[]}
+PASS thao /admin/hoi-thoai text200-w360: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured — 13 stops
+PASS thao /admin/hoi-thoai text200-w360: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/hoi-thoai text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Hội thoại & xếp lịch","errs":[]}
+PASS thao /admin/hoi-thoai text200-w1280: Tab walk 13 stops, each with a focus ring, not under the header, not entirely obscured — 13 stops
+PASS thao /admin/hoi-thoai text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking","errs":[]}
+PASS thao /admin/booking text200-w360: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS thao /admin/booking text200-w360: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Booking","errs":[]}
+PASS thao /admin/booking text200-w1280: Tab walk 16 stops, each with a focus ring, not under the header, not entirely obscured — 16 stops
+PASS thao /admin/booking text200-w1280: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking/GS-1020 text200-w360: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chụp chân dung CV của Nguyễn Thùy Linh","errs":[]}
+PASS thao /admin/booking/GS-1020 text200-w360: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS thao /admin/booking/GS-1020 text200-w360: Shift+Tab returns to the previous stop — ok
+PASS thao /admin/booking/GS-1020 text200-w1280: no horizontal overflow, one h1, one main, no exception or foreign request — {"overflow":0,"h1":1,"main":1,"h1Text":"Chụp chân dung CV của Nguyễn Thùy Linh","errs":[]}
+PASS thao /admin/booking/GS-1020 text200-w1280: Tab walk 8 stops, each with a focus ring, not under the header, not entirely obscured — 8 stops
+PASS thao /admin/booking/GS-1020 text200-w1280: Shift+Tab returns to the previous stop — ok
+
+437/447 checks passed

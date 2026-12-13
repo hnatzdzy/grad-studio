@@ -1,0 +1,50 @@
+{
+  "currentProposal": {
+    "proposalId": "prop-offer-accepted",
+    "status": "accepted",
+    "invalidationReason": null,
+    "invalidatedAt": null,
+    "packageId": "pkg-tot-nghiep-premium",
+    "package": "Gói Tốt nghiệp Premium",
+    "price": 1800000,
+    "editedPhotos": 30,
+    "makeupRequired": true,
+    "extras": ["Trang điểm"],
+    "items": [
+      {
+        "end": "2026-10-26T14:00:00+07:00",
+        "label": "Trang điểm",
+        "start": "2026-10-26T13:00:00+07:00",
+        "resources": ["staff:mai"]
+      },
+      {
+        "end": "2026-10-26T16:00:00+07:00",
+        "label": "Chụp ảnh",
+        "start": "2026-10-26T14:00:00+07:00",
+        "resources": ["staff:tuan", "room:phong-b"]
+      }
+    ],
+    "resourceDetails": [
+      {
+        "id": "staff:mai",
+        "name": "Mai"
+      },
+      {
+        "id": "staff:tuan",
+        "name": "Tuấn"
+      },
+      {
+        "id": "room:phong-b",
+        "name": "Phòng B"
+      }
+    ]
+  },
+  "request": {
+    "extras": ["Trang điểm", "Thuê áo dài"],
+    "package": null,
+    "packageId": null,
+    "shootType": "Tốt nghiệp cá nhân",
+    "preferredStart": "2026-10-26T09:00:00+07:00"
+  },
+  "status": "Đã chốt lịch"
+}

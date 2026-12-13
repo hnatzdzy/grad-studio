@@ -1,0 +1,12 @@
+{
+  "backBy": "/chat?conversationId=conv-linh-pending typed, the route guard, the sign-in form (keys), back to the thread",
+  "backCard": {
+    "index": 2,
+    "count": 3,
+    "pill": "Bạn đã đồng ý",
+    "buttons": [],
+    "error": null
+  },
+  "backFocus": null,
+  "path": "/chat?conversationId=conv-linh-pending"
+}

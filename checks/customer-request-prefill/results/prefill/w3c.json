@@ -1,0 +1,39 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "form-text-16-360",
+      "sha256": "93db0e7d97313962f17f108b587f41d7ddcc71da4f927d1177852f69150c2aa0"
+    },
+    {
+      "name": "form-text-16-360-error",
+      "sha256": "94d4daa4c518224f0a0f69abef06d1db7090c77d3a4d83570c488335f00383a0"
+    },
+    {
+      "name": "form-text-16-768",
+      "sha256": "93db0e7d97313962f17f108b587f41d7ddcc71da4f927d1177852f69150c2aa0"
+    },
+    {
+      "name": "form-text-16-1280",
+      "sha256": "93db0e7d97313962f17f108b587f41d7ddcc71da4f927d1177852f69150c2aa0"
+    },
+    {
+      "name": "thread-forbidden-1280",
+      "sha256": "e7fe5f9f3f8056323d166b63b342c35963f5fb45da8c268a1ca7e125247ab940"
+    },
+    {
+      "name": "thread-not-found-1280",
+      "sha256": "1389801b8d29309b37d5959199977d541dbea59cff2ce9a9bdb1968ec8d4dfd8"
+    }
+  ]
+}

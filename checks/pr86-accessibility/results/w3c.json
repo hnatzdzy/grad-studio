@@ -1,0 +1,115 @@
+{
+  "checker": {
+    "name": "Nu HTML Checker (vnu.jar), local",
+    "version": "26.12.9 (e927f78)",
+    "sha256": "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191",
+    "java": "openjdk version \"21.0.8\" 2025-07-15 LTS",
+    "command": "java -jar vnu.jar --format json --html <rendered documents>"
+  },
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "messages": [],
+  "documents": [
+    {
+      "name": "invalidated-default-360-chat",
+      "sha256": "13c196211c6d2028e12e356ba71c14d024d83e68b98fd71194a019f48cf36197"
+    },
+    {
+      "name": "invalidated-default-360-schedule",
+      "sha256": "687c6e821967786cf32e2313cbd0fa149db506b4f665695c1ba412144241b658"
+    },
+    {
+      "name": "invalidated-default-360-booking",
+      "sha256": "aeb710084a7226c0f22b1a3e54b90f8ca5696716c48967861f0f19d6f4306e36"
+    },
+    {
+      "name": "invalidated-default-768-wide",
+      "sha256": "13c196211c6d2028e12e356ba71c14d024d83e68b98fd71194a019f48cf36197"
+    },
+    {
+      "name": "invalidated-default-1280-wide",
+      "sha256": "13c196211c6d2028e12e356ba71c14d024d83e68b98fd71194a019f48cf36197"
+    },
+    {
+      "name": "invalidated-default-360-header-menu-open",
+      "sha256": "20061bc3264cfa698c178db583cb969166ddb8b948686e5789544573794f9852"
+    },
+    {
+      "name": "invalidated-default-360-inbox-open",
+      "sha256": "0461b79d10b4bd665761d976ed48fbfd03e36cdb73d8a202ea9bb4af4fc2a09e"
+    },
+    {
+      "name": "package-invalidated-default-360-listbox-open",
+      "sha256": "b8b5b404a90789eb47f747c6924ffcf07e2a851ab9ea5cd96f4f1841db2fb774"
+    },
+    {
+      "name": "package-invalidated-text-200-360-listbox-open",
+      "sha256": "b8b5b404a90789eb47f747c6924ffcf07e2a851ab9ea5cd96f4f1841db2fb774"
+    },
+    {
+      "name": "package-1280-listbox-open",
+      "sha256": "4860ba80bf9edcc2f012d88f4a934dbcd0bdf838d0d8944fd8464896ae70e235"
+    },
+    {
+      "name": "pending-default-360-chat",
+      "sha256": "f8add4f999fbcf1cc39ecba7f4e5e8b81f7d4c073189e01328d51324da01ddb9"
+    },
+    {
+      "name": "pending-default-360-schedule",
+      "sha256": "e386e1f23420f6906fb4af473f429db1a9ccf8b516ad60033d8a48f54feb95a5"
+    },
+    {
+      "name": "pending-default-360-booking",
+      "sha256": "a857529792a290f995aa5a224bfcfce83fdcf2a4832251276752b6c06c85a402"
+    },
+    {
+      "name": "pending-default-768-wide",
+      "sha256": "f8add4f999fbcf1cc39ecba7f4e5e8b81f7d4c073189e01328d51324da01ddb9"
+    },
+    {
+      "name": "pending-default-1280-wide",
+      "sha256": "f8add4f999fbcf1cc39ecba7f4e5e8b81f7d4c073189e01328d51324da01ddb9"
+    },
+    {
+      "name": "accepted-default-360-chat",
+      "sha256": "a9f7145c04c7ce6f676851c251f0f0c16f056ce07a2d3f559e1da629190dcbb7"
+    },
+    {
+      "name": "accepted-default-360-schedule",
+      "sha256": "fd785964fb33023ce24e5d64c16b596404e2a01e0c74d203cb49e0ad3afbe2b4"
+    },
+    {
+      "name": "accepted-default-360-booking",
+      "sha256": "657830b63c18ade014f0d1df5991235e7b5a71b707df3609327ff07e47a86361"
+    },
+    {
+      "name": "accepted-default-768-wide",
+      "sha256": "a9f7145c04c7ce6f676851c251f0f0c16f056ce07a2d3f559e1da629190dcbb7"
+    },
+    {
+      "name": "accepted-default-1280-wide",
+      "sha256": "a9f7145c04c7ce6f676851c251f0f0c16f056ce07a2d3f559e1da629190dcbb7"
+    },
+    {
+      "name": "booked-default-360-chat",
+      "sha256": "5f0fefc56500fa7319a81b3590a65a47b92817890ae4514d1327b310c0822698"
+    },
+    {
+      "name": "booked-default-360-schedule",
+      "sha256": "6b3fccc4db4d59541b8c389166849c893957f5dc9c5b6e3c971c0a045b6db494"
+    },
+    {
+      "name": "booked-default-360-booking",
+      "sha256": "d00358e64e9895b8cdbff2db1bdc721c63a7714572827b69ccda38ec87c722ba"
+    },
+    {
+      "name": "booked-default-768-wide",
+      "sha256": "5f0fefc56500fa7319a81b3590a65a47b92817890ae4514d1327b310c0822698"
+    },
+    {
+      "name": "booked-default-1280-wide",
+      "sha256": "5f0fefc56500fa7319a81b3590a65a47b92817890ae4514d1327b310c0822698"
+    }
+  ]
+}

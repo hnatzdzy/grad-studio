@@ -1,0 +1,31 @@
+{
+  "ys": [0, 563, 1126, 1689, 2252, 2815, 3378, 3941, 4504, 5067, 5630, 5971],
+  "steps": [563, 563, 563, 563, 563, 563, 563, 563, 563, 563, 341],
+  "readable": 771,
+  "boxSeen": [4504],
+  "end": {
+    "box": {
+      "top": -1055,
+      "bottom": -967,
+      "inView": false,
+      "coveredBy": null
+    },
+    "last": {
+      "top": -1560,
+      "bottom": -1168,
+      "inView": false,
+      "coveredBy": null
+    },
+    "siteHeaderBottom": 129,
+    "page": {
+      "scrollY": 5971,
+      "max": 5971,
+      "over": 0,
+      "vh": 900
+    },
+    "log": {
+      "scrollTop": 0,
+      "max": 0
+    }
+  }
+}

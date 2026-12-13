@@ -1,0 +1,257 @@
+[
+  {
+    "tag": "a",
+    "id": null,
+    "type": null,
+    "role": null,
+    "name": "← Về cuộc trò chuyện",
+    "rect": {
+      "x": 16,
+      "y": 97,
+      "w": 172,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-pkg-3",
+    "type": "radio",
+    "role": null,
+    "name": "none",
+    "rect": {
+      "x": 50,
+      "y": 480,
+      "w": 20,
+      "h": 20
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-shoot",
+    "type": null,
+    "role": null,
+    "name": "Tốt nghiệp cá nhân",
+    "rect": {
+      "x": 33,
+      "y": 665,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-headcount",
+    "type": "number",
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 33,
+      "y": 829,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-26",
+    "rect": {
+      "x": 33,
+      "y": 468,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-26",
+    "rect": {
+      "x": 33,
+      "y": 468,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-26",
+    "rect": {
+      "x": 33,
+      "y": 468,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-date",
+    "type": "date",
+    "role": null,
+    "name": "2026-10-26",
+    "rect": {
+      "x": 33,
+      "y": 468,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 33,
+      "y": 568,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 33,
+      "y": 568,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 33,
+      "y": 568,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-time",
+    "type": "time",
+    "role": null,
+    "name": "09:00",
+    "rect": {
+      "x": 33,
+      "y": 568,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-extra-0",
+    "type": "checkbox",
+    "role": null,
+    "name": "Trang điểm",
+    "rect": {
+      "x": 50,
+      "y": 785,
+      "w": 20,
+      "h": 20
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-extra-1",
+    "type": "checkbox",
+    "role": null,
+    "name": "Thuê áo cử nhân",
+    "rect": {
+      "x": 50,
+      "y": 867,
+      "w": 20,
+      "h": 20
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "input",
+    "id": "yc-extra-2",
+    "type": "checkbox",
+    "role": null,
+    "name": "Thuê áo dài",
+    "rect": {
+      "x": 50,
+      "y": 480,
+      "w": 20,
+      "h": 20
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "textarea",
+    "id": "yc-text",
+    "type": null,
+    "role": null,
+    "name": "",
+    "rect": {
+      "x": 33,
+      "y": 713,
+      "w": 279,
+      "h": 114
+    },
+    "inView": true,
+    "coveredBy": null
+  },
+  {
+    "tag": "button",
+    "id": null,
+    "type": "submit",
+    "role": null,
+    "name": "Gửi yêu cầu",
+    "rect": {
+      "x": 33,
+      "y": 856,
+      "w": 279,
+      "h": 44
+    },
+    "inView": true,
+    "coveredBy": null
+  }
+]

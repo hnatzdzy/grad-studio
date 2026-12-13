@@ -1,0 +1,1407 @@
+{
+  "label": "36bfe804",
+  "base": "http://127.0.0.1:5195",
+  "at": "2026-12-12T09:24:07.765Z",
+  "A": [
+    {
+      "session": "none",
+      "path": "/",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue"]
+    },
+    {
+      "session": "none",
+      "path": "/goi",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue"]
+    },
+    {
+      "session": "none",
+      "path": "/goi/pkg-ky-yeu",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue/packages/pkg-ky-yeu", "GET /api/catalogue"]
+    },
+    {
+      "session": "Linh token",
+      "path": "/",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue", "GET /api/auth/me", "GET /api/customer/notifications"]
+    },
+    {
+      "session": "Linh token",
+      "path": "/goi",
+      "headers": 1,
+      "mains": 1,
+      "api": ["GET /api/catalogue", "GET /api/auth/me", "GET /api/customer/notifications"]
+    },
+    {
+      "session": "Linh token",
+      "path": "/goi/pkg-ky-yeu",
+      "headers": 1,
+      "mains": 1,
+      "api": [
+        "GET /api/catalogue/packages/pkg-ky-yeu",
+        "GET /api/catalogue",
+        "GET /api/auth/me",
+        "GET /api/customer/notifications"
+      ]
+    },
+    {
+      "session": "Linh by sign-in form after in-app sign-out",
+      "path": "/goi/pkg-ky-yeu",
+      "headers": 1,
+      "mains": 1,
+      "api": [
+        "POST /api/auth/login",
+        "GET /api/customer/notifications",
+        "GET /api/catalogue/packages/pkg-ky-yeu",
+        "GET /api/catalogue"
+      ]
+    }
+  ],
+  "B": [
+    {
+      "width": 360,
+      "name": "account: Tab forward out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "header:button:Mở menu",
+      "stops": ["account:button:Đăng xuất", "header:button:Mở menu"]
+    },
+    {
+      "width": 360,
+      "name": "account: Escape after leaving (focus must stay)",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "header:button:Mở menu"
+    },
+    {
+      "width": 360,
+      "name": "account: Shift+Tab from the summary out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "bell:summary:Thông báo"
+    },
+    {
+      "width": 360,
+      "name": "account: Escape inside returns focus to the trigger",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "inside": "account:button:Đăng xuất"
+    },
+    {
+      "width": 360,
+      "name": "bell: Tab forward out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "stops": [
+        "bell:div:Danh sách thông báo",
+        "bell:button:Tất cả",
+        "bell:button:Chưa đọc",
+        "bell:button:Thử lại",
+        "bell:a:Xem tất cả thông báo",
+        "account:summary:Tài khoản Nguyễn Thùy Linh"
+      ]
+    },
+    {
+      "width": 360,
+      "name": "bell: Escape after leaving (focus must stay)",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh"
+    },
+    {
+      "width": 360,
+      "name": "bell: Shift+Tab from the summary out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "header:a:GradStudio"
+    },
+    {
+      "width": 360,
+      "name": "bell: Escape inside returns focus to the trigger",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "bell:summary:Thông báo",
+      "inside": "bell:div:Danh sách thông báo"
+    },
+    {
+      "width": 360,
+      "name": "switch: bell open, click account trigger",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh"
+    },
+    {
+      "width": 360,
+      "name": "account: click a non-interactive spot inside the panel",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "body"
+    },
+    {
+      "width": 360,
+      "name": "account: click outside on main h1 text",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "body",
+      "hit": "inside account panel: SMALL",
+      "point": {
+        "x": 180,
+        "y": 117
+      }
+    },
+    {
+      "width": 360,
+      "name": "account: click outside below the panel",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "x": 4,
+      "y": 234,
+      "hit": "DIV.f1 f1-page",
+      "panel": {
+        "top": 72,
+        "bottom": 210,
+        "left": 16,
+        "right": 344
+      }
+    },
+    {
+      "width": 360,
+      "name": "bell: follow Xem tất cả thông báo",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "main:h1:Thông báo",
+      "link": "/thong-bao",
+      "path": "/thong-bao"
+    },
+    {
+      "width": 768,
+      "name": "account: Tab forward out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "header:button:Mở menu",
+      "stops": ["account:button:Đăng xuất", "header:button:Mở menu"]
+    },
+    {
+      "width": 768,
+      "name": "account: Escape after leaving (focus must stay)",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "header:button:Mở menu"
+    },
+    {
+      "width": 768,
+      "name": "account: Shift+Tab from the summary out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "bell:summary:Thông báo"
+    },
+    {
+      "width": 768,
+      "name": "account: Escape inside returns focus to the trigger",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "inside": "account:button:Đăng xuất"
+    },
+    {
+      "width": 768,
+      "name": "bell: Tab forward out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "stops": [
+        "bell:div:Danh sách thông báo",
+        "bell:button:Tất cả",
+        "bell:button:Chưa đọc",
+        "bell:button:Thử lại",
+        "bell:a:Xem tất cả thông báo",
+        "account:summary:Tài khoản Nguyễn Thùy Linh"
+      ]
+    },
+    {
+      "width": 768,
+      "name": "bell: Escape after leaving (focus must stay)",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh"
+    },
+    {
+      "width": 768,
+      "name": "bell: Shift+Tab from the summary out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "header:a:GradStudio"
+    },
+    {
+      "width": 768,
+      "name": "bell: Escape inside returns focus to the trigger",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "bell:summary:Thông báo",
+      "inside": "bell:div:Danh sách thông báo"
+    },
+    {
+      "width": 768,
+      "name": "switch: bell open, click account trigger",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh"
+    },
+    {
+      "width": 768,
+      "name": "account: click a non-interactive spot inside the panel",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "body"
+    },
+    {
+      "width": 768,
+      "name": "account: click outside on main h1 text",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "body",
+      "hit": "inside account panel: DIV",
+      "point": {
+        "x": 376.5,
+        "y": 133
+      }
+    },
+    {
+      "width": 768,
+      "name": "account: click outside below the panel",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "x": 4,
+      "y": 224,
+      "hit": "DIV.f1 f1-page",
+      "panel": {
+        "top": 62,
+        "bottom": 200,
+        "left": 253,
+        "right": 669
+      }
+    },
+    {
+      "width": 768,
+      "name": "bell: follow Xem tất cả thông báo",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "main:h1:Thông báo",
+      "link": "/thong-bao",
+      "path": "/thong-bao"
+    },
+    {
+      "width": 1280,
+      "name": "account: Tab forward out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "main:a:Xem chi tiết Gói Kỷ yếu lớp",
+      "stops": ["account:button:Đăng xuất", "main:a:Xem chi tiết Gói Kỷ yếu lớp"]
+    },
+    {
+      "width": 1280,
+      "name": "account: Escape after leaving (focus must stay)",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "main:a:Xem chi tiết Gói Kỷ yếu lớp"
+    },
+    {
+      "width": 1280,
+      "name": "account: Shift+Tab from the summary out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "bell:summary:Thông báo"
+    },
+    {
+      "width": 1280,
+      "name": "account: Escape inside returns focus to the trigger",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "inside": "account:button:Đăng xuất"
+    },
+    {
+      "width": 1280,
+      "name": "bell: Tab forward out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "stops": [
+        "bell:div:Danh sách thông báo",
+        "bell:button:Tất cả",
+        "bell:button:Chưa đọc",
+        "bell:button:Thử lại",
+        "bell:a:Xem tất cả thông báo",
+        "account:summary:Tài khoản Nguyễn Thùy Linh"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "bell: Escape after leaving (focus must stay)",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh"
+    },
+    {
+      "width": 1280,
+      "name": "bell: Shift+Tab from the summary out of the menu",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "header:a:Lịch chụp của tôi"
+    },
+    {
+      "width": 1280,
+      "name": "bell: Escape inside returns focus to the trigger",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "bell:summary:Thông báo",
+      "inside": "bell:div:Danh sách thông báo"
+    },
+    {
+      "width": 1280,
+      "name": "switch: bell open, click account trigger",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh"
+    },
+    {
+      "width": 1280,
+      "name": "account: click a non-interactive spot inside the panel",
+      "open": {
+        "account": true,
+        "bell": false
+      },
+      "active": "body"
+    },
+    {
+      "width": 1280,
+      "name": "account: click outside on main h1 text",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "hit": "main: H1",
+      "point": {
+        "x": 632.5,
+        "y": 133
+      }
+    },
+    {
+      "width": 1280,
+      "name": "account: click outside below the panel",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "account:summary:Tài khoản Nguyễn Thùy Linh",
+      "x": 4,
+      "y": 224,
+      "hit": "DIV.f1 f1-page",
+      "panel": {
+        "top": 62,
+        "bottom": 200,
+        "left": 817,
+        "right": 1233
+      }
+    },
+    {
+      "width": 1280,
+      "name": "bell: follow Xem tất cả thông báo",
+      "open": {
+        "account": false,
+        "bell": false
+      },
+      "active": "main:h1:Thông báo",
+      "link": "/thong-bao",
+      "path": "/thong-bao"
+    }
+  ],
+  "C": [
+    {
+      "name": "page loaded, top",
+      "innerHeight": 850,
+      "scrollY": 0,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 753,
+        "bottom": 850,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "BODY",
+      "focusVisible": false,
+      "check": {
+        "top": 711,
+        "bottom": 735,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 97,
+      "number": {
+        "top": 845,
+        "bottom": 869,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 5,
+      "zoom": {
+        "top": 829,
+        "bottom": 873,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 21,
+      "tile": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 97,
+      "hitAtLabelBottom": null
+    },
+    {
+      "name": "scripted focus() on the last check box, no prior key",
+      "innerHeight": 850,
+      "scrollY": 0,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 753,
+        "bottom": 850,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last check",
+      "focusVisible": false,
+      "check": {
+        "top": 711,
+        "bottom": 735,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 97,
+      "number": {
+        "top": 845,
+        "bottom": 869,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 5,
+      "zoom": {
+        "top": 829,
+        "bottom": 873,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 21,
+      "tile": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 97,
+      "hitAtLabelBottom": null
+    },
+    {
+      "name": "Tab 1 from the second-last check box",
+      "innerHeight": 850,
+      "scrollY": 402,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 489,
+        "bottom": 586,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "cu-g-zoom",
+      "focusVisible": true,
+      "check": {
+        "top": 309,
+        "bottom": 333,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 0,
+      "number": {
+        "top": 443,
+        "bottom": 467,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 0,
+      "zoom": {
+        "top": 427,
+        "bottom": 471,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 0,
+      "tile": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 0,
+      "hitAtLabelBottom": "label"
+    },
+    {
+      "name": "Tab 2 (expected: last check box)",
+      "innerHeight": 850,
+      "scrollY": 402,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 489,
+        "bottom": 586,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last check",
+      "focusVisible": true,
+      "check": {
+        "top": 309,
+        "bottom": 333,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 0,
+      "number": {
+        "top": 443,
+        "bottom": 467,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 0,
+      "zoom": {
+        "top": 427,
+        "bottom": 471,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 0,
+      "tile": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 0,
+      "hitAtLabelBottom": "label"
+    },
+    {
+      "name": "Tab 3 (expected: last zoom button)",
+      "innerHeight": 850,
+      "scrollY": 402,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 489,
+        "bottom": 586,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last zoom",
+      "focusVisible": true,
+      "check": {
+        "top": 309,
+        "bottom": 333,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 0,
+      "number": {
+        "top": 443,
+        "bottom": 467,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 0,
+      "zoom": {
+        "top": 427,
+        "bottom": 471,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 0,
+      "tile": {
+        "top": 303,
+        "bottom": 473,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 0,
+      "hitAtLabelBottom": "label"
+    },
+    {
+      "name": "scripted focus() on the last check box after key use",
+      "innerHeight": 850,
+      "scrollY": 0,
+      "headerHeight": 65,
+      "headerPosition": "sticky",
+      "headerBottom": 65,
+      "bar": {
+        "top": 753,
+        "bottom": 850,
+        "left": 0,
+        "right": 753
+      },
+      "barStatic": false,
+      "barPosition": "sticky",
+      "barRoom": "97px",
+      "active": "last check",
+      "focusVisible": true,
+      "check": {
+        "top": 711,
+        "bottom": 735,
+        "left": 699,
+        "right": 723
+      },
+      "checkUnderBar": 0,
+      "label": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "labelUnderBar": 97,
+      "number": {
+        "top": 845,
+        "bottom": 869,
+        "left": 565,
+        "right": 608
+      },
+      "numberText": "012",
+      "numberUnderBar": 5,
+      "zoom": {
+        "top": 829,
+        "bottom": 873,
+        "left": 683,
+        "right": 727
+      },
+      "zoomUnderBar": 21,
+      "tile": {
+        "top": 705,
+        "bottom": 875,
+        "left": 559,
+        "right": 729
+      },
+      "tileUnderBar": 97,
+      "hitAtLabelBottom": null
+    },
+    {
+      "name": "Tab walk through the grid",
+      "width": 768,
+      "height": 850,
+      "stops": [
+        {
+          "tile": 1,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 1,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [354, 378],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [472, 516],
+          "tile_box": [348, 518],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [532, 556],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [651, 695],
+          "tile_box": [526, 697],
+          "barTop": 753,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [711, 735],
+          "tile_box": [705, 875],
+          "barTop": 753,
+          "tileShown": 49,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "check",
+          "scrollY": 402,
+          "control_box": [309, 333],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "check",
+          "scrollY": 402,
+          "control_box": [309, 333],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "check",
+          "scrollY": 402,
+          "control_box": [309, 333],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "zoom",
+          "scrollY": 402,
+          "control_box": [427, 471],
+          "tile_box": [303, 473],
+          "barTop": 489,
+          "tileShown": 170,
+          "tileHeight": 170,
+          "controlFullyShown": true
+        }
+      ]
+    },
+    {
+      "name": "Tab walk through the grid",
+      "width": 360,
+      "height": 800,
+      "stops": [
+        {
+          "tile": 1,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [430, 454],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 1,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [482, 526],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [430, 454],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 2,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [482, 526],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [430, 454],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 3,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [482, 526],
+          "tile_box": [424, 528],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [542, 566],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 4,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [594, 638],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [542, 566],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 5,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [594, 638],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [542, 566],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 6,
+          "control": "zoom",
+          "scrollY": 0,
+          "control_box": [594, 638],
+          "tile_box": [536, 640],
+          "barTop": 679,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "check",
+          "scrollY": 0,
+          "control_box": [654, 678],
+          "tile_box": [648, 752],
+          "barTop": 679,
+          "tileShown": 31,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 7,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [390, 434],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [338, 362],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 8,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [390, 434],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [338, 362],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 9,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [390, 434],
+          "tile_box": [332, 436],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [450, 474],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 10,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [502, 546],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [450, 474],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 11,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [502, 546],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "check",
+          "scrollY": 316,
+          "control_box": [450, 474],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        },
+        {
+          "tile": 12,
+          "control": "zoom",
+          "scrollY": 316,
+          "control_box": [502, 546],
+          "tile_box": [444, 548],
+          "barTop": 564,
+          "tileShown": 104,
+          "tileHeight": 104,
+          "controlFullyShown": true
+        }
+      ]
+    },
+    {
+      "name": "touch on both triggers",
+      "headerBefore": 65,
+      "touch": [
+        {
+          "sel": ".customer-notifications",
+          "open": true,
+          "headerHeight": 65,
+          "scrollWidth": 753
+        },
+        {
+          "sel": ".customer-account-menu",
+          "open": true,
+          "headerHeight": 65,
+          "scrollWidth": 753
+        }
+      ]
+    }
+  ],
+  "D": {
+    "signedIn": {
+      "keydown": 1,
+      "pointerdown": 1,
+      "focusin": 1
+    },
+    "afterSignOutOnLogin": {},
+    "signedOutOnGoi": {}
+  }
+}

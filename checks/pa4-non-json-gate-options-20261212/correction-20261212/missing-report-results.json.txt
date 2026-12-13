@@ -1,0 +1,62 @@
+{
+  "full report (6 examples)": {
+    "examplesInReport": 6,
+    "endpoints": 4,
+    "covered": 4,
+    "fails": 2,
+    "exit": 1,
+    "classifier": "PASS",
+    "errors": []
+  },
+  "only the failing examples kept (2)": {
+    "examplesInReport": 2,
+    "endpoints": 4,
+    "covered": 4,
+    "fails": 2,
+    "exit": 1,
+    "classifier": "PASS",
+    "errors": []
+  },
+  "one passing JSON example dropped (5)": {
+    "examplesInReport": 5,
+    "endpoints": 4,
+    "covered": 4,
+    "fails": 2,
+    "exit": 1,
+    "classifier": "PASS",
+    "errors": []
+  },
+  "failing examples only, endpoints and covered emptied": {
+    "examplesInReport": 2,
+    "endpoints": 0,
+    "covered": 0,
+    "fails": 2,
+    "exit": 1,
+    "classifier": "PASS",
+    "errors": []
+  },
+  "covered emptied, endpoints kept": {
+    "examplesInReport": 6,
+    "endpoints": 4,
+    "covered": 0,
+    "fails": 2,
+    "exit": 1,
+    "classifier": "FAIL",
+    "errors": [
+      "unexplained FAIL lines: report says 2, examples explain 3",
+      "4 endpoint(s) in the table have no example"
+    ]
+  },
+  "no examples, fails 0, exit 0": {
+    "examplesInReport": 0,
+    "endpoints": 4,
+    "covered": 4,
+    "fails": 0,
+    "exit": 0,
+    "classifier": "FAIL",
+    "errors": [
+      "allowlist entry probe.md GET /api/previews/ph-GS-1020-001 matched no example (stale)",
+      "allowlist entry probe.md GET /api/bookings/GS-1020/calendar matched no example (stale)"
+    ]
+  }
+}

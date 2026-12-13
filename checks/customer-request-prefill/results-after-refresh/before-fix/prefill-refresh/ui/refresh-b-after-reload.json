@@ -1,0 +1,22 @@
+{
+  "form": {
+    "path": "/yeu-cau?conversationId=conv-first-reply",
+    "packageId": null,
+    "shootType": null,
+    "headcount": null,
+    "date": "2026-10-29",
+    "time": "06:30",
+    "extras": ["Thuê áo dài"],
+    "text": "Em đổi sang 29/10 và không thuê áo cử nhân nữa ạ.",
+    "notices": {
+      "yc-source": "Form đã điền sẵn theo yêu cầu đặt lịch gần nhất bạn gửi trong cuộc trò chuyện này. Bạn chỉ sửa phần muốn đổi và viết lời nhắn mới.",
+      "yc-pkg-saved": null,
+      "yc-extras-saved": null,
+      "yc-when-saved": null,
+      "yc-pkg-query": null,
+      "yc-pkg-gone": "Gói bạn chọn không còn trong danh mục. Bạn chọn lại nhé.",
+      "yc-extras-missing": null
+    }
+  },
+  "dropButton": null
+}

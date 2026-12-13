@@ -1,0 +1,46 @@
+{
+  "probe": {
+    "lost": false,
+    "page": {
+      "narrow": true,
+      "tab": "Chat",
+      "card": {
+        "text": "ĐỀ XUẤT LỊCH Đang chờ khách trả lời Thứ Ba, 27/10/2026 08:00–09:00 Trang điểm Mai 09:00–11:00 Chụp ảnh Tuấn, Phòng B",
+        "shownPx": 592,
+        "heightPx": 592
+      },
+      "notice": "Đã gửi đề xuất vào chat.",
+      "alerts": [],
+      "success": null,
+      "overflowX": 0,
+      "rootFont": "32px"
+    },
+    "tag": "div",
+    "id": null,
+    "role": "log",
+    "ariaLabel": "Nội dung hội thoại",
+    "href": null,
+    "text": "Thứ Hai, 19/10/2026 Em muốn chụp tốt nghiệp có trang điểm lúc 09:00 ngày 26/10. ",
+    "rect": {
+      "x": 33,
+      "y": 90,
+      "w": 687,
+      "h": 720
+    },
+    "viewport": {
+      "w": 753,
+      "h": 900
+    },
+    "inView": true,
+    "shownFraction": 1,
+    "covered": [],
+    "headerOverlap": false,
+    "outline": "solid 3px"
+  },
+  "ax": {
+    "role": "log",
+    "name": "Nội dung hội thoại",
+    "ignored": false,
+    "focused": true
+  }
+}
