@@ -171,7 +171,7 @@ For the client, use a second terminal from the repository root: `npm ci --ignore
 | --- | --- | --- | --- | --- |
 | linh | customer | `linh@gradstudio.test` | `demo1234` | Linh of the brief: GS-1024 (`Chờ cọc 30%`), GS-1020 (`Đã đặt lịch`), the conversation `conv-linh-pending` with a proposal she has not answered |
 | customer2 | customer | `customer2@gradstudio.test` | `demo1234` | Another customer, with the conversation `conv-customer2-question` of their own and no booking |
-| an | customer | `an@gradstudio.test` | `demo1234` | Existing seeded customer An, owner of GS-1022; used by the proposed B5 review examples after the documented final-link and receipt steps |
+| an | customer | `an@gradstudio.test` | `demo1234` | Existing seeded customer An, owner of GS-1022; used by the B5 booking review examples after the documented final-link and receipt steps |
 | thao | admin | `thao@gradstudio.test` | `demo1234` | Thảo, the Admin who proposes times and creates bookings |
 | mai | staff | `mai@gradstudio.test` | `demo1234` | Mai, make-up (`staff:mai`), busy 08:00–12:00 on 24/10/2026 |
 | tuan | staff | `tuan@gradstudio.test` | `demo1234` | Tuấn, shoot and edit (`staff:tuan`) |

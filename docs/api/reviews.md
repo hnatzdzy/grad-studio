@@ -10,7 +10,7 @@ Owner: Vy. Shared conventions, authentication and errors: [README.md](README.md)
 - Completion is the existing successful **Nhận ảnh** operation in [gallery.md](gallery.md#post-apibookingscodereceive). Booking creation, deposit, completed shoot, payment of 70%, a final link or opening that link does not itself permit a review. This feature changes no booking/conversation status.
 - Exactly one review per booking, stored in PostgreSQL and created atomically. Different bookings of the same customer may each have a review. Concurrent submissions produce one `201` and one `409 REVIEW_EXISTS`, never two rows or an overwrite.
 - The server obtains the customer from authentication, confirms ownership and snapshots `authorName` from that customer's stored account name. It derives and stores `serviceId` from the booking's package relationship on the server. No identity, service, status, ID or timestamp is accepted from the client.
-- Submission publishes the rating, text and account display name. The future modal must say `Đánh giá sẽ hiển thị công khai với tên <authorName>.`, using the actual signed-in account name. No email, phone, customer ID, booking code, schedule, payment or final-file link is public.
+- Submission publishes the rating, text and account display name. The booking review modal displays `Đánh giá sẽ hiển thị công khai với tên <authorName>.`, using the actual signed-in account name. No email, phone, customer ID, booking code, schedule, payment or final-file link is public.
 - No editing, deletion, uploads, Admin replies, moderation, notifications or new dependency is included.
 
 Keep **Chi tiết booking** unchanged. The UI adds only **Trải nghiệm của bạn** and the approved second-image modal. Load eligibility/saved review independently of gallery loading; after a successful POST show the API's review, and after a reload fetch the stored review again. Preserve typed text on failure and prevent repeated submission while pending.
@@ -316,7 +316,7 @@ Who: public, including signed-out visitors; no token required. Body: none. Query
 
 Success `200`: exactly `{ "reviews": [PublicReview, …] }`, filtered by the stored service ID when supplied; otherwise all submitted booking reviews. Sort by `createdAt` descending, then `reviewId` ascending for ties. No reviews for an existing service returns `[]`. An unknown service filter returns 404. Reads never create/modify reviews.
 
-Errors: common 400, service 404 and 500; no 401/403 on this public endpoint. Output only the six allowlisted fields, never an OwnerReview or private fields from joins. The future client must refetch rather than show a stale list after submission.
+Errors: common 400, service 404 and 500; no 401/403 on this public endpoint. Output only the six allowlisted fields, never an OwnerReview or private fields from joins. The public review sections fetch the current list when the customer revisits the service or package after submission.
 
 This file has now submitted exactly one booking review; legacy catalogue quotes are excluded.
 
@@ -387,6 +387,8 @@ The examples specify behaviour; the linked verification record distinguishes act
 6. This file from a fresh seed, with no seed edit or forged payment result. Preserve PA#3 examples and existing gates; report missing implementation as failures until it works.
 
 ## Changes
+
+- 2026-12-13: Describe the implemented modal and public review sections after PR #91 review. No endpoint or example changed.
 
 - 2026-12-11: Correct the stale PR authorisation and F1 public-display notes following review of PR #91. Endpoint behaviour and examples are unchanged.
 
