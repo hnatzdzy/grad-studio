@@ -1,0 +1,32 @@
+.google-entry,
+.google-complete {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.google-entry {
+  margin-top: var(--space-5);
+  color: var(--paper);
+}
+.google-host {
+  min-width: 0;
+  min-height: var(--tap-size);
+}
+.google-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--sand);
+  font-size: 0.875rem;
+}
+.google-divider::before,
+.google-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: color-mix(in srgb, var(--paper) 40%, transparent);
+}
+.google-entry .auth-retry {
+  color: inherit;
+}

@@ -4,6 +4,7 @@ import { register } from '../../api/auth.js';
 import { useAuth } from '../../auth/useAuth.js';
 import { ROLE_HOME } from '../../auth/roles.js';
 import { authLink, emailError, focusFirstError, safeNext } from '../../auth/authForm.js';
+import GoogleLogin from '../../components/auth/GoogleLogin.jsx';
 import AuthScene, { AuthField, AuthNotice } from '../../components/auth/AuthScene.jsx';
 
 function validate(values) {
@@ -95,6 +96,7 @@ export default function RegisterPage() {
   }
   return (
     <AuthScene title="Tạo tài khoản">
+      {status === 'signedOut' && <GoogleLogin />}
       {status === 'checking' ? (
         <div className="auth-form" aria-busy="true">
           <p role="status">Đang kiểm tra đăng nhập…</p>
