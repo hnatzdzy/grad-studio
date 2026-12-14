@@ -1,4 +1,3 @@
-import { BookingInvitation } from '../../components/CalendarInvitation.jsx';
 import ReceiptActions, { useBookingReceipts } from '../../components/ReceiptActions.jsx';
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
@@ -10,6 +9,7 @@ import { usePaymentStart } from '../../components/customer/bookings/usePaymentSt
 import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
 import BookingReview from '../../components/customer/bookings/BookingReview.jsx';
+import { BookingCalendarSync } from '../../components/customer/bookings/GoogleCalendar.jsx';
 import {
   ActionError,
   DepositHoldNotice,
@@ -183,7 +183,7 @@ function BookingDetail({ booking: b, reminders, onRefresh }) {
           <section className="f7-card">
             <h2>Lịch đã thống nhất</h2>
             <p>{b.shootType}</p>
-            <BookingInvitation key={b.code} code={b.code} />
+            <BookingCalendarSync key={b.code} code={b.code} />
             <Milestones booking={b} />
             <dl className="f7-rows">
               <div>

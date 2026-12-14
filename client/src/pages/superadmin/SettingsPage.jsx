@@ -1,4 +1,3 @@
-import { CalendarSettings } from '../../components/CalendarInvitation.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { getSettings, saveSettings } from '../../api/superadmin.js';
 import { useApi } from '../../api/useApi.js';
@@ -466,7 +465,6 @@ export default function SettingsPage() {
         emptyMessage="Chưa có cài đặt nào."
         loadingMessage="Đang tải cài đặt…"
       >
-        <CalendarSettings />
         <SettingsForm settings={data?.settings} />
       </AsyncView>
     </div>

@@ -1,0 +1,30 @@
+/* Long Vietnamese button labels wrap between whole words at 360 px and enlarged text. */
+.gcal {
+  padding-inline: var(--space-3);
+}
+
+.gcal .button,
+.gcal-sync .button {
+  max-width: 100%;
+  padding-inline: var(--space-2);
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.gcal-sync {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gcal-sync > *,
+.gcal-notice {
+  margin: 0;
+}
+
+.gcal-sync a,
+.gcal-notice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+}

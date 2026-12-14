@@ -6,6 +6,7 @@ import { useBookingData } from '../../components/customer/bookings/useBookingDat
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
 import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
+import { CalendarConnection } from '../../components/customer/bookings/GoogleCalendar.jsx';
 import BookingCalendar, {
   bookingDate,
   bookingsByDate,
@@ -164,6 +165,7 @@ export default function MyBookingsPage() {
           </div>
         )}
       </AsyncView>
+      <CalendarConnection />
       {state.status === 'ready' && !bookings.length && (
         <Link className="cu-button" to="/chat">
           Nhắn studio
