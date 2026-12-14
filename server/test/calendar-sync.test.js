@@ -169,8 +169,8 @@ test('Calendar sync is customer-only, validated and inert without configuration'
   assert.equal((await call('POST', path + '/retry', 'linh', { x: 1 })).status, 400);
   assert.equal((await call('POST', path + '/retry')).status, 409);
   assert.equal((await call('POST', path + '/retry', 'customer2')).status, 403);
-  for (const removed of ['/api/admin/calendar', '/api/bookings/GS-1024/invitation'])
-    assert.equal((await call('GET', removed, 'superadmin')).status, 404);
+  assert.equal((await call('GET', '/api/admin/calendar', 'superadmin')).status, 404);
+  assert.equal((await call('GET', '/api/bookings/GS-1024/invitation')).status, 404);
 });
 
 test('Consent asks only for app-created calendars, binds one browser and encrypts the token', async () => {
@@ -243,7 +243,7 @@ test('A deposit adds one event to a new GradStudio calendar without calling Goog
     throw new Error('Google is down');
   };
   assert.equal((await f.confirm(parameters)).status, 200, 'Google never decides a payment');
-  assert.equal((await f.read('/api/bookings/GS-1024')).body.status, 'Đã đặt lịch');
+  assert.equal((await f.read('/api/bookings/GS-1024')).body.booking.status, 'Đã đặt lịch');
   assert.equal(await status(), 'pending');
   assert.equal(g.log.length, before);
   g.cfg.fetch = original;

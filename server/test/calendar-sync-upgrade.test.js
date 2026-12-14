@@ -54,7 +54,7 @@ test('Upgrading after 014–017 keeps the studio invitation history and stops th
   assert.equal((await db.query('SELECT 1 FROM legacy_studio_calendar')).rowCount, 1);
   await db.query("UPDATE bookings SET status='Đã đặt lịch', booked_at=now() WHERE code='GS-1023'");
   await db.query(
-    "UPDATE booking_items SET start_at=start_at+interval '1 hour' WHERE booking_code='GS-1020'",
+    "UPDATE booking_items SET start_at=start_at+interval '1 hour', end_at=end_at+interval '1 hour' WHERE booking_code='GS-1020'",
   );
   assert.equal((await db.query('SELECT 1 FROM legacy_studio_invitations')).rowCount, 1);
   assert.equal(
