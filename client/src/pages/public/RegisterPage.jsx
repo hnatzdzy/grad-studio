@@ -96,7 +96,6 @@ export default function RegisterPage() {
   }
   return (
     <AuthScene title="Tạo tài khoản">
-      {status === 'signedOut' && <GoogleLogin />}
       {status === 'checking' ? (
         <div className="auth-form" aria-busy="true">
           <p role="status">Đang kiểm tra đăng nhập…</p>
@@ -111,93 +110,102 @@ export default function RegisterPage() {
           </AuthNotice>
         </div>
       ) : (
-        <form className="auth-form" noValidate onSubmit={submit} ref={formRef} aria-busy={sending}>
-          <p className="auth-intro">
-            Dành cho khách đặt lịch chụp. Tài khoản Admin và nhân viên do studio cấp.
-          </p>
-          {failure && (
-            <AuthNotice error>
-              <p>{failure.message}</p>
-              {(failure.status === 0 || failure.status >= 500) && (
-                <button className="auth-retry" type="submit" disabled={sending}>
-                  Thử lại
-                </button>
-              )}
-            </AuthNotice>
-          )}
-          <AuthField
-            id="register-name"
-            name="name"
-            label="Họ và tên"
-            icon="name"
-            autoComplete="name"
-            placeholder="Nguyễn Minh An"
-            value={values.name}
-            onChange={change}
-            error={fields.name}
-            readOnly={sending}
-          />
-          <AuthField
-            id="register-email"
-            name="email"
-            label="E-mail"
-            icon="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="ten@gmail.com"
-            hint="Dùng để đăng nhập và nhận nhắc lịch."
-            value={values.email}
-            onChange={change}
-            error={fields.email}
-            readOnly={sending}
-          />
-          <AuthField
-            id="register-phone"
-            name="phone"
-            label="Số điện thoại"
-            icon="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="0912345678"
-            value={values.phone}
-            onChange={change}
-            error={fields.phone}
-            readOnly={sending}
-          />
-          <AuthField
-            id="register-password"
-            name="password"
-            label="Mật khẩu"
-            icon="password"
-            password
-            autoComplete="new-password"
-            hint="Ít nhất 8 ký tự, có cả chữ và số."
-            value={values.password}
-            onChange={change}
-            error={fields.password}
-            readOnly={sending}
-          />
-          <AuthField
-            id="register-confirm"
-            name="confirm"
-            label="Nhập lại mật khẩu"
-            icon="password"
-            password
-            autoComplete="new-password"
-            value={values.confirm}
-            onChange={change}
-            error={fields.confirm}
-            readOnly={sending}
-          />
-          <button className="auth-submit" type="submit" disabled={sending}>
-            {sending ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
-          </button>
+        <>
+          <form
+            className="auth-form"
+            noValidate
+            onSubmit={submit}
+            ref={formRef}
+            aria-busy={sending}
+          >
+            <p className="auth-intro">
+              Dành cho khách đặt lịch chụp. Tài khoản Admin và nhân viên do studio cấp.
+            </p>
+            {failure && (
+              <AuthNotice error>
+                <p>{failure.message}</p>
+                {(failure.status === 0 || failure.status >= 500) && (
+                  <button className="auth-retry" type="submit" disabled={sending}>
+                    Thử lại
+                  </button>
+                )}
+              </AuthNotice>
+            )}
+            <AuthField
+              id="register-name"
+              name="name"
+              label="Họ và tên"
+              icon="name"
+              autoComplete="name"
+              placeholder="Nguyễn Minh An"
+              value={values.name}
+              onChange={change}
+              error={fields.name}
+              readOnly={sending}
+            />
+            <AuthField
+              id="register-email"
+              name="email"
+              label="E-mail"
+              icon="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="ten@gmail.com"
+              hint="Dùng để đăng nhập và nhận nhắc lịch."
+              value={values.email}
+              onChange={change}
+              error={fields.email}
+              readOnly={sending}
+            />
+            <AuthField
+              id="register-phone"
+              name="phone"
+              label="Số điện thoại"
+              icon="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="0912345678"
+              value={values.phone}
+              onChange={change}
+              error={fields.phone}
+              readOnly={sending}
+            />
+            <AuthField
+              id="register-password"
+              name="password"
+              label="Mật khẩu"
+              icon="password"
+              password
+              autoComplete="new-password"
+              hint="Ít nhất 8 ký tự, có cả chữ và số."
+              value={values.password}
+              onChange={change}
+              error={fields.password}
+              readOnly={sending}
+            />
+            <AuthField
+              id="register-confirm"
+              name="confirm"
+              label="Nhập lại mật khẩu"
+              icon="password"
+              password
+              autoComplete="new-password"
+              value={values.confirm}
+              onChange={change}
+              error={fields.confirm}
+              readOnly={sending}
+            />
+            <button className="auth-submit" type="submit" disabled={sending}>
+              {sending ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
+            </button>
+          </form>
+          {status === 'signedOut' && <GoogleLogin registration />}
           <p className="auth-switch">
             Đã có tài khoản? <Link to={authLink('/dang-nhap', next)}>Đăng nhập</Link>
           </p>
-        </form>
+        </>
       )}
     </AuthScene>
   );

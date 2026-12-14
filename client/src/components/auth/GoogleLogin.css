@@ -6,7 +6,7 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .google-entry {
-  margin-top: var(--space-5);
+  margin-block: var(--space-4);
   color: var(--paper);
 }
 .google-host {
