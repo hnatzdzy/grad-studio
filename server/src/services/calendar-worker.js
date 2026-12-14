@@ -1,17 +1,19 @@
 import { createHash } from 'node:crypto';
-import { access, eventsUrl, google, ready, RevokedGrant } from './calendar-google.js';
+import { inTransaction } from '../db.js';
+import { access, CALENDARS_URL, google, ready, RevokedGrant } from './calendar-google.js';
 
 // Read one consistent snapshot. Never keep a transaction or booking lock across HTTP.
-const nextJob = `SELECT j.*,c.ciphertext,b.status AS booking_status,b.shoot_type,
+const nextJob = `SELECT e.*, l.ciphertext, l.calendar_id, l.generation,
+ b.status AS booking_status, b.shoot_type,
  (SELECT json_agg(json_build_object('label',i.label,'start',i.start_at,'end',i.end_at,
  'room',(SELECT r.name FROM booking_item_resources ir JOIN resources r ON r.key=ir.resource
  WHERE ir.item_id=i.id AND r.key LIKE 'room:%' LIMIT 1)) ORDER BY i.start_at,i.position)
  FROM booking_items i WHERE i.booking_code=b.code) AS items
- FROM calendar_outbox j JOIN bookings b ON b.code=j.booking_code
- JOIN calendar_connection c ON c.studio=j.studio
- WHERE j.status='pending' AND NOT j.needs_attention AND NOT c.reconnect_required
- AND j.studio=$1 AND j.recipient=$2 AND j.due_at<=clock_timestamp()
- ORDER BY j.due_at,j.booking_code LIMIT 1`;
+ FROM calendar_events e JOIN calendar_links l ON l.user_id=e.user_id
+ JOIN bookings b ON b.code=e.booking_code
+ WHERE e.status='pending' AND l.ciphertext IS NOT NULL AND NOT l.reconnect_required
+ AND e.due_at<=clock_timestamp()
+ ORDER BY e.due_at, e.booking_code LIMIT 1`;
 const time = new Intl.DateTimeFormat('vi-VN', {
   hourCycle: 'h23',
   hour: '2-digit',
@@ -28,7 +30,15 @@ const instant = (value) => ({
   dateTime: new Date(value).toISOString(),
   timeZone: 'Asia/Ho_Chi_Minh',
 });
-function eventData(job, id) {
+// Google accepts the base32hex alphabet; hexadecimal is a subset of it.
+const eventId = (code) =>
+  createHash('sha256')
+    .update('gradstudio:' + code)
+    .digest('hex');
+const json = (auth) => ({ ...auth, 'Content-Type': 'application/json' });
+const gone = (error) => [404, 410].includes(error.status);
+
+function eventData(job) {
   const items = job.items;
   const start = Math.min(...items.map((i) => Date.parse(i.start)));
   const end = Math.max(...items.map((i) => Date.parse(i.end)));
@@ -43,116 +53,162 @@ function eventData(job, id) {
     })
     .join('\n');
   return {
-    summary: 'GradStudio: ' + job.shoot_type,
+    summary: `GradStudio: ${job.shoot_type} (${job.booking_code})`,
     description,
     location: ['GradStudio', ...new Set(items.map((i) => i.room).filter(Boolean))].join(', '),
     start: instant(start),
     end: instant(end),
-    extendedProperties: { private: { studioEvent: id, revision: String(job.revision) } },
+    status: 'confirmed',
+    extendedProperties: {
+      private: { gradstudioBooking: job.booking_code, gradstudioRevision: String(job.revision) },
+    },
   };
 }
 
-async function reconcile(db, c, job) {
-  const token = await access(c, job.ciphertext);
-  const id = createHash('sha256')
-    .update('gradstudio:' + job.studio + ':' + job.booking_code)
-    .digest('hex');
-  const base = eventsUrl(c);
-  const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
-  let existing;
-  try {
-    existing = await google(c, base + '/' + id, { headers });
-  } catch (error) {
-    if (![404, 410].includes(error.status)) throw error;
-    if (error.status === 410 && job.booking_status !== 'Đã hủy') return 'attention';
-  }
-  const cancel = job.booking_status === 'Đã hủy';
-  if (existing?.status === 'cancelled') {
-    if (cancel) return 'cancelled';
-    return 'attention';
-  }
-  if (existing) {
-    // Refuse to notify unapproved guests added manually in Google Calendar.
-    if (existing.attendees?.some((a) => !a.organizer && a.email?.toLowerCase() !== job.recipient))
-      return 'attention';
-    const marker = existing.extendedProperties?.private;
-    if (marker?.studioEvent !== id || !existing.etag) return 'attention';
-    if (!cancel && Number(marker.revision) >= Number(job.revision)) return 'sent';
-    headers['If-Match'] = existing.etag;
-  }
-  if (!existing && cancel) return 'cancelled';
-  // Only a known first delivery may create an event after a lookup misses.
-  if (!existing && (job.remote_seen || job.legacy_unverified)) return 'attention';
-  if (!cancel && job.booking_status !== 'Đã đặt lịch') throw new Error('Inactive booking');
-  const fresh = await db.query(
-    `SELECT 1 FROM calendar_outbox j JOIN calendar_connection c ON c.studio=j.studio
- WHERE booking_code=$1 AND revision=$2 AND c.ciphertext=$3 AND NOT c.reconnect_required`,
-    [job.booking_code, job.revision, job.ciphertext],
+/** A newer revision or a newer connection wins; this attempt stops without counting. */
+class Superseded extends Error {}
+async function stillCurrent(db, job) {
+  const { rowCount } = await db.query(
+    `SELECT 1 FROM calendar_events e JOIN calendar_links l ON l.user_id=e.user_id
+     WHERE e.booking_code=$1 AND e.revision=$2 AND l.generation=$3
+     AND l.ciphertext IS NOT NULL AND NOT l.reconnect_required`,
+    [job.booking_code, job.revision, job.generation],
   );
-  if (!fresh.rowCount) throw new Error('Superseded');
-  const data = cancel ? undefined : eventData(job, id);
-  if (!existing)
-    Object.assign(data, {
-      id,
-      attendees: [{ email: job.recipient }],
-      guestsCanInviteOthers: false,
-    });
-  const result = await google(c, base + (existing ? '/' + id : '') + '?sendUpdates=all', {
-    method: cancel ? 'DELETE' : existing ? 'PATCH' : 'POST',
-    headers,
-    body: JSON.stringify(data),
-  });
-  if (!cancel && result?.id !== id) throw new Error('Missing confirmation');
-  return cancel ? 'cancelled' : 'sent';
+  if (!rowCount) throw new Superseded();
 }
 
-export async function deliverNext(pool, c) {
-  // Only the exact approved recipient can be selected, even after a restart.
-  if (!ready(c) || !c.recipient?.trim()) return;
+// The calendar kept from an earlier connection, or a new one when Google no longer has it.
+async function calendarFor(db, c, job, auth) {
+  if (job.calendar_id) {
+    try {
+      await google(c, CALENDARS_URL + '/' + encodeURIComponent(job.calendar_id) + '?fields=id', {
+        headers: auth,
+      });
+      return job.calendar_id;
+    } catch (error) {
+      if (!gone(error)) throw error;
+    }
+  }
+  await stillCurrent(db, job);
+  const created = await google(c, CALENDARS_URL, {
+    method: 'POST',
+    headers: json(auth),
+    body: JSON.stringify({
+      summary: 'GradStudio',
+      description: 'Lịch chụp tại GradStudio, tự cập nhật khi đổi giờ hoặc hủy lịch.',
+      timeZone: 'Asia/Ho_Chi_Minh',
+    }),
+  });
+  if (!created?.id) throw new Error('Missing calendar');
+  await inTransaction(db, async (tx) => {
+    const saved = await tx.query(
+      'UPDATE calendar_links SET calendar_id=$1 WHERE user_id=$2 AND generation=$3',
+      [created.id, job.user_id, job.generation],
+    );
+    if (!saved.rowCount) throw new Superseded();
+    // Events written to a calendar Google no longer has are written again.
+    if (job.calendar_id)
+      await tx.query(
+        `UPDATE calendar_events SET status='pending', revision=revision+1, attempts=0, due_at=now()
+         WHERE user_id=$1 AND status='synced' AND booking_code<>$2`,
+        [job.user_id, job.booking_code],
+      );
+  });
+  return created.id;
+}
+
+async function reconcile(db, c, job) {
+  const auth = { Authorization: 'Bearer ' + (await access(c, job.user_id, job.ciphertext)) };
+  const calendar = await calendarFor(db, c, job, auth);
+  const id = eventId(job.booking_code);
+  const events = CALENDARS_URL + '/' + encodeURIComponent(calendar) + '/events';
+  let existing = null;
+  try {
+    existing = await google(c, events + '/' + id, { headers: auth });
+  } catch (error) {
+    if (!gone(error)) throw error;
+  }
+  const live = existing && existing.status !== 'cancelled';
+  if (job.booking_status === 'Đã hủy') {
+    if (!live) return 'removed';
+    await stillCurrent(db, job);
+    try {
+      await google(c, events + '/' + id, {
+        method: 'DELETE',
+        headers: { ...auth, 'If-Match': existing.etag },
+      });
+    } catch (error) {
+      if (!gone(error)) throw error;
+    }
+    return 'removed';
+  }
+  // The marker recognises a write whose response was lost: never insert twice.
+  const marker = existing?.extendedProperties?.private?.gradstudioRevision;
+  if (live && Number(marker) >= Number(job.revision)) return 'synced';
+  await stillCurrent(db, job);
+  const data = eventData(job);
+  const result = existing
+    ? await google(c, events + '/' + id, {
+        method: 'PATCH',
+        headers: { ...json(auth), 'If-Match': existing.etag },
+        body: JSON.stringify(data),
+      })
+    : await google(c, events, {
+        method: 'POST',
+        headers: json(auth),
+        body: JSON.stringify({ ...data, id }),
+      });
+  if (result?.id !== id) throw new Error('Missing confirmation');
+  return 'synced';
+}
+
+/**
+ * Writes the next due booking to its customer's GradStudio calendar.
+ * @returns {Promise<boolean>} whether a booking was handled
+ */
+export async function syncNext(pool, c) {
+  if (!ready(c)) return false;
   const db = await pool.connect();
   let locked = false;
   try {
-    // Serialize this studio's worker across processes. The lock dies with its session.
-    locked = (await db.query('SELECT pg_try_advisory_lock(61400317) AS ok')).rows[0].ok;
-    if (!locked) return;
+    // One worker across processes. The lock dies with its session.
+    locked = (await db.query('SELECT pg_try_advisory_lock(61400318) AS ok')).rows[0].ok;
+    if (!locked) return false;
     const {
       rows: [job],
-    } = await db.query(nextJob, [c.studio, c.recipient]);
-    if (!job) return;
+    } = await db.query(nextJob);
+    if (!job) return false;
     let outcome;
     try {
       outcome = await reconcile(db, c, job);
     } catch (error) {
+      if (error instanceof Superseded) return true;
       if (error instanceof RevokedGrant) {
-        // A response for an old credential must not disable a newer connection.
+        // An answer for an older credential must not disable a newer connection.
         await db.query(
-          'UPDATE calendar_connection SET reconnect_required=true WHERE studio=$1 AND ciphertext=$2',
-          [job.studio, job.ciphertext],
+          'UPDATE calendar_links SET reconnect_required=true WHERE user_id=$1 AND generation=$2',
+          [job.user_id, job.generation],
         );
-        return;
+        return true;
       }
-      if (error.status === 400 || (error.status === 403 && !error.rateLimited))
-        outcome = 'attention';
-      else outcome = job.attempts >= 4 ? 'error' : 'pending';
+      if (error.status === 400 || (error.status === 403 && !error.rateLimited)) outcome = 'error';
+      else outcome = job.attempts >= 4 ? 'error' : 'retry';
     }
-    // A newer schedule needs to know the remote event exists even if the old
-    // revision's completion must not mark the new revision as sent.
+    // A newer revision stays pending even when an older write finished.
     await db.query(
-      `UPDATE calendar_outbox SET
-      remote_seen=remote_seen OR $3='sent',
-      legacy_unverified=legacy_unverified AND $3 NOT IN ('sent','cancelled'),
-      needs_attention=$3='attention' AND revision=$2,
-      status=CASE WHEN revision<>$2 THEN status WHEN $3='attention' THEN 'error' ELSE $3 END,
-      attempts=CASE WHEN revision=$2 THEN attempts+1 ELSE attempts END,
-      due_at=CASE WHEN revision=$2 THEN clock_timestamp()+interval '15 seconds'*power(2,attempts) ELSE due_at END
-      WHERE booking_code=$1 AND (revision=$2 OR $3='sent')
-      AND EXISTS(SELECT 1 FROM calendar_connection c WHERE c.studio=calendar_outbox.studio AND c.ciphertext=$4)`,
-      [job.booking_code, job.revision, outcome, job.ciphertext],
+      `UPDATE calendar_events SET
+       status=CASE WHEN $3='retry' THEN 'pending' ELSE $3 END,
+       attempts=CASE WHEN $3 IN ('synced','removed') THEN 0 ELSE attempts+1 END,
+       due_at=CASE WHEN $3='retry' THEN clock_timestamp()+interval '15 seconds'*power(2,attempts)
+         ELSE due_at END
+       WHERE booking_code=$1 AND revision=$2`,
+      [job.booking_code, job.revision, outcome],
     );
+    return true;
   } finally {
     let discard = false;
     try {
-      if (locked) await db.query('SELECT pg_advisory_unlock(61400317)');
+      if (locked) await db.query('SELECT pg_advisory_unlock(61400318)');
     } catch {
       discard = true;
     }
@@ -167,9 +223,9 @@ export function startCalendar(pool, c) {
     if (working) return;
     working = true;
     try {
-      await deliverNext(pool, c);
+      for (let i = 0; i < 20 && (await syncNext(pool, c)); i++);
     } catch {
-      console.error('Calendar queue temporarily unavailable');
+      console.error('Calendar sync temporarily unavailable');
     } finally {
       working = false;
     }

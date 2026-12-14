@@ -1,7 +1,7 @@
 // Every router of the server is registered here, one line per resource of docs/api/. The owner
 // of a resource adds only their own line, for example:
 //   app.use('/api/catalogue', catalogueRouter);
-import { invitations } from './invitations.js';
+import { calendarSyncRouter } from './calendar-sync.js';
 import { receiptsRouter } from './payment-receipts.js';
 import { authRouter } from './auth.js';
 import { availabilityRouter } from './availability.js';
@@ -20,7 +20,7 @@ import { customerNotificationsRouter } from './notifications-customer.js';
 
 /** @param {import('express').Express} app */
 export function registerRoutes(app) {
-  app.use('/api', invitations);
+  app.use('/api', calendarSyncRouter);
   app.use('/api/admin/bookings', bookingsAdminRouter);
   app.use('/api/admin/conversations', conversationsAdminRouter);
   app.use('/api/admin', adminRouter);
