@@ -64,11 +64,8 @@
   padding-block: var(--space-3);
   color: var(--brand-dark);
 }
-.receipt-logo {
+.receipt-head span:first-child {
   font: 500 1.6rem var(--font-heading);
-}
-.receipt-number {
-  text-align: end;
 }
 .receipt-head b {
   display: block;
@@ -83,10 +80,6 @@
 }
 .receipt-confirmed {
   justify-self: center;
-  border: 3px double currentColor;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--space-1);
-  transform: rotate(-2deg);
   text-transform: uppercase;
   color: var(--success);
   font-weight: 600;
@@ -95,7 +88,8 @@
 .receipt-confirmed::before {
   content: '✓ ';
 }
-.receipt-paper dl > div {
+.receipt-paper dl > div,
+.receipt-lines > div {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -112,47 +106,16 @@
   font-variant-numeric: tabular-nums;
 }
 .receipt-lines {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: start;
   border-block: 1px solid var(--brand-dark);
 }
-.receipt-lines :is(th, td) {
-  padding-block: var(--space-2);
-  text-align: start;
-  vertical-align: top;
-  font-weight: 500;
-}
-.receipt-lines tr > :last-child {
-  width: 42%;
-  text-align: end;
-  font-variant-numeric: tabular-nums;
-}
-.receipt-lines thead {
+.receipt-lines > div:first-child {
   color: var(--brand-dark);
+  font-weight: 600;
   border-bottom: 1px solid var(--line);
 }
-.receipt-extras {
-  display: block;
-  color: var(--muted);
-  font-weight: 400;
-}
-.receipt-amount {
-  justify-content: space-between;
-  align-items: baseline;
-}
-.receipt-balance {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.receipt-lines > .receipt-amount {
   border-top: 1px dashed var(--line);
-  padding-top: var(--space-3);
-  justify-content: space-between;
-}
-.receipt-balance b {
-  display: block;
-  font-size: 1.15em;
+  padding-block: var(--space-3);
 }
 .receipt-amount strong {
   color: var(--brand-dark);
@@ -167,7 +130,6 @@
   background: var(--paper);
 }
 .receipt-issuer {
-  font-weight: 500;
   border-top: 1px solid var(--line);
   padding-top: var(--space-4);
 }
@@ -214,7 +176,7 @@
     overflow: visible;
     box-shadow: none;
     background: white;
-    font-size: 9.5pt;
+    font-size: 10pt;
     line-height: 1.4;
   }
   .gs-receipt::backdrop {
@@ -222,7 +184,7 @@
   }
   .receipt-paper {
     padding: var(--space-6);
-    gap: var(--space-2);
+    gap: var(--space-3);
   }
   .receipt-paper h2 {
     font-size: 18pt;

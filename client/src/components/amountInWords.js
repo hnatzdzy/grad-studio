@@ -19,19 +19,3 @@ export function amountInWords(amount) {
   const text = words.join(' ');
   return text[0].toUpperCase() + text.slice(1) + ' đồng.';
 }
-
-// Use the agreed split, not current payment history or another 30% rounding.
-export function receiptSummary(booking, entry) {
-  const { price, deposit, remaining } = booking;
-  if (
-    booking.code !== entry.bookingCode ||
-    ![price, deposit, remaining].every((n) => Number.isSafeInteger(n) && n >= 0) ||
-    deposit + remaining !== price
-  )
-    return null;
-  if (entry.type === 'deposit' && entry.amount === deposit)
-    return { total: price, received: deposit, left: remaining, stamp: 'Đã nhận cọc' };
-  if (entry.type === 'remaining' && entry.amount === remaining)
-    return { total: price, received: price, left: 0, stamp: 'Đã thanh toán' };
-  return null;
-}
