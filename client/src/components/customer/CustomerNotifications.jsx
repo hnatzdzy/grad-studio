@@ -66,7 +66,7 @@ export default function CustomerNotifications() {
     <details
       ref={menu}
       name="customer-header-menu"
-      className="customer-popover customer-notifications"
+      className="customer-popover customer-notifications studio-popover studio-notifications"
       onToggle={(event) => {
         setOpen(event.currentTarget.open);
         if (event.currentTarget.open) {
@@ -77,27 +77,28 @@ export default function CustomerNotifications() {
       }}
     >
       <summary
-        className="pub-icon-button"
+        className="studio-icon-button"
         aria-label={count ? `Thông báo, ${count} chưa đọc` : 'Thông báo'}
       >
         <UiIcon name="bell" />
         {count > 0 && (
-          <span className="customer-unread-count" aria-hidden="true">
+          <span className="customer-unread-count studio-unread-count" aria-hidden="true">
             {count}
           </span>
         )}
       </summary>
       <div
         ref={panel}
-        className="customer-popover-panel customer-notice-panel"
+        className="customer-popover-panel customer-notice-panel studio-popover-panel"
         role="region"
         aria-label="Danh sách thông báo"
         tabIndex={0}
       >
-        <div className="customer-notice-heading">
+        <div className="customer-notice-heading studio-notice-heading">
           <strong>Thông báo</strong>
           <button
             type="button"
+            className="studio-mark-all"
             aria-label="Đánh dấu tất cả là đã đọc"
             title="Đánh dấu tất cả là đã đọc"
             disabled={busy || !count || state.status !== 'ready'}
@@ -106,7 +107,11 @@ export default function CustomerNotifications() {
             ✓
           </button>
         </div>
-        <div className="customer-notice-filters" role="group" aria-label="Lọc thông báo">
+        <div
+          className="customer-notice-filters studio-notice-filters"
+          role="group"
+          aria-label="Lọc thông báo"
+        >
           <button type="button" aria-pressed={!unread} onClick={() => setUnread(false)}>
             Tất cả
           </button>
@@ -133,7 +138,8 @@ export default function CustomerNotifications() {
                   <li key={n.id}>
                     <Link
                       className={
-                        'customer-notification-link' + (n.readAt === null ? ' is-unread' : '')
+                        'customer-notification-link studio-notice' +
+                        (n.readAt === null ? ' is-unread' : '')
                       }
                       to={to}
                       onClick={(event) => follow(event, n, to)}
@@ -141,11 +147,13 @@ export default function CustomerNotifications() {
                         if (event.button === 1) follow(event, n, to);
                       }}
                     >
-                      <span>
+                      <span className="studio-notice-copy">
                         <span className="pub-visually-hidden">
                           {n.readAt === null ? 'Chưa đọc. ' : 'Đã đọc. '}
                         </span>
-                        <span className="customer-notice-message">{n.message}</span>
+                        <span className={n.readAt === null ? 'studio-unread-message' : undefined}>
+                          {n.message}
+                        </span>
                         <small>Booking {n.bookingCode}</small>
                         <time dateTime={n.at}>
                           {n.at.slice(11, 16)} ngày {n.at.slice(8, 10)}/{n.at.slice(5, 7)}/
