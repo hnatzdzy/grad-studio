@@ -208,6 +208,14 @@
   background: transparent;
   color: var(--paper);
 }
+@media (forced-colors: none) {
+  /* Let the wrapper's translucent background show through Chrome's autofill paint. */
+  .auth-input-wrap input:is(:autofill, :-webkit-autofill) {
+    background-clip: text;
+    -webkit-text-fill-color: var(--paper);
+    caret-color: var(--paper);
+  }
+}
 .auth-input-wrap input::placeholder {
   color: var(--paper);
   opacity: 1;
