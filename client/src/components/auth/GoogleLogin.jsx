@@ -7,10 +7,17 @@ import './GoogleLogin.css';
 
 export default function GoogleLogin() {
   const [round, setRound] = useState(0);
-  return <GoogleAttempt key={round} restart={() => setRound((n) => n + 1)} />;
+  return <GoogleAttempt key={round} restarted={round > 0} restart={() => setRound((n) => n + 1)} />;
 }
 
-function GoogleAttempt({ restart }) {
+function canRestoreFocus(entry) {
+  return document.activeElement === document.body || entry?.contains(document.activeElement);
+}
+
+function GoogleAttempt({ restart, restarted }) {
+  const entry = useRef(null);
+  const retry = useRef(null);
+  const userInitiated = useRef(restarted);
   const { acceptSession } = useAuth();
   const target = useRef(null);
   const form = useRef(null);
@@ -24,6 +31,7 @@ function GoogleAttempt({ restart }) {
   const submit = useCallback(
     async (values) => {
       if (!alive.current || pending.current) return;
+      userInitiated.current = true;
       pending.current = true;
       setBusy(true);
       setError(null);
@@ -38,7 +46,8 @@ function GoogleAttempt({ restart }) {
           e.status === 401 && values?.password !== undefined && e.fields?.password;
         if (values && (e.status === 400 || wrongPassword)) {
           setFields(e.fields);
-          form.current?.elements.namedItem(Object.keys(e.fields)[0])?.focus();
+          if (canRestoreFocus(entry.current))
+            form.current?.elements.namedItem(Object.keys(e.fields)[0])?.focus();
         } else {
           setError(e.message);
           setStep('error');
@@ -104,7 +113,14 @@ function GoogleAttempt({ restart }) {
     };
   }, [submit]);
   useEffect(() => {
+    if (!userInitiated.current || !canRestoreFocus(entry.current)) return;
+    if (step === 'error') retry.current?.focus();
     if (step === 'profile' || step === 'link') form.current?.querySelector('input')?.focus();
+    if (step === 'ready') {
+      // GIS can attach its iframe asynchronously. Keep Tab next to the chooser while it loads.
+      const host = target.current;
+      (host?.querySelector('button, iframe, [tabindex="0"]') ?? host)?.focus();
+    }
   }, [step]);
   if (step === 'disabled') return null;
   const profile = step === 'profile';
@@ -125,10 +141,13 @@ function GoogleAttempt({ restart }) {
     else submit(values);
   }
   return (
-    <div className="google-entry">
+    <div className="google-entry" ref={entry}>
       <div
         className="google-host"
         ref={target}
+        tabIndex={-1}
+        role="group"
+        aria-label="Tiếp tục với Google"
         hidden={step !== 'ready' && step !== 'loading'}
         inert={busy}
       />
@@ -146,7 +165,7 @@ function GoogleAttempt({ restart }) {
         <div>
           <AuthNotice error>
             <p>{error}</p>
-            <button className="auth-retry" type="button" onClick={restart}>
+            <button ref={retry} className="auth-retry" type="button" onClick={restart}>
               Thử lại với Google
             </button>
           </AuthNotice>
