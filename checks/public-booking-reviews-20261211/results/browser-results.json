@@ -1,0 +1,396 @@
+{
+  "base": "http://127.0.0.1:5188",
+  "api": "http://127.0.0.1:3018",
+  "results": [
+    {
+      "name": "Package detail reads service-filtered public reviews without sign-in",
+      "ok": true
+    },
+    {
+      "name": "No legacy catalogue quote is substituted for an empty review list",
+      "ok": true
+    },
+    {
+      "name": "Review error leaves the package and price visible",
+      "ok": true
+    },
+    {
+      "name": "Retry rereads the same service once",
+      "ok": true
+    },
+    {
+      "name": "Review loading is independent of package content",
+      "ok": true
+    },
+    {
+      "name": "No repeated review request while loading",
+      "ok": true
+    },
+    {
+      "name": "Home also shows a real empty state instead of catalogue quotes",
+      "ok": true
+    },
+    {
+      "name": "Home review error leaves service cards visible",
+      "ok": true
+    },
+    {
+      "name": "Home review Retry recovers without replacing catalogue content",
+      "ok": true
+    },
+    {
+      "name": "SPA revisit fetches the newly submitted review without a full page reload",
+      "ok": true
+    },
+    {
+      "name": "A newly submitted real review appears after rereading the page",
+      "ok": true
+    },
+    {
+      "name": "Review HTML-like text is escaped, never executed",
+      "ok": true
+    },
+    {
+      "name": "360 detail: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "360 detail: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "360 detail: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360 services: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "360 services: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "360 services: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "360: other services do not show this review",
+      "ok": true
+    },
+    {
+      "name": "360 home: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "360 home: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "360 home: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "768 detail: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "768 detail: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "768 detail: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "768 services: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "768 services: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "768 services: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "768: other services do not show this review",
+      "ok": true
+    },
+    {
+      "name": "768 home: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "768 home: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "768 home: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280 detail: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "1280 detail: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "1280 detail: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280 services: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "1280 services: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "1280 services: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "1280: other services do not show this review",
+      "ok": true
+    },
+    {
+      "name": "1280 home: real name, rating, date and text are displayed",
+      "ok": true
+    },
+    {
+      "name": "1280 home: no seed quotes, private booking data or executable markup",
+      "ok": true
+    },
+    {
+      "name": "1280 home: no horizontal overflow",
+      "ok": true
+    },
+    {
+      "name": "Another package service has an independent empty state",
+      "ok": true
+    },
+    {
+      "name": "All guest review reads use service IDs from the API and no Authorization",
+      "ok": true
+    },
+    {
+      "name": "No JavaScript runtime exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "failures": [],
+  "requests": [
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-tot-nghiep",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-chan-dung",
+      "method": "GET",
+      "authorised": false
+    },
+    {
+      "serviceId": "svc-ky-yeu-lop",
+      "method": "GET",
+      "authorised": false
+    }
+  ],
+  "note": "Real public reads and real review submission use only the isolated QA API/database. GET error/holding is injected only in this browser. No request is made to the human demo on port 5187/3017."
+}

@@ -1,4 +1,5 @@
 import { BookingInvitation } from '../../components/CalendarInvitation.jsx';
+import ReceiptActions, { useBookingReceipts } from '../../components/ReceiptActions.jsx';
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
 import { bookingContext } from '../../api/customerBookings.js';
@@ -8,6 +9,7 @@ import { useBookingData } from '../../components/customer/bookings/useBookingDat
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
 import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
+import BookingReview from '../../components/customer/bookings/BookingReview.jsx';
 import {
   ActionError,
   DepositHoldNotice,
@@ -108,6 +110,7 @@ function PaymentActions({ booking, gallery, onRefresh }) {
 }
 
 function PaymentHistory({ booking }) {
+  const receipts = useBookingReceipts(booking);
   return (
     <>
       {[
@@ -151,6 +154,7 @@ function PaymentHistory({ booking }) {
                         {p.status === 'Chờ thanh toán' ? 'Mở khoản thanh toán' : 'Xem kết quả'} →
                       </Link>
                     )}
+                    <ReceiptActions payment={p} state={receipts} />
                   </li>
                 ))}
               </ol>
@@ -232,6 +236,7 @@ function BookingDetail({ booking: b, reminders, onRefresh }) {
           </section>
         </div>
       </div>
+      {b.status !== 'Đã hủy' && <BookingReview key={b.code} booking={b} />}
     </>
   );
 }

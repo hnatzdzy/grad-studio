@@ -1,0 +1,44 @@
+.public-review-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  color: var(--brand);
+}
+
+.public-review-rating svg {
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
+}
+
+.public-review-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.public-review-author {
+  min-inline-size: 0;
+  flex-wrap: wrap;
+}
+
+.public-review-author-copy {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.public-review-date {
+  display: block;
+  color: var(--muted);
+}
+
+.f1 .public-review-context {
+  margin-block-end: var(--space-4);
+}
+
+.f1-service-reviews {
+  margin-block-start: var(--space-5);
+}
+
+.f1-service-reviews > h3 {
+  margin-block-end: var(--space-3);
+}

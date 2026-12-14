@@ -1,0 +1,13 @@
+{
+  "base": "http://127.0.0.1:5188",
+  "api": "http://127.0.0.1:3018",
+  "results": [
+    {
+      "name": "Package detail reads service-filtered public reviews without sign-in",
+      "ok": false
+    }
+  ],
+  "failures": ["Package detail reads service-filtered public reviews without sign-in"],
+  "requests": [],
+  "note": "Real public reads and real review submission use only the isolated QA API/database. GET error/holding is injected only in this browser. No request is made to the human demo on port 5187/3017."
+}

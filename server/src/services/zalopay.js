@@ -42,7 +42,11 @@ async function post(path, input, failure) {
       signal: AbortSignal.timeout(6000),
     });
     if (!response.ok) throw failure();
-    return await response.json();
+    if (path !== '/v2/query') return await response.json();
+    // Node 22 exposes the original numeric token even when Number rounded it.
+    return JSON.parse(await response.text(), (key, value, context) =>
+      key === 'zp_trans_id' && typeof value === 'number' ? context.source : value,
+    );
   } catch {
     throw failure();
   }
@@ -128,12 +132,13 @@ export async function queryOrder(config, reference, expectedAmount) {
     result.is_processing === true ||
     !Number.isSafeInteger(result.amount) ||
     result.amount !== expectedAmount ||
-    !/^\d{1,30}$/.test(String(result.zp_trans_id))
+    typeof result.zp_trans_id !== 'string' ||
+    !/^\d{1,30}$/.test(result.zp_trans_id)
   )
     throw unchecked();
   return {
     success: true,
     amount: result.amount,
-    fields: { returnCode: 1, amount: result.amount, transactionId: String(result.zp_trans_id) },
+    fields: { returnCode: 1, amount: result.amount, transactionId: result.zp_trans_id },
   };
 }

@@ -1,0 +1,478 @@
+TAP version 13
+# Subtest: B5 booking reviews
+    # Subtest: B5 an owned incomplete booking is readable but cannot be reviewed
+    ok 1 - B5 an owned incomplete booking is readable but cannot be reviewed
+      ---
+      duration_ms: 229.381291
+      type: 'test'
+      ...
+    # Subtest: B5 GET requires a valid customer session and correct ownership
+    ok 2 - B5 GET requires a valid customer session and correct ownership
+      ---
+      duration_ms: 315.648669
+      type: 'test'
+      ...
+    # Subtest: B5 POST requires a valid customer session and correct ownership
+    ok 3 - B5 POST requires a valid customer session and correct ownership
+      ---
+      duration_ms: 397.337573
+      type: 'test'
+      ...
+    # Subtest: B5 missing booking and malformed or undecodable code follow the contract
+    ok 4 - B5 missing booking and malformed or undecodable code follow the contract
+      ---
+      duration_ms: 300.91205
+      type: 'test'
+      ...
+    # Subtest: B5 refuses review in Chờ cọc 30%, even with the seeded payments
+    ok 5 - B5 refuses review in Chờ cọc 30%, even with the seeded payments
+      ---
+      duration_ms: 231.267036
+      type: 'test'
+      ...
+    # Subtest: B5 refuses review in Đã đặt lịch, even with the seeded payments
+    ok 6 - B5 refuses review in Đã đặt lịch, even with the seeded payments
+      ---
+      duration_ms: 223.659743
+      type: 'test'
+      ...
+    # Subtest: B5 refuses review in Đã hủy, even with the seeded payments
+    ok 7 - B5 refuses review in Đã hủy, even with the seeded payments
+      ---
+      duration_ms: 249.358193
+      type: 'test'
+      ...
+    # Subtest: B5 completion enables creation with server-derived identity, service and clock
+    ok 8 - B5 completion enables creation with server-derived identity, service and clock
+      ---
+      duration_ms: 287.802764
+      type: 'test'
+      ...
+    # Subtest: B5 validates missing, non-object, forged and unknown fields without storing a review
+    ok 9 - B5 validates missing, non-object, forged and unknown fields without storing a review
+      ---
+      duration_ms: 308.022021
+      type: 'test'
+      ...
+    # Subtest: B5 rejects rating types, fractional/out-of-range values and invalid text
+    ok 10 - B5 rejects rating types, fractional/out-of-range values and invalid text
+      ---
+      duration_ms: 298.825928
+      type: 'test'
+      ...
+    # Subtest: B5 accepts lower rating bound and 1000 Unicode code points after trimming
+    ok 11 - B5 accepts lower rating bound and 1000 Unicode code points after trimming
+      ---
+      duration_ms: 325.617134
+      type: 'test'
+      ...
+    # Subtest: B5 sequential duplicate refuses overwrite and reads the original review
+    ok 12 - B5 sequential duplicate refuses overwrite and reads the original review
+      ---
+      duration_ms: 281.046123
+      type: 'test'
+      ...
+    # Subtest: B5 simultaneous submissions commit exactly one row
+    ok 13 - B5 simultaneous submissions commit exactly one row
+      ---
+      duration_ms: 320.710047
+      type: 'test'
+      ...
+    # Subtest: B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services
+    ok 14 - B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services
+      ---
+      duration_ms: 365.637302
+      type: 'test'
+      ...
+    # Subtest: B5 rejects query keys, repeated/empty service filters and GET bodies over real HTTP
+    ok 15 - B5 rejects query keys, repeated/empty service filters and GET bodies over real HTTP
+      ---
+      duration_ms: 218.644588
+      type: 'test'
+      ...
+    # Subtest: B5 a stored review survives an app restart and account-name changes
+    ok 16 - B5 a stored review survives an app restart and account-name changes
+      ---
+      duration_ms: 295.99256
+      type: 'test'
+      ...
+    # Subtest: B5 database uniqueness and transaction rollback prevent partial publication
+    ok 17 - B5 database uniqueness and transaction rollback prevent partial publication
+      ---
+      duration_ms: 274.649013
+      type: 'test'
+      ...
+    # Subtest: B5 an actual insert failure returns a safe error and publishes nothing
+    ok 18 - B5 an actual insert failure returns a safe error and publishes nothing
+      ---
+      duration_ms: 357.412772
+      type: 'test'
+      ...
+    # Subtest: B5 one customer may review separate completed bookings with deterministic public ordering
+    ok 19 - B5 one customer may review separate completed bookings with deterministic public ordering
+      ---
+      duration_ms: 226.626672
+      type: 'test'
+      ...
+    1..19
+ok 1 - B5 booking reviews
+  ---
+  duration_ms: 6077.54416
+  type: 'suite'
+  ...
+# Subtest: R6 steps
+    # Subtest: R6 gallery
+        # Subtest: what the gallery says comes next
+            # Subtest: R6 the 70% can be paid only when booked, deposit paid, shoot done and a choice saved
+            ok 1 - R6 the 70% can be paid only when booked, deposit paid, shoot done and a choice saved
+              ---
+              duration_ms: 261.512997
+              type: 'test'
+              ...
+            # Subtest: R6 a live, failed or late-and-failed payment changes nothing; a paid one ends it
+            ok 2 - R6 a live, failed or late-and-failed payment changes nothing; a paid one ends it
+              ---
+              duration_ms: 242.251869
+              type: 'test'
+              ...
+            # Subtest: R6 a cancelled booking says so
+            ok 3 - R6 a cancelled booking says so
+              ---
+              duration_ms: 187.373646
+              type: 'test'
+              ...
+            1..3
+        ok 1 - what the gallery says comes next
+          ---
+          duration_ms: 692.10203
+          type: 'suite'
+          ...
+        # Subtest: POST /api/bookings/{code}/receive
+            # Subtest: R6 paid and linked: the booking and its conversation become Hoàn thành together
+            ok 1 - R6 paid and linked: the booking and its conversation become Hoàn thành together
+              ---
+              duration_ms: 247.918289
+              type: 'test'
+              ...
+            # Subtest: R6 refused before the 70% is paid, also with the link, a live payment or a late result
+            ok 2 - R6 refused before the 70% is paid, also with the link, a live payment or a late result
+              ---
+              duration_ms: 243.761808
+              type: 'test'
+              ...
+            # Subtest: R6 refused without the final link, even when paid
+            ok 3 - R6 refused without the final link, even when paid
+              ---
+              duration_ms: 226.117817
+              type: 'test'
+              ...
+            # Subtest: R6 refused for a booking waiting for its deposit or cancelled
+            ok 4 - R6 refused for a booking waiting for its deposit or cancelled
+              ---
+              duration_ms: 187.299747
+              type: 'test'
+              ...
+            # Subtest: R6 who may press it: 401, 403 role and owner, 404, 400 for a code or a body field
+            ok 5 - R6 who may press it: 401, 403 role and owner, 404, 400 for a code or a body field
+              ---
+              duration_ms: 253.619852
+              type: 'test'
+              ...
+            # Subtest: R6 atomic: when the conversation cannot be completed, the booking does not move either
+            ok 6 - R6 atomic: when the conversation cannot be completed, the booking does not move either
+              ---
+              duration_ms: 304.332037
+              type: 'test'
+              ...
+            1..6
+        ok 2 - POST /api/bookings/{code}/receive
+          ---
+          duration_ms: 1463.862923
+          type: 'suite'
+          ...
+        # Subtest: R6 the edit job starts only after the 70% is paid (PO 29, 34)
+        ok 3 - R6 the edit job starts only after the 70% is paid (PO 29, 34)
+          ---
+          duration_ms: 214.275547
+          type: 'test'
+          ...
+        1..3
+    ok 1 - R6 gallery
+      ---
+      duration_ms: 2370.704617
+      type: 'suite'
+      ...
+    # Subtest: R6 with POST /api/payments
+        # Subtest: R6 the 70% is refused before the photo choice is saved
+        ok 1 - R6 the 70% is refused before the photo choice is saved
+          ---
+          duration_ms: 171.701026
+          type: 'test'
+          ...
+        # Subtest: R6 the 70% is refused while the shoot job is not Hoàn thành
+        ok 2 - R6 the 70% is refused while the shoot job is not Hoàn thành
+          ---
+          duration_ms: 174.664678
+          type: 'test'
+          ...
+        # Subtest: R6 the control: shoot done and a choice saved, the 70% is created for the remaining amount
+        ok 3 - R6 the control: shoot done and a choice saved, the 70% is created for the remaining amount
+          ---
+          duration_ms: 199.786671
+          type: 'test'
+          ...
+        1..3
+    ok 2 - R6 with POST /api/payments
+      ---
+      duration_ms: 546.579508
+      type: 'suite'
+      ...
+    1..2
+ok 2 - R6 steps
+  ---
+  duration_ms: 3340.424014
+  type: 'suite'
+  ...
+# Subtest: S1 query built from strings
+    # Subtest: S1 sign-in: injection in the password fails like a wrong password, never 500
+    ok 1 - S1 sign-in: injection in the password fails like a wrong password, never 500
+      ---
+      duration_ms: 204.240083
+      type: 'test'
+      ...
+    # Subtest: S1 sign-in: injection in an e-mail of a valid form finds no account, never 500
+    ok 2 - S1 sign-in: injection in an e-mail of a valid form finds no account, never 500
+      ---
+      duration_ms: 395.352936
+      type: 'test'
+      ...
+    # Subtest: S1 sign-in: an object instead of a string ({"$ne": null}) is refused by validation
+    ok 3 - S1 sign-in: an object instead of a string ({"$ne": null}) is refused by validation
+      ---
+      duration_ms: 3.963406
+      type: 'test'
+      ...
+    # Subtest: S1 sign-in: after all of these the users table is intact and linh still signs in
+    ok 4 - S1 sign-in: after all of these the users table is intact and linh still signs in
+      ---
+      duration_ms: 91.695741
+      type: 'test'
+      ...
+    # Subtest: the clash check
+        # Subtest: S1 availability: injection in resources, start and end is refused by validation, never 500
+        ok 1 - S1 availability: injection in resources, start and end is refused by validation, never 500
+          ---
+          duration_ms: 69.36801
+          type: 'test'
+          ...
+        # Subtest: S1 availability: a key of the right form that does not exist is 404, and lists show nothing more
+        ok 2 - S1 availability: a key of the right form that does not exist is 404, and lists show nothing more
+          ---
+          duration_ms: 24.300052
+          type: 'test'
+          ...
+        1..2
+    ok 5 - the clash check
+      ---
+      duration_ms: 94.298262
+      type: 'suite'
+      ...
+    1..5
+ok 3 - S1 query built from strings
+  ---
+  duration_ms: 1209.259375
+  type: 'suite'
+  ...
+# Subtest: S4 customer conversation ownership
+    # Subtest: S4 customer2 lists only their own conversations and Linh still lists hers
+    ok 1 - S4 customer2 lists only their own conversations and Linh still lists hers
+      ---
+      duration_ms: 228.120372
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 cannot read Linh chat and Linh cannot read customer2 chat
+    ok 2 - S4 customer2 cannot read Linh chat and Linh cannot read customer2 chat
+      ---
+      duration_ms: 230.729383
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 can send to their own chat but cannot append to Linh chat
+    ok 3 - S4 customer2 can send to their own chat but cannot append to Linh chat
+      ---
+      duration_ms: 221.483114
+      type: 'test'
+      ...
+    # Subtest: S4 customer2 cannot answer Linh proposal while Linh can answer that same pending proposal
+    ok 4 - S4 customer2 cannot answer Linh proposal while Linh can answer that same pending proposal
+      ---
+      duration_ms: 212.289831
+      type: 'test'
+      ...
+    1..4
+ok 4 - S4 customer conversation ownership
+  ---
+  duration_ms: 1278.347817
+  type: 'suite'
+  ...
+# Subtest: catalogue
+    # Subtest: GET /api/catalogue
+        # Subtest: F1 answers a visitor without a token, as JSON with the four lists
+        ok 1 - F1 answers a visitor without a token, as JSON with the four lists
+          ---
+          duration_ms: 383.673725
+          type: 'test'
+          ...
+        # Subtest: F1 services: order, fields, fromPrice with its pricing model, cover
+        ok 2 - F1 services: order, fields, fromPrice with its pricing model, cover
+          ---
+          duration_ms: 283.493008
+          type: 'test'
+          ...
+        # Subtest: F1 packages: order, the contract values, fixed and per-person pricing, no internal field
+        ok 3 - F1 packages: order, the contract values, fixed and per-person pricing, no internal field
+          ---
+          duration_ms: 346.006957
+          type: 'test'
+          ...
+        # Subtest: F1 extras in catalogue order and every review of every service
+        ok 4 - F1 extras in catalogue order and every review of every service
+          ---
+          duration_ms: 331.641083
+          type: 'test'
+          ...
+        # Subtest: F1 photo URLs are root-relative and every photo has alt text
+        ok 5 - F1 photo URLs are root-relative and every photo has alt text
+          ---
+          duration_ms: 280.335616
+          type: 'test'
+          ...
+        # Subtest: F1 an Authorization header, valid, wrong, expired or broken, does not hide the catalogue
+        ok 6 - F1 an Authorization header, valid, wrong, expired or broken, does not hide the catalogue
+          ---
+          duration_ms: 246.339894
+          type: 'test'
+          ...
+        # Subtest: F1 the real server ignores the mock-only ?mode=empty
+        ok 7 - F1 the real server ignores the mock-only ?mode=empty
+          ---
+          duration_ms: 253.016639
+          type: 'test'
+          ...
+        # Subtest: F1 prices and fromPrice are read from the database, not from a fixed list
+        ok 8 - F1 prices and fromPrice are read from the database, not from a fixed list
+          ---
+          duration_ms: 263.564824
+          type: 'test'
+          ...
+        1..8
+    ok 1 - GET /api/catalogue
+      ---
+      duration_ms: 2390.053572
+      type: 'suite'
+      ...
+    # Subtest: GET /api/catalogue/packages/{packageId}
+        # Subtest: F1 pkg-ky-yeu: the summary fields, its service name, extras, samples and reviews
+        ok 1 - F1 pkg-ky-yeu: the summary fields, its service name, extras, samples and reviews
+          ---
+          duration_ms: 248.981415
+          type: 'test'
+          ...
+        # Subtest: F1 pkg-tot-nghiep-premium: the summary fields, its service name, extras, samples and reviews
+        ok 2 - F1 pkg-tot-nghiep-premium: the summary fields, its service name, extras, samples and reviews
+          ---
+          duration_ms: 231.130907
+          type: 'test'
+          ...
+        # Subtest: F1 pkg-chan-dung-cv: the summary fields, its service name, extras, samples and reviews
+        ok 3 - F1 pkg-chan-dung-cv: the summary fields, its service name, extras, samples and reviews
+          ---
+          duration_ms: 200.679772
+          type: 'test'
+          ...
+        # Subtest: F1 the Premium detail matches its entry in the list
+        ok 4 - F1 the Premium detail matches its entry in the list
+          ---
+          duration_ms: 224.727702
+          type: 'test'
+          ...
+        # Subtest: F1 an unknown package answers 404 with the catalogue message, a known one 200
+        ok 5 - F1 an unknown package answers 404 with the catalogue message, a known one 200
+          ---
+          duration_ms: 238.19007
+          type: 'test'
+          ...
+        # Subtest: F1 a package removed from the database answers 404
+        ok 6 - F1 a package removed from the database answers 404
+          ---
+          duration_ms: 246.000147
+          type: 'test'
+          ...
+        # Subtest: F1 a token does not change the detail, and the real server ignores ?mode=empty
+        ok 7 - F1 a token does not change the detail, and the real server ignores ?mode=empty
+          ---
+          duration_ms: 209.473566
+          type: 'test'
+          ...
+        1..7
+    ok 2 - GET /api/catalogue/packages/{packageId}
+      ---
+      duration_ms: 1599.926788
+      type: 'suite'
+      ...
+    1..2
+ok 5 - catalogue
+  ---
+  duration_ms: 4722.971173
+  type: 'suite'
+  ...
+# Subtest: F7 lists only caller bookings, newest code first, with historical snapshots and no internal data
+ok 6 - F7 lists only caller bookings, newest code first, with historical snapshots and no internal data
+  ---
+  duration_ms: 806.852733
+  type: 'test'
+  ...
+# Subtest: F7 reminders preserve historical sent records and exclude cancelled/replaced bookings
+ok 7 - F7 reminders preserve historical sent records and exclude cancelled/replaced bookings
+  ---
+  duration_ms: 290.204476
+  type: 'test'
+  ...
+# Subtest: F7 reads and payments enforce role and ownership before changing data
+ok 8 - F7 reads and payments enforce role and ownership before changing data
+  ---
+  duration_ms: 417.898521
+  type: 'test'
+  ...
+# Subtest: F7 validates query, path, missing records and malformed JSON; mode is accepted and ignored
+ok 9 - F7 validates query, path, missing records and malformed JSON; mode is accepted and ignored
+  ---
+  duration_ms: 305.261402
+  type: 'test'
+  ...
+# Subtest: F7 a customer read rejects a JSON body and expires only their own pending attempts
+ok 10 - F7 a customer read rejects a JSON body and expires only their own pending attempts
+  ---
+  duration_ms: 377.907509
+  type: 'test'
+  ...
+# Subtest: F7 missing gateway configuration returns a safe error and creates no attempt
+ok 11 - F7 missing gateway configuration returns a safe error and creates no attempt
+  ---
+  duration_ms: 364.615693
+  type: 'test'
+  ...
+# Subtest: F7 reserved object-property names are rejected as unknown body fields
+ok 12 - F7 reserved object-property names are rejected as unknown body fields
+  ---
+  duration_ms: 904.700083
+  type: 'test'
+  ...
+1..12
+# tests 64
+# suites 12
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22094.682353

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useCatalogue } from '../../components/public/useCatalogue.js';
 import { AI_NOTE, formatDuration, formatPrice } from '../../components/catalogue/format.js';
+import PublicBookingReviews from '../../components/catalogue/PublicBookingReviews.jsx';
 import '../../components/catalogue/catalogue.css';
 
 // K2: the packages of GET /api/catalogue (loaded once by PublicLayout), grouped by service in the API's order, then the
@@ -108,6 +109,13 @@ export default function PackagesPage() {
                   <PackageCard key={pkg.packageId} pkg={pkg} serviceName={service.name} />
                 ))}
               </div>
+              <section
+                className="f1-service-reviews"
+                aria-labelledby={`danh-gia-${service.serviceId}`}
+              >
+                <h3 id={`danh-gia-${service.serviceId}`}>Đánh giá dịch vụ</h3>
+                <PublicBookingReviews serviceId={service.serviceId} serviceName={service.name} />
+              </section>
             </section>
           );
         })}

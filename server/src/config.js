@@ -51,6 +51,10 @@ export function loadConfig(env = process.env) {
     uploadDir: env.UPLOAD_DIR || null,
     appNow: env.APP_NOW || null,
     mailFrom: env.MAIL_FROM || null,
+    googleLoginClientId:
+      env.GOOGLE_LOGIN_CLIENT_ID?.trim() === env.CALENDAR_CLIENT_ID?.trim()
+        ? null
+        : env.GOOGLE_LOGIN_CLIENT_ID?.trim() || null,
     calendar: {
       clientId: env.CALENDAR_CLIENT_ID,
       secret: env.CALENDAR_CLIENT_SECRET,

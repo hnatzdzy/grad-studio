@@ -4,6 +4,7 @@ import { makeNow } from './clock.js';
 import { cors } from './middleware/cors.js';
 import { createErrorHandler, notFoundHandler } from './middleware/error.js';
 import { registerRoutes } from './routes/index.js';
+import { bookingReviewBodyError } from './routes/booking-reviews.js';
 
 /**
  * Builds the Express app. It does not listen: src/index.js does, and the tests open it on a random
@@ -28,6 +29,7 @@ export function createApp({ db, now, config = loadConfig(), logger = console, mo
 
   app.use(cors);
   app.use(express.json({ limit: '100kb' }));
+  app.use(bookingReviewBodyError);
   registerRoutes(app);
   if (mount) mount(app);
 

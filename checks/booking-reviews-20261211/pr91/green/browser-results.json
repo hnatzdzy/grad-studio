@@ -1,0 +1,172 @@
+{
+  "base": "http://127.0.0.1:5190",
+  "results": [
+    {
+      "name": "Sign in as existing An account",
+      "ok": true
+    },
+    {
+      "name": "Prepare cancelled booking through Admin API",
+      "ok": true
+    },
+    {
+      "name": "360: cancelled booking keeps its detail and has no review invitation",
+      "ok": true
+    },
+    {
+      "name": "360: cancelled detail has no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "360: reloading cancelled booking does not restore the invitation",
+      "ok": true
+    },
+    {
+      "name": "768: cancelled booking keeps its detail and has no review invitation",
+      "ok": true
+    },
+    {
+      "name": "768: cancelled detail has no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "768: reloading cancelled booking does not restore the invitation",
+      "ok": true
+    },
+    {
+      "name": "1280: cancelled booking keeps its detail and has no review invitation",
+      "ok": true
+    },
+    {
+      "name": "1280: cancelled detail has no horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "1280: reloading cancelled booking does not restore the invitation",
+      "ok": true
+    },
+    {
+      "name": "Review GET error leaves booking details visible",
+      "ok": true
+    },
+    {
+      "name": "360: no page horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "360: empty form validates without POST",
+      "ok": true
+    },
+    {
+      "name": "360: modal fits and radio targets are accessible",
+      "ok": true
+    },
+    {
+      "name": "360: dialog and star controls have accessible names",
+      "ok": true
+    },
+    {
+      "name": "360: keyboard focus stays in modal",
+      "ok": true
+    },
+    {
+      "name": "360: failed POST preserves draft and rating",
+      "ok": true
+    },
+    {
+      "name": "360: in-flight guard sends one POST and disables actions",
+      "ok": true
+    },
+    {
+      "name": "360: Escape restores the write-review trigger",
+      "ok": true
+    },
+    {
+      "name": "768: no page horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "768: empty form validates without POST",
+      "ok": true
+    },
+    {
+      "name": "768: modal fits and radio targets are accessible",
+      "ok": true
+    },
+    {
+      "name": "768: dialog and star controls have accessible names",
+      "ok": true
+    },
+    {
+      "name": "768: keyboard focus stays in modal",
+      "ok": true
+    },
+    {
+      "name": "768: failed POST preserves draft and rating",
+      "ok": true
+    },
+    {
+      "name": "768: in-flight guard sends one POST and disables actions",
+      "ok": true
+    },
+    {
+      "name": "768: Escape restores the write-review trigger",
+      "ok": true
+    },
+    {
+      "name": "1280: no page horizontal scroll",
+      "ok": true
+    },
+    {
+      "name": "1280: empty form validates without POST",
+      "ok": true
+    },
+    {
+      "name": "1280: modal fits and radio targets are accessible",
+      "ok": true
+    },
+    {
+      "name": "1280: dialog and star controls have accessible names",
+      "ok": true
+    },
+    {
+      "name": "1280: keyboard focus stays in modal",
+      "ok": true
+    },
+    {
+      "name": "1280: failed POST preserves draft and rating",
+      "ok": true
+    },
+    {
+      "name": "1280: in-flight guard sends one POST and disables actions",
+      "ok": true
+    },
+    {
+      "name": "1280: Escape restores the write-review trigger",
+      "ok": true
+    },
+    {
+      "name": "Actual POST persists a review and focuses its heading",
+      "ok": true
+    },
+    {
+      "name": "Reload retains saved text and removes the create action",
+      "ok": true
+    },
+    {
+      "name": "Public API exposes only approved fields",
+      "ok": true
+    },
+    {
+      "name": "Accessibility tree contains one main landmark",
+      "ok": true
+    },
+    {
+      "name": "No JavaScript runtime exceptions",
+      "ok": true,
+      "failures": []
+    }
+  ],
+  "failures": [],
+  "note": "Real built app/API; read/write error responses and request holding injected only in this browser via CDP. Demo must be reseeded/reprepared after this run."
+}

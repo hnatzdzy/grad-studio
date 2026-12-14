@@ -10,6 +10,8 @@ PA#3 uses the complete preserved contract view in [mock/pa3/](mock/pa3/README.md
 
 Run `node --env-file-if-exists=server/.env checks/run-server-contract.mjs` for PA#4 against a disposable test database. It restarts Express and resets/seeds before each file, reports missing endpoints as failures and checks aggregate endpoint coverage. `--only file.md` is diagnostic partial verification, never the full CI gate. The original course checker remains unchanged for both targets.
 
+The B5 [booking-review contract](reviews.md) was approved by Vy on 2026-12-11 and is implemented on `vy/booking-reviews`, not yet merged. Its 21 strict examples pass as a resource-only diagnostic, not the full PA#4 gate. The current runner includes this flat resource file; no gate or checker is disabled. The preserved PA#3 set and Hằng's catalogue contract are unchanged.
+
 ## Base
 
 - Base path: `/api`. The mock (`mock/server.mjs`) and later the Express server both listen on the port in `PORT`, `http://localhost:3001` by default. The front end calls relative paths only (`/api/bookings`).
@@ -53,11 +55,12 @@ A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong
 | 409 | `SLOT_CLASH` | A person or room is busy for part of the range |
 | 409 | `NOT_AGREED` | Booking created before the customer agreed the proposed time |
 | 409 | `INVALID_STATUS` | Action not allowed in the booking's or conversation's current status |
+| 409 | `REVIEW_EXISTS` | A completed owned booking already has a submitted review |
 | 422 | `PHOTO_LIMIT_EXCEEDED` | More photos chosen than the booking allows (its `editedPhotos` snapshot, `details.limit`, `details.chosen`) |
 | 413 | `FILE_TOO_LARGE` | An uploaded file is larger than the limit of its endpoint (`details.field`, `details.maxBytes`) |
 | 402 | `PAYMENT_FAILED` | The test gateway declined the payment |
 | 500 | `INTERNAL` | Unexpected server error (message is generic) |
-| 503 | `INTERNAL` | Payment gateway has not been configured; no payment is created |
+| 503 | `INTERNAL` | Payment gateway or Google identity verification unavailable |
 
 Add a code here in the same commit that first uses it.
 
@@ -122,6 +125,8 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 
 | Method | Path | Roles | File |
 | --- | --- | --- | --- |
+| GET | `/api/auth/google` | public | [google-login.md](google-login.md) |
+| POST | `/api/auth/google` | public (customer sessions only) | [google-login.md](google-login.md) |
 | POST | `/api/auth/login` | public | [auth.md](auth.md) |
 | POST | `/api/auth/register` | public (creates customer only) | [auth.md](auth.md) |
 | GET | `/api/auth/me` | customer, staff, admin, superadmin | [auth.md](auth.md) |
@@ -151,6 +156,8 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
 | PUT | `/api/admin/settings` | superadmin | [admin.md](admin.md) |
 | GET | `/api/bookings/{code}/gallery` | customer | [gallery.md](gallery.md) |
+| GET | `/api/bookings/{code}/review` | customer, owner | [reviews.md](reviews.md) |
+| POST | `/api/bookings/{code}/review` | customer, owner | [reviews.md](reviews.md) |
 | PUT | `/api/bookings/{code}/selection` | customer | [gallery.md](gallery.md) |
 | POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
 | GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
@@ -163,6 +170,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/bookings/{code}/invitation/retry` | customer | [calendar-invitations.md](calendar-invitations.md) |
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
+| GET | `/api/bookings/{code}/receipts` | customer owner, admin | [payment-receipts.md](payment-receipts.md) |
 | GET | `/api/payments/providers` | customer | [payments.md](payments.md) |
 | GET | `/api/payments/{id}` | customer | [payments.md](payments.md) |
 | POST | `/api/payments/vnpay/confirm` | customer | [payments.md](payments.md) |
@@ -171,6 +179,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | PUT | `/api/customer/notifications/{id}/read` | customer | [notifications-customer.md](notifications-customer.md) |
 | PUT | `/api/customer/notifications/read` | customer | [notifications-customer.md](notifications-customer.md) |
 | GET | `/api/reminders` | customer | [reminders.md](reminders.md) |
+| GET | `/api/reviews` | public | [reviews.md](reviews.md) |
 | GET | `/api/staff/jobs` | staff | [staff-jobs.md](staff-jobs.md) |
 | GET | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
 | PATCH | `/api/staff/jobs/{jobId}` | staff | [staff-jobs.md](staff-jobs.md) |
@@ -196,6 +205,7 @@ One owner per file, so two people never edit the same file. The files are listed
 | `notifications-admin.md` | the Admin notification bell, computed from conversations, bookings, payments and previews | Vy |
 | `payments.md` | deposit 30%, remaining 70%, test gateway result | Vy |
 | `reminders.md` | reminders and their e-mail status | Vy |
+| `reviews.md` | B5: submit/reload one review per completed owned booking and read submitted reviews publicly | Vy |
 | `staff-jobs.md` | a staff member's assigned work, its status and the preview upload | Hằng |
 
 ## Changes in each resource file
@@ -203,6 +213,14 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-13: Document read-only payment receipts for the owner and Admin.
+
+- 2026-12-13: Add Google sign-in and registration for customer accounts.
+
+- 2026-12-11: Record Vy's subsequent approval/implementation on the review branch and remove obsolete planned-only labels. No endpoint behaviour changed; full integration/merge remains separate from the passing review-only diagnostic.
+
+- 2026-12-11: Index the three proposed B5 review endpoints and `REVIEW_EXISTS` before implementation, at Vy's request. Keep the catalogue and preserved PA#3 set unchanged; runtime verification awaits approval and implementation.
 
 - 2026-12-08: With Vy's approval, separate PA#3 preserved mock examples from current fresh-seed PA#4 examples. Explicit milestone scopes preserve the mock-only 500 example and add the ordinary Express 200 read; every endpoint and every target-specific example remains checked.
 
