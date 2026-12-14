@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
-import { ROLE_HOME } from '../../auth/roles.js';
+import { signInDestination } from '../../auth/roles.js';
 import { authLink, emailError, focusFirstError, safeNext } from '../../auth/authForm.js';
 import GoogleLogin from '../../components/auth/GoogleLogin.jsx';
 import AuthScene, { AuthField, AuthIcon, AuthNotice } from '../../components/auth/AuthScene.jsx';
@@ -32,7 +32,7 @@ export default function LoginPage() {
   useEffect(() => {
     if (byUser) completeSignOut();
   }, [byUser, completeSignOut]);
-  if (status === 'signedIn') return <Navigate to={next ?? ROLE_HOME[user.role]} replace />;
+  if (status === 'signedIn') return <Navigate to={signInDestination(user.role, next)} replace />;
 
   function change(event) {
     const updated = { ...values, [event.target.name]: event.target.value };

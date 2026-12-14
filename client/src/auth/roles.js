@@ -1,4 +1,4 @@
-// Where each role lands after sign-in, and the name of that home in the navigation.
+// Navigation destinations and labels stay independent of the post-login landing page.
 export const ROLE_HOME = {
   customer: '/lich-chup',
   admin: '/admin/hoi-thoai',
@@ -12,3 +12,10 @@ export const ROLE_HOME_LABEL = {
   staff: 'Việc của tôi',
   superadmin: 'Tài khoản Admin',
 };
+
+// The caller passes the result of safeNext. URL normalization can leave a leading
+// double slash after resolving dot segments, which must not become a new host.
+export function signInDestination(role, next) {
+  if (next?.startsWith('/') && !next.startsWith('//')) return next;
+  return role === 'customer' ? '/' : ROLE_HOME[role];
+}
