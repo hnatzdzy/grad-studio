@@ -252,14 +252,14 @@ export default function PhotoEditingWorkspace({ jobId, state, action }) {
                   setDraft(scoped({ ...metadata, value: event.target.value, problem: null }))
                 }
               />
-              <p className="field-hint" id="staff-edit-date-hint">
-                Ngày/tháng/năm, ví dụ 28/10/2026.
-              </p>
               {metadataError && (
                 <p className="field-error" id="staff-edit-metadata-error">
                   {metadataError}
                 </p>
               )}
+              <p className="field-hint" id="staff-edit-date-hint">
+                Ngày/tháng/năm, ví dụ 28/10/2026.
+              </p>
             </div>
             {action.error?.status === 409 && (
               <button

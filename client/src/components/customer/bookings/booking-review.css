@@ -177,7 +177,8 @@
 }
 
 .booking-review-error {
-  color: var(--danger);
+  color: var(--field-error);
+  overflow-wrap: anywhere;
 }
 
 .booking-review-actions {

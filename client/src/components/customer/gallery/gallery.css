@@ -428,6 +428,7 @@
 
 /* Xem lớn of a failed photo moves to the free top left corner of the photo, so the Thử lại
    row under the tile is the button alone. */
+.cu-g-tile.is-invalid .cu-g-zoom,
 .cu-g-tile:has(.cu-g-retry) .cu-g-zoom {
   top: 2px;
   right: auto;

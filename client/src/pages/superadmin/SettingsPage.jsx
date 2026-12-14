@@ -297,6 +297,12 @@ function SettingsForm({ settings }) {
                       type="checkbox"
                       role="switch"
                       checked={!values[key + 'Closed']}
+                      aria-invalid={fieldErrors[key + 'Closed'] ? true : undefined}
+                      aria-describedby={
+                        fieldErrors[key + 'Closed']
+                          ? 'settings-' + key + '-closed-error'
+                          : undefined
+                      }
                       disabled={sending}
                       onChange={(event) => toggleDay(key, event.target.checked)}
                       ref={(element) => {
@@ -307,6 +313,11 @@ function SettingsForm({ settings }) {
                     <span>{values[key + 'Closed'] ? 'Đóng cửa' : 'Mở'}</span>
                   </label>
                 </legend>
+                {fieldErrors[key + 'Closed'] && (
+                  <p className="field-error" id={'settings-' + key + '-closed-error'}>
+                    {fieldErrors[key + 'Closed']}
+                  </p>
+                )}
                 <div className="hours-row">
                   <Field
                     id={`settings-${key}-open`}

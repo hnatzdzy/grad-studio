@@ -186,6 +186,11 @@ export default function RescheduleDialog({ booking, returnFocus, onChange, onSav
                 clearFailure();
               }}
             />
+            {formError && (
+              <p className="field-error" id="a4-same" role="alert">
+                {formError}
+              </p>
+            )}
             {shownDayError ? (
               <p className="field-error" id="a4-day-error">
                 {shownDayError}
@@ -197,7 +202,8 @@ export default function RescheduleDialog({ booking, returnFocus, onChange, onSav
             )}
           </div>
           {booking.items.map((item, n) => {
-            const message = serverField(n) || (tried ? timeError[n] : '');
+            const message =
+              serverField(n) || (tried ? timeError[n] : '') || (clashing[n] && error.message);
             const id = `a4-time-${n}`;
             const next = draft[n];
             return (
@@ -214,10 +220,8 @@ export default function RescheduleDialog({ booking, returnFocus, onChange, onSav
                   disabled={!!lock}
                   value={times[n] ?? ''}
                   data-clash={clashing[n] ? '' : undefined}
-                  aria-invalid={message || clashing[n] ? true : undefined}
-                  aria-describedby={
-                    message ? id + '-error' : clashing[n] ? 'a4-failure' : id + '-hint'
-                  }
+                  aria-invalid={message ? true : undefined}
+                  aria-describedby={message ? id + '-error' : id + '-hint'}
                   onChange={(e) => {
                     setTimes(booking.items.map((_, i) => (i === n ? e.target.value : times[i])));
                     clearFailure();
@@ -243,11 +247,6 @@ export default function RescheduleDialog({ booking, returnFocus, onChange, onSav
           })}
         </fieldset>
 
-        {formError && (
-          <p className="form-error" id="a4-same" role="alert">
-            {formError}
-          </p>
-        )}
         {lock && (
           <p className="a4-warning" id="a4-lock">
             {lock}

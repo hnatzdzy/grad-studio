@@ -354,6 +354,7 @@ export default function PhotoStack({
           <span aria-hidden="true">→</span>
         </button>
       </div>
+      {fieldError && <p className="field-error">{fieldError}</p>}
       <p className="cu-g-stack-where" aria-live="polite">
         Ảnh {number} ({cur + 1}/{n})
       </p>
