@@ -190,3 +190,35 @@ test('R8 uses the same server rules for a verified ZaloPay remaining payment', a
   assert.equal(settled.body.booking.status, 'Đã đặt lịch');
   assert.equal(settled.body.payment.status, 'Đã thanh toán');
 });
+
+for (const [wire, expected] of [
+  ['9007199254740993', '9007199254740993'],
+  ['"009007199254740993"', '009007199254740993'],
+  ['9223372036854775807', '9223372036854775807'],
+]) {
+  test('R8 preserves the exact ZaloPay receipt identifier ' + wire, async (t) => {
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+      const target = new URL(url);
+      if (target.origin !== host) return realFetch(url, options);
+      seen.push([target.pathname, JSON.parse(options.body)]);
+      if (target.pathname === '/v2/create')
+        return Response.json({ return_code: 1, order_url: checkout });
+      assert.equal(target.pathname, '/v2/query');
+      return new Response(
+        '{"return_code":1,"is_processing":false,"amount":540000,"zp_trans_id":' + wire + '}',
+      );
+    });
+    const { payment, order } = await newOrder();
+    assert.equal((await confirm(order.app_trans_id)).status, 200);
+    const stored = await db.query('SELECT gateway_response FROM payments WHERE id=$1', [
+      payment.id,
+    ]);
+    const ids = [stored.rows[0].gateway_response.transactionId];
+    for (const user of ['linh', 'thao']) {
+      const result = await http('GET', '/api/bookings/GS-1024/receipts', undefined, user);
+      assert.equal(result.status, 200);
+      ids.push(result.body.receipts.find((r) => r.paymentId === payment.id).transactionId);
+    }
+    assert.deepEqual(ids, [expected, expected, expected]);
+  });
+}

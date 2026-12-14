@@ -41,13 +41,16 @@ export function AuthProvider({ children }) {
     checkSession();
   }, [checkSession]);
 
-  const signIn = useCallback(async (email, password) => {
-    const data = await login(email, password);
+  const acceptSession = useCallback((data) => {
     setToken(data.token);
     setState({ status: 'signedIn', user: data.user, error: null });
     return data.user;
   }, []);
 
+  const signIn = useCallback(
+    async (email, password) => acceptSession(await login(email, password)),
+    [acceptSession],
+  );
   const signOut = useCallback(() => {
     clearToken();
     setState(SIGNED_OUT_BY_USER);
@@ -60,8 +63,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ ...state, signIn, signOut, completeSignOut, retry }),
-    [state, signIn, signOut, completeSignOut, retry],
+    () => ({ ...state, acceptSession, signIn, signOut, completeSignOut, retry }),
+    [state, acceptSession, signIn, signOut, completeSignOut, retry],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

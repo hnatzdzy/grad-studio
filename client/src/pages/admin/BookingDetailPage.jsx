@@ -1,3 +1,4 @@
+import ReceiptActions, { useBookingReceipts } from '../../components/ReceiptActions.jsx';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useApi } from '../../api/useApi.js';
@@ -43,7 +44,7 @@ function Facts({ rows }) {
   );
 }
 
-function PaymentPart({ booking, type, label, amount }) {
+function PaymentPart({ booking, type, label, amount, receipts }) {
   const attempts = booking.payments.filter((p) => p.type === type);
   return (
     <div className="a3-payment">
@@ -65,6 +66,7 @@ function PaymentPart({ booking, type, label, amount }) {
               {p.status !== 'Chờ thanh toán' && p.settledAt && (
                 <small>Có kết quả ngày {stamp(p.settledAt)}</small>
               )}
+              <ReceiptActions payment={p} state={receipts} />
               {p.lateReceipt && (
                 <div className="a3-late-receipt">
                   <span className="a3-badge">Nhận sau hạn</span>
@@ -86,6 +88,7 @@ function PaymentPart({ booking, type, label, amount }) {
 }
 
 function PaymentCard({ booking }) {
+  const receipts = useBookingReceipts(booking);
   const unheld =
     booking.status === 'Chờ cọc 30%' &&
     booking.payments.some((p) => p.type === 'deposit' && p.status === 'Đã thanh toán');
@@ -94,9 +97,21 @@ function PaymentCard({ booking }) {
       <p className="a3-total">
         <span>Tổng</span> <span className="a3-money">{money(booking.price)}</span>
       </p>
-      <PaymentPart booking={booking} type="deposit" label="Cọc 30%" amount={booking.deposit} />
+      <PaymentPart
+        receipts={receipts}
+        booking={booking}
+        type="deposit"
+        label="Cọc 30%"
+        amount={booking.deposit}
+      />
       {unheld && <p className="a3-warning">Cọc đã thanh toán nhưng booking chưa được giữ lịch.</p>}
-      <PaymentPart booking={booking} type="remaining" label="Còn lại" amount={booking.remaining} />
+      <PaymentPart
+        receipts={receipts}
+        booking={booking}
+        type="remaining"
+        label="Còn lại"
+        amount={booking.remaining}
+      />
     </Card>
   );
 }

@@ -1,3 +1,4 @@
+import ReceiptActions, { useBookingReceipts } from '../../components/ReceiptActions.jsx';
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
 import { bookingContext } from '../../api/customerBookings.js';
@@ -108,6 +109,7 @@ function PaymentActions({ booking, gallery, onRefresh }) {
 }
 
 function PaymentHistory({ booking }) {
+  const receipts = useBookingReceipts(booking);
   return (
     <>
       {[
@@ -151,6 +153,7 @@ function PaymentHistory({ booking }) {
                         {p.status === 'Chờ thanh toán' ? 'Mở khoản thanh toán' : 'Xem kết quả'} →
                       </Link>
                     )}
+                    <ReceiptActions payment={p} state={receipts} />
                   </li>
                 ))}
               </ol>

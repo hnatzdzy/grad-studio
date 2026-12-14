@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useSearchParams } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
 import { ROLE_HOME } from '../../auth/roles.js';
 import { authLink, emailError, focusFirstError, safeNext } from '../../auth/authForm.js';
+import GoogleLogin from '../../components/auth/GoogleLogin.jsx';
 import AuthScene, { AuthField, AuthIcon, AuthNotice } from '../../components/auth/AuthScene.jsx';
 
 function validate(values) {
@@ -65,6 +66,7 @@ export default function LoginPage() {
   }
   return (
     <AuthScene title="Đăng nhập">
+      {status === 'signedOut' && <GoogleLogin />}
       {status === 'checking' ? (
         <div className="auth-form" aria-busy="true">
           <p role="status">Đang kiểm tra đăng nhập…</p>
