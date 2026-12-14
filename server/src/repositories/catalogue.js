@@ -15,7 +15,7 @@ export async function listServices(db) {
 }
 
 const PACKAGE_COLUMNS = `p.id, p.service_id, p.name, p.shoot_type, p.pricing, p.price,
-  p.headcount_min, p.headcount_max, p.duration_minutes, p.edited_photos, p.cover_url, p.cover_alt`;
+  p.headcount_min, p.headcount_max, p.duration_minutes, p.includes_makeup, p.edited_photos, p.cover_url, p.cover_alt`;
 
 /**
  * Every package, in the order of its service, then in seed order.
