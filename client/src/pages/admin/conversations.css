@@ -582,6 +582,9 @@
   font-weight: 500;
   cursor: pointer;
 }
+.a1-option label:has(input:disabled) {
+  cursor: default;
+}
 .a1-option input {
   flex: none;
   width: var(--space-5);

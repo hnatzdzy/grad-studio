@@ -169,10 +169,16 @@ function ResourceTimeline({ items, clashes = [], customerName, name }) {
   );
 }
 
+function focusField(id) {
+  const field = document.getElementById(id);
+  const target = field?.disabled ? document.getElementById(id + '-error') : field;
+  target?.focus();
+}
+
 function FieldError({ name, message }) {
   if (!message) return null;
   return (
-    <p className="field-error" id={FIELD_IDS[name] + '-error'}>
+    <p className="field-error" tabIndex={-1} id={FIELD_IDS[name] + '-error'}>
       {message}
     </p>
   );
@@ -241,6 +247,15 @@ function Heading({ thread, at }) {
   );
 }
 
+function makeupReason(pkg, requested) {
+  if (requested) return 'Khách đã chọn trang điểm trong yêu cầu gần nhất.';
+  if (!pkg) return 'Chọn gói chụp để xác định có cần trang điểm hay không.';
+  if (pkg.includesMakeup === true) return 'Gói chụp đã bao gồm trang điểm.';
+  if (pkg.includesMakeup === false)
+    return 'Gói chụp không bao gồm trang điểm và khách chưa chọn thêm.';
+  return 'Chưa có thông tin trang điểm của gói. Hãy kiểm tra trước khi chọn.';
+}
+
 function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, onSent }) {
   const [from] = useState(() => startingPoint(thread));
   const current = thread.currentProposal;
@@ -248,7 +263,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, o
     packages.some((p) => p.packageId === from.packageId) ? from.packageId : '',
   );
   const [headcount, setHeadcount] = useState(String(from.headcount));
-  // null: the box follows its default for the chosen package.
+  // Only the preserved PA#3 mock lacks the package flag.
   const [makeupChoice, setMakeupChoice] = useState(null);
   const [source, setSource] = useState({});
   const [anchor, setAnchor] = useState('shoot');
@@ -263,17 +278,17 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, o
   useEffect(() => {
     // A refused field takes focus once the controls are enabled again.
     if (pending || !toFocus.current) return;
-    document.getElementById(toFocus.current)?.focus();
+    focusField(toFocus.current);
     toFocus.current = '';
   }, [pending, refused]);
 
   const pkg = packages.find((p) => p.packageId === packageId);
   const perPerson = pkg?.pricing === 'perPerson';
-  const requested = !!from.request?.extras.includes(MAKEUP);
-  // PO 32: never taken from the package's menu of extras. The server has the last word.
-  const makeup =
-    makeupChoice ??
-    (requested || (current?.packageId === packageId && current.makeupRequired === true));
+  const requested = !!from.request?.extras?.includes(MAKEUP);
+  const manual = !!pkg && !requested && typeof pkg.includesMakeup !== 'boolean';
+  const makeup = manual
+    ? (makeupChoice ?? (current?.packageId === packageId && current.makeupRequired === true))
+    : requested || pkg?.includesMakeup === true;
   // This thread's offer first, then offers of the same package, then the others.
   const rank = (offer) => (offer === current ? 0 : offer.packageId === packageId ? 1 : 2);
   const known = [...(current ? [current] : []), ...offers].sort((a, b) => rank(a) - rank(b));
@@ -359,7 +374,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, o
   function stopAtProblem() {
     setTried(true);
     const first = Object.keys(missing)[0];
-    if (first) document.getElementById(FIELD_IDS[first])?.focus();
+    if (first) focusField(FIELD_IDS[first]);
     return !!first;
   }
   async function check(event) {
@@ -466,6 +481,7 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, o
               onChange={(e) => {
                 change(setPackageId, e.target.value);
                 setMakeupChoice(null);
+                setAnchor('shoot');
                 setSource({});
               }}
             >
@@ -505,7 +521,11 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, o
                 type="checkbox"
                 id="a1-offer-makeup"
                 checked={makeup}
-                {...invalid('makeup')}
+                disabled={!manual}
+                aria-invalid={!!messages.makeup}
+                aria-describedby={
+                  messages.makeup ? 'a1-offer-makeup-error a1-makeup-hint' : 'a1-makeup-hint'
+                }
                 onChange={(e) => {
                   change(setMakeupChoice, e.target.checked);
                   setAnchor('shoot');
@@ -513,8 +533,10 @@ function ProposalForm({ thread, packages, offers, pending, run, apply, lookup, o
               />
               <span>Có mốc trang điểm</span>
             </label>
-            {requested && <p className="field-hint">Khách có chọn Trang điểm khi gửi yêu cầu.</p>}
             <FieldError name="makeup" message={messages.makeup} />
+            <p className="field-hint" id="a1-makeup-hint">
+              {makeupReason(pkg, requested)}
+            </p>
           </div>
           {makeup && artist && (
             <div className="field">
