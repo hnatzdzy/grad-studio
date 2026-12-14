@@ -43,7 +43,8 @@ function borrow(offers, wanted, keyOf) {
 function startingPoint({ messages, currentProposal: current }) {
   const requestAt = messages.findLastIndex((m) => m.kind === 'bookingRequest');
   const request = messages[requestAt]?.request;
-  const newRequest = requestAt > messages.findLastIndex((m) => m.kind === 'proposal');
+  const newRequest =
+    Boolean(request) && requestAt > messages.findLastIndex((m) => m.kind === 'proposal');
   const shoot = current?.items.find(hasRoom) ?? current?.items[0];
   const agreed = current?.status === 'accepted' && !newRequest;
   return {

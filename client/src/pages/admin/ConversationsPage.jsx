@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import AsyncView from '../../components/AsyncView.jsx';
 import { useApi } from '../../api/useApi.js';
 import { getConversation, getResources, listConversations, reply } from '../../api/studio.js';
+import { formatDateTime } from '../../components/customer/format.js';
 import BookingPanel from './BookingPanel.jsx';
 import Planner, { Milestones } from './Planner.jsx';
 import { lookupFrom, makeName } from './resourceNames.js';
@@ -120,6 +121,42 @@ function Inbox({ threads, selected, onSelect, open, onToggle }) {
   );
 }
 
+function CustomerRequest({ request, text }) {
+  const { shootType, preferredStart, headcount, extras } = request;
+  return (
+    <div className="a1-request">
+      <strong className="a1-label">Yêu cầu của khách</strong>
+      <dl>
+        <div>
+          <dt>Gói chụp</dt>
+          <dd>{request.package ?? 'Chưa chọn gói'}</dd>
+        </div>
+        <div>
+          <dt>Loại chụp</dt>
+          <dd>{shootType}</dd>
+        </div>
+        <div>
+          <dt>Ngày giờ mong muốn</dt>
+          <dd>
+            <time dateTime={preferredStart}>{formatDateTime(preferredStart)}</time>
+          </dd>
+        </div>
+        {Number.isInteger(headcount) && (
+          <div>
+            <dt>Số người</dt>
+            <dd>{headcount}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Dịch vụ thêm</dt>
+          <dd>{extras?.length ? extras.join(', ') : 'Không'}</dd>
+        </div>
+      </dl>
+      {text && <p>{text}</p>}
+    </div>
+  );
+}
+
 function Chat({ thread, onRefresh, run, pending, apply, lookup, historyRef }) {
   const [text, setText] = useState('');
   const [error, setError] = useState('');
@@ -214,6 +251,8 @@ function Chat({ thread, onRefresh, run, pending, apply, lookup, historyRef }) {
                   {m.items.length > 0 && <strong>{prettyDate(m.items[0].start)}</strong>}
                   <Milestones items={m.items} name={makeName(m.resourceDetails, lookup)} />
                 </div>
+              ) : m.kind === 'bookingRequest' && m.request ? (
+                <CustomerRequest request={m.request} text={m.text} />
               ) : (
                 <div className="a1-bubble">{m.text}</div>
               )}

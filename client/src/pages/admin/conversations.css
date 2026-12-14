@@ -365,9 +365,35 @@
 .a1-outgoing {
   justify-self: end;
 }
+.a1-incoming:has(.a1-request),
 .a1-outgoing:has(.a1-proposal) {
   max-width: 100%;
   width: min(100%, 24rem);
+}
+.a1-request {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--space-4);
+  padding: var(--inbox-inset);
+}
+.a1-request dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+.a1-request dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.a1-request dd {
+  margin: 0;
+  font-weight: 500;
+}
+.a1-request p {
+  border-top: var(--border);
+  padding-top: var(--space-3);
+  margin: var(--space-3) 0 0;
+  white-space: pre-line;
 }
 .a1-bubble {
   white-space: pre-line;
