@@ -76,3 +76,9 @@ CI never shows the first three because `checks/run-server-contract.mjs` builds a
 - A ZaloPay order through the allowed host, if the team wants ZaloPay shown as well as VNPay.
 - The `contract:pa3` decision (options above), and the JPEG example (AGENTS.md §7, #103).
 - `KE-HOACH.md`/`YEU-CAU.md` still say 16/12 (Vy's choice).
+
+## Added on 16 December 2026 (results above unchanged)
+
+- [pa3-scope-plan.md](pa3-scope-plan.md): option 2 for the `contract:pa3` examples, the nine requests, their verbatim copies in `docs/api/mock/pa3/`, the proposed diff and its checks. Proposed only; nothing in `docs/api/` or `checks/` was changed.
+- [zalopay-manual-20261214.md](zalopay-manual-20261214.md): Vy's ZaloPay sandbox deposit of 14 December on the 5173 demo (`pay-4`, GS-1025, 540 000 đ, `Đã thanh toán`), data verified read-only. Not on the V6 run, so not counted as checked on this SHA.
+- [ui-walk-guide.md](ui-walk-guide.md): where and how to walk G1–G11 on this run (`http://localhost:4173`, database `v6_ui`, tree `9446da8b`).
