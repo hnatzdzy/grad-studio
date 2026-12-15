@@ -6,7 +6,10 @@ import { inTransaction } from '../db.js';
 export const scope = 'https://www.googleapis.com/auth/calendar.app.created';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const REVOKE_URL = 'https://oauth2.googleapis.com/revoke';
-export const CALENDARS_URL = 'https://www.googleapis.com/calendar/v3/calendars';
+const CALENDAR_API = 'https://www.googleapis.com/calendar/v3/';
+export const CALENDARS_URL = CALENDAR_API + 'calendars';
+// The calendar as the connected account lists it, with that account's access role.
+export const CALENDAR_LIST_URL = CALENDAR_API + 'users/me/calendarList';
 const CALLBACK_PATH = '/api/calendar/callback';
 // The cookie reaches the callback and the confirm request.
 const COOKIE_PATH = '/api/calendar';
@@ -84,7 +87,7 @@ export async function google(c, url, options = {}) {
     const failure = Object.assign(new Error('Calendar request failed'), {
       status: response.status,
     });
-    if (response.status === 403 && url.startsWith(CALENDARS_URL)) {
+    if (response.status === 403 && url.startsWith(CALENDAR_API)) {
       // Retry only a pure rate limit. A mixed or unknown reason is not retried.
       const data = await response.json().catch(() => null);
       const reasons = data?.error?.errors;
@@ -161,8 +164,9 @@ export async function begin(db, c, user, res) {
 
 /**
  * Bookings of a customer whose last milestone is still ahead are checked again against the
- * account that is connected now, whatever their earlier status. A session that is over is left
- * alone. No revision changes: an event that is already current is only read.
+ * account that is connected now, whatever their earlier status, and so are cancelled bookings
+ * whatever their date, so that their event is deleted where it still exists. Any other session
+ * that is over is left alone. No revision changes: an event that is already current is only read.
  */
 export async function queueFuture(tx, userId, now, exceptCode = null) {
   await tx.query(
@@ -176,7 +180,8 @@ export async function queueFuture(tx, userId, now, exceptCode = null) {
   await tx.query(
     `UPDATE calendar_events e SET status='pending', attempts=0, due_at=now()
      WHERE e.user_id=$1 AND e.booking_code IS DISTINCT FROM $3
-     AND (SELECT max(i.end_at) FROM booking_items i WHERE i.booking_code=e.booking_code) > $2`,
+     AND ((SELECT max(i.end_at) FROM booking_items i WHERE i.booking_code=e.booking_code) > $2
+       OR EXISTS(SELECT 1 FROM bookings b WHERE b.code=e.booking_code AND b.status='Đã hủy'))`,
     [userId, now, exceptCode],
   );
 }

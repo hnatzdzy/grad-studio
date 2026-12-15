@@ -68,6 +68,15 @@ function google() {
       return new Response(null, { status: 200 });
     }
     const u = new URL(url);
+    // calendarList.get: Google lists a calendar for the account that created it, as owner.
+    const listed = u.pathname.match(/\/users\/me\/calendarList\/([^/]+)$/);
+    if (listed) {
+      const id = decodeURIComponent(listed[1]);
+      log.push(['GET', 'calendarList']);
+      return calendars.get(id)?.owner === accountOf(opts)
+        ? json({ id, accessRole: 'owner' })
+        : missing();
+    }
     assert.equal(u.searchParams.get('sendUpdates'), null, 'never e-mail guests');
     const parts = u.pathname.replace('/calendar/v3/calendars', '').split('/').filter(Boolean);
     const [calendarId, collection, eventId] = parts.map(decodeURIComponent);
