@@ -27,7 +27,6 @@ const errors = [];
 const check = (condition, msg) => {
   if (!condition) errors.push(msg);
 };
-const SYNC = 'aside[aria-label="Google Calendar"]';
 try {
   let page;
   for (let i = 0; i < 60 && !page; i++) {
@@ -57,7 +56,7 @@ try {
       returnByValue: true,
       awaitPromise: true,
     });
-    if (x.exceptionDetails) throw Error(x.exceptionDetails.text);
+    if (x.exceptionDetails) throw Error(x.exceptionDetails.text + ' in ' + expression.slice(0, 80));
     return x.result.value;
   }
   const wait = async (condition) => {
@@ -74,167 +73,254 @@ try {
     );
   };
   await rpc('Page.enable');
-  async function enter() {
-    for (const type of ['keyDown', 'keyUp']) {
+  async function key(name, code) {
+    for (const type of ['keyDown', 'keyUp'])
       await rpc('Input.dispatchKeyEvent', {
         type,
-        key: 'Enter',
-        code: 'Enter',
-        windowsVirtualKeyCode: 13,
-        ...(type === 'keyDown' ? { text: '\r' } : {}),
+        key: name,
+        code: name,
+        windowsVirtualKeyCode: code,
+        ...(type === 'keyDown' && name === 'Enter' ? { text: '\r' } : {}),
       });
-    }
   }
-  const unbroken = `(()=>{const b=panel.querySelector('button'),r=document.createRange();return [...b.textContent.matchAll(/\\S+/gu)].every(m=>{r.setStart(b.firstChild,m.index);r.setEnd(b.firstChild,m.index+m[0].length);return r.getClientRects().length===1})})()`;
-  async function checkRetryFocus(label, font) {
-    // Reload after the first success and polling checks to start with a new error.
-    await evaluate('window.leaving = true');
-    await rpc('Page.reload');
-    await wait(`!window.leaving && document.querySelector('${SYNC} button')`);
-    await evaluate(`
-      document.documentElement.style.fontSize = '${font}px';
-      window.panel = document.querySelector('${SYNC}');
-      window.retry = panel.querySelector('button');
-      window.hold = true;
-      retry.focus();
-    `);
-    await enter();
-    await wait('window.release && retry.textContent.includes("Đang xử lý")');
-    await evaluate(
+  const enter = () => key('Enter', 13);
+  const escape = () => key('Escape', 27);
+  const frame = () =>
+    evaluate(
       'new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))',
     );
-    check(await evaluate('document.activeElement === retry'), label + ' focus while sending');
-    await enter();
-    await evaluate('retry.click()');
-    check(await evaluate('requests === 1'), label + ' duplicate keyboard retry');
-    await evaluate('release(409)');
-    await wait('panel.querySelector("[role=alert]")');
-    check(await evaluate('document.activeElement === retry'), label + ' focus after 409');
+  // Every word of every dialog button stays on one line, so no word is cut in two.
+  const unbroken = `(()=>{const r=document.createRange();return [...document.querySelectorAll('dialog[open] .gcal-actions .button')].every(b=>[...b.textContent.matchAll(/\\S+/gu)].every(m=>{r.setStart(b.firstChild,m.index);r.setEnd(b.firstChild,m.index+m[0].length);return r.getClientRects().length===1}))})()`;
+  const measure =
+    '(()=>{const d=document.querySelector("dialog[open]");const r=d.getBoundingClientRect();return {page:document.documentElement.scrollWidth-innerWidth,dialog:d.scrollWidth-d.clientWidth,right:Math.round(r.right-innerWidth),wide:[...d.querySelectorAll("*")].filter(e=>e.getBoundingClientRect().right>r.right).slice(0,3).map(e=>e.tagName+"."+e.className),small:[...d.querySelectorAll("button,a")].filter(b=>b.getBoundingClientRect().height<44).map(b=>b.textContent.trim()||b.ariaLabel)}})()';
+  const fits = async (label) => {
+    const m = await evaluate(measure);
     check(
-      await evaluate(
-        'retry.textContent === "Thử lại" && panel.querySelector("[role=alert]").textContent === "Không thể thử lại."',
-      ),
-      label + ' retry after error',
+      m.page <= 0 && m.dialog <= 0 && m.right <= 0 && !m.wide.length && !m.small.length,
+      label + ' ' + JSON.stringify(m),
     );
-    await evaluate('retry.focus()');
-    await enter();
-    await wait('requests === 2 && window.release');
-    await evaluate('document.querySelector(".pub-logo").focus()');
-    check(await evaluate('document.activeElement.matches(".pub-logo")'), label + ' focus left');
-    await evaluate('release(202)');
-    await wait('panel.textContent.includes("Đang cập nhật")');
+  };
+  // The dialog layout Vy asked for: title left and X right on one row with no gap above them,
+  // the actions bottom right with the secondary action on the left.
+  const layout = `(()=>{const d=document.querySelector("dialog[open]"),cs=getComputedStyle(d),dr=d.getBoundingClientRect(),h=d.querySelector("h2").getBoundingClientRect(),x=d.querySelector(".f7-provider-close").getBoundingClientRect(),acts=[...d.querySelectorAll(".gcal-actions > *")].map(e=>e.getBoundingClientRect()),bar=d.offsetWidth-d.clientWidth-parseFloat(cs.borderLeftWidth)-parseFloat(cs.borderRightWidth),inner={top:dr.top+parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop),right:dr.right-parseFloat(cs.borderRightWidth)-bar-parseFloat(cs.paddingRight)};return {titleLeftOfX:h.right<=x.left+1,sameRow:Math.abs((h.top+h.bottom)/2-(x.top+x.bottom)/2)<=1,below:x.top>=h.bottom-1,topGap:Math.round(Math.min(h.top,x.top)-inner.top),xRight:Math.round(inner.right-x.right),actRight:acts.length?Math.round(inner.right-acts.at(-1).right):0,order:acts.length<2||acts[0].left<acts[1].left||acts[0].top<acts[1].top}})()`;
+  const dialogLayout = async (label, enlarged) => {
+    const m = await evaluate(layout);
     check(
-      await evaluate('document.activeElement.matches(".pub-logo")'),
-      label + ' outside focus after 202',
+      (m.titleLeftOfX || (enlarged && m.below)) &&
+        (m.sameRow || (enlarged && m.below)) &&
+        Math.abs(m.topGap) <= 1 &&
+        Math.abs(m.xRight) <= 1 &&
+        Math.abs(m.actRight) <= 1 &&
+        m.order,
+      label + ' dialog layout ' + JSON.stringify(m),
     );
+  };
+  const dialogHas = (text) =>
+    evaluate(
+      `!!document.querySelector('dialog[open]')?.textContent.includes(${JSON.stringify(text)})`,
+    );
+  const clickText = (text) =>
+    evaluate(
+      `[...document.querySelectorAll('dialog[open] button')].find(b=>b.textContent.trim()===${JSON.stringify(text)}).click()`,
+    );
+  const doubleClickText = (text) =>
+    evaluate(
+      `(()=>{const b=[...document.querySelectorAll('dialog[open] button')].find(x=>x.textContent.trim()===${JSON.stringify(text)});b.click();b.click()})()`,
+    );
+  const linkText = 'document.querySelector(".gcal-link").textContent.trim()';
+  // Beside the map link: both logos at 24 px, no frame, side by side with a thin line when the
+  // card is wide enough (32rem), stacked on two lines otherwise.
+  const rowCheck = `(()=>{const bar=document.querySelector(".f7-link-bar"),rem=parseFloat(getComputedStyle(document.documentElement).fontSize),items=[...bar.querySelectorAll(".f7-link-row > *")].map(e=>e.getBoundingClientRect()),logos=[...bar.querySelectorAll(".gcal-logo")].map(e=>Math.round(e.getBoundingClientRect().width/rem*16)),link=document.querySelector(".gcal-link"),map=document.querySelector(".f7-map-link"),wide=bar.clientWidth>=25*rem,sep=getComputedStyle(items.length>1?bar.querySelector(".f7-link-row > * + *"):link,"::before").content,center=(bar.getBoundingClientRect().left+bar.getBoundingClientRect().right)/2,mid=(Math.min(...items.map(i=>i.left))+Math.max(...items.map(i=>i.right)))/2;return {logos,wide,sameRow:items.length<2||Math.abs(items[0].top-items[1].top)<items[0].height/2,stacked:items.length<2||items[1].top>=items[0].bottom-1,sep,frame:[link,map].map(e=>e&&getComputedStyle(e).borderTopWidth),centered:Math.abs(mid-center)<=2,color:getComputedStyle(link).color,page:document.documentElement.scrollWidth-innerWidth}})()`;
+  const checkRow = async (label, expectMap, expectWide) => {
+    const m = await evaluate(rowCheck);
+    const two = expectMap;
     check(
-      await evaluate('!panel.querySelector("[role=alert]") && requests === 2'),
-      label + ' recovered',
+      m.logos.length === (two ? 2 : 1) &&
+        m.logos.every((w) => w >= 20 && w <= 24) &&
+        m.frame.every((w) => w === '0px' || w === null) &&
+        m.centered &&
+        m.page <= 0 &&
+        (!two || (m.wide ? m.sameRow && m.sep === '""' : m.stacked)) &&
+        (!two || !expectWide || m.wide),
+      label + ' link row ' + JSON.stringify(m),
     );
-  }
+  };
+
   await rpc('Page.addScriptToEvaluateOnNewDocument', {
     source: `
-localStorage.setItem('gradstudio.token','token-u-linh');
+localStorage.setItem('gradstudio.token',sessionStorage.getItem('as')||'token-u-linh');
 const realFetch=window.fetch;
 window.requests=0;
-const connection=()=>({configured:true,connected:sessionStorage.getItem('calsync')==='1',reconnectRequired:false});
 window.fetch=async(url,opt={})=>{
  const path=String(url);
+ if(path==='/api/bookings/GS-1024'){const r=await realFetch('/api/bookings/GS-1020',opt);const j=await r.json();j.booking={...j.booking,code:'GS-1024',status:'Chờ cọc 30%',payments:[]};return Response.json(j)}
  if(path==='/api/calendar/connection'){
   if(opt.method==='DELETE'){sessionStorage.removeItem('calsync');return Response.json({connected:false,revoke:'failed'})}
-  if(opt.method==='POST')return Response.json({url:location.origin+'/lich-chup?google-calendar=connected'});
-  return Response.json(connection());
+  if(opt.method==='POST'){window.posts=(window.posts||0)+1;sessionStorage.setItem('calsync','1');await new Promise(r=>setTimeout(r,150));return Response.json({url:location.origin+'/lich-chup?google-calendar=connected'})}
+  return Response.json({configured:true,connected:sessionStorage.getItem('calsync')==='1',reconnectRequired:false});
  }
  if(path.endsWith('/calendar-sync/retry')){
-  window.requests++;
-  if(window.hold){
-   const status=await new Promise(resolve=>{window.release=resolve});
-   window.release=null;
-   if(status===409)return Response.json({error:{code:'INVALID_STATUS',message:'Không thể thử lại.'}},{status});
-  } else await new Promise(r=>setTimeout(r,100));
+  window.requests++;await new Promise(r=>setTimeout(r,150));window.retried=true;
   return Response.json({status:'pending'},{status:202});
  }
  if(path.endsWith('/calendar-sync')){
-  if(!window.requests)return Response.json({status:'error'});
-  await new Promise(r=>setTimeout(r,400));
-  return Response.json({status:window.deliver?'synced':'pending'});
+  if(sessionStorage.getItem('calsync')!=='1')return Response.json({status:null});
+  if(window.retried)return Response.json({status:window.deliver?'synced':'pending'});
+  return Response.json({status:sessionStorage.getItem('calerr')==='1'?'error':null});
  }
  return realFetch(url,opt);
 };
 `,
   });
-  for (const width of [360, 768, 1280])
-    for (const font of [16, 32]) {
-      const label = width + 'px ' + font + 'px';
-      await rpc('Emulation.setDeviceMetricsOverride', {
-        width,
-        height: 850,
-        deviceScaleFactor: 1,
-        mobile: false,
-      });
-      for (const [path, selector] of [
-        ['/lich-chup', '#gcal-heading'],
-        ['/lich-chup/GS-1020', SYNC],
-      ]) {
-        await rpc('Page.navigate', { url: base + path });
-        await wait(`location.pathname==='${path}' && document.querySelector('${selector}')`);
-        await evaluate(
-          `document.documentElement.style.fontSize='${font}px';window.panel=document.querySelector('${selector}').closest('section,aside');true`,
-        );
-        await wait('window.panel.querySelector("button")');
-        check(
-          await evaluate(
-            'document.documentElement.scrollWidth<=innerWidth && panel.querySelector("button").getBoundingClientRect().height>=44',
-          ),
-          label + path + ' size',
-        );
-        check(await evaluate(unbroken), label + path + ' broken word');
-        if (path === '/lich-chup') {
-          // Connect goes to Google; here the stand-in URL comes straight back with the result.
-          await evaluate('panel.querySelector("button").click()');
-          await wait('location.search === "" && document.querySelector(".gcal-notice")');
-          check(
-            await evaluate(
-              'document.querySelector(".gcal-notice").textContent.includes("Đã kết nối")',
-            ),
-            label + ' connected notice',
-          );
-          await evaluate('sessionStorage.setItem("calsync", "1")');
-          await rpc('Page.reload');
-          await wait(
-            'document.querySelector("#gcal-heading") && document.querySelector(".gcal button")',
-          );
-          await wait('document.querySelector(".gcal button").textContent === "Ngắt kết nối"');
-          await evaluate('document.querySelector(".gcal button").click()');
-          await wait('document.querySelector(".gcal-notice a")');
-          check(
-            await evaluate(
-              'document.querySelector(".gcal-notice a").href.startsWith("https://myaccount.google.com/") && document.querySelector(".gcal-notice a").getBoundingClientRect().height>=44 && document.documentElement.scrollWidth<=innerWidth',
-            ),
-            label + ' revoke fallback link',
-          );
-        } else {
-          await evaluate('const b=panel.querySelector("button"); b.focus(); b.click(); b.click()');
-          await wait('panel.textContent.includes("Đang cập nhật")');
-          check(
-            await evaluate('panel.contains(document.activeElement)&&requests===1'),
-            label + ' retry focus or duplicate',
-          );
-          if (width === 360 && font === 16) {
-            await evaluate(
-              'window.deliver=true;window.flicker=false;new MutationObserver(()=>{if(panel.querySelector("[data-loading]"))window.flicker=true}).observe(panel,{subtree:true,childList:true})',
-            );
-            await sleep(6000);
-            check(
-              await evaluate('!flicker&&panel.textContent.includes("Đã có trong lịch")'),
-              label + ' polling',
-            );
-          }
-          await checkRetryFocus(label, font);
-        }
-      }
-      console.info('Checked ' + label);
-    }
+  const go = async (path) => {
+    await rpc('Page.navigate', { url: base + path });
+    await wait(
+      `location.pathname==='${path}' && document.querySelector('.gcal-link:not(:disabled)')`,
+    );
+  };
+
+  // [viewport width, root font size in px, device scale]: text enlarged to 200%, and browser
+  // zoom 200% (half the CSS width at twice the pixel density).
+  const cases = [
+    [360, 16, 1],
+    [360, 32, 1],
+    [768, 16, 1],
+    [768, 32, 1],
+    [1280, 16, 1],
+    [1280, 32, 1],
+    [640, 16, 2],
+    [384, 16, 2],
+    [320, 16, 2],
+  ];
+  for (const [width, font, scale] of cases) {
+    const label = `${width}px ${font}px${scale > 1 ? ' zoom 200%' : ''}`;
+    await rpc('Emulation.setDeviceMetricsOverride', {
+      width,
+      height: 850,
+      deviceScaleFactor: scale,
+      mobile: false,
+    });
+    const size = () => evaluate(`document.documentElement.style.fontSize='${font}px';true`);
+
+    // A. Not connected: the link beside the map link, the confirmation dialog, the keyboard.
+    await rpc('Page.navigate', { url: base + '/lich-chup' });
+    await wait("location.pathname==='/lich-chup' && document.querySelector('.gcal-link')");
+    await evaluate('sessionStorage.clear();true');
+    await rpc('Page.reload');
+    await wait('document.querySelector(".gcal-link:not(:disabled)")');
+    await size();
+    check((await evaluate(linkText)) === 'Kết nối Google Calendar', label + ' label when off');
+    await checkRow(label + ' off', true, width === 1280 && font === 16);
+    await evaluate('document.querySelector(".gcal-link").focus()');
+    await enter();
+    await wait('document.querySelector("dialog[open]")');
+    await frame();
+    check(await dialogHas('Thêm lịch chụp vào Google Calendar?'), label + ' title');
+    check(await dialogHas('Quyền riêng tư'), label + ' privacy');
+    check(
+      (await dialogHas('Đồng ý và kết nối')) && (await dialogHas('Để sau')),
+      label + ' both buttons',
+    );
+    check(
+      await evaluate('document.querySelector("dialog[open]").contains(document.activeElement)'),
+      label + ' focus in dialog',
+    );
+    await fits(label + ' dialog fits');
+    await dialogLayout(label + ' confirm', font > 16);
+    check(await evaluate(unbroken), label + ' broken word');
+    await escape();
+    await wait('!document.querySelector("dialog[open]")');
+    check(
+      await evaluate('document.activeElement===document.querySelector(".gcal-link")'),
+      label + ' focus back after Escape',
+    );
+    await evaluate('document.querySelector(".gcal-link").click()');
+    await wait('document.querySelector("dialog[open]")');
+    await clickText('Để sau');
+    await wait('!document.querySelector("dialog[open]")');
+    await evaluate('document.querySelector(".gcal-link").click()');
+    await wait('document.querySelector("dialog[open]")');
+    await doubleClickText('Đồng ý và kết nối');
+    await wait('location.search==="" && document.querySelector(".gcal-notice")');
+    check(
+      await evaluate('document.querySelector(".gcal-notice").textContent.includes("Đã kết nối")'),
+      label + ' connected notice',
+    );
+
+    // B. A booking waiting for its deposit says when it will be added.
+    await evaluate('sessionStorage.clear();true');
+    await go('/lich-chup/GS-1024');
+    await size();
+    await checkRow(label + ' detail', false);
+    await evaluate('document.querySelector(".gcal-link").click()');
+    await wait('document.querySelector("dialog[open]")');
+    check(
+      await dialogHas('Sẽ tự thêm sau khi đặt cọc thành công và lịch được xác nhận.'),
+      label + ' deposit wording',
+    );
+    await dialogLayout(label + ' deposit', font > 16);
+    await escape();
+    await wait('!document.querySelector("dialog[open]")');
+
+    // C. Connected but failed: retry or reconnect, one request, then syncing and synced.
+    await evaluate(
+      'sessionStorage.clear();sessionStorage.setItem("calsync","1");sessionStorage.setItem("calerr","1");true',
+    );
+    await go('/lich-chup/GS-1020');
+    await size();
+    check(
+      (await evaluate(linkText)) === 'Thử lại đồng bộ' &&
+        (await evaluate('!!document.querySelector(".gcal-mark.is-alert")')),
+      label + ' error label and mark',
+    );
+    await evaluate('document.querySelector(".gcal-link").click()');
+    await wait('document.querySelector("dialog[open]")');
+    check(
+      (await dialogHas('Thử lại')) && (await dialogHas('Kết nối lại')),
+      label + ' retry and reconnect',
+    );
+    await fits(label + ' error dialog fits');
+    await dialogLayout(label + ' error', font > 16);
+    check(await evaluate(unbroken), label + ' error broken word');
+    await doubleClickText('Thử lại');
+    await wait('document.querySelector("dialog[open]")?.textContent.includes("Đang cập nhật")');
+    check(
+      (await evaluate('requests===1')) &&
+        (await evaluate(linkText)) === 'Đang đồng bộ…' &&
+        (await evaluate('!!document.querySelector(".gcal-mark.is-spin")')),
+      label + ' single retry, syncing label and spinner',
+    );
+
+    // D. Synced: open Google Calendar or disconnect.
+    await evaluate('window.deliver=true;true');
+    await wait('document.querySelector("dialog[open]")?.textContent.includes("Đã có trong lịch")');
+    check(
+      (await evaluate(linkText)) === 'Xem trên Google Calendar' &&
+        (await evaluate('!!document.querySelector(".gcal-mark.is-check")')),
+      label + ' synced label and tick',
+    );
+    check(
+      await evaluate(
+        '(()=>{const a=document.querySelector("dialog[open] a[href^=\\"https://calendar.google.com\\"]");return !!a&&a.target==="_blank"&&a.rel.includes("noopener")})()',
+      ),
+      label + ' open-calendar link',
+    );
+    await fits(label + ' synced dialog fits');
+    await dialogLayout(label + ' synced', font > 16);
+    await clickText('Ngắt kết nối');
+    await wait('document.querySelector("dialog[open]")?.textContent.includes("Đã ngắt kết nối")');
+    check(
+      await evaluate(
+        '(()=>{const a=document.querySelector("dialog[open] a[href^=\\"https://myaccount.google.com\\"]");return !!a&&a.getBoundingClientRect().height>=44&&document.documentElement.scrollWidth<=innerWidth})()',
+      ),
+      label + ' revoke fallback link',
+    );
+    await dialogLayout(label + ' disconnected', font > 16);
+    await escape();
+    await wait('!document.querySelector("dialog[open]")');
+    check((await evaluate(linkText)) === 'Kết nối Google Calendar', label + ' back to off');
+    console.info('Checked ' + label);
+  }
   if (errors.length) throw Error(errors.join(', '));
 } finally {
   ws?.close();
