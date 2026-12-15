@@ -1,6 +1,6 @@
 # Kế hoạch sửa trước khi nộp PA#4 — đợt 1
 
-> Tài liệu nội bộ. Vy chốt ngày 15/12/2026. **Hạn: 22:00 thứ Tư 23/12/2026** (hạn nộp PA#4; ngày 15/12 hạn dời từ 22:00 16/12, ngoại lệ JPEG của AGENTS.md §7 gia hạn cùng mốc).
+> Tài liệu nội bộ. Vy chốt ngày 15/12/2026. **Hạn: 22:00 thứ Tư 23/12/2026** (hạn nộp PA#4 theo Vy thông báo cho nhóm ngày 15/12, dời từ 22:00 16/12; ngoại lệ JPEG của AGENTS.md §7 gia hạn cùng mốc). Repo chưa lưu thông báo của môn về hạn mới; rubric `docs/requires/PA4-rubric-express-back-end.md` dòng 5 vẫn ghi 16/12.
 > Đợt 2 (PA#5 và test e2e, 17–21/12) và đợt 3 (bản `final`, slide, video, 22–23/12) sẽ có file riêng.
 >
 > Nguồn: rubric `docs/requires/PA4-rubric-express-back-end.md`, kiểm trên `main` `0f00df61`.
@@ -16,7 +16,7 @@
 
 1. **Sáng 16/12**, Vy đẩy khung BACKEND.md (V3) và gửi tên nhánh cùng SHA cho Hằng và Yến. Trong lúc chờ, Hằng làm H3, Yến làm Y2. Hằng gửi H2, Yến gửi Y3 kèm kết quả Y2 cho Vy để gộp SAR (V4).
 2. Hằng và Yến có thể dựa vào nhánh V3 để làm H1, Y1 và review phần kế thừa. Nếu V3 chưa vào `main`, dùng merge commit để lấy khung, chờ PR chứa V3 merge rồi mới mở PR của mình vào `main` theo AGENTS.md §7.
-3. **Tối 16/12**, sau khi chốt #96 (V5) và merge các phần sửa của cả ba người, Vy chạy V6 trên `main`. Nếu cần sửa, merge phần sửa và kiểm lại trước khi chốt hồ sơ.
+3. Sau khi chốt #96 (V5, lúc Vy chốt hồ sơ) và merge các phần sửa của cả ba người, Vy chạy V6 trên `main`. V5 và V6 chỉ có thứ tự này, không có mốc ngày riêng ngoài hạn nộp. Nếu cần sửa, merge phần sửa và kiểm lại trước khi chốt hồ sơ.
 4. Khi không còn việc mở cho bản nộp, Vy tạo PR V7 từ `main` mới nhất. Sau khi Yến review và PR được merge, Vy tạo tag, kiểm lại hồ sơ trên tag rồi đóng gói bản nộp.
 
 ## Việc và người làm
