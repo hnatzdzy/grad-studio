@@ -176,8 +176,8 @@ Each check runs on its own, on a fresh seed: stop the server, `npm run seed`, st
 | R2 — A booking only after the customer agrees | Yến | Y1 | Y1 | [R2](#r2) |
 | R3 — The server decides the money | Vy | `server/src/services/money.js` (`depositFor`, `remainingFor`), used by `services/payments.js` and `services/bookings-admin.js`; the amount is never read from a request | `server/test/R3-money.test.js` | [R3](#r3) |
 | R4 — The deposit holds the slot, and only then | Vy | `services/payments.js`, `repositories/payments.js`: one transaction locks booking, payment and resource keys, calls `checkClash`, then `assignStaff` and `scheduleReminders` | `server/test/R4-deposit.test.js` | [R4](#r4) |
-| R5 — Photo choice | Hằng | H1 | H1 | [R5](#r5) |
-| R6 — Steps in order | Hằng | H1 | H1 | [R6](#r6) |
+| R5 — Photo choice | Hằng | `saveSelection` in `server/src/services/gallery.js`, endpoint `PUT /api/bookings/{code}/selection` (customer role in `routes/gallery.js`): the owner in `ownedState`, the booking row locked, only `Đã đặt lịch`, refused once the 70% is paid, each ID a preview of that booking (`parseSelection`), at most the booking's own `editedPhotos` snapshot (`photoLimitOf` in `services/gallery-state.js`), never the catalogue | `server/test/R5-photo-choice.test.js`, `server/test/integration-selection-payment-final-link.test.js` | [R5](#r5) |
+| R6 — Steps in order | Hằng | `assertTransition` in `server/src/services/transitions.js` (Vy) decides `pay-remaining` for `services/payments.js` and `receive` for `receive` in `server/src/services/gallery.js` (`POST /api/bookings/{code}/receive`), which sets the booking and its conversation `Hoàn thành` in one transaction; `rulesOf` and `setStatus` in `server/src/services/staff-jobs.js` hold the staff steps; `saveFinalLink` in `services/bookings-admin.js` (Yến) refuses a link before the 70% and the finished edit | `server/test/R6-steps.test.js`, `server/test/R6-remaining-payment.test.js`, `server/test/R6-PO37-remaining-checkout.test.js`, `server/test/integration-selection-payment-final-link.test.js` | [R6](#r6) |
 | R7 — Changes and cancellations | Yến | Y1 | Y1 | [R7](#r7) |
 | R8 — A real payment gateway | Vy | `services/gateway.js` (VNPay HMAC-SHA512 over the sorted fields, merchant, reference, amount), `services/zalopay.js` (query over HTTPS, MAC, amount); `services/payments.js` applies a result once | `server/test/R8-gateway.test.js`, `server/test/R8-zalopay.test.js` | [R8](#r8) |
 | R9 — Reminder e-mails | Yến | Y1 | Y1 | [R9](#r9) |
@@ -185,7 +185,7 @@ Each check runs on its own, on a fresh seed: stop the server, `npm run seed`, st
 | S2 — A secret in the code | Vy | `server/src/config.js` is the only module that reads `process.env`; no fallback value; `.env` and `marking.env` in `.gitignore` | `server/test/S2-secret.test.js`, `server/test/config.test.js` | [S2](#s2) |
 | S3 — `cors()` open to every origin | Vy | `server/src/middleware/cors.js`: an `Access-Control-Allow-Origin` header only for the one origin in `CORS_ORIGIN`; no `cors` package | `server/test/S3-cors.test.js` | [S3](#s3) |
 | S4 — No ownership check | Vy | `requireAuth` and `requireRole` in `server/src/middleware/auth.js` before every handler; ownership in each service before reading or writing | `server/test/S4-ownership.test.js`, `server/test/S4-rubric-gaps.test.js`, `server/test/f7-api.test.js`, `server/test/admin.test.js` | [S4](#s4) |
-| S5 — An upload with no limits | Hằng | H1 | H1 | [S5](#s5) |
+| S5 — An upload with no limits | Hằng | `previewUpload` in `server/src/middleware/upload.js` (Multer in memory, one file of at most 2 097 152 bytes, the type from the first bytes only); `checkUpload` and `addPreview` in `server/src/services/staff-jobs.js` (the shoot job's assignee, the booking's step, a name the server makes up, in `UPLOAD_DIR`); `readPreview` in `server/src/services/gallery.js` and `preview` in `server/src/controllers/gallery.js` (the stored image type, `nosniff`) | `server/test/S5-upload.test.js` | [S5](#s5) |
 
 <a id="r1"></a>
 
@@ -387,13 +387,185 @@ The successful deposit itself needs a result signed by the gateway, so it is sho
 
 ### R5
 
-> **H1 — Hằng viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi.
+Checked on a fresh seed on 15 December 2026 (branch `hang/pa4-backend-h1` at `32288b7a`, `APP_NOW=2026-10-23T14:00`), the requests in this order. **Scope:** on a fresh seed GS-1024 waits for its deposit, so it has no preview to choose from. The seed's GS-1020 (Linh, `Đã đặt lịch`, 12 previews, no choice yet) is used instead; its snapshot is `Chân dung CV` with a limit of **10**. GS-1022 (An) has its 70% paid. The Premium limit of 30 on GS-1024 needs a sandbox deposit and Tuấn's uploads first, and was not run by hand; the test `R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it` covers it, with a test helper that puts GS-1024 in `Đã đặt lịch`.
+
+Ten photos, the limit, are saved in Linh's order:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001", "ph-GS-1020-002", "ph-GS-1020-003", "ph-GS-1020-004", "ph-GS-1020-005", "ph-GS-1020-006", "ph-GS-1020-007", "ph-GS-1020-008", "ph-GS-1020-009", "ph-GS-1020-010"] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "bookingStatus": "Đã đặt lịch", "photoLimit": 10,
+  "selection": { "photoIds": ["ph-GS-1020-001", …], "savedAt": "2026-10-23T14:00:00+07:00", "locked": false }, … } }
+```
+
+Eleven are refused, with the limit and the count:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001", "ph-GS-1020-002", "ph-GS-1020-003", "ph-GS-1020-004", "ph-GS-1020-005", "ph-GS-1020-006", "ph-GS-1020-007", "ph-GS-1020-008", "ph-GS-1020-009", "ph-GS-1020-010", "ph-GS-1020-011"] }
+```
+
+```http
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json
+
+{ "error": { "code": "PHOTO_LIMIT_EXCEEDED", "message": "Gói này cho chọn tối đa 10 ảnh, bạn đang chọn 11 ảnh.", "details": { "limit": 10, "chosen": 11 } } }
+```
+
+`GET /api/bookings/GS-1020/gallery` as Linh still answers the ten photos `ph-GS-1020-001` … `ph-GS-1020-010` with the same `savedAt`. A photo of another booking is refused by its place in the list:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001", "ph-GS-1022-001"] }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "photoIds[1]": "Ảnh này không thuộc booking của bạn." } } } }
+```
+
+Then, in the same order:
+
+| Request | Answer |
+| --- | --- |
+| customer2: `PUT /api/bookings/GS-1020/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.` |
+| Tuấn (staff): the same request | `403 FORBIDDEN`, the same message |
+| Linh: `PUT /api/bookings/GS-1024/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `409 INVALID_STATUS`, `Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch.` |
+| An: `PUT /api/bookings/GS-1022/selection` `{ "photoIds": ["ph-GS-1022-002"] }` (70% paid) | `409 INVALID_STATUS`, `Bạn đã thanh toán 70%, danh sách ảnh đã khóa.` |
+| An: `GET /api/bookings/GS-1022/gallery` | `200`, `selection` `{ "photoIds": ["ph-GS-1022-003", "ph-GS-1022-001"], …, "locked": true }`: the paid choice stays |
+
+Tests: `R5 exactly ten is saved in her order; a later save replaces the whole choice`, `R5 eleven for a limit of ten is 422 with details, and the previous choice stays`, `R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it`, `R5 class booking: 60 saved, 61 refused, also after the catalogue raises the count`, `R5 each wrong ID gets its own message, together, and nothing is saved`, `R5 the owner only, in the contract order: 401/403 role, 400 code, 404, 403 owner`, `R5 only while Đã đặt lịch: waiting, cancelled and completed bookings are 409`, `R5 once the remaining is paid the choice is locked: 409, nothing saved, notes too`, `R5 a live payment locks nothing: the choice can still be replaced` (`server/test/R5-photo-choice.test.js`); the save against a signed 70% confirmation, in both orders, in `server/test/integration-selection-payment-final-link.test.js`.
 
 <a id="r6"></a>
 
 ### R6
 
-> **H1 — Hằng viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi.
+Checked on a fresh seed on 15 December 2026 (branch `hang/pa4-backend-h1` at `32288b7a`, `APP_NOW=2026-10-23T14:00`), the requests in this order. On the seed GS-1020 (Linh) has its deposit paid and its shoot `Hoàn thành`, but no photo choice; GS-1022 (An) has its 70% paid (the seed's `pay-9002`) and its edit job `Hoàn thành`, but no final link. A 70% paid through the gateway needs a signed result, so for GS-1020 it is shown by its refusals; no request was sent to a gateway.
+
+The 70% before the photo choice is refused:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1020", "type": "remaining" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chưa thể thanh toán phần còn lại ở bước này." } }
+```
+
+`Nhận ảnh` before the 70%:
+
+```http
+POST /api/bookings/GS-1020/receive HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Bạn cần thanh toán 70% trước khi nhận ảnh." } }
+```
+
+| Request | Answer |
+| --- | --- |
+| Linh: `POST /api/bookings/GS-1024/receive` (waiting for its deposit) | `409 INVALID_STATUS`, `Booking này không thể nhận ảnh.` |
+| Tuấn: `PATCH /api/staff/jobs/job-GS-1020-edit` `{ "status": "Đang làm" }` | `409 INVALID_STATUS`, `Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.` |
+| Thảo: `PUT /api/admin/bookings/GS-1020/final-link` `{ "finalFileUrl": "https://files.example.org/GS-1020" }` | `409 INVALID_STATUS`, `Chỉ gắn link khi khách đã trả đủ và việc chỉnh ảnh đã hoàn thành.` |
+| Linh: `PUT /api/bookings/GS-1020/selection` `{ "photoIds": ["ph-GS-1020-003", "ph-GS-1020-001", "ph-GS-1020-007"] }` | `200`, `canPayRemaining: true` |
+
+With the choice saved, the 70% attempt is created for the booking's remaining amount; the signed URL is made locally and nothing is sent to VNPay:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1020", "type": "remaining" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1020", "type": "remaining", "amount": 483000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null },
+  "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=48300000&…&vnp_SecureHash=…" }
+```
+
+While it is live, the shoot cannot go back (PO 34), and `Nhận ảnh` is still refused:
+
+| Request | Answer |
+| --- | --- |
+| Tuấn: `PATCH /api/staff/jobs/job-GS-1020-shoot` `{ "status": "Đang làm" }` | `409 INVALID_STATUS`, `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau …`, `details.expiresAt` the attempt's `expiresAt` |
+| Linh: `POST /api/bookings/GS-1020/receive` | `409 INVALID_STATUS`, `Bạn cần thanh toán 70% trước khi nhận ảnh.` |
+
+GS-1022 is paid; without the final link `Nhận ảnh` is refused, with it the booking and its conversation become `Hoàn thành`, and a second press is refused:
+
+```http
+POST /api/bookings/GS-1022/receive HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Studio chưa gửi link ảnh cuối." } }
+```
+
+```http
+PUT /api/admin/bookings/GS-1022/final-link HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "finalFileUrl": "https://files.example.org/GS-1022" }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1022", "status": "Đã đặt lịch", "finalFileUrl": "https://files.example.org/GS-1022", … } }
+```
+
+```http
+POST /api/bookings/GS-1022/receive HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1022", "bookingStatus": "Hoàn thành", "finalFileUrl": "https://files.example.org/GS-1022", "canReceive": false, "receiveNotice": "Bạn đã nhận ảnh cho booking này.", … } }
+```
+
+`GET /api/conversations/conv-studio-1022` as An then answers `"status": "Hoàn thành"`, and `POST /api/bookings/GS-1022/receive` again is `409 INVALID_STATUS`, `Bạn đã nhận ảnh cho booking này.`
+
+Tests: `R6 the 70% is refused before the photo choice is saved`, `R6 the 70% is refused while the shoot job is not Hoàn thành`, `R6 the control: shoot done and a choice saved, the 70% is created for the remaining amount`, `R6 refused before the 70% is paid, also with the link, a live payment or a late result`, `R6 refused without the final link, even when paid`, `R6 refused for a booking waiting for its deposit or cancelled`, `R6 paid and linked: the booking and its conversation become Hoàn thành together`, `R6 atomic: when the conversation cannot be completed, the booking does not move either`, `R6 the edit job starts only after the 70% is paid (PO 29, 34)` (`server/test/R6-steps.test.js`); `R6 once the 70% is paid no further attempt is created, and only then Nhận ảnh is accepted` and `R6 PO35 a signed VNPay success received at the deadline is a late receipt, never Nhận ảnh, even with the final link` (`server/test/R6-remaining-payment.test.js`, results signed with a key made for the run); `R6 PO37 a double click on either provider creates one remaining attempt` (`server/test/R6-PO37-remaining-checkout.test.js`, ZaloPay stubbed in the test); the final link, `Nhận ảnh` and a second read in `server/test/integration-selection-payment-final-link.test.js`.
 
 <a id="r7"></a>
 
@@ -669,13 +841,89 @@ Tests: `server/test/S4-ownership.test.js` (conversations), `server/test/S4-rubri
 
 ### S5
 
-> **H1 — Hằng viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi.
+Checked on a fresh seed on 15 December 2026 (branch `hang/pa4-backend-h1` at `32288b7a`, `APP_NOW=2026-10-23T14:00`, `UPLOAD_DIR` an empty absolute folder outside the repository), the requests in this order. The uploads go to GS-1020's shoot job, which the seed gives to Tuấn; GS-1024 has no job before its deposit (see [S4](#s4)). From the **repository root** (the real JPEG's path is relative to it), with the tokens of `POST /api/auth/login` in `TUAN`, `MAI` and `STAFF3`, and two files made for the check in a scratch folder:
+
+```sh
+F=$(mktemp -d)
+# 2 097 153 bytes, one over the limit, starting with the JPEG signature FF D8 FF
+node -e "require('fs').writeFileSync(process.argv[1], Buffer.concat([Buffer.from([0xff,0xd8,0xff]), Buffer.alloc(2097150)]))" "$F/over.jpg"
+# an HTML page named photo.jpg
+printf '<!DOCTYPE html><title>x</title><script>alert(1)</script>\n' > "$F/photo.jpg"
+
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@$F/over.jpg;type=image/jpeg"
+# HTTP/1.1 413 Payload Too Large … {"error":{"code":"FILE_TOO_LARGE","message":"Ảnh tối đa 2 MB.","details":{"field":"photo","maxBytes":2097152}}}
+
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@$F/photo.jpg;type=image/jpeg"
+# HTTP/1.1 400 Bad Request … {"error":{"code":"VALIDATION_FAILED","message":"Dữ liệu chưa hợp lệ.","details":{"fields":{"photo":"Ảnh phải là JPEG hoặc PNG."}}}}
+
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;filename=../../index.js;type=text/html"
+# HTTP/1.1 201 Created … {"photo":{"photoId":"ph-GS-1020-013","bookingCode":"GS-1020","url":"/api/previews/ph-GS-1020-013","alt":"Ảnh xem trước 013 của booking GS-1020","uploadedAt":"2026-10-23T14:00:00+07:00"}}
+```
+
+The first two are refused and leave `UPLOAD_DIR` with the 15 files the seed copied and GS-1020 with 12 previews. The third sends the part header `filename="../../index.js"` with `Content-Type: text/html`; the server reads neither: it stores the 51 139 bytes as `<random UUID>.jpg` inside `UPLOAD_DIR` (nothing is written at `../../index.js`), with `content_type` `image/jpeg` from the first bytes. Read back:
+
+```http
+GET /api/previews/ph-GS-1020-013 HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: image/jpeg
+Content-Length: 51139
+Cache-Control: private, no-store
+X-Content-Type-Options: nosniff
+```
+
+The body is the same bytes as `mock/data/previews/ph-GS-1020-001.jpg` (SHA-256 `f4cace54…0d4c821f`). Then, in the same order, each refused request leaves the folder and the previews unchanged:
+
+| Request (`curl -F` parts) | Answer |
+| --- | --- |
+| Tuấn: a file of exactly 2 097 152 bytes starting `FF D8 FF` (made as above with `Buffer.alloc(2097149)`) | `201`, `ph-GS-1020-014` |
+| Tuấn: `photo=@mock/data/previews/ph-GS-1020-001.jpg` and `note=hello` | `400 VALIDATION_FAILED`, `details.fields.note` `Trường này không được hỗ trợ.` |
+| Tuấn: two `photo` files | `400 VALIDATION_FAILED`, `details.fields.photo` `Mỗi lần chỉ đăng một ảnh.` |
+| Mai: the real JPEG to her own `job-GS-1020-makeup` | `403 FORBIDDEN`, `Chỉ người được giao việc chụp ảnh mới đăng được ảnh xem trước.` |
+| staff3: the real JPEG to `job-GS-1020-shoot` | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.` |
+| Tuấn: the real JPEG to `job-GS-1022-shoot` (70% paid) | `409 INVALID_STATUS`, `Khách đã trả đủ 70%, không thêm ảnh xem trước được nữa.` |
+| no token: the real JPEG to `job-GS-1020-shoot` | `401 UNAUTHENTICATED`, `Bạn cần đăng nhập.` |
+
+At the end `UPLOAD_DIR` holds the 15 seed files and two new `<random UUID>.jpg` files, one for each `201`.
+
+Tests: `S5 one byte over the limit is 413 with details`, `S5 HTML sent as a JPEG is refused by its first bytes`, `S5 the file name ../../index.js and a declared text/html type are ignored`, `S5 exactly 2 097 152 bytes is accepted`, `S5 a real JPEG: 201, a server-made name in UPLOAD_DIR, the same bytes read back`, `S5 a real PNG is stored and served as image/png; both previews are listed in order`, `S5 each wrong form gets its field message; then a valid upload is the first number`, `S5 who may upload, checked before the file: 401, 403 role, 404, 403 owner and job type`, `S5 a cancelled or completed booking, or a paid remaining, takes no more previews` (`server/test/S5-upload.test.js`; the refused ones check that no file and no row are left).
 
 <a id="uploads"></a>
 
 ## 6. Uploads
 
-> **H1 — Hằng viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi. Nội dung: loại file nhận, giới hạn dung lượng, file lưu ở đâu (`UPLOAD_DIR`), ai được mở ảnh.
+One upload: a preview photo, `POST /api/staff/jobs/{jobId}/photos` ([staff-jobs.md](docs/api/staff-jobs.md)). The requests that show it are in [S5](#s5).
+
+**What it accepts.** `multipart/form-data` with one part, the file in the field `photo`, with a `filename` parameter whose value is never read.
+
+| Limit | Value |
+| --- | --- |
+| Type | JPEG (the file starts with `FF D8 FF`) or PNG (`89 50 4E 47 0D 0A 1A 0A`), decided by `sniffImage` in `server/src/middleware/upload.js` from the first bytes only; the part's file name and declared type are ignored |
+| Size | 1 byte to 2 097 152 bytes (2 MiB, `MAX_PREVIEW_BYTES`); exactly 2 097 152 is accepted, one byte more is `413 FILE_TOO_LARGE` with `details` `{ "field": "photo", "maxBytes": 2097152 }` |
+| Files | One per request; a second is `400`, `Mỗi lần chỉ đăng một ảnh.` |
+| Other fields | Refused with `400`, `Trường này không được hỗ trợ.` per field. Multer also caps a request at 10 text fields of 1 024 bytes and 20 parts |
+
+**In what order.** `checkUpload` (`server/src/services/staff-jobs.js`) runs before the body is read: the token and the `staff` role, the job (`404`), its assignee (`403`), a `shoot` job (`403`), the booking `Đã đặt lịch` and its 70% not paid (`409`). Then Multer reads the file into memory, not to disk, and `previewUpload` checks the size, the count, the fields and the first bytes. Only then `addPreview`, in one transaction that locks the booking, checks the job and the booking again, takes the next number (`ph-<code>-NNN`), writes the bytes under a name it makes up, `<random UUID>.jpg` or `.png`, and adds the `previews` row: `file_name`, `content_type` (from the first bytes), `size_bytes`, `uploaded_by`, `uploaded_at`. If the transaction fails after the write, the file is deleted. A refused request therefore stores no file and no row.
+
+**Where files go.** The folder in `UPLOAD_DIR` (`server/.env`, read by `server/src/config.js`). `.env.example` has `UPLOAD_DIR=uploads`, a path relative to the folder the server is started from: with `npm start` in `server/` that is `server/uploads/`, outside `server/src/` and in `.gitignore`. An absolute path outside the repository works the same; the checks in this file used one. The stored name is never a name the client sent. `npm run seed` copies the 15 seed previews from `mock/data/previews/` into the folder as `seed-ph-GS-1020-001.jpg` … `seed-ph-GS-1022-003.jpg`, the names the `previews` rows hold.
+
+**Who may open them.** `GET /api/previews/{photoId}` ([gallery.md](docs/api/gallery.md)), with the token in the `Authorization` header only (`S5 a token in the query string is not accepted`). `readPreview` in `server/src/services/gallery.js` checks the caller before opening any file, refuses a stored name that is not a bare file name, and answers the stored `content_type`. Checked on a fresh seed on 15 December 2026 with `ph-GS-1020-001` (Linh's booking GS-1020; Tuấn holds its shoot and edit jobs, Mai its make-up job):
+
+| Caller | Answer |
+| --- | --- |
+| Linh, the booking's customer | `200`, `Content-Type: image/jpeg`, `Content-Length: 51139`, `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`; bytes `FF D8 FF` … `FF D9`, the same as `mock/data/previews/ph-GS-1020-001.jpg` |
+| Tuấn, assigned the shoot and edit jobs | `200`, the same headers and bytes |
+| Mai, assigned only the make-up job | `404 NOT_FOUND`, `Không tìm thấy ảnh này.` |
+| staff3, not assigned | `404 NOT_FOUND`, the same |
+| customer2 and An, other customers | `404 NOT_FOUND`, the same |
+| Thảo (Admin), the Superadmin | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.` |
+| no token | `401 UNAUTHENTICATED`, `Bạn cần đăng nhập.` |
+| Linh, `ph-GS-1020-999` (no such photo) | `404 NOT_FOUND`, `Không tìm thấy ảnh này.`: the same answer as a photo she may not see |
+
+A staff member assigned only the edit job may read too (`holdsShootOrEdit` in `server/src/repositories/gallery.js`); the seed has no such person, so that case is read from the code, not shown by a request. Tests: `S5 the owner and the shoot or edit assignee read it; others get 404, Admin 403, no token 401`, `S5 previews stay readable by the same people after the booking is cancelled`. The contract example of this read, `GET /api/previews/ph-GS-1020-001` in `gallery.md`, gets the 200 JPEG above; the course checker's strict mode still reports it as a failure because the example shows no body ([Not done](#not-done)).
 
 ## 7. Sign-in
 
