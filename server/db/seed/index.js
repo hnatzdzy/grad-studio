@@ -27,6 +27,11 @@ export const SEED_FILES = [
 
 export const DEMO_PASSWORD = 'demo1234';
 
+// The demo password's bcryptjs hash (cost 10, random salt), computed once per process. `npm run
+// seed` seeds once, so nothing changes there; a test file reseeds before every test and would
+// otherwise spend a full bcrypt hash on each reseed.
+let demoPasswordHash = null;
+
 /**
  * @param {import('pg').Pool} db
  * @param {{ uploadDir?: string | null }} [options] where the preview files are copied
@@ -34,7 +39,8 @@ export const DEMO_PASSWORD = 'demo1234';
 export async function seed(db, { uploadDir = null } = {}) {
   await migrate(db);
   // One hash for every seeded account; each sign-in still checks it with bcryptjs.
-  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
+  demoPasswordHash ??= bcrypt.hash(DEMO_PASSWORD, 10);
+  const passwordHash = await demoPasswordHash;
   const client = await db.connect();
   try {
     await client.query('BEGIN');
