@@ -14,32 +14,47 @@ Who owns which feature and rule: `docs/team/KE-HOACH.md` §10.1.
 
 ## 2. How to run
 
-Needs Node 22.9 or later and PostgreSQL 17. Everything below is run in `server/`.
+Needs Node 22.9 or later, PostgreSQL 17 and, for the reminder e-mails, Mailpit. **Each step says where to run it**: the repository root or `server/`. Use three databases: `gradstudio` for the demo (`npm run seed`, `npm start`, `npm run reminders`; kept), `gradstudio_test` for `npm test` (erased) and `gradstudio_check_test` for the contract runner (reset before every file).
 
-**1. PostgreSQL 17.** With Docker (no password; the container listens on your machine only):
+**1. PostgreSQL 17** (any folder). With Docker, no password, listening on this machine only. The second line waits until PostgreSQL accepts TCP connections, which happens only after the image's first-start setup has finished:
 
 ```sh
 docker run -d --name gradstudio-pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=gradstudio -p 127.0.0.1:55437:5432 postgres:17
+docker exec gradstudio-pg sh -c 'until pg_isready -h 127.0.0.1 -U postgres -q; do sleep 1; done'
 docker exec gradstudio-pg createdb -U postgres gradstudio_test
+docker exec gradstudio-pg createdb -U postgres gradstudio_check_test
 ```
 
-Without Docker, install PostgreSQL 17 and run `createdb gradstudio` and `createdb gradstudio_test`. Keep two databases: **`npm test` erases the database in `DATABASE_URL`**, so run the tests against `gradstudio_test`, never against the one you demo with. It refuses a database that has tables, whose name does not end in `_test` and that the tests never used (the demo database after `npm run seed`); an empty database is accepted, whatever its name. The examples in this file use `127.0.0.1:55437`, the port the recorded checks used; any local port works if every URL agrees.
+Without Docker, install PostgreSQL 17 and run `createdb gradstudio`, `createdb gradstudio_test` and `createdb gradstudio_check_test`. **`npm test` erases the database in `DATABASE_URL`**, so never point it at the demo database. It refuses a database that has tables, whose name does not end in `_test` and that the tests never used (the demo database after `npm run seed`); an empty database is accepted, whatever its name. The examples in this file use `127.0.0.1:55437`; any local port works if every URL agrees. On Windows a port can be reserved by Hyper-V (`netsh int ipv4 show excludedportrange protocol=tcp`): `docker run` then fails with `bind: An attempt was made to access a socket in a way forbidden by its access permissions`, and another port must be used, as happened on 15 December 2026 with 55437 on one of our machines.
 
-**2. Install and configure.**
+**2. Install and configure** (in `server/`):
 
 ```sh
+cd server
 npm ci --ignore-scripts
 cp .env.example .env
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-Edit `.env`: `JWT_SECRET` has no default and the server does not start without it; `DATABASE_URL` is `postgres://postgres@127.0.0.1:55437/gradstudio`. Set `UPLOAD_DIR` to an absolute folder outside the repository (see the table below). `.env` is never committed. A variable already set in your shell wins over `.env`, which is how the tests use the other database:
+Edit `.env`: replace the placeholder of `JWT_SECRET` with the random value printed by the last line (`src/config.js` only refuses a missing or empty value, so the placeholder would start the server without being a secret); set `DATABASE_URL=postgres://postgres@127.0.0.1:55437/gradstudio`; set `UPLOAD_DIR` to an absolute folder outside the repository (see the table below). `.env` is never committed.
+
+**3. Tests** (in `server/`), against `gradstudio_test`. A variable already set in the shell wins over `.env`. In bash the assignment below holds for this one command only:
 
 ```sh
-DATABASE_URL=postgres://postgres@127.0.0.1:55437/gradstudio_test npm test          # bash
-$env:DATABASE_URL = 'postgres://postgres@127.0.0.1:55437/gradstudio_test'; npm test   # PowerShell
+DATABASE_URL=postgres://postgres@127.0.0.1:55437/gradstudio_test npm test
 ```
 
-**3. Run.**
+In PowerShell, `$env:DATABASE_URL = …` stays set for every later command in the same window, and `npm run seed`, `npm start` and `npm run reminders` would then use the test database. Run the tests in a window of their own, or restore the variable afterwards:
+
+```powershell
+$old = $env:DATABASE_URL
+try { $env:DATABASE_URL = 'postgres://postgres@127.0.0.1:55437/gradstudio_test'; npm test }
+finally { if ($null -eq $old) { Remove-Item Env:DATABASE_URL } else { $env:DATABASE_URL = $old } }
+```
+
+**4. Demo** (in `server/`, in a shell where `DATABASE_URL` is not set, so `.env` decides): `npm run seed`, then `npm start`. `npm run reminders` uses the same `.env`, so it works on the database Express serves.
+
+**Commands** (all in `server/`):
 
 | Command | What it does | Data |
 | --- | --- | --- |
@@ -53,7 +68,7 @@ $env:DATABASE_URL = 'postgres://postgres@127.0.0.1:55437/gradstudio_test'; npm t
 
 For the reminder e-mails, Mailpit catches the mail on `SMTP_PORT` and shows it on <http://localhost:8025>: `docker run -d --name gradstudio-mail -p 1025:1025 -p 8025:8025 axllent/mailpit`.
 
-For the client, use a second terminal from the repository root: `npm ci --ignore-scripts --prefix client`, `npm run build --prefix client`, then `npm run preview --prefix client -- --host 127.0.0.1`. The default preview is 4173 and proxies `/api` to 3001. For Vite development use `npm run dev --prefix client`; set both gateway return URLs to `http://localhost:5173/ket-qua-thanh-toan` for that session. A custom API port also requires matching proxy configuration. Stop the mock before starting Express on the same port. These client commands were checked against `client/package.json` and `client/vite.config.js`; no fresh browser/build acceptance was run for this documentation change.
+For the client, use a second terminal **from the repository root**: `npm ci --ignore-scripts --prefix client`, `npm run build --prefix client`, then `npm run preview --prefix client -- --host 127.0.0.1`. The default preview is 4173 and proxies `/api` to 3001. For Vite development use `npm run dev --prefix client`; set both gateway return URLs to `http://localhost:5173/ket-qua-thanh-toan` for that session. A custom API port also requires matching proxy configuration. Stop the mock before starting Express on the same port. These client commands were checked against `client/package.json` and `client/vite.config.js`; no fresh browser/build acceptance was run for this documentation change.
 
 **Variables** (all read in `src/config.js`, all in `.env.example`):
 
@@ -82,13 +97,13 @@ For the client, use a second terminal from the repository root: `npm ci --ignore
 | `GOOGLE_LOGIN_CLIENT_ID` | no | Public Web Client ID for customer Google sign-in (`google-login.md`); empty hides the Google button |
 | `CALENDAR_CLIENT_ID` | no | Only read to refuse sign-in when it equals `GOOGLE_LOGIN_CLIENT_ID`; Calendar sync itself is not in `main` (PR #96) |
 
-**Contract check.** Install the locked server dependencies with `npm ci --ignore-scripts --prefix server`. Set `DATABASE_URL` to a disposable PostgreSQL database whose name ends in `_test`, set a random `JWT_SECRET`, and use `APP_NOW=2026-10-23T14:00` for the seeded story. The runner refuses a non-test database because it resets and seeds before every file. With sandbox configuration already in the environment, run:
+**Contract check** (from the **repository root**, not `server/`: the runner is `checks/run-server-contract.mjs`). Install the locked server dependencies with `npm ci --ignore-scripts --prefix server`. Set `DATABASE_URL` to a disposable PostgreSQL database whose name ends in `_test` (`gradstudio_check_test` above), set a random `JWT_SECRET`, and use `APP_NOW=2026-10-23T14:00` for the seeded story. The runner refuses a non-test database because it resets and seeds before every file. With sandbox configuration already in the environment, run:
 
 ```sh
 node --env-file-if-exists=server/.env checks/run-server-contract.mjs --output checks/server-contract-results.json
 ```
 
-The runner starts a fresh Express process per file, runs every resource with strict values, checks aggregate endpoint-table coverage and exits nonzero for failures or absent endpoints. `--only bookings-customer.md` is a partial diagnostic, not a full pass. CI uses no resource filter. Mock gates and backend checks are independent jobs; server test failures do not suppress the separate PA#4 contract step, whose JSON report is uploaded even when examples fail. CI's randomly generated gateway signing key and `CONTRACTCHECK` merchant label exercise local contract responses/refusals only; they do not prove a live sandbox charge.
+The runner starts a fresh Express process per file, runs every resource with strict values, checks aggregate endpoint-table coverage and exits nonzero for failures or absent endpoints. `--only bookings-customer.md` is a partial diagnostic, not a full pass. CI uses no resource filter. Mock gates and backend checks are independent jobs; server test failures do not suppress the separate PA#4 contract step, whose JSON report is uploaded even when examples fail. CI's randomly generated gateway signing key and `CONTRACTCHECK` merchant label exercise local contract responses/refusals only; they do not prove a live sandbox charge. Run from `server/`, the same command fails with `Cannot find module '…/server/checks/run-server-contract.mjs'`. Run from the root on 15 December 2026 against `gradstudio_check_test`: 206/207 examples, the one failure `gallery.md:443` as in CI; on Windows the checker process of `README.md`, `catalogue.md` and `google-login.md` aborted after answering all their examples (`Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c`), so the runner counted 14/18 files there against 17/18 on Linux in CI.
 
 ## 3. Demo accounts
 
@@ -98,7 +113,7 @@ The runner starts a fresh Express process per file, runs every resource with str
 | --- | --- | --- | --- | --- |
 | linh | customer | `linh@gradstudio.test` | `demo1234` | Linh of the brief: GS-1024 (`Chờ cọc 30%`), GS-1020 (`Đã đặt lịch`), the conversation `conv-linh-pending` with a proposal she has not answered |
 | customer2 | customer | `customer2@gradstudio.test` | `demo1234` | Another customer, with the conversation `conv-customer2-question` of their own and no booking |
-| an | customer | `an@gradstudio.test` | `demo1234` | Existing seeded customer An, owner of GS-1022; used by the B5 booking review examples after the documented final-link and receipt steps |
+| an | customer | `an@gradstudio.test` | `demo1234` | An, owner of GS-1021 (`Chờ cọc 30%`, deposit attempt `pay-9004` still running), GS-1022 (`Đã đặt lịch`, all paid and edited, waiting for the final link) and GS-1023 (`Chờ cọc 30%`, deposit `pay-9003` paid, waiting for a new time: PO 38); used by R7, R9 and the booking review examples |
 | thao | admin | `thao@gradstudio.test` | `demo1234` | Thảo, the Admin who proposes times and creates bookings |
 | mai | staff | `mai@gradstudio.test` | `demo1234` | Mai, make-up (`staff:mai`), busy 08:00–12:00 on 24/10/2026 |
 | tuan | staff | `tuan@gradstudio.test` | `demo1234` | Tuấn, shoot and edit (`staff:tuan`) |
@@ -145,7 +160,7 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 
 ### Database and seed
 
-See *How to run* for `npm run seed` (destructive) and `npm run migrate` (keeps data). The seed files in `server/db/seed/` each delete their own rows and add them again in one transaction, so a seeded and an empty database end in the same state. The preview images are copied into `UPLOAD_DIR` under names the seed makes up.
+See *How to run* for `npm run seed` (destructive) and `npm run migrate` (keeps data). The seed files in `server/db/seed/` each delete their own rows and add them again in one transaction, so a seeded and an empty database end with the same story data: accounts, catalogue, schedule, conversations, bookings, payments, previews and reminders, and through `ON DELETE CASCADE` the reviews and notification reads that hang on them. The seed does not empty `google_login_challenges`, the short-lived nonces of a Google sign-in started with `GOOGLE_LOGIN_CLIENT_ID` set; with Google sign-in off (the default in `.env.example`) the table stays empty. The preview images are copied into `UPLOAD_DIR` under names the seed makes up.
 
 **Release scope.** `main` (`0f00df61`) has all 16 files listed above. Migration 010 is applied once through `schema_migrations`, never by an ordinary payment read. It backfills pending attempts from an existing persisted deadline or a trusted stored VNPay URL, keeps terminal payments and reconciliation JSON unchanged, and does not turn a processed attempt pending. Migration 009 preserves invalidated proposal history/reason; 011 stores first-read timestamps per Admin. Source: `server/db/migrations/`, `server/src/db.js` and `server/test/R8-clock-backfill.test.js`.
 
@@ -392,7 +407,24 @@ Tests: `R3 deposit uses the agreed price and signs the gateway amount in hundred
 
 ### R4
 
-Checked on a fresh seed on 15 December 2026. Creating a payment attempt holds nothing. After `POST /api/payments` for GS-1024's deposit (201, as in [R3](#r3)), the agreed slot is still free and the booking still waits:
+Checked on a fresh seed on 15 December 2026. Creating a payment attempt holds nothing. First create it:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?…&vnp_TxnRef=…&vnp_SecureHash=…" }
+```
+
+The agreed slot is still free and the booking still waits:
 
 ```http
 POST /api/availability/check HTTP/1.1
@@ -564,7 +596,24 @@ Content-Type: application/json
 
 ### R8
 
-Checked on a fresh seed on 15 December 2026. Start with `POST /api/payments` for GS-1024's deposit as Linh (201, as in [R3](#r3)) and take `vnp_TxnRef` from its `redirectUrl`. A result without a valid signature is refused, whatever it claims. Unsigned:
+Checked on a fresh seed on 15 December 2026. First create the attempt, and take `vnp_TxnRef` from its `redirectUrl`:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?…&vnp_TxnRef=…&vnp_SecureHash=…" }
+```
+
+A result without a valid signature is refused, whatever it claims. Unsigned:
 
 ```http
 POST /api/payments/vnpay/confirm HTTP/1.1
@@ -581,7 +630,24 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
 ```
 
-With a made-up signature (`vnp_SecureHash` of 128 zeros added to the same fields), and with a forged reference, the answer is the same `400`:
+With a made-up signature (the same fields and `vnp_SecureHash` of 128 zeros):
+
+```http
+POST /api/payments/vnpay/confirm HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "parameters": "vnp_TmnCode=<VNP_TMN_CODE>&vnp_TxnRef=<vnp_TxnRef>&vnp_Amount=54000000&vnp_ResponseCode=00&vnp_TransactionStatus=00&vnp_SecureHash=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
+```
+
+With a forged reference and amount, no signature:
 
 ```http
 POST /api/payments/vnpay/confirm HTTP/1.1
@@ -927,7 +993,7 @@ Tests: `S3 a request from another origin gets no Access-Control-Allow-Origin, an
 
 ### S4
 
-Checked on a fresh seed on 15 December 2026: every request of the rubric's S4 list, then the data is unchanged. As customer2, on Linh's booking and conversation:
+Checked on a fresh seed on 15 December 2026, then the data is unchanged. **Scope:** on a fresh seed GS-1024 waits for its deposit, so it has no job and no preview yet. The rubric's staff3 upload and the preview reads are therefore shown on GS-1020 (Tuấn's jobs, Linh's previews), which the seed has; the same checks on a GS-1024 preview need a sandbox deposit, Tuấn's upload and the new photo id, and were not run by hand. `server/test/S4-rubric-gaps.test.js` covers that GS-1024 path automatically, with a test helper that puts the booking in `Đã đặt lịch` (`S4 staff3 cannot upload to GS-1024 or create a file while the assignee can`, `S4 an existing GS-1024 preview is private to its customer and assignees`). As customer2, on Linh's booking and conversation:
 
 ```http
 GET /api/bookings/GS-1024 HTTP/1.1
@@ -957,6 +1023,8 @@ As staff3, on the jobs of GS-1024 (none yet: it waits for its deposit) and of GS
 | `PATCH /api/staff/jobs/job-GS-1020-shoot` `{ "status": "Đang làm" }` | `403 FORBIDDEN` |
 | upload to `job-GS-1020-shoot`, below | `403 FORBIDDEN`, no file written to `UPLOAD_DIR` |
 | `GET /api/staff/jobs` | `200` `{ "jobs": [] }`: only their own |
+
+From the **repository root** (the photo path is relative to it):
 
 ```sh
 curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
@@ -1012,7 +1080,7 @@ Tests: `server/test/S4-ownership.test.js` (conversations), `server/test/S4-rubri
 
 **VNPay limitation: no IPN.** This implementation has no server-to-server VNPay IPN endpoint or independent VNPay status-query job. Confirmation depends on the signed return query reaching the customer's authenticated browser and then the confirmation endpoint. If the customer closes the tab after the gateway collects money, loses the return query, or never completes authenticated confirmation, the application may not learn that the gateway collected the money. A later expiry check can mark the attempt `Thất bại` without crediting the booking. That application status does not prove that no money was collected. If a valid result is eventually verified after the deadline, PO 35's late-receipt reconciliation applies; it does not credit the booking automatically. The human report covers VNPay's bank-card path, not VNPay QR or lost-return recovery.
 
-**Payment review follow-ups.** Hằng's [PR #76 review](https://github.com/NhatVy177/grad-studio/pull/76#issuecomment-7510286781) identified mixed expiry clocks and per-read legacy recovery. Commit `c544f2f` from #80, now in #84, uses explicit app/actual clocks and migration 010 instead. Main does not yet have that commit. Stop the server and run `npm run migrate` against its existing database before restarting to upgrade without reseeding. Reads recognize trusted legacy VNPay deadlines without metadata writes. Migration 009 is the separate PO 36 change. The original PA#3 mock-error example remains intact; the PA#4 ordinary-booking example is separate. Current complete-contract failures are reported under Not done, not hidden as missing teammate work.
+**Payment review follow-ups.** Hằng's [PR #76 review](https://github.com/NhatVy177/grad-studio/pull/76#issuecomment-7510286781) identified mixed expiry clocks and per-read legacy recovery. Commit `c544f2f` from #80 uses explicit app/actual clocks and migration 010 instead; `main` has it (`git merge-base --is-ancestor c544f2f 0f00df61`). Stop the server and run `npm run migrate` against its existing database before restarting to upgrade without reseeding. Reads recognize trusted legacy VNPay deadlines without metadata writes. Migration 009 is the separate PO 36 change. The original PA#3 mock-error example remains intact; the PA#4 ordinary-booking example is separate. Current complete-contract failures are reported under Not done, not hidden as missing teammate work.
 
 **ZaloPay sandbox.** Apply the migrations, set the merchant App ID as `ZALOPAY_APP_ID` and the merchant Key1 as `ZALOPAY_KEY_ONE` in `server/.env` or the private marking attachment, and set `ZALOPAY_RETURN_URL` to `/ket-qua-thanh-toan` on the client preview origin. The customer chooses ZaloPay or VNPay before creating an attempt. ZaloPay opens the sandbox wallet QR checkout. On return, or when the customer presses **Kiểm tra thanh toán** on an existing attempt, Express queries the sandbox over HTTPS and checks the confirmed amount before applying it. A reachable webhook is unnecessary for those two paths. A merchant sandbox account and the sandbox app are required to demonstrate a QR payment. [Create order](https://docs.zalopay.vn/docs/specs/order-create/) and [integration guide](https://docs.zalopay.vn/docs/developer-tools/integration-guide/).
 
@@ -1024,7 +1092,7 @@ Tests: `server/test/S4-ownership.test.js` (conversations), `server/test/S4-rubri
 
 **PO 37 retry and PO 38 retained deposit.** In `services/payments.js:create`, lock the booking, validate ownership/eligibility and check `repositories/payments.js:liveAttempt` before calling either provider. A live attempt for the same booking and payment type returns `409 INVALID_STATUS`, `details.paymentId` and `details.expiresAt`. Multiple tabs or changing provider cannot create a second live attempt. The client refreshes from the API and offers continuation of that attempt, without another POST. Hằng's F9 uses `usePaymentStart(code, { navigateOnConflict: false })` to retain its draft and render the full error/link; the default remains automatic navigation. After expiry or a verified terminal failure, a new attempt is allowed. Closing a tab or losing connectivity is not a verified failure. A valid deposit followed by a resource clash records received money, keeps the booking `Chờ cọc 30%`, displays the retained amount/studio-change-time notice and refuses another deposit. Tests: `R8-PO37-live-checkout.test.js`, `R4-deposit.test.js`, `R8-provider-policy.test.js`; controlled UI evidence for the F9 option is in commit `0d5e3c1`, not a human sandbox scan.
 
-**PO 35 reconciliation.** Both providers verify the signature/query and exact amount before recording anything. A verified success received at/past the deadline leaves the attempt failed and stores `payments.gateway_response.lateReceipt`: provider, integer đồng amount, transactionId, receivedAt and label `nhận sau hạn`. It does not credit the booking, assign staff, create reminders or lock photos, even if a newer attempt already paid. Repeated confirmations do not overwrite the saved receipt. Yến exposes the amount/label/refund note in Admin detail and list for PO 39 (`61d14b1`, `dfeabd6`, present in #84, not inspected main); see her R7/Admin records. The studio refunds outside the application.
+**PO 35 reconciliation.** Both providers verify the signature/query and exact amount before recording anything. A verified success received at/past the deadline leaves the attempt failed and stores `payments.gateway_response.lateReceipt`: provider, integer đồng amount, transactionId, receivedAt and label `nhận sau hạn`. It does not credit the booking, assign staff, create reminders or lock photos, even if a newer attempt already paid. Repeated confirmations do not overwrite the saved receipt. Yến exposes the amount/label/refund note in Admin detail and list for PO 39 (`61d14b1`, `dfeabd6`, both in `main`); see her R7/Admin records. The studio refunds outside the application.
 
 **PO 34 F7 eligibility.** Customer booking reads calculate `progress.canPayRemaining` from the paid deposit, completed shoot, nonempty saved selection, booking status and lack of a paid remaining payment. The payment endpoint repeats the checks inside its transaction. The F7 client respects false even if an older gallery response still says true, and can use the current F7 decision independently when the gallery endpoint is unavailable. Staff rollback/editing guards and gallery selection locking remain with Hằng.
 
@@ -1113,7 +1181,8 @@ State of `main` `0f00df61` on 15 December 2026. Each owner keeps their own rows 
 
 | Item | Owner | State |
 | --- | --- | --- |
-| PA#4 strict contract example `gallery.md:443` (`GET /api/previews/ph-GS-1020-001`) | Vy | The team's CI runner, with `--strict-values`, reports `value: the example shows no body, the answer has …` for the JPEG bytes; the status is the expected `200` (for example runs [49453515074](https://github.com/hnatzdzy/grad-studio/actions/runs/49453515074) and [49468897085](https://github.com/hnatzdzy/grad-studio/actions/runs/49468897085), on PR #96, which contains `0f00df61`). Every other example passes. The checker and the runner are unchanged. A run of the course's `contract-check.mjs` without `--strict-values` is task V2 |
+| PA#4 contract example `gallery.md:443` (`GET /api/previews/ph-GS-1020-001`) | Vy | **The course checker without `--strict-values` passes it; only the strict mode fails it.** Run on 15 December 2026, branch `vy/pa4-fixes` at `38614adf` (server, contract, seed and checker identical to `main` `0f00df61`), Node 24.12.0, PostgreSQL 17 in Docker, a database of its own seeded fresh before each run, `APP_NOW=2026-10-23T14:00`: `node docs/requires/contract-check.mjs --base http://127.0.0.1:3112 --only gallery.md` gives **18/18, exit 0**, with the line `PASS gallery.md:443 … → 200` and the note `the example shows no body, the answer has …` (the course README: an answer that is not JSON and shows no body has only its status compared). The same command with `--strict-values`, after seeding again, gives **17/18, exit 1**: `FAIL gallery.md:443 … → 200`, `value: the example shows no body, the answer has …`. That is also what CI reports, since `checks/run-server-contract.mjs` uses the strict mode. On this branch at `cee3e355`: [push 49539889740](https://github.com/hnatzdzy/grad-studio/actions/runs/49539889740) and [pull request 49539897517](https://github.com/hnatzdzy/grad-studio/actions/runs/49539897517), gates and client build pass, server tests 721/721 (0 fail, 0 skip), PA#4 contract 17/18 files and 206/207 examples, the one failure `gallery.md:443`, backend job FAIL; Yến's review records the same for `25f1696e` ([49501179449](https://github.com/hnatzdzy/grad-studio/actions/runs/49501179449), [49501186814](https://github.com/hnatzdzy/grad-studio/actions/runs/49501186814)). A later head needs its own run. The answer itself, read with `curl` as Linh and as Tuấn: `200`, `Content-Type: image/jpeg`, `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`, `Content-Length: 51139`; the bytes start `FF D8 FF` and end `FF D9`, and their SHA-256 `f4cace54…0d4c821f` equals that of `mock/data/previews/ph-GS-1020-001.jpg`, which the seed copies. Checker (git blob `803f58ab`, added as received in `84b9c79c`), runner, workflow, seed and contract unchanged. CI stays red until the team decides; the strict FAIL is reported, not hidden |
+| `npm test` may exceed the 300 s limit of the marking run | Vy, with the owners of the slow files | **Option (a) done in `710d8f0f`; the risk is smaller, not closed.** Measured on 15 December 2026 on Vy's laptop in the rubric's setup: `node:22-slim` (Node 22.23.5) with `--cpus=1 --memory=1g --memory-swap=1g --pids-limit=256`, beside `postgres:17` on a Docker network created with `--internal`, a new empty database for every run, the whole repository at the commit (`git archive`), `npm ci --ignore-scripts`, then `npm test`. Before, at `d7ef4518`: **300.1, 274.4 and 269.3 s** (mean 281.3 s); after, at `710d8f0f`: **251.4, 214.3 and 215.1 s** (mean 226.9 s); 721/721, 0 fail, 0 skip, 0 todo in all six runs, which alternated before and after. The change: `seed()` in `server/db/seed/index.js` keeps the promise of its one `bcrypt.hash(DEMO_PASSWORD, 10)` for the rest of the process, so `npm run seed` (one seed per process) is unchanged and a test file that reseeds before every test hashes once instead of once per test; cost 10 and a random salt stay, and no test, helper or assertion changed (`git diff d7ef4518 710d8f0f -- server/test` is empty). The laptop's own load makes runs vary by up to 37 s, so the marking machine may still be slower; option (b) is proposed below, (c) and (d) are not done. **Earlier figures:** The rubric stops `npm test` after 5 minutes on one CPU with 1 GB. Yến measured **721/721 in 305.5 s** on an empty database in a `node:22-slim` container with one CPU, 1 GiB and 256 processes (review of PR #100, head `25f1696e`); PR #101 records 341.3 s and 308.9 s. These three figures were measured before option (a). GitHub Actions (two CPUs) takes 153–169 s, which says nothing about the marking machine. On a Windows laptop the documented command of section 2, step 3, took **396.6 s** for 721/721 on 15 December 2026. Measured on 15 December 2026 on a Windows laptop, one file at a time (`node --test <file>`, PostgreSQL 17 in Docker): the slowest files are `R9-reminder-mail` 40.1 s, `bookings-admin` 26.0 s, `staff-jobs` 25.3 s, `R2-PO36-customer-endpoints` 24.6 s, `conversations-admin` 19.4 s, `B5-reviews` 17.4 s, `conversations-customer` 16.4 s, `auth` 14.8 s. **Causes found:** (1) 48 of the 77 test files have a `beforeEach` hook, most of them reseeding before every test (`server/test/helpers/f7.js` and others); one `seed()` took 0.43–0.63 s here, of which `bcrypt.hash(..., 10)` in `server/db/seed/index.js` is about 0.12 s, repeated on every reseed; (2) 62 files start from an empty schema (`seededTestDb`/`resetDb` in `server/test/helpers/db.js`) and apply the 16 migrations again; (3) `runReminders` in `server/test/R9-reminder-mail.test.js` starts `npm run reminders` as a child process about 20 times, and each R9 test takes 1.5–5.8 s on Windows; in the one-CPU container all R9 tests together take 11.5–15.5 s before and 9.0–15.0 s after (a); (4) bcryptjs sign-ins at cost 10 in the auth tests. **Options:** (a) done as above, inside `seed()` rather than in the test helpers, so no test file changes. (b) **Proposed, not done; Yến owns the file and is asked first:** in `runReminders` of `server/test/R9-reminder-mail.test.js`, start `process.execPath` with `--env-file-if-exists=.env src/services/reminder-mail.js` (what `npm run reminders` runs) instead of npm, and keep the test `R9 sends GS-1024 to Linh with its time and place exactly when due` on the real `npm run reminders`; every assertion, the SMTP receiver and the child process stay. In the same container ten runs of `npm run reminders` took 4.65 s and ten runs of the node command 1.94 s, so about 0.27 s per call and about 5 s for the 20 calls: small, and not enough alone to reach 240 s in the worst run. (c) reseed only in tests that change data; (d) migrate once per run and restore the seeded state between files instead of rebuilding the schema: not done, not approved. The timing is to be measured again in V6 on the clean copy |
 | Payments through the sandbox | Vy | A genuine signed result, a replay of it and a failed or cancelled payment can only come from the gateway; offline they are proved by tests that sign with a key made for the run (see [R4](#r4), [R8](#r8)). Vy reported the ZaloPay QR and the VNPay card paths working on 10 December; no new sandbox payment was made for this document |
 | VNPay without IPN | Vy | Confirmation depends on the signed return reaching the customer's browser (section 8, *VNPay limitation*) |
 | Google Calendar sync | Vy | PR #96, not in `main`; nothing above depends on it |
