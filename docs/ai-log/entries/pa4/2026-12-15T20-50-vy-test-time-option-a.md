@@ -1,4 +1,4 @@
-### 2026-12-15 21:05 — Vy — Speed up `npm test` with option (a): hash the demo password once
+### 2026-12-15 20:50 — Vy — Speed up `npm test` with option (a): hash the demo password once
 
 - **Who / Tool:** Nguyễn Nhật Vy · Claude Code, Claude Opus 5.5.
 - **Request:** see [the brief](../../../brief/entries/pa4/2026-12-15T20-10-vy-test-time-option-a.md): apply only option (a), keep bcrypt cost 10, the seed data and the independence of each test; measure before and after in the same setup (Node 22, PostgreSQL 17, one CPU, 1 GB, empty database, offline); if not under 240 s, propose option (b) in detail and tell Yến before touching R9; no (c) or (d).
