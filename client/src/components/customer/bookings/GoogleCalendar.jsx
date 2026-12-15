@@ -19,7 +19,9 @@ const CALENDAR = 'https://calendar.google.com/calendar/r';
 const DEPOSIT_WAIT = 'Sẽ tự thêm sau khi đặt cọc thành công và lịch được xác nhận.';
 
 // The callback sends the browser back with ?google-calendar=<result>. `confirm` means Google
-// agreed and the page must now complete the connection with the signed-in customer.
+// agreed and the page must now complete the connection with the signed-in customer. `connected`
+// is shown only after confirm answered; an address alone never says the connection worked.
+const FROM_ADDRESS = ['denied', 'failed'];
 const results = {
   connected: {
     tone: 'success',
@@ -460,9 +462,11 @@ export function CalendarSyncButton({ code, bookingStatus }) {
 export function CalendarResultNotice() {
   const [params, setParams] = useSearchParams();
   const [needsConfirm] = useState(() => params.get('google-calendar') === 'confirm');
-  const [notice, setNotice] = useState(() =>
-    needsConfirm ? CONFIRMING : (results[params.get('google-calendar')] ?? null),
-  );
+  const [notice, setNotice] = useState(() => {
+    if (needsConfirm) return CONFIRMING;
+    const result = params.get('google-calendar');
+    return FROM_ADDRESS.includes(result) ? results[result] : null;
+  });
   useEffect(() => {
     if (!params.has('google-calendar')) return;
     const next = new URLSearchParams(params);
