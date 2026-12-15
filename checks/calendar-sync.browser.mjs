@@ -154,9 +154,23 @@ window.requests=0;
 window.fetch=async(url,opt={})=>{
  const path=String(url);
  if(path==='/api/bookings/GS-1024'){const r=await realFetch('/api/bookings/GS-1020',opt);const j=await r.json();j.booking={...j.booking,code:'GS-1024',status:'Chờ cọc 30%',payments:[]};return Response.json(j)}
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ if(path==='/api/calendar/connection/confirm'){
+  await sleep(150);
+  if(sessionStorage.getItem('confirmError'))return Response.json({error:{code:'INVALID_STATUS',message:'Lần kết nối này thuộc tài khoản khác và đã bị hủy.'}},{status:409});
+  sessionStorage.setItem('calsync','1');window.confirms=(window.confirms||0)+1;
+  return Response.json({connected:true});
+ }
  if(path==='/api/calendar/connection'){
-  if(opt.method==='DELETE'){sessionStorage.removeItem('calsync');return Response.json({connected:false,revoke:'failed'})}
-  if(opt.method==='POST'){window.posts=(window.posts||0)+1;sessionStorage.setItem('calsync','1');await new Promise(r=>setTimeout(r,150));return Response.json({url:location.origin+'/lich-chup?google-calendar=connected'})}
+  if(opt.method==='DELETE'){sessionStorage.removeItem('calsync');sessionStorage.removeItem('calstate');return Response.json({connected:false,revoke:'failed'})}
+  if(opt.method==='POST'){
+   window.posts=(window.posts||0)+1;
+   const [delay,url]=(window.postPlan||[]).shift()||[150,'/lich-chup?google-calendar=confirm'];
+   await sleep(delay);
+   return Response.json({url:location.origin+url});
+  }
+  if(window.slowGet)await sleep(window.slowGet);
+  if(sessionStorage.getItem('u1fail'))return Response.json({error:{code:'INTERNAL',message:'Lỗi'}},{status:500});
   return Response.json({configured:true,connected:sessionStorage.getItem('calsync')==='1',reconnectRequired:false});
  }
  if(path.endsWith('/calendar-sync/retry')){
@@ -164,7 +178,11 @@ window.fetch=async(url,opt={})=>{
   return Response.json({status:'pending'},{status:202});
  }
  if(path.endsWith('/calendar-sync')){
+  if(window.slowGet)await sleep(window.slowGet);
   if(sessionStorage.getItem('calsync')!=='1')return Response.json({status:null});
+  const state=sessionStorage.getItem('calstate');
+  if(state==='pending')return Response.json({status:window.deliver?'synced':'pending'});
+  if(state)return Response.json({status:state});
   if(window.retried)return Response.json({status:window.deliver?'synced':'pending'});
   return Response.json({status:sessionStorage.getItem('calerr')==='1'?'error':null});
  }
@@ -175,7 +193,7 @@ window.fetch=async(url,opt={})=>{
   const go = async (path) => {
     await rpc('Page.navigate', { url: base + path });
     await wait(
-      `location.pathname==='${path}' && document.querySelector('.gcal-link:not(:disabled)')`,
+      `location.pathname==='${path}' && document.querySelector('.gcal-link:not([aria-disabled=true])')`,
     );
   };
 
@@ -207,7 +225,7 @@ window.fetch=async(url,opt={})=>{
     await wait("location.pathname==='/lich-chup' && document.querySelector('.gcal-link')");
     await evaluate('sessionStorage.clear();true');
     await rpc('Page.reload');
-    await wait('document.querySelector(".gcal-link:not(:disabled)")');
+    await wait('document.querySelector(".gcal-link:not([aria-disabled=true])")');
     await size();
     check((await evaluate(linkText)) === 'Kết nối Google Calendar', label + ' label when off');
     await checkRow(label + ' off', true, width === 1280 && font === 16);
@@ -241,10 +259,14 @@ window.fetch=async(url,opt={})=>{
     await evaluate('document.querySelector(".gcal-link").click()');
     await wait('document.querySelector("dialog[open]")');
     await doubleClickText('Đồng ý và kết nối');
-    await wait('location.search==="" && document.querySelector(".gcal-notice")');
+    await wait(
+      'location.search==="" && document.querySelector(".gcal-notice")?.textContent.includes("Đã kết nối")',
+    );
     check(
-      await evaluate('document.querySelector(".gcal-notice").textContent.includes("Đã kết nối")'),
-      label + ' connected notice',
+      (await evaluate('confirms===1')) &&
+        (await evaluate('document.querySelector(".gcal-link").textContent.trim()')) !==
+          'Kết nối Google Calendar',
+      label + ' one confirm, then connected',
     );
 
     // B. A booking waiting for its deposit says when it will be added.
@@ -321,6 +343,129 @@ window.fetch=async(url,opt={})=>{
     check((await evaluate(linkText)) === 'Kết nối Google Calendar', label + ' back to off');
     console.info('Checked ' + label);
   }
+  // E. Review of #96: focus after a reload, a consent that is no longer wanted, another customer.
+  await rpc('Emulation.setDeviceMetricsOverride', {
+    width: 768,
+    height: 850,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  const focusIn = 'document.querySelector("dialog[open]")?.contains(document.activeElement)===true';
+  const onLink = 'document.activeElement===document.querySelector(".gcal-link")';
+  const open = async () => {
+    await evaluate('document.querySelector(".gcal-link").click()');
+    await wait('document.querySelector("dialog[open]")');
+  };
+  const buttonFocus = (text) =>
+    evaluate(
+      `[...document.querySelectorAll('dialog[open] button')].find(b=>b.textContent.trim()===${JSON.stringify(text)}).focus()`,
+    );
+  const fresh = async (path, store = '') => {
+    await rpc('Page.navigate', { url: base + '/lich-chup' });
+    await wait("location.pathname==='/lich-chup' && document.querySelector('.gcal-link')");
+    await evaluate(`sessionStorage.clear();${store};true`);
+    await rpc('Page.navigate', { url: base + path });
+    await wait(`location.pathname==='${path}' && document.querySelector('.gcal-link')`);
+  };
+
+  // The answer of the consent says whether it worked; another customer's consent is refused.
+  await fresh('/lich-chup', 'sessionStorage.setItem("confirmError","1")');
+  await rpc('Page.navigate', { url: base + '/lich-chup?google-calendar=confirm' });
+  await wait(
+    'document.querySelector(".gcal-notice")?.textContent.includes("thuộc tài khoản khác")',
+  );
+  check(
+    !(await evaluate('document.body.innerText.includes("Đã kết nối Google Calendar.")')) &&
+      (await evaluate('location.search===""')),
+    'E another customer: no connected notice, address cleaned',
+  );
+
+  // U1. Retry while the state cannot be read: focus stays in the dialog, Escape goes back.
+  await fresh('/lich-chup', 'sessionStorage.setItem("u1fail","1")');
+  await wait('document.querySelector(".gcal-link").textContent.includes("Kiểm tra")');
+  await evaluate('document.querySelector(".gcal-link").focus()');
+  await enter();
+  await wait('document.querySelector("dialog[open]")');
+  await evaluate('sessionStorage.removeItem("u1fail");window.slowGet=1200;true');
+  await buttonFocus('Thử lại');
+  await enter();
+  await frame();
+  check(await evaluate(focusIn), 'U1 focus in the dialog while reloading');
+  await wait('document.querySelector("dialog[open]")?.textContent.includes("Thêm lịch chụp")');
+  await sleep(150);
+  check(await evaluate(focusIn), 'U1 focus in the dialog after reloading');
+  await escape();
+  await wait('!document.querySelector("dialog[open]")');
+  check(await evaluate(onLink), 'U1 focus back on the link after Escape');
+
+  // U2. Disconnect, then Escape while the state reloads slowly.
+  await fresh(
+    '/lich-chup',
+    'sessionStorage.setItem("calsync","1");sessionStorage.setItem("calstate","synced")',
+  );
+  await wait('document.querySelector(".gcal-link").textContent.includes("Xem trên")');
+  await open();
+  await evaluate('window.slowGet=1500;true');
+  await clickText('Ngắt kết nối');
+  await wait('document.querySelector("dialog[open]")?.textContent.includes("Đã ngắt kết nối")');
+  await escape();
+  await wait('!document.querySelector("dialog[open]")');
+  check(await evaluate(onLink), 'U2 focus on the link right after Escape');
+  await wait('document.querySelector(".gcal-link").textContent.trim()==="Kết nối Google Calendar"');
+  check(await evaluate(onLink), 'U2 focus still on the link after the reload');
+
+  // A poll that answers later does not take focus away from where the customer went.
+  await fresh(
+    '/lich-chup',
+    'sessionStorage.setItem("calsync","1");sessionStorage.setItem("calstate","pending")',
+  );
+  await wait('document.querySelector(".gcal-link").textContent.includes("Đang đồng bộ")');
+  await open();
+  await escape();
+  await wait('!document.querySelector("dialog[open]")');
+  await evaluate('document.querySelector(".f7-map-link").focus();window.deliver=true;true');
+  await wait('document.querySelector(".gcal-link").textContent.includes("Xem trên")');
+  check(
+    await evaluate('document.activeElement===document.querySelector(".f7-map-link")'),
+    'focus stays on the map link when the poll answers',
+  );
+
+  // U4. A consent the customer no longer wants must not take the browser to Google.
+  const connectLater = async (plan) => {
+    await fresh('/lich-chup');
+    await evaluate(`window.postPlan=${plan};true`);
+    await open();
+    await clickText('Đồng ý và kết nối');
+  };
+  await connectLater('[[1500,"/fake-google-consent?n=1"]]');
+  await escape();
+  await wait('!document.querySelector("dialog[open]")');
+  await evaluate('document.querySelector("header a[href=\\"/\\"]").click()');
+  await sleep(2300);
+  check(
+    await evaluate('location.pathname!=="/fake-google-consent"'),
+    'U4 closed and left: no redirect',
+  );
+
+  await connectLater('[[1000,"/fake-google-consent?n=1"],[3000,"/fake-google-consent?n=2"]]');
+  await escape();
+  await wait('!document.querySelector("dialog[open]")');
+  await open();
+  await clickText('Đồng ý và kết nối');
+  await sleep(1800);
+  check(await evaluate('location.pathname==="/lich-chup"'), 'U4 the first answer is dropped');
+  await wait('location.pathname==="/fake-google-consent"');
+  check(await evaluate('location.search==="?n=2"'), 'U4 only the second consent is followed');
+
+  await connectLater('[[1500,"/fake-google-consent?n=1"]]');
+  await escape();
+  await wait('!document.querySelector("dialog[open]")');
+  await evaluate(
+    '[...document.querySelectorAll("button")].find(b=>b.textContent.trim()==="Đăng xuất").click()',
+  );
+  await sleep(2300);
+  check(await evaluate('location.pathname!=="/fake-google-consent"'), 'U4 signed out: no redirect');
+  console.info('Checked review of #96');
   if (errors.length) throw Error(errors.join(', '));
 } finally {
   ws?.close();
