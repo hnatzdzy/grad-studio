@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
 import {
+  confirmCalendar,
   connectCalendar,
   disconnectCalendar,
   getBookingSync,
@@ -9,6 +10,7 @@ import {
 } from '../../../api/calendarSync.js';
 import { useApi } from '../../../api/useApi.js';
 import { keepDialogTabFocus } from '../../keepDialogTabFocus.js';
+import { useViewToken } from '../useViewToken.js';
 import calendarLogo from '../../../assets/google/google-calendar.png';
 import './GoogleCalendar.css';
 
@@ -16,7 +18,8 @@ const PERMISSIONS = 'https://myaccount.google.com/permissions';
 const CALENDAR = 'https://calendar.google.com/calendar/r';
 const DEPOSIT_WAIT = 'Sẽ tự thêm sau khi đặt cọc thành công và lịch được xác nhận.';
 
-// The callback sends the browser back with ?google-calendar=<result>.
+// The callback sends the browser back with ?google-calendar=<result>. `confirm` means Google
+// agreed and the page must now complete the connection with the signed-in customer.
 const results = {
   connected: {
     tone: 'success',
@@ -28,6 +31,24 @@ const results = {
   },
   failed: { tone: 'danger', text: 'Chưa kết nối được Google Calendar. Vui lòng thử lại sau.' },
 };
+const CONFIRMING = { text: 'Đang hoàn tất kết nối Google Calendar…' };
+const EXPIRED = 'Phiên kết nối đã hết hạn hoặc đã được dùng. Vui lòng kết nối lại.';
+
+// Tells every calendar link on the page that the connection changed.
+const calendarChanged = new EventTarget();
+// One confirm per page load, also when React starts the effect twice in development.
+let confirming = null;
+function confirmOnce() {
+  confirming ??= confirmCalendar()
+    .then((answer) => {
+      calendarChanged.dispatchEvent(new Event('changed'));
+      return answer;
+    })
+    .finally(() => {
+      confirming = null;
+    });
+  return confirming;
+}
 
 // What the link beside the map link says, from the connection and this booking's sync status.
 const labels = {
@@ -68,7 +89,7 @@ function useAction(action, done) {
     try {
       done(await action());
     } catch (e) {
-      setError(e.message);
+      if (e.name !== 'AbortError') setError(e.message);
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -128,7 +149,11 @@ function ErrorLine({ error }) {
 
 function CalendarDialog({ kind, bookingStatus, code, onClose, onRetry, onChanged, onReload }) {
   const dialog = useRef(null);
+  const heading = useRef(null);
   const titleId = useId();
+  const { key } = useLocation();
+  const view = useViewToken(key);
+  const attempt = useRef(null);
   // After disconnecting, the dialog keeps its answer even though the data reloads behind it.
   const [result, setResult] = useState(null);
   useEffect(() => {
@@ -136,7 +161,27 @@ function CalendarDialog({ kind, bookingStatus, code, onClose, onRetry, onChanged
     element.showModal();
     return () => element.close();
   }, []);
-  const connect = useAction(connectCalendar, (answer) => window.location.assign(answer.url));
+  // The consent page is opened only while this dialog is open, on this page, for this session:
+  // closing the dialog, leaving the page or signing out drops the answer.
+  useEffect(
+    () => () => {
+      attempt.current?.controller.abort();
+      attempt.current = null;
+    },
+    [],
+  );
+  const connect = useAction(
+    async () => {
+      const mine = { controller: new AbortController(), view: view.capture() };
+      attempt.current = mine;
+      return { mine, answer: await connectCalendar(mine.controller.signal) };
+    },
+    ({ mine, answer }) => {
+      if (mine.controller.signal.aborted || attempt.current !== mine || !view.isCurrent(mine.view))
+        return;
+      window.location.assign(answer.url);
+    },
+  );
   const disconnect = useAction(disconnectCalendar, (answer) => {
     setResult(answer);
     onReload();
@@ -148,11 +193,22 @@ function CalendarDialog({ kind, bookingStatus, code, onClose, onRetry, onChanged
   const busy = connect.busy || disconnect.busy || retry.busy;
   const waiting = bookingStatus === 'Chờ cọc 30%';
 
+  // When the buttons change after a reload, the focused one disappears: keep focus in the dialog.
+  useEffect(() => {
+    if (!dialog.current.contains(document.activeElement)) heading.current.focus();
+  }, [kind, result]);
+
   let title, body, actions;
   const privacy = (
     <p>
       <strong>Quyền riêng tư:</strong> GradStudio chỉ tạo một lịch riêng tên GradStudio, không xem
       hay sửa lịch khác của bạn. Bạn có thể ngắt kết nối bất cứ lúc nào.
+    </p>
+  );
+  const otherAccount = (
+    <p>
+      Nếu kết nối tài khoản Google khác, lịch GradStudio ở tài khoản trước vẫn còn nhưng không được
+      cập nhật nữa; bạn có thể tự xóa lịch đó.
     </p>
   );
   if (result) {
@@ -191,6 +247,7 @@ function CalendarDialog({ kind, bookingStatus, code, onClose, onRetry, onChanged
         </p>
         {waiting && <p>{DEPOSIT_WAIT}</p>}
         {privacy}
+        {otherAccount}
         <ErrorLine error={connect.error} />
       </>
     );
@@ -239,12 +296,17 @@ function CalendarDialog({ kind, bookingStatus, code, onClose, onRetry, onChanged
           : 'Chưa kiểm tra được kết nối Google Calendar.'}
       </p>
     );
-    actions =
-      kind === 'unknown' ? (
-        <button type="button" className="button" onClick={onRetry}>
-          Thử lại
-        </button>
-      ) : null;
+    // The button stays while the state reloads, so the focus is not lost when it is pressed.
+    actions = (
+      <button
+        type="button"
+        className="button"
+        aria-disabled={kind === 'loading' || undefined}
+        onClick={kind === 'loading' ? undefined : onRetry}
+      >
+        {kind === 'loading' ? 'Đang kiểm tra…' : 'Thử lại'}
+      </button>
+    );
   } else {
     const text = {
       syncing: 'Đang cập nhật lịch này lên Google Calendar…',
@@ -289,7 +351,9 @@ function CalendarDialog({ kind, bookingStatus, code, onClose, onRetry, onChanged
       }}
     >
       <div className="f7-provider-header">
-        <h2 id={titleId}>{title}</h2>
+        <h2 id={titleId} ref={heading} tabIndex={-1}>
+          {title}
+        </h2>
         <Close onClick={onClose} />
       </div>
       <div className="gcal-body">{body}</div>
@@ -316,9 +380,21 @@ export function CalendarSyncButton({ code, bookingStatus }) {
     state.reload();
   };
 
-  // The dialog leaves the page before the browser could hand focus back, so do it here.
+  const reloadRef = useRef(reload);
   useEffect(() => {
-    if (wasOpen.current && !open) trigger.current?.focus();
+    reloadRef.current = reload;
+  });
+  useEffect(() => {
+    const onChanged = () => reloadRef.current();
+    calendarChanged.addEventListener('changed', onChanged);
+    return () => calendarChanged.removeEventListener('changed', onChanged);
+  }, []);
+
+  // The dialog leaves the page before the browser could hand focus back, so do it here, unless
+  // the customer already moved to something else.
+  useEffect(() => {
+    const active = document.activeElement;
+    if (wasOpen.current && !open && (!active || active === document.body)) trigger.current?.focus();
     wasOpen.current = open;
   }, [open]);
 
@@ -355,8 +431,8 @@ export function CalendarSyncButton({ code, bookingStatus }) {
         className="gcal-link"
         data-long={['reconnect', 'waiting'].includes(kind) || undefined}
         aria-haspopup="dialog"
-        disabled={kind === 'loading'}
-        onClick={() => setOpen(true)}
+        aria-disabled={kind === 'loading' || undefined}
+        onClick={() => kind !== 'loading' && setOpen(true)}
       >
         <img className="gcal-logo" src={calendarLogo} alt="" width="24" height="24" />
         <span>{labels[kind]}</span>
@@ -377,23 +453,49 @@ export function CalendarSyncButton({ code, bookingStatus }) {
   );
 }
 
-/** Tells the customer how the Google consent ended, once, then clears the address. */
+/**
+ * Tells the customer how the Google consent ended, once, then clears the address. When Google
+ * agreed (`confirm`) it first completes the connection; the notice comes from that answer.
+ */
 export function CalendarResultNotice() {
   const [params, setParams] = useSearchParams();
-  const [notice, setNotice] = useState(() => results[params.get('google-calendar')] ?? null);
+  const [needsConfirm] = useState(() => params.get('google-calendar') === 'confirm');
+  const [notice, setNotice] = useState(() =>
+    needsConfirm ? CONFIRMING : (results[params.get('google-calendar')] ?? null),
+  );
   useEffect(() => {
     if (!params.has('google-calendar')) return;
     const next = new URLSearchParams(params);
     next.delete('google-calendar');
     setParams(next, { replace: true });
   }, [params, setParams]);
+  useEffect(() => {
+    if (!needsConfirm) return;
+    let active = true;
+    confirmOnce().then(
+      () => active && setNotice(results.connected),
+      (error) =>
+        active &&
+        setNotice({ tone: 'danger', text: error.status === 400 ? EXPIRED : error.message }),
+    );
+    return () => {
+      active = false;
+    };
+  }, [needsConfirm]);
   if (!notice) return null;
+  const busy = notice === CONFIRMING;
   return (
-    <div className={`f7-alert is-${notice.tone} gcal-notice`} role="status">
+    <div className={`f7-alert ${notice.tone ? 'is-' + notice.tone : ''} gcal-notice`} role="status">
       <p>{notice.text}</p>
-      <button type="button" className="cu-button cu-button-outline" onClick={() => setNotice(null)}>
-        Đóng
-      </button>
+      {!busy && (
+        <button
+          type="button"
+          className="cu-button cu-button-outline"
+          onClick={() => setNotice(null)}
+        >
+          Đóng
+        </button>
+      )}
     </div>
   );
 }

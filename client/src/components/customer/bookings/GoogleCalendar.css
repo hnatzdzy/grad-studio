@@ -70,7 +70,8 @@
   outline-offset: var(--space-1);
 }
 
-.gcal-link:disabled {
+.gcal-link[aria-disabled='true'],
+.gcal-actions .button[aria-disabled='true'] {
   cursor: progress;
   opacity: 0.7;
 }
