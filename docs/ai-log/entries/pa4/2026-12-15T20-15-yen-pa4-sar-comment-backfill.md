@@ -1,0 +1,9 @@
+### 2026-12-15 20:15 — Yến — PA4 SAR comment on PR #101 (added after 11ab5307)
+
+- **Who / Tool:** Trần Kim Yến · OpenAI Codex (gpt-6.3-astra).
+- **Request:** [2026-12-15T20-13-yen-pa4-sar-comment-backfill.md](https://github.com/hnatzdzy/grad-studio/blob/4d87159bba2525d68db28329ded6e7eb7d764f0b/docs/brief/entries/pa4/2026-12-15T20-13-yen-pa4-sar-comment-backfill.md) (commit `4d87159b`). This entry was written after `11ab5307` at the time in the heading.
+- **Changed:** The assistant posted [the Y3 comment](https://github.com/hnatzdzy/grad-studio/pull/101#issuecomment-7732417307) on PR #101 at head `11ab5307`. It contains seven SAR evidence lines for F4, F5, Admin F6, F10, R2, R7 and R9, plus Y2 conclusions for criteria 7 and 10. The original action changed no repository file and had no separate implementation commit.
+- **Rejected:** No duplicate comment or edit to the team SAR. Vy owns consolidation.
+- **Went wrong → caught by → told it:** The request to publish the comment also excluded entries. When correcting that instruction, Yến asked to cover implementation work and exempt only pure PR reviews. Comparing the actual request and posted comment with branch history showed no corresponding entry. This retrospective record preserves that request separately from the booking documentation task.
+- **Checks:** The assistant read the PR description, comments, reviews and inline feedback, matched the links to files and test output at `11ab5307`, then read the published comment back and checked its text and seven numbered lines. It cited the existing 721/721 result and asked Vy to remeasure the local runs over 300 s during V6. No new test run or human acceptance is attributed to the comment.
+- **Not checked yet:** Browser interaction and sandbox payments were outside this publication step.
