@@ -606,6 +606,8 @@ A genuine signed result, a replay of it and a failed or cancelled payment come o
 
 ### R9
 
+These checks use the deposit already paid on GS-1023, while GS-1024 needs a successful sandbox deposit [confirmed by the server under R4](#r4) before its reminder is scheduled.
+
 Use the [Mailpit and command setup in section 8](#reminders). Run each case on a fresh seed with Express at `APP_NOW=2026-10-23T14:00`. Override the clock only for the individual commands below. Count **new** messages in Mailpit because reseeding leaves its inbox intact.
 
 **A. Replace an unsent reminder.** Move An’s paid GS-1023 to a free time. This confirms the booking and creates `rem-3`. Read An’s account before moving it again.
@@ -1115,9 +1117,9 @@ State of `main` `0f00df61` on 15 December 2026. Each owner keeps their own rows 
 | Payments through the sandbox | Vy | A genuine signed result, a replay of it and a failed or cancelled payment can only come from the gateway; offline they are proved by tests that sign with a key made for the run (see [R4](#r4), [R8](#r8)). Vy reported the ZaloPay QR and the VNPay card paths working on 10 December; no new sandbox payment was made for this document |
 | VNPay without IPN | Vy | Confirmation depends on the signed return reaching the customer's browser (section 8, *VNPay limitation*) |
 | Google Calendar sync | Vy | PR #96, not in `main`; nothing above depends on it |
-| R2, R7, R9 rows and the reminders text | Yến | Task Y1 |
+| R2, R7, R9 rows and the reminders text | Yến | **Y1 complete.** Yến verified [R2](#r2) (5/5), [R7](#r7) (6/6) and [R9](#r9) (9/9) on fresh seeds, including six CLI runs and delivery to Mailpit. [Vy independently repeated](https://github.com/hnatzdzy/grad-studio/pull/101#pullrequestreview-6351320505) R2, R7 and the R9 account checks before and after cancellation. Vy did not repeat the case A commands or Mailpit checks. No GS-1024 sandbox payment was made for Y1. |
 | R5, R6, S5 rows and section 6 | Hằng | Task H1 |
-| "Written first" check of R7 and R9 | Yến | Task Y2 |
+| "Written first" check of R7 and R9 | Yến | **Y2 complete.** [Yến replayed both test files](https://github.com/hnatzdzy/grad-studio/pull/101#issuecomment-7732417307). R7 went from 0/16 at `5ddacdc9` to 16/16 at `dfe85f34`. R9 went from 0/8 at `4b125347` to 8/8 at `530fed30`. Each test file was unchanged between its two commits. The original files passed 24/24 on the integrated code. The full suite passed 721/721 locally in 341.287 s and 308.947 s, both over the 300 s limit. Recheck timing on the clean submission in V6. |
 
 ## History
 
