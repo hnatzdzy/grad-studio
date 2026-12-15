@@ -1,6 +1,6 @@
 # Kế hoạch sửa trước khi nộp PA#4 — đợt 1
 
-> Tài liệu nội bộ. Vy chốt ngày 15/12/2026. **Hạn: 22:00 thứ Tư 16/12/2026** (hạn nộp PA#4).
+> Tài liệu nội bộ. Vy chốt ngày 15/12/2026. **Hạn: 22:00 thứ Tư 23/12/2026** (hạn nộp PA#4; ngày 15/12 hạn dời từ 22:00 16/12, ngoại lệ JPEG của AGENTS.md §7 gia hạn cùng mốc).
 > Đợt 2 (PA#5 và test e2e, 17–21/12) và đợt 3 (bản `final`, slide, video, 22–23/12) sẽ có file riêng.
 >
 > Nguồn: rubric `docs/requires/PA4-rubric-express-back-end.md`, kiểm trên `main` `0f00df61`.
@@ -31,8 +31,8 @@
 | Y2 | Kiểm "test viết trước" cho R7 (commit `5ddacdc9`) và R9 (commit `4b125347`): checkout từng commit, chạy file test đó, xem có ít nhất một test mang mã R7/R9 đỏ không | **Yến** | Kết quả thật ghi vào SAR tiêu chí 7 và 10. Nếu không đỏ thì ghi trung thực, không dựng lại lịch sử |
 | H2 | Gửi Vy dòng bằng chứng SAR cho phần của Hằng: F1, F3, F6 phía khách, F8, F9, R5, R6, S5 | **Hằng** | Mỗi dòng trỏ tới file, tên test hoặc commit mở được |
 | Y3 | Gửi Vy dòng bằng chứng SAR cho phần của Yến: F4, F5 màn hình, F6 phía Admin, F10, R2, R7, R9 | **Yến** | Như H2 |
-| H3 | Review lại PR #96 (đồng bộ Google Calendar) | **Hằng** | Approve hoặc yêu cầu sửa, **trước 12:00 ngày 16/12** |
-| V5 | Quyết định PR #96 | **Vy** | Hằng chưa approve trước 12:00 ngày 16/12 thì **không đưa #96 vào bản nộp PA#4**; phần beyond brief (B5) đã có Google Login, biên nhận, đánh giá, thông báo trong `docs/api/` |
+| H3 | Review lại PR #96 (đồng bộ Google Calendar) | **Hằng** | Approve hoặc yêu cầu sửa |
+| V5 | Quyết định PR #96 | **Vy** | #96 chưa được một thành viên khác approve trên SHA cuối khi Vy chốt hồ sơ thì **không đưa #96 vào bản nộp PA#4**; phần beyond brief (B5) đã có Google Login, biên nhận, đánh giá, thông báo trong `docs/api/` |
 | V4 | `SELF_ASSESSMENT_REPORT.md` cho PA#4, từ bản nháp `checks/pa4-self-assessment-draft-20261211.md`: một hàng mỗi tiêu chí, điểm, bằng chứng, mục *What we did not manage* | **Vy** gộp (dùng H2, Y3) | Tổng điểm bằng số trong tên zip `23120192-23120193-23120201_<tổng>.zip`; chấm sát thực tế (lệch quá ±10 bị trừ) |
 | V6 | Chạy thử từ bản clone sạch theo các bước bên dưới | **Vy** | Ghi kết quả từng bước và phần chưa đạt vào BACKEND.md hoặc SAR trước V7. Bản nộp có `client/dist/` mới. Nộp `marking.env` **cạnh zip, không trong zip, không vào git** |
 | V7 | Dựng lại `AI-LOG.md` và `brief.md` (`npm run logs:build`) trong PR riêng, theo `docs/ai-log/README.md` | **Vy**, **Yến** review | `npm run logs:check` báo khớp; diff chỉ nằm giữa các dòng marker |
