@@ -165,6 +165,7 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | GET | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
 | POST | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
 | GET | `/api/calendar/callback` | OAuth state | [calendar-sync.md](calendar-sync.md) |
+| POST | `/api/calendar/connection/confirm` | customer | [calendar-sync.md](calendar-sync.md) |
 | DELETE | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
 | GET | `/api/bookings/{code}/calendar-sync` | customer | [calendar-sync.md](calendar-sync.md) |
 | POST | `/api/bookings/{code}/calendar-sync/retry` | customer | [calendar-sync.md](calendar-sync.md) |
@@ -216,6 +217,7 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 ## Changes
 
 - 2026-12-14: Replace the studio Google Calendar invitation routes with customer-owned calendar sync (`calendar-sync.md`).
+- 2026-12-15: Add `POST /api/calendar/connection/confirm`; the Calendar callback no longer connects by itself (`calendar-sync.md`).
 
 - 2026-12-13: Document read-only payment receipts for the owner and Admin.
 
