@@ -1,5 +1,12 @@
 import { AppError, validationFailed, notFound, forbidden } from '../errors.js';
-import { ready, begin, finish, disconnect } from '../services/calendar-google.js';
+import {
+  ready,
+  readable,
+  begin,
+  finish,
+  confirm,
+  disconnect,
+} from '../services/calendar-google.js';
 
 export function validate(req, res, next) {
   res.set({ 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' });
@@ -19,14 +26,13 @@ export async function connection(req, res) {
   const {
     rows: [link],
   } = await db.query(
-    'SELECT reconnect_required FROM calendar_links WHERE user_id=$1 AND ciphertext IS NOT NULL',
+    'SELECT ciphertext, reconnect_required FROM calendar_links WHERE user_id=$1 AND ciphertext IS NOT NULL',
     [req.user.id],
   );
-  res.json({
-    configured: true,
-    connected: link?.reconnect_required === false,
-    reconnectRequired: link?.reconnect_required === true,
-  });
+  // A token sealed for another key or OAuth client cannot be used: the customer connects again.
+  const reconnect =
+    !!link && (link.reconnect_required || !readable(config.calendar, req.user.id, link.ciphertext));
+  res.json({ configured: true, connected: !!link && !reconnect, reconnectRequired: reconnect });
 }
 
 export async function connect(req, res) {
@@ -35,9 +41,14 @@ export async function connect(req, res) {
 }
 
 export async function callback(req, res) {
-  const { db, config, now } = req.app.locals;
-  const result = await finish(db, config.calendar, req, res, now());
+  const { db, config } = req.app.locals;
+  const result = await finish(db, config.calendar, req, res);
   res.redirect(303, '/lich-chup?google-calendar=' + result);
+}
+
+export async function confirmConnection(req, res) {
+  const { db, config, now } = req.app.locals;
+  res.json(await confirm(db, config.calendar, req.user, req, res, now()));
 }
 
 export async function disconnectCalendar(req, res) {

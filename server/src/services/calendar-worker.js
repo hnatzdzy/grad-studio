@@ -1,9 +1,16 @@
 import { createHash } from 'node:crypto';
 import { inTransaction } from '../db.js';
-import { access, CALENDARS_URL, google, ready, RevokedGrant } from './calendar-google.js';
+import {
+  access,
+  CALENDARS_URL,
+  google,
+  queueFuture,
+  ready,
+  RevokedGrant,
+} from './calendar-google.js';
 
 // Read one consistent snapshot. Never keep a transaction or booking lock across HTTP.
-const nextJob = `SELECT e.*, l.ciphertext, l.calendar_id, l.generation,
+const nextJob = `SELECT e.*, l.ciphertext, l.calendar_id, l.known_calendars, l.generation,
  b.status AS booking_status, b.shoot_type,
  (SELECT json_agg(json_build_object('label',i.label,'start',i.start_at,'end',i.end_at,
  'room',(SELECT r.name FROM booking_item_resources ir JOIN resources r ON r.key=ir.resource
@@ -37,6 +44,8 @@ const eventId = (code) =>
     .digest('hex');
 const json = (auth) => ({ ...auth, 'Content-Type': 'application/json' });
 const gone = (error) => [404, 410].includes(error.status);
+// A calendar of another Google account answers 404, or 403 where Google hides it with a refusal.
+const notOurs = (error) => gone(error) || (error.status === 403 && !error.rateLimited);
 
 function eventData(job) {
   const items = job.items;
@@ -77,17 +86,22 @@ async function stillCurrent(db, job) {
   if (!rowCount) throw new Superseded();
 }
 
-// The calendar kept from an earlier connection, or a new one when Google no longer has it.
-async function calendarFor(db, c, job, auth) {
-  if (job.calendar_id) {
+// The GradStudio calendar of the account that is connected now. The stored id comes first, then
+// the ones created for earlier accounts, so returning to an account reuses its calendar. A new
+// calendar is created only when none of them is readable with the current token.
+async function calendarFor(db, c, job, auth, now) {
+  const known = [...new Set([job.calendar_id, ...job.known_calendars].filter(Boolean))];
+  for (const id of known) {
     try {
-      await google(c, CALENDARS_URL + '/' + encodeURIComponent(job.calendar_id) + '?fields=id', {
+      await google(c, CALENDARS_URL + '/' + encodeURIComponent(id) + '?fields=id', {
         headers: auth,
       });
-      return job.calendar_id;
     } catch (error) {
-      if (!gone(error)) throw error;
+      if (!notOurs(error)) throw error;
+      continue;
     }
+    if (id !== job.calendar_id) await keepCalendar(db, job, now, 'calendar_id=$1', id);
+    return id;
   }
   await stillCurrent(db, job);
   const created = await google(c, CALENDARS_URL, {
@@ -100,26 +114,33 @@ async function calendarFor(db, c, job, auth) {
     }),
   });
   if (!created?.id) throw new Error('Missing calendar');
-  await inTransaction(db, async (tx) => {
-    const saved = await tx.query(
-      'UPDATE calendar_links SET calendar_id=$1 WHERE user_id=$2 AND generation=$3',
-      [created.id, job.user_id, job.generation],
-    );
-    if (!saved.rowCount) throw new Superseded();
-    // Events written to a calendar Google no longer has are written again.
-    if (job.calendar_id)
-      await tx.query(
-        `UPDATE calendar_events SET status='pending', revision=revision+1, attempts=0, due_at=now()
-         WHERE user_id=$1 AND status='synced' AND booking_code<>$2`,
-        [job.user_id, job.booking_code],
-      );
-  });
+  await keepCalendar(
+    db,
+    job,
+    now,
+    'calendar_id=$1, known_calendars=array_append(known_calendars,$1)',
+    created.id,
+    known.length > 0,
+  );
   return created.id;
 }
 
-async function reconcile(db, c, job) {
+// Saves the calendar for this connection only, and queues the other bookings still ahead so
+// they are written into it too.
+async function keepCalendar(db, job, now, assignment, id, queue = true) {
+  await inTransaction(db, async (tx) => {
+    const saved = await tx.query(
+      `UPDATE calendar_links SET ${assignment} WHERE user_id=$2 AND generation=$3`,
+      [id, job.user_id, job.generation],
+    );
+    if (!saved.rowCount) throw new Superseded();
+    if (queue) await queueFuture(tx, job.user_id, now(), job.booking_code);
+  });
+}
+
+async function reconcile(db, c, job, now) {
   const auth = { Authorization: 'Bearer ' + (await access(c, job.user_id, job.ciphertext)) };
-  const calendar = await calendarFor(db, c, job, auth);
+  const calendar = await calendarFor(db, c, job, auth, now);
   const id = eventId(job.booking_code);
   const events = CALENDARS_URL + '/' + encodeURIComponent(calendar) + '/events';
   let existing = null;
@@ -166,7 +187,7 @@ async function reconcile(db, c, job) {
  * Writes the next due booking to its customer's GradStudio calendar.
  * @returns {Promise<boolean>} whether a booking was handled
  */
-export async function syncNext(pool, c) {
+export async function syncNext(pool, c, now = () => new Date()) {
   if (!ready(c)) return false;
   const db = await pool.connect();
   let locked = false;
@@ -180,7 +201,7 @@ export async function syncNext(pool, c) {
     if (!job) return false;
     let outcome;
     try {
-      outcome = await reconcile(db, c, job);
+      outcome = await reconcile(db, c, job, now);
     } catch (error) {
       if (error instanceof Superseded) return true;
       if (error instanceof RevokedGrant) {
@@ -194,15 +215,18 @@ export async function syncNext(pool, c) {
       if (error.status === 400 || (error.status === 403 && !error.rateLimited)) outcome = 'error';
       else outcome = job.attempts >= 4 ? 'error' : 'retry';
     }
-    // A newer revision stays pending even when an older write finished.
+    // A newer revision stays pending even when an older write finished, and so does a booking
+    // whose connection changed meanwhile: an answer for an older connection is dropped.
     await db.query(
       `UPDATE calendar_events SET
        status=CASE WHEN $3='retry' THEN 'pending' ELSE $3 END,
        attempts=CASE WHEN $3 IN ('synced','removed') THEN 0 ELSE attempts+1 END,
        due_at=CASE WHEN $3='retry' THEN clock_timestamp()+interval '15 seconds'*power(2,attempts)
          ELSE due_at END
-       WHERE booking_code=$1 AND revision=$2`,
-      [job.booking_code, job.revision, outcome],
+       WHERE booking_code=$1 AND revision=$2
+       AND EXISTS(SELECT 1 FROM calendar_links l WHERE l.user_id=calendar_events.user_id
+         AND l.generation=$4 AND l.ciphertext IS NOT NULL)`,
+      [job.booking_code, job.revision, outcome, job.generation],
     );
     return true;
   } finally {
@@ -216,14 +240,14 @@ export async function syncNext(pool, c) {
   }
 }
 
-export function startCalendar(pool, c) {
+export function startCalendar(pool, c, now = () => new Date()) {
   if (!ready(c)) return () => {};
   let working = false;
   const timer = setInterval(async () => {
     if (working) return;
     working = true;
     try {
-      for (let i = 0; i < 20 && (await syncNext(pool, c)); i++);
+      for (let i = 0; i < 20 && (await syncNext(pool, c, now)); i++);
     } catch {
       console.error('Calendar sync temporarily unavailable');
     } finally {

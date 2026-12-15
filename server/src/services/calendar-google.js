@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, randomBytes, createHash } from 'node:crypto';
-import { AppError, validationFailed } from '../errors.js';
+import { AppError, unauthenticated, validationFailed } from '../errors.js';
 import { inTransaction } from '../db.js';
 
 // Only calendars this app creates: no other calendar of the customer is visible to it.
@@ -8,6 +8,8 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const REVOKE_URL = 'https://oauth2.googleapis.com/revoke';
 export const CALENDARS_URL = 'https://www.googleapis.com/calendar/v3/calendars';
 const CALLBACK_PATH = '/api/calendar/callback';
+// The cookie reaches the callback and the confirm request.
+const COOKIE_PATH = '/api/calendar';
 const COOKIE = 'calendarGrant';
 const GOOGLE_QUERY = ['code', 'state', 'scope', 'authuser', 'hd', 'prompt', 'iss', 'error'];
 
@@ -35,11 +37,13 @@ export function ready(c) {
   }
 }
 
-// The customer id is associated data: a token copied to another row does not decrypt.
+// The OAuth client and the customer are associated data: a token copied to another row, or kept
+// after the client changed, does not decrypt and the customer connects again.
+const aad = (c, userId) => Buffer.from(`gradstudio-calendar:${c.clientId}:${userId}`);
 function seal(c, userId, value) {
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', Buffer.from(c.key, 'hex'), iv);
-  cipher.setAAD(Buffer.from('gradstudio-calendar:' + userId));
+  cipher.setAAD(aad(c, userId));
   return Buffer.concat([iv, cipher.update(value), cipher.final(), cipher.getAuthTag()]).toString(
     'base64',
   );
@@ -47,9 +51,19 @@ function seal(c, userId, value) {
 function open(c, userId, value) {
   const data = Buffer.from(value, 'base64');
   const cipher = createDecipheriv('aes-256-gcm', Buffer.from(c.key, 'hex'), data.subarray(0, 12));
-  cipher.setAAD(Buffer.from('gradstudio-calendar:' + userId));
+  cipher.setAAD(aad(c, userId));
   cipher.setAuthTag(data.subarray(-16));
   return Buffer.concat([cipher.update(data.subarray(12, -16)), cipher.final()]).toString();
+}
+
+/** Whether a stored token can still be decrypted with the current key and OAuth client. */
+export function readable(c, userId, ciphertext) {
+  try {
+    open(c, userId, ciphertext);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** The stored grant no longer works: the customer must connect again. */
@@ -128,7 +142,7 @@ export async function begin(db, c, user, res) {
     httpOnly: true,
     sameSite: 'lax',
     secure: c.redirect.startsWith('https:'),
-    path: CALLBACK_PATH,
+    path: COOKIE_PATH,
     maxAge: 600000,
   });
   const params = new URLSearchParams({
@@ -146,12 +160,34 @@ export async function begin(db, c, user, res) {
 }
 
 /**
- * Consumes the consent that matches state and browser, then stores the grant and queues the
- * customer's future confirmed bookings.
- * @returns {Promise<'connected' | 'denied' | 'failed'>}
+ * Bookings of a customer whose last milestone is still ahead are checked again against the
+ * account that is connected now, whatever their earlier status. A session that is over is left
+ * alone. No revision changes: an event that is already current is only read.
+ */
+export async function queueFuture(tx, userId, now, exceptCode = null) {
+  await tx.query(
+    `INSERT INTO calendar_events(booking_code,user_id)
+     SELECT b.code, b.customer_id FROM bookings b
+     WHERE b.customer_id=$1 AND b.status='Đã đặt lịch'
+     AND (SELECT max(i.end_at) FROM booking_items i WHERE i.booking_code=b.code) > $2
+     ON CONFLICT(booking_code) DO NOTHING`,
+    [userId, now],
+  );
+  await tx.query(
+    `UPDATE calendar_events e SET status='pending', attempts=0, due_at=now()
+     WHERE e.user_id=$1 AND e.booking_code IS DISTINCT FROM $3
+     AND (SELECT max(i.end_at) FROM booking_items i WHERE i.booking_code=e.booking_code) > $2`,
+    [userId, now, exceptCode],
+  );
+}
+
+/**
+ * Spends the state of the callback: exchanges the code and keeps the encrypted token with the
+ * consent. Nothing is connected until the same signed-in customer confirms.
+ * @returns {Promise<'confirm' | 'denied' | 'failed'>}
  * @throws 400 VALIDATION_FAILED when no live consent of this browser matches the state
  */
-export async function finish(db, c, req, res, now) {
+export async function finish(db, c, req, res) {
   const { state, code, error } = req.query;
   const browser = req.headers.cookie?.match(/(?:^|; *)calendarGrant=([\w-]+)/)?.[1];
   if (
@@ -161,17 +197,28 @@ export async function finish(db, c, req, res, now) {
     Object.keys(req.query).some((k) => !GOOGLE_QUERY.includes(k))
   )
     throw validationFailed();
-  const consent = await db.query(
-    `DELETE FROM calendar_consents WHERE state_hash=$1 AND browser_hash=$2
+  // The state works once: whoever claims it first exchanges the code.
+  const claim = await db.query(
+    `UPDATE calendar_consents SET ciphertext='claimed'
+     WHERE state_hash=$1 AND browser_hash=$2 AND ciphertext IS NULL
      RETURNING user_id, expires_at>clock_timestamp() AS valid`,
     [hash(state), hash(browser)],
   );
-  if (!consent.rowCount) throw validationFailed();
-  res.clearCookie(COOKIE, { path: CALLBACK_PATH });
-  const { user_id: userId, valid } = consent.rows[0];
-  if (!valid) throw validationFailed();
-  if (error !== undefined || typeof code !== 'string' || !code) return 'denied';
-  if (!ready(c)) return 'failed';
+  if (!claim.rowCount) throw validationFailed();
+  const { user_id: userId, valid } = claim.rows[0];
+  // Nothing is stored and nothing is revoked: Google's revoke would also end a connection the
+  // same Google account already has.
+  const drop = async (result) => {
+    await db.query('DELETE FROM calendar_consents WHERE state_hash=$1', [hash(state)]);
+    res.clearCookie(COOKIE, { path: COOKIE_PATH });
+    return result;
+  };
+  if (!valid) {
+    await drop();
+    throw validationFailed();
+  }
+  if (error !== undefined || typeof code !== 'string' || !code) return drop('denied');
+  if (!ready(c)) return drop('failed');
   let tokens;
   try {
     tokens = await token(c, {
@@ -181,48 +228,58 @@ export async function finish(db, c, req, res, now) {
       redirect_uri: c.redirect,
     });
   } catch {
-    return 'failed';
+    return drop('failed');
   }
   if (
     !tokens?.refresh_token ||
     !String(tokens.scope ?? '')
       .split(' ')
       .includes(scope)
-  ) {
-    // The calendar box was left unchecked: drop a grant that cannot be used.
-    const unusable = tokens?.refresh_token ?? tokens?.access_token;
-    if (unusable) await revoke(c, unusable);
-    return 'denied';
-  }
-  const sealed = seal(c, userId, tokens.refresh_token);
-  return inTransaction(db, async (tx) => {
+  )
+    return drop('denied');
+  const kept = await db.query(
+    "UPDATE calendar_consents SET ciphertext=$2 WHERE state_hash=$1 AND ciphertext='claimed'",
+    [hash(state), seal(c, userId, tokens.refresh_token)],
+  );
+  return kept.rowCount ? 'confirm' : drop('failed');
+}
+
+/**
+ * Completes the consent that matches the browser cookie for the signed-in customer: stores the
+ * grant as the connection and queues the customer's bookings that are still ahead.
+ * @throws 400 VALIDATION_FAILED when no usable consent of this browser exists
+ * @throws 409 INVALID_STATUS when the consent was started by another customer
+ */
+export async function confirm(db, c, user, req, res, now) {
+  const browser = req.headers.cookie?.match(/(?:^|; *)calendarGrant=([\w-]+)/)?.[1];
+  if (!browser) throw validationFailed();
+  // Spent at once, whatever follows: a consent is never confirmed twice.
+  const consent = await db.query(
+    `DELETE FROM calendar_consents
+     WHERE browser_hash=$1 AND ciphertext IS NOT NULL AND ciphertext<>'claimed'
+     RETURNING user_id, ciphertext, expires_at>clock_timestamp() AS valid`,
+    [hash(browser)],
+  );
+  res.clearCookie(COOKIE, { path: COOKIE_PATH });
+  if (!consent.rowCount || !consent.rows[0].valid) throw validationFailed();
+  const { user_id: owner, ciphertext } = consent.rows[0];
+  if (owner !== user.id)
+    throw new AppError(409, 'INVALID_STATUS', 'Lần kết nối này thuộc tài khoản khác và đã bị hủy.');
+  await inTransaction(db, async (tx) => {
     const customer = await tx.query(
       "SELECT 1 FROM users WHERE id=$1 AND role='customer' AND status='active' FOR SHARE",
-      [userId],
+      [user.id],
     );
-    if (!customer.rowCount) return 'failed';
+    if (!customer.rowCount) throw unauthenticated();
     await tx.query(
       `INSERT INTO calendar_links(user_id,ciphertext) VALUES($1,$2)
        ON CONFLICT(user_id) DO UPDATE SET ciphertext=$2, reconnect_required=false,
        generation=calendar_links.generation+1`,
-      [userId, sealed],
+      [user.id, ciphertext],
     );
-    // Bookings confirmed before connecting, while their last milestone is still ahead.
-    await tx.query(
-      `INSERT INTO calendar_events(booking_code,user_id)
-       SELECT b.code, b.customer_id FROM bookings b
-       WHERE b.customer_id=$1 AND b.status='Đã đặt lịch'
-       AND (SELECT max(i.end_at) FROM booking_items i WHERE i.booking_code=b.code) > $2
-       ON CONFLICT(booking_code) DO NOTHING`,
-      [userId, now],
-    );
-    await tx.query(
-      `UPDATE calendar_events SET status='pending', attempts=0, due_at=now()
-       WHERE user_id=$1 AND status IN ('pending','error')`,
-      [userId],
-    );
-    return 'connected';
+    await queueFuture(tx, user.id, now);
   });
+  return { connected: true };
 }
 
 /**
