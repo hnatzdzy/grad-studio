@@ -109,11 +109,12 @@ The seed also has the locked Admin `khoi@gradstudio.test` and the customers An, 
 
 ## 4. Data model
 
-PostgreSQL 17. The schema is `server/db/migrations/000-…sql` to `011-…sql` plus `100-editing-report-version.sql`, 13 files, applied in file-name order by `migrate()` (`src/db.js`) and recorded in `schema_migrations`; `npm run seed` and `npm run migrate` apply the pending ones first. The files after 007 change the tables below: 008 adds `payments.provider` and `gateway_expires_at`; 009 adds the proposal status `invalidated` with `invalidated_at` and `invalidation_reason` (PO 36); 010 backfills the gateway deadline of pending VNPay attempts once; 011 adds `admin_notification_reads`; 100 adds `editing_records.report_version`. Times are `timestamptz`, shown with `+07:00`; money is `integer` đồng; ranges are half-open `[start, end)`.
+PostgreSQL 17. The schema is `server/db/migrations/000-…sql` to `013-…sql`, `017-customer-google.sql` and `100-editing-report-version.sql`, 16 files, applied in file-name order by `migrate()` (`src/db.js`) and recorded in `schema_migrations`; `npm run seed` and `npm run migrate` apply the pending ones first. The files after 007 change the tables below: 008 adds `payments.provider` and `gateway_expires_at`; 009 adds the proposal status `invalidated` with `invalidated_at` and `invalidation_reason` (PO 36); 010 backfills the gateway deadline of pending VNPay attempts once; 011 adds `admin_notification_reads`; 012 adds `booking_reviews`; 013 adds `customer_notification_reads`; 017 adds `users.google_subject` and `google_login_challenges`; 100 adds `editing_records.report_version`. Times are `timestamptz`, shown with `+07:00`; money is `integer` đồng; ranges are half-open `[start, end)`.
 
 | Table | Main fields | Links | Serves |
 | --- | --- | --- | --- |
-| `users` | `id` (`u-linh`), `email` (unique, lower case), `password_hash`, `name`, `phone`, `role`, `status`, `job_title`, `last_login_at` | — | `auth.md`, `admin.md` |
+| `users` | `id` (`u-linh`), `email` (unique, lower case), `password_hash`, `name`, `phone`, `role`, `status`, `job_title`, `last_login_at`, `google_subject` (unique, customers only) | — | `auth.md`, `admin.md`, `google-login.md` |
+| `google_login_challenges` | `nonce`, `expires_at`: single-use nonces of a Google sign-in | — | `google-login.md` |
 | `services` | `id` (`svc-…`), `name`, `description`, `cover_url`, `cover_alt` | — | `catalogue.md` |
 | `packages` | `id` (`pkg-…`), `name`, `shoot_type`, `pricing` (`fixed` or `perPerson`), `price`, `headcount_min/max`, `duration_minutes`, `edited_photos`, `includes_makeup` | `service_id` → services | `catalogue.md`; snapshotted by proposals and bookings |
 | `extras`, `package_extras`, `package_samples`, `reviews` | extra `name`; a package's extras and sample photos in order; reviews by service | → packages, services | `catalogue.md` |
@@ -132,6 +133,8 @@ PostgreSQL 17. The schema is `server/db/migrations/000-…sql` to `011-…sql` p
 | `photo_selections`, `selection_photos` | the saved choice of a booking, its photos in order with `note` and `edit_status` | → bookings, previews | `gallery.md` (R5), `staff-jobs.md` |
 | `editing_records` | the editor's `due_date`, report (`reported_at`, `reported_by`, `report_version`) and hand-off link (`handoff_url`, `handoff_at`, `handoff_by`) | → bookings, users | `staff-jobs.md` |
 | `admin_notification_reads` | which Admin has read which notification | → users | `notifications-admin.md` |
+| `booking_reviews` | `id`, `rating` (1–5), `text`, `author_name`, `created_at`; one per booking | `booking_code` (unique) → bookings, `customer_id` → users, `service_id` → services | `reviews.md` |
+| `customer_notification_reads` | which reminder a customer has read, `read_at` | `customer_id` → users, `reminder_id` → reminders | `notifications-customer.md` |
 | `reminders` | `id` (`rem-…`), `milestone`, `milestone_at`, `send_at`, `channels`, `email_status`, `replaced_at` | → bookings | `reminders.md` (R4, R9) |
 
 New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `msg-1`, `u-1` are the first ones the API gives on a fresh seed.
@@ -144,7 +147,7 @@ New ids come from sequences: `GS-1025`, `pay-1`, `rem-3`, `conv-1`, `prop-1`, `m
 
 See *How to run* for `npm run seed` (destructive) and `npm run migrate` (keeps data). The seed files in `server/db/seed/` each delete their own rows and add them again in one transaction, so a seeded and an empty database end in the same state. The preview images are copied into `UPLOAD_DIR` under names the seed makes up.
 
-**Release scope.** Inspected main has migrations 000–009 and 011 (11 files). Integration #84 additionally has 010 and Hằng's 100 (13 files). Migration 010 is applied once through `schema_migrations`, never by an ordinary payment read. It backfills pending attempts from an existing persisted deadline or a trusted stored VNPay URL, keeps terminal payments and reconciliation JSON unchanged, and does not turn a processed attempt pending. Migration 009 preserves invalidated proposal history/reason; 011 stores first-read timestamps per Admin. Source: `server/db/migrations/`, `server/src/db.js` and `server/test/R8-clock-backfill.test.js`.
+**Release scope.** `main` (`0f00df61`) has all 16 files listed above. Migration 010 is applied once through `schema_migrations`, never by an ordinary payment read. It backfills pending attempts from an existing persisted deadline or a trusted stored VNPay URL, keeps terminal payments and reconciliation JSON unchanged, and does not turn a processed attempt pending. Migration 009 preserves invalidated proposal history/reason; 011 stores first-read timestamps per Admin. Source: `server/db/migrations/`, `server/src/db.js` and `server/test/R8-clock-backfill.test.js`.
 
 <a id="rules-and-checks"></a>
 
@@ -163,17 +166,19 @@ Each check runs on its own, on a fresh seed: stop the server, `npm run seed`, st
 | R7 — Changes and cancellations | Yến | Y1 | Y1 | [R7](#r7) |
 | R8 — A real payment gateway | Vy | `services/gateway.js` (VNPay HMAC-SHA512 over the sorted fields, merchant, reference, amount), `services/zalopay.js` (query over HTTPS, MAC, amount); `services/payments.js` applies a result once | `server/test/R8-gateway.test.js`, `server/test/R8-zalopay.test.js` | [R8](#r8) |
 | R9 — Reminder e-mails | Yến | Y1 | Y1 | [R9](#r9) |
-| S1 — A query built from strings | Vy | Every query in `server/src/repositories/` takes request data as `$n` parameters; request values are checked against their form first | `server/test/S1-injection.test.js` | [S1](#s1) |
+| S1 — A query built from strings | Vy | Every query in `server/src/repositories/` takes request data as `$n` parameters; request values are checked against their form first | `server/test/S1-injection.test.js`, `server/test/S1-url-decoding.test.js` | [S1](#s1) |
 | S2 — A secret in the code | Vy | `server/src/config.js` is the only module that reads `process.env`; no fallback value; `.env` and `marking.env` in `.gitignore` | `server/test/S2-secret.test.js`, `server/test/config.test.js` | [S2](#s2) |
 | S3 — `cors()` open to every origin | Vy | `server/src/middleware/cors.js`: an `Access-Control-Allow-Origin` header only for the one origin in `CORS_ORIGIN`; no `cors` package | `server/test/S3-cors.test.js` | [S3](#s3) |
-| S4 — No ownership check | Vy | `requireAuth` and `requireRole` in `server/src/middleware/auth.js` before every handler; ownership in each service before reading or writing | `server/test/S4-ownership.test.js`, `server/test/S4-rubric-gaps.test.js` | [S4](#s4) |
+| S4 — No ownership check | Vy | `requireAuth` and `requireRole` in `server/src/middleware/auth.js` before every handler; ownership in each service before reading or writing | `server/test/S4-ownership.test.js`, `server/test/S4-rubric-gaps.test.js`, `server/test/f7-api.test.js`, `server/test/admin.test.js` | [S4](#s4) |
 | S5 — An upload with no limits | Hằng | H1 | H1 | [S5](#s5) |
 
 <a id="r1"></a>
 
 ### R1
 
-**R1.** Make-up with Mai at 09:00 on 24/10/2026 clashes; the answer names Mai and 08:00–12:00 and offers make-up 13:00, shoot 14:00:
+Checked on a fresh seed on 15 December 2026 (`main` `0f00df61`, `APP_NOW=2026-10-23T14:00`).
+
+Make-up with Mai at 09:00 on 24/10/2026 clashes: the answer names Mai and 08:00–12:00 and offers make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B. The 10:00–12:00 shoot also meets the seed's 11:00–14:00 block of Tuấn and Phòng B, so those two clashes are listed too.
 
 ```http
 POST /api/availability/check HTTP/1.1
@@ -191,15 +196,18 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "available": false,
-  "clashes": [ { "itemIndex": 0, "resource": "staff:mai", "busyFrom": "2026-10-24T08:00:00+07:00", "busyTo": "2026-10-24T12:00:00+07:00", "otherItemIndex": null, "message": "Mai bận 08:00–12:00 ngày 24/10/2026." } ],
+  "clashes": [
+    { "itemIndex": 0, "resource": "staff:mai", "busyFrom": "2026-10-24T08:00:00+07:00", "busyTo": "2026-10-24T12:00:00+07:00", "otherItemIndex": null, "message": "Mai bận 08:00–12:00 ngày 24/10/2026." },
+    { "itemIndex": 1, "resource": "staff:tuan", "busyFrom": "2026-10-24T11:00:00+07:00", "busyTo": "2026-10-24T14:00:00+07:00", "otherItemIndex": null, "message": "Tuấn bận 11:00–14:00 ngày 24/10/2026." },
+    { "itemIndex": 1, "resource": "room:phong-b", "busyFrom": "2026-10-24T11:00:00+07:00", "busyTo": "2026-10-24T14:00:00+07:00", "otherItemIndex": null, "message": "Phòng B bận 11:00–14:00 ngày 24/10/2026." } ],
   "outsideHours": [],
   "suggestion": { "items": [
       { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" },
       { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" } ],
-    "note": "…" } }
+    "note": "Mai bận đến 12:00. Giờ trống cho cả ba: trang điểm 13:00–14:00 với Mai, chụp 14:00–16:00 với Tuấn ở Phòng B." } }
 ```
 
-Make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free, since GS-1024 is still in `Chờ cọc 30%` on a fresh seed:
+Make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free: GS-1024 is still `Chờ cọc 30%` on a fresh seed, so it holds nothing.
 
 ```http
 POST /api/availability/check HTTP/1.1
@@ -219,7 +227,7 @@ Content-Type: application/json
 { "available": true, "clashes": [], "outsideHours": [], "suggestion": null }
 ```
 
-GS-1022 is in `Đã đặt lịch` (shoot 14:00–16:00 on 22/10/2026 in Phòng B), so its room is busy; GS-1023 in `Chờ cọc 30%` on 23/10 holds nothing:
+GS-1022 is `Đã đặt lịch` (shoot 14:00–16:00 on 22/10/2026 in Phòng B), so it blocks the room:
 
 ```http
 POST /api/availability/check HTTP/1.1
@@ -235,8 +243,12 @@ Content-Type: application/json
 
 { "available": false,
   "clashes": [ { "itemIndex": 0, "resource": "room:phong-b", "busyFrom": "2026-10-22T14:00:00+07:00", "busyTo": "2026-10-22T16:00:00+07:00", "otherItemIndex": null, "message": "Phòng B bận 14:00–16:00 ngày 22/10/2026." } ],
-  "outsideHours": [], "suggestion": { "items": […], "note": "…" } }
+  "outsideHours": [],
+  "suggestion": { "items": [ { "resources": ["room:phong-b"], "start": "2026-10-22T16:00:00+07:00", "end": "2026-10-22T16:30:00+07:00" } ],
+    "note": "Phòng B bận đến 16:00. Giờ trống: Phòng B 16:00–16:30 ngày 22/10/2026." } }
 ```
+
+Tests: `R1 make-up with Mai at 09:00 on 24/10/2026 clashes, names Mai and 08:00–12:00, and offers a free time`, `R1 make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free`, `R1 12:00–13:00 does not clash with Mai’s 08:00–12:00 (half-open ranges)`, `R1 a booking in Đã đặt lịch blocks its people and room; one in Chờ cọc 30% does not`.
 
 <a id="r2"></a>
 
@@ -247,6 +259,39 @@ Content-Type: application/json
 <a id="r3"></a>
 
 ### R3
+
+Checked on a fresh seed on 15 December 2026. The booking carries the amounts the server computed from the package:
+
+```http
+GET /api/bookings/GS-1024 HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1024", "status": "Chờ cọc 30%", "package": "Gói Tốt nghiệp Premium", "price": 1800000, "deposit": 540000, "remaining": 1260000, … } }
+```
+
+An amount sent by the client is refused, and nothing is created:
+
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit", "amount": 1000 }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "amount": "Trường này không được hỗ trợ." } } } }
+```
+
+Without it, the attempt is 540.000đ, and the signed gateway URL carries `vnp_Amount=54000000` (hundredths of a đồng, as VNPay expects):
 
 ```http
 POST /api/payments HTTP/1.1
@@ -260,14 +305,51 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null }, "redirectUrl": "…" }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null },
+  "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=54000000&…&vnp_SecureHash=…" }
 ```
+
+Tests: `R3 deposit uses the agreed price and signs the gateway amount in hundredths`, `R3 refuses client amounts, prices, roles and malformed creation fields`, `R3 remaining uses the snapshot, not a changed catalogue price`.
 
 <a id="r4"></a>
 
 ### R4
 
-Open the returned signed URL in the browser. After the real sandbox return, `GET /api/payments/pay-1` shows `Đã thanh toán`, and the booking is `Đã đặt lịch` only when the fresh resource check is free. The deposited money is retained if that check clashes. The earliest GS-1024 reminder is 13:00 on 23/10/2026; it is listed in the account. Yến owns sending the email.
+Checked on a fresh seed on 15 December 2026. Creating a payment attempt holds nothing. After `POST /api/payments` for GS-1024's deposit (201, as in [R3](#r3)), the agreed slot is still free and the booking still waits:
+
+```http
+POST /api/availability/check HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "available": true, "clashes": [], "outsideHours": [], "suggestion": null }
+```
+
+```http
+GET /api/payments/pay-1 HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "booking": { "code": "GS-1024", "status": "Chờ cọc 30%" }, "provider": "vnpay", "redirectUrl": "…" }
+```
+
+`GET /api/reminders` as Linh still lists only GS-1020's sent reminder: no GS-1024 reminder before the deposit.
+
+The successful deposit itself needs a result signed by the gateway, so it is shown on the sandbox (section 8, *Flow*): the booking becomes `Đã đặt lịch`, the three jobs are created and the reminder for 13:00 on 23/10/2026 appears. Offline, the tests sign results with a key made for the run: `R4 creating an attempt holds nothing; verified deposit creates jobs and earliest reminder once`, `R4 clash after starting payment retains the paid deposit without booking, jobs or reminder`, `R4 gateway failure leaves booking unreserved and allows a retry`, `R4 half-open resource ranges and changed opening hours do not block a paid free slot`, `R4 concurrent deposits on different overlapping bookings reserve only one slot`.
 
 <a id="r5"></a>
 
@@ -291,6 +373,25 @@ Open the returned signed URL in the browser. After the real sandbox return, `GET
 
 ### R8
 
+Checked on a fresh seed on 15 December 2026. Start with `POST /api/payments` for GS-1024's deposit as Linh (201, as in [R3](#r3)) and take `vnp_TxnRef` from its `redirectUrl`. A result without a valid signature is refused, whatever it claims. Unsigned:
+
+```http
+POST /api/payments/vnpay/confirm HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "parameters": "vnp_TmnCode=<VNP_TMN_CODE>&vnp_TxnRef=<vnp_TxnRef>&vnp_Amount=54000000&vnp_ResponseCode=00&vnp_TransactionStatus=00" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
+```
+
+With a made-up signature (`vnp_SecureHash` of 128 zeros added to the same fields), and with a forged reference, the answer is the same `400`:
+
 ```http
 POST /api/payments/vnpay/confirm HTTP/1.1
 Authorization: Bearer {{token:linh}}
@@ -306,6 +407,10 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "parameters": "Không xác minh được kết quả thanh toán." } } } }
 ```
 
+Afterwards `GET /api/payments/pay-1` still shows `Chờ thanh toán` and the booking `Chờ cọc 30%`. The PA#3 mock's unsigned outcome route does not exist on Express: `POST /api/payments/pay-1/outcome` is `404 NOT_FOUND`.
+
+A genuine signed result, a replay of it and a failed or cancelled payment come only from the gateway: they are shown on the sandbox with `marking.env` (section 8). Offline, the tests sign with a key made for the run: `R8 unsigned, tampered, wrong-key, wrong-amount, wrong-terminal and duplicate-field returns change nothing`, `R8 sequential and concurrent replays apply a success only once without server errors`, `R8 expiry at the exact deadline refuses a signed success and records failure at the deadline`, `R8 another successful attempt prevents applying the same part twice, even after cancellation`, `R8 Express never accepts an unsigned PA3 outcome as a real payment confirmation`; ZaloPay in `server/test/R8-zalopay.test.js`.
+
 <a id="r9"></a>
 
 ### R9
@@ -316,7 +421,7 @@ Content-Type: application/json
 
 ### S1
 
-**S1.** Injection in the sign-in fields fails like a wrong password, never `500`:
+Checked on a fresh seed on 15 December 2026. Injection in the sign-in password fails like a wrong password, never `500`:
 
 ```http
 POST /api/auth/login HTTP/1.1
@@ -330,6 +435,22 @@ HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
 { "error": { "code": "UNAUTHENTICATED", "message": "Email hoặc mật khẩu không đúng." } }
+```
+
+In the e-mail, and as an object, it is refused by validation:
+
+```http
+POST /api/auth/login HTTP/1.1
+Content-Type: application/json
+
+{ "email": "x'; DROP TABLE users; --@gradstudio.test", "password": "demo1234" }
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "email": "E-mail không đúng định dạng." } } } }
 ```
 
 ```http
@@ -346,15 +467,46 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "password": "Nhập mật khẩu." } } } }
 ```
 
+The contract's one filter, `serviceId` of the public reviews, finds nothing; a list refuses a parameter it does not have:
+
+```http
+GET /api/reviews?serviceId=%27%20OR%20%271%27%3D%271 HTTP/1.1
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy dịch vụ này." } }
+```
+
+```http
+GET /api/bookings?owner=%27%20OR%20%271%27%3D%271 HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "owner": "Trường này không được hỗ trợ." } } } }
+```
+
+The same injection in a resource of `POST /api/availability/check` is `400` with `details.fields["items[0].resources"]`. Afterwards Linh still signs in (`200`) and `GET /api/bookings` lists only GS-1024 and GS-1020. The contract has no sort parameter.
+
+Tests: the six `S1 sign-in: …` and `S1 availability: …` tests in `server/test/S1-injection.test.js`, and `server/test/S1-url-decoding.test.js`.
+
 <a id="s2"></a>
 
 ### S2
 
-**S2.** No secret in any commit, and no start without `JWT_SECRET` (output as of 2026-12-05):
+No secret in any commit, and no start without `JWT_SECRET`. Run from the repository root on 15 December 2026, over every local and remote-tracking branch:
 
 ```sh
-git log --all -p | grep -nE "^\+.*(JWT_SECRET=|postgres://[^ ]*:[^@ ]+@)"
-# only the CI line that makes a random key, and the placeholders of server/.env.example
+git log --all -p | grep -aE "^\+.*(JWT_SECRET=|postgres://[^ ]*:[^@ ]+@)" | sort | uniq -c
+# only: JWT_SECRET=<random> in documentation, the CI line that makes a random key,
+# JWT_SECRET=replace-with-a-long-random-string and postgres://USER:PASSWORD@… in server/.env.example,
+# and a <random> password in a benchmark note
 git log --all --name-only --format= | grep -E "(^|/)\.env$|marking\.env"
 # nothing
 cd server && env -u JWT_SECRET DATABASE_URL=postgres://localhost/x node src/index.js; echo "exit $?"
@@ -362,11 +514,13 @@ cd server && env -u JWT_SECRET DATABASE_URL=postgres://localhost/x node src/inde
 # exit 1
 ```
 
+Tests: `S2 without JWT_SECRET the server stops with a message instead of starting`, `S2 with a JWT_SECRET the same server starts and signs a demo account in`, `S2 only src/config.js reads process.env, and no value falls back to a literal`, `S2 .env.example lists every variable src/config.js reads`.
+
 <a id="s3"></a>
 
 ### S3
 
-**S3.** A request from another origin gets no CORS header:
+Checked on 15 December 2026 with `CORS_ORIGIN` empty, as in `.env.example`. A request from another origin works but gets no `Access-Control-Allow-Origin`, so a page on that origin cannot read it:
 
 ```http
 GET /api/auth/me HTTP/1.1
@@ -381,11 +535,67 @@ Content-Type: application/json
 { "user": { "id": "u-linh", "name": "Nguyễn Thùy Linh", "role": "customer" } }
 ```
 
-The answer has no `Access-Control-Allow-Origin` header, so a page on `attacker.example` cannot read it.
+A preflight `OPTIONS /api/auth/me` with `Origin: http://attacker.example` gets no `Access-Control-Allow-*` header either.
+
+Tests: `S3 a request from another origin gets no Access-Control-Allow-Origin, and still works`, `S3 a preflight from another origin is not allowed`, `S3 only the origin in CORS_ORIGIN is allowed, by name, never *`.
 
 <a id="s4"></a>
 
 ### S4
+
+Checked on a fresh seed on 15 December 2026: every request of the rubric's S4 list, then the data is unchanged. As customer2, on Linh's booking and conversation:
+
+```http
+GET /api/bookings/GS-1024 HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+| Request (as customer2) | Answer |
+| --- | --- |
+| `POST /api/payments` `{ "bookingCode": "GS-1024", "type": "deposit" }` | `403 FORBIDDEN` |
+| `PUT /api/bookings/GS-1024/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `403 FORBIDDEN` |
+| `GET /api/conversations/conv-linh-1024` | `403 FORBIDDEN` |
+| `GET /api/previews/ph-GS-1020-001` (Linh's preview) | `404 NOT_FOUND`, `Không tìm thấy ảnh này.` |
+| `GET /api/bookings` | `200` `{ "bookings": [] }`: only their own |
+
+As staff3, on the jobs of GS-1024 (none yet: it waits for its deposit) and of GS-1020 (Tuấn's):
+
+| Request (as staff3) | Answer |
+| --- | --- |
+| `PATCH /api/staff/jobs/job-GS-1024-shoot` `{ "status": "Đang làm" }` | `404 NOT_FOUND`, `Không tìm thấy việc này.` |
+| `PATCH /api/staff/jobs/job-GS-1020-shoot` `{ "status": "Đang làm" }` | `403 FORBIDDEN` |
+| upload to `job-GS-1020-shoot`, below | `403 FORBIDDEN`, no file written to `UPLOAD_DIR` |
+| `GET /api/staff/jobs` | `200` `{ "jobs": [] }`: only their own |
+
+```sh
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
+  -H "Authorization: Bearer <token of staff3>" \
+  -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;type=image/jpeg"
+# HTTP/1.1 403 Forbidden … {"error":{"code":"FORBIDDEN","message":"Bạn không có quyền thực hiện thao tác này."}}
+```
+
+As Linh, Admin actions; as Thảo, Superadmin actions; and without a token:
+
+| Request | Answer |
+| --- | --- |
+| Linh: `POST /api/admin/bookings` `{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }` | `403 FORBIDDEN` |
+| Linh: `PATCH /api/admin/bookings/GS-1024/schedule` (the agreed times) | `403 FORBIDDEN` |
+| Linh: `POST /api/admin/bookings/GS-1024/cancel` | `403 FORBIDDEN` |
+| Linh: `PUT /api/admin/bookings/GS-1020/final-link` `{ "url": "https://drive.example/gs1020" }` | `403 FORBIDDEN` |
+| Thảo: `POST /api/admin/accounts` `{ "name": "Admin Mới", "email": "moi@gradstudio.test", "password": "demo12345" }` | `403 FORBIDDEN` |
+| Thảo: `PUT /api/admin/settings` `{ "reminderLeadHours": 48 }` | `403 FORBIDDEN` |
+| no token: `GET /api/previews/ph-GS-1020-001` | `401 UNAUTHENTICATED`, `Bạn cần đăng nhập.` |
+
+Afterwards GS-1024 is still `Chờ cọc 30%`, `GET /api/admin/settings` as the Superadmin still has `reminderLeadHours: 24`, the Admin list still has only `thao@` and `khoi@`, and `UPLOAD_DIR` has the same files.
+
+Tests: `server/test/S4-ownership.test.js` (conversations), `server/test/S4-rubric-gaps.test.js` (`S4 staff3 cannot update GS-1024 while its actual assignee succeeds`, `S4 staff3 cannot upload to GS-1024 or create a file while the assignee can`, `S4 an existing GS-1024 preview is private to its customer and assignees`, `S4 customer2 cannot choose GS-1024 photos while Linh saves the same valid choice`, and three more), `server/test/f7-api.test.js` (bookings and payments), `server/test/admin.test.js` (Superadmin boundaries), `server/test/auth.test.js` and `server/test/require-auth.test.js` (tokens and roles).
 
 <a id="s5"></a>
 
@@ -493,6 +703,18 @@ Our team is the product owner of GradStudio for the class. Every decision the se
 <a id="not-done"></a>
 
 ## 10. Not done
+
+State of `main` `0f00df61` on 15 December 2026. Each owner keeps their own rows current.
+
+| Item | Owner | State |
+| --- | --- | --- |
+| PA#4 strict contract example `gallery.md:443` (`GET /api/previews/ph-GS-1020-001`) | Vy | The team's CI runner, with `--strict-values`, reports `value: the example shows no body, the answer has …` for the JPEG bytes; the status is the expected `200` (for example runs [49453515074](https://github.com/hnatzdzy/grad-studio/actions/runs/49453515074) and [49468897085](https://github.com/hnatzdzy/grad-studio/actions/runs/49468897085), on PR #96, which contains `0f00df61`). Every other example passes. The checker and the runner are unchanged. A run of the course's `contract-check.mjs` without `--strict-values` is task V2 |
+| Payments through the sandbox | Vy | A genuine signed result, a replay of it and a failed or cancelled payment can only come from the gateway; offline they are proved by tests that sign with a key made for the run (see [R4](#r4), [R8](#r8)). Vy reported the ZaloPay QR and the VNPay card paths working on 10 December; no new sandbox payment was made for this document |
+| VNPay without IPN | Vy | Confirmation depends on the signed return reaching the customer's browser (section 8, *VNPay limitation*) |
+| Google Calendar sync | Vy | PR #96, not in `main`; nothing above depends on it |
+| R2, R7, R9 rows and the reminders text | Yến | Task Y1 |
+| R5, R6, S5 rows and section 6 | Hằng | Task H1 |
+| "Written first" check of R7 and R9 | Yến | Task Y2 |
 
 ## History
 
