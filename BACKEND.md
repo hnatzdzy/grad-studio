@@ -173,14 +173,14 @@ Each check runs on its own, on a fresh seed: stop the server, `npm run seed`, st
 | Rule | Owner | Enforced in | Test that proves it | Requests |
 | --- | --- | --- | --- | --- |
 | R1 — Clash check by person and room | Vy | `checkClash` in `server/src/services/availability.js`; `POST /api/availability/check`; booking creation, rescheduling and the deposit re-check call the same function | `server/test/R1-clash.test.js` | [R1](#r1) |
-| R2 — A booking only after the customer agrees | Yến | Y1 | Y1 | [R2](#r2) |
+| R2 — A booking only after the customer agrees | Yến | `create` in `server/src/services/bookings-admin.js` calls `withBookableProposal` in `server/src/services/conversation-core.js`. It locks the conversation and requires an accepted current proposal on a thread in `Đã chốt lịch` with no booking. | `server/test/R2-agreement.test.js` — `R2 refuses creation when the proposal is pending and creates only from current agreement` | [R2](#r2) |
 | R3 — The server decides the money | Vy | `server/src/services/money.js` (`depositFor`, `remainingFor`), used by `services/payments.js` and `services/bookings-admin.js`; the amount is never read from a request | `server/test/R3-money.test.js` | [R3](#r3) |
 | R4 — The deposit holds the slot, and only then | Vy | `services/payments.js`, `repositories/payments.js`: one transaction locks booking, payment and resource keys, calls `checkClash`, then `assignStaff` and `scheduleReminders` | `server/test/R4-deposit.test.js` | [R4](#r4) |
 | R5 — Photo choice | Hằng | H1 | H1 | [R5](#r5) |
 | R6 — Steps in order | Hằng | H1 | H1 | [R6](#r6) |
-| R7 — Changes and cancellations | Yến | Y1 | Y1 | [R7](#r7) |
+| R7 — Changes and cancellations | Yến | `reschedule` and `cancel` in `server/src/services/bookings-admin.js`. A move calls `checkClash` in `server/src/services/availability.js` excluding the booking itself. Only `Đã đặt lịch` holds people and rooms. | `server/test/R7-change-cancel.test.js` — `R7 a clash at the proposed time names Mai and the busy interval and preserves the booking` and `R7 cancelling releases both staff and the room and keeps jobs, payment and conversation` | [R7](#r7) |
 | R8 — A real payment gateway | Vy | `services/gateway.js` (VNPay HMAC-SHA512 over the sorted fields, merchant, reference, amount), `services/zalopay.js` (query over HTTPS, MAC, amount); `services/payments.js` applies a result once | `server/test/R8-gateway.test.js`, `server/test/R8-zalopay.test.js` | [R8](#r8) |
-| R9 — Reminder e-mails | Yến | Y1 | Y1 | [R9](#r9) |
+| R9 — Reminder e-mails | Yến | `scheduleReminders` in `server/src/services/reminder-schedule.js` sets the due time. `sendReminders` in `server/src/services/reminder-mail.js` updates the same row that `server/src/services/reminders.js` lists for the customer. | `server/test/R9-reminder-mail.test.js` — `R9 running reminders twice delivers only one copy`, `R9 Admin HTTP cancellation sends zero mail at the cancelled deadline while another booking still delivers` and `R9 Admin HTTP reschedule replaces the old reminder and sends the new makeup time exactly once` | [R9](#r9) |
 | S1 — A query built from strings | Vy | Every query in `server/src/repositories/` takes request data as `$n` parameters; request values are checked against their form first | `server/test/S1-injection.test.js`, `server/test/S1-url-decoding.test.js` | [S1](#s1) |
 | S2 — A secret in the code | Vy | `server/src/config.js` is the only module that reads `process.env`; no fallback value; `.env` and `marking.env` in `.gitignore` | `server/test/S2-secret.test.js`, `server/test/config.test.js` | [S2](#s2) |
 | S3 — `cors()` open to every origin | Vy | `server/src/middleware/cors.js`: an `Access-Control-Allow-Origin` header only for the one origin in `CORS_ORIGIN`; no `cors` package | `server/test/S3-cors.test.js` | [S3](#s3) |
@@ -269,7 +269,84 @@ Tests: `R1 make-up with Mai at 09:00 on 24/10/2026 clashes, names Mai and 08:00�
 
 ### R2
 
-> **Y1 — Yến viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi.
+Thảo tries to book Linh’s pending offer. The refusal leaves the conversation unlinked and the offer pending.
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "NOT_AGREED", "message": "Khách chưa đồng ý giờ đề xuất." } }
+```
+
+```http
+GET /api/admin/conversations/conv-linh-pending HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đang tư vấn", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "pending", … }, … } }
+```
+
+Linh accepts that exact offer. The conversation now records her agreement.
+
+```http
+POST /api/conversations/conv-linh-pending/proposal-answers HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "proposalId": "prop-linh-pending", "decision": "accepted" }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đã chốt lịch", "bookingCode": null,
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "accepted", … }, … } }
+```
+
+Thảo repeats the original request. Check the link in both directions. The new booking still awaits its deposit.
+
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1025", "conversationId": "conv-linh-pending", "customerId": "u-linh", "status": "Chờ cọc 30%",
+  "deposit": 540000, … } }
+```
+
+```http
+GET /api/admin/conversations/conv-linh-pending HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "conversation": { "conversationId": "conv-linh-pending", "status": "Đã chốt lịch", "bookingCode": "GS-1025",
+  "currentProposal": { "proposalId": "prop-linh-pending", "status": "accepted", … }, … } }
+```
 
 <a id="r3"></a>
 
@@ -399,7 +476,121 @@ The successful deposit itself needs a result signed by the gateway, so it is sho
 
 ### R7
 
-> **Y1 — Yến viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi.
+An’s GS-1023 has a paid deposit (`pay-9003`) but still awaits a free slot. Try moving it to Mai’s busy morning on 24 October. Read it back to check that both original times on 23 October and the status survive the refusal.
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-24T08:00:00+07:00", "end": "2026-10-24T09:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T09:00:00+07:00", "end": "2026-10-24T11:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "SLOT_CLASH", "message": "Mai bận 08:00–12:00 ngày 24/10/2026.",
+  "details": { "resource": "staff:mai", "busyFrom": "2026-10-24T08:00:00+07:00", "busyTo": "2026-10-24T12:00:00+07:00" } } }
+```
+
+```http
+GET /api/admin/bookings/GS-1023 HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Chờ cọc 30%",
+  "items": [
+    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-23T13:00:00+07:00", "end": "2026-10-23T14:00:00+07:00" },
+    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-23T14:00:00+07:00", "end": "2026-10-23T16:00:00+07:00" }
+  ], … } }
+```
+
+Move to a free slot on 25 October. The paid deposit now secures it. Ask about the same times without excluding GS-1023 to see all three resources held.
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã đặt lịch",
+  "items": [
+    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+  ], … } }
+```
+
+```http
+POST /api/availability/check HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "available": false, "clashes": [
+  { "resource": "staff:mai", "message": "Mai bận 13:00–14:00 ngày 25/10/2026.", … },
+  { "resource": "staff:tuan", "message": "Tuấn bận 14:00–16:00 ngày 25/10/2026.", … },
+  { "resource": "room:phong-b", "message": "Phòng B bận 14:00–16:00 ngày 25/10/2026.", … }
+], "outsideHours": [], "suggestion": { "items": […], "note": "…" } }
+```
+
+Cancel and repeat the identical availability check. The payment stays on the booking. Mai, Tuấn and Phòng B are all free again.
+
+```http
+POST /api/admin/bookings/GS-1023/cancel HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã hủy",
+  "payments": [ { "id": "pay-9003", "status": "Đã thanh toán", … } ], … } }
+```
+
+```http
+POST /api/availability/check HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "available": true, "clashes": [], "outsideHours": [], "suggestion": null }
+```
 
 <a id="r8"></a>
 
@@ -481,7 +672,200 @@ A genuine signed result, a replay of it and a failed or cancelled payment come o
 
 ### R9
 
-> **Y1 — Yến viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi.
+These checks use the deposit already paid on GS-1023, while GS-1024 needs a successful sandbox deposit [confirmed by the server under R4](#r4) before its reminder is scheduled.
+
+Use the [Mailpit and command setup in section 8](#reminders). Run each case on a fresh seed with Express at `APP_NOW=2026-10-23T14:00`. Override the clock only for the individual commands below. Count **new** messages in Mailpit because reseeding leaves its inbox intact.
+
+**A. Replace an unsent reminder.** Move An’s paid GS-1023 to a free time. This confirms the booking and creates `rem-3`. Read An’s account before moving it again.
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã đặt lịch",
+  "items": [
+    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+  ], … } }
+```
+
+```http
+GET /api/reminders HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "reminders": [
+  { "id": "rem-1", "bookingCode": "GS-1022", "milestone": "Trang điểm 13:00 ngày 22/10/2026", "sendAt": "2026-10-22T08:05:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
+  { "id": "rem-3", "bookingCode": "GS-1023", "milestone": "Trang điểm 13:00 ngày 25/10/2026", "sendAt": "2026-10-24T13:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Chưa gửi" }
+] }
+```
+
+Move the booking to 26 October. Only `rem-4` now represents GS-1023 in the account. The default lead is 24 hours before make-up at 10:00, one hour earlier than the shoot would imply.
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-26T10:00:00+07:00", "end": "2026-10-26T11:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-26T11:00:00+07:00", "end": "2026-10-26T13:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã đặt lịch",
+  "items": [
+    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-26T10:00:00+07:00", "end": "2026-10-26T11:00:00+07:00" },
+    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-26T11:00:00+07:00", "end": "2026-10-26T13:00:00+07:00" }
+  ], … } }
+```
+
+```http
+GET /api/reminders HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "reminders": [
+  { "id": "rem-1", "bookingCode": "GS-1022", "milestone": "Trang điểm 13:00 ngày 22/10/2026", "sendAt": "2026-10-22T08:05:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
+  { "id": "rem-4", "bookingCode": "GS-1023", "milestone": "Trang điểm 10:00 ngày 26/10/2026", "sendAt": "2026-10-25T10:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Chưa gửi" }
+] }
+```
+
+Run these in order from `server/`. The superseded deadline and the minute before the new deadline each give `{"sent":0,"failed":0}` and no new mail. At the new deadline expect `{"sent":1,"failed":0}`.
+
+```sh
+APP_NOW=2026-10-24T13:00 npm run reminders
+APP_NOW=2026-10-25T09:59 npm run reminders
+APP_NOW=2026-10-25T10:00 npm run reminders
+```
+
+Mailpit receives one message to `an@gradstudio.test` with subject `Nhắc lịch booking GS-1023` and this body.
+
+```text
+Booking GS-1023
+Trang điểm 10:00–11:00 ngày 26/10/2026.
+Chụp ảnh 11:00–13:00 ngày 26/10/2026 tại Phòng B.
+```
+
+The same account reminder, `rem-4`, now shows `Đã gửi`.
+
+```http
+GET /api/reminders HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "reminders": [
+  { "id": "rem-1", "bookingCode": "GS-1022", "milestone": "Trang điểm 13:00 ngày 22/10/2026", "sendAt": "2026-10-22T08:05:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
+  { "id": "rem-4", "bookingCode": "GS-1023", "milestone": "Trang điểm 10:00 ngày 26/10/2026", "sendAt": "2026-10-25T10:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" }
+] }
+```
+
+Repeat at the same time. Expect `{"sent":0,"failed":0}` and no additional message.
+
+```sh
+APP_NOW=2026-10-25T10:00 npm run reminders
+```
+
+**B. Cancel before delivery.** Stop Express, run `npm run seed` and restart Express. Sign in again as Thảo and An. Confirm GS-1023 and check the pending reminder before cancelling.
+
+```http
+PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "items": [
+  { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã đặt lịch",
+  "items": [
+    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
+    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+  ], … } }
+```
+
+```http
+GET /api/reminders HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "reminders": [
+  { "id": "rem-1", "bookingCode": "GS-1022", "milestone": "Trang điểm 13:00 ngày 22/10/2026", "sendAt": "2026-10-22T08:05:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
+  { "id": "rem-3", "bookingCode": "GS-1023", "milestone": "Trang điểm 13:00 ngày 25/10/2026", "sendAt": "2026-10-24T13:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Chưa gửi" }
+] }
+```
+
+Cancel through the Admin endpoint. An’s account keeps only the earlier reminder for GS-1022.
+
+```http
+POST /api/admin/bookings/GS-1023/cancel HTTP/1.1
+Authorization: Bearer {{token:thao}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã hủy",
+  "payments": [ { "id": "pay-9003", "status": "Đã thanh toán", … } ], … } }
+```
+
+```http
+GET /api/reminders HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "reminders": [
+  { "id": "rem-1", "bookingCode": "GS-1022", "milestone": "Trang điểm 13:00 ngày 22/10/2026", "sendAt": "2026-10-22T08:05:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" }
+] }
+```
+
+At the cancelled deadline the command returns `{"sent":0,"failed":0}` and Mailpit receives nothing new.
+
+```sh
+APP_NOW=2026-10-24T13:00 npm run reminders
+```
 
 <a id="s1"></a>
 
@@ -720,7 +1104,28 @@ Provider references: [VNPay expiry parameter](https://sandbox.vnpayment.vn/apis/
 
 ### Reminders
 
-> **Y1 — Yến viết phần này.** Theo `docs/team/SUA-PA4-DOT-1.md`. Mỗi request được chạy lại trên seed mới trước khi ghi. Nội dung: lệnh `npm run reminders`, các biến `SMTP_*`, thư tới mail catcher.
+Start Mailpit as in [section 2](#2-how-to-run). For a local server, use these values in `server/.env` alongside the database and sign-in settings.
+
+```dotenv
+SMTP_HOST=127.0.0.1
+SMTP_PORT=1025
+SMTP_USER=
+SMTP_PASS=
+MAIL_FROM=GradStudio <no-reply@gradstudio.test>
+APP_NOW=2026-10-23T14:00
+```
+
+Inside Docker use the Mailpit service hostname and its SMTP port. Supply `SMTP_USER` and `SMTP_PASS` together if the server requires authentication. An empty user disables authentication. `MAIL_FROM` sets the sender. Open <http://localhost:8025> or list messages at <http://localhost:8025/api/v1/messages> and open the new message to check its recipient, subject and body.
+
+From `server/` with the same `DATABASE_URL` as Express, run the following command whenever reminders are due. It runs once and exits. Immediately after seeding it prints `{"sent":0,"failed":0}`. The two historical reminders are already sent and GS-1024 still awaits its deposit.
+
+```sh
+npm run reminders
+```
+
+`APP_NOW` uses Vietnam time (UTC+7) and defaults to the real clock when empty. [R9](#r9) uses shell overrides for each run. In PowerShell, set `$env:APP_NOW = '2026-10-25T10:00'` before `npm run reminders`, substituting each indicated time. Run `Remove-Item Env:APP_NOW` afterwards to use the file again.
+
+The scheduler counts back from the earliest milestone using the configured lead (default 24 hours) and sending window. The command sends due or overdue reminders for confirmed bookings. It skips sent, replaced and cancelled reminders. SMTP acceptance marks the account row `Đã gửi`. A rejection records `Gửi lỗi` for retry on the next run. If the process stops after SMTP acceptance but before the database commit, a retry can deliver a duplicate.
 
 ## 9. Product owner decisions
 
@@ -781,9 +1186,9 @@ State of `main` `0f00df61` on 15 December 2026. Each owner keeps their own rows 
 | Payments through the sandbox | Vy | A genuine signed result, a replay of it and a failed or cancelled payment can only come from the gateway; offline they are proved by tests that sign with a key made for the run (see [R4](#r4), [R8](#r8)). Vy reported the ZaloPay QR and the VNPay card paths working on 10 December; no new sandbox payment was made for this document |
 | VNPay without IPN | Vy | Confirmation depends on the signed return reaching the customer's browser (section 8, *VNPay limitation*) |
 | Google Calendar sync | Vy | PR #96, not in `main`; nothing above depends on it |
-| R2, R7, R9 rows and the reminders text | Yến | Task Y1 |
+| R2, R7, R9 rows and the reminders text | Yến | **Y1 complete.** Yến verified [R2](#r2) (5/5), [R7](#r7) (6/6) and [R9](#r9) (9/9) on fresh seeds, including six CLI runs and delivery to Mailpit. [Vy independently repeated](https://github.com/hnatzdzy/grad-studio/pull/101#pullrequestreview-6351320505) R2, R7 and the R9 account checks before and after cancellation. Vy did not repeat the case A commands or Mailpit checks. No GS-1024 sandbox payment was made for Y1. |
 | R5, R6, S5 rows and section 6 | Hằng | Task H1 |
-| "Written first" check of R7 and R9 | Yến | Task Y2 |
+| "Written first" check of R7 and R9 | Yến | **Y2 complete.** [Yến replayed both test files](https://github.com/hnatzdzy/grad-studio/pull/101#issuecomment-7732417307). R7 went from 0/16 at `5ddacdc9` to 16/16 at `dfe85f34`. R9 went from 0/8 at `4b125347` to 8/8 at `530fed30`. Each test file was unchanged between its two commits. The original files passed 24/24 on the integrated code. Before option (a), Yến’s two local runs passed 721/721 in 341.287 s and 308.947 s, both over the 300 s limit. After option (a) (`710d8f0f`), Vy measured 251.4, 214.3 and 215.1 s on one CPU (see [section 10, `npm test` row](#not-done)). Recheck timing on the clean submission in V6. |
 
 ## History
 
