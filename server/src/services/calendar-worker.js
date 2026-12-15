@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { inTransaction } from '../db.js';
 import {
   access,
+  CALENDAR_LIST_URL,
   CALENDARS_URL,
   google,
   queueFuture,
@@ -44,8 +45,6 @@ const eventId = (code) =>
     .digest('hex');
 const json = (auth) => ({ ...auth, 'Content-Type': 'application/json' });
 const gone = (error) => [404, 410].includes(error.status);
-// A calendar of another Google account answers 404, or 403 where Google hides it with a refusal.
-const notOurs = (error) => gone(error) || (error.status === 403 && !error.rateLimited);
 
 function eventData(job) {
   const items = job.items;
@@ -76,6 +75,8 @@ function eventData(job) {
 
 /** A newer revision or a newer connection wins; this attempt stops without counting. */
 class Superseded extends Error {}
+/** An event with the booking's id that GradStudio did not write: it is never changed. */
+class ForeignEvent extends Error {}
 async function stillCurrent(db, job) {
   const { rowCount } = await db.query(
     `SELECT 1 FROM calendar_events e JOIN calendar_links l ON l.user_id=e.user_id
@@ -87,22 +88,31 @@ async function stillCurrent(db, job) {
 }
 
 // The GradStudio calendar of the account that is connected now. The stored id comes first, then
-// the ones created for earlier accounts, so returning to an account reuses its calendar. A new
-// calendar is created only when none of them is readable with the current token.
-async function calendarFor(db, c, job, auth, now) {
+// the ones created for earlier accounts, so returning to an account reuses its calendar. Only a
+// calendar the account lists with the role owner qualifies: Google keeps a calendar in the list
+// of the account that created it. A calendar it cannot see (404, 410) or sees under a shared
+// role is skipped; any other failure is a failure of this attempt, never a reason to create one.
+// Open point: an account given the owner role by sharing looks the same as the data owner.
+// Without `create` (deleting, or a session that is over) no calendar is created: null.
+async function calendarFor(db, c, job, auth, now, create) {
   const known = [...new Set([job.calendar_id, ...job.known_calendars].filter(Boolean))];
   for (const id of known) {
+    let listed;
     try {
-      await google(c, CALENDARS_URL + '/' + encodeURIComponent(id) + '?fields=id', {
-        headers: auth,
-      });
+      listed = await google(
+        c,
+        CALENDAR_LIST_URL + '/' + encodeURIComponent(id) + '?fields=id,accessRole',
+        { headers: auth },
+      );
     } catch (error) {
-      if (!notOurs(error)) throw error;
-      continue;
+      if (gone(error)) continue;
+      throw error;
     }
+    if (listed?.accessRole !== 'owner') continue;
     if (id !== job.calendar_id) await keepCalendar(db, job, now, 'calendar_id=$1', id);
     return id;
   }
+  if (!create) return null;
   await stillCurrent(db, job);
   const created = await google(c, CALENDARS_URL, {
     method: 'POST',
@@ -140,7 +150,11 @@ async function keepCalendar(db, job, now, assignment, id, queue = true) {
 
 async function reconcile(db, c, job, now) {
   const auth = { Authorization: 'Bearer ' + (await access(c, job.user_id, job.ciphertext)) };
-  const calendar = await calendarFor(db, c, job, auth, now);
+  const cancelled = job.booking_status === 'Đã hủy';
+  // A session whose last milestone ended at or before now is never added where it is missing.
+  const over = Math.max(...job.items.map((i) => Date.parse(i.end))) <= now().getTime();
+  const calendar = await calendarFor(db, c, job, auth, now, !cancelled && !over);
+  if (!calendar) return cancelled ? 'removed' : 'skipped';
   const id = eventId(job.booking_code);
   const events = CALENDARS_URL + '/' + encodeURIComponent(calendar) + '/events';
   let existing = null;
@@ -150,7 +164,9 @@ async function reconcile(db, c, job, now) {
     if (!gone(error)) throw error;
   }
   const live = existing && existing.status !== 'cancelled';
-  if (job.booking_status === 'Đã hủy') {
+  if (live && existing.extendedProperties?.private?.gradstudioBooking !== job.booking_code)
+    throw new ForeignEvent();
+  if (cancelled) {
     if (!live) return 'removed';
     await stillCurrent(db, job);
     try {
@@ -166,6 +182,8 @@ async function reconcile(db, c, job, now) {
   // The marker recognises a write whose response was lost: never insert twice.
   const marker = existing?.extendedProperties?.private?.gradstudioRevision;
   if (live && Number(marker) >= Number(job.revision)) return 'synced';
+  // A session that is over is only corrected where its event still is.
+  if (over && !live) return 'skipped';
   await stillCurrent(db, job);
   const data = eventData(job);
   const result = existing
@@ -195,6 +213,9 @@ export async function syncNext(pool, c, now = () => new Date()) {
     // One worker across processes. The lock dies with its session.
     locked = (await db.query('SELECT pg_try_advisory_lock(61400318) AS ok')).rows[0].ok;
     if (!locked) return false;
+    // Consents nobody confirmed in time go with their encrypted token, also when there is nothing
+    // to sync. A live consent, also one whose code is being exchanged, is kept. Nothing is revoked.
+    await db.query('DELETE FROM calendar_consents WHERE expires_at<=clock_timestamp()');
     const {
       rows: [job],
     } = await db.query(nextJob);
@@ -212,7 +233,12 @@ export async function syncNext(pool, c, now = () => new Date()) {
         );
         return true;
       }
-      if (error.status === 400 || (error.status === 403 && !error.rateLimited)) outcome = 'error';
+      if (
+        error instanceof ForeignEvent ||
+        error.status === 400 ||
+        (error.status === 403 && !error.rateLimited)
+      )
+        outcome = 'error';
       else outcome = job.attempts >= 4 ? 'error' : 'retry';
     }
     // A newer revision stays pending even when an older write finished, and so does a booking
@@ -220,7 +246,7 @@ export async function syncNext(pool, c, now = () => new Date()) {
     await db.query(
       `UPDATE calendar_events SET
        status=CASE WHEN $3='retry' THEN 'pending' ELSE $3 END,
-       attempts=CASE WHEN $3 IN ('synced','removed') THEN 0 ELSE attempts+1 END,
+       attempts=CASE WHEN $3 IN ('synced','removed','skipped') THEN 0 ELSE attempts+1 END,
        due_at=CASE WHEN $3='retry' THEN clock_timestamp()+interval '15 seconds'*power(2,attempts)
          ELSE due_at END
        WHERE booking_code=$1 AND revision=$2

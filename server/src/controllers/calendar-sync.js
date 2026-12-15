@@ -56,8 +56,10 @@ export async function disconnectCalendar(req, res) {
   res.json({ connected: false, revoke: await disconnect(db, config.calendar, req.user) });
 }
 
-// Unfinished work waits while the customer is disconnected or must reconnect.
+// Unfinished work waits while the customer is disconnected or must reconnect. A session that was
+// over before its event reached the connected account ('skipped') has nothing to sync: null.
 const sync = `SELECT b.customer_id, CASE
+  WHEN e.status='skipped' THEN NULL
   WHEN e.status IN ('pending','error') AND NOT ($2 AND COALESCE(
     l.ciphertext IS NOT NULL AND NOT l.reconnect_required, false)) THEN 'paused'
   ELSE e.status END AS status
