@@ -17,7 +17,7 @@
 1. **Sáng 16/12**, Vy đẩy khung BACKEND.md (V3) và gửi tên nhánh cùng SHA cho Hằng và Yến. Trong lúc chờ, Hằng làm H3, Yến làm Y2. Hằng gửi H2, Yến gửi Y3 kèm kết quả Y2 cho Vy để gộp SAR (V4).
 2. Hằng và Yến có thể dựa vào nhánh V3 để làm H1, Y1 và review phần kế thừa. Nếu V3 chưa vào `main`, dùng merge commit để lấy khung, chờ PR chứa V3 merge rồi mới mở PR của mình vào `main` theo AGENTS.md §7.
 3. Sau khi chốt #96 (V5, lúc Vy chốt hồ sơ) và merge các phần sửa của cả ba người, Vy chạy V6 trên `main`. V5 và V6 chỉ có thứ tự này, không có mốc ngày riêng ngoài hạn nộp. Nếu cần sửa, merge phần sửa và kiểm lại trước khi chốt hồ sơ.
-4. Khi không còn việc mở cho bản nộp, Vy tạo PR V7 từ `main` mới nhất. Sau khi Yến review và PR được merge, Vy tạo tag, kiểm lại hồ sơ trên tag rồi đóng gói bản nộp.
+4. Khi không còn việc mở cho bản nộp, Vy tạo PR V7 từ `main` mới nhất. Sau khi Hằng review và PR được merge, Vy tạo tag, kiểm lại hồ sơ trên tag rồi đóng gói bản nộp.
 
 ## Việc và người làm
 
@@ -35,7 +35,7 @@
 | V5 | Quyết định PR #96 | **Vy** | #96 chưa được một thành viên khác approve trên SHA cuối khi Vy chốt hồ sơ thì **không đưa #96 vào bản nộp PA#4**; phần beyond brief (B5) đã có Google Login, biên nhận, đánh giá, thông báo trong `docs/api/` |
 | V4 | `SELF_ASSESSMENT_REPORT.md` cho PA#4, từ bản nháp `checks/pa4-self-assessment-draft-20261211.md`: một hàng mỗi tiêu chí, điểm, bằng chứng, mục *What we did not manage* | **Vy** gộp (dùng H2, Y3) | Tổng điểm bằng số trong tên zip `23120192-23120193-23120201_<tổng>.zip`; chấm sát thực tế (lệch quá ±10 bị trừ) |
 | V6 | Chạy thử từ bản clone sạch theo các bước bên dưới | **Vy** | Ghi kết quả từng bước và phần chưa đạt vào BACKEND.md hoặc SAR trước V7. Bản nộp có `client/dist/` mới. Nộp `marking.env` **cạnh zip, không trong zip, không vào git** |
-| V7 | Dựng lại `AI-LOG.md` và `brief.md` (`npm run logs:build`) trong PR riêng, theo `docs/ai-log/README.md` | **Vy**, **Yến** review | `npm run logs:check` báo khớp; diff chỉ nằm giữa các dòng marker |
+| V7 | Dựng lại `AI-LOG.md` và `brief.md` (`npm run logs:build`) trong PR riêng, theo `docs/ai-log/README.md` | **Vy**, **Hằng** review | `npm run logs:check` báo khớp; diff chỉ nằm giữa các dòng marker |
 
 ## V6 — Chạy thử như người chấm
 
