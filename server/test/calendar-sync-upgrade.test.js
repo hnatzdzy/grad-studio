@@ -12,15 +12,7 @@ import { createTestDb, resetDb } from './helpers/index.js';
 const migrations = fileURLToPath(new URL('../db/migrations/', import.meta.url));
 let db, oldSchema;
 
-// A demo database that ran the studio invitations (014–016) and Google sign-in (017).
-before(async () => {
-  db = createTestDb();
-  await resetDb(db);
-  oldSchema = await mkdtemp(join(tmpdir(), 'gs-calendar-'));
-  for (const name of await readdir(migrations))
-    if (name.endsWith('.sql') && !name.startsWith('018'))
-      await cp(join(migrations, name), join(oldSchema, name));
-  await migrate(db, oldSchema);
+async function seedDemo() {
   const client = await db.connect();
   try {
     await client.query('BEGIN');
@@ -30,6 +22,18 @@ before(async () => {
   } finally {
     client.release();
   }
+}
+
+// A demo database that ran the studio invitations (014–016) and Google sign-in (017).
+before(async () => {
+  db = createTestDb();
+  await resetDb(db);
+  oldSchema = await mkdtemp(join(tmpdir(), 'gs-calendar-'));
+  for (const name of await readdir(migrations))
+    if (name.endsWith('.sql') && !/^01[89]/.test(name))
+      await cp(join(migrations, name), join(oldSchema, name));
+  await migrate(db, oldSchema);
+  await seedDemo();
   const owner = (await db.query("SELECT id FROM users WHERE role='superadmin' LIMIT 1")).rows[0].id;
   await db.query(
     "INSERT INTO calendar_connection(owner_id,studio,ciphertext) VALUES($1,'studio@example.test','sealed')",
@@ -47,7 +51,7 @@ after(async () => {
 test('Upgrading after 014–017 keeps the studio invitation history and stops the old triggers', async () => {
   assert.deepEqual(
     await migrate(db),
-    (await readdir(migrations)).filter((n) => n.startsWith('018')),
+    (await readdir(migrations)).filter((n) => /^01[89]/.test(n)),
   );
   const history = await db.query('SELECT booking_code,status FROM legacy_studio_invitations');
   assert.deepEqual(history.rows, [{ booking_code: 'GS-1020', status: 'sent' }]);
@@ -66,4 +70,39 @@ test('Upgrading after 014–017 keeps the studio invitation history and stops th
     await db.query('SELECT tgname FROM pg_trigger WHERE NOT tgisinternal ORDER BY tgname')
   ).rows.map((r) => r.tgname);
   assert.ok(!names.includes('calendar_status') && !names.includes('calendar_schedule'));
+});
+
+test('Migration 019 remembers the calendar of a connection made under 018', async () => {
+  await resetDb(db);
+  const upTo018 = await mkdtemp(join(tmpdir(), 'gs-calendar-018-'));
+  try {
+    for (const name of await readdir(migrations))
+      if (name.endsWith('.sql') && !name.startsWith('019'))
+        await cp(join(migrations, name), join(upTo018, name));
+    await migrate(db, upTo018);
+    await seedDemo();
+    const linh = (await db.query("SELECT id FROM users WHERE email='linh@gradstudio.test'")).rows[0]
+      .id;
+    await db.query(
+      "INSERT INTO calendar_links(user_id,calendar_id,ciphertext) VALUES($1,'cal-old@group.calendar.google.com','sealed')",
+      [linh],
+    );
+    await db.query(
+      "INSERT INTO calendar_links(user_id) SELECT id FROM users WHERE email='customer2@gradstudio.test'",
+    );
+    assert.deepEqual(await migrate(db), ['019-calendar-known-calendars.sql']);
+    const { rows } = await db.query(
+      'SELECT user_id, calendar_id, known_calendars FROM calendar_links ORDER BY user_id',
+    );
+    const byUser = Object.fromEntries(rows.map((r) => [r.user_id, r.known_calendars]));
+    assert.deepEqual(byUser[linh], ['cal-old@group.calendar.google.com']);
+    assert.equal(rows.length, 2);
+    assert.deepEqual(
+      rows.filter((r) => r.user_id !== linh).map((r) => r.known_calendars),
+      [[]],
+    );
+    await db.query('SELECT ciphertext FROM calendar_consents LIMIT 1');
+  } finally {
+    await rm(upTo018, { recursive: true, force: true });
+  }
 });

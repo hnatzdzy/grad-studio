@@ -6,6 +6,7 @@ import { tokenFor } from './helpers/index.js';
 
 const f = useF7();
 const connection = '/api/calendar/connection';
+const confirmation = connection + '/confirm';
 const path = '/api/bookings/GS-1024/calendar-sync';
 const scope = 'https://www.googleapis.com/auth/calendar.app.created';
 const call = (method, url = connection, user = 'linh', body) =>
@@ -13,11 +14,13 @@ const call = (method, url = connection, user = 'linh', body) =>
 const status = async (url = path) => (await f.read(url)).body.status;
 const at = (day, hour) => `2026-10-${day}T${String(hour).padStart(2, '0')}:00:00+07:00`;
 
-// An in-process stand-in for Google: OAuth token, revoke, calendars and events.
+// An in-process stand-in for Google: OAuth token, revoke, calendars and events. Every token
+// belongs to one account (state.account at the time of the consent); a calendar answers only the
+// account that created it, as in Google.
 function google() {
   const calendars = new Map();
   const log = [];
-  const state = { created: 0, revoked: [], grantScope: scope, refresh: 'refresh-fixture' };
+  const state = { created: 0, revoked: [], grantScope: scope, account: 'fixture' };
   const cfg = {
     clientId: 'calendar-client',
     secret: 'calendar-secret',
@@ -26,18 +29,39 @@ function google() {
   };
   const json = (body, status = 200) => Response.json(body, { status });
   const missing = () => new Response(null, { status: 404 });
+  const accountOf = (opts) =>
+    String(opts.headers?.Authorization ?? '').replace('Bearer access-', '');
+  // Holds the answer of the next write, after Google applied it, until release() is called.
+  state.hold = (method) => {
+    let release, reached;
+    const gate = new Promise((resolve) => (release = resolve));
+    const arrived = new Promise((resolve) => (reached = resolve));
+    state.holding = { method, gate, reached };
+    return { arrived, release };
+  };
+  const held = async (method, answer) => {
+    if (state.holding?.method !== method) return answer;
+    const { gate, reached } = state.holding;
+    state.holding = null;
+    reached();
+    const kind = await gate;
+    return kind === 'error'
+      ? json({ error: { errors: [{ reason: 'rateLimitExceeded' }] } }, 403)
+      : answer;
+  };
   cfg.fetch = async (url, opts = {}) => {
     const method = opts.method ?? 'GET';
     if (url === 'https://oauth2.googleapis.com/token') {
       const body = opts.body;
       if (body.get('grant_type') === 'authorization_code')
         return json({
-          access_token: 'access-fixture',
-          refresh_token: state.refresh,
+          access_token: 'access-' + state.account,
+          refresh_token: 'refresh-' + state.account,
           scope: state.grantScope,
         });
-      assert.equal(body.get('refresh_token'), state.refresh);
-      return json({ access_token: 'access-fixture', scope });
+      const refresh = body.get('refresh_token');
+      assert.match(refresh, /^refresh-/);
+      return json({ access_token: 'access-' + refresh.slice(8), scope });
     }
     if (url.startsWith('https://oauth2.googleapis.com/revoke')) {
       state.revoked.push(opts.body.get('token'));
@@ -51,11 +75,15 @@ function google() {
     if (!calendarId) {
       assert.equal(method, 'POST');
       const id = `cal-${++state.created}@group.calendar.google.com`;
-      calendars.set(id, { summary: JSON.parse(opts.body).summary, events: new Map() });
+      calendars.set(id, {
+        summary: JSON.parse(opts.body).summary,
+        owner: accountOf(opts),
+        events: new Map(),
+      });
       return json({ id, summary: 'GradStudio' });
     }
     const calendar = calendars.get(calendarId);
-    if (!calendar) return missing();
+    if (!calendar || calendar.owner !== accountOf(opts)) return missing();
     if (!collection) return json({ id: calendarId });
     const events = calendar.events;
     const event = eventId && events.get(eventId);
@@ -69,7 +97,7 @@ function google() {
         state.loseNextResponse = false;
         throw new Error('Lost response');
       }
-      return json(created);
+      return held('POST', json(created));
     }
     if (!event) return missing();
     if (opts.headers?.['If-Match']) assert.equal(opts.headers['If-Match'], event.etag);
@@ -80,7 +108,7 @@ function google() {
         etag: `"${Number(event.etag.slice(1, -1)) + 1}"`,
       };
       events.set(eventId, updated);
-      return json(updated);
+      return held('PATCH', json(updated));
     }
     if (method === 'DELETE') {
       if (event.status === 'cancelled') return new Response(null, { status: 410 });
@@ -90,34 +118,45 @@ function google() {
     throw new Error('Unexpected ' + method);
   };
   f.server.app.locals.config.calendar = cfg;
-  const events = () =>
+  const events = (owner) =>
     [...calendars.values()]
+      .filter((c) => owner === undefined || c.owner === owner)
       .flatMap((c) => [...c.events.values()])
       .filter((e) => e.status !== 'cancelled');
+  const calendarsOf = (owner) => [...calendars.values()].filter((c) => c.owner === owner).length;
   const writes = () => log.filter(([m, c]) => c === 'events' && m !== 'GET').map(([m]) => m);
-  return { cfg, calendars, log, state, events, writes };
+  return { cfg, calendars, log, state, events, calendarsOf, writes };
 }
 
-async function consent() {
-  const response = await call('POST');
+// Starts a consent as `user`. finish() is Google sending the browser to the callback; confirm()
+// is the page asking the server to complete it with the signed-in customer's bearer token.
+async function consent(user = 'linh') {
+  const response = await call('POST', connection, user);
   assert.equal(response.status, 200, JSON.stringify(response.body));
   const params = new URL(response.body.url).searchParams;
   const cookie = response.headers.get('set-cookie');
+  const mine = cookie.split(';')[0];
   const url = f.server.url + '/api/calendar/callback?code=test&state=' + params.get('state');
   return {
     params,
     cookie,
-    finish: (value = cookie.split(';')[0], denied = false) =>
+    finish: (value = mine, denied = false) =>
       fetch(denied ? url.replace('code=test', 'error=access_denied') : url, {
         headers: { cookie: value },
         redirect: 'manual',
       }),
+    confirm: (who = user, value = mine) =>
+      f.server.request('POST', confirmation, { token: tokenFor(who), headers: { cookie: value } }),
   };
 }
-async function connect() {
-  const response = await (await consent()).finish();
-  assert.equal(response.status, 303);
-  assert.equal(response.headers.get('location'), '/lich-chup?google-calendar=connected');
+async function connect(user = 'linh') {
+  const c = await consent(user);
+  const done = await c.finish();
+  assert.equal(done.status, 303);
+  assert.equal(done.headers.get('location'), '/lich-chup?google-calendar=confirm');
+  const confirmed = await c.confirm();
+  assert.equal(confirmed.status, 200, JSON.stringify(confirmed.body));
+  assert.deepEqual(confirmed.body, { connected: true });
 }
 const deposit = async () =>
   assert.equal((await f.confirm(signedReturn((await f.create()).redirectUrl))).status, 200);
@@ -125,7 +164,7 @@ async function worker(g) {
   const { syncNext } = await import('../src/services/calendar-worker.js');
   return async () => {
     await f.db.query('UPDATE calendar_events SET due_at=now() WHERE due_at>now()');
-    return syncNext(f.db, g.cfg);
+    return syncNext(f.db, g.cfg, f.server.app.locals.now);
   };
 }
 async function synced() {
@@ -160,6 +199,11 @@ test('Calendar sync is customer-only, validated and inert without configuration'
       assert.equal((await call(method, connection, user)).status, 403);
   assert.equal((await call('POST')).status, 409);
   assert.equal((await call('POST')).body.error.code, 'INVALID_STATUS');
+  assert.equal((await f.server.request('POST', confirmation)).status, 401);
+  for (const user of ['thao', 'tuan', 'superadmin'])
+    assert.equal((await call('POST', confirmation, user)).status, 403);
+  assert.equal((await call('POST', confirmation)).status, 400, 'no consent cookie');
+  assert.equal((await call('POST', confirmation, 'linh', { x: 1 })).status, 400);
   assert.deepEqual((await call('DELETE')).body, { connected: false, revoke: 'none' });
   assert.equal(await status(), null);
   assert.equal((await f.read(path, 'customer2')).status, 403);
@@ -173,39 +217,50 @@ test('Calendar sync is customer-only, validated and inert without configuration'
   assert.equal((await call('GET', '/api/bookings/GS-1024/invitation')).status, 404);
 });
 
-test('Consent asks only for app-created calendars, binds one browser and encrypts the token', async () => {
+test('Consent asks only for app-created calendars, binds one browser and keeps the token until confirmed', async () => {
   google();
   const first = await consent();
   assert.equal(first.params.get('scope'), scope);
   assert.equal(first.params.get('access_type'), 'offline');
   assert.equal(first.params.get('code_challenge_method'), 'S256');
   assert.match(first.cookie, /HttpOnly/i);
-  assert.match(first.cookie, /Path=\/api\/calendar\/callback/i);
+  assert.match(first.cookie, /Path=\/api\/calendar(;|$)/i, 'the confirm step receives the cookie');
   assert.equal((await first.finish('calendarGrant=other')).status, 400);
   await f.db.query("UPDATE calendar_consents SET expires_at=now()-interval '1 minute'");
   assert.equal((await first.finish()).status, 400);
   const second = await consent();
   const done = await second.finish();
   assert.equal(done.status, 303);
-  assert.match(done.headers.get('set-cookie'), /calendarGrant=;/);
+  assert.equal(done.headers.get('location'), '/lich-chup?google-calendar=confirm');
+  assert.doesNotMatch(done.headers.get('set-cookie') ?? '', /calendarGrant=;/, 'cookie is kept');
   assert.equal((await second.finish()).status, 400, 'a state is single-use');
+  assert.equal((await call('GET')).body.connected, false, 'not connected before confirm');
+  assert.equal((await f.db.query('SELECT 1 FROM calendar_links')).rowCount, 0);
+  const kept = JSON.stringify((await f.db.query('SELECT * FROM calendar_consents')).rows);
+  assert.doesNotMatch(kept, /refresh-fixture|access-fixture/, 'the held token is encrypted');
+  const confirmed = await second.confirm();
+  assert.equal(confirmed.status, 200);
+  assert.match(confirmed.headers.get('set-cookie'), /calendarGrant=;/);
+  assert.equal((await second.confirm()).status, 400, 'a consent is single-use');
   assert.equal((await call('GET')).body.connected, true);
   const rows = JSON.stringify((await f.db.query('SELECT * FROM calendar_links')).rows);
   assert.doesNotMatch(rows, /refresh-fixture|access-fixture/);
   assert.equal((await f.db.query('SELECT 1 FROM calendar_consents')).rowCount, 0);
 });
 
-test('Denied consent or a missing calendar scope stores nothing and returns to the bookings page', async () => {
+test('Denied consent or a missing calendar scope stores nothing, revokes nothing and returns to the bookings page', async () => {
   const g = google();
   const denied = await (await consent()).finish(undefined, true);
   assert.equal(denied.status, 303);
   assert.equal(denied.headers.get('location'), '/lich-chup?google-calendar=denied');
+  assert.match(denied.headers.get('set-cookie'), /calendarGrant=;/);
   g.state.grantScope = 'openid email';
   const narrow = await (await consent()).finish();
   assert.equal(narrow.headers.get('location'), '/lich-chup?google-calendar=denied');
-  assert.deepEqual(g.state.revoked, ['refresh-fixture'], 'an unusable grant is revoked at once');
+  assert.deepEqual(g.state.revoked, [], 'revoking would end every grant of the project');
   assert.equal((await call('GET')).body.connected, false);
   assert.equal((await f.db.query('SELECT 1 FROM calendar_links')).rowCount, 0);
+  assert.equal((await f.db.query('SELECT 1 FROM calendar_consents')).rowCount, 0);
 });
 
 for (const kind of ['failed', 'late', 'clash'])
@@ -556,4 +611,216 @@ test('Calendar settings need all four values and the customer callback', async (
     assert.equal(ready({ ...calendar, redirect }), false);
   assert.equal(ready({ ...calendar, key: 'short' }), false);
   assert.equal(ready({ ...calendar, secret: '' }), false);
+});
+
+test('Confirm by another customer cancels the consent, stores nothing and revokes nothing', async () => {
+  const g = google();
+  const c = await consent('linh');
+  assert.equal((await c.finish()).headers.get('location'), '/lich-chup?google-calendar=confirm');
+  const wrong = await c.confirm('customer2');
+  assert.equal(wrong.status, 409);
+  assert.deepEqual(wrong.body, {
+    error: {
+      code: 'INVALID_STATUS',
+      message: 'Lần kết nối này thuộc tài khoản khác và đã bị hủy.',
+    },
+  });
+  assert.match(wrong.headers.get('set-cookie'), /calendarGrant=;/);
+  assert.equal((await f.db.query('SELECT 1 FROM calendar_links')).rowCount, 0);
+  assert.equal((await f.db.query('SELECT 1 FROM calendar_consents')).rowCount, 0);
+  assert.deepEqual(g.state.revoked, []);
+  assert.equal((await c.confirm('linh')).status, 400, 'the consent is gone for its owner too');
+  assert.equal((await call('GET')).body.connected, false);
+});
+
+test('Nothing reaches Google between the callback and the confirm, and a confirm works once', async () => {
+  const g = google();
+  await deposit();
+  const c = await consent();
+  await c.finish();
+  const run = await worker(g);
+  const calls = g.log.length;
+  assert.equal(await run(), false, 'no connection yet, no work');
+  assert.equal(g.log.length, calls);
+  assert.equal((await c.confirm()).status, 200);
+  assert.equal(await status(), 'pending');
+  assert.equal((await c.confirm()).status, 400);
+});
+
+test('A customer locked after the callback cannot confirm and nothing is revoked', async () => {
+  const g = google();
+  const c = await consent();
+  await c.finish();
+  await f.db.query(
+    "UPDATE users SET status='locked' WHERE id IN (SELECT user_id FROM calendar_consents)",
+  );
+  assert.equal((await c.confirm()).status, 401);
+  assert.equal((await f.db.query('SELECT 1 FROM calendar_links')).rowCount, 0);
+  assert.deepEqual(g.state.revoked, []);
+});
+
+test('An expired consent cannot be confirmed and its row is removed', async () => {
+  google();
+  const c = await consent();
+  await c.finish();
+  await f.db.query("UPDATE calendar_consents SET expires_at=now()-interval '1 minute'");
+  assert.equal((await c.confirm()).status, 400);
+  assert.equal((await f.db.query('SELECT 1 FROM calendar_consents')).rowCount, 0);
+  assert.equal((await f.db.query('SELECT 1 FROM calendar_links')).rowCount, 0);
+});
+
+test('A refused second consent keeps the working connection and revokes nothing', async () => {
+  const g = await synced();
+  g.state.grantScope = 'openid email';
+  const narrow = await (await consent()).finish();
+  assert.equal(narrow.headers.get('location'), '/lich-chup?google-calendar=denied');
+  assert.deepEqual(g.state.revoked, []);
+  assert.equal((await call('GET')).body.connected, true);
+  assert.equal((await move(26)).status, 200);
+  await g.run();
+  assert.equal(await status(), 'synced');
+  assert.equal(g.events()[0].start.dateTime, '2026-10-26T06:00:00.000Z');
+});
+
+test('Connecting another Google account checks the bookings again and is not synced until written there', async () => {
+  const g = await synced();
+  const linh = (await f.db.query("SELECT customer_id FROM bookings WHERE code='GS-1024'")).rows[0]
+    .customer_id;
+  await f.db.query(
+    "INSERT INTO calendar_events(booking_code,user_id,status) VALUES('GS-1020',$1,'synced')",
+    [linh],
+  );
+  await call('DELETE');
+  g.state.account = 'B';
+  await connect();
+  assert.equal(await status(), 'pending', 'never synced before the new account has the event');
+  assert.equal(
+    await status('/api/bookings/GS-1020/calendar-sync'),
+    'synced',
+    'a past session stays',
+  );
+  await g.run();
+  assert.equal(await status(), 'synced');
+  assert.equal(g.events('B').length, 1);
+  assert.equal(g.events('fixture').length, 1, 'the earlier account keeps its calendar and event');
+  assert.equal(g.state.created, 2);
+  assert.equal(g.events('B')[0].summary, 'GradStudio: Tốt nghiệp cá nhân (GS-1024)');
+});
+
+test('Reconnecting the same account only reads: no write, no second calendar', async () => {
+  const g = await synced();
+  await call('DELETE');
+  await connect();
+  assert.equal(await status(), 'pending');
+  await g.run();
+  assert.equal(await status(), 'synced');
+  assert.deepEqual(g.writes(), ['POST']);
+  assert.equal(g.state.created, 1);
+  assert.equal(g.events().length, 1);
+});
+
+for (const [kind, outcome] of [
+  ['POST', 'ok'],
+  ['POST', 'error'],
+  ['PATCH', 'ok'],
+  ['PATCH', 'error'],
+])
+  test(`The ${outcome} answer of a ${kind} from the earlier account never changes the newer connection`, async () => {
+    const g = kind === 'POST' ? google() : await synced();
+    if (kind === 'POST') {
+      await connect();
+      await deposit();
+    } else assert.equal((await move(26)).status, 200);
+    const run = kind === 'POST' ? await worker(g) : g.run;
+    const held = g.state.hold(kind);
+    const late = run();
+    await held.arrived;
+    await call('DELETE');
+    g.state.account = 'B';
+    await connect();
+    held.release(outcome);
+    await late;
+    assert.equal(await status(), 'pending', 'the answer of the old connection is dropped');
+    const { rows } = await f.db.query(
+      'SELECT attempts, due_at<=clock_timestamp() AS due FROM calendar_events',
+    );
+    assert.deepEqual(rows, [{ attempts: 0, due: true }]);
+    await run();
+    assert.equal(await status(), 'synced');
+    assert.equal(g.events('B').length, 1);
+    assert.equal(
+      g.events('B')[0].start.dateTime,
+      kind === 'POST' ? '2026-10-24T06:00:00.000Z' : '2026-10-26T06:00:00.000Z',
+    );
+  });
+
+test('A booking cancelled while an answer is held leaves nothing in the new account', async () => {
+  const g = google();
+  await connect();
+  await deposit();
+  const run = await worker(g);
+  const held = g.state.hold('POST');
+  const late = run();
+  await held.arrived;
+  assert.equal((await admin('POST', '/cancel')).status, 200);
+  await call('DELETE');
+  g.state.account = 'B';
+  await connect();
+  held.release('ok');
+  await late;
+  await run();
+  assert.equal(await status(), 'removed');
+  assert.equal(g.events('B').length, 0);
+});
+
+test('Account A, then B, then A again reuses the first calendar and brings it up to date', async () => {
+  const g = await synced();
+  await call('DELETE');
+  g.state.account = 'B';
+  await connect();
+  await g.run();
+  assert.equal(g.events('B').length, 1);
+  assert.equal((await move(26)).status, 200);
+  await call('DELETE');
+  g.state.account = 'fixture';
+  await connect();
+  await g.run();
+  assert.equal(await status(), 'synced');
+  assert.equal(g.calendarsOf('fixture'), 1, 'no second GradStudio calendar in A');
+  assert.equal(g.state.created, 2);
+  assert.equal(g.events('fixture').length, 1);
+  assert.equal(g.events('fixture')[0].start.dateTime, '2026-10-26T06:00:00.000Z');
+  assert.deepEqual(g.writes(), ['POST', 'POST', 'PATCH']);
+});
+
+test('A booking cancelled while connected to B is deleted from A when the customer returns', async () => {
+  const g = await synced();
+  await call('DELETE');
+  g.state.account = 'B';
+  await connect();
+  await g.run();
+  assert.equal((await admin('POST', '/cancel')).status, 200);
+  await call('DELETE');
+  g.state.account = 'fixture';
+  await connect();
+  await g.run();
+  assert.equal(await status(), 'removed');
+  assert.equal(g.events('fixture').length, 0);
+  assert.equal(g.calendarsOf('fixture'), 1);
+});
+
+test('A token sealed for another OAuth client is unreadable: reconnect, no attempt, no Calendar call', async () => {
+  const g = await synced();
+  g.cfg.clientId = 'another-calendar-client';
+  assert.deepEqual((await call('GET')).body, {
+    configured: true,
+    connected: false,
+    reconnectRequired: true,
+  });
+  assert.equal((await move(26)).status, 200);
+  const calls = g.log.length;
+  await g.run();
+  assert.equal(g.log.length, calls);
+  assert.equal(await status(), 'paused');
+  assert.equal((await f.db.query('SELECT attempts FROM calendar_events')).rows[0].attempts, 0);
 });
