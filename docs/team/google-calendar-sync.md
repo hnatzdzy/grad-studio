@@ -21,7 +21,7 @@ Run `npm run migrate` from `server/`. Do not reseed or reset a database you want
 6. In `server/.env` (never committed) set `CALENDAR_CLIENT_ID`, `CALENDAR_CLIENT_SECRET`, `CALENDAR_REDIRECT_URI` and `CALENDAR_TOKEN_KEY` (64 hexadecimal characters, `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`). Keep the key stable; a new key makes every customer reconnect. Never put real values in CI or a chat.
 7. Serve the client on port 5173 with `/api` proxied to Express, so the browser returns to the registered URI. Do not log query strings at the proxy: the callback carries the authorization code.
 
-Without all four values the server runs normally, the connection card is hidden and no Google request is made.
+Without all four values the server runs normally, the Google Calendar link on the booking list is hidden and no Google request is made.
 
 ## How it behaves
 
@@ -36,5 +36,5 @@ Without all four values the server runs normally, the connection card is hidden 
 ## Checks
 
 - Offline: from `server/`, `node --test test/calendar-sync.test.js test/calendar-sync-upgrade.test.js` against a disposable `_test` database. Google is an in-process stand-in; no real token or mail.
-- Browser: serve a client build backed by the PA3 mock, then `node checks/calendar-sync.browser.mjs http://127.0.0.1:5196` from the repository root (set `CHROME_BIN` outside Windows). It checks the card and the booking status at 360/768/1280 px with 16 and 32 px text.
+- Browser: serve a client build backed by the PA3 mock, then `node checks/calendar-sync.browser.mjs http://127.0.0.1:5196` from the repository root (set `CHROME_BIN` outside Windows). It checks the Calendar link beside the map link, its dialogs and the booking status at 360/768/1280 px with 16 and 32 px text.
 - Real Google (only after Vy approves): connect a test user, pay a deposit, see the event at 13:00–16:00 on 24/10/2026 for GS-1024, reschedule, cancel, disconnect, reconnect, then sign in with Google again to confirm the sign-in still works.
