@@ -10,7 +10,15 @@ import { SEED_FILES } from '../db/seed/index.js';
 import { createTestDb, resetDb } from './helpers/index.js';
 
 const migrations = fileURLToPath(new URL('../db/migrations/', import.meta.url));
-let db, oldSchema;
+// The calendar migrations after 017 (018, 019, then 020 and later); 100 belongs to another feature.
+const afterGoogleSignIn = /^0(1[89]|[2-9]\d)/;
+const after019 = /^0[2-9]\d/;
+let db, oldSchema, through019;
+
+async function copyMigrations(dir, keep) {
+  for (const name of await readdir(migrations))
+    if (name.endsWith('.sql') && keep(name)) await cp(join(migrations, name), join(dir, name));
+}
 
 async function seedDemo() {
   const client = await db.connect();
@@ -29,9 +37,9 @@ before(async () => {
   db = createTestDb();
   await resetDb(db);
   oldSchema = await mkdtemp(join(tmpdir(), 'gs-calendar-'));
-  for (const name of await readdir(migrations))
-    if (name.endsWith('.sql') && !/^01[89]/.test(name))
-      await cp(join(migrations, name), join(oldSchema, name));
+  await copyMigrations(oldSchema, (name) => !afterGoogleSignIn.test(name));
+  through019 = await mkdtemp(join(tmpdir(), 'gs-calendar-019-'));
+  await copyMigrations(through019, (name) => !after019.test(name));
   await migrate(db, oldSchema);
   await seedDemo();
   const owner = (await db.query("SELECT id FROM users WHERE role='superadmin' LIMIT 1")).rows[0].id;
@@ -46,11 +54,12 @@ before(async () => {
 after(async () => {
   await db?.end();
   if (oldSchema) await rm(oldSchema, { recursive: true, force: true });
+  if (through019) await rm(through019, { recursive: true, force: true });
 });
 
 test('Upgrading after 014–017 keeps the studio invitation history and stops the old triggers', async () => {
   assert.deepEqual(
-    await migrate(db),
+    await migrate(db, through019),
     (await readdir(migrations)).filter((n) => /^01[89]/.test(n)),
   );
   const history = await db.query('SELECT booking_code,status FROM legacy_studio_invitations');
@@ -76,9 +85,7 @@ test('Migration 019 remembers the calendar of a connection made under 018', asyn
   await resetDb(db);
   const upTo018 = await mkdtemp(join(tmpdir(), 'gs-calendar-018-'));
   try {
-    for (const name of await readdir(migrations))
-      if (name.endsWith('.sql') && !name.startsWith('019'))
-        await cp(join(migrations, name), join(upTo018, name));
+    await copyMigrations(upTo018, (name) => !name.startsWith('019') && !after019.test(name));
     await migrate(db, upTo018);
     await seedDemo();
     const linh = (await db.query("SELECT id FROM users WHERE email='linh@gradstudio.test'")).rows[0]
@@ -90,7 +97,7 @@ test('Migration 019 remembers the calendar of a connection made under 018', asyn
     await db.query(
       "INSERT INTO calendar_links(user_id) SELECT id FROM users WHERE email='customer2@gradstudio.test'",
     );
-    assert.deepEqual(await migrate(db), ['019-calendar-known-calendars.sql']);
+    assert.deepEqual(await migrate(db, through019), ['019-calendar-known-calendars.sql']);
     const { rows } = await db.query(
       'SELECT user_id, calendar_id, known_calendars FROM calendar_links ORDER BY user_id',
     );
@@ -105,4 +112,29 @@ test('Migration 019 remembers the calendar of a connection made under 018', asyn
   } finally {
     await rm(upTo018, { recursive: true, force: true });
   }
+});
+
+test('Migration 020 lets a session be skipped and keeps every calendar row', async () => {
+  await resetDb(db);
+  await migrate(db, through019);
+  await seedDemo();
+  const bookings = (await db.query('SELECT code, customer_id FROM bookings ORDER BY code LIMIT 3'))
+    .rows;
+  for (const [i, b] of bookings.entries())
+    await db.query(
+      'INSERT INTO calendar_events(booking_code,user_id,revision,status) VALUES($1,$2,$3,$4)',
+      [b.code, b.customer_id, 3 + i, ['synced', 'error', 'removed'][i]],
+    );
+  const rows = 'SELECT booking_code, revision, status, attempts FROM calendar_events ORDER BY 1';
+  const before = (await db.query(rows)).rows;
+  await assert.rejects(db.query("UPDATE calendar_events SET status='skipped' WHERE revision=3"), {
+    code: '23514',
+  });
+  assert.deepEqual(await migrate(db), ['020-calendar-skipped-sessions.sql']);
+  assert.deepEqual((await db.query(rows)).rows, before);
+  await db.query("UPDATE calendar_events SET status='skipped' WHERE revision=3");
+  await assert.rejects(db.query("UPDATE calendar_events SET status='other' WHERE revision=4"), {
+    code: '23514',
+  });
+  assert.deepEqual(await migrate(db), []);
 });

@@ -404,6 +404,20 @@ test('N2 control: a past session whose event exists in the connected calendar is
   assert.equal(g.calendarsOf('A'), 1);
 });
 
+test('N2 a past session whose event is gone from the existing calendar is not inserted again', async () => {
+  const g = google();
+  await syncedOn(g, 'A');
+  await call('DELETE');
+  for (const c of g.calendars.values()) c.events.clear();
+  assert.equal((await move(26)).status, 200);
+  f.instant = '2026-10-27T09:00:00+07:00';
+  await connect(g, 'A');
+  await drain(g);
+  assert.equal(g.live('A').length, 0, 'nothing is inserted for a session that is over');
+  assert.equal(await status(), null);
+  assert.equal(g.calendarsOf('A'), 1);
+});
+
 // ---------------- N3a: looking up the calendar ----------------
 
 test('N3a a quota 403 while looking up the stored calendar gives error and no second calendar', async () => {
