@@ -5,8 +5,12 @@ import AsyncView from '../../components/AsyncView.jsx';
 import { useBookingData } from '../../components/customer/bookings/useBookingData.js';
 import { usePaymentStart } from '../../components/customer/bookings/usePaymentStart.js';
 import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
+import mapsLogo from '../../assets/google/google-maps.png';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
-import { CalendarConnection } from '../../components/customer/bookings/GoogleCalendar.jsx';
+import {
+  CalendarResultNotice,
+  CalendarSyncButton,
+} from '../../components/customer/bookings/GoogleCalendar.jsx';
 import BookingCalendar, {
   bookingDate,
   bookingsByDate,
@@ -86,20 +90,21 @@ function BookingCard({ booking: b, payment, onRefresh }) {
           </Link>
         </div>
       )}
-      <a
-        className="f7-booking-link f7-map-link"
-        href={STUDIO_MAP}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path
-            fillRule="evenodd"
-            d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
-          />
-        </svg>
-        Mở Google Maps
-      </a>
+      <div className="f7-link-bar">
+        <div className="f7-link-row">
+          <a
+            className="f7-booking-link f7-map-link"
+            href={STUDIO_MAP}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Xem bản đồ trên Google Maps (mở tab mới)"
+          >
+            <img className="gcal-logo" src={mapsLogo} alt="" width="24" height="24" />
+            Xem bản đồ
+          </a>
+          <CalendarSyncButton key={b.code} code={b.code} bookingStatus={b.status} />
+        </div>
+      </div>
       {payment.choice && <PaymentProviderDialog choice={payment.choice} booking={b} />}
     </section>
   );
@@ -122,6 +127,7 @@ export default function MyBookingsPage() {
       title="Lịch chụp của tôi"
       description="Xem lại lịch đã thống nhất với studio và thanh toán cọc để giữ lịch."
     >
+      <CalendarResultNotice />
       {state.status === 'ready' && (
         <div className="f7-filters" role="group" aria-label="Lọc theo trạng thái">
           {FILTERS.map((f) => (
@@ -165,7 +171,6 @@ export default function MyBookingsPage() {
           </div>
         )}
       </AsyncView>
-      <CalendarConnection />
       {state.status === 'ready' && !bookings.length && (
         <Link className="cu-button" to="/chat">
           Nhắn studio

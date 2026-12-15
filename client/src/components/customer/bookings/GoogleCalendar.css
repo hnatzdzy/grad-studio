@@ -1,30 +1,168 @@
-/* Long Vietnamese button labels wrap between whole words at 360 px and enlarged text. */
-.gcal {
-  padding-inline: var(--space-3);
+/*
+ * The map link and the calendar link sit side by side, centred, with a thin line between them.
+ * When the card is too narrow (or the text is enlarged) they stack on two lines. The width that
+ * counts is the card's, in rem, so the switch follows the text size as well as the screen. The
+ * bar reaches a little past the card's padding: the two links need about 26 rem on one line.
+ * The two longest labels always stack.
+ */
+.f7-link-bar {
+  container-type: inline-size;
+  margin-inline: calc(var(--space-3) * -1);
 }
 
-.gcal .button,
-.gcal-sync .button {
+.f7-link-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.f7-link-row > * {
+  position: relative;
+}
+
+@container (min-width: 25rem) {
+  .f7-link-bar:not(:has([data-long])) .f7-link-row {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-5);
+  }
+
+  .f7-link-bar:not(:has([data-long])) .f7-link-row > * + *::before {
+    content: '';
+    position: absolute;
+    top: var(--space-2);
+    bottom: var(--space-2);
+    left: calc(var(--space-5) / -2);
+    border-left: var(--border);
+  }
+}
+
+/* Google's own icons, unchanged, at 24 px (see assets/google/README.md). */
+.gcal-logo {
+  flex: none;
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.gcal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-dark);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.gcal-link:hover {
+  color: var(--brand);
+}
+
+.gcal-link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.gcal-link:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.gcal-mark {
+  flex: none;
+}
+
+.gcal-mark.is-check {
+  color: var(--success);
+}
+
+.gcal-mark.is-alert {
+  color: var(--danger);
+}
+
+.gcal-mark.is-spin {
+  color: var(--brand);
+  animation: gcal-spin 1s linear infinite;
+}
+
+@keyframes gcal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcal-mark.is-spin {
+    animation: none;
+  }
+}
+
+/*
+ * The dialog reuses the payment dialog's frame (padding, radius, title size): the title and the
+ * close button share one row, the text follows, and the actions sit bottom right.
+ */
+.gcal-dialog .f7-provider-header {
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.gcal-dialog .f7-provider-header h2 {
+  flex: 1 1 0%;
+  margin: 0;
+}
+
+/* With very large text the title cannot share the row: the close button drops below it. */
+.gcal-dialog .f7-provider-close {
+  margin-left: auto;
+}
+
+.gcal-body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gcal-body > * {
+  margin: 0;
+}
+
+.gcal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.gcal-actions .button {
   max-width: 100%;
-  padding-inline: var(--space-2);
+  padding-inline: var(--space-4);
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
 }
 
-.gcal-sync {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.gcal-sync > *,
-.gcal-notice {
-  margin: 0;
-}
-
-.gcal-sync a,
-.gcal-notice a {
+.gcal-body a,
+.gcal-notice .cu-button {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-size);
+}
+
+.gcal-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.gcal-notice > p {
+  margin: 0;
 }

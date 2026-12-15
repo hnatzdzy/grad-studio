@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import {
   connectCalendar,
   disconnectCalendar,
@@ -8,17 +8,53 @@ import {
   retryBookingSync,
 } from '../../../api/calendarSync.js';
 import { useApi } from '../../../api/useApi.js';
-import AsyncView from '../../AsyncView.jsx';
+import { keepDialogTabFocus } from '../../keepDialogTabFocus.js';
+import calendarLogo from '../../../assets/google/google-calendar.png';
 import './GoogleCalendar.css';
 
 const PERMISSIONS = 'https://myaccount.google.com/permissions';
-// The callback sends the browser back here with ?google-calendar=<result>.
+const CALENDAR = 'https://calendar.google.com/calendar/r';
+const DEPOSIT_WAIT = 'Sẽ tự thêm sau khi đặt cọc thành công và lịch được xác nhận.';
+
+// The callback sends the browser back with ?google-calendar=<result>.
 const results = {
-  connected: 'Đã kết nối Google Calendar. Lịch chụp đã đặt sẽ tự xuất hiện trong lịch GradStudio.',
-  denied:
-    'Chưa kết nối: bạn chưa cho phép GradStudio tạo lịch riêng. Bạn có thể kết nối lại bất cứ lúc nào.',
-  failed: 'Chưa kết nối được Google Calendar. Vui lòng thử lại sau.',
+  connected: {
+    tone: 'success',
+    text: 'Đã kết nối Google Calendar. Lịch chụp đã đặt sẽ tự xuất hiện trong lịch GradStudio.',
+  },
+  denied: {
+    tone: 'danger',
+    text: 'Chưa kết nối: bạn chưa cho phép GradStudio tạo lịch riêng. Bạn có thể kết nối lại bất cứ lúc nào.',
+  },
+  failed: { tone: 'danger', text: 'Chưa kết nối được Google Calendar. Vui lòng thử lại sau.' },
 };
+
+// What the link beside the map link says, from the connection and this booking's sync status.
+const labels = {
+  loading: 'Đang kiểm tra…',
+  unknown: 'Kiểm tra Google Calendar',
+  off: 'Kết nối Google Calendar',
+  reconnect: 'Kết nối lại Google Calendar',
+  waiting: 'Sẽ đồng bộ sau khi đặt cọc',
+  idle: 'Google Calendar đã kết nối',
+  syncing: 'Đang đồng bộ…',
+  synced: 'Xem trên Google Calendar',
+  error: 'Thử lại đồng bộ',
+};
+// A shape after the words, so the state never depends on colour alone.
+const marks = { syncing: 'spin', synced: 'check', error: 'alert', reconnect: 'alert' };
+
+function kindOf(state, data, bookingStatus) {
+  if (state.status === 'loading') return 'loading';
+  if (state.status === 'error' || !data) return 'unknown';
+  const { connection, sync } = data;
+  if (connection.reconnectRequired) return 'reconnect';
+  if (!connection.connected) return 'off';
+  if (sync.status === 'pending') return 'syncing';
+  if (sync.status === 'synced') return 'synced';
+  if (sync.status === 'error' || sync.status === 'paused') return 'error';
+  return bookingStatus === 'Chờ cọc 30%' ? 'waiting' : 'idle';
+}
 
 function useAction(action, done) {
   const [busy, setBusy] = useState(false);
@@ -41,109 +77,263 @@ function useAction(action, done) {
   return { busy, error, run };
 }
 
-export function CalendarConnection() {
-  const state = useApi(getCalendarConnection);
-  const [params, setParams] = useSearchParams();
-  const [notice, setNotice] = useState(() => ({ text: results[params.get('google-calendar')] }));
-  useEffect(() => {
-    if (!params.has('google-calendar')) return;
-    const next = new URLSearchParams(params);
-    next.delete('google-calendar');
-    setParams(next, { replace: true });
-  }, [params, setParams]);
-  const { configured, connected, reconnectRequired } = state.data ?? {};
-  const action = useAction(connected ? disconnectCalendar : connectCalendar, (result) => {
-    if (result.url) return window.location.assign(result.url);
-    setNotice({
-      text: 'Đã ngắt kết nối. Lịch GradStudio và các sự kiện đã tạo vẫn còn trong Google Calendar nhưng không được cập nhật nữa.',
-      revokeFailed: result.revoke === 'failed',
-    });
-    state.reload();
-  });
-  // A studio without Google settings offers nothing here.
-  if (state.status === 'ready' && !configured) return null;
+function Mark({ kind }) {
   return (
-    <section className="f7-card gcal" aria-labelledby="gcal-heading">
-      <h2 id="gcal-heading">Google Calendar</h2>
-      {notice.text && (
-        <p role="status" className="gcal-notice">
-          {notice.text}
-          {notice.revokeFailed && (
-            <>
-              {' '}
-              Chưa thu hồi được quyền trên Google, bạn có thể gỡ quyền tại{' '}
-              <a href={PERMISSIONS} target="_blank" rel="noreferrer">
-                trang quyền của tài khoản Google (mở tab mới)
-              </a>
-              .
-            </>
-          )}
-        </p>
-      )}
-      <AsyncView
-        {...state}
-        onRetry={state.reload}
-        loadingMessage="Đang kiểm tra kết nối Google Calendar…"
-        isEmpty={!state.data}
-        emptyMessage="Chưa có thông tin kết nối."
-      >
-        <p>
-          {connected
-            ? 'Đã kết nối. GradStudio tự thêm lịch khi bạn đặt cọc thành công, cập nhật khi đổi giờ và xóa khi lịch bị hủy.'
-            : reconnectRequired
-              ? 'Google không còn cho phép GradStudio cập nhật lịch của bạn. Hãy kết nối lại để tiếp tục.'
-              : 'Kết nối một lần để lịch chụp tự xuất hiện trong Google Calendar, trong một lịch riêng tên GradStudio. GradStudio không xem được các lịch khác của bạn.'}
-        </p>
-        <button
-          type="button"
-          className={connected ? 'button button-secondary' : 'button'}
-          disabled={action.busy}
-          onClick={action.run}
-        >
-          {action.busy
-            ? 'Đang xử lý…'
-            : connected
-              ? 'Ngắt kết nối'
-              : reconnectRequired
-                ? 'Kết nối lại Google Calendar'
-                : 'Kết nối Google Calendar'}
-        </button>
-        {action.error && (
-          <p role="alert" className="field-error">
-            {action.error}
-          </p>
-        )}
-      </AsyncView>
-    </section>
+    <svg
+      className={`gcal-mark is-${kind}`}
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {kind === 'check' && <path d="m3 8.5 3.2 3.2L13 4.5" />}
+      {kind === 'alert' && <path d="M8 3.5v5.5M8 12.4v.1" />}
+      {kind === 'spin' && <path d="M8 2.5a5.5 5.5 0 1 0 5.5 5.5" />}
+    </svg>
   );
 }
 
-const labels = {
-  pending: 'Đang cập nhật lịch này lên Google Calendar…',
-  synced: 'Đã có trong lịch GradStudio trên Google Calendar.',
-  removed: 'Đã xóa khỏi Google Calendar vì lịch chụp đã hủy.',
-  paused: 'Đồng bộ Google Calendar đang tạm dừng.',
-  error: 'Chưa cập nhật được Google Calendar. Lịch tại studio vẫn giữ theo booking.',
-};
+function Close({ onClick }) {
+  return (
+    <button type="button" className="f7-provider-close" aria-label="Đóng" onClick={onClick}>
+      <svg
+        aria-hidden="true"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+  );
+}
 
-export function BookingCalendarSync({ code }) {
-  const load = useCallback(() => getBookingSync(code), [code]);
+function ErrorLine({ error }) {
+  return (
+    error && (
+      <p role="alert" className="field-error">
+        {error}
+      </p>
+    )
+  );
+}
+
+function CalendarDialog({ kind, bookingStatus, code, onClose, onRetry, onChanged, onReload }) {
+  const dialog = useRef(null);
+  const titleId = useId();
+  // After disconnecting, the dialog keeps its answer even though the data reloads behind it.
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
+  }, []);
+  const connect = useAction(connectCalendar, (answer) => window.location.assign(answer.url));
+  const disconnect = useAction(disconnectCalendar, (answer) => {
+    setResult(answer);
+    onReload();
+  });
+  const retry = useAction(
+    () => retryBookingSync(code),
+    (answer) => onChanged(answer),
+  );
+  const busy = connect.busy || disconnect.busy || retry.busy;
+  const waiting = bookingStatus === 'Chờ cọc 30%';
+
+  let title, body, actions;
+  const privacy = (
+    <p>
+      <strong>Quyền riêng tư:</strong> GradStudio chỉ tạo một lịch riêng tên GradStudio, không xem
+      hay sửa lịch khác của bạn. Bạn có thể ngắt kết nối bất cứ lúc nào.
+    </p>
+  );
+  if (result) {
+    title = 'Đã ngắt kết nối Google Calendar';
+    body = (
+      <>
+        <p role="status">
+          GradStudio đã dừng đồng bộ. Lịch GradStudio và các sự kiện đã tạo vẫn còn trong Google
+          Calendar của bạn, nhưng không được cập nhật nữa.
+        </p>
+        {result.revoke === 'failed' && (
+          <p>
+            Chưa thu hồi được quyền trên Google. Bạn có thể gỡ quyền tại{' '}
+            <a href={PERMISSIONS} target="_blank" rel="noreferrer">
+              trang quyền của tài khoản Google (mở tab mới)
+            </a>
+            .
+          </p>
+        )}
+      </>
+    );
+    actions = (
+      <button type="button" className="button" onClick={onClose}>
+        Đóng
+      </button>
+    );
+  } else if (kind === 'off' || kind === 'reconnect') {
+    const again = kind === 'reconnect';
+    title = again ? 'Kết nối lại Google Calendar' : 'Thêm lịch chụp vào Google Calendar?';
+    body = (
+      <>
+        <p>
+          {again
+            ? 'Google không còn cho phép GradStudio cập nhật lịch của bạn. Hãy kết nối lại để tiếp tục.'
+            : 'Lịch chụp tự thêm khi đặt cọc thành công, tự cập nhật khi đổi giờ và tự xóa khi hủy.'}
+        </p>
+        {waiting && <p>{DEPOSIT_WAIT}</p>}
+        {privacy}
+        <ErrorLine error={connect.error} />
+      </>
+    );
+    actions = (
+      <>
+        <button type="button" className="button button-secondary" onClick={onClose}>
+          Để sau
+        </button>
+        <button type="button" className="button" disabled={busy} onClick={connect.run}>
+          {connect.busy ? 'Đang xử lý…' : again ? 'Kết nối lại' : 'Đồng ý và kết nối'}
+        </button>
+      </>
+    );
+  } else if (kind === 'error') {
+    title = 'Chưa đồng bộ được Google Calendar';
+    body = (
+      <>
+        <p role="status">
+          Lịch tại studio vẫn giữ theo booking. Hãy thử lại, hoặc kết nối lại nếu Google đã thu hồi
+          quyền.
+        </p>
+        <ErrorLine error={retry.error || connect.error} />
+      </>
+    );
+    actions = (
+      <>
+        <button
+          type="button"
+          className="button button-secondary"
+          disabled={busy}
+          onClick={connect.run}
+        >
+          {connect.busy ? 'Đang xử lý…' : 'Kết nối lại'}
+        </button>
+        <button type="button" className="button" disabled={busy} onClick={retry.run}>
+          {retry.busy ? 'Đang xử lý…' : 'Thử lại'}
+        </button>
+      </>
+    );
+  } else if (kind === 'unknown' || kind === 'loading') {
+    title = 'Google Calendar';
+    body = (
+      <p role="status">
+        {kind === 'loading'
+          ? 'Đang kiểm tra kết nối Google Calendar…'
+          : 'Chưa kiểm tra được kết nối Google Calendar.'}
+      </p>
+    );
+    actions =
+      kind === 'unknown' ? (
+        <button type="button" className="button" onClick={onRetry}>
+          Thử lại
+        </button>
+      ) : null;
+  } else {
+    const text = {
+      syncing: 'Đang cập nhật lịch này lên Google Calendar…',
+      synced: 'Đã có trong lịch GradStudio trên Google Calendar.',
+      waiting: DEPOSIT_WAIT,
+      idle: 'Buổi chụp này đã qua nên không được thêm vào lịch.',
+    }[kind];
+    title = 'Google Calendar đã kết nối';
+    body = (
+      <>
+        <p role="status">{text}</p>
+        <p>Lịch tự thêm khi đặt cọc, tự cập nhật khi đổi giờ và tự xóa khi hủy.</p>
+        <ErrorLine error={disconnect.error} />
+      </>
+    );
+    actions = (
+      <>
+        <button
+          type="button"
+          className="button button-secondary"
+          disabled={busy}
+          onClick={disconnect.run}
+        >
+          {disconnect.busy ? 'Đang xử lý…' : 'Ngắt kết nối'}
+        </button>
+        <a className="button" href={CALENDAR} target="_blank" rel="noopener noreferrer">
+          Mở Google Calendar (tab mới)
+        </a>
+      </>
+    );
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      className="f7-provider-dialog gcal-dialog"
+      aria-labelledby={titleId}
+      onKeyDown={keepDialogTabFocus}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <div className="f7-provider-header">
+        <h2 id={titleId}>{title}</h2>
+        <Close onClick={onClose} />
+      </div>
+      <div className="gcal-body">{body}</div>
+      {actions && <div className="gcal-actions">{actions}</div>}
+    </dialog>
+  );
+}
+
+/** The Google Calendar link beside the map link: its state, and a dialog to connect or manage. */
+export function CalendarSyncButton({ code, bookingStatus }) {
+  const load = useCallback(async () => {
+    const [connection, sync] = await Promise.all([getCalendarConnection(), getBookingSync(code)]);
+    return { connection, sync };
+  }, [code]);
   const state = useApi(load);
-  const heading = useRef(null);
-  const [updated, setUpdated] = useState(null);
-  const status = (updated ?? state.data)?.status;
+  const [fresh, setFresh] = useState(null);
+  const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
+  const wasOpen = useRef(false);
+  const data = fresh ?? state.data;
+  const kind = kindOf(state, data, bookingStatus);
+  const reload = () => {
+    setFresh(null);
+    state.reload();
+  };
+
+  // The dialog leaves the page before the browser could hand focus back, so do it here.
+  useEffect(() => {
+    if (wasOpen.current && !open) trigger.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
+
   // The worker writes within seconds; check back quietly while the booking is queued.
   useEffect(() => {
-    if (status !== 'pending') return;
+    if (kind !== 'syncing') return;
     let active = true;
     let timer;
     async function poll() {
       try {
         const next = await load();
         if (!active) return;
-        if (next.status !== 'pending') return setUpdated(next);
+        if (next.sync.status !== 'pending') return setFresh(next);
       } catch {
-        // Keep the last known status during a background network failure.
+        // Keep the last known state during a background network failure.
       }
       if (active) timer = setTimeout(poll, 5000);
     }
@@ -152,53 +342,58 @@ export function BookingCalendarSync({ code }) {
       active = false;
       clearTimeout(timer);
     };
-  }, [status, load]);
-  const retry = useAction(
-    () => retryBookingSync(code),
-    (next) => {
-      // Thử lại disappears on success: keep keyboard focus inside this block.
-      if (document.activeElement?.dataset.retry) heading.current?.focus();
-      setUpdated(next);
-    },
-  );
-  if (state.status === 'ready' && !status) return null;
+  }, [kind, load]);
+
+  // A studio without Google settings, or a booking that needs no calendar, shows nothing.
+  if (state.status === 'ready' && !data.connection.configured) return null;
+  if (!['Chờ cọc 30%', 'Đã đặt lịch'].includes(bookingStatus)) return null;
   return (
-    <aside className="gcal-sync" aria-label="Google Calendar">
-      <strong tabIndex={-1} ref={heading}>
-        Google Calendar
-      </strong>
-      <AsyncView
-        {...state}
-        onRetry={state.reload}
-        loadingMessage="Đang tải trạng thái Google Calendar…"
-        isEmpty={!status}
-        emptyMessage="Chưa đồng bộ lịch này."
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        className="gcal-link"
+        data-long={['reconnect', 'waiting'].includes(kind) || undefined}
+        aria-haspopup="dialog"
+        disabled={kind === 'loading'}
+        onClick={() => setOpen(true)}
       >
-        <p role="status">{labels[status]}</p>
-        {status === 'paused' && (
-          <p>
-            <Link to="/lich-chup">Kết nối lại ở trang Lịch chụp của tôi</Link> để tiếp tục.
-          </p>
-        )}
-        {status === 'error' && (
-          <>
-            <button
-              type="button"
-              className="button button-secondary"
-              data-retry="1"
-              aria-disabled={retry.busy}
-              onClick={retry.run}
-            >
-              {retry.busy ? 'Đang xử lý…' : 'Thử lại'}
-            </button>
-            {retry.error && (
-              <p role="alert" className="field-error">
-                {retry.error}
-              </p>
-            )}
-          </>
-        )}
-      </AsyncView>
-    </aside>
+        <img className="gcal-logo" src={calendarLogo} alt="" width="24" height="24" />
+        <span>{labels[kind]}</span>
+        {marks[kind] && <Mark kind={marks[kind]} />}
+      </button>
+      {open && (
+        <CalendarDialog
+          kind={kind}
+          bookingStatus={bookingStatus}
+          code={code}
+          onClose={() => setOpen(false)}
+          onRetry={reload}
+          onReload={reload}
+          onChanged={(sync) => setFresh({ ...data, sync })}
+        />
+      )}
+    </>
+  );
+}
+
+/** Tells the customer how the Google consent ended, once, then clears the address. */
+export function CalendarResultNotice() {
+  const [params, setParams] = useSearchParams();
+  const [notice, setNotice] = useState(() => results[params.get('google-calendar')] ?? null);
+  useEffect(() => {
+    if (!params.has('google-calendar')) return;
+    const next = new URLSearchParams(params);
+    next.delete('google-calendar');
+    setParams(next, { replace: true });
+  }, [params, setParams]);
+  if (!notice) return null;
+  return (
+    <div className={`f7-alert is-${notice.tone} gcal-notice`} role="status">
+      <p>{notice.text}</p>
+      <button type="button" className="cu-button cu-button-outline" onClick={() => setNotice(null)}>
+        Đóng
+      </button>
+    </div>
   );
 }
