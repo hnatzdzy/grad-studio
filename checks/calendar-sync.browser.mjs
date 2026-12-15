@@ -383,6 +383,63 @@ window.fetch=async(url,opt={})=>{
     'E another customer: no connected notice, address cleaned',
   );
 
+  // N5. Only the answer of confirm may say the connection worked; an address alone never does.
+  const focusedNow = () =>
+    evaluate(
+      '(a=>a===document.body?"BODY":a.tagName+"|"+a.className+"|"+a.textContent.trim().slice(0,30))(document.activeElement)',
+    );
+  await fresh('/lich-chup');
+  await sleep(400);
+  // Where the page puts focus when it opens without any result in the address.
+  const plain = await focusedNow();
+  await rpc('Page.navigate', { url: base + '/lich-chup?google-calendar=connected' });
+  await wait(
+    "location.pathname==='/lich-chup' && document.querySelector('.gcal-link:not([aria-disabled=true])')",
+  );
+  await sleep(400);
+  check(
+    !(await evaluate('document.body.innerText.includes("Đã kết nối Google Calendar.")')),
+    'N5 connected in the address shows no success',
+  );
+  check(
+    await evaluate(
+      'document.querySelector(".gcal-link").textContent.trim()==="Kết nối Google Calendar"',
+    ),
+    'N5 the link still offers to connect',
+  );
+  check(await evaluate('window.confirms===undefined'), 'N5 no confirm request for that address');
+  check(await evaluate('location.search===""'), 'N5 address cleaned');
+  const focused = await focusedNow();
+  check(
+    focused === plain,
+    'N5 the address does not move the focus (' + focused + ' instead of ' + plain + ')',
+  );
+  for (const [result, text] of [
+    ['denied', 'chưa cho phép'],
+    ['failed', 'Chưa kết nối được'],
+  ]) {
+    await fresh('/lich-chup');
+    await rpc('Page.navigate', { url: base + '/lich-chup?google-calendar=' + result });
+    // wait() throws when the condition never holds; a thrown wait is a failed check.
+    let shown = true;
+    await wait(
+      `document.querySelector(".gcal-notice")?.textContent.includes(${JSON.stringify(text)})`,
+    ).catch(() => (shown = false));
+    check(shown, `N5 ${result} is still reported`);
+  }
+  await fresh('/lich-chup');
+  await rpc('Page.navigate', { url: base + '/lich-chup?google-calendar=confirm' });
+  await wait(
+    'document.querySelector(".gcal-notice")?.textContent.includes("Đã kết nối Google Calendar.")',
+  );
+  await sleep(600);
+  check(
+    (await evaluate(
+      'document.querySelector(".gcal-notice")?.textContent.includes("Đã kết nối Google Calendar.")',
+    )) && (await evaluate('window.confirms===1 && location.search===""')),
+    'N5 a real confirm keeps its success notice',
+  );
+
   // U1. Retry while the state cannot be read: focus stays in the dialog, Escape goes back.
   await fresh('/lich-chup', 'sessionStorage.setItem("u1fail","1")');
   await wait('document.querySelector(".gcal-link").textContent.includes("Kiểm tra")');
