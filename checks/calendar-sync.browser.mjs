@@ -262,6 +262,9 @@ window.fetch=async(url,opt={})=>{
     await wait(
       'location.search==="" && document.querySelector(".gcal-notice")?.textContent.includes("Đã kết nối")',
     );
+    await wait(
+      'document.querySelector(".gcal-link") && !/Kết nối|Đang kiểm tra/.test(document.querySelector(".gcal-link").textContent)',
+    );
     check(
       (await evaluate('confirms===1')) &&
         (await evaluate('document.querySelector(".gcal-link").textContent.trim()')) !==
