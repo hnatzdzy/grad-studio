@@ -7,16 +7,17 @@
 
 ## Luật chung (AGENTS.md)
 
-- Mỗi người một nhánh `<tên>/<việc>`, **một PR cho cả đợt**, người khác review, merge bằng merge commit.
+- Mỗi người gom phần sửa của mình vào một PR trên nhánh `<tên>/<việc>`. Riêng V7 dùng một PR chỉ để dựng lại hồ sơ. Mỗi PR cần người khác approve và merge bằng merge commit theo AGENTS.md §7.
 - Thứ tự commit trong nhánh: entry brief (prompt nguyên văn) → các commit sửa, mỗi phần một commit → entry AI-LOG.
 - Không sửa test, contract hay seed để cho qua; không dựng lại lịch sử commit.
 - Chưa làm được thì ghi trung thực vào BACKEND.md mục *Not done* hoặc SAR mục *What we did not manage*.
 
 ## Thứ tự để không ai phải chờ
 
-1. **Sáng 16/12:** Vy đẩy khung BACKEND.md mới (V3).
-2. Hằng và Yến viết phần của mình vào khung đó (H1, Y1). Trong lúc chờ khung, hai bạn làm việc không phụ thuộc: Yến làm Y2, Hằng làm H3 (review #96), cả hai gửi bằng chứng SAR (H2, Y3).
-3. **Tối 16/12:** Vy gộp SAR (V4), chạy thử từ bản sạch (V6), dựng lại AI-LOG và brief (V7), nộp.
+1. **Sáng 16/12**, Vy đẩy khung BACKEND.md (V3) và gửi tên nhánh cùng SHA cho Hằng và Yến. Trong lúc chờ, Hằng làm H3, Yến làm Y2. Hằng gửi H2, Yến gửi Y3 kèm kết quả Y2 cho Vy để gộp SAR (V4).
+2. Hằng và Yến có thể dựa vào nhánh V3 để làm H1, Y1 và review phần kế thừa. Nếu V3 chưa vào `main`, dùng merge commit để lấy khung, chờ PR chứa V3 merge rồi mới mở PR của mình vào `main` theo AGENTS.md §7.
+3. **Tối 16/12**, sau khi chốt #96 (V5) và merge các phần sửa của cả ba người, Vy chạy V6 trên `main`. Nếu cần sửa, merge phần sửa và kiểm lại trước khi chốt hồ sơ.
+4. Khi không còn việc mở cho bản nộp, Vy tạo PR V7 từ `main` mới nhất. Sau khi Yến review và PR được merge, Vy tạo tag, kiểm lại hồ sơ trên tag rồi đóng gói bản nộp.
 
 ## Việc và người làm
 
@@ -33,12 +34,22 @@
 | H3 | Review lại PR #96 (đồng bộ Google Calendar) | **Hằng** | Approve hoặc yêu cầu sửa, **trước 12:00 ngày 16/12** |
 | V5 | Quyết định PR #96 | **Vy** | Hằng chưa approve trước 12:00 ngày 16/12 thì **không đưa #96 vào bản nộp PA#4**; phần beyond brief (B5) đã có Google Login, biên nhận, đánh giá, thông báo trong `docs/api/` |
 | V4 | `SELF_ASSESSMENT_REPORT.md` cho PA#4, từ bản nháp `checks/pa4-self-assessment-draft-20261211.md`: một hàng mỗi tiêu chí, điểm, bằng chứng, mục *What we did not manage* | **Vy** gộp (dùng H2, Y3) | Tổng điểm bằng số trong tên zip `23120192-23120193-23120201_<tổng>.zip`; chấm sát thực tế (lệch quá ±10 bị trừ) |
-| V6 | Chạy thử như người chấm, từ một bản clone sạch: trong `server/` chạy `npm ci --ignore-scripts`, `npm test` trên DB trống, `npm run seed`, `npm start`; build lại `client/dist/`; chuẩn bị `marking.env` (thông tin sandbox VNPay/ZaloPay) | **Vy** | Bốn lệnh chạy được; `client/dist/` mới có trong thư mục zip; `marking.env` nộp **cạnh zip, không trong zip, không vào git** |
+| V6 | Chạy thử từ bản clone sạch theo các bước bên dưới | **Vy** | Ghi kết quả từng bước và phần chưa đạt vào BACKEND.md hoặc SAR trước V7. Bản nộp có `client/dist/` mới. Nộp `marking.env` **cạnh zip, không trong zip, không vào git** |
 | V7 | Dựng lại `AI-LOG.md` và `brief.md` (`npm run logs:build`) trong PR riêng, theo `docs/ai-log/README.md` | **Vy**, **Yến** review | `npm run logs:check` báo khớp; diff chỉ nằm giữa các dòng marker |
+
+## V6 — Chạy thử như người chấm
+
+Theo [rubric PA#4](../requires/PA4-rubric-express-back-end.md), dùng Node 22 slim (1 CPU, 1 GB RAM, tối đa 256 tiến trình), PostgreSQL 17 và Mailpit. Sau khi cài gói, chặn truy cập mạng ngoài trừ các máy chủ sandbox thanh toán qua proxy cho R8. Kiểm thời gian chạy test tối đa 5 phút và server phản hồi trong 30 giây sau `npm start`.
+
+1. Trong `server/`, chạy `npm ci --ignore-scripts`, tạo `.env` từ `.env.example`, cấu hình DB, PORT=3001, JWT_SECRET, SMTP tới mail catcher và thông tin sandbox từ `marking.env`. Chạy `npm test` trên DB trống.
+2. Chuyển sang **DB trống khác**, chạy `npm run seed` rồi `npm start`. Kiểm mọi ví dụ trong `docs/api/` và từng kiểm tra ở mục 5 của BACKEND.md. Trước mỗi file contract và mỗi kiểm tra, dừng server, seed lại và khởi động lại. Tạo trạng thái còn thiếu qua API. Ghi riêng kết quả V2 và kết quả CI strict theo AGENTS.md §7.
+3. Build lại `client/dist/`, phục vụ tại `http://localhost:4173` và chuyển tiếp `/api` tới Express. Dùng tài khoản demo đi hết G1–G11, gồm thanh toán sandbox, kiểm lý do từ chối trên giao diện, tải ảnh lên và mở ảnh theo quyền.
+4. Khởi động lại server **không seed**, kiểm dữ liệu vừa tạo còn nguyên. Đổi `JWT_SECRET` và khởi động lại, dùng phiên cũ để kiểm khi API trả 401 thì giao diện đưa người dùng về đăng nhập kèm thông báo.
 
 ## Trước khi nộp (Vy đánh dấu)
 
-- [ ] PR của Hằng và PR của Yến đã merge vào `main`
+- [ ] Các PR công việc của Vy, Hằng và Yến đã merge vào `main` trước khi mở V7
+- [ ] PR V7 đã merge và `npm run logs:check` báo khớp trên tag nộp
 - [ ] V1–V7 xong
 - [ ] Zip có thư mục `.git`, có `client/dist/`, không có `node_modules/`, `server/.env`, file upload
 - [ ] `marking.env` đính kèm riêng
