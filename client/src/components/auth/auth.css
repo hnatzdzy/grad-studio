@@ -1,7 +1,6 @@
 /* Local light-on-dark Figma surface; shared tokens and other screens are unchanged. */
 .auth-screen {
-  /* The border needs 3:1; the text needs 4.5:1 on the lightest part of the spotlight. */
-  --auth-error: #ffaaa3;
+  /* Error text and the invalid field's border: 4.5:1 and 3:1 on the lightest part of the spotlight. */
   --auth-error-text: #ffe0dc;
   position: relative;
   isolation: isolate;
@@ -232,9 +231,9 @@
   outline: 3px solid var(--paper);
   outline-offset: var(--space-1);
 }
+/* The keyboard focus ring stays --paper on an invalid field too. */
 .auth-input-wrap:has(input[aria-invalid='true']) {
-  border-color: var(--auth-error);
-  outline-color: var(--auth-error);
+  border-color: var(--auth-error-text);
 }
 .auth-reveal {
   align-self: stretch;
