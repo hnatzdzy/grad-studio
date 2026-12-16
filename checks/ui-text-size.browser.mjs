@@ -27,9 +27,11 @@ if (receipt) {
   }
   const [intro, chat] = grid.children;
   const stacked = chat.getBoundingClientRect().top >= intro.getBoundingClientRect().bottom;
-  const wide = root.clientWidth >= 1280 && window.getComputedStyle(root).fontSize === '16px';
+  // The window width counts a classic scrollbar; clientWidth would be about 1265 at 1280.
+  const viewport = window.innerWidth;
+  const wide = viewport >= 1280 && window.getComputedStyle(root).fontSize === '16px';
   if (wide && stacked) throw new Error('The desktop chat card lost its two columns');
-  if (root.clientWidth === 1280 && window.getComputedStyle(root).fontSize === '32px' && !stacked) {
+  if (viewport === 1280 && window.getComputedStyle(root).fontSize === '32px' && !stacked) {
     throw new Error('The enlarged chat card needs a single column');
   }
 }
