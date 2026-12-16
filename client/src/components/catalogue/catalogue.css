@@ -849,11 +849,15 @@
   border-style: dashed;
 }
 
+/* The slices and the caption move by pixel widths over 0.7 s. While the window narrows they
+   still carry the old, wider widths; clipping here keeps that motion inside the strip instead of
+   letting the page scroll sideways (558 px at 360 px in the V6 walk). */
 .f1-strip {
   position: relative;
   display: flex;
   width: 100%;
   height: 26.25rem;
+  overflow: clip;
   transition: opacity 0.3s ease;
 }
 
@@ -907,6 +911,7 @@
 
 .f1-gallery-caption-row {
   position: relative;
+  overflow: clip;
   height: 7.5rem;
   margin-top: var(--space-6);
 }
