@@ -276,16 +276,27 @@ function StoredPaymentResultPage() {
   const success = p?.status === 'Đã thanh toán';
   const retained = success && p.type === 'deposit' && b.status === 'Chờ cọc 30%';
   const cancelled = success && b.status === 'Đã hủy';
+  const ours = location.state?.paymentId === id;
+  // The customer pressed cancel at the gateway (GatewayReturnPage): no generic failure wording.
+  const gaveUp = ours && location.state.cancelledByCustomer && p?.status === 'Thất bại';
   const heading = retained
     ? 'Đã nhận cọc, lịch chưa được giữ'
     : cancelled
       ? 'Booking đã hủy, khoản tiền đã được ghi nhận'
       : success
         ? 'Thanh toán thành công'
-        : p?.status === 'Thất bại'
-          ? 'Thanh toán chưa thành công'
-          : 'Chưa có kết quả thanh toán';
-  const message = location.state?.paymentId === id ? location.state.message : null;
+        : gaveUp
+          ? 'Bạn đã hủy thanh toán'
+          : p?.status === 'Thất bại'
+            ? 'Thanh toán chưa thành công'
+            : 'Chưa có kết quả thanh toán';
+  const message = !ours
+    ? null
+    : gaveUp
+      ? p.type === 'deposit'
+        ? 'Bạn đã hủy thanh toán. Lịch chưa được giữ.'
+        : 'Bạn đã hủy thanh toán. Phần còn lại chưa được thanh toán.'
+      : location.state.message;
   return (
     <F7Frame
       back
@@ -314,7 +325,7 @@ function StoredPaymentResultPage() {
               <section className="f7-card">
                 <h2>{heading}</h2>
                 <div
-                  className={`f7-alert ${success && !retained && !cancelled ? 'is-success' : p.status === 'Thất bại' || cancelled ? 'is-danger' : ''}`}
+                  className={`f7-alert ${success && !retained && !cancelled ? 'is-success' : (p.status === 'Thất bại' && !gaveUp) || cancelled ? 'is-danger' : ''}`}
                 >
                   {message && <p>{message}</p>}
                   <p>
