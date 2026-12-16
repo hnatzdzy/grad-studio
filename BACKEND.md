@@ -1430,7 +1430,7 @@ Our team is the product owner of GradStudio for the class. Every decision the se
 
 ## 10. Not done
 
-Status on 16 December 2026 at `main` `f7625971`. Earlier measurements refer to the revisions named in each row.
+Status on 16 December 2026 at `main` `e2b99929` after #104 and #96. Earlier measurements refer to the revisions named in each row.
 
 | Item | Owner | State |
 | --- | --- | --- |
