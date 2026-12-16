@@ -293,9 +293,11 @@ function StoredPaymentResultPage() {
   const message = !ours
     ? null
     : gaveUp
-      ? p.type === 'deposit'
+      ? p.type === 'deposit' && b.status === 'Chờ cọc 30%'
         ? 'Bạn đã hủy thanh toán. Lịch chưa được giữ.'
-        : 'Bạn đã hủy thanh toán. Phần còn lại chưa được thanh toán.'
+        : p.type === 'remaining' && !paid(b, 'remaining')
+          ? 'Bạn đã hủy thanh toán. Phần còn lại chưa được thanh toán.'
+          : 'Bạn đã hủy lần thanh toán này.'
       : location.state.message;
   return (
     <F7Frame
