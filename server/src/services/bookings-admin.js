@@ -95,6 +95,7 @@ function shape(rows, now) {
     }));
     const jobs = by(rows.jobs, b.code);
     const handoff = rows.handoffs.find((h) => h.booking_code === b.code);
+    const edited = rows.editing.find((e) => e.booking_code === b.code);
     const keys = [...new Set(items.flatMap((i) => i.resources))];
     const booking = {
       code: b.code,
@@ -125,8 +126,8 @@ function shape(rows, now) {
         shootStatus: jobs.find((j) => j.type === 'shoot')?.status ?? null,
         editStatus: jobs.find((j) => j.type === 'edit')?.status ?? null,
         previewsUploaded: rows.previews.some((p) => p.booking_code === b.code) ? true : null,
-        // The PA#4 schema does not store how many images are edited: unknown.
-        editing: null,
+        // The saved selection and how many of its photos the editor marked done; null without one.
+        editing: edited ? { done: edited.done, total: edited.total } : null,
       },
       payments: by(rows.payments, b.code).map((p) => paymentOut(p, now, realNow)),
       finalFileUrl: b.final_link,
