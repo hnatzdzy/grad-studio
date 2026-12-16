@@ -14,28 +14,29 @@ import {
   shootOf,
 } from './bookingFormat.js';
 import { tileRules } from './bookingTiles.js';
-import { bookingListState } from './bookingFilters.js';
+import { EVER_FAILED, bookingListState, currentPayment } from './bookingFilters.js';
 import './bookings.css';
 
 const statuses = ['Chờ cọc 30%', 'Đã đặt lịch', 'Hoàn thành', 'Đã hủy'];
-const paymentStatuses = ['Chờ thanh toán', 'Đã thanh toán', 'Thất bại'];
+// The first three match where each payment stands now; the last one any failed attempt.
+const paymentStatuses = ['Chờ thanh toán', 'Đã thanh toán', 'Thất bại', EVER_FAILED];
 
+// The list shows where the payment stands now; every attempt is in the booking's history.
 function PaymentPart({ booking, type, label, amount }) {
-  const attempts = booking.payments.filter((p) => p.type === type);
+  const { current, earlierFailures } = currentPayment(booking, type);
   return (
     <div className="a2-payment">
       <strong>
         {label} {money(amount)}
       </strong>
-      {attempts.length ? (
-        attempts.map((p) => (
-          <span key={p.id} className="a2-attempt">
-            <span className="a2-badge" data-state={p.status}>
-              {p.status}
-            </span>
-            {p.amount !== amount && <small>{money(p.amount)}</small>}
+      {current ? (
+        <span className="a2-attempt">
+          <span className="a2-badge" data-state={current.status}>
+            {current.status}
           </span>
-        ))
+          {current.amount !== amount && <small>{money(current.amount)}</small>}
+          {earlierFailures > 0 && <small>{earlierFailures} lần thất bại trước đó</small>}
+        </span>
       ) : (
         <small>Chưa có giao dịch</small>
       )}

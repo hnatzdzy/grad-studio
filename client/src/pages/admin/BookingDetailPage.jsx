@@ -53,8 +53,9 @@ function PaymentPart({ booking, type, label, amount, receipts }) {
       </h3>
       {attempts.length ? (
         <ol>
-          {attempts.map((p) => (
+          {attempts.map((p, i) => (
             <li key={p.id}>
+              {attempts.length > 1 && <strong>Lần {i + 1}</strong>}
               <span className="a3-badge" data-state={p.status}>
                 {p.status}
               </span>
