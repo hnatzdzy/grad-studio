@@ -1180,8 +1180,12 @@
   margin-bottom: var(--space-6);
 }
 
+/* The grid has a fixed width scaled to fit by a ResizeObserver, one frame after the window
+   narrows. In that frame it reached 648 px at 360 px and the page scrolled sideways (V6 walk);
+   the sideways clip keeps that frame inside the section. Settled, the grid fits and nothing is cut. */
 .f1-faces-outer {
   position: relative;
+  overflow-x: clip;
 }
 
 .f1-faces-area {
