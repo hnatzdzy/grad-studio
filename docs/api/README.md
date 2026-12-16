@@ -162,6 +162,13 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
 | GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
 | PUT | `/api/admin/notifications/{id}/read` | admin | [notifications-admin.md](notifications-admin.md) |
+| GET | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
+| POST | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
+| GET | `/api/calendar/callback` | OAuth state | [calendar-sync.md](calendar-sync.md) |
+| POST | `/api/calendar/connection/confirm` | customer | [calendar-sync.md](calendar-sync.md) |
+| DELETE | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
+| GET | `/api/bookings/{code}/calendar-sync` | customer | [calendar-sync.md](calendar-sync.md) |
+| POST | `/api/bookings/{code}/calendar-sync/retry` | customer | [calendar-sync.md](calendar-sync.md) |
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/bookings/{code}/receipts` | customer owner, admin | [payment-receipts.md](payment-receipts.md) |
@@ -192,6 +199,7 @@ One owner per file, so two people never edit the same file. The files are listed
 | `availability.md` | clash check and suggested free times | Vy |
 | `bookings-admin.md` | create, list, detail, change, cancel, final file link | Yến |
 | `bookings-customer.md` | a customer's own bookings: list and detail | Vy |
+| `calendar-sync.md` | B5: a customer's Google Calendar connection and the sync status of each booking | Vy |
 | `catalogue.md` | services, packages, extras, sample photos, reviews (public) | Hằng |
 | `conversations-admin.md` | conversation list with status, reply, time proposals | Yến |
 | `conversations-customer.md` | a customer's own conversation: messages, booking requests, the answer to a proposed time | Hằng |
@@ -207,6 +215,9 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-14: Replace the studio Google Calendar invitation routes with customer-owned calendar sync (`calendar-sync.md`).
+- 2026-12-15: Add `POST /api/calendar/connection/confirm`; the Calendar callback no longer connects by itself (`calendar-sync.md`).
 
 - 2026-12-13: Document read-only payment receipts for the owner and Admin.
 

@@ -327,17 +327,13 @@
   align-items: center;
   min-height: var(--tap-size);
 }
-.f7 .f7-card > .f7-map-link {
+.f7 .f7-card .f7-map-link {
   display: flex;
   width: fit-content;
   gap: var(--space-2);
-  margin: var(--space-2) auto 0;
   color: var(--brand-dark);
   font-weight: 500;
   text-decoration: underline;
-}
-.f7-map-link svg {
-  flex: none;
 }
 .f7-money {
   padding: var(--space-3);
