@@ -1,6 +1,8 @@
 /* Local light-on-dark Figma surface; shared tokens and other screens are unchanged. */
 .auth-screen {
+  /* The border needs 3:1; the text needs 4.5:1 on the lightest part of the spotlight. */
   --auth-error: #ffaaa3;
+  --auth-error-text: #ffe0dc;
   position: relative;
   isolation: isolate;
   min-height: 100svh;
@@ -258,7 +260,7 @@
   color: var(--sand);
 }
 .auth-field-error {
-  color: var(--auth-error);
+  color: var(--auth-error-text);
 }
 .auth-submit {
   display: inline-flex;
