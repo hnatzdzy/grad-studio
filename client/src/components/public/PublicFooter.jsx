@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
 import { ROLE_HOME, ROLE_HOME_LABEL } from '../../auth/roles.js';
 import Logo from './Logo.jsx';
+import { openingHoursLines } from './openingHours.js';
 
 // The footer of the export (components/customer/Footer.tsx): logo and the studio line,
 // then Dịch vụ, Tài khoản and Liên hệ, and the copyright row under a rule.
@@ -13,14 +14,14 @@ import Logo from './Logo.jsx';
 // - Tài khoản: a signed-in user gets their role home. Customers also get chat and the
 //   real F7 reminder list; a signed-out user gets Đăng nhập.
 // - The studio line and Liên hệ are the prototype's demo text (data/customer/gradstudio.ts,
-//   STUDIO), not data from the API; the em dash of the tagline is a comma here.
+//   STUDIO), not data from the API; the em dash of the tagline is a comma here. The opening
+//   hours are the ones the Superadmin saved (openingHours of GET /api/catalogue), not demo text.
 const STUDIO = {
   name: 'GradStudio',
   tagline:
     'Studio ảnh kỷ yếu, tốt nghiệp và chân dung, kể lại ngày của bạn bằng ánh sáng dịu và sự tận tâm.',
   place: 'Studio GradStudio, TP. Hồ Chí Minh',
   phone: '0900 000 000',
-  hours: 'Mở cửa 8:00–20:00 mỗi ngày',
 };
 
 function Services({ catalogue, onRetry }) {
@@ -136,7 +137,9 @@ export default function PublicFooter({ catalogue }) {
           <ul className="pub-footer-list">
             <li>{STUDIO.place}</li>
             <li>{STUDIO.phone}</li>
-            <li>{STUDIO.hours}</li>
+            {openingHoursLines(catalogue.data?.openingHours).map((line) => (
+              <li key={line}>{line}</li>
+            ))}
           </ul>
         </div>
       </div>
