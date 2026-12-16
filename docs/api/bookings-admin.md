@@ -54,7 +54,7 @@ No other value from the gateway record reaches the client: no redirect URL, sign
 
 `progress` has `shootStatus` and `editStatus` (each `null` until jobs exist, otherwise `Chưa bắt đầu`, `Đang làm` or `Hoàn thành`), `previewsUploaded` (`true`, `false` or `null` when unknown), and `editing` (`null` when unknown, otherwise `{"done":12,"total":20}`). Counts describe actual edited images, with integer `0 <= done <= total`. A2 reads the server's job states rather than the date to distinguish “Chưa chụp”, “Đang chụp” and “Đã chụp”. A known editing count takes precedence and displays “Đã chỉnh 12/20”. A cancelled booking shows no progress subtitle. Unknown image counts stay unknown.
 
-These fields are additive and shared with future customer/staff contracts. They cannot be set through Admin create, schedule, cancel or final-link bodies. GS-1022 has completed shoot/edit jobs and uploaded previews. Its editing count is unknown (`null`) because the PA#4 schema does not store the number of edited images. A stored preview or a successful preview upload makes `previewsUploaded` true. GS-1020 has previews and an unknown editing count. The gallery selection and the package limit do not measure completed edits. Missing photo metadata stays null. Future photo/staff handlers must keep these values aligned with their real records. No photo or staff write endpoint is added here.
+These fields are additive and shared with future customer/staff contracts. They cannot be set through Admin create, schedule, cancel or final-link bodies. `editing` counts the photos of the saved selection: `total` is the number of chosen photos and `done` the number the editor marked `Đã xong`, the same count as the customer's booking and the edit job. It is `null` while the booking has no saved selection. GS-1022 has completed shoot/edit jobs, uploaded previews and two chosen photos, both done (`{"done":2,"total":2}`). A stored preview or a successful preview upload makes `previewsUploaded` true. GS-1020 has previews and three chosen photos, none done yet (`{"done":0,"total":3}`). The package limit is not a count of edits. Missing photo metadata stays null. Future photo/staff handlers must keep these values aligned with their real records. No photo or staff write endpoint is added here.
 
 ## Access and common errors
 
@@ -247,7 +247,7 @@ Content-Type: application/json
 
 { "booking": { "code": "GS-1022", "status": "Đã đặt lịch",
   "resourceDetails": [{"id":"staff:mai","name":"Mai"},{"id":"staff:tuan","name":"Tuấn"},{"id":"room:phong-b","name":"Phòng B"}],
-  "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":null},
+  "progress": {"shootStatus":"Hoàn thành","editStatus":"Hoàn thành","previewsUploaded":true,"editing":{"done":2,"total":2}},
   "payments": [
   {"id":"pay-9001","bookingCode":"GS-1022","type":"deposit","amount":540000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…","lateReceipt":null},
   {"id":"pay-9002","bookingCode":"GS-1022","type":"remaining","amount":1260000,"status":"Đã thanh toán","createdAt":"…","expiresAt":"…","settledAt":"…","lateReceipt":null}
@@ -430,6 +430,7 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-16: `progress.editing` counts the saved selection's photos and those marked `Đã xong` instead of always answering `null`; the GS-1022 example now has `{"done":2,"total":2}`. Found in the V6 walk: Admin saw no count after the editor finished 30/30.
 - 2026-12-09: Remove the PO36 block accidentally repeated under schedule, cancel and final-link. Name the server-owned costume list (Thuê áo cử nhân, Thuê áo dài) as the classification source, state that non-costume extras equal the accepted proposal snapshot, and document that agreement checks precede assignee eligibility.
 
 - 2026-12-09: Apply PO36 to booking creation using the shared locked proposal guard, expose the invalidation reason before NOT_AGREED, and take the latest permitted costume extras without changing the agreed schedule or price.
