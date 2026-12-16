@@ -122,9 +122,14 @@ body:has(.superadmin-page) .studio-footer-inner {
   line-height: 1.25rem;
 }
 
-/* The accounts: cards on a phone, a table from 48rem. */
+/* The accounts: cards on a phone and a tablet (two columns from 48rem), a table from 80rem.
+   At 768 px seven table columns broke the status and the e-mail into single letters. */
 .account-table-wrap {
   display: none;
+}
+
+.account-card-email {
+  margin: 0;
 }
 
 /* One column that may be narrower than its card's content: with large text a bare `grid` column
@@ -261,22 +266,23 @@ body:has(.superadmin-page) .studio-footer-inner {
   color: var(--muted);
   cursor: not-allowed;
 }
+/* Not displayed until hover or focus: a hidden but laid-out hint widened the page at 360 px. It
+   opens towards the start of the line, so the button near the right edge keeps it inside. */
 .account-action-hint {
   position: absolute;
   z-index: 1;
   bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline-end: 0;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--space-1);
   background: var(--ink);
   color: var(--surface);
   white-space: nowrap;
-  visibility: hidden;
+  display: none;
 }
 .account-bulk-action:hover .account-action-hint,
 .account-bulk-action:focus-visible .account-action-hint {
-  visibility: visible;
+  display: block;
 }
 .account-table tr[data-selected='true'] td,
 .account-card[data-selected='true'] {
@@ -365,7 +371,7 @@ body:has(.superadmin-page) .studio-footer-inner {
 
 .account-status {
   display: inline-flex;
-  flex-wrap: wrap;
+  white-space: nowrap;
   max-width: 100%;
   padding: var(--space-1) var(--space-2);
   border-radius: 100vmax;
@@ -696,6 +702,12 @@ body {
 }
 
 @media (min-width: 48rem) {
+  .account-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
   .account-table-wrap {
     display: block;
   }

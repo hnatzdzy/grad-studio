@@ -34,19 +34,21 @@ function formatDate(iso) {
   return match ? `${match[3]}/${match[2]}/${match[1]}` : '';
 }
 
-function Identity({ account }) {
+// A card puts the e-mail on its own full-width line, so it is not squeezed between the
+// checkbox and the lock button.
+function Identity({ account, email = true }) {
   return (
     <div className="identity">
       <Avatar name={account.name} />
       <div>
         <p className="identity-name">{account.name}</p>
-        <p className="identity-email">{account.email}</p>
+        {email && <p className="identity-email">{account.email}</p>}
       </div>
     </div>
   );
 }
 
-// A table from 768 px, a list of cards below it.
+// A table from 1280 px, a list of cards below it.
 const STATUS_LABELS = { active: 'Hoạt động', locked: 'Đã khóa' };
 function AccountStatus({ status }) {
   return (
@@ -177,9 +179,10 @@ function AccountList({ accounts, selected, onSelect, busy, onStatus }) {
           >
             <div className="account-card-head">
               {selection(account)}
-              <Identity account={account} />
+              <Identity account={account} email={false} />
               <StatusAction account={account} busy={busy} onStatus={onStatus} />
             </div>
+            <p className="identity-email account-card-email">{account.email}</p>
             <dl>
               <div>
                 <dt>Chức danh</dt>
