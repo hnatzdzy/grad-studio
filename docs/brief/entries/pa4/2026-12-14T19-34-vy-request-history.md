@@ -1,4 +1,4 @@
-﻿### 2026-12-14 19:34 — Vy — Customer request history in Admin chat
+### 2026-12-14 19:34 — Vy — Customer request history in Admin chat
 
 ```text
 Sau khi #97 đã merge, chuyển base #98 sang main.
