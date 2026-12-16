@@ -153,16 +153,17 @@ function Detail({ pkg }) {
 
         <div className="f1-detail-main">
           <Section id="goi-gom" title="Gói gồm những gì">
+            {/* The price card already lists the duration and the edited photos, and the
+                highlights say them in words; the two plain lines stand in only when a package
+                has no highlight. */}
             <ul className="f1-checks">
-              <li>
-                <Check />
-                <span>Thời lượng: {formatDuration(pkg.durationMinutes)}</span>
-              </li>
-              <li>
-                <Check />
-                <span>Ảnh chỉnh: {pkg.editedPhotos} ảnh cho cả booking</span>
-              </li>
-              {pkg.highlights.map((highlight) => (
+              {(pkg.highlights.length
+                ? pkg.highlights
+                : [
+                    'Thời lượng: ' + formatDuration(pkg.durationMinutes),
+                    'Ảnh chỉnh: ' + pkg.editedPhotos + ' ảnh cho cả booking',
+                  ]
+              ).map((highlight) => (
                 <li key={highlight}>
                   <Check />
                   <span>{highlight}</span>
