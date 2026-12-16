@@ -299,7 +299,7 @@ export default function ChoosePhotosView({
   const header = (
     <header className="cu-g-head">
       {backLink}
-      <h1 className="cu-title">Chọn ảnh cần chỉnh</h1>
+      <h1 className="cu-title">{paid ? 'Ảnh đã chọn' : 'Chọn ảnh cần chỉnh'}</h1>
       {ready && (
         <p className="cu-lead cu-g-lead">
           Booking {gallery.bookingCode}, {gallery.package}.{' '}
