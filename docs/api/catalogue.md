@@ -178,20 +178,7 @@ Content-Type: application/json
 }
 ```
 
-An empty catalogue. `?mode=empty` exists on the mock only (README, *Mock modes*); the real server ignores it. PA#3 only: this pair is checked against the mock and is not an Express example; PA#4 keeps the ordinary read above.
-
-<!-- contract:pa3:start -->
-```http
-GET /api/catalogue?mode=empty HTTP/1.1
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{ "services": [], "packages": [], "extras": [], "reviews": [] }
-```
-<!-- contract:pa3:end -->
+An empty catalogue exists only on the PA#3 mock (`?mode=empty`, README, *Mock modes*); the real server ignores the parameter. Its example is kept, unchanged, in [mock/pa3/catalogue.md](mock/pa3/catalogue.md).
 
 ## GET /api/catalogue/packages/{packageId}
 
@@ -261,20 +248,7 @@ Content-Type: application/json
 { "package": { "packageId": "pkg-ky-yeu", "serviceId": "svc-ky-yeu-lop", "serviceName": "Kỷ yếu lớp", "name": "Gói Kỷ yếu lớp", "shootType": "Kỷ yếu lớp", "pricing": "perPerson", "price": 350000, "headcountLimits": { "min": 1, "max": 100 }, "durationMinutes": 240, "editedPhotos": 60, "cover": { "url": "…", "alt": "…" }, "description": "…", "highlights": […], "extras": […], "samples": […], "reviews": […] } }
 ```
 
-In mock `empty` mode the lists inside the package are empty. PA#3 only: the real server ignores `?mode=empty`, so this pair is checked against the mock and is not an Express example; PA#4 keeps the two ordinary package reads above and the `404` below.
-
-<!-- contract:pa3:start -->
-```http
-GET /api/catalogue/packages/pkg-chan-dung-cv?mode=empty HTTP/1.1
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{ "package": { "packageId": "pkg-chan-dung-cv", "serviceId": "svc-chan-dung", "serviceName": "Chân dung", "name": "Gói Chân dung CV", "shootType": "Chân dung CV", "pricing": "fixed", "price": 690000, "headcountLimits": null, "durationMinutes": 60, "editedPhotos": 10, "cover": { "url": "…", "alt": "…" }, "description": "…", "highlights": [], "extras": [], "samples": [], "reviews": [] } }
-```
-<!-- contract:pa3:end -->
+In mock `empty` mode the lists inside the package are empty; the real server ignores `?mode=empty`. That example is kept, unchanged, in [mock/pa3/catalogue.md](mock/pa3/catalogue.md).
 
 A link to a package that does not exist:
 
@@ -303,3 +277,4 @@ Content-Type: application/json
 - 2026-11-27: the proposal and booking snapshot now names `editedPhotos` with the package name and total (Yến's confirmed design, not implemented yet); *Seed data and the response* describes the seed as it is on the branch, and the points for Yến say which are done in her merged code. Schema, prices, metadata, endpoints and examples unchanged.
 - 2026-11-28: the `extras` of a package detail is described as the list shown with the package, not a further limit on a booking request, and *Extra* says that a booking request checks the shared `extras` list and Thảo settles the extras in the proposal, as [conversations-customer.md](conversations-customer.md) (`462d846`) and the mock already do. Wording only: schema, data, order, prices, snapshot, endpoints and examples unchanged. No front-end code calls them yet.
 - 2026-11-29: Documented includesMakeup scheduling metadata and its confirmed seed values for PO 32; public catalogue response unchanged.
+- 2026-12-16: Moved the two PA#3-only `?mode=empty` examples out of this file; they stay verbatim in `mock/pa3/catalogue.md`. The course checker reads every example here and has no milestone markers, so this file now holds only what Express answers. No endpoint, status or field changed.
