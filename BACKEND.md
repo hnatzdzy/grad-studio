@@ -1040,7 +1040,7 @@ As Linh, Admin actions; as Thảo, Superadmin actions; and without a token:
 | Linh: `POST /api/admin/bookings` `{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }` | `403 FORBIDDEN` |
 | Linh: `PATCH /api/admin/bookings/GS-1024/schedule` (the agreed times) | `403 FORBIDDEN` |
 | Linh: `POST /api/admin/bookings/GS-1024/cancel` | `403 FORBIDDEN` |
-| Linh: `PUT /api/admin/bookings/GS-1020/final-link` `{ "url": "https://drive.example/gs1020" }` | `403 FORBIDDEN` |
+| Linh: `PUT /api/admin/bookings/GS-1020/final-link` `{ "finalFileUrl": "https://drive.example/gs1020" }` | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.`; GS-1020 keeps `finalFileUrl: null` (run again with this body on a fresh seed on 16 December 2026; the row first sent `{ "url": … }`, which is not the contract body) |
 | Thảo: `POST /api/admin/accounts` `{ "name": "Admin Mới", "email": "moi@gradstudio.test", "password": "demo12345" }` | `403 FORBIDDEN` |
 | Thảo: `PUT /api/admin/settings` `{ "reminderLeadHours": 48 }` | `403 FORBIDDEN` |
 | no token: `GET /api/previews/ph-GS-1020-001` | `401 UNAUTHENTICATED`, `Bạn cần đăng nhập.` |
