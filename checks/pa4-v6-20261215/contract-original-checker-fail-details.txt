@@ -1,0 +1,44 @@
+FAIL  bookings-customer.md:168  GET /api/bookings/GS-1020?mode=error → 200 (10 ms)
+        status: the example shows 500, the answer is 200
+        $.error: in the example, missing from the answer
+        $.booking: in the answer, not in the example
+PASS  bookings-customer.md:184  GET /api/bookings/GS-1020 → 200 (20 ms)
+FAIL  staff-jobs.md:904  POST /api/payments → 409 (7 ms)
+        status: the example shows 201, the answer is 409
+        $.payment: in the example, missing from the answer
+FAIL  staff-jobs.md:919  POST /api/payments/pay-3/result → 404 (3 ms)
+        POST /api/payments/pay-3/result is not in the endpoint table of docs/api/README.md
+        status: the example shows 200, the answer is 404
+        $.payment: in the example, missing from the answer
+FAIL  staff-jobs.md:934  PATCH /api/staff/jobs/job-GS-1020-edit/editing → 409 (10 ms)
+        status: the example shows 200, the answer is 409
+        $.job: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  staff-jobs.md:949  POST /api/staff/jobs/job-GS-1020-edit/editing/report → 409 (9 ms)
+        status: the example shows 200, the answer is 409
+        $.job: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  staff-jobs.md:964  POST /api/staff/jobs/job-GS-1020-edit/editing/report → 409 (9 ms)
+        status: the example shows 200, the answer is 409
+        $.job: in the example, missing from the answer
+        $.error: in the answer, not in the example
+FAIL  staff-jobs.md:979  GET /api/admin/bookings/GS-1020 → 200 (11 ms)
+        $.booking.editingHandoff: in the example, missing from the answer
+PASS  staff-jobs.md:996  GET /api/staff/jobs/job-GS-1022-edit → 200 (10 ms)
+PASS  staff-jobs.md:1012  PATCH /api/staff/jobs/job-GS-1022-edit/editing → 200 (20 ms)
+PASS  staff-jobs.md:1029  PATCH /api/staff/jobs/job-GS-1022-edit/editing → 200 (24 ms)
+FAIL  catalogue.md:184  GET /api/catalogue?mode=empty → 200 (10 ms)
+        value: $.services: the example shows [], the answer has 3 item(s)
+        value: $.packages: the example shows [], the answer has 3 item(s)
+        value: $.extras: the example shows [], the answer has 3 item(s)
+        value: $.reviews: the example shows [], the answer has 3 item(s)
+PASS  catalogue.md:228  GET /api/catalogue/packages/pkg-tot-nghiep-premium → 200 (8 ms)
+--
+FAIL  catalogue.md:267  GET /api/catalogue/packages/pkg-chan-dung-cv?mode=empty → 200 (5 ms)
+        value: $.package.highlights: the example shows [], the answer has 3 item(s)
+        value: $.package.extras: the example shows [], the answer has 1 item(s)
+        value: $.package.samples: the example shows [], the answer has 6 item(s)
+        value: $.package.reviews: the example shows [], the answer has 1 item(s)
+PASS  catalogue.md:281  GET /api/catalogue/packages/pkg-khong-co → 404 (6 ms)
+FAIL  gallery.md:443  GET /api/previews/ph-GS-1020-001 → 200 (only with --strict-values)
+        value: the example shows no body, the answer has … (JPEG/JFIF bytes, not copied here)
