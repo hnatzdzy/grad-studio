@@ -2003,13 +2003,20 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .f1-chat-grid {
-    grid-template-columns: minmax(0, 1fr) 35rem;
-    gap: var(--space-8);
+  .f1-chat {
+    container-type: inline-size;
   }
 
-  .f1-chat-intro {
-    padding-top: var(--space-6);
+  /* Measure the actual space in text units, including when only text is enlarged. */
+  @container (min-width: 70rem) {
+    .f1-chat-grid {
+      grid-template-columns: minmax(0, 1fr) 35rem;
+      gap: var(--space-8);
+    }
+
+    .f1-chat-intro {
+      padding-top: var(--space-6);
+    }
   }
 
   .f1-gallery-head {

@@ -164,6 +164,12 @@
     display: none;
   }
   .gs-receipt[open] {
+    /* Keep the spacing scale at its physical print size when screen text grows. */
+    --space-1: 3pt;
+    --space-2: 6pt;
+    --space-3: 9pt;
+    --space-4: 12pt;
+    --space-6: 24pt;
     position: static;
     inset: auto;
     margin: 0;

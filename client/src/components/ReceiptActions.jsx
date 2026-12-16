@@ -93,7 +93,7 @@ function Preview({ entry, close, print }) {
           </div>
         </div>
         <p className="receipt-words">
-          <b>Bằng chữ</b> · {amountInWords(entry.amount)}
+          <b>Bằng chữ:</b> {amountInWords(entry.amount)}
         </p>
         <ReceiptDetails rows={payment} />
         {entry.notice === 'retained' && (
