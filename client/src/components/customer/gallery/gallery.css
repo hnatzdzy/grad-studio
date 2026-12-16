@@ -1178,3 +1178,34 @@
   width: 100%;
   font: inherit;
 }
+
+/* Pages of the grid: many previews (a class shoot) no longer make one very long page. */
+.cu-g-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.cu-g-pager p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cu-g-page {
+  min-height: var(--tap-size);
+  padding: 0 var(--space-4);
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cu-g-page:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}

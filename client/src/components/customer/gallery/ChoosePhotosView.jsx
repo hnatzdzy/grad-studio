@@ -46,6 +46,8 @@ import './gallery.css';
 // - backLink, progressLink: nodes from the container (router links), or nothing.
 
 const PAYMENT_ID = /^pay-[0-9]+$/;
+// The grid shows this many previews per page; the one-by-one view goes through all of them.
+export const PAGE_SIZE = 24;
 
 // The attempt to resume after a PO 37 409: its ID, only when the details are well formed.
 function resumeOf(error) {
@@ -93,7 +95,10 @@ export default function ChoosePhotosView({
   const [filter, setFilter] = useState('all');
   const [view, setView] = useState('grid');
   const [zoom, setZoom] = useState(null);
-  const [overLimit, setOverLimit] = useState(false);
+  // The over-limit warning belongs to the gallery it was raised on: a successful save brings a
+  // new gallery from the server, and the warning goes with the old one.
+  const [overLimitOn, setOverLimitOn] = useState(null);
+  const [page, setPage] = useState(0);
   // Previews whose ready object URL failed to load or decode: photoId -> the srcs that
   // failed. The src, not the photo, is broken: a new src from the container is tried again.
   const [broken, setBroken] = useState(() => new Map());
@@ -124,6 +129,7 @@ export default function ChoosePhotosView({
   }, [pay?.status]);
 
   const ready = status === 'ready' && gallery;
+  const overLimit = overLimitOn !== null && overLimitOn === gallery;
   const previews = useMemo(() => (ready ? (gallery.previews ?? []) : []), [ready, gallery]);
   const index = useMemo(() => previewIndex(gallery), [gallery]);
   const ids = useMemo(() => draft ?? [], [draft]);
@@ -161,22 +167,22 @@ export default function ChoosePhotosView({
   const toggle = (id, wantOn) => {
     if (blocked || saving || !onDraftChange) return;
     if (!wantOn) {
-      setOverLimit(false);
+      setOverLimitOn(null);
       const rest = ids.filter((x) => x !== id);
       if (filter === 'chosen' && rest.length === 0) focusNone.current = true;
       else if (filter === 'chosen' && view === 'grid') {
-        const at = shown.findIndex((p) => p.photoId === id);
-        const next = shown[at + 1] ?? shown[at - 1];
+        const at = onPage.findIndex((p) => p.photoId === id);
+        const next = onPage[at + 1] ?? onPage[at - 1];
         if (next) focusAfter.current = next.photoId;
       }
       onDraftChange(rest);
       return;
     }
     if (limit !== null && ids.length >= limit) {
-      setOverLimit(true);
+      setOverLimitOn(gallery);
       return;
     }
-    setOverLimit(false);
+    setOverLimitOn(null);
     onDraftChange(sortByPreview([...ids, id], index));
   };
 
@@ -215,6 +221,11 @@ export default function ChoosePhotosView({
     : undefined;
 
   const shown = filter === 'chosen' ? previews.filter((p) => chosen.has(p.photoId)) : previews;
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  // Unticking under Đã chọn can empty the last page: stay on the last one that has photos.
+  const current = Math.min(page, pages - 1);
+  const onPage = shown.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
+  const pageOf = (id) => Math.floor(shown.findIndex((p) => p.photoId === id) / PAGE_SIZE);
   const noneShown = ready && previews.length > 0 && shown.length === 0;
 
   // After the render without the unticked tile (no dependency list: it checks every render).
@@ -239,6 +250,7 @@ export default function ChoosePhotosView({
     const from = zoom?.from;
     setZoom(null);
     setView('grid');
+    if (from && pageOf(from) >= 0) setPage(pageOf(from));
     if (from) {
       requestAnimationFrame(() => document.getElementById(ID.zoom(from))?.focus());
     }
@@ -427,7 +439,10 @@ export default function ChoosePhotosView({
                   type="button"
                   className="cu-g-filter"
                   aria-pressed={filter === key}
-                  onClick={() => setFilter(key)}
+                  onClick={() => {
+                    setFilter(key);
+                    setPage(0);
+                  }}
                 >
                   {label} <span className="cu-g-filter-count">{n}</span>
                 </button>
@@ -488,7 +503,7 @@ export default function ChoosePhotosView({
             />
           ) : (
             <PhotoGrid
-              previews={shown}
+              previews={onPage}
               index={index}
               chosen={chosen}
               disabled={Boolean(blocked) || saving}
@@ -503,6 +518,30 @@ export default function ChoosePhotosView({
               onZoom={openZoom}
               zoomId={ID.zoom}
             />
+          )}
+          {view === 'grid' && pages > 1 && (
+            <nav className="cu-g-pager" aria-label="Trang ảnh xem trước">
+              <button
+                type="button"
+                className="cu-g-page"
+                disabled={current === 0}
+                onClick={() => setPage(current - 1)}
+              >
+                Trang trước
+              </button>
+              <p aria-live="polite">
+                Trang {current + 1}/{pages} · ảnh {current * PAGE_SIZE + 1}–
+                {current * PAGE_SIZE + onPage.length} trong {shown.length}
+              </p>
+              <button
+                type="button"
+                className="cu-g-page"
+                disabled={current === pages - 1}
+                onClick={() => setPage(current + 1)}
+              >
+                Trang sau
+              </button>
+            </nav>
           )}
 
           {onNoteChange && (
