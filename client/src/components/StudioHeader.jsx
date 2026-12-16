@@ -104,16 +104,22 @@ export default function StudioHeader({
               <details name="studio-header-menu" className="studio-popover studio-account">
                 <summary aria-label={'Tài khoản ' + user.name}>
                   <span className="studio-avatar" aria-hidden="true">
-                    {user.name.trim().split(/\s+/).at(-1)?.[0]}
+                    {user.name.trim().split(/\s+/).at(-1)?.[0]?.toLocaleUpperCase('vi')}
                   </span>
                   <span className="studio-account-copy">
                     <strong>{user.name}</strong>
-                    <small>{roleNames[user.role]}</small>
+                    {/* The Superadmin account is named after its role: say it once. */}
+                    {user.name !== roleNames[user.role] && <small>{roleNames[user.role]}</small>}
                   </span>
                 </summary>
                 <div className="studio-popover-panel">
                   <p className="studio-account-heading">
-                    <strong>{user.name}</strong>, <span>{roleNames[user.role]}</span>
+                    <strong>{user.name}</strong>
+                    {user.name !== roleNames[user.role] && (
+                      <>
+                        , <span>{roleNames[user.role]}</span>
+                      </>
+                    )}
                   </p>
                   <button type="button" onClick={onSignOut}>
                     Đăng xuất
