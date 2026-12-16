@@ -125,6 +125,7 @@ function BookingList({ bookings }) {
   const [payment, setPayment] = useState('');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const reversed = Boolean(from && to && from > to);
   const [tile, setTile] = useState('');
   const { rows, statusCounts } = bookingListState(bookings, {
     q,
@@ -270,9 +271,16 @@ function BookingList({ bookings }) {
                 id="a2-to"
                 type="date"
                 min={from || undefined}
+                aria-invalid={reversed || undefined}
+                aria-describedby={reversed ? 'a2-to-error' : undefined}
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
               />
+              {reversed && (
+                <p className="field-error" id="a2-to-error">
+                  Ngày kết thúc phải từ ngày bắt đầu trở đi.
+                </p>
+              )}
             </div>
             <button className="button button-secondary" onClick={clear}>
               Xóa lọc

@@ -108,7 +108,7 @@ export function AuthIcon({ kind }) {
 export function AuthField({ id, label, icon, error, hint, password = false, ...input }) {
   const [visible, setVisible] = useState(false);
   const describedBy =
-    [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+    [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(' ') || undefined;
   return (
     <div className="auth-field">
       <label htmlFor={id}>{label}</label>
@@ -134,14 +134,14 @@ export function AuthField({ id, label, icon, error, hint, password = false, ...i
           </button>
         )}
       </div>
-      {hint && (
-        <p className="auth-hint" id={`${id}-hint`}>
-          {hint}
-        </p>
-      )}
       {error && (
         <p className="auth-field-error" id={`${id}-error`}>
           {error}
+        </p>
+      )}
+      {hint && (
+        <p className="auth-hint" id={`${id}-hint`}>
+          {hint}
         </p>
       )}
     </div>

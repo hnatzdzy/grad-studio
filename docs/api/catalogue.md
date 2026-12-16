@@ -34,7 +34,7 @@ The server computes the total when the Admin sends a proposal and keeps it in th
 
 ### Scheduling metadata (PO 32)
 
-The package seed stores a boolean `includesMakeup`: Premium is true; CV and class are false, as confirmed by Vy on 29/11/2026. It describes what the package includes, not the optional extras it supports. This is server scheduling metadata, not an added field of the public catalogue response; the current response shape remains unchanged. A proposal snapshots whether makeup is required from this metadata or an explicit Trang điểm extra selected by the customer. Never infer it from descriptions, highlights or the package's extras menu.
+PA#4 returns the boolean `includesMakeup` from `packages.includes_makeup` on each summary and detail. The Admin planner checks and locks the makeup milestone when this flag is true or the latest booking request selects Trang điểm. Otherwise it shows a locked, unchecked box. Recompute when the package changes. The server still validates staffing and saves the proposal snapshot (PO 32, 36). Never infer inclusion from a package name, optional extras or a previous proposal. The preserved PA#3 mock omits the flag and retains manual selection when the requirement is unknown.
 
 ### Photo
 
@@ -66,6 +66,7 @@ The fields that Admin contracts already use keep their names: `packageId`, `name
 | `pricing` | string | yes | `fixed` or `perPerson`, see *Pricing* |
 | `price` | integer | yes | Đồng. The whole booking for `fixed`, one person for `perPerson` |
 | `headcountLimits` | object or `null` | yes | `null` for `fixed`. For `perPerson`: `{ "min": <integer>, "max": <integer> }`, the inclusive range of a booking's whole-number `headcount` |
+| `includesMakeup` | boolean | yes (PA#4) | Whether the package includes makeup before any optional extras |
 | `durationMinutes` | integer | yes | Length of the shoot in minutes. It does not include make-up |
 | `editedPhotos` | integer | yes | Number of edited photos of the **whole booking**. It does not grow with `headcount`. A proposal stores it as `editedPhotos` and the booking copies it; the booking's copy is the most photos the customer may choose (rule R5, [gallery.md](gallery.md)) |
 | `cover` | Photo | yes | The package's picture on the list |
@@ -165,9 +166,9 @@ Content-Type: application/json
     { "serviceId": "svc-chan-dung", "name": "Chân dung", "description": "…", "fromPrice": { "amount": 690000, "pricing": "fixed" }, "cover": { "url": "…", "alt": "…" } }
   ],
   "packages": [
-    { "packageId": "pkg-ky-yeu", "serviceId": "svc-ky-yeu-lop", "name": "Gói Kỷ yếu lớp", "shootType": "Kỷ yếu lớp", "pricing": "perPerson", "price": 350000, "headcountLimits": { "min": 1, "max": 100 }, "durationMinutes": 240, "editedPhotos": 60, "cover": { "url": "…", "alt": "…" } },
-    { "packageId": "pkg-tot-nghiep-premium", "serviceId": "svc-tot-nghiep", "name": "Gói Tốt nghiệp Premium", "shootType": "Tốt nghiệp cá nhân", "pricing": "fixed", "price": 1800000, "headcountLimits": null, "durationMinutes": 120, "editedPhotos": 30, "cover": { "url": "…", "alt": "…" } },
-    { "packageId": "pkg-chan-dung-cv", "serviceId": "svc-chan-dung", "name": "Gói Chân dung CV", "shootType": "Chân dung CV", "pricing": "fixed", "price": 690000, "headcountLimits": null, "durationMinutes": 60, "editedPhotos": 10, "cover": { "url": "…", "alt": "…" } }
+    { "packageId": "pkg-ky-yeu", "serviceId": "svc-ky-yeu-lop", "name": "Gói Kỷ yếu lớp", "shootType": "Kỷ yếu lớp", "pricing": "perPerson", "price": 350000, "headcountLimits": { "min": 1, "max": 100 }, "durationMinutes": 240, "includesMakeup": false, "editedPhotos": 60, "cover": { "url": "…", "alt": "…" } },
+    { "packageId": "pkg-tot-nghiep-premium", "serviceId": "svc-tot-nghiep", "name": "Gói Tốt nghiệp Premium", "shootType": "Tốt nghiệp cá nhân", "pricing": "fixed", "price": 1800000, "headcountLimits": null, "durationMinutes": 120, "includesMakeup": true, "editedPhotos": 30, "cover": { "url": "…", "alt": "…" } },
+    { "packageId": "pkg-chan-dung-cv", "serviceId": "svc-chan-dung", "name": "Gói Chân dung CV", "shootType": "Chân dung CV", "pricing": "fixed", "price": 690000, "headcountLimits": null, "durationMinutes": 60, "includesMakeup": false, "editedPhotos": 10, "cover": { "url": "…", "alt": "…" } }
   ],
   "extras": [
     { "name": "Trang điểm", "description": "…" },
@@ -224,7 +225,7 @@ Content-Type: application/json
   "package": {
     "packageId": "pkg-tot-nghiep-premium", "serviceId": "svc-tot-nghiep", "serviceName": "Tốt nghiệp",
     "name": "Gói Tốt nghiệp Premium", "shootType": "Tốt nghiệp cá nhân",
-    "pricing": "fixed", "price": 1800000, "headcountLimits": null, "durationMinutes": 120, "editedPhotos": 30,
+    "pricing": "fixed", "price": 1800000, "headcountLimits": null, "durationMinutes": 120, "includesMakeup": true, "editedPhotos": 30,
     "cover": { "url": "…", "alt": "…" },
     "description": "…",
     "highlights": [ "…", … ],
@@ -245,7 +246,7 @@ GET /api/catalogue/packages/pkg-ky-yeu HTTP/1.1
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "package": { "packageId": "pkg-ky-yeu", "serviceId": "svc-ky-yeu-lop", "serviceName": "Kỷ yếu lớp", "name": "Gói Kỷ yếu lớp", "shootType": "Kỷ yếu lớp", "pricing": "perPerson", "price": 350000, "headcountLimits": { "min": 1, "max": 100 }, "durationMinutes": 240, "editedPhotos": 60, "cover": { "url": "…", "alt": "…" }, "description": "…", "highlights": […], "extras": […], "samples": […], "reviews": […] } }
+{ "package": { "packageId": "pkg-ky-yeu", "serviceId": "svc-ky-yeu-lop", "serviceName": "Kỷ yếu lớp", "name": "Gói Kỷ yếu lớp", "shootType": "Kỷ yếu lớp", "pricing": "perPerson", "price": 350000, "headcountLimits": { "min": 1, "max": 100 }, "durationMinutes": 240, "includesMakeup": false, "editedPhotos": 60, "cover": { "url": "…", "alt": "…" }, "description": "…", "highlights": […], "extras": […], "samples": […], "reviews": […] } }
 ```
 
 In mock `empty` mode the lists inside the package are empty; the real server ignores `?mode=empty`. That example is kept, unchanged, in [mock/pa3/catalogue.md](mock/pa3/catalogue.md).
@@ -265,6 +266,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-14: Expose includesMakeup on PA#4 package summaries and details for the Admin planner. The preserved PA#3 examples and mock remain unchanged.
+
 - 2026-12-09: Scope the two `?mode=empty` examples (`GET /api/catalogue?mode=empty`, `GET /api/catalogue/packages/pkg-chan-dung-cv?mode=empty`) to PA#3 with the `contract:pa3` markers of [README.md](README.md), *Contract targets*. They describe the mock's `empty` mode, which Express does not simulate; they are a contract-target distinction, not an API change. Endpoints, fields, semantics and the ordinary examples are unchanged and still apply to both targets; the preserved PA#3 set in `mock/pa3/` is unchanged.
 
 - 2026-12-02: Include the catalogue JPEGs at the same `/catalogue/` URLs in the production build so deployment only needs to proxy `/api`. The mock source, endpoint responses and photo URLs stay the same (`4977519`).
@@ -278,3 +281,4 @@ Content-Type: application/json
 - 2026-11-28: the `extras` of a package detail is described as the list shown with the package, not a further limit on a booking request, and *Extra* says that a booking request checks the shared `extras` list and Thảo settles the extras in the proposal, as [conversations-customer.md](conversations-customer.md) (`462d846`) and the mock already do. Wording only: schema, data, order, prices, snapshot, endpoints and examples unchanged. No front-end code calls them yet.
 - 2026-11-29: Documented includesMakeup scheduling metadata and its confirmed seed values for PO 32; public catalogue response unchanged.
 - 2026-12-16: Moved the two PA#3-only `?mode=empty` examples out of this file; they stay verbatim in `mock/pa3/catalogue.md`. The course checker reads every example here and has no milestone markers, so this file now holds only what Express answers. No endpoint, status or field changed.
+- 2026-12-16: Remove the three `contract:pa4` marker pairs added with `includesMakeup` on 14 December. The PA#3 checks read only `mock/pa3/`, so the markers selected nothing, and `README.md` says no resource file uses them. No example, endpoint, field or status changed.

@@ -1,6 +1,6 @@
 // docs/api/catalogue.md: the public catalogue of F1, built from the database on every request.
 // Computed here, never stored: the fromPrice of a service, the serviceName of a package, its extra
-// objects and the reviews of its service. Scheduling metadata such as includes_makeup is not read.
+// objects and the reviews of its service.
 import { notFound } from '../errors.js';
 import * as repository from '../repositories/catalogue.js';
 
@@ -18,6 +18,7 @@ function packageSummary(row) {
     headcountLimits:
       row.pricing === 'perPerson' ? { min: row.headcount_min, max: row.headcount_max } : null,
     durationMinutes: row.duration_minutes,
+    includesMakeup: row.includes_makeup,
     editedPhotos: row.edited_photos,
     cover: photo(row.cover_url, row.cover_alt),
   };

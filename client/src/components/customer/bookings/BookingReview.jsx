@@ -110,6 +110,7 @@ function ReviewDialog({ booking, authorName, initialRating = 0, onSubmit, onCanc
       <form onSubmit={submit} noValidate aria-busy={busy}>
         <fieldset
           className="booking-review-rating"
+          aria-invalid={fields.rating ? true : undefined}
           disabled={busy}
           aria-describedby={`${id}-rating-description${fields.rating ? ` ${id}-rating-error` : ''}`}
         >
@@ -134,14 +135,14 @@ function ReviewDialog({ booking, authorName, initialRating = 0, onSubmit, onCanc
               </label>
             ))}
           </div>
-          <p id={`${id}-rating-description`} className="booking-review-muted">
-            {descriptions[rating]}
-          </p>
           {fields.rating && (
             <p id={`${id}-rating-error`} className="booking-review-error">
               {fields.rating}
             </p>
           )}
+          <p id={`${id}-rating-description`} className="booking-review-muted">
+            {descriptions[rating]}
+          </p>
         </fieldset>
         <div className="booking-review-field">
           <label htmlFor={`${id}-text`}>Nhận xét của bạn</label>
@@ -158,17 +159,17 @@ function ReviewDialog({ booking, authorName, initialRating = 0, onSubmit, onCanc
               setError(null);
             }}
           />
+          {fields.text && (
+            <p id={`${id}-text-error`} className="booking-review-error">
+              {fields.text}
+            </p>
+          )}
           <p
             id={`${id}-limit`}
             className={count > 1000 ? 'booking-review-error' : 'booking-review-muted'}
           >
             {count}/1000 ký tự
           </p>
-          {fields.text && (
-            <p id={`${id}-text-error`} className="booking-review-error">
-              {fields.text}
-            </p>
-          )}
         </div>
         <p className="booking-review-muted">Đánh giá sẽ hiển thị công khai với tên {authorName}.</p>
         {error && (

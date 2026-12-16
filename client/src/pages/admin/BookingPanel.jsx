@@ -245,15 +245,15 @@ export default function BookingPanel({
                               </option>
                             ))}
                           </Select>
-                          {nobody && (
-                            <p className="field-hint" id={'none-' + key}>
-                              Chưa có người phù hợp với lịch đã đồng ý.
-                            </p>
-                          )}
                           {message && (
                             <span className="field-error" id={'err-' + key}>
                               {message}
                             </span>
+                          )}
+                          {nobody && (
+                            <p className="field-hint" id={'none-' + key}>
+                              Chưa có người phù hợp với lịch đã đồng ý.
+                            </p>
                           )}
                         </div>
                       );

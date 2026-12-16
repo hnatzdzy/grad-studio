@@ -6,18 +6,20 @@ export default function CustomerAccountMenu({ user, onSignOut }) {
     <details
       ref={menu}
       name="customer-header-menu"
-      className="customer-popover customer-account-menu"
+      className="customer-popover customer-account-menu studio-popover studio-account"
     >
-      <summary className="pub-user" aria-label={'Tài khoản ' + user.name}>
-        <span className="pub-avatar" aria-hidden="true">
+      <summary className="customer-account-trigger" aria-label={'Tài khoản ' + user.name}>
+        <span className="studio-avatar" aria-hidden="true">
           {short?.[0]}
         </span>
-        <span className="pub-user-name">{short}</span>
-      </summary>
-      <div className="customer-popover-panel">
-        <p>
-          <strong>{user.name}</strong>
+        <span className="studio-account-copy">
+          <strong>{short}</strong>
           <small>Khách hàng</small>
+        </span>
+      </summary>
+      <div className="customer-popover-panel studio-popover-panel">
+        <p className="studio-account-heading">
+          <strong>{user.name}</strong>, <span>Khách hàng</span>
         </p>
         <button type="button" onClick={onSignOut}>
           Đăng xuất

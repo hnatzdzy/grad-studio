@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router';
 import { useAuth } from '../../auth/useAuth.js';
-import { ROLE_HOME } from '../../auth/roles.js';
+import { signInDestination } from '../../auth/roles.js';
 import { authLink, emailError, focusFirstError, safeNext } from '../../auth/authForm.js';
 import GoogleLogin from '../../components/auth/GoogleLogin.jsx';
 import AuthScene, { AuthField, AuthIcon, AuthNotice } from '../../components/auth/AuthScene.jsx';
@@ -32,7 +32,7 @@ export default function LoginPage() {
   useEffect(() => {
     if (byUser) completeSignOut();
   }, [byUser, completeSignOut]);
-  if (status === 'signedIn') return <Navigate to={next ?? ROLE_HOME[user.role]} replace />;
+  if (status === 'signedIn') return <Navigate to={signInDestination(user.role, next)} replace />;
 
   function change(event) {
     const updated = { ...values, [event.target.name]: event.target.value };
@@ -66,7 +66,6 @@ export default function LoginPage() {
   }
   return (
     <AuthScene title="Đăng nhập">
-      {status === 'signedOut' && <GoogleLogin />}
       {status === 'checking' ? (
         <div className="auth-form" aria-busy="true">
           <p role="status">Đang kiểm tra đăng nhập…</p>
@@ -81,60 +80,69 @@ export default function LoginPage() {
           </AuthNotice>
         </div>
       ) : (
-        <form className="auth-form" noValidate onSubmit={submit} ref={formRef} aria-busy={sending}>
-          {!submitted && state?.registeredEmail && (
-            <AuthNotice>Đã tạo tài khoản. Đăng nhập để tiếp tục.</AuthNotice>
-          )}
-          {!submitted && !state?.registeredEmail && !next && showSignedOut && (
-            <AuthNotice>Bạn đã đăng xuất.</AuthNotice>
-          )}
-          {!submitted && !state?.registeredEmail && next && (
-            <AuthNotice>Đăng nhập để tiếp tục. Xong bạn sẽ quay lại trang vừa mở.</AuthNotice>
-          )}
-          {failure && (
-            <AuthNotice error>
-              <p>{failure.message}</p>
-              {(failure.status === 0 || failure.status >= 500) && (
-                <button className="auth-retry" type="submit" disabled={sending}>
-                  Thử lại
-                </button>
-              )}
-            </AuthNotice>
-          )}
-          <AuthField
-            id="login-email"
-            name="email"
-            label="E-mail"
-            icon="email"
-            type="email"
-            autoComplete="username"
-            inputMode="email"
-            placeholder="ten@gradstudio.vn"
-            value={values.email}
-            onChange={change}
-            error={fields.email}
-            readOnly={sending}
-          />
-          <AuthField
-            id="login-password"
-            name="password"
-            label="Mật khẩu"
-            icon="password"
-            password
-            autoComplete="current-password"
-            value={values.password}
-            onChange={change}
-            error={fields.password}
-            readOnly={sending}
-          />
-          <button className="auth-submit" type="submit" disabled={sending}>
-            <AuthIcon kind="aperture" />
-            {sending ? 'Đang đăng nhập…' : 'Đăng nhập'}
-          </button>
+        <>
+          <form
+            className="auth-form"
+            noValidate
+            onSubmit={submit}
+            ref={formRef}
+            aria-busy={sending}
+          >
+            {!submitted && state?.registeredEmail && (
+              <AuthNotice>Đã tạo tài khoản. Đăng nhập để tiếp tục.</AuthNotice>
+            )}
+            {!submitted && !state?.registeredEmail && !next && showSignedOut && (
+              <AuthNotice>Bạn đã đăng xuất.</AuthNotice>
+            )}
+            {!submitted && !state?.registeredEmail && next && (
+              <AuthNotice>Đăng nhập để tiếp tục. Xong bạn sẽ quay lại trang vừa mở.</AuthNotice>
+            )}
+            {failure && (
+              <AuthNotice error>
+                <p>{failure.message}</p>
+                {(failure.status === 0 || failure.status >= 500) && (
+                  <button className="auth-retry" type="submit" disabled={sending}>
+                    Thử lại
+                  </button>
+                )}
+              </AuthNotice>
+            )}
+            <AuthField
+              id="login-email"
+              name="email"
+              label="E-mail"
+              icon="email"
+              type="email"
+              autoComplete="username"
+              inputMode="email"
+              placeholder="ten@gradstudio.vn"
+              value={values.email}
+              onChange={change}
+              error={fields.email}
+              readOnly={sending}
+            />
+            <AuthField
+              id="login-password"
+              name="password"
+              label="Mật khẩu"
+              icon="password"
+              password
+              autoComplete="current-password"
+              value={values.password}
+              onChange={change}
+              error={fields.password}
+              readOnly={sending}
+            />
+            <button className="auth-submit" type="submit" disabled={sending}>
+              <AuthIcon kind="aperture" />
+              {sending ? 'Đang đăng nhập…' : 'Đăng nhập'}
+            </button>
+          </form>
+          {status === 'signedOut' && <GoogleLogin />}
           <p className="auth-switch">
             Chưa có tài khoản? <Link to={authLink('/dang-ky', next)}>Đăng ký</Link>
           </p>
-        </form>
+        </>
       )}
     </AuthScene>
   );

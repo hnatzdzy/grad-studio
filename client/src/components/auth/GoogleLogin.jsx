@@ -5,16 +5,23 @@ import { useAuth } from '../../auth/useAuth.js';
 import { AuthField, AuthNotice } from './AuthScene.jsx';
 import './GoogleLogin.css';
 
-export default function GoogleLogin() {
+export default function GoogleLogin({ registration = false }) {
   const [round, setRound] = useState(0);
-  return <GoogleAttempt key={round} restarted={round > 0} restart={() => setRound((n) => n + 1)} />;
+  return (
+    <GoogleAttempt
+      key={round}
+      registration={registration}
+      restarted={round > 0}
+      restart={() => setRound((n) => n + 1)}
+    />
+  );
 }
 
 function canRestoreFocus(entry) {
   return document.activeElement === document.body || entry?.contains(document.activeElement);
 }
 
-function GoogleAttempt({ restart, restarted }) {
+function GoogleAttempt({ restart, restarted, registration }) {
   const entry = useRef(null);
   const retry = useRef(null);
   const userInitiated = useRef(restarted);
@@ -85,7 +92,7 @@ function GoogleAttempt({ restart, restarted }) {
       gis.renderButton(node, {
         theme: 'outline',
         size: 'large',
-        text: 'continue_with',
+        text: registration ? 'signup_with' : 'signin_with',
         shape: 'pill',
         locale: 'vi',
         width: Math.min(400, Math.floor(node.clientWidth)),
@@ -111,7 +118,7 @@ function GoogleAttempt({ restart, restarted }) {
       credential.current = '';
       node?.replaceChildren();
     };
-  }, [submit]);
+  }, [submit, registration]);
   useEffect(() => {
     if (!userInitiated.current || !canRestoreFocus(entry.current)) return;
     if (step === 'error') retry.current?.focus();
@@ -142,12 +149,13 @@ function GoogleAttempt({ restart, restarted }) {
   }
   return (
     <div className="google-entry" ref={entry}>
+      <div className="google-divider">hoặc</div>
       <div
         className="google-host"
         ref={target}
         tabIndex={-1}
         role="group"
-        aria-label="Tiếp tục với Google"
+        aria-label={registration ? 'Đăng ký bằng Google' : 'Đăng nhập Google'}
         hidden={step !== 'ready' && step !== 'loading'}
         inert={busy}
       />
@@ -220,7 +228,6 @@ function GoogleAttempt({ restart, restarted }) {
           </button>
         </form>
       )}
-      <div className="google-divider">hoặc</div>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 /* Local light-on-dark Figma surface; shared tokens and other screens are unchanged. */
 .auth-screen {
+  /* Error text and the invalid field's border: 4.5:1 and 3:1 on the lightest part of the spotlight. */
+  --auth-error-text: #ffe0dc;
   position: relative;
   isolation: isolate;
   min-height: 100svh;
@@ -207,12 +209,17 @@
   background: transparent;
   color: var(--paper);
 }
+@media (forced-colors: none) {
+  /* Let the wrapper's translucent background show through Chrome's autofill paint. */
+  .auth-input-wrap input:is(:autofill, :-webkit-autofill) {
+    background-clip: text;
+    -webkit-text-fill-color: var(--paper);
+    caret-color: var(--paper);
+  }
+}
 .auth-input-wrap input::placeholder {
   color: var(--paper);
   opacity: 1;
-}
-.auth-input-wrap:has(input[aria-invalid='true']) {
-  border-color: var(--danger-bg);
 }
 .auth-input-wrap:focus-within {
   border-color: var(--paper);
@@ -223,6 +230,10 @@
 .auth-input-wrap:has(input:focus-visible) {
   outline: 3px solid var(--paper);
   outline-offset: var(--space-1);
+}
+/* The keyboard focus ring stays --paper on an invalid field too. */
+.auth-input-wrap:has(input[aria-invalid='true']) {
+  border-color: var(--auth-error-text);
 }
 .auth-reveal {
   align-self: stretch;
@@ -248,7 +259,7 @@
   color: var(--sand);
 }
 .auth-field-error {
-  color: var(--danger-bg);
+  color: var(--auth-error-text);
 }
 .auth-submit {
   display: inline-flex;

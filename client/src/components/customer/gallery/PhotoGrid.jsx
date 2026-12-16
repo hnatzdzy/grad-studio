@@ -59,6 +59,7 @@ export default function PhotoGrid({
                 {number}
               </span>
             </label>
+            {fieldError && <p className="field-error">{fieldError}</p>}
             {image?.status === 'error' && onRetryPhoto && (
               <button
                 type="button"

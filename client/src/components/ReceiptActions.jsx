@@ -4,6 +4,7 @@ import { useApi } from '../api/useApi.js';
 import { loadReceipts } from '../api/receipts.js';
 import AsyncView from './AsyncView.jsx';
 import './ReceiptActions.css';
+import { amountInWords } from './amountInWords.js';
 
 export function useBookingReceipts(booking) {
   const code = booking.code;
@@ -29,6 +30,18 @@ const stamp = new Intl.DateTimeFormat('vi-VN', {
   second: '2-digit',
   hourCycle: 'h23',
 });
+function ReceiptDetails({ rows }) {
+  return (
+    <dl>
+      {rows.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 function Preview({ entry, close, print }) {
   const modal = useRef(null);
   useLayoutEffect(() => {
@@ -41,13 +54,16 @@ function Preview({ entry, close, print }) {
     };
   }, [print]);
   const facts = [
-    ['Mã booking', entry.bookingCode],
-    ['Khách hàng', entry.customerName],
-    ['Gói chụp', entry.packageName],
+    ['Người thanh toán', entry.customerName],
+    ['Mã đặt lịch', entry.bookingCode],
+    ['Gói dịch vụ', entry.packageName],
+  ];
+  const payment = [
     ['Cổng thanh toán', entry.provider === 'vnpay' ? 'VNPay' : 'ZaloPay'],
     ['Mã giao dịch', entry.transactionId],
     ['Thời gian ghi nhận', stamp.format(new Date(entry.settledAt)) + ' (GMT+7)'],
   ];
+  const amount = entry.amount.toLocaleString('vi-VN') + 'đ';
   return createPortal(
     <dialog ref={modal} className="gs-receipt" aria-labelledby="receipt-title" onCancel={close}>
       <div className="receipt-paper">
@@ -55,21 +71,31 @@ function Preview({ entry, close, print }) {
           <span>
             Grad<i>Studio</i>
           </span>
-          <span>{entry.receiptId}</span>
+          <span>
+            Số biên nhận <b>{entry.receiptId}</b>
+          </span>
         </div>
         <h2 id="receipt-title">Biên nhận thanh toán</h2>
-        <div className="receipt-amount">
-          <span>{entry.type === 'deposit' ? 'Tiền cọc 30%' : 'Phần còn lại 70%'}</span>
-          <strong>{entry.amount.toLocaleString('vi-VN')}đ</strong>
+        <p className="receipt-confirmed">Đã nhận tiền</p>
+        <ReceiptDetails rows={facts} />
+        <div className="receipt-lines">
+          <div>
+            <span>Nội dung thu</span>
+            <span>Số tiền (VND)</span>
+          </div>
+          <div>
+            <span>{entry.type === 'deposit' ? 'Tiền cọc 30%' : 'Phần còn lại 70%'}</span>
+            <span>{amount}</span>
+          </div>
+          <div className="receipt-amount">
+            <b>Tổng tiền đã nhận</b>
+            <strong>{amount}</strong>
+          </div>
         </div>
-        <dl>
-          {facts.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="receipt-words">
+          <b>Bằng chữ:</b> {amountInWords(entry.amount)}
+        </p>
+        <ReceiptDetails rows={payment} />
         {entry.notice === 'retained' && (
           <p className="receipt-note">
             Tiền cọc được bảo lưu. Lịch chưa được giữ do trùng giờ. Studio sẽ liên hệ để đổi lịch.
@@ -81,6 +107,7 @@ function Preview({ entry, close, print }) {
             trạng hoàn tiền.
           </p>
         )}
+        <p className="receipt-issuer">GradStudio xác nhận đã nhận khoản thanh toán trên.</p>
         <p className="receipt-disclaimer">Biên nhận thanh toán, không phải hóa đơn VAT.</p>
         <div className="receipt-controls">
           <button type="button" onClick={close}>

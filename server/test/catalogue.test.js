@@ -57,14 +57,14 @@ const SERVICE_NAMES = {
 const PACKAGE_ORDER = ['pkg-ky-yeu', 'pkg-tot-nghiep-premium', 'pkg-chan-dung-cv'];
 const EXTRA_ORDER = ['Trang điểm', 'Thuê áo cử nhân', 'Thuê áo dài'];
 
-// The fields of each object, exactly as the contract's tables list them. `includesMakeup` is
-// server scheduling metadata and is not one of them (*Scheduling metadata (PO 32)*).
+// PA#4 summaries and details share the package's scheduling flag.
 const SERVICE_FIELDS = ['cover', 'description', 'fromPrice', 'name', 'serviceId'];
 const SUMMARY_FIELDS = [
   'cover',
   'durationMinutes',
   'editedPhotos',
   'headcountLimits',
+  'includesMakeup',
   'name',
   'packageId',
   'price',
@@ -86,6 +86,7 @@ const keysOf = (o) => Object.keys(o).sort();
 const summaryOf = (id) => ({
   packageId: id,
   ...PACKAGES[id],
+  includesMakeup: seedPackage(id).includesMakeup,
   cover: seedPackage(id).cover,
 });
 const extraOf = (name) => SEED.extras.find((e) => e.name === name);
@@ -117,6 +118,21 @@ describe('catalogue', () => {
     assert.equal(res.status, 200, res.text);
     return res.body;
   };
+
+  test('PO 32 both endpoints follow the database flag when only inclusion changes', async () => {
+    const { rows } = await db.query(
+      'UPDATE packages SET includes_makeup = NOT includes_makeup RETURNING id, includes_makeup',
+    );
+    const { packages } = await catalogue();
+    assert.ok(rows.length > 0);
+    for (const row of rows) {
+      const summary = packages.find((pkg) => pkg.packageId === row.id);
+      const detail = await get('/api/catalogue/packages/' + encodeURIComponent(row.id));
+      assert.equal(detail.status, 200, detail.text);
+      assert.equal(summary.includesMakeup, row.includes_makeup);
+      assert.equal(detail.body.package.includesMakeup, row.includes_makeup);
+    }
+  });
 
   describe('GET /api/catalogue', () => {
     test('F1 answers a visitor without a token, as JSON with the four lists', async () => {
@@ -157,7 +173,7 @@ describe('catalogue', () => {
       );
       for (const p of body.packages) {
         assert.deepEqual(keysOf(p), SUMMARY_FIELDS, p.packageId);
-        assert.equal('includesMakeup' in p, false, `${p.packageId} shows includesMakeup`);
+        assert.equal(typeof p.includesMakeup, 'boolean', p.packageId);
       }
       assert.deepEqual(body.packages, PACKAGE_ORDER.map(summaryOf));
 
@@ -267,7 +283,7 @@ describe('catalogue', () => {
         assert.deepEqual(keysOf(res.body), ['package']);
         const pkg = res.body.package;
         assert.deepEqual(keysOf(pkg), DETAIL_FIELDS);
-        assert.equal('includesMakeup' in pkg, false);
+        assert.equal(typeof pkg.includesMakeup, 'boolean');
 
         const { extras, samples, reviews, serviceName, description, highlights, ...summary } = pkg;
         assert.deepEqual(summary, summaryOf(id));

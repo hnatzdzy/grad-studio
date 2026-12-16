@@ -66,6 +66,7 @@
   --success: #365b3c;
   --success-bg: #e9efdf;
   --danger: #963c2c;
+  --field-error: #b42318;
   --danger-bg: #faeee8;
   --focus: #2b2118;
   --focus-ring: 3px solid var(--focus);

@@ -1,0 +1,8 @@
+### 2026-12-14 19:29 — Vy — Prepare PR 97 for manual merge after independent approval
+
+- **Who / Tool:** Nguyễn Nhật Vy, OpenAI Codex, GPT-6.1-sol.
+- **Request:** On 14 December 2026, Vy explicitly authorized the author to merge PR 97 after independent approval and the checks in AGENTS.md section 7. Prepare the PR for Vy to click Merge on GitHub. Do not merge through tools.
+- **Decision:** Override only the person who may merge PR 97. Vy may perform the manual merge commit after Hằng and Yến have independently approved and the temporary JPEG conditions are satisfied. This does not change the general team rule, reviewer requirement, checker or workflow.
+- **Changed:** This decision record is committed on vy/ui-polish (PR 98), keeping PR 97 at the approved revision 1e2d787ac193a23f293c0970f9078e81b7af7267. No application changes.
+- **Checks:** Read Hằng approval 6325237405 and Yến approval 6327435068 on that exact revision. Main is 9e1db227, the tested base. Inspected CI run 49217856021 logs and original pa4-contract-results artifact. Gates/build passed, server 721/721 with zero fail/skip; 206/207 strict examples passed. The sole failure is gallery.md:443, expected/actual 200, empty problems and one body mismatch note. Backend remains FAIL. Yến supplied independent HTTP permission, JPEG byte and SHA-256 evidence in her approval. Section 7 expires at 22:00 on 16 December 2026 Vietnam time and is currently in force. No new local server or HTTP tests run for this operational check.
+- **Rejected:** Adding this record to PR 97 would change its approved SHA and require renewed review. No merge performed by the assistant.
