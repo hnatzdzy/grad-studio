@@ -162,25 +162,10 @@ Content-Type: application/json
 { "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "code": "Mã booking không đúng định dạng." } } } }
 ```
 
-PA#3 only: the simulated error mode remains a 500. The preserved PA#3 contract set contains this example unchanged.
-
-<!-- contract:pa3:start -->
-```http
-GET /api/bookings/GS-1020?mode=error HTTP/1.1
-Authorization: Bearer {{token:linh}}
-```
-
-```http
-HTTP/1.1 500 Internal Server Error
-Content-Type: application/json
-
-{ "error": { "code": "INTERNAL", "message": "Có lỗi xảy ra, vui lòng thử lại." } }
-```
-<!-- contract:pa3:end -->
+The PA#3 mock's error mode (`?mode=error` on the GS-1020 read, answered `500`) is kept, unchanged, in the preserved PA#3 contract [mock/pa3/bookings-customer.md](mock/pa3/bookings-customer.md), which the mock is checked against.
 
 PA#4 only: a normal read of the historical booking succeeds on its own fresh seed. Express does not simulate mock error modes.
 
-<!-- contract:pa4:start -->
 ```http
 GET /api/bookings/GS-1020 HTTP/1.1
 Authorization: Bearer {{token:linh}}
@@ -192,7 +177,6 @@ Content-Type: application/json
 
 { "booking": { "code": "GS-1020", "customerId": "u-linh", ... } }
 ```
-<!-- contract:pa4:end -->
 
 ## Changes
 
@@ -203,3 +187,4 @@ Content-Type: application/json
 - 2026-11-30: Fix malformed-body handling for both reads. A nonempty whitespace-only body is invalid JSON and returns the shared `400 VALIDATION_FAILED` message. A zero-byte body remains valid, and authentication and role checks still come first (`cf81f19`, `dd58597`).
 
 - 2026-11-29: Defined the customer's list and detail for F7 before their mock implementation, using the existing Admin booking object, payment flow and reminder API. No new payment or reminder endpoint.
+- 2026-12-16: Moved the PA#3-only mock error-mode example (`?mode=error` → 500) out of this file; it stays verbatim in `mock/pa3/bookings-customer.md`. The course checker reads every example here and has no milestone markers, so this file now holds only what Express answers. No endpoint, status or field changed.
