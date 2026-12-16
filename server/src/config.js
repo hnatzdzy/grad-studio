@@ -55,6 +55,13 @@ export function loadConfig(env = process.env) {
       env.GOOGLE_LOGIN_CLIENT_ID?.trim() === env.CALENDAR_CLIENT_ID?.trim()
         ? null
         : env.GOOGLE_LOGIN_CLIENT_ID?.trim() || null,
+    // Customer Google Calendar sync stays off until all four are set.
+    calendar: {
+      clientId: env.CALENDAR_CLIENT_ID?.trim() || null,
+      secret: env.CALENDAR_CLIENT_SECRET?.trim() || null,
+      key: env.CALENDAR_TOKEN_KEY?.trim() || null,
+      redirect: env.CALENDAR_REDIRECT_URI?.trim() || null,
+    },
     gateway: {
       paymentTtlSeconds: readSeconds(env.VNP_PAYMENT_TTL_SECONDS, 'VNP_PAYMENT_TTL_SECONDS', 900),
       tmnCode: env.VNP_TMN_CODE || null,

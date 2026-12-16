@@ -1,4 +1,4 @@
-﻿### 2026-12-11 23:57 — Vy — Customer account menu and notification bell
+### 2026-12-11 23:57 — Vy — Customer account menu and notification bell
 
 - **Who / Tool:** Vy / Codex, GPT-6.1 Sol.
 - **Request:** docs/brief/entries/pa4/2026-12-11T23-34-vy-customer-header-notifications.md.

@@ -4,7 +4,7 @@
 
 ## Contract targets
 
-The flat resource contracts target PA#4 Express on a fresh seed and fresh server per file. Explicit `<!-- contract:pa3:start -->` / `<!-- contract:pa3:end -->` and corresponding `pa4` markers declare milestone-specific examples. Unmarked examples apply to both targets. Unknown or unbalanced markers are errors. The ordinary PA#4 booking read returns 200; the PA#3 error-mode example remains 500.
+The flat resource contracts target PA#4 Express on a fresh seed and fresh server per file. Every example in these files is one Express answers, so the course checker can run them as they are. Examples that only the PA#3 mock can answer (its `?mode=` examples and its simulated payment result) are kept only in the preserved PA#3 set below. The runner still accepts the PA#3/PA#4 milestone markers described in checks/contract-view.mjs; no file uses them now.
 
 PA#3 uses the complete preserved contract view in [mock/pa3/](mock/pa3/README.md), recorded from commit `4d96fb5` with the previously approved mock payment substitution and checksums in `manifest.json`. Run `node checks/run-mock-contract.mjs --base http://localhost:3001` against one freshly started mock. Every preserved resource and example runs in its original sequence; later PA#4 example changes do not change this set.
 
@@ -162,6 +162,13 @@ Every endpoint the app calls, filled in as each resource file is committed (spri
 | POST | `/api/bookings/{code}/receive` | customer | [gallery.md](gallery.md) |
 | GET | `/api/previews/{photoId}` | customer, staff | [gallery.md](gallery.md) |
 | PUT | `/api/admin/notifications/{id}/read` | admin | [notifications-admin.md](notifications-admin.md) |
+| GET | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
+| POST | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
+| GET | `/api/calendar/callback` | OAuth state | [calendar-sync.md](calendar-sync.md) |
+| POST | `/api/calendar/connection/confirm` | customer | [calendar-sync.md](calendar-sync.md) |
+| DELETE | `/api/calendar/connection` | customer | [calendar-sync.md](calendar-sync.md) |
+| GET | `/api/bookings/{code}/calendar-sync` | customer | [calendar-sync.md](calendar-sync.md) |
+| POST | `/api/bookings/{code}/calendar-sync/retry` | customer | [calendar-sync.md](calendar-sync.md) |
 | GET | `/api/admin/notifications` | admin | [notifications-admin.md](notifications-admin.md) |
 | POST | `/api/payments` | customer | [payments.md](payments.md) |
 | GET | `/api/bookings/{code}/receipts` | customer owner, admin | [payment-receipts.md](payment-receipts.md) |
@@ -192,6 +199,7 @@ One owner per file, so two people never edit the same file. The files are listed
 | `availability.md` | clash check and suggested free times | Vy |
 | `bookings-admin.md` | create, list, detail, change, cancel, final file link | Yến |
 | `bookings-customer.md` | a customer's own bookings: list and detail | Vy |
+| `calendar-sync.md` | B5: a customer's Google Calendar connection and the sync status of each booking | Vy |
 | `catalogue.md` | services, packages, extras, sample photos, reviews (public) | Hằng |
 | `conversations-admin.md` | conversation list with status, reply, time proposals | Yến |
 | `conversations-customer.md` | a customer's own conversation: messages, booking requests, the answer to a proposed time | Hằng |
@@ -207,6 +215,9 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-14: Replace the studio Google Calendar invitation routes with customer-owned calendar sync (`calendar-sync.md`).
+- 2026-12-15: Add `POST /api/calendar/connection/confirm`; the Calendar callback no longer connects by itself (`calendar-sync.md`).
 
 - 2026-12-13: Document read-only payment receipts for the owner and Admin.
 
@@ -240,3 +251,4 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 - 2026-11-27: added the four gallery endpoints of `gallery.md` to the endpoint table. No front-end code or mock handler calls them yet.
 - 2026-11-27: *Base* names both non-JSON exceptions, the multipart preview upload and the binary answer of `GET /api/previews/{photoId}`, and that the catalogue photos are static files outside `/api`; *Example format* says how a binary answer is written; `PHOTO_LIMIT_EXCEEDED` refers to the booking's `editedPhotos` snapshot; the `staff-jobs.md` row mentions the upload. Endpoints, roles and codes unchanged. No front-end code or mock handler calls these endpoints yet.
 - 2026-11-30: added `GET /api/admin/notifications` of `notifications-admin.md` (issue #30) to the endpoint and resource tables. No front-end code or mock handler calls it yet.
+- 2026-12-16: The resource files hold only examples Express answers; the nine PA#3-only examples (one in `bookings-customer.md`, two in `catalogue.md`, six in `staff-jobs.md`) are kept only in `mock/pa3/`, because the course checker reads every example of `docs/api/*.md` and has no milestone markers (V6 run, `checks/pa4-v6-20261215/`).

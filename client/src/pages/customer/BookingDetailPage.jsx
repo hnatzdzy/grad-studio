@@ -9,6 +9,7 @@ import { usePaymentStart } from '../../components/customer/bookings/usePaymentSt
 import { usePendingPaymentRefresh } from '../../components/customer/bookings/usePendingPaymentRefresh.js';
 import PaymentProviderDialog from '../../components/customer/bookings/PaymentProviderDialog.jsx';
 import BookingReview from '../../components/customer/bookings/BookingReview.jsx';
+import { CalendarSyncButton } from '../../components/customer/bookings/GoogleCalendar.jsx';
 import {
   ActionError,
   DepositHoldNotice,
@@ -182,6 +183,11 @@ function BookingDetail({ booking: b, reminders, onRefresh }) {
           <section className="f7-card">
             <h2>Lịch đã thống nhất</h2>
             <p>{b.shootType}</p>
+            <div className="f7-link-bar">
+              <div className="f7-link-row">
+                <CalendarSyncButton key={b.code} code={b.code} bookingStatus={b.status} />
+              </div>
+            </div>
             <Milestones booking={b} />
             <dl className="f7-rows">
               <div>
