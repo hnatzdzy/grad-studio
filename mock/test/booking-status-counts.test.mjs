@@ -8,7 +8,8 @@ const booking = (code, customerName, status, shootStatus, day, payments = []) =>
   status,
   progress: { shootStatus },
   items: [{ start: day + 'T14:00:00+07:00', resources: ['staff:tuan', 'room:phong-b'] }],
-  payments: payments.map((status) => ({ status })),
+  // Every attempt here is a deposit; the API always sends the type (docs/api/bookings-admin.md).
+  payments: payments.map((status) => ({ type: 'deposit', status })),
 });
 const samples = [
   booking('GS-1020', 'Nguyễn Thùy Linh', 'Đã đặt lịch', 'Hoàn thành', '2026-10-17', [
