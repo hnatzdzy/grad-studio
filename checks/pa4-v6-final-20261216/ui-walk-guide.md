@@ -1,6 +1,6 @@
 # V6 final UI walk G1–G11 — where and how (16 December 2026)
 
-For Vy, by hand, on the final `main`. Results go in the table at the end; the assistant then reads `v6f_ui` to check what the walk created. A step not walked stays *not checked*.
+Historical instructions for Vy on `2bb28171`. The addresses and database below identify the original run. For a new walk use an isolated environment and a new seed. See [the results](README.md) for what Codex and Vy actually checked.
 
 ## Check you are on this run
 
@@ -27,13 +27,13 @@ Accounts: `<name>@gradstudio.test`, password `demo1234` — `linh`, `customer2`,
 | G4 | Thảo | Conversation list; open one and reply | statuses Chưa trả lời / Đang tư vấn / Đã chốt lịch / Hoàn thành |
 | G5 | Thảo | Clash check 24/10 09:00 for Mai, Tuấn, Phòng B; propose a time in chat | "Mai bận 08:00–12:00" in words and a free time |
 | G6 | Linh, then Thảo | Before Linh agrees, look at Tạo booking; Linh agrees; Thảo creates the booking | button disabled with a reason; then a booking in `Chờ cọc 30%` |
-| G7 | Linh | GS-1024: check 1.800.000 / 540.000 / 1.260.000. First cancel once on the VNPay page; then pay the **deposit** for real in the sandbox: VNPay, bank NCB, card `9704198526191432198`, `NGUYEN VAN A`, `07/15`, OTP `123456` (or ZaloPay with the sandbox app) | after cancel still `Chờ cọc 30%` with a message; after payment `Đã đặt lịch`; reminders listed with their e-mail status |
+| G7 | Linh | GS-1024: check 1.800.000 / 540.000 / 1.260.000. First cancel once on the VNPay page. Then pay the **deposit** in the sandbox: VNPay, bank NCB, card `9704198526191432198`, `NGUYEN VAN A`, `07/15`, OTP `123456` | after cancel still `Chờ cọc 30%` with a message; after payment `Đã đặt lịch`; reminders listed with their e-mail status |
 | — | Vy → assistant | **Tell the assistant the deposit is paid.** It runs `npm run reminders` (mail in Mailpit) | — |
-| G8 | Tuấn | His jobs; move a GS-1024 job to `Đang làm`; add one or more preview photos to GS-1024 | the job and the photos are saved |
-| S4 | Vy → assistant | **Tell the assistant the GS-1024 photos are uploaded.** It sends the S4 requests on the new GS-1024 photo id (Linh and Tuấn allowed; customer2, staff3, Thảo, no token refused) | — |
-| G8 (end), before G9 | Tuấn | **Finish the shoot** of GS-1024 in his jobs | the shoot job is done; Linh can now pay the remaining 70 % (before this, the remainder is not offered) |
-| G9 | Linh | GS-1024 gallery: choose photos (at most 30); pay the **remaining 70 %** for real, the same way | `Đã thanh toán` for the remainder |
-| Before G10 | Tuấn | **Mark the chosen photos done** (30 for GS-1024) and **report the editing complete** with the handoff link | the editing job is done; Thảo can now attach the final link (before this, she cannot) |
+| G8 | Tuấn | Move the GS-1024 shoot job to `Đang làm`. Upload 31 JPEG previews to GS-1024 to test the limit of 30. | the job and the photos are saved |
+| S4 | Vy → assistant | **Tell the assistant the GS-1024 photos are uploaded.** It sends the S4 requests on the new GS-1024 photo id (Linh and Tuấn allowed; customer2, staff3, Thảo, Superadmin and anonymous callers refused) | — |
+| G8 (end), before G9 | Tuấn | **Finish the shoot** of GS-1024 in his jobs | The shoot job is done. Linh must also save a nonempty choice before paying 70% |
+| G9 | Linh | In the GS-1024 gallery select 30, check that a 31st is refused, save the choice, then pay the **remaining 70%**, in the VNPay sandbox | `Đã thanh toán` for the remainder |
+| Before G10 | Tuấn | **Mark the chosen photos done** (30 for GS-1024) and **report the editing complete** with the handoff link | The editing job is done. With both payments confirmed, Thảo can now attach the final link |
 | G10 | Thảo | Bookings with payment status; add the final link to GS-1024; move GS-1023 to a clashing time | the clash refused with its reason |
 | G9 (end) | Linh | Press Nhận ảnh | GS-1024 `Hoàn thành` |
 | G11 | superadmin | Admin accounts (list, create); opening hours and reminder lead | saved |
