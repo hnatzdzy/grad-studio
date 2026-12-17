@@ -1,0 +1,15 @@
+before restart: users=12 bookings=6 payments=5
+register 201
+old token before restart: /api/auth/me 200
+after register: users=13 bookings=6 payments=5
+ready after 2.4 s
+after restart without seed: users=13 bookings=6 payments=5
+new account signs in after restart 200
+old token after plain restart: /api/auth/me 200
+JWT_SECRET replaced (1 line)
+ready after 2.2 s
+after new secret: users=13 bookings=6 payments=5
+old token /api/auth/me 401 UNAUTHENTICATED Bạn cần đăng nhập.
+old token /api/bookings 401 UNAUTHENTICATED Bạn cần đăng nhập.
+old token /api/admin/bookings 401 UNAUTHENTICATED Bạn cần đăng nhập.
+new sign-in then /api/bookings 200

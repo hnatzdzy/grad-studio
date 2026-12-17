@@ -1,0 +1,19 @@
+# npm test on an empty database, node:22-slim, 1 CPU, 1 GB, 256 processes, main 2bb28171 (git archive)
+
+## run 1
+# tests 793
+# pass 793
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237700.118376
+
+## run 3
+# tests 793
+# pass 793
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238771.116814
