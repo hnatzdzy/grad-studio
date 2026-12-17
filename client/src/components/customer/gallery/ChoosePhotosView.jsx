@@ -46,8 +46,9 @@ import './gallery.css';
 // - backLink, progressLink: nodes from the container (router links), or nothing.
 
 const PAYMENT_ID = /^pay-[0-9]+$/;
-// The grid shows this many previews per page; the one-by-one view goes through all of them.
-export const PAGE_SIZE = 24;
+// Under Tất cả the grid shows this many previews, and Xem thêm adds as many again. Fixed, not the
+// package limit. Đã chọn and the one-by-one view always go through every photo.
+export const BATCH = 30;
 
 // The attempt to resume after a PO 37 409: its ID, only when the details are well formed.
 function resumeOf(error) {
@@ -98,7 +99,7 @@ export default function ChoosePhotosView({
   // The over-limit warning belongs to the gallery it was raised on: a successful save brings a
   // new gallery from the server, and the warning goes with the old one.
   const [overLimitOn, setOverLimitOn] = useState(null);
-  const [page, setPage] = useState(0);
+  const [shownCount, setShownCount] = useState(BATCH);
   // Previews whose ready object URL failed to load or decode: photoId -> the srcs that
   // failed. The src, not the photo, is broken: a new src from the container is tried again.
   const [broken, setBroken] = useState(() => new Map());
@@ -171,8 +172,8 @@ export default function ChoosePhotosView({
       const rest = ids.filter((x) => x !== id);
       if (filter === 'chosen' && rest.length === 0) focusNone.current = true;
       else if (filter === 'chosen' && view === 'grid') {
-        const at = onPage.findIndex((p) => p.photoId === id);
-        const next = onPage[at + 1] ?? onPage[at - 1];
+        const at = visible.findIndex((p) => p.photoId === id);
+        const next = visible[at + 1] ?? visible[at - 1];
         if (next) focusAfter.current = next.photoId;
       }
       onDraftChange(rest);
@@ -221,19 +222,23 @@ export default function ChoosePhotosView({
     : undefined;
 
   const shown = filter === 'chosen' ? previews.filter((p) => chosen.has(p.photoId)) : previews;
-  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
-  // Unticking under Đã chọn can empty the last page: stay on the last one that has photos.
-  const current = Math.min(page, pages - 1);
-  const onPage = shown.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
-  const pageOf = (id) => Math.floor(shown.findIndex((p) => p.photoId === id) / PAGE_SIZE);
+  // Xem thêm only appends: photos already shown, chosen or not, stay on the screen.
+  const visible = filter === 'chosen' ? shown : shown.slice(0, shownCount);
+  const hidden = shown.length - visible.length;
+  const showMore = () => {
+    focusAfter.current = shown[visible.length]?.photoId ?? null; // the first photo it adds
+    setShownCount(visible.length + BATCH);
+  };
   const noneShown = ready && previews.length > 0 && shown.length === 0;
 
-  // After the render without the unticked tile (no dependency list: it checks every render).
+  // After the render without the unticked tile, or with the photos Xem thêm added (no dependency
+  // list: it checks every render). A locked choice disables the checkbox: its zoom button then.
   useEffect(() => {
     const id = focusAfter.current;
     if (!id) return;
     focusAfter.current = null;
-    gridRef.current?.querySelector(`input[data-photo-id="${CSS.escape(id)}"]`)?.focus();
+    const box = gridRef.current?.querySelector(`input[data-photo-id="${CSS.escape(id)}"]`);
+    (box && !box.disabled ? box : document.getElementById(ID.zoom(id)))?.focus();
   });
 
   useEffect(() => {
@@ -250,7 +255,9 @@ export default function ChoosePhotosView({
     const from = zoom?.from;
     setZoom(null);
     setView('grid');
-    if (from && pageOf(from) >= 0) setPage(pageOf(from));
+    // Back from the one-by-one view on a photo past the shown ones: show up to it.
+    const at = from ? shown.findIndex((p) => p.photoId === from) : -1;
+    if (at >= shownCount) setShownCount(Math.ceil((at + 1) / BATCH) * BATCH);
     if (from) {
       requestAnimationFrame(() => document.getElementById(ID.zoom(from))?.focus());
     }
@@ -439,10 +446,7 @@ export default function ChoosePhotosView({
                   type="button"
                   className="cu-g-filter"
                   aria-pressed={filter === key}
-                  onClick={() => {
-                    setFilter(key);
-                    setPage(0);
-                  }}
+                  onClick={() => setFilter(key)}
                 >
                   {label} <span className="cu-g-filter-count">{n}</span>
                 </button>
@@ -503,7 +507,7 @@ export default function ChoosePhotosView({
             />
           ) : (
             <PhotoGrid
-              previews={onPage}
+              previews={visible}
               index={index}
               chosen={chosen}
               disabled={Boolean(blocked) || saving}
@@ -519,29 +523,15 @@ export default function ChoosePhotosView({
               zoomId={ID.zoom}
             />
           )}
-          {view === 'grid' && pages > 1 && (
-            <nav className="cu-g-pager" aria-label="Trang ảnh xem trước">
-              <button
-                type="button"
-                className="cu-g-page"
-                disabled={current === 0}
-                onClick={() => setPage(current - 1)}
-              >
-                Trang trước
-              </button>
+          {view === 'grid' && hidden > 0 && (
+            <div className="cu-g-more">
               <p aria-live="polite">
-                Trang {current + 1}/{pages} · ảnh {current * PAGE_SIZE + 1}–
-                {current * PAGE_SIZE + onPage.length} trong {shown.length}
+                Đang xem {visible.length}/{shown.length} ảnh
               </p>
-              <button
-                type="button"
-                className="cu-g-page"
-                disabled={current === pages - 1}
-                onClick={() => setPage(current + 1)}
-              >
-                Trang sau
+              <button type="button" className="cu-g-more-button" onClick={showMore}>
+                Xem thêm {Math.min(BATCH, hidden)} ảnh (còn {hidden})
               </button>
-            </nav>
+            </div>
           )}
 
           {onNoteChange && (
