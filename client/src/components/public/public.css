@@ -425,12 +425,14 @@
   color: var(--ink);
 }
 
+/* Every footer lines up with its header: full width, the header's side gutters (16, 24, then
+   32 px), the first column under the header's word mark and the last one ending at the right
+   gutter. The gutters are margins, so the rule above the copyright row has the same ends. */
 .pub-footer-grid {
   display: grid;
   gap: var(--space-6);
-  max-width: 75rem;
-  margin-inline: auto;
-  padding: var(--space-7) var(--space-4);
+  margin-inline: var(--space-4);
+  padding-block: var(--space-7);
 }
 
 .pub-footer-tagline {
@@ -517,9 +519,8 @@
 }
 
 .pub-footer-bottom {
-  max-width: 75rem;
-  margin-inline: auto;
-  padding: var(--space-5) var(--space-4);
+  margin-inline: var(--space-4);
+  padding-block: var(--space-5);
   border-top: var(--border);
   color: var(--muted);
   font-size: var(--text-base);
@@ -543,12 +544,13 @@
   }
 
   .pub-footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-inline: var(--space-6);
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-between;
+    margin-inline: var(--space-5);
   }
 
   .pub-footer-bottom {
-    padding-inline: var(--space-6);
+    margin-inline: var(--space-5);
   }
 }
 
@@ -565,7 +567,12 @@
   }
 
   .pub-footer-grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    grid-template-columns: repeat(4, auto);
+    margin-inline: var(--space-6);
+  }
+
+  .pub-footer-bottom {
+    margin-inline: var(--space-6);
   }
 }
 

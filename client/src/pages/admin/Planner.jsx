@@ -99,7 +99,10 @@ function ResourceTimeline({ items, clashes = [], customerName, name }) {
   intervals.push(
     ...clashes.map((c) => ({ resource: c.resource, start: c.busyFrom, end: c.busyTo, busy: true })),
   );
-  if (!intervals.length) return null;
+  // Nothing to draw yet: say what makes the timeline appear instead of leaving a gap.
+  if (!intervals.length) {
+    return <p className="a1-timeline-empty">Chọn gói, ngày và giờ để xem lịch người và phòng.</p>;
+  }
   const earliest = Math.min(...intervals.map((i) => Date.parse(i.start)));
   const date = vnTime(earliest).slice(0, 10);
   const start = Math.min(earliest, Date.parse(date + 'T07:30:00+07:00'));

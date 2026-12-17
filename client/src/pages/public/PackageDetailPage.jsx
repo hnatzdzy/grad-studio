@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { getPackage } from '../../api/catalogue.js';
 import { useApi } from '../../api/useApi.js';
 import { useAuth } from '../../auth/useAuth.js';
@@ -37,9 +37,21 @@ function Check() {
 // They stay ordinary links to /goi: never history.back(), which could leave the app.
 const backToList = (packageId) => ({ returnTo: { anchor: `goi-${packageId}` } });
 
+// The list K2 showed when this package was opened: the service chip it handed over in the link
+// state (PackagesPage), rebuilt as /goi?dich-vu=<id>. Only a string of the serviceId form of
+// docs/api/catalogue.md is taken, never a URL; anything else, or a page opened directly, goes back
+// to /goi. Whether that service exists is left to K2, which shows every package for an unknown one.
+const SERVICE_ID = /^svc-[a-z0-9-]+$/;
+function useListPath() {
+  const service = useLocation().state?.listService;
+  return typeof service === 'string' && SERVICE_ID.test(service)
+    ? { pathname: '/goi', search: '?' + new URLSearchParams({ 'dich-vu': service }) }
+    : '/goi';
+}
+
 function BackLink({ packageId }) {
   return (
-    <Link to="/goi" state={backToList(packageId)} className="f1-back">
+    <Link to={useListPath()} state={backToList(packageId)} className="f1-back">
       <span aria-hidden="true">←</span> Tất cả gói
     </Link>
   );
@@ -65,6 +77,7 @@ function breakablePrice(text) {
 function PriceCard({ pkg }) {
   const perPerson = pkg.pricing === 'perPerson';
   const chat = offersCustomerChat(useAuth());
+  const listPath = useListPath();
   return (
     <aside className="f1-price-card" aria-labelledby="gia-goi">
       <h2 id="gia-goi" className="f1-label">
@@ -109,7 +122,7 @@ function PriceCard({ pkg }) {
           </>
         )}
         <Link
-          to="/goi"
+          to={listPath}
           state={backToList(pkg.packageId)}
           className="f1-button f1-button-outline f1-button-block"
         >
@@ -153,16 +166,17 @@ function Detail({ pkg }) {
 
         <div className="f1-detail-main">
           <Section id="goi-gom" title="Gói gồm những gì">
+            {/* The price card already lists the duration and the edited photos, and the
+                highlights say them in words; the two plain lines stand in only when a package
+                has no highlight. */}
             <ul className="f1-checks">
-              <li>
-                <Check />
-                <span>Thời lượng: {formatDuration(pkg.durationMinutes)}</span>
-              </li>
-              <li>
-                <Check />
-                <span>Ảnh chỉnh: {pkg.editedPhotos} ảnh cho cả booking</span>
-              </li>
-              {pkg.highlights.map((highlight) => (
+              {(pkg.highlights.length
+                ? pkg.highlights
+                : [
+                    'Thời lượng: ' + formatDuration(pkg.durationMinutes),
+                    'Ảnh chỉnh: ' + pkg.editedPhotos + ' ảnh cho cả booking',
+                  ]
+              ).map((highlight) => (
                 <li key={highlight}>
                   <Check />
                   <span>{highlight}</span>
@@ -226,6 +240,7 @@ export default function PackageDetailPage() {
   const load = useCallback(() => getPackage(packageId), [packageId]);
   const state = useApi(load);
   const notFound = state.status === 'error' && state.error?.status === 404;
+  const listPath = useListPath();
 
   return (
     <div className="f1 f1-page">
@@ -234,7 +249,7 @@ export default function PackageDetailPage() {
         <div className="f1-not-found">
           <h1 className="f1-page-title">Không tìm thấy gói</h1>
           <p className="f1-muted">Gói bạn tìm có thể đã ngừng hoặc đường dẫn bị sai.</p>
-          <Link to="/goi" state={backToList(packageId)} className="f1-button">
+          <Link to={listPath} state={backToList(packageId)} className="f1-button">
             Xem tất cả gói
           </Link>
         </div>

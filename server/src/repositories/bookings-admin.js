@@ -249,9 +249,16 @@ export async function bookingRows(db, code) {
        WHERE booking_code = ANY($1) AND handoff_url IS NOT NULL`,
     [codes],
   );
+  const editing = await db.query(
+    `SELECT booking_code, count(*)::int AS total,
+            count(*) FILTER (WHERE edit_status = 'Đã xong')::int AS done
+       FROM selection_photos WHERE booking_code = ANY($1) GROUP BY booking_code`,
+    [codes],
+  );
   const names = await db.query('SELECT key, name FROM resources');
   return {
     bookings,
+    editing: editing.rows,
     items,
     assignments: assignments.rows,
     jobs: jobs.rows,

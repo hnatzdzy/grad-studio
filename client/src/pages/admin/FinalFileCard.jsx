@@ -10,7 +10,8 @@ const paid = (booking, type) =>
 // The server decides; these are the reasons the screen shows before sending.
 function lockReasons(booking) {
   if (booking.status === 'Đã hủy') return ['Booking đã hủy.'];
-  if (booking.status === 'Hoàn thành') return ['Booking đã hoàn thành, không thay link được nữa.'];
+  if (booking.status === 'Hoàn thành')
+    return ['Booking đã hoàn thành, không thể thay đổi link ảnh.'];
   const reasons = [];
   if (booking.status !== 'Đã đặt lịch') reasons.push('Booking chưa ở trạng thái Đã đặt lịch.');
   if (!paid(booking, 'deposit')) reasons.push('Khách chưa thanh toán cọc.');
@@ -46,6 +47,7 @@ export default function FinalFileCard({ booking, onChange }) {
 
   const reasons = lockReasons(booking);
   const locked = reasons.length > 0;
+  const closed = booking.status === 'Hoàn thành' || booking.status === 'Đã hủy';
   const fieldError = serverField || (tried && !locked ? linkError(value.trim()) : '');
   const editing = booking.progress?.editing;
   // One message at the field at a time: why it is locked, what is wrong, or the hint.
@@ -172,9 +174,16 @@ export default function FinalFileCard({ booking, onChange }) {
               {error}
             </p>
           )}
-          {locked && (
+          {/* A completed or cancelled booking is closed, not failing: one plain sentence,
+              without the "not attached yet" heading next to a link that is attached. */}
+          {locked && closed && (
+            <p className="a3-caption" id="a3-link-lock">
+              {reasons[0]}
+            </p>
+          )}
+          {locked && !closed && (
             <div className="a3-lock" id="a3-link-lock">
-              <p>Chưa gắn được link:</p>
+              <p>{booking.finalFileUrl ? 'Chưa thay được link:' : 'Chưa gắn được link:'}</p>
               <ul>
                 {reasons.map((reason) => (
                   <li key={reason}>{reason}</li>

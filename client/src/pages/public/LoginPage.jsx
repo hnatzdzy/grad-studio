@@ -21,6 +21,7 @@ export default function LoginPage() {
   const { state } = useLocation();
   const next = safeNext(params.get('next'));
   const [showSignedOut] = useState(Boolean(byUser));
+  const [showExpired] = useState(Boolean(state?.sessionExpired));
   const [values, setValues] = useState({ email: state?.registeredEmail ?? '', password: '' });
   const [fields, setFields] = useState({});
   const [failure, setFailure] = useState(null);
@@ -94,7 +95,13 @@ export default function LoginPage() {
             {!submitted && !state?.registeredEmail && !next && showSignedOut && (
               <AuthNotice>Bạn đã đăng xuất.</AuthNotice>
             )}
-            {!submitted && !state?.registeredEmail && next && (
+            {!submitted && !state?.registeredEmail && next && showExpired && (
+              // The server refused the stored token: an error, not a success message.
+              <AuthNotice error>
+                <p>Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</p>
+              </AuthNotice>
+            )}
+            {!submitted && !state?.registeredEmail && next && !showExpired && (
               <AuthNotice>Đăng nhập để tiếp tục. Xong bạn sẽ quay lại trang vừa mở.</AuthNotice>
             )}
             {failure && (

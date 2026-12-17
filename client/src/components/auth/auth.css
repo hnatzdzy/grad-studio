@@ -314,6 +314,11 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+/* A paragraph keeps the page-wide bottom margin of base.css; the last one in a notice drops it,
+   so the box fits its text. */
+.auth-notice > :last-child {
+  margin-bottom: 0;
+}
 .auth-notice-error {
   border-color: var(--danger);
   background: var(--danger-bg);
