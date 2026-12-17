@@ -128,10 +128,13 @@
 .studio-popover-panel :is(a, button):hover {
   background: var(--sand);
 }
-/* The studio footer uses the public footer classes (public.css) for the same type, colour and
-   spacing; it has two columns, the studio line and Liên hệ. */
+/* The studio footer uses the public footer classes (public.css) for the same background, type
+   and gutters; it has one column, the word mark and "Studio ảnh tốt nghiệp", at every width. */
 .studio-footer {
   margin-top: var(--space-6);
+}
+.pub-footer-grid.studio-footer-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 /* At large browser text sizes, keep the three Admin controls together when their
    scaled hit areas fit but the account padding would force a third header row. */
@@ -158,9 +161,6 @@
   }
 }
 @media (min-width: 80rem) {
-  .pub-footer-grid.studio-footer-grid {
-    grid-template-columns: repeat(2, auto);
-  }
   .studio-popover {
     position: relative;
   }
