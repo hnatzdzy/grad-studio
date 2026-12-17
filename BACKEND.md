@@ -572,12 +572,69 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Bạn cần thanh toán 70% trước khi nhận ảnh." } }
 ```
 
-| Request | Answer |
-| --- | --- |
-| Linh: `POST /api/bookings/GS-1024/receive` (waiting for its deposit) | `409 INVALID_STATUS`, `Booking này không thể nhận ảnh.` |
-| Tuấn: `PATCH /api/staff/jobs/job-GS-1020-edit` `{ "status": "Đang làm" }` | `409 INVALID_STATUS`, `Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.` |
-| Thảo: `PUT /api/admin/bookings/GS-1020/final-link` `{ "finalFileUrl": "https://files.example.org/GS-1020" }` | `409 INVALID_STATUS`, `Chỉ gắn link khi khách đã trả đủ và việc chỉnh ảnh đã hoàn thành.` |
-| Linh: `PUT /api/bookings/GS-1020/selection` `{ "photoIds": ["ph-GS-1020-003", "ph-GS-1020-001", "ph-GS-1020-007"] }` | `200`, `canPayRemaining: true` |
+```http
+POST /api/bookings/GS-1024/receive HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Booking này không thể nhận ảnh." } }
+```
+
+Tuấn cannot start editing, and Thảo cannot add the link, before the choice and the 70%:
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-edit HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%." } }
+```
+
+```http
+PUT /api/admin/bookings/GS-1020/final-link HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "finalFileUrl": "https://files.example.org/GS-1020" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ gắn link khi khách đã trả đủ và việc chỉnh ảnh đã hoàn thành." } }
+```
+
+Linh saves her choice; the 70% is now allowed:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-003", "ph-GS-1020-001", "ph-GS-1020-007"] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "bookingStatus": "Đã đặt lịch", "photoLimit": 10,
+  "selection": { "photoIds": ["ph-GS-1020-003", "ph-GS-1020-001", "ph-GS-1020-007"], "savedAt": "2026-10-23T14:00:00+07:00", "locked": false },
+  "canPayRemaining": true, … } }
+```
+
 
 With the choice saved, the 70% attempt is created for the booking's remaining amount; the signed URL is made locally and nothing is sent to VNPay:
 
@@ -599,10 +656,35 @@ Content-Type: application/json
 
 While it is live, the shoot cannot go back (PO 34), and `Nhận ảnh` is still refused:
 
-| Request | Answer |
-| --- | --- |
-| Tuấn: `PATCH /api/staff/jobs/job-GS-1020-shoot` `{ "status": "Đang làm" }` | `409 INVALID_STATUS`, `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau …`, `details.expiresAt` the attempt's `expiresAt` |
-| Linh: `POST /api/bookings/GS-1020/receive` | `409 INVALID_STATUS`, `Bạn cần thanh toán 70% trước khi nhận ảnh.` |
+```http
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "…", "details": { "expiresAt": "…" } } }
+```
+
+The message is `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau <time>.` and `details.expiresAt` is the `expiresAt` of the attempt above.
+
+```http
+POST /api/bookings/GS-1020/receive HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Bạn cần thanh toán 70% trước khi nhận ảnh." } }
+```
+
 
 GS-1022 is paid; without the final link `Nhận ảnh` is refused, with it the booking and its conversation become `Hoàn thành`, and a second press is refused:
 
