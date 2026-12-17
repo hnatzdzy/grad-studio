@@ -18,8 +18,7 @@ body:has(.superadmin-page) .studio-footer {
   flex-shrink: 0;
 }
 
-body:has(.superadmin-page) .studio-header-inner,
-body:has(.superadmin-page) .studio-footer :is(.pub-footer-grid, .pub-footer-bottom) {
+body:has(.superadmin-page) .studio-header-inner {
   max-width: none;
 }
 

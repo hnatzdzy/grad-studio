@@ -159,7 +159,7 @@
 }
 @media (min-width: 80rem) {
   .pub-footer-grid.studio-footer-grid {
-    grid-template-columns: 1.5fr 1.3fr;
+    grid-template-columns: repeat(2, auto);
   }
   .studio-popover {
     position: relative;
