@@ -525,13 +525,86 @@ Content-Type: application/json
 
 Then, in the same order:
 
-| Request | Answer |
-| --- | --- |
-| customer2: `PUT /api/bookings/GS-1020/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.` |
-| Tuấn (staff): the same request | `403 FORBIDDEN`, the same message |
-| Linh: `PUT /api/bookings/GS-1024/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `409 INVALID_STATUS`, `Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch.` |
-| An: `PUT /api/bookings/GS-1022/selection` `{ "photoIds": ["ph-GS-1022-002"] }` (70% paid) | `409 INVALID_STATUS`, `Bạn đã thanh toán 70%, danh sách ảnh đã khóa.` |
-| An: `GET /api/bookings/GS-1022/gallery` | `200`, `selection` `{ "photoIds": ["ph-GS-1022-003", "ph-GS-1022-001"], …, "locked": true }`: the paid choice stays |
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Tuấn (staff), the same request:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Linh, on GS-1024 (waiting for its deposit):
+
+```http
+PUT /api/bookings/GS-1024/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch." } }
+```
+
+An, on GS-1022 (70% paid):
+
+```http
+PUT /api/bookings/GS-1022/selection HTTP/1.1
+Authorization: Bearer {{token:an}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1022-002"] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Bạn đã thanh toán 70%, danh sách ảnh đã khóa." } }
+```
+
+The paid choice stays:
+
+```http
+GET /api/bookings/GS-1022/gallery HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1022", "selection": { "photoIds": ["ph-GS-1022-003", "ph-GS-1022-001"], "locked": true, … }, … } }
+```
+
 
 Tests: `R5 exactly ten is saved in her order; a later save replaces the whole choice`, `R5 eleven for a limit of ten is 422 with details, and the previous choice stays`, `R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it`, `R5 class booking: 60 saved, 61 refused, also after the catalogue raises the count`, `R5 each wrong ID gets its own message, together, and nothing is saved`, `R5 the owner only, in the contract order: 401/403 role, 400 code, 404, 403 owner`, `R5 only while Đã đặt lịch: waiting, cancelled and completed bookings are 409`, `R5 once the remaining is paid the choice is locked: 409, nothing saved, notes too`, `R5 a live payment locks nothing: the choice can still be replaced` (`server/test/R5-photo-choice.test.js`); the save against a signed 70% confirmation, in both orders, in `server/test/integration-selection-payment-final-link.test.js`.
 
@@ -1266,22 +1339,125 @@ Content-Type: application/json
 { "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
 ```
 
-| Request (as customer2) | Answer |
-| --- | --- |
-| `POST /api/payments` `{ "bookingCode": "GS-1024", "type": "deposit" }` | `403 FORBIDDEN` |
-| `PUT /api/bookings/GS-1024/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `403 FORBIDDEN` |
-| `GET /api/conversations/conv-linh-1024` | `403 FORBIDDEN` |
-| `GET /api/previews/ph-GS-1020-001` (Linh's preview) | `404 NOT_FOUND`, `Không tìm thấy ảnh này.` |
-| `GET /api/bookings` | `200` `{ "bookings": [] }`: only their own |
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+PUT /api/bookings/GS-1024/selection HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+GET /api/conversations/conv-linh-1024 HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Linh's preview:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy ảnh này." } }
+```
+
+Only their own bookings:
+
+```http
+GET /api/bookings HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "bookings": [] }
+```
+
 
 As staff3, on the jobs of GS-1024 (none yet: it waits for its deposit) and of GS-1020 (Tuấn's):
 
-| Request (as staff3) | Answer |
-| --- | --- |
-| `PATCH /api/staff/jobs/job-GS-1024-shoot` `{ "status": "Đang làm" }` | `404 NOT_FOUND`, `Không tìm thấy việc này.` |
-| `PATCH /api/staff/jobs/job-GS-1020-shoot` `{ "status": "Đang làm" }` | `403 FORBIDDEN` |
-| upload to `job-GS-1020-shoot`, below | `403 FORBIDDEN`, no file written to `UPLOAD_DIR` |
-| `GET /api/staff/jobs` | `200` `{ "jobs": [] }`: only their own |
+```http
+PATCH /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+Authorization: Bearer {{token:staff3}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy việc này." } }
+```
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
+Authorization: Bearer {{token:staff3}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Only their own jobs:
+
+```http
+GET /api/staff/jobs HTTP/1.1
+Authorization: Bearer {{token:staff3}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "jobs": [] }
+```
+
+Their upload to `job-GS-1020-shoot` is refused too, with no file written to `UPLOAD_DIR`:
+
 
 From the **repository root** (the photo path is relative to it):
 
@@ -1298,15 +1474,110 @@ Content-Type: application/json
 
 As Linh, Admin actions; as Thảo, Superadmin actions; and without a token:
 
-| Request | Answer |
-| --- | --- |
-| Linh: `POST /api/admin/bookings` `{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }` | `403 FORBIDDEN` |
-| Linh: `PATCH /api/admin/bookings/GS-1024/schedule` (the agreed times) | `403 FORBIDDEN` |
-| Linh: `POST /api/admin/bookings/GS-1024/cancel` | `403 FORBIDDEN` |
-| Linh: `PUT /api/admin/bookings/GS-1020/final-link` `{ "finalFileUrl": "https://drive.example/gs1020" }` | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.`; GS-1020 keeps `finalFileUrl: null` (run again with this body on a fresh seed on 16 December 2026; the row first sent `{ "url": … }`, which is not the contract body) |
-| Thảo: `POST /api/admin/accounts` `{ "name": "Admin Mới", "email": "moi@gradstudio.test", "password": "demo12345" }` | `403 FORBIDDEN` |
-| Thảo: `PUT /api/admin/settings` `{ "reminderLeadHours": 48 }` | `403 FORBIDDEN` |
-| no token: `GET /api/previews/ph-GS-1020-001` | `401 UNAUTHENTICATED`, `Bạn cần đăng nhập.` |
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Linh moving GS-1024 to the agreed times:
+
+```http
+PATCH /api/admin/bookings/GS-1024/schedule HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "items": [ { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" }, { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" } ] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+POST /api/admin/bookings/GS-1024/cancel HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+PUT /api/admin/bookings/GS-1020/final-link HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "finalFileUrl": "https://drive.example/gs1020" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+GS-1020 keeps `finalFileUrl: null` (run again with this body on a fresh seed on 16 December 2026; the row first sent `{ "url": … }`, which is not the contract body). Thảo, Superadmin actions:
+
+```http
+POST /api/admin/accounts HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "name": "Admin Mới", "email": "moi@gradstudio.test", "password": "demo12345" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+PUT /api/admin/settings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "reminderLeadHours": 48 }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Without a token:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{ "error": { "code": "UNAUTHENTICATED", "message": "Bạn cần đăng nhập." } }
+```
+
 
 Afterwards GS-1024 is still `Chờ cọc 30%`, `GET /api/admin/settings` as the Superadmin still has `reminderLeadHours: 24`, the Admin list still has only `thao@` and `khoi@`, and `UPLOAD_DIR` has the same files.
 
