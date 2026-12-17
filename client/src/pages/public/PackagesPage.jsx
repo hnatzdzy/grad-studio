@@ -12,9 +12,10 @@ import '../../components/catalogue/public-reviews.css';
 // keeps the filter); then the extras (no price: they never change a booking's total) and one
 // section with the reviews of every service (GET /api/reviews per service, as the home page).
 // Each card has the id goi-<packageId>: K3's links back to the list scroll to it when the
-// list position they came from is not known (see ScrollManager).
+// list position they came from is not known (see ScrollManager). A card opened under a service
+// chip hands that service to K3 in the link state, so K3's links back rebuild ?dich-vu=.
 
-function PackageCard({ pkg, serviceName }) {
+function PackageCard({ pkg, serviceName, filter }) {
   return (
     <article id={`goi-${pkg.packageId}`} className="f1-package">
       <img
@@ -48,6 +49,7 @@ function PackageCard({ pkg, serviceName }) {
         </dl>
         <Link
           to={`/goi/${pkg.packageId}`}
+          state={filter ? { listService: filter } : undefined}
           className="f1-button f1-button-outline f1-button-block"
           aria-label={`Xem chi tiết ${pkg.name}`}
         >
@@ -158,9 +160,16 @@ export default function PackagesPage() {
         <p className="visually-hidden" role="status">
           {shown.length} gói
         </p>
+        {/* The cards' h3 headings need a level above them now that they are one grid. */}
+        <h2 className="visually-hidden">Danh sách gói</h2>
         <div className="f1-package-grid">
           {shown.map((pkg) => (
-            <PackageCard key={pkg.packageId} pkg={pkg} serviceName={names.get(pkg.serviceId)} />
+            <PackageCard
+              key={pkg.packageId}
+              pkg={pkg}
+              serviceName={names.get(pkg.serviceId)}
+              filter={filter}
+            />
           ))}
         </div>
         <p className="f1-note">{AI_NOTE}, không phải ảnh khách thật.</p>
