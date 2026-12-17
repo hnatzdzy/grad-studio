@@ -96,9 +96,12 @@ export default function LoginPage() {
               <AuthNotice>Bạn đã đăng xuất.</AuthNotice>
             )}
             {!submitted && !state?.registeredEmail && next && showExpired && (
-              <AuthNotice>
-                Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại. Xong bạn sẽ quay lại trang vừa
-                mở.
+              // The server refused the stored token: an error, not a success message.
+              <AuthNotice error>
+                <p>
+                  Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại. Xong bạn sẽ quay lại trang vừa
+                  mở.
+                </p>
               </AuthNotice>
             )}
             {!submitted && !state?.registeredEmail && next && !showExpired && (
