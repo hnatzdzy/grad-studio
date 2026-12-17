@@ -46,5 +46,5 @@ The rubric (criterion 7) runs each test file as it was when first committed agai
 
 ## Open
 
-- Group (b): whether to add a dated `## Changes` line to `notifications-admin.md` for `readAt` and the read endpoint, and how to record the two internal changes (`jobs-core`, `seed`). Proposed to Vy, not applied.
+- Group (b): on 18 December Vy approved a late `## Changes` line in `notifications-admin.md` for `readAt` and the read endpoint (`6f9f5f3e`, dated that day and saying it was missing). The two internal changes (`jobs-core`, `seed`) have no contract surface; they stay explained by this README and their AI-LOG entry.
 - Not run: the 50 unchanged files in their first form (identical to what CI runs).
