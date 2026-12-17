@@ -2,6 +2,8 @@
 
 The fixes for the errors Vy listed after the V6 walk (`Loi-giao-dien-va-luong-V6.md`, kept outside the repository). Brief `docs/brief/entries/pa4/2026-12-16T23-07-vy-v6-ui-fixes.md`. Taken by Claude Code (Claude Opus 5.5) for Vy; Vy has not checked them yet.
 
+**The pictures are not in the repository.** The 21 PNG files named below were added in `5e8ab0c2` and removed in a later commit at Vy's request; they stay on Vy's machine (and in the history of `5e8ab0c2`). This folder keeps the README, the script `shots.mjs` and its log `shots.txt`. The `07-pager-*` pictures and their row below show the pages of 24 that were later replaced by Xem thêm (30 at a time), so they no longer match the branch.
+
 ## How they were taken
 
 - Client: `npm run build` of this branch, served on `http://localhost:4174` with `/api` forwarded to the server below.
@@ -19,7 +21,7 @@ The fixes for the errors Vy listed after the V6 walk (`Loi-giao-dien-va-luong-V6
 | 4 | Home scrolls sideways while narrowing | `04-home-after-resize-360` | 1280 → 360 during the gallery slide: widest page 360 px, sideways scroll 0 (it was 648 px and 288 px before the second fix) |
 | 5 | Link attached but "Chưa gắn được link" | `05-locked-link-1280` | one sentence: `Booking đã hoàn thành, không thể thay đổi link ảnh.` |
 | 6 | Footer hours | `06-footer-1280` | `Thứ Hai–Thứ Sáu: 08:00–20:00`, `Thứ Bảy, Chủ nhật: 07:30–20:00`, from the saved settings |
-| 7 | Limit warning after save; many photos | `07-limit-warning-1280`, `07-limit-after-save-1280`, `07-pager-page1-1280`, `07-pager-page2-1280` | the warning on the 11th photo of a 10-photo package, gone after the save succeeded; 31 previews in pages of 24 |
+| 7 | Limit warning after save; many photos | `07-limit-warning-1280`, `07-limit-after-save-1280`, `07-pager-page1-1280`, `07-pager-page2-1280` | the warning on the 11th photo of a 10-photo package, gone after the save succeeded; 31 previews in pages of 24 (no longer current: replaced by Xem thêm) |
 | 8 | Chọn ảnh cần chỉnh on a locked choice | `08-booking-detail-1280`, `07-pager-*` | `Xem ảnh đã chọn` on the booking, heading `Ảnh đã chọn` |
 | 9 | Package repeats duration and photos | `09-package-1280` | the three highlights only; the price card keeps duration and photos |
 | 10 | Superadmin header | `10-superadmin-header-1280`, `03-accounts-*` | capital `T`, the role written once |
