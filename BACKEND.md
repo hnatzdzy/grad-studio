@@ -403,7 +403,7 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null },
-  "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=54000000&…&vnp_SecureHash=…" }
+  "redirectUrl": "…" }
 ```
 
 Tests: `R3 deposit uses the agreed price and signs the gateway amount in hundredths`, `R3 refuses client amounts, prices, roles and malformed creation fields`, `R3 remaining uses the snapshot, not a changed catalogue price`.
@@ -426,7 +426,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?…&vnp_TxnRef=…&vnp_SecureHash=…" }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "…" }
 ```
 
 The agreed slot is still free and the booking still waits:
@@ -651,7 +651,7 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "payment": { "id": "pay-1", "bookingCode": "GS-1020", "type": "remaining", "amount": 483000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null },
-  "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=48300000&…&vnp_SecureHash=…" }
+  "redirectUrl": "…" }
 ```
 
 While it is live, the shoot cannot go back (PO 34), and `Nhận ảnh` is still refused:
@@ -869,7 +869,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?…&vnp_TxnRef=…&vnp_SecureHash=…" }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "…" }
 ```
 
 A result without a valid signature is refused, whatever it claims. Unsigned:
