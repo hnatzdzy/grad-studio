@@ -1444,11 +1444,52 @@
   color: var(--muted);
 }
 
-.f1-package-group {
-  margin-top: var(--space-7);
+/* K2: every package in one grid, filtered by service. The chips are on the light page, unlike
+   the home gallery's chips on dark. */
+.f1-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
 }
 
-.f1-package-group h2,
+.f1-filter-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.f1-filter-chips button span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.f1-filter-chips button[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.f1-filter-chips button[aria-pressed='true'] span {
+  color: inherit;
+}
+
+.f1-all-reviews {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: var(--border);
+}
+
+.f1-all-reviews h2,
 .f1-extras h2,
 .f1-detail-section h2 {
   font-family: var(--font-heading);
@@ -1456,8 +1497,8 @@
   font-weight: 600;
 }
 
-.f1-package-group > .f1-muted {
-  margin-top: var(--space-1);
+.f1-all-reviews > h2 {
+  margin-bottom: var(--space-4);
 }
 
 .f1-package-grid {
@@ -1498,10 +1539,17 @@
   overflow-wrap: anywhere;
 }
 
-.f1-package-service {
-  margin: var(--space-1) 0 0;
-  color: var(--muted);
+/* The service of a card, above its name, now that all services share one grid. */
+.f1-package-tag {
+  justify-self: start;
+  align-self: flex-start;
+  margin: 0 0 var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--brand-dark);
   font-size: 0.875rem;
+  letter-spacing: 0.06em;
 }
 
 .f1-package-price {
