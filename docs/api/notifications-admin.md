@@ -136,3 +136,5 @@ Errors use the shared shape: 400 VALIDATION_FAILED for an unexpected body or que
 - 2026-12-02: an editing report may now carry an internal link candidate. The existing `editingCompleted` notification still links to the booking, where Admin reads the candidate; no URL is added to the notification schema and identical retries keep the same notification/time. A replacement candidate refreshes the report event, and reopening removes it.
 
 - 2026-12-02: Vy approved a computed `editingCompleted` notification from the staff editing report; idempotent reports retain one notification, reopening removes it. The existing GET endpoint and sorting/error conventions remain.
+
+- 2026-12-18 (recorded late): on 2026-12-09 `1d35cec5` added `readAt` to each notification and `PUT /api/admin/notifications/{id}/read`, before its test (`24698293`) and its code (`10d84b2e`); this line was missing then. No rule, field or example changes now.
