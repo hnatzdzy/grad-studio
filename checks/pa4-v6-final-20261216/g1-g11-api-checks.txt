@@ -1,0 +1,31 @@
+PASS G1 catalogue without sign-in — status 200
+PASS G1 Gói Tốt nghiệp Premium detail — status 200, 1800000
+PASS G1 public reviews — status 200
+PASS G2 linh signs in as customer — login 200, me 200 customer
+PASS G2 customer2 signs in as customer — login 200, me 200 customer
+PASS G2 an signs in as customer — login 200, me 200 customer
+PASS G2 thao signs in as admin — login 200, me 200 admin
+PASS G2 tuan signs in as staff — login 200, me 200 staff
+PASS G2 mai signs in as staff — login 200, me 200 staff
+PASS G2 staff3 signs in as staff — login 200, me 200 staff
+PASS G2 superadmin signs in as superadmin — login 200, me 200 superadmin
+PASS G2 wrong password refused — status 401
+PASS G3 Linh's conversations — status 200, 3 conversations
+PASS G4 Admin conversation list with statuses — Đang tư vấn, Chưa trả lời, Đã chốt lịch
+PASS G5 09:00 clashes with Mai 08:00–12:00, in words — {"available":false,"clashes":[{"itemIndex":0,"resource":"staff:mai","busyFrom":"2026-10-24T08:00:00+07:00","busyTo":"2026-10-24T12:00:00+07:00","otherItemIndex":null,"message":"Mai bận 08:00–12:00 ngày 24/10/2026."},{"it
+PASS G6 Tạo booking refused before agreement — 409 NOT_AGREED Khách chưa đồng ý giờ đề xuất.
+PASS G6 Linh accepts the proposed time — status 201
+PASS G6 booking created as Chờ cọc 30%, linked to the conversation — 201 GS-1025 Chờ cọc 30%
+PASS G7 GS-1024: price, 30% deposit, remainder — Chờ cọc 30% 1800000/540000/1260000
+PASS G7 payment providers listed — {"providers":[{"id":"vnpay","available":true},{"id":"zalopay","available":true}]}
+PASS G7 Linh's reminders with e-mail status — 1 reminders
+PASS G8 Tuấn's jobs — 4 jobs
+PASS G8 staff3 cannot open another assignee's job — status 403
+PASS G9 GS-1020 gallery with its limit — status 200, limit ""
+PASS G9 customer2 cannot read Linh's gallery — status 403
+PASS G10 Admin booking list — 6 bookings
+PASS G11 Admin accounts list — status 200
+PASS G11 settings: opening hours and reminder lead — {"settings":{"openingHours":{"weekday":{"open":"08:00","close":"20:00"},"weekend":{"open":"07:30","close":"20:00"}},"reminderLeadHours":24}}
+PASS G11 an Admin cannot read the Superadmin settings — status 403
+
+29/29 checks passed

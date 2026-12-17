@@ -1,0 +1,21 @@
+README.md                          exit=0 ready=2.5s  2/2 examples answered as written; 0 FAIL line(s)
+admin.md                           exit=0 ready=2.3s  14/14 examples answered as written; 0 FAIL line(s)
+auth.md                            exit=0 ready=2.2s  11/11 examples answered as written; 0 FAIL line(s)
+availability.md                    exit=0 ready=2.1s  11/11 examples answered as written; 0 FAIL line(s)
+bookings-admin.md                  exit=0 ready=2.1s  12/12 examples answered as written; 0 FAIL line(s)
+bookings-customer.md               exit=0 ready=2.0s  9/9 examples answered as written; 0 FAIL line(s)
+calendar-sync.md                   exit=0 ready=1.9s  8/8 examples answered as written; 0 FAIL line(s)
+catalogue.md                       exit=0 ready=2.0s  4/4 examples answered as written; 0 FAIL line(s)
+conversations-admin.md             exit=0 ready=2.4s  8/8 examples answered as written; 0 FAIL line(s)
+conversations-customer.md          exit=0 ready=2.1s  19/19 examples answered as written; 0 FAIL line(s)
+gallery.md                         exit=1 ready=2.5s  Binary file /c/Users/NGUYNN~1/AppData/Local/Temp/claude/d--Nam4-Web-Project-grad-studio-grad-studio/545d9e39-b3d3-4bdc-b3ec-be42a702ed09/scratchpad/v6f/contract-strict/gallery.md.log matches
+google-login.md                    exit=0 ready=2.4s  2/2 examples answered as written; 0 FAIL line(s)
+notifications-admin.md             exit=0 ready=2.0s  4/4 examples answered as written; 0 FAIL line(s)
+notifications-customer.md          exit=0 ready=2.2s  5/5 examples answered as written; 0 FAIL line(s)
+payment-receipts.md                exit=0 ready=2.4s  4/4 examples answered as written; 0 FAIL line(s)
+payments.md                        exit=0 ready=2.4s  8/8 examples answered as written; 0 FAIL line(s)
+reminders.md                       exit=0 ready=2.1s  3/3 examples answered as written; 0 FAIL line(s)
+reviews.md                         exit=0 ready=2.2s  21/21 examples answered as written; 0 FAIL line(s)
+staff-jobs.md                      exit=0 ready=2.2s  52/52 examples answered as written; 0 FAIL line(s)
+FILES pass=18 fail=1
+Binary file /c/Users/NGUYNN~1/AppData/Local/Temp/claude/d--Nam4-Web-Project-grad-studio-grad-studio/545d9e39-b3d3-4bdc-b3ec-be42a702ed09/scratchpad/v6f/contract-strict/gallery.md.log matches
