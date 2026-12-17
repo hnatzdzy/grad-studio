@@ -1286,10 +1286,14 @@ As staff3, on the jobs of GS-1024 (none yet: it waits for its deposit) and of GS
 From the **repository root** (the photo path is relative to it):
 
 ```sh
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
-  -H "Authorization: Bearer <token of staff3>" \
-  -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;type=image/jpeg"
-# HTTP/1.1 403 Forbidden … {"error":{"code":"FORBIDDEN","message":"Bạn không có quyền thực hiện thao tác này."}}
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:staff3}}" -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;type=image/jpeg"
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
 ```
 
 As Linh, Admin actions; as Thảo, Superadmin actions; and without a token:
@@ -1312,23 +1316,45 @@ Tests: `server/test/S4-ownership.test.js` (conversations), `server/test/S4-rubri
 
 ### S5
 
-Checked on a fresh seed on 15 December 2026 (branch `hang/pa4-backend-h1` at `32288b7a`, `APP_NOW=2026-10-23T14:00`, `UPLOAD_DIR` an empty absolute folder outside the repository), the requests in this order. The uploads go to GS-1020's shoot job, which the seed gives to Tuấn; GS-1024 has no job before its deposit (see [S4](#s4)). From the **repository root** (the real JPEG's path is relative to it), with the tokens of `POST /api/auth/login` in `TUAN`, `MAI` and `STAFF3`, and two files made for the check in a scratch folder:
+Checked on a fresh seed on 15 December 2026 (branch `hang/pa4-backend-h1` at `32288b7a`, `APP_NOW=2026-10-23T14:00`, `UPLOAD_DIR` an empty absolute folder outside the repository), the requests in this order. The uploads go to GS-1020's shoot job, which the seed gives to Tuấn; GS-1024 has no job before its deposit (see [S4](#s4)). From the **repository root** (file paths are relative to it). Each `curl` line is in its own block, followed by its answer, so the course checker sends it as written; `{{token:tuan}}` is Tuấn's token from `POST /api/auth/login`.
+
+One byte over the limit. `{{file:over.png:2097153B}}` is a file of 2 097 153 bytes the checker makes (a PNG signature, then spaces); by hand on 15 December the same request was sent with a 2 097 153-byte file starting with the JPEG signature `FF D8 FF`, with the same answer:
 
 ```sh
-F=$(mktemp -d)
-# 2 097 153 bytes, one over the limit, starting with the JPEG signature FF D8 FF
-node -e "require('fs').writeFileSync(process.argv[1], Buffer.concat([Buffer.from([0xff,0xd8,0xff]), Buffer.alloc(2097150)]))" "$F/over.jpg"
-# an HTML page named photo.jpg
-printf '<!DOCTYPE html><title>x</title><script>alert(1)</script>\n' > "$F/photo.jpg"
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:tuan}}" -F "photo=@{{file:over.png:2097153B}};type=image/jpeg"
+```
 
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@$F/over.jpg;type=image/jpeg"
-# HTTP/1.1 413 Payload Too Large … {"error":{"code":"FILE_TOO_LARGE","message":"Ảnh tối đa 2 MB.","details":{"field":"photo","maxBytes":2097152}}}
+```http
+HTTP/1.1 413 Payload Too Large
+Content-Type: application/json
 
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@$F/photo.jpg;type=image/jpeg"
-# HTTP/1.1 400 Bad Request … {"error":{"code":"VALIDATION_FAILED","message":"Dữ liệu chưa hợp lệ.","details":{"fields":{"photo":"Ảnh phải là JPEG hoặc PNG."}}}}
+{ "error": { "code": "FILE_TOO_LARGE", "message": "Ảnh tối đa 2 MB.", "details": { "field": "photo", "maxBytes": 2097152 } } }
+```
 
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;filename=../../index.js;type=text/html"
-# HTTP/1.1 201 Created … {"photo":{"photoId":"ph-GS-1020-013","bookingCode":"GS-1020","url":"/api/previews/ph-GS-1020-013","alt":"Ảnh xem trước 013 của booking GS-1020","uploadedAt":"2026-10-23T14:00:00+07:00"}}
+An HTML page named `photo.jpg` and declared `image/jpeg` ([`checks/fixtures/html-named-photo.jpg`](checks/fixtures/html-named-photo.jpg), 57 bytes: `<!DOCTYPE html><title>x</title><script>alert(1)</script>`):
+
+```sh
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:tuan}}" -F "photo=@checks/fixtures/html-named-photo.jpg;filename=photo.jpg;type=image/jpeg"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "photo": "Ảnh phải là JPEG hoặc PNG." } } } }
+```
+
+A real JPEG named `../../index.js` and declared `text/html`:
+
+```sh
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:tuan}}" -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;filename=../../index.js;type=text/html"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "photo": { "photoId": "ph-GS-1020-013", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-013", "alt": "Ảnh xem trước 013 của booking GS-1020", "uploadedAt": "2026-10-23T14:00:00+07:00" } }
 ```
 
 The first two are refused and leave `UPLOAD_DIR` with the 15 files the seed copied and GS-1020 with 12 previews. The third sends the part header `filename="../../index.js"` with `Content-Type: text/html`; the server reads neither: it stores the 51 139 bytes as `<random UUID>.jpg` inside `UPLOAD_DIR` (nothing is written at `../../index.js`), with `content_type` `image/jpeg` from the first bytes. Read back:
