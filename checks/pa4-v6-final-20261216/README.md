@@ -6,7 +6,7 @@ Task V6 of `docs/team/SUA-PA4-DOT-1.md`, run again on the final `main`. Brief `d
 
 ## What was tested
 
-`main` **`2bb28171`** (merge of #98), from `git archive` into a Docker volume. Since then only #107 has merged (`686d4eb9`). It changed the client, `docs/api/bookings-admin.md`, `docs/api/catalogue.md` and two server services, with their tests. Its own checks are in [`../pa4-v6-ui-fixes-20261217/README.md`](../pa4-v6-ui-fixes-20261217/README.md) and the CI below; step 1 was not run again on `686d4eb9`.
+`main` **`2bb28171`** (merge of #98), from `git archive` into a Docker volume. Since then only #107 has merged (`686d4eb9`). Among other changes, it changed the client, `docs/api/bookings-admin.md`, `docs/api/catalogue.md` and two server services and their repositories, with their tests. Its own checks are in [`../pa4-v6-ui-fixes-20261217/README.md`](../pa4-v6-ui-fixes-20261217/README.md) and the CI below; step 1 was not run again on `686d4eb9`.
 
 ## Environment
 
@@ -15,7 +15,7 @@ The same as the first V6 run, with new names:
 - `node:22-slim` with `--cpus=1 --memory=1g --memory-swap=1g --pids-limit=256`, `postgres:17` (`gs-v6f-pg`) and Mailpit (`gs-v6f-mail`) on a Docker network created with `--internal` (`gs-v6f`). `npm ci --ignore-scripts` while the network was open. A new empty database for each phase: `v6f_test`, `v6f_test2`, `v6f_test3` (npm test), `v6f_contract`, `v6f_api`, `v6f_ui` (browser walk, seeded once at 22:33:50 on 16 December and never seeded again).
 - `server/.env` made by `env.sh`: `.env.example`, then `PORT`, `DATABASE_URL`, a random `JWT_SECRET`, `SMTP_*` to Mailpit and the variables of `marking.env`, which lives outside every repository. No value is in this folder.
 - The server reaches only `sb-openapi.zalopay.vn`, through `gw.mjs`; the same bridge exposes port 3001 and Mailpit to this machine only. `static.mjs` serves `client/dist/` (built from `2bb28171`) on `http://localhost:4173` and forwards `/api`.
-- The scripts are the ones that ran, formatted by Prettier before committing; their logic is unchanged. Passwords in them are the public demo password and that of a throwaway test account.
+- These are historical scripts with local paths and fixed resource names. `env.sh` drops the named database, `ui-env.sh` calls it, and `contract.sh` removes its output directory and replaces the API container. Do not run them against a shared environment. The scripts are the ones that ran, formatted by Prettier before committing; their logic is unchanged. Passwords in them are the public demo password and that of a throwaway test account.
 
 ## Results — step 1, run by Claude Code for Vy
 
@@ -25,7 +25,7 @@ The same as the first V6 run, with new names:
 | 5 | Server answers after `npm start` | 1.9–2.8 s in every one of the 38 starts of the contract runs (limit 30 s) |
 | 5 | Original checker `docs/requires/contract-check.mjs`, **without** `--strict-values`, every file of `docs/api/`, server stopped, seeded and started before each file | **19/19 files** (`contract-original-checker.txt`) |
 | 5 | The same with `--strict-values` | **18/19 files**; the only failure is `gallery.md:443`, the JPEG answer of an example with no body (AGENTS.md §7 exception) (`contract-strict-values.txt`) |
-| G1–G11 | API walk on one fresh seed (`g-api.mjs`) | **29/29** (`g1-g11-api-checks.txt`) |
+| G1–G11 | API walk on one fresh seed (`g-api.mjs`) | [29/29 as printed](g1-g11-api-checks.txt). G9 accepted 200 with `limit ""` and never asserted `gallery.photoLimit`. The count alone does not verify the data. See the [separate #108 replay for Yến](../pa4-v6-pr108-20261217/README.md) for a check of 10 on GS-1020 and 30 on GS-1024. |
 | 4 | Restart without seed on `v6f_api` | **PASS**: 13 users, 6 bookings, 5 payments before and after; an account registered before the restart signs in after it (200) (`restart-jwt.txt`) |
 | 4 | New `JWT_SECRET`, restart without seed | **PASS on the API**: the old token 401 `UNAUTHENTICATED` on `/api/auth/me`, `/api/bookings`, `/api/admin/bookings`; a new sign-in gets 200 |
 
@@ -69,4 +69,4 @@ The run is marked failed only because of `gallery.md:443`.
 - ZaloPay through the allowed host (only VNPay was paid).
 - Real phone, real browser zoom, a screen reader, W3C.
 - The marking machine's speed: 237.7–244.6 s here, one CPU.
-- The environment (`gs-v6f-*`, `v6f_*`, 4173) is still up for the team; it is stopped by its container names.
+- At the original handoff the environment (`gs-v6f-*`, `v6f_*`, 4173) was still running. Its current state was not checked in #108.

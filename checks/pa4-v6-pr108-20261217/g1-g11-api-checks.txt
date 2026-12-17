@@ -1,0 +1,37 @@
+PASS G1 public catalogue, Premium 1800000 / 30, samples, extras, empty reviews
+  login and me linh customer
+  login and me customer2 customer
+  login and me an customer
+  login and me thao admin
+  login and me tuan staff
+  login and me mai staff
+  login and me staff3 staff
+  login and me superadmin superadmin
+  refused anonymous auth/login 401 UNAUTHENTICATED
+PASS G2 identities, roles and bad password
+PASS G3 three Linh conversations including pending proposal
+PASS G4 three distinct seeded conversation statuses
+PASS G5 Mai bận 08:00–12:00 ngày 24/10/2026. Mai bận đến 12:00. Giờ trống cho cả ba: trang điểm 13:00–14:00 với Mai, chụp 14:00–16:00 với Tuấn ở Phòng B.
+  refused thao admin/bookings 409 NOT_AGREED
+PASS G6 accepted proposal, GS-1025 Chờ cọc 30%, two-way link
+PASS G7 GS-1024 1800000/540000/1260000, both gateways disabled, seeded GS-1020 email Đã gửi
+  refused staff3 staff/jobs/job-GS-1020-shoot 403 FORBIDDEN
+PASS G8 Tuấn shoot and edit jobs, staff3 refused
+PASS G9 Linh GS-1020 200 photoLimit 10 previews 12
+PASS G9 local negative controls rejected missing photoLimit, 30 and string "10"
+PASS G9 Linh GS-1024 200 photoLimit 30 previews 0
+  refused customer2 bookings/GS-1020/gallery 403 FORBIDDEN
+  refused tuan bookings/GS-1020/gallery 403 FORBIDDEN
+  refused anonymous bookings/GS-1020/gallery 401 UNAUTHENTICATED
+PASS preview linh 200 image/jpeg private, no-store nosniff 51139 bytes SHA-256 f4cace546d54a53eb701d1b3829ea231ef1becb3215090d2906453c70d4c821f
+PASS preview tuan 200 image/jpeg private, no-store nosniff 51139 bytes SHA-256 f4cace546d54a53eb701d1b3829ea231ef1becb3215090d2906453c70d4c821f
+  refused customer2 previews/ph-GS-1020-001 404 NOT_FOUND
+  refused mai previews/ph-GS-1020-001 404 NOT_FOUND
+  refused staff3 previews/ph-GS-1020-001 404 NOT_FOUND
+  refused thao previews/ph-GS-1020-001 403 FORBIDDEN
+  refused superadmin previews/ph-GS-1020-001 403 FORBIDDEN
+  refused anonymous previews/ph-GS-1020-001 401 UNAUTHENTICATED
+PASS G10 six bookings, GS-1025 no payments, GS-1022 both seeded payments paid
+  refused thao admin/settings 403 FORBIDDEN
+PASS G11 two Admin accounts, weekday 08:00 / weekend 07:30 to 20:00, lead 24 h
+PASS G1–G11 API checks and preview access
