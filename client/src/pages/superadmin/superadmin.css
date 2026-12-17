@@ -19,7 +19,7 @@ body:has(.superadmin-page) .studio-footer {
 }
 
 body:has(.superadmin-page) .studio-header-inner,
-body:has(.superadmin-page) .studio-footer-inner {
+body:has(.superadmin-page) .studio-footer :is(.pub-footer-grid, .pub-footer-bottom) {
   max-width: none;
 }
 
