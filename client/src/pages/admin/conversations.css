@@ -117,6 +117,13 @@
   line-height: 1.5;
   color: var(--muted);
 }
+.a1-timeline-empty {
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width) dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
 .a1-desk {
   display: grid;
   overflow-wrap: anywhere;
