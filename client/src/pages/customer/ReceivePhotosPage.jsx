@@ -33,7 +33,7 @@ export default function ReceivePhotosPage() {
       }
       chooseLink={
         <Link to={`/chon-anh/${code}`} className="cu-button">
-          Chọn ảnh cần chỉnh
+          {gallery.gallery?.selection?.locked ? 'Xem ảnh đã chọn' : 'Chọn ảnh cần chỉnh'}
         </Link>
       }
     />

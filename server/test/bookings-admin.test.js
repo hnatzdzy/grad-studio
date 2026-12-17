@@ -9,6 +9,7 @@ import {
   startTestServer,
   tokenFor,
 } from './helpers/index.js';
+import { photoIdOf, saveSelectionRows } from './fixtures/staff-gallery.js';
 
 const base = '/api/admin/bookings';
 const assignments = { makeup: 'u-mai', shoot: 'u-tuan', edit: 'u-tuan' };
@@ -279,10 +280,36 @@ test('detail returns ordered payments, resource names and actual job and photo p
     [b.progress.shootStatus, b.progress.editStatus, b.progress.previewsUploaded],
     ['Hoàn thành', 'Hoàn thành', true],
   );
+  // The saved selection and its photos marked done, as the customer and the editor see them.
+  assert.deepEqual(b.progress.editing, { done: 2, total: 2 });
   const historical = ok(await admin('GET', '/GS-1020')).booking;
-  assert.equal(historical.progress.editing, null);
+  assert.equal(historical.progress.editing, null); // previews, but no saved selection yet
   assert.equal(historical.progress.previewsUploaded, true);
   assert.equal(historical.editedPhotos, 10);
+});
+
+test('V6 Admin detail and list count the edited photos the customer sees', async () => {
+  // Setup: a saved choice of three GS-1020 photos, two of them marked done by SQL (the staff
+  // editing flow has its own tests in staff-jobs.test.js).
+  await saveSelectionRows(
+    db,
+    'GS-1020',
+    [1, 2, 3].map((n) => photoIdOf('GS-1020', n)),
+  );
+  await db.query(
+    "UPDATE selection_photos SET edit_status = 'Đã xong' WHERE booking_code = 'GS-1020' AND position < 2",
+  );
+  const customer = await server.request('GET', '/api/bookings/GS-1020', {
+    token: tokenFor('linh'),
+  });
+  assert.equal(customer.status, 200, customer.text);
+  assert.deepEqual(customer.body.booking.progress.editing, { done: 2, total: 3 });
+  assert.deepEqual(ok(await admin('GET', '/GS-1020')).booking.progress.editing, {
+    done: 2,
+    total: 3,
+  });
+  const listed = ok(await admin('GET', '')).bookings.find((b) => b.code === 'GS-1020');
+  assert.deepEqual(listed.progress.editing, { done: 2, total: 3 });
 });
 
 for (const [description, body, field] of [

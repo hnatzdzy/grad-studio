@@ -134,10 +134,12 @@ There are no parameters.
 Success `200`:
 
 ```
-{ "services": [Service], "packages": [Package summary], "extras": [Extra], "reviews": [Review] }
+{ "services": [Service], "packages": [Package summary], "extras": [Extra], "reviews": [Review], "openingHours": OpeningHours }
 ```
 
 All four lists are in the order of *The catalogue data*. `reviews` holds every review of every service.
+
+`openingHours` is the studio's current opening hours, read-only, exactly as the Superadmin saved them (`GET /api/admin/settings`, [admin.md](admin.md)): either `weekday` and `weekend` ranges `{ "open": "HH:MM", "close": "HH:MM" }`, as on a fresh seed, or seven daily ranges `monday` … `sunday` with `open`, `close` and `closed`. The public footer shows it, so the hours a visitor reads are the hours the server checks. The PA#3 mock omits it; a screen without it shows no hours.
 
 Errors:
 
@@ -175,7 +177,8 @@ Content-Type: application/json
     { "name": "Thuê áo cử nhân", "description": "…" },
     { "name": "Thuê áo dài", "description": "…" }
   ],
-  "reviews": [ { "reviewId": "…", "serviceId": "…", "authorName": "…", "text": "…" }, … ]
+  "reviews": [ { "reviewId": "…", "serviceId": "…", "authorName": "…", "text": "…" }, … ],
+  "openingHours": { "weekday": { "open": "08:00", "close": "20:00" }, "weekend": { "open": "07:30", "close": "20:00" } }
 }
 ```
 
@@ -282,3 +285,4 @@ Content-Type: application/json
 - 2026-11-29: Documented includesMakeup scheduling metadata and its confirmed seed values for PO 32; public catalogue response unchanged.
 - 2026-12-16: Moved the two PA#3-only `?mode=empty` examples out of this file; they stay verbatim in `mock/pa3/catalogue.md`. The course checker reads every example here and has no milestone markers, so this file now holds only what Express answers. No endpoint, status or field changed.
 - 2026-12-16: Remove the three `contract:pa4` marker pairs added with `includesMakeup` on 14 December. The PA#3 checks read only `mock/pa3/`, so the markers selected nothing, and `README.md` says no resource file uses them. No example, endpoint, field or status changed.
+- 2026-12-16: Add the read-only `openingHours` to `GET /api/catalogue`, the hours the Superadmin saved, so the public footer stops claiming 8:00–20:00 every day while the server opens weekends at 07:30 (V6 walk). The package endpoint and the PA#3 mock are unchanged.

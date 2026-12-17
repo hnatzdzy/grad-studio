@@ -52,11 +52,12 @@ function fromPrices(packages) {
  * @param {{ db: import('pg').Pool }} ctx
  */
 export async function getCatalogue({ db }) {
-  const [services, packages, extras, reviews] = await Promise.all([
+  const [services, packages, extras, reviews, hours] = await Promise.all([
     repository.listServices(db),
     repository.listPackages(db),
     repository.listExtras(db),
     repository.listReviews(db),
+    repository.openingHours(db),
   ]);
   const lowest = fromPrices(packages);
   return {
@@ -70,6 +71,8 @@ export async function getCatalogue({ db }) {
     packages: packages.map(packageSummary),
     extras: extras.map(({ name, description }) => ({ name, description })),
     reviews: reviews.map(review),
+    // Read-only, as saved in the settings: the hours the footer shows are the hours checked.
+    openingHours: hours,
   };
 }
 

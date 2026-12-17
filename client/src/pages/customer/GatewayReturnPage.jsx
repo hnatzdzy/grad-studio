@@ -17,6 +17,9 @@ export default function GatewayReturnPage() {
   const zaloReference = references.length === 1 ? references[0] : null;
   const hasVnPay = params.has('vnp_TxnRef');
   const hasResult = (hasVnPay && references.length === 0) || (!hasVnPay && Boolean(zaloReference));
+  // VNPay's 24 means the customer pressed cancel. The server checks the signed return and decides
+  // the payment; this flag only changes the wording of the result page.
+  const cancelledByCustomer = hasVnPay && params.get('vnp_ResponseCode') === '24';
 
   useEffect(() => {
     if (!hasResult) return;
@@ -46,7 +49,7 @@ export default function GatewayReturnPage() {
         if ([402, 409].includes(error.status) && paymentId.test(id ?? '')) {
           navigate('/ket-qua-thanh-toan/' + id, {
             replace: true,
-            state: { paymentId: id, message: error.message },
+            state: { paymentId: id, message: error.message, cancelledByCustomer },
           });
         } else setState({ status: 'error', error });
       },
@@ -54,7 +57,7 @@ export default function GatewayReturnPage() {
     return () => {
       current = false;
     };
-  }, [search, user, attempt, hasResult, zaloReference, navigate]);
+  }, [search, user, attempt, hasResult, zaloReference, cancelledByCustomer, navigate]);
 
   return (
     <F7Frame

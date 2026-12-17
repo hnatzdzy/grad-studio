@@ -95,3 +95,12 @@ export async function listReviews(db, serviceId) {
         );
   return rows;
 }
+
+/**
+ * The opening hours the Superadmin saved (the one settings row), as stored.
+ * @param {import('pg').Pool | import('pg').PoolClient} db
+ */
+export async function openingHours(db) {
+  const { rows } = await db.query('SELECT opening_hours FROM settings WHERE id = 1');
+  return rows[0]?.opening_hours ?? null;
+}

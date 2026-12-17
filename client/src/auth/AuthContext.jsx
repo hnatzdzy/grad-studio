@@ -12,6 +12,8 @@ const SIGNED_OUT = { status: 'signedOut', user: null, error: null };
 // After the user presses Đăng xuất, a guarded screen must not send them to sign-in
 // with ?next=<that screen>: the next person to sign in may have another role.
 const SIGNED_OUT_BY_USER = { ...SIGNED_OUT, byUser: true };
+// A stored token the server refused (401): the sign-in screen says the session expired.
+const SESSION_EXPIRED = { ...SIGNED_OUT, expired: true };
 
 export function AuthProvider({ children }) {
   const [state, setState] = useState(() =>
@@ -24,7 +26,7 @@ export function AuthProvider({ children }) {
       (error) => {
         if (error.status === 401) {
           clearToken();
-          setState(SIGNED_OUT);
+          setState(SESSION_EXPIRED);
         } else {
           setState({ status: 'error', user: null, error });
         }

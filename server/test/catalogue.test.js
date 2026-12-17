@@ -135,11 +135,33 @@ describe('catalogue', () => {
   });
 
   describe('GET /api/catalogue', () => {
-    test('F1 answers a visitor without a token, as JSON with the four lists', async () => {
+    test('F1 answers a visitor without a token, as JSON with the four lists and the hours', async () => {
       const res = await get('/api/catalogue');
       assert.equal(res.status, 200, res.text);
       assert.match(res.headers.get('content-type') ?? '', /^application\/json/);
-      assert.deepEqual(keysOf(res.body), ['extras', 'packages', 'reviews', 'services']);
+      assert.deepEqual(keysOf(res.body), [
+        'extras',
+        'openingHours',
+        'packages',
+        'reviews',
+        'services',
+      ]);
+    });
+
+    test('V6 openingHours are the saved settings, also after the Superadmin changes them', async () => {
+      assert.deepEqual((await catalogue()).openingHours, {
+        weekday: { open: '08:00', close: '20:00' },
+        weekend: { open: '07:30', close: '20:00' },
+      });
+      const day = { open: '08:30', close: '20:00', closed: false };
+      const week = Object.fromEntries(
+        ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map((d) => [
+          d,
+          d === 'sunday' ? { ...day, closed: true } : day,
+        ]),
+      );
+      await db.query('UPDATE settings SET opening_hours = $1 WHERE id = 1', [JSON.stringify(week)]);
+      assert.deepEqual((await catalogue()).openingHours, week);
     });
 
     test('F1 services: order, fields, fromPrice with its pricing model, cover', async () => {

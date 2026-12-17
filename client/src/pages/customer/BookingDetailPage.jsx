@@ -87,7 +87,10 @@ function PaymentActions({ booking, gallery, onRefresh }) {
         {booking.status !== 'Đã hủy' && (
           <>
             <Link className="cu-button cu-button-outline" to={`/chon-anh/${booking.code}`}>
-              Chọn ảnh cần chỉnh
+              {/* After the 70 % the choice is locked: the page only shows it. */}
+              {paid(booking, 'remaining') || booking.status === 'Hoàn thành'
+                ? 'Xem ảnh đã chọn'
+                : 'Chọn ảnh cần chỉnh'}
             </Link>
             <Link className="cu-button cu-button-outline" to={`/nhan-anh/${booking.code}`}>
               Xem tiến độ nhận ảnh

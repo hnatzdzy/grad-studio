@@ -1,0 +1,49 @@
+# admin-count
+  progress: ["Loại buổi chụp Tốt nghiệp cá nhân","Gói Gói Tốt nghiệp Premium","Ảnh chỉnh 30 ảnh","Dịch vụ thêm Trang điểm","Giá chốt 1.800.000 ₫","Người phụ trách Mai","Phòng Không xếp phòng","Người phụ trách Tuấn","Phòng Phòng B","Chụp ảnh Hoàn thành","Ảnh xem trước Đã đăng","Chỉnh ảnh Hoàn thành","Số ảnh đã chỉnh 30/30 ảnh","File cuối Đã gắn link"]
+01-admin-count-1280.png  page 1280px in 1280px
+# payment-filter
+02-bookings-1280.png  page 1280px in 1280px
+  filter Thất bại: []
+02-filter-failed-now-1280.png  page 1280px in 1280px
+  filter Từng có giao dịch thất bại: ["GS-1024"]
+02-filter-ever-failed-1280.png  page 1280px in 1280px
+02-detail-attempts-1280.png  page 1280px in 1280px
+# accounts
+03-accounts-360.png  page 360px in 360px
+03-accounts-768.png  page 768px in 768px
+03-accounts-1280.png  page 1280px in 1280px
+# home-resize
+  resize 1280->360 during the slide: widest page 360px, furthest sideways scroll 0px
+04-home-after-resize-360.png  page 360px in 360px
+# locked-link
+05-locked-link-1280.png  page 1280px in 1280px
+# footer
+06-footer-1280.png  page 1280px in 1280px
+# gallery
+  pager: ["Trang 1/2 · ảnh 1–24 trong 31"] h1: ["Ảnh đã chọn"]
+07-pager-page1-1280.png  page 1280px in 1280px
+  pager after Trang sau: ["Trang 2/2 · ảnh 25–31 trong 31"]
+07-pager-page2-1280.png  page 1280px in 1280px
+# limit-warning
+  GS-1020 checkboxes: 12, lock: []
+  after 11 clicks, alerts: ["Gói này cho chọn tối đa 10 ảnh. Bỏ chọn một ảnh trước khi chọn ảnh khác.","Gói này cho chọn tối đa 10 ảnh. Bỏ chọn một ảnh trước khi chọn ảnh khác."]
+07-limit-warning-1280.png  page 1280px in 1280px
+  after a successful save, alerts: [], status: [""]
+07-limit-after-save-1280.png  page 1280px in 1280px
+# booking-link
+  links: ["Xem ảnh đã chọn","Xem tiến độ nhận ảnh"]
+08-booking-detail-1280.png  page 1280px in 1280px
+# package
+  includes: ["Có trang điểm trước buổi chụp","2 giờ chụp tại studio","30 ảnh chỉnh, bạn tự chọn trong tài khoản"]
+09-package-1280.png  page 1280px in 1280px
+# superadmin-head
+  header: ["T Quản trị hệ thống"]
+10-superadmin-header-1280.png  page 1280px in 1280px
+# chat
+  pane title: ["Gói Tốt nghiệp Premium"]
+11-chat-360.png  page 360px in 360px
+# cancel
+12-cancel-1280.png  page 1280px in 1280px
+# expired
+  url: /dang-nhap?next=%2Flich-chup notice: ["Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại. Xong bạn sẽ quay lại trang vừa mở."]
+13-expired-1280.png  page 1280px in 1280px
