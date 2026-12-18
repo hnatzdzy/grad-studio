@@ -117,6 +117,7 @@ test('F4 lists every seeded summary in ascending ID order', async () => {
     'conv-linh-1024',
     'conv-linh-pending',
     'conv-offer-accepted',
+    'conv-phuc-1019',
     'conv-reschedule-offer',
     'conv-studio-1021',
     'conv-studio-1022',
