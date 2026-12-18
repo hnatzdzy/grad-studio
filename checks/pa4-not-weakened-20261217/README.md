@@ -64,3 +64,14 @@ The difference from the run above is exactly the tests that count or list seed r
 | `staff-jobs` (`2d23955f`), +2 | `9b726a02` | Tuấn's and Mai's lists include the jobs of GS-1019 |
 
 Weakened (group (d)): still none.
+
+## Groups (b) and (e), 18 December 2026
+
+The rubric's exception for a changed assertion needs a `## Changes` line in the contract and an AI-LOG entry showing that the rule changed.
+
+- **Group (b), the rule changed but the line was missing.** Added, dated 18 December and saying they were missing (`2ebd08b3`): `bookings-admin.md` for the staff assignment fixed at creation (`jobs-core`, test `f197ac1c`, code `2cc659e8`), `reminders.md` for the seed's GS-1022 reminder sent on 22/10 (`seed`, test `f197ac1c`, seed `f7aa2baf`). With `notifications-admin.md` (`6f9f5f3e`), every group (b) file now has both.
+- **Group (e), the rule did not change; the first assertion contradicted the contract of its own day, and the correction is stricter.** No `## Changes` line is written for them, because none of these contracts changed:
+  - `S4-ownership` (first commit `5d6918c9`) expected `200` for Linh answering her own proposal. `conversations-customer.md` at that same commit already answered `HTTP/1.1 201 Created` for `POST …/proposal-answers`, as it does now. Hằng's `d76c23fa` changed the expected status to `201`; [AI-LOG](../../docs/ai-log/entries/pa4/2026-12-08T20-37-hang-pr80-api-integration.md).
+  - `conversation-core` (first commit `1b4c189e`) expected `404` when another customer answers Linh's proposal. `conversations-customer.md` at that same commit already said: "whether that thread exists (404), then whether it is hers (403)". Vy's `f197ac1c` changed it to `403` with the contract's message, and added the other refusals of that contract to the same test; [AI-LOG](../../docs/ai-log/entries/pa4/2026-12-04T23-03-vy-v2-review-fixes.md).
+
+  In both, the first form fails now only because the server answers what the contract has always said; the changed assertion accepts nothing the first one refused.
