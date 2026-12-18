@@ -28,3 +28,23 @@ Two revisions:
 Also on `5cc01140`: root `npm test` 224/224 on Vy's laptop, and `npm run build` of the client in the same container (the usual chunk-size warning). The client has no `npm test` script.
 
 The scripts are kept as they ran, with the `node:` imports, `console.info` and formatting `npm run check` asks for; they read `/c1` and `/app` paths of the container.
+
+## `## Changes` since PA#3 (18 December 2026)
+
+Rubric criterion 1: "Every change to the contract since PA#3 has its line in `## Changes`, committed before the code that implements it." `changes-audit.mjs` → `1-changes-audit.txt` lists every commit after `4d96fb5` (the PA#3 contract kept in `docs/api/mock/pa3/`) that changes a `docs/api/*.md` file outside its `## Changes`, and whether the same commit adds a line there: 64 such changes, 55 with a line in the same commit, 9 without.
+
+| Commit | File | Now |
+| --- | --- | --- |
+| `2993d304` | `README.md` | Line of 2026-12-08 in another commit of that day |
+| `e170d4ac` | `conversations-admin.md` | Line of 2026-12-08 in another commit of that day |
+| `0e8bb8e9` | `bookings-admin.md` | Line of 2026-12-16 in another commit of that day |
+| `1d35cec5` | `notifications-admin.md` | Added late, `6f9f5f3e` |
+| `1d35cec5`, `339bee9d`, `69a5ec7c` | `README.md` (endpoint table) | Added late, one line, `6ac49363` |
+| `c0ac8c71` | `bookings-customer.md` | Added late, `7304f297` |
+| `2e585409` | `notifications-admin.md` | Added late, `7304f297` |
+
+In each late case the change itself was committed before the code it describes; only its `## Changes` line is late, and says so. The same day, `2ebd08b3` added the two lines group (b) of the [not-weakened record](../pa4-not-weakened-20261217/README.md) needed.
+
+## R9 case B (18 December 2026)
+
+The check of R9 had case B start "on a fresh seed", but the markers seed again only before each check, not inside one. Case B now continues from case A (`314c4fe2`). `r9b.mjs` → `2-r9-case-b-after-a.txt` runs A then B twice on `HEAD`, once with A's `npm run reminders` commands and once with its HTTP pairs only: both give the 27 October move 200, a pending `rem-5`, the cancellation 200, only the GS-1022 reminder left, and no mail at the cancelled reminder's time. The course checker passes R9 9/9 by default; in strict mode only the read after A's `npm run reminders` differs, because the checker does not run `sh` blocks.

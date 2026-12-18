@@ -1,0 +1,25 @@
+
+=== A with its commands
+A move 25/10 200
+A move 26/10 200
+  reminders 2026-10-24T13:00: {"sent":0,"failed":0}
+  reminders 2026-10-25T09:59: {"sent":0,"failed":0}
+  reminders 2026-10-25T10:00: {"sent":1,"failed":0}
+  reminders 2026-10-25T10:00: {"sent":0,"failed":0}
+  new mails 1
+A end   : rem-1 GS-1022 2026-10-22T08:05:00+07:00 Đã gửi | rem-4 GS-1023 2026-10-25T10:00:00+07:00 Đã gửi
+B move 27/10 200 Đã đặt lịch
+B before: rem-1 GS-1022 2026-10-22T08:05:00+07:00 Đã gửi | rem-4 GS-1023 2026-10-25T10:00:00+07:00 Đã gửi | rem-5 GS-1023 2026-10-26T13:00:00+07:00 Chưa gửi
+B cancel 200 Đã hủy
+B after : rem-1 GS-1022 2026-10-22T08:05:00+07:00 Đã gửi
+  reminders 2026-10-26T13:00: {"sent":0,"failed":0}; new mails 0
+
+=== A without its commands
+A move 25/10 200
+A move 26/10 200
+A end   : rem-1 GS-1022 2026-10-22T08:05:00+07:00 Đã gửi | rem-4 GS-1023 2026-10-25T10:00:00+07:00 Chưa gửi
+B move 27/10 200 Đã đặt lịch
+B before: rem-1 GS-1022 2026-10-22T08:05:00+07:00 Đã gửi | rem-5 GS-1023 2026-10-26T13:00:00+07:00 Chưa gửi
+B cancel 200 Đã hủy
+B after : rem-1 GS-1022 2026-10-22T08:05:00+07:00 Đã gửi
+  reminders 2026-10-26T13:00: {"sent":0,"failed":0}; new mails 0

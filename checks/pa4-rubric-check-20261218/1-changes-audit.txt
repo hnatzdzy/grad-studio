@@ -1,0 +1,10 @@
+body changes: 64, with a Changes line in the same commit: 55, without: 9
+NO-LINE 2993d304|2026-12-08 19:00|Nguyễn Nhật Vy|Separate milestone examples and preserve the complete PA3 contract view :: docs/api/README.md
+NO-LINE c0ac8c71|2026-12-08 19:10|Nguyễn Nhật Vy|Correct the new booking example syntax and record target scope approval :: docs/api/bookings-customer.md
+NO-LINE e170d4ac|2026-12-08 22:31|Tran Kim Yen|Remove the obsolete class package seed warning from the conversation contract. :: docs/api/conversations-admin.md
+NO-LINE 2e585409|2026-12-09 10:49|Nguyễn Nhật Vy|Separate the seeded Admin bell example from the PA3 mock sequence :: docs/api/notifications-admin.md
+NO-LINE 1d35cec5|2026-12-09 15:51|Nguyễn Nhật Vy|Define individual Admin notification read receipts :: docs/api/README.md
+NO-LINE 1d35cec5|2026-12-09 15:51|Nguyễn Nhật Vy|Define individual Admin notification read receipts :: docs/api/notifications-admin.md
+NO-LINE 339bee9d|2026-12-11 23:37|Nguyễn Nhật Vy|Define customer notification reads and the account menu scope :: docs/api/README.md
+NO-LINE 69a5ec7c|2026-12-13 01:07|Nguyễn Nhật Vy|Define studio Calendar consent and booking invitation contracts :: docs/api/README.md
+NO-LINE 0e8bb8e9|2026-12-16 23:17|Nguyễn Nhật Vy|Say GS-1020 has no saved selection on a fresh seed in the Admin booking progress contract :: docs/api/bookings-admin.md
