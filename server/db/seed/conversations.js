@@ -39,7 +39,68 @@ const CUSTOMER2 = {
   ],
 };
 
-export const CONVERSATIONS = [...MOCK, CUSTOMER2];
+// Phúc's earlier CV shoot, booked, paid, delivered and reviewed: GS-1019, the one completed booking
+// of the seed, so the public reviews of G1 are not empty on a fresh seed.
+const PHUC_1019 = {
+  conversationId: 'conv-phuc-1019',
+  customerId: 'u-phuc',
+  status: 'Hoàn thành',
+  messages: [
+    {
+      messageId: 'msg-phuc-1019-1',
+      senderId: 'u-phuc',
+      sentAt: '2026-10-08T10:00:00+07:00',
+      kind: 'bookingRequest',
+      text: 'Mình muốn chụp ảnh CV sáng thứ Bảy 10/10, có trang điểm.',
+      request: {
+        shootType: 'Chân dung CV',
+        preferredStart: '2026-10-10T09:00:00+07:00',
+        extras: ['Trang điểm'],
+        package: 'Chân dung CV',
+        packageId: 'pkg-chan-dung-cv',
+      },
+    },
+    {
+      messageId: 'msg-phuc-1019-2',
+      senderId: 'u-thao',
+      sentAt: '2026-10-08T10:05:00+07:00',
+      kind: 'proposal',
+      text: 'Studio đề xuất trang điểm 08:30 và chụp ảnh CV lúc 09:00 ngày 10/10.',
+      proposalId: 'prop-phuc-1019',
+      package: 'Chân dung CV',
+      packageId: 'pkg-chan-dung-cv',
+      price: 690000,
+      editedPhotos: 10,
+      extras: ['Trang điểm'],
+      items: [
+        {
+          label: 'Trang điểm',
+          resources: ['staff:mai'],
+          start: '2026-10-10T08:30:00+07:00',
+          end: '2026-10-10T09:00:00+07:00',
+        },
+        {
+          label: 'Chụp ảnh',
+          resources: ['staff:tuan', 'room:phong-b'],
+          start: '2026-10-10T09:00:00+07:00',
+          end: '2026-10-10T10:00:00+07:00',
+        },
+      ],
+      makeupRequired: true,
+    },
+    {
+      messageId: 'msg-phuc-1019-3',
+      senderId: 'u-phuc',
+      sentAt: '2026-10-08T10:06:00+07:00',
+      kind: 'proposalAnswer',
+      text: 'Dạ mình đồng ý lịch chụp lúc 09:00.',
+      proposalId: 'prop-phuc-1019',
+      decision: 'accepted',
+    },
+  ],
+};
+
+export const CONVERSATIONS = [...MOCK, CUSTOMER2, PHUC_1019];
 
 /** @param {import('pg').PoolClient} client */
 export async function insert(client) {

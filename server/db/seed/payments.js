@@ -1,4 +1,4 @@
-// Payments of mock/data/studio.json. pay-9004 is a deposit still running: its window is around
+// Payments of mock/data/studio.json, and the two payments of Phúc's completed GS-1019. pay-9004 is a deposit still running: its window is around
 // APP_NOW (2026-10-23T14:00 in .env.example), so cancelling or moving GS-1021 is refused while it
 // runs (PO 20, 21). The mock shifts this window to its start time instead.
 
@@ -57,6 +57,26 @@ const PAYMENTS = [
     '2026-10-15T09:00',
     '2026-10-15T09:15',
     '2026-10-15T09:01',
+  ],
+  [
+    'pay-9006',
+    'GS-1019',
+    'deposit',
+    207000,
+    'Đã thanh toán',
+    '2026-10-08T10:10',
+    '2026-10-08T10:25',
+    '2026-10-08T10:11',
+  ],
+  [
+    'pay-9007',
+    'GS-1019',
+    'remaining',
+    483000,
+    'Đã thanh toán',
+    '2026-10-11T18:00',
+    '2026-10-11T18:15',
+    '2026-10-11T18:01',
   ],
 ];
 

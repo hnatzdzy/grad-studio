@@ -6,6 +6,8 @@
 //   GS-1021  An, Chờ cọc 30%, a deposit payment still running (pay-9004).
 //   GS-1022  An, Đã đặt lịch, everything paid and edited, waiting for the final link.
 //   GS-1023  An, Chờ cọc 30%, deposit paid (pay-9003).
+//   GS-1019  Phúc, CV shoot 10/10/2026, Hoàn thành: paid, delivered and reviewed (the seed's one
+//            booking review, so the public reviews of G1 are not empty).
 // The amounts are written here as data; the server computes them with depositFor/remainingFor.
 import { CONVERSATIONS } from './conversations.js';
 
@@ -45,7 +47,30 @@ export const BOOKINGS = [
   ],
   ['GS-1023', 'conv-studio-1023', 'Chờ cọc 30%', null, null],
   ['GS-1024', 'conv-linh-1024', 'Chờ cọc 30%', null, null],
+  [
+    'GS-1019',
+    'conv-phuc-1019',
+    'Hoàn thành',
+    '2026-10-08T10:12:00+07:00',
+    { makeup: 'Hoàn thành', shoot: 'Hoàn thành', edit: 'Hoàn thành' },
+  ],
 ];
+
+// A completed booking: when Phúc pressed Nhận ảnh, the link he received, and his review.
+const COMPLETED = {
+  'GS-1019': {
+    completedAt: '2026-10-13T09:00:00+07:00',
+    finalLink: 'https://files.example.org/GS-1019',
+    review: {
+      id: 'rvw-seed-gs-1019',
+      serviceId: 'svc-chan-dung',
+      authorName: 'Phúc',
+      rating: 5,
+      text: 'Ảnh CV đẹp, trang điểm nhẹ nhàng và giao ảnh đúng hẹn.',
+      createdAt: '2026-10-13T09:10:00+07:00',
+    },
+  },
+};
 
 const plusMinutes = (iso, minutes) => new Date(Date.parse(iso) + minutes * 60000).toISOString();
 
@@ -59,8 +84,9 @@ export async function insert(client) {
     await client.query(
       `INSERT INTO bookings (code, conversation_id, proposal_id, customer_id, created_by, package_id,
          package_name, shoot_type, price, deposit, remaining, edited_photos, extras, headcount,
-         makeup_required, status, created_at, booked_at)
-       VALUES ($1, $2, $3, $4, 'u-thao', $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)`,
+         makeup_required, status, created_at, booked_at, completed_at, final_link)
+       VALUES ($1, $2, $3, $4, 'u-thao', $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17,
+         $18, $19)`,
       [
         code,
         conversationId,
@@ -79,6 +105,8 @@ export async function insert(client) {
         status,
         plusMinutes(answer.sentAt, 3),
         bookedAt,
+        COMPLETED[code]?.completedAt ?? null,
+        COMPLETED[code]?.finalLink ?? null,
       ],
     );
     for (const [position, item] of p.items.entries()) {
@@ -107,6 +135,16 @@ export async function insert(client) {
         );
       }
     }
+  }
+  for (const [code, { review: r }] of Object.entries(COMPLETED)) {
+    const conversationId = BOOKINGS.find(([c]) => c === code)[1];
+    const c = CONVERSATIONS.find((x) => x.conversationId === conversationId);
+    await client.query(
+      `INSERT INTO booking_reviews (id, booking_code, customer_id, service_id, author_name, rating,
+         text, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [r.id, code, c.customerId, r.serviceId, r.authorName, r.rating, r.text, r.createdAt],
+    );
   }
   await client.query("SELECT setval('booking_number_seq', 1025, false)");
 }
