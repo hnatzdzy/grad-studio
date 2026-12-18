@@ -83,6 +83,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-18 (recorded late): on 2026-12-04 the seed's reminder of An's GS-1022, whose make-up was at 13:00 on 22/10, became `Đã gửi` (sent at 08:05 that day) instead of `Chưa gửi`, so with `APP_NOW` on 23/10 `npm run reminders` finds no reminder for a shoot that is over (test `f197ac1c`, seed `f7aa2baf`). No endpoint, field or example of this file changes; this line was missing then.
+
 - 2026-12-05: Make examples independent of payment examples in another file, because PA#4 seeds before each contract file. The successful-deposit reminder remains covered by the F7 integration tests; no rule or seed changes.
 
 - 2026-11-25: Define the customer's reminder list with its e-mail status and earliest-milestone time so the in-account view uses the same records as e-mail (`1cf71c4`).

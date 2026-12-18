@@ -430,6 +430,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-18 (recorded late): on 2026-12-04 the shared staff assignment was fixed to the moment of creation: once a booking no longer waits for its deposit, its staff and jobs can no longer be chosen again (test `f197ac1c`, code `2cc659e8`; `jobs core: createJobsForBooking is refused once the booking no longer waits for its deposit`). No endpoint changes staff after `POST /api/admin/bookings`, so no request, answer or example changes; this line was missing then.
+
 - 2026-12-18: The seed adds GS-1019, Phúc's CV shoot of 10/10/2026 (make-up Mai, shoot Tuấn in Phòng B), `Hoàn thành` with both payments, the final link and one booking review, so the public reviews of G1 are not empty on a fresh seed (Vy, PA#4 rubric criterion 3). `GET /api/admin/bookings` lists it after GS-1020. No rule, field or error changes.
 
 - 2026-12-16: `progress.editing` counts the saved selection's photos and those marked `Đã xong` instead of always answering `null`; the GS-1022 example now has `{"done":2,"total":2}`. Found in the V6 walk: Admin saw no count after the editor finished 30/30.
