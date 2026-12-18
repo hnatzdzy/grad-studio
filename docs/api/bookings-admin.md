@@ -430,6 +430,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-18: The seed adds GS-1019, Phúc's CV shoot of 10/10/2026 (make-up Mai, shoot Tuấn in Phòng B), `Hoàn thành` with both payments, the final link and one booking review, so the public reviews of G1 are not empty on a fresh seed (Vy, PA#4 rubric criterion 3). `GET /api/admin/bookings` lists it after GS-1020. No rule, field or error changes.
+
 - 2026-12-16: `progress.editing` counts the saved selection's photos and those marked `Đã xong` instead of always answering `null`; the GS-1022 example now has `{"done":2,"total":2}`. Found in the V6 walk: Admin saw no count after the editor finished 30/30.
 - 2026-12-09: Remove the PO36 block accidentally repeated under schedule, cancel and final-link. Name the server-owned costume list (Thuê áo cử nhân, Thuê áo dài) as the classification source, state that non-costume extras equal the accepted proposal snapshot, and document that agreement checks precede assignee eligibility.
 

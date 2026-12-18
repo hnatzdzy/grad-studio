@@ -239,7 +239,7 @@ The examples below use GS-1020 for the list, detail and permissions, the PO 26 t
 - reading an uploaded photo back with `GET /api/previews/{photoId}` and comparing bytes (`server/test/S5-upload.test.js`);
 - a job list in `empty` mode, and `?mode=error` (mock only).
 
-Tuấn's jobs, earliest start first, then his edit jobs by booking code. GS-1020's shoot is done and nothing locks it, because no remaining payment exists; GS-1022's shoot is locked because the remaining is paid:
+Tuấn's jobs, earliest start first, then his edit jobs by booking code. GS-1019 is completed, so both its jobs are read-only. GS-1020's shoot is done and nothing locks it, because no remaining payment exists; GS-1022's shoot is locked because the remaining is paid:
 
 ```http
 GET /api/staff/jobs HTTP/1.1
@@ -251,8 +251,10 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 { "jobs": [
+  { "jobId": "job-GS-1019-shoot", "bookingCode": "GS-1019", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-10T09:00:00+07:00", "end": "2026-10-10T10:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Hoàn thành", "customerName": "Phúc", "shootType": "Chân dung CV", "package": "Chân dung CV", "extras": ["Trang điểm"], "readOnly": true, "notice": "Khách đã trả đủ 70%, việc này đã khóa.", "allowedStatuses": [] },
   { "jobId": "job-GS-1020-shoot", "bookingCode": "GS-1020", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-17T09:00:00+07:00", "end": "2026-10-17T10:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "Nguyễn Thùy Linh", "shootType": "Chân dung CV", "package": "Chân dung CV", "extras": ["Trang điểm"], "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"] },
   { "jobId": "job-GS-1022-shoot", "bookingCode": "GS-1022", "type": "shoot", "status": "Hoàn thành", "start": "2026-10-22T14:00:00+07:00", "end": "2026-10-22T16:00:00+07:00", "rooms": [ { "resource": "room:phong-b", "name": "Phòng B" } ], "bookingStatus": "Đã đặt lịch", "customerName": "An", "shootType": "Tốt nghiệp cá nhân", "package": "Gói Tốt nghiệp Premium", "extras": ["Trang điểm"], "readOnly": true, "notice": "Khách đã trả đủ 70%, việc này đã khóa.", "allowedStatuses": [] },
+  { "jobId": "job-GS-1019-edit", "bookingCode": "GS-1019", "type": "edit", "status": "Hoàn thành", "start": null, "end": null, "rooms": [], "bookingStatus": "Hoàn thành", "customerName": "Phúc", "shootType": "Chân dung CV", "package": "Chân dung CV", "extras": ["Trang điểm"], "readOnly": true, "notice": "Admin đã gắn link ảnh cuối, việc chỉnh ảnh đã khóa.", "allowedStatuses": [] },
   { "jobId": "job-GS-1020-edit", "bookingCode": "GS-1020", "type": "edit", "status": "Chưa bắt đầu", "start": null, "end": null, "rooms": [], "readOnly": false, "notice": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.", "allowedStatuses": [], … },
   { "jobId": "job-GS-1022-edit", "bookingCode": "GS-1022", "type": "edit", "status": "Hoàn thành", "start": null, "end": null, "rooms": [], "readOnly": false, "notice": null, "allowedStatuses": ["Chưa bắt đầu", "Đang làm"], … }
 ] }
@@ -1169,6 +1171,8 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
 ## Changes
+
+- 2026-12-18: The seed adds GS-1019, Phúc's CV shoot of 10/10/2026 (make-up Mai, shoot Tuấn in Phòng B), `Hoàn thành` with both payments, the final link and one booking review, so the public reviews of G1 are not empty on a fresh seed (Vy, PA#4 rubric criterion 3). Tuấn's list starts with the two read-only jobs of GS-1019, and Mai's make-up jobs include `job-GS-1019-makeup`. No rule, field or error changes.
 
 - 2026-12-10: Clarify Vy's approved actual-time capture after the booking lock, read-only capture and trusted stored VNPay URL fallback. Rule 7 names the latest effective live deadline, which can differ from the stored payment `expiresAt` for an unbackfilled legacy row. Payment DTO fields, settlement receipt-time semantics and executable HTTP examples are unchanged. No claim is made that such legacy rows exist in a deployed database.
 
