@@ -1,0 +1,199 @@
+OK   POST /api/auth/google | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/auth/google | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | wrong type email → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | too long email → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | missing email (required) → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | wrong type password → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | too long password → 400 VALIDATION_FAILED
+OK   POST /api/auth/login | missing password (required) → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | wrong type name → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | too long name → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | missing name (required) → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | wrong type email → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | too long email → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | missing email (required) → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | wrong type phone → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | too long phone → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | missing phone (required) → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | wrong type password → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | too long password → 400 VALIDATION_FAILED
+OK   POST /api/auth/register | missing password (required) → 400 VALIDATION_FAILED
+OK   POST /api/availability/check | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/availability/check | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/availability/check | wrong type items → 400 VALIDATION_FAILED
+NOTE POST /api/availability/check | huge list items → 400 VALIDATION_FAILED {"error":{"code":"VALIDATION_FAILED","message":"Nội dung gửi lên quá lớn.","details":{"fields":{}}}}
+OK   POST /api/availability/check | missing items (required) → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings | wrong type conversationId → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings | too long conversationId → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings | missing conversationId → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings | wrong type assignments → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings | missing assignments → 400 VALIDATION_FAILED
+OK   GET /api/admin/bookings/{code} | missing id /api/admin/bookings/GS-9999 → 404 NOT_FOUND
+OK   PATCH /api/admin/bookings/{code}/schedule | missing id /api/admin/bookings/GS-9999/schedule → 404 NOT_FOUND
+OK   PATCH /api/admin/bookings/{code}/schedule | broken JSON → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/bookings/{code}/schedule | unknown field → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/bookings/{code}/schedule | wrong type items → 400 VALIDATION_FAILED
+NOTE PATCH /api/admin/bookings/{code}/schedule | huge list items → 400 VALIDATION_FAILED {"error":{"code":"VALIDATION_FAILED","message":"Nội dung gửi lên quá lớn.","details":{"fields":{}}}}
+OK   PATCH /api/admin/bookings/{code}/schedule | missing items → 400 VALIDATION_FAILED
+OK   POST /api/admin/bookings/{code}/cancel | missing id /api/admin/bookings/GS-9999/cancel → 404 NOT_FOUND
+OK   POST /api/admin/bookings/{code}/cancel | broken JSON → 400 VALIDATION_FAILED
+OK   PUT /api/admin/bookings/{code}/final-link | missing id /api/admin/bookings/GS-9999/final-link → 404 NOT_FOUND
+OK   PUT /api/admin/bookings/{code}/final-link | broken JSON → 400 VALIDATION_FAILED
+OK   PUT /api/admin/bookings/{code}/final-link | unknown field → 400 VALIDATION_FAILED
+OK   PUT /api/admin/bookings/{code}/final-link | wrong type finalFileUrl → 400 VALIDATION_FAILED
+OK   PUT /api/admin/bookings/{code}/final-link | too long finalFileUrl → 400 VALIDATION_FAILED
+OK   PUT /api/admin/bookings/{code}/final-link | missing finalFileUrl → 400 VALIDATION_FAILED
+OK   GET /api/bookings/{code} | missing id /api/bookings/GS-9999 → 404 NOT_FOUND
+OK   GET /api/catalogue/packages/{packageId} | missing id /api/catalogue/packages/pkg-khong-co-9999 → 404 NOT_FOUND
+OK   GET /api/admin/conversations/{conversationId} | missing id /api/admin/conversations/conv-khong-co-9999 → 404 NOT_FOUND
+OK   POST /api/admin/conversations/{conversationId}/messages | missing id /api/admin/conversations/conv-khong-co-9999/messages → 404 NOT_FOUND
+OK   POST /api/admin/conversations/{conversationId}/messages | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/messages | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/messages | wrong type text → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/messages | too long text → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/messages | missing text → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/proposals | missing id /api/admin/conversations/conv-khong-co-9999/proposals → 404 NOT_FOUND
+OK   POST /api/admin/conversations/{conversationId}/proposals | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/proposals | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/proposals | wrong type packageId → 400 VALIDATION_FAILED
+NOTE POST /api/admin/conversations/{conversationId}/proposals | too long packageId → 404 NOT_FOUND {"error":{"code":"NOT_FOUND","message":"Không tìm thấy gói chụp này."}}
+OK   POST /api/admin/conversations/{conversationId}/proposals | missing packageId → 400 VALIDATION_FAILED
+OK   POST /api/admin/conversations/{conversationId}/proposals | wrong type items → 400 VALIDATION_FAILED
+NOTE POST /api/admin/conversations/{conversationId}/proposals | huge list items → 400 VALIDATION_FAILED {"error":{"code":"VALIDATION_FAILED","message":"Nội dung gửi lên quá lớn.","details":{"fields":{}}}}
+OK   POST /api/admin/conversations/{conversationId}/proposals | missing items → 400 VALIDATION_FAILED
+OK   GET /api/conversations/{conversationId} | missing id /api/conversations/conv-khong-co-9999 → 404 NOT_FOUND
+OK   POST /api/conversations/messages | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | wrong type kind → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | too long kind → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | missing kind (required) → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | wrong type conversationId → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | too long conversationId → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | missing conversationId (optional) → 201
+OK   POST /api/conversations/messages | wrong type text → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | too long text → 400 VALIDATION_FAILED
+OK   POST /api/conversations/messages | missing text (required) → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | missing id /api/conversations/conv-khong-co-9999/proposal-answers → 404 NOT_FOUND
+OK   POST /api/conversations/{conversationId}/proposal-answers | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | wrong type proposalId → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | too long proposalId → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | missing proposalId (required) → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | wrong type decision → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | too long decision → 400 VALIDATION_FAILED
+OK   POST /api/conversations/{conversationId}/proposal-answers | missing decision (required) → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | wrong type name → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | too long name → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | missing name (required) → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | wrong type email → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | too long email → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | missing email (required) → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | wrong type password → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | too long password → 400 VALIDATION_FAILED
+OK   POST /api/admin/accounts | missing password (required) → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | broken JSON → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | unknown field → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | wrong type ids → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | huge list ids → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | missing ids → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | wrong type status → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | too long status → 400 VALIDATION_FAILED
+OK   PATCH /api/admin/accounts/status | missing status → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | broken JSON → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | unknown field → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | wrong type openingHours → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | missing openingHours (optional) → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | wrong type reminderLeadHours → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | negative reminderLeadHours → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | huge reminderLeadHours → 400 VALIDATION_FAILED
+OK   PUT /api/admin/settings | missing reminderLeadHours (required) → 400 VALIDATION_FAILED
+OK   GET /api/bookings/{code}/gallery | missing id /api/bookings/GS-9999/gallery → 404 NOT_FOUND
+OK   GET /api/bookings/{code}/review | missing id /api/bookings/GS-9999/review → 404 NOT_FOUND
+OK   POST /api/bookings/{code}/review | missing id /api/bookings/GS-9999/review → 404 NOT_FOUND
+OK   POST /api/bookings/{code}/review | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | wrong type rating → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | negative rating → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | huge rating → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | missing rating → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | wrong type text → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | too long text → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/review | missing text → 400 VALIDATION_FAILED
+OK   PUT /api/bookings/{code}/selection | missing id /api/bookings/GS-9999/selection → 404 NOT_FOUND
+OK   PUT /api/bookings/{code}/selection | broken JSON → 400 VALIDATION_FAILED
+OK   PUT /api/bookings/{code}/selection | unknown field → 400 VALIDATION_FAILED
+OK   PUT /api/bookings/{code}/selection | wrong type photoIds → 400 VALIDATION_FAILED
+OK   PUT /api/bookings/{code}/selection | huge list photoIds → 400 VALIDATION_FAILED
+OK   PUT /api/bookings/{code}/selection | missing photoIds → 400 VALIDATION_FAILED
+OK   POST /api/bookings/{code}/receive | missing id /api/bookings/GS-9999/receive → 404 NOT_FOUND
+OK   POST /api/bookings/{code}/receive | broken JSON → 400 VALIDATION_FAILED
+OK   GET /api/previews/{photoId} | missing id /api/previews/ph-khong-co-9999 → 404 NOT_FOUND
+OK   PUT /api/admin/notifications/{id}/read | missing id /api/admin/notifications/ntf-pay-khong-co-9999/read → 404 NOT_FOUND
+OK   PUT /api/admin/notifications/{id}/read | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/calendar/connection | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/calendar/connection/confirm | broken JSON → 400 VALIDATION_FAILED
+OK   GET /api/bookings/{code}/calendar-sync | missing id /api/bookings/GS-9999/calendar-sync → 404 NOT_FOUND
+OK   POST /api/bookings/{code}/calendar-sync/retry | missing id /api/bookings/GS-9999/calendar-sync/retry → 404 NOT_FOUND
+OK   POST /api/bookings/{code}/calendar-sync/retry | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/payments | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/payments | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/payments | wrong type bookingCode → 400 VALIDATION_FAILED
+OK   POST /api/payments | too long bookingCode → 400 VALIDATION_FAILED
+OK   POST /api/payments | missing bookingCode → 400 VALIDATION_FAILED
+OK   POST /api/payments | wrong type type → 400 VALIDATION_FAILED
+OK   POST /api/payments | too long type → 400 VALIDATION_FAILED
+OK   POST /api/payments | missing type → 400 VALIDATION_FAILED
+OK   GET /api/bookings/{code}/receipts | missing id /api/bookings/GS-9999/receipts → 404 NOT_FOUND
+OK   POST /api/payments/vnpay/confirm | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/payments/vnpay/confirm | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/payments/vnpay/confirm | wrong type parameters → 400 VALIDATION_FAILED
+OK   POST /api/payments/vnpay/confirm | too long parameters → 400 VALIDATION_FAILED
+OK   POST /api/payments/vnpay/confirm | missing parameters → 400 VALIDATION_FAILED
+OK   POST /api/payments/zalopay/confirm | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/payments/zalopay/confirm | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/payments/zalopay/confirm | wrong type reference → 400 VALIDATION_FAILED
+OK   POST /api/payments/zalopay/confirm | too long reference → 400 VALIDATION_FAILED
+OK   POST /api/payments/zalopay/confirm | missing reference → 400 VALIDATION_FAILED
+OK   PUT /api/customer/notifications/{id}/read | broken JSON → 400 VALIDATION_FAILED
+OK   PUT /api/customer/notifications/read | broken JSON → 400 VALIDATION_FAILED
+OK   PUT /api/customer/notifications/read | unknown field → 400 VALIDATION_FAILED
+OK   PUT /api/customer/notifications/read | wrong type ids → 400 VALIDATION_FAILED
+OK   PUT /api/customer/notifications/read | huge list ids → 400 VALIDATION_FAILED
+OK   PUT /api/customer/notifications/read | missing ids → 400 VALIDATION_FAILED
+OK   GET /api/staff/jobs/{jobId} | missing id /api/staff/jobs/job-khong-co-9999 → 404 NOT_FOUND
+OK   PATCH /api/staff/jobs/{jobId} | missing id /api/staff/jobs/job-khong-co-9999 → 404 NOT_FOUND
+OK   PATCH /api/staff/jobs/{jobId} | broken JSON → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId} | unknown field → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId} | wrong type status → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId} | too long status → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId} | missing status → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId}/editing | missing id /api/staff/jobs/job-khong-co-9999/editing → 404 NOT_FOUND
+OK   PATCH /api/staff/jobs/{jobId}/editing | broken JSON → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId}/editing | unknown field → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId}/editing | wrong type version → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId}/editing | negative version → 400 VALIDATION_FAILED
+NOTE PATCH /api/staff/jobs/{jobId}/editing | huge version → 409 INVALID_STATUS {"error":{"code":"INVALID_STATUS","message":"Tiến độ đã thay đổi. Vui lòng tải lại trước khi lưu."}}
+OK   PATCH /api/staff/jobs/{jobId}/editing | missing version → 400 VALIDATION_FAILED
+OK   PATCH /api/staff/jobs/{jobId}/editing | wrong type changes → 400 VALIDATION_FAILED
+NOTE PATCH /api/staff/jobs/{jobId}/editing | huge list changes → 400 VALIDATION_FAILED {"error":{"code":"VALIDATION_FAILED","message":"Nội dung gửi lên quá lớn.","details":{"fields":{}}}}
+OK   PATCH /api/staff/jobs/{jobId}/editing | missing changes → 400 VALIDATION_FAILED
+OK   POST /api/staff/jobs/{jobId}/editing/report | missing id /api/staff/jobs/job-khong-co-9999/editing/report → 404 NOT_FOUND
+OK   POST /api/staff/jobs/{jobId}/editing/report | broken JSON → 400 VALIDATION_FAILED
+OK   POST /api/staff/jobs/{jobId}/editing/report | unknown field → 400 VALIDATION_FAILED
+OK   POST /api/staff/jobs/{jobId}/editing/report | wrong type version → 400 VALIDATION_FAILED
+OK   POST /api/staff/jobs/{jobId}/editing/report | negative version → 400 VALIDATION_FAILED
+NOTE POST /api/staff/jobs/{jobId}/editing/report | huge version → 409 INVALID_STATUS {"error":{"code":"INVALID_STATUS","message":"Tiến độ đã thay đổi. Vui lòng tải lại trước khi lưu."}}
+OK   POST /api/staff/jobs/{jobId}/editing/report | missing version → 400 VALIDATION_FAILED
+OK   POST /api/staff/jobs/{jobId}/editing/report | wrong type handoffUrl → 400 VALIDATION_FAILED
+OK   POST /api/staff/jobs/{jobId}/editing/report | too long handoffUrl → 400 VALIDATION_FAILED
+NOTE POST /api/staff/jobs/{jobId}/editing/report | missing handoffUrl → 409 INVALID_STATUS {"error":{"code":"INVALID_STATUS","message":"Tiến độ đã thay đổi. Vui lòng tải lại trước khi lưu."}}
+NOTE POST /api/staff/jobs/{jobId}/photos | no example request in the contract → -
+TOTAL OK 189 NOTE 9 FAIL 0
