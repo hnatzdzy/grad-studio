@@ -180,6 +180,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-18 (recorded late): on 2026-12-08 (`c0ac8c71`) the GS-1020 read example wrote `?` where the contract's "anything here" marker `...` was meant; it now writes `...`. No endpoint, field or rule changed; this line was missing then.
+
 - 2026-12-08: With Vy's explicit approval, scope the retained mock-error example to PA#3 and add the ordinary fresh-seed read for PA#4. The runners select only the declared target, without changing Express behavior or the original checker.
 
 - 2026-12-07: Add optional PA#4 progress.canPayRemaining derived on reads for live F7 eligibility under PO 34. The PA#3 mock may omit this extension.
