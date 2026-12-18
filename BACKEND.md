@@ -1006,7 +1006,7 @@ A genuine signed result, a replay of it and a failed or cancelled payment come o
 
 These checks use the deposit already paid on GS-1023, while GS-1024 needs a successful sandbox deposit [confirmed by the server under R4](#r4) before its reminder is scheduled.
 
-Use the [Mailpit and command setup in section 8](#reminders). Run each case on a fresh seed with Express at `APP_NOW=2026-10-23T14:00`. Override the clock only for the individual commands below. Count **new** messages in Mailpit because reseeding leaves its inbox intact.
+Use the [Mailpit and command setup in section 8](#reminders). Run case A on a fresh seed with Express at `APP_NOW=2026-10-23T14:00`; case B continues from where A ends, with no new seed, whether or not A's commands were run. Override the clock only for the individual commands below. Count **new** messages in Mailpit because reseeding leaves its inbox intact.
 
 **A. Replace an unsent reminder.** Move An’s paid GS-1023 to a free time. This confirms the booking and creates `rem-3`. Read An’s account before moving it again.
 
@@ -1125,7 +1125,7 @@ Repeat at the same time. Expect `{"sent":0,"failed":0}` and no additional messag
 APP_NOW=2026-10-25T10:00 npm run reminders
 ```
 
-**B. Cancel before delivery.** Stop Express, run `npm run seed` and restart Express. Sign in again as Thảo and An. Confirm GS-1023 and check the pending reminder before cancelling.
+**B. Cancel before delivery.** Continue from A. Move GS-1023 once more, to 27 October, so it has a reminder that is not sent yet: 24 hours before its 13:00 make-up.
 
 ```http
 PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
@@ -1133,8 +1133,8 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 { "items": [
-  { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
-  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+  { "resources": ["staff:mai"], "start": "2026-10-27T13:00:00+07:00", "end": "2026-10-27T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-27T14:00:00+07:00", "end": "2026-10-27T16:00:00+07:00" }
 ] }
 ```
 
@@ -1144,10 +1144,12 @@ Content-Type: application/json
 
 { "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã đặt lịch",
   "items": [
-    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
-    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-27T13:00:00+07:00", "end": "2026-10-27T14:00:00+07:00" },
+    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-27T14:00:00+07:00", "end": "2026-10-27T16:00:00+07:00" }
   ], … } }
 ```
+
+An's account lists the new reminder `rem-5` for GS-1023, `sendAt` `2026-10-26T13:00:00+07:00`, `Chưa gửi`, after the GS-1022 reminder. When A's commands were run, the sent `rem-4` stays between them, `Đã gửi`; when they were not, the move replaced it, so the list after the first item is written `…`:
 
 ```http
 GET /api/reminders HTTP/1.1
@@ -1160,7 +1162,7 @@ Content-Type: application/json
 
 { "reminders": [
   { "id": "rem-1", "bookingCode": "GS-1022", "milestone": "Trang điểm 13:00 ngày 22/10/2026", "sendAt": "2026-10-22T08:05:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
-  { "id": "rem-3", "bookingCode": "GS-1023", "milestone": "Trang điểm 13:00 ngày 25/10/2026", "sendAt": "2026-10-24T13:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Chưa gửi" }
+  …
 ] }
 ```
 
@@ -1193,10 +1195,10 @@ Content-Type: application/json
 ] }
 ```
 
-At the cancelled deadline the command returns `{"sent":0,"failed":0}` and Mailpit receives nothing new.
+At the cancelled reminder's time the command returns `{"sent":0,"failed":0}` and Mailpit receives nothing new.
 
 ```sh
-APP_NOW=2026-10-24T13:00 npm run reminders
+APP_NOW=2026-10-26T13:00 npm run reminders
 ```
 
 <a id="s1"></a>
