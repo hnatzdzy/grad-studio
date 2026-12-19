@@ -83,9 +83,9 @@ First scored 4 at 22:57; scored 5 at 23:18 after the recount below. The table ke
 | Each rule's tests before the code | For each of R1–R9 and S1–S5 the tests fail at the commit that first added them, 14/14 ([rubric check](../pa4-rubric-check-20261218/README.md)). But **5 commits change `server/test` and `server/src` together**: `6c19a32c`, `936ec533`, `215bb16f` (Vy; the last one adds ZaloPay to `R8-zalopay.test.js` with its code), `9940703e`, `7bd58609` (Hằng) |
 | A commit before each request to the assistant | Of 262 PA#4 brief entries, **194** were added in a commit of their own and **29** together with only their own AI-LOG entry (reviews with no code). The other **40** were committed together with work files. One of those 40 first appears in a merge commit (`2026-12-13T09-38-vy-integrate84.md`), and `7de23406` adds two briefs with seven client files |
 
-### Recount of the raw numbers (23:13–23:18)
+### Recount of the raw numbers
 
-Vy asked why row 10 lost a point when the team always followed the process. Claude Code then read each case. The first count of 4 had mixed up two things.
+At 23:13 Vy asked why row 10 lost a point when the team always followed the process. Claude Code then read each case. The first count of 4 had mixed up two things.
 
 **The 40 briefs are not exceptions.** The rubric asks for "a commit before each request to the assistant, so each of its changes is its own diff". A brief committed in the same commit as the work of **that same** request still leaves that request's changes in a diff of their own. Committing the brief first is the team's own rule in `AGENTS.md`, not the rubric's.
 
