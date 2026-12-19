@@ -10278,7 +10278,7 @@ New test names:
 ### 2026-12-19 22:57 — Vy — Score SAR rows 8, 9 and 10 and write the total, by the PA#4 rubric
 
 - **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
-- **Request:** the [brief](../../../brief/entries/pa4/2026-12-19T22-26-vy-sar-rows-8-10.md) (`bdebd73b`).
+- **Request:** the [brief](../../../brief/entries/pa4/2026-12-19T22-26-vy-sar-rows-8-10.md) (`bdebd73b`, follow-ups `5a2019c8`).
   - Score SAR rows 8, 9 and 10 and the total by `docs/requires/PA4-rubric-express-back-end.md`: full marks where every point of the top line holds, otherwise the rubric's band, with evidence.
   - Rows 8 and 9 are checked on the root `brief.md` and `AI-LOG.md` after V7.
   - Change only the SAR and `checks/pa4-sar-final-20261219/`. Stop and report when the row 9 script finds a commit id that does not exist.
@@ -10292,8 +10292,11 @@ New test names:
     - `README.md`, with the row 8 table and the row 9 and 10 findings.
   - `ca64ef03`: `SELF_ASSESSMENT_REPORT.md`: row 8 = 5, row 9 = 10, row 10 = 4, Total = 99, each with its evidence and risks.
   - No code, test, contract, seed, `AGENTS.md` or earlier entry changed.
-- **Rejected:** _(Vy)_
-- **Went wrong → caught by → told it:** _(Vy)_
+- **Rejected:** Claude Code's order (score first, rebuild `AI-LOG.md` and `brief.md` at the end) → Vy had V7 run first, so rows 8 and 9 were scored on the files the marker reads.
+- **Went wrong → caught by → told it:**
+  - **A guessed time.** "At 22:47" was written without reading the clock → caught by Claude Code checking the session transcript → corrected with the Update line below (`d585ef1a`).
+  - **Hex that is not a git id.** The first run of `ai-log-check.mjs` counted hex strings that are not git ids (a PNG CRC, the JPEG magic bytes) among the missing ids → caught by reading each id's sentence → Vy chose A, the list of 17 ids with their line and reason.
+  - **Two crashes of the row 10 script.** `history-check.mjs` stopped twice: git quoted the Vietnamese file names, and one brief appears only in a merge commit → caught by the script's own errors → both fixed before its log was saved.
 - **Checks (by Claude Code):**
   - `git fetch origin`, then both scripts on `bdebd73b`. Rows 8 and 9 on the root files rebuilt in `f6a7c01f`.
   - Row 8: each point of the 5-point line found in `brief.md:4835–4883` and `AGENTS.md`. The standing brief (`f234563c`, 15:32 on 4 December) came before the first server code (`2893b74f`, 20:45).
@@ -10305,11 +10308,12 @@ New test names:
     - 0 commits with contract and code together, 5 with test and code together;
     - of the 262 PA#4 briefs, 194 committed alone, 29 with only their AI-LOG entry and 40 with work files.
   - `npm run check` before each commit.
-  - **Vy checked:** _(Vy)_
+  - **Vy checked:** read `checks/pa4-sar-final-20261219/README.md` and SAR rows 8, 9, 10 and the Total; agreed with row 10 = 4 and Total = 99 (23:09, "ok giữ đề xuất").
   - **Not checked:**
     - whether a fresh clone has the 25 blob and tree ids;
     - the SAR on the hand-in tag;
     - CI on the pushed head.
+- **Update (2026-12-19 23:00):** the Request says the script found the 17 ids "at 22:47". That time was written without reading it: Claude Code stopped and reported before Vy chose A at 22:42 (read from the session transcript), so "at 22:47" is wrong.
 
 <!-- ai-log:pa4:end -->
 
