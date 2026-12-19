@@ -26,3 +26,5 @@
   - 21:55: "đề xuất các dòng đi, ủa vy check thì ghi rõ nãy chừ t đã làm gì"
   - 21:56: "mình đã xem trong tài khoản linh rùi nhé"
   - 22:13, after reading `d49df76f` and the draft AI-LOG entry: "1, đã đọc, chốt theo ý bạn / 2, chốt theo đề xuất của bạn / 3, oke giữ hàng 3 = 19"; corrected at 22:13: "3 = 10"
+  - 22:17–22:20, on the next task (SAR rows 8–10 and the total) and its order: "cho prompt ở câu 1 được khoog m"; "ủa bth việc chấm điểm sẽ dựa vào rubic r chấm chớ sao là mình prompt r đánh giá điểm được m"; "không phải ý mình là bạn sẽ dựa vào rubic và chấm cho mình chớ đâu phải mình tự ghi điểm vào prompt hiểu k. Nếu bạn thầy các tiêu chí đang thỏa, k sai gì so với rubic thì cứ chấm max điểm mục đó nhé"; "mà sao k làm v7 trc r có đủ ai-log với brief r hẳn chấm á m"
+  - 22:22, V7: "l.à sao bạn chạy luôn các mục để thực hiện v7 được không. Sau đó nếu có cần sửa gì thì mình sửa và làm vào ai-log với brief đã dựng luôn k cần tạo entry nữa, entry là giúp làm k xung đột thoi, đợt này chỉ có 1 người làm, k làm cùng lúc"
