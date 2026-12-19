@@ -2,6 +2,8 @@
 // APP_NOW (2026-10-23T14:00 in .env.example), so cancelling or moving GS-1021 is refused while it
 // runs (PO 20, 21). The mock shifts this window to its start time instead.
 
+import { insertMany } from './bulk.js';
+
 /** Deletes the rows this file adds. @param {import('pg').PoolClient} client */
 export async function remove(client) {
   await client.query('DELETE FROM payments');
@@ -84,12 +86,20 @@ const vn = (local) => (local ? `${local}:00+07:00` : null);
 
 /** @param {import('pg').PoolClient} client */
 export async function insert(client) {
-  for (const [id, code, type, amount, status, created, expires, settled] of PAYMENTS) {
-    await client.query(
-      `INSERT INTO payments (id, booking_code, type, amount, status, created_at, expires_at, settled_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-      [id, code, type, amount, status, vn(created), vn(expires), vn(settled)],
-    );
-  }
+  await insertMany(
+    client,
+    'payments',
+    ['id', 'booking_code', 'type', 'amount', 'status', 'created_at', 'expires_at', 'settled_at'],
+    PAYMENTS.map(([id, code, type, amount, status, created, expires, settled]) => [
+      id,
+      code,
+      type,
+      amount,
+      status,
+      vn(created),
+      vn(expires),
+      vn(settled),
+    ]),
+  );
   await client.query("SELECT setval('payment_number_seq', 1, false)");
 }

@@ -3,6 +3,7 @@
 // (agreed, booked as GS-1024), conv-offer-accepted (agreed, no booking yet), conv-linh-pending
 // (a proposal Linh has not answered), conv-reschedule-offer (declined), conv-first-reply (unanswered).
 import { readFile } from 'node:fs/promises';
+import { insertMany } from './bulk.js';
 
 /** Deletes the rows this file adds. @param {import('pg').PoolClient} client */
 export async function remove(client) {
@@ -104,59 +105,91 @@ export const CONVERSATIONS = [...MOCK, CUSTOMER2, PHUC_1019];
 
 /** @param {import('pg').PoolClient} client */
 export async function insert(client) {
+  const conversations = [];
+  const proposalRows = [];
+  const messageRows = [];
   for (const c of CONVERSATIONS) {
     const proposals = c.messages.filter((m) => m.kind === 'proposal');
     const current = proposals.at(-1)?.proposalId ?? null;
-    await client.query(
-      `INSERT INTO conversations (id, customer_id, status, created_at, current_proposal_id)
-       VALUES ($1, $2, $3, $4, $5)`,
-      [c.conversationId, c.customerId, c.status, c.messages[0].sentAt, current],
-    );
+    conversations.push([c.conversationId, c.customerId, c.status, c.messages[0].sentAt, current]);
     for (const p of proposals) {
       const answer = c.messages.find(
         (m) => m.kind === 'proposalAnswer' && m.proposalId === p.proposalId,
       );
-      await client.query(
-        `INSERT INTO proposals (id, conversation_id, status, package_id, package_name, price,
-           edited_photos, extras, headcount, makeup_required, items, created_by, created_at, answered_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
-        [
-          p.proposalId,
-          c.conversationId,
-          answer?.decision ?? 'pending',
-          p.packageId,
-          p.package,
-          p.price,
-          p.editedPhotos,
-          p.extras ?? [],
-          p.headcount ?? null,
-          p.makeupRequired,
-          JSON.stringify(p.items),
-          p.senderId,
-          p.sentAt,
-          answer?.sentAt ?? null,
-        ],
-      );
+      proposalRows.push([
+        p.proposalId,
+        c.conversationId,
+        answer?.decision ?? 'pending',
+        p.packageId,
+        p.package,
+        p.price,
+        p.editedPhotos,
+        p.extras ?? [],
+        p.headcount ?? null,
+        p.makeupRequired,
+        JSON.stringify(p.items),
+        p.senderId,
+        p.sentAt,
+        answer?.sentAt ?? null,
+      ]);
     }
     for (const m of c.messages) {
-      await client.query(
-        `INSERT INTO messages (id, conversation_id, sender_id, sent_at, kind, text, request,
-           proposal_id, decision)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-        [
-          m.messageId,
-          c.conversationId,
-          m.senderId,
-          m.sentAt,
-          m.kind,
-          m.text,
-          m.request ? JSON.stringify(m.request) : null,
-          m.proposalId ?? null,
-          m.decision ?? null,
-        ],
-      );
+      messageRows.push([
+        m.messageId,
+        c.conversationId,
+        m.senderId,
+        m.sentAt,
+        m.kind,
+        m.text,
+        m.request ? JSON.stringify(m.request) : null,
+        m.proposalId ?? null,
+        m.decision ?? null,
+      ]);
     }
   }
+  await insertMany(
+    client,
+    'conversations',
+    ['id', 'customer_id', 'status', 'created_at', 'current_proposal_id'],
+    conversations,
+  );
+  await insertMany(
+    client,
+    'proposals',
+    [
+      'id',
+      'conversation_id',
+      'status',
+      'package_id',
+      'package_name',
+      'price',
+      'edited_photos',
+      'extras',
+      'headcount',
+      'makeup_required',
+      'items',
+      'created_by',
+      'created_at',
+      'answered_at',
+    ],
+    proposalRows,
+  );
+  await insertMany(
+    client,
+    'messages',
+    [
+      'id',
+      'conversation_id',
+      'sender_id',
+      'sent_at',
+      'kind',
+      'text',
+      'request',
+      'proposal_id',
+      'decision',
+    ],
+    messageRows,
+  );
   for (const seq of ['conversation_number_seq', 'proposal_number_seq', 'message_number_seq']) {
     await client.query('SELECT setval($1, 1, false)', [seq]);
   }

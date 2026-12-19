@@ -10,6 +10,7 @@
 //            booking review, so the public reviews of G1 are not empty).
 // The amounts are written here as data; the server computes them with depositFor/remainingFor.
 import { CONVERSATIONS } from './conversations.js';
+import { insertMany } from './bulk.js';
 
 /** Deletes the rows this file adds. @param {import('pg').PoolClient} client */
 export async function remove(client) {
@@ -76,75 +77,124 @@ const plusMinutes = (iso, minutes) => new Date(Date.parse(iso) + minutes * 60000
 
 /** @param {import('pg').PoolClient} client */
 export async function insert(client) {
+  const bookings = [];
+  const items = [];
+  const assignments = [];
+  const jobs = [];
   for (const [code, conversationId, status, bookedAt, jobStatuses] of BOOKINGS) {
     const c = CONVERSATIONS.find((x) => x.conversationId === conversationId);
     const answer = c.messages.find((m) => m.kind === 'proposalAnswer' && m.decision === 'accepted');
     const p = c.messages.find((m) => m.kind === 'proposal' && m.proposalId === answer.proposalId);
     const { shootType, deposit } = PACKAGE[p.packageId];
-    await client.query(
-      `INSERT INTO bookings (code, conversation_id, proposal_id, customer_id, created_by, package_id,
-         package_name, shoot_type, price, deposit, remaining, edited_photos, extras, headcount,
-         makeup_required, status, created_at, booked_at, completed_at, final_link)
-       VALUES ($1, $2, $3, $4, 'u-thao', $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17,
-         $18, $19)`,
-      [
-        code,
-        conversationId,
-        p.proposalId,
-        c.customerId,
-        p.packageId,
-        p.package,
-        shootType,
-        p.price,
-        deposit,
-        p.price - deposit,
-        p.editedPhotos,
-        p.extras ?? [],
-        p.headcount ?? null,
-        p.makeupRequired,
-        status,
-        plusMinutes(answer.sentAt, 3),
-        bookedAt,
-        COMPLETED[code]?.completedAt ?? null,
-        COMPLETED[code]?.finalLink ?? null,
-      ],
-    );
-    for (const [position, item] of p.items.entries()) {
-      const { rows } = await client.query(
-        `INSERT INTO booking_items (booking_code, position, label, start_at, end_at)
-         VALUES ($1, $2, $3, $4, $5) RETURNING id`,
-        [code, position, item.label, item.start, item.end],
-      );
-      for (const resource of item.resources) {
-        await client.query(
-          'INSERT INTO booking_item_resources (item_id, resource) VALUES ($1, $2)',
-          [rows[0].id, resource],
-        );
-      }
-    }
+    bookings.push([
+      code,
+      conversationId,
+      p.proposalId,
+      c.customerId,
+      'u-thao',
+      p.packageId,
+      p.package,
+      shootType,
+      p.price,
+      deposit,
+      p.price - deposit,
+      p.editedPhotos,
+      p.extras ?? [],
+      p.headcount ?? null,
+      p.makeupRequired,
+      status,
+      plusMinutes(answer.sentAt, 3),
+      bookedAt,
+      COMPLETED[code]?.completedAt ?? null,
+      COMPLETED[code]?.finalLink ?? null,
+    ]);
+    for (const [position, item] of p.items.entries()) items.push([code, position, item]);
     for (const [type, userId] of Object.entries(ASSIGNMENTS)) {
-      await client.query(
-        'INSERT INTO booking_assignments (booking_code, job_type, user_id) VALUES ($1, $2, $3)',
-        [code, type, userId],
-      );
+      assignments.push([code, type, userId]);
       if (jobStatuses) {
-        await client.query(
-          `INSERT INTO jobs (id, booking_code, type, user_id, status, created_at, updated_at)
-           VALUES ($1, $2, $3, $4, $5, $6, $6)`,
-          [`job-${code}-${type}`, code, type, userId, jobStatuses[type], bookedAt],
-        );
+        jobs.push([
+          `job-${code}-${type}`,
+          code,
+          type,
+          userId,
+          jobStatuses[type],
+          bookedAt,
+          bookedAt,
+        ]);
       }
     }
   }
-  for (const [code, { review: r }] of Object.entries(COMPLETED)) {
-    const conversationId = BOOKINGS.find(([c]) => c === code)[1];
-    const c = CONVERSATIONS.find((x) => x.conversationId === conversationId);
-    await client.query(
-      `INSERT INTO booking_reviews (id, booking_code, customer_id, service_id, author_name, rating,
-         text, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-      [r.id, code, c.customerId, r.serviceId, r.authorName, r.rating, r.text, r.createdAt],
-    );
-  }
+  await insertMany(
+    client,
+    'bookings',
+    [
+      'code',
+      'conversation_id',
+      'proposal_id',
+      'customer_id',
+      'created_by',
+      'package_id',
+      'package_name',
+      'shoot_type',
+      'price',
+      'deposit',
+      'remaining',
+      'edited_photos',
+      'extras',
+      'headcount',
+      'makeup_required',
+      'status',
+      'created_at',
+      'booked_at',
+      'completed_at',
+      'final_link',
+    ],
+    bookings,
+  );
+  // The ids of the items, in the order they were inserted, link each item to its resources.
+  const itemIds = await insertMany(
+    client,
+    'booking_items',
+    ['booking_code', 'position', 'label', 'start_at', 'end_at'],
+    items.map(([code, position, item]) => [code, position, item.label, item.start, item.end]),
+    'id',
+  );
+  await insertMany(
+    client,
+    'booking_item_resources',
+    ['item_id', 'resource'],
+    items.flatMap(([, , item], k) => item.resources.map((resource) => [itemIds[k], resource])),
+  );
+  await insertMany(
+    client,
+    'booking_assignments',
+    ['booking_code', 'job_type', 'user_id'],
+    assignments,
+  );
+  await insertMany(
+    client,
+    'jobs',
+    ['id', 'booking_code', 'type', 'user_id', 'status', 'created_at', 'updated_at'],
+    jobs,
+  );
+  await insertMany(
+    client,
+    'booking_reviews',
+    [
+      'id',
+      'booking_code',
+      'customer_id',
+      'service_id',
+      'author_name',
+      'rating',
+      'text',
+      'created_at',
+    ],
+    Object.entries(COMPLETED).map(([code, { review: r }]) => {
+      const conversationId = BOOKINGS.find(([c]) => c === code)[1];
+      const c = CONVERSATIONS.find((x) => x.conversationId === conversationId);
+      return [r.id, code, c.customerId, r.serviceId, r.authorName, r.rating, r.text, r.createdAt];
+    }),
+  );
   await client.query("SELECT setval('booking_number_seq', 1025, false)");
 }
