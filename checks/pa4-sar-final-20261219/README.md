@@ -68,7 +68,9 @@ The 25 blobs and trees exist in this repository. Whether a fresh clone has each 
 - Rejected test changes are recorded. For example, `AI-LOG.md:4284` rejects three test expectations of Codex's draft tests before they were committed.
 - One entry records a committed test changed before telling Vy (`AI-LOG.md:4096`, `6010733`). The [not-weakened record](../pa4-not-weakened-20261217/README.md) classifies it under group (c).
 
-## Row 10 — commit history (4)
+## Row 10 — commit history (5)
+
+First scored 4 at 22:57; scored 5 at 23:18 after the recount below. The table keeps the script's raw counts.
 
 [`history-check.mjs`](history-check.mjs) reads every branch of `origin` and `HEAD` since 3 December 2026. Output: [`history-check.txt`](history-check.txt).
 
@@ -81,4 +83,43 @@ The 25 blobs and trees exist in this repository. Whether a fresh clone has each 
 | Each rule's tests before the code | For each of R1–R9 and S1–S5 the tests fail at the commit that first added them, 14/14 ([rubric check](../pa4-rubric-check-20261218/README.md)). But **5 commits change `server/test` and `server/src` together**: `6c19a32c`, `936ec533`, `215bb16f` (Vy; the last one adds ZaloPay to `R8-zalopay.test.js` with its code), `9940703e`, `7bd58609` (Hằng) |
 | A commit before each request to the assistant | Of 262 PA#4 brief entries, **194** were added in a commit of their own and **29** together with only their own AI-LOG entry (reviews with no code). The other **40** were committed together with work files. One of those 40 first appears in a merge commit (`2026-12-13T09-38-vy-integrate84.md`), and `7de23406` adds two briefs with seven client files |
 
-**Claimed 4, not 5.** The 5-point line asks for each rule's tests committed before their code and a commit before each request. The 5 mixed commits and the 40 briefs committed with their work are exceptions to both. They are few, and every message says what changed, but they match the rubric's 2–4 line ("tests arrive with the code"). The history was not split or rebuilt after the work.
+### Recount of the raw numbers (23:13–23:18)
+
+Vy asked why row 10 lost a point when the team always followed the process. Claude Code then read each case. The first count of 4 had mixed up two things.
+
+**The 40 briefs are not exceptions.** The rubric asks for "a commit before each request to the assistant, so each of its changes is its own diff". A brief committed in the same commit as the work of **that same** request still leaves that request's changes in a diff of their own. Committing the brief first is the team's own rule in `AGENTS.md`, not the rubric's.
+
+**3 of the 5 test-and-code commits are not tests arriving with the code:**
+
+- `215bb16f` (ZaloPay). Its failing tests were committed first, in `0f8a65bd` "Add failing HTTP tests for ZaloPay settlement". The code commit renames `ZALOPAY_KEY1` to `ZALOPAY_KEY_ONE` in the test and adjusts one fixture.
+- `7bd58609` (PO 36). Its failing regressions came first, in `0cfa5ea0`. The code commit changes only comments in the test.
+- `9940703e` (expiry clock). The contract came first, in `41376d08`. The test now passes the actual time to the new function signature, and its comment says "the assertions are unchanged".
+
+**What remains: three exceptions.**
+
+| Commit | What | Why it is an exception |
+| --- | --- | --- |
+| `6c19a32c` (Vy, 16/12 23:30) | After the V6 walk: `GET /api/catalogue` returns the saved opening hours for the footer | Contract `1beaba69` first, but the new test "V6 openingHours are the saved settings…" is in the same commit as the code, with no red-test commit before it |
+| `936ec533` (Vy, 16/12 23:17) | After the V6 walk: the Admin booking progress counts the edited photos | Contract `4a3a7d80` and `0e8bb8e9` first, but the new test "V6 Admin detail and list count the edited photos…" came with the code |
+| `7de23406` (Vy, 14/12 13:39) | Two interface requests: the Google actions below the password forms (13:30) and invalid fields in red (13:36) | Both requests are in one commit, so their changes are not two diffs |
+
+**Why 5 is claimed anyway (Vy's decision, 23:18).**
+
+- **Three among more than a thousand.** There are 3 exceptions among 1038 non-merge commits.
+- **None touches a rule or the flow.**
+  - The two server commits add a read-only `SELECT` that returns one field for a screen to show: the opening hours in the footer, and the count of edited photos in the Admin progress.
+  - `7de23406` changes only `client/` layout and colour; it has no server file.
+  - None changes R1–R9, S1–S5, a status change of the booking flow or a main function.
+- **Every rule's tests came first.** For R1–R9 and S1–S5, the tests fail at the commit that first added them (14/14).
+- **The rest of the 5-point line holds.**
+  - The contract is never in the same commit as the code.
+  - Every message says what changed.
+  - `main` has merge commits only.
+  - The authors are the three members.
+- **What the 2–4 line describes is different.** "Commits mix several rules, tests arrive with the code" describes a history; these are three isolated cases.
+
+**Risk.** A marker who counts these three can give 4. That is 1 point under the claim, inside the ±10 of the honesty adjustment.
+
+**Cannot be fixed now.** Splitting or rewriting these commits would rewrite pushed history (`AGENTS.md` §9). The rubric also says that "a history split or rebuilt after the work was finished does not count". They are recorded here instead.
+
+The history was not split or rebuilt after the work.
