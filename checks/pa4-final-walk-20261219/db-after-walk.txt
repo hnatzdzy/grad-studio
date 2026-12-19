@@ -1,0 +1,87 @@
+Pager usage is off.
+-- bookings (has_final: a final link is stored; the link itself is not copied)
+  code   |   status    |  price   | deposit | remaining | has_final 
+---------+-------------+----------+---------+-----------+-----------
+ GS-1019 | Hoàn thành  |   690000 |  207000 |    483000 | t
+ GS-1020 | Đã đặt lịch |   690000 |  207000 |    483000 | f
+ GS-1021 | Chờ cọc 30% |  1800000 |  540000 |   1260000 | f
+ GS-1022 | Đã đặt lịch |  1800000 |  540000 |   1260000 | f
+ GS-1023 | Chờ cọc 30% |  1800000 |  540000 |   1260000 | f
+ GS-1024 | Đã đặt lịch |  1800000 |  540000 |   1260000 | f
+ GS-1025 | Hoàn thành  | 10500000 | 3150000 |   7350000 | t
+(7 rows)
+
+-- payments made in the walk (seed rows pay-9xxx left out), Vietnam time
+  id   | booking_code |   type    | amount  | provider |     status     |   created   |   settled   
+-------+--------------+-----------+---------+----------+----------------+-------------+-------------
+ pay-1 | GS-1025      | deposit   | 3150000 | vnpay    | Đã thanh toán  | 19/12 18:52 | 19/12 18:57
+ pay-2 | GS-1025      | remaining | 7350000 | vnpay    | Thất bại       | 19/12 19:02 | 19/12 19:02
+ pay-3 | GS-1025      | remaining | 7350000 | zalopay  | Thất bại       | 19/12 19:02 | 19/12 19:17
+ pay-4 | GS-1025      | remaining | 7350000 | vnpay    | Đã thanh toán  | 19/12 19:20 | 19/12 19:21
+ pay-5 | GS-1024      | deposit   |  540000 | vnpay    | Đã thanh toán  | 19/12 19:30 | 19/12 19:30
+ pay-6 | GS-1024      | remaining | 1260000 | vnpay    | Chờ thanh toán | 19/12 21:45 | 
+(6 rows)
+
+-- previews and saved choices per booking
+ booking_code | previews | chosen 
+--------------+----------+--------
+ GS-1019      |        4 |      3
+ GS-1020      |       12 |      0
+ GS-1022      |        3 |      2
+ GS-1024      |       31 |     30
+ GS-1025      |       17 |      6
+(5 rows)
+
+-- jobs of GS-1024 and GS-1025
+         id         |    status    
+--------------------+--------------
+ job-GS-1024-edit   | Chưa bắt đầu
+ job-GS-1024-makeup | Chưa bắt đầu
+ job-GS-1024-shoot  | Hoàn thành
+ job-GS-1025-edit   | Hoàn thành
+ job-GS-1025-makeup | Chưa bắt đầu
+ job-GS-1025-shoot  | Hoàn thành
+(6 rows)
+
+-- editing report (handoff link not copied)
+ booking_code | reported | handoff 
+--------------+----------+---------
+ GS-1025      | t        | t
+(1 row)
+
+-- reminders
+    id    | booking_code |            milestone             | email_status 
+----------+--------------+----------------------------------+--------------
+ rem-1    | GS-1022      | Trang điểm 13:00 ngày 22/10/2026 | Đã gửi
+ rem-2    | GS-1020      | Trang điểm 08:30 ngày 17/10/2026 | Đã gửi
+ rem-3    | GS-1025      | Trang điểm 08:45 ngày 24/12/2026 | Chưa gửi
+ rem-4    | GS-1024      | Trang điểm 13:00 ngày 24/10/2026 | Đã gửi
+ rem-9019 | GS-1019      | Trang điểm 08:30 ngày 10/10/2026 | Đã gửi
+(5 rows)
+
+-- messages added in the walk
+ seq |  conversation_id  | sender_id |      kind      
+-----+-------------------+-----------+----------------
+  30 | conv-linh-pending | u-linh    | bookingRequest
+  31 | conv-linh-pending | u-thao    | proposal
+  32 | conv-linh-pending | u-linh    | proposalAnswer
+(3 rows)
+
+-- conversation of GS-1025
+        id         |   status   
+-------------------+------------
+ conv-linh-pending | Hoàn thành
+(1 row)
+
+-- settings (saved by)
+ reminder_lead_hours |        reminder_send_window        |  updated_by  
+---------------------+------------------------------------+--------------
+                  24 | {"end": "21:00", "start": "07:00"} | u-superadmin
+(1 row)
+
+-- accounts created in the walk
+ id  | role  | status 
+-----+-------+--------
+ u-1 | admin | active
+(1 row)
+

@@ -1,0 +1,5 @@
+Counts: users|messages|bookings|payments|previews|chosen photos|reminders|GS-1024 and GS-1025
+before restart: 13|32|7|13|67|41|5|GS-1024:Đã đặt lịch GS-1025:Hoàn thành
+after restart:  13|32|7|13|67|41|5|GS-1024:Đã đặt lịch GS-1025:Hoàn thành
+server log after restart: 0 lines mentioning seed
+JWT_SECRET replaced in server/.env (value never printed), restart 21:48:57, API 200, 0 seed lines
