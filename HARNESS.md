@@ -2,26 +2,35 @@
 
 The harness is everything that checks our work besides our own eyes: the rules file the assistants read, the automatic gates, and the human gates. This file is written **as the project goes**; its history is part of the evidence for PA#5.
 
-## 1. The rules file and how it changed
+Sections follow the PA#5 rubric. Text written during the semester is kept word for word under *kept during the semester* in the section it belongs to.
 
-`AGENTS.md` (imported by `CLAUDE.md`). Full history: `git log --follow -p -- AGENTS.md`.
+## 1. Team
 
-| Date | Commit | Change | Why (what happened that made us change it) |
-| --- | --- | --- | --- |
-| 2026-11-04 | e5ff5e9 | PA#2 rules: static HTML + CSS, breakpoints, semantics, never list (history in `git log --follow -- AGENTS.md`) | Start of PA#2 |
-| 2026-11-21 | 909518a | Rewritten for PA#3: React + Vite stack, mock on port 3001, contract first, mock modes, "call only contract endpoints, stop and say so", screen tasks never edit `docs/api/` or `mock/`, forms and routing rules, commit before each assistant request | PA#3 rubric received (19/11); the 18/11 draft said port 4000 and missed the rubric's rules for the assistant |
-| 2026-11-22 | 3700976 | Stack row: SQLite replaced by PostgreSQL, reached only through `DATABASE_URL` | PA#4 rubric read on 22/11: PostgreSQL (or MongoDB), no database file in the repository, graders install with `npm ci --ignore-scripts` so a native SQLite package would not run |
-| 2026-11-23 | 453cc83 | §5: never join pieces of text on one line with "·" or a similar separator; use two lines, "Label: value", chips or a sentence instead (Hằng) | Hằng already used this rule in the customer Figma Make guidelines, and added it so that assistants keep it when the screens are coded in React (AI-LOG entry 12) |
-| 2026-11-25 | 1d2a970 | §7: the pull request reviewer is picked by whoever opens the pull request; the pointer moves from KE-HOACH §2 to §6 | The Review column was removed from the owner table in KE-HOACH on 25/11 (KE-HOACH §8, point 3), so §2 no longer named reviewers |
-| 2026-11-26 | d0085a5 | §8: new AI-LOG entries are headed `### <YYYY-MM-DD> — <name> — <task>`, with no number; entries merged into `main` keep their numbers; an entry still only on an unmerged branch takes the new heading before the merge; entries are pointed to by date and task or by commit id | Yến's PR #9 (branch `yen/admin-api`) numbers its entries 23 to 28, and Vy's branch `vy/payments-contracts` already has an entry 23: two branches written at the same time took the same running number |
-| 2026-11-27 | 551f123 | §1: the scored features F1–F11 point to the table *The features of GradStudio you must implement* in the course [milestones file](<docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md>); `docs/team/YEU-CAU.md` §2 is named as a Vietnamese summary (README.md changed the same way in e8b6953) | The milestones page asks for the documents in English, and the English table from the course is the source of F1–F11; the rules file pointed only to the team's Vietnamese summary |
-| 2026-12-04 | 2c63f55 | §7: every pull request is approved by a member other than its author, whatever it changes; Vy reviews and merges the pull requests of Hằng and Yến, and Hằng or Yến review those of Vy; a branch may start from an unmerged branch of a teammate (at most three levels), and the pull request into `main` is opened only after the earlier one is merged | PA#3 had 60 merged pull requests. The wait from opening to merging had a median of 0.7 h, but the slowest quarter waited over 8.1 h, 7 pull requests over 24 h and 4 over 48 h; the median was 0.2 h for the pull requests of Vy, 5.9 h for those of Hằng and 8.1 h for those of Yến. Members waited for a merge before they could continue. Review by another member is kept for every pull request; the reviewer for the pull requests of Hằng and Yến is now fixed, and stacked branches let the next part start without waiting Group decision: pull request #65, approved by Hằng and Yến on 2026-12-04 (https://github.com/NhatVy177/grad-studio/pull/65). |
-| 2026-12-04 | dfaf237 | §8 and §10: from PA#4 every entry of `AI-LOG.md` and `brief.md` is a file of its own in `docs/ai-log/entries/` or `docs/brief/entries/`; the heading carries the time; the two files at the root are built from the entry files with `npm run logs:build` only when we hand in, and checked with `npm run logs:check`; build script and tests in `docs/ai-log/`, first commit 310a443, guide and markers in c05a59a | PA#3 needed 74 commits that only merged `main` into a branch, for 59 pull requests; 439 of 1,208 ordinary commits touched `brief.md` and 512 touched `AI-LOG.md`, because every branch adds its entry at the end of the same two files. On 2026-12-04 a test in a scratch repository showed that GitHub reports a conflict for a pull request with `merge=union` in `.gitattributes` exactly as without it (`CONFLICTING / DIRTY` in both cases); only a merge on the machine applies it. Union was dropped for one file per entry, which GitHub never reports as a conflict Group decision: pull request #65, approved by Hằng and Yến on 2026-12-04 (https://github.com/NhatVy177/grad-studio/pull/65). |
-| 2026-12-04 | 392295c | §9: "never run two assistants on this repository at the same time" becomes "never two assistants in the same working copy"; each assistant has its own git worktree, branch, `npm ci`, port and `DATABASE_URL` (`docs/team/KE-HOACH.md` §6 aligned in 8a7cddb) | `AGENTS.md` §9 forbade two assistants anywhere in the project, while `KE-HOACH.md` §6 allowed one per member, so the two files disagreed. The case the rule is meant to prevent is two assistants in one folder: on 2026-11-29 an assistant of another tool wrote an AI-LOG entry into the working copy where the assistant of Vy was working (committed unchanged in b7b60cb) Group decision: pull request #65, approved by Hằng and Yến on 2026-12-04 (https://github.com/NhatVy177/grad-studio/pull/65). |
-| 2026-12-04 | 9706268 | §7: a pull request of Vy, once another member has approved it and CI is green, may be merged by Hằng or Yến as well as by Vy (`docs/team/KE-HOACH.md` §6 and the human gate in §4 aligned) | Vy said on 2026-12-04, while pull request #65 was open, that Hằng and Yến may merge the pull requests of Vy; PR #65 was merged by Yến. The earlier wording ("Vy merges it") made an approved PR of Vy wait until Vy merged it, which is the wait this change set out to remove |
-| 2026-12-04 | 7c66a9d | §6: the stack of `server/` (Express, PostgreSQL 17 through `DATABASE_URL` only, `jsonwebtoken`, `bcryptjs`, Multer, SMTP, a sandbox payment gateway chosen later), JWT expiry of 24 hours or less with the role from the token, `APP_NOW` for every comparison with today, uploads in `UPLOAD_DIR` outside `server/src/` checked by their first bytes, the shared functions of `docs/team/KE-HOACH.md` §10.2 changed only by Vy; "bcrypt" becomes `bcryptjs`. §9: never `cors()` with no options, never a query built from strings, never change a test, the contract or the seed to make something pass, never a package with an install script or native code, never commit the upload folder or the gateway credentials | The PA#4 rubric (criterion 8) asks for a rules file that records the server stack and a never list (never commit `.env`, never `cors()` with no options, never a query built from strings, never edit a test to pass), and its marking installs with `npm ci --ignore-scripts`. The work split of `docs/team/KE-HOACH.md` §10 (merged in #68) makes Vy the only one who changes the shared functions. Added before the first line of server code |
+Owners as in `docs/team/KE-HOACH.md` §2 and §10.1 and the table in `README.md`; the commit authors are in `git shortlog -sne`.
 
-## 2. Gates
+| Member | Student ID | Parts of GradStudio |
+| --- | --- | --- |
+| Nguyễn Nhật Vy (lead) | 23120192 | F2 sign-in and roles; F5 clash check (function and suggestions); F7 my bookings, deposit and the VNPay and ZaloPay sandboxes; F8 staff screens; F11 Superadmin; the PA#4 back-end base (schema, seed, shared helpers, CI with PostgreSQL); the harness and the hand-in checks |
+| Trần Kim Yến | 23120193 | F4 conversations (Admin); F5 clash check screen; F6 create booking (Admin); F7 reminder e-mails (R9); F10 manage bookings |
+| Nguyễn Thị Trúc Hằng | 23120201 | F1 home and catalogue; F3 ask the studio; F6 agree or decline the time (customer); F8 staff jobs and previews (contract, mock, endpoint); F9 choose photos, pay 70%, Nhận ảnh |
+
+## 2. The gates
+
+Every command runs from the repository root (section 3). "Red" names a CI run or a recorded local run where the gate failed. 267 red CI runs up to 19 December 2026 were read step by step: Prettier and ESLint never failed in CI, so their red runs are the local ones recorded at the time.
+
+| Gate | What it checks | Tool | Command | Where it runs | Added | Went red |
+| --- | --- | --- | --- | --- | --- | --- |
+| Formatter | Every file formatted as configured (`.prettierignore` leaves out `*.md` and the archived milestones) | Prettier | `npm run format:check` | `npm run check` before each commit; CI job `gates` on every push | `efbda0fa` (21/11) | Never in CI. Locally on 21/11: `npm run check` failed on 15 archived PA#2 files after the move to the PA#3 layout (AI-LOG entry *2. Move the PA#2 repository to the PA#3 layout*; log below, 2026-11-21) |
+| Linter | ESLint rules with React hooks, no warnings allowed | ESLint | `npm run lint` | `npm run check`; CI job `gates` | `efbda0fa` (21/11) | Never in CI. Locally on 28/11: a shell edit removed the quotes around `'--save-bar-height'`; ESLint failed in `npm run check` and the file was corrected before the commit (AI-LOG entry *2026-11-28 — Vy — F11 layout fixes after the Figma comparison*) |
+| Contract runner tests | The runners in `checks/` (contract views, targets) | `node:test` | `node --test checks/*.test.mjs` | CI job `gates` | `d64cf2a8` (08/12) | No red run recorded |
+| PA#3 mock contracts | Every example of `docs/api/` answered by one freshly started mock | course `contract-check` through `checks/run-mock-contract.mjs` | see section 3 | CI job `gates` | `efbda0fa` (21/11, step *Contract check*); runner `5b3e7a66` (06/12) | Run [45826998719](https://github.com/hnatzdzy/grad-studio/actions/runs/45826998719) (26/11, `yen/admin-api`): the bookings-admin contract was committed before its mock, `POST /api/admin/bookings → 404`; 50 red runs of that step |
+| Mock and log tests | `mock/test/` and the AI-LOG build tests | `node:test` | `npm test` | CI job `gates` | `efbda0fa` (21/11) | Runs [49869367826](https://github.com/hnatzdzy/grad-studio/actions/runs/49869367826) and [49869460814](https://github.com/hnatzdzy/grad-studio/actions/runs/49869460814) (16–17/12, `not ok 43`), fixed in `b48e3d1a` (Self-review, incident 5) |
+| Client build | The React app installs from its lock file and builds | Vite | `npm ci --prefix client` then `npm run build --prefix client` (CI: `cd client`, the same scripts) | CI job `gates` | `efbda0fa` (21/11) | Run [45572959918](https://github.com/hnatzdzy/grad-studio/actions/runs/45572959918) (25/11): `npm ci` refused the lock file, fixed in `69c2bc8` (incident 2) |
+| Server tests | The HTTP tests of R1–R9, S1–S5 and every endpoint, on an empty PostgreSQL 17 database | `node:test` | `npm test --prefix server` (CI: `cd server && npm test`) | CI job `backend` with a `postgres:17` service; locally | `1bab1531` (04/12) | Run [47763774024](https://github.com/hnatzdzy/grad-studio/actions/runs/47763774024) (07/12): `not ok 9 - F11 rejects malformed…`, expected 400, actual 200, fixed in `ad9054a` (incident 4); 17 red runs |
+| PA#4 Express contracts | Every example of `docs/api/` against Express on a fresh seed per file, strict values | course `contract-check` through `checks/run-server-contract.mjs` | `node --env-file-if-exists=server/.env checks/run-server-contract.mjs --output checks/server-contract-results.json` | CI job `backend` | `b131dcee` (08/12) | Red from 12/12 on one example only, the JPEG body of `gallery.md:443` (log below, 2026-12-12, [run 48737320667](https://github.com/hnatzdzy/grad-studio/actions/runs/48737320667)); it **still fails** in strict mode, which the team accepted (section 6 and the rules file timeline, `52d0f68`) |
+| Log build check | `AI-LOG.md` and `brief.md` match the entry files; entry names and headings are valid | `docs/ai-log/build.mjs` | `npm run logs:check` | Locally before each hand-in (not in CI); its own tests run in `npm test` | `310a4433` (04/12) | Locally on 20/12, before the PA#5 rebuild: "Out of date: brief.md" (AI-LOG entry of the PA#5 dossier task); its test *fails while the file is behind the entries* checks it can fail |
+
+### The gates as kept during the semester
 
 | Gate | Command | Runs where | Since | Fails when |
 | --- | --- | --- | --- | --- |
@@ -38,7 +47,84 @@ Contract targets: CI runs `node checks/run-mock-contract.mjs --base http://local
 
 Final run on the `final` tag: `checks/gates-final.txt`. CI history: `checks/ci-runs.png`.
 
-## 3. What the harness caught
+## 3. How to run them
+
+From a fresh copy, in Git Bash or another POSIX shell, Node 22, from the repository root. CI runs the same scripts: [Actions page](https://github.com/hnatzdzy/grad-studio/actions).
+
+```sh
+git clone https://github.com/hnatzdzy/grad-studio.git gradstudio
+cd gradstudio
+git checkout final
+npm ci
+npm ci --prefix client
+npm ci --ignore-scripts --prefix server
+```
+
+**Database.** An empty PostgreSQL 17 database whose name ends in `_test` (the tests erase it), for example with Docker:
+
+```sh
+docker run -d --name gradstudio-pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=gradstudio_test -p 127.0.0.1:55437:5432 postgres:17
+```
+
+**Variables.** `cp server/.env.example server/.env`, then set `DATABASE_URL=postgres://postgres@127.0.0.1:55437/gradstudio_test`, a random `JWT_SECRET` (`node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`), and `UPLOAD_DIR` to an empty absolute folder outside the repository. Keep `APP_NOW=2026-10-23T14:00`. For the PA#4 contract runner, `VNP_TMN_CODE` and `VNP_HASH_SECRET` may be any non-empty values (CI uses `CONTRACTCHECK` and a random one); the real sandbox values are only for payments.
+
+**Gates**, one command each:
+
+```sh
+npm run format:check
+npm run lint
+node --test checks/*.test.mjs
+npm test
+PORT=3001 node mock/server.mjs & sleep 2; node checks/run-mock-contract.mjs --base http://localhost:3001; kill %1
+npm run build --prefix client
+npm test --prefix server
+node --env-file-if-exists=server/.env checks/run-server-contract.mjs --output checks/server-contract-results.json
+npm run logs:check
+```
+
+Expected: every gate passes except the PA#4 Express contracts, which report one failure, the JPEG body of `gallery.md:443` (the example shows no body; status 200 and `image/jpeg` match). Section 2 and the log below explain it. The output on the `final` tag is in `checks/gates-final.txt`.
+
+## 4. Rules file timeline
+
+`AGENTS.md` (imported by `CLAUDE.md`). Full history: `git log --follow -p -- AGENTS.md`.
+
+| Date | Commit | Change | Why (what happened that made us change it) |
+| --- | --- | --- | --- |
+| 2026-11-04 | e5ff5e9 | PA#2 rules: static HTML + CSS, breakpoints, semantics, never list (history in `git log --follow -- AGENTS.md`) | Start of PA#2 |
+| 2026-11-05 | 8c63184 | Read-first line: PA#2 is checked against the GradStudio final project brief, which wins over our PA#1 text; the three pages, the fix list and the status names | The lecturer made GradStudio the class final project |
+| 2026-11-05 | 62524c7 | The same line follows the updated PA#2 rubric: the team chooses layout, content and colours, the pages must deliver the brief | PA#2 rubric updated on 05/11/2026 |
+| 2026-11-08 | 08c5b7f | "No runtime JavaScript" becomes "no JavaScript that content or a flow depends on"; the single `app.js` only adds the yearbook polaroid effect and every page works without it | Team decision for the PA#2 polaroid effect, committed with it |
+| 2026-11-09 | 30814ad | The same line names the yearbook reveal and the polaroid physics | The effect grew into a small physics simulation, committed with it |
+| 2026-11-09 | 7e60a07 | One extra rule at `80rem` (1280 px) is allowed only to put the *Booking mới* form fields two per row; no other breakpoint without a written reason | The 1280 px booking form; its reason is in the archived `PROTOTYPE.md` §6 |
+| 2026-11-21 | 909518a | Rewritten for PA#3: React + Vite stack, mock on port 3001, contract first, mock modes, "call only contract endpoints, stop and say so", screen tasks never edit `docs/api/` or `mock/`, forms and routing rules, commit before each assistant request | PA#3 rubric received (19/11); the 18/11 draft said port 4000 and missed the rubric's rules for the assistant. Traced incident: Self-review, incident 1 (port 4000). |
+| 2026-11-22 | 3700976 | Stack row: SQLite replaced by PostgreSQL, reached only through `DATABASE_URL` | PA#4 rubric read on 22/11: PostgreSQL (or MongoDB), no database file in the repository, graders install with `npm ci --ignore-scripts` so a native SQLite package would not run |
+| 2026-11-23 | 453cc83 | §5: never join pieces of text on one line with "·" or a similar separator; use two lines, "Label: value", chips or a sentence instead (Hằng) | Hằng already used this rule in the customer Figma Make guidelines, and added it so that assistants keep it when the screens are coded in React (AI-LOG entry 12) |
+| 2026-11-25 | 1d2a970 | §7: the pull request reviewer is picked by whoever opens the pull request; the pointer moves from KE-HOACH §2 to §6 | The Review column was removed from the owner table in KE-HOACH on 25/11 (KE-HOACH §8, point 3), so §2 no longer named reviewers |
+| 2026-11-26 | d0085a5 | §8: new AI-LOG entries are headed `### <YYYY-MM-DD> — <name> — <task>`, with no number; entries merged into `main` keep their numbers; an entry still only on an unmerged branch takes the new heading before the merge; entries are pointed to by date and task or by commit id | Yến's PR #9 (branch `yen/admin-api`) numbers its entries 23 to 28, and Vy's branch `vy/payments-contracts` already has an entry 23: two branches written at the same time took the same running number |
+| 2026-11-27 | 551f123 | §1: the scored features F1–F11 point to the table *The features of GradStudio you must implement* in the course [milestones file](<docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md>); `docs/team/YEU-CAU.md` §2 is named as a Vietnamese summary (README.md changed the same way in e8b6953) | The milestones page asks for the documents in English, and the English table from the course is the source of F1–F11; the rules file pointed only to the team's Vietnamese summary |
+| 2026-11-29 | 99752cb, 000f799 | §5: "body text ≥ 16 px" replaced by "type follows the Figma file", text still readable at 200 %, contrast and target sizes kept (the same change on two branches) | Vy's decision of 29/11, AI-LOG entry *2026-11-29 — Vy — Typography rule in AGENTS.md and FRONTEND.md on main* |
+| 2026-12-04 | 2c63f55 | §7: every pull request is approved by a member other than its author, whatever it changes; Vy reviews and merges the pull requests of Hằng and Yến, and Hằng or Yến review those of Vy; a branch may start from an unmerged branch of a teammate (at most three levels), and the pull request into `main` is opened only after the earlier one is merged | PA#3 had 60 merged pull requests. The wait from opening to merging had a median of 0.7 h, but the slowest quarter waited over 8.1 h, 7 pull requests over 24 h and 4 over 48 h; the median was 0.2 h for the pull requests of Vy, 5.9 h for those of Hằng and 8.1 h for those of Yến. Members waited for a merge before they could continue. Review by another member is kept for every pull request; the reviewer for the pull requests of Hằng and Yến is now fixed, and stacked branches let the next part start without waiting Group decision: pull request #65, approved by Hằng and Yến on 2026-12-04 (https://github.com/NhatVy177/grad-studio/pull/65). |
+| 2026-12-04 | dfaf237 | §8 and §10: from PA#4 every entry of `AI-LOG.md` and `brief.md` is a file of its own in `docs/ai-log/entries/` or `docs/brief/entries/`; the heading carries the time; the two files at the root are built from the entry files with `npm run logs:build` only when we hand in, and checked with `npm run logs:check`; build script and tests in `docs/ai-log/`, first commit 310a443, guide and markers in c05a59a | PA#3 needed 74 commits that only merged `main` into a branch, for 59 pull requests; 439 of 1,208 ordinary commits touched `brief.md` and 512 touched `AI-LOG.md`, because every branch adds its entry at the end of the same two files. On 2026-12-04 a test in a scratch repository showed that GitHub reports a conflict for a pull request with `merge=union` in `.gitattributes` exactly as without it (`CONFLICTING / DIRTY` in both cases); only a merge on the machine applies it. Union was dropped for one file per entry, which GitHub never reports as a conflict Group decision: pull request #65, approved by Hằng and Yến on 2026-12-04 (https://github.com/NhatVy177/grad-studio/pull/65). AI-LOG entry *2026-12-04 09:57 — Vy — Change team rules for PA#4*, whose Rejected line records the failed `merge=union` attempt. |
+| 2026-12-04 | 392295c | §9: "never run two assistants on this repository at the same time" becomes "never two assistants in the same working copy"; each assistant has its own git worktree, branch, `npm ci`, port and `DATABASE_URL` (`docs/team/KE-HOACH.md` §6 aligned in 8a7cddb) | `AGENTS.md` §9 forbade two assistants anywhere in the project, while `KE-HOACH.md` §6 allowed one per member, so the two files disagreed. The case the rule is meant to prevent is two assistants in one folder: on 2026-11-29 an assistant of another tool wrote an AI-LOG entry into the working copy where the assistant of Vy was working (committed unchanged in b7b60cb) Group decision: pull request #65, approved by Hằng and Yến on 2026-12-04 (https://github.com/NhatVy177/grad-studio/pull/65). |
+| 2026-12-04 | 9706268 | §7: a pull request of Vy, once another member has approved it and CI is green, may be merged by Hằng or Yến as well as by Vy (`docs/team/KE-HOACH.md` §6 and the human gate in §4 aligned) | Vy said on 2026-12-04, while pull request #65 was open, that Hằng and Yến may merge the pull requests of Vy; PR #65 was merged by Yến. The earlier wording ("Vy merges it") made an approved PR of Vy wait until Vy merged it, which is the wait this change set out to remove |
+| 2026-12-04 | 7c66a9d | §6: the stack of `server/` (Express, PostgreSQL 17 through `DATABASE_URL` only, `jsonwebtoken`, `bcryptjs`, Multer, SMTP, a sandbox payment gateway chosen later), JWT expiry of 24 hours or less with the role from the token, `APP_NOW` for every comparison with today, uploads in `UPLOAD_DIR` outside `server/src/` checked by their first bytes, the shared functions of `docs/team/KE-HOACH.md` §10.2 changed only by Vy; "bcrypt" becomes `bcryptjs`. §9: never `cors()` with no options, never a query built from strings, never change a test, the contract or the seed to make something pass, never a package with an install script or native code, never commit the upload folder or the gateway credentials | The PA#4 rubric (criterion 8) asks for a rules file that records the server stack and a never list (never commit `.env`, never `cors()` with no options, never a query built from strings, never edit a test to pass), and its marking installs with `npm ci --ignore-scripts`. The work split of `docs/team/KE-HOACH.md` §10 (merged in #68) makes Vy the only one who changes the shared functions. Added before the first line of server code |
+| 2026-12-12 | 52d0f68 | §7: a temporary exception to the green-CI rule for the verified JPEG body of `gallery.md:443` only, with a three-step review procedure | Incident: the strict PA#4 contract gate failed on that one example only (Self-review log, 2026-12-12); agreed by the three members on #84 |
+| 2026-12-15 | 37642a5 | The exception now expires at 22:00 on 23 December instead of 16 December | The PA#4 hand-in moved to 23 December; agreed by the three members |
+| 2026-12-20 | fdffc3f | Cut from 3753 to 495 words: stack, commands, conventions and a never list about GradStudio; two never lines added (no schema change outside a migration, no gateway call outside its sandbox); the former sections moved word for word to `FRONTEND.md`, `BACKEND.md`, `docs/team/KE-HOACH.md` and `docs/ai-log/README.md` | PA#5 rubric, criterion 1: a rules file read in two minutes; AI-LOG entry of the PA#5 dossier task (20/12) |
+
+## 5. Self-review
+
+Five incidents from PA#3 and PA#4 where an assistant got something wrong in GradStudio. Incidents 2–5 were caught by automated gates.
+
+| # | When | What the assistant produced | Which check caught it | Fix | Rule afterwards |
+| --- | --- | --- | --- | --- | --- |
+| 1 | PA#3, 18–21/11 | The PA#3 scaffold of 18/11 put the mock and Express on port 4000 | The assistant reading `docs/requires/PA3-rubric-react-front-end.md` (`PORT`, 3001 by default) when the repository moved to the PA#3 layout; AI-LOG entry *2. Move the PA#2 repository to the PA#3 layout* | `909518a` (rules file), `5945922e` (contract README: port 3001 instead of 4000) | Rules file line "the API … listens on the port in `PORT`, 3001 by default (the PA#3 rubric fixes this)", timeline row `909518a` |
+| 2 | PA#3, 25/11 | The client lock file it generated on Windows in `9641f17` named `@emnapi/core` and `@emnapi/runtime` without their entries; it had run `vite build`, not `npm ci` | CI, step *Client build*, run [45572959918](https://github.com/hnatzdzy/grad-studio/actions/runs/45572959918): `npm ci` refused the lock file | `69c2bc8` regenerated the lock file; `package.json` unchanged | None: the gate itself runs `npm ci` on Linux on every push, so the same mistake fails again at once |
+| 3 | PA#4, 04/12 | The V2 shared helper `resetDb` ran the migrations instead of leaving an empty schema | Server tests, locally: the existing test `skeleton: resetDb leaves an empty schema, and can run twice` failed (82 of 83 passed); AI-LOG entry *2026-12-04 — Vy — V2: schema, seed and the bodies of the shared functions* | `93c7073`; no test changed | None: the test stays in the suite and guards it |
+| 4 | PA#4, 07/12 | A new F11 test sent a GET request with a body through the shared test helper, which drops GET bodies, so it saw 200 instead of the expected 400 | Server tests, CI run [47763774024](https://github.com/hnatzdzy/grad-studio/actions/runs/47763774024): `not ok 9 - F11 rejects malformed, partial, mixed, nested unknown and invalid settings without partial writes` | The assistant stopped instead of loosening the assertion and asked; with Vy's approval `ad9054a` sends only that request through `node:http`, keeping 400 (AI-LOG entry *2026-12-07 13:24 — Vy — Implement F11 on Express*, Update 13:51) | None new: the never line "change a test … to make something pass — stop and say so" (timeline `7c66a9d`) is what made it stop |
+| 5 | PA#4, 16–17/12 | The V6 fix `cb1bb0ac` made the booking filter read each payment's `type`; the assistant pushed without running the root `npm test`, whose fixture payments had no `type` | CI, step *Mock tests*, runs [49869367826](https://github.com/hnatzdzy/grad-studio/actions/runs/49869367826) and [49869460814](https://github.com/hnatzdzy/grad-studio/actions/runs/49869460814): `not ok 43 - status choices retain search, payment and shoot dates while leaving a tile` (223/224) | `b48e3d1a` gave the fixture payments `type: 'deposit'`; the test's meaning is unchanged | None new: the rules already require the tests before a commit (rules file, *Done*); the miss is recorded in AI-LOG entry `2026-12-17T01-10-vy-v6-ui-fixes.md` |
+
+### The log kept during the semester
 
 Add a row **the day it happens**: every red CI run, every time an assistant broke a rule in `AGENTS.md` and a gate or a reviewer noticed.
 
@@ -63,7 +149,27 @@ F7 observations from 5–6 December 2026 (work on `vy/f7-real-payments`; no PR y
 Update (6 December 2026): Vy approved the explicit PA#3 payment overlay and CI runner in the repair conversation before the shared files were changed. The mock sequence now passes 158/158 examples with the original checker; the other 12 resource files are copied byte-for-byte and only the payment-result row of the endpoint table is substituted. An unreachable API still makes the runner exit 1. Express checks remain separate: payments 5/5, reminders 3/3, customer bookings 8/9 with the retained `mode=error` failure. The two existing signed sandbox receipts were re-verified, not paid again. This repairs the F7-caused 22 mock failures without changing a teammate contract, a test, the seed or the checker. [Repair evidence](checks/payment-contract-transition/README.md).
 
 
-## 4. Human gates
+## 6. Human gates
+
+| Step that one command cannot undo | Who runs it | Where it is recorded, and what stops an assistant |
+| --- | --- | --- |
+| Merging a pull request into `main` | A member other than the author approves; Vy, Hằng or Yến merges, with a merge commit | The approvals on each pull request (for example #109, approved and merged by Hằng); the git rules moved from the rules file to `docs/team/KE-HOACH.md`. GitHub branch protection is not available on our plan (table below), so this is a team rule |
+| Erasing a database: the server tests and the contract runner reset the database in `DATABASE_URL` | The member who runs them, on their own database | `server/test/helpers/db.js` (`canEraseDatabase`) refuses a database that has tables, whose name does not end in `_test` and that the tests never marked; `BACKEND.md` §2 |
+| Seeding the demo database (`npm run seed` replaces its data) | The member preparing a demo or a walk, e.g. Vy before the final G1–G11 walk on 19/12 | `BACKEND.md` §2; AI-LOG entry *2026-12-19 21:58 — Vy — Final G1–G11 walk* and `checks/pa4-final-walk-20261219/` |
+| Sending a reminder e-mail (`npm run reminders --prefix server`) | A member; in tests, checks and walks only to Mailpit | SMTP settings live only in `server/.env`; the checks in `BACKEND.md` R9 and the walk record name Mailpit |
+| A payment | Only in the gateways' sandboxes, with their test card or test account | The default `VNP_URL` is `sandbox.vnpayment.vn` (`server/src/config.js`); ZaloPay checkout links are accepted only on `sbgateway` and `qcgateway` (`server/src/services/zalopay.js`); the rules file never list ("call a payment gateway outside its sandbox"); credentials only in `server/.env` and `marking.env` |
+| Tagging `final` and handing in on Classroom | Vy, from the student account | The tag; `docs/team/KE-HOACH.md`, sprint 4 |
+| Pushed history | Nobody rewrites it | The rules file never list (`push --force`, `rebase`, `commit --amend`) |
+
+**Work we chose not to delegate.**
+
+- The W3C checks and the console, keyboard and accessibility checks of PA#2 were done by Vy by hand, because the rubric scores a person's check: AI-LOG entries *56 — Final W3C uploads by Vy* and *57 — Console, keyboard and accessibility checks by Vy*, both `Tool: none` for the checks.
+- The final G1–G11 walk of PA#4 (19/12) was walked by Vy in a browser; the assistant only set up the environment and read the database (AI-LOG entry *2026-12-19 21:58*, *Vy checked*).
+- Approving and merging pull requests, and the gateway credentials in `marking.env`, stay with the members.
+
+**Secrets.** No secret is in any commit of any branch: see `checks/pa5-harness-20261220/` (the scan of every commit, and the values of `marking.env` searched for without printing them). `server/.env.example` lists every variable with a placeholder or a non-secret default.
+
+### Human gates as kept during the semester
 
 Update (8 December 2026): Vy explicitly authorized separating milestone contract checks. `docs/api/mock/pa3/` preserves all 14 files of the previously working PA#3 view, with checksums and source commit recorded in its manifest. The PA#3 runner still sends every preserved example to one freshly started mock. PA#4 runs the flat contracts through `checks/run-server-contract.mjs`, resetting/seeding a guarded test database and restarting Express for each file. It aggregates endpoint coverage across the per-file checker reports; missing routes remain failures. Only explicitly scoped examples differ by milestone; the course checker, mock implementation and seed are unchanged. CI has independent `gates` and `backend` jobs, and runs PA#4 contracts even when server tests fail. The booking mock-error example remains in PA#3; PA#4 checks a normal 200 read. Current commands and limitations: [BACKEND.md](BACKEND.md#contract-targets-8-december-2026). Earlier dated gate results above remain historical evidence.
 
@@ -75,9 +181,14 @@ Update (8 December 2026): Vy explicitly authorized separating milestone contract
 | Cross demo | End of each sprint, each member runs another member's part on their own machine (21/11, 29/11, 13/12) | Notes below |
 | Figma review | Vy approves each screen's frames before it is coded | Figma comments |
 
-### Cross-demo notes
+#### Cross-demo notes
 
 <!-- ### <date> — demo <n>
 - Ran: …
 - Found: …
 - Fixed in: … -->
+
+
+## 7. What we would change
+
+The first gate we would set up on the next project is a pre-commit hook that runs `npm run check` and the tests of the folder that changed. In 267 red CI runs our formatter and linter never failed, because each of us ran `npm run check` by habit, and the times they did fail were only on a laptop (21/11 and 28/11). The habit worked, but a habit is not a gate: the one time an assistant pushed without running the root tests (Self-review, incident 5), CI went red on two heads before anyone read it. A hook would have stopped that commit on the laptop, before CI and before a reviewer had to notice.
