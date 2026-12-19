@@ -221,11 +221,11 @@ Phải **chạy qua API và có trong `docs/api/`** mới được trọn 4 đi�
 | Báo cáo doanh thu cho Admin (tổng cọc/còn lại theo tháng) | Vừa | Có từ bản cũ (A9) |
 | Thông báo trong tài khoản theo thời gian thực (SSE) | Vừa | SSE dùng được module có sẵn của Node; phải ghi rõ trong contract |
 
-## 6. Quy tắc làm việc (tóm tắt — bản đầy đủ trong `AGENTS.md`)
+## 6. Quy tắc làm việc (tóm tắt — bản đầy đủ chuyển từ `AGENTS.md` sang mục cuối của file này)
 
 - Một việc = một nhánh `<tên>/<việc>` = một PR = **ít nhất một commit dưới tên người làm** + **một file entry AI-LOG cùng PR** (`docs/ai-log/entries/pa4/…`, xem `docs/ai-log/README.md`). Trong PR tính năng **không sửa** `AI-LOG.md` và `brief.md` ở gốc; hai file đó được dựng lại từ các file entry lúc nộp.
 - Mọi PR cần **một người khác tác giả duyệt** và **CI xanh** mới merge, kể cả PR chỉ đổi tài liệu. Vy review và merge PR của Hằng và Yến; PR của Vy do Hằng hoặc Yến review, rồi Hằng hoặc Yến merge được. Không ai push thẳng vào `main`.
-- Ngày 12/12/2026, nhóm chốt ngoại lệ tạm thời cho điều kiện CI xanh tại [AGENTS.md §7](../../AGENTS.md#7-git). Chỉ xét khi quyết định merge nếu lỗi duy nhất là so sánh nội dung JPEG đã xác minh. Tệp lịch cần PR và bằng chứng riêng. Backend vẫn ghi FAIL. Mỗi SHA phải được kiểm lại và có người khác tác giả duyệt. Dừng khi có hướng dẫn từ môn học hoặc lúc 22:00 ngày 16/12/2026 giờ Việt Nam, tùy mốc nào đến trước.
+- Ngày 12/12/2026, nhóm chốt ngoại lệ tạm thời cho điều kiện CI xanh tại [AGENTS.md §7, nay ở mục cuối](#former-agentsmd-7-git). Chỉ xét khi quyết định merge nếu lỗi duy nhất là so sánh nội dung JPEG đã xác minh. Tệp lịch cần PR và bằng chứng riêng. Backend vẫn ghi FAIL. Mỗi SHA phải được kiểm lại và có người khác tác giả duyệt. Dừng khi có hướng dẫn từ môn học hoặc lúc 22:00 ngày 16/12/2026 giờ Việt Nam, tùy mốc nào đến trước.
 - Làm nối tiếp: được tạo nhánh từ nhánh PR chưa merge của đồng đội (tối đa 3 bậc) để không phải chờ; người làm tiếp review luôn phần trước; chỉ mở PR vào `main` sau khi PR trước đã merge.
 - Contract đổi → sửa `docs/api/` **trong commit riêng, trước** commit code.
 - Không `push --force`, không rebase nhánh đã push, không gộp/tách lịch sử sau khi làm xong (rubric không tính).
@@ -493,3 +493,45 @@ PA#5 làm song song: mỗi sự cố, mỗi lần gate đỏ ghi vào `HARNESS.m
 | PA#5-6 Lịch sử harness (5) | Thay đổi CI và rules file đều là commit riêng, message nói đã đổi gì | `git log` của `.github/workflows/ci.yml` và `AGENTS.md` |
 
 Chỗ đề chưa nói rõ: nhiều ví dụ trong `docs/api/` hiện giả định dữ liệu của mock. Đề cho phép một file mở đầu bằng các yêu cầu tạo trạng thái mà seed không có, kèm một dòng dưới `## Changes`; việc rà từng ví dụ vào server làm khi bộ chạy contract xong (8–9/12), chưa ước được ở đây.
+
+## Rules moved from AGENTS.md: git, never, done (in English, as written)
+
+Moved here word for word from `AGENTS.md` on 20 December 2026, when the rules file was cut to a two-minute read for PA#5 (see `HARNESS.md`, *Rules file timeline*). A reference to "AGENTS.md §n" in an older document means the section of the same number below.
+
+### Former AGENTS.md §7. Git
+
+- Branch per task: `<name>/<task>`, e.g. `vy/f5-clash-check`, `hang/f9-gallery`, `yen/f10-manage-bookings`.
+- Commit under the real author's name (`git config user.name`). An assistant never commits as itself and does not add `Co-Authored-By` lines; AI use is recorded in `AI-LOG.md`.
+- **One commit per part**: contract, mock, screen, endpoint, test each in their own commit. The message is an English sentence saying what changed (`Add deposit endpoint to payments contract`), never `update` or `fix`.
+- Commit **before** each request to the assistant, so each of its changes is its own diff. Contract, then mock, each committed before the front-end code that uses them.
+- Before every commit: `npm run check` passes.
+- Open a pull request into `main` and name the reviewer in its description (whoever opens the pull request picks the reviewer; see `docs/team/KE-HOACH.md` §6). **Every pull request is approved by a member other than its author, whatever it changes.** Vy reviews and merges the pull requests of Hằng and Yến; a pull request of Vy is reviewed by Hằng or Yến, and either of them may merge it once it is approved and CI is green. Nobody merges a pull request that no other member has approved. CI must be green. Merge with **a merge commit** (no squash, no rebase) so commit ids quoted in `AI-LOG.md` stay valid.
+- **Temporary PA#4 exception to the green CI requirement only (12 December 2026).** [Vy](https://github.com/hnatzdzy/grad-studio/pull/84#issuecomment-7649420240), [Yến](https://github.com/hnatzdzy/grad-studio/pull/84#issuecomment-7649791542) and [Hằng](https://github.com/hnatzdzy/grad-studio/pull/84#issuecomment-7651085601) agreed to the following manual review procedure. It takes effect once this policy lands on `main` and expires at **22:00 on 23 December 2026 (Vietnam time, UTC+7)** or upon course guidance, whichever comes first. Then the ordinary green CI rule applies. It first expired at 22:00 on 16 December 2026; on 15 December 2026, after the PA#4 hand-in moved to 23 December, the three members agreed outside GitHub to extend it to the new hand-in time (as Vy reported), and Hằng and Yến confirm that on the pull request that makes this change. Nothing else in the procedure changed.
+  1. Keep the original checker, `--strict-values`, runner, workflow and branch protections intact. Report backend **FAIL**. Only the team’s merge decision may allow the strict body mismatch for the JPEG example in `gallery.md` (`GET /api/previews/ph-GS-1020-001`). Consider the iCalendar example in `calendar.md` (`GET /api/bookings/GS-1020/calendar`) separately only after its own PR, SHA, evidence and review. Identify each example by request and expected response, even if line numbers move.
+  2. An independent reviewer must verify the exact PR head SHA, record the CI run ID, server test counts, every failing result and its detail on the PR, and approve that revision. The expected and actual HTTP status must both be 200. The only allowed diagnostic is `value: the example shows no body, the answer has …` for the verified file bytes. All other examples, endpoints, gates, build and server tests must pass.
+  3. Attach sanitized HTTP evidence on that SHA for access controls, status, Content-Type and actual file contents. Record who reviewed and authorized the decision. Stop for missing evidence, any other error or expiry. Recheck after every SHA change. Keep prior failures in the record. All other review and merge requirements remain in force.
+- A branch may start from an unmerged branch of a teammate, at most three levels deep, so that a member does not wait for a merge. The member who continues also reviews the earlier part. Open the pull request of the later branch into `main` only after the earlier one is merged, and bring the earlier branch in with a merge commit, never a rebase.
+
+### Former AGENTS.md §9. Never
+
+- Never rewrite pushed history (`push --force`, `rebase`, `commit --amend`, `filter-branch`).
+- Never commit `node_modules/`, `.env`, `*.db`, `server/uploads/` or the folder in `UPLOAD_DIR`, or the payment gateway's credentials (they go only into `server/.env` and `marking.env`).
+- Never call `cors()` with no options; with the Vite proxy the app needs no CORS, and an allowed origin is read from `CORS_ORIGIN`.
+- Never build a query from strings (template strings or `+` with request data); request data goes in as parameters, and a sort or filter field name is checked against a list.
+- Never change a test, the contract or the seed to make something pass. Stop and say so.
+- Never add a package that needs an install script or native code (`bcrypt`, `sharp`, `better-sqlite3`, an ORM that downloads an engine).
+- Never add a dependency, a framework or a CDN link without a team member's approval.
+- Never fake a feature: no hard-coded success, no button that only changes the UI when the API should decide.
+- Never edit another member's feature without telling them.
+- Never run two assistants in the same working copy. Each assistant works in its own git worktree (`git worktree add ../<folder> -b <name>/<task> origin/main`) on its own branch, runs its own `npm ci`, and uses its own port and `DATABASE_URL`. A branch is checked out in one worktree only. Assistants of different members, each in their own clone, and several assistants of one member, each in their own worktree, may run at the same time.
+- Never make up prompts, checks, results or someone else's work in any document.
+
+### Former AGENTS.md §10. Done means checked
+
+A task is done only when:
+
+1. `npm run check` passes (and `npm test` once tests exist).
+2. The relevant part of the GS-1024 story works with the real role's demo account.
+3. Front end: `npm run build`, then `npx vite preview` with the network off; each route opened **directly** (not by clicking from home) at 360 / 768 / 1280 px; mock modes `slow`, `error`, `empty` each show the right state and Retry recovers in `normal`; the mock's request log matches the contract; Accessibility pane shows the landmarks and labels; W3C checker on the rendered `<html>` from DevTools shows 0 errors.
+4. Back end: the contract examples for the endpoint pass; the failure case of each rule it enforces is tested.
+5. `docs/api/` and the entry files of the brief and of `AI-LOG.md` (§8) are updated in the same branch.

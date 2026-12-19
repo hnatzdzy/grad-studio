@@ -60,3 +60,31 @@ Do this on `main`, after the last feature pull request is merged, in a branch `<
 7. Another member reviews the pull request; merge with a merge commit; tag; run `npm run logs:check` once more on the tag.
 
 The command `npm run logs:build` changes nothing outside the markers, and `npm run logs:check` changes nothing at all.
+
+## Rules moved from AGENTS.md: AI-LOG.md and brief.md
+
+Moved here word for word from `AGENTS.md` on 20 December 2026, when the rules file was cut to a two-minute read for PA#5 (see `HARNESS.md`, *Rules file timeline*). A reference to "AGENTS.md §n" in an older document means the section of the same number below.
+
+### Former AGENTS.md §8. AI-LOG.md
+
+One `AI-LOG.md` for the whole project, with a `## PA#n` heading per milestone. Add an entry **the same day** the work is done, in the same branch as the code. From PA#4 the entry is **a file of its own** (see below). Template at the top of `AI-LOG.md`. Each entry has:
+
+- **Who / Tool**: the team member and the exact tool and model (`Claude Code, Claude Opus 5.5`), or `Tool: none`.
+- **Request**: what was asked, verbatim or a pointer into `brief.md`.
+- **Changed**: files and commit ids. Specific: never "fixed some CSS".
+- **Rejected**: what the assistant proposed that we did not keep, and why.
+- **Checks**: what the assistant ran vs. what a human checked (widths, W3C, Accessibility pane, test names, mock modes, curl).
+- When the assistant got something wrong: **what was wrong, which check caught it, what we told it.**
+
+**One file per entry (from PA#4).** Three people add entries on separate branches, and a line added to the end of one shared file conflicts on every merge. So an entry of `AI-LOG.md` is its own file in `docs/ai-log/entries/pa4/` (`pa5/` for PA#5), and an entry of `brief.md` is its own file in `docs/brief/entries/pa4/`. The name is `<YYYY-MM-DD>T<HH>-<MM>-<first name>-<task>.md`, with the time **read from the clock**, never typed from memory. Two branches then add two different files and never conflict.
+
+- Do not edit `AI-LOG.md` or `brief.md` in a feature branch. A pull request that changes either file, other than the rebuild below, is sent back by its reviewer.
+- `AI-LOG.md` and `brief.md` at the root are built from the files with `npm run logs:build` **only when we hand in**; `npm run logs:check` must then pass. Never type between the `<!-- … -->` marker lines; the build replaces it. The steps, the mistakes to avoid and the hand-in checklist are in `docs/ai-log/README.md`.
+- Entries of PA#1 to PA#3 stay in `AI-LOG.md` and `brief.md`; do not move or retitle them.
+- Fill only the `pending` lines of your own entry. To correct an entry, add a dated line `- **Update (<date>):** …` to its file; never rewrite or delete the entry.
+
+**Entry headings carry no number and have the time.** Head every new entry `### <YYYY-MM-DD HH:MM> — <name> — <task>`, for example `### 2026-12-05 09:30 — Vy — Server skeleton`, with the same date and time as the file name. Entries already merged into `main` keep their numbers; do not renumber or retitle them. Point to an entry by its date and task, or by a commit id, never by a number alone.
+
+Never invent an entry, an error, or a check. An entry that contradicts the code or history scores 0.
+
+When you are an assistant finishing a task, **end your reply with a draft AI-LOG entry**, written as the text of its entry file (heading with the time, file name from the clock), for the human to correct and commit. Never append it to `AI-LOG.md`.

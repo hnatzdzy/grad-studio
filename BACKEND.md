@@ -2156,3 +2156,20 @@ Cancelling is available through Yến's `POST /api/admin/bookings/{code}/cancel`
 
 - [Historical run 48737320667](https://github.com/hnatzdzy/grad-studio/actions/runs/48737320667) at `1a01e62` had 680/680 server tests and 13/14 contract files passing. [Yến’s HTTP evidence](https://github.com/hnatzdzy/grad-studio/pull/84#issuecomment-7649791542) covers that revision only.
 - [Push run 48970972339](https://github.com/hnatzdzy/grad-studio/actions/runs/48970972339) at `8074641c` had green gates, 680 server tests passing, zero failures or skips and 13/14 contract files passing. [Backend FAIL](https://github.com/hnatzdzy/grad-studio/actions/runs/48970972339/job/150621474087) records HTTP 200 and the JPEG body mismatch. The [manual review procedure](AGENTS.md#7-git) still requires HTTP evidence and independent approval for that exact SHA. This record establishes no calendar result or merge approval.
+
+## Rules moved from AGENTS.md: back end
+
+Moved here word for word from `AGENTS.md` on 20 December 2026, when the rules file was cut to a two-minute read for PA#5 (see `HARNESS.md`, *Rules file timeline*). A reference to "AGENTS.md §n" in an older document means the section of the same number below.
+
+### Former AGENTS.md §6. Back-end rules (PA#4)
+
+- Stack of `server/`: Node 22+, Express, PostgreSQL 17 reached only through `DATABASE_URL`, `jsonwebtoken`, `bcryptjs`, Multer for uploads, e-mail through SMTP, and one payment gateway in its sandbox mode (chosen later; its name and test account go into `BACKEND.md`). Every package must install with `npm ci --ignore-scripts`.
+- Sign-in gives a JWT signed with `JWT_SECRET` that expires in 24 hours or less. The role always comes from the token, never from the request body.
+- Whenever the server compares a date with today (a reminder that is due, a slot in the past), it reads today from `APP_NOW` when that is set.
+- The shared functions and test helpers listed in `docs/team/KE-HOACH.md` §10.2 are changed only by Vy, in Vy's pull request; the other members call them and ask Vy for a change.
+- Every business rule (R1–R9) is enforced **by the server**, even when the UI also prevents it. Test the failure case of each rule.
+- Every route checks authentication and role in middleware; every query that reads a booking, conversation or gallery also checks it belongs to the caller (or the caller is admin).
+- Validate every request body; reject unknown fields. Parameterised SQL only — never build SQL from strings.
+- Passwords hashed with `bcryptjs`. JWT secret and SMTP credentials come from `server/.env`, which is never committed (`server/.env.example` is).
+- Uploaded files: check the first bytes and the size, store them in the folder named by `UPLOAD_DIR`, outside `server/src/`, under a name the server makes up; never serve a path the client chose, and serve a stored file with an image content type, never as HTML.
+- The seed recreates GS-1024 and the demo accounts from scratch with one command.
