@@ -1,0 +1,74 @@
+AI-LOG.md ## PA#4: lines 4046–10278
+entries: 255
+without a Tool line: 0 
+without a Request line: 0 
+Changed only "none": 0 
+Rejected only "none": 14
+Went wrong with something in it (not "nothing"/"none"): 107
+unfilled placeholder and no Update line: 0 
+distinct ids named: 726
+  commits reachable from origin, tags or HEAD: 684
+  commits not reachable (absent from a fresh clone): 4
+    5c391460 (entry at AI-LOG.md:9633)
+    f3f92f60 (entry at AI-LOG.md:9760)
+    b47d80b2 (entry at AI-LOG.md:9827)
+    97a2d278 (entry at AI-LOG.md:9827)
+  blobs or trees (not commits): 25
+    9d84465c0ffee475a195bf146a13f4702b4ee3b6 blob (AI-LOG.md:4713)
+    afcc6e9 blob (AI-LOG.md:4713)
+    cbfaae8 blob (AI-LOG.md:4713)
+    059aecc blob (AI-LOG.md:4735)
+    2ac3b56 blob (AI-LOG.md:4735)
+    52ffb7d blob (AI-LOG.md:4735)
+    1f30e7d blob (AI-LOG.md:6255)
+    beff2fa blob (AI-LOG.md:6255)
+    7bc97c3 blob (AI-LOG.md:6255)
+    aa5de5d blob (AI-LOG.md:6255)
+    ed3fd55df3928c2defdd009b24786d398e250c6b blob (AI-LOG.md:6994)
+    9c85497b6e1ffd6e6b16694586d806cf6d8f4960 blob (AI-LOG.md:7758)
+    1805572f7e38a6b958127d99ca57573725c55e29 blob (AI-LOG.md:7758)
+    9c85497b blob (AI-LOG.md:7980)
+    1805572f blob (AI-LOG.md:7980)
+    0084f3d tree (AI-LOG.md:8209)
+    0d74550 tree (AI-LOG.md:8305)
+    a8b65f4 blob (AI-LOG.md:8305)
+    913f21a blob (AI-LOG.md:8305)
+    22148e1ec382c49f65d700068c5c93f2622d7a63 blob (AI-LOG.md:8614)
+    6b80fd3 tree (AI-LOG.md:8654)
+    304f2f2 tree (AI-LOG.md:8819)
+    803f58a blob (AI-LOG.md:9011)
+    9446da8b tree (AI-LOG.md:9573)
+    cb196c32 tree (AI-LOG.md:9760)
+  not found in git: 13
+    907753de (entry at AI-LOG.md:5059)
+    ffd8ffe0 (entry at AI-LOG.md:5923)
+    80960d6 (entry at AI-LOG.md:6039)
+    f01b071 (entry at AI-LOG.md:7648)
+    6b78244 (entry at AI-LOG.md:7758)
+    f4d1d18 (entry at AI-LOG.md:7758)
+    ecef7c2 (entry at AI-LOG.md:8151)
+    5338dfb (entry at AI-LOG.md:8151)
+    60906d6 (entry at AI-LOG.md:8151)
+    91f37b7 (entry at AI-LOG.md:8256)
+    ac05f62 (entry at AI-LOG.md:8884)
+    70d783f (entry at AI-LOG.md:8947)
+    d027ba2852f0ce1d8f1b29ab8fd21de4e9f0a740 (entry at AI-LOG.md:9613)
+absent from a fresh clone: 17; explained in explained-ids.json: 17
+    5c391460 AI-LOG.md:9636 local commit, never pushed: The entry calls it a local commit of a brief written after the work, caught by Vy before any push
+    f3f92f60 AI-LOG.md:9764 local commit, never pushed: Codex committed a brief locally and never pushed it
+    b47d80b2 AI-LOG.md:9831 local commit, never pushed: One of two fixes committed before the brief; Vy chose to redo them in order
+    97a2d278 AI-LOG.md:9831 local commit, never pushed: One of two fixes committed before the brief; Vy chose to redo them in order
+    907753de AI-LOG.md:5166 not a git id: The CRC of the IHDR chunk of the PNG that makePng builds in a test
+    ffd8ffe0 AI-LOG.md:5946 not a git id: The first four bytes (magic) of a JPEG answer
+    80960d6 AI-LOG.md:6061 temporary tree: Tree written by git merge-tree for a trial merge; no ref or commit
+    f01b071 AI-LOG.md:7656 temporary tree: Tree written by git merge-tree --write-tree; the entry says no merge, stage, commit or push
+    6b78244 AI-LOG.md:7762 blob of an untracked file: The entry calls it a test blob of an audit file that was never committed
+    f4d1d18 AI-LOG.md:7762 blob of an untracked file: The entry calls it a test blob of an audit file that was never committed
+    ecef7c2 AI-LOG.md:8161 temporary tree: Tree of HEAD + #77 from a trial merge; no ref
+    5338dfb AI-LOG.md:8162 commit with no ref: The entry calls it a synthetic commit with no ref, made only to test a merge
+    60906d6 AI-LOG.md:8163 temporary tree: Tree of a trial merge with #86; no ref
+    91f37b7 AI-LOG.md:8264 temporary tree: Trial tree from git merge-tree, exported outside the repository
+    ac05f62 AI-LOG.md:8893 temporary tree: Tree from git merge-tree --write-tree of 1a01e62 and ff3bdf2
+    70d783f AI-LOG.md:8965 temporary tree: The entry says: a tree object only, no ref or commit
+    d027ba2852f0ce1d8f1b29ab8fd21de4e9f0a740 AI-LOG.md:9619 recorded mistake: Went wrong of that entry: the assistant completed the 8 known characters of #96's SHA instead of reading them
+unexplained ids: 0 
