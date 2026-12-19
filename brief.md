@@ -11534,6 +11534,9 @@ Chạy lại test đỏ, nhóm R5/R6, gallery, staff jobs và các test liên qu
 - **Follow-ups** (verbatim, times read from the session transcript):
   - 22:42, after Claude Code stopped at 17 ids absent from a fresh clone and offered A (list them with their line and reason) or B: "oke mình chọn đi tiếp, hêm vào checks/pa4-sar-final-20261219/ một danh sách 17 id, mỗi id kèm dòng AI-LOG và lý do như bảng trên. Script đọc danh sách đó và báo "0 id chưa giải thích". Sau đó mình chấm tiếp hàng 9, hàng 10 và Total. Không entry nào bị sửa."
   - 23:09, on the proposed Rejected, Went wrong and Vy checked lines and on row 10 = 4, Total = 99: "ok giữ đề xuất"
+  - 23:13, on row 10 = 4: "giải thích kĩ hơn được k, mình luôn làm theo quy trình mà sao bị trừ z" (after quoting the assistant's reasons)
+  - 23:15: "3 ngoại lệ gì z m, ủa mà h push z là tạo file self_assessment ch á m, z hằng chấm lại thì bảo hằng chỉnh sửa sao cho đạt điểm rồi viết entry ai-log rồi tự build lại để có ai-log hả m"
+  - 23:18, after pasting the assistant's table of the three exceptions (`6c19a32c`, `936ec533`, `7de23406`): "k có cách chỉnh lại à m / này bảo chủ yếu sửa những mục nhỏ á, t vẫn chọn 100, r note đầy đủ những lý do mình chọn 100 dù có 3 lỗi này nhé, bảo là 3 so với 1000 commit, rồi chỉ là việc nhỏ như việc sửa chủ yếu cách hiển thị, k đụng đến luồng cũng như các luật, chức năng chính,"
 
 <!-- brief:pa4:end -->
 

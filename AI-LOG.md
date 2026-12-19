@@ -10314,6 +10314,14 @@ New test names:
     - the SAR on the hand-in tag;
     - CI on the pushed head.
 - **Update (2026-12-19 23:00):** the Request says the script found the 17 ids "at 22:47". That time was written without reading it: Claude Code stopped and reported before Vy chose A at 22:42 (read from the session transcript), so "at 22:47" is wrong.
+- **Update (2026-12-19 23:20), row 10 changed from 4 to 5 and the Total from 99 to 100** (brief follow-ups `0a8c09c4`):
+  - **Went wrong → caught by → told it:** Claude Code scored row 10 at 4 on two counts that were not exceptions → caught by Vy's question at 23:13 ("mình luôn làm theo quy trình mà sao bị trừ z") → Claude Code read each case again.
+    - The 40 briefs committed with their own work: "a commit before each request" is met when a request's changes are a diff of their own. Committing the brief first is the team's `AGENTS.md` rule, not the rubric's.
+    - Three of the five test-and-code commits had their red test or contract first and changed only names, comments or the harness in the test (`215bb16f`, `7bd58609`, `9940703e`).
+  - **Three exceptions remain:** `6c19a32c` and `936ec533` (a new test with its code after the V6 walk) and `7de23406` (two interface requests in one commit). Rewriting them would rewrite pushed history, so they are recorded instead.
+  - **Vy's decision at 23:18: claim 5.** Three among 1038 commits; read-only fields for display and client layout only; no rule, flow or main function touched.
+  - **Changed:** `a87ae5f9` (the recount in `checks/pa4-sar-final-20261219/README.md`), `c44483c1` (SAR row 10 = 5, Total = 100, zip name `_100`), `993cdfba` (heading link).
+  - **Checks:** read the test and code diffs of the five commits and the parent commits before them; `7de23406` has no server file.
 
 <!-- ai-log:pa4:end -->
 
